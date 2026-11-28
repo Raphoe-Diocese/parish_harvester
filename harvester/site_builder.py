@@ -542,6 +542,7 @@ def _hero_slider_html() -> str:
     controls = (
         '<button type="button" class="hero-nav hero-prev" aria-label="Previous slide">&#8249;</button>'
         '<button type="button" class="hero-nav hero-next" aria-label="Next slide">&#8250;</button>'
+        '<button type="button" class="hero-nav hero-rotation" hidden>Pause slideshow</button>'
         if len(HERO_SLIDES) > 1
         else ""
     )
@@ -1286,6 +1287,12 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     .hero-nav:hover {{ background: rgba(10, 25, 25, 0.6); }}
     .hero-prev {{ left: 12px; }}
     .hero-next {{ right: 12px; }}
+    .hero-rotation {{
+      top: auto; right: 12px; bottom: 12px; transform: none;
+      width: auto; height: auto; padding: 8px 12px; font-size: 0.8rem;
+      background: #193434;
+    }}
+    .hero-rotation[hidden] {{ display: none; }}
     @media (prefers-reduced-motion: reduce) {{
       .hero-slide {{ transition: none; }}
     }}
@@ -1379,15 +1386,24 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     var slides = Array.prototype.slice.call(slider.querySelectorAll('.hero-slide'));
     if (slides.length < 2) return;
 
+    var order = slides.map(function (_, index) {{ return index; }});
+    for (var i = order.length - 1; i > 0; i--) {{
+      var randomIndex = Math.floor(Math.random() * (i + 1));
+      var last = order[i];
+      order[i] = order[randomIndex];
+      order[randomIndex] = last;
+    }}
+
     var current = 0;
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var AUTO_ADVANCE_MS = 6000;
     var timer = null;
+    var rotationBtn = slider.querySelector('.hero-rotation');
 
-    function show(index) {{
-      current = (index + slides.length) % slides.length;
-      slides.forEach(function (slide, i) {{
-        var active = i === current;
+    function show(position) {{
+      current = (position + order.length) % order.length;
+      slides.forEach(function (slide, index) {{
+        var active = index === order[current];
         slide.classList.toggle('is-active', active);
         slide.setAttribute('aria-hidden', active ? 'false' : 'true');
       }});
@@ -1396,26 +1412,25 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     function next() {{ show(current + 1); }}
     function prev() {{ show(current - 1); }}
 
-    function startAuto() {{
-      if (reduceMotion) return;
-      stopAuto();
-      timer = window.setInterval(next, AUTO_ADVANCE_MS);
-    }}
-    function stopAuto() {{
-      if (timer) {{ window.clearInterval(timer); timer = null; }}
+    function setRotation(playing) {{
+      window.clearInterval(timer);
+      timer = playing ? window.setInterval(next, AUTO_ADVANCE_MS) : null;
+      rotationBtn.textContent = playing ? 'Pause slideshow' : 'Play slideshow';
     }}
 
-    var prevBtn = slider.querySelector('.hero-prev');
-    var nextBtn = slider.querySelector('.hero-next');
-    if (prevBtn) prevBtn.addEventListener('click', function () {{ prev(); startAuto(); }});
-    if (nextBtn) nextBtn.addEventListener('click', function () {{ next(); startAuto(); }});
+    slider.querySelector('.hero-prev').addEventListener('click', function () {{
+      prev();
+      setRotation(timer !== null);
+    }});
+    slider.querySelector('.hero-next').addEventListener('click', function () {{
+      next();
+      setRotation(timer !== null);
+    }});
+    rotationBtn.addEventListener('click', function () {{ setRotation(timer === null); }});
 
-    slider.addEventListener('mouseenter', stopAuto);
-    slider.addEventListener('mouseleave', startAuto);
-    slider.addEventListener('focusin', stopAuto);
-    slider.addEventListener('focusout', startAuto);
-
-    startAuto();
+    show(0);
+    rotationBtn.hidden = false;
+    setRotation(!reduceMotion);
   }})();
   {scroll_top_js()}
   </script>

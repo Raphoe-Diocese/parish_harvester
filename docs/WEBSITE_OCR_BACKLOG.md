@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Homepage
+
+- [ ] 2026-11-28 · Shuffle the full hero image set and keep autoplay running under the pointer. Add an explicit pause control and preserve reduced-motion behaviour. Verify on the public homepage after Pages deploys.
+
 ## Forensic review and publication order, 21 November 2026
 
 **Scope.** Repository inventory at 36bcdaf, harvest workflow and discovery queue, production replay, freshness, event extraction and parish reader code, generated directory, public site spot checks and the supplied uploader 16.0.16. The live site checks covered home, Achonry, Attymass and both Attymass readers. A successful HTTP response establishes availability. It does not establish that every parish page is accurate. No user or parish was contacted.
