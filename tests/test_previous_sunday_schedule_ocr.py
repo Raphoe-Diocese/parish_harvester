@@ -117,3 +117,22 @@ def test_future_dated_weekly_issue_is_accepted_only_when_schedule_covers_target(
     assert verdict.status == "fresh"
     assert verdict.reason == "printed_weekly_schedule_covers_target"
     assert verdict.extracted_date == date(2026, 11, 28)
+
+
+def test_masthead_website_and_previous_issue_do_not_hide_current_schedule(tmp_path):
+    from reportlab.pdfgen import canvas
+
+    pdf = tmp_path / "gartan.pdf"
+    page = canvas.Canvas(str(pdf))
+    page.drawString(72, 730, "NEWSLETTER")
+    page.drawString(72, 700, "www.kilmacrenanparish.ie Sunday 22nd November 2026")
+    page.drawString(72, 680, "Sunday 29th November 11:00am Sunday Mass")
+    page.save()
+
+    result = SimpleNamespace(url="https://example.org/bulletin.pdf", file_path=pdf, key="")
+    verdict = freshness_verdict_for_ok_result(
+        result, date(2026, 11, 29), report_bulletin_date=date(2026, 11, 8)
+    )
+    assert verdict.status == "fresh"
+    assert verdict.extracted_date == date(2026, 11, 22)
+    assert verdict.reason == "previous_sunday_issue_contains_target_schedule"

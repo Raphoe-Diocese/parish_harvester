@@ -7,3 +7,5 @@
 - 29/11/2026 — Matrix reports contain only their own parishes. The final stitch makes diocesan PDFs from current, filtered parish files in a new output directory before approving them for OCR and Pages.
 
 - 29/11/2026 — Coverage drops and missing slices produce warnings. Publish available verified newsletters without a count floor. Keep empty and older harvest protections.
+
+- 29/11/2026 — Raphoe source audit found Falcarragh and Gartan/Termon schedule coverage for 29 November. Read issue dates fused with a website address in PDF text; replayed both fetched PDFs. The 25 live diocesan indexes contained 38 entries classified stale by the final report, including five in Raphoe. Verify final report and public indexes against the same build.

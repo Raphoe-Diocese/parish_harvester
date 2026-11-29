@@ -456,11 +456,15 @@ def _line_is_issue_stamp(line: str) -> bool:
 
 
 def _tidy_issue_source(line: str) -> str:
-    """Drop OCR quotes that sit on a day number. 1” November is 1 November."""
+    """Normalise OCR punctuation and a masthead URL fused with its date."""
     text = (line or "").replace("’", "'").replace("‘", "'")
     text = re.sub(r"[“”„]", " ", text)
     text = re.sub(r"(\d)\s*[*]+\s*", r"\1 ", text)
-    return text
+    return re.sub(
+        r"(?i)^\s*(?:https?://|www\.)\S+\s+(?=sunday\s+\d)",
+        "",
+        text,
+    )
 
 
 def _issue_line_for_date(line: str) -> str:
