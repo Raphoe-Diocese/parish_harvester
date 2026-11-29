@@ -96,5 +96,26 @@ class GuardOkCountTests(unittest.TestCase):
                         self.assertIn("::warning::", message)
 
 
+    def test_retry_publication_against_recorded_run_counts(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            before = root / "before.json"
+            after = root / "after.json"
+            manifest = root / "manifest.json"
+            self._write(before, 417, week="2026-11-29")
+            self._write(after, 373, week="2026-11-29")
+            manifest.write_text(json.dumps({"target_date": "2026-11-15"}))
+            blocked, old_message = guard(before, after)
+            self.assertFalse(blocked)
+            self.assertIn("floor=375", old_message)
+            allowed, message = guard(
+                before, after, published_manifest=manifest, complete_matrix=True
+            )
+            self.assertTrue(allowed, message)
+            self.assertIn("::warning::", message)
+
+
 if __name__ == "__main__":
     unittest.main()

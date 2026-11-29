@@ -44,14 +44,12 @@ class HtmlCaptureFailPinsTests(unittest.TestCase):
             "parishes/recipes/waterford_and_lismore/touraneena.json", "touraneena"
         )
 
-    def test_abbeyknockmoy_is_honest_stale_all_saints_not_8th(self) -> None:
+    def test_abbeyknockmoy_uses_reinstated_weekly_redirect(self) -> None:
         recipe = _recipe("parishes/recipes/tuam/abbeyknockmoy.json")
-        self.assertTrue(recipe.get("skip"))
-        self.assertIn("abbeyknockmoykillererinparishes.ie", recipe["start_url"])
-        self.assertNotIn("08.11.26", recipe["start_url"])
-        self.assertNotIn("8th-november", recipe["start_url"])
-        self.assertIn("01.11.26", recipe.get("example_url") or "")
-        self.assertFalse(missed_week_should_retry(recipe))
+        self.assertFalse(recipe.get("skip"))
+        self.assertEqual(recipe["start_url"], "https://abbeyknockmoykillererinparishes.ie/current-newsletter/")
+        self.assertEqual(recipe["site_type"], "permanent_redirect_document")
+        self.assertTrue(recipe["steps"][0]["use_target_url"])
 
     def test_ballyphehane_skip_not_family_news_html(self) -> None:
         recipe = _recipe("parishes/recipes/cork_and_ross/ballyphehane.json")

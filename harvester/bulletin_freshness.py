@@ -1480,7 +1480,7 @@ def _issue_schedule_covers_target_sunday(
     word_date = (
         rf"(?:\b{weekday}\b.{{0,16}}\b{day_token}\s+{month_token}\b"
         rf"|\b{day_token}\s+{month_token}\b.{{0,16}}\b{weekday}\b)"
-        rf".{{0,24}}{time}"
+        rf"(?P<lead_in>.{{0,24}}?){time}"
     )
     numeric_date = target.strftime("%d/%m/%Y")
     numeric_date_alt = target.strftime("%d-%m-%Y")
@@ -1489,7 +1489,7 @@ def _issue_schedule_covers_target_sunday(
         rf"|\b{re.escape(numeric_date)}\b.{{0,16}}\b{weekday}\b"
         rf"|\b{weekday}\b.{{0,16}}\b{re.escape(numeric_date_alt)}\b"
         rf"|\b{re.escape(numeric_date_alt)}\b.{{0,16}}\b{weekday}\b)"
-        rf".{{0,24}}{time}"
+        rf"(?P<lead_in>.{{0,24}}?){time}"
     )
     # Tabular parish schedules often put the Mass intention and church
     # between the date and time columns (for example, "Sun 22nd | Pat
@@ -1499,12 +1499,15 @@ def _issue_schedule_covers_target_sunday(
     day_schedule = (
         rf"(?:\b{weekday}\b.{{0,10}}\b{day_token}\b"
         rf"|\b{day_token}\b.{{0,10}}\b{weekday}\b)"
-        rf".{{0,120}}{time}"
+        rf"(?P<lead_in>.{{0,120}}?){time}"
     )
-    return (
-        re.search(word_date, text) is not None
-        or re.search(numeric, text) is not None
-        or re.search(day_schedule, text) is not None
+    # A notice such as "Cemetery prayers after 11.15am Mass" cites a
+    # time without giving the Sunday Mass timetable.
+    relative_time = re.compile(r"\b(?:after|before|following)\s+(?:the\s+)?$")
+    return any(
+        not relative_time.search(match["lead_in"])
+        for pattern in (word_date, numeric, day_schedule)
+        for match in re.finditer(pattern, text)
     )
 
 

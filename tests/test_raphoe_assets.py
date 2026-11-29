@@ -34,7 +34,7 @@ class RaphoeAssetsTests(unittest.TestCase):
         self.assertEqual(payload["drive-1hh7w-ew0v"]["display_name"], "Templecrone")
         self.assertEqual(
             payload["drive-1hh7w-ew0v"]["website"],
-            "https://drive.google.com/file/d/1Hh7w-Ew0vLJUFMihFiVzVJGhjeYposIH/view",
+            "https://templecroneparish.ie/bulletin/raphoe/templecrone",
         )
         self.assertEqual(payload["steunanscathedral"]["display_name"], "Cathedral")
 
