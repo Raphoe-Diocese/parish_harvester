@@ -451,7 +451,13 @@ def _write_ics_calendars(docs_dir: Path, events_dir: Path, generated_at: datetim
     )
 
 
-def build_manifest(report_path: Path, dioceses_in_run: list[str], output_path: Path) -> None:
+def build_manifest(
+    report_path: Path,
+    dioceses_in_run: list[str],
+    output_path: Path,
+    *,
+    mega_dir: Path | None = None,
+) -> None:
     report = json.loads(report_path.read_text(encoding="utf-8"))
     target_date = str(report.get("target_date") or "").strip()
     report_downloaded = _coerce_rows(report.get("downloaded"))
@@ -459,7 +465,7 @@ def build_manifest(report_path: Path, dioceses_in_run: list[str], output_path: P
     report_failed = _coerce_rows(report.get("failed"))
 
     repo_root = report_path.resolve().parent.parent
-    mega_dir = repo_root / "mega_pdf"
+    mega_dir = mega_dir if mega_dir is not None else repo_root / "mega_pdf"
     docs_dir = repo_root / "docs"
     docs_bulletins_dir = docs_dir / "bulletins"
 

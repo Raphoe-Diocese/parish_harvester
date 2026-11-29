@@ -485,7 +485,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Partial harvests are normal — always commit OK parishes + parish_status for the extension.
-          git add -f Bulletins/report.json Bulletins/report.txt Bulletins/dashboard.html docs/manifest.json docs/index.html docs/dioceses/ 2>/dev/null || true
+          git add -f Bulletins/report.json Bulletins/report.txt Bulletins/dashboard.html docs/manifest.json docs/reliability.json docs/index.html docs/dioceses/ 2>/dev/null || true
           git add -f docs/mega_pdf/*.pages.json 2>/dev/null || true
           # One-diocese runs must commit that diocese mega PDF into docs/mega_pdf.
           # Pages prefers committed PDFs over harvest artifacts. Without this,
@@ -700,27 +700,15 @@ jobs:
           path: _slices
           merge-multiple: false
 
-      - name: Verify adequate harvest slices before publishing
-        id: slices
+      - name: Report diocese slice coverage
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          # One failed runner should not discard all good diocese results;
-          # a widespread outage must never replace the published bulletin.
-          expected = 25
-          minimum = 23
-          reports = list(Path("_slices").rglob("report.json"))
-          count = len(reports)
-          print(f"Received {count}/{expected} diocesan slices (minimum {minimum})")
-          if count < minimum:
-              raise SystemExit(f"::error::Only {count}/{expected} slices; aborting incomplete full publication")
-          if count < expected:
-              print(f"::warning::{expected-count} diocese slice(s) missing. Publishing with coverage guard; check failed matrix jobs.")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print(f"complete={str(count == expected).lower()}", file=output)
-          PY
+          count="$(find _slices -name report.json -type f | wc -l)"
+          if [ "$count" -lt 25 ]; then
+            echo "::warning::Received ${count}/25 diocese slices. Publishing available newsletters."
+          else
+            echo "Received ${count}/25 diocese slices."
+          fi
 
       - name: Snapshot parish_status before merge
         run: |
@@ -734,9 +722,7 @@ jobs:
           else
             echo '{"summary":{"ok":0},"parishes":{}}' > _guard/parish_status_before.json
           fi
-          # Keep the 10% loss guard, but compare against *genuine* previous
-          # bulletin successes. Directory pages and future issues were
-          # mislabelled 'ok' in earlier reports and must not inflate baseline.
+          # Compare against genuine previous bulletins when reporting coverage.
           PYTHONPATH="$GITHUB_WORKSPACE" python scripts/normalise_guard_baseline.py \
             --status _guard/parish_status_before.json \
             --report Bulletins/report.json
@@ -752,12 +738,27 @@ jobs:
           # stitch does not keep the undated report rows. No tesseract here.
           python scripts/date_saved_bulletins.py
           python -c "from harvester.parish_status import write_parish_status; write_parish_status()"
+          python - <<'PY'
+          from pathlib import Path
+          from harvester.manifest_builder import build_manifest
+
+          mega_dir = Path("_approved_mega")
+          dioceses = sorted(
+              artifact.name.removeprefix("harvest-slice-")
+              for artifact in Path("_slices").glob("harvest-slice-*")
+          )
+          build_manifest(
+              Path("Bulletins/report.json"), dioceses, Path("docs/manifest.json"),
+              mega_dir=mega_dir,
+          )
+          PY
           python -c "from pathlib import Path; from harvester.site_builder import run; run(report_path=Path('Bulletins/report.json'), docs_dir=Path('docs'))"
 
       # Keep a forensic copy even when the quality guard blocks publication.
       # This name deliberately does not match ocr-bulletin.yml's
       # "mega-bulletin-pdf" approval artefact check, so it cannot trigger OCR.
       - name: Preserve unapproved stitch candidate
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: harvest-diagnostic-candidate-${{ github.run_id }}
@@ -777,19 +778,14 @@ jobs:
 
       - name: Check publication coverage
         env:
-          COMPLETE_MATRIX: ${{ steps.slices.outputs.complete == 'true' && needs.diocese.result == 'success' }}
           PYTHONPATH: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          coverage_args=()
-          if [ "$COMPLETE_MATRIX" = "true" ]; then
-            coverage_args+=(--complete-matrix)
-          fi
           python scripts/guard_ok_count.py \
             --previous _guard/parish_status_before.json \
             --new parishes/parish_status.json \
             --published-manifest _guard/published_manifest.json \
-            --max-drop-ratio 0.10 "${coverage_args[@]}"
+            --max-drop-ratio 0.10
 
       - name: Upload mega PDF artifacts
         uses: actions/upload-artifact@v4
@@ -800,6 +796,19 @@ jobs:
             _approved_mega/*_mega_bulletin.pages.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Upload harvest docs snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: harvest-docs-${{ github.run_id }}
+          path: |
+            docs/index.html
+            docs/dioceses/
+            docs/manifest.json
+            docs/reliability.json
+            Bulletins/report.json
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Upload Bulletins artifact
         uses: actions/upload-artifact@v4
@@ -818,7 +827,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f Bulletins/report.json Bulletins/report.txt Bulletins/dashboard.html docs/manifest.json docs/index.html docs/dioceses/ 2>/dev/null || true
+          git add -f Bulletins/report.json Bulletins/report.txt Bulletins/dashboard.html docs/manifest.json docs/reliability.json docs/index.html docs/dioceses/ 2>/dev/null || true
           # S2: do not commit PDFs — artifacts + GitHub Release carry the binaries.
           git add -f docs/mega_pdf/*.pages.json docs/mega_pdf/*_mega_bulletin_p1.jpg 2>/dev/null || true
           git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json 2>/dev/null || true

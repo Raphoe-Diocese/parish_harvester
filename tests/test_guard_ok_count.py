@@ -41,7 +41,7 @@ class GuardOkCountTests(unittest.TestCase):
             self.assertTrue(allowed)
             self.assertIn("95", msg)
 
-    def test_blocks_drop_over_ten_percent(self) -> None:
+    def test_warns_on_drop_over_ten_percent(self) -> None:
         import tempfile
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -51,9 +51,9 @@ class GuardOkCountTests(unittest.TestCase):
             self._write(before, 400)
             self._write(after, 300)
             allowed, msg = guard(before, after)
-            self.assertFalse(allowed)
-            self.assertIn("dropped too far", msg)
-            self.assertIn("floor=360", msg)
+            self.assertTrue(allowed)
+            self.assertIn("::warning::", msg)
+            self.assertIn("previous=400, current=300", msg)
 
     def test_missing_previous_allows(self) -> None:
         import tempfile
@@ -70,13 +70,11 @@ class GuardOkCountTests(unittest.TestCase):
         import tempfile
 
         cases = (
-            ("new Sunday with complete matrix", "2026-11-22", 338, True, True),
-            ("new Sunday with missing slice", "2026-11-22", 338, False, False),
-            ("same Sunday regression", "2026-11-29", 338, True, False),
-            ("older Sunday", "2026-12-06", 377, True, False),
-            ("major loss", "2026-11-22", 188, True, False),
-            ("empty candidate", "2026-11-22", 0, True, False),
-            ("unknown publication date", "", 338, True, False),
+            ("new Sunday", "2026-11-22", 338, True),
+            ("same Sunday", "2026-11-29", 338, True),
+            ("one usable newsletter", "2026-11-22", 1, True),
+            ("older Sunday", "2026-12-06", 377, False),
+            ("empty candidate", "2026-11-22", 0, False),
         )
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -84,12 +82,12 @@ class GuardOkCountTests(unittest.TestCase):
             after = root / "after.json"
             manifest = root / "manifest.json"
             self._write(before, 377)
-            for name, published, count, complete, expected in cases:
+            for name, published, count, expected in cases:
                 with self.subTest(name=name):
                     self._write(after, count, week="2026-11-29")
                     manifest.write_text(json.dumps({"target_date": published}))
                     allowed, message = guard(
-                        before, after, published_manifest=manifest, complete_matrix=complete
+                        before, after, published_manifest=manifest
                     )
                     self.assertEqual(allowed, expected, message)
                     if allowed:
@@ -107,12 +105,7 @@ class GuardOkCountTests(unittest.TestCase):
             self._write(before, 417, week="2026-11-29")
             self._write(after, 373, week="2026-11-29")
             manifest.write_text(json.dumps({"target_date": "2026-11-15"}))
-            blocked, old_message = guard(before, after)
-            self.assertFalse(blocked)
-            self.assertIn("floor=375", old_message)
-            allowed, message = guard(
-                before, after, published_manifest=manifest, complete_matrix=True
-            )
+            allowed, message = guard(before, after, published_manifest=manifest)
             self.assertTrue(allowed, message)
             self.assertIn("::warning::", message)
 

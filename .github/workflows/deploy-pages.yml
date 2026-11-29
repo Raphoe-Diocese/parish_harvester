@@ -84,6 +84,14 @@ jobs:
             echo "Applied harvest docs/dioceses snapshot"
             applied=true
           fi
+          if [ -f _harvest_docs/docs/index.html ]; then
+            cp _harvest_docs/docs/index.html docs/index.html
+            applied=true
+          fi
+          if [ -f _harvest_docs/docs/reliability.json ]; then
+            cp _harvest_docs/docs/reliability.json docs/reliability.json
+            applied=true
+          fi
           if [ -f _harvest_docs/docs/manifest.json ]; then
             cp _harvest_docs/docs/manifest.json docs/manifest.json
             echo "Applied harvest docs/manifest.json"
@@ -192,19 +200,23 @@ jobs:
           mkdir -p mega_pdf
           HAD_NEW_ARTIFACTS=false
 
-          if [ -d _harvest_artifacts ]; then
-            while IFS= read -r -d '' pdf; do
-              dest="mega_pdf/$(basename "${pdf}")"
-              cp "${pdf}" "${dest}"
-              HAD_NEW_ARTIFACTS=true
-            done < <(find _harvest_artifacts -type f -name '*_mega_bulletin.pdf' -print0)
-          fi
-
           if [ -d docs/mega_pdf ]; then
             while IFS= read -r -d '' pdf; do
               dest="mega_pdf/$(basename "${pdf}")"
               cp "${pdf}" "${dest}"
             done < <(find docs/mega_pdf -maxdepth 1 -type f -name '*_mega_bulletin.pdf' -print0 2>/dev/null || true)
+          fi
+
+          if [ -d _harvest_artifacts ]; then
+            while IFS= read -r -d '' pdf; do
+              dest="mega_pdf/$(basename "${pdf}")"
+              cp "${pdf}" "${dest}"
+              index="${pdf%.pdf}.pages.json"
+              if [ -s "$index" ]; then
+                cp "$index" "${dest%.pdf}.pages.json"
+              fi
+              HAD_NEW_ARTIFACTS=true
+            done < <(find _harvest_artifacts -type f -name '*_mega_bulletin.pdf' -print0)
           fi
 
           shopt -s nullglob

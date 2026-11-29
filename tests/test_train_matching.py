@@ -363,7 +363,7 @@ https://www.antrimparish.com
         self.assertIn("scripts/push_harvest_results.py", workflow)
         self.assertIn("always() && !cancelled()", workflow)
         self.assertIn("needs.diocese.result != 'cancelled'", workflow)
-        self.assertIn("Verify adequate harvest slices before publishing", workflow)
+        self.assertIn("Report diocese slice coverage", workflow)
         self.assertNotIn("git add -f parishes/newsletter_brain.json", workflow)
         self.assertNotIn("git add -f parishes/site_patterns.json", workflow)
         self.assertIn('HARVEST_MEGA_PDF: "1"', workflow)

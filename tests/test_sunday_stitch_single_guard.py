@@ -42,6 +42,9 @@ def test_blocked_stitch_preserves_candidate_without_approving_it_for_ocr():
     assert "_approved_mega/*_mega_bulletin.pdf" in stitch
     assert "--diocese-mega-dir _approved_mega" in stitch
     assert stitch.index(guard) < stitch.index("- name: Upload mega PDF artifacts")
+    assert stitch.index(guard) < stitch.index("- name: Upload harvest docs snapshot")
+    assert "--complete-matrix" not in stitch
+    assert "minimum = " not in stitch
     assert "Bulletins/report.json" in stitch
     assert "parishes/parish_status.json" in stitch
     assert "retention-days: 14" in stitch[stitch.index(candidate) : stitch.index(guard)]

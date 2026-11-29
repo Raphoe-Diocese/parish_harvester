@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Harvest hand-off to Pages
+
+- [ ] 2026-11-29 · Build the manifest from the current diocesan PDFs, publish the approved site snapshot, and copy approved PDFs and page indexes after checkout fallbacks. Verify on the next eligible deployment.
+
 ## Homepage
 
 - [ ] 2026-11-28 · Shuffle the full hero image set and keep autoplay running under the pointer. Add an explicit pause control and preserve reduced-motion behaviour. Verify on the public homepage after Pages deploys.
