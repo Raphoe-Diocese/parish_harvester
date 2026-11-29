@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Dromore Diocese Text Bulletin — 29/11/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="dromore-2026-11-29.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">DROMORE Text Bulletin · 29/11/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-donaghmore" data-parish-name="Donaghmore"><h2 class="ocr-parish-name">Donaghmore</h2><p class="ocr-parish-date">29/11/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>DONAGHMORE PARISH BULLETIN 29TH NOVEMBER 2026 FIRST SUNDAY O F ADVENT Donaghmore Parish Office Saint John’s Church 2 Moneymore Road Glenn, Newry Telephone <a href="tel:+442830821549" style="color:#1d4ed8;font-weight:600;">028 3082 1549</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:donaghmoreparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">donaghmoreparish@dromorediocese.org</a> MASSES IN DONAGHMORE PARISH THIS COMING WEEK</p>
+<p>Sunday 29th November-10.00 am Saint Mary’s Barr</p>
+<p>Monday 30th November —9.00 am Saint Mary’s Barr</p>
+<p>Tuesday 1st December — 9.00 am Saint Mary’s Church Barr</p>
+<p>Wednesday 2nd December —NO MASS</p>
+<p>Thursday 3rd December — 9.00 am Saint John’s Church Glenn</p>
+<p>Friday 4th December —9.00 am Saint John’s Church, Glenn Followed by Adoration of the Blessed Sacrament</p>
+<p>Friday 4th December —7.00 pm Saint Mary’s Church, Barr First Friday Holy Hour — Theme —Preparation for Christmas</p>
+<p>Saturday 5th December —6.00 pm Vigil Mass St John’s Church, Glenn SICK/HOUSEBOUND Anyone who wishes to have Fr Kevin call to their home please contact the parish office with a day and time that suits.</p>
+<p>EXTRA-ORDINARY MINISTERS OF HOLY COMMUNION Saint John’s Church Glenn - Saturday December —Fiona Murphy &amp; Michelle Lowery January —Brea Friel &amp; Donna Lyons Saint Mary’s Church, Barr - Sunday morning December —Gerard Brooks &amp; Carmel Murphy January –Eva Kerr &amp; Pat McMahon MINISTERS OF THE WORD Saint John’s Church, Glenn - Saturday evening December —Michael Kerr January —Declan McConaghy Saint Mary’s Church, Barr - Sunday morning December —Clodagh Strain-McDonnell January –Margaret Devlin SAFEGUARDING CHILDREN &amp; VULNERABLE ADULTS: IMPORTANT TELEPHONE NUMBERS Diocesan Designated Person: Stephen Sherry <a href="tel:+3537301246" style="color:#1d4ed8;font-weight:600;">07301 246</a> 329 <a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a> Local Contact Person: Cathy Devine <a href="tel:+3537714214" style="color:#1d4ed8;font-weight:600;">07714 214</a> 702</p>
+<p>Southern Health &amp; Social Care Trust: 0800 783 7745</p>
+<p>N. I. Childline: 0800 1111</p>
+<p>DONAGHMORE PARISH Envelopes and Standing Orders 22nd November 2026 Weekly £ 845.00 Loose Plate £ 69.00 Thank you for your continued generosity.</p>
+<p>ACCORD NI: MARRIAGE PREPARATION PROGRAMME ACCORD cares about your relationship and your future together.</p>
+<p>The marriage preparation course we offer is designed with you in mind.</p>
+<p>Your Marriage Preparation Course offers both of you the opportunity to reflect on how you communicate, to explore your understanding of commitment, how to manage conflict, how to be responsible parents and live the sacrament of marriage.</p>
+<p>You can book your Marriage Preparation Course by calling ACCORD Newry on <a href="tel:+442830263577" style="color:#1d4ed8;font-weight:600;">028 3026 3577</a> or visit their website at <a href="https://www.accordni.com" target="_blank" rel="noopener noreferrer">www.accordni.com</a> Fr. Kevin T. Conway A. Parish Administrator Dromantine contact numbers: - <a href="tel:+442830821" style="color:#1d4ed8;font-weight:600;">028 30 821</a> 964 <a href="tel:+3537511047" style="color:#1d4ed8;font-weight:600;">07511 047</a> 176</p>
+<p>DONAGHMORE PARISH - CHURCH SERVICES TV PARISHIONERS PLEASE NOTE THAT THERE IS A WEB CAMERA IN SAINT JOHN THE EVANGELIST CHURCH, GLENN AND SAINT MARY’S CHURCH BARR. All Masses in the churches will be live streamed.</p>
+<p>To access GLENN : search <a href="https://www.churchservices.tv/glenn" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/glenn</a> To Access BARR : search <a href="https://www.churchservices.tv/barr" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/barr</a> Church Webcam&#x27;s now have the facility to record.</p>
+<p>If requested, Funeral and Occasion Masses can be recorded.</p>
+<p>Booking is essential. To enable the programme to be activated prior notice is required.</p>
+<p>Please contact the Parish Office to arrange.</p>
+<p>Glenn GAC Lotto Draw</p>
+<p>Sunday 22nd November 2026 Winning Numbers 6, 9, 15, 30 No Jackpot Winner 3 Match 3 Winner £ 20 each Joanne Grant, Kieran McPolin, John Quail Next Week’s Jackpot £ 15,200 Next Draw</p>
+<p>Sunday 29th November 2026 PARISH OFFICE OPENING HOURS: MONDAY,</p>
+<p>TUESDAY 9.30 AM TO 1.00 PM, FRIDA Y 10 AM TO 1.00 PM Please make contact with staff by telephone on <a href="tel:+442830821549" style="color:#1d4ed8;font-weight:600;">028 30821549</a> or by email.</p>
+<p>Anniversary Masses can be booked by telephone or email.</p>
+<p>If you have queries regarding Baptisms, Marriages or other future event, please telephone or email the office.</p>
+<p>All items to be included in the Parish Bulletin should be forwarded to the Parish Office by 12noon on Wednesday.</p>
+<p>ALTAR DUTY DECEMBER St Mary’s Church , Barr Eileen Byrne, Jacqueline Kennedy &amp; Dympna Carr St John’s Church, Glenn Margaret O’Hare, Rosie Campbell &amp; Martina Lennon Your help is much appreciated, thank you PARISH COUNCIL MEMBERS Chair: Gary Lyons, Committee: Fr Kevin Conway, Jan Hall, Elaine Hamilton, Deirdre Kennedy, Bernie Kerr, Barney Mackin, Donal McNally, Denis Murtagh, Bernie Smyth, Gervase Strain, Hugh Turley.</p>
+<p>PARISH ANNIVERSARIES AND INTENTIONS</p>
+<p>Saturday 28th November 6 pm St John’s Glenn John Joseph, Mary and Paschal O’Hare, Bernard, Ted, Thomas and Gerry and Deceased Members of the O’Hare Family, Tullymore Road, Hugh and May McKay, Tullymore Road Joseph and Gemma McCaffrey, Kilcoo</p>
+<p>Sunday 29th November 10 am St Mary’s Barr Patrick and Teresa O’Hare, Omeath Road</p>
+<p>Saturday 5th December 6 pm St John’s Glenn Eddie O’Hare, Derrycraw Road Agnes McCrink, Dromantine</p>
+<p>Sunday 6th December 10 am St Mary’s Barr Rosena Rice, Lisserboy Road 1st Anniversary John Murphy, Ballylough Road Louise McSherry, School Road and Erik Rodder Pat O’Connor, Lurganare Paddy O’Hare and May Wade, Ballylough Tom and Maureen Mackin and Deceased Members of the Mackin and Convery Families Roseann, Jim, Veronica and Patrick Guiney May their souls through the mercy of God,</p>
+<h3 class="b-head">rest in peace</h3>
+<p>. Amen BARR PARISH CENTRE The Parish Centre in Barr is available for use by groups or members of the community.</p>
+<p>The Centre has excellent kitchen facilities, with disabled access and toilet.</p>
+<p>Anyone wishing to use the Centre should contact the Parish Office or Fr Kevin.</p>
+<p>GIVING TREE FOR ST V INCENT de PAUL Following the success, in previous years, of our ‘Giving Trees’ for St Vincent de Paul, there will be a Giving Tree in both churches.</p>
+<p>Simply take a label, buy a gift and wrap it, attach the label on the gift and place under the Giving Tree.</p>
+<p>Gifts can be left during weekday or weekend Masses or in the parish office during opening hours.</p>
+<p>Your support is very much appreciated. Clodagh and Deirdre WEDDING BELLS Congratulations and best wishes to the newly weds: Brendan Morgan, Tullymore Road and Meghan Todd, Banbridge who were married last Friday in St John the Evangelist, Glenn We wish them God&#x27;s love and guidance.</p>
+<p>Donaghmore Parish &amp; Glenn GAC welcome over 65’s to the annual Young at Heart Dinner on</p>
+<p>Sunday 6th December in Glenn Club at 3.00 pm Come and share good food, warm company and some festive cheer with your neighbours CATHOLIC CHURCH WEDDING NOTICE PERIOD In the Catholic Church, the minimum notice period for a wedding ceremony is six months.</p>
+<p>This allows couples to gather necessary paperwork, such as baptismal/confirmation certificates and statutory declarations of freedom, and to prepare for the actual celebration of the sacrament in church.</p>
+<p>It is important to give notice to the State Registrar.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-kilbroney-rostrevor" data-parish-name="Kilbroney (Rostrevor)"><h2 class="ocr-parish-name">Kilbroney (Rostrevor)</h2><p class="ocr-parish-date">29/11/2026</p></header>
+<p class="page-label">Page 2</p>
+<p>The Parish of Kilbroney is part of the Diocesan Trust. Registered with The Charity Commission of NI. NIC 105046 KILBRONEY PARISH BULLETIN First Sunday of Advent | 29th November 2026 ‘’Take up your Cross‘ BLESSED CANDLES are available for purchase in the Parish Office during office hours SACRAMENT OF BAPTISM Congratulations to the Parents of Theo Alexander Kreitz (Private) Mabel Agnes O&#x27;Hare Lilly Darragh Luke O’Neill-McVeigh Gerard Fitzpatrick Eala Ann McGreary Who were recently Baptised in the Parish SACRAMENT OF MATRIMONY Congratulations to Grainne Clarke &amp; Darren Finegan Who recently celebrated their marriage.</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>CLOSED Office will be closed on Tuesday, 17th March for Admin, Reopening on Thursday, 19th March 10am St Patrick’s Day Mass ❖Monday 16th March Killowen 7pm ❖Tuesday 17th March Rostrevor 12 noon CHRISTMAS COLLECTION We extend our sincere thanks to everyone for their generosity towards the Christmas Collection, which totaled £3839 and €40. 2025 BAPTISM FAMILIES Parents/guardians of children baptised in 2025 can collect their child’s Baptism Dove from the Parish Office.</p>
+<p>It will be kept until the end of February 2026 — please collect it during office hours.</p>
+<p>EASTER MASS BOUQUETS are now available from the Parish office Location Date/Time Rostrevor</p>
+<p>Tues 26th May 7.30 pm Warrenpoint</p>
+<p>Sunday 7th June •Municipal 3 pm•St. Peter’s 4 pm Date Time St Mary’s, Star of the Sea Saturday, 28th November 6pm Liam Hamill, Dungannon | Peter &amp; Mary Caulfield, Park Lane | Bernard &amp; Bronagh Ward, Moygannon | Rhoda Rooney, St Judes | Sunday, 29th November 11.30am Brian Hanna (MM) Cherryhill | James McGuinness, Forestbrook Ave | Jim &amp; Nora Flynn, Bridge St &amp; Cherryhill | Eileen &amp; Patsy Magee, Knockbarragh Rd | Monday, 30th November 9.30am Mass Tuesday, 1st December 9.30am Mass Thursday, 3rd December 9.30am Rose &amp; Minnie Farrell, Kilbroney Rd | Friday, 4th December 9.30am Mass Saturday, 5th December 6pm Elizabeth Rooney, Dungannon | Greta Boylan, Pinevalley | Patrick Caulfield, Park Lane | Clare Caulfield, Parklane | Joseph Magee &amp; Edith Magee &amp; The Deceased Members of the Magee Family, Parklane | Fr Jim Kerr PP &amp; His Mother Kathleen Kerr, Leitrim | Margaret Sloan, Killowen | James &amp; Susan Quinn, Kilbroney Rd | Sunday, 6th December 11.30am Liam Byrne (1St Anniv) Kilbroney Valley | Rowan McKeown, Kilbroney Valley | Date Time Sacred Heart Church, Killowen Sunday, 29th November 9.30am Mick Campbell &amp; May Quinn &amp; The Deceased Members of the Holywood Family, Attical Sunday, 6th December 9.30am Mass HOLY HOUR in honour of Jesus the Divine Mercy in Mayobridge Church at 3pm on Sunday, 11th October . All are welcome .</p>
+<h4 class="b-sub">Parish Office</h4>
+<p><a href="tel:+442841739495" style="color:#1d4ed8;font-weight:600;">028 4173 9495</a> | <a href="mailto:kilbroneyparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">kilbroneyparish@dromorediocese.org</a> | <a href="https://www.kilbroneyparish.com" target="_blank" rel="noopener noreferrer">www.kilbroneyparish.com</a> Office: Mon , Tue, Thu,</p>
+<p>Fri 10.00am-12.30pm Wed Closed | Bulletin Notices due by Wednesday MASS &amp; INTENTIONS For the values of sports : Let us pray that sports be an instrument of peace, encounter and dialogue among cultures and nations, and that they promote values such as respect, solidarity and personal growth . The Pope’s Monthly Intention CEMETARY SERVICELEGION OF MARY MONTH OF MAY The Rosary will be recited after 9.30 Mass during the month of May ST BRONAGH’S PRIMARY SCHOOL</p>
+<p>Friday 27th March Please note all the Children of St Bronagh&#x27;s PS will be attending 9.30am Friday Morning Mass</p>
+<p>Fri 14th Aug - 7pm - Killowen Vigil Mass</p>
+<p>Sat 15th Aug - 10.30am – Rostrevor Assumption of the Blessed Virgin Mary 15th August Mass Times FORGET ME NOT CAFE IN THE WHISTLEDOWN HOTEL Due to the Halloween Seniors Tea Dance taking place in Warrenpoint Town Hall on Tuesday October 27th, there will be NO Forget-Me-Not Cafe on that day as a number of our regular attenders are planning to attend the Tea Dance . We hope that everyone who does attend has a wonderful afternoon . The next Forget - Me-Not Cafe will take place on Tuesday November 10th between 2.30-4.00pm in the Whistledown Hotel, all welcome . SAFEGUARDING of children, young people &amp;vulnerable adults – contact Stephen Sherry at <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a> or: <a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a> ACTION ON ELDER ABUSE Free phone helpline at <a href="tel:+3538088088141" style="color:#1d4ed8;font-weight:600;">08088088141</a> , Monday-Friday from 9am-5pm <a href="https://www.elderabuse.org.uk/northernireland" target="_blank" rel="noopener noreferrer">www.elderabuse.org.uk/northernireland</a> ST. VINCENT DE PAUL For those who are lonely, in need, or just want a chat please call <a href="tel:+3537738837954" style="color:#1d4ed8;font-weight:600;">07738837954</a></p>
+<p>ADORATION CHAPEL Available when the Church is open OFFICE HOURS Mon, Tue, Thu,</p>
+<p>Fri 10.00am –12.30pm Wed CLOSED Bulletin Notices due by Wednesday</p>
+<h4 class="b-sub">PARISH OFFICE</h4>
+<p><a href="tel:+442841739495" style="color:#1d4ed8;font-weight:600;">028 4173 9495</a> <a href="mailto:kilbroneyparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">kilbroneyparish@dromorediocese.org</a> <a href="https://www.kilbroneyparish.com" target="_blank" rel="noopener noreferrer">www.kilbroneyparish.com</a> SACRAMENTS THE SACRAMENT OF BAPTISM takes place on the second Sun of the month at 12.30pm and on the following Sat at 4pm SACRAMENT OF CONFESSION before the 6pm Vigil Mass on Saturday from 5.30pm Briege Murray (Née Bailey) Newry ‘May they rest in peace’RECENTLY DECEASED WEEKLY COLLECTION The collection for the upkeep of the parish was £1876 Total Weekly Envelope £967.70 Monthly Envelope £27 (Priest Collection) Loose Plate £408.30 Standing Orders £473 Your ongoing generosity is deeply appreciated MONTHLY FAMILY MASS Join us for our first Monthly Family Mass on</p>
+<p>Sunday 6th September at 11.30 am in St Mary, Star of the Sea . The children’s choir will lead the music for Mass, with choir members supporting the liturgy . The Mass will aim to create a welcoming and meaningful experience for all children, young people, and families . We hope to see many of our families there, especially those whose children have recently been baptised . Everyone is welcome!</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>CLOSED on Tuesday, 20th Oct for Office Administration Reopening Thursday, 22nd Oct@ 10am Eucharistic Ministers - new Rota&#x27;s available in the Sacristy for collection . A REMINDER OF THE SACREDNESS OF OUR PARISH &amp; MUNICIPAL CEMETERIES Our Cemeteries are Sacred &amp; Peaceful places, where our loved ones are laid to rest and where families come to remember, pray, and grieve.</p>
+<p>We kindly ask everyone who visits to treat the graves, memorials &amp; surrounding grounds and other family plots with the utmost care &amp; respect.</p>
+<p>Let us be mindful that each grave represents a person who was deeply loved and a family for whom their memory remains precious.</p>
+<p>When visiting, please pause, reflect, &amp; leave each grave and that of others exactly as you would wish your own loved one’s resting place to be treated.</p>
+<p>Please keep the grounds peaceful &amp; respectful and show consideration to those who may be mourning.</p>
+<p>Together, let us preserve the dignity, peace, &amp; sanctity of these holy places, our Cemeteries, through our Reverence, Kindness, &amp; Respect. “Eternal rest grant unto them, O Lord.</p>
+<p>May Perpetual Light shine upon them and may they now rest in peace.</p>
+<p>Amen”Fr Des ST BRONAGH’S PRIMARY SCHOOL</p>
+<p>Friday 18th September Please note all the Children of St Bronagh&#x27;s PS will be attending 9.30am Friday Morning Mass SAFEGUARDING &amp; SUPPORT SAFEGUARDIN Gof children, young people &amp; vulnerable adults — contact: Stephen Sherry at <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a> or: <a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a> ACTION ON ELDER ABUSE Freephone Helpline: 0808 808 8141 <a href="https://www.dsaefabuse.org.uk/northernireland" target="_blank" rel="noopener noreferrer">www.dsaefabuse.org.uk/northernireland</a> ST. VINCENT DE PAUL For those who are lonely, in need, or just want a chat: <a href="tel:+3537738837954" style="color:#1d4ed8;font-weight:600;">07738837954</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-newry" data-parish-name="Newry"><h2 class="ocr-parish-name">Newry</h2><p class="ocr-parish-date">29/11/2026</p></header>
+<p class="page-label">Page 3</p>
+<p>1BSJTIFTPG/FXSZ4BWBM For many people two of the hardest tasks each day are to get up and to go to bed.</p>
+<p>They are not separate of course; they are really two sides of the same task.</p>
+<p>It is because we don’t go to bed on time that we can&#x27;t getup, and it is because we didn’t get up early that we don&#x27;t want to go to bed.</p>
+<p>Would that we experienced this problem only at the beginning and the end of a day!</p>
+<p>But it repeats itself throughout the day, in our ‘waking’ hours.</p>
+<p>We find it hard to finish things, and so we are seldom completely ready for the next thing when it begins.</p>
+<p>Like the great spiritual teachers of all times, Jesus kept saying, &quot;Wake up!&quot; (Matthew 25:13; Mark 13:33; 14:38; Luke 21:36).</p>
+<p>He did not mean (as some have meant) that this life was a nightmare from which we would do well to awaken; Jesus had no hatred of this life, and would never have called it &quot;a bad dream between two awakenings.</p>
+<p>Rather he meant that by being asleep we were missing the wonder of what God was doing.</p>
+<p>He meant something like that great line in Genesis, &quot;Jacob woke from his sleep and said, &#x27;Surely the Lord is in this place and I did not know (28:16).</p>
+<p>Advent is the season when we hear that wake-up call repeatedly, as in today&#x27;s gospel reading.</p>
+<p>The master of the house, Jesus said, could come at any moment.</p>
+<p>Later, the first Christians expected the Second Coming of Jesus in their own lifetime, but as the years passed they had to get used to a longer perspective.</p>
+<p>This was difficult for them, and they had to struggle to make sense of it.</p>
+<p>Peter did so by quoting Psalm 89, &quot;To your eyes a thousand years are like yesterday, come and gone, no more than a watch in the night.&quot; (2 Peter 3:8).</p>
+<p>Paul had to tell the Thessalonians to get back to work: &quot;We hear that some of you are living in idleness, mere busybodies, not doing any work.</p>
+<p>Such persons we command and exhort in the Lord Jesus Christ to do their work quietly and to earn their own living&quot; (2 Thessalonians 3:11-12). “Oh, that you would tear the heavens open and come down!” cried Isaiah (today’s first reading).</p>
+<p>Julian of Norwich (14th century) prayed to God for a deeper longing for God.</p>
+<p>She longed to long more for God. She called it a wound, “the wound of longing.” Our world no longer struggles with this.</p>
+<p>On the contrary we look for complete fulfilment through our own work; and we expect nothing to happen (unless it be of a scientific nature).</p>
+<p>Many now expect nothing really from their religion, and some even see it as an obstacle to life.</p>
+<p>In The White Peacock Lawrence described a new friend of his.“He was very good stuff.</p>
+<p>He had hardly a single dogma, save that of pleasing himself.</p>
+<p>Religion was nothing to him. So he heard all I had to say with an open mind.” The mistake is to think that pleasing only oneself doesn’t close the mind.</p>
+<p>Nothing closes it more effectively. By God&#x27;s grace we may feel some opening of the “wound of longing” in this Advent season.</p>
+<p>We are never finished with our work, and so we are never ready for the completely new.</p>
+<p>We need to be reminded again to look up from our frenzied labour, to wake up from our dream, to awaken our spirit to the master who can come at any moment.</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>INTRODUCTORY RITES Congregation stands Entrance Hymn or Entrance Antiphon Cf.</p>
+<p>Ps 24:1-3 All: To you, | lift up my soul, Omy God.</p>
+<p>In you, | have trusted; let me not be put to shame.</p>
+<p>Nor let my enemies exult over me; and let none who hope in you be put to shame.</p>
+<p>GREETING Priest: In the name of the Father, and of the Son, and of the Holy Spirit.</p>
+<p>All: Amen Priest: Grace to you and peace from God our Father and the Lord Jesus Christ. All: And with your spirit.</p>
+<p>PENITENTIAL ACT Priest: Brothers and sisters, let us acknowledge our sins, and so prepare ourselves to celebrate the sacred mysteries.</p>
+<p>All: I confess to almighty God and to you, my brothers and sisters, that | have greatly sinned, in my thoughts and in my words, in what | have done and in what | have failed to do, Striking your breast as you say: through my fault, through my fault, through my most grievous fault; therefore | ask blessed Mary ever-Virgin, all the Angels and Saints, and you, my brothers and sisters, to pray for me to the Lord our God.</p>
+<p>Priest: May almighty God have mercy on us, forgive us our sins, and bring us to everlasting life.</p>
+<p>All: Amen Lord, have mercy. Lord, have mercy.</p>
+<p>Christ, have mercy. Christ, have mercy. Lord, have mercy.</p>
+<p>Lord, have mercy. THE COLLECT Priest: Let us pray.</p>
+<p>Pause for silent prayer Priest: Grant your faithful, we pray, almighty God, the resolve to run forth to meet your Christ with righteous deeds at his coming, so that, gathered at his right hand, they may be worthy to possess the heavenly Kingdom.</p>
+<p>Through our Lord Jesus Christ, your Son, who lives and reigns with you in the unity of the Holy Spirit, one God, for ever and ever.</p>
+<p>All: Amen. THE LITURGY OF THE WORD Congregation Sits FIRST READING A reading from the prophet Isaiah 63:16-17; 64:1. 3-8 You, Lord, yourself are our Father,</p>
+<p>Our Redeemer is your ancient name. Why, Lord, leave us to stray from your ways and harden our hearts against fearing you?</p>
+<p>Return, for the sake of your servants, the tribes of your inheritance.</p>
+<p>Oh, that you would tear the heavens open and come down-at your Presence the mountains would melt.</p>
+<p>No ear has heard, no eye has seen any god but you act like this for those who trust him.</p>
+<p>You guide those who act with integrity and keep your ways in mind.</p>
+<p>You were angry when we were sinners; we had long been rebels against you.</p>
+<p>We were all like men unclean, all that integrity of ours like filthy clothing.</p>
+<p>We have all withered like leaves and our sins blew us away like the wind.</p>
+<p>No one invoked your name or roused himself to catch hold of you.</p>
+<p>For you hid your face from us and gave us up to the power of our sins.</p>
+<p>And yet, Lord, you are our Father; we the clay, you the potter, we are all the work of your hand.</p>
+<p>The word of the Lord All: Thanks be to God.</p>
+<p>RESPONSORIAL PSALM °s 79:23. 15-16. 18-19. Rv.4 God of hosts, bring us back; let your face shine on us and we shall be saved. 1. Oshepherd of Israel, hear us, shine forth from your cherubim throne.</p>
+<p>O Lord, rouse up your might, OLord, come to our help. 2. God of hosts, turn again, we implore, look down from heaven and see.</p>
+<p>Visit this vine and protect it, the vine your right hand has planted. 3. May your hand be on the man you have chosen, the man you have given your strength.</p>
+<p>And we shall never forsake you again: give us life that we may call upon your name.</p>
+<p>SECOND READING A reading from the first letter of St Paul to the Corinthians May God our Father and the Lord Jesus Christ send you grace and peace. | never stop thanking God for all the graces you have received through Jesus Christ. | thank him that you have been enriched in so many ways, especially in your teachers and preachers; the witness to Christ has indeed been strong among you so that you will not be without any of the gifts of the Spirit while you are waiting for our Lord Jesus Christ to be revealed; and he will keep you steady and without blame until the last day, the day of our Lord Jesus Christ, because God by calling you has joined you to his Son, Jesus Christ; and God is faithful.</p>
+<p>The word of the Lord. All: Thanks be to God.</p>
+<p>Congregation stands</p>
+<hr>
+<p class="page-label">Page 5</p>
+<p>ACCLAMATION Ps 84:8 All: Alleluia, alleluia!</p>
+<p>Let us see, O Lord, your mercy</p>
+<p>and give us your saving help.</p>
+<p>Alleluia! Priest: The Lord be with you. All: And with your spirit. Priest: A reading from the holy</p>
+<p>Gospel according to Mark 13:33-37 All: Glory to you, O Lord.</p>
+<p>Jesus said to his disciples: &#x27;Be on your guard, stay awake, because you never know when the time will come.</p>
+<p>It is like a man travelling abroad: he has gone from home, and left his servants in charge, each with his own task; and he has told the doorkeeper to stay awake.</p>
+<p>So stay awake, because you do not know when the master of the house is coming, evening, midnight, cockcrow, dawn; if he comes unexpectedly, he must not find you asleep.</p>
+<p>And what | say to you | say to all: Stay awake!’</p>
+<p>The Gospel of the Lord. All: Praise to you Lord Jesus Christ. Congregation sits Congregation stand All: I believe in one God,</p>
+<p>the Father almighty,</p>
+<p>maker of heaven and earth,</p>
+<p>of all things visible and invisible.</p>
+<p>I believe in one Lord Jesus Christ,</p>
+<p>the Only Begotten Son of God,</p>
+<p>born of the Father before all ages.</p>
+<p>God from God, Light from Light,</p>
+<p>true God from true God,</p>
+<p>begotten, not made, consubstantial with the</p>
+<p>Father; through him all things were made</p>
+<p>For us men and for our salvation</p>
+<p>he came down from heaven,</p>
+<p>(bow your head up to the words ‘and became man’)</p>
+<p>and by the Holy Spirit was incarnate of the Virgin</p>
+<p>Mary, and became man.</p>
+<p>For our sake he was crucified under Pontius</p>
+<p>Pilate, he suffered death and was buried,</p>
+<p>and rose again on the third day</p>
+<p>in accordance with the Scriptures.</p>
+<p>He ascended into heaven</p>
+<p>and is seated at the right hand of the Father.</p>
+<p>He will come again in glory</p>
+<p>to judge the living and the dead</p>
+<p>and his kingdom will have no end.</p>
+<p>I believe in the Holy Spirit, the Lord, the giver of</p>
+<p>life, who proceeds from the Father and the Son,</p>
+<p>who with the Father and the Son is adored and</p>
+<p>glorified, who has spoken through the prophets.</p>
+<p>| believe in one, holy, catholic and apostolic Church.</p>
+<p>I confess one Baptism for the forgiveness of sins and | look forward to the resurrection of the dead and the life of the world to come.</p>
+<p>Amen. PRAYER OF THE FAITHFUL Congregation sits THE LITURGY OF THE EUCHARIST</p>
+<p>Offertory Procession</p>
+<p>The gifts of bread and wine which will become the Lord’s body</p>
+<p>and blood are brought to the altar.</p>
+<p>The celebrant raises the host on the paten saying:</p>
+<p>Priest: Blessed are you, Lord God of all creation, for through your goodness we have received the bread we offer you: fruit of the earth and work of human hands, it will become for us the bread of life.</p>
+<p>All: Blessed be God for ever.</p>
+<p>The celebrant pours wine and a little water into the chalice, saying quietly:</p>
+<p>Priest: By the mystery of this water and wine may we come to share in the divinity of Christ who humbled himself to share in our humanity.</p>
+<p>The celebrant then raises the chalice above the altar and says:</p>
+<p>Blessed are you, Lord God of all creation, for through your goodness we have received the wine we offer you: fruit of the vine and work of human hands, it will become our spiritual drink.</p>
+<p>All: Blessed be God for ever. Bowing, the celebrant says quietly:</p>
+<p>Priest: With humble spirit and contrite heart may we be accepted by you, O Lord, and may our sacrifice in your sight this day be pleasing to you, Lord God.</p>
+<p>Then the celebrant washes his hands, saying quietly: Wash me, O Lord, from my iniquity</p>
+<p>and cleanse me from my sin.</p>
+<p>Pray, brothers and sisters, that my sacrifice and yours may be acceptable to God,</p>
+<p>the almighty Father.</p>
+<p>All: May the Lord accept the sacrifice at your hands for the praise and glory of his name, for our good and the good of all his holy Church.</p>
+<p>PRAYER OVER THE OFFERINGS</p>
+<p>Priest: Accept, we pray, O Lord, these offerings we make, gathered from among your gifts to us, and may what you grant us to celebrate devoutly here below gain for us the prize of eternal redemption.</p>
+<p>Through Christ our Lord.</p>
+<p>All: Amen</p>
+<p>Congregation stands</p>
+<hr>
+<p class="page-label">Page 6</p>
+<p>Priest: The Lord be with you.</p>
+<p>All: And with your spirit.</p>
+<p>Priest: Lift up your hearts.</p>
+<p>All: We lift them up to the Lord.</p>
+<p>Priest: Let us give thanks to the Lord our God.</p>
+<p>All: It is right and just.</p>
+<p>PREFACE (Advent I)</p>
+<p>Priest: It is truly right and just, our duty and our salvation, always and everywhere to give you thanks, Lord, holy Father, almighty and eternal God, through Christ our Lord.</p>
+<p>For he assumed at his first coming the lowliness of human flesh, and so fulfilled the design you formed and opened for us the way to eternal salvation, that, when he comes again in glory and majesty and all is at last made manifest, we who watch for that day may inherit the great promise in which now we dare to hope.</p>
+<p>And so, with Angels and Archangels, with Thrones and Dominions, and with all the hosts and Powers of heaven, we sing the hymn of your glory, as without end we acclaim:</p>
+<p>ACCLAMATION</p>
+<p>All: Holy, Holy, Holy Lord God of hosts.</p>
+<p>Heaven and earth are full of your glory.</p>
+<p>Hosanna in the highest. Blessed is he who comes in the name of the Lord.</p>
+<p>Hosanna in the highest.</p>
+<p>Congregation kneels</p>
+<p>Priest: You are indeed Holy, O Lord, and all you have created rightly gives you praise, for through your Son our Lord Jesus Christ, by the power and working of the Holy Spirit, you give life to all things and make them holy, and you never cease to gather a people to yourself, so that from the rising of the sun to its setting a pure sacrifice may be offered to your name.</p>
+<p>Therefore, O Lord, we humbly implore you: by the same Spirit graciously make holy these gifts we have brought to you for consecration, that they may become the Body and + Blood of your Son our Lord Jesus Christ, at whose command we celebrate these mysteries.</p>
+<p>For on the night he was betrayed he himself took bread, and, giving you thanks, he said the blessing, broke the bread and gave it to his disciples, saying: TAKE THIS, ALL OF YOU, AND EAT OF IT, FOR THIS IS MY BODY WHICH WILL BE GIVEN UP FOR YOU.</p>
+<p>In a similar way, when supper was ended, he took the chalice and, giving you thanks, he said the blessing, and gave the chalice to his disciples, saying: TAKE THIS, ALL OF YOU, AND DRINK FROM IT, FOR THIS IS THE CHALICE OF MY BLOOD, THE BLOOD OF THE NEW AND ETERNAL COVENANT, WHICH WILL BE POURED OUT FOR YOU AND FOR MANY FOR THE FORGIVENESS OF SINS. DO THIS IN MEMORY OF ME.</p>
+<p>Priest: The mystery of faith.</p>
+<p>All: Save us, Saviour of the world, for by your Cross and Resurrection you have set us free.</p>
+<p>Priest: Therefore, O Lord, as we celebrate the memorial of the saving Passion of your Son, his wondrous Resurrection and Ascension into heaven, and as we look forward to his second coming, we offer you in thanksgiving this holy and living sacrifice.</p>
+<p>Look, we pray, upon the oblation of your Church and, recognising the sacrificial Victim by whose death you willed to reconcile us to yourself, grant that we, who are nourished by the Body and Blood of your Son and filled with his Holy Spirit, may become one body, one spirit in Christ. May he make of us an eternal offering to you, so that we may obtain an inheritance with your elect, especially with the most Blessed Virgin Mary, Mother of God, with blessed Joseph, her spouse, with your blessed Apostles and glorious Martyrs with Saint Patrick and with all the Saints, on whose constant intercession in your presence we rely for unfailing help.</p>
+<p>May this Sacrifice of our reconciliation, we pray, O Lord, advance the peace and salvation of all the world.</p>
+<p>Be pleased to confirm in faith and charity your pilgrim Church on earth, with your servant Leo our Pope and Nour Bishop, the Order of Bishops, all the clergy, and the entire people you have gained for your own.</p>
+<p>Listen graciously to the prayers of this family, whom you have summoned before you: in your compassion, Omerciful Father, gather to yourself all your children scattered throughout the world.</p>
+<p>To our departed brothers and sisters and to all who were pleasing to you at their passing from this life, give kind admittance to your kingdom.</p>
+<p>There we hope to enjoy for ever the fullness of your glory through Christ our Lord, through whom you bestow on the world all that is good.</p>
+<p>Priest: Through him, and with him, and in him, O God, almighty Father, in the unity of the Holy Spirit, all glory and honour is yours, for ever and ever.</p>
+<p>All: Amen.</p>
+<p>Congregation stands</p>
+<hr>
+<p class="page-label">Page 7</p>
+<p>THE COMMUNION RITE Priest: At the Saviour&#x27;s command and formed by divine teaching, we dare to say: All: Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done on earth as it is in heaven.</p>
+<p>Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil.</p>
+<p>Priest: Deliver us, Lord, we pray, from every evil, graciously grant peace in our days, that, by the help of your mercy, we may be always free from sin and safe from all distress, as we await the blessed hope and the coming of our Saviour, Jesus Christ. All: For the kingdom, the power and the glory are yours now and for ever.</p>
+<p>Priest: Lord Jesus Christ, who said to your Apostles: Peace | leave you, my peace | give you, look not on our sins, but on the faith of your Church, and graciously grant her peace and unity in accordance with your will.</p>
+<p>Who live and reign for ever and ever. All: Amen.</p>
+<p>Priest: The peace of the Lord be with you always.</p>
+<p>All: And with your spirit. Priest: May this mingling of the Body and Blood of our Lord Jesus Christ bring eternal life to us who receive it.</p>
+<p>All: Lamb of God, you take away the sins of the world, have mercy on us.</p>
+<p>Lamb of God, you take away the sins of the world, have mercy on us.</p>
+<p>Lamb of God, you take away the sins of the world, grant us peace.</p>
+<p>Congregation kneels The celebrant says quietly: Lord Jesus Christ, Son of the living God, who, by the will of the Father and the work of the Holy Spirit, through your Death gave life to the world, free me by this, your most holy Body and Blood, from all my sins and from every evil; keep me always faithful to your commandments, and never let me be parted from you.</p>
+<p>Priest: Behold the Lamb of God, behold him who takes away the sins of the world.</p>
+<p>Blessed are those called to the supper of the Lamb.</p>
+<p>All: Lord, | am not worthy that you should enter under my roof, but only say the word and my soul shall be healed.</p>
+<p>Priest: May the Body of Christ keep me safe for eternal life.</p>
+<p>Priest: May the Blood of Christ keep me safe for eternal life.</p>
+<p>COMMUNION ANTIPHON Ps 84:13 All: The Lord will bestow his bounty, and our earth shall yield its increase.</p>
+<p>Purifying the chalice the celebrant says guietly: What has passed our lips as food, O Lord, may we possess in purity of heart, that what has been given to us in time may be our healing for eternity.</p>
+<p>PRAYER AFTER COMMUNION Congregation kneels Priest: Let us pray.</p>
+<p>May these mysteries, O Lord, in which we have participated, profit us, we pray, for even now, as we walk amid passing things, you teach us by them to love the things of heaven and hold fast to what endures.</p>
+<p>Through Christ our Lord. All: Amen Priest: The Lord be with you.</p>
+<p>All: And with your spirit. Priest: May the almighty and merciful God, by whose grace you have placed your faith in the First Coming of his Only Begotten Son and yearn for his coming again sanctify you by the radiance of Christ&#x27;s Advent and enrich you with his blessing.</p>
+<p>All: Amen Priest: As yourun the race of this present life, may he make you firm in faith, joyful in hope and active in charity.</p>
+<p>All: Amen Priest: So that you, rejoicing now with devotion at our Redeemer&#x27;s coming in the flesh, you may be endowed with the rich reward of eternal life when he comes again in majesty.</p>
+<p>All: Amen Priest: And may the blessing of almighty God, the Father, and the Son, + and the Holy Spirit, come down on you and remain with you for ever.</p>
+<p>All: Amen Then the celebrant, with hands joined and facing the people, says: Priest: Goin peace.</p>
+<p>All: Thanks be to God. Imprimatur — nihil obstat: + Most Rev. Alan McGuckian, SJ, Bishop of Down and Connor.</p>
+<p>Excerpts from the English translation of The Roman Missal 2010, International Committee on English in the Liturgy Corporation.</p>
+<p>All rights reserved Jerusalem Bible version of the scriptures copyright: Darton, Longman &amp; Todd Ltd and Doubleday &amp; Co. Inc.</p>
+<p>Responsorial Psalms are copyright The Grail and/or Geoffrey Chapman Ltd.</p>
+<p>Created and published by Tara Lees, 1 Lille Park, Belfast, BT10 <a href="tel:+442890302817" style="color:#1d4ed8;font-weight:600;">02890302817</a> . <a href="mailto:tarabooklet@gmail.com" target="_blank" rel="noopener noreferrer">tarabooklet@gmail.com</a> .</p>
+<hr>
+<p class="page-label">Page 8</p>
+<p>) MESSAGE FROM T This weekend we begin the season of Advent, a season of hop our hearts for Christ&#x27;s coming — both at Christmas and at thee</p>
+<p>Isaiah envisions a world where all nations stream to Gsleep,’ living honourably as Christ&#x27;s return draws near. In the Gvigilance: ‘stay awake!’</p>
+<p>Like the days of Noah, people were unprepared; we m Christmas but for Christ&#x27;s second coming. These readings chal kingdom of justice, peace and love.</p>
+<p>Advent is a wake-up call. In a world distracted by bus vision of peace inspires us to build God&#x27;s kingdom now - throt to ‘put on Christ’ means shedding selfishness and embracing | don’t know the hour of Christ&#x27;s return.</p>
+<p>This Advent, let us prepare by deepening our prayer, s what keeps you from Christ?</p>
+<p>Confession, charity and scripture light symbolise our growing readiness for Jesus.</p>
+<p>In a culture tk trusting that Christ, our hope, is coming to make all things nev for Christ. Through prayer, penance, and love, may we welcon us to live as His light in the world, ready for His return.</p>
+<p>Canon Fr; Mass will be celebrated during Advent, (Monday-Friday) in the Cathedral at 7.30am.</p>
+<p>Parishioners are invited to join us in cleaning our beautiful Cathedral of Ss. Patrick and Colman on</p>
+<p>Saturday 19th December after the 10.30 morning mass.</p>
+<p>Please bring cloths, buckets and mop and bucket.</p>
+<p>Cleaning products and hot water will be provided.</p>
+<p>All are welcome and it shouldn&#x27;t take more than 1 hour if enough people join us.</p>
+<p>Please come along and bring a friend.</p>
+<p>Christmas Together:<br>
+A Celebration for Families with Additional Needs Get into the festive spirit with a special Advent celebration for families with loved ones with additional needs at</p>
+<p>Cathedral on Saturday, 5th December at 2pm.</p>
+<p>Join us for a short, family-friendly service in the cathedral, with the opportunity to receive Holy Communion or a blessing.</p>
+<p>Enjoy Christmas storytelling, carol singing and festive fun in the cathedral garden afterwards (weather permitting).</p>
+<p>Everyone in the family is welcome. Come along and share the joy of Christmas together!</p>
+<p>St. Colman’s Primary School, Saval celebrates on the 8th December the Silver Jubilee of its opening.</p>
+<p>Most Rev. Eamon Martin will celebrate Mass in St. Joseph&#x27;s, Sheeptown on the 8th December at 10.30am as a means of acknowledging the great work of the Staff and pupils since the school opened and giving his blessing for the next 25 years.</p>
+<p>Newry Gateway Club presents Christmas Carols by Candlelight on</p>
+<p>Sunday 29th November at 3.00pm in St. Mary&#x27;s Church of Ireland, John Mitchel Place, Newry. Donations on retiring.</p>
+<p>RECENTLY BAPTISED Enya Finnegan, 18 Darragh Park Eliza Alex Idzhar, 11 Cherrywood Grove Olivia Kirsty Shannon Byrne, 80 Shandon Park Imogen Mary Crozier Beveridge, 68 Primrose Gardens Patrick Ryan Marcus Byrne, 80 Shandon Park</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>John Patrick Treanor, formerly Plunkett Street Sean McParland, Plunkett Street Patricia Fallon, Ashfield Avenue Irene Fegan, Ashgrove Avenue May Mallon, Chestnut Grove Kathleen Hughes, Michael Mallin Park Briege Murray, 1 Riverview, Damolly Michael McGovern, Armagh Road.</p>
+<p>Leontia McKevitt (Neé McMahon), Fifth Avenue, Derrybeg Nancy Kane, 1 Michael Mallon Park Sean O&#x27;Hare, Banbridge Dan McKernan, Burren May Ellis (Neé Manley), formerly Church Street</p>
+<p>aan a : ADMINISTRATOR and preparation. The readings call us to stay awake, readying | of time.</p>
+<p>I&#x27;s mountain, seeking peace. St. Paul urges us to ‘wake from spel, Jesus warns of the suddenness of his coming, urging st be different.</p>
+<p>Advent invites us to prepare not just for nge us to live with purpose, aligning our live with God’s ess, materialism, or fear, Jesus urges us to stay alert.</p>
+<p>Isaiah&#x27;s h acts of compassion, forgiveness, and justice.</p>
+<p>St. Paul&#x27;s call The Gospel’s urgency reminds us that life is floating; we asking reconciliation, and serving others.</p>
+<p>Examine your heart: an refocus us. As we light the Advent Wreath, let its growing t rushes Christmas, let us embrace Advent&#x27;s quiet anticipation, As we enter Advent, let us stay awake, preparing our hearts Him at Christmas and always.</p>
+<p>May this Eucharist strengthen cis Brown Newry Cathedral Shop</p>
+<p>We are encouraging all parishioners to support the Cathedral</p>
+<p>Shop on the Mall as that is of benefit to the parish. There is a</p>
+<p>wide selection of religious goods, Christmas Mass Bouquets,</p>
+<p>Christmas Cards and gifts. Every pound you spend in the Cathedral Shop is of benefit to the parish. Newry Schools Singing Programme Advent Mass</p>
+<p>The Schools Singing Programme will hold a special Advent</p>
+<p>Mass on</p>
+<p>Thursday 3 December at 10.30am in the Cathedral.</p>
+<p>P6 children from eight primary schools involved with the Schools Singing Programme will participate in this unique mass singing hymns and mass parts.</p>
+<p>Everyone is most welcome to come along and celebrate their beautiful singing in the first week of Advent.</p>
+<p>Newry Parish Draw The Parish Draw had a great success this year and is helping to reduce our parish debt.</p>
+<p>Our sincere thanks to the team of five who did the work this year in setting up the draw and ensuring that the draw took place each month.</p>
+<p>The plan is to continue the draw next year. | ask all parishioners to consider joining the draw, because if you are not in you can&#x27;t win.</p>
+<p>You are also making a positive effort in reducing our debt of £1.3million by contributing £10.00 each month.</p>
+<p>Everyone’s support is needed so please consider joining up.</p>
+<p>You may do so by coming to the Parish Office.</p>
+<p>If all parishioners would join up, we could reduce the debt considerably in 2027. The first draw will take place on 4th January 2027. New Year Bonus Draw Sign up in time for the first draw on 4th January 2027 and you&#x27;ll also be entered into a special draw to win one of three additional £150 cash prizes.</p>
+<p>Start your New years with a cash windfall.</p>
+<p>PIPS Hope &amp; Support, Christmas Service of Remembrance, Hope &amp; Healing for Families and Friends Bereaved by Suicide Every year since 2003, PIPS Hope &amp; Support welcomes families</p>
+<p>and friends bereaved by suicide to an Interdenominational Christmas Service of Remembrance, Hope &amp; Healing.</p>
+<p>It creates a tender and peaceful space to honour those we&#x27;ve lost, with moments of comfort through reflections, poems, beautiful music and singing, a candlelight procession and the Memory Tree.</p>
+<p>This year, the service will be held in the Church of the Assumption, (Dromalane Chapel) Newry, on</p>
+<p>Sunday 13th December at 4. 00pm. The Christmas Service provides a peaceful moment for personal reflection and remembrance.</p>
+<p>As in previous years, Memorial Candles will be lit and Memorial Cards added to the Memory Tree.</p>
+<p>As in previous years following the service, the Memory Tree will then be placed in Newry Cathedral throughout the Christmas period for anyone who wishes to visit or add their own memorabilia.</p>
+<p>It will remain there until 6th January 2026. We hope that this year&#x27;s Christmas Service brings comfort and peace to all who need it.&quot;</p>
+<hr>
+<p class="page-label">Page 9</p>
+<p>PARISHES OF NEWRY AND SAVAL:</p>
+<p>Sunday 29th November 2026 /&amp;83:1&quot;3*4)&quot;//*7&amp;34&quot;3*&amp;4&#x27;03063%&amp;$&amp;&quot;4&amp;%3&amp;-&quot;5*7&amp;4 4BUVSEBZ/PWFNCFS 3JUB 4UFQIFO, JFSBO4BOET *OOJTGSFF1BSLc/PFM. D, FWJUU FFOBO BHJOOJT7JMMBTc%FCPSBI$SPTLFSZ 8PPEHSPWF %BOJFM5BZMPS 4U$MBSF`T&quot;WFOVFc*SFOF1BU0`-PVHIMJO $BSOBHI1BSL . JDIBFM4BEJF5PSMFZEFDFBTFEGBNJMZNFNCFST $IVSDI4USFFU 5IPNBT 5JN1BUSJDJB 1BUTZ D$PZ /FXSZ4VOEBZ/PWFNCFS &quot;OOJF5FSFTB3JDF&quot;HOFT#VSOT OPPO OJHIUTPG4U$PMVNCBOVTc5PNNZ$BSMJO &#x27;MBHTUB⒎3PBEc&quot;ESJFOOF0`)BSF -JTOBSFF3PBE -PSFUUB3PDLT 5PSBHI1BSLc1FUFS0`)BSF (MFOHPSNMFZc1FUFS$VSMFZ JMM4Uc+PIO. BSZ. /FXQPSU BZPc, BUIMFFO. D(JWFSO #BMPNPSBM1BSLc-PVJTF8PPET 8BMFT. $IVSDI4USFFU c(FOF1IJM&#x27;BSSFMM $IVSDI4USFFU8FEOFTEBZ%FDFNCFS 1BUSJDL D. BIPO 5IPNBT4USFFU /VBMB1PXFS %VOHBSWBO1BUSJDJB %PMBHIBO &quot;OO#PZE %SVNDBTIFM$PVSUc+PTFQI4IBSPO0`%SJTDPMM -JWFSQPPMc)PMZ4PVMT 4BUVSEBZ%FDFNCFS 1BUSJDL&amp;JMFFO$SJOJPO $BOBM4USFFUc#SJEJF&#x27;JOOFHBO *OOJTGSFF1BSLc&#x27;SBOL#SJEJF , FFMFZ &amp;JMJTI3BZ(B⒎OFZ BHFOOJT7JMMBTc&amp;MJ[BCFUI. VSQIZ)VHIFT 8FMM-BOF VSQIZ, 5IF. FBEPX 1BEEZ1FHHZ$BSS (SFFOJTMBOE 8BSSFOQPJOU3PBE4VOEBZ%FDFNCFS OPPO -JTHVMMJPO1BSLc+BNFT. D-PSZ /FXSZc. BSJF. D(SBUI (FSBMEJOF. D(SBUIc. BSJF8BSE &quot;TIUSFF$PUUBHFT 4U. 4VOEBZ/PWFNCFS &#x27;S0MJWFS. PPOFZ /FXSZ c6OB. *OOJTGSFF1BSL -FP1IZMMJT. #PBU4USFFUc*SFOF&amp;EEJF$BNQCFMM 0BLMBOETc1BU, FFOBO )FOOFTTZ1BSLc+PIO. D(PWFSO 4U. BSZ`T7JMMBTc5FSSZ BSJF5IFSFTB. D(PWFSO (SFFO XPPE%SJWFc+PTFQIJOF4UFXBSU 8BSSFOQPJOU 5POZ, BUIMFFO0`$BMMBHIBO )BXUIPSO)JMM BEEFO #JMMZ`T3PBEc. PMMZ. BOMFZ PVOUQMFBTBOUc+JN4NZUI 7JPMFU)JMM&quot;WFOVFc&amp;MJ[BCFUI (SFFOXPPE%SJWFc. BVSFFO. 0`/FJMM&quot;WFOVF 4VOEBZ%FDFNCFS 4IFJMB. 5FNQMFIJMM3PBEc4FBO. &quot;SENBJOF(BSEFOT 4VOEBZ%FDFNCFS (FPSHF. BSZ&#x27;SBOLT %BJTZ)JMM(BSEFOTc#SJEJF1FUFS8PPET &quot;TIUSFF$PUUBHFT BUIMFFO 5PNNZ-FP. #BMMZIPMMBOE (FSBME8PPET PVOUBJOWJFX%SJWFc1PQQZ&quot;OOJF3PPOFZ (SFFOXPPE%SJWF 4U$BUIFSJOF`T&quot;OOJWFSTBSJFT 4BUVSEBZ/PWFNCFS %FDMBO. c&amp;JUIFO. D&quot;UFFS4VOEBZ/PWFNCFS . BSJF1BU, FFOBOc. BSJF(SBIBNc%PMPSFT1BVM)FBOFZEFDFBTFENFNCFSTPGUIF JDIBFM BSHBSFU1BVM#FIBO . BSJBO&#x27;JU[TJNPOTc. BJ1IJMJQ. D$POWJMMF . 1BEEZ. JDIBFM8BSE #SJBO JDIBFM, BUIMFFO, FFOBOc1BEEZ. JDIBFM8BSE&quot;OO. 5VFTEBZ%FDFNCFS %POOB. VSQIZc&quot;OOJF)VHIFTc+PIO#SFOOBOc. BVSFFO, JFSBO. . VSUBHI D, FWJUU)PMMZXPPE&#x27;BNJMJFT5IVSTEBZ%FDFNCFS 1IJMPNFOB 1BUSJDL(FSBME#PZMF1IJMPNFOB)FBUMFZ #FSOBEFUUF3PDLTc(PSFUUJ)VHIFT &amp;VHFOF-ZODIc, FOOFUI. BSZ$VOOJOHIBN6OB(SJ⒏O 6OB(SJ⒏Oc-JMZ. BOMFZ 4BUVSEBZ%FDFNCFS 1BEEZ&#x27;FF . D&quot;MFBWFZc-FP-BNCFc1BEEZ. BSJF. #SJBO%V⒎Z+PIO5PEE 1IJM1BUTZ%PXOFZc3JUB&amp;BNPO. , FBSOFZ&#x27;BNJMJFTc&quot;OUIPOZ1BUSJDL$BNQCFMMc&#x27;JPOOVBMB)BSUJHBO4VOEBZ%FDFNCFS . BSJBO0`)BSF 4VTBO. BUUIFXTc1BUSJDJB, BWBOBHI %BWF8BMMFS BUU &quot;HOFT5POZ, FMMZ (FSBME 3PTF4FBNVT-POFSHBOc1BEEZ-BSLJO%FDFBTFENFNCFSTPGUIF-BSLJO&#x27;BNJMZ +JN3JUB. PPSF0`. FBSB&#x27;BNJMJFTc4FBO0`)BOMPO4BUVSEBZ/PWFNCFS , BUIMFFO)FBOFZ BUIMFFO1+$BNQCFMM *OOJTGSFF1BSLEFDFBTFE&#x27;BNJMZNFNCFSTc4IFJMB)BSUF BJO&quot;WFOVF 5IJSE&quot;WFOVF %FSSZCFHc8JMMJBN. (SFFOp FME1BSL &amp;JMFFO$P⒎FZ 0SJPS3PBEc&#x27;SBOL$SBWFO *WFBHI$SFTDFOUc1+)BOSBUUZ 1BUSJDL%FWMJO $SPXO$SFTDFOU $SJFWF 4BUVSEBZ%FDFNCFS 1BU&quot;OOJF3B⒎FSUZ $BOBM4USFFU4U#SJHJE`T&quot;OOJWFSTBSJFT 4BWBM&quot;OOJWFSTBSJFT 4BUVSEBZ/PWFNCFS BUU5VSMFZEFDFBTFENFNCFSTPGUIF5VSMFZ$BVMp 4BUVSEBZ%FDFNCFS &quot;EBN)FHBSUZc#SJBO5VNJMUZ 4VOEBZ%FDFNCFS 5FEEZ: /&amp;83:1&quot;3*4)$0--&amp;$5*0/4 4VOEBZ/PWFNCFS 8FFLMZ -PPTF1MBUF %JSFDU%FCJUT 1SJFTUT`$PMMFDUJPO make ends meet each week we need another £2200.00 each week/FXSZ1BSJTIJTQBSUPGUIF%SPNPSF%JPDFTBO5SVTU3FHJTUFSFE XJUIUIF$IBSJUZ$PNNJTTJPOGPS/PSUIFSO*SFMBOE/*$4&quot;7&quot;-1&quot;3*4)$0--&amp;$5*0/4 4VOEBZ/PWFNCFS 8FFLMZ -PPTF1MBUF %JSFDU%FCJUT 1SJFTUT`$PMMFDUJPO 4BWBM1BSJTIJTQBSUPGUIF%SPNPSF%JPDFTBO5SVTU3FHJTUFSFE</p>
+<hr>
+<p class="page-label">Page 10</p>
+<p>Ratios Tooth Whitening 1 BHEAS Sc Bá —— — Dentures - bha Christmas Arts &amp; Crafts Workshops Orthodontics FOR ALL INDOOR HOME REPAIRS AND GENERAL MAINTENANCE 5th &amp; 12th December Root Canal Treatments Electrical Repair/Replace - DIY tasks 7 10.30am-12pm &amp; 1.30pm-3pm Sie Hance i | Waste Removal - Garage Clearance Call today spaces ain, ria Solmat 25 Powickstreet.</p>
+<p>Newry | | Grass Cutting/Strimming FREE QUOTATIONS Free tour every Wednesday at 2a — Booking Eanertial infobatlybot.com ó COVERING YOUR AREA NOW P. MCCARTAN &amp; SONS LTD.[RRAANS Removal Monumental Sculptors - : Blueberry “New Memorials in any Shape Beh Petia hristmas Was £75 Now £55 Simply better hearing or Colour of Granite OR Tsehtap Ser aacs . . i Memorials Cleaned &amp; Renovated pes: 5 &amp; a i <a href="tel:+442830250438" style="color:#1d4ed8;font-weight:600;">028 3025 0438</a> cea | os in resem ean Hearing Tests (028) 4377 8607</p>
+<p>Bann Road info@ pmeccartanandsons.com Castlewellan eh TRB Btr Coc Homecare | COASTWAYS CAS Shocked by your Insurance sii &amp; fhsa, fare 7 i - Storage &amp; Removals Ltdee Renewal this year?</p>
+<p>Night Site &amp; Qvemiaht Care px a Annual renewal prices are beat Sian at sá Foriall your moving and storage needs contact: up by as much as 150% BS tical isis St Home Dominic Murray i your current Company.</p>
+<p>Companionship &amp; Social Support a i MN a TU help you find a Specialised Care MK; SD ihess season : Ta COAL OFFERS==. midiol TEDEE” . i LOGS, COAL &amp; FIRELIGHTERS FOR SALEAT Solicitors | I I CONCRETEIMPRINTS IT.ia a Sra mtorr Le patent taise Capper Premium Coal 20kg-£10 fees) Call us for Rime Sato Capper Muli Glo 20kg -£10 Sn, all of your capnoe Lonne Bag of Logs - “ ; Free Quotations for imprinted Concrete q Large Net Firelighters £3.50 fiji — || /egal needs | Wepre fa necessary maton CCTSt <a href="tel:+442830268116" style="color:#1d4ed8;font-weight:600;">028 3026 8116</a></p>
+<p>Lara anair Rafferty &amp; Social Dance Open HERE TO REPRESENT vou ALONE!</p>
+<p>Saturday 5th December, 8.30pm bá 11.30pm RICES HOTEL ay pene</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+442830261102" style="color:#1d4ed8;font-weight:600;">028 3026 1102</a></p>
+<p>Music by Damien Davis : P 83 Hil Street, Newry, BT34 1DG. Poyntzpass</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+442838318893" style="color:#1d4ed8;font-weight:600;">028 383 18893</a></p>
+<p>All Profits &amp; $ Donated to yeay | IMONEY. MOURNE OFFICE Almaveigh House, Belfast Rd, Newry (Opposite Tescos) 6 Canal Street, New all near, SUPPLIES a Friar Tucks, Warrenpoint 5 RINT &amp; | For Info</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+3537775510049" style="color:#1d4ed8;font-weight:600;">077 7551 0049</a></p>
+<p>Fiships, Camlough lil! ” an Í Light Supper Served.</p>
+<p>Raffle Tickets Available on the Night 07731 374768 here 4 - Mass Booklets McCann Trt Casa&quot;: - Wedding Invitations j Me Samo sero . Bella” ] “HANNA Furs Aree vos - All printing needs 2 Patrick Street, : a | “il! i bye. mame Call Bronagh: Newry, BT35 8EB sl us AS hese 7 a &amp; i riinsma a 39362685 <a href="tel:+442841753646" style="color:#1d4ed8;font-weight:600;">028 4175 3646</a> <a href="tel:+442830269765" style="color:#1d4ed8;font-weight:600;">028 302 69765</a> . SÓ)NN Beas Ore Be Gazaa T To advertise contact Tara on <a href="tel:+3537595221" style="color:#1d4ed8;font-weight:600;">07595 221</a> 497 or by email at <a href="mailto:tarabooklet@gmail.com" target="_blank" rel="noopener noreferrer">tarabooklet@gmail.com</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-seapatrick-banbridge" data-parish-name="Seapatrick (Banbridge)"><h2 class="ocr-parish-name">Seapatrick (Banbridge)</h2><p class="ocr-parish-date">29/11/2026</p></header>
+<p class="page-label">Page 11</p>
+<p>First Sunday of Advent</p>
+<p>ENTRANCE ANTIPHON Cf. Ps 24:1-. To you, | lift up my soul, Omy God.</p>
+<p>In you, | have trusted; let me not be put to shame. Nor let my enemies exult over me; and let none who hope in you be put to shame.</p>
+<p>OPENING PRAYER</p>
+<p>Grant your faithful, we pray, almighty God, the resolve to run forth to meet your Christ with righteous deeds at his coming,</p>
+<p>so that, gathered at his right hand, they may be worthy to possess the heavenly Kingdom.</p>
+<p>Through our Lord Jesus Christ, your Son, who lives and reigns with you in the unity of the Holy Spirit, one God,</p>
+<p>for ever and ever.</p>
+<p>Amen</p>
+<p>FIRST READING Isaiah 63:16-17; 64:1. 3-8 A reading from the prophet Isaiah</p>
+<p>You, Lord, yourself are our Father,</p>
+<p>Our Redeemer is your ancient name.</p>
+<p>Why, Lord, leave us to stray from your ways and harden our hearts against fearing you?</p>
+<p>Return, for the sake of your servants, the tribes of your inheritance.</p>
+<p>Oh, that you would tear the heavens open and come down-at your Presence the mountains would melt.</p>
+<p>No ear has heard, no eye has seen</p>
+<p>any god but you act like this</p>
+<p>for those who trust him.</p>
+<p>You guide those who act with integrity and keep your ways in mind.</p>
+<p>You were angry when we were sinners; we had long been rebels against you.</p>
+<p>We were all like men unclean,</p>
+<p>all that integrity of ours like filthy clothing. We have all withered like leaves</p>
+<p>and our sins blew us away like the wind. No one invoked your name</p>
+<p>or roused himself to catch hold of you. For you hid your face from us</p>
+<p>and gave us up to the power of our sins. And yet, Lord, you are our Father;</p>
+<p>we the clay, you the potter,</p>
+<p>we are all the work of your hand.</p>
+<p>The Word of the Lord</p>
+<p>Thanks be to God</p>
+<p>RESPONSORIAL PSALM Ps 79 Response:</p>
+<p>God of hosts, bring us back; let your face shine on us and we shall be saved.</p>
+<p>1.0 shepherd of Israel, hear us,</p>
+<p>shine forth from your cherubim throne.</p>
+<p>O Lord, rouse up your might,</p>
+<p>O Lord, come to our help.</p>
+<p>2. God of hosts, turn again, we implore, look down from heaven and see.</p>
+<p>Visit this vine and protect it,</p>
+<p>the vine your right hand has planted. 3. May your hand be on the man you have chosen, the man you have given</p>
+<p>your strength. And we shall never forsake you again: give us life that we may call upon your name.</p>
+<p>SECOND READING Cor 1:3-9 A reading from the first letter of St Paul to the Corinthians May God our Father and the Lord Jesus Christ send you grace and peace.</p>
+<p>| never stop thanking God for all the graces you have received through Jesus Christ. I thank him that you have been enriched in so many ways, especially in your teachers and preachers; the witness to Christ has indeed been strong among you so that you will not be without any of the gifts of the Spirit while you are waiting for our Lord Jesus Christ to be revealed; and he will keep you steady and without blame until the last day, the day of our Lord Jesus Christ, because God by calling you has joined you to his Son, Jesus Christ; and God is faithful.</p>
+<p>The word of the Lord. Thanks be to God GOSPEL ACCLAMATION Alleluia, alleluia!</p>
+<p>Let us see, O Lord, your mercy and give us your saving help.</p>
+<p>Alleluia! GOSPEL Mark 13:33-37 The Lord be with you.</p>
+<p>And with your spirit. A reading from the holy Gospel according to Mark Glory to you, O Lord.</p>
+<p>Jesus said to his disciples: ‘Be on your guard, stay awake, because you never know when the time will come.</p>
+<p>It is like a man travelling abroad: he has gone from home, and left his servants in charge, each with his own task; and he has told the doorkeeper to stay awake.</p>
+<p>So stay awake, because you do not know when the master of the house is coming, evening, midnight, cockcrow, dawn; if he comes unexpectedly, he must not find you asleep.</p>
+<p>And what | say to you | say to all: Stay awake!</p>
+<p>The Gospel of the Lord. Praise to you Lord Jesus Christ. PROFESSION OF FAITH | believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible. | believe in one Lord Jesus Christ, the Only Begotten Son of God, born of the Father before all ages.</p>
+<p>God from God, Light from Light, true God from true God, begotten, not made,</p>
+<p>Sunday 29th November 2026 consubstantial with the Father; through him all things were made.</p>
+<p>For us men and for our salvation he came down from heaven, and by the Holy Spirit was incarnate of the Virgin Mary, and became man.</p>
+<p>For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures.</p>
+<p>He ascended into heaven and is seated at the right hand of the Father.</p>
+<p>He will come again in glory to judge the living and the dead and his kingdom will have no end. believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father and the Son, who with the Father and the Son is adored and glorified, who has spoken through the prophets. | believe in one, holy, catholic and apostolic Church. | confess one Baptism for the forgiveness of sins and | look forward to the resurrection of the dead and the life of the world to come.</p>
+<p>Amen. PRAYER OVER THE OFFERINGS Accept, we pray, O Lord, these offerings we make, gathered from among your gifts to us, and may what you grant us to celebrate devoutly here below gain for us the prize of eternal redemption.</p>
+<p>Through Christ our Lord. Amen MEMORIAL ACCLAMATION Save us, Saviour of the world, for by your Cross and Resurrection you have set us free.</p>
+<p>COMMUNION ANTIPHON The Lord will bestow his bounty, and our earth shall yield its increase.</p>
+<p>PRAYER AFTER COMMUNION May these mysteries, O Lord, in which we have participated, profit us, we pray, for even now, as we walk amid passing things, you teach us by them to love the things of heaven and hold fast to what endures.</p>
+<p>Through Christ our Lord. Amen</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-patrick-s-clonallon-mayobridge" data-parish-name="St Patrick’s Clonallon (Mayobridge)"><h2 class="ocr-parish-name">St Patrick’s Clonallon (Mayobridge)</h2><p class="ocr-parish-date">29/11/2026</p></header>
+<p class="page-label">Page 12</p>
+<p>Priest on duty this week: Monsignor Hugh Connolly <a href="tel:+3537990096724" style="color:#1d4ed8;font-weight:600;">07990096724</a></p>
+<p>MAYOBRIDGE PARISH BULLETIN</p>
+<p>Sunday 29th November 2026 First Sunday of Advent Cycle B Stay awake, because you never know when the time will come.</p>
+<p>Mark 13:33-37 Parish Hall Bookings: Thomas Gallagher 07831 272638</p>
+<p>SAFEGUARDING: Designated person for Dromore Diocese Mr Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a> <a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a> PARISH SAFEGUARDING REPRESENTATIVE – Goretti Gallag her <a href="tel:+442830850270" style="color:#1d4ed8;font-weight:600;">028 30850270</a></p>
+<hr>
+<p class="page-label">Page 13</p>
+<p>MAYOBRIDGE PARISH BULLETIN (Suggested donation 30p –please put your donation in the Missalette Box)</p>
+<p>Sunday 29th November First Sunday of Advent Cycle B PARISH OFFICE - Open Monday to</p>
+<p>Thursday 9.00am to 3.00pm.</p>
+<p>Contact Brenda and Majella <a href="tel:+442830850270" style="color:#1d4ed8;font-weight:600;">028 3085 0270</a></p>
+<p>Answering Service &amp; Email available To book Anniversaries contact Parish Office or <a href="mailto:mayobridgeparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">mayobridgeparish@dromorediocese.org</a> Baptisms, Marriages and Funerals phone Monsignor Hugh Connolly <a href="tel:+3537990096724" style="color:#1d4ed8;font-weight:600;">07990096724</a></p>
+<p>Fr Zeb Obasi MSP <a href="tel:+3537570342290" style="color:#1d4ed8;font-weight:600;">07570342290</a></p>
+<p>Bulletin News to Parish Office by Wednesday Parish Website: <a href="https://www.mayobridgeparish.com" target="_blank" rel="noopener noreferrer">www.mayobridgeparish.com</a> Parish Webcam available here Information for parish website</p>
+<h4 class="b-sub">email</h4>
+<p>website@mayobri dgeparish.com Baptisms will be every 4th Sunday of the month at 12.30pm DAY/DATE Nov TIME ANNIVERSARIES All Masses streamed live from the Church Webcam</p>
+<p>Sat 28th 6.00pm Harry Miskelly, Mayo Road Joe, Agnes &amp; Mary Ann O’Hare, Mayo Road</p>
+<p>Sun 29th 10.30am John &amp; Cissie Lively, Cullion Road Jim Quinn, St Anne’s Park</p>
+<p>Mon 30th 7.30pm Perpetual Novena Mass to St Anne John &amp; Sheila, Woods Dan, Frank, Patrick &amp; Michael Woods, Edenmore</p>
+<p>Tues 1st 10.30am Mass</p>
+<p>Wed 2nd 10.30am Paula Cassidy, Kilean Mona &amp; John O’Hare &amp; Deceased Family, Loughbrickland Thur 3rd 7.30pm Mass</p>
+<p>Fri 4th 10.30am Mass</p>
+<p>Sat 5th 6.00pm Rosemary McAleenan, Main St, Hilltown Anthony &amp; Rosena Patterson, Edenmore</p>
+<p>Sun 6th 10.30am MM Bill Fegan, Newry Road Danny Murphy, Grinan Road Edmund O’Hare, Balmoral Avenue Frank &amp; Vera Quinn, Cullion Road DAY/DATE TIME READERS EUCHARISTIC MINISTERS</p>
+<p>Sat 28th 6.00 pm Paddy Duffy Lynette Magee, Laura Murray</p>
+<p>Sun 29th 10.30am Eoin McLoughlin Sally Gribben, Lena Smyth</p>
+<p>Sat 5th 6.00 pm Declan Mason Sr Rosemary, Mairead Rooney</p>
+<p>Sun 6th 10.30am Veronica Quinn Niamh Canavan, Veronica Quinn RECENTLY BAPTISED We welcome into our parish community Odhrán Philip son of Daniel &amp; Natasha, Evie daughter of Paul &amp; Colleen, Céala daughter of Conor &amp; Aíne, Frankie son of Raymond &amp; Catriona and Rowan Michae l son of Rory &amp; Eleanor.</p>
+<hr>
+<p class="page-label">Page 14</p>
+<p>PARISH FINANCIAL SUPPORT . Thank you for your support of the Parish for last week</p>
+<p>Sunday 22nd November £1176.71 The number of Envelopes and/or Direct Debits returned were 99. The number of Envelopes allocated is 310. Envelopes can be returned to Convent Front Door.</p>
+<p>Thank you sincerely for your generosity to your parish wheth er by weekly envelope, Direct Debit, Contactless payment or covenant.</p>
+<p>Fr Zeb will attend the Sick this week. CHAPEL CLEANING ROTA Thanks to volunteers Roisin Gallagher &amp; Lynette Magee will clean the Church on a two-week rota beginning</p>
+<p>Sunday 29th November and</p>
+<p>Sunday 6th December. ADVENT SCRIPTURE REFLECTION There will be a special Advent Scripture Reflection on</p>
+<p>Wednesday 2nd December and continuing December 9th, and 16th in preparation for Christmas.</p>
+<p>It will be held in the Convent each Wednesday at 7pm and last one hour.</p>
+<p>It is very contemplative way to prepare for Christmas and all are very welcome, including new members.</p>
+<p>Fr Zeb’s Fundraiser As in former years, there will be a little community fundraiser for a mission outreach project.</p>
+<p>Fr Zeb will return to his native Nigeria as usual for his annual break in January and will use the funds raised to support a worthy cause there.</p>
+<p>Last year’s contributions supported provision of fresh water to a very deserving community . You can put your Donation in an envelope marked Fr Zeb Mission and drop it in the Collection Basket or Parochial House.</p>
+<p>KEYHOLDER Thomas Gallagher takes over</p>
+<p>Tuesday 1st December NOVEMBER DEAD LISTS November the month of the Holy Souls, we make a special effort to remember the Faithful Departed in our prayers and Masses, especially our own beloved family and friends.</p>
+<p>Each day of November those names on the Dead Lists are placed on the Altar and are remembered in all Masses.</p>
+<p>Lists are availab le for each household in the Church porch.</p>
+<p>It is customary to make an offering with each list. The Magic of Christmas Concert</p>
+<p>Sun 6th Dec in St Brigid&#x27;s Church, Newry . Join soprano Margaret Keys, Fr Eugene and Fr Martin O&#x27;Hagan for a night of festive celebrations.</p>
+<p>A night not to be missed! Tickets available eventbrite, Margaretkeys.co.uk or Newry Parish Office <a href="tel:+442830262586" style="color:#1d4ed8;font-weight:600;">028 3026 2586</a> . Readers &amp; Eucharistic Ministers required.</p>
+<p>Phone Parish Office</p>
+<hr>
+<p class="page-label">Page 15</p>
+<p>GRAVEYARD NOTICE Before any work may commence on any grave you are required to contact the Parish Office.</p>
+<h3 class="b-head">CONFESSIONS</h3>
+<p>Will be available on Saturdays 5.30pm to 5.45pm. Confession is also available at other times by direct appointment with Fr Zeb. Pilgrimage to Knock Shrine,</p>
+<p>Saturday 5th, and</p>
+<p>Sunday 6th December We welcome all 18 years plus, parents, grandparents, and others.</p>
+<p>Join us to prepare for Christmas through, prayer, song, Mass and the Sacrament of Reconciliation, the Sacrament of the Sick, and the shared experience of travelling with others and sharing your time with them through conversation, shared food, and prayer together.</p>
+<p>Your Pilgrimage will include B &amp; Band an evening meal at St Mary’s Hotel in Knock.</p>
+<p>On route we will stop for tea/coffee and scones and on route home we will stop for our dinner, approx. 4.30 pm – All included costs £170. To book email <a href="mailto:youthdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">youthdirector@dromorediocese.org</a> or phone <a href="tel:+442830833898" style="color:#1d4ed8;font-weight:600;">028 30833898</a> for more infor mation.</p>
+<p>To hold your place £50 deposit is due on or before</p>
+<p>Thursday 12th November. Final balance due 27th November. “Bring a £1 (or maybe even £2 or £3!) to Mass next weekend at 6pm on Saturday and 10.30am on Sunday (28th &amp; 29th November) . I have some Christmas and Greeting Cards from previous years to “give away” Please put your Donation in the Box in the Chapel porch and take a few cards for your family and friends.</p>
+<p>Mary Gallagher The in the Convent, 11 Chapel Hill, Mayobridge on</p>
+<p>Monday 7.30pm – 9.00pm and</p>
+<p>Saturday 8.00am – 9.00am</p>
+<hr>
+<p class="page-label">Page 16</p>
+<p>First Sunday of Advent Cycle B Words of Welcome.</p>
+<p>Penitential Rite. You raise the dead to life in the Spirit: Lord, have mercy.</p>
+<p>Lord, have mercy. You bring pardon and peace to the sinner: Christ, have mercy.</p>
+<p>Christ, have mercy. You bring light to those in darkness: Lord, have mercy.</p>
+<p>Lord, have mercy. May almighty God have mercy on us, forgive us our sins, and bring us to everlasting life.</p>
+<p>Amen. Collect Let us pray, Grant your faithful, we pray, almighty God, the resolve to run forth to meet your Christ with righteous deeds at his coming, so that, gathered at his right hand, they may be worthy to possess the heavenly Kingdom.</p>
+<p>Through our Lord Jesus Christ, your Son, who lives and reigns with you in unity of the Holy Spirit, one God, for ever and Amen.</p>
+<p>FIRST READING A reading from the prophet Isaiah You, Lord, yourself are our Father, Our Redeemer is your ancient name.</p>
+<p>Why, Lord, leave us to stray from your ways and harden our hearts against fearing you?</p>
+<p>Return, for the sake of your servants, the tribes of your inheritance.</p>
+<p>Ohthat you would tear the heavens open and come down – at your Presence, the mountain would melt.</p>
+<p>No ear has heard, no eye has seen any god but you act like this for those who trust him.</p>
+<p>You guide those who act with integrity and keep your ways in mind.</p>
+<p>You were angry when we were sinners; we had long been rebels against you.</p>
+<p>We were all like men unclean, all that integrity of ours like filthy clothing.</p>
+<p>We have all withered like leaves and our sins blew us away like the wind.</p>
+<p>No one invoked your name or roused himself to catch hold of you.</p>
+<p>For you hid your face from us and gave us up to the power of our sins.</p>
+<p>And yet, Lord, you are our Father; we the clay, you the potter, we are all the work of your hand.</p>
+<p>The Word of the Lord. Thanks be to God. Responsorial Psalm Response : God of hosts, bring us back; let your face shine on us and we shall be saved. 1. Oshepherd of Israel, hear us, shine forth from your cherubim throne.</p>
+<p>O Lord, rouse up your might, O Lord, come to our help.</p>
+<p>R/ 2. God of hosts, turn again, we implore, look down from heaven and see.</p>
+<p>Visit this vine and protect it, the vine your right hand has planted.</p>
+<p>R/ 3. May your hand be on the man you have chosen, the man you have given your strength.</p>
+<p>And we shall never forsake you again: give us life that we may call upon your name.</p>
+<p>R/ SECOND READING A reading from the first letter of St Paul to the Corinthians May God our Father and the Lord Jesus Christ send you grace and peace.</p>
+<p>I never stop thanking God for all the graces you have received through Jesus Christ. I thank him that you have been enriched in so many ways, especially in your teachers and preachers; the witness to Christ has indeed been strong among you so that you will not be without any of the gifts of the Spirit</p>
+<hr>
+<p class="page-label">Page 17</p>
+<p>while you are waiting for our Lord Jesus Christ to be revealed; and he will keep you steady and without blame until the last day, the day of our Lord Jesus Christ, because God by calling you has joined you to his Son, Jesus Christ; and God is faithful.</p>
+<p>The Word of the Lord Thanks be to God. Gospel Acclamation Alleluia, alleluia!</p>
+<p>Let us see, O Lord, your mercy and give us your saving help.</p>
+<p>Alleluia! GOSPEL A reading from the holy Gospel according to Mark Glory to you, O Lord Jesus said to his disciples: ‘Be on your guard, stay awake, because you never know when the time will come.</p>
+<p>It is like a man travelling abroad: he has gone from home, and left his servants in charge, each with his own task; and he has told the doorkeeper to stay awake.</p>
+<p>So stay awake, because you do not know when the master of the house is coming, evening, midnight, cockcrow, dawn; if he comes unexpectedly, he must not find you asleep.</p>
+<p>And what I say to you I say to all: Stay awake!</p>
+<p>The Gospel of the Lord . Praise to you, Lord Jesus Christ. Homily.</p>
+<p>The Nicene Creed I believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible.</p>
+<p>I believe in one Lord Jesus Christ, the Only Begotten Son of God, born of the Father before all ages.</p>
+<p>God from God, Light from Light, true God from true God, begotten, not made, consubstantial with the Father; through him all things were made.</p>
+<p>For us men and for our salvation he came down from heaven, and by the Holy Spirit was incarnate of the Virgin Mary, and became man.</p>
+<p>For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures.</p>
+<p>He ascended into heaven and is seated at the right hand of the Father.</p>
+<p>He will come again in glory to judge the living and the dead and his kingdom will have no end.</p>
+<p>I believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father and the Son, who with the Father and the Son is adored and glorified, who has spoken through the prophets.</p>
+<p>I believe in one, holy, catholic and apostolic Church.</p>
+<p>I confess one Baptism for the forgiveness of sins and I look forward to the resurrection of the dead and the life of the world to come.</p>
+<p>Amen. Prayers of the Faithful Prayer over the Offerings Accept, we pray, O Lord, these offerings we make, gathered from among your gifts to us, and may what you grant us to celebrate devoutly here below gain for us the prize of eternal redemption.</p>
+<p>Through Christ our Lord. Amen. The Liturgy of the Eucharistic Communion Rite Communion Antiphon The Lord will bestow his bounty, and our earth shall yield its increase.</p>
+<p>Prayer after Communion Let us Pray. May these mysteries, O Lord, in which we have participated , profit us, we pray, for even now, as we walk amid passing things, you teach us by them to love the things of heaven and hold fast to what endures.</p>
+<p>Through Christ our Lord. Amen. Final Blessing</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-peter-s-lurgan-shankill" data-parish-name="St Peter&#x27;s Lurgan (Shankill)"><h2 class="ocr-parish-name">St Peter&#x27;s Lurgan (Shankill)</h2><p class="ocr-parish-date">29/11/2026</p></header>
+<p class="page-label">Page 18</p>
+<p>As parishioners we offer our sincere sympathy, prayers and support to the family members of those who have died recently:</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>Bronagh McConville Clanrolla Park Moyraverty</p>
+<p>SATURDAY 28 NOVEMBER 2026 10.30AM Deirdre Conway, Cranny Terrace, Bleary Bill Power, Killough Co Down Margaret Connolly, Manor Park</p>
+<p>SATURDAY 28 NOVEMBER VIGIL MASS 7.00PM Sean Toman Downshire Avenue Deceased Members of St Paul’s GAC Raymond ‘Ray’ Haughey, Francis Street Bridie Kelly, Springwell Walk Devlin Family, Ardboe, Co Tyrone Caroline and Joseph McGeown, Cypress Gardens</p>
+<p>SUNDAY 29 NOVEMBER 2026 9.00AM Mamie Byrne, Gilford Lelia Quine, Cherrytree Walk Maureen Martin</p>
+<p>SUNDAY 29 NOVEMBER 2026 10.30AM John Compston, Kiln Lodge Phelim Brewster, Pinebank Betty Toman, Prospect Way Eileen Kerr, Francis Street Jim O’Neill, Ailsbury Gardens</p>
+<p>MONDAY 30 NOVEMBER 2026 10.00AM Winifred Farrell, Ashwood Teresa Murtagh, Glenview Drive Deirdre Muldoon, Monbrief Walk Charles and Molly Dornan, Moylinn Fergus Phillips, Ballinderry</p>
+<p>TUESDAY 1 DECEMBER 2026 10.00AM Roy McCafferty, Dingwell Park Sheila Gallagher, Avondale Green Jim French, Old Portadown Road Ted McGrann, Manor Park Margarito Garriodo (Junior), Philippines</p>
+<p>WEDNESDAY 2 DECEMBER 2026 10.00AM Patricia McGarrell, Silverwood Drive Elizabeth McCaughley, Ashwood Eamonn McCluskey, Watford England May McArdle, Ennis Close</p>
+<p>THURSDAY 3 DECEMBER 2026 10.00AM Susie Coleman, Waring Street Gerald Corey, Albert Avenue Peter Mulholland, Canada/Derrymore James Greene, Ashwood</p>
+<p>FRIDAY 4 DECEMBER 2026 10.00</p>
+<p>AM Roy Bates Taghnevan Close Patricia McAlinden, Killough Gardens Eileen McPherson, Francis Street Lyda Lawless, Portadown</p>
+<p>SATURDAY 5 DECEMBER 2026 10.30AM William and Elizabeth Leathem, Shankill Street</p>
+<p>SATURDAY 5 DECEMBER VIGIL MASS 7.00PM Madeline Doyle, Riverglade Manor Joe Cafolla, Mansefield Colum O’Hagan, Monbrief Walk Gordon De Carteret, Cafolla Gardens ETERNAL REST GRANT UNTO THEM, O LORD THOUGHT FOR THE DAY First Sunday of Advent It is the beautiful task of Advent to awaken in all of us memories of goodness and thus open doors of hope. (Cardinal Joseph Ratzinger – 1984) Into this world, this demented inn in which there is absolutely no room for him at all, Christ comes uninvited. (Thomas Merton) With great joy and thanksgiving we welcome the following children into our parish community who were baptized recently in St Paul’s: Lorcan Gerard Gormley Leo Gerald McDowell Barraígh James Conway Caolán Óg Martain-Martin Magee All parents wishing to have a child baptised in St Paul’s Parish, must notify the</p>
+<h3 class="b-head">Parish Office</h3>
+<p>in person. ONE MONTH’S NOTICE IS REQUIRED Baptisms take place on the second and fourth Sunday of each month.</p>
+<p>We extend a warm welcome to all who attend our church.</p>
+<p>We hope you will find our parish community a place where your life of faith will be nourished.</p>
+<p>Your prayers, your presence and your talents are most welcome!</p>
+<p>May God bless all of us. SAINT PAUL’S PARISH, SHANKILL OUR PARISH BULLETIN</p>
+<p>SUNDAY 29th NOVEMBER 2026 FIRST SUNDAY OF ADVENT 24-HOUR NUMBER FOR ALL SICK CALLS AND EMERGENCIES</p>
+<h4 class="b-sub">TEL</h4>
+<p>(028) 3832 3161</p>
+<h4 class="b-sub">TEL</h4>
+<p>(028) 38321289</p>
+<p>Parish</p>
+<h4 class="b-sub">web</h4>
+<p><a href="https://www.lurganparish.com" target="_blank" rel="noopener noreferrer">www.lurganparish.com</a></p>
+<h4 class="b-sub">Facebook</h4>
+<p>@lurganparish Parish App: Parish365 Download App Store or Google Play Saint Vincent de Paul William Street : (028) 3832 5725 &quot;Volunteers needed.</p>
+<p>Please give your time&quot; SAFEGUARDING CHILDREN AND ADULTS WHO REQUIRE PROTECTION : Dromore Diocesan Designated Liaison Person Mr Stephen Sherry: <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a> <a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a> Saint Paul’s Parish Safeguarding Representative and Parish Sacristan .</p>
+<h4 class="b-sub">Telephone</h4>
+<p>07563 293429</p>
+<p>OUR PARISH CLERGY Father Colum Murphy PP (208) 3832 3161</p>
+<p>Fr Colum Wright CC Father Kingsley Idoghor (028) 3832 3161</p>
+<p>St Paul’s Presbytery 66-70 North Street, Lurgan BT67 9AH 54 Francis Street Father Anthony Moffet, CC (028) 3832 3161</p>
+<p>Lurgan BT66 6DL 66-70 North Street, Lurgan BT67 9AH (028) 3832 7173 colum.wright: btinternet.com Father Maciej Zacharek, PP:</p>
+<h4 class="b-sub">Tel</h4>
+<p>0739 466 3709 25</p>
+<p>Bottier Road, Moirae: <a href="mailto:magheralinparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">magheralinparish@dromorediocese.org</a> Our Parish Deacons: Rev Kevin Devine (028) 3832 3161</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:deaconkevin628@gmail.com" target="_blank" rel="noopener noreferrer">deaconkevin628@gmail.com</a> Rev. Pearse Thornbury (028) 3832 3161</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:ppmtho@gmail.com" target="_blank" rel="noopener noreferrer">ppmtho@gmail.com</a> ST PETER’S PARISH</p>
+<h3 class="b-head">MASS SCHEDULE</h3>
+<p>Sunday Vigil 6:00pm (Saturday) 8:00am and 12 Noon Weekdays Monday to Friday: 8:00am Tuesday: and</p>
+<p>Friday 8.00 am and 7:00pm</p>
+<p>Saturday 9.30am Saint Peter’s Parish Office Parish Secretary (028) 3832 3161 <a href="mailto:stpetersparishlurgan@dromorediocese.org" target="_blank" rel="noopener noreferrer">stpetersparishlurgan@dromorediocese.org</a> Office Hours</p>
+<p>Monday 10:00am – 1:00pm and 1:45pm –4.00pm Tuesday–Thursday 9.00am – 1.00pm and 1:45pm – 4.00 pm</p>
+<p>Friday 9.00am–1.00pm ST PAUL’S PARISH</p>
+<h3 class="b-head">MASS SCHEDULE</h3>
+<p>Sunday Vigil 7:00pm (Saturday) 9:00am and 10:30am. Weekdays Monday to Friday: 10:00am</p>
+<p>Saturday 10.30am Saint Paul’s Parish Office Parish Secretary</p>
+<h4 class="b-sub">Telephone</h4>
+<p>(028) 3832 1289</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stpaulsparishlurgan@dromorediocese.org" target="_blank" rel="noopener noreferrer">stpaulsparishlurgan@dromorediocese.org</a> Office Hours Monday to</p>
+<p>Friday 9.00am to 12.30pm Requests for Anniversaries and Month’s Mind notices must be left into the Parish Office on or before 12 noon on the Wednesday prior to the week before if they are to be included in the Bulletin.</p>
+<p>The minimum diocesan stipend is £10. ENVELOPES ARE PROVIDED AT THE BACK OF THE CHURCH WHICH WE WOULD ASK YOU TO PLEASE USE. REMEMBER THEM O LORD St Paul’s Parish now accepts ONLINE DONATIONS Just scan the QR code with your phone camera to donate Or visit <a href="https://donate.mydona.com/st-pauls-parish-lurganBAPTISMSSTVINCENTDEPAULCHRISTMASHAMPER" target="_blank" rel="noopener noreferrer">https://donate.mydona.com/st-pauls-parish-lurganBAPTISMSSTVINCENTDEPAULCHRISTMASHAMPER</a> AND TOY APPEAL All food donations received will go to St Vincent de Paul in preparation for the Christmas hampers.</p>
+<p>Our aim is to have the hampers completed by December 11. We will put up the Giving Tree in the back of the church during November so that the gift and toy appeal will also end by December 11. This gives the volunteers time to complete all the hampers and gift/toy bags to be distributed to the families.</p>
+<p>The SVP Annual Christmas Appeal Talk given by a member of the SVP Conference will take place at all the Masses on the weekend of December 5-6 and the Annual Appeal Collection will take place the following weekend, December 12-13. At this time the St. Vincent de Paul Conference would like to thank you, on behalf of all the families in need, for your continued generosity.</p>
+<p>May God bless you and your families. Join us for a short LIGHT UP A LIFE SERVICE to remember our loved ones at Craigavon Civic Centre</p>
+<p>Tuesday 8th December 12 noon. Everyone welcome.</p>
+<hr>
+<p>ST BRENDAN’S PS/NURSERY UNIT Christmas Fayre and Open Evening</p>
+<p>Wednesday 9th December 2026 5:30 – 7:30pm. All welcome.</p>
+<p>Come along and enjoy the festivities, visit Santa, watch our school choir performance, shop our stalls and enjoy complimentary refreshments.</p>
+<hr>
+<p>ANAM CARA ONLINE BEREAVEMENT Information Evening</p>
+<p>Wednesday 9th December at 7pm with guest speaker Bryan Nolan.</p>
+<p>This event is open to all parents whose child or children have died, regardless of the age of their child, circumstances of their death, or time since bereavement and will take place online Bereaved parents are warmly invited to register using this link <a href="https://bit.ly/4j9pLvp" target="_blank" rel="noopener noreferrer">https://bit.ly/4j9pLvp</a></p>
+<hr>
+<p>COMMUNITY OUTREACH Community Christmas Carol Service, Friday, 11 December at 7:30pm in the Jethro Center.</p>
+<p>This year we are featuring Christmas Traditions in Scripture Readings, Carols and Songs from different countries by choirs and individuals who live here in our community in Lurgan.</p>
+<p>Please come - pray and sing with us. Light refreshments afterwards.</p>
+<p>All are welcome.</p>
+<hr>
+<p>ST PAUL’S CAROL SERVICE Please come along and join with the Choir of St Paul’s for our ANNUAL CAROL SERVICE on</p>
+<p>Sunday 13th December at 7pm. We shall prepare for the coming of Jesus through prayers, readings &amp; Carols.</p>
+<p>A time to stop and reflect on the true meaning of Christmas.</p>
+<p>Refreshments served afterwards at the back of the Chapel.</p>
+<hr>
+<p>The next HEALING MASS with anointing for Advent will take place on</p>
+<p>Tuesday 15th December 2025 in St Peter’s Church commencing at 6.00pm. There will be confessions, Adoration, Rosary with music, Benediction.</p>
+<p>Holy Mass Confessions and Adoration of the Blessed Sacrament.</p>
+<p>SAINT PETER’S AND ST PAUL’S PARISHES HAVE UPDATED THEIR WEBSITES Céad míle fáilte to our parish website!</p>
+<p>We want to make our parish website an interesting and worthwhile location for both parishioners and visitors to keep up to date with what’s happening in our parish.</p>
+<p>To access the website go to <a href="https://lurganparish.com/" target="_blank" rel="noopener noreferrer">https://lurganparish.com/</a> On the front page you will see Mass times and WEBCAMS (inred) and you can access St Paul’s or St Peter’s parish information there We hope that all parish and community groups will see it as a useful resource for getting information out to people.</p>
+<p>Father Colum Murphy NOVENA TO OUR LADY OF PERPETUAL HELP The Novena in St Paul’s continues on Mondays.</p>
+<p>The Novena in St Peter’s continues on Tuesdays at both Masses St Patrick’s and St Ronan’s Magheralin.</p>
+<p>First Saturday of each month after 6pm Mass.</p>
+<p>Starts Approx 6.45pm Next one is on</p>
+<p>Saturday 5th December 2026</p>
+<hr>
+<p>ST RONAN’S 71 NORTH CIRCULAR ROAD LURGAN BT67 9GQ</p>
+<p>TUESDAY 1ST DECEMBER 2026 6.30 TO 8.30PM</p>
+<hr>
+<p>A SERVICE WITH A BLESSING FOR PARENTS EXPECTING NEW BABIES Will take place on</p>
+<p>Sunday 6th December at 2.00pm in St Paul’s Church The Relic of St Gerard Majella will be available.</p>
+<hr>
+<p>CANTIBLE PRESENTS “CAROLS BY CANDLEIGHT” St Paul’s Church Lurgan on</p>
+<p>Sunday 6th December at 7.00pm Admission is free with a voluntary collection in aid of St Vincent De Paul and Craigavon Food Bank. OFFERTORY COLLECTION</p>
+<p>Sunday 22nd Nov 2026 £1,240.35 Thank you for your continued generosity to your Parish and your Priests.</p>
+<p>DATES FOR YOUR DIARY ST PAULS PARISH CHRISTMAS CARD The Parish Christmas card is now available and can be purchased from the Parish Office for £3. Grateful thanks to a parishioner who designed this year’s card.</p>
+<p>TRÓCAIRE - CHRISTMAS GIFTS OF LOVE Cards available from the Parish Office from</p>
+<p>Monday 30 November. Soap £5, Chicks £10, Menstrual dignity £10, Seeds and Tools £10, Solar Lamp £15, Emergency Water £20, School Lunches £20, School Kit £20, Emergency Food £35, Food &amp; Nourishment £40, Goat £40, Health Protection £40, Mental Health Lifeline £50, New Mother’s Care Kit £50, Urgent Financial Aid £60, Honey Bees £60, Protection from Climate Change £90, Water Systems £90, Women’s Empowerment £90, A Just World £90, A Safe Home £125, Ox Plough &amp; Farming Tools £200, Fix a Well £1,000, Solar Panel Water Pump £1,400 . Pkts of Christmas Cards £5. THE ULTIMATE 80’S REUNION Woodville Arms</p>
+<p>Sunday 27th December 8.30 Featuring 80’s disco with DJ Corso &amp; The Band Hush, plus special guests.</p>
+<p>Proceeds in aid of MACMILLAN &amp; EVORA HOSPICE Min donation £10. 18+ Everyone welcome.</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

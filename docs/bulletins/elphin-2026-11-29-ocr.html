@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Elphin Diocese Text Bulletin — 29/11/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="elphin-2026-11-29.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">ELPHIN Text Bulletin · 29/11/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-boyle" data-parish-name="Boyle"><h2 class="ocr-parish-name">Boyle</h2></header>
+<p class="page-label">Page 1</p>
+<p>St Joseph’s Church , Boyle First Sunday of Advent 29th November 2026</p>
+<h3 class="b-head">Sunday Mass</h3>
+<p>Times: Sat. Vigil 7.30pm and Sunday 9.30am and 11.30am</p>
+<h3 class="b-head">Weekday Mass</h3>
+<p>Times: Monday - Saturday: 10:00am and Friday 10am and 7.30pm Confession: Saturday after 10 a.m.</p>
+<p>Mass in the Confession room. Adoration in the Adoration Room from 11 a.m. to 7 p.m.</p>
+<h3 class="b-head">Daily Mass</h3>
+<p>Intentions Week</p>
+<p>Monday 30th to</p>
+<p>Sunday 6th December</p>
+<h3 class="b-head">Contacts</h3>
+<p>Fr. John Gannon <a href="tel:+353719662218" style="color:#1d4ed8;font-weight:600;">071 966 2218</a></p>
+<p>Fr. Jonas Rebamontan <a href="tel:+353719662012" style="color:#1d4ed8;font-weight:600;">071 966 2012</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>&amp; Sacristy : <a href="tel:+353719662643" style="color:#1d4ed8;font-weight:600;">071 966 2643</a> 24hr Duty</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353868262643" style="color:#1d4ed8;font-weight:600;">086 826 2643</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:office@boyleparish.ie" target="_blank" rel="noopener noreferrer">office@boyleparish.ie</a> Offertory Collection amounted to € 1850.62 on</p>
+<p>Sunday 22nd November . Comhghair deas agus Fáilte: We extend our congratulations to Fr. Jonas who will become an Irish Citizen on</p>
+<p>Tuesday 1st December. This special occasion marks another chapter in his life and ministry here in Boyle.</p>
+<p>We wish him every blessing on this achievement and thank him for all he contributes to our parish community. ‘Binabati kita’. First Friday:</p>
+<p>Friday 4th December is First Friday of the month. Communion Calls: Fr. John will make his Communion Calls on</p>
+<p>Thursday 3rd and</p>
+<p>Friday 4th December. Fr. Jonas will make his Communion Calls on</p>
+<p>Friday 4th December. The Annual Appeal for the Society of St. Vincent de Paul : will take place next weekend</p>
+<p>Saturday 5th and</p>
+<p>Sunday 6th December 2026. Donations can be made through the church collection or online at <a href="http://www.ie/atstjosephsboyleappeal26" target="_blank" rel="noopener noreferrer">http://www.ie/atstjosephsboyleappeal26</a> or by phone to <a href="tel:+353818176176" style="color:#1d4ed8;font-weight:600;">0818176176</a> . Your donations are greatly appreciated and all funds raised are distributed locally.</p>
+<p>Our contact number is <a href="tel:+353879292627" style="color:#1d4ed8;font-weight:600;">087 - 9292627</a> . The collection will take place in Boyle Church . Advent Evening Prayer: ADVENT Evening Prayer (led by Patrick Oshie) will take place here in St. Joseph’s Church starting this</p>
+<p>Sunday 29th November and will continue each Sunday during Advent from 6 to 7 p.m.</p>
+<p>All are welcome. Boyle Musical Society&#x27;A Winter&#x27;s Tale&#x27; : SECOND DATE ADDED! Following the sell-out of&#x27;A Winter&#x27;s Tale&#x27; and due to popular demand, we have added a second date.</p>
+<p>The second show will take place on Sunday, December 6th in the Church of Ireland at 7.30pm. Tickets for the second concert are available from the following shops in Boyle.</p>
+<p>Taylor&#x27;s Jewellers on Bridge Street, Magee&#x27;s Fashion Shop on Main Street and the Boyle Pharmacy at Super Valu.</p>
+<p>Tickets are €20. The Cenacolo Community near knock (Eircode F12 WK74) : are holding their Annual Family Open Day on</p>
+<p>Saturday 5th and</p>
+<p>Sunday 6th December, commencing at 10 a.m.</p>
+<p>There will a live Nativity Play at 5 p.m. and refreshments at 6 p.m.</p>
+<p>All are welcome. Terry Fox Run: The final total for this year’s Terry Fox Run is an amazing €10,481.45 . This total includes €4660.85 raised by the p upils from Abbey Primary School.</p>
+<p>Thank you to Mr. Solan , Maura Casey and all staff and pupils for their amazing support once again . Thank you to each and everyone who supported this year’s event in any way it is greatly appreciated.</p>
+<p>All funds raised go to the Irish Cancer Society Research Fund.</p>
+<p>Thanking you once again Damian and Pauline Regan and family.</p>
+<p>Monday 10 a.m. Johnny and Chris Scanlon and Deceased Family</p>
+<p>Tuesday 10 a.m. Pat Hever Wednesday 10a Jim Joe and Kathleen Regan</p>
+<p>Thursday 10 a.m.</p>
+<p>Friday 10 a.m. 7.30 p.m. Thomas Kennedy Bea and Con Tansey John and Ester Murray Alice and Tom O’ Dowd John and Agnes O’Connor and Deceased Family Ann and Saran O’Connor and Deceased Family</p>
+<p>Saturday 10 a.m. Vigil 7.30 p.m. Patricia (Patsy) Quinlan (Months Mind) James, Margaret and Willie Clarke</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-maugherow" data-parish-name="Maugherow"><h2 class="ocr-parish-name">Maugherow</h2><p class="ocr-parish-date">29/11/2026</p></header>
+<p class="page-label">Page 2</p>
+<p>First Sunday of Advent</p>
+<p>Sunday 29th November 2026 ST. COLMCILLE’S, /ST PATRICK’S We Remember and Pray for those whose anniversaries occur at this time</p>
+<p>Sun 29th Nov 12.00 noon: Deceased members of the Carway family Raughley.</p>
+<p>Sun 6th Dec 12.00 noon: 1. John Herity and his parents Annie &amp; Pat, Ardtrasna. 2. Anthony Mitchell, Doonowney. Thought for the Week</p>
+<p>Today we begin Advent, a season of hope and preparation.</p>
+<p>The readings call us to stay awake, readying our hearts for Christ&#x27;s coming-both at Christmas and at the end of time.</p>
+<p>As we light the Advent wreath, let its growing light symbolise our growing readiness for Jesus.</p>
+<p>May the Eucharist strengthen us to live as his light in the world, ready for his return.</p>
+<p>Season of Advent Confession every Saturday from 4 - 4.30pm in St. Colmcille’s, Rathcormac Feast of the Immaculate Conception</p>
+<p>Friday 8th December - Holy Day of Obligation</p>
+<p>Mon 7th Dec Vigil Mass 7pm - St Colmcille’s</p>
+<p>Tue 8th Dec Mass 10.30am - St Colmcille’s Mass 12 Noon - St Patrick&#x27;s 1st Friday of the Month,</p>
+<p>Friday 4th December. Calls to the sick and housebound will take place during the week (Fr Tom will telephone to check if you are comfortable to receive a visit) Mass : in St Colmcille’s, Rathcormac at 10.00am and 7pm Mass in Maugherow The PPC November meeting discussed the following items: the upcoming carol service on 15th Dec, ways to encourage parishioners to become more involved, and the provision of col- lapsible chairs for large attendances at some Masses.</p>
+<p>The upgrade of the external PA system outside of the church and the erection of the crib and Christmas lights for the 8th December.</p>
+<p>The Way of Gentleness A faith enrichment journey for Advent — Mondays 30th November; 7th December, and 14th December at 8pm at St. Patrick’s Church, Strandhill, Co. Sligo.</p>
+<p>Online attendance also at: churchservices — There is Adoration of the Blessed Sacrament in St. Colmcille&#x27;s Church every Sunday from 4-5pm. All welcome.</p>
+<p>Further to Church Gate Collection on</p>
+<p>Sunday 8th November for Epilepsy Ireland €227.71 was collected. Many thanks to everyone who contributed</p>
+<p>Advent for Young Adults Advent — Hope in the Waiting is the title of a series of four evenings in the month of Dec for young adults at St. Joseph’s Young Adult Community, Tem-ple St, Sligo.</p>
+<p>The evening event will take place on Tuesdays 1st, 8th, 15th and 22nd De- cember at 7pm. This Tuesday&#x27;s evening is led by Colette Furlong.</p>
+<p>All welcome. To register: <a href="mailto:youth@achonryelphin.ie" target="_blank" rel="noopener noreferrer">youth@achonryelphin.ie</a></p>
+<p>A Christmas Craft Fair &amp; Cake Sale will be held in Maugherow Hall on</p>
+<p>Sunday 13th De- cember from 11am to 2pm in aid of Maugherow National School.</p>
+<p>There will be homemade cakes, apple tarts, Christmas puddings, mince pies, buns, cookies, bread, scones &amp; tray bakes.</p>
+<p>Also on sale will be a selection of handmade Christmas craft items, good quality used toys &amp; much more.</p>
+<p>Please come along and support us. We look forward to seeing you for a cup of tea or coffee.</p>
+<p>Christmas Car Wash St Patrick&#x27;s National School Maugherow parents association will have a Christmas Car Wash fundraiser on</p>
+<p>Sunday 20th December at Roasted &amp; Toasted Cashel- garron (across from Henry&#x27;s Restaurant).</p>
+<p>The Car Wash will be open from 10am to 3pm on the day.</p>
+<p>Your support will be greatly appreciated.</p>
+<p>One Day Advent Retreat Takes place at Father Peyton Centre, Attymass on Saturday, De- cember 5th beginning at 11am and concluding at 4.30pm. The day includes spiritual talks, re- flection, quiet time, rosary and Mass.</p>
+<p>The cost is €25, which includes tea, coffee on arrival &amp; light lunch.</p>
+<p>Booking is essential.</p>
+<p>For enquiries and booking, contact Fina <a href="tel:+3539645374" style="color:#1d4ed8;font-weight:600;">096 45374</a> / <a href="tel:+353876816821" style="color:#1d4ed8;font-weight:600;">087 681 6821</a>.</p>
+<p>Visit Santa&#x27;s Funderland at Feeney’s Garden Centre on the 5th,6th,12th,13th and 19th of December, from 4.00 p.m to 7.00 p.m.</p>
+<p>Just call in or prebook a place at <a href="tel:+353719193555" style="color:#1d4ed8;font-weight:600;">0719193555</a> . All pro- ceeds go to Shout, Sligo Hospital oncology Unit Trust.</p>
+<p>Come Away to a Quiet Place.</p>
+<p>Four-day residential Advent retreat at the Retreat Village, Knock Shrine from 7th to 11th De- cember offers space to step away from the busyness of our preparations for Christmas and spend time in peaceful surroundings.</p>
+<p>Further information: John Farrelly (086) 010 8623 / email <a href="mailto:retreatvillage@knockshrine.ie" target="_blank" rel="noopener noreferrer">retreatvillage@knockshrine.ie</a> Patrick Feeney live in concert:</p>
+<p>A candlelit evening of Gospel Music with Patrick Feeney will take place in St Patricks Church Maugherow on</p>
+<p>Fri 11th Dec at 7.30pm. Enjoy uplifting and inspirational music in a beautiful setting of a candlelit church as we celebrate the Christmas season together.</p>
+<p>All proceeds will support Maugherow Hall and Church improvements.</p>
+<p>Afterwards Guests are warmly invited to Maugherow Hall for tea, coffee and festive refreshments.</p>
+<p>Tickets available on Eventbrite and also in Dunleaveys shop and Carney Checkout or by contacting any of the company directors of Maugherow Ballinfull Community Partnership CLG.</p>
+<p>Christmas Reconciliation Service Sligo Cluster of Parishes Reconciliation Service for Christmas will take place at Holy Cross Friary, Sligo on 16th December at 7.30pm. Short in- troduction, music and many priests available for individual Confession.</p>
+<p>Please come along as Contact Details: | Parish Phone Numbers - <a href="tel:+353719142779" style="color:#1d4ed8;font-weight:600;">071 9142779</a></p>
+<p>Mobile <a href="tel:+353872457011" style="color:#1d4ed8;font-weight:600;">087 2457011</a> . <a href="mailto:E-mail.drumcliffrathc@gmail.com" target="_blank" rel="noopener noreferrer">E-mail.drumcliffrathc@gmail.com</a> Parish Secretary hours: Tues &amp; Thurs 9am - 2pm</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-sligo-cathedral" data-parish-name="Sligo Cathedral"><h2 class="ocr-parish-name">Sligo Cathedral</h2><p class="ocr-parish-date">29/11/2026</p></header>
+<p class="page-label">Page 3</p>
+<p>The Rosary is recited in Sligo Cemetery this Sunday in the new part of the cemetery at 3:00PM to pray for all of the faithful departed.</p>
+<p>The Padre Pio Hour will be held in the Cathedral next Friday, 4th December.</p>
+<p>The Rosary will be recited at 6.30pm which will be followed by Holy Mass at 7.00pm and Benediction.</p>
+<p>All are welcome. The Cathedral Parish Advent Mission will be on the 7th, 8th and 9th of December and will be led by Sr Kathryn Press of Waterford and Lismore Diocese.</p>
+<p>The theme this year is “Jesus, Mary and Joseph.” Sligo Cluster of Parishes : Reconciliation Service at the Holy Cross Friary on the 16th December at 7.30pm. All are welcome.</p>
+<h3 class="b-head">Parish Office</h3>
+<p>All Anniversary Masses are to be booked through the parish office Monday — Friday 9am to 5pm <a href="tel:+353719162670" style="color:#1d4ed8;font-weight:600;">071 9162670</a>. First Friday Calls: If anyone would like to receive a house call on the First Friday of each month, please kindly contact the Parish Office on <a href="tel:+353719162670" style="color:#1d4ed8;font-weight:600;">071 9162670</a> . Parish Shop: The Parish Shop at the back of the Cathedral is open on Saturdays &amp; Sundays from 11am to 2pm.</p>
+<h3 class="b-head">Sunday Collection</h3>
+<p>Income 22nd November - €3,430 Parish Expenditure - €7,234 (Oil €3,454) You can also scan the QR Code to make a donation.</p>
+<p>Thank you for your on-going contributions, we deeply appreciate your continued financial support.</p>
+<p>Tap donation system at the back of the Cathedral for donations.</p>
+<p>FROM THE Advent for Young Adults: Advent – Hope in the Waiting is the title of a series of four evenings in the month of December for young adults at St. Joseph’s Young Adult Community, Temple St, Sligo.</p>
+<p>The evening event will take place on Tuesdays 1st, 8th, 15th and 22nd December at 7pm. This Tuesday’s evening is led by Colette Furlong.</p>
+<p>All welcome. To register: <a href="mailto:youth@achonryelphin.ie" target="_blank" rel="noopener noreferrer">youth@achonryelphin.ie</a> Advent at Fr Peyton Centre, Attymass, Ballina Co. Mayo F26 X884 : Guided Prayer Afternoon - Thursday, December 10th from 2pm to 4.30pm. The afternoon will include: rosary, meditation, silent time and Mass.</p>
+<p>One Day Advent Retreat - Saturday December 5th from 11am to 4.30pm. The day includes: spiritual talks, reflection, quiet time, rosary and Mass.</p>
+<p>The cost is €25, which includes tea, coffee on arrival &amp; light lunch.</p>
+<p>Booking is essential. For information on both events, contact: Fina <a href="tel:+3539645374" style="color:#1d4ed8;font-weight:600;">096 45374</a> / <a href="tel:+353876816821" style="color:#1d4ed8;font-weight:600;">087 681 6821</a></p>
+<p>The Way of Gentleness A faith enrichment journey for Advent – Mondays 30th November; 7th December, and 14th December at 8pm at St. Patrick’s Church, Strandhill, Co. Sligo.</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>FIRST SUNDAY OF ADVENT Cathedral Mass Times Monday —Thursday 8.00am &amp; 10.30am Friday &amp;</p>
+<p>Saturday 10.30am &amp; 7.00pm Saturday Vigil Mass at 7pm Sunday at 8.30am, 10.30am, 12 Noon &amp; 7pm Confessions Saturday 2pm-4pm Tap donation system now operational at the back of the Cathedral.</p>
+<p>Please take both the newsletter and missalette home.</p>
+<p>Thank you. CATHEDRAL OF THE IMMACULATE CONCEPTION , SLIGO NEWSLETTER</p>
+<p>Sunday 29th November 2026</p>
+<hr>
+<p class="page-label">Page 5</p>
+<p>Stay Awake, Be Prepared and Get Ready… Today, we begin the great Season of Advent.</p>
+<p>There are two messages that we will hear over the next four weeks.</p>
+<p>One message and set of values will come to us from the media and the shops.</p>
+<p>We will be told that we will have to move faster, stay busy, queue lo nger in the shops and spend more money on those ‘must have’ presents so that we will have the ‘perfect’ Christmas, as if such a thing exists.</p>
+<p>We will be told and sold the idea that unless we buy more and surround ourselves with all the trappings of Christmas, we won’t be happy.</p>
+<p>This most definitely is ‘fake news.’ However there is a very different message and set of values that will be offered to us through the Gospels, the prayers and the liturgy of Advent.</p>
+<p>We are being asked to prepare a way for the Lord, to stay awake, to make a straight a path for the Lord and toget ourselves ready to celebrate the birth of Jesus.</p>
+<p>This is most definitely is ‘Good News! Waiting is not something that we are usually good at these days.</p>
+<p>Our modern world tells us to move faster in so many ways.</p>
+<p>We have smart phones, emails and microwave ovens that all ‘help’ us to get through our busy days.</p>
+<p>However Advent asks each of us to do very opposite.</p>
+<p>During these sacred days of preparation, we are being asked to take some time to be still and silent as we prepare ourselves deeply for the Christmas.</p>
+<p>If we gettoo caught up in the shopping and spending, there is the danger that we will miss what Advent is really about.</p>
+<p>This is what the call to ‘stay awake’ means.</p>
+<p>We are asked not to miss the next four weeks of Advent.</p>
+<p>We are asked to prepare and getre ady as best we can as followers of Jesus.</p>
+<p>It would be so sad, that if after the shopping and all the other preparations we missed Advent and its joyful and hopeful message.</p>
+<p>In what ways can I prepare a way for the Lord this Advent as I get ready to celebrate the birth of Jesus at Christmas?</p>
+<p>Michael Moore, OMI Missionary Oblates of Mary Immaculate St. Andrew, Apostle (Feast) 8am Mass: Special Intention 10.30am Mass : Deceased members of the Adams &amp; Curran families (Anniversary) 8am Mass: Special Intention 10.30am Mass : Patrick, Margaret &amp; Bertie Gorman (Anniversary) 8am Mass: Special Intention 10.30am Mass : George Gethins (Anniversary) TODAY - First Sunday of Advent 1st Week of Advent,</p>
+<p>Monday 30th November 1st Week of Advent,</p>
+<p>Tuesday 1st December 1st Week of Advent,</p>
+<p>Wednesday 2nd December</p>
+<hr>
+<p class="page-label">Page 6</p>
+<p>St. Francis, Xavier, Priest (Memorial) 8am Mass: Special Intention 10.30am Mass : Martin Morch Sweeney (Anniversary) St. John Damascene, Priest &amp; Doctor of the Church (Optional Memorial) 10.30am Mass: Joey Murphy (Anniversary) 7.00pm Mass: Deceased members of Feeney &amp; McGauran families (Anniversary) 10.30am Mass 7.00pm Mass Your prayers are kindly asked for the repose of the souls of: May God grant them eternal rest in His HEAVENLY KINGDOM, and comfort and console their families and friends.</p>
+<p>If you would like to donate to the Cathedral Parish please make cheques payable to the following A. I. B. bank account: Elphin Diocese Cathedral No.1 Parish account . THANK YOU for your support of our Parish and Cathedral.</p>
+<h3 class="b-head">REST IN PEACE</h3>
+<h3 class="b-head">Parish Office</h3>
+<p>Hours Monday to Thursday: 9:30am-5pm &amp; Friday: 9:30am-4pm <a href="tel:+353719162670" style="color:#1d4ed8;font-weight:600;">071 9162670</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:info@sligocathedral.ie" target="_blank" rel="noopener noreferrer">info@sligocathedral.ie</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:info@sligocathedral.ie" target="_blank" rel="noopener noreferrer">info@sligocathedral.ie</a> Restoration Fund website: <a href="https://www.saveaslate.com" target="_blank" rel="noopener noreferrer">www.saveaslate.com</a> Join us online with live WEB STREAMING on our website: <a href="https://www.sligocathedral.ie" target="_blank" rel="noopener noreferrer">www.sligocathedral.ie</a> 1st Week of Advent,</p>
+<p>Thursday 3rd December 1st Week of Advent,</p>
+<p>Friday 4th December 1st Week of Advent,</p>
+<p>Saturday 5th December Sunday Readings for 6th December 1st Reading: Is 40:1-5, 9-11; 2nd Reading: 2 Pt 3:8-14; Gospel: Mk 1:1-8. This week’s Newsletter is not sponsored .</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>
