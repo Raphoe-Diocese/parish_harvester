@@ -13,7 +13,7 @@ def test_sunday_stitch_uses_one_snapshot_and_one_guard():
     stitch = workflow
 
     snapshot = "- name: Snapshot parish_status before merge"
-    guard = "- name: Guard ok count (block big drop)"
+    guard = "- name: Check publication coverage"
     merge = "- name: Merge slices, status, mega PDFs"
 
     assert stitch.count(snapshot) == 1
@@ -31,7 +31,7 @@ def test_blocked_stitch_preserves_candidate_without_approving_it_for_ocr():
     stitch = workflow[workflow.index("  stitch:"):]
 
     candidate = "- name: Preserve unapproved stitch candidate"
-    guard = "- name: Guard ok count (block big drop)"
+    guard = "- name: Check publication coverage"
     candidate_name = "harvest-diagnostic-candidate-${{ github.run_id }}"
 
     assert stitch.count(candidate) == 1
@@ -39,7 +39,9 @@ def test_blocked_stitch_preserves_candidate_without_approving_it_for_ocr():
     assert stitch.index(candidate) < stitch.index(guard)
     assert candidate_name in stitch
     assert "Bulletins/all_bulletins_*.pdf" in stitch
-    assert "mega_pdf/*_mega_bulletin.pdf" in stitch
+    assert "_approved_mega/*_mega_bulletin.pdf" in stitch
+    assert "--diocese-mega-dir _approved_mega" in stitch
+    assert stitch.index(guard) < stitch.index("- name: Upload mega PDF artifacts")
     assert "Bulletins/report.json" in stitch
     assert "parishes/parish_status.json" in stitch
     assert "retention-days: 14" in stitch[stitch.index(candidate) : stitch.index(guard)]

@@ -71,9 +71,11 @@ def main() -> int:
         type=Path,
     )
     parser.add_argument("--mega", action="store_true")
+    parser.add_argument("--diocese-mega-dir", type=Path)
     args = parser.parse_args()
 
     reports: list[dict] = []
+    slice_parishes: dict[str, set[str]] = {}
     consecutive = _load_json(args.consecutive)
     copied = 0
     for path in _find_slice_reports(args.slices_dir):
@@ -81,6 +83,16 @@ def main() -> int:
         if not src:
             continue
         reports.append(src)
+        if args.diocese_mega_dir is not None:
+            artifact = path.relative_to(args.slices_dir).parts[0]
+            if not artifact.startswith("harvest-slice-"):
+                raise ValueError(f"Cannot identify diocese for {path}")
+            diocese = artifact.removeprefix("harvest-slice-")
+            slice_parishes[diocese] = {
+                str(item["parish"])
+                for item in src.get("downloaded") or []
+                if isinstance(item, dict) and item.get("parish")
+            }
         copied += _copy_current_pdfs(path, args.current_dir)
         keys = set()
         for section in ("downloaded", "html_links", "skipped", "failed", "stale_rejected"):
@@ -158,6 +170,23 @@ def main() -> int:
             target=target,
             mega_excludes_path=Path("parishes/mega_excludes.json"),
         )
+        if args.diocese_mega_dir is not None:
+            args.diocese_mega_dir.mkdir(parents=True, exist_ok=True)
+            for diocese, keys in sorted(slice_parishes.items()):
+                diocese_stubs = [stub for stub in stubs if stub.key in keys]
+                if not diocese_stubs:
+                    continue
+                short = diocese.removesuffix("_diocese")
+                contacts = Path("parishes") / f"{diocese}_contacts.json"
+                stitch_mega_pdf(
+                    diocese_stubs,
+                    current_dir=args.current_dir,
+                    bulletins_dir=args.report_json.parent,
+                    target=target,
+                    contacts_path=contacts,
+                    mega_excludes_path=Path("parishes/mega_excludes.json"),
+                    output_path=args.diocese_mega_dir / f"{short}_mega_bulletin.pdf",
+                )
     print(f"Merged {len(reports)} diocese reports → {args.report_json} ({copied} PDFs)")
     return 0
 

@@ -746,7 +746,7 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          python scripts/merge_diocese_harvests.py --slices-dir _slices --mega
+          python scripts/merge_diocese_harvests.py --slices-dir _slices --mega --diocese-mega-dir _approved_mega
           # Fill blank ok dates from the merged PDFs, then rewrite status so
           # stitch does not keep the undated report rows. No tesseract here.
           python scripts/date_saved_bulletins.py
@@ -765,8 +765,8 @@ jobs:
             Bulletins/report.txt
             Bulletins/all_bulletins_*.pdf
             Bulletins/all_bulletins_*.pages.json
-            mega_pdf/*_mega_bulletin.pdf
-            mega_pdf/*_mega_bulletin.pages.json
+            _approved_mega/*_mega_bulletin.pdf
+            _approved_mega/*_mega_bulletin.pages.json
             parishes/parish_status.json
             docs/manifest.json
             docs/index.html
@@ -791,14 +791,13 @@ jobs:
             --max-drop-ratio 0.10 "${coverage_args[@]}"
 
       - name: Upload mega PDF artifacts
-        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: all-mega-bulletin-pdf
           path: |
-            mega_pdf/*_mega_bulletin.pdf
-            mega_pdf/*_mega_bulletin.pages.json
-          if-no-files-found: warn
+            _approved_mega/*_mega_bulletin.pdf
+            _approved_mega/*_mega_bulletin.pages.json
+          if-no-files-found: error
           retention-days: 30
 
       - name: Upload Bulletins artifact
@@ -820,7 +819,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f Bulletins/report.json Bulletins/report.txt Bulletins/dashboard.html docs/manifest.json docs/index.html docs/dioceses/ 2>/dev/null || true
           # S2: do not commit PDFs — artifacts + GitHub Release carry the binaries.
-          git add -f docs/mega_pdf/*.pages.json 2>/dev/null || true
+          git add -f docs/mega_pdf/*.pages.json docs/mega_pdf/*_mega_bulletin_p1.jpg 2>/dev/null || true
           git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ℹ️  No staged changes — skipping commit."
@@ -838,7 +837,7 @@ jobs:
           DATE=$(python -c "import json; print(json.load(open('Bulletins/report.json')).get('target_date','unknown'))")
           TAG="bulletins-${DATE}"
           shopt -s nullglob
-          files=(mega_pdf/*_mega_bulletin.pdf)
+          files=(_approved_mega/*_mega_bulletin.pdf)
           if [ ${#files[@]} -eq 0 ]; then
             echo "No mega PDFs to release"
             exit 0
