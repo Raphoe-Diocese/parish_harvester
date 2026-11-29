@@ -42,7 +42,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Download mega PDF artifacts from harvest run
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Harvest Parish Bulletins'
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.path == '.github/workflows/harvest.yml'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
@@ -53,7 +53,7 @@ jobs:
           merge-multiple: true
 
       - name: Download harvest docs snapshot from harvest run
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Harvest Parish Bulletins'
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.path == '.github/workflows/harvest.yml'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
@@ -64,7 +64,7 @@ jobs:
           merge-multiple: true
 
       - name: Download OCR docs snapshot from OCR run
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Generate OCR bulletin viewers'
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.path == '.github/workflows/ocr-bulletin.yml'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
@@ -194,7 +194,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id || '' }}
           HARVEST_CONCLUSION: ${{ github.event.workflow_run.conclusion || '' }}
-          TRIGGERING_WORKFLOW: ${{ github.event.workflow_run.name || '' }}
+          TRIGGERING_WORKFLOW: ${{ github.event.workflow_run.path || '' }}
         run: |
           set -euo pipefail
           mkdir -p mega_pdf
@@ -221,7 +221,7 @@ jobs:
 
           shopt -s nullglob
           pdfs=(mega_pdf/*_mega_bulletin.pdf)
-          if [ "${EVENT_NAME}" = "workflow_run" ] && [ "${TRIGGERING_WORKFLOW}" = "Harvest Parish Bulletins" ] && [ ${#pdfs[@]} -eq 0 ]; then
+          if [ "${EVENT_NAME}" = "workflow_run" ] && [ "${TRIGGERING_WORKFLOW}" = ".github/workflows/harvest.yml" ] && [ ${#pdfs[@]} -eq 0 ]; then
             echo "::warning::No mega PDF artifacts from harvest run ${WORKFLOW_RUN_ID:-unknown} (conclusion: ${HARVEST_CONCLUSION:-n/a}) — deploying diocese pages without fresh mega PDFs."
           elif [ "${#pdfs[@]}" -gt 0 ]; then
             echo "Mega PDFs staged for Pages:"
