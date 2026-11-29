@@ -1,0 +1,21 @@
+:is(#ocr-panel, #ocr-text) .ocr-parish {
+  max-width: 70ch;
+  margin: 0 auto 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #bacdca;
+}
+:is(#ocr-panel, #ocr-text) .ocr-parish h2 {
+  margin: 0 0 .7rem;
+  line-height: 1.25;
+}
+:is(#ocr-panel, #ocr-text) .ocr-parish p {
+  margin: 0 0 .75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#ocr-panel:has(.ocr-pending) {
+  height: auto !important;
+  min-height: 0 !important;
+}
+#ocr-panel .ocr-pending { margin: 0; }
+#panel-ocr:has(.ocr-pending) .ocr-open-text { display: none; }

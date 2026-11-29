@@ -261,6 +261,26 @@ jobs:
 
           python3 -c "from pathlib import Path; from harvester.diocese_intro import refresh_published_diocese_intros; refresh_published_diocese_intros(Path('_site'))"
 
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          site = Path("_site")
+          pages = list((site / "dioceses").glob("*/index.html"))
+          pages += list((site / "bulletins").glob("*-ocr.html"))
+          for page in pages:
+              source = page.read_text(encoding="utf-8")
+              if 'id="ocr-panel"' not in source and 'id="ocr-text"' not in source:
+                  continue
+              source = source.replace("</head>", '<link rel="stylesheet" href="/assets/ocr-reader.css">\n</head>', 1)
+              source = re.sub(
+                  r'<pre[^>]*>We(?:&#x27;|\')re still collecting OCR text for this diocese\. Check back next Sunday\.</pre>',
+                  '<p class="ocr-pending">Searchable text is unavailable for this issue. The original PDF is available above.</p>',
+                  source,
+              )
+              page.write_text(source, encoding="utf-8")
+          PY
+
           mkdir -p _site/extension
           # Zip the files inside extension/, not the folder itself.
           # Brave Update needs manifest.json at the zip root. Packing
