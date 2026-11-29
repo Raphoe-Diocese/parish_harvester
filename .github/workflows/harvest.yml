@@ -68,9 +68,9 @@ permissions:
 # One-diocese runs use their own groups and cannot cancel or block a full run.
 # The explicit [replace-harvest] marker is reserved for a forensic replacement
 # run when an already queued/running full harvest uses known-broken code.
-# Each matrix diocese commits its own output; stitch merges any failed pushes.
+# The matrix stages outputs and stitch is the only full-harvest publisher.
 concurrency:
-  group: ${{ github.event_name == 'schedule' && 'harvest-full-matrix' || (github.event.inputs.target_parish != '' && format('harvest-parish-{0}', github.event.inputs.target_parish)) || (github.event.inputs.diocese != 'all' && format('harvest-diocese-{0}', github.event.inputs.diocese)) || 'harvest-full-matrix' }}
+  group: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'harvest-full-matrix' || (github.event.inputs.target_parish != '' && format('harvest-parish-{0}', github.event.inputs.target_parish)) || ((github.event.inputs.diocese || 'all') != 'all' && format('harvest-diocese-{0}', github.event.inputs.diocese)) || 'harvest-full-matrix' }}
   cancel-in-progress: >-
     ${{
       (github.event_name == 'workflow_dispatch' && github.event.inputs.target_parish != '') ||
@@ -652,39 +652,8 @@ jobs:
           python scripts/date_saved_bulletins.py
           python -c "from harvester.parish_status import write_parish_status; write_parish_status()"
 
-      - name: Commit this diocese now
-        if: steps.harvest_run.outcome == 'success'
-        env:
-          HARVEST_DIOCESE: ${{ matrix.diocese }}
-        run: |
-          set -euo pipefail
-          SHORT="${HARVEST_DIOCESE%_diocese}"
-          mkdir -p docs/mega_pdf
-          if [ -f "mega_pdf/${SHORT}_mega_bulletin.pdf" ]; then
-            INDEX="mega_pdf/${SHORT}_mega_bulletin.pages.json"
-            if [ ! -f "${INDEX}" ]; then
-              echo "::error::Missing page index for ${SHORT}_mega_bulletin.pdf; refusing to publish an OCR-incomplete bulletin."
-              exit 1
-            fi
-            cp -f "mega_pdf/${SHORT}_mega_bulletin.pdf" "docs/mega_pdf/${SHORT}_mega_bulletin.pdf"
-            cp -f "${INDEX}" "docs/mega_pdf/${SHORT}_mega_bulletin.pages.json"
-          fi
-          if [ -f "mega_pdf/${SHORT}_mega_bulletin_p1.jpg" ]; then
-            cp -f "mega_pdf/${SHORT}_mega_bulletin_p1.jpg" "docs/mega_pdf/${SHORT}_mega_bulletin_p1.jpg"
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f Bulletins/report.json Bulletins/report.txt parishes/parish_status.json parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json 2>/dev/null || true
-          git add -f "mega_pdf/${SHORT}_mega_bulletin.pdf" "docs/mega_pdf/${SHORT}_mega_bulletin.pdf" 2>/dev/null || true
-          git add -f "mega_pdf/${SHORT}_mega_bulletin.pages.json" "docs/mega_pdf/${SHORT}_mega_bulletin.pages.json" 2>/dev/null || true
-          git add -f "mega_pdf/${SHORT}_mega_bulletin_p1.jpg" "docs/mega_pdf/${SHORT}_mega_bulletin_p1.jpg" 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "No changes for ${HARVEST_DIOCESE}"
-            exit 0
-          fi
-          git commit -m "chore: harvest ${HARVEST_DIOCESE} $(date +%Y-%m-%d) [skip ci]"
-          python scripts/push_harvest_results.py --remote origin --branch main --target-parish "" --diocese "${HARVEST_DIOCESE}" --attempts 8
-
+      # Full-harvest slices stay private to the run until the combined
+      # coverage check passes. Manual single-diocese runs use the harvest job.
       - name: Upload diocese slice
         if: steps.harvest_run.outcome == 'success'
         uses: actions/upload-artifact@v4
@@ -731,9 +700,11 @@ jobs:
           merge-multiple: false
 
       - name: Verify adequate harvest slices before publishing
+        id: slices
         run: |
           set -euo pipefail
           python - <<'PY'
+          import os
           from pathlib import Path
           # One failed runner should not discard all good diocese results;
           # a widespread outage must never replace the published bulletin.
@@ -746,12 +717,17 @@ jobs:
               raise SystemExit(f"::error::Only {count}/{expected} slices; aborting incomplete full publication")
           if count < expected:
               print(f"::warning::{expected-count} diocese slice(s) missing. Publishing with coverage guard; check failed matrix jobs.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"complete={str(count == expected).lower()}", file=output)
           PY
 
       - name: Snapshot parish_status before merge
         run: |
           set -euo pipefail
           mkdir -p _guard
+          if [ -f docs/manifest.json ]; then
+            cp docs/manifest.json _guard/published_manifest.json
+          fi
           if [ -f parishes/parish_status.json ]; then
             cp parishes/parish_status.json _guard/parish_status_before.json
           else
@@ -798,15 +774,21 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Guard ok count (block big drop)
+      - name: Check publication coverage
         env:
+          COMPLETE_MATRIX: ${{ steps.slices.outputs.complete == 'true' && needs.diocese.result == 'success' }}
           PYTHONPATH: ${{ github.workspace }}
         run: |
           set -euo pipefail
+          coverage_args=()
+          if [ "$COMPLETE_MATRIX" = "true" ]; then
+            coverage_args+=(--complete-matrix)
+          fi
           python scripts/guard_ok_count.py \
             --previous _guard/parish_status_before.json \
             --new parishes/parish_status.json \
-            --max-drop-ratio 0.10
+            --published-manifest _guard/published_manifest.json \
+            --max-drop-ratio 0.10 "${coverage_args[@]}"
 
       - name: Upload mega PDF artifacts
         continue-on-error: true
