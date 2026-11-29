@@ -365,6 +365,8 @@ def main() -> int:
         prune_inactive_consecutive_failures()
         update_stale_bulletins(all_results, target=target)
 
+    matrix_slice = os.environ.get("HARVEST_MATRIX_SLICE") == "1"
+
     # Generate combined report (across all dioceses)
     print("\n── Report ──────────────────────────────────────────────────")
     # Use first diocese for contacts lookup when running a single diocese
@@ -429,7 +431,7 @@ def main() -> int:
         )
         print(f"  📄 Report JSON : {REPORT_JSON} (patched for {target_parish_key})")
         print(f"  📄 Report TXT  : {REPORT_TXT}")
-    elif args.diocese != "all":
+    elif args.diocese != "all" and not matrix_slice:
         # One diocese (or a named subset) must MERGE into the existing report.
         # A full rewrite here wiped Raphoe/Derry/etc to "0 of N found" after the
         # Cork-only harvest (Frank 24/09/2026).
@@ -449,6 +451,8 @@ def main() -> int:
         )
         print(f"  📄 Report TXT  : {REPORT_TXT}")
     else:
+        # Matrix slices report only their own results. Including the shared
+        # report lets another slice overwrite newly fetched parish rows.
         generate_report(
             all_results,
             raw_dir=RAW_DIR,
