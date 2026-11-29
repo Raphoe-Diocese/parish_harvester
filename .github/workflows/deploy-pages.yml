@@ -259,6 +259,8 @@ jobs:
             cp -a mega_pdf/. _site/mega_pdf/
           fi
 
+          python3 -c "from pathlib import Path; from harvester.diocese_intro import refresh_published_diocese_intros; refresh_published_diocese_intros(Path('_site'))"
+
           mkdir -p _site/extension
           # Zip the files inside extension/, not the folder itself.
           # Brave Update needs manifest.json at the zip root. Packing

@@ -292,3 +292,30 @@ class StitcherMissingPageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_current_pdf_index_overrides_harvest_status(tmp_path):
+    from harvester.diocese_intro import load_mega_page_index
+
+    recipe_dir = tmp_path / "recipes" / "raphoe"
+    recipe_dir.mkdir(parents=True)
+    for key in ("included", "omitted"):
+        (recipe_dir / f"{key}.json").write_text(json.dumps({"display_name": key.title()}))
+    mega_dir = tmp_path / "mega_pdf"
+    mega_dir.mkdir()
+    (mega_dir / "raphoe_mega_bulletin.pages.json").write_text(json.dumps({
+        "date": "2026-11-29",
+        "parishes": {"included": {"display_name": "Included", "start_page": 1}},
+    }))
+    assert not load_mega_page_index(tmp_path, "raphoe", expected_week="2026-11-22")
+    index = load_mega_page_index(tmp_path, "raphoe", expected_week="2026-11-29")
+    summary = build_diocese_week_summary(
+        "raphoe",
+        recipes_root=recipe_dir.parent,
+        parish_status={"included": {"outcome": "stale"}, "omitted": {"outcome": "ok"}},
+        published_parishes=index,
+    )
+    assert (summary.found, summary.total) == (1, 2)
+    assert not summary.stale
+    assert [item.name for item in summary.missing] == ["Omitted"]
+    assert "Parishes missing from this week’s PDF" in render_diocese_intro_html(summary)

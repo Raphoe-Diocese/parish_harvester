@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Published parish counts
+
+- [ ] 2026-11-29 · Use the current PDF index for the introduction when available. Raphoe’s 29 November PDF contains 20 of 26 entries. Confirm the public introduction after deployment.
+
 ## Harvest hand-off to Pages
 
 - [ ] 2026-11-29 · Build the manifest from the current diocesan PDFs, publish the approved site snapshot, and copy approved PDFs and page indexes after checkout fallbacks. Verify on the next eligible deployment.

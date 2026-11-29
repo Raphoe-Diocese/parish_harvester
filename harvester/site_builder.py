@@ -1551,11 +1551,15 @@ def run(report_path: Path = REPORT_PATH, docs_dir: Path = DOCS_DIR) -> None:
             display_short = diocese.name.removesuffix(" Diocese").strip() or diocese.name
             if display_short == "Down and Connor":
                 display_short = "Down & Connor"
+            parish_page_index = load_mega_page_index(
+                docs_dir, diocese.key, expected_week=target_date or None
+            )
             week_summary = build_diocese_week_summary(
                 diocese.key,
                 diocese_display_name=diocese.name,
                 recipes_root=RECIPES_DIR,
                 parish_status_path=REPO_ROOT / "parishes" / "parish_status.json",
+                published_parishes=parish_page_index or None,
             )
             intro_html = render_diocese_intro_html(week_summary)
             render_diocese_raphoe_page(
@@ -1578,7 +1582,7 @@ def run(report_path: Path = REPORT_PATH, docs_dir: Path = DOCS_DIR) -> None:
                 headline=f"{display_short} Collated Bulletin",
                 internal_parish_hrefs=_internal_parish_hrefs(diocese.key, docs_dir),
                 intro_html=intro_html,
-                parish_page_index=load_mega_page_index(docs_dir, diocese.key),
+                parish_page_index=parish_page_index,
             )
             updated_label = format_uk_date(target_date) or target_date or "Coming soon"
         else:

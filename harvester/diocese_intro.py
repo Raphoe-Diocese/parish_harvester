@@ -1,6 +1,6 @@
 """Honest diocese-page intro: welcome, this-week counts, never-publish, stale.
 
-Counts come from recipes + parish_status. Never invent N of M, bishop
+Counts come from recipes and the current PDF index when available. Never invent N of M, bishop
 details, phones, or emails. Alias keys (Ballintra, Kilmacrenan) are
 folded into their canonical parish.
 """
@@ -8,6 +8,8 @@ folded into their canonical parish.
 from __future__ import annotations
 
 import json
+import re
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -33,6 +35,7 @@ class DioceseWeekSummary:
     total: int = 0
     never_publish: list[NamedLink] = field(default_factory=list)
     stale: list[NamedLink] = field(default_factory=list)
+    missing: list[NamedLink] = field(default_factory=list)
 
 
 # Site keys that do not map to their recipe/evidence stem by a plain
@@ -233,14 +236,14 @@ def build_diocese_week_summary(
     recipes_root: Path | None = None,
     parish_status: dict | None = None,
     parish_status_path: Path | None = None,
+    published_parishes: Collection[str] | None = None,
 ) -> DioceseWeekSummary:
     """Count this week's bulletins from recipes + parish_status.
 
     *total* is every distinct parish after alias collapse (including
     Facebook / link-only skip rows). Frank 29/09/2026 night: Ardagh is not
     "2/4" — the diocese has ~40 parishes; skip rows still belong in M.
-    *found* is ``outcome == ok`` only — never a made-up fraction. Skip rows
-    still list under never_publish for the Facebook/website note.
+    A current publication index takes precedence over the harvest status.
     """
     display = (diocese_display_name or "").strip() or (
         diocese_key.replace("_", " ").replace("-", " ").title() + " Diocese"
@@ -268,6 +271,9 @@ def build_diocese_week_summary(
         outcome = str((row or {}).get("outcome") or "").strip().lower()
         skipped = bool(recipe.get("skip")) or outcome == "skipped"
         summary.total += 1
+        if published_parishes is not None and key in published_parishes:
+            summary.found += 1
+            continue
         if skipped:
             contact = contacts.get(key) if isinstance(contacts.get(key), dict) else {}
             summary.never_publish.append(
@@ -282,12 +288,13 @@ def build_diocese_week_summary(
                 )
             )
             continue
-        if outcome == "ok":
+        if published_parishes is None and outcome == "ok":
             summary.found += 1
             continue
-        if outcome == "stale":
+        if published_parishes is not None or outcome == "stale":
             contact = contacts.get(key) if isinstance(contacts.get(key), dict) else {}
-            summary.stale.append(
+            unavailable = summary.missing if published_parishes is not None else summary.stale
+            unavailable.append(
                 NamedLink(
                     name=name,
                     url=share_url(
@@ -303,6 +310,7 @@ def build_diocese_week_summary(
 
     summary.never_publish.sort(key=lambda item: item.name.lower())
     summary.stale.sort(key=lambda item: item.name.lower())
+    summary.missing.sort(key=lambda item: item.name.lower())
     return summary
 
 
@@ -368,16 +376,30 @@ def render_diocese_intro_html(summary: DioceseWeekSummary) -> str:
             f"{_name_list_html(summary.stale, with_late_link=False)}"
             "</div>"
         )
+    if summary.missing:
+        parts.append(
+            '<div class="intro-stale">'
+            '<h3>Parishes missing from this week’s PDF</h3>'
+            '<p class="intro-stale-note">Check the parish links for their latest newsletters.</p>'
+            f'{_name_list_html(summary.missing, with_late_link=False)}'
+            '</div>'
+        )
     parts.append("</section>")
     return "\n".join(parts)
 
 
-def load_mega_page_index(docs_dir: Path, diocese_key: str) -> dict[str, int]:
+def load_mega_page_index(
+    docs_dir: Path, diocese_key: str, *, expected_week: str | None = None
+) -> dict[str, int]:
     """Map parish display names (and keys) to 1-based mega-PDF start pages."""
     stem = recipe_folder_name(diocese_key)
     path = Path(docs_dir) / "mega_pdf" / f"{stem}_mega_bulletin.pages.json"
     payload = _load_json(path)
-    parishes = payload.get("parishes") if isinstance(payload, dict) else None
+    if not isinstance(payload, dict) or (
+        expected_week is not None and payload.get("date") != expected_week
+    ):
+        return {}
+    parishes = payload.get("parishes")
     if not isinstance(parishes, dict):
         return {}
     out: dict[str, int] = {}
@@ -409,3 +431,41 @@ def lookup_internal_href(name: str, internal_hrefs: dict[str, str] | None) -> st
         if href:
             return href
     return None
+
+def refresh_published_diocese_intros(docs_dir: Path) -> None:
+    """Align the deployed introduction with the PDFs selected by Pages."""
+    manifest = _load_json(docs_dir / "manifest.json")
+    if not isinstance(manifest, dict) or not manifest.get("target_date"):
+        return
+    week = str(manifest["target_date"])
+    regions = manifest.get("dioceses") or {}
+    display_names = {
+        key.removesuffix("_diocese"): row.get("display_name", "")
+        for key, row in regions.items()
+        if isinstance(row, dict)
+    }
+    for page in sorted((docs_dir / "dioceses").glob("*/index.html")):
+        diocese = page.parent.name
+        published_parishes = load_mega_page_index(docs_dir, diocese, expected_week=week)
+        if not published_parishes:
+            continue
+        summary = build_diocese_week_summary(
+            diocese,
+            diocese_display_name=display_names.get(recipe_folder_name(diocese), ""),
+            published_parishes=published_parishes,
+        )
+        if not summary.total:
+            continue
+        html = page.read_text(encoding="utf-8")
+        # An older page may still be the only published version for a diocese.
+        if f"d={week}" not in html:
+            continue
+        refreshed = re.sub(
+            r'<section class="diocese-intro"[^>]*>.*?</section>',
+            lambda _match: render_diocese_intro_html(summary),
+            html,
+            count=1,
+            flags=re.DOTALL,
+        )
+        if refreshed != html:
+            page.write_text(refreshed, encoding="utf-8")
