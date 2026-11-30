@@ -688,10 +688,32 @@ MAX_VISION_PAGES_PER_PDF = 10
 MAX_MISTRAL_VISION_PAGES_PER_PDF = 80
 
 
-def vision_page_cap() -> int:
+# One failed Mistral call (no credit, bad key) marks Mistral off for the
+# rest of the OCR run, so 25 dioceses do not each wait on a dead provider.
+# Each diocese runs convert_bulletin.py in its own process, hence a file.
+MISTRAL_DISABLED_MARKER = Path(tempfile.gettempdir()) / "parishpress-mistral-disabled"
+
+
+def mistral_usable() -> bool:
     import os
 
-    if os.environ.get("MISTRAL_API_KEY"):
+    return bool(os.environ.get("MISTRAL_API_KEY")) and not MISTRAL_DISABLED_MARKER.exists()
+
+
+def mark_mistral_unusable(reason: str) -> None:
+    try:
+        MISTRAL_DISABLED_MARKER.write_text(reason[:500], encoding="utf-8")
+    except OSError:
+        pass
+
+
+def vision_page_cap() -> int:
+    """80 pages only when Mistral is actually usable.
+
+    Gemini's free tier has a small daily cap, so when Mistral is off the
+    fallback providers keep the old 10-page limit per diocese.
+    """
+    if mistral_usable():
         return MAX_MISTRAL_VISION_PAGES_PER_PDF
     return MAX_VISION_PAGES_PER_PDF
 

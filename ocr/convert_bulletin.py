@@ -1715,12 +1715,22 @@ def main():
     if pages_text is not None and vision_indexes and has_vision_keys:
         vision_pages = None
         sparse_provider = None
-        if mistral_api_key:
+        from ocr.sparse_page_ocr import (
+            MAX_VISION_PAGES_PER_PDF,
+            mark_mistral_unusable,
+            mistral_usable,
+        )
+
+        if mistral_usable():
             try:
                 vision_pages, sparse_provider = ocr_pages_with_mistral(pdf_file, vision_indexes)
             except Exception as e:
-                print(f"  Sparse-page Mistral OCR failed ({type(e).__name__}: {e}).")
+                print(f"::warning::Mistral OCR failed ({type(e).__name__}: {e}). Mistral is off for the rest of this run.")
+                mark_mistral_unusable(f"{type(e).__name__}: {e}")
                 vision_pages = None
+        if not vision_pages and len(vision_indexes) > MAX_VISION_PAGES_PER_PDF:
+            # Free fallbacks (Gemini, GitHub Models) keep the 10-page cap.
+            vision_indexes = vision_indexes[:MAX_VISION_PAGES_PER_PDF]
         if not vision_pages:
             try:
                 sparse_images = pdf_images_for_pages(pdf_file, vision_indexes)
@@ -1734,7 +1744,11 @@ def main():
     elif pages_text is None and native_all:
         print(f"{len(native_all)} sparse pages sent to vision")
 
-    if pages_text is None and mistral_api_key:
+    from ocr.sparse_page_ocr import mark_mistral_unusable, mistral_usable
+
+    if pages_text is None and mistral_api_key and not mistral_usable():
+        print("Mistral already failed earlier in this run — skipping it.")
+    elif pages_text is None and mistral_api_key:
         for attempt in (1, 2):
             label = "Trying" if attempt == 1 else "Retrying"
             print(f"{label} Mistral OCR (mistral-ocr-latest) on PDF ...")
@@ -1746,6 +1760,9 @@ def main():
                 break
             except Exception as e:
                 print(f"  Mistral OCR failed ({type(e).__name__}: {e}).")
+                if attempt == 2:
+                    print("::warning::Mistral OCR failed twice. Mistral is off for the rest of this run.")
+                    mark_mistral_unusable(f"{type(e).__name__}: {e}")
     elif pages_text is None:
         print("MISTRAL_API_KEY not set, skipping Mistral OCR ...")
 

@@ -114,3 +114,19 @@ class MistralSdkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MistralFailFastTests(unittest.TestCase):
+    def test_failed_mistral_drops_the_cap_back_to_ten(self):
+        from ocr import sparse_page_ocr as spo
+
+        spo.MISTRAL_DISABLED_MARKER.unlink(missing_ok=True)
+        try:
+            with patch.dict("os.environ", {"MISTRAL_API_KEY": "x"}):
+                self.assertTrue(spo.mistral_usable())
+                self.assertEqual(spo.vision_page_cap(), spo.MAX_MISTRAL_VISION_PAGES_PER_PDF)
+                spo.mark_mistral_unusable("402 Payment Required")
+                self.assertFalse(spo.mistral_usable())
+                self.assertEqual(spo.vision_page_cap(), spo.MAX_VISION_PAGES_PER_PDF)
+        finally:
+            spo.MISTRAL_DISABLED_MARKER.unlink(missing_ok=True)
