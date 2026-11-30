@@ -1,10 +1,10 @@
-# Run tests — run 46538101031
+# Run tests — run 46539147769
 
-- Title: Brain memory for site discovery; fix yearless dates in old upload fol…
-- Event: push · branch main · commit ebcfbc4e
-- Started: 2026-11-30T23:36:25Z · updated: 2026-11-30T23:38:37Z
+- Title: Fix: placeholder skip recipes still get the missed-week hub probe
+- Event: push · branch main · commit 4144acaa
+- Started: 2026-11-30T23:43:39Z · updated: 2026-11-30T23:45:58Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46538101031
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46539147769
 
 ## Jobs
 
