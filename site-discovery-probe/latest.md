@@ -1,10 +1,10 @@
-# Site discovery probe — run 46536627173
+# Site discovery probe — run 46538101107
 
-- Title: Add a dry-run site discovery probe; run it for Sunday 29/11
-- Event: push · branch main · commit 80fcdd9a
-- Started: 2026-11-30T23:26:25Z · updated: 2026-11-30T23:30:44Z
+- Title: Brain memory for site discovery; fix yearless dates in old upload fol…
+- Event: push · branch main · commit ebcfbc4e
+- Started: 2026-11-30T23:36:25Z · updated: 2026-11-30T23:40:24Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46536627173
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46538101107
 
 ## Jobs
 
