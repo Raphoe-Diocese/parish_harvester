@@ -264,8 +264,9 @@ def pdf_images_for_pages(pdf_path, indexes_0based):
 
 
 def ocr_selected_images_with_fallbacks(images):
-    """Gemini, then GitHub Models, then OpenAI — sparse pages only."""
+    """Gemini, then Groq, then GitHub Models, then OpenAI — sparse pages only."""
     gemini_api_key = os.environ.get("GEMINI_API_KEY")
+    groq_api_key = os.environ.get("GROQ_API_KEY")
     github_token = os.environ.get("GITHUB_TOKEN")
     openai_api_key = os.environ.get("OPENAI_API_KEY")
     if gemini_api_key:
@@ -273,7 +274,13 @@ def ocr_selected_images_with_fallbacks(images):
         try:
             return ocr_images_with_gemini(images)
         except Exception as e:
-            print(f"  Gemini OCR failed ({type(e).__name__}: {e}).")
+            print(f"::warning::Gemini OCR failed ({type(e).__name__}: {e}).")
+    if groq_api_key:
+        print("Sparse-page image OCR via Groq ...")
+        try:
+            return ocr_images_with_groq(images)
+        except Exception as e:
+            print(f"::warning::Groq OCR failed ({type(e).__name__}: {e}).")
     if github_token:
         print("Sparse-page image OCR via GitHub Models ...")
         try:
@@ -442,6 +449,84 @@ def ocr_images_with_gemini(images):
     return pages_text, "Gemini fallback"
 
 
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+# Groq retires preview models often; the first one that answers is used.
+# Override with GROQ_VISION_MODELS="model-a,model-b". Checked 30/11/2026
+# against console.groq.com/docs/vision.
+GROQ_VISION_MODELS = (
+    "qwen/qwen3.8-27b",
+    "qwen/qwen3.6-27b",
+    "meta-llama/llama-4-scout-17b-16e-instruct",
+)
+_THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.S | re.I)
+
+
+def _groq_models() -> list[str]:
+    raw = (os.environ.get("GROQ_VISION_MODELS") or "").strip()
+    if raw:
+        return [m.strip() for m in raw.split(",") if m.strip()]
+    return list(GROQ_VISION_MODELS)
+
+
+def _model_unavailable(exc: Exception) -> bool:
+    text = f"{type(exc).__name__} {exc}".lower()
+    return any(word in text for word in (
+        "model_not_found", "does not exist", "decommissioned", "not supported",
+        "invalid model", "notfounderror", "404",
+    ))
+
+
+def ocr_images_with_groq(images):
+    """Groq vision OCR (key: GROQ_API_KEY, from the GROQNOV2026 secret)."""
+    import time
+
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        raise RuntimeError("GROQ_API_KEY is not set.")
+    from openai import OpenAI
+
+    client = OpenAI(api_key=api_key, base_url=GROQ_BASE_URL)
+    models = _groq_models()
+    model_index = 0
+    pages_text = []
+    for i, image in enumerate(images, start=1):
+        print(f"  OCR on page {i}/{len(images)} via Groq ({models[model_index]}) ...", flush=True)
+        b64 = _image_to_base64_png(image)
+        text = None
+        attempts = 0
+        while text is None:
+            attempts += 1
+            try:
+                response = client.chat.completions.create(
+                    model=models[model_index],
+                    temperature=0,
+                    messages=[{
+                        "role": "user",
+                        "content": [
+                            {"type": "text", "text": OCR_PROMPT},
+                            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
+                        ],
+                    }],
+                )
+                text = response.choices[0].message.content or ""
+            except Exception as exc:
+                if _model_unavailable(exc) and model_index + 1 < len(models):
+                    model_index += 1
+                    print(f"  Groq model unavailable, trying {models[model_index]} ...")
+                    continue
+                if "429" in str(exc) and attempts < 4:
+                    time.sleep(15 * attempts)  # free-tier rate limit
+                    continue
+                raise
+        text = _THINK_BLOCK_RE.sub("", text)
+        lines = [
+            line for line in text.splitlines()
+            if line.strip() and not MARKDOWN_FENCE_PATTERN.match(line)
+        ]
+        pages_text.append(lines)
+    return pages_text, f"Groq {models[model_index]}"
+
+
 def ocr_images_with_github_models(images):
     """Run GitHub Models OCR across images (free in Actions) and return (pages_text, provider_summary)."""
     github_token = os.environ.get("GITHUB_TOKEN")
@@ -450,16 +535,18 @@ def ocr_images_with_github_models(images):
 
     from openai import OpenAI
 
+    # models.inference.ai.azure.com is the retired preview endpoint. The
+    # workflow must also grant ``permissions: models: read`` (added 30/11/2026).
     client = OpenAI(
         api_key=github_token,
-        base_url="https://models.inference.ai.azure.com",
+        base_url=os.environ.get("GITHUB_MODELS_BASE_URL", "https://models.github.ai/inference"),
     )
     pages_text = []
     for i, image in enumerate(images, start=1):
         print(f"  OCR on page {i}/{len(images)} via GitHub Models ...", flush=True)
         b64 = _image_to_base64_png(image)
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=os.environ.get("GITHUB_MODELS_OCR_MODEL", "openai/gpt-4o-mini"),
             messages=[
                 {
                     "role": "user",
@@ -1693,7 +1780,9 @@ def main():
     gemini_api_key = os.environ.get("GEMINI_API_KEY")
     github_token = os.environ.get("GITHUB_TOKEN")
     openai_api_key = os.environ.get("OPENAI_API_KEY")
-    has_vision_keys = bool(mistral_api_key or gemini_api_key or github_token or openai_api_key)
+    has_vision_keys = bool(
+        mistral_api_key or gemini_api_key or os.environ.get("GROQ_API_KEY") or github_token or openai_api_key
+    )
 
     if not has_vision_keys:
         print("No vision OCR keys set — trying Tier 0 text extraction only ...")

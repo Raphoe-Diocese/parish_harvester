@@ -13,10 +13,11 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-PROVIDERS = ("mistral", "gemini", "openai")
+PROVIDERS = ("mistral", "gemini", "groq", "openai")
 PROVIDER_LABELS = {
     "mistral": "Mistral",
     "gemini": "Gemini",
+    "groq": "Groq",
     "openai": "OpenAI",
 }
 TARGET_DIOCESES = 26
@@ -42,6 +43,8 @@ def provider_key(provider_used: str | None) -> str | None:
         return "mistral"
     if "gemini" in raw:
         return "gemini"
+    if "groq" in raw:
+        return "groq"
     if "openai" in raw:
         return "openai"
     return None

@@ -130,3 +130,40 @@ class MistralFailFastTests(unittest.TestCase):
                 self.assertEqual(spo.vision_page_cap(), spo.MAX_VISION_PAGES_PER_PDF)
         finally:
             spo.MISTRAL_DISABLED_MARKER.unlink(missing_ok=True)
+
+
+class GroqVisionTests(unittest.TestCase):
+    def test_retired_model_falls_through_and_think_blocks_are_removed(self):
+        from types import SimpleNamespace
+
+        from PIL import Image
+
+        import ocr.convert_bulletin as cb
+
+        calls = []
+
+        class Completions:
+            def create(self, model, **_kwargs):
+                calls.append(model)
+                if model == "qwen/qwen3.8-27b":
+                    raise RuntimeError("Error code: 404 - model_not_found")
+                msg = SimpleNamespace(content="<think>reading…</think>\n## Weekend Masses\nSaturday 6pm")
+                return SimpleNamespace(choices=[SimpleNamespace(message=msg)])
+
+        class FakeOpenAI:
+            def __init__(self, **_kwargs):
+                self.chat = SimpleNamespace(completions=Completions())
+
+        with patch.dict("os.environ", {"GROQ_API_KEY": "x", "GROQ_VISION_MODELS": ""}), \
+                patch("openai.OpenAI", FakeOpenAI):
+            pages, provider = cb.ocr_images_with_groq([Image.new("RGB", (40, 40), "white")])
+        self.assertEqual(calls, ["qwen/qwen3.8-27b", "qwen/qwen3.6-27b"])
+        self.assertEqual(pages, [["## Weekend Masses", "Saturday 6pm"]])
+        self.assertEqual(provider, "Groq qwen/qwen3.6-27b")
+
+    def test_workflows_pass_the_groqnov2026_secret(self):
+        for name in ("ocr-bulletin.yml", "harvest.yml"):
+            text = (REPO / ".github" / "workflows" / name).read_text(encoding="utf-8")
+            self.assertIn("secrets.GROQNOV2026", text, name)
+        ocr = (REPO / ".github" / "workflows" / "ocr-bulletin.yml").read_text(encoding="utf-8")
+        self.assertIn("models: read", ocr)

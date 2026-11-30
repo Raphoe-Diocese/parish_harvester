@@ -195,6 +195,8 @@ jobs:
           MAILGUN_DOMAIN: ${{ secrets.MAILGUN_DOMAIN }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # The Groq key is saved as GROQNOV2026; GROQ_API_KEY wins if added later.
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQNOV2026 }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 
       - name: Validate harvest outputs
@@ -641,6 +643,8 @@ jobs:
           HARVEST_MATRIX_SLICE: "1"
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # The Groq key is saved as GROQNOV2026; GROQ_API_KEY wins if added later.
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQNOV2026 }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 
       # After PDFs and report.json exist. Image PDFs stay blank: no tesseract.
