@@ -1,0 +1,72 @@
+name: Site discovery probe
+
+# Dry run of harvester/site_discovery.py on every skipped parish that has a
+# real website. Writes nothing to recipes or status; saves its report to the
+# ops-reports branch (discovery-probe/latest.md). Start it by pushing a change
+# to .github/discovery-probe.txt — the first line may be "target: YYYY-MM-DD"
+# (defaults to last Sunday).
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/discovery-probe.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: discovery-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          pip install -r requirements.txt
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends libreoffice-writer
+      - name: Probe
+        run: |
+          set -euo pipefail
+          TARGET="$(sed -n 's/^target:[[:space:]]*//p' .github/discovery-probe.txt 2>/dev/null | head -n 1)"
+          if [ -z "${TARGET}" ]; then
+            TARGET="$(TZ=Europe/Dublin python -c "from datetime import date,timedelta;t=date.today();print(t-timedelta(days=(t.weekday()+1)%7))")"
+          fi
+          python scripts/discovery_probe.py --target "${TARGET}" --out probe-out
+          cat probe-out/discovery-probe.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save to ops-reports branch
+        env:
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          URL="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+          for attempt in 1 2 3 4 5; do
+            rm -rf branch
+            if ! git clone --quiet --depth 1 --branch ops-reports "${URL}" branch 2>/dev/null; then
+              git init --quiet branch
+              git -C branch checkout --quiet --orphan ops-reports
+            fi
+            mkdir -p branch/discovery-probe
+            cp probe-out/discovery-probe.md branch/discovery-probe/latest.md
+            cp probe-out/discovery-probe.json branch/discovery-probe/latest.json
+            cp probe-out/discovery-probe.md "branch/discovery-probe/${{ github.run_id }}.md"
+            git -C branch add -A
+            git -C branch commit --quiet -m "report: discovery probe run ${{ github.run_id }}" || exit 0
+            if git -C branch push --quiet "${URL}" HEAD:ops-reports; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
