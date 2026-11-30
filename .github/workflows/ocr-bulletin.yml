@@ -248,6 +248,21 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}
         run: |
           set -euo pipefail
+          # A push to .github/ocr-now.txt may name providers to leave out of
+          # that one run ("skip_providers: gemini, mistral") so a fallback can
+          # be tested. Only push runs read it, so Sunday OCR always uses all.
+          if [ "${{ github.event_name }}" = "push" ] && [ -f .github/ocr-now.txt ]; then
+            SKIP="$(sed -n 's/^skip_providers:[[:space:]]*//Ip' .github/ocr-now.txt | head -n 1 | tr 'A-Z' 'a-z')"
+            for provider in $(echo "${SKIP}" | tr ',' ' '); do
+              case "${provider}" in
+                mistral) unset MISTRAL_API_KEY ;;
+                gemini) unset GEMINI_API_KEY ;;
+                groq) unset GROQ_API_KEY ;;
+                openai) unset OPENAI_API_KEY ;;
+              esac
+              echo "::notice::OCR provider ${provider} switched off for this run (.github/ocr-now.txt)"
+            done
+          fi
           WEEK="${{ steps.stage.outputs.week }}"
           mkdir -p docs/mega_pdf
           STAGED="/tmp/ocr-bulletins/staged"
