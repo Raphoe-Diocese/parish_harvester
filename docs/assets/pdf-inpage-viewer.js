@@ -508,7 +508,15 @@
     var unscaled = page.getViewport({ scale: 1 });
     var cssWidth = Math.max(240, width || slot.clientWidth || 320);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var scale = (cssWidth / unscaled.width) * dpr;
+    /* Draw at least 2x (max 3x) the box width so text stays sharp on
+       ordinary screens and when someone zooms in. At 1x a born-digital
+       bulletin (Beragh, 29/11/2026) looked hazy. Cap the canvas so a big
+       page cannot exhaust phone memory. */
+    var sharp = Math.min(Math.max(dpr, 2), 3);
+    var maxPixels = 16000000;
+    var area = (cssWidth * sharp) * (cssWidth * sharp * unscaled.height / unscaled.width);
+    if (area > maxPixels) sharp = Math.max(1, sharp * Math.sqrt(maxPixels / area));
+    var scale = (cssWidth / unscaled.width) * sharp;
     var viewport = page.getViewport({ scale: scale });
     var canvas = slot.querySelector("canvas") || document.createElement("canvas");
     canvas.width = Math.floor(viewport.width);
@@ -752,7 +760,10 @@
       for (n = 1; n <= pdfDoc.numPages; n++) ensureSlot(n);
       var boxBefore = pagesEl.clientWidth;
       var hasPreview = pagesEl.querySelector(".pdf-first-preview");
-      var firstPaint = hasPreview ? Promise.resolve() : paint(1);
+      /* The preview JPEG is only a fast first paint. Always replace it with
+         the real page once the PDF is in — it used to stay forever, so page 1
+         of every diocese PDF was a 640px blurry picture. */
+      var firstPaint = paint(1);
       firstPaint.then(function () {
         setStatus(
           host,

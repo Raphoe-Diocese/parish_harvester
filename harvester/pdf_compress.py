@@ -1,6 +1,6 @@
 """Shrink mega-PDFs for phones and linearize so page 1 can stream first.
 
-Keeps the same page count. Prefers Ghostscript ``/printer`` at ~150 dpi with
+Keeps the same page count. Prefers Ghostscript ``/printer`` at ~200 dpi with
 ``-dFastWebView=true`` (linearize) when ``gs`` is installed (GitHub Actions).
 Falls back to PyMuPDF deflate + JPEG recompress of large images. Never
 replaces the file if the result is bigger, invalid, or a different number
@@ -52,9 +52,12 @@ def _ghostscript_cmd(bin_name: str, src: Path, dest: Path) -> list[str]:
         "-dDownsampleMonoImages=true",
         "-dColorImageDownsampleType=/Bicubic",
         "-dGrayImageDownsampleType=/Bicubic",
-        "-dColorImageResolution=150",
-        "-dGrayImageResolution=150",
-        "-dMonoImageResolution=150",
+        # 150 dpi made scanned bulletins hazy and cost OCR accuracy (OCR
+        # reads this same file). 200 dpi colour/grey keeps small print
+        # legible; black-and-white scans compress cheaply, so keep 300.
+        "-dColorImageResolution=200",
+        "-dGrayImageResolution=200",
+        "-dMonoImageResolution=300",
         "-dFastWebView=true",
         "-dNOPAUSE",
         "-dQUIET",
@@ -149,15 +152,16 @@ def write_first_page_preview(path: Path | str) -> Path | None:
             if doc.page_count < 1:
                 return None
             page = doc[0]
-            # 640px wide is enough to read on a phone; keep the file tiny.
-            zoom = min(2.0, 640.0 / max(float(page.rect.width), 1.0))
+            # Fast first paint only; the viewer redraws page 1 from the PDF.
+            # 960px / quality 80 so it is not a blur while the PDF loads.
+            zoom = min(2.0, 960.0 / max(float(page.rect.width), 1.0))
             pix = page.get_pixmap(
                 matrix=fitz.Matrix(zoom, zoom),
                 colorspace=fitz.csRGB,
                 alpha=False,
             )
             dest.parent.mkdir(parents=True, exist_ok=True)
-            pix.save(str(dest), jpg_quality=50)
+            pix.save(str(dest), jpg_quality=80)
         finally:
             doc.close()
     except Exception:

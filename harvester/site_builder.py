@@ -899,6 +899,11 @@ def _ocr_html_from_standalone(path: Path | None) -> str:
 
 
 def _ocr_content_for_diocese(diocese_key: str, week: str = "") -> tuple[str, bool]:
+    # OCR files are named by the dioceses.json key (galway-2026-11-29.html),
+    # not the public page slug (galway-kilmacduagh-and-kilfenora). Without this
+    # mapping Galway's page said "Searchable text is unavailable" even though
+    # its OCR had been generated (29/11/2026).
+    diocese_key = OCR_DIOCESE_KEYS.get(diocese_key, diocese_key).replace("_", "-")
     viewer_path, _viewer_date = _latest_viewer(diocese_key, week)
     html_content = _ocr_html_from_viewer(viewer_path)
     if html_content:
