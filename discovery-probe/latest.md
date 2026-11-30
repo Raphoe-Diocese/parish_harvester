@@ -1,7 +1,7 @@
 # Site discovery probe — Sunday 29/11/2026
 
 - Skipped parishes with a real website: **166**
-- This week's bulletin found: **10**
+- This week's bulletin found: **9**
 - Errors: 0
 
 Dry run: nothing was written to recipes or status. Each hit still has to
@@ -15,7 +15,6 @@ pass the harvest freshness gate on Sunday.
 | dublin | bohernabreena | 2026-11-29 | start_page | https://drive.usercontent.google.com/download?id=1vMr8n9e3ajyIl6Ds0JRvWyb88XRmjEjx&export=download |
 | dublin | brackenstown | 2026-11-29 | bulletin_page | https://www.brackenstown-parish.com/_files/ugd/74298d_3efa8a18272c46cb9a3fcccd44759503.pdf |
 | dublin | clondalkin | 2026-11-29 | bulletin_page | http://www.clondalkinparish.com/wordpress/wp-content/uploads/2026/11/Clondalkin-Parish-Newsletter-29th-November-2026.pdf |
-| dublin | halstonstreet | 2026-12-03 | wordpress_media | https://halstonstreetparish.ie/wp-content/uploads/2022/12/Newsletter-03-December.docx-1.pdf |
 | dublin | haroldscross | 2026-11-29 | bulletin_page | https://www.hxparish.ie/images/stories/Haroldsx/Newsletters/Newsletter29November2026.pdf |
 | dublin | kimmagemanor | 2026-11-29 | bulletin_page | https://www.kimmagemanorparish.org/_files/ugd/0aa13a_9896413452284d98896d53d87d3e4257.pdf |
 | dublin | rathmines | 2026-11-29 | bulletin_page | https://www.rathminesparish.ie/wp-content/uploads/2026/11/Nov-29th-2026-First-Sunday-of-Advent.docx |
@@ -90,6 +89,7 @@ pass the harvest freshness gate on Sunday.
 | dublin | glasthule | https://www.glasthuleparish.com |  |
 | dublin | glendalough | https://stkevinsparish.ie |  |
 | dublin | haddingtonroad | https://www.stmaryshaddingtonroad.ie |  |
+| dublin | halstonstreet | https://www.halstonstreetparish.ie |  |
 | dublin | harringtonstreet | https://www.stkevinsdublin.ie |  |
 | dublin | hartstown | https://www.hartstownparish.ie |  |
 | dublin | huntstown | https://www.huntstownparish.ie |  |
