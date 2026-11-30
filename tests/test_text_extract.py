@@ -303,7 +303,7 @@ class PreferEmbeddedTextTests(unittest.TestCase):
         self.assertIn("s annual", collapse_ocr_spacing("This year s annual collection"))
         self.assertIn("12.00 a.m", collapse_ocr_spacing("Glencastle 12.00a.m Alan"))
         self.assertIn(
-            "071 9855042 , 086-1705423",
+            "071 9855042, 086-1705423",
             collapse_ocr_spacing("Fr. John Gilhooly: 071 9855042 , 086-1705423"),
         )
         self.assertIn(

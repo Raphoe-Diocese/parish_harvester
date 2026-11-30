@@ -88,6 +88,7 @@ from .replay import (
     replay_recipe,
 )
 from .pattern_detector import detect_pattern, save_pattern_change
+from . import site_discovery as _site_discovery
 from .utils import (
     extract_date_from_slug,
     extract_date_from_string,
@@ -2324,6 +2325,66 @@ async def _recover_stale_bulletin(
 # Core fetch logic
 # ---------------------------------------------------------------------------
 
+async def _site_discovery_result(
+    entry: ParishEntry,
+    recipe_meta: dict,
+    target: date,
+    dest: Path,
+    browser: Browser,
+    host_profile: dict,
+) -> FetchResult | None:
+    """Search the parish's own website for this Sunday's file (no recipe needed).
+
+    Returns an ``ok`` FetchResult that has already passed the normal
+    non-bulletin URL check and freshness gate, or None.
+    """
+    if os.environ.get("HARVEST_SITE_DISCOVERY", "1") == "0":
+        return None
+    if not _site_discovery.recipe_allows_discovery(recipe_meta or {}):
+        return None
+    start = str((recipe_meta or {}).get("start_url") or "")
+    key = entry.key
+    try:
+        proved = await asyncio.wait_for(
+            asyncio.to_thread(
+                _site_discovery.discover_this_week_file,
+                start,
+                target,
+                dest,
+                log=lambda msg: print(f"  🔎 {key}: {msg}"),
+            ),
+            timeout=150,
+        )
+    except Exception as exc:
+        print(f"  ↩️  {key}: site discovery unavailable ({type(exc).__name__})")
+        dest.unlink(missing_ok=True)
+        return None
+    if not proved or not dest.exists():
+        return None
+    if not _is_real_pdf(dest, key, max_pages=recipe_max_bulletin_pages(recipe_meta)):
+        dest.unlink(missing_ok=True)
+        return None
+    found = FetchResult(
+        key=key,
+        display_name=entry.display_name,
+        status="ok",
+        url=str(proved.get("url") or start),
+        file_path=dest,
+        file_type="pdf",
+        diagnosis={
+            "recovery": "site_discovery",
+            "discovery_source": proved.get("source") or "",
+            "discovery_date": proved.get("date") or "",
+        },
+    )
+    checked = await _guard_and_recover_ok_result(
+        found, entry, target, dest, browser, recipe_meta or {}, host_profile or {}
+    )
+    if checked.status == "ok":
+        print(f"  ✅ {key}: site discovery found this Sunday's bulletin ({proved.get('date')})")
+    return checked
+
+
 async def _fetch_entry(
     entry: ParishEntry,
     output_dir: Path,
@@ -2359,7 +2420,29 @@ async def _fetch_entry(
         recipe_status = str(recipe_meta.get("status", "")).strip().lower()
         should_skip = bool(recipe_meta.get("skip")) or recipe_status in {"dead_url", "inactive"}
         needs_retraining = bool(recipe_meta.get("needs_retraining")) or recipe_status == "needs_retraining"
-        if should_skip and not needs_retraining:
+        if should_skip and not needs_retraining and target is not None:
+            # 30/11/2026: look on the parish's own website for this Sunday's
+            # file before skipping. 117 real parish sites were skipped every
+            # week because a one-off check once found nothing.
+            discovered = await _site_discovery_result(
+                entry, recipe_meta, target, dest, browser, host_profile
+            )
+            if discovered is not None and discovered.status == "ok":
+                return discovered
+            if _site_discovery.recipe_is_placeholder(recipe_meta):
+                # A placeholder only opens a page. Running it produced 98 false
+                # "wrong file scraped" failures on 29/11/2026. Stay skipped,
+                # with an honest reason.
+                checked = (
+                    "Parish website checked this Sunday: no file dated this week found"
+                    if _site_discovery.recipe_allows_discovery(recipe_meta)
+                    else ""
+                )
+                if checked:
+                    recipe_meta = dict(recipe_meta)
+                    recipe_meta["reason"] = checked
+                needs_retraining = False
+        if should_skip and not needs_retraining and not _site_discovery.recipe_is_placeholder(recipe_meta):
             from .recipe_brain import (
                 accepted_hunt_dates,
                 download_missed_week,
@@ -2587,6 +2670,13 @@ async def _fetch_entry(
                 target=target,
             )
 
+
+        if trained_recipe and target is not None:
+            rescued = await _site_discovery_result(
+                entry, recipe_meta, target, dest, browser, host_profile
+            )
+            if rescued is not None and rescued.status == "ok":
+                return rescued
 
         if trained_recipe:
             print(f"  ⛔ {key}: trained recipe failed — skipping legacy fallbacks")

@@ -138,13 +138,51 @@ def column_smash_score(lines: list[str] | None) -> float:
     return round(score, 4)
 
 
+_WORD_TOKEN_RE = re.compile(r"[A-Za-zÀ-ÿ’']{3,}")
+_FADA_RE = re.compile(r"[áéíóúÁÉÍÓÚ]")
+
+
+def text_word_quality(lines: list[str] | None) -> float | None:
+    """Share of 3+ letter tokens that are real words (0–1), or None.
+
+    English words are checked against ``wordfreq``. A token with a fada is
+    counted as a real (Irish) word, so bilingual pages are not punished.
+    Returns None when wordfreq is not installed, so callers fall back to
+    the older shape-only checks.
+    """
+    try:
+        from wordfreq import zipf_frequency
+    except Exception:  # pragma: no cover - optional dependency
+        return None
+    tokens = _WORD_TOKEN_RE.findall("\n".join(lines or []))
+    if not tokens:
+        return 0.0
+    good = 0
+    for token in tokens:
+        word = token.strip("’'").lower()
+        if _FADA_RE.search(word) or zipf_frequency(word, "en") >= 2.0:
+            good += 1
+    return good / len(tokens)
+
+
 def replacement_is_better(
     replacement: list[str] | None,
     current: list[str] | None,
 ) -> bool:
-    """True when re-reading a page by column beat the text already there."""
+    """True when re-reading a page by column beat the text already there.
+
+    A Tesseract column read must also read *better words* than the current
+    text. Before 30/11/2026 a usable vision-model page could be replaced by
+    Tesseract output such as "Wewpaye:- … Paiisi h webcams" (Glenties,
+    Raphoe 29/11) because only line shape was compared.
+    """
     if not ocr_lines_look_usable(replacement):
         return False
+    new_q = text_word_quality(replacement)
+    old_q = text_word_quality(current)
+    if new_q is not None and old_q is not None and ocr_lines_look_usable(current):
+        if new_q < old_q + 0.05:
+            return False
     if not ocr_lines_look_smashed(replacement):
         return True
     return column_smash_score(replacement) < column_smash_score(current) - 0.05
@@ -644,9 +682,24 @@ def polish_ocr_html_from_pdf(fragment: str, pdf_path: str | Path) -> str:
 # Cap vision calls per mega PDF — Gemini free tier is tiny (Frank 26/09/2026 OCR
 # burned quota on Cork's false-positive smash hits and Dunfanaghy never got a pass).
 MAX_VISION_PAGES_PER_PDF = 10
+# Mistral OCR is a paid document model (~$1 per 1,000 pages) that reads
+# columns properly. With a key set there is no reason to leave scanned
+# parish pages as a banner line, so the cap is much higher.
+MAX_MISTRAL_VISION_PAGES_PER_PDF = 80
 
 
-def choose_vision_page_indexes(native_pages: list[list[str]] | None) -> list[int] | None:
+def vision_page_cap() -> int:
+    import os
+
+    if os.environ.get("MISTRAL_API_KEY"):
+        return MAX_MISTRAL_VISION_PAGES_PER_PDF
+    return MAX_VISION_PAGES_PER_PDF
+
+
+def choose_vision_page_indexes(
+    native_pages: list[list[str]] | None,
+    max_pages: int | None = None,
+) -> list[int] | None:
     """Which 0-based pages need vision.
 
     ``[]`` — every page has usable embedded text; send none.
@@ -672,10 +725,11 @@ def choose_vision_page_indexes(native_pages: list[list[str]] | None) -> list[int
     need = sparse + garbage + smashed
     if not need:
         return []
-    if len(need) == len(pages) and len(pages) <= MAX_VISION_PAGES_PER_PDF:
+    cap = MAX_VISION_PAGES_PER_PDF if max_pages is None else max(1, int(max_pages))
+    if len(need) == len(pages) and len(pages) <= cap:
         return None
-    if len(need) > MAX_VISION_PAGES_PER_PDF:
-        need = need[:MAX_VISION_PAGES_PER_PDF]
+    if len(need) > cap:
+        need = need[:cap]
         print(
             f"  Vision page cap: sending {len(need)}/{len(sparse) + len(garbage) + len(smashed)} "
             f"worst pages (sparse first, then photo junk, then smash score)."

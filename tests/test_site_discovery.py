@@ -1,0 +1,245 @@
+"""Offline tests for harvester.site_discovery (no network)."""
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+from harvester.site_discovery import (
+    accepted_dates,
+    bulletin_page_links,
+    date_from_label,
+    discover_this_week_file,
+    document_candidates,
+    eligible_start_url,
+    recipe_allows_discovery,
+    recipe_is_placeholder,
+    wordpress_candidates,
+)
+
+SUNDAY = date(2026, 11, 29)
+PDF = b"%PDF-1.4\n% fake bulletin body\n%%EOF\n"
+
+
+class FakeWeb:
+    def __init__(self, pages: dict[str, tuple[int, str, bytes]]):
+        self.pages = pages
+        self.calls: list[str] = []
+
+    def __call__(self, url: str, max_bytes: int):
+        self.calls.append(url)
+        for key, value in self.pages.items():
+            if url == key or (key.endswith("*") and url.startswith(key[:-1])):
+                status, ctype, body = value
+                return status, ctype, body, url
+        return 404, "text/html", b"not found", url
+
+
+class DateTests(unittest.TestCase):
+    def test_window_is_friday_to_saturday_after(self):
+        window = accepted_dates(SUNDAY)
+        self.assertIn(date(2026, 11, 27), window)
+        self.assertIn(date(2026, 12, 5), window)
+        self.assertNotIn(date(2026, 11, 22), window)  # last Sunday is stale
+
+    def test_day_month_without_year_uses_harvest_year(self):
+        self.assertEqual(date_from_label("Bulletin 29th November", SUNDAY), SUNDAY)
+        self.assertEqual(
+            date_from_label("Newsletter 3rd January", date(2026, 12, 27)),
+            date(2027, 1, 3),
+        )
+
+    def test_full_dates(self):
+        self.assertEqual(date_from_label("Newsletter-29-11-2026.pdf", SUNDAY), SUNDAY)
+
+
+class EligibilityTests(unittest.TestCase):
+    def test_social_and_directory_hosts_are_not_searched(self):
+        self.assertFalse(eligible_start_url("https://www.facebook.com/someparish"))
+        self.assertFalse(eligible_start_url("https://cloynediocese.ie/parishes/aghada"))
+        self.assertFalse(eligible_start_url("https://ferns.ie/adamstown/"))
+        self.assertTrue(eligible_start_url("https://www.rahenyparish.ie"))
+
+    def test_placeholder_detection(self):
+        self.assertTrue(recipe_is_placeholder({"steps": [{"action": "goto", "url": "x"}]}))
+        self.assertTrue(recipe_is_placeholder({"site_type": "link_only", "steps": [{"action": "download"}]}))
+        self.assertFalse(
+            recipe_is_placeholder({"steps": [{"action": "goto"}, {"action": "download"}]})
+        )
+
+    def test_shared_and_facebook_recipes_are_not_searched(self):
+        self.assertFalse(recipe_allows_discovery({
+            "start_url": "https://x.ie", "reason": "Same Bantry Family of Parishes weekly PDF."}))
+        self.assertFalse(recipe_allows_discovery({
+            "start_url": "https://x.ie", "reason": "Facebook-only (checked)"}))
+        self.assertFalse(recipe_allows_discovery({"start_url": "https://x.ie", "alias_of": "y"}))
+        self.assertTrue(recipe_allows_discovery({
+            "start_url": "https://www.rahenyparish.ie",
+            "reason": "official/kitchen-sink site opened. no this-week pdf"}))
+
+
+class LinkTests(unittest.TestCase):
+    def test_document_candidates_skip_policies_and_logos(self):
+        body = """
+        <a href="/wp-content/uploads/2026/11/Newsletter-29th-November-2026.pdf">This week</a>
+        <a href="/docs/Safeguarding-Policy.pdf">Safeguarding</a>
+        <a href="/img/logo.png">Home</a>
+        <a href="https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view">Bulletin 29 Nov</a>
+        """
+        found = document_candidates(body, "https://p.ie/", SUNDAY)
+        urls = [c.url for c in found]
+        self.assertIn("https://p.ie/wp-content/uploads/2026/11/Newsletter-29th-November-2026.pdf", urls)
+        self.assertIn(
+            "https://drive.google.com/uc?export=download&id=1AbCdEfGhIjKlMnOpQrStUvWxYz012345", urls
+        )
+        self.assertFalse(any("Safeguarding" in u for u in urls))
+        self.assertFalse(any("logo" in u for u in urls))
+
+    def test_bulletin_pages_are_same_site_only(self):
+        body = """
+        <a href="/parish-newsletter/">Parish Newsletter</a>
+        <a href="https://other.ie/newsletter">Other newsletter</a>
+        <a href="/contact">Contact</a>
+        """
+        self.assertEqual(
+            bulletin_page_links(body, "https://p.ie/"), ["https://p.ie/parish-newsletter/"]
+        )
+
+    def test_wordpress_upload_date_only_counts_for_named_newsletters(self):
+        payload = json.dumps([
+            {"source_url": "https://p.ie/wp-content/uploads/2026/11/scan001.pdf",
+             "title": {"rendered": "scan001"}, "date": "2026-11-28T10:00:00"},
+            {"source_url": "https://p.ie/wp-content/uploads/2026/11/weekly-newsletter.pdf",
+             "title": {"rendered": "Weekly newsletter"}, "date": "2026-11-28T10:00:00"},
+        ]).encode()
+        found = wordpress_candidates(payload, SUNDAY)
+        dated = {c.url: c.date for c in found}
+        self.assertIsNone(dated["https://p.ie/wp-content/uploads/2026/11/scan001.pdf"])
+        self.assertEqual(
+            dated["https://p.ie/wp-content/uploads/2026/11/weekly-newsletter.pdf"],
+            date(2026, 11, 28),
+        )
+
+
+class DiscoverTests(unittest.TestCase):
+    def test_follows_newsletter_page_and_saves_this_weeks_pdf(self):
+        web = FakeWeb({
+            "https://p.ie/wp-json/*": (404, "text/html", b""),
+            "https://p.ie/": (200, "text/html", b'<a href="/newsletters/">Newsletters</a>'),
+            "https://p.ie/newsletters/": (200, "text/html", b"""
+                <a href="/files/Newsletter-22nd-November-2026.pdf">22 Nov</a>
+                <a href="/files/Newsletter-29th-November-2026.pdf">29 Nov</a>"""),
+            "https://p.ie/files/Newsletter-29th-November-2026.pdf": (200, "application/pdf", PDF),
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "p.pdf"
+            proved = discover_this_week_file("https://p.ie/", SUNDAY, dest, fetch=web)
+            self.assertIsNotNone(proved)
+            self.assertEqual(proved["date"], "2026-11-29")
+            self.assertTrue(dest.read_bytes().startswith(b"%PDF"))
+        self.assertNotIn("https://p.ie/files/Newsletter-22nd-November-2026.pdf", web.calls)
+
+    def test_last_weeks_file_only_means_no_file(self):
+        web = FakeWeb({
+            "https://p.ie/wp-json/*": (404, "text/html", b""),
+            "https://p.ie/": (200, "text/html",
+                              b'<a href="/files/Newsletter-22nd-November-2026.pdf">News</a>'),
+            "https://p.ie/files/*": (200, "application/pdf", PDF),
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "p.pdf"
+            self.assertIsNone(discover_this_week_file("https://p.ie/", SUNDAY, dest, fetch=web))
+            self.assertFalse(dest.exists())
+
+    def test_never_searches_a_diocese_card(self):
+        web = FakeWeb({})
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIsNone(discover_this_week_file(
+                "https://cloynediocese.ie/parishes/aghada", SUNDAY, Path(tmp) / "x.pdf", fetch=web))
+        self.assertEqual(web.calls, [])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class FetchEntrySkipTests(unittest.IsolatedAsyncioTestCase):
+    """Skip recipes: search the site; placeholders are never replayed."""
+
+    def _entry(self):
+        from harvester.fetcher import ParishEntry
+
+        return ParishEntry(
+            key="discoverytest",
+            display_name="Discovery Test",
+            pattern="A",
+            content_type="pdf",
+            example_url="https://www.rahenyparish.ie",
+        )
+
+    async def _run(self, recipe: dict, discovery_return):
+        from unittest.mock import AsyncMock, patch
+
+        from harvester import fetcher
+
+        with tempfile.TemporaryDirectory() as tmp:
+            parishes = Path(tmp) / "parishes"
+            (parishes / "recipes" / "dublin").mkdir(parents=True)
+            (parishes / "recipes" / "dublin" / "discoverytest.json").write_text(
+                json.dumps(recipe), encoding="utf-8"
+            )
+
+            def fake_discover(start, target, dest, log=None):
+                if discovery_return is None:
+                    return None
+                dest.write_bytes(PDF)
+                return discovery_return
+
+            replay = AsyncMock(side_effect=AssertionError("placeholder must not be replayed"))
+            with (
+                patch.object(fetcher, "PARISHES_DIR", parishes),
+                patch.object(fetcher._site_discovery, "discover_this_week_file", fake_discover),
+                patch.object(fetcher, "replay_recipe", replay),
+                patch.object(fetcher, "_is_real_pdf", return_value=True),
+                patch.object(
+                    fetcher,
+                    "_guard_and_recover_ok_result",
+                    AsyncMock(side_effect=lambda result, *a, **k: result),
+                ),
+            ):
+                return await fetcher._fetch_entry(
+                    self._entry(), Path(tmp) / "out", SUNDAY, browser=object()
+                ), replay
+
+    async def test_skipped_real_site_found_by_discovery(self):
+        result, replay = await self._run(
+            {
+                "parish_key": "discoverytest",
+                "start_url": "https://www.rahenyparish.ie",
+                "site_type": "link_only",
+                "skip": True,
+                "reason": "official/kitchen-sink site opened. no this-week pdf",
+                "steps": [{"action": "goto", "url": "https://www.rahenyparish.ie"}],
+            },
+            {"url": "https://www.rahenyparish.ie/n29.pdf", "date": "2026-11-29", "kind": "pdf", "source": "start_page"},
+        )
+        self.assertEqual(result.status, "ok")
+        self.assertEqual(result.url, "https://www.rahenyparish.ie/n29.pdf")
+        replay.assert_not_awaited()
+
+    async def test_placeholder_without_file_is_skipped_not_failed(self):
+        result, replay = await self._run(
+            {
+                "parish_key": "discoverytest",
+                "start_url": "https://cloynediocese.ie/parishes/aghada",
+                "site_type": "link_only",
+                "skip": True,
+                "reason": "No this-week bulletin file proved yet on 02/10/2026",
+                "steps": [{"action": "goto", "url": "https://cloynediocese.ie/parishes/aghada"}],
+            },
+            None,
+        )
+        self.assertEqual(result.status, "skipped")
+        replay.assert_not_awaited()

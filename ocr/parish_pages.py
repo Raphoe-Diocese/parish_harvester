@@ -51,15 +51,30 @@ SLICE_MISSING_LINE = (
 
 # parish_status.json's `diocese` field uses the full display name; map the
 # short config keys used everywhere else in ocr/generate_bulletin_pages.py.
-DIOCESE_STATUS_NAMES = {
-    "raphoe": "Raphoe Diocese",
-    "derry": "Derry Diocese",
-    "down_and_connor": "Down & Connor Diocese",
-    "clogher": "Clogher Diocese",
-    "cork_and_ross": "Cork and Ross Diocese",
-    "achonry": "Achonry Diocese",
-    "ardagh": "Ardagh and Clonmacnoise Diocese",
-}
+def _diocese_status_names() -> dict[str, str]:
+    """Every diocese key -> the ``diocese`` label parish_status.json uses.
+
+    This used to be a hand-written table of seven dioceses, so the other 18
+    never got parish pages (their key never matched a status row). Use the
+    same table that writes parish_status.json, so the two cannot drift.
+    """
+    try:
+        from harvester.parish_status import _RECIPE_FOLDER_DIOCESE
+
+        return dict(_RECIPE_FOLDER_DIOCESE)
+    except Exception:  # pragma: no cover - import guard for slim OCR envs
+        return {
+            "raphoe": "Raphoe Diocese",
+            "derry": "Derry Diocese",
+            "down_and_connor": "Down & Connor Diocese",
+            "clogher": "Clogher Diocese",
+            "cork_and_ross": "Cork and Ross Diocese",
+            "achonry": "Achonry Diocese",
+            "ardagh": "Ardagh and Clonmacnoise Diocese",
+        }
+
+
+DIOCESE_STATUS_NAMES = _diocese_status_names()
 
 # Leave Holy Cross / Dunfanaghy failing — July fake dates (do not slice
 # a stale bulletin onto a "this week" parish page).
