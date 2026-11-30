@@ -243,3 +243,18 @@ class FetchEntrySkipTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(result.status, "skipped")
         replay.assert_not_awaited()
+
+
+class LatePickupTests(unittest.TestCase):
+    def test_harvest_choice_names_match_harvest_yml(self):
+        import re
+
+        from scripts.late_pickup_dioceses import harvest_choice
+
+        repo = Path(__file__).resolve().parent.parent
+        yml = (repo / ".github" / "workflows" / "harvest.yml").read_text(encoding="utf-8")
+        options = set(re.findall(r"^\s+- ([a-z_]+)$", yml, re.M))
+        for folder in (p.name for p in (repo / "parishes" / "recipes").iterdir() if p.is_dir()):
+            if folder in {"unknown"}:
+                continue
+            self.assertIn(harvest_choice(folder), options, folder)

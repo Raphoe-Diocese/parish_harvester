@@ -1,0 +1,70 @@
+name: Late pickup of scanner-found bulletins
+
+# The batch scanner keeps finding this Sunday's bulletins all Sunday evening,
+# after the 14:00 harvest has finished. On 29/11/2026 it had masthead-proved
+# files for 22 parishes the harvest had marked stale/failed. This re-harvests
+# only the dioceses that have such a parish (same safety rule as the harvest:
+# masthead-proved PDF, https, on the parish's own site). Each one-diocese run
+# then rebuilds that diocese's mega PDF and triggers OCR as usual.
+on:
+  schedule:
+    - cron: '40 18 * * 0'
+      timezone: 'Europe/Dublin'
+    - cron: '40 21 * * 0'
+      timezone: 'Europe/Dublin'
+    - cron: '40 8 * * 1'
+      timezone: 'Europe/Dublin'
+  push:
+    branches: [main]
+    paths:
+      - '.github/late-pickup-now.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: late-pickup
+  cancel-in-progress: false
+
+jobs:
+  pickup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Find dioceses to re-harvest
+        id: find
+        run: |
+          set -euo pipefail
+          python scripts/late_pickup_dioceses.py --report late-pickup.json > dioceses.txt
+          cat late-pickup.json
+          echo "count=$(grep -c . dioceses.txt || true)" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Late pickup"
+            python -c "import json;d=json.load(open('late-pickup.json'));print(f\"{len(d['parishes'])} parish(es) in {len(d['dioceses'])} diocese(s) for {d['target_date']}\");[print(f\"- {r['diocese']}/{r['parish']} (was {r['outcome_now']})\") for r in d['parishes']]"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Start one-diocese harvests
+        if: steps.find.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Never pile onto a running full harvest.
+          if gh run list --workflow harvest.yml --status in_progress --json displayTitle \
+               --jq '.[].displayTitle' | grep -qiE 'sunday-all-dioceses|full|harvest all'; then
+            echo "::notice::A full harvest is running; late pickup will try again at its next slot."
+            exit 0
+          fi
+          while read -r diocese; do
+            [ -n "${diocese}" ] || continue
+            echo "Re-harvesting ${diocese}"
+            gh workflow run harvest.yml --ref main -f diocese="${diocese}" -f target_parish="" -f run_tests=false
+            sleep 5
+          done < dioceses.txt
