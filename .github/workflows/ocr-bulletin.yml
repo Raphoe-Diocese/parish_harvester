@@ -11,6 +11,13 @@ on:
     - cron: '0 22 * * 0'
       timezone: 'Europe/Dublin'
   workflow_dispatch:
+  # Push a change to .github/ocr-now.txt to rerun OCR on the latest harvest
+  # (same idea as .github/harvest-now.txt for harvest.yml). Lets Claude start
+  # OCR from a push, without needing the Actions "Run workflow" button.
+  push:
+    branches: [main]
+    paths:
+      - '.github/ocr-now.txt'
 
 permissions:
   contents: write
@@ -30,6 +37,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       github.event_name == 'schedule' ||
+      github.event_name == 'push' ||
       (github.event_name == 'workflow_run' &&
        (github.event.workflow_run.conclusion == 'success' ||
         github.event.workflow_run.conclusion == 'failure') &&
