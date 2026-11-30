@@ -1,10 +1,10 @@
-# Run tests — run 46531750712
+# Run tests — run 46536627146
 
-- Title: Retest Groq OCR (Gemini and Mistral off for this run)
-- Event: push · branch main · commit 0c0f5cf9
-- Started: 2026-11-30T22:55:09Z · updated: 2026-11-30T22:57:51Z
+- Title: Add a dry-run site discovery probe; run it for Sunday 29/11
+- Event: push · branch main · commit 80fcdd9a
+- Started: 2026-11-30T23:26:25Z · updated: 2026-11-30T23:28:40Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46531750712
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46536627146
 
 ## Jobs
 
