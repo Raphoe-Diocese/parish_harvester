@@ -514,6 +514,9 @@ jobs:
               fi
             fi
           fi
+          # Teach the Brain: how site discovery found any bulletin this week.
+          python scripts/remember_discoveries.py --report Bulletins/report.json || true
+          git add -f parishes/discovery_memory.json 2>/dev/null || true
           git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ℹ️  No staged changes — skipping commit."
@@ -834,6 +837,9 @@ jobs:
           git add -f Bulletins/report.json Bulletins/report.txt Bulletins/dashboard.html docs/manifest.json docs/reliability.json docs/index.html docs/dioceses/ 2>/dev/null || true
           # S2: do not commit PDFs — artifacts + GitHub Release carry the binaries.
           git add -f docs/mega_pdf/*.pages.json docs/mega_pdf/*_mega_bulletin_p1.jpg 2>/dev/null || true
+          # Teach the Brain: how site discovery found any bulletin this week.
+          python scripts/remember_discoveries.py --report Bulletins/report.json || true
+          git add -f parishes/discovery_memory.json 2>/dev/null || true
           git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ℹ️  No staged changes — skipping commit."

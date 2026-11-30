@@ -2344,6 +2344,7 @@ async def _site_discovery_result(
         return None
     start = str((recipe_meta or {}).get("start_url") or "")
     key = entry.key
+    remembered = _site_discovery.remembered_page_for(key, PARISHES_DIR / "discovery_memory.json")
     try:
         proved = await asyncio.wait_for(
             asyncio.to_thread(
@@ -2352,6 +2353,7 @@ async def _site_discovery_result(
                 target,
                 dest,
                 log=lambda msg: print(f"  🔎 {key}: {msg}"),
+                remembered_page=remembered,
             ),
             timeout=150,
         )
@@ -2375,6 +2377,8 @@ async def _site_discovery_result(
             "recovery": "site_discovery",
             "discovery_source": proved.get("source") or "",
             "discovery_date": proved.get("date") or "",
+            "discovery_page": proved.get("page") or "",
+            "discovery_kind": proved.get("kind") or "",
         },
     )
     checked = await _guard_and_recover_ok_result(

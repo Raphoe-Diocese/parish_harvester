@@ -191,7 +191,7 @@ class FetchEntrySkipTests(unittest.IsolatedAsyncioTestCase):
                 json.dumps(recipe), encoding="utf-8"
             )
 
-            def fake_discover(start, target, dest, log=None):
+            def fake_discover(start, target, dest, log=None, remembered_page=""):
                 if discovery_return is None:
                     return None
                 dest.write_bytes(PDF)
@@ -258,3 +258,55 @@ class LatePickupTests(unittest.TestCase):
             if folder in {"unknown"}:
                 continue
             self.assertIn(harvest_choice(folder), options, folder)
+
+
+class UploadFolderYearTests(unittest.TestCase):
+    def test_yearless_name_takes_the_upload_folder_year(self):
+        url = "https://halstonstreetparish.ie/wp-content/uploads/2022/12/Newsletter-03-December.docx-1.pdf"
+        self.assertEqual(date_from_label("Newsletter-03-December", SUNDAY, url), date(2022, 12, 3))
+
+    def test_explicit_year_beats_an_old_upload_folder(self):
+        url = "https://www.churchtv.ie/wp-content/uploads/2021/02/Gurteen-Parish-Newsletter-29-Nov.-2026-1.pdf"
+        self.assertEqual(date_from_label("Gurteen-Parish-Newsletter-29-Nov.-2026-1.pdf", SUNDAY, url), SUNDAY)
+
+    def test_december_folder_january_issue(self):
+        url = "https://p.ie/wp-content/uploads/2026/12/Newsletter-3rd-January.pdf"
+        self.assertEqual(date_from_label("Newsletter-3rd-January", date(2027, 1, 3), url), date(2027, 1, 3))
+
+
+class BrainMemoryTests(unittest.TestCase):
+    def test_win_is_remembered_and_the_page_is_read_first_next_time(self):
+        from harvester.site_discovery import (
+            file_name_shape,
+            remember_discovery_win,
+            remembered_page_for,
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = Path(tmp) / "discovery_memory.json"
+            proved = {"source": "bulletin_page", "page": "https://p.ie/newsletters/",
+                      "url": "https://p.ie/files/Newsletter-29th-November-2026.pdf",
+                      "date": "2026-11-29", "kind": "pdf"}
+            self.assertTrue(remember_discovery_win("p", "https://p.ie/", proved, memory))
+            self.assertFalse(remember_discovery_win("p", "https://p.ie/", proved, memory))
+            row = json.loads(memory.read_text())["parishes"]["p"]["site_discovery"]
+            self.assertEqual(row["file_shape"], "Newsletter-#th-<month>-#.pdf")
+            self.assertEqual(row["times_proved"], 1)
+            self.assertEqual(remembered_page_for("p", memory), "https://p.ie/newsletters/")
+            self.assertEqual(file_name_shape("https://x/NL48-29-11-2026.pdf"), "NL#-#-#-#.pdf")
+
+        web = FakeWeb({
+            "https://p.ie/newsletters/": (200, "text/html",
+                b'<a href="/files/Newsletter-29th-November-2026.pdf">29 Nov</a>'),
+            "https://p.ie/files/Newsletter-29th-November-2026.pdf": (200, "application/pdf", PDF),
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            found = discover_this_week_file("https://p.ie/", SUNDAY, Path(tmp) / "x.pdf",
+                                            fetch=web, remembered_page="https://p.ie/newsletters/")
+        self.assertEqual(found["source"], "remembered_page")
+        self.assertEqual(web.calls[0], "https://p.ie/newsletters/")
+
+    def test_memory_file_cannot_block_the_harvest_push(self):
+        from harvester.mega_pdf_git import GENERATED_HARVEST_FILES
+
+        self.assertIn("parishes/discovery_memory.json", GENERATED_HARVEST_FILES)

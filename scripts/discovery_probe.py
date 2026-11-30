@@ -59,6 +59,7 @@ def probe_one(row: dict, target: date) -> dict:
         "date": (found or {}).get("date", ""),
         "kind": (found or {}).get("kind", ""),
         "source": (found or {}).get("source", ""),
+        "page": (found or {}).get("page", ""),
         "bytes": size,
         "error": error,
         "seconds": round(time.monotonic() - started, 1),

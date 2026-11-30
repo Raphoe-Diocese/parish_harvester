@@ -57,6 +57,8 @@ GENERATED_HARVEST_FILES = frozenset(
         "parishes/stale_bulletins.json",
         "parishes/retry_queue.json",
         "parishes/training_backlog.json",
+        # Brain memory written only by the harvest / discovery probe.
+        "parishes/discovery_memory.json",
     }
 )
 

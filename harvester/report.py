@@ -671,7 +671,7 @@ def _result_to_report_entry(
                 "error": error_reason,
             }
         dest = _copy_harvested_pdf(r, current_dir)
-        return "downloaded", {
+        entry = {
             "parish": r.key,
             "display_name": r.display_name,
             "url": r.url,
@@ -680,6 +680,17 @@ def _result_to_report_entry(
             **_bulletin_date_fields(r.url, pdf_path=r.file_path, target=target),
             **_file_evidence(dest or r.file_path, target),
         }
+        diag = r.diagnosis if isinstance(getattr(r, "diagnosis", None), dict) else {}
+        if diag.get("recovery") == "site_discovery":
+            # Stitch writes this into parishes/site_patterns.json so the Brain
+            # remembers how the bulletin was found (scripts/remember_discoveries.py).
+            entry["discovery"] = {
+                "how": diag.get("discovery_source") or "",
+                "page": diag.get("discovery_page") or "",
+                "date": diag.get("discovery_date") or "",
+                "kind": diag.get("discovery_kind") or "",
+            }
+        return "downloaded", entry
     if r.status == "html_link":
         return "html_links", {
             "parish": r.key,

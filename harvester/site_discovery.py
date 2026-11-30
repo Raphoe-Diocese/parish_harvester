@@ -148,9 +148,18 @@ def eligible_start_url(url: str) -> bool:
     return True
 
 
-def date_from_label(text: str, target: date) -> date | None:
-    """A date in a file name or link text; a day + month with no year
-    takes the harvest Sunday's year (or the next/previous one near New Year)."""
+_UPLOAD_FOLDER_RE = re.compile(r"/(20\d\d)/(0[1-9]|1[0-2])/")
+
+
+def date_from_label(text: str, target: date, url: str = "") -> date | None:
+    """A date in a file name or link text.
+
+    A day + month with no year takes the year of the WordPress-style upload
+    folder in *url* (``/2022/12/``) when there is one — Halston Street's
+    "Newsletter-03-December" sits in /2022/12/ and is not this week's
+    (probe 30/11/2026). Otherwise the harvest Sunday's year, or the
+    next/previous one near New Year.
+    """
     raw = html_lib.unescape(text or "")
     found = extract_date_from_string(raw)
     if found is not None:
@@ -160,6 +169,19 @@ def date_from_label(text: str, target: date) -> date | None:
         return None
     day = int(match.group(1))
     month = _MONTHS[match.group(2)[:3].lower()]
+    folder = _UPLOAD_FOLDER_RE.search(url or raw)
+    if folder:
+        folder_year, folder_month = int(folder.group(1)), int(folder.group(2))
+        for year in (folder_year, folder_year + 1 if folder_month == 12 and month == 1 else None):
+            if year is None:
+                continue
+            try:
+                guess = date(year, month, day)
+            except ValueError:
+                continue
+            if abs((guess.year * 12 + guess.month) - (folder_year * 12 + folder_month)) <= 1:
+                return guess
+        return None
     best: date | None = None
     for year in (target.year - 1, target.year, target.year + 1):
         try:
@@ -231,7 +253,7 @@ def document_candidates(body: str, page_url: str, target: date) -> list[Candidat
         if url in seen:
             continue
         seen.add(url)
-        found = date_from_label(label, target) or date_from_label(name, target)
+        found = date_from_label(label, target, absolute) or date_from_label(name, target, absolute)
         if kind == "image" and found is None:
             # An undated photo is far more likely to be a logo than a bulletin.
             continue
@@ -287,7 +309,7 @@ def wordpress_candidates(payload: bytes, target: date) -> list[Candidate]:
         text = f"{title} {source.rsplit('/', 1)[-1]}"
         if _NOT_BULLETIN_RE.search(text) and not _BULLETIN_WORD_RE.search(text):
             continue
-        found = date_from_label(title, target) or date_from_label(source.rsplit("/", 1)[-1], target)
+        found = date_from_label(title, target, source) or date_from_label(source.rsplit("/", 1)[-1], target, source)
         if found is None:
             try:
                 uploaded = date.fromisoformat(str(item.get("date") or "")[:10])
@@ -450,6 +472,7 @@ def discover_this_week_file(
     *,
     fetch: Fetch | None = None,
     log: Callable[[str], None] | None = None,
+    remembered_page: str = "",
 ) -> dict | None:
     """Save this Sunday's bulletin from *start_url*'s site to *dest* (as PDF).
 
@@ -463,24 +486,34 @@ def discover_this_week_file(
 
     candidates: list[tuple[Candidate, str]] = []
     seen: set[str] = set()
+    found_on: dict[str, str] = {}
 
-    def add(items: list[Candidate], source: str) -> None:
+    def add(items: list[Candidate], source: str, page: str = "") -> None:
         for item in items:
             if item.url not in seen:
                 seen.add(item.url)
                 candidates.append((item, source))
+                found_on[item.url] = page
+
+    # The Brain's memory: the page where this parish's bulletin was found
+    # last time (parishes/site_patterns.json). Look there first.
+    if remembered_page and _host(remembered_page) == _host(start_url):
+        got = _safe_fetch(fetch, remembered_page, 2_000_000)
+        if got and got[0] == 200:
+            body = got[2].decode("utf-8", errors="ignore")
+            add(document_candidates(body, got[3] or remembered_page, target), "remembered_page", remembered_page)
 
     for word in ("newsletter", "bulletin"):
         got = _safe_fetch(fetch, wordpress_media_url(start_url, word), 400_000)
         if got and got[0] == 200 and "json" in got[1].lower():
-            add(wordpress_candidates(got[2], target), "wordpress_media")
+            add(wordpress_candidates(got[2], target), "wordpress_media", wordpress_media_url(start_url, word))
 
     got = _safe_fetch(fetch, start_url, 2_000_000)
     pages: list[str] = []
     if got and got[0] == 200:
         body = got[2].decode("utf-8", errors="ignore")
         page_url = got[3] or start_url
-        add(document_candidates(body, page_url, target), "start_page")
+        add(document_candidates(body, page_url, target), "start_page", page_url)
         pages = bulletin_page_links(body, page_url)
 
     for page in pages:
@@ -488,7 +521,7 @@ def discover_this_week_file(
         if not got or got[0] != 200:
             continue
         body = got[2].decode("utf-8", errors="ignore")
-        add(document_candidates(body, got[3] or page, target), "bulletin_page")
+        add(document_candidates(body, got[3] or page, target), "bulletin_page", got[3] or page)
 
     ranked = _rank([c for c, _src in candidates], target)
     sources = {c.url: src for c, src in candidates}
@@ -505,6 +538,7 @@ def discover_this_week_file(
             "date": issue.isoformat(),
             "kind": candidate.kind,
             "source": sources.get(candidate.url, ""),
+            "page": found_on.get(candidate.url, ""),
         }
     return None
 
@@ -543,3 +577,81 @@ def recipe_allows_discovery(recipe: dict) -> bool:
         if marker in reason:
             return False
     return eligible_start_url(str(recipe.get("start_url") or ""))
+
+
+# --- Brain memory -------------------------------------------------------
+
+_DATE_BITS_RE = re.compile(
+    r"\d{1,4}|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|"
+    r"aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?",
+    re.I,
+)
+
+
+def file_name_shape(url: str) -> str:
+    """"Newsletter-29th-November-2026.pdf" -> "Newsletter-#th-<month>-#.pdf"."""
+    name = urlparse(url).path.rsplit("/", 1)[-1]
+
+    def repl(match: re.Match[str]) -> str:
+        return "#" if match.group(0).isdigit() else "<month>"
+
+    return _DATE_BITS_RE.sub(repl, name)[:120]
+
+
+def remembered_page_for(parish_key: str, patterns_path: Path) -> str:
+    try:
+        data = json.loads(Path(patterns_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    row = ((data.get("parishes") or {}).get(parish_key) or {}).get("site_discovery") or {}
+    page = str(row.get("page") or "")
+    # A WordPress API query is not a page to re-read.
+    return "" if "/wp-json/" in page else page
+
+
+def remember_discovery_win(
+    parish_key: str,
+    start_url: str,
+    proved: dict,
+    patterns_path: Path,
+    *,
+    display_name: str = "",
+) -> bool:
+    """Write how this parish's bulletin was found into the Brain's memory.
+
+    The memory is ``parishes/discovery_memory.json``: a file only the harvest
+    and the discovery probe write, so it can never block the harvest's push
+    with a rebase conflict (site_patterns.json is edited by other jobs).
+
+    Returns True when the file changed. One row per parish, updated each
+    week it is found again, so a proved technique is never forgotten.
+    """
+    path = Path(patterns_path)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {
+            "version": 1,
+            "description": "How site discovery found each parish's bulletin. Written by the harvest and scripts/discovery_probe.py; read first next week.",
+            "parishes": {},
+        }
+    parishes = data.setdefault("parishes", {})
+    row = parishes.setdefault(parish_key, {})
+    if display_name and not row.get("display_name"):
+        row["display_name"] = display_name
+    row.setdefault("start_url_host", _host(start_url))
+    old = dict(row.get("site_discovery") or {})
+    new = {
+        "how": str(proved.get("source") or ""),
+        "page": str(proved.get("page") or ""),
+        "file_shape": file_name_shape(str(proved.get("url") or "")),
+        "kind": str(proved.get("kind") or ""),
+        "last_proved": str(proved.get("date") or ""),
+        "times_proved": int(old.get("times_proved") or 0)
+        + (0 if old.get("last_proved") == proved.get("date") else 1),
+    }
+    if old == new:
+        return False
+    row["site_discovery"] = new
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    return True

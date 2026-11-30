@@ -45,6 +45,20 @@ jobs:
           fi
           python scripts/discovery_probe.py --target "${TARGET}" --out probe-out
           cat probe-out/discovery-probe.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Teach the Brain (discovery_memory.json)
+        run: |
+          set -euo pipefail
+          python scripts/remember_discoveries.py --probe probe-out/discovery-probe.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add parishes/discovery_memory.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Brain: remember site discovery wins [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
       - name: Save to ops-reports branch
         env:
           REPO: ${{ github.repository }}
