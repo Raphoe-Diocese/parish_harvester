@@ -9,7 +9,9 @@ pymupdf>=1.24.0
 # 1.0.x has no client.ocr — every Mistral OCR call failed until 30/11/2026.
 mistralai>=1.5.1,<2
 google-generativeai==0.8.0
-openai==1.54.3
+# 1.54.x crashes with httpx>=0.28 ("unexpected keyword argument proxies"),
+# which silently broke Groq, GitHub Models and OpenAI OCR until 30/11/2026.
+openai>=1.55.3,<2
 
 # OCR dependencies (pdf2image requires poppler-utils system package)
 pdf2image==1.17.0
