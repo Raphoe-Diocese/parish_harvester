@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Enniskerry Text Bulletin</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="enniskerry.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">ENNISKERRY Text Bulletin</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-enniskerry" data-parish-name="Enniskerry"><h2 class="ocr-parish-name">Enniskerry</h2></header>
+<p class="page-label">Page 1</p>
+<p>PARISH LINK</p>
+<p>July/August</p>
+<p>Reminders…. Please leave in your mass intentions as far in advance as possible if you would like them published in the Parish Link Down time Thursday will next take place on the 25th of September from 7-8pm. We celebrate Saints Joachim and Anne on the 26th July Please use the tap machines in St Mary’s for the collections and donations to the parish if possible please!</p>
+<p>Exposition takes place every Friday morning after the 10.15 mass in St Mary’s for 15 minutes till 11 am FOR KILMAC Please make mass intentions and sacrament bookings though the parish office in Enniskerry or WhatsApp <a href="tel:+353868182241" style="color:#1d4ed8;font-weight:600;">0868182241</a></p>
+<p>The next publication of the parish Link will be on 6th /7th September Just a gentle reminder to return your CHY3 Form if you have received one please Only one mass will be celebrated in the parish (11a St Mary’s) on the weekend of the 13th and 14th of September. (No 6pm, 9am or 10am) Review of the Second Quater What a busy second quarter we’ve had!</p>
+<p>Easter fell in this quarter, and the ceremonies were beautifully celebrated and well attended in both St Mary’s and St Mochonog’s.</p>
+<p>We have had First Reconciliation, First Communions and Confirmations in St Mary’s and St Mochonog’s, and First Reconciliation and First Communion in St Patrick’s.</p>
+<p>Congratulations to all. We have had eight Baptisms in the 3 months, and we welcome each one into our faith community.</p>
+<p>We have had three beautiful weddings and wish all couples a happy and blessed life ahead together.</p>
+<p>We have also had nine funerals. May each one rest in peace.</p>
+<p>We have nine grieving families and ask you to keep them in prayer please.</p>
+<p>The Living Room met on three occasions between St Mary’s and St Patrick’s Powerscourt.</p>
+<p>All special occasions for prayer and friendship.</p>
+<p>We have had Three Downtime Thursday’s (with exposition), The most peaceful evenings you could ever spend.</p>
+<p>Exposition has also taken place following the 10am mass in St Mochonog’s on Wednesdays and the 10 15 am mass in St Mary’s each Friday.</p>
+<p>Of course we have had our fundraising concert, celebrating the life and times of Magsie Goor, which, to date, has raised €1910 so far.</p>
+<p>The Next two months should be a little calmer but watch out for September!</p>
+<p>Kilmacanogue A very big thank you to Paul Cahill for his great work in trimming the Hedges around St Mochonog’s Church grounds.</p>
+<p>We cannot access the hedges on the car park side without Paul’s Machine.</p>
+<p>Paul donates this work as his contribution to the Parish and does not charge us.</p>
+<p>Aideen could we please note our appreciation in the Parish newsletter and express our appreciation at Sunday Mass.</p>
+<p>Also very happy to report great work carried out in our Graveyard., with removing large waste bank of clay and stones.</p>
+<p>We then formed a new ramp to the lower field which now provides access to a further 120 Grave spaces.</p>
+<p>We only have 16 spaces left in the upper field.</p>
+<p>We are currently using 20 spaces per year.</p>
+<p>A big thank you to Ian O Toole Earthworks and Mark Quinn for this great work Kilmacanogue Statues: “Initial steps have been taken to prepare for a facilitated meeting using the Synodal Way.</p>
+<p>This will allow all those who are interested, to express their thoughts and to respectfully hear the concerns of others.</p>
+<p>As the current PPC is coming to the end of its term, further steps are on hold until the autumn when the new PPC will be in place.</p>
+<p>Let’s continue to build unity in our parish and to pray for the guidance of the Holy Spirit regarding our ongoing mission as the People of God.” First Communion and Confirmation 2026 Registration is currently taking place on line with the parish for the above sacraments.</p>
+<p>If you are aware of anyone outside the parish schools who has a child eligible, please let them know.</p>
+<p>They can register here. <a href="https://brayandenniskerry.com/enniskerry-parish/enniskerry-sacrament-forms/" target="_blank" rel="noopener noreferrer">https://brayandenniskerry.com/enniskerry-parish/enniskerry-sacrament-forms/</a> In July we remember……. 5th /6th St Kevin’s 9 am: Bill Quinn St Patrick’s 10am: Peter Pigot (36th A) St Mochonog’s 10am: Mary Molloy Owen Molloy Jnr Catherine O’Toole(A) Sandra Richardson (2nd.</p>
+<p>A) Derek Giles (MM) Graham Blanchfield (B/D Remembrance) St Mary’s 11 am: Michael and Marie Farrington 12th/13th St Mary’s 6 pm: Danny Barry (1st A) St Mary’s 11 am: Tommy Keogh (5th A) St Mochonog’s 10am: Rory O’Brien and Lily O’Brien Eilis Freeney (1st A) 16th St Mochonog’s 10am: Mathew Robinson 19th /20th St Mochonog’s 10am: Patrick McKeown St Mary’s 11 am: Joe Delahunt (10th A) Brian O’Kelly (RD) 26st/27nd St Mochonog’s 10am: In August we remember……. 2nd /3rd St Patrick’s 10am: Jack and May Whiston Catherine Clinch St Mochonog’s 10am: Dean Redden (3rd A) 16th/17th.</p>
+<p>St Mochonog’s 10am: Seán Griffin (1st A) 30th/31th St Patrick’s 10am: Moya O’Doherty (3rd A) Enniskerry <a href="https://www.enniskerryparish.ie" target="_blank" rel="noopener noreferrer">https://www.enniskerryparish.ie</a></p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>. .</p>
+<p>An opportunity to say thank you!</p>
+<p>The parish will hold a social gathering on Saturday afternoon, 20th September in the Summerhill Hotel for all our wonderful volunteers.</p>
+<p>It will be an opportunity for all to mix and mingle, and a chance for positive ideas to be exchanged as to how we can continue to keep the show on the road with fewer volunteers.</p>
+<p>We hope that it may also be an occasion to share some ideas that might help us grow our volunteer base.</p>
+<p>Keep an eye out for your invitation and please join us if you possibly can at all.</p>
+<p>Some Inspiring Words from Pope Leo The Spirit opens borders, first of all, in our hearts.</p>
+<p>He is the Gift that opens our lives to love.</p>
+<p>His presence breaks down our hardness of heart, our narrowness of mind, our selfishness, the fears that enchain us and the narcissism that makes us think only of ourselves.</p>
+<p>The Holy Spirit comes to challenge us, to make us confront the possibility that our lives are shrivelling up, trapped in the vortex of individualism.</p>
+<p>Sadly, oddly enough, in a world of burgeoning “social” media, we risk being ever more alone.</p>
+<p>The Spirit of God allows us to find a new way of approaching and experiencing life.</p>
+<p>He puts us in touch with our inmost self, beneath all the masks we wear.</p>
+<p>He leads us to an encounter with the Lord by teaching us to experience the joy that is his gift.</p>
+<p>He convinces us, that only by abiding in love, will we receive the strength to remain faithful to his word and to let it transform us.</p>
+<p>The Spirit also opens borders in our relationship with others.</p>
+<p>Jesus tells us that this Gift is the love between him and the Father that comes to dwell within us.</p>
+<p>We then become capable of opening our hearts to our brothers and sisters, overcoming our rigidity, moving beyond our fear of those who are different, and mastering the passions that stir within.</p>
+<p>The Spirit also transforms those deeper, hidden dangers that disturb our relationships, like suspicion, prejudice or the desire to manipulate others.</p>
+<p>The Holy Spirit, on the other hand, brings to maturity within us the fruits that enable us to cultivate good and healthy relationships: “love, joy, peace, patience, kindness, generosity, faithfulness, gentleness and self-control” (Gal 5:22).</p>
+<p>In this way, the Spirit broadens the borders of our relationships and opens us to the joy of fraternity.</p>
+<p>This is also a critical yardstick for the Church.</p>
+<p>For we are truly the Church of the Risen Lord and disciples of Pentecost if there are no borders or divisions among us; if we are able to dialogue and accept one another in the Church, and to reconcile our diversities; and if, as Church, we become a welcoming and hospitable place for all.</p>
+<p>POPE LEO</p>
+<p>Tree Planting To</p>
+<p>Remember Pope Francis</p>
+<p>To celebrate 10 years since The publication of Laudato Si and to honour the late Pope Francis, we will plant an Olive Tree in the grounds of St Mary’s at 12pm on Sunday afternoon after the 11 am mass on the 14th of September.</p>
+<p>The Mass will be celebrated by Bishop Donal Roche who will help us plant the tree afterwards.</p>
+<p>We will celebrate only one mass in the parish that weekend to facilitate this special event Laudato Si has been a very influential document across the world in promoting care for our common home and a sense of responsibility towards our brothers and sisters world-wide who are being adversely affected by climate change.</p>
+<p>Please come along to honour and celebrate the amazing contribution that Pope Francis made in promoting “care for our common home”. Why an Olive Tree?</p>
+<p>In the Bible, the olive tree carries significant symbolic meaning, representing peace, prosperity, and divine blessing.</p>
+<p>The olive branch, in particular, is a universal symbol of peace and reconciliation, as seen in the story of Noah and the dove.</p>
+<p>A great big thank you to Jimmy O Gorman for the research, and who will lovingly prepare the home for our tree!</p>
+<p>Annual Blessing of the Graves Kilmacanogue’s blessing of the graves will take place on</p>
+<p>Sunday 17th August at 3pm Blessing of the graves for Curtlestown will be take place on</p>
+<p>Sunday 24th August at 3pm Blessing of the Graves for Glencree will be on 7th September at 9 am Feast of Grandparents.</p>
+<p>July 26th Feast of Saints Joachim and Anne, the Patron Saints of Grandparents: The “feast of grandparents” reminds grandparents of their responsibility to establish a tone for generations to come: They must make the traditions live and offer them as a promise to little children.</p>
+<p>But the feast has a message for the younger generation as well.</p>
+<p>It reminds the young that older people’s greater perspective, depth of experience, and appreciation of life’s profound are all part of a wisdom hugely beneficial to us all Generations Prayer.</p>
+<p>God, you have blessed me indeed as the child I love has had a child I love with all that is within me.</p>
+<p>I pray that you watch over and protect my grandchild as you have always done for me.</p>
+<p>May their lives be long and healthy. May they have the courage to follow their dreams, and should the day come when I am no longer on Earth with them, may they look back upon me with fond memories, and may they never forget that they were and always will be deeply loved by me.</p>
+<p>Author Unknown</p>
+<h3 class="b-head">Fundraising</h3>
+<p>We wholeheartedly thank the Goor family, and in particular Sabine Monique and Louis, for collaborating with us to honour Magsie and raise funds for the parish.</p>
+<p>What a special afternoon it was. A Real tribute to a wonderful musician and person Thank you to all who have contributed so generously to our fundraiser this year.</p>
+<p>We have raised €1910 which will be put to very If you haven’t had a chance to donate to our fundraiser you can do so with the QR code above.</p>
+<p>Thank you.</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

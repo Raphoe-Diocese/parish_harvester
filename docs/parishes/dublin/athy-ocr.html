@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Athy Text Bulletin</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="athy.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">ATHY Text Bulletin</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-athy" data-parish-name="Athy"><h2 class="ocr-parish-name">Athy</h2></header>
+<p class="page-label">Page 1</p>
+<p>CHURCH NOTICES</p>
+<p>Weekend</p>
+<h4 class="b-sub">Mass times</h4>
+<p>6pm, 10.30am &amp; 12 noon &amp; Barrowhouse Sunday at 9 am.</p>
+<p>Weekday Masses: 9.30 am Rosary at 9.10am We are now in Advent, a time when we prepare for Christmas.</p>
+<p>Last Weekend collections: P. Dev.: €2,877 (of which €597 weekly &amp; €2,280 annuals) Common: €1,875 Share €1,330 Thanks to all who contributed</p>
+<p>PRAYERS FOR THE DEAD</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Paddy O’Keeffe, Barrowhouse, Funeral Monday in Barrowhouse, at 11am followed by burial in adjoining Cemetery.</p>
+<p>Eileen McDonnell, Belview, Dunlavin Nursing Home.</p>
+<p>Funeral Mass Tuesday followed by burial in Old St Michael’s Cemetery.</p>
+<p>Sat. 6pm Vigil: Month’s mind: Jason Barrow, John Lawler, Thomas Day Birthday rem: Noel McLoughlin, Joan Walsh Anniversaries &amp; Rem: Betty Fogarty, Tom Murphy, Anne Carolan, Bob Gannon, Denis Wynne, Anne &amp; Michael Hegarty, Ann Jenkins, Geraldine Corcoran, Michael Myles, Anne Spring, Mary ‘Bridie’ Maloney, Mary O’Shaughnessy, Oliver Callaghan, Olive Harte (8th Annie ‘Biddy ‘ Nolan (10th Billy Hutchinson, Helena Hutchinson, Judy Mahon, William Lawler, Alice Ashe (3rd Rita Delaney (5th John Coughlan, Ellen Bridgett, Nora Mary Gallagher, Theresa Hickey, Freida Hoare (1st May &amp; Joe Kane, Nancy, Sean &amp; Jason Dooley, John, Maggie &amp; Bill Hoare, May, Noel &amp; John Murphy, Ann Murphy, Ann Murphy, Billy Devoy, Rita &amp; Ted Ward, Kitty Byrne, Mary Hyland, Betty Cusack, Kathleen Mackey, Kathy Brown, Pat Fitzsimons, Martin Holohan, David Whittle, Maureen Coyle, Frank Honer, Marjorie Austin, Doris Pratt, Joe Carstairs, Dec.mem. of Kane &amp; Hoare families Sunday 9am Barrowhouse: Theo Davis, Adam Davis</p>
+<p>Sunday 10.30am:</p>
+<p>Anniversaries &amp; Remembrances: Richard ‘Dick’ Norris, Denis Wynne, Anne &amp; Michael Hegarty, Ann Jenkins, Geraldine Corcoran, Tony Bracken, Michael Myles, Lilly Kachappilly, Vareed Kachappilly, Mary O’Shaughnessy, Oliver Callaghan, Nora Mary Gallagher, Molly &amp; Neddy Kirwan, Josie McEvoy, Adrian O’Mara, Dec members of Athy Fredecvindo Fabian (5th Anniv), Mairead Byrne (8th Anniv),</p>
+<p>Sunday 12 noon: Birthday rem.: Margaret Watts Anniversaries &amp; Remembrances: Denis Wynne, Anne &amp; Michael Hegarty, Ann Jenkins, Geraldine Corcoran, Tony Bracken, Mary O’Shaughnessy, Pat Webster, Oliver Callaghan, Lucy Rutowicz (2nd Ellen Bridgett, Nora Mary Gallagher, Michael &amp; Elizabeth Costello, Joseph Augustine, Aleyamma Joseph, Joseph TC, Philomina Joseph, Monica Augustine, Augustine, Sr. Mary Thazhuppil,</p>
+<p>Mon 9.30 am: Tues. 9.30 am: Special Intention Wednes 9.30am: Ann Horgan Ciss Webster, Dec. members of Webster &amp; Langton Families, Special Intention</p>
+<p>Thursday 9.30 am: Golden Book</p>
+<p>Friday 9.30 am: Altar List of The Dead Comprising the Faith Communities of: St Michael’s, Athy &amp; St Mary’s, Barrowhouse First Sunday of advent 29th November 2026</p>
+<p>READINGS</p>
+<p>1st Reading: Isaiah 63:16-17; 64:1.3-8 Psalms: Ps. 79 2nd Reading: 1 Corinthians 15:20-26.28 Gospel: Matthew 25:31-46 Athy Dramatic &amp; Musical Society presents, Let It Snow - Christmas Celebration takes place in St Michael’s Parish Church Tuesday, 15th December, at 8pm Further information to follow.</p>
+<p>SOCIETY OF SAINT VINCENT DE PAUL CONFERENCE OF ST. LAURENCE O’TOOLE, Athy, Co Kildare.</p>
+<p>Annual Appeal 12th &amp; 13th December 2026. Our annual appeal will take place in all the Parish Churches over the weekend of the 12th &amp; 13th December, 2026. The collection will take place during all masses.</p>
+<p>You can also make a donation to our local conference in the following way:- Drop it into our Parish Office, Athy, where there is a collection box.</p>
+<p>You can also post it to head office- (by using the blue envelope) SVP House, 91-92 Sean McDermott Street, Dublin 1, Freepost F3507. (it will be returned to us) To donate on line: svp.ie or call <a href="tel:+353818176176" style="color:#1d4ed8;font-weight:600;">0818176176</a></p>
+<p>We are asking for your support this year as the collection has a significant impact on our work that we carry out in the community.</p>
+<p>Many thanks for your ongoing support. Prayer Dear God, thank You for this first Sunday of Advent.</p>
+<p>As we light the candle of hope, brighten our hearts with Your love.</p>
+<p>Help us walk through this season with peace and expectation.</p>
+<p>Amen. Athy <a href="https://www.parishofathy.ie" target="_blank" rel="noopener noreferrer">https://www.parishofathy.ie</a></p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>PARISH TEAM</p>
+<p>Fr Seamus McEntee <a href="mailto:seamus.mcentee@dublindiocese.ie" target="_blank" rel="noopener noreferrer">seamus.mcentee@dublindiocese.ie</a> <a href="tel:+353867750177" style="color:#1d4ed8;font-weight:600;">086 7750177</a></p>
+<p>Fr. Francis McCarthy <a href="tel:+353876978143" style="color:#1d4ed8;font-weight:600;">087 6978143</a></p>
+<p>Fr. Tim Hannon <a href="tel:+353598630704" style="color:#1d4ed8;font-weight:600;">059 8630704</a>, Canon Frank McEvoy, 4 Stanhope Pl Pastoral Workers: Natasha Geoghegan Ph: <a href="tel:+353876730300" style="color:#1d4ed8;font-weight:600;">087 6730300</a> <a href="mailto:natasha.curran@dublindiocese.ie" target="_blank" rel="noopener noreferrer">natasha.curran@dublindiocese.ie</a> Charity Governance Code RCN 20016166 Athy Parish website: <a href="https://www.parishofathy.ie" target="_blank" rel="noopener noreferrer">www.parishofathy.ie</a> Parish Radio 107.9 fm</p>
+<p>PARISH OFFICE OPENING HOURS</p>
+<p>Monday: 2pm-4pm (Closed Holy Days &amp; Bank Holidays) Tue: 9.30-1pm &amp; 2-4pm Wednes 9.30-1.30 pm &amp; 2-4pm Thur &amp; Fri: 9.30am-1.30 pm Sat: 10.30am-12.15 am Phone: <a href="tel:+353598638391" style="color:#1d4ed8;font-weight:600;">059 86 38391</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:athyparishrc@eircom.net" target="_blank" rel="noopener noreferrer">athyparishrc@eircom.net</a></p>
+<p>ADVENT &amp; CHRISTMAS STOCK</p>
+<p>are now available from Parish Office. Advent wreaths, Christmass Mass Bouquets, packs of cards, candles etc.</p>
+<p>KILBERRY NS</p>
+<p>Enrol now for September 2027 at <a href="https://www.kilberryns.ie" target="_blank" rel="noopener noreferrer">www.kilberryns.ie</a> or contact the school office on <a href="tel:+353598638448" style="color:#1d4ed8;font-weight:600;">0598638448</a> or email <a href="mailto:kilberry.ias@gmail.com" target="_blank" rel="noopener noreferrer">kilberry.ias@gmail.com</a> for an enrolmemt form.</p>
+<p>ENROLMENT CLOSES DECEMBER 14TH. All Night Vigil in Knock (7th/8th December) The parishes of Athy Narraghmore&amp; Moone are running a bus to the all Night Vigil in Knock on</p>
+<p>Monday 7th December for the Solemnity of The Immaculate Conception of the Blessed Virgin Mary.</p>
+<p>Cost of the Bus is €40. Bus will depart from the following areas on</p>
+<p>Monday 7th December. Castledermot Church, Moone Church, St. Michael’s Athy, Stradbally, Portlaoise, Mountmellick Stopping briefly in Athlone and arriving in knock at 10pm approx.</p>
+<p>A Non-refundable deposit of €20 for bus is required to secure your seat.</p>
+<p>For further information contact Peggy Whelan on <a href="tel:+353868492381" style="color:#1d4ed8;font-weight:600;">086 849 2381</a></p>
+<p>Enrolment Notice: 2027/2028 Shanganamore National School are now accepting applications Places are available in all mainstream classes.</p>
+<p>Application forms are available from the school or the school website – shanganamorens.ie Feast Days Monday, 30th November- St Andrew the Apostle was an apostle of Jesus.</p>
+<p>According to the New Testament, he was a fisherman and one of the Twelve Apostles chosen by Jesus.</p>
+<p>The title First-Called Prōtoklētos) used by the Eastern Orthodox Church stems from the Gospel of John, where Andrew, initially a disciple of John the Baptist, follows Jesus and, recognising him as the Messiah, introduces his brother Simon Peter Thurs. 3rd Dec-St Francis Xavier[a] (born Francisco de Jassoy Azpilicueta; formerly de Jassoy de Xabier; 7 April 1506 – 3 Dec 1552), venerated as Saint Francis Xavier, was a Navarrese cleric and missionary.</p>
+<p>He co-founded the Society of Jesus and, as a representative of the Portuguese Empire, led the first Christian mission to Japan.[3][4]Born in the town of Xavier, Kingdom of Navarre, he was a companion of Ignatius of Loyola and one of the first seven Jesuits who took vows of poverty and chastity at Montmartre, Paris in 1534.[5] He led extensive missionary work across Asia, primarily within the Portuguese Empire in the East, and played a significant role in the evangelization of early modern India, St Andrew &amp; St Francis Xavier- pray for us</p>
+<p>PARISH CENTRE</p>
+<p>Crafts &amp; Cake Sale will be held in the Parish Centre</p>
+<p>Saturday 12th Dec. 10.30am –1pm your support will be greatly appreciated. For more details Contact <a href="tel:+353857265650" style="color:#1d4ed8;font-weight:600;">085 7265650</a> 2027</p>
+<p>Messenger subscriptions due shortly please</p>
+<p>HOLY HOUR</p>
+<p>in St Michael’s Church on Tuesdays in Parish Church from 2.30pm-3.30pm Barrowhouse. Mondays 7pm-8pm</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

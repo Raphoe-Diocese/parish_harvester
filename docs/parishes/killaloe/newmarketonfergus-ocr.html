@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge) Text Bulletin</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">NEWMARKET-ON-FERGUS (INCLUDES SHANNON &amp; SIXMILEBRIDGE) Text Bulletin</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-newmarket-on-fergus-includes-shannon-sixmilebridge" data-parish-name="Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)"><h2 class="ocr-parish-name">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</h2></header>
+<p class="page-label">Page 1</p>
+<p>Tradaree Pastoral Area Mass Schedule</p>
+<p>Newmarket on Fergus Parish</p>
+<p>Newmarket Church: Tue -</p>
+<p>Fri 9.30am. Sat 6pm. Carrigerry Church: Sun 9am. Wells Church</p>
+<p>Sun 10.30am</p>
+<p>Shannon Parish</p>
+<p>Mary Immaculate: Mon - Communion Liturgy 10am. Tue - Fri 10am. Sat 11am.</p>
+<p>Sun 10.30am Ss. John &amp; Paul Church: Mon &amp; Fri 7pm.</p>
+<p>Sat 6.30pm.</p>
+<p>Sun 12 noon.</p>
+<p>Sixmilebridge</p>
+<p>Sixmilebridge Church: Mon, Wed to</p>
+<p>Fri 9.30am. Tue - Communion Liturgy 9.30am.</p>
+<p>Sat 7.30pm.</p>
+<p>Sun 12 noon. Kilmurry Church: Sun 9am</p>
+<p>Tradaree Parish Offices</p>
+<p>Newmarket-on-Fergus - Mary <a href="tel:+35361368127" style="color:#1d4ed8;font-weight:600;">061-368127</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:office@newmarketonfergusparish.ie" target="_blank" rel="noopener noreferrer">office@newmarketonfergusparish.ie</a> Website: <a href="https://www.newmarketonfergus.ie" target="_blank" rel="noopener noreferrer">www.newmarketonfergus.ie</a> Open Mon - Thur 10am to 2.30pm Shannon - Jemma <a href="tel:+35361363243" style="color:#1d4ed8;font-weight:600;">061-363243</a>,</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:office@shannonparish.ie" target="_blank" rel="noopener noreferrer">office@shannonparish.ie</a>, Website: <a href="https://www.shannonparish.ie" target="_blank" rel="noopener noreferrer">www.shannonparish.ie</a> Open Tue - Fri 10am to 1pm &amp; 2pm to 5pm</p>
+<p>Sixmilebridge/Kilmurry - Puff <a href="tel:+35361713682" style="color:#1d4ed8;font-weight:600;">061-713682</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:office@sixmilebridgeparish.ie" target="_blank" rel="noopener noreferrer">office@sixmilebridgeparish.ie</a> Website: sixmilebridgeparish.ie.</p>
+<p>Open Tue - Fri 10am to 12 noon Newsletter Deadline: Please note that items for inclusion should be submitted by</p>
+<p>Wednesday 12 noon</p>
+<p>Tradaree Pastoral Area Newsletter</p>
+<p>First Sunday of Advent – 29th November 2026</p>
+<p>Parishes of Newmarket on Fergus, Shannon &amp; Sixmilebridge</p>
+<p>Tradaree Ministry Team: Priests: Fr. Albert McDonnell <a href="tel:+353857811823" style="color:#1d4ed8;font-weight:600;">085 7811823</a>, <a href="mailto:a.mcdonnell@killaloediocese.ie" target="_blank" rel="noopener noreferrer">a.mcdonnell@killaloediocese.ie</a> Fr. Michael Geragthy <a href="tel:+353879926519" style="color:#1d4ed8;font-weight:600;">087 9926519</a>, Fr. Tom Whelan <a href="tel:+353872730299" style="color:#1d4ed8;font-weight:600;">087 2730299</a>, Fr. Damien Nolan <a href="tel:+353868396636" style="color:#1d4ed8;font-weight:600;">086 8396636</a></p>
+<p>Volunteer Lay Pastoral Ministers: Margaret McInerney <a href="tel:+353877977837" style="color:#1d4ed8;font-weight:600;">087 7977837</a>, Tom O’Dea <a href="tel:+353868076962" style="color:#1d4ed8;font-weight:600;">086 8076962</a>, Anne Marie Sheedy <a href="tel:+353862747067" style="color:#1d4ed8;font-weight:600;">086 2747067</a></p>
+<p>Family Carers Ireland: Are you caring for a loved one at home with additional needs?</p>
+<p>A spouse, partner, child, close relative, or neighbour?</p>
+<p>Then you are a family carer! Become a member of Family Carers Ireland, the national charity supporting Ireland’s 624,000+ family carers nationwide.</p>
+<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can support you or for more info visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a> Programmes Accord Catholic Marriage Care Service provides Marriage Preparation Programmes for couples choosing to get married in the Catholic Church.</p>
+<p>Limited places are available but filling quickly in Ennis &amp; Nenagh, so book today at <a href="https://www.accord.ie" target="_blank" rel="noopener noreferrer">www.accord.ie</a>.</p>
+<p>Chapel Lane Community: Life can be challenging and whatever your difficulty, Chapel Lane Community can provide support.</p>
+<p>They are an affordable counselling and psychotherapy service located in Ennis.</p>
+<p>They provide support for adults, adolescents, couples &amp; families.</p>
+<p>For a confidential appointment please ring <a href="tel:+353892789194" style="color:#1d4ed8;font-weight:600;">089 278 9194</a> or <a href="mailto:chapellanecounselling@gmail.com" target="_blank" rel="noopener noreferrer">chapellanecounselling@gmail.com</a>.</p>
+<p>Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge) <a href="http://www.newmarketonfergusparish.ie" target="_blank" rel="noopener noreferrer">http://www.newmarketonfergusparish.ie</a></p>
+<hr>
+<p class="page-label">Page 2</p>
+<h3 class="b-head">Mass Intentions</h3>
+<p>Parish Notes</p>
+<p>Newmarket-on-Fergus</p>
+<p>Sat 28th Nov 6pm Newmarket: Joe Crimmins. Nora Daly. Trish Lynch. Seamus and Bríd Liddy. Ann, Pakie and son, Pat Slattery.</p>
+<p>Tue 1st Dec 9.30am Newmarket: Deceased members of the Parish Walk.</p>
+<p>Sat 5th Dec 6pm Newmarket: Enrolment for Confirmation.</p>
+<p>Gerard Buddy McMahon (1st Margaret McNamara and family.</p>
+<p>Daniel and Christina King. Bernie Casey.</p>
+<p>Howard and Kathleen Whitsell. Frances and Michael O’Leary.</p>
+<p>Tue 8th Dec 10.30am Newmarket: Feast of the Immaculate Conception. Cornelius McCormack &amp; deceased family. Denis Cotter, Rathfoland &amp; deceased family.</p>
+<p>Sixmilebridge</p>
+<p>Sat. 28th Nov. 7.30pm.: David Loughnane.</p>
+<p>Paddy and John Mulready. Sun. 29th Nov. 12 Noon: Breda Moloney (1st Ann McInerney.</p>
+<p>Nora Reidy. Mary Slattery. John Joe, Aggie, Ger and John Murphy.</p>
+<p>Michael Murphy. Pat, Barry and Cathy Noonan.</p>
+<p>Sat. 5th Dec. 7.30pm: Annette Fawl. Paddy, Mary and Padraig McNamara.</p>
+<p>Michael Collins. Tom and Breda Murphy. Kathleen O’Malley.</p>
+<p>Deceased members of the O’Malley family.</p>
+<p>Sun. 6th Dec. 9am Kilmurray: Paddy and Mary Keane.</p>
+<p>Michael, Margaret, Kevin and Baby Patrick Neville.</p>
+<p>Sun. 6th Dec. 12 Noon: Michelle O’Meara.</p>
+<p>Tom Quinn. Nellie Murphy. Betty Whyte.</p>
+<p>Shannon</p>
+<p>Sat. 28th Nov. 11am M. I: Mary Healy. Bill Jones.</p>
+<p>Sat. 28th Nov. 6.30pm SSJ&amp;P: Mary Cunningham Maureen Scarry and her husband Butch Scarry.</p>
+<p>Eddie Galvin. Agatha Lenihan. John Mackell.</p>
+<p>Hannah McMahon. Maureen O’Byrne. Sun. 29th Nov. 10.30am Baby Michael Cummins.</p>
+<p>Patrick Costello. Gerry Hartigan. Maurice Murphy.</p>
+<p>Sun. 29th Nov. 12 noon SSJ&amp;P: Pat Gaughran Dan Fox.</p>
+<p>Vincent Carey, Robert Carey, Catherine Dixon and Anne Hourston.</p>
+<p>Jo and Christy Millane. Bruce Savage. Thur. 3rd Dec. 10am M. I: Paddy Purcell (1st remembering his wife, Mary Purcell.</p>
+<p>Fri. 4th Dec. 10am M. I: Nora Cahill Fri. 4th Dec. 7pm J&amp;P: Dave Heffernan.</p>
+<p>Sat. 5th Dec. 11am M. I: Geraldine Keane Michael Lenihan Gus and Kitty Barrett.</p>
+<p>Breda and Anna Buckley. Mini Harper. Sat. 5th Dec. 6.30pm SSJ&amp;P: Garrett Croke John Shields.</p>
+<p>Sun. 6th Dec. 10.30am Delia Howe. Helen O’ Loughlin.</p>
+<p>Padraig, Tony and Nellie Sweeney. Sun. 6th Dec. 12 noon SSJ&amp;P: Tommy Barnes.</p>
+<p>Doris Keane. Margaret O’Donoghue. Josephine O’Sullivan.</p>
+<p>Also Remembering: Antionette Fleming. Moira Coveny (1st We extend our prayers and sympathies to the family and friends of: Bridget Gallagher, Mayo and late of Dun an Oir, mother of Vivienne Sheridan.</p>
+<p>Newmarket-on-Fergus</p>
+<p>Church Collections Thank you for your generous ongoing support to church funds. Last weekend’s offertory collection was €1574.72 Fatima Hour:</p>
+<p>Saturday 5th December 1.30pm to 2.30pm. Annual Christmas Party, Sun, 6 Dec 1:30pm in the Rhine Hotel: The Christmas Party is for all Senior Citizens currently residing in Newmarket-on-Fergus Parish, and we look forward to welcoming everyone for a wonderful afternoon together.</p>
+<p>Active 55+ Classes: every Friday morning in the big hall in the community centre at 11.30am. Each class focuses on functional strength, balance and fitness for everyday life.</p>
+<p>Brass Band Performances in December: The Community Centre Brass Band will play hymns and Christmas Carols at 6pm Mass in Newmarket-on-Fergus on Saturday December 5th.</p>
+<p>After Mass they will play a further selection of Christmas music for 25 minutes.</p>
+<p>The Band will also play their annual Christmas concert in Carrigoran Nursing Home on Saturday December 19th at 2pm.</p>
+<p>Sixmilebridge</p>
+<p>Eucharistic Ministers next week – Team B Sixmilebridge G. A. A. Club Lotto: 7 11 17 18 Jackpot: €7,500 Last week’s Collection was €1,360.98. Thank you for your continued support to our Parish.</p>
+<p>A selection of Parish Christmas Mass Bouquet Cards which include Novena of Masses are available(€5) in the Parish Office.</p>
+<p>Remembrance Tree - we invite you to remember all those who cannot be here with us at Christmas by placing a card on our tree in Sixmilebridge Church.</p>
+<p>Active Agers 55+ Group Fitness Classes every Tuesday at Sixmilebridge GAA Hall (V95 C621).</p>
+<p>Women-only class at 10am and men-only class at 11am. Beginners welcome.</p>
+<p>To book a place, text or WhatsApp Noel on <a href="tel:+353858636296" style="color:#1d4ed8;font-weight:600;">085 863 6296</a> .</p>
+<p>Shannon</p>
+<p>Last Sunday’s collection was €2,147. As ever, we are grateful for your continued support and great generosity.</p>
+<p>Monthly seisiún: Club na Sionna will host its monthly session of music and song in Wolfe Tones GAA on</p>
+<p>Wednesday 2nd December at 9pm. All singers, musicians and listeners are welcome.</p>
+<p>Special guests on the night are Oliver &amp; Blackie O&#x27;Connell Lectio Divina will take place every Wednesday during Advent after 10am Mass in the Jubilee Chapel.</p>
+<p>Míle Buíochas: The Shannon Tidy Town Committee and The Irish Heart Foundation would like to thank all who generously contributed to their recent Church Gate Collections.</p>
+<p>St. Paul’s Sunday Missal 2027 are available to purchase in the</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Shannon Airport to Medjugorje – May 12th to May 19th, 2027 and September 8th to September 15th, 2027. Full religious programme operated by Marian Pilgrimages Medjugorje Team. Bookings for this seven night pilgrimage can be made by contacting Kathleen and Jimmy Morris on <a href="tel:+353863271657" style="color:#1d4ed8;font-weight:600;">086 3271657</a> . St Vincent de Paul Christmas Appeal 2026: We are not collecting foodstuffs this year but if you would like to donate to our Christmas Appeal, we would very much welcome local vouchers for food, fuel, meat etc or cash donations which can be left in the Parish Office.</p>
+<p>Thank you for your continued and generous support.</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

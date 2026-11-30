@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Clondalkin Text Bulletin</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="clondalkin.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">CLONDALKIN Text Bulletin</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-clondalkin" data-parish-name="Clondalkin"><h2 class="ocr-parish-name">Clondalkin</h2></header>
+<p class="page-label">Page 1</p>
+<p>Clondalkin Parish, Dublin 22</p>
+<p>Clondalkin Parish, Dublin 22</p>
+<p>CLONDALKIN VILLAGE – KNOCKMITTEN – CLONBURRIS CLONDALKIN VILLAGE – KNOCKMITTEN – CLONBURRIS Home About the Parish History of the Church</p>
+<h3 class="b-head">Mass Times</h3>
+<p>Parish Newsletter Christenings First Holy Communion 2027 Confirmation 2027 Sacramental Preparation and Refresher Resources for Confirmation, First Penance &amp; First Communion Getting Married?</p>
+<p>Funerals Child Safeguarding Useful Links Parish Privacy Statement Village Church Webcam Knockmitten Church Webcam</p>
+<p>Search for:</p>
+<p>Search</p>
+<p>About Clondalkin Parish</p>
+<p>Welcome to the website of Clondalkin Parish.</p>
+<h3 class="b-head">Upcoming Events</h3>
+<p>Posted on November 27, 2026 by admin Continue reading Posted on August 31, 2026 by admin Continue reading Posted on March 20, 2026 by admin Continue reading Posted on March 13, 2026 by admin Older posts</p>
+<p>Christmas 2026</p>
+<p>Carols for Christmas</p>
+<p>Monday 14th December – Carol Concert at 7.30pm in the Village Church with Clondalkin Youth Band.</p>
+<p>Monday 21st December – Carol Service with Parish Choirs at 7.30pm in the Knockmitten Church. Confessions for Christmas</p>
+<p>Tuesday 15th December …</p>
+<p>Posted in Uncategorized | Comments Off on Christmas 2026</p>
+<p>Registration for First Holy Communion and</p>
+<p>Confirmation 2027</p>
+<p>The Sacraments of First Holy Communion and Confirmation are only for children baptised in the Roman Catholic Church.</p>
+<p>Parents must register their child with our parish and provide proof of baptism in order to receive these sacraments.</p>
+<p>Registration for First … Posted in Uncategorized | Comments Off on Registration for First Holy Communion and</p>
+<p>Confirmation 2027</p>
+<p>Holy Week &amp; Easter 2026</p>
+<p>Monday 30th March: 8 p.m. – Reconciliation Service (Village)</p>
+<p>Monday 30th March to</p>
+<p>Saturday 4th April: 10.30 a.m – Confessions available (Village) Holy Thursday – 2nd April: 10 a.m. – Morning Prayer (Village) 7 p.m. – Mass … Posted in Uncategorized | Comments Off on Holy Week &amp; Easter 2026</p>
+<p>St. Patrick – 17th March</p>
+<p>November 2026 Oct Dec Clondalkin <a href="https://www.clondalkinparish.com" target="_blank" rel="noopener noreferrer">https://www.clondalkinparish.com</a></p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>Continue reading Posted on March 2, 2026 by admin Continue reading Posted on November 14, 2025 by admin Continue reading Posted on October 16, 2025 by admin Continue reading Posted on August 30, 2024 by admin Continue reading Posted on July 20, 2024 by admin Continue reading Posted on July 20, 2024 by admin Continue reading Celebrating our national saint who is credited with bringing and establishing the Christian faith in Ireland.</p>
+<p>Village Church:</p>
+<p>Monday 16th – Vigil Mass at 7.30pm Village Church:</p>
+<p>Tuesday 17th – Mass at 9am (in Irish), 10.15am and 12 noon Clonburris: … Posted in Uncategorized | Comments Off on St. Patrick – 17th March</p>
+<p>Novena of Grace</p>
+<p>The annual Novena of Grace in honour of St. Francis Xavier takes place from</p>
+<p>Wednesday 4th March to</p>
+<p>Thursday 12 March. Mass in the Village Church, Monday to Friday, at 7.30am, 10am and 7.30pm. Mass in Knockmitten on</p>
+<p>Wednesday 4th and …</p>
+<p>Posted in Uncategorized | Comments Off on Novena of Grace</p>
+<p>Primary School Survey</p>
+<p>The current Department of Education survey on the future patronage in the primary sector will shape the discussion on primary school divesting for the years to come throughout the Republic of Ireland.</p>
+<p>It is important that those who wish for …</p>
+<p>Posted in Uncategorized | Comments Off on Primary School Survey</p>
+<p>Temporary closure of the Village Church</p>
+<p>The Village Church will be closed to the public from</p>
+<p>Monday 20th October and will re-open for the 6.30pm Vigil Mass on</p>
+<p>Saturday 25th October. This is to facilitate the installation of a new fire alarm in the church which … Posted in Uncategorized | Comments Off on Temporary closure of the Village Church</p>
+<p>Pastoral Letter from Archbishop Dermot Farrell</p>
+<p>BUILDING HOPE WITH OPEN HEARTS JESUS’ CONCERN IS FOR OUR HEARTS… he seeks to draw us close, heart-to-heart with him. ‘Come to me, all you who labour and are heavy burdened, and I will give you rest.’ (Mt 11:28).</p>
+<p>Jesus … Posted in Uncategorized | Comments Off on Pastoral Letter from Archbishop Dermot Farrell</p>
+<p>Parish Secretary</p>
+<p>Clondalkin Parish (Immaculate Conception of the BVM) invites applications for the position of Parish Secretary.</p>
+<p>The role is being offered initially on a one-year fixed term and part-time basis for 20 hours per week, 9.30 a.m. – 1.30 Monday – Friday. …</p>
+<p>Posted in Uncategorized | Comments Off on Parish Secretary</p>
+<p>Proposed new Sunday Mass schedule</p>
+<p>The recent retirement of Fr. Des Byrne in Knockmitten has forced a reappraisal of our Sunday Mass schedule.</p>
+<p>Over the past two weeks the Parish Pastoral Council has met twice to try and tease out how best to address the … 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 Oct Dec</p>
+<hr>
+<p class="page-label">Page 3</p>
+<p>Posted on May 26, 2024 by admin Continue reading Posted on February 25, 2024 by admin Continue reading Posted on February 12, 2024 by admin Continue reading Posted on April 1, 2023 by admin Posted on March 13, 2023 by admin Continue reading Posted on June 17, 2022 by admin Continue reading Posted on January 18, 2022 by admin Continue reading Posted in Uncategorized | Comments Off on Proposed new Sunday Mass schedule</p>
+<p>Voluntary Ministry Weekend</p>
+<p>Voluntary ministry matters. Voluntary ministry is the backbone of most parishes.</p>
+<p>It is the principal way in which people live out their baptismal calling, sharing their gifts, talents and skill sets in an active participation in parish life.</p>
+<p>Clondalkin parish …</p>
+<p>Posted in Uncategorized | Comments Off on Voluntary Ministry Weekend</p>
+<p>Referendums – 8th March 2024</p>
+<p>The Irish Bishops and the Archbishop of Dublin, Dermot Farrell, have issued Statements with regard to the forthcoming referendums to be held on 8th March 2024. Click on the links below to see the Statements.</p>
+<p>Click on the Download button … Posted in Uncategorized | Comments Off on Referendums – 8th March 2024</p>
+<p>Ash Wednesday 2024</p>
+<p>The season of Lent, our time of preparation for Easter, begins this year on</p>
+<p>Wednesday 14th February. Village Church Mass at 7.30am, 10am and 7.30pm. Ashes will be blessed and distributed at all Masses.</p>
+<p>Clonburris Mass at 9.30am. Ashes will …</p>
+<p>Posted in Uncategorized | Comments Off on Ash Wednesday 2024</p>
+<p>Family Prayer for Holy Week</p>
+<p>Posted in Uncategorized | Comments Off on Family Prayer for Holy Week</p>
+<p>St. Patrick’s Day – 17th March 2023</p>
+<h3 class="b-head">Mass times</h3>
+<p>for St. Patrick’s Day Village Church</p>
+<p>Thursday 16th – Vigil Mass at 7.30pm</p>
+<p>Friday 17th – Mass at 9am (in Irish), 10.30am and 12 noon Clonburris</p>
+<p>Thursday 16th – Vigil Mass at 6.30pm</p>
+<p>Friday 17th – Mass at … Posted in Uncategorized | Comments Off on St. Patrick’s Day – 17th March 2023</p>
+<p>Farewell to Fr. Padraig and Christina</p>
+<p>Fr. Padraig O’Sullivan and Christina Malone As recently announced by Archbishop Dermot Farrell, Fr. Padraig who has been a priest in our parish since 2012, and Christina who has been a pastoral worker in our parish since 2015, have both … Posted in Uncategorized | Comments Off on Farewell to Fr. Padraig and Christina</p>
+<p>Sacramental Registration 2022</p>
+<p>Parents are now invited to register their children with our Parish if they wish them to receive the Sacraments of First Reconciliation, First Holy Communion or Confirmation this year.</p>
+<p>You will find the link to the Registration Forms in the …</p>
+<p>Posted in Uncategorized | Comments Off on Sacramental Registration 2022</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>Posted on January 4, 2022 by admin Posted on February 9, 2021 by admin Continue reading Older posts</p>
+<p>Epiphany of the lord 6th January 2022</p>
+<p>Wednesday 5th January Village- Vigil Mass at 6.30pm</p>
+<p>Thursday 6th January Village- Mass at 7.30am and 10am Knockmitten- Mass at 11am Clonburris- Mass at 11am and 7.30pm Posted in Uncategorized | Comments Off on Epiphany of the lord 6th January 2022</p>
+<p>Covid-19 Resources online</p>
+<p>Because there are a lot of resources out there we are continuously working with a number of community groups in the area to compile/consolidate a list of useful, general resources online into one place – Under a few main headings …</p>
+<p>Posted in Uncategorized | Comments Off on Covid-19 Resources online</p>
+<p>The Immaculate Conception of the</p>
+<p>and St. Killian</p>
+<p>New Road, Clondalkin, Dublin 22.</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Monday to Friday, 9.30am – 12.30pm Phone: 01-4593520</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:office@clondalkinparish.com" target="_blank" rel="noopener noreferrer">office@clondalkinparish.com</a> Registered Charity No: 20016166 Revenue No: CHY7424 View Larger Map Clondalkin Parish, Dublin 22 Proudly powered by Word Press</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

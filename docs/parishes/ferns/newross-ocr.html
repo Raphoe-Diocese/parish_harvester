@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>New Ross Text Bulletin</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="newross.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">NEW ROSS Text Bulletin</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-new-ross" data-parish-name="New Ross"><h2 class="ocr-parish-name">New Ross</h2></header>
+<p class="page-label">Page 7</p>
+<p>OOe GOr Wm&#x27;nrre 5 NTRANCE ANTIPHON No one invoked your name Grian pe a or roused himself to catch hold of you. 8 0 you, | lift up my soul, Omy God.</p>
+<p>For you hid your face from us y 3 ) you, | have trusted; let me not be and gave us up to the power of our sins Sut to shame.</p>
+<p>Nor let my enemies And yet, Lord, you are our Father; &amp; xult over me; and let none who hope we the clay you the potter, i =i you be put to shame. we are all the work of your hand.</p>
+<p>IREETINC. The word of the Lord. i the name of the Father and of the Son Thanks be to God. d of th irit, : Fiaray Seve.</p>
+<p>Amen RESPONSORIAL PSALM (Ps. 79 irace to you and peace from God our R. God of h bri hack: ather and the Lord Jesus Christ. a ohst oid BE 4nd with your spirit. choi be aad Bo BES Ene we ENITENTIAL ACT i 1. Oshepherd of Israel, hear us, ord Jesus, you came to reconcile us shine forth from your cherubim throne ) one another and to the Father: O Lord, rouse up your might, ord, have mercy.</p>
+<p>Lord, have mercy. O. Lord. come to our help: (Rord Jesus, you heal the wounds of sin, i and division: . 2. God of hosts, turn again, we implore, hrist, have mercy.</p>
+<p>Christ, have mercy. look down from heaven and see.ord Jesus, you intercede for us with your Visit this vine and protect it, Father: the vine your right hand has planted. ord, have mercy.</p>
+<p>Lord, have mercy. (Rlay almighty God have mercy on men. 3. May your hand be on the man you have chosen, the man you have given your strength And we shall never forsake you again give us life that we may call upon you The Gloria is omitted awaiting its name. ‘hristmas Proclamation.) )PENING PRAYER SECOND READING 1 Corinthians 1: 3- ontuur tnd A reading from the first letter of St. peli mone od Paul to the Corinthians resolve to run forth to meet your Seieieo! eoame or Shea Jesu hrist an s ‘ith righteous deeds at his coming, | never stop thanking God for all th 9 that, gathered at his right hand, graces you have received through Jesu: iey may be worthy to possess the Christ. | thank him that you have bee! eavenly Kingdom. enriched in so many ways, especiall hrough our Lord Jesus Christ. in your teachers and preachers; th witness to Christ has indeed been stron URGY OF THE Wiamong you so that you will not be withou Biitirurcy o F THe WORD any of the gifts of the Spirit while you ar: IRST READING waiting for our Lord Jesus Christ to by Lak 16-17; 64:1.3- revealed; and he will keep you stead: - : isáish and without blame until the last day, th i reading from the prophet Isaia day of our Lord Jesus Christ, becaus: Lord, yourself are our Father, God by calling you has joined you to hiur Redeemer is your ancient name.</p>
+<p>Son, Jesus Christ; and God is faithful. /hy, Lord, leave us to stray from your The word of the Lord. . ways Thanks be to God.tú nd harden our hearts against fearing you? ieturn, for the sake of your servants, GOSPEL ACCLAMATION i tribes of your inheritance. i 4 / that you would tear the heavens ssóirseiseeshannh =a f&#x27; open and come down: us your saving help. a at your Presence the mountains would Alleluia! melt, ; ioear has heard, o eye has seen GOSPEL Mark 13:33-37 ny god but you act like this eccortiing to Mark the holy Gospe or those who: in guide those who act with integrity Sieae tome weefed Heep be lene Sannare: know when the time will come.</p>
+<p>It is like; owed! a bel insí, man travelling abroad: he has gone frong in i ap ag oeign bisiú home, and left his servants in charge Plhhh SESE ITER Grisiah: . each with his own task; and he has tolll that integrity of ours like filthy clothing. the doorkeeper to stay awake.</p>
+<p>So sta 2 have all withered like leaves awake, because you do not know wher nd our sins blew us away like the wind. the master of the house is coming 2 má evening, midnight, cockcrow, dawn; if he &quot; ), ? comes unexpectedly, he must not find 8, 2, you asleep.</p>
+<p>And what | say to you | say: LA Tea AS i i to all: Stay awake!’ te Fá us) I. 1 The Gospel of the Lord. 7&quot;. &amp; / IS | Praise to you, Lord Jesus Christ. AS gefae Lau: NICENE CREED FIRST SUNDAY OF ADVENT 29th November 2026 Year B | believe in one God, the Father almighty, 1 Advent is a ren sinder that our life on earth is a preparation “ ) SANCTUS. fortheilfeof. eternity inh eaven; ; ind that we wait TEIRh Ricow born desits Chee Ret Seay, Baty 1s eeos es for the coming of Christ to take us home. elieve in one Lord Jesus Christ, Heaven and earth are full of your glory I: Tor the coming yb FISt to take US home.</p>
+<p>Fthe Only Begotten Son of God, Hosanna in the highest. “ &quot;- . pee beige ge Maíf Blessed is he who comes in the name of i i fie God from tús God. h the Lord.</p>
+<p>Hosanna in the highest I begotten, not made, consubstantial with AFTER THE CONSECRATION the Father; through him all things were made. h Thcnisiavolhh i For us men and for our salvation i Savedt Bee eles rg I he came down from heaven, á, H All bow for following three lines: i for by your Cross and Resurrection i and by the Holy Spirit you have set us free. , i á was incarnate of the Virgin Mary, i and Baas (ah.</p>
+<p>INVITATION TO HOLY COMMUNION&#x27; i Se, For our sake he was crucified á Behold the Lamb of God, .00.06! - under Pontius Pilate, he suffered death and i.</p>
+<p>Lord, | am not worthy that you should enter Nwas buried, and rose again on the third day under my roof, but only say the word and ” h in accordance with the Scriptures my soul shall be healed ip “ He ascended into heaven and is seated at the w mias right hand of the Father.</p>
+<p>COMMUNION ANTIPHON I He will come again in glory The Lord will bestow his bounty, and our —-éil to judge the living and the dead earth shall yield its increase. and his kingdom will have no end ( | believe in the Holy Spirit, the Lord, PRAYER AFTER COMMUNION the giver of life, who proceeds from the Father J May these mysteries, OLord, — . &amp; a and the Son, who with the Father: : Nn—uauuun—ss ———— — and the Son is adored and glorified, in which we have participated, Po ~ ‘Keep Awake’ who has spoken through the prophets profit us, we pray, “Ó &amp;-€5- £ | believe in one, holy, Wfor even now, as we walk amid passing | — staf We begin Advent and a new Church year with a reading catholic and apostolic Church. things, i ZS from a section of Mark&#x27;s Gospel known as the ‘Apocalyptic | confess one Baptism for the forgiveness you teach us by them to love the things of Discourse’. This is Jesus’ farewell speech to his disciples SE Ses a DEIS reno ieeen where he describes catastrophes that lie ahead, such as the destruction of the dead and the life of the world to come and hold fast to what endures. : aes thios Amen.</p>
+<p>Through Christ our Lord. Jerusalem, persecutions, family divisions and betrayals.</p>
+<p>Jesus sketches an image of the world which will be hostile to his message and to his followers. ) THE ADVENT WREATH In the final parable, Jesus urges total trust in God&#x27;s cosmic plan and calls -. i Bxroid a al leaves for vigilance: ‘Keep awake’. And, whether we like it or not, this text is also hé y stands w 3 i ) who is without beginning addressed to each of us: ‘What | say to you, | say to all. 4 and without end.</p>
+<p>Mark&#x27;s first audience experienced many obstacles, but the greater danger 4 The purple ribbon expressed in this text is the danger of sleepwalking through life.</p>
+<p>As we journey MEITURGY OF TH ARIST. A i i ne. i I 5 EUCHAREEE | and three purple candles ‘ through Mark this year, we will see that the disciples are asleep a lot of the i stand for penance and sorrow for sin.aeh Li. 3 ” Pray brothers and sisters. | The red candle stands for joy of living in time; there is a spiritual blindness in them as they constantly fail to understand a my accept the pdgee God&#x27;s way of love. what Jesus is about.</p>
+<p>The caution here for them, and for us, is to ‘keep awake’ aah - ounidosd ened tes gcoidiol Si WÍ Today the first purple candle is lit as we in our search for deeper insight and wisdom. his holy Church. : saepmhi nhisis hea the coming of While this might not sound like a very cheery text with which to begin the PRAYER OVER THE OFFERINGS h.</p>
+<p>I joyful season of Advent, we dare to read this narrative through the lens of Accept, we pray, O Lord, these offerings CONCLUDING RITE hope.</p>
+<p>Instead of worrying about when the ‘master of the house’ will return, we make, The Lord be with you can focus instead on what we do in our daily lives to aid our own awakening: gathered from among your gifts to us, And with your spirit. - perhaps we need to slow down in order to wake up, to create May the blessing of almighty God, quiet spaces for ourselves, to reflect a little more deeply, to find the stillness gain for us the prize of eternal redemption. es 9 Son, a m we truly need.</p>
+<p>Through Christ our Lord. eater teolw. . k Challenges lie ahead, that much is guaranteed, but so do amaaing possibilities.</p>
+<p>EUCHARISTIC PRAYER and remain with you; For great things can happen when we truly wake up and respond to the reality The Lord be with you. for ever. &amp; h of the world around us.</p>
+<p>Let awe and wonder grow and be prepared for the And with your spirit.</p>
+<p>Amen. coming of the true Christmas Gift.</p>
+<p>Lift up your hearts. Go in peace. Jane Mellett &amp; Triona Doherty.</p>
+<p>Adapted from The Deep End — A Journey through the We lift them up to the Lord.</p>
+<p>Thanks be to God. Sunday Gospels in the Year of Matthew, Messenger Publications, Dublin, 2022. Let us give thanks to the Lord our God.</p>
+<p>Liturgical txts: concordat cum original: “Dermot Farrel Archbishop of Dublin Other texts: cum permissu: #Dermot Fare, Archbishop of Dublin.</p>
+<p>Excerpts from the English translation ofthe Roman Missa: 2010Jntemational Committee on English in the It is right and just. Asay Capen.</p>
+<p>A gs Herr penie euler Sen Baeva Aeee, teak Penn</p>
+<hr>
+<p class="page-label">Page 8</p>
+<p>Radio Mass 104.7FM &amp; LIVE STREAM ON PARISH &amp; CHURCH CAM LIVE WEBSITES. All 8.00am Masses &amp; Eucharistic Prayer Services are in Mount Carmel Monastery Chapel.</p>
+<p>New Ross Parish Community strives to be a welcoming, life-giving PEOPLE, nourished by FAITH, WORSHIP of God and SERVICE of all in the example of Jesus Christ.</p>
+<p>New Ross Parish, Church of St. Mary &amp; St. Michael</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Opening Hours: Monday to</p>
+<p>Friday 10.30am to 2.00pm. Closed Holy Days &amp; Bank Holidays.</p>
+<p>Wide range in stock of Mass Cards, General Cards &amp; Gift Ideas for all occasions.</p>
+<p>Mass Cards are also available in Nugent’s Newsagents, Cooneys, Ryans &amp; Doyles Funeral Homes.</p>
+<p>Parish Mobile <a href="tel:+353871212707" style="color:#1d4ed8;font-weight:600;">087 1212 707</a> (Text Alert Only) info@ newrossparish.ie <a href="https://www.newrossparish.ie" target="_blank" rel="noopener noreferrer">www.newrossparish.ie</a> Visit us on Facebook/New Ross Parish</p>
+<h3 class="b-head">Parish Office</h3>
+<p><a href="tel:+35351421348" style="color:#1d4ed8;font-weight:600;">051 421 348</a></p>
+<p>Priest on Duty <a href="tel:+35351421214" style="color:#1d4ed8;font-weight:600;">051 421214</a> (24</p>
+<p>Hr)</p>
+<p>Volume 45 No. 46</p>
+<p>Sanctuary Lamp Intentions: Candles are a wonderful part of our Catholic tradition.</p>
+<p>We light them at all prayers in our Church.</p>
+<p>Candles aid the focus of our prayer. Have you been asked by a family member or a friend to “Light a candle for me” as comfort &amp; assurance of Prayer?</p>
+<p>Available €10.00 / week. Commencing</p>
+<p>Saturday 10.00am to the following Saturday.</p>
+<p>Our Lady’s (Left): Kathleen Bowe, Convent Hill - Anniversary Remembrance Altar (Centre): Thomas O’Brien, Glenbarra &amp; his father; Tommy, Old Charleton Hill - Anniversaries Remembrance St. Joseph’s (Right): Joan &amp; Dick Byrne, Coventry, UK &amp; Charleton Hill - Remembrance Blessed Sacrament Chapel: John &amp; Ellen Bowe, Abbey Hall - Anniversary Remembrance History Notes - Part 150:</p>
+<p>CROMWELL AT ROSS</p>
+<p>Oliver Cromwell arrived at New Ross in 1649, having dealt with Drogheda and with Wexford with a heavy hand because they had refused him and his army admittance.</p>
+<p>Sir Lucas Taffe, governor of our town on behalf of the royalist forces hesitated and parleyed with Cromwell for admittance.</p>
+<p>To help Taffe make up his mind, Cromwell mounted his artillery and lodged three cannons shot in the town wall at a spot which has since been known as Three Bullet Gate.</p>
+<p>Cromwell and his army spent the winter of 1649 in town where he was a ‘guest ‘of Luke Dormer, Sovereign of town at his home in the Bullawn.</p>
+<p>It is said he suffered from ‘the Irish sickness’, whatever that was.</p>
+<p>He stabled his army’s horses in St. Mary’s Church, which he burned before leaving town.</p>
+<p>The town bridge had been destroyed in the wars, so Cromwell constructed a temporary bridge of boats, poles and planks across the Barrow to move his army into Munster.</p>
+<p>He took his temporary bridge with him when he left.</p>
+<p>The next bridge to span the Barrow at New Ross was Lemuel Cox’s timber bridge built in 1796, by which time nobody remembered a bridge across the Barrow and the town had depended on a local ferry service.</p>
+<p>Courtesy of Jim Sutton</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>We remember &amp; pray of the souls of - Bridget Clancy (nee O’Brien), Irishtown &amp; Watford, UK, Jimmy Phelan, Rosbercon &amp; Monica Duggan (nee O’Neill), Meelick, Clare, Kilkenny, Tipperary &amp; New Ross, who have passed away recently.</p>
+<p>May they rest in peace.</p>
+<p>ANNIVERSARY PRAYERS:</p>
+<p>We remember &amp; pray for the souls of - Diocesan Priests’ - Fr. John Sinnott &amp; Fr. James Darcy, Deceased members of the Roche family, Michael Street, Thomas O’Brien (1st Anniversary), Glenbarra &amp; his father; Tommy, Old Charleton Hill, Ellen Kelly, Ballinaberna, Ballywilliam, Billy O’Connor, Bawnmore, Nan Cash, The Bosheen, Sally Connors, Irish Street, Bunclody, Jimmy Somers, Charleton Hill, Edward &amp; Mary Colfer, South Street, John &amp; Kathleen Culleton, Clongeen, whose anniversaries occur around this time.</p>
+<p>BIRTHDAY REMEMBRANCE:</p>
+<p>We remember &amp; pray for the soul of - Bridget Clancy (nee O’Brien), Irishtown &amp; Watford, UK whose birthday occurs around this time. *Should you wish to have a loved one included in this section, please contact the Parish Office with the details by the previous Wednesday before 2.00pm. PRAYER FOR VOCATIONS: “God our Father, we trust in your loving kindness.</p>
+<p>Bless our Diocese of Ferns with many priestly and religious vocations.</p>
+<p>Give the men and women you call the light to understand your gift and the love to follow in the footsteps of your Son.</p>
+<p>Amen”. To find out more about a vocation to the priesthood please contact: Fr. Roger O’Neill - Vocations Director,</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:vocations@ferns.ie" target="_blank" rel="noopener noreferrer">vocations@ferns.ie</a> Please call into the Sacristy BEFORE Mass to remind the celebrant of the Intention. Date Time</p>
+<p>Sat 28th Nov 5.00pm Bridget Rowe (nee Bolger), Mary Street 1st Anniversary</p>
+<p>Sunday 29th November 8.00am Pat &amp; Mary Lyng, Irishtown</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>10.00am Richard &amp; Wendy Cahill, Tower Grove Ethna Hennessey (nee Briody), Creywell 3rd Anniversaries 1st Anniversary Children’s Sunday School in the Sacristy during 10.00am Mass 12.00 Noon Elizabeth (Betty) Rafter (nee Murray), Charleton Hill Michael Hunt, The Bosheen &amp; Michael Street</p>
+<h3 class="b-head">Months Mind</h3>
+<p>First Sunday of Advent we light the Candle of HOPE</p>
+<p>Monday 30th November 8.00am Morning Prayer &amp; Communion Service 9.30am Rosary is recited every morning in the Parish Church from Monday to Saturday, however on the 1st Saturday of the month the Novena to Our Lady of Fatima is held 9.15am. 10.00am Pious 9</p>
+<p>Tuesday 1st December 8.00am Craig Tracey &amp; his mother; Jean, Parkfield &amp; Scotland, UK Anniversaries 10.00am Nancy &amp; Jimmy Martin, Ard Na Greine Edward &amp; Mary Fitzgerald, Tinnakilly, Rosbercon</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Adoration takes place every Tuesday after Mass until 8.00pm Mass bookings commence after Mass up to &amp; including May 2027</p>
+<p>Wednesday 2nd December 8.00am Morning Prayer &amp; Communion Service 10.00am People of the Parish &amp; Parish Mass Association The Hennessy Family, “Mount Alto”, Cross Street Remembrance</p>
+<p>Thursday 3rd December 8.00am The Fortune Family, William Street</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>10.00am Pearl &amp; Colleen O’Hara, UK</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>3.00pm Divine Mercy Holy Hour for Vocations &amp; Religious life in The Blessed Sacrament Chapel</p>
+<p>Friday 4th December 8.00am Morning Prayer &amp; Communion Service 10.00am Kathleen Bowe, Convent Hill, John &amp; Ellen Bowe, Abbey Hall</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Saturday 5th December 8.00am Morning Prayer &amp; Communion Service 5.00pm Michael Murphy, Pondfields 1st Anniversary</p>
+<p>Sunday 6th December 8.00am Special Intention 10.00am Anita Bolger, Ard Na Greine Eoghan Brennan, Tower Grove 2nd Anniversary 7th Anniversary Children’s Sunday School in the Sacristy during 10.00am Mass 12.00 Noon Bridget Goggins (nee Connors), Stable Doors, The Maudlins</p>
+<h3 class="b-head">Months Mind</h3>
+<p>2nd Sunday of Advent we light the Candle of PEACE SVP Annual Church Gate Collections takes place.</p>
+<p>Please donate ALL DAY PARKING PROHIBITED. CHURCH GATE CLOSES 6.00PM EVERY EVENING. CHURCH GROUNDS CONSTITUTE A SACRED SPACE. PARKING IS RESERVED EXCLUSIVELY FOR CHURCH USERS. IN THE INTEREST OF SAFETY WE REQUEST PARKING TO TAKE PLACE IN DESIGNATED AREAS ONLY. ONE WAY SYSTEM IN OPERATION.</p>
+<p>DECEMBER 2026</p>
+<p>MINISTERS OF THE WORD:</p>
+<p>5.00pm - Gordon Doyle, 10.00am - Miriam Carroll &amp; 12.00 Noon - Pat Wickham</p>
+<p>MINISTERS OF THE EUCHARIST:</p>
+<p>5.00pm - Mary Rowe, Eddie Rowe &amp; Marian Dalton 10.00am - Liam &amp; Patsy Nolan, Martin Burke &amp; Mary M. Carroll 12.00 Noon - Jagienka Borecka &amp; Pat Rossiter Please contact your co-ordinator should you not be able to attend.</p>
+<p>Weekly Collection and Supporting the Parish: Collections 22nd Nov 2026 € 1,466.59 (160 No. Envelopes &amp; 2nd Collection combined).</p>
+<p>Should you wish to become a regular Parish Contributor, please contact the Parish Office.</p>
+<p>We can also accept donations over the telephone.</p>
+<p>Please ring the Parish Office. Thank you for the support.</p>
+<p>Please make all cheques payable to St. Mary &amp; St. Michael Parish Church New Ross.</p>
+<p>ADVENT WREATH LITURGIES: Advent 1 - HOPE Today we light the first candle of Advent, the candle of HOPE. We put our hope in the one to come, the promised one who comes from God to bring good news of salvation.</p>
+<p>We hope in the one who will lead us to walk in the light of the LORD. We hope he will not let us live in dark valleys, but on the high mountain of God.</p>
+<p>We light this candle in Hope. (Light Candle) ‘Bambinelli Sunday’ - 13th December ‘Bambinelli Sunday’ is a beautiful Advent tradition celebrated on the ‘Third Sunday of Advent, Gaudete Sunday’. The word ‘Bambinelli’ refers to the little figure of the Infant Jesus from the family Nativity scene.</p>
+<p>The tradition began in Rome, where children brought their Baby Jesus figures to St Peter’s Square to be blessed.</p>
+<p>It is now celebrated in parishes around the world.</p>
+<p>The blessing reminds us that ‘Jesus is the greatest gift of Christmas’ and helps us prepare our hearts and homes for His coming.</p>
+<p>How to participate: Families and individuals are invited to bring the ‘Baby Jesus figure from their home crib’ to Mass on Bambinelli Sunday.</p>
+<p>The figure can be carried by a child or any member of the family and will be blessed during the celebration.</p>
+<p>After the blessing, a lovely tradition is to ‘wrap the Bambinelli and place it under the Christmas tree’. On Christmas Day, the family can unwrap it and place the Infant Jesus in the manger.</p>
+<p>In this way, the placing of Jesus in the crib becomes a special family moment and a reminder that ‘Christ is the true gift of Christmas’. Everyone is welcome to take part — children, families and adults alike.</p>
+<p>If you have a family crib, simply bring the Baby Jesus figure with you to Mass at 5pm Saturday (parish church), 8am Sunday (Carmelites) or 10am and Noon at the Parish Church.</p>
+<p>A small blessed decoration will be given to all participants to hang on Christmas trees at home this Christmas. ‘Bambinelli Sunday’ is particularly fitting for our parish community in New Ross as we prepare together, in faith and joy, for the celebration of Christmas.</p>
+<p>Photo - Rageena Joseph and her son Diondenny, Sarah and her son Sonny Kiernan, Anitah Paul and her son Aidan Roy pictured with Fr. Carroll and the baby Jesus and decorations as they make preparations for Bambinelli Sunday the 13th of December.</p>
+<p>ARA GENERAL MEETING will take place on</p>
+<p>Friday 4th December at 11.00am at the Youth Centre.</p>
+<p>All are welcome! Members of the Parish of New Ross were recently on a pilgrimage to Medjugorge, organised and overseen by local parishioner Lizzie Connors.</p>
+<p>While in Medjugorge, the group was gifted two pictures of Our Lady with the specific purpose of making them available to parishioners who have petitions, difficulties, need of encouragement or support.</p>
+<p>Available to believers and non believers alike, the person or family requesting the picture is asked to hang the image up at home for 9 days and to say a prayer of petition for their intentions each day during that period.</p>
+<p>Should you wish to bring the image to your home, you are asked to make contact with Lizzie at the church where a sign in and sign out book will be kept.</p>
+<p>The images will be blessed at the 10am Mass this</p>
+<p>Sunday 29th November, the first Sunday of Advent.</p>
+<p>Prayer of Petition: O Mary, gentle and loving Mother, I bring my petition to you today with trust in your intercession before your Son, Jesus.</p>
+<p>You know the weight I carry and the needs in my heart: [state your specific petition].</p>
+<p>Just as you spoke to Jesus at Cana, place this need before Him with your motherly care and Help me to trust in God&#x27;s grace and wisdom, whatever the outcome may be.</p>
+<p>Keep me close to Jesus, guide my steps, and give me peace of heart.</p>
+<p>Amen.</p>
+<p>PASTORAL MINISTRY GRADUATES</p>
+<p>On his appointment as Bishop of Ferns, Bishop Nash set in motion a project that would provide the Diocese with a team of lay Pastoral Ministers - to collaborate with the priests in meeting the needs of the people into the future.</p>
+<p>The first group to qualify - 27 women and men—received their Diplomas in Pastoral Ministry on</p>
+<p>Saturday 7th November at an historic ceremony in St. Patrick’s College, Maynooth.</p>
+<p>It was an occasion filled with gratitude, price and hope for the future of the 49 Parishes of the Diocese.</p>
+<p>We congratulate all 27 on their achievement but a special ‘well done’ to our own 3 representatives, MARY MARTIN CARROLL, PATRICIA HARRINGTON and MAIRIN JACKSON. All three have been actively involved in the parish before and during their years of study and we welcome them now as they offer us the benefit of their experience in the areas of Sunday School, Funerals, Sacramental Preparation, Visitation of Nursing Homes and other pastoral situations that will arise in the future.</p>
+<hr>
+<p class="page-label">Page 9</p>
+<p>Confirmations &amp; Communions 2027 We are reaching out to the parents of children, that may wish to enrol their child in the New Ross Parish Based Sacramental Preparation Program 2027. Confirmations</p>
+<p>Saturday 6th March 2027 Communions</p>
+<p>Saturday 22nd May 2027 Please contact the Parish Office (Tel - <a href="tel:+35351421348" style="color:#1d4ed8;font-weight:600;">051 421 348</a> or Email - <a href="mailto:info@newrossparish.ie" target="_blank" rel="noopener noreferrer">info@newrossparish.ie</a> ).</p>
+<p>Baptismal certificates are required if the child was NOT baptised in St. Mary &amp; St. Michaels New Ross Parish Church.</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

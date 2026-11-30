@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Killeigh Text Bulletin</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">KILLEIGH Text Bulletin</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-killeigh" data-parish-name="Killeigh"><h2 class="ocr-parish-name">Killeigh</h2></header>
+<p class="page-label">Page 1</p>
+<p>NEWSLETTER</p>
+<p>Killeigh Parish Bulletin</p>
+<p>John Stapleton <a href="tel:+353579344161" style="color:#1d4ed8;font-weight:600;">057 93 44161</a></p>
+<p>Office:- <a href="tel:+353579344161" style="color:#1d4ed8;font-weight:600;">057 93 44161</a></p>
+<p>Diocese: <a href="https://www.kandle.ie" target="_blank" rel="noopener noreferrer">www.kandle.ie</a> RCN: 20015848 OUR PASTORAL AREA: Killeigh, Daingean, Rhode, Edenderry and Clonbullogue. 29th November 2026</p>
+<p>FIRST SUNDAY OF</p>
+<p>ADVENT:</p>
+<p>Pray for: Imelda Clark (née Maher) Isle of Lewis Scotland,</p>
+<p>formerly of Cloneygowan. &amp; Portarlington</p>
+<p>RAHEEN: SATURDAY 6.30pm</p>
+<p>Quintin Pierce, Clara &amp; Ballydownan. 1st Anniv.</p>
+<p>Paula Tracey, Cloneygowan. Elizabeth (Betty) &amp; her Husband Walter (Wally) Byrne, Bogtown.</p>
+<p>Bridget &amp; David Cox, Cloneygowan.</p>
+<p>BALLINAGAR: SUNDAY 10.00am</p>
+<p>Margaret Seery, Ballinagar.</p>
+<p>KILLEIGH: SUNDAY 11.30am</p>
+<p>Cathy Lynch, Aghanrush.</p>
+<h3 class="b-head">Months Mind</h3>
+<p>. Mary, Seán &amp; Patsy Walsh, Killeigh.</p>
+<p>Peter &amp; Mary Kelly, Cloncon &amp; Patrick &amp; Kathleen Kelly, Cloncon.</p>
+<p>Desmond Whyte, Killurin. Vincent Walsh, Derrygolan; his Parents Simon &amp; Mary B; his Brother &amp; Sr. Mary of St. Michael</p>
+<p>This Week in Killeigh at 10.00am</p>
+<p>Thursday &amp; Friday:</p>
+<p>Fri: First Friday. Adoration 9am. Mary Plunkett, Killeigh.</p>
+<p>MASSES FOR NEXT WEEKEND:</p>
+<p>RAHEEN: SATURDAY 6.30pm</p>
+<p>Joanne Meredith, Portarlington. Mths Mind. John Joe Dunne, Curragh.</p>
+<h3 class="b-head">Months Mind</h3>
+<p>. Our Parish Calendar.</p>
+<p>CHRISTMAS</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>VIGIL MASSES [Thurs 24th Dec]</p>
+<p>Killeigh 5pm Raheen 7.30pm</p>
+<p>CHRISTMAS DAY [Friday 25th Dec]</p>
+<p>Ballinagar 10am. Killeigh 11.30am</p>
+<p>1st Penance:-</p>
+<p>Killeigh 7pm Wed 27th Jan</p>
+<p>Ballinagar 7pm Tue 2nd Feb</p>
+<p>Geashill 7pm Wed 3rd Feb</p>
+<p>Cloneygowan 7pm Thur 4th Feb</p>
+<p>ASH WEDNESDAY 10th February</p>
+<p>Killeigh</p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>George &amp; Brigid McHugh, Alderborough &amp; their Grand-daughter Tracey McHugh.</p>
+<p>Martin Gordon, Kilcappagh &amp; Dec’d Family Christopher &amp; Mary Feeney, Cloneygowan &amp; their Daughter Helena.</p>
+<p>Paul Bolton, his Uncle Joe Dunne &amp; Deceased Dunne Family</p>
+<p>BALLINAGAR: SUNDAY 10.00am</p>
+<p>Andy &amp; Margaret Dolan, Ballyknocken &amp; their Son Brendan.</p>
+<p>Aisling Conroy, Ballymooney. Sheila Betson, Ballinagar.</p>
+<p>Mary Dunne, Geashill Rd. Ballinagar Bobby Gorman Ballinagar &amp; his sister Maureen Herley, Dublin.</p>
+<p>KILLEIGH: SUNDAY 11.30am</p>
+<p>Aaj Delaney, &amp; Deceased Members of the Delaney Family, Ballinasragh.</p>
+<p>William Rooney, Meelaghans. Joe &amp; Bea Kelly, Cloncoher.</p>
+<p>Timmy Egan, Lockclose. Ministers of Holy Eucharist Next Week:- Raheen Sat: Mary Dempsey Ballinagar Sun: John McDonald Killeigh Sun: Mary Berry/Declan Walsh READERS for next weekend:- Raheen 6.30pm: Confirmation Children B’Gar 10.00am: James Dolan Killeigh 11.30am: Confirmation Children Clodiagh Gaels GAA Club A. Thurs the 3rd of Dec at 7:30pm in Killeigh Parish Office Open Next Week: Tues, Wed, Thurs &amp;</p>
+<p>Friday 11-1pm</p>
+<p>Pathways in Advent</p>
+<p>This three-week programme is an opportunity to take</p>
+<p>one hour per week to join us in quiet prayerful reflection to prepare for Christmas.</p>
+<p>You are warmly invited to the 1st Killeigh School</p>
+<p>House (Better known as the Small Hall) from 7.00pm-</p>
+<p>8.00pm on THIS Mon the 30th Nov,</p>
+<p>CONFIRMATION Fri 12th March</p>
+<p>Bishop Denis Nulty</p>
+<p>Killeigh &amp; Cloneygowan 11am</p>
+<p>Geashill &amp; Ballinagar 2pm</p>
+<p>Holy Week Times;</p>
+<p>Each one at 7.30pm</p>
+<p>HOLY THURSDAY Killeigh</p>
+<p>GOOD FRIDAY Ballinagar</p>
+<p>HOLY SATURDAY, Raheen Easter Vigil</p>
+<p>EASTER SUNDAY 28th March</p>
+<p>Ballinagar 10am &amp; Killeigh 11.30am</p>
+<p>1st Holy Communion</p>
+<p>ALL AT 11.30am</p>
+<p>Geashill Saturday 8th May</p>
+<p>Ballinagar Saturday 15th May</p>
+<p>Killeigh Saturday 22nd May</p>
+<p>Cloneygowan Sat 29th May</p>
+<p>CEMETERY MASSES JUNE 2027:-</p>
+<p>Friday 11th 7.30pm Killeigh</p>
+<p>Tuesday 15th 7.30pm Annagharvey</p>
+<p>Saturday 19th 7.30pm Raheen</p>
+<p>Sunday 27th 10.00am Ballinagar</p>
+<hr>
+<p class="page-label">Page 3</p>
+<p>Mon the 7th &amp; 14th Dec as we reflect on the Following Sunday’s Gospel.</p>
+<p>PLEASE REGISTER TO HELP US PLAN. Ring <a href="tel:+353579344161" style="color:#1d4ed8;font-weight:600;">05793 44161</a>, or TALK WITH CORA or TALK WITH Fr. John Light refreshments will be served afterwards.</p>
+<p>Christmas Timetable – Vigil Masses - Killeigh 5pm &amp; Raheen 7.30pm Christmas Day - Same as Sundays Ballinagar 10am &amp; Killeigh 11.30 Parish Christmas Draw: takes place</p>
+<p>Thursday 10th of December in the CYMS Hall Cloneygowan at 8pm. PLEASE GET YOUR DRAW CARD BACK TO WHOEVER DROPPED IT, OR TO ONE OF THE Sunday Masses, as soon as possible.</p>
+<p>Thanks to all distributors. Our “Draw Donate Button” is now activated on <a href="https://www.Killeigh.com" target="_blank" rel="noopener noreferrer">www.Killeigh.com</a> You can now pay ‘on-line’. If you pay by Cheque please mark it “Killeigh Parish Ticket Account”. The Parish Draw Committee have decided to use an Electronic Number Generator for the Draw this year.</p>
+<p>Killeigh Coffee Morning: This Wed Morning Dec 2nd in Killeigh Community Centre 10.30am until 12.30. Everyone welcome.</p>
+<p>Bingo: Every Tuesday night 7.30pm in Killeigh Community Centre. Doors open 6.30pm. Christmas Market on</p>
+<p>Sunday 13th Dec 2pm to 6pm. Killeigh Community Centre. Christmas Café Cairde, is on</p>
+<p>Monday 7th December at 2.30-4pm in the Charleville Centre, Church Road, Tullamore, R35H660. A warm friendly &amp; supportive space for people living with dementia, family members, carers and friends… Christmas treats and music.</p>
+<p>Contact Jackie <a href="tel:+353874076853" style="color:#1d4ed8;font-weight:600;">087 4076853</a></p>
+<h3 class="b-head">Mass Times</h3>
+<p>Saturday evening in Raheen at 6.30pm</p>
+<p>Nov, Dec, Jan, &amp; Feb</p>
+<p>In January we will review.</p>
+<p>Sunday morning in Ballinagar at 10.00am</p>
+<p>Sunday morning in Killeigh at 11.30am</p>
+<p>These times are provisional. A Copy of the Scroll of the Prophet Isaiah, found in 1948 in a cave near the Dead Sea.</p>
+<p>Carbon dated showing it was writen in 70 Todays News Stories on;</p>
+<p>&#x27;Catholic Ireland.NET&#x27;</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>ART EXHIBITION &amp; CHRISTMAS TREE LIGHTS IN BALLINAGAR Art Exhibition - Local artist Olive Cuskelly will be exhibiting her work, along with artwork by her students.</p>
+<p>Ballinagar Community Hall</p>
+<p>Sat 5th &amp;</p>
+<p>Sunday 6th Dec 12pm–6pm Christmas Tree Lights -</p>
+<p>Sun 6th Dec 5pm, in the Local Park to turn on our Christmas tree lights and officially get the Christmas season underway!</p>
+<p>We look forward to seeing everyone there!</p>
+<p>Senior Citizens Christmas Parties:</p>
+<p>Cloneygowan:- Dec 6th at 2pm in the Tullamore Court Hotel. Please RSVP by Nov 27th.</p>
+<p>Free Bus from Cloneygowan 1.15 &amp; Geashill 1.30. Killeigh Dec 6th at 1.30pm in the Bridge House Hotel. Please RSVP asap.</p>
+<p>Geashill / Ballinagar:- Dec 13th at 1.30pm in the Bridge House Hotel. Please RSVP by 4th Dec The A. G. Mof Clodiagh Gaels Gaa Club takes place this</p>
+<p>Thurs 3rd of Dec at 7:30pm in Killeigh National School.</p>
+<p>The Annual St. Vincent de Paul Collection outside</p>
+<p>Raheen Chapel and Ballinagar Chapel,</p>
+<p>organised by the Daingean conference, will happen Sat</p>
+<p>and Sun 5th &amp; 6th Dec before Mass.</p>
+<p>Raheen Mass Time Change:</p>
+<p>To 6.30pm for the 4 months of November, December, January &amp; February.</p>
+<p>SEE NOTICE FOR CARERS</p>
+<p>ON BOARD</p>
+<p>Christian Christmas Cards €3.50 per Pack of 6, available in Sacristy today</p>
+<p>Interesting Catholic News</p>
+<p>Log on to <a href="https://www.iCatholic.ie" target="_blank" rel="noopener noreferrer">www.iCatholic.ie</a></p>
+<p>View interesting videos.</p>
+<p>Message of Bishop Denis Nulty to Priests &amp;</p>
+<p>People on the death of Pope Francis</p>
+<p>CLICK TO READ</p>
+<p>Welcome</p>
+<p>and</p>
+<p>Thank</p>
+<p>God for</p>
+<p>Pope</p>
+<p>Leo.</p>
+<p>Pope Leo XIV The untold story of new</p>
+<p>elected Pope Robert Prevost:</p>
+<p>In 1975 Robert Prevost was at the top of</p>
+<p>his game. Chicago math teacher. Devout</p>
+<p>Catholic. Accepted into Harvard Law. He</p>
+<p>had everything a young man could dream</p>
+<p>of, But then—he made a decision that no</p>
+<p>one saw coming. Read MORE. Congratulations to the Committee. All updates on Facebook page.</p>
+<h4 class="b-sub">Email</h4>
+<p>- <a href="mailto:info@killeighcommunitycentre.com" target="_blank" rel="noopener noreferrer">info@killeighcommunitycentre.com</a></p>
+<hr>
+<p class="page-label">Page 5</p>
+<p>Useful contacts for Information on Marian Shrines, and others:- <a href="http://www.knock-shrine.ie/" target="_blank" rel="noopener noreferrer">http://www.knock-shrine.ie/</a> History; Pilgrims Guide; Facilities; Accommodation; News; Shop; etc <a href="http://en.lourdes-france.org/tv-lourdes/" target="_blank" rel="noopener noreferrer">http://en.lourdes-france.org/tv-lourdes/</a> See Live TV from the shrine; Deepen [history, Messages, Cures, etc]; Youth <a href="http://sacredsites.com/europe/portugal/fatima.htmlSacred" target="_blank" rel="noopener noreferrer">http://sacredsites.com/europe/portugal/fatima.htmlSacred</a> Sites; Places of Peace and Power throughout the world</p>
+<p>SEE OUR EMIGRANT ADVICE PAGE</p>
+<p>SLIDE SHOWS:-</p>
+<p>Visit your ancestors grave in Killeigh Old cemetery.</p>
+<p>Annagharvey cemetery. Templetyrine Ballykane Thanks to work of Roseanna and Emma.</p>
+<p>See slides of the Easter Morning Mass on the mountain View some pics from the Official Opening of Ballinagar School.</p>
+<p>USEFUL INFORMATION</p>
+<p>Warning signs of a STROKE:</p>
+<p>The following can help you recognise if someone is having a stroke and ACT FAST if you see any of them.</p>
+<hr>
+<p class="page-label">Page 6</p>
+<p>F – FACE: Ask the person to smile-does one side droop?</p>
+<p>A – ARMS: Ask the person to raise both arms and keep them there.</p>
+<p>S – SPEECH: Can the person repeat a sentence?</p>
+<p>Is their speech slurred? T – TIME: If you see any of the above signs – even just one – call 999 for an ambulance /////////////////////////////////////////////////</p>
+<p>Suicidal Thoughts?</p>
+<p>Share the Load! ….others can help you carry it. Midlands Living Links <a href="tel:+353861600641" style="color:#1d4ed8;font-weight:600;">086-1600641</a></p>
+<p>MABS – Money Advice – Hibernian Hse, <a href="tel:+353761072710" style="color:#1d4ed8;font-weight:600;">076-107-2710</a> (free &amp; confidential).</p>
+<p>I. – Citizens Information Centre Mon-Sat, 10.30am-12.30pm <a href="tel:+353579352204" style="color:#1d4ed8;font-weight:600;">057 9352204</a> . Samaritans: 1850 60 90 Pieta House 1800 247 or 0818 277 438</p>
+<p>Samaritans new freephone number 116 123 visit <a href="https://www.3ts.ie/need-help/" target="_blank" rel="noopener noreferrer">www.3ts.ie/need-help/</a> for a full list of crisis helplines</p>
+<p>Domestic Violence</p>
+<p>We can help!</p>
+<p>Contact Offaly Domestic Violence Support Service (ODVSS) on our Confidential Information Line <a href="tel:+353579351886" style="color:#1d4ed8;font-weight:600;">057 9351886</a> . (Open Mon to Fri 10am to 12pm2pm to 4pm) Have you got a number in your phone after the letters In Case of Emergency?</p>
+<p>DO IT NOW!</p>
+<p>Grow: World Community Mental</p>
+<p>Health Movement in Ireland. You alone can dotit, but you can’t do it alone. If you are anxious, depressed, or feeling suicidal,</p>
+<hr>
+<p class="page-label">Page 7</p>
+<p>GROW can support you. Strictly Confidential. <a href="https://www.grow.ie" target="_blank" rel="noopener noreferrer">www.grow.ie</a> Young Adult Group</p>
+<p>Monday 7.30pm, Community Group</p>
+<p>Thurs 3.00pm Community Health Centre <a href="tel:+353579351124" style="color:#1d4ed8;font-weight:600;">057 9351124</a> .</p>
+<p>Pontifical University – St Patrick’s</p>
+<p>College, Maynooth. Higher Diploma in Theological Studies One-year part-time evening course.</p>
+<p>Lectures are held on: Mon’s &amp; Wed’s 6.30- 9.30pm Four Saturdays ( 2 Sat every semester) 10am – 4pm. Info etc Contact 01-7084772</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:admissions@spcm.ie" target="_blank" rel="noopener noreferrer">admissions@spcm.ie</a> or maynoothcollee.ie Read about Bishop Daniel Delaney. Bishop of K&amp;L 200 years ago Safeguarding:- Director &amp; :- Ailish Higgins:</p>
+<h4 class="b-sub">Email</h4>
+<p>- <a href="mailto:safeguarding@kandle.ie" target="_blank" rel="noopener noreferrer">safeguarding@kandle.ie</a> Phone:- <a href="tel:+353858021633" style="color:#1d4ed8;font-weight:600;">085-8021633</a></p>
+<p>Data Protection Officer: David O’Brien</p>
+<h4 class="b-sub">email</h4>
+<p>dpo@kandle or <a href="tel:+353567775417" style="color:#1d4ed8;font-weight:600;">056 777 5417</a></p>
+<p>Local Safeguarding Reps: Breda O’Connor; Mary Dempsey; Concepta Murphy; Catherine Guinan TUSLA <a href="tel:+353449353997" style="color:#1d4ed8;font-weight:600;">044-9353997</a></p>
+<p>Pope Leo XIV The untold story of new elected Pope Robert Prevost: In 1975 Robert Prevost was at the top of his game.</p>
+<p>Chicago math teacher. Devout Catholic. Accepted into Harvard Law.</p>
+<p>He had everything a young man could dream of, But then—he made a decision that no one saw coming.</p>
+<p>He said no to Harvard No to a six-figure future.</p>
+<p>No to fame. No to comfort And yes—to something few dare to choose: A life of complete surrender.</p>
+<p>He joined a missionary group and moved to Peru.</p>
+<p>Not to the cities. Not to the tourist spots.</p>
+<p>But to the *most* remote villages—where children die from treatable diseases.</p>
+<p>And families walk miles just for clean water.</p>
+<p>There were no roads. No running water. No WiFi Just mountains.</p>
+<p>Silence And poverty. But he embraced it like home Robert didn’t just live *among* the people.</p>
+<p>He became *one* of them</p>
+<hr>
+<p class="page-label">Page 8</p>
+<p>Learned Quechua—the sacred language of the Incas Carried food on foot for days Slept on dirt floors with the villagers Prayed under the stars When he wasn’t building shelters.</p>
+<p>He taught math to barefoot kids under broken rooftops.</p>
+<p>When he wasn’t teaching. He carried the sick on donkeys to get help.</p>
+<p>When he wasn’t healing. He listened—truly listened—to stories no one else cared to hear.</p>
+<p>While his friends from back home became lawyers and doctors.</p>
+<p>He became something else entirely. A shepherd A brother A quiet warrior of faith And slowly—his legend grew.</p>
+<p>His acts weren’t broadcasted. But they echoed through the Andes Bishops noticed Priests noticed And eventually—the Vatican noticed They called him back to lead his entire Augustinian order.</p>
+<p>From serving a village. To overseeing 2,800 brothers in over 40 countries.</p>
+<p>Still—he kept his same sandals Still—he walked with the poor Still—he rejected luxury Then came the call that changed everything: Rome wanted him closer.</p>
+<p>In 2020 He was appointed Archbishop and assigned to govern other bishops globally.</p>
+<p>It was rare. But Robert had never chased tradition.</p>
+<p>He wasn’t just fluent in Latin or Canon Law.</p>
+<p>He was fluent in *compassion* In humility In listening In *presence* The Vatican didn’t just see a priest. They saw a *leader with soul*. On September 30, 2023. Pope Francis made it official: Robert Prevost was named a Cardinal.</p>
+<p>Just one step below the Pope And then… in 2025 History was made.</p>
+<p>For the first time ever An American A former math teacher A missionary to the forgotten Was elevated as the 267th Pope of the Catholic Church</p>
+<hr>
+<p class="page-label">Page 9</p>
+<p>And he didn’t forget the people who shaped him.</p>
+<p>To this day [the day he became Pope] Robert still returns to the same villages.</p>
+<p>Still prays in Quechua Still sits on dirt floors Still holds the hands of the elderly in silence Because leadership he believes: Is about *presence* not position The world is obsessed with power.</p>
+<p>But Robert Prevost proves: Titles mean nothing without service Knowledge is useless without love And faith—without sacrifice—is noise He turned down the world.</p>
+<p>And changed it instead.</p>
+<p>BACK TO FRONT PAGE</p>
+<p>LATEST WORLD</p>
+<p>CATHOLIC NEWS</p>
+<p>Message to Priests &amp; People on the death of Pope Francis It is with great sadness that we learned of the news of the death of Pope Francis.</p>
+<p>While we knew he was very ill, seeing him on Easter Sunday in St. Peter’s Square, greeting the faithful, brought great comfort.</p>
+<p>The announcement of his death on Easter Monday morning was all the more a shock and sad, at the suddenness of his passing.</p>
+<p>Pope Francis came from the periphery, as the first Pope from the Americas, and those at the periphery - the poor, the migrant, the prisoner, the refugee, the outcast – were always at the centre of his pontificate.</p>
+<p>Only last Holy Thursday, despite his own frailty, he took time to visit Rome’s Regina Coeli prison and his first visit outside Rome as Pope was to the tiny island of Lampedusa to remember the many drowned at sea, in search of refuge and a new beginning on mainland Europe.</p>
+<p>Pope Francis will be remembered for many things and there will be much commentary over the next while, but for me, his message of inclusion and mercy was key.“The name of God is mercy” he reminded us.</p>
+<p>And now we commend him to the mercy of God.</p>
+<p>I ask every parish to celebrate a Requiem Mass for the happy repose of the soul of Pope Francis on a date and time that is convenient for you.</p>
+<p>You may ring your Church Bells 88 times, if you wish, at the end of that Mass (once for every year of his life).</p>
+<p>We should include Pope Francis in our intercessory prayers for the dead at all Masses over the coming days.</p>
+<hr>
+<p class="page-label">Page 10</p>
+<p>I will celebrate a Requiem Mass in the Cathedral on</p>
+<p>Thursday 24 April at 10am for the repose of his soul.</p>
+<p>At the heart of Pope Francis’ message of hope in this Jubilee Year was the reality of the life, death and resurrection of Christ and in this Easter Octave, Pope Francis is welcomed into the eternal embrace of the resurrection.</p>
+<p>Ar dheis Dé go raibh a anam. Every blessing and good wish to all of you during this Easter Octave, 22 April 2025 + Denis</p>
+<p>BACK TO NEWSLETTER PAGE</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

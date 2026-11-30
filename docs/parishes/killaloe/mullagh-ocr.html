@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Mullagh (Kilmurry-Ibrickane) Text Bulletin</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">MULLAGH (KILMURRY-IBRICKANE) Text Bulletin</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-mullagh-kilmurry-ibrickane" data-parish-name="Mullagh (Kilmurry-Ibrickane)"><h2 class="ocr-parish-name">Mullagh (Kilmurry-Ibrickane)</h2></header>
+<p class="page-label">Page 1</p>
+<p>Kilmurry Ibrickane Parish Newsletter</p>
+<p>Kilmurry Ibrickane Parish Newsletter</p>
+<p>Kilmurry Ibrickane Parish Newsletter</p>
+<p>Kilmurry Ibrickane Parish Newsletter</p>
+<p>Sunday</p>
+<p>Sunday</p>
+<p>Sunday</p>
+<p>Sunday 29th</p>
+<p>9th November</p>
+<p>November</p>
+<p>November</p>
+<p>November 2026</p>
+<p>2026 When there is a funeral in the Parish, there won’t be any 9.30am Mass that day.</p>
+<p>Community Led Liturgy on Monday at 9.30am Mass on Tuesday &amp; Wednesday at 9.30am in Mullagh Church Mass on Thursday at 9.30am &amp; Friday at 6pm in Miltown Church</p>
+<p>Eucharistic Holy Hour now in Mullagh Church Sacristy every</p>
+<p>Wednesday from 10am - 6pm. All welcome. QUILTY CHURCH:</p>
+<p>Saturday 28th November at 7.15pm Colette Killeen Sr Nuala Blackburn Kathleen Balckburn John &amp; Annie Ryan 16th Anniversary Patrick, Jo and Nora Murrihy, Ballymakea Slava Antoinette Pender Bridget Pender nee Burke 7th Anniversary Michael Joe Pender 10th Anniversary Rachel O’Dwyer 27th Anniversary Josephine, Eddie and son Edward Joseph Burke John Joe &amp; Kitty and son Patrick Burke Josie Killeen Joan Kearney John, Ellen &amp; Annie Greene COORE CHURCH:</p>
+<p>Sunday 29th November at 9.30am Peter Murphy Michael &amp; Teresa McMahon Mary McMahon Jimmy &amp; Christina Crowley Margaret &amp; Jim Joe Darcy Kitty &amp; JC Walsh Eddie Walsh 8th Anniversary Pappy Droney Larry, Bridie &amp; Mary Droney Tadhg &amp; Catherine O’Halloran MULLAGH CHURCH:</p>
+<p>Sunday 29th November at 11am Liturgy of the Word with Holy Communion MULLAGH CHURCH:</p>
+<p>Friday 4th December at 7.30pm Peggy &amp; Martin Morrissey QUILTY CHURCH:</p>
+<p>Saturday 5th December at 7.15pm Liturgy of the Word with Holy Communion (Rosary at 6.55pm) COORE CHURCH:</p>
+<p>Sunday 6th December at 9.30am Liturgy of the Word with Holy Communion (Rosary at 9.05am) MULLAGH CHURCH:</p>
+<p>Sunday 6th December at 11am Michael Sexton Mary Morrissey, Clonadrum 2nd Anniversary Charlie McCarthy, Kilclohane Joseph O’Doherty Philomena O’Doherty Michael Morrissey James &amp; Jane Murrihy, Shandrum PJ &amp; Ann O’Brien Leonard Darcy 20th Anniversary Joe &amp; Mary Sexton, Clonadrum Thomas &amp; Lena Egan, Craggaknock Oliver O’Gorman</p>
+<p>GROUPED ANNIVERSARY MASSES IN OUR PARISH:</p>
+<p>Mullagh Church</p>
+<p>Sunday 6th December 2026 at 11am</p>
+<p>Saturday 19th December at 7.15pm in Quilty Church</p>
+<p>Sunday 27th December at 9.30am in Coore Church Please book anniversary Mass through Parish Office <a href="tel:+353851872212" style="color:#1d4ed8;font-weight:600;">0851872212</a> or</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:office@kibparish.ie" target="_blank" rel="noopener noreferrer">office@kibparish.ie</a> WEEKEND 5th &amp; 6th December 2026 QUILTY CHURCH: Eucharistic Minister: Rita Reader: Rita COORE CHURCH: Eucharistic Minister: Blan Sexton</p>
+<p>Sunday 29th November – Blan Sexton</p>
+<p>Sunday 6th December – Patricia McCarthy MULLAGH CHURCH: Eucharistic Minister: Mary &amp; Eleanor Reader: Mary O’Gorman KIB PARISH OFFICE WILL BE OPEN TUESDAY &amp; FRIDAY ONLY THIS</p>
+<p>WEEK FROM 9.30AM TO 2.30PM</p>
+<p>Bingo in Miltown Malbay Community Centre on</p>
+<p>Tuesday 1st December at 8pm. €2000 pro rata. Spot</p>
+<p>prizes on the night! Please Support – All proceeds to</p>
+<p>KIB Parish Funds!</p>
+<p>Blessing of Graves</p>
+<p>Saturday 28th November Killernan at 1.00pm - Kildimo at 1.45pm - Kilbridget at 2.30pm</p>
+<p>Sunday 29th November - Coore after 9.30am Mass</p>
+<p>FIRST ANNIVERSARY MASSES</p>
+<p>After our recent Pastoral Council meeting it was decided that First Anniversary Masses would now be included in the Grouped Masses for that particular month beginning in January 2027. St. Vincent De Paul Annual Churchgate Collection 2026 SVP reaches out locally, Kilmurry Ibrickane &amp; Miltown Malbay/Moy area, to so many people in need during the Christmas Season &amp; all year round, if you would like to make a contribution, you may put it in the blue envelope in the porch and put it in the basket.</p>
+<p>ST Vincent De Paul Church gate collections will take place on: Quilty Church on</p>
+<p>Saturday 28th November at 7.15pm Coore Church on</p>
+<p>Sunday 29th November at 9.30am Miltown Church on</p>
+<p>Sunday 29th November at 12.15pm Miltown Church on</p>
+<p>Saturday 5th December at 6pm Moy Church on</p>
+<p>Sunday 6th December at 9.15am Mullagh Church on</p>
+<p>Sunday 6th December at 11am Or you can make a contribution directly into St. Anne’s Conference SVDP BIC: BOFIIE2DXXX IBAN: IE93BOFI90433392861464</p>
+<p>Church of Ireland Mass Warm Congratulations to our local Church of Ireland Rector Vicky Lynch who will be installed as Archbishop of Limerick Ardfort Aghador end Emly on this Sunday night 29th November at 7pm in St Mary’s cathedral, Limerick KIB Parish and KIB Ladies Football Bingo Sincere that’s to the Armada Hotel and to all who supported our recent bingo night. €2,175 profit halved between the two organisations.</p>
+<p>Sincere thanks to our wonderful bingo committee.</p>
+<p>Date for your diary St Joseph’s secondary School Spanish Point Carol Service in Miltown Malbay church on</p>
+<p>Thursday 17th of December at 7.30pm. Donations on the night to SVDP. St. Josephs Secondary School Christmas Fair On</p>
+<p>Friday 4th December the school has its Annual Christmas Fair from 9am to 12 noon in the Áras at the entrance to the school.</p>
+<p>The School warmly invites the local community to come in and support the wonderful work the student are doing.</p>
+<p>There will be a number of stalls with some lovely gifts for Christmas.</p>
+<p>There will also be a ‘vinted’ stall with gifts as good as new to support our three students who are travelling to Missionvale South Africa.</p>
+<p>Date for your Diary: The Kilmurry Ibrickane Annual Senior Citizens Christmas Party will take place in the Quilty Tavern on Sunday, December 13th beginning with Mass 12.30. The cost remains at €15 per person.</p>
+<p>To add your name to the list contact Connie (087) 944 6374 or Betty (087) 823 8998. This is always a great day with lots of chat and entertainment.</p>
+<p>We look forward to seeing you all there.</p>
+<p>Christmas Signed Mass Cards €5 and packs of 6 Unsigned Christmas Cards €10 are now available in the Parish Office and from Anne, Mullagh Church Sacristan at Mass times only.</p>
+<p>All proceeds from these cards go to the day-to-day needs of Sr. Ethel Normoyle’s Mission in Post Elizabeth, South Africa.</p>
+<p>PARISH GRAVEYARDS: We would appeal for volunteers to get involved in graveyards committees for Kilmurry Graveyard, Killernan Graveyard and Kilbridget Graveyard.</p>
+<p>Please contact KIB Parish Office <a href="tel:+353851872212" style="color:#1d4ed8;font-weight:600;">085 1872212</a> or <a href="mailto:office@kibparish.ie" target="_blank" rel="noopener noreferrer">office@kibparish.ie</a> COME AS YOU ARE Prayer Meeting. *MONDAY 30th NOVEMBER.* Bellbridge House 7.15pm to 8.30pm. SYMPATHY: We offer our sympathy and prayers to PJ Murrihy and family on the death of his brother John, Tralee, Co Kerry and formerly Shandrum, Mullagh.</p>
+<h3 class="b-head">Rest in peace</h3>
+<p>John. To the family of Bridie Cahill, Kildimo, Miltown Malbay, Rest in peace Bridie.</p>
+<p>To the family of Tommy Burke who passed away recently in England.</p>
+<p>Rest in Pece Tommy. To the family of Martin Downes formerly of Seafield who died in England.</p>
+<p>Rest in peace Martin. NEW CD BY TIM DENNEHY: The appearance of a new CD, his seventh, from renowned singer Tim Dennehy will be celebrated on Saturday next, December 5, 4- 6 p.m. in Cleary’s (Blonde’s) pub, Miltown.</p>
+<p>The CD, Is Buachaillín Mise: Songs of love, loss and longing from the Iveragh Peninsula, is his most personal recording to date, as the songs, in Irish and English and including compositions of local poets Tomás Rua Ó Súilleabháin and Sigerson Clifford as well as Tim&#x27;s own original songs of love, loss and longing, are rooted in Tim&#x27;s childhood experiences and in the spectacular harsh beauty of his birthplace in Baile an Sceilg and his love of the songs and lore of the Uíbh Ráthach Peninsula.</p>
+<p>Fáilte roimh chách. Synodal Update for Parish Newsletters: The diocesan synodal pathway committee met on</p>
+<p>Tuesday 24th of November to work through the document Recollecting: A Toolkit for Irish Dioceses which contains steps to review if a culture of synodality is taking root in the diocese.</p>
+<p>As a result of that and in preparation for a national report in June of next year it is hoped to convene a diocesan assembly on Saturday, 3rd of April to widely consult on this important issue.</p>
+<p>Next planning meeting is on December 17th.</p>
+<p>CANTARE CHOIR AND FESTIVAL ORCHESTRA CHRISTMAS CONCERT 2026 takes place on December 18th 8pm, Ennis Cathedral - guest soloists include Regina Nathan, Dean Power and Fiona Lyons - a fabulous heartwarming line-up guaranteed with a blend of traditional and operatic favourites along with beautiful Irish compositions - a treat for the ear and food for the soul!</p>
+<p>Tickets available from Glor box office at 0065 6843103 or from <a href="https://www.glor.ie" target="_blank" rel="noopener noreferrer">www.glor.ie</a>.</p>
+<p>In support of the Ray of Sunshine Foundation, and the Bone Marrow for Leukaemia Trust, Ireland.</p>
+<p>ARE YOU CARING FOR A LOVED ONE AT HOME WITH ADDITIONAL NEEDS? A spouse, partner, child, close relative, or neighbour?</p>
+<p>Then you are a family carer! Become a member of Family Carers Ireland, the national charity supporting Ireland&#x27;s 624,000+ family carers nationwide.</p>
+<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can support you or for more info visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a>.</p>
+<p>CLARECARE OVER 65S DAY CENTER has now opened at Regina house.</p>
+<p>Come and join us for fun and activities Monday to Thursday.</p>
+<p>Contact Caroline on <a href="tel:+353868328575" style="color:#1d4ed8;font-weight:600;">0868328575</a> for more Info.</p>
+<p>FRIENDS OF THE ORDER: Help sustain the living Christian presence in the Holy Land.</p>
+<p>Friends of the Order off a simple way to help.</p>
+<p>To learn more or become a friend: Website: holysepulchre.ie/friends</p>
+<h4 class="b-sub">Facebook</h4>
+<p>EOHSJ Ireland</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:friends@holysepulchre.ie" target="_blank" rel="noopener noreferrer">friends@holysepulchre.ie</a> Phone: <a href="tel:+353863253882" style="color:#1d4ed8;font-weight:600;">086 3253882</a></p>
+<p>KIB Sports Lotto: 23/11/2026 Jackpot – €11,400 01,11,12,27 NO JACKPOT WINNER €100 Francie Hayes, Quilty. €20 winners JDKAE Cushen, Quilty.</p>
+<p>Noreen Hudson, Quilty. Jim Daly, Kilmurry.</p>
+<p>Patrick Darcy, online. John Joe Killeen, Mullagh.</p>
+<p>Next draw: O’Looneys on 30/11/2026 Next Jackpot €11,600. ALCOHOLICS ANONYMOUS: meeting in the Band Room at the back of Miltown Malbay Church on Sundays at 11am. members are welcome.</p>
+<p>GROW MENTAL HEALTH- Friendly Community based peer support groups for anyone experiencing mental health issues through 12 Step Program of connection, hope, identity by empowering people to nurture their positive wellbeing and personal growth.</p>
+<p>Ennis Meeting- Maria Assumpta Hall.</p>
+<p>Monday 7.30pm/Tuesday 2pm.</p>
+<p>Contact Celia <a href="tel:+353861526966" style="color:#1d4ed8;font-weight:600;">086-1526966</a> / <a href="https://Www.grow.ie" target="_blank" rel="noopener noreferrer">Www.grow.ie</a> OBAIR NEWMARKET ON FERGUS: offer a wonderful service of a meal drop to people living on their own or senior citizen who might not want to cook for a small fee.</p>
+<p>We would need a good number of people to make it viable.</p>
+<p>If anyone is interested in this service contact John <a href="tel:+353868133913" style="color:#1d4ed8;font-weight:600;">086 8133913</a> .</p>
+<p>Reflection: The gift of ‘being with’</p>
+<p>Be with someone who needs you. Be with a person who gives you hope.</p>
+<p>Be with those who live in terror and fear.</p>
+<p>Be with an older person. Be with someone that has helped you to grow.</p>
+<p>Be with one who is in pain. Be with a war-torn country.</p>
+<p>Be with yourself. Be with someone who has written to you.</p>
+<p>Be with a child. Be with a refugee who is fleeing from harm.</p>
+<p>Be with an enemy or someone you dislike.</p>
+<p>Be with a farmer losing his or her land.</p>
+<p>Be with someone who has a terminal illness.</p>
+<p>Be with the homeless. Be with those who suffer from substance abuse.</p>
+<p>Be with hungry children. Be with a co-worker.</p>
+<p>Be with those whose hope is faint. Be with world leaders.</p>
+<p>Be with someone in your family. Be with men and women in prison.</p>
+<p>Be wit someone working for justice. Be with those who are abused and neglected.</p>
+<p>Be with your loved ones. Joyce Rupp</p>
+<p>The Advent Wreath</p>
+<p>The lighting of a different candle on each Sunday in Advent invites us to pause and reflect.</p>
+<p>Each candle has its own symbolism, while the intertwined evergreen leaves of the Advent wreath remind us of the promise of eternal life that Christ brings.</p>
+<p>In most Christian traditions the first candle, lit on Advent Sunday itself, represents HOPE – a sign of our hopeful expectation as we await the coming of the Messiah.</p>
+<p>The next three candles chosen for the first page of our Prego leaflets this Advent mark the themes of PEACE, JOY and LOVE. The large white candle is the ‘CHRIST CANDLE’. Lit as we mark the birth of Jesus on Christmas Day.</p>
+<p>KIB Defibrillator 999 or 112 SAMARITANS 116 123 Local SVDP St. Annes Conference - <a href="tel:+353862168749" style="color:#1d4ed8;font-weight:600;">086 2168749</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:mwsvp2021@gmail.com" target="_blank" rel="noopener noreferrer">mwsvp2021@gmail.com</a> GA MEETING: A meeting of Gamblers Anonymous takes place every Thursday from 7.30pm to 8.30pm in Clarecare, Harmony Row, Ennis.</p>
+<p>WEST CLARE MENTAL HEALTH ASSOCIATION: <a href="tel:+353858559511" style="color:#1d4ed8;font-weight:600;">085 8559511</a></p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:westclaremha@mentalhealthireland.ie" target="_blank" rel="noopener noreferrer">westclaremha@mentalhealthireland.ie</a> WEST CLARE CANCER CENTRE <a href="tel:+353659060762" style="color:#1d4ed8;font-weight:600;">0659060762</a> email <a href="mailto:westclarecancercentre@gmail.com" target="_blank" rel="noopener noreferrer">westclarecancercentre@gmail.com</a> or social media.</p>
+<p>Pieta Crisis 1800 247 Bereavement <a href="tel:+353858568081" style="color:#1d4ed8;font-weight:600;">0858568081</a></p>
+<p>SLAINTE AN CHLAIR CLARE CANCER SUPPORT: (087) 6912396</p>
+<h4 class="b-sub">E-mail</h4>
+<p><a href="mailto:admin@clarecancersupport.com" target="_blank" rel="noopener noreferrer">admin@clarecancersupport.com</a> Yourmentalhealth.ie – 1800111888 Drugs.ie – 1800 459 Críocha Callan Cluster Fr. Donagh O’Meara <a href="tel:+353872322140" style="color:#1d4ed8;font-weight:600;">087 2322140</a></p>
+<p>Rita O’Dwyer Ministry of Pastoral Care <a href="tel:+353863838500" style="color:#1d4ed8;font-weight:600;">086 3838500</a></p>
+<p>Fr. Martin Shanahan Co PP <a href="tel:+353877486935" style="color:#1d4ed8;font-weight:600;">087 7486935</a></p>
+<p>Fr. John McGovern Co PP <a href="tel:+353656839735" style="color:#1d4ed8;font-weight:600;">065 6839735</a></p>
+<p>Church of Ireland Minister Vicki Lynch <a href="tel:+353868292073" style="color:#1d4ed8;font-weight:600;">086 8292073</a></p>
+<p>Child Safeguarding Representatives John O’Brien <a href="tel:+353872724819" style="color:#1d4ed8;font-weight:600;">087 2724819</a> - Mary Murrihy <a href="tel:+353872261195" style="color:#1d4ed8;font-weight:600;">087 2261195</a></p>
+<p>KIB Parish Office <a href="tel:+353851872212" style="color:#1d4ed8;font-weight:600;">0851872212</a> or</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:office@kibparish.ie" target="_blank" rel="noopener noreferrer">office@kibparish.ie</a></p>
+<p>We are delighted to announce that the Annual</p>
+<p>Keep ‘er Lit Run will be on Friday 18th December, starting</p>
+<p>from Mullagh Sportsfield!</p>
+<p>In aid of Mullagh Sportsfield and Mullagh</p>
+<p>Tractors/Lorries/Vans/Cars all welcome!</p>
+<p>€20 per vehicle – all drivers must hold a valid license</p>
+<p>Prizes for best lit up vehicles</p>
+<p>Registration from 5.30pm</p>
+<p>Kids light up tractor run 6.15pm</p>
+<p>Run leaving at 7pm sharp**</p>
+<p>Face painting / Special Guests / Monster raffle</p>
+<p>Mullagh (Kilmurry-Ibrickane) <a href="http://www.kibparish.ie" target="_blank" rel="noopener noreferrer">http://www.kibparish.ie</a></p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>
