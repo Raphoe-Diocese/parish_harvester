@@ -1,10 +1,10 @@
-# Run tests — run 46536627146
+# Run tests — run 46537219343
 
-- Title: Add a dry-run site discovery probe; run it for Sunday 29/11
-- Event: push · branch main · commit 80fcdd9a
-- Started: 2026-11-30T23:26:25Z · updated: 2026-11-30T23:28:40Z
+- Title: Late pickup: re-harvest dioceses where the scanner found the bulletin…
+- Event: push · branch main · commit 6ef8db8c
+- Started: 2026-11-30T23:30:31Z · updated: 2026-11-30T23:32:55Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46536627146
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46537219343
 
 ## Jobs
 
