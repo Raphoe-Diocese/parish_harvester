@@ -1,10 +1,10 @@
-# Run tests — run 46537219343
+# Run tests — run 46538101031
 
-- Title: Late pickup: re-harvest dioceses where the scanner found the bulletin…
-- Event: push · branch main · commit 6ef8db8c
-- Started: 2026-11-30T23:30:31Z · updated: 2026-11-30T23:32:55Z
+- Title: Brain memory for site discovery; fix yearless dates in old upload fol…
+- Event: push · branch main · commit ebcfbc4e
+- Started: 2026-11-30T23:36:25Z · updated: 2026-11-30T23:38:37Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46537219343
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46538101031
 
 ## Jobs
 
