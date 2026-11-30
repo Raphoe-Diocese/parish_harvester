@@ -179,7 +179,7 @@ class FetchEntrySkipTests(unittest.IsolatedAsyncioTestCase):
             example_url="https://www.rahenyparish.ie",
         )
 
-    async def _run(self, recipe: dict, discovery_return):
+    async def _run(self, recipe: dict, discovery_return, missed_week_return=None):
         from unittest.mock import AsyncMock, patch
 
         from harvester import fetcher
@@ -198,7 +198,15 @@ class FetchEntrySkipTests(unittest.IsolatedAsyncioTestCase):
                 return discovery_return
 
             replay = AsyncMock(side_effect=AssertionError("placeholder must not be replayed"))
+
+            def fake_missed_week(start, dest, dates):
+                if missed_week_return is None:
+                    return None
+                dest.write_bytes(PDF)
+                return missed_week_return
+
             with (
+                patch("harvester.recipe_brain.download_missed_week", fake_missed_week),
                 patch.object(fetcher, "PARISHES_DIR", parishes),
                 patch.object(fetcher._site_discovery, "discover_this_week_file", fake_discover),
                 patch.object(fetcher, "replay_recipe", replay),
@@ -310,3 +318,23 @@ class BrainMemoryTests(unittest.TestCase):
         from harvester.mega_pdf_git import GENERATED_HARVEST_FILES
 
         self.assertIn("parishes/discovery_memory.json", GENERATED_HARVEST_FILES)
+
+
+
+class MeathHubRegressionTests(FetchEntrySkipTests):
+    async def test_placeholder_on_a_diocesan_hub_still_gets_the_missed_week_probe(self):
+        """30/11/2026: skipping the probe for placeholders lost 37 Meath parishes."""
+        result, replay = await self._run(
+            {
+                "parish_key": "discoverytest",
+                "start_url": "https://www.dioceseofmeath.ie/parishes/athboy/",
+                "site_type": "link_only",
+                "skip": True,
+                "reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+                "steps": [{"action": "goto", "url": "https://www.dioceseofmeath.ie/parishes/athboy/"}],
+            },
+            None,
+            {"url": "https://www.dioceseofmeath.ie/wp-content/uploads/2026/11/Athboy-29-11-2026.pdf", "date": "2026-11-29"},
+        )
+        self.assertEqual(result.status, "ok")
+        replay.assert_not_awaited()

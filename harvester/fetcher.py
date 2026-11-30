@@ -2446,7 +2446,11 @@ async def _fetch_entry(
                     recipe_meta = dict(recipe_meta)
                     recipe_meta["reason"] = checked
                 needs_retraining = False
-        if should_skip and not needs_retraining and not _site_discovery.recipe_is_placeholder(recipe_meta):
+        if should_skip and not needs_retraining:
+            # The cheap HTTP "missed week" probe also covers diocesan hubs
+            # (dioceseofmeath.ie: 37 Meath parishes on 29/11/2026), so it runs
+            # for placeholders too. Only the *saved placeholder recipe* is
+            # never replayed — it can only open a page.
             from .recipe_brain import (
                 accepted_hunt_dates,
                 download_missed_week,
@@ -2477,11 +2481,14 @@ async def _fetch_entry(
                 # Volunteers go on holiday. Keep the parish in the weekly
                 # run. HTML and images still become PDFs. A stale file
                 # stays off the public website.
-                print(
-                    f"  {key}: no cheap HTTP file this Sunday. "
-                    "Running the saved recipe anyway."
-                )
-                should_skip = False
+                if _site_discovery.recipe_is_placeholder(recipe_meta):
+                    print(f"  {key}: no cheap HTTP file this Sunday (placeholder recipe not replayed).")
+                else:
+                    print(
+                        f"  {key}: no cheap HTTP file this Sunday. "
+                        "Running the saved recipe anyway."
+                    )
+                    should_skip = False
         if should_skip or needs_retraining:
             reason = (
                 str(
