@@ -289,18 +289,96 @@ def ocr_selected_images_with_fallbacks(images):
     return None, None
 
 
-def ocr_with_mistral(pdf_path):
-    """Run Mistral OCR on a PDF and return list of page strings."""
+MISTRAL_PAGES_PER_REQUEST = 25
+
+
+def _mistral_client():
     api_key = os.environ.get("MISTRAL_API_KEY")
     if not api_key:
         raise RuntimeError("MISTRAL_API_KEY is not set.")
-
     try:
         from mistralai import Mistral
     except ImportError:
         from mistralai.client import Mistral
-
     client = Mistral(api_key=api_key)
+    if not hasattr(client, "ocr"):
+        # mistralai 1.0.x has no OCR endpoint. That silently failed every
+        # Mistral call until 30/11/2026. requirements.txt now pins >=1.5.1.
+        raise RuntimeError("Installed mistralai SDK has no OCR endpoint — upgrade to >=1.5.1.")
+    return client
+
+
+def _mistral_pages_from_pdf_bytes(client, pdf_bytes: bytes) -> list[str]:
+    pdf_data = base64.standard_b64encode(pdf_bytes).decode("utf-8")
+    ocr_response = client.ocr.process(
+        model="mistral-ocr-latest",
+        document={
+            "type": "document_url",
+            "document_url": f"data:application/pdf;base64,{pdf_data}",
+        },
+    )
+    pages = []
+    for page in ocr_response.pages:
+        text = page.markdown or ""
+        lines = [
+            line for line in text.splitlines()
+            if line.strip()
+            and not MARKDOWN_FENCE_PATTERN.match(line)
+            and not re.match(r"^\s*!\[[^\]]*\]\([^)]*\)\s*$", line)
+        ]
+        pages.append("\n".join(lines))
+    return pages
+
+
+def ocr_pages_with_mistral(pdf_path, indexes_0based):
+    """Mistral OCR on just *indexes_0based* pages, in that order.
+
+    Builds small sub-PDFs (MISTRAL_PAGES_PER_REQUEST pages each) so a
+    134-page Dublin mega never hits the request size limit. Mistral's
+    document model keeps multi-column reading order, which Tesseract and
+    gpt-4o-mini at 150 dpi do not. Returns ``(pages_text, provider)``.
+    """
+    import pymupdf
+
+    client = _mistral_client()
+    indexes = list(indexes_0based or [])
+    out: list[list[str]] = []
+    src = pymupdf.open(str(pdf_path))
+    try:
+        for start in range(0, len(indexes), MISTRAL_PAGES_PER_REQUEST):
+            chunk = indexes[start:start + MISTRAL_PAGES_PER_REQUEST]
+            sub = pymupdf.open()
+            try:
+                for index in chunk:
+                    sub.insert_pdf(src, from_page=index, to_page=index)
+                pdf_bytes = sub.tobytes(garbage=3, deflate=True)
+            finally:
+                sub.close()
+            print(
+                f"  Mistral OCR on {len(chunk)} page(s) "
+                f"({start + 1}-{start + len(chunk)} of {len(indexes)}) ...",
+                flush=True,
+            )
+            texts = _mistral_pages_from_pdf_bytes(client, pdf_bytes)
+            for offset in range(len(chunk)):
+                text = texts[offset] if offset < len(texts) else ""
+                out.append(text.splitlines())
+    finally:
+        src.close()
+    return out, "Mistral"
+
+
+def ocr_with_mistral(pdf_path):
+    """Run Mistral OCR on a PDF and return list of page strings."""
+    import pymupdf
+
+    with pymupdf.open(str(pdf_path)) as doc:
+        page_count = doc.page_count
+    if page_count > MISTRAL_PAGES_PER_REQUEST:
+        pages, _provider = ocr_pages_with_mistral(pdf_path, range(page_count))
+        return ["\n".join(lines) for lines in pages]
+
+    client = _mistral_client()
 
     with open(pdf_path, "rb") as f:
         pdf_data = base64.standard_b64encode(f.read()).decode("utf-8")
@@ -982,6 +1060,159 @@ def _join_line_break_hyphens(text: str) -> str:
     return re.sub(r"\b([A-Za-zÀ-ÿ]{3,})-\s+([a-zà-ÿ]{2,})\b", repl, text)
 
 
+# Irish initial mutations keep a lowercase prefix on a capital:
+# tAifreann, nAthair, hÉireann, bhFlaitheas, gCill, dTeach, mBaile.
+# Splitting them ("t Aifreann") breaks the locked "Irish stays Irish" rule.
+_IRISH_MUTATION_RE = re.compile(
+    r"^(?:bhf|bp|dt|gc|mb|nd|ng|bh|t|n|h|m|b|d|g)[A-ZÁÉÍÓÚ]"
+)
+_KEEP_CAMEL = frozenset({
+    "youtube", "whatsapp", "iphone", "ipad", "parishpress", "paypal",
+    "gofundme", "linkedin", "tiktok", "facebook", "ebay", "powerpoint",
+    "mailchimp", "zoom", "eircode", "covid", "macbook", "wifi", "gaa",
+    "churchservices", "churchmedia", "mcn", "ourparish", "dropbox",
+    "onedrive", "googledrive", "jpeg", "pdf", "fm", "nowtv", "rté",
+})
+_CAMEL_BOUNDARY_RE = re.compile(r"(?<=[a-zà-ÿ])(?=[A-Z])")
+
+
+def _split_glued_camel_token(token: str) -> str:
+    """"ChristmasRetreat" -> "Christmas Retreat"; leave McGill, tAifreann, YouTube."""
+    core = re.sub(r"^[^A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ]+$", "", token)
+    if not core or not _CAMEL_BOUNDARY_RE.search(core):
+        return token
+    if core.lower() in _KEEP_CAMEL:
+        return token
+    if _IRISH_MUTATION_RE.match(core):
+        return token
+    if re.match(r"^(?:Mc|Mac|O’|O')[A-ZÀ-Ÿ]", core) and not _CAMEL_BOUNDARY_RE.search(
+        core[3 if core.startswith("Mac") else 2:]
+    ):
+        return token
+    if "://" in token or "@" in token or token.lower().startswith("www."):
+        return token
+    parts = _CAMEL_BOUNDARY_RE.split(token)
+    # Re-attach Mc/Mac to the capital that follows (MacBride, McGill).
+    joined: list[str] = []
+    for part in parts:
+        if joined and re.search(r"(?:^|[^A-Za-z])(?:Mc|Mac)$", joined[-1]):
+            joined[-1] += part
+        else:
+            joined.append(part)
+    return " ".join(joined)
+
+
+def split_glued_camel_words(text: str) -> str:
+    return " ".join(_split_glued_camel_token(tok) for tok in (text or "").split(" "))
+
+
+_EN_MONTHS = (
+    "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|"
+    "Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?"
+)
+_GA_MONTHS = (
+    "Eanáir|Feabhra|Márta|Aibreán|Bealtaine|Meitheamh|Iúil|Lúnasa|"
+    "Meán\\s+Fómhair|Deireadh\\s+Fómhair|Samhain|Nollaig"
+)
+# A superscript st/nd/rd/th read as a quote, ™, *, % or ¢ mark:
+# "Tuesday 1“ Dec", "2™* December", "30\" November", "8\" Nollaig".
+_BROKEN_SUPERSCRIPT_RE = re.compile(
+    r"\b(\d{1,2})\s?(?:[“”\"™*%¢°’']{1,3}|™\*)\s*(?=(?:" + _EN_MONTHS + r"|" + _GA_MONTHS
+    + r"|Anniversary|Anniv)\b)",
+)
+
+
+def _english_ordinal(day: int) -> str:
+    if 10 <= day % 100 <= 20:
+        return "th"
+    return {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+
+
+def repair_broken_superscripts(text: str) -> str:
+    def repl(match: re.Match[str]) -> str:
+        day = int(match.group(1))
+        rest = text[match.end():match.end() + 12]
+        if re.match(_GA_MONTHS, rest):
+            return f"{day}ú "
+        return f"{day}{_english_ordinal(day)} "
+
+    return _BROKEN_SUPERSCRIPT_RE.sub(repl, text or "")
+
+
+_LETTER_SPACED_CHUNK_RE = re.compile(r"^(?:[A-Za-zÀ-ÿ] ){2,}[A-Za-zÀ-ÿ][.,:;!?]?$")
+
+
+def _segment_letters(letters: str) -> str:
+    """Split a glued letter run into dictionary words ("askforhelp" -> "ask for help").
+
+    Uses wordfreq when installed; otherwise returns the run unchanged.
+    Only splits when every piece is a common word, so names stay intact.
+    """
+    try:
+        from wordfreq import zipf_frequency
+    except Exception:  # pragma: no cover - optional dependency
+        return letters
+    low = letters.lower()
+    if len(low) < 6 or zipf_frequency(low, "en") >= 2.5:
+        return letters
+    n = len(low)
+    best: list[tuple[float, list[int]] | None] = [None] * (n + 1)
+    best[0] = (0.0, [])
+    for end in range(1, n + 1):
+        for start in range(max(0, end - 14), end):
+            prev = best[start]
+            if prev is None:
+                continue
+            word = low[start:end]
+            freq = zipf_frequency(word, "en")
+            if freq < (3.0 if len(word) > 2 else 4.5):
+                continue
+            score = prev[0] + (8.0 - freq)
+            if best[end] is None or score < best[end][0]:
+                best[end] = (score, prev[1] + [end])
+    if best[n] is None:
+        return letters
+    cuts = [0] + best[n][1]
+    return " ".join(letters[a:b] for a, b in zip(cuts, cuts[1:]))
+
+
+def join_letter_spaced_chunks(text: str) -> str:
+    """"C H R I S T M A S  R E T R E A T" -> "CHRISTMAS RETREAT".
+
+    Letter-spaced headings use one space between letters and two or more
+    between words. Join each chunk on its own, so words do not run together
+    ("a s k  f o r  h e l p" used to become "askforhelp").
+    """
+    raw = text or ""
+    if not re.search(r"(?:\b[A-Za-zÀ-ÿ] ){2,}[A-Za-zÀ-ÿ]\b", raw):
+        return raw
+    chunks = re.split(r"(\s{2,})", raw)
+    spaced = [c for c in chunks[::2] if _LETTER_SPACED_CHUNK_RE.match(c.strip())]
+    out: list[str] = []
+    for index, chunk in enumerate(chunks):
+        if index % 2:
+            out.append(" ")
+            continue
+        stripped = chunk.strip()
+        if _LETTER_SPACED_CHUNK_RE.match(stripped):
+            joined = stripped.replace(" ", "")
+            if len(spaced) == 1 and not re.search(r"\s{2,}", raw):
+                joined = _segment_letters(joined)
+            out.append(joined)
+        else:
+            out.append(chunk)
+    return "".join(out)
+
+
+def repair_punctuation_spacing(text: str) -> str:
+    """"Nathy’ s" -> "Nathy’s"; "Tuesday , 1st" -> "Tuesday, 1st"; "1 1am" -> "11am"."""
+    cleaned = re.sub(r"([A-Za-zÀ-ÿ][’'])\s+(s|ll|re|ve|t|d)\b", r"\1\2", text or "")
+    cleaned = re.sub(r"(?<=[A-Za-zÀ-ÿ0-9)])\s+([,;:!?])(?=\s|$)", r"\1", cleaned)
+    cleaned = re.sub(r"(?<=[A-Za-zÀ-ÿ)])\s+\.(?=\s|$)", ".", cleaned)
+    cleaned = re.sub(r"\b1 1(?=(?:[:.]\d{2})?\s?(?:am|pm|a\.m\.?|p\.m\.?)\b)", "11", cleaned, flags=re.I)
+    return cleaned
+
+
 def collapse_ocr_spacing(text: str) -> str:
     """Fix letter-spaced / mid-split OCR and known PDF glyph maps.
 
@@ -992,6 +1223,7 @@ def collapse_ocr_spacing(text: str) -> str:
         return text
     cleaned = _pull_spaced_urls(str(text))
     cleaned, parked_urls = _park_urls(cleaned)
+    cleaned = join_letter_spaced_chunks(cleaned)
     cleaned = _normalize_ocr_glyphs(cleaned)
     cleaned = _strip_pdf_symbol_junk(cleaned)
     cleaned = _repair_ordinary_time(cleaned)
@@ -1012,9 +1244,10 @@ def collapse_ocr_spacing(text: str) -> str:
         r"\1 \2",
         cleaned,
     )
-    # lowercase glued to Capital mid-sentence: themO
-    # Second class is ASCII capitals + Latin capitals only (not à-ÿ via À-Ÿ range).
-    cleaned = re.sub(r"([a-zà-ÿ])([A-Z])", r"\1 \2", cleaned)
+    # lowercase glued to Capital mid-sentence: themO / ChristmasRetreat.
+    # Token-wise so Irish mutations (tAifreann, bhFlaitheas), Mc/Mac names
+    # and brands (YouTube, WhatsApp) are left alone.
+    cleaned = split_glued_camel_words(cleaned)
     # Missing space after , ; : before a letter: s,hearme
     cleaned = re.sub(r"([,;:])([A-Za-zÀ-ÿ])", r"\1 \2", cleaned)
     # Period before a Capital only (sentence end). Do NOT split domain TLDs
@@ -1062,8 +1295,8 @@ def collapse_ocr_spacing(text: str) -> str:
     # grantuntothem / unto themO leftovers after join
     cleaned = re.sub(r"\bgrantuntothem\b", "grant unto them", cleaned, flags=re.I)
     cleaned = re.sub(r"\bntuntothem\b", "unto them", cleaned, flags=re.I)
-    # camelCase split (themO) but keep McGill / MacBride together
-    cleaned = re.sub(r"([a-zà-ÿ])([A-Z])", r"\1 \2", cleaned)
+    # camelCase split (themO) but keep McGill / MacBride / tAifreann together
+    cleaned = split_glued_camel_words(cleaned)
     cleaned = re.sub(r"\b(Mc|Mac|MC)\s+([A-ZÀ-Ÿ])", r"\1\2", cleaned)
     cleaned = re.sub(r"([,;:])([A-Za-zÀ-ÿ])", r"\1 \2", cleaned)
     cleaned = re.sub(r"\.([A-ZÀ-Ÿ])", r". \1", cleaned)
@@ -1122,6 +1355,8 @@ def collapse_ocr_spacing(text: str) -> str:
     cleaned = re.sub(r"\boutinto\b", "out into", cleaned)
     cleaned = re.sub(r"\b(\d{1,2})tl\b", r"\1th", cleaned)
     cleaned = re.sub(r"(\d)([ap]\.m\.?)", r"\1 \2", cleaned, flags=re.I)
+    cleaned = repair_broken_superscripts(cleaned)
+    cleaned = repair_punctuation_spacing(cleaned)
     cleaned = readable_pass(cleaned)
     cleaned = drop_photo_junk_tokens(cleaned)
     cleaned = re.sub(r"[ \t]{2,}", " ", cleaned).strip()
@@ -1434,8 +1669,10 @@ def main():
     vision_indexes = None
 
     try:
+        from ocr.sparse_page_ocr import vision_page_cap
+
         native_all = extract_all_page_lines(pdf_file)
-        vision_indexes = choose_vision_page_indexes(native_all)
+        vision_indexes = choose_vision_page_indexes(native_all, max_pages=vision_page_cap())
         if vision_indexes == []:
             pages_text = native_all
             provider_used = "Tier0-text"
@@ -1476,14 +1713,24 @@ def main():
         write_stub_and_fail(date, "No OCR provider configured for this run.")
 
     if pages_text is not None and vision_indexes and has_vision_keys:
-        try:
-            sparse_images = pdf_images_for_pages(pdf_file, vision_indexes)
-            vision_pages, sparse_provider = ocr_selected_images_with_fallbacks(sparse_images)
-            if vision_pages:
-                pages_text = merge_vision_into_pages(pages_text, vision_indexes, vision_pages)
-                provider_used = f"Tier0+{sparse_provider}"
-        except Exception as e:
-            print(f"  Sparse-page vision failed ({type(e).__name__}: {e}).")
+        vision_pages = None
+        sparse_provider = None
+        if mistral_api_key:
+            try:
+                vision_pages, sparse_provider = ocr_pages_with_mistral(pdf_file, vision_indexes)
+            except Exception as e:
+                print(f"  Sparse-page Mistral OCR failed ({type(e).__name__}: {e}).")
+                vision_pages = None
+        if not vision_pages:
+            try:
+                sparse_images = pdf_images_for_pages(pdf_file, vision_indexes)
+                vision_pages, sparse_provider = ocr_selected_images_with_fallbacks(sparse_images)
+            except Exception as e:
+                print(f"  Sparse-page vision failed ({type(e).__name__}: {e}).")
+                vision_pages = None
+        if vision_pages:
+            pages_text = merge_vision_into_pages(pages_text, vision_indexes, vision_pages)
+            provider_used = f"Tier0+{sparse_provider}"
     elif pages_text is None and native_all:
         print(f"{len(native_all)} sparse pages sent to vision")
 

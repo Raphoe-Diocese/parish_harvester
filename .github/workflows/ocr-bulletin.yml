@@ -16,6 +16,11 @@ permissions:
   contents: write
   actions: read
 
+# Two OCR runs pushing to main at once used to race (rebase loops). Queue them.
+concurrency:
+  group: ocr-bulletin-viewers
+  cancel-in-progress: false
+
 jobs:
   generate-ocr-viewers:
     # After any successful harvest that is not a single-parish Send & test.
@@ -84,8 +89,11 @@ jobs:
               echo "run_id=${RUN_ID}" >> "$GITHUB_OUTPUT"
               echo "Using harvest workflow run ${RUN_ID} (has mega PDF artifact)"
             else
-              echo "::error::Harvest run ${RUN_ID} has no usable mega PDF artefact. Existing viewers were kept."
-              exit 1
+              # Single-parish Send & test runs never stitch a mega PDF. That is
+              # normal, not an OCR failure: skip cleanly so real failures stand out.
+              echo "::notice::Harvest run ${RUN_ID} has no mega PDF artefact (single-parish test or failed stitch). Existing viewers were kept."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
             fi
           else
             RUN_ID="$(pick_run_with_mega_artifact)"
@@ -99,6 +107,7 @@ jobs:
           fi
 
       - name: Download mega PDF artifacts from harvest run
+        if: steps.harvest_run.outputs.skip != 'true'
         uses: actions/download-artifact@v4.1.3
         with:
           github-token: ${{ github.token }}
@@ -108,6 +117,7 @@ jobs:
           merge-multiple: true
 
       - name: Download harvest report for site rebuild
+        if: steps.harvest_run.outputs.skip != 'true'
         uses: actions/download-artifact@v4.1.3
         with:
           github-token: ${{ github.token }}
@@ -117,6 +127,7 @@ jobs:
           merge-multiple: true
 
       - name: Download harvest docs snapshot
+        if: steps.harvest_run.outputs.skip != 'true'
         continue-on-error: true
         uses: actions/download-artifact@v4.1.3
         with:
@@ -127,6 +138,7 @@ jobs:
           merge-multiple: true
 
       - name: Apply harvest docs snapshot
+        if: steps.harvest_run.outputs.skip != 'true'
         run: |
           set -euo pipefail
           if [ -d _harvest_docs/docs/dioceses ]; then
@@ -140,6 +152,7 @@ jobs:
           fi
 
       - name: Validate and stage the current harvest PDF and page index
+        if: steps.harvest_run.outputs.skip != 'true'
         id: stage
         run: |
           set -euo pipefail
@@ -213,6 +226,7 @@ jobs:
           PY
 
       - name: Generate OCR viewer pages
+        if: steps.harvest_run.outputs.skip != 'true'
         id: ocr_generate
         env:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
@@ -269,7 +283,7 @@ jobs:
           fi
 
       - name: Update OCR quota dashboard
-        if: always()
+        if: (always()) && steps.harvest_run.outputs.skip != 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PYTHONPATH: ${{ github.workspace }}
@@ -281,7 +295,7 @@ jobs:
           " || echo "Cost dashboard update failed — OCR continues."
 
       - name: Rebuild diocese pages (embed OCR on Raphoe page)
-        if: steps.ocr_generate.outputs.processed != '0'
+        if: (steps.ocr_generate.outputs.processed != '0') && steps.harvest_run.outputs.skip != 'true'
         run: |
           set -euo pipefail
           if [ ! -f Bulletins/report.json ]; then
@@ -292,7 +306,7 @@ jobs:
           echo "Rebuilt docs/dioceses/*/index.html with latest OCR content"
 
       - name: Upload OCR docs snapshot
-        if: steps.ocr_generate.outputs.processed != '0'
+        if: (steps.ocr_generate.outputs.processed != '0') && steps.harvest_run.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ocr-docs-${{ github.run_id }}
@@ -305,7 +319,7 @@ jobs:
           retention-days: 14
 
       - name: Commit generated bulletin pages
-        if: steps.ocr_generate.outputs.processed != '0'
+        if: (steps.ocr_generate.outputs.processed != '0') && steps.harvest_run.outputs.skip != 'true'
         id: commit_ocr
         run: |
           set -euo pipefail
@@ -335,6 +349,6 @@ jobs:
           exit 1
 
       - name: Warn if OCR git commit failed
-        if: failure() && steps.ocr_generate.outputs.processed != '0'
+        if: (failure() && steps.ocr_generate.outputs.processed != '0') && steps.harvest_run.outputs.skip != 'true'
         run: |
           echo "::warning::OCR viewers were generated but could not push to main — ocr-docs artifact was uploaded for Pages deploy."

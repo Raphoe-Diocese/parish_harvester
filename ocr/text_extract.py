@@ -47,14 +47,125 @@ def _lines_from_raw(raw: str) -> list[str]:
     return [line.strip() for line in (raw or "").splitlines() if line.strip()]
 
 
+def _safe_pypdf_page_text(page) -> str:
+    """One broken page must not lose the whole diocese.
+
+    PyPDF2 raises on some parish PDFs (``Odd-length string``,
+    ``KeyError: '/Subtype'``). Before 30/11/2026 that exception escaped,
+    so Ardagh, Armagh, Clogher, Cork & Ross and Dublin got no Tier-0 text
+    at all, fell through to whole-PDF vision and kept last week's viewer.
+    """
+    try:
+        return page.extract_text() or ""
+    except Exception:
+        return ""
+
+
 def _extract_pypdf_pages(pdf_path: str | Path) -> list[list[str]] | None:
     try:
         reader = PdfReader(str(pdf_path))
+        pages = list(reader.pages)
     except Exception:
         return None
-    if not reader.pages:
+    if not pages:
         return None
-    return [_lines_from_raw(page.extract_text() or "") for page in reader.pages]
+    return [_lines_from_raw(_safe_pypdf_page_text(page)) for page in pages]
+
+
+_HAS_WORD_RE = re.compile(r"[A-Za-zÀ-ÿ]{3}")
+_NOT_HEADING_START_RE = re.compile(r"^[\d~·•(\-–—*]")
+
+
+def _span_is_bold(span: dict) -> bool:
+    return bool(int(span.get("flags") or 0) & 16) or "bold" in str(span.get("font") or "").lower()
+
+
+def _join_line_spans(spans: list[dict]) -> str:
+    """Join a PDF line's spans, adding a space only for a real gap.
+
+    A large first letter (drop cap / small caps: "B" + "IRTHS") is glued
+    to the rest of its word instead of getting a space ("B IRTHS").
+    """
+    parts: list[str] = []
+    prev: dict | None = None
+    for span in spans:
+        text = str(span.get("text") or "")
+        if not text:
+            continue
+        if prev is not None and parts:
+            prev_text = str(prev.get("text") or "").strip()
+            size = float(span.get("size") or 0) or 1.0
+            prev_size = float(prev.get("size") or 0) or 1.0
+            drop_cap = (
+                len(prev_text) == 1
+                and prev_text.isalpha()
+                and prev_text.isupper()
+                and prev_size > size * 1.1
+                and text.lstrip()[:1].isalpha()
+            )
+            if drop_cap:
+                parts[-1] = parts[-1].rstrip()
+                text = text.lstrip()
+            else:
+                gap = float(span["bbox"][0]) - float(prev["bbox"][2])
+                if (
+                    gap > 0.25 * min(size, prev_size)
+                    and not parts[-1].endswith((" ", "\t"))
+                    and not text.startswith((" ", "\t"))
+                ):
+                    parts.append(" ")
+        parts.append(text)
+        prev = span
+    return re.sub(r"[ \t]+", " ", "".join(parts)).strip()
+
+
+def _page_lines_with_headings(page) -> list[str]:
+    """Lines of one born-digital page; printed headings get a ``## `` prefix.
+
+    A line is a heading when it is short and either set clearly larger than
+    the page's body text, or set in bold capitals. That gives the reader real
+    section headings (gold-standard rule 3: printed sections as headings)
+    instead of "WEEKDAY MASSES" run into the paragraph below it.
+    """
+    import statistics
+
+    data = page.get_text("dict")
+    sizes: list[float] = []
+    for block in data.get("blocks", []):
+        for line in block.get("lines", []) or []:
+            for span in line.get("spans", []) or []:
+                stripped = str(span.get("text") or "").strip()
+                if stripped:
+                    sizes.extend([round(float(span.get("size") or 0), 1)] * len(stripped))
+    median = statistics.median(sizes) if sizes else 0.0
+    out: list[str] = []
+    for block in data.get("blocks", []):
+        for line in block.get("lines", []) or []:
+            spans = [s for s in (line.get("spans") or []) if str(s.get("text") or "")]
+            text = _join_line_spans(spans)
+            if not text:
+                continue
+            visible = [s for s in spans if str(s.get("text") or "").strip()]
+            words = text.split()
+            heading = False
+            if (
+                visible
+                and median
+                and 1 <= len(words) <= 10
+                and _HAS_WORD_RE.search(text)
+                and not text.endswith((",", ";", "."))
+                and not _NOT_HEADING_START_RE.match(text)
+                and not text.startswith("#")
+            ):
+                biggest = max(float(s.get("size") or 0) for s in visible)
+                letters = [c for c in text if c.isalpha()]
+                capitals = bool(letters) and (
+                    sum(1 for c in letters if c.isupper()) / len(letters) >= 0.8
+                )
+                bold = all(_span_is_bold(s) for s in visible)
+                heading = biggest >= 1.2 * median or (bold and capitals and len(words) <= 6)
+            out.append(f"## {text}" if heading else text)
+    return out
 
 
 def _extract_pymupdf_pages(pdf_path: str | Path) -> list[list[str]] | None:
@@ -69,12 +180,55 @@ def _extract_pymupdf_pages(pdf_path: str | Path) -> list[list[str]] | None:
     try:
         if doc.page_count == 0:
             return None
-        return [_lines_from_raw(page.get_text("text") or "") for page in doc]
+        out: list[list[str]] = []
+        for index in range(doc.page_count):
+            page = doc[index]
+            try:
+                out.append(_page_lines_with_headings(page))
+                continue
+            except Exception:
+                pass
+            try:
+                out.append(_lines_from_raw(page.get_text("text") or ""))
+            except Exception:
+                out.append([])
+        return out
     finally:
         try:
             doc.close()
         except Exception:
             pass
+
+
+def prefer_pymupdf_page_lines(
+    pymu: list[list[str]] | None,
+    pypdf: list[list[str]] | None,
+) -> list[list[str]]:
+    """PyMuPDF first; PyPDF2 only where PyMuPDF has nothing usable.
+
+    PyPDF2 often glues words across line ends ("4thDecember",
+    "AnnouncedYouth") and splits ligatures ("cof fee", "dif ficult",
+    "1 1am"). The old "richer page wins" rule picked PyPDF2 whenever it
+    had more characters, which put those errors on the public viewer.
+    """
+    pymu = list(pymu or [])
+    pypdf = list(pypdf or [])
+    n = max(len(pymu), len(pypdf))
+    out: list[list[str]] = []
+    for i in range(n):
+        a = pymu[i] if i < len(pymu) else []
+        b = pypdf[i] if i < len(pypdf) else []
+        a_chars = page_text_char_count(a)
+        b_chars = page_text_char_count(b)
+        a_usable = bool(a) and not page_text_is_garbage(a)
+        b_usable = bool(b) and not page_text_is_garbage(b)
+        if a_usable and (a_chars >= 0.6 * b_chars or not b_usable):
+            out.append(a)
+        elif b_usable and (not a_usable or b_chars > a_chars):
+            out.append(b)
+        else:
+            out.append(a if a_chars >= b_chars else b)
+    return out
 
 
 def pick_richer_page_lines(
@@ -118,7 +272,7 @@ def extract_all_page_lines(pdf_path: str | Path) -> list[list[str]] | None:
     pypdf = _extract_pypdf_pages(path)
     if not pymu and not pypdf:
         return None
-    return pick_richer_page_lines(pymu, pypdf)
+    return prefer_pymupdf_page_lines(pymu, pypdf)
 
 
 def extract_text_pages(pdf_path: str | Path) -> list[list[str]] | None:
