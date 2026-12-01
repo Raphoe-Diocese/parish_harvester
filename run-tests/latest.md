@@ -1,10 +1,10 @@
-# Run tests — run 46611621611
+# Run tests — run 46622058517
 
-- Title: AI router: Groq first for text jobs, cap Gemini text calls at 40 a run
-- Event: push · branch main · commit 38ee873e
-- Started: 2026-12-01T08:56:37Z · updated: 2026-12-01T08:58:50Z
+- Title: OCR: add OCR.space as the last free fallback for scanned pages
+- Event: push · branch main · commit 58d05734
+- Started: 2026-12-01T09:59:32Z · updated: 2026-12-01T10:01:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46611621611
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46622058517
 
 ## Jobs
 
