@@ -19,9 +19,10 @@ page counts visits to the *repository*, not to parishpress.ie.
    **Built 01/12 — GoatCounter**: `scripts/inject_site_stats.py` adds it to
    every page of `_site` at deploy (`deploy-pages.yml`), plus
    `docs/assets/site-stats.js` events: `pdf/…` opens, `out/<host>` links,
-   `search/…` and `filter/…` terms. **Waiting on Frank**: sign up at
-   goatcounter.com (free, no card), choose the site code, then set repo
-   *variable* (not secret) `GOATCOUNTER_CODE` to it. Empty = no counter.
+   `search/…` and `filter/…` terms. **Live and proved 01/12/2026 16:00**:
+   repo variable `GOATCOUNTER_CODE=parishpress`, deploy 46685181200 added it
+   to 1,597 pages, Frank's first visits (Armagh, home, Ballybay) show at
+   parishpress.goatcounter.com. Next: items 3–4 (Search Console, weekly line).
 2. Count the things that matter, not just page views: diocese page views,
    parish page views, PDF opens, OCR text searches, "Download PDF" clicks,
    referrers (Google, Facebook, email, direct), and county/country.
