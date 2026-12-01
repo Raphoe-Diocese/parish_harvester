@@ -325,6 +325,11 @@ jobs:
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
         run: python3 scripts/inject_site_stats.py _site "${GOATCOUNTER_CODE:-}"
 
+      # Growth (GAMEPLAN B): Christmas pages from this week's newsletter text,
+      # search-friendly titles/descriptions/share previews, Share button.
+      - name: Add Christmas pages, page titles and share button
+        run: python3 scripts/enrich_site.py _site parishes/parish_status.json
+
       # Search engines (GAMEPLAN A3): sitemap.xml + robots.txt, and the Google
       # Search Console tag on the home page when repo variable
       # GOOGLE_SITE_VERIFICATION holds the content="…" value Google gives.

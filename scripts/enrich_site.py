@@ -1,0 +1,400 @@
+"""Publish-time additions to the built site (run in deploy-pages.yml on _site).
+
+1. Christmas pages: /christmas/ (all Ireland) and /christmas/<diocese>/ list
+   Christmas Masses, services and events copied from this week's parish
+   newsletter text, each linked to its newsletter. Season only (22/11–07/01).
+2. Search-friendly titles, descriptions and share previews (og:) on parish
+   and diocese pages: "Ballybay Parish Newsletter – 29/11/2026 | Clogher".
+3. A small Share button (WhatsApp, Facebook, copy link) on parish pages.
+
+Only parishes whose bulletin is current this week (parish_status.json
+outcome "ok") feed the Christmas pages, so old notices never appear.
+
+Usage: python scripts/enrich_site.py _site [parishes/parish_status.json] [YYYY-MM-DD]
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+BASE = "https://www.parishpress.ie"
+
+# Parish page folders whose diocese page has a longer slug.
+FOLDER_TO_DIOCESE_SLUG = {
+    "galway": "galway-kilmacduagh-and-kilfenora",
+    "ardagh": "ardagh-and-clonmacnoise",
+}
+
+# ── Christmas extraction ────────────────────────────────────────────────
+_XMAS = re.compile(
+    r"christmas|nollaig|midnight mass|\bcarols?\b|\bcrib\b|st\.? stephen|new year'?s? (?:eve|day)"
+    r"|epiphany|advent (?:penitential|reconciliation|service|confession)",
+    re.I,
+)
+_TIME = re.compile(
+    r"\b\d{1,2}(?:[.:]\d{2})?\s?(?:a\.?m\.?|p\.?m\.?)(?![a-z])|\bmidnight\b|\bnoon\b", re.I
+)
+_SERVICE = re.compile(
+    r"\bmass(?:es)?\b|vigil|liturgy|service|confession|reconciliation|penitential|adoration"
+    r"|novena|blessing of|\bcrib\b|eucharist",
+    re.I,
+)
+_EVENT = re.compile(
+    r"fair|market|party|concert|coffee morning|bake|raffle|draw|santa|panto|dinner|lunch|quiz"
+    r"|bingo|craft|sale|choir|hamper|appeal|collection|walk|swim|dip",
+    re.I,
+)
+_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
+MAX_ITEM_CHARS = 320
+MAX_ITEMS_PER_PARISH = 6
+
+
+def season_is_on(today: date) -> bool:
+    start = date(today.year, 11, 22)
+    end = date(today.year, 1, 7)
+    return today >= start or today <= end
+
+
+def _paragraphs(page_html: str) -> list[str]:
+    out = []
+    for raw in re.findall(r"<p>(.*?)</p>", page_html, re.S):
+        text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
+        text = re.sub(r"\s+", " ", text).strip()
+        if text and not re.fullmatch(r"Page \d+", text):
+            out.append(text)
+    return out
+
+
+def _window(text: str, start: int, end: int) -> str:
+    """Cut ``text`` to whole words around [start, end), marking cuts with …."""
+    left = max(0, start - 140)
+    right = min(len(text), end + 220)
+    if left > 0:
+        space = text.find(" ", left)
+        left = space + 1 if 0 <= space < start else left
+    if right < len(text):
+        space = text.rfind(" ", end, right)
+        right = space if space > end else right
+    piece = text[left:right].strip()
+    return ("…" if left > 0 else "") + piece + ("…" if right < len(text) else "")
+
+
+def christmas_items(page_html: str) -> list[tuple[str, str]]:
+    """[(kind, text)] with kind 'service' or 'event', from OCR page HTML.
+
+    One item per Christmas mention that has a time near it. OCR text often
+    has no full stops, so the item is a window around the Christmas word
+    (or its sentence when short), never a whole run-on paragraph.
+    """
+    found: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for para in _paragraphs(page_html):
+        sentences = _SENTENCE_SPLIT.split(para)
+        used: set[int] = set()
+        for i, sentence in enumerate(sentences):
+            if i in used or not _XMAS.search(sentence):
+                continue
+            text = sentence
+            if not _TIME.search(text) and i + 1 < len(sentences) and _TIME.search(sentences[i + 1]):
+                text = text + " " + sentences[i + 1]
+                used.add(i + 1)
+            if len(text) > MAX_ITEM_CHARS:
+                kw = _XMAS.search(text)
+                times = [m for m in _TIME.finditer(text)]
+                if not times:
+                    continue
+                near = min(times, key=lambda m: abs(m.start() - kw.start()))
+                if abs(near.start() - kw.start()) > 200:
+                    continue
+                text = _window(text, min(kw.start(), near.start()), max(kw.end(), near.end()))
+            if not _TIME.search(text):
+                continue
+            key = re.sub(r"\W+", " ", text.lower()).strip()
+            if any(key in old or old in key for old in seen):
+                continue
+            seen.add(key)
+            if _SERVICE.search(text):
+                kind = "service"
+            elif _EVENT.search(text):
+                kind = "event"
+            else:
+                kind = "service" if re.search(r"\bmass\b|midnight", text, re.I) else "event"
+            found.append((kind, text))
+            if len(found) >= MAX_ITEMS_PER_PARISH:
+                return found
+    return found
+
+
+def _highlight_times(text: str) -> str:
+    safe = html.escape(text)
+    return _TIME.sub(lambda m: f"<strong>{m.group(0)}</strong>", safe)
+
+
+def _date_uk(row: dict) -> str:
+    """Printed bulletin date, else the harvest week it was found for."""
+    if row.get("bulletin_date_uk"):
+        return str(row["bulletin_date_uk"])
+    week = str(row.get("last_pdf_week") or "")
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", week):
+        y, m, d = week.split("-")
+        return f"{d}/{m}/{y}"
+    return ""
+
+
+def _diocese_short(name: str) -> str:
+    return re.sub(r"\s+(?:Arch)?[Dd]iocese$", "", name or "").strip()
+
+
+def _page_shell(title: str, description: str, canonical: str, body: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(description)}" />
+  <meta property="og:title" content="{html.escape(title)}" />
+  <meta property="og:description" content="{html.escape(description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{canonical}" />
+  <link rel="canonical" href="{canonical}" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <style>
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+           background: #f5f8f8; color: #16202a; line-height: 1.5; }}
+    a {{ color: #1a6b6b; }}
+    .topbar {{ background: #0f2f2f; color: #eafaf7; padding: 12px 18px; }}
+    .topbar a {{ color: #eafaf7; text-decoration: none; font-weight: 800; }}
+    .wrap {{ max-width: 900px; margin: 0 auto; padding: 18px; }}
+    h1 {{ font-size: 1.7rem; margin: 8px 0 4px; }}
+    .lede {{ color: #44525e; margin: 0 0 14px; }}
+    .note {{ background: #fff8e6; border: 1px solid #f0d58a; border-radius: 8px; padding: 10px 12px;
+            font-size: .92rem; margin: 0 0 18px; }}
+    .dioceses {{ display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }}
+    .dioceses a {{ display: inline-block; background: #e3f0ee; border-radius: 999px; padding: 4px 10px;
+                  text-decoration: none; font-size: .9rem; }}
+    h2 {{ font-size: 1.25rem; margin: 26px 0 8px; border-bottom: 2px solid #d5e6e3; padding-bottom: 4px; }}
+    .parish {{ background: #fff; border: 1px solid #dfe9e7; border-radius: 10px; padding: 12px 14px; margin: 0 0 10px; }}
+    .parish h3 {{ font-size: 1.05rem; margin: 0 0 6px; }}
+    .parish h3 small {{ font-weight: 400; color: #5b6a75; font-size: .85rem; }}
+    .parish ul {{ margin: 0; padding-left: 1.1em; }}
+    .parish li {{ margin: 3px 0; }}
+    .tag {{ font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: #7a5c00;
+           background: #fff1c7; border-radius: 4px; padding: 0 5px; margin-right: 4px; }}
+    .tag.service {{ color: #0d5a4f; background: #d8f1ea; }}
+    .empty {{ color: #5b6a75; font-style: italic; }}
+    footer {{ color: #5b6a75; font-size: .85rem; margin: 30px 0 10px; }}
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="/">Parish Press</a> · Irish Catholic Bulletins</div>
+  <main class="wrap">
+{body}
+    <footer>Copied by machine from this week's parish newsletters. Times can change —
+    please check your parish newsletter or contact the parish. <a href="/">All parish newsletters</a></footer>
+  </main>
+</body>
+</html>
+"""
+
+
+def _parish_block(entry: dict) -> str:
+    items = "".join(
+        f'<li><span class="tag {kind}">{"Mass / service" if kind == "service" else "Event"}</span>'
+        f"{_highlight_times(text)}</li>"
+        for kind, text in entry["items"]
+    )
+    return (
+        f'<div class="parish"><h3><a href="{entry["href"]}">{html.escape(entry["name"])}</a> '
+        f'<small>— newsletter of {entry["date_uk"]}</small></h3><ul>{items}</ul></div>'
+    )
+
+
+def build_christmas(site: Path, status: dict, today: date) -> int:
+    if not season_is_on(today):
+        return 0
+    parishes = status.get("parishes") or {}
+    pages = {p.stem[: -len("-ocr")]: p for p in site.glob("parishes/*/*-ocr.html")}
+    by_diocese: dict[str, list[dict]] = {}
+    slug_for: dict[str, str] = {}
+    for key, row in parishes.items():
+        if row.get("outcome") != "ok" or key not in pages:
+            continue
+        ocr_page = pages[key]
+        items = christmas_items(ocr_page.read_text(encoding="utf-8", errors="replace"))
+        if not items:
+            continue
+        folder = ocr_page.parent.name
+        diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
+        slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
+        by_diocese.setdefault(diocese, []).append({
+            "name": row.get("display_name") or key,
+            "href": f"/parishes/{folder}/{key}.html",
+            "date_uk": _date_uk(row),
+            "items": items,
+        })
+    if not by_diocese:
+        return 0
+    year = today.year if today.month >= 11 else today.year - 1
+    total = sum(len(v) for v in by_diocese.values())
+    order = sorted(by_diocese)
+    chips = "".join(f'<li><a href="/christmas/{slug_for[d]}/">{html.escape(d)}</a></li>' for d in order)
+    note = (
+        '<p class="note">Most parishes print their Christmas timetable in mid-December. '
+        "This page updates every week as new newsletters come in.</p>"
+    )
+    sections = []
+    for d in order:
+        entries = sorted(by_diocese[d], key=lambda e: e["name"].lower())
+        blocks = "".join(_parish_block(e) for e in entries)
+        sections.append(f'<h2 id="{slug_for[d]}"><a href="/christmas/{slug_for[d]}/">{html.escape(d)}</a></h2>{blocks}')
+        title = f"Christmas Mass times {year} – {d} parishes | Parish Press"
+        desc = (
+            f"Christmas Masses, carol services and parish events {year} in {d}, "
+            f"from this week's newsletters of {len(entries)} parishes."
+        )
+        body = (
+            f"<h1>Christmas {year} in {html.escape(d)} parishes</h1>"
+            f'<p class="lede">Christmas Masses, services and parish events from this week\'s newsletters. '
+            f'<a href="/christmas/">All dioceses</a></p>{note}{blocks}'
+        )
+        out = site / "christmas" / slug_for[d] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(_page_shell(title, desc, f"{BASE}/christmas/{slug_for[d]}/", body), encoding="utf-8")
+    title = f"Christmas Mass times {year} – Irish parishes | Parish Press"
+    desc = (
+        f"Christmas Masses, carol services and parish events {year} from this week's "
+        f"newsletters of {total} parishes across Ireland, by diocese."
+    )
+    body = (
+        f"<h1>Christmas {year} in Irish parishes</h1>"
+        '<p class="lede">Christmas Masses, carol services, penitential services and parish events, '
+        "from this week's parish newsletters.</p>"
+        f'{note}<ul class="dioceses">{chips}</ul>{"".join(sections)}'
+    )
+    (site / "christmas").mkdir(parents=True, exist_ok=True)
+    (site / "christmas" / "index.html").write_text(
+        _page_shell(title, desc, f"{BASE}/christmas/", body), encoding="utf-8"
+    )
+    _add_home_banner(site, year, total)
+    print(f"Christmas pages: {total} parishes in {len(order)} dioceses.")
+    return total
+
+
+def _add_home_banner(site: Path, year: int, total: int) -> None:
+    home = site / "index.html"
+    if not home.exists():
+        return
+    text = home.read_text(encoding="utf-8")
+    if 'id="christmas-banner"' in text:
+        return
+    banner = (
+        '<div id="christmas-banner" style="background:#7a1f1f;color:#fff;padding:10px 18px;text-align:center;">'
+        f'<a href="/christmas/" style="color:#fff;font-weight:700;">Christmas {year}: Mass times &amp; '
+        f"parish events from {total} parishes →</a></div>"
+    )
+    text = re.sub(r'(<div class="topbar">.*?</div>\s*</div>)', lambda m: m.group(1) + "\n  " + banner, text, count=1, flags=re.S)
+    home.write_text(text, encoding="utf-8")
+
+
+# ── Titles, descriptions, share previews, share button ─────────────────
+def _set_head(page_html: str, title: str, description: str, url: str) -> str:
+    page_html = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", page_html, count=1, flags=re.S)
+    tags = []
+    if 'name="description"' not in page_html:
+        tags.append(f'<meta name="description" content="{html.escape(description)}" />')
+    if 'property="og:title"' not in page_html:
+        tags += [
+            f'<meta property="og:title" content="{html.escape(title)}" />',
+            f'<meta property="og:description" content="{html.escape(description)}" />',
+            '<meta property="og:type" content="website" />',
+            f'<meta property="og:url" content="{url}" />',
+        ]
+    if tags:
+        page_html = re.sub(r"</head\s*>", lambda m: "\n".join(tags) + "\n" + m.group(0), page_html, count=1, flags=re.I)
+    return page_html
+
+
+def _add_share(page_html: str) -> str:
+    if "/assets/share.js" in page_html:
+        return page_html
+    return re.sub(
+        r"</body\s*>",
+        lambda m: '<script src="/assets/share.js" defer></script>\n' + m.group(0),
+        page_html,
+        count=1,
+        flags=re.I,
+    )
+
+
+def improve_pages(site: Path, status: dict) -> int:
+    parishes = status.get("parishes") or {}
+    changed = 0
+    for page in site.glob("parishes/*/*.html"):
+        stem = page.stem
+        is_text = stem.endswith("-ocr")
+        is_pdf = stem.endswith("-pdf")
+        key = stem[:-4] if (is_text or is_pdf) else stem
+        row = parishes.get(key) or {}
+        name = row.get("display_name") or key.replace("-", " ").title()
+        diocese = _diocese_short(row.get("diocese") or "")
+        current = row.get("outcome") == "ok"
+        when = f" – {_date_uk(row)}" if current and _date_uk(row) else ""
+        where = f" | {diocese}" if diocese else ""
+        kind = " (text)" if is_text else ""
+        title = f"{name} Parish Newsletter{kind}{when}{where} | Parish Press"
+        description = (
+            f"{'This week' if current else 'The latest'}'s {name} parish newsletter"
+            f"{' (' + _date_uk(row) + ')' if when else ''}"
+            f"{', ' + diocese if diocese else ''}: Mass times, notices and parish news. "
+            "Read the PDF or the searchable text."
+        )
+        url = f"{BASE}/{page.relative_to(site).as_posix()}"
+        text = page.read_text(encoding="utf-8", errors="replace")
+        new = _set_head(text, title, description, url)
+        if not is_pdf:
+            new = _add_share(new)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+            changed += 1
+    for page in site.glob("dioceses/*/index.html"):
+        text = page.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r"<title>\s*(.*?)\s+Collated Bulletin\s*(?:—\s*([\d/]+))?\s*</title>", text, re.S)
+        if not m:
+            continue
+        diocese, when = html.unescape(m.group(1)), m.group(2)
+        title = f"{diocese} parish newsletters{' – ' + when if when else ''} | Mass times & notices | Parish Press"
+        description = (
+            f"This week's parish newsletters from the Diocese of {diocese} in one place: "
+            "Mass times, notices and parish news, as PDF and searchable text."
+        )
+        new = _set_head(text, title, description, f"{BASE}/{page.parent.relative_to(site).as_posix()}/")
+        new = _add_share(new)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+            changed += 1
+    print(f"Titles, descriptions and share button: {changed} pages.")
+    return changed
+
+
+def main(argv: list[str]) -> int:
+    site = Path(argv[1])
+    status_path = Path(argv[2]) if len(argv) > 2 else Path("parishes/parish_status.json")
+    today = date.fromisoformat(argv[3]) if len(argv) > 3 else date.today()
+    try:
+        status = json.loads(status_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        print(f"No parish status at {status_path}; skipping enrichment.")
+        return 0
+    build_christmas(site, status, today)
+    improve_pages(site, status)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

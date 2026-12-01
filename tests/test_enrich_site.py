@@ -1,0 +1,80 @@
+import importlib.util
+import json
+from datetime import date
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location(
+    "enrich_site", Path(__file__).resolve().parents[1] / "scripts" / "enrich_site.py"
+)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+
+OCR = """<html><head><title>Ballyroan Text Bulletin</title></head><body>
+<div id="ocr-text"><p class="page-label">Page 1</p>
+<p>Parish Carol Service: Wednesday December 16th at 7.30pm in the church.</p>
+<p>Keash Christmas Bazaar. The Annual Christmas Bazaar takes place on Sunday 13th December at 6 p.m.</p>
+<p>Baptisms are on Saturdays at 4 p.m. Caroline Fox RIP.</p>
+<p>Christmas Day Masses will be announced later.</p>
+</div></body></html>"""
+
+
+def test_items_need_christmas_word_and_time_and_are_not_repeated():
+    items = mod.christmas_items(OCR)
+    texts = [t for _, t in items]
+    assert any("Carol Service" in t for t in texts)
+    assert sum("Bazaar" in t for t in texts) == 1
+    assert not any("Caroline" in t for t in texts)          # names are not carols
+    assert not any("announced later" in t for t in texts)   # no time, no item
+    assert dict((t, k) for k, t in items)[texts[0]] == "service"
+
+
+def test_run_on_text_is_cut_to_a_window():
+    long = "word " * 120 + "Christmas Fair on Sunday at 3pm " + "more " * 120
+    items = mod.christmas_items(f"<p>{long}</p>")
+    assert items and len(items[0][1]) < 420 and items[0][1].startswith("…")
+
+
+def test_season():
+    assert mod.season_is_on(date(2026, 12, 1)) and mod.season_is_on(date(2027, 1, 6))
+    assert not mod.season_is_on(date(2026, 8, 1))
+
+
+def _site(tmp_path):
+    folder = tmp_path / "parishes" / "achonry"
+    folder.mkdir(parents=True)
+    (folder / "ballyroan-ocr.html").write_text(OCR)
+    (folder / "ballyroan.html").write_text("<html><head><title>Ballyroan Bulletin</title></head><body></body></html>")
+    (folder / "oldone-ocr.html").write_text(OCR)
+    (tmp_path / "index.html").write_text('<html><head></head><body><div class="topbar"><div class="x">P</div></div></body></html>')
+    status = {"parishes": {
+        "ballyroan": {"outcome": "ok", "display_name": "Ballyroan", "diocese": "Achonry Diocese",
+                      "bulletin_date_uk": "29/11/2026"},
+        "oldone": {"outcome": "stale", "display_name": "Old One", "diocese": "Achonry Diocese"},
+    }}
+    return tmp_path, status
+
+
+def test_christmas_pages_use_current_parishes_only(tmp_path):
+    site, status = _site(tmp_path)
+    assert mod.build_christmas(site, status, date(2026, 12, 1)) == 1
+    page = (site / "christmas" / "index.html").read_text()
+    assert "Ballyroan" in page and "Old One" not in page
+    assert (site / "christmas" / "achonry" / "index.html").exists()
+    assert 'id="christmas-banner"' in (site / "index.html").read_text()
+    assert mod.build_christmas(site, status, date(2026, 8, 1)) == 0
+
+
+def test_titles_descriptions_and_share(tmp_path):
+    site, status = _site(tmp_path)
+    mod.improve_pages(site, status)
+    page = (site / "parishes" / "achonry" / "ballyroan.html").read_text()
+    assert "<title>Ballyroan Parish Newsletter – 29/11/2026 | Achonry | Parish Press</title>" in page
+    assert 'name="description"' in page and 'property="og:title"' in page
+    assert "/assets/share.js" in page
+    mod.improve_pages(site, status)
+    assert (site / "parishes" / "achonry" / "ballyroan.html").read_text().count("/assets/share.js") == 1
+
+
+def test_harvest_week_used_when_no_printed_date():
+    assert mod._date_uk({"last_pdf_week": "2026-11-29"}) == "29/11/2026"
+    assert mod._date_uk({}) == ""

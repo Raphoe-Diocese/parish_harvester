@@ -23,6 +23,7 @@ INCLUDE = (
     re.compile(r"^dioceses/[^/]+/index\.html$"),
     re.compile(r"^parishes/[^/]+/[^/]+\.html$"),
     re.compile(r"^bulletins/[^/]+\.html$"),
+    re.compile(r"^christmas/(?:[^/]+/)?index\.html$"),
 )
 DISALLOW = ("/audit/", "/discovery/", "/extension/", "/*.md$", "/embed-examples.html")
 _VERIFY = re.compile(r"^[A-Za-z0-9_-]{20,100}$")
