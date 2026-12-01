@@ -63,6 +63,33 @@ page counts visits to the *repository*, not to parishpress.ie.
 7. Measure each step with A (referrers + Search Console), keep what moves
    the numbers.
 
+**Outreach is PARKED (Frank, 01/12/2026: "not ready for primetime").** No
+emails to parishes, dioceses, media or groups until Frank says so. Items
+3–4 above wait too. On-site growth only for now:
+
+8. **Christmas pages — built 01/12** (`scripts/enrich_site.py`, at deploy):
+   `/christmas/` + `/christmas/<diocese>/`, Christmas Masses, carol and
+   penitential services and parish events from this week's newsletter text,
+   current parishes only, linked to each newsletter; home banner 22/11–07/01.
+   First run: 178 parishes, 25 dioceses. Most parishes print Christmas
+   timetables mid-December, so it fills up weekly. Later: pick out the
+   actual Christmas Eve/Day Mass times into a table.
+9. **Titles, descriptions, share previews — built 01/12**: parish pages
+   "X Parish Newsletter – DD/MM/YYYY | Diocese | Parish Press", meta
+   description + og: tags (nice WhatsApp/Facebook previews); diocese pages
+   "X parish newsletters – date | Mass times & notices". Watch Search
+   Console for which wording gets clicks.
+10. **Share button — built 01/12** (`docs/assets/share.js`): phone share
+    sheet / WhatsApp, Facebook, email, copy link; GoatCounter `share/<how>`.
+11. QR-code A4 poster per parish (script, ~1,300 PDFs) — build when outreach
+    starts; nothing gets printed or sent before then.
+12. Diaspora angle ("your home parish, wherever you are"): page copy + later
+    outreach to county associations abroad (parked).
+13. Links from diocese/parish websites using `embed-examples.html` (parked).
+14. Weekly "your newsletter by email" — needs a free mailing service; check
+    zero-cost rule first (parked).
+15. Local media story (parked).
+
 ### C. Repo size — needs paring
 
 Measured 30/11/2026: full checkout ~1.4 GB, `.git` pack **1.17 GiB**,
@@ -159,6 +186,10 @@ Harvest and recipes
 2. Ballinteer and Roslea (and any similar) have recipes but **no evidence-file
    row**, so the harvest never sees them. Add a test that every active recipe
    has an evidence row, then fix the rows.
+2b. **Freshness misread (found 01/12):** Arklow is `stale 04/10/2026` but
+   its PDF is `Newsletter_29th_November_2026.pdf` and the text says
+   "Saturday 28th November". Find why the date reader picked 04/10 (an old
+   date in the body?) — filename and in-text week should win.
 3. Recipe status as a real field (`active | placeholder | facebook_only |
    dead | shared_with:<key>`) with a JSON schema in CI; delete logic that
    reads the free-text `reason`.
