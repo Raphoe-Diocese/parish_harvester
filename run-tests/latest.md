@@ -1,10 +1,10 @@
-# Run tests — run 46695280682
+# Run tests — run 46696569715
 
-- Title: Add read-only freshness probe: how the date reader judges stale paris…
-- Event: push · branch main · commit 44c7fd29
-- Started: 2026-12-01T16:46:40Z · updated: 2026-12-01T16:49:03Z
+- Title: Freshness: never judge a download by the older saved copy
+- Event: push · branch main · commit 7e3448be
+- Started: 2026-12-01T16:53:11Z · updated: 2026-12-01T16:55:39Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46695280682
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46696569715
 
 ## Jobs
 
