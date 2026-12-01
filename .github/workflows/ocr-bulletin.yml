@@ -11,6 +11,11 @@ on:
     - cron: '0 22 * * 0'
       timezone: 'Europe/Dublin'
   workflow_dispatch:
+    inputs:
+      harvest_run_id:
+        description: 'Harvest run id to OCR (optional; default = newest successful harvest with a mega PDF)'
+        required: false
+        default: ''
   # Push a change to .github/ocr-now.txt to rerun OCR on the latest harvest
   # (same idea as .github/harvest-now.txt for harvest.yml). Lets Claude start
   # OCR from a push, without needing the Actions "Run workflow" button.
@@ -93,7 +98,17 @@ jobs:
             echo "${run_id}"
           }
 
-          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+          if [ -n "${{ github.event.inputs.harvest_run_id || '' }}" ]; then
+            RUN_ID="${{ github.event.inputs.harvest_run_id }}"
+            if has_mega_artifact "${RUN_ID}"; then
+              echo "run_id=${RUN_ID}" >> "$GITHUB_OUTPUT"
+              echo "Using requested harvest run ${RUN_ID}"
+            else
+              echo "::notice::Requested harvest run ${RUN_ID} has no mega PDF artefact."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          elif [ "${{ github.event_name }}" = "workflow_run" ]; then
             RUN_ID="${{ github.event.workflow_run.id }}"
             if has_mega_artifact "${RUN_ID}"; then
               echo "run_id=${RUN_ID}" >> "$GITHUB_OUTPUT"
@@ -366,7 +381,10 @@ jobs:
             fi
             echo "⚠️  OCR push attempt ${attempt} failed; fetching and rebasing (autostash)…"
             git fetch origin main
-            git rebase --autostash origin/main || {
+            # Generated pages (docs/dioceses, docs/parishes, docs/bulletins…)
+            # clash when a harvest commits while OCR runs. OCR's freshly
+            # generated page wins those clashes; anything else still aborts.
+            git rebase --autostash -X theirs origin/main || {
               echo "❌ OCR rebase failed; aborting."
               git rebase --abort || true
               exit 1

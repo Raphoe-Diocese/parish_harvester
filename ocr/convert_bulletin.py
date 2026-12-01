@@ -456,8 +456,14 @@ GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 GROQ_VISION_MODELS = (
     "qwen/qwen3.8-27b",
     "qwen/qwen3.6-27b",
-    "meta-llama/llama-4-scout-17b-16e-instruct",
 )
+# Groq free tier (seen 30/11/2026): 1,000 output tokens a minute, 200,000
+# tokens a day, and large page images rejected with 413. So: cap each
+# answer below the per-minute limit, wait a minute between pages, and send
+# a smaller JPEG.
+GROQ_MAX_OUTPUT_TOKENS = 950
+GROQ_SECONDS_BETWEEN_PAGES = 62
+GROQ_MAX_IMAGE_SIDE = 1600
 _THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.S | re.I)
 
 
@@ -476,6 +482,20 @@ def _model_unavailable(exc: Exception) -> bool:
     ))
 
 
+def _groq_image_b64(image) -> str:
+    """JPEG, longest side <= GROQ_MAX_IMAGE_SIDE (Groq rejected big PNGs with 413)."""
+    import io
+
+    img = image.convert("RGB") if getattr(image, "mode", "RGB") != "RGB" else image
+    longest = max(img.size)
+    if longest > GROQ_MAX_IMAGE_SIDE:
+        scale = GROQ_MAX_IMAGE_SIDE / float(longest)
+        img = img.resize((max(1, int(img.size[0] * scale)), max(1, int(img.size[1] * scale))))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=85)
+    return base64.standard_b64encode(buf.getvalue()).decode("utf-8")
+
+
 def ocr_images_with_groq(images):
     """Groq vision OCR (key: GROQ_API_KEY, from the GROQNOV2026 secret)."""
     import time
@@ -490,8 +510,10 @@ def ocr_images_with_groq(images):
     model_index = 0
     pages_text = []
     for i, image in enumerate(images, start=1):
+        if i > 1:
+            time.sleep(GROQ_SECONDS_BETWEEN_PAGES)
         print(f"  OCR on page {i}/{len(images)} via Groq ({models[model_index]}) ...", flush=True)
-        b64 = _image_to_base64_png(image)
+        b64 = _groq_image_b64(image)
         text = None
         attempts = 0
         while text is None:
@@ -500,11 +522,12 @@ def ocr_images_with_groq(images):
                 response = client.chat.completions.create(
                     model=models[model_index],
                     temperature=0,
+                    max_tokens=GROQ_MAX_OUTPUT_TOKENS,
                     messages=[{
                         "role": "user",
                         "content": [
                             {"type": "text", "text": OCR_PROMPT},
-                            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
+                            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
                         ],
                     }],
                 )
@@ -514,8 +537,12 @@ def ocr_images_with_groq(images):
                     model_index += 1
                     print(f"  Groq model unavailable, trying {models[model_index]} ...")
                     continue
-                if "429" in str(exc) and attempts < 4:
-                    time.sleep(15 * attempts)  # free-tier rate limit
+                message = str(exc)
+                if "tokens per day" in message or "(TPD)" in message:
+                    # Daily allowance used up: stop calling Groq this run.
+                    raise
+                if "429" in message and attempts < 4:
+                    time.sleep(30 * attempts)  # per-minute limit
                     continue
                 raise
         text = _THINK_BLOCK_RE.sub("", text)

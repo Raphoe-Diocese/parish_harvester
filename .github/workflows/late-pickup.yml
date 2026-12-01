@@ -31,7 +31,7 @@ concurrency:
 jobs:
   pickup:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,9 +62,41 @@ jobs:
             echo "::notice::A full harvest is running; late pickup will try again at its next slot."
             exit 0
           fi
+          STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           while read -r diocese; do
             [ -n "${diocese}" ] || continue
             echo "Re-harvesting ${diocese}"
             gh workflow run harvest.yml --ref main -f diocese="${diocese}" -f target_parish="" -f run_tests=false
             sleep 5
           done < dioceses.txt
+          echo "started=${STARTED}" >> "$GITHUB_OUTPUT"
+        id: dispatch
+
+      # Runs started by this workflow do not trigger other workflows
+      # (GitHub rule for its own token), so OCR and the run reports would
+      # never follow. Wait for the harvests, then start both directly.
+      - name: Wait for the harvests, then start OCR and reports
+        if: steps.find.outputs.count != '0' && steps.dispatch.outputs.started != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STARTED: ${{ steps.dispatch.outputs.started }}
+        run: |
+          set -euo pipefail
+          sleep 30
+          for _ in $(seq 1 110); do
+            pending="$(gh run list --workflow harvest.yml --event workflow_dispatch --created ">=${STARTED}" \
+              --json status --jq '[.[] | select(.status != "completed")] | length')"
+            [ "${pending}" = "0" ] && break
+            sleep 90
+          done
+          gh run list --workflow harvest.yml --event workflow_dispatch --created ">=${STARTED}" \
+            --json databaseId,conclusion,displayTitle > runs.json
+          cat runs.json
+          for run_id in $(jq -r '.[].databaseId' runs.json); do
+            gh workflow run run-reports.yml --ref main -f run_id="${run_id}" || true
+            if [ "$(jq -r --argjson id "${run_id}" '.[] | select(.databaseId == $id) | .conclusion' runs.json)" = "success" ]; then
+              # One OCR run per re-harvested diocese; they queue (concurrency).
+              gh workflow run ocr-bulletin.yml --ref main -f harvest_run_id="${run_id}"
+            fi
+            sleep 3
+          done
