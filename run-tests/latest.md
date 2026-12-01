@@ -1,10 +1,10 @@
-# Run tests — run 46682890347
+# Run tests — run 46686498120
 
-- Title: Visitor stats: GoatCounter on every page at deploy, plus PDF/search e…
-- Event: push · branch main · commit 59e62c0e
-- Started: 2026-12-01T15:45:20Z · updated: 2026-12-01T15:48:02Z
+- Title: GAMEPLAN: visitor stats live and proved
+- Event: push · branch main · commit 904377a9
+- Started: 2026-12-01T16:03:10Z · updated: 2026-12-01T16:05:20Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46682890347
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46686498120
 
 ## Jobs
 
