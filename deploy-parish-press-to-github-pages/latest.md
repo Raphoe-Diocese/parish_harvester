@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 46687458092
+# Deploy Parish Press to GitHub Pages — run 46688191854
 
-- Title: Search engines: sitemap.xml and robots.txt at deploy, Search Console tag
-- Event: push · branch main · commit 4597bb22
-- Started: 2026-12-01T16:07:58Z · updated: 2026-12-01T16:09:22Z
+- Title: Google Search Console verification file for www.parishpress.ie
+- Event: push · branch main · commit eed9dc8d
+- Started: 2026-12-01T16:11:39Z · updated: 2026-12-01T16:13:37Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46687458092
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46688191854
 
 ## Jobs
 
