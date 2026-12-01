@@ -1,10 +1,10 @@
-# Run tests — run 46546979456
+# Run tests — run 46547321270
 
-- Title: GAMEPLAN: zero-cost PDF hosting (Cloudflare Pages) and Drive/OneDrive…
-- Event: push · branch main · commit b612fdcc
-- Started: 2026-12-01T00:39:25Z · updated: 2026-12-01T00:41:37Z
+- Title: GAMEPLAN: split mega PDFs into <=20 MB parish-boundary volumes so gro…
+- Event: push · branch main · commit 167a7317
+- Started: 2026-12-01T00:41:55Z · updated: 2026-12-01T00:44:08Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46546979456
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46547321270
 
 ## Jobs
 
