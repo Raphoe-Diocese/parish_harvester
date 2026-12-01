@@ -1,10 +1,10 @@
-# Run tests — run 46567052467
+# Run tests — run 46585985141
 
-- Title: Add OCR queue: OCR several harvest runs one after another
-- Event: push · branch main · commit 1bdc2c52
-- Started: 2026-12-01T03:14:30Z · updated: 2026-12-01T03:17:07Z
+- Title: OCR: Gemini Flash-Lite, switch dead providers off, deploy after OCR
+- Event: push · branch main · commit 522aa20f
+- Started: 2026-12-01T05:51:06Z · updated: 2026-12-01T05:53:25Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46567052467
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46585985141
 
 ## Jobs
 
