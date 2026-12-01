@@ -43,5 +43,6 @@ jobs:
           page="$(sed -n 's/^page:[[:space:]]*//p' "$cfg" 2>/dev/null | head -1)"
           providers="$(sed -n 's/^providers:[[:space:]]*//p' "$cfg" 2>/dev/null | head -1)"
           pdf="${pdf:-docs/mega_pdf/raphoe_mega_bulletin.pdf}"; page="${page:-2}"; providers="${providers:-ocrspace}"
-          python scripts/ocr_provider_test.py "$pdf" "$page" $providers | tee result.txt
+          set -o pipefail
+          PYTHONPATH=. python scripts/ocr_provider_test.py "$pdf" "$page" $providers | tee result.txt
           { echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
