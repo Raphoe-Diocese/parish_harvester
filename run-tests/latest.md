@@ -1,10 +1,10 @@
-# Run tests — run 46547321270
+# Run tests — run 46552547793
 
-- Title: GAMEPLAN: split mega PDFs into <=20 MB parish-boundary volumes so gro…
-- Event: push · branch main · commit 167a7317
-- Started: 2026-12-01T00:41:55Z · updated: 2026-12-01T00:44:08Z
+- Title: Late pickup: harvest dioceses one at a time so every run can push
+- Event: push · branch main · commit 9818a1e4
+- Started: 2026-12-01T01:20:27Z · updated: 2026-12-01T01:22:51Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46547321270
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46552547793
 
 ## Jobs
 
