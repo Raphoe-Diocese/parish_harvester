@@ -134,9 +134,13 @@ Harvest and recipes
    runs could not push (6 of 7 hit rebase conflicts on shared files) — now
    serial (`9818a1e4`). Meath: 37 of its 29/11 "ok" rows were the **same
    render of dioceseofmeath.ie** (identical text hash) filed under each parish
-   — not bulletins. Real Meath ≈ 12–16 of 67. Add a guard: reject an `ok` whose
-   text hash matches another parish's this week unless the URL is a known
-   shared newsletter (e.g. theparishioner.ie); check the 3 `ourparish.ie` rows.
+   — not bulletins. Real Meath ≈ 12–16 of 67. **Guard done 01/12**
+   (`reject_duplicate_page_renders` in `harvester/report_quality.py`): a web-page
+   *print* whose text matches another parish's print that week goes to
+   `failed` (reason `duplicate_page_render`); shared PDF bulletins are kept.
+   On the 30/11 report it rejects Crosshaven, Passage West, Tracton Abbey
+   (ourparish.ie homepage) and Drumlane, Glenfarne (kilmorediocese.ie
+   homepage) — these need real recipes.
 2. Ballinteer and Roslea (and any similar) have recipes but **no evidence-file
    row**, so the harvest never sees them. Add a test that every active recipe
    has an evidence row, then fix the rows.

@@ -511,6 +511,7 @@ def main() -> int:
         # next-week issues and diocesan safeguarding paperwork as successes.
         from harvester.report_quality import (
             reject_directory_downloads,
+            reject_duplicate_page_renders,
             reject_future_dated_downloads,
             reject_known_diocesan_admin_downloads,
         )
@@ -524,7 +525,8 @@ def main() -> int:
         directory_rejected = reject_directory_downloads(report_payload)
         future_rejected = reject_future_dated_downloads(report_payload)
         admin_rejected = reject_known_diocesan_admin_downloads(report_payload)
-        total_quality_rejected = directory_rejected + future_rejected + admin_rejected
+        duplicate_rejected = reject_duplicate_page_renders(report_payload)
+        total_quality_rejected = directory_rejected + future_rejected + admin_rejected + duplicate_rejected
         if total_quality_rejected:
             surviving = {
                 str(row.get("parish") or "")
@@ -542,12 +544,14 @@ def main() -> int:
                     result.is_stale = True
                     result.error = (
                         "Weekly bulletin quality gate: incorrect date, "
-                        "diocesan directory or unrelated administrative document"
+                        "diocesan directory, unrelated administrative document "
+                        "or the same site page as other parishes"
                     )
             print(
                 f"  ⛔ Pre-publication quality gate: excluded {total_quality_rejected} "
                 f"false bulletin successes ({directory_rejected} directory, "
-                f"{future_rejected} future week, {admin_rejected} admin)"
+                f"{future_rejected} future week, {admin_rejected} admin, "
+                f"{duplicate_rejected} duplicate page)"
             )
 
     print("\n── Parish status ───────────────────────────────────────────")

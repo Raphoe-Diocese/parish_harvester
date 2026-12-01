@@ -33,6 +33,7 @@ def test_approved_diocese_pdfs_use_filtered_slice_membership(tmp_path, monkeypat
         "reject_directory_downloads",
         "reject_future_dated_downloads",
         "reject_known_diocesan_admin_downloads",
+        "reject_duplicate_page_renders",
         "reclassify_stale_downloaded_in_report",
         "write_parish_status",
     ):

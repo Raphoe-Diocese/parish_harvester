@@ -184,3 +184,56 @@ def reject_known_diocesan_admin_downloads(report: dict) -> int:
     summary["failed"] = len(report["failed"])
     summary["diocesan_admin_rejected"] = len(rejected)
     return len(rejected)
+
+
+# Captures made by printing a web page (not a bulletin file). When several
+# parishes' "bulletins" are a print of the same page, it is a shared site
+# page (a diocese or platform homepage), not each parish's newsletter.
+_RENDERED_FILE_TYPES = {"html_render", "html", "html_print", "print_to_pdf", "screenshot"}
+
+
+def reject_duplicate_page_renders(report: dict) -> int:
+    """Move identical web-page prints shared by several parishes to failed.
+
+    29/11/2026: 37 Meath parishes were 'ok' with the same print of
+    dioceseofmeath.ie (one text fingerprint). A real shared bulletin — one
+    PDF for a group of parishes — is a PDF/image file and is kept; only
+    page *prints* with identical text across two or more parishes are
+    rejected, so the parishes show up as needing a real recipe.
+    """
+    downloaded = [row for row in report.get("downloaded") or [] if isinstance(row, dict)]
+    by_text: dict[str, list[dict]] = {}
+    for row in downloaded:
+        file_type = str(row.get("file_type") or "").strip().lower()
+        digest = str(row.get("last_pdf_text_sha256") or "").strip()
+        if digest and file_type in _RENDERED_FILE_TYPES:
+            by_text.setdefault(digest, []).append(row)
+    duplicate_ids = {
+        id(row) for rows in by_text.values() if len(rows) >= 2 for row in rows
+    }
+    if not duplicate_ids:
+        return 0
+    good = []
+    rejected = []
+    for row in report.get("downloaded") or []:
+        if not isinstance(row, dict) or id(row) not in duplicate_ids:
+            good.append(row)
+            continue
+        twins = len(by_text[str(row.get("last_pdf_text_sha256"))]) - 1
+        rejected.append({
+            "parish": row.get("parish"),
+            "display_name": row.get("display_name"),
+            "url": row.get("url"),
+            "error": (
+                f"Same web page as {twins} other parish{'es' if twins != 1 else ''} "
+                "(a site page, not this parish's bulletin)"
+            ),
+            "reason": "duplicate_page_render",
+        })
+    report["downloaded"] = good
+    report.setdefault("failed", []).extend(rejected)
+    summary = report.setdefault("summary", {})
+    summary["downloaded"] = len(good)
+    summary["failed"] = len(report["failed"])
+    summary["duplicate_page_rejected"] = len(rejected)
+    return len(rejected)

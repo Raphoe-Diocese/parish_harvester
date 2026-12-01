@@ -344,6 +344,7 @@ def build_parish_status(
     """
     from .report_quality import (
         reject_directory_downloads,
+        reject_duplicate_page_renders,
         reject_future_dated_downloads,
         reject_known_diocesan_admin_downloads,
     )
@@ -352,6 +353,7 @@ def build_parish_status(
     reject_directory_downloads(report)
     reject_future_dated_downloads(report)
     reject_known_diocesan_admin_downloads(report)
+    reject_duplicate_page_renders(report)
 
     parishes_dir = parishes_dir or PARISHES_DIR
     consecutive_failures = consecutive_failures or _load_json(
