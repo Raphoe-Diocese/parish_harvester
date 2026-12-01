@@ -1,10 +1,10 @@
-# Run tests — run 46623698487
+# Run tests — run 46639399036
 
-- Title: OCR provider test: set PYTHONPATH, fail on script error
-- Event: push · branch main · commit 9dd262ab
-- Started: 2026-12-01T10:09:15Z · updated: 2026-12-01T10:11:45Z
+- Title: OCR.space: rejoin wrapped lines into paragraphs, drop stray marks
+- Event: push · branch main · commit 8423a806
+- Started: 2026-12-01T11:44:50Z · updated: 2026-12-01T11:47:07Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46623698487
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46639399036
 
 ## Jobs
 
