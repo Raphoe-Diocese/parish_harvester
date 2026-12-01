@@ -130,8 +130,13 @@ Checked 01/12/2026:
 
 Harvest and recipes
 1. Late pickup is live (`late-pickup.yml`). Prove it on 06/12: scanner-found
-   parishes become `ok`, then OCR + reports follow. Check Meath restored after
-   the 30/11 placeholder regression (fix `4144acaa`).
+   parishes become `ok`, then OCR + reports follow. 01/12: parallel one-diocese
+   runs could not push (6 of 7 hit rebase conflicts on shared files) — now
+   serial (`9818a1e4`). Meath: 37 of its 29/11 "ok" rows were the **same
+   render of dioceseofmeath.ie** (identical text hash) filed under each parish
+   — not bulletins. Real Meath ≈ 12–16 of 67. Add a guard: reject an `ok` whose
+   text hash matches another parish's this week unless the URL is a known
+   shared newsletter (e.g. theparishioner.ie); check the 3 `ourparish.ie` rows.
 2. Ballinteer and Roslea (and any similar) have recipes but **no evidence-file
    row**, so the harvest never sees them. Add a test that every active recipe
    has an evidence row, then fix the rows.
@@ -162,9 +167,41 @@ OCR
 13. Gold sets: 50 real PDFs with hand-checked dates (freshness) and 30 pages
     with hand-checked text (OCR, incl. Irish); no freshness/OCR change merges
     if its score drops.
-14. Vision providers: Gemini (free) → Groq (free, ~60 pages/day after the
-    30/11 limits) → GitHub Models → OpenAI. Mistral has no credit — remove the
-    key or top it up. Watch `Bulletins/ocr_quota.json` monthly.
+14. Vision providers — free only (checked 01/12/2026). Need at 90% of Ireland:
+    ~2,400 pages/week, of which ~25% (~600; worst case 40%) need vision.
+    a. **Gemini model is wrong — fix first.** `ocr/convert_bulletin.py` hard-codes
+       `gemini-2.5-flash`. Logs from 23/11–30/11 show 429 "exceeded your current
+       quota" (free Flash is now 20 requests/day) and a 404 from
+       `harvester.ai_router` (model gone). Switch to a **Flash-Lite** model
+       (free tier 500 requests/day ≈ 3,500 pages/week — covers everything).
+       Read the exact model ID from the API/AI Studio, put it in one constant
+       or env var (`GEMINI_OCR_MODEL`), never in two places. Use the same
+       constant in `harvester/ai_router.py`.
+    b. **Add OCR.space as the last fallback** (free, no card: 25,000 requests/
+       month, 500/day per IP, 1 MB per file, 3 pages per PDF). Send one JPEG
+       page ≤1 MB at a time. Plain OCR, rougher layout — better than a blank
+       page. Frank: sign up for a free key, add secret `OCR_SPACE_API_KEY`.
+    c. Optional extras: OpenRouter free models (50 requests/day without credit;
+       `baidu/qianfan-ocr-fast:free` is built for OCR); Cloudflare Workers AI
+       (10,000 neurons/day free, vision models — roughly ~100 pages/day, fits if
+       we move hosting to Cloudflare); Tesseract on the runner (unlimited, no
+       account, weakest on layout).
+    d. Order: PyMuPDF text → Gemini Flash-Lite → Groq (~60 pages/day) → GitHub
+       Models → OpenRouter → OCR.space. Mistral has no credit — remove the key
+       or top it up. Watch `Bulletins/ocr_quota.json` monthly.
+    e. **Not used (card on file breaks the zero-cost rule):** Google Cloud
+       Vision (1,000/month), Azure Document Intelligence F0 (500 pages/month),
+       the Microsoft nonprofit Azure grant ($2,000/yr credit — needs a card in
+       case usage goes over). Revisit only if Frank decides a card is OK.
+    f. **Paid fallback, only if Frank agrees:** Claude Haiku 5.5 via the Batch
+       API ≈ $0.55/week for ~600 scanned pages (~$28/yr); ceiling ~$3.60/week
+       if every page went through it. Prepaid credit ($5 minimum), auto-reload
+       OFF, so it stops rather than bills. One page per request — over 100k
+       tokens in one request costs 5×. Free if Frank's plan includes API credits.
+    g. Free limits change without notice (Gemini cut 250 → 20/day in 12/2025),
+       so keep at least two working free providers and log per-page which one
+       was used (see item 13 gold set) — weekly provider count in the OCR run
+       summary.
 15. Delete the single-bulletin regex patches in `ocr/convert_bulletin.py`
     (Cunningham, Seattle, Jessie, Cathleen, `late r → later`).
 
