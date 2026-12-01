@@ -1,10 +1,10 @@
-# Run tests — run 46539147769
+# Run tests — run 46544689831
 
-- Title: Fix: placeholder skip recipes still get the missed-week hub probe
-- Event: push · branch main · commit 4144acaa
-- Started: 2026-11-30T23:43:39Z · updated: 2026-11-30T23:45:58Z
+- Title: Late pickup starts OCR + reports itself; Groq within free-tier limits…
+- Event: push · branch main · commit 5786a0f5
+- Started: 2026-12-01T00:22:37Z · updated: 2026-12-01T00:24:51Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46539147769
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46544689831
 
 ## Jobs
 
