@@ -1,10 +1,10 @@
-# Run tests — run 46705062240
+# Run tests — run 46708378869
 
-- Title: Dates: mend split years, accept last year's typo only with proof; lig…
-- Event: push · branch main · commit bbb83deb
-- Started: 2026-12-01T17:36:11Z · updated: 2026-12-01T17:38:25Z
+- Title: OCR: pace Gemini and wait out per-minute limits; switch off only on d…
+- Event: push · branch main · commit e7cfc5e5
+- Started: 2026-12-01T17:53:25Z · updated: 2026-12-01T17:55:57Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46705062240
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46708378869
 
 ## Jobs
 
