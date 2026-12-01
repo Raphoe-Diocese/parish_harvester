@@ -172,3 +172,23 @@ def test_ocrspace_reflow_joins_wrapped_lines_and_keeps_titles():
         "Mass will be celebrated this week by Fr John Doherty, our new curate.",
         "The collection for the parishioners' fund will be taken up next Sunday. Thank you.",
     ]
+
+
+def test_ocrspace_reflow_dash_open_word_and_stray_letter():
+    lines = [
+        "It is a time to keep our lamps lit",
+        "- to",
+        "be people of hope.",
+        "The Meaning of Advent p",
+        "Advent comes from the",
+        'Latin word adventus, which means "coming."',
+        "St Andrew, Apostle",
+        "- Rosary 7pm",
+    ]
+    assert cb.reflow_ocrspace_lines(lines) == [
+        "It is a time to keep our lamps lit - to be people of hope.",
+        "The Meaning of Advent",
+        'Advent comes from the Latin word adventus, which means "coming."',
+        "St Andrew, Apostle",
+        "- Rosary 7pm",
+    ]

@@ -694,6 +694,12 @@ _OCRSPACE_SENTENCE_END = re.compile(r'[.!?:;"\u201d)\]]$')
 _OCRSPACE_LIST_START = re.compile(r"^(?:[-\u2022*\u00b7>\u00bb]|\d{1,2}[.:)]|\d{1,2}(?:[.:]\d\d)?\s?(?:am|pm)\b)", re.I)
 
 
+_OCRSPACE_OPEN_WORD = re.compile(
+    r"\b(?:the|a|an|of|to|and|or|for|in|on|at|with|by|from|our|your|their|his|her|is|are|was|will|be|that|which)$",
+    re.I,
+)
+_OCRSPACE_DASH_CONTINUE = re.compile(r"^[-\u2013\u2014]\s+[a-z]")
+_OCRSPACE_TRAILING_STRAY = re.compile(r"\s+[b-hj-z]$")
 _OCRSPACE_URL = re.compile(r"(?:https?://|www\.|@|\.(?:ie|com|org|net)\b)", re.I)
 
 
@@ -721,6 +727,7 @@ def reflow_ocrspace_lines(lines: list[str]) -> list[str]:
     last_len = 0  # length of the last printed line (not the joined paragraph)
     for raw in lines:
         line = raw.strip().lstrip("\u00bb\u00ab\u30fb").strip()
+        line = _OCRSPACE_TRAILING_STRAY.sub("", line)  # "The Meaning of Advent p"
         if not line or _ocrspace_is_junk(line):
             continue
         if out:
@@ -731,12 +738,18 @@ def reflow_ocrspace_lines(lines: list[str]) -> list[str]:
                 and not _OCRSPACE_URL.search(prev.split()[-1])
             )
             starts_lower = line[0].islower()
-            new_item = (
+            dash_continue = bool(_OCRSPACE_DASH_CONTINUE.match(line))
+            new_item = not dash_continue and (
                 bool(_OCRSPACE_LIST_START.match(line))
                 or _ocrspace_is_heading(line)
                 or bool(_OCRSPACE_URL.search(line.split()[0]))
             )
-            wrapped = last_len >= 28 or (starts_lower and last_len >= 18)
+            wrapped = (
+                last_len >= 28
+                or (starts_lower and last_len >= 18)
+                or dash_continue
+                or bool(_OCRSPACE_OPEN_WORD.search(prev))
+            )
             if prev_open and not new_item and wrapped:
                 last_len = len(line)
                 if prev.endswith("-") and starts_lower:
