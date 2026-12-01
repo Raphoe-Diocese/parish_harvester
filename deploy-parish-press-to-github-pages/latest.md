@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 46692005831
+# Deploy Parish Press to GitHub Pages — run 46694493139
 
-- Title: Growth: Christmas pages, search-friendly titles, share button
-- Event: push · branch main · commit 5e0919be
-- Started: 2026-12-01T16:30:29Z · updated: 2026-12-01T16:32:05Z
+- Title: Seasonal touches by the Church calendar: Advent wreath, Christmas star
+- Event: push · branch main · commit e453869e
+- Started: 2026-12-01T16:42:45Z · updated: 2026-12-01T16:44:08Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46692005831
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46694493139
 
 ## Jobs
 
