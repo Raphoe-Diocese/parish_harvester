@@ -260,6 +260,7 @@ jobs:
           # The Groq key is saved as GROQNOV2026; GROQ_API_KEY wins if added later.
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQNOV2026 }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OCR_SPACE_API_KEY: ${{ secrets.OCR_SPACE_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           PYTHONPATH: ${{ github.workspace }}
         run: |
@@ -275,6 +276,7 @@ jobs:
                 gemini) unset GEMINI_API_KEY ;;
                 groq) unset GROQ_API_KEY ;;
                 openai) unset OPENAI_API_KEY ;;
+                ocrspace) unset OCR_SPACE_API_KEY ;;
               esac
               echo "::notice::OCR provider ${provider} switched off for this run (.github/ocr-now.txt)"
             done

@@ -303,7 +303,7 @@ def _switch_off_for_run(name: str, exc) -> None:
 
 
 def ocr_selected_images_with_fallbacks(images):
-    """Gemini, then Groq, then GitHub Models, then OpenAI — sparse pages only.
+    """Gemini, Groq, GitHub Models, OpenAI, then OCR.space — sparse pages only.
 
     A provider whose daily quota or billing is gone is switched off for the
     rest of the run (01/12/2026: every sparse page retried all four dead
@@ -314,6 +314,7 @@ def ocr_selected_images_with_fallbacks(images):
         ("groq", "Groq", "GROQ_API_KEY", ocr_images_with_groq),
         ("github-models", "GitHub Models", "GITHUB_TOKEN", ocr_images_with_github_models),
         ("openai", "OpenAI", "OPENAI_API_KEY", ocr_images_with_openai),
+        ("ocrspace", "OCR.space", "OCR_SPACE_API_KEY", ocr_images_with_ocrspace),
     )
     for name, label, env_key, fn in chain:
         if not os.environ.get(env_key) or provider_switched_off(name):
@@ -665,6 +666,69 @@ def ocr_images_with_github_models(images):
         ]
         pages_text.append(lines)
     return pages_text, "GitHub Models fallback"
+
+
+OCR_SPACE_URL = "https://api.ocr.space/parse/image"
+# Free key (no card): 25,000 requests/month, 500/day per IP, 1 MB per file.
+OCR_SPACE_MAX_BYTES = 1_000_000
+
+
+def _ocr_space_jpeg_b64(image) -> str:
+    """JPEG under 1 MB (OCR.space free limit), shrinking until it fits."""
+    img = image.convert("RGB") if getattr(image, "mode", "RGB") != "RGB" else image
+    side, quality = 2000, 85
+    while True:
+        work = img
+        if max(work.size) > side:
+            scale = side / float(max(work.size))
+            work = work.resize((max(1, int(work.size[0] * scale)), max(1, int(work.size[1] * scale))))
+        buf = io.BytesIO()
+        work.save(buf, format="JPEG", quality=quality)
+        data = buf.getvalue()
+        if len(data) <= OCR_SPACE_MAX_BYTES * 0.74 or side <= 800:  # base64 adds a third
+            return base64.standard_b64encode(data).decode("ascii")
+        side, quality = int(side * 0.85), max(60, quality - 5)
+
+
+def ocr_images_with_ocrspace(images):
+    """OCR.space — plain OCR, last free fallback (key: OCR_SPACE_API_KEY)."""
+    import json
+    import time
+    from urllib import parse, request
+
+    api_key = (os.environ.get("OCR_SPACE_API_KEY") or "").strip()
+    if not api_key:
+        raise RuntimeError("OCR_SPACE_API_KEY is not set.")
+    pages_text = []
+    for i, image in enumerate(images, start=1):
+        print(f"  OCR on page {i}/{len(images)} via OCR.space ...", flush=True)
+        form = parse.urlencode(
+            {
+                "apikey": api_key,
+                "base64Image": "data:image/jpeg;base64," + _ocr_space_jpeg_b64(image),
+                "language": "eng",
+                "OCREngine": "2",
+                "scale": "true",
+                "isOverlayRequired": "false",
+            }
+        ).encode("ascii")
+        req = request.Request(
+            OCR_SPACE_URL,
+            data=form,
+            method="POST",
+            headers={"User-Agent": "parishpress-harvester/1.0 (+https://www.parishpress.ie/)"},
+        )
+        with request.urlopen(req, timeout=120) as resp:
+            body = json.loads(resp.read().decode("utf-8", "replace"))
+        if body.get("IsErroredOnProcessing"):
+            message = body.get("ErrorMessage") or body.get("ErrorDetails") or "unknown error"
+            if isinstance(message, list):
+                message = "; ".join(str(m) for m in message)
+            raise RuntimeError(f"OCR.space error: {message}")
+        text = "\n".join((r.get("ParsedText") or "") for r in body.get("ParsedResults") or [])
+        pages_text.append([line.rstrip() for line in text.splitlines() if line.strip()])
+        time.sleep(1)
+    return pages_text, "OCR.space fallback"
 
 
 def ocr_images_with_openai(images):

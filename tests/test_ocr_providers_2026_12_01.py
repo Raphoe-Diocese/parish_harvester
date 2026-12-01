@@ -80,3 +80,58 @@ def test_github_models_text_answer_raises_clear_error(monkeypatch):
     monkeypatch.setattr(cb, "_groq_image_b64", lambda image: "AAAA")
     with pytest.raises(RuntimeError, match="answered with text"):
         cb.ocr_images_with_github_models([object()])
+
+
+def test_ocrspace_is_last_and_parses(monkeypatch):
+    import io
+    import json
+    from urllib import request
+
+    from PIL import Image
+
+    monkeypatch.setenv("OCR_SPACE_API_KEY", " key\n")
+    sent = {}
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=0):
+        sent["data"] = req.data
+        return Resp(json.dumps({"ParsedResults": [{"ParsedText": "Mass times\r\n\r\nSunday 10am"}]}).encode())
+
+    monkeypatch.setattr(request, "urlopen", fake_urlopen)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    pages, provider = cb.ocr_images_with_ocrspace([Image.new("RGB", (3000, 4000), "white")])
+    assert provider == "OCR.space fallback"
+    assert pages == [["Mass times", "Sunday 10am"]]
+    assert b"apikey=key&" in sent["data"]
+    assert len(sent["data"]) < 1_100_000
+
+
+def test_ocrspace_error_raises(monkeypatch):
+    import io
+    import json
+    from urllib import request
+
+    from PIL import Image
+
+    monkeypatch.setenv("OCR_SPACE_API_KEY", "k")
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    monkeypatch.setattr(
+        request,
+        "urlopen",
+        lambda req, timeout=0: Resp(json.dumps({"IsErroredOnProcessing": True, "ErrorMessage": ["File too large"]}).encode()),
+    )
+    with pytest.raises(RuntimeError, match="File too large"):
+        cb.ocr_images_with_ocrspace([Image.new("RGB", (10, 10))])
