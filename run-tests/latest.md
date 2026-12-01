@@ -1,10 +1,10 @@
-# Run tests — run 46686498120
+# Run tests — run 46687458099
 
-- Title: GAMEPLAN: visitor stats live and proved
-- Event: push · branch main · commit 904377a9
-- Started: 2026-12-01T16:03:10Z · updated: 2026-12-01T16:05:20Z
+- Title: Search engines: sitemap.xml and robots.txt at deploy, Search Console tag
+- Event: push · branch main · commit 4597bb22
+- Started: 2026-12-01T16:07:58Z · updated: 2026-12-01T16:10:16Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46686498120
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46687458099
 
 ## Jobs
 
