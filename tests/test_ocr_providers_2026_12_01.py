@@ -192,3 +192,31 @@ def test_ocrspace_reflow_dash_open_word_and_stray_letter():
         "St Andrew, Apostle",
         "- Rosary 7pm",
     ]
+
+
+def test_gemini_waits_out_a_per_minute_limit(monkeypatch):
+    calls = {"n": 0}
+
+    class Model:
+        def generate_content(self, payload):
+            calls["n"] += 1
+            if calls["n"] < 3:
+                raise RuntimeError("429 You exceeded your current quota. quota_metric: generate_content_free_tier_requests, PerMinutePerProjectPerModel-FreeTier")
+            return "ok"
+
+    slept = []
+    monkeypatch.setattr(cb.time, "sleep", lambda s: slept.append(s))
+    assert cb._gemini_generate_with_minute_retry(Model(), ["x"]) == "ok"
+    assert calls["n"] == 3 and len(slept) == 2
+
+
+def test_gemini_daily_limit_is_raised_and_switches_off(monkeypatch):
+    class Model:
+        def generate_content(self, payload):
+            raise RuntimeError("429 You exceeded your current quota. GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+
+    monkeypatch.setattr(cb.time, "sleep", lambda s: None)
+    with pytest.raises(RuntimeError) as err:
+        cb._gemini_generate_with_minute_retry(Model(), ["x"])
+    assert "daily quota used up" in str(err.value)
+    assert cb._is_out_for_the_run(err.value)

@@ -4,6 +4,7 @@ import os
 import base64
 import io
 import re
+import time
 import html as html_utils
 import sys
 import tempfile
@@ -283,6 +284,8 @@ def _is_out_for_the_run(exc) -> bool:
         key in text
         for key in (
             "exceeded your current quota",
+            "gemini daily quota used up",
+            "gemini still rate-limited after minute retries",
             "per day",
             "(tpd)",
             "(rpd)",
@@ -458,6 +461,38 @@ def _image_to_base64_png(image):
 
 
 _GEMINI_WORKING_MODEL: str | None = None
+# Free Flash-Lite allows about 15 requests a minute. 01/12/2026: OCR sent
+# pages back-to-back, hit 429 after 14 pages, and the run switched Gemini
+# off for good — 128-150 pages per diocese then went to OCR.space instead.
+GEMINI_SECONDS_BETWEEN_PAGES = 5.0
+GEMINI_MINUTE_RETRIES = 3
+
+
+def gemini_quota_is_daily(exc) -> bool:
+    """True when Google's 429 is the per-day allowance (not per-minute)."""
+    text = str(exc)
+    return bool(re.search(r"PerDay|per[_ ]day|RequestsPerDay", text, re.I))
+
+
+def _gemini_generate_with_minute_retry(model, payload):
+    """generate_content, waiting out per-minute 429s; daily 429s are raised."""
+    for attempt in range(GEMINI_MINUTE_RETRIES + 1):
+        try:
+            return model.generate_content(payload)
+        except Exception as exc:  # noqa: BLE001
+            text = str(exc)
+            if "429" not in text and "ResourceExhausted" not in type(exc).__name__:
+                raise
+            if gemini_quota_is_daily(exc) or attempt == GEMINI_MINUTE_RETRIES:
+                print(f"    Gemini 429 detail: {text[:900]}", flush=True)
+                raise RuntimeError(
+                    ("Gemini daily quota used up (PerDay): " if gemini_quota_is_daily(exc)
+                     else "Gemini still rate-limited after minute retries: ") + text[:300]
+                ) from exc
+            wait = 35 + 15 * attempt
+            print(f"    Gemini per-minute limit; waiting {wait}s and trying again", flush=True)
+            time.sleep(wait)
+    raise RuntimeError("unreachable")
 
 
 def ocr_images_with_gemini(images):
@@ -481,13 +516,15 @@ def ocr_images_with_gemini(images):
     model = None
     for i, image in enumerate(images, start=1):
         payload = [OCR_PROMPT, {"mime_type": "image/jpeg", "data": base64.b64decode(_groq_image_b64(image))}]
+        if i > 1:
+            time.sleep(GEMINI_SECONDS_BETWEEN_PAGES)
         if model is None:
             last_missing = None
             for name in candidates:
                 print(f"  OCR on page {i}/{len(images)} via Gemini ({name}) ...", flush=True)
                 try:
                     trial = genai.GenerativeModel(name)
-                    response = trial.generate_content(payload)
+                    response = _gemini_generate_with_minute_retry(trial, payload)
                 except Exception as exc:  # noqa: BLE001
                     if is_model_missing_error(exc):
                         print(f"    Gemini model {name} not available; trying the next one.")
@@ -501,7 +538,7 @@ def ocr_images_with_gemini(images):
                 raise RuntimeError(f"No Gemini model in the list answered (last: {last_missing}).")
         else:
             print(f"  OCR on page {i}/{len(images)} via Gemini ({_GEMINI_WORKING_MODEL}) ...", flush=True)
-            response = model.generate_content(payload)
+            response = _gemini_generate_with_minute_retry(model, payload)
         try:
             text = getattr(response, "text", "") or ""
         except ValueError:

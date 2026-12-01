@@ -254,6 +254,13 @@ OCR
        if every page went through it. Prepaid credit ($5 minimum), auto-reload
        OFF, so it stops rather than bills. One page per request — over 100k
        tokens in one request costs 5×. Free if Frank's plan includes API credits.
+    h. **01/12 evening:** Gemini Flash-Lite hit its ~15/minute limit after
+       14 pages and the run switched it off for good, so Kerry, Limerick and
+       Galway's scanned pages (128–150 each) went to OCR.space. Fixed: 5 s
+       between pages, per-minute 429 → wait and retry, switch off only on
+       the PER-DAY quota. **GitHub Models** answers a bare "OK" (not JSON)
+       from models.github.ai with `models: read` — auto switched off; parked.
+       Groq hits its 200k tokens/day early — expected.
     g. Free limits change without notice (Gemini cut 250 → 20/day in 12/2025),
        so keep at least two working free providers and log per-page which one
        was used (see item 13 gold set) — weekly provider count in the OCR run
