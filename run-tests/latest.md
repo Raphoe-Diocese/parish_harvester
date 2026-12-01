@@ -1,10 +1,10 @@
-# Run tests — run 46552547793
+# Run tests — run 46556528055
 
-- Title: Late pickup: harvest dioceses one at a time so every run can push
-- Event: push · branch main · commit 9818a1e4
-- Started: 2026-12-01T01:20:27Z · updated: 2026-12-01T01:22:51Z
+- Title: GAMEPLAN: free OCR providers (Gemini Flash-Lite fix, OCR.space fallba…
+- Event: push · branch main · commit e25b0a78
+- Started: 2026-12-01T01:50:43Z · updated: 2026-12-01T01:52:59Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46552547793
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46556528055
 
 ## Jobs
 
