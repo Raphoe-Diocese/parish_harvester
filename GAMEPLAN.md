@@ -1,5 +1,153 @@
 # Game plan
 
+## Next work — written 01/12/2026 (Claude, agreed with Frank)
+
+Do these in order. Each item says how to prove it worked. Do not tick an item
+until the proof is on the live site or in an `ops-reports` run report.
+
+### A. Visitor stats (do first, not on 30/11 — Frank's instruction)
+
+Today the site has **no analytics at all**, so the number of real visitors is
+unknown. GitHub Pages gives no visitor figures; the repo's Insights → Traffic
+page counts visits to the *repository*, not to parishpress.ie.
+
+1. Add a cookie-free, consent-banner-free counter to every generated page
+   (one `<script>` in the shared page chrome: `harvester/site_chrome.py` and
+   the OCR viewer shell). Candidates: GoatCounter (free for non-commercial)
+   or Cloudflare Web Analytics (free). Pick one; no Google Analytics (cookies
+   → consent banner, GDPR work). Proof: today's visit shows in the dashboard.
+2. Count the things that matter, not just page views: diocese page views,
+   parish page views, PDF opens, OCR text searches, "Download PDF" clicks,
+   referrers (Google, Facebook, email, direct), and county/country.
+3. Add Google Search Console + Bing Webmaster Tools for parishpress.ie
+   (DNS TXT record). Proof: the first search-query report.
+4. Weekly stats line in the Sunday email digest and on `ops-reports`
+   (visitors this week vs last week, top 10 parishes, top search terms).
+
+### B. Grow the audience organically
+
+1. **Be findable for "<parish> newsletter".** Each parish page gets a real
+   `<title>` ("Ardara Parish Newsletter — 29 November 2026 | Parish Press"),
+   a meta description, canonical URL, and schema.org `Organization` +
+   `Event` markup for notices/Masses with dates. One `sitemap.xml` (all
+   diocese + parish pages, `lastmod` = harvest date) and `robots.txt`
+   pointing to it. Submit the sitemap in Search Console.
+2. **Weekly freshness signal.** Search engines reward pages that change
+   every week — ours do; make sure `lastmod` and the visible date say so.
+3. **Tell the parishes.** Email each parish office (contacts are in
+   `parishes/*_contacts.json`): "your newsletter is searchable here" + a
+   link they can add to their website/Facebook. Ask diocesan
+   communications officers to link the diocese page. Parish links are the
+   strongest free backlinks we can get.
+4. **Share where parishioners already are**: a short weekly post per
+   diocese for parish Facebook groups and WhatsApp ("This week across Raphoe
+   …" with the link), and the email digest with a subscribe form.
+5. **Community events page** (backlog item 7): events extracted from
+   bulletins, by county and date — the most shareable page we can make.
+6. **Podcast** (backlog item 8) later, once stats show which dioceses read.
+7. Measure each step with A (referrers + Search Console), keep what moves
+   the numbers.
+
+### C. Repo size — needs paring
+
+Measured 30/11/2026: full checkout ~1.4 GB, `.git` pack **1.17 GiB**,
+`docs/` 564 MB (published site), `Bulletins/` 244 MB, `mega_pdf/` 136 MB,
+8,251 tracked files including 745 PDFs. GitHub recommends Pages source repos
+stay under **1 GB**, and a published Pages site may be **no larger than 1 GB**
+(docs.github.com, "GitHub Pages limits"). We are over the first and at
+about half of the second, growing every week.
+
+1. Stop committing PDFs: mega PDFs go to Releases/artifacts only (the stated
+   "S2" rule; the one-diocese harvest job still commits them), parish PDFs in
+   `docs/parishes/*/*.pdf` (~1 MB each) served from Releases or jsDelivr.
+2. Publish only this week's generated pages (already the rule for
+   `docs/bulletins/`) and build `docs/` in the deploy job instead of
+   committing 1,389 parish pages every week.
+3. Move generated `docs/` to a separate `gh-pages` branch, or deploy from
+   artifacts only.
+4. Then shrink history once with `git filter-repo` (strip `*.pdf`,
+   `docs/parishes/`, `Bulletins/current/`), force-push, re-clone. Agree a
+   date with Frank first; every clone and the extension's repo URL keep
+   working but local clones must re-clone.
+5. Cut commit noise: recipe-brain-hunt commits its cursor 4×/day (about 240
+   commits a month for 1 win in 60 runs) — commit only when a recipe changes.
+
+### D. How many visitors before GitHub Pages complains
+
+GitHub Pages has a **soft bandwidth limit of 100 GB per month** and no fixed
+visitor count; above it GitHub may contact us or stop serving the site.
+Rough sums from today's page sizes: a diocese page ~160 KB, a parish page
+~220 KB, a diocese mega PDF ~10 MB (25 PDFs, 10.1 MB average).
+
+- Visitors who only read pages (~0.5 MB a visit): about **200,000 visits a
+  month**.
+- Visitors who open a diocese PDF served from Pages (~10 MB a visit): about
+  **10,000 visits a month**.
+
+So the PDFs are what would hit the limit. Serving PDFs from Releases /
+jsDelivr / Cloudflare (C1) moves almost all bandwidth off Pages. If the
+audience grows past ~50,000 visits a month, put Cloudflare (free) in front of
+parishpress.ie for caching and analytics, or move hosting to Cloudflare
+Pages. A once-a-month bandwidth estimate goes in the stats report (A4).
+
+### E. Fix recommendations (from the 30/11/2026 forensic assessment and audit)
+
+Harvest and recipes
+1. Late pickup is live (`late-pickup.yml`). Prove it on 06/12: scanner-found
+   parishes become `ok`, then OCR + reports follow. Check Meath restored after
+   the 30/11 placeholder regression (fix `4144acaa`).
+2. Ballinteer and Roslea (and any similar) have recipes but **no evidence-file
+   row**, so the harvest never sees them. Add a test that every active recipe
+   has an evidence row, then fix the rows.
+3. Recipe status as a real field (`active | placeholder | facebook_only |
+   dead | shared_with:<key>`) with a JSON schema in CI; delete logic that
+   reads the free-text `reason`.
+4. Ban dated pins and month-name selectors in recipes (119 recipes with month
+   names, 103 with dated pins) — CI check, then fix in batches.
+5. Honest success rates in `docs/manifest.json` (Cashel showed 100%, really
+   3/46; Tuam 100%, really 10/51).
+6. Retry stale/failed parishes Monday 09:00 as well as Sunday evening.
+7. Diocese assignment fixes: Cloghan-Banagher is filed under Achonry
+   (check: Ardagh & Clonmacnoise), `keash`/`keashparish` duplicate, two Galway
+   folders in `docs/dioceses/`.
+
+Brain and Referee (one engine, one memory)
+8. Merge `harvester/site_discovery.py` into the batch scanner
+   (`scripts/batch_bulletin_probe.py`) so there is one finding engine.
+9. Every masthead-proved scanner find writes to `parishes/discovery_memory.json`
+   (site discovery already does) so the harvest tries it first next week.
+10. Generate `extension/site_memory.js` from `site_patterns.json` instead of
+    hand-editing a copy.
+11. Recipe Brain hub scan: once a day, commit only on a real change.
+12. Fix `docs/RECIPE_BRAIN.md` (says harvest 09:00 UTC; it is 14:00 Dublin)
+    and the "harvest does not call this" docstring in `recipe_brain.py`.
+
+OCR
+13. Gold sets: 50 real PDFs with hand-checked dates (freshness) and 30 pages
+    with hand-checked text (OCR, incl. Irish); no freshness/OCR change merges
+    if its score drops.
+14. Vision providers: Gemini (free) → Groq (free, ~60 pages/day after the
+    30/11 limits) → GitHub Models → OpenAI. Mistral has no credit — remove the
+    key or top it up. Watch `Bulletins/ocr_quota.json` monthly.
+15. Delete the single-bulletin regex patches in `ocr/convert_bulletin.py`
+    (Cunningham, Seattle, Jessie, Cathleen, `late r → later`).
+
+Workflows and repo hygiene
+16. Tests that write into the repo (`Bulletins/events/*`, `retry_queue.json`)
+    must use temp dirs.
+17. Remove version-pin tests so a pin can never throw away a harvest again.
+18. Internal `.md` files in `docs/` (GROK_PLAN, AUDIT …) are published on
+    parishpress.ie — move them out of `docs/` or exclude `*.md` from `_site`.
+19. `requirements.txt`: drop duplicates (PyPDF2, schedule,
+    google-generativeai listed twice); move to `pypdf` and `google-genai`.
+20. Split `replay_recipe` (1,145 lines) into step handlers; one date module
+    instead of 186 date functions; page templates out of Python strings.
+21. Chrome extension: inject scripts on demand (not `<all_urls>`), a
+    fine-grained PAT for this repo only, recipes as PRs, unlisted Web Store
+    for auto-updates, refuse brittle selectors before push.
+22. Upgrade actions off Node 20 (`checkout@v5`, `setup-python@v6`, …) before
+    GitHub removes it.
+
 - 30/11/2026 — (1) `openai==1.54.3` crashed with httpx>=0.28 (`Client.__init__() got an unexpected keyword argument 'proxies'`), so Groq, GitHub Models and OpenAI OCR never ran; now `openai>=1.55.3,<2`. (2) New `.github/workflows/run-reports.yml` saves each harvest/OCR/deploy/test run's result, warnings/errors and failed-step log to the `ops-reports` branch so Claude can read run results with git. (3) `.github/ocr-now.txt` push reruns OCR; an optional `skip_providers:` line switches providers off for that one run only.
 - 30/11/2026 — Harvest/OCR flow repair (branch `fix/harvest-ocr-flow-2026-11-30`). (1) OCR Tier-0 text no longer dies on one bad PyPDF2 page — that froze Ardagh, Armagh, Clogher, Cork & Ross and Dublin viewers on 22/11. PyMuPDF text is preferred (PyPDF2 split "cof fee", "1 1am" and glued "4thDecember"). Printed headings come from font size / bold capitals. (2) `mistralai` was pinned at 1.0.3, which has no OCR endpoint, so every Mistral call failed; now >=1.5.1, and scanned pages go to Mistral as a sub-PDF (cap 80 pages with a key). Tesseract can no longer overwrite a page that reads as better words. (3) Cleanup keeps Irish mutations (tAifreann, i dTeach), brands and Mc/Mac names; fixes superscript ordinals, letter-spaced headings and space-before-punctuation. (4) Parish pages were only written for 7 dioceses (hand-written name table); now all 25. (5) Skipped parishes with a real website are searched every Sunday (`harvester/site_discovery.py`: WordPress media, start page, newsletter pages one click away; date evidence required). Placeholder recipes are no longer replayed as fake "wrong file" failures. Failed trained recipes get the same search. (6) OCR workflow: single-parish runs skip cleanly instead of failing red; OCR runs are queued. Not live until merged and the next Sunday harvest + OCR + Pages run are checked.
 
