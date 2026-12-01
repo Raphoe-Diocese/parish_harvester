@@ -1,10 +1,10 @@
-# Run tests — run 46687458099
+# Run tests — run 46688190018
 
-- Title: Search engines: sitemap.xml and robots.txt at deploy, Search Console tag
-- Event: push · branch main · commit 4597bb22
-- Started: 2026-12-01T16:07:58Z · updated: 2026-12-01T16:10:16Z
+- Title: Google Search Console verification file for www.parishpress.ie
+- Event: push · branch main · commit eed9dc8d
+- Started: 2026-12-01T16:11:38Z · updated: 2026-12-01T16:13:47Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46687458099
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46688190018
 
 ## Jobs
 
