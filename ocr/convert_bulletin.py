@@ -690,6 +690,65 @@ def _ocr_space_jpeg_b64(image) -> str:
         side, quality = int(side * 0.85), max(60, quality - 5)
 
 
+_OCRSPACE_SENTENCE_END = re.compile(r'[.!?:;"\u201d)\]]$')
+_OCRSPACE_LIST_START = re.compile(r"^(?:[-\u2022*\u00b7>\u00bb]|\d{1,2}[.:)]|\d{1,2}(?:[.:]\d\d)?\s?(?:am|pm)\b)", re.I)
+
+
+_OCRSPACE_URL = re.compile(r"(?:https?://|www\.|@|\.(?:ie|com|org|net)\b)", re.I)
+
+
+def _ocrspace_is_junk(line: str) -> bool:
+    """Stray marks OCR.space reads from rules, icons and borders ("\u30fbT")."""
+    return sum(ch.isalnum() for ch in line) < 2 and not line.strip().isdigit()
+
+
+def _ocrspace_is_heading(line: str) -> bool:
+    letters = [ch for ch in line if ch.isalpha()]
+    return bool(letters) and sum(ch.isupper() for ch in letters) / len(letters) > 0.8
+
+
+def reflow_ocrspace_lines(lines: list[str]) -> list[str]:
+    """Rejoin OCR.space's printed-line breaks into paragraphs.
+
+    OCR.space returns one line per printed line, so a sentence wrapped over
+    three lines in the bulletin comes back as three lines. Join a line onto
+    the one before when the one before has not finished its sentence and
+    either the new line starts in lower case, or the printed line before is long (28+ characters:
+    a wrapped column line). Headings, list items, times, web addresses and short title
+    lines stay on their own. Drops one-character stray marks.
+    """
+    out: list[str] = []
+    last_len = 0  # length of the last printed line (not the joined paragraph)
+    for raw in lines:
+        line = raw.strip().lstrip("\u00bb\u00ab\u30fb").strip()
+        if not line or _ocrspace_is_junk(line):
+            continue
+        if out:
+            prev = out[-1]
+            prev_open = (
+                not _OCRSPACE_SENTENCE_END.search(prev)
+                and not _ocrspace_is_heading(prev)
+                and not _OCRSPACE_URL.search(prev.split()[-1])
+            )
+            starts_lower = line[0].islower()
+            new_item = (
+                bool(_OCRSPACE_LIST_START.match(line))
+                or _ocrspace_is_heading(line)
+                or bool(_OCRSPACE_URL.search(line.split()[0]))
+            )
+            wrapped = last_len >= 28 or (starts_lower and last_len >= 18)
+            if prev_open and not new_item and wrapped:
+                last_len = len(line)
+                if prev.endswith("-") and starts_lower:
+                    out[-1] = prev[:-1] + line
+                else:
+                    out[-1] = prev + " " + line
+                continue
+        out.append(line)
+        last_len = len(line)
+    return out
+
+
 def ocr_images_with_ocrspace(images):
     """OCR.space — plain OCR, last free fallback (key: OCR_SPACE_API_KEY)."""
     import json
@@ -726,7 +785,7 @@ def ocr_images_with_ocrspace(images):
                 message = "; ".join(str(m) for m in message)
             raise RuntimeError(f"OCR.space error: {message}")
         text = "\n".join((r.get("ParsedText") or "") for r in body.get("ParsedResults") or [])
-        pages_text.append([line.rstrip() for line in text.splitlines() if line.strip()])
+        pages_text.append(reflow_ocrspace_lines(text.splitlines()))
         time.sleep(1)
     return pages_text, "OCR.space fallback"
 

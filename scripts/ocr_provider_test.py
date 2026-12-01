@@ -27,8 +27,8 @@ def main() -> int:
             lines = pages[0]
             words = sum(len(line.split()) for line in lines)
             print(f"### {name}: OK ({label}) — {len(lines)} lines, {words} words, {time.time() - start:.0f}s")
-            for line in lines[:12]:
-                print("    " + line[:120])
+            for line in lines[:20]:
+                print("    " + line[:400])
             if words < 20:
                 failed += 1
                 print(f"### {name}: too little text")

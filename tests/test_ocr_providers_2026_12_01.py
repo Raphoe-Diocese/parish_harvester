@@ -107,7 +107,7 @@ def test_ocrspace_is_last_and_parses(monkeypatch):
     monkeypatch.setattr("time.sleep", lambda s: None)
     pages, provider = cb.ocr_images_with_ocrspace([Image.new("RGB", (3000, 4000), "white")])
     assert provider == "OCR.space fallback"
-    assert pages == [["Mass times", "Sunday 10am"]]
+    assert pages == [["Mass times", "Sunday 10am"]]  # short lines stay apart
     assert b"apikey=key&" in sent["data"]
     assert len(sent["data"]) < 1_100_000
 
@@ -135,3 +135,40 @@ def test_ocrspace_error_raises(monkeypatch):
     )
     with pytest.raises(RuntimeError, match="File too large"):
         cb.ocr_images_with_ocrspace([Image.new("RGB", (10, 10))])
+
+
+def test_ocrspace_reflow_joins_wrapped_lines_and_keeps_titles():
+    lines = [
+        "Ballyroan",
+        "https://www.ballyroanparish.ie",
+        "Church of the Holy Spirit",
+        "・T",
+        "PARISH NEWSLETTER",
+        "»Gospel Reflection",
+        "In today's Gospel, Jesus calls us to be",
+        "watchful and ready for his coming. He",
+        "reminds us that we do not know the day or",
+        "the hour.",
+        "Mass Times",
+        "Saturday 6.30pm (Vigil)",
+        "Sunday 10am and 12 noon",
+        "Mass will be celebrated this week by Fr",
+        "John Doherty, our new curate.",
+        "The collection for the parish-",
+        "ioners' fund will be taken up next",
+        "Sunday. Thank you.",
+    ]
+    assert cb.reflow_ocrspace_lines(lines) == [
+        "Ballyroan",
+        "https://www.ballyroanparish.ie",
+        "Church of the Holy Spirit",
+        "PARISH NEWSLETTER",
+        "Gospel Reflection",
+        "In today's Gospel, Jesus calls us to be watchful and ready for his coming. "
+        "He reminds us that we do not know the day or the hour.",
+        "Mass Times",
+        "Saturday 6.30pm (Vigil)",
+        "Sunday 10am and 12 noon",
+        "Mass will be celebrated this week by Fr John Doherty, our new curate.",
+        "The collection for the parishioners' fund will be taken up next Sunday. Thank you.",
+    ]
