@@ -41,7 +41,18 @@ jobs:
             ids="$(grep -vE '^\s*(#|$)' .github/ocr-queue.txt | awk '{print $1}' | tr '\n' ' ')"
           fi
           echo "### OCR queue" >> "$GITHUB_STEP_SUMMARY"
-          for run_id in ${ids}; do
+          START_S=$(date +%s)
+          set -- ${ids}
+          while [ $# -gt 0 ]; do
+            run_id="$1"
+            # Over ~3h used: pass the rest to a fresh queue run (it waits for
+            # this one: concurrency group) instead of being cut off at 340 min.
+            if [ $(( $(date +%s) - START_S )) -gt 10800 ]; then
+              echo "- passing on to a new queue run: $*" | tee -a "$GITHUB_STEP_SUMMARY"
+              gh workflow run ocr-queue.yml --ref main -f harvest_run_ids="$*"
+              exit 0
+            fi
+            shift
             case "${run_id}" in (*[!0-9]*|'') echo "Skipping '${run_id}'"; continue ;; esac
             # Wait for any OCR already running or queued, so ours is not cancelled.
             while [ -n "$(gh run list --workflow ocr-bulletin.yml --json status \

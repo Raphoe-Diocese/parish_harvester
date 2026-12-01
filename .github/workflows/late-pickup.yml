@@ -36,7 +36,7 @@ concurrency:
 jobs:
   pickup:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with:
@@ -107,21 +107,13 @@ jobs:
             gh workflow run run-reports.yml --ref main -f run_id="${run_id}" || true
           done < dioceses.txt
           # OCR only after every harvest has pushed, so an OCR commit never
-          # lands between two harvests. One OCR at a time and wait for it:
-          # a concurrency group keeps only ONE pending run and cancels the
-          # rest (01/12 03:11: five of seven OCR runs were cancelled that way).
-          awk '$3 == "success" {print $2}' runs.txt | while read -r run_id; do
-            STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            gh workflow run ocr-bulletin.yml --ref main -f harvest_run_id="${run_id}" || continue
-            ocr_id=""
-            for _ in $(seq 1 20); do
-              sleep 15
-              ocr_id="$(gh run list --workflow ocr-bulletin.yml --event workflow_dispatch --created ">=${STARTED}" \
-                --json databaseId --jq '.[0].databaseId // empty')"
-              [ -n "${ocr_id}" ] && break
-            done
-            [ -n "${ocr_id}" ] || { echo "::warning::No OCR run found for harvest ${run_id}"; continue; }
-            gh run watch "${ocr_id}" --interval 60 > /dev/null 2>&1 || true
-            echo "OCR for harvest ${run_id}: run ${ocr_id} $(gh run view "${ocr_id}" --json conclusion --jq .conclusion)" | tee -a runs.txt
-          done
+          # lands between two harvests. Hand the list to the OCR queue: it
+          # runs them one at a time (a concurrency group would cancel all
+          # but one) and passes leftovers on before its own time limit —
+          # this job would time out after 3–4 OCR runs (50–100 min each).
+          ids="$(awk '$3 == "success" {printf "%s ", $2}' runs.txt)"
+          if [ -n "${ids}" ]; then
+            gh workflow run ocr-queue.yml --ref main -f harvest_run_ids="${ids}"
+            echo "OCR queued for harvest runs: ${ids}" | tee -a runs.txt
+          fi
           { echo "### Late pickup runs"; sed 's/^/- /' runs.txt; } >> "$GITHUB_STEP_SUMMARY"
