@@ -1,10 +1,10 @@
-# Run tests — run 46692005814
+# Run tests — run 46692687334
 
-- Title: Growth: Christmas pages, search-friendly titles, share button
-- Event: push · branch main · commit 5e0919be
-- Started: 2026-12-01T16:30:29Z · updated: 2026-12-01T16:32:55Z
+- Title: GAMEPLAN: growth items (outreach parked), Christmas/titles/share buil…
+- Event: push · branch main · commit 4e6cfbf3
+- Started: 2026-12-01T16:33:51Z · updated: 2026-12-01T16:36:09Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46692005814
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46692687334
 
 ## Jobs
 
