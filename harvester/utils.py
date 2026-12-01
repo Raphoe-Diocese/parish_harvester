@@ -399,8 +399,22 @@ def prefer_upload_folder_year(text: str, parsed: date) -> date:
     return parsed
 
 
+# PDF text sometimes splits a printed year: "29th November 202 6" (Straide,
+# 29/11/2026) was read as 2020. Join "20x y" back into "20xy" when it follows
+# a month name, so ordinary numbers elsewhere are never glued together.
+_SPLIT_YEAR_AFTER_MONTH_RE = re.compile(
+    r"((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+)(20\d)\s+(\d)\b",
+    re.I,
+)
+
+
+def join_split_years(text: str) -> str:
+    return _SPLIT_YEAR_AFTER_MONTH_RE.sub(lambda m: m.group(1) + m.group(2) + m.group(3), text or "")
+
+
 def extract_date_from_string(text: str) -> date | None:
     """Try to parse a date from a filename/URL fragment. Returns None on failure."""
+    text = join_split_years(text)
     irish = _irish_october_date(text)
     if irish:
         return irish

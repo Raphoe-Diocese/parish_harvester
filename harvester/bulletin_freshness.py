@@ -1109,14 +1109,52 @@ def verdict_from_ancient_body_years(
     )
 
 
-def pdf_body_heading_verdict(path: Path, target: date) -> FreshnessVerdict | None:
+def printed_year_typo_date(printed: date, target: date, *, url: str | None, text: str) -> date | None:
+    """This Sunday's date when the printed issue date is last year's by a typo.
+
+    Ballymoney printed "29th November 2025 First Sunday of Advent" on its
+    29/11/2026 newsletter (template not updated). Accept the corrected date
+    only when ALL hold, so a genuinely old bulletin never passes:
+      - the printed date is exactly one year before a day in this harvest week;
+      - the file's own address is dated in this harvest week;
+      - the newsletter mentions this year somewhere else.
+    """
+    if url is None or printed.year != target.year - 1:
+        return None
+    try:
+        corrected = printed.replace(year=target.year)
+    except ValueError:  # 29 February
+        return None
+    start, end = week_window(target)
+    if not (start <= corrected <= end):
+        return None
+    url_date = extract_bulletin_date(url)
+    if url_date is None or not (start <= url_date <= end):
+        return None
+    if str(target.year) not in (text or ""):
+        return None
+    return corrected
+
+
+def pdf_body_heading_verdict(
+    path: Path, target: date, url: str | None = None
+) -> FreshnessVerdict | None:
     """Newest heading date in the PDF, or an ancient-years stale verdict."""
     text = read_pdf_text_head(path)
     if not text.strip():
         return None
     dates = heading_dates_in_text(text)
     if dates:
-        return verdict_for_extracted_date(max(dates), target)
+        newest = max(dates)
+        corrected = printed_year_typo_date(newest, target, url=url, text=text)
+        if corrected is not None:
+            return FreshnessVerdict(
+                status="fresh",
+                extracted_date=corrected,
+                reason="printed_year_typo_previous_year",
+                days_from_target=(corrected - target).days,
+            )
+        return verdict_for_extracted_date(newest, target)
     return verdict_from_ancient_body_years(text, target)
 
 
@@ -1661,7 +1699,7 @@ def freshness_verdict_for_ok_result(
                     reason="printed_weekly_schedule_covers_target",
                     days_from_target=(schedule_date - target).days,
                 )
-        body_verdict = pdf_body_heading_verdict(path, target)
+        body_verdict = pdf_body_heading_verdict(path, target, url=url or None)
         if body_verdict is not None and body_verdict.status == "fresh":
             return issue_date_verdict(verdict, body_verdict)
         if body_verdict is not None and _heading_date_before_harvest_week(

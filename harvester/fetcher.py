@@ -2125,7 +2125,7 @@ def freshness_after_unknown_url(url: str, dest: Path, target: date) -> Freshness
     )
     if not dest.exists():
         return verdict
-    body_verdict = pdf_body_heading_verdict(dest, target)
+    body_verdict = pdf_body_heading_verdict(dest, target, url=url or None)
     # Image-only newsletters named page-0-1.jpg have no issue date in the
     # filename. The upload folder's first-of-month fallback is NOT the printed
     # Sunday (Ballymote 15 Nov was incorrectly rejected as 1 Nov). Only an

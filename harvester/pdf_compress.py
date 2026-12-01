@@ -138,6 +138,9 @@ def first_page_preview_path(path: Path | str) -> Path:
     return path.with_name(path.stem + "_p1.jpg")
 
 
+PREVIEW_MAX_BYTES = 190_000
+
+
 def write_first_page_preview(path: Path | str) -> Path | None:
     """Write a phone-width JPEG of page 1 so the first paint is a tiny image."""
     path = Path(path)
@@ -161,7 +164,24 @@ def write_first_page_preview(path: Path | str) -> Path | None:
                 alpha=False,
             )
             dest.parent.mkdir(parents=True, exist_ok=True)
-            pix.save(str(dest), jpg_quality=80)
+            # Keep it a tiny first paint: busy colour pages at q80 reached
+            # 346 KB (Raphoe 01/12/2026). Step quality down to fit.
+            for quality in (80, 70, 60, 50):
+                pix.save(str(dest), jpg_quality=quality)
+                if dest.stat().st_size <= PREVIEW_MAX_BYTES:
+                    break
+            else:
+                # Still heavy: narrower (the PDF redraws it sharp anyway).
+                for width in (800.0, 680.0, 560.0):
+                    small = min(2.0, width / max(float(page.rect.width), 1.0))
+                    pix = page.get_pixmap(
+                        matrix=fitz.Matrix(small, small),
+                        colorspace=fitz.csRGB,
+                        alpha=False,
+                    )
+                    pix.save(str(dest), jpg_quality=60)
+                    if dest.stat().st_size <= PREVIEW_MAX_BYTES:
+                        break
         finally:
             doc.close()
     except Exception:
