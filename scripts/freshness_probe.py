@@ -58,6 +58,12 @@ def main() -> int:
         for n, page_text in enumerate(texts[:3], start=1):
             for m in _re.finditer(r".{0,60}\b(?:19|20)\d\d\b.{0,40}", " ".join(page_text.split())):
                 print(f"   p{n} year: …{m.group(0)}…")
+        from harvester.utils import extract_date_from_string as _eds
+        for n, page_text in enumerate(texts[:2], start=1):
+            for line in bf._nonempty_text_lines(page_text):
+                got = _eds(line)
+                if got is not None and abs((got - target).days) > 8:
+                    print(f"   p{n} line → {got}: {line[:140]!r}")
         print(f"   front-page issue date: {bf.front_page_issue_date(texts[0] if texts else '', target)}")
         print(f"   heading date (pdf): {bf.heading_date_in_pdf(dest)}")
         print(f"   printed date before week: {bf.pdf_date_before_harvest_week(dest, target)}")
