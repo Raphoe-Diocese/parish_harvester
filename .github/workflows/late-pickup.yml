@@ -31,7 +31,7 @@ concurrency:
 jobs:
   pickup:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,9 +92,21 @@ jobs:
             gh workflow run run-reports.yml --ref main -f run_id="${run_id}" || true
           done < dioceses.txt
           # OCR only after every harvest has pushed, so an OCR commit never
-          # lands between two harvests. OCR runs queue (concurrency group).
+          # lands between two harvests. One OCR at a time and wait for it:
+          # a concurrency group keeps only ONE pending run and cancels the
+          # rest (01/12 03:11: five of seven OCR runs were cancelled that way).
           awk '$3 == "success" {print $2}' runs.txt | while read -r run_id; do
-            gh workflow run ocr-bulletin.yml --ref main -f harvest_run_id="${run_id}" || true
-            sleep 3
+            STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            gh workflow run ocr-bulletin.yml --ref main -f harvest_run_id="${run_id}" || continue
+            ocr_id=""
+            for _ in $(seq 1 20); do
+              sleep 15
+              ocr_id="$(gh run list --workflow ocr-bulletin.yml --event workflow_dispatch --created ">=${STARTED}" \
+                --json databaseId --jq '.[0].databaseId // empty')"
+              [ -n "${ocr_id}" ] && break
+            done
+            [ -n "${ocr_id}" ] || { echo "::warning::No OCR run found for harvest ${run_id}"; continue; }
+            gh run watch "${ocr_id}" --interval 60 > /dev/null 2>&1 || true
+            echo "OCR for harvest ${run_id}: run ${ocr_id} $(gh run view "${ocr_id}" --json conclusion --jq .conclusion)" | tee -a runs.txt
           done
           { echo "### Late pickup runs"; sed 's/^/- /' runs.txt; } >> "$GITHUB_STEP_SUMMARY"
