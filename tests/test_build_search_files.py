@@ -45,3 +45,12 @@ def test_verification_tag_on_home_page_only_once(tmp_path):
 def test_whole_meta_tag_pasted_is_refused(tmp_path):
     with pytest.raises(SystemExit):
         mod.build(_site(tmp_path), '<meta name="google-site-verification" content="abc">')
+
+
+def test_bing_tag_always_on_home_page(tmp_path):
+    site = _site(tmp_path)
+    mod.build(site)
+    mod.build(site)
+    home = (site / "index.html").read_text()
+    assert home.count('name="msvalidate.01"') == 1
+    assert mod.BING_SITE_VERIFICATION in home

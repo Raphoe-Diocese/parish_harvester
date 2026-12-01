@@ -26,6 +26,9 @@ INCLUDE = (
 )
 DISALLOW = ("/audit/", "/discovery/", "/extension/", "/*.md$", "/embed-examples.html")
 _VERIFY = re.compile(r"^[A-Za-z0-9_-]{20,100}$")
+# Bing Webmaster Tools ownership (added 01/12/2026, account digitaladmin@).
+# Public by design — it is a meta tag on the home page. Do not remove.
+BING_SITE_VERIFICATION = "F8C71308DF9F6196CCC8435AAE8CECD6"
 
 
 def page_url(rel: str) -> str:
@@ -56,16 +59,25 @@ def build(site: Path, verification: str = "") -> int:
     print(f"sitemap.xml: {len(rels)} pages; robots.txt written.")
 
     code = (verification or "").strip()
+    if code and not _VERIFY.match(code):
+        raise SystemExit("GOOGLE_SITE_VERIFICATION looks wrong: paste only the content=\"…\" value")
+    tags = []
     if code:
-        if not _VERIFY.match(code):
-            raise SystemExit("GOOGLE_SITE_VERIFICATION looks wrong: paste only the content=\"…\" value")
-        home = site / "index.html"
+        tags.append(("google-site-verification", code))
+    tags.append(("msvalidate.01", BING_SITE_VERIFICATION))
+    home = site / "index.html"
+    if home.exists():
         text = home.read_text(encoding="utf-8")
-        if "google-site-verification" not in text:
-            tag = f'<meta name="google-site-verification" content="{code}">\n'
-            text = re.sub(r"</head\s*>", lambda m: tag + m.group(0), text, count=1, flags=re.I)
-            home.write_text(text, encoding="utf-8")
-            print("Google Search Console verification tag added to the home page.")
+        added = []
+        for name, value in tags:
+            if f'name="{name}"' in text:
+                continue
+            tag = f'<meta name="{name}" content="{value}">\n'
+            text = re.sub(r"</head\s*>", lambda m, t=tag: t + m.group(0), text, count=1, flags=re.I)
+            added.append(name)
+        home.write_text(text, encoding="utf-8")
+        if added:
+            print("Search engine verification on the home page: " + ", ".join(added))
     return len(rels)
 
 
