@@ -104,8 +104,17 @@ Checked 01/12/2026:
   and bandwidth; limits are 20,000 files per site and 25 MiB per file
   (developers.cloudflare.com/pages/platform/limits). Our site is 1,978 files.
   Blocker to fix first: Dublin's mega PDF is 28.8 MB (72 MB in the old
-  docs copy) — split it into two parts or compress it under 25 MiB. All
-  other dioceses are under 13 MB. Deploy from the same GitHub Actions
+  docs copy) and will grow — Dublin has ~200 parishes and only ~68 are
+  found, so ~80–90 MB once most are in; other dioceses will grow too.
+  **Fix: split every mega PDF into volumes of ≤ 20 MB ("Dublin — part 1 of
+  4"), cut at parish boundaries** using the existing `.pages.json` page
+  index, so no bulletin straddles two files. The diocese viewer loads the
+  part that holds the clicked parish; OCR still runs on the whole diocese
+  (one pass, then split, per AGENTS.md). Parish pages keep their own small
+  PDFs (~1 MB). The full single mega PDF goes to the Drive/OneDrive archive
+  as a "download the whole diocese" link. No size ceiling however many
+  bulletins are found; the only limit left is 20,000 files per site (we use
+  1,978). Deploy from the same GitHub Actions
   workflow (`wrangler pages deploy`), keep parishpress.ie on Cloudflare DNS.
   Gives free Cloudflare Web Analytics too (item A1).
 - **Archive → Frank's nonprofit Google Drive (1 TB) or OneDrive (1–2 TB).**
