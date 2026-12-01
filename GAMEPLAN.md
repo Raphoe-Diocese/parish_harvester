@@ -186,10 +186,16 @@ Harvest and recipes
 2. Ballinteer and Roslea (and any similar) have recipes but **no evidence-file
    row**, so the harvest never sees them. Add a test that every active recipe
    has an evidence row, then fix the rows.
-2b. **Freshness misread (found 01/12):** Arklow is `stale 04/10/2026` but
-   its PDF is `Newsletter_29th_November_2026.pdf` and the text says
-   "Saturday 28th November". Find why the date reader picked 04/10 (an old
-   date in the body?) — filename and in-text week should win.
+2b. **Freshness trap — fixed 01/12** (`7e3448be2`): the date check fell back
+   to the old proof copy `Bulletins/<key>.pdf` when the download had moved,
+   and a stale verdict never refreshes that copy, so parishes stayed stale
+   for weeks (Arklow "04/10", Carndonagh "13/09", Mullingar "04/10"). Probe
+   (`freshness-probe.yml`): 13 of 19 such parishes print 29/11/2026 on page
+   1. Arklow proved ok 29/11 by test run 46696580377. Re-harvest of 8
+   dioceses started 01/12 17:15 (late pickup, hand-picked list).
+   Still open: year misreads — Straide body heading read as 2020-11-29,
+   Ballymoney as 2025-11-29 (yearless "29th November"?); Wilton,
+   Doora-Barefield, Naomh Fionán have no readable printed date (URL only).
 3. Recipe status as a real field (`active | placeholder | facebook_only |
    dead | shared_with:<key>`) with a JSON schema in CI; delete logic that
    reads the free-text `reason`.
