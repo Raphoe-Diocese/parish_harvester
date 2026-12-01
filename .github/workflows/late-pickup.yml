@@ -5,7 +5,7 @@ name: Late pickup of scanner-found bulletins
 # files for 22 parishes the harvest had marked stale/failed. This re-harvests
 # only the dioceses that have such a parish (same safety rule as the harvest:
 # masthead-proved PDF, https, on the parish's own site). Each one-diocese run
-# then rebuilds that diocese's mega PDF and triggers OCR as usual.
+# then rebuilds that diocese's mega PDF; OCR starts once all have pushed.
 on:
   schedule:
     - cron: '40 18 * * 0'
@@ -50,7 +50,14 @@ jobs:
             echo "### Late pickup"
             python -c "import json;d=json.load(open('late-pickup.json'));print(f\"{len(d['parishes'])} parish(es) in {len(d['dioceses'])} diocese(s) for {d['target_date']}\");[print(f\"- {r['diocese']}/{r['parish']} (was {r['outcome_now']})\") for r in d['parishes']]"
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Start one-diocese harvests
+      # One diocese at a time. Parallel one-diocese runs all rewrite the same
+      # shared files (report.json, parish_status.json, every diocese index),
+      # so only the first could push: on 30/11 23:45 six of seven runs
+      # harvested fine and then failed on a rebase conflict. Running them in
+      # turn means each one starts from the previous one's commit.
+      # Runs started with the workflow token do not trigger workflow_run
+      # (GitHub rule), so OCR and the run report are started here per run.
+      - name: Re-harvest each diocese in turn, then start its OCR and report
         if: steps.find.outputs.count != '0'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,41 +69,32 @@ jobs:
             echo "::notice::A full harvest is running; late pickup will try again at its next slot."
             exit 0
           fi
-          STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          : > runs.txt
           while read -r diocese; do
             [ -n "${diocese}" ] || continue
+            STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "Re-harvesting ${diocese}"
             gh workflow run harvest.yml --ref main -f diocese="${diocese}" -f target_parish="" -f run_tests=false
-            sleep 5
-          done < dioceses.txt
-          echo "started=${STARTED}" >> "$GITHUB_OUTPUT"
-        id: dispatch
-
-      # Runs started by this workflow do not trigger other workflows
-      # (GitHub rule for its own token), so OCR and the run reports would
-      # never follow. Wait for the harvests, then start both directly.
-      - name: Wait for the harvests, then start OCR and reports
-        if: steps.find.outputs.count != '0' && steps.dispatch.outputs.started != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          STARTED: ${{ steps.dispatch.outputs.started }}
-        run: |
-          set -euo pipefail
-          sleep 30
-          for _ in $(seq 1 110); do
-            pending="$(gh run list --workflow harvest.yml --event workflow_dispatch --created ">=${STARTED}" \
-              --json status --jq '[.[] | select(.status != "completed")] | length')"
-            [ "${pending}" = "0" ] && break
-            sleep 90
-          done
-          gh run list --workflow harvest.yml --event workflow_dispatch --created ">=${STARTED}" \
-            --json databaseId,conclusion,displayTitle > runs.json
-          cat runs.json
-          for run_id in $(jq -r '.[].databaseId' runs.json); do
-            gh workflow run run-reports.yml --ref main -f run_id="${run_id}" || true
-            if [ "$(jq -r --argjson id "${run_id}" '.[] | select(.databaseId == $id) | .conclusion' runs.json)" = "success" ]; then
-              # One OCR run per re-harvested diocese; they queue (concurrency).
-              gh workflow run ocr-bulletin.yml --ref main -f harvest_run_id="${run_id}"
+            run_id=""
+            for _ in $(seq 1 20); do
+              sleep 15
+              run_id="$(gh run list --workflow harvest.yml --event workflow_dispatch --created ">=${STARTED}" \
+                --json databaseId,displayTitle --jq "[.[] | select(.displayTitle | contains(\"${diocese}\"))][0].databaseId // empty")"
+              [ -n "${run_id}" ] && break
+            done
+            if [ -z "${run_id}" ]; then
+              echo "::warning::Could not find the harvest run for ${diocese}; moving on."
+              continue
             fi
+            gh run watch "${run_id}" --interval 60 > /dev/null 2>&1 || true
+            conclusion="$(gh run view "${run_id}" --json conclusion --jq .conclusion)"
+            echo "${diocese} ${run_id} ${conclusion}" | tee -a runs.txt
+            gh workflow run run-reports.yml --ref main -f run_id="${run_id}" || true
+          done < dioceses.txt
+          # OCR only after every harvest has pushed, so an OCR commit never
+          # lands between two harvests. OCR runs queue (concurrency group).
+          awk '$3 == "success" {print $2}' runs.txt | while read -r run_id; do
+            gh workflow run ocr-bulletin.yml --ref main -f harvest_run_id="${run_id}" || true
             sleep 3
           done
+          { echo "### Late pickup runs"; sed 's/^/- /' runs.txt; } >> "$GITHUB_STEP_SUMMARY"
