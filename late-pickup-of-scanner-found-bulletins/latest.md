@@ -1,10 +1,10 @@
-# Late pickup of scanner-found bulletins — run 46539147776
+# Late pickup of scanner-found bulletins — run 46552547883
 
-- Title: Fix: placeholder skip recipes still get the missed-week hub probe
-- Event: push · branch main · commit 4144acaa
-- Started: 2026-11-30T23:43:39Z · updated: 2026-11-30T23:45:13Z
+- Title: Late pickup: harvest dioceses one at a time so every run can push
+- Event: push · branch main · commit 9818a1e4
+- Started: 2026-12-01T01:20:27Z · updated: 2026-12-01T03:12:15Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46539147776
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46552547883
 
 ## Jobs
 
