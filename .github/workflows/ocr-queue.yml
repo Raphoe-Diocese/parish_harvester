@@ -1,0 +1,67 @@
+name: OCR queue
+
+# Run OCR for several harvest runs, one after another.
+# The OCR workflow's concurrency group keeps only ONE pending run and
+# cancels the rest, so OCR for several harvests must be started in turn.
+# Push a change to .github/ocr-queue.txt with one harvest run id per line
+# (lines starting with # are ignored), or start it by hand with a list.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/ocr-queue.txt']
+  workflow_dispatch:
+    inputs:
+      harvest_run_ids:
+        description: 'Harvest run ids, space separated'
+        required: true
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: ocr-queue
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start each OCR run and wait for it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IDS_INPUT: ${{ github.event.inputs.harvest_run_ids }}
+        run: |
+          set -euo pipefail
+          if [ -n "${IDS_INPUT:-}" ]; then
+            ids="${IDS_INPUT}"
+          else
+            ids="$(grep -vE '^\s*(#|$)' .github/ocr-queue.txt | awk '{print $1}' | tr '\n' ' ')"
+          fi
+          echo "### OCR queue" >> "$GITHUB_STEP_SUMMARY"
+          for run_id in ${ids}; do
+            case "${run_id}" in (*[!0-9]*|'') echo "Skipping '${run_id}'"; continue ;; esac
+            # Wait for any OCR already running or queued, so ours is not cancelled.
+            while [ -n "$(gh run list --workflow ocr-bulletin.yml --json status \
+                   --jq '[.[] | select(.status != "completed")][0].status // empty')" ]; do
+              sleep 60
+            done
+            STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            gh workflow run ocr-bulletin.yml --ref main -f harvest_run_id="${run_id}"
+            ocr_id=""
+            for _ in $(seq 1 20); do
+              sleep 15
+              ocr_id="$(gh run list --workflow ocr-bulletin.yml --event workflow_dispatch --created ">=${STARTED}" \
+                --json databaseId --jq '.[0].databaseId // empty')"
+              [ -n "${ocr_id}" ] && break
+            done
+            if [ -z "${ocr_id}" ]; then
+              echo "- harvest ${run_id}: OCR run not found" | tee -a "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            gh run watch "${ocr_id}" --interval 60 > /dev/null 2>&1 || true
+            result="$(gh run view "${ocr_id}" --json conclusion --jq .conclusion)"
+            echo "- harvest ${run_id}: OCR run ${ocr_id} ${result}" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
