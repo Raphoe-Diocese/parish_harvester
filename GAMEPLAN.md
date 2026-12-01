@@ -90,6 +90,33 @@ audience grows past ~50,000 visits a month, put Cloudflare (free) in front of
 parishpress.ie for caching and analytics, or move hosting to Cloudflare
 Pages. A once-a-month bandwidth estimate goes in the stats report (A4).
 
+### C2. Where the PDFs live — zero cost only (Frank: volunteer project, must never charge)
+
+Checked 01/12/2026:
+
+- **Not Cloudflare R2.** A payment method is required before a bucket can be
+  made, and usage past the free tier is billed monthly; no hard spending
+  cap was found. Ruled out.
+- **Not Google Drive / OneDrive for the live site.** The in-page PDF viewer
+  cannot fetch them (no CORS), busy files hit "download quota exceeded",
+  and links/preview pages change. Fine for an archive, not for serving.
+- **Live site → Cloudflare Pages, free plan (no card).** Unlimited requests
+  and bandwidth; limits are 20,000 files per site and 25 MiB per file
+  (developers.cloudflare.com/pages/platform/limits). Our site is 1,978 files.
+  Blocker to fix first: Dublin's mega PDF is 28.8 MB (72 MB in the old
+  docs copy) — split it into two parts or compress it under 25 MiB. All
+  other dioceses are under 13 MB. Deploy from the same GitHub Actions
+  workflow (`wrangler pages deploy`), keep parishpress.ie on Cloudflare DNS.
+  Gives free Cloudflare Web Analytics too (item A1).
+- **Archive → Frank's nonprofit Google Drive (1 TB) or OneDrive (1–2 TB).**
+  After each Sunday harvest, copy every mega PDF, parish PDF, report.json
+  and OCR page to `Parish Press archive/<YYYY>/<YYYY-MM-DD>/` with rclone.
+  One secret: a Google service account (Drive folder shared with it) or a
+  OneDrive app registration. Nothing is deleted from the archive; GitHub and
+  the live site then only keep the current week. Frank to choose Google or
+  Microsoft.
+- **GitHub keeps code + recipes + small JSON only** (see C1–C5).
+
 ### E. Fix recommendations (from the 30/11/2026 forensic assessment and audit)
 
 Harvest and recipes
