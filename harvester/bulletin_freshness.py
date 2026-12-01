@@ -1537,13 +1537,20 @@ def freshness_verdict_for_ok_result(
     url = (result.url or "").strip()
     pdf_path = result.file_path
     candidates: list[Path] = []
-    if pdf_path is not None:
-        candidates.append(Path(pdf_path))
-    # Harvest may have already promoted to Bulletins/<key>.pdf / current/.
     key = str(getattr(result, "key", "") or "").strip()
-    if key:
+    if pdf_path is not None and Path(pdf_path).exists():
+        # Judge THIS download only. Falling back to the saved copy below
+        # judged a fresh download by an older file: Arklow's 29/11/2026
+        # newsletter was rejected as "04/10/2026" because the raw download
+        # had moved and Bulletins/arklow.pdf was still the 4 October issue
+        # (a stale verdict never refreshes that copy, so it stuck for weeks).
+        candidates.append(Path(pdf_path))
+    elif key:
+        # Stitch stubs rebuilt from disk have no download of their own:
+        # this harvest's promoted copy in current/ is the file being judged.
+        # Never the proof copy Bulletins/<key>.pdf — it is only refreshed on
+        # success, so it can be an older issue.
         root = Path(__file__).resolve().parent.parent
-        candidates.append(root / "Bulletins" / f"{key}.pdf")
         candidates.append(root / "Bulletins" / "current" / f"{key}.pdf")
 
     if report_bulletin_date is not None:
@@ -1731,11 +1738,18 @@ def reclassify_stale_downloaded_in_report(
             for candidate in (
                 current_dir / file_name,
                 current_dir / f"{key}.pdf",
-                current_dir.parent / f"{key}.pdf",
             ):
                 if candidate.exists():
                     pdf_path = candidate
                     break
+            if pdf_path is None:
+                # The proof copy Bulletins/<key>.pdf may be an older issue
+                # (it is only refreshed on success). Use it only when it is
+                # byte-for-byte the file this report row was made from.
+                proof = current_dir.parent / f"{key}.pdf"
+                row_digest = str(item.get("last_pdf_sha256") or "")
+                if proof.exists() and row_digest and pdf_sha256(proof) == row_digest:
+                    pdf_path = proof
 
 
         from .fetcher import FetchResult
