@@ -2,10 +2,12 @@
 
 1. Christmas pages: /christmas/ (all Ireland) and /christmas/<diocese>/ list
    Christmas Masses, services and events copied from this week's parish
-   newsletter text, each linked to its newsletter. Season only (22/11–07/01).
+   newsletter text, each linked to its newsletter. Season only (22/11 to the
+   Baptism of the Lord).
 2. Search-friendly titles, descriptions and share previews (og:) on parish
    and diocese pages: "Ballybay Parish Newsletter – 29/11/2026 | Clogher".
 3. A small Share button (WhatsApp, Facebook, copy link) on parish pages.
+4. docs/assets/season.js on every page: Advent / Christmas touches by date.
 
 Only parishes whose bulletin is current this week (parish_status.json
 outcome "ok") feed the Christmas pages, so old notices never appear.
@@ -53,10 +55,16 @@ MAX_ITEM_CHARS = 320
 MAX_ITEMS_PER_PARISH = 6
 
 
+def _baptism_of_the_lord(year: int) -> date:
+    """Sunday after 6 January (Epiphany kept on 6 January in Ireland)."""
+    epiphany = date(year, 1, 6)
+    ahead = 6 - epiphany.weekday()  # Monday=0 … Sunday=6
+    return date.fromordinal(epiphany.toordinal() + (ahead if ahead > 0 else 7))
+
+
 def season_is_on(today: date) -> bool:
-    start = date(today.year, 11, 22)
-    end = date(today.year, 1, 7)
-    return today >= start or today <= end
+    """Christmas pages: from 22 November to the Baptism of the Lord."""
+    return today >= date(today.year, 11, 22) or today <= _baptism_of_the_lord(today.year)
 
 
 def _paragraphs(page_html: str) -> list[str]:
@@ -382,6 +390,24 @@ def improve_pages(site: Path, status: dict) -> int:
     return changed
 
 
+def add_season_script(site: Path) -> int:
+    """Quiet Advent/Christmas touches on every page (docs/assets/season.js
+    decides by the visitor's date, so nothing shows out of season)."""
+    tag = '<script src="/assets/season.js" defer></script>\n'
+    changed = 0
+    for page in site.rglob("*.html"):
+        try:
+            text = page.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        if "/assets/season.js" in text or not re.search(r"</head\s*>", text, re.I):
+            continue
+        page.write_text(re.sub(r"</head\s*>", lambda m: tag + m.group(0), text, count=1, flags=re.I), encoding="utf-8")
+        changed += 1
+    print(f"Season script on {changed} pages.")
+    return changed
+
+
 def main(argv: list[str]) -> int:
     site = Path(argv[1])
     status_path = Path(argv[2]) if len(argv) > 2 else Path("parishes/parish_status.json")
@@ -393,6 +419,7 @@ def main(argv: list[str]) -> int:
         return 0
     build_christmas(site, status, today)
     improve_pages(site, status)
+    add_season_script(site)
     return 0
 
 

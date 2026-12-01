@@ -35,8 +35,17 @@ def test_run_on_text_is_cut_to_a_window():
 
 
 def test_season():
-    assert mod.season_is_on(date(2026, 12, 1)) and mod.season_is_on(date(2027, 1, 6))
-    assert not mod.season_is_on(date(2026, 8, 1))
+    assert mod.season_is_on(date(2026, 12, 1)) and mod.season_is_on(date(2027, 1, 10))
+    assert not mod.season_is_on(date(2027, 1, 11)) and not mod.season_is_on(date(2026, 8, 1))
+    assert mod._baptism_of_the_lord(2027) == date(2027, 1, 10)
+    assert mod._baptism_of_the_lord(2028) == date(2028, 1, 9)
+
+
+def test_season_script_on_every_page_once(tmp_path):
+    site, _ = _site(tmp_path)
+    first = mod.add_season_script(site)
+    assert first >= 2 and mod.add_season_script(site) == 0
+    assert "/assets/season.js" in (site / "index.html").read_text()
 
 
 def _site(tmp_path):
