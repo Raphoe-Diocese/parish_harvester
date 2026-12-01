@@ -1,10 +1,10 @@
-# Run tests — run 46585985141
+# Run tests — run 46611621611
 
-- Title: OCR: Gemini Flash-Lite, switch dead providers off, deploy after OCR
-- Event: push · branch main · commit 522aa20f
-- Started: 2026-12-01T05:51:06Z · updated: 2026-12-01T05:53:25Z
+- Title: AI router: Groq first for text jobs, cap Gemini text calls at 40 a run
+- Event: push · branch main · commit 38ee873e
+- Started: 2026-12-01T08:56:37Z · updated: 2026-12-01T08:58:50Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46585985141
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46611621611
 
 ## Jobs
 
