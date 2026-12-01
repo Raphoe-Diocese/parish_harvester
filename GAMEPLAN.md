@@ -32,8 +32,10 @@ page counts visits to the *repository*, not to parishpress.ie.
    verified by file `docs/googlec15831f07604e4bd.html` (**never delete it**),
    sitemap.xml submitted — read OK, 1,595 pages. Deploy now writes
    `sitemap.xml` + `robots.txt` (`scripts/build_search_files.py`). Search
-   data appears after a few days. Bing: import from Search Console (needs
-   Frank to approve the Google sign-in for Bing).
+   data appears after a few days. **Bing done 01/12/2026**: added manually
+   (Bing account digitaladmin@, signed in with Google), verified by meta tag
+   `msvalidate.01` on the home page (`BING_SITE_VERIFICATION` in
+   `scripts/build_search_files.py` — never remove), sitemap submitted.
 4. Weekly stats line in the Sunday email digest and on `ops-reports`
    (visitors this week vs last week, top 10 parishes, top search terms).
 
