@@ -54,6 +54,10 @@ def main() -> int:
         texts = bf.read_pdf_page_texts(dest, max_pages=3)
         first = " ".join((texts[0] if texts else "").split())
         print(f"   page 1: {first[:220]}")
+        import re as _re
+        for n, page_text in enumerate(texts[:3], start=1):
+            for m in _re.finditer(r".{0,60}\b(?:19|20)\d\d\b.{0,40}", " ".join(page_text.split())):
+                print(f"   p{n} year: …{m.group(0)}…")
         print(f"   front-page issue date: {bf.front_page_issue_date(texts[0] if texts else '', target)}")
         print(f"   heading date (pdf): {bf.heading_date_in_pdf(dest)}")
         print(f"   printed date before week: {bf.pdf_date_before_harvest_week(dest, target)}")
