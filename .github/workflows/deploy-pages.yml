@@ -317,6 +317,14 @@ jobs:
             echo "PAGES_BASE_URL=${PAGES_BASE}"
           } >> "$GITHUB_ENV"
 
+      # Visitor stats (GAMEPLAN A): cookie-free GoatCounter on every page.
+      # Set repo variable GOATCOUNTER_CODE (Settings → Variables) to the
+      # site code chosen at goatcounter.com; empty = no counter.
+      - name: Add visitor counter to every page
+        env:
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
+        run: python3 scripts/inject_site_stats.py _site "${GOATCOUNTER_CODE:-}"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

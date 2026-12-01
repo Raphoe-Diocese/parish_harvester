@@ -16,6 +16,12 @@ page counts visits to the *repository*, not to parishpress.ie.
    the OCR viewer shell). Candidates: GoatCounter (free for non-commercial)
    or Cloudflare Web Analytics (free). Pick one; no Google Analytics (cookies
    → consent banner, GDPR work). Proof: today's visit shows in the dashboard.
+   **Built 01/12 — GoatCounter**: `scripts/inject_site_stats.py` adds it to
+   every page of `_site` at deploy (`deploy-pages.yml`), plus
+   `docs/assets/site-stats.js` events: `pdf/…` opens, `out/<host>` links,
+   `search/…` and `filter/…` terms. **Waiting on Frank**: sign up at
+   goatcounter.com (free, no card), choose the site code, then set repo
+   *variable* (not secret) `GOATCOUNTER_CODE` to it. Empty = no counter.
 2. Count the things that matter, not just page views: diocese page views,
    parish page views, PDF opens, OCR text searches, "Download PDF" clicks,
    referrers (Google, Facebook, email, direct), and county/country.

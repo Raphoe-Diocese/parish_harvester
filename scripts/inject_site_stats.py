@@ -1,0 +1,54 @@
+"""Add the GoatCounter visitor counter to every HTML page of the built site.
+
+Run in deploy-pages.yml on the ``_site`` folder, so every page — generated
+or hand-written — gets it, without touching the generators. Cookie-free, so
+no consent banner. Does nothing when no GoatCounter code is set.
+
+Usage: python scripts/inject_site_stats.py _site <goatcounter-code>
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+_CODE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
+MARKER = "data-goatcounter="
+
+
+def snippet(code: str) -> str:
+    return (
+        f'<script data-goatcounter="https://{code}.goatcounter.com/count" '
+        'async src="//gc.zgo.at/count.js"></script>\n'
+        '<script src="/assets/site-stats.js" defer></script>\n'
+    )
+
+
+def inject(site: Path, code: str) -> int:
+    code = (code or "").strip().lower()
+    if not code:
+        print("No GoatCounter code set (repo variable GOATCOUNTER_CODE) — stats not added.")
+        return 0
+    if not _CODE.match(code):
+        raise SystemExit(f"GoatCounter code looks wrong: {code!r} (letters, digits, dashes)")
+    tag = snippet(code)
+    changed = 0
+    for page in site.rglob("*.html"):
+        try:
+            text = page.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        if MARKER in text:
+            continue
+        head_end = re.search(r"</head\s*>", text, re.I)
+        if not head_end:
+            continue
+        text = text[: head_end.start()] + tag + text[head_end.start():]
+        page.write_text(text, encoding="utf-8")
+        changed += 1
+    print(f"Visitor counter added to {changed} pages ({code}.goatcounter.com).")
+    return changed
+
+
+if __name__ == "__main__":
+    inject(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "")
