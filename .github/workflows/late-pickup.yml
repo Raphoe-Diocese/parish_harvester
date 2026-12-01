@@ -19,6 +19,11 @@ on:
     paths:
       - '.github/late-pickup-now.txt'
   workflow_dispatch:
+    inputs:
+      dioceses:
+        description: 'Optional: harvest.yml diocese choices, space separated (skips the scanner list)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -41,8 +46,18 @@ jobs:
           python-version: '3.12'
       - name: Find dioceses to re-harvest
         id: find
+        env:
+          MANUAL_DIOCESES: ${{ github.event.inputs.dioceses }}
         run: |
           set -euo pipefail
+          if [ -n "${MANUAL_DIOCESES:-}" ]; then
+            # Hand-picked re-harvest (e.g. after a fix): one choice per line.
+            printf '%s\n' ${MANUAL_DIOCESES} > dioceses.txt
+            printf '{"target_date":"manual","dioceses":[],"parishes":[]}' > late-pickup.json
+            echo "count=$(grep -c . dioceses.txt || true)" >> "$GITHUB_OUTPUT"
+            { echo "### Late pickup (hand-picked)"; sed 's/^/- /' dioceses.txt; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           python scripts/late_pickup_dioceses.py --report late-pickup.json > dioceses.txt
           cat late-pickup.json
           echo "count=$(grep -c . dioceses.txt || true)" >> "$GITHUB_OUTPUT"
