@@ -6,6 +6,8 @@ import io
 import re
 import html as html_utils
 import sys
+import tempfile
+from pathlib import Path
 
 from ocr.bulletin_layout import split_heading_prefix
 from ocr.sparse_page_ocr import choose_vision_page_indexes, merge_vision_into_pages
@@ -263,36 +265,66 @@ def pdf_images_for_pages(pdf_path, indexes_0based):
     return images
 
 
+_PROVIDER_OFF_DIR = Path(tempfile.gettempdir())
+
+
+def _provider_off_marker(name: str) -> Path:
+    return _PROVIDER_OFF_DIR / f"parishpress-{name}-off"
+
+
+def provider_switched_off(name: str) -> bool:
+    return _provider_off_marker(name).exists()
+
+
+def _is_out_for_the_run(exc) -> bool:
+    """Daily quota gone, billing off or no model: stop asking this run."""
+    text = str(exc).lower()
+    return any(
+        key in text
+        for key in (
+            "exceeded your current quota",
+            "per day",
+            "(tpd)",
+            "(rpd)",
+            "account is not active",
+            "billing",
+            "no gemini model in the list answered",
+            "answered with text, not json",
+        )
+    )
+
+
+def _switch_off_for_run(name: str, exc) -> None:
+    try:
+        _provider_off_marker(name).write_text(str(exc)[:500], encoding="utf-8")
+        print(f"::notice::{name} switched off for the rest of this OCR run ({type(exc).__name__}).")
+    except OSError:
+        pass
+
+
 def ocr_selected_images_with_fallbacks(images):
-    """Gemini, then Groq, then GitHub Models, then OpenAI — sparse pages only."""
-    gemini_api_key = os.environ.get("GEMINI_API_KEY")
-    groq_api_key = os.environ.get("GROQ_API_KEY")
-    github_token = os.environ.get("GITHUB_TOKEN")
-    openai_api_key = os.environ.get("OPENAI_API_KEY")
-    if gemini_api_key:
-        print("Sparse-page image OCR via Gemini ...")
+    """Gemini, then Groq, then GitHub Models, then OpenAI — sparse pages only.
+
+    A provider whose daily quota or billing is gone is switched off for the
+    rest of the run (01/12/2026: every sparse page retried all four dead
+    providers, adding over an hour per diocese for nothing).
+    """
+    chain = (
+        ("gemini", "Gemini", "GEMINI_API_KEY", ocr_images_with_gemini),
+        ("groq", "Groq", "GROQ_API_KEY", ocr_images_with_groq),
+        ("github-models", "GitHub Models", "GITHUB_TOKEN", ocr_images_with_github_models),
+        ("openai", "OpenAI", "OPENAI_API_KEY", ocr_images_with_openai),
+    )
+    for name, label, env_key, fn in chain:
+        if not os.environ.get(env_key) or provider_switched_off(name):
+            continue
+        print(f"Sparse-page image OCR via {label} ...")
         try:
-            return ocr_images_with_gemini(images)
-        except Exception as e:
-            print(f"::warning::Gemini OCR failed ({type(e).__name__}: {e}).")
-    if groq_api_key:
-        print("Sparse-page image OCR via Groq ...")
-        try:
-            return ocr_images_with_groq(images)
-        except Exception as e:
-            print(f"::warning::Groq OCR failed ({type(e).__name__}: {e}).")
-    if github_token:
-        print("Sparse-page image OCR via GitHub Models ...")
-        try:
-            return ocr_images_with_github_models(images)
-        except Exception as e:
-            print(f"  GitHub Models OCR failed ({type(e).__name__}: {e}).")
-    if openai_api_key:
-        print("Sparse-page image OCR via OpenAI ...")
-        try:
-            return ocr_images_with_openai(images)
-        except Exception as e:
-            print(f"  OpenAI OCR failed ({type(e).__name__}: {e}).")
+            return fn(images)
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::{label} OCR failed ({type(e).__name__}: {str(e)[:300]}).")
+            if _is_out_for_the_run(e):
+                _switch_off_for_run(name, e)
     return None, None
 
 
@@ -424,29 +456,63 @@ def _image_to_base64_png(image):
     return base64.b64encode(_image_png_bytes(image)).decode("utf-8")
 
 
+_GEMINI_WORKING_MODEL: str | None = None
+
+
 def ocr_images_with_gemini(images):
-    """Run Gemini OCR across images and return (pages_text, provider_summary)."""
+    """Run Gemini OCR across images and return (pages_text, provider_summary).
+
+    Tries the models in ``harvester.gemini_models`` in order (Flash-Lite
+    first: 500 free requests/day vs 20 for Flash, checked 01/12/2026).
+    """
+    global _GEMINI_WORKING_MODEL
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set.")
 
     import google.generativeai as genai
 
+    from harvester.gemini_models import gemini_models, is_model_missing_error
+
     genai.configure(api_key=api_key)
-    model = genai.GenerativeModel("gemini-2.5-flash")
+    candidates = [_GEMINI_WORKING_MODEL] if _GEMINI_WORKING_MODEL else gemini_models()
     pages_text = []
+    model = None
     for i, image in enumerate(images, start=1):
-        print(f"  OCR on page {i}/{len(images)} via Gemini ...", flush=True)
-        response = model.generate_content(
-            [OCR_PROMPT, {"mime_type": "image/png", "data": _image_png_bytes(image)}]
-        )
-        text = getattr(response, "text", "") or ""
+        payload = [OCR_PROMPT, {"mime_type": "image/jpeg", "data": base64.b64decode(_groq_image_b64(image))}]
+        if model is None:
+            last_missing = None
+            for name in candidates:
+                print(f"  OCR on page {i}/{len(images)} via Gemini ({name}) ...", flush=True)
+                try:
+                    trial = genai.GenerativeModel(name)
+                    response = trial.generate_content(payload)
+                except Exception as exc:  # noqa: BLE001
+                    if is_model_missing_error(exc):
+                        print(f"    Gemini model {name} not available; trying the next one.")
+                        last_missing = exc
+                        continue
+                    raise
+                model = trial
+                _GEMINI_WORKING_MODEL = name
+                break
+            if model is None:
+                raise RuntimeError(f"No Gemini model in the list answered (last: {last_missing}).")
+        else:
+            print(f"  OCR on page {i}/{len(images)} via Gemini ({_GEMINI_WORKING_MODEL}) ...", flush=True)
+            response = model.generate_content(payload)
+        try:
+            text = getattr(response, "text", "") or ""
+        except ValueError:
+            # Blocked or empty answer (no valid Part): keep the page empty
+            # rather than losing every page after it.
+            text = ""
         lines = [
             line for line in text.splitlines()
             if line.strip() and not MARKDOWN_FENCE_PATTERN.match(line)
         ]
         pages_text.append(lines)
-    return pages_text, "Gemini fallback"
+    return pages_text, f"Gemini fallback ({_GEMINI_WORKING_MODEL})"
 
 
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
@@ -571,7 +637,10 @@ def ocr_images_with_github_models(images):
     pages_text = []
     for i, image in enumerate(images, start=1):
         print(f"  OCR on page {i}/{len(images)} via GitHub Models ...", flush=True)
-        b64 = _image_to_base64_png(image)
+        # Same small JPEG as Groq: big PNGs came back as a plain-text error
+        # (the SDK then returns a str — "'str' object has no attribute
+        # 'choices'", every page on 01/12/2026).
+        b64 = _groq_image_b64(image)
         response = client.chat.completions.create(
             model=os.environ.get("GITHUB_MODELS_OCR_MODEL", "openai/gpt-4o-mini"),
             messages=[
@@ -581,12 +650,14 @@ def ocr_images_with_github_models(images):
                         {"type": "text", "text": OCR_PROMPT},
                         {
                             "type": "image_url",
-                            "image_url": {"url": f"data:image/png;base64,{b64}"},
+                            "image_url": {"url": f"data:image/jpeg;base64,{b64}"},
                         },
                     ],
                 }
             ],
         )
+        if isinstance(response, str):
+            raise RuntimeError(f"GitHub Models answered with text, not JSON: {response[:200]!r}")
         text = response.choices[0].message.content or ""
         lines = [
             line for line in text.splitlines()
@@ -1890,7 +1961,7 @@ def main():
                 print("Preparing PDF pages for image OCR ...")
                 images = pdf_to_images(pdf_file)
                 print(f"  {len(images)} page(s) found.")
-            print("Running image OCR with Gemini (gemini-2.5-flash) fallback ...")
+            print("Running image OCR with Gemini (Flash-Lite list) fallback ...")
             try:
                 pages_text, provider_used = ocr_images_with_gemini(images)
             except Exception as e:

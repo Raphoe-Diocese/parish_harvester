@@ -26,7 +26,8 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  # write: lets the last step start the Pages deploy (see below).
+  actions: write
   # Lets GITHUB_TOKEN call the free GitHub Models OCR fallback.
   models: read
 
@@ -392,6 +393,18 @@ jobs:
           done
           echo "❌ Could not push OCR after 5 attempts."
           exit 1
+
+      # OCR's push uses the workflow token, and GitHub never starts other
+      # workflows (push or workflow_run) from that. When this OCR run was
+      # itself started by a token (dispatch from late pickup / OCR queue /
+      # a push trigger), the Pages deploy would never follow — 01/12/2026:
+      # nothing deployed after 20:57 although OCR committed at 04:38 and
+      # 05:28. Start the deploy directly.
+      - name: Start the Pages deploy
+        if: success() && github.event_name != 'workflow_run' && steps.harvest_run.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main -R "${GITHUB_REPOSITORY}" || echo "::warning::Could not start the Pages deploy"
 
       - name: Warn if OCR git commit failed
         if: (failure() && steps.ocr_generate.outputs.processed != '0') && steps.harvest_run.outputs.skip != 'true'

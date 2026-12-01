@@ -40,10 +40,12 @@ class GeminiPngTests(unittest.TestCase):
         with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}):
             with patch.dict(sys.modules, {"google.generativeai": fake_genai}):
                 pages, provider = ocr_images_with_gemini([_ppm_page()])
-        self.assertEqual(provider, "Gemini fallback")
+        self.assertTrue(provider.startswith("Gemini fallback"))
         self.assertEqual(pages, [["Mass times"]])
-        self.assertEqual(captured[0][1]["mime_type"], "image/png")
-        self.assertTrue(captured[0][1]["data"].startswith(b"\x89PNG"))
+        # 01/12/2026: a small JPEG (same as Groq) — still a real encoded
+        # image, never raw PPM.
+        self.assertEqual(captured[0][1]["mime_type"], "image/jpeg")
+        self.assertTrue(captured[0][1]["data"].startswith(b"\xff\xd8"))
         self.assertNotEqual(captured[0][1].get("mime_type"), "image/x-portable-pixmap")
 
 

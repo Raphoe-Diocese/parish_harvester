@@ -28,13 +28,13 @@ logger = get_logger(__name__)
 TIMEOUT_SECONDS = 30
 
 # ---------------------------------------------------------------------------
-# Gemini Flash (free tier — 15 req/min, 1500/day)
+# Gemini — model list shared with OCR (harvester/gemini_models.py).
+# gemini-1.5-flash answered 404 on every call (seen 23/11–01/12/2026).
 # ---------------------------------------------------------------------------
 GEMINI_URL = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
-    "gemini-1.5-flash:generateContent?key={api_key}"
+    "{model}:generateContent?key={api_key}"
 )
-GEMINI_MODEL = "gemini-1.5-flash"
 
 # ---------------------------------------------------------------------------
 # Groq (free tier — LLaMA 3.3 70B, 30 req/min)
@@ -49,24 +49,36 @@ MISTRAL_URL = "https://api.mistral.ai/v1/chat/completions"
 MISTRAL_MODEL = "mistral-small"
 
 
+_GEMINI_WORKING: str | None = None
+
+
 def _gemini(prompt: str, api_key: str) -> str | None:
+    global _GEMINI_WORKING
+    from harvester.gemini_models import gemini_models, is_model_missing_error
+
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.1},
     }
-    req = request.Request(
-        GEMINI_URL.format(api_key=api_key),
-        data=json.dumps(payload).encode("utf-8"),
-        method="POST",
-        headers={"Content-Type": "application/json"},
-    )
-    try:
-        with request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        return body["candidates"][0]["content"]["parts"][0]["text"]
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Gemini AI provider failed: %s", exc)
-        return None
+    for model in ([_GEMINI_WORKING] if _GEMINI_WORKING else gemini_models()):
+        req = request.Request(
+            GEMINI_URL.format(model=model, api_key=api_key),
+            data=json.dumps(payload).encode("utf-8"),
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            _GEMINI_WORKING = model
+            return body["candidates"][0]["content"]["parts"][0]["text"]
+        except Exception as exc:  # noqa: BLE001
+            if is_model_missing_error(exc) and not _GEMINI_WORKING:
+                continue
+            logger.warning("Gemini AI provider failed (%s): %s", model, exc)
+            return None
+    logger.warning("Gemini AI provider failed: no model in the list answered")
+    return None
 
 
 def _openai_compat(prompt: str, api_key: str, url: str, model: str, label: str) -> str | None:
@@ -83,6 +95,9 @@ def _openai_compat(prompt: str, api_key: str, url: str, model: str, label: str) 
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
+            # Groq's edge answers 403 to the default "Python-urllib" agent
+            # (every call on 01/12/2026); a normal agent string is accepted.
+            "User-Agent": "parishpress-harvester/1.0 (+https://www.parishpress.ie/)",
         },
     )
     try:
