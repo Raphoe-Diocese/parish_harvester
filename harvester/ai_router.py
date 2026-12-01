@@ -50,6 +50,15 @@ MISTRAL_MODEL = "mistral-small"
 
 
 _GEMINI_WORKING: str | None = None
+_GEMINI_CALLS = 0
+
+
+def _gemini_call_cap() -> int:
+    """Gemini text calls allowed per process (env AI_ROUTER_GEMINI_MAX, default 40)."""
+    try:
+        return max(0, int(os.getenv("AI_ROUTER_GEMINI_MAX", "40")))
+    except ValueError:
+        return 40
 
 
 def _gemini(prompt: str, api_key: str) -> str | None:
@@ -115,17 +124,23 @@ def call_ai(prompt: str) -> tuple[str | None, str | None]:
     Returns ``(response_text, provider_name)`` or ``(None, None)`` if every
     provider is unavailable or errors out.  Never raises.
     """
-    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if gemini_key:
-        result = _gemini(prompt, gemini_key)
-        if result is not None:
-            return result, "gemini"
-
+    # Text jobs (events, summaries) go to Groq first and use Gemini only a
+    # little: Gemini Flash-Lite's free 500 requests/day are needed for OCR
+    # of scanned pages. 01/12/2026 Dublin OCR run: 276 events calls +
+    # 150 OCR calls went to Gemini in one diocese.
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
     if groq_key:
         result = _openai_compat(prompt, groq_key, GROQ_URL, GROQ_MODEL, "Groq")
         if result is not None:
             return result, "groq"
+
+    global _GEMINI_CALLS
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if gemini_key and _GEMINI_CALLS < _gemini_call_cap():
+        _GEMINI_CALLS += 1
+        result = _gemini(prompt, gemini_key)
+        if result is not None:
+            return result, "gemini"
 
     mistral_key = os.getenv("MISTRAL_API_KEY", "").strip()
     if mistral_key:
