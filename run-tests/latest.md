@@ -1,10 +1,10 @@
-# Run tests — run 46694492822
+# Run tests — run 46695280682
 
-- Title: Seasonal touches by the Church calendar: Advent wreath, Christmas star
-- Event: push · branch main · commit e453869e
-- Started: 2026-12-01T16:42:45Z · updated: 2026-12-01T16:45:15Z
+- Title: Add read-only freshness probe: how the date reader judges stale paris…
+- Event: push · branch main · commit 44c7fd29
+- Started: 2026-12-01T16:46:40Z · updated: 2026-12-01T16:49:03Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46694492822
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46695280682
 
 ## Jobs
 
