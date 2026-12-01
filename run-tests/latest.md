@@ -1,10 +1,10 @@
-# Run tests — run 46639399036
+# Run tests — run 46639824500
 
-- Title: OCR.space: rejoin wrapped lines into paragraphs, drop stray marks
-- Event: push · branch main · commit 8423a806
-- Started: 2026-12-01T11:44:50Z · updated: 2026-12-01T11:47:07Z
+- Title: OCR.space reflow: dash continuations, lines ending 'the/of/to…', stra…
+- Event: push · branch main · commit a6a83a87
+- Started: 2026-12-01T11:47:27Z · updated: 2026-12-01T11:49:41Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46639399036
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46639824500
 
 ## Jobs
 
