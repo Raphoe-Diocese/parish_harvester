@@ -39,7 +39,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Download mega PDF artifacts from harvest run
         if: github.event_name == 'workflow_run' && github.event.workflow_run.path == '.github/workflows/harvest.yml'
@@ -309,6 +309,9 @@ jobs:
           PAGES_BASE="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
           rm -f _site/updates.xml _site/extension/parish_trainer.crx _site/search-index.json
           rm -rf _site/search _site/calendars _site/feeds _site/badges _site/subscribe _site/bulletins/raphoe
+          # Internal notes (GROK plans, audits, runbooks) are for the team,
+          # not the public site (GAMEPLAN E18).
+          find _site -name '*.md' -type f -delete
           {
             echo "EXTENSION_PREV_VERSION=${PREV_VERSION}"
             echo "EXTENSION_NEW_VERSION=${VERSION}"

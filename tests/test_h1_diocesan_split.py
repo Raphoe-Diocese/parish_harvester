@@ -26,8 +26,14 @@ class BulletinsPathTests(unittest.TestCase):
         gbp.BULLETINS_DIR = self.tmp_root / "bulletins"
 
         self.gbp = gbp
+        # Events JSON goes to the real Bulletins/events/ otherwise (GAMEPLAN E16).
+        from unittest.mock import patch
+
+        self._events_patch = patch.object(gbp, "write_events_json")
+        self._events_patch.start()
 
     def tearDown(self) -> None:
+        self._events_patch.stop()
         self.gbp.SUMMARIES_DIR = self._orig_summaries
         self.gbp.DIFFS_DIR = self._orig_diffs
         self.gbp.BULLETINS_DIR = self._orig_bulletins_dir

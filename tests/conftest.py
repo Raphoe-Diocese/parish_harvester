@@ -20,6 +20,15 @@ import pytest
 # Session-wide fixtures
 # ============================================================================
 
+@pytest.fixture(autouse=True)
+def _keep_retry_queue_out_of_the_repo(tmp_path, monkeypatch):
+    """Tests must never write parishes/retry_queue.json (GAMEPLAN E16)."""
+    import harvester.bulletin_freshness as freshness
+
+    monkeypatch.setattr(freshness, "_RETRY_QUEUE_PATH", tmp_path / "retry_queue.json")
+    yield
+
+
 @pytest.fixture(scope="session", autouse=True)
 def test_environment():
     """Set up test environment variables for the entire test session."""

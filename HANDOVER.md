@@ -45,9 +45,9 @@ recipes (parishes/recipes/<diocese>/<key>.json) + evidence rows
   (website/OCR), `GAMEPLAN.md` (everything else). Don't start a fourth.
 - Commit to `main`; push with `git -c push.negotiate=true push origin main`.
   Bots push to `main` constantly — pull/rebase before pushing.
-- Tests: `python -m pytest -q` (≈1,337 pass). Tests change `Bulletins/` and
-  `parishes/retry_queue.json` — run `git checkout -- Bulletins parishes/retry_queue.json`
-  afterwards, never commit those changes by accident.
+- Tests: `python -m pytest -q` (≈1,355 pass, ~40 s). Since 02/12 they no
+  longer write into `Bulletins/` or `parishes/retry_queue.json`; still check
+  `git status` before committing.
 
 ## 3. Where things stand (02/12/2026, harvest week 29/11/2026)
 

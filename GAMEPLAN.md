@@ -300,11 +300,18 @@ OCR
 Workflows and repo hygiene
 16. Tests that write into the repo (`Bulletins/events/*`, `retry_queue.json`)
     must use temp dirs.
+    **Done 02/12**: conftest sends the retry queue to a temp dir; the H1
+    test no longer writes Bulletins/events. The suite leaves the tree clean.
 17. Remove version-pin tests so a pin can never throw away a harvest again.
+    **Done 02/12**: the two extension-version pins are now format checks.
 18. Internal `.md` files in `docs/` (GROK_PLAN, AUDIT …) are published on
     parishpress.ie — move them out of `docs/` or exclude `*.md` from `_site`.
+    **Done 02/12**: deploy deletes every `*.md` from `_site` (13 files).
 19. `requirements.txt`: drop duplicates (PyPDF2, schedule,
     google-generativeai listed twice); move to `pypdf` and `google-genai`.
+    **Duplicates dropped 02/12**; `requirements-dev.txt` pinned a
+    types-setuptools version that does not exist (fixed). The move to `pypdf`
+    / `google-genai` touches the OCR code — left for the OCR work.
 20. Split `replay_recipe` (1,145 lines) into step handlers; one date module
     instead of 186 date functions; page templates out of Python strings.
 21. Chrome extension: inject scripts on demand (not `<all_urls>`), a
@@ -312,6 +319,11 @@ Workflows and repo hygiene
     for auto-updates, refuse brittle selectors before push.
 22. Upgrade actions off Node 20 (`checkout@v5`, `setup-python@v6`, …) before
     GitHub removes it.
+    **Partly done 02/12**: checkout@v5, setup-python@v6, setup-node@v5 in
+    every workflow. Still on Node 20: upload/download-artifact@v4, cache@v4,
+    upload-pages-artifact@v3, deploy-pages@v4, action-gh-release@v1 — check
+    each new major's breaking changes (e.g. upload-pages-artifact v4 drops
+    dotfiles) before bumping.
 
 - 30/11/2026 — (1) `openai==1.54.3` crashed with httpx>=0.28 (`Client.__init__() got an unexpected keyword argument 'proxies'`), so Groq, GitHub Models and OpenAI OCR never ran; now `openai>=1.55.3,<2`. (2) New `.github/workflows/run-reports.yml` saves each harvest/OCR/deploy/test run's result, warnings/errors and failed-step log to the `ops-reports` branch so Claude can read run results with git. (3) `.github/ocr-now.txt` push reruns OCR; an optional `skip_providers:` line switches providers off for that one run only.
 - 30/11/2026 — Harvest/OCR flow repair (branch `fix/harvest-ocr-flow-2026-11-30`). (1) OCR Tier-0 text no longer dies on one bad PyPDF2 page — that froze Ardagh, Armagh, Clogher, Cork & Ross and Dublin viewers on 22/11. PyMuPDF text is preferred (PyPDF2 split "cof fee", "1 1am" and glued "4thDecember"). Printed headings come from font size / bold capitals. (2) `mistralai` was pinned at 1.0.3, which has no OCR endpoint, so every Mistral call failed; now >=1.5.1, and scanned pages go to Mistral as a sub-PDF (cap 80 pages with a key). Tesseract can no longer overwrite a page that reads as better words. (3) Cleanup keeps Irish mutations (tAifreann, i dTeach), brands and Mc/Mac names; fixes superscript ordinals, letter-spaced headings and space-before-punctuation. (4) Parish pages were only written for 7 dioceses (hand-written name table); now all 25. (5) Skipped parishes with a real website are searched every Sunday (`harvester/site_discovery.py`: WordPress media, start page, newsletter pages one click away; date evidence required). Placeholder recipes are no longer replayed as fake "wrong file" failures. Failed trained recipes get the same search. (6) OCR workflow: single-parish runs skip cleanly instead of failing red; OCR runs are queued. Not live until merged and the next Sunday harvest + OCR + Pages run are checked.
