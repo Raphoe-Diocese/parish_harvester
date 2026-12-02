@@ -1,14 +1,15 @@
-# Run tests — run 46955540053
+# Run tests — run 46955626217
 
-- Title: Site look batch 5: Haggardstown, Termonfechin, OLQP pastoral area, Ar…
-- Event: push · branch main · commit 27005918
-- Started: 2026-12-02T19:45:12Z · updated: 2026-12-02T19:45:42Z
+- Title: Site look batch 6: Killeeshil, Newbridge (St Trea's), Cill Chluana, D…
+- Event: push · branch main · commit 5848049a
+- Started: 2026-12-02T19:45:37Z · updated: 2026-12-02T19:47:34Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46955540053
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46955626217
 
 ## Jobs
 
 - test: cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
