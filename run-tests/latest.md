@@ -1,10 +1,10 @@
-# Run tests — run 46914400025
+# Run tests — run 46923972468
 
-- Title: Find more: try the scanner's current file when a recipe returns a sta…
-- Event: push · branch main · commit c34c48ae
-- Started: 2026-12-02T15:25:29Z · updated: 2026-12-02T15:28:00Z
+- Title: Archive: first copy of week 29/11 to Google Drive
+- Event: push · branch main · commit bec07e08
+- Started: 2026-12-02T16:16:06Z · updated: 2026-12-02T16:18:31Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46914400025
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46923972468
 
 ## Jobs
 
