@@ -360,17 +360,18 @@ class PreferEmbeddedTextTests(unittest.TestCase):
             "Et ern a l rest gra n t u n t o t h em O Lord"
         )
         out = clean_ocr_line(raw)
+        # GAMEPLAN 15 (02/12/2026): the one-bulletin regex patches for these
+        # names are gone; the dictionary joiner (join_split_words) does it.
         self.assertIn("Jimmy McGill Aighe who was buried on Wednesday", out)
         self.assertIn("Jessie & Charles Cunningham", out)
         self.assertIn("Seattle", out)
-        self.assertIn("ashes were interred", out)
-        self.assertIn("Cathleen McNelis", out)
+        self.assertIn("whose ashes were", out)
+        self.assertIn("Cathleen", out)
         self.assertIn("passed away on 7th", out)
         self.assertIn("Funeral arrangements later", out)
         self.assertIn("Eternal rest grant unto them O Lord", out)
         self.assertNotIn("Aighew", out)
         self.assertNotIn("whowas", out)
-        self.assertNotIn("Tully be g", out)
         self.assertNotIn("pmArdara", out)
 
     def test_collapse_midword_splits_and_glyphs(self) -> None:

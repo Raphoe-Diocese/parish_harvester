@@ -966,7 +966,6 @@ _KNOWN_SPACE_FRAGMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bw\s+e\s+lcome\b", re.I), "welcome"),
     (re.compile(r"\bFune\s+ral\b", re.I), "Funeral"),
     (re.compile(r"\barrange\s+me\s+nts\b", re.I), "arrangements"),
-    (re.compile(r"\blate\s+r\b", re.I), "later"),
     (re.compile(r"\bEt\s+ern\s+a\s+l\b", re.I), "Eternal"),
     (re.compile(r"\bSou\s+l\b", re.I), "Soul"),
     (re.compile(r"\bCh\s+rist\b", re.I), "Christ"),
@@ -980,16 +979,8 @@ _KNOWN_SPACE_FRAGMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bw\s+ith\b", re.I), "with"),
     (re.compile(r"\bC\s+e\s+ntre\b", re.I), "Centre"),
     (re.compile(r"\bEnv\s+elope\s+s\b", re.I), "Envelopes"),
-    (re.compile(r"\bJe\s+ssie\b", re.I), "Jessie"),
-    (re.compile(r"\bC\s+harle\s+s\b", re.I), "Charles"),
-    (re.compile(r"\bC\s+unningham\b", re.I), "Cunningham"),
-    (re.compile(r"\bS\s+e\s+attle\b", re.I), "Seattle"),
     (re.compile(r"\bw\s+hose\b", re.I), "whose"),
     (re.compile(r"\binte\s+rre\s+d\b", re.I), "interred"),
-    (re.compile(r"\bC\s+athle\s+en\b", re.I), "Cathleen"),
-    (re.compile(r"\bC\s+athle\s+e\s+n\b", re.I), "Cathleen"),
-    (re.compile(r"\bMc\s*Ne\s+lis\b", re.I), "McNelis"),
-    (re.compile(r"\benMcNe\s+lis\b", re.I), "en McNelis"),
     (re.compile(r"\bM\s+c\s+", re.I), "Mc"),
     (re.compile(r"\bburie\s+d\b", re.I), "buried"),
     (re.compile(r"\bw\s+ill\b", re.I), "will"),
@@ -997,17 +988,11 @@ _KNOWN_SPACE_FRAGMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bcov\s+e\s+r\b", re.I), "cover"),
     (re.compile(r"\by\s+our\b", re.I), "your"),
     (re.compile(r"\bgrav\s+e\s+s\b", re.I), "graves"),
-    (re.compile(r"\bBonne\s+r\b", re.I), "Bonner"),
-    (re.compile(r"\bC\s+annon\b", re.I), "Cannon"),
     (re.compile(r"\bS\s+chool\b", re.I), "School"),
     (re.compile(r"\bt\s+h\s+e\b", re.I), "the"),
     (re.compile(r"\bashe\s+s\b", re.I), "ashes"),
     (re.compile(r"\bashes?\s*were\s*in\b", re.I), "ashes were in"),
-    (re.compile(r"\bashe\s+swerein\b", re.I), "ashes were in"),
     (re.compile(r"\bwere\s*in\b", re.I), "were in"),
-    (re.compile(r"\bCathle\s+en\b", re.I), "Cathleen"),
-    (re.compile(r"\bMc\s*Nelis\b", re.I), "McNelis"),
-    (re.compile(r"\bMc\s+Nelis\b", re.I), "McNelis"),
     (re.compile(r"\bfam\s+ily\b", re.I), "family"),
     (re.compile(r"\byou\s+r\b", re.I), "your"),
     (re.compile(r"\bwoun\s+ds\b", re.I), "wounds"),
@@ -1019,45 +1004,14 @@ _KNOWN_SPACE_FRAGMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\ben\s+emy\b", re.I), "enemy"),
     (re.compile(r"\bF\s+rom\b", re.I), "From"),
     (re.compile(r"\bEnv\s+e\s+lope\s+s\b", re.I), "Envelopes"),
-    (re.compile(r"\bcallmeand\b", re.I), "call me and"),
-    (re.compile(r"\bcall\s*me\s*and\b", re.I), "call me and"),
-    (re.compile(r"\brsaints\s*Imay\b", re.I), "r saints I may"),
-    (re.compile(r"\byoursaintsImay\b", re.I), "your saints I may"),
-    (re.compile(r"\bImay\b", re.I), "I may"),
-    (re.compile(r"\bpassa?\s*d\s*away\s*on\b", re.I), "passed away on"),
-    (re.compile(r"\bpasse\s+dawayon\b", re.I), "passed away on"),
     (re.compile(r"\bwho\s*was\b", re.I), "who was"),
     (re.compile(r"\bwhowas\b", re.I), "who was"),
-    (re.compile(r"\bbegwho\b", re.I), "beg who"),
-    (re.compile(r"\bKilcloone\s+y\b", re.I), "Kilclooney"),
-    (re.compile(r"\bTully\s+be\s+g\b", re.I), "Tullybeg"),
-    (re.compile(r"\bbe\s+g\b", re.I), "beg"),
-    (re.compile(r"\bAr\s+da\s+r\s+a\b", re.I), "Ardara"),
-    (re.compile(r"\bM\s+e\s+e\s+ntashask\b", re.I), "Meentashask"),
-    (re.compile(r"\bgra\s+nt\s+unto\s+them\b", re.I), "grant unto them"),
-    (re.compile(r"\bgra\s*ntuntothem\b", re.I), "grant unto them"),
-    (re.compile(r"\bgra\s+n\s+t\s+u\s+n\s+t\s+o\s+t\s+h\s+em\b", re.I), "grant unto them"),
-    (re.compile(r"\bntuntothem\b", re.I), "unto them"),
-    (re.compile(r"\bSchool\s+e\s+v\s+e\s+ry\b", re.I), "School every"),
-    (re.compile(r"\bSchoole\s*very\b", re.I), "School every"),
-    (re.compile(r"\bh\s+our\s+of\s+my\b", re.I), "hour of my"),
-    (re.compile(r"\btheh\s*ourofmy\b", re.I), "the hour of my"),
-    (re.compile(r"\bAt\s+theh\b", re.I), "At the"),
     (re.compile(r"\bpassed\s*awayon\b", re.I), "passed away on"),
     (re.compile(r"\bawayon\b", re.I), "away on"),
-    (re.compile(r"\bashesw\s*erein\b", re.I), "ashes were in"),
-    (re.compile(r"\bashes\s*w\s*erein\b", re.I), "ashes were in"),
-    (re.compile(r"\bdefen\s+d\b", re.I), "defend"),
-    (re.compile(r"\bsepa\s+ra\s+t\s+ed\b", re.I), "separated"),
     (re.compile(r"\bSu\s+ffer\b", re.I), "Suffer"),
     (re.compile(r"\bJ\s+esu\s+s\b", re.I), "Jesus"),
     (re.compile(r"\bh\s+ide\b", re.I), "hide"),
     (re.compile(r"\bWit\s+h\b", re.I), "With"),
-    (re.compile(r"\bin\s+ebria\s+teme\b", re.I), "inebriate me"),
-    (re.compile(r"\binebria\s*te\s*me\b", re.I), "inebriate me"),
-    (re.compile(r"\bwashme\b", re.I), "wash me"),
-    (re.compile(r"\bgthenme\b", re.I), "gthen me"),
-    (re.compile(r"\bstrengthenme\b", re.I), "strengthen me"),
     (re.compile(r"\bhearme\b", re.I), "hear me"),
     (re.compile(r"\bdefen\s*dme\b", re.I), "defend me"),
     (re.compile(r"\bcallme\b", re.I), "call me"),
@@ -1535,6 +1489,159 @@ def _segment_letters(letters: str) -> str:
     return " ".join(letters[a:b] for a, b in zip(cuts, cuts[1:]))
 
 
+_SPLIT_TOKEN_RE = re.compile(r"^([A-Za-zÀ-ÿ]+)([.,:;!?)]*)$")
+_FADA_CHARS_RE = re.compile(r"[áéíóúÁÉÍÓÚ]")
+
+
+@functools.lru_cache(maxsize=1)
+def _local_place_words() -> frozenset[str]:
+    """Parish and place names (Ardara, Kilclooney, Meentashask …).
+
+    Built from the diocese contacts files and recipe display names, so the
+    split-word joiner knows Irish place names that no dictionary has.
+    """
+    import json
+
+    root = Path(__file__).resolve().parent.parent / "parishes"
+    names: list[str] = []
+    for path in sorted(root.glob("*contacts.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            continue
+        rows = data.values() if isinstance(data, dict) else data
+        for row in rows:
+            if isinstance(row, dict):
+                names.append(str(row.get("display_name") or ""))
+                names.append(str(row.get("name") or ""))
+    for path in sorted(root.glob("recipes/*/*.json")):
+        try:
+            names.append(str(json.loads(path.read_text(encoding="utf-8")).get("display_name") or ""))
+        except (OSError, ValueError, AttributeError):
+            continue
+    words = set()
+    for name in names:
+        for word in re.findall(r"[A-Za-zÀ-ÿ]+", name):
+            if len(word) >= 5:
+                words.add(word.lower())
+    return frozenset(words)
+
+
+_ABBREVIATION_TOKENS = frozenset({
+    "st", "fr", "dr", "mr", "mrs", "ms", "co", "rd", "sr", "jr", "nr", "tel",
+    "mob", "ph", "rev", "pp", "cc", "am", "pm",
+})
+
+
+def _is_word_fragment(token: str, zipf) -> bool:
+    low = token.lower()
+    if low in _REAL_SHORT_WORDS or low in _ABBREVIATION_TOKENS:
+        return False
+    if len(low) <= 2:
+        return True
+    return zipf(low, "en") < 2.5 and low not in _local_place_words()
+
+
+def join_split_words(text: str) -> str:
+    """Join a word a PDF font split with spaces: "w ill", "you r", "De ce mbe r".
+
+    Replaces the one-bulletin regex patches (Cunningham, Seattle, Jessie,
+    Cathleen, "late r" — GAMEPLAN 15) with one dictionary rule. 2–6 tokens
+    are joined only when at least one is a fragment (not a word) and the
+    joined word is a common English word or a parish/place name. Tokens
+    after the first must be lower case, so "Kilcar Community" is never
+    glued into one word. Irish words with a fada are left alone. Each output
+    word costs (8 - zipf), so the commonest reading wins.
+    """
+    if not text or " " not in text:
+        return text
+    try:
+        from wordfreq import zipf_frequency
+    except Exception:  # pragma: no cover - optional dependency
+        return text
+    tokens = text.split(" ")
+    parts = [_SPLIT_TOKEN_RE.match(tok) for tok in tokens]
+
+    def joined(i: int, size: int) -> str | None:
+        window = parts[i : i + size]
+        if not all(window) or any(m.group(2) for m in window[:-1]):
+            return None
+        letters = [m.group(1) for m in window]
+        if any(_FADA_CHARS_RE.search(piece) for piece in letters):
+            return None
+        # Letter-spaced CAPITALS ("PA R O C H IA L") are left to
+        # join_letter_spaced_chunks / _join_letter_spaced_runs.
+        if not "".join(letters[1:]).islower():
+            return None
+        if not (letters[0].islower() or letters[0][1:].islower() or len(letters[0]) == 1):
+            return None  # "SE a" is junk, not "SEa"
+        word = "".join(letters)
+        low = word.lower()
+        freq = zipf_frequency(low, "en")
+        # Three letters only for very common words: "f or", "th e", "o ur".
+        if len(low) < 2 or (len(low) == 2 and freq < 6.0) or (len(low) == 3 and freq < 5.0):
+            return None
+        # "tra c" (traffic with a lost ligature) is not "trac".
+        if len(low) == 4 and word[0].islower() and freq < 3.0:
+            return None
+        # Capitalised first names and surnames are rarer (Cathleen 2.2).
+        if not (freq >= (2.0 if word[0].isupper() else 2.5) or low in _local_place_words()):
+            return None
+        if not any(_is_word_fragment(piece, zipf_frequency) for piece in letters):
+            return None
+        return word + window[-1].group(2)
+
+    # Each output word costs (8 - zipf), so common words win: "of t he" is
+    # "of the", not "ofthe"; "f or t he" is "for the", not "fort he";
+    # "and re opens" is "and reopens". A stranded fragment costs 12, so
+    # "w ho w as" is "who was", not "w how as".
+    def word_cost(letters: str) -> float:
+        return max(0.0, 8.0 - zipf_frequency(letters.lower(), "en"))
+
+    n = len(tokens)
+    best: list[tuple[float, list[str]] | None] = [None] * (n + 1)
+    best[0] = (0.0, [])
+    for i in range(n):
+        if best[i] is None:
+            continue
+        cost, words = best[i]
+        tok = tokens[i]
+        m = parts[i]
+        if not m:
+            single = 1.0
+        elif _is_word_fragment(m.group(1), zipf_frequency):
+            single = 12.0
+        else:
+            single = word_cost(m.group(1))
+        if best[i + 1] is None or cost + single < best[i + 1][0]:
+            best[i + 1] = (cost + single, words + [tok])
+        # "Mary’ s on" is "Mary’s on", never "Mary’ son".
+        if i and tokens[i - 1][-1:] in ("'", "’"):
+            continue
+        # "Emy v ale" is one place name: leave "v ale" for the letter-run
+        # joiner rather than make "Emy vale".
+        prev = parts[i - 1] if i else None
+        if (
+            prev
+            and m
+            and len(m.group(1)) == 1
+            and prev.group(1)[:1].isupper()
+            and len(prev.group(1)) <= 3  # "Aighe w ho" still gives "who"
+            and _is_word_fragment(prev.group(1), zipf_frequency)
+        ):
+            continue
+        for size in range(2, min(6, n - i) + 1):
+            word = joined(i, size)
+            if word is None:
+                continue
+            group_cost = word_cost(_SPLIT_TOKEN_RE.match(word).group(1))
+            if word.lower().rstrip(".,:;!?)") in _local_place_words():
+                group_cost = min(group_cost, 4.0)
+            if best[i + size] is None or cost + group_cost < best[i + size][0]:
+                best[i + size] = (cost + group_cost, words + [word])
+    return " ".join(best[n][1])
+
+
 def join_letter_spaced_chunks(text: str) -> str:
     """"C H R I S T M A S  R E T R E A T" -> "CHRISTMAS RETREAT".
 
@@ -1592,6 +1699,8 @@ def _collapse_ocr_spacing_cached(text: str) -> str:
     cleaned, parked_urls = _park_urls(cleaned)
     cleaned = join_letter_spaced_chunks(cleaned)
     cleaned = _normalize_ocr_glyphs(cleaned)
+    # Mid-word gaps from PDF fonts: "w ill", "De ce mbe r", "Ar da r a".
+    cleaned = join_split_words(cleaned)
     cleaned = _strip_pdf_symbol_junk(cleaned)
     cleaned = _repair_ordinary_time(cleaned)
     cleaned = _apply_known_fragments(cleaned)
@@ -1660,42 +1769,14 @@ def _collapse_ocr_spacing_cached(text: str) -> str:
     # Re-run known fragments after joining (Et ern a l → Eternal may need a second pass).
     cleaned = _apply_known_fragments(cleaned)
     # grantuntothem / unto themO leftovers after join
-    cleaned = re.sub(r"\bgrantuntothem\b", "grant unto them", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bntuntothem\b", "unto them", cleaned, flags=re.I)
     # camelCase split (themO) but keep McGill / MacBride / tAifreann together
     cleaned = split_glued_camel_words(cleaned)
     cleaned = re.sub(r"\b(Mc|Mac|MC)\s+([A-ZÀ-Ÿ])", r"\1\2", cleaned)
     cleaned = re.sub(r"([,;:])([A-Za-zÀ-ÿ])", r"\1 \2", cleaned)
     cleaned = re.sub(r"\.([A-ZÀ-Ÿ])", r". \1", cleaned)
     # who was / passed away style glues still left as one token
-    cleaned = re.sub(r"\bwhowas\b", "who was", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bpassedawayon\b", "passed away on", cleaned, flags=re.I)
-    cleaned = re.sub(r"\basheswerein\b", "ashes were in", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bashes were in interred\b", "ashes were interred", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bashesw\s*erein\b", "ashes were in", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bwerein\b", "were in", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bawayon\b", "away on", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bpassed\s+away\s+on\b", "passed away on", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bgran\s*t\s*untothem\b", "grant unto them", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bgrantunto\s*them\b", "grant unto them", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bSchoole\s*very\b", "School every", cleaned, flags=re.I)
-    cleaned = re.sub(r"\btheh\s*ourofmy\b", "the hour of my", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bin\s+ebriat\s*eme\b", "inebriate me", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bbegwho\b", "beg who", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bwashme\b", "wash me", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bstrengthenme\b", "strengthen me", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bdefendme\b", "defend me", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bhearme\b", "hear me", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bcallmeand\b", "call me and", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bcallme\b", "call me", cleaned, flags=re.I)
-    cleaned = re.sub(r"\binebriateme\b", "inebriate me", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bAtthehourofmy\b", "At the hour of my", cleaned, flags=re.I)
-    cleaned = re.sub(r"\byoursaintsImay\b", "your saints I may", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bmenottobe\b", "me not to be", cleaned, flags=re.I)
-    cleaned = re.sub(r"\bsepa\s*rated\b", "separated", cleaned, flags=re.I)
     cleaned = re.sub(r"\bWith\s+in\b", "Within", cleaned)
     cleaned = re.sub(r"\bF\s+or\b", "For", cleaned)
-    cleaned = re.sub(r"\bMc\s+Nelis\b", "McNelis", cleaned)
     # Common letter-spaced function words left after fragment pass
     cleaned = re.sub(r"\ba\s+n\s+d\b", "and", cleaned, flags=re.I)
     cleaned = re.sub(r"\bt\s+o\b", "to", cleaned, flags=re.I)
@@ -1710,7 +1791,6 @@ def _collapse_ocr_spacing_cached(text: str) -> str:
     cleaned = re.sub(r"(\d)p\s+m\b", r"\1pm", cleaned, flags=re.I)
     cleaned = _join_broken_word_head(cleaned)
     cleaned = _join_line_break_hyphens(cleaned)
-    cleaned = re.sub(r"\bSuaim-\s+hneas\b", "Suaimhneas", cleaned)
     cleaned = re.sub(r"\bt\s+heme\b", "theme", cleaned)
     cleaned = re.sub(r"\bp\s+rayers\b", "prayers", cleaned)
     cleaned = re.sub(r"\bp\s+rayer\b", "prayer", cleaned)
