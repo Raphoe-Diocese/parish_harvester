@@ -1,10 +1,10 @@
-# Harvest kildress — run 46955384061
+# Harvest kildress — run 46989214579
 
 - Title: Harvest kildress
-- Event: workflow_dispatch · branch main · commit 0b15de1c
-- Started: 2026-12-02T19:44:23Z · updated: 2026-12-02T19:49:00Z
+- Event: workflow_dispatch · branch main · commit 7b59dbdb
+- Started: 2026-12-02T22:52:01Z · updated: 2026-12-02T22:56:25Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46955384061
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46989214579
 
 ## Jobs
 
