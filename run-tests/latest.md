@@ -1,17 +1,14 @@
-# Run tests — run 46976684153
+# Run tests — run 46976721484
 
-- Title: HANDOVER: log dated-pin rework batches 3-5
-- Event: push · branch main · commit 975805ab
-- Started: 2026-12-02T21:39:29Z · updated: 2026-12-02T21:39:45Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46976684153
+- Title: Killeeshil: harvest parishofkilleeshil.com newest bulletin via wp-jso…
+- Event: push · branch main · commit 320f7011
+- Started: 2026-12-02T21:39:42Z · updated: 2026-12-02T21:42:08Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46976721484
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
