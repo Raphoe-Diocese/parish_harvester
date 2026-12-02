@@ -1,10 +1,10 @@
-# Run tests — run 46873371854
+# Run tests — run 46873570277
 
-- Title: Tests: freeze dated-pin recipes (GAMEPLAN E4); HANDOVER log for 02/12…
-- Event: push · branch main · commit 777d736f
-- Started: 2026-12-02T11:39:35Z · updated: 2026-12-02T11:41:03Z
+- Title: Derry: re-make page-one preview under the 190 KB cap (272 KB -> 157 KB)
+- Event: push · branch main · commit 3ee0a583
+- Started: 2026-12-02T11:40:47Z · updated: 2026-12-02T11:42:11Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46873371854
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46873570277
 
 ## Jobs
 
