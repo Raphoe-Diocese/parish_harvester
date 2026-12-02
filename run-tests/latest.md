@@ -1,14 +1,15 @@
-# Run tests — run 46953121295
+# Run tests — run 46953377834
 
-- Title: Website finder: Frank's 29/10 list of 396 parish sites goes to the sc…
-- Event: push · branch main · commit d4f38067
-- Started: 2026-12-02T19:32:44Z · updated: 2026-12-02T19:34:19Z
+- Title: Site look for the gameplan thread: diocese directories + 237 sites fr…
+- Event: push · branch main · commit b068eada
+- Started: 2026-12-02T19:34:02Z · updated: 2026-12-02T19:36:28Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46953121295
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46953377834
 
 ## Jobs
 
 - test: cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
