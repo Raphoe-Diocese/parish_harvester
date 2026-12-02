@@ -10,10 +10,10 @@
   },
   "action_counts": {
     "ok": 513,
-    "skip": 726,
+    "skip": 727,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 40
+    "investigate": 39
   },
   "parishes": [
     {
@@ -20773,32 +20773,27 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/haggardstownandblackrock.json",
       "recipe": {
-        "start_url": "https://www.hbp.ie/parish-bulletin/",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "pdf_download_list",
-        "status": "",
-        "skip": false,
+        "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=37",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "02/12/2026 Facebook-only hunt: own site hbp.ie (Parish of Haggardstown & Blackrock), /parish-bulletin/ lists PDFs newest first: Parish-Bulletin-Sun-29th-Nov-26.pdf (2-digit year)."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-02"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-09-29"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
+      "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026)."
     },
     {
       "parish_key": "halstonstreet",
@@ -39972,10 +39967,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "investigate",
-      "suggested_reason": ""
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "tullaroan",
