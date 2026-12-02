@@ -1,23 +1,25 @@
 {
-  "version": 6,
+  "version": 7,
   "parish_key": "mohill",
   "display_name": "Mohill (includes Fenagh & Gortletteragh)",
   "diocese": "ardagh",
-  "start_url": "https://mohillparish.ie/newsletter-7th-november-2026/",
+  "start_url": "https://mohillparish.ie/newsletter/",
   "site_type": "http_scrape_newest_html",
   "playbook_type": "html_text_bulletin",
   "post_slug_patterns": [
-    "newsletter-"
+    "newsletter-",
+    "sunday-of-",
+    "-2026/"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-11-13",
+  "recorded_date": "2026-12-02",
   "example_url": "https://mohillparish.ie/newsletter-7th-november-2026/",
   "steps": [
     {
       "action": "goto",
-      "url": "https://mohillparish.ie/newsletter-7th-november-2026/"
+      "url": "https://mohillparish.ie/newsletter/"
     },
     {
       "action": "print_to_pdf",
@@ -25,14 +27,13 @@
     }
   ],
   "operator_notes": [
+    "02/12/2026: was http_scrape_newest_html pinned to https://mohillparish.ie/newsletter-7th-november-2026/ (stuck on one week). Now http_scrape_newest_html from https://mohillparish.ie/newsletter/. Site look 02/12: /newsletter/ now lists every week up to first-sunday-of-advent-29th-november-2026 (that slug has no 'newsletter-'). Score dated slugs, print the newest post.",
     "13/11/2026: wp-json newest is newsletter-7th-november-2026 (published 10/11). newsletter-8th-november-2026 is 404. Pin the 7th HTML page + print_to_pdf so listing/print hang loses.",
     "02/11/2026: /newsletter/ HTML archive lagged. WP pages API is truth.",
     "Page text includes Mohill + Fenagh + Gortletteragh — harvest once here."
   ],
   "do_not": [
     "Do not harvest Fenagh or Gortletteragh separately from this file.",
-    "Do not invent newsletter-8th-november-2026 — that slug 404s.",
-    "Do not pin newsletter-1st-november-2026 or older.",
     "Do not remove skip_listing_nav."
   ],
   "bulletin_layout": {

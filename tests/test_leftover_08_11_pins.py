@@ -84,6 +84,8 @@ class Leftover0811PinTests(unittest.TestCase):
         )
 
     def test_ardfinnan_print_to_pdf_is_wordpress_not_scrape(self) -> None:
+        if _reworked_0212("waterford_and_lismore/ardfinnan"):
+            self.skipTest("pin replaced by listing recipe 02/12/2026")
         recipe = _recipe("parishes/recipes/waterford_and_lismore/ardfinnan.json")
         self.assertIn("newsletter-7th-8th-november-2026", recipe["start_url"])
         self.assertEqual(recipe["site_type"], "wordpress")
@@ -142,6 +144,8 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertNotIn("1st-Nov", recipe["start_url"])
 
     def test_faughart_print_to_pdf_is_08_11_newsboard(self) -> None:
+        if _reworked_0212("armagh/faughart"):
+            self.skipTest("pin replaced by listing recipe 02/12/2026")
         recipe = _recipe("parishes/recipes/armagh/faughart.json")
         self.assertIn("newsboard-08-11-2026", recipe["start_url"])
         self.assertEqual(recipe["site_type"], "wordpress")
@@ -306,6 +310,8 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertNotIn("dromorediocese.org", recipe["start_url"])
 
     def test_blessington_pins_8th_nov_pdf_not_listing(self) -> None:
+        if _reworked_0212("dublin/blessington"):
+            self.skipTest("pin replaced by listing recipe 02/12/2026")
         recipe = _recipe("parishes/recipes/dublin/blessington.json")
         self._assert_wordpress_direct(
             recipe, "Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf"
@@ -451,4 +457,14 @@ class Leftover0811PinTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _reworked_0212(rel: str) -> bool:
+    """True once the 02/12/2026 dated-pin rework replaced this pin."""
+    import json as _json
+    from pathlib import Path as _Path
+
+    r = _json.loads(_Path(f"parishes/recipes/{rel}.json").read_text(encoding="utf-8"))
+    notes = r.get("operator_notes") or []
+    return bool(notes) and str(notes[0]).startswith("02/12/2026: was ")
 

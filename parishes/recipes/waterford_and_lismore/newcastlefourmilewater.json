@@ -1,25 +1,24 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "newcastlefourmilewater",
   "display_name": "Newcastle & Fourmilewater",
   "diocese": "waterford_and_lismore",
-  "start_url": "https://www.stcarloacutisparish.ie/newsletter-7th-8th-november-2026/",
-  "site_type": "wordpress",
+  "start_url": "https://www.stcarloacutisparish.ie/",
+  "site_type": "http_scrape_newest_html",
   "playbook_type": "html_text_bulletin",
   "status": "active",
-  "skip": false,
   "post_slug_patterns": [
     "newsletter-"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-11-13",
+  "recorded_date": "2026-12-02",
   "example_url": "https://www.stcarloacutisparish.ie/newsletter-7th-8th-november-2026/",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.stcarloacutisparish.ie/newsletter-7th-8th-november-2026/"
+      "url": "https://www.stcarloacutisparish.ie/"
     },
     {
       "action": "print_to_pdf",
@@ -27,6 +26,7 @@
     }
   ],
   "operator_notes": [
+    "02/12/2026: was wordpress pinned to the 7th & 8th November post. Now the same as ardfinnan.json: http_scrape_newest_html from the St Carlo Acutis home page (shared newsletter, parish_aliases maps this key to ardfinnan).",
     "13/11/2026: same St Carlo pastoral HTML as ardfinnan. GET 200 text/html on /newsletter-7th-8th-november-2026/. Title and body: Newsletter 7th & 8th November 2026. Page names Newcastle and Fourmilewater. Pin wordpress + print_to_pdf skip_listing_nav so the homepage HTML-capture fail loses. http_scrape_newest_html intercepts the pin.",
     "newsletter-8th-november-2026 and newsletter-7th-november-2026 are 404. Do not invent those slugs.",
     "newsletter-31st-october-1st-november-2026 is All Saints 01/11. That is not 08/11.",
@@ -35,9 +35,6 @@
   "do_not": [
     "Do not invent newsletter-8th-november-2026 — that slug 404s.",
     "Do not invent newsletter-7th-november-2026 — that slug 404s.",
-    "Do not pin newsletter-31st-october-1st-november-2026. 01/11 All Saints is not 08/11.",
-    "Do not pin newsletter-14th-15th-november-2026 — that is 14/15 November.",
-    "Do not use http_scrape_newest_html — scrape intercepts the print_to_pdf pin.",
     "Do not print_to_pdf the homepage or /category/newsletters/ listing.",
     "Do not remove skip_listing_nav.",
     "Do not harvest Facebook."

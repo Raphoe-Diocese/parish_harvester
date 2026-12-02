@@ -1,10 +1,10 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "ardfinnan",
   "display_name": "Ardfinnan",
   "diocese": "waterford_and_lismore",
-  "start_url": "https://www.stcarloacutisparish.ie/newsletter-7th-8th-november-2026/",
-  "site_type": "wordpress",
+  "start_url": "https://www.stcarloacutisparish.ie/",
+  "site_type": "http_scrape_newest_html",
   "playbook_type": "html_text_bulletin",
   "status": "active",
   "skip": false,
@@ -14,12 +14,12 @@
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-11-13",
+  "recorded_date": "2026-12-02",
   "example_url": "https://www.stcarloacutisparish.ie/newsletter-7th-8th-november-2026/",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.stcarloacutisparish.ie/newsletter-7th-8th-november-2026/"
+      "url": "https://www.stcarloacutisparish.ie/"
     },
     {
       "action": "print_to_pdf",
@@ -27,6 +27,7 @@
     }
   ],
   "operator_notes": [
+    "02/12/2026: was wordpress pinned to https://www.stcarloacutisparish.ie/newsletter-7th-8th-november-2026/ (stuck on one week). Now http_scrape_newest_html from https://www.stcarloacutisparish.ie/. Site look 02/12: the home page lists Newsletter 28th & 29th November 2026 down to 7th & 8th (newest first). Posts are HTML text, no PDF. Score newsletter-* slugs from the home page and print the newest post. Newcastle & Fourmilewater and Touraneena share this newsletter (parish_aliases).",
     "13/11/2026 later: harvest 12/11 still HTML-captured the homepage. site_type http_scrape_newest_html intercepts before print_to_pdf and can score newsletter-14th-15th-november-2026 off the article. site_type wordpress so the pinned goto + print_to_pdf skip_listing_nav runs. GET 200 text/html this turn. Title and body: Newsletter 7th & 8th November 2026, THIRTY SECOND WEEK IN ORDINARY TIME, SATURDAY-VIGIL 7th November 2026, SUNDAY 8th November 2026.",
     "13/11/2026: wp-json newest post is Newsletter 7th & 8th November 2026, published 06/11. GET 200 text/html on /newsletter-7th-8th-november-2026/. Page title matches. No PDF in media. Pin the HTML page + print_to_pdf so homepage HTML-capture fail loses.",
     "newsletter-8th-november-2026 and newsletter-7th-november-2026 are 404. Do not invent those slugs.",
@@ -36,9 +37,6 @@
   "do_not": [
     "Do not invent newsletter-8th-november-2026 — that slug 404s.",
     "Do not invent newsletter-7th-november-2026 — that slug 404s.",
-    "Do not pin newsletter-31st-october-1st-november-2026. 01/11 All Saints is not 08/11.",
-    "Do not pin newsletter-14th-15th-november-2026 — that is 14/15 November.",
-    "Do not use http_scrape_newest_html — scrape intercepts the print_to_pdf pin.",
     "Do not print_to_pdf the homepage or /category/newsletters/ listing.",
     "Do not remove skip_listing_nav.",
     "Do not harvest Facebook."

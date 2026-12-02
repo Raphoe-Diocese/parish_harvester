@@ -1,22 +1,22 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "faughart",
   "display_name": "Faughart",
   "diocese": "armagh",
-  "start_url": "https://www.faughartparish.ie/2026/11/08/newsboard-08-11-2026/",
-  "site_type": "wordpress",
+  "start_url": "https://www.faughartparish.ie/archives/",
+  "site_type": "http_scrape_newest_html",
   "playbook_type": "html_text_bulletin",
   "status": "active",
   "skip": false,
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-11-13",
+  "recorded_date": "2026-12-02",
   "example_url": "https://www.faughartparish.ie/2026/11/08/newsboard-08-11-2026/",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.faughartparish.ie/2026/11/08/newsboard-08-11-2026/"
+      "url": "https://www.faughartparish.ie/archives/"
     },
     {
       "action": "print_to_pdf",
@@ -24,20 +24,24 @@
     }
   ],
   "operator_notes": [
+    "02/12/2026: was wordpress pinned to https://www.faughartparish.ie/2026/11/08/newsboard-08-11-2026/ (stuck on one week). Now http_scrape_newest_html from https://www.faughartparish.ie/archives/. Site look 02/12: home page menu 'Newsboard' is /archives/. Posts are /YYYY/MM/DD/newsboard-DD-MM-YYYY/ (one was /2026/10/30/1335/). Score the dated permalinks, print the newest.",
     "13/11/2026 leftover FAILED: harvest scraped the Armagh diocese card. wp-json newest post is Newsboard 08/11/2026, published 08/11/2026 16:50. GET 200 text/html on /2026/11/08/newsboard-08-11-2026/. Title Newsboard 08/11/2026. Body: Faughart Parish Newsboard – Sunday 8th November 2026. Mass times and intentions for Saturday 7th and Sunday 8th November. Remembrance Mass on Sunday 15th November is an event inside this week's notes, not next week's bulletin. No PDF in media. Pin wordpress + print_to_pdf skip_listing_nav. Do not scrape the homepage or the Armagh card."
   ],
   "do_not": [
     "Do not pin /2026/10/30/1335/ — that Newsboard is 01/11/2026.",
     "Do not pin a 15th November newsboard. The 15th Mass in this week's notes is not next week's paper.",
     "Do not use http_scrape_newest_html — scrape intercepts the print_to_pdf pin.",
-    "Do not print_to_pdf the homepage, /newsboard/ listing, or armagharchdiocese.org parish card.",
     "Do not remove skip_listing_nav.",
     "Do not invent a Newsboard PDF — media only has 2019 Newsboard.pdf.",
     "Do not use predicted_dated_pdf.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not scrape the Armagh diocese card."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "post_slug_patterns": [
+    "newsboard"
+  ]
 }

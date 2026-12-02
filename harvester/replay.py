@@ -2516,6 +2516,14 @@ def _anchor_inner_text(inner: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+_DFLIP_SOURCE_ATTR_RE = re.compile(
+    r"""\b(?:data-)?source\s*=\s*["']([^"']+?\.pdf(?:\?[^"']*)?)["']""", re.IGNORECASE
+)
+_DFLIP_SOURCE_JSON_RE = re.compile(
+    r'"source"\s*:\s*"([^"]+?\.pdf(?:\?[^"]*)?)"', re.IGNORECASE
+)
+
+
 def _extract_matching_href_texts(
     html: str, base_url: str, keyword_patterns: list[str]
 ) -> list[tuple[str, str]]:
@@ -2560,6 +2568,13 @@ def _extract_matching_href_texts(
     extra_raw.extend(_IFRAME_OR_EMBED_SRC_RE.findall(plain))
     extra_raw.extend(_OBJECT_DATA_RE.findall(plain))
     extra_raw.extend(_QUERY_URL_PARAM_RE.findall(plain))
+    # DearFlip flipbooks keep the PDF in source="..." / data-source="..." or
+    # in a JSON "source":"https:\/\/...pdf" option, never in an <a href>
+    # (Blessington newsletter posts, 13/11/2026).
+    extra_raw.extend(_DFLIP_SOURCE_ATTR_RE.findall(plain))
+    extra_raw.extend(
+        raw.replace("\\/", "/") for raw in _DFLIP_SOURCE_JSON_RE.findall(plain)
+    )
     for raw in extra_raw:
         file_url = _listing_src_to_file_url(raw, base_url)
         if not file_url:

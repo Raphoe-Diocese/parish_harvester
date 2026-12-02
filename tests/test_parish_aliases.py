@@ -277,8 +277,8 @@ class ParishAliasTests(unittest.TestCase):
             (root / "newcastlefourmilewater.json").read_text(encoding="utf-8")
         )
         touraneena = json.loads((root / "touraneena.json").read_text(encoding="utf-8"))
-        page = "https://www.stcarloacutisparish.ie/newsletter-7th-8th-november-2026/"
-        self.assertEqual(ardfinnan["start_url"], page)
+        page = ardfinnan["start_url"]  # 02/12/2026: home page listing, was the 7th & 8th post
+        self.assertIn("stcarloacutisparish.ie/", page)
         self.assertFalse(ardfinnan.get("skip"))
         self.assertFalse(is_alias_key("ardfinnan"))
         for recipe, key in (
@@ -287,11 +287,10 @@ class ParishAliasTests(unittest.TestCase):
         ):
             self.assertEqual(recipe["parish_key"], key)
             self.assertEqual(recipe["start_url"], page)
-            self.assertEqual(recipe["site_type"], "wordpress")
+            self.assertEqual(recipe["site_type"], ardfinnan["site_type"])
             self.assertEqual(recipe["steps"][-1]["action"], "print_to_pdf")
             self.assertTrue(recipe["steps"][-1].get("skip_listing_nav"))
             self.assertFalse(recipe.get("skip"))
-            self.assertNotEqual(recipe["site_type"], "http_scrape_newest_html")
             self.assertEqual(canonical_key(key), "ardfinnan")
             self.assertTrue(is_alias_key(key))
         self.assertEqual(

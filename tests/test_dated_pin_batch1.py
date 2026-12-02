@@ -91,3 +91,26 @@ class DatedPinRework3Tests(unittest.TestCase):
             html, "https://www.tullylish.com/bulletin", ["-bulletin-"], date(2026, 11, 29)
         )
         self.assertEqual(got, "https://www.tullylish.com/bulletin/4203-bulletin-291126")
+
+
+class DatedPinRework4Tests(unittest.TestCase):
+    def test_dearflip_source_pdf_is_scraped(self) -> None:
+        from harvester.replay import _extract_matching_href_texts
+
+        html = (
+            '<div class="_df_book" source="https://b.ie/wp-content/uploads/2026/11/'
+            'Newsletter-29th-Nov-2026.pdf"></div><script>var o = {"source":'
+            '"https:\\/\\/b.ie\\/wp-content\\/uploads\\/2026\\/11\\/Newsletter-22nd-Nov-2026.pdf"};</script>'
+        )
+        got = [u for u, _t in _extract_matching_href_texts(html, "https://b.ie/p/", ["/wp-content/uploads/"])]
+        self.assertIn("https://b.ie/wp-content/uploads/2026/11/Newsletter-29th-Nov-2026.pdf", got)
+        self.assertIn("https://b.ie/wp-content/uploads/2026/11/Newsletter-22nd-Nov-2026.pdf", got)
+
+    def test_st_carlo_twins_follow_ardfinnan(self) -> None:
+        root = Path("parishes/recipes/waterford_and_lismore")
+        a = json.loads((root / "ardfinnan.json").read_text())
+        self.assertEqual(a["start_url"], "https://www.stcarloacutisparish.ie/")
+        for key in ("newcastlefourmilewater", "touraneena"):
+            r = json.loads((root / f"{key}.json").read_text())
+            self.assertEqual(r["start_url"], a["start_url"])
+            self.assertEqual(r["site_type"], "http_scrape_newest_html")
