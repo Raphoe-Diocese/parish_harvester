@@ -48,6 +48,7 @@ class ParishAliasTests(unittest.TestCase):
                 "touraneena": "ardfinnan",
                 "strabane": "clonleighparish",
                 "strangford": "saulandballeeparish",
+                "glenarm": "carnlough",
             },
         )
 

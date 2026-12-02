@@ -32,6 +32,7 @@ ALIAS_TO_CANONICAL: dict[str, str] = {
     "touraneena": "ardfinnan",
     "strabane": "clonleighparish",
     "strangford": "saulandballeeparish",
+    "glenarm": "carnlough",
 }
 
 # Harvest / workflow input names that are not skip-aliases. Bruckless is the
@@ -60,6 +61,7 @@ COMBINED_DISPLAY_NAMES: dict[str, str] = {
     "ardfinnan": "Ardfinnan (Newcastle & Fourmilewater, Touraneena)",
     "clonleighparish": "Clonleigh & Strabane (Strabane Pastoral Area)",
     "saulandballeeparish": "Saul and Ballee (Strangford & Kilclief)",
+    "carnlough": "Carnlough & Glenarm (Tickmacreevan)",
 }
 
 # Display-name spellings that must collapse to the same grid / jump row.
@@ -144,6 +146,11 @@ _NAME_TO_CANONICAL: dict[str, str] = {
     "kilclief": "saulandballeeparish",
     "saul and ballee": "saulandballeeparish",
     "saul and ballee (strangford & kilclief)": "saulandballeeparish",
+    "glenarm": "carnlough",
+    "glenarm (tickmacreevan)": "carnlough",
+    "tickmacreevan": "carnlough",
+    "carnlough": "carnlough",
+    "carnlough & glenarm (tickmacreevan)": "carnlough",
 }
 _NAME_TO_CANONICAL_NORM: dict[str, str] = {
     re.sub(r"[^a-z0-9]+", "", key): value for key, value in _NAME_TO_CANONICAL.items()
