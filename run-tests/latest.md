@@ -1,15 +1,15 @@
-# Run tests — run 46973783178
+# Run tests — run 46974048114
 
-- Title: Site look batch 7: Haggardstown, Killeeshil, Donaghmore, Cill Chluana
-- Event: push · branch main · commit b1158ec6
-- Started: 2026-12-02T21:23:20Z · updated: 2026-12-02T21:24:54Z
+- Title: Strangford (Kilclief): alias of saulandballeeparish (joint Saul & Bal…
+- Event: push · branch main · commit e0ae73a7
+- Started: 2026-12-02T21:24:48Z · updated: 2026-12-02T21:25:20Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46973783178
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46974048114
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
