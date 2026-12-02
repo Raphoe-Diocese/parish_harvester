@@ -75,6 +75,15 @@ class DiscoveryFallbackTests(unittest.TestCase):
                 self.DOCUMENT,
             )
 
+    def test_plain_http_parish_site_is_accepted(self) -> None:
+        # Frank 02/12/2026: many volunteer sites are http only; scrape them too.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            self._ledger(path, document_url="http://www.stpatricksbelfast.org/newsletter.pdf")
+            self.assertEqual(eligible_discovery_url(
+                "stpatricksbelfast", self.TARGET, [self.ORIGIN], ledger_path=path
+            ), "http://www.stpatricksbelfast.org/newsletter.pdf")
+
     def test_bad_masthead_verdict_foreign_file_and_shared_host_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "ledger.json"
@@ -83,7 +92,6 @@ class DiscoveryFallbackTests(unittest.TestCase):
                 {"issue_date": "2026-11-08"},
                 {"file_kind": "png"},
                 {"document_url": "https://other-parish.ie/newsletter.pdf"},
-                {"document_url": "http://www.stpatricksbelfast.org/newsletter.pdf"},
                 {"document_url": "https://www.stpatricksbelfast.org/notice.jpg"},
             ):
                 with self.subTest(changes=changes):

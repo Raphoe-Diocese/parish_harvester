@@ -17,6 +17,8 @@ from pathlib import Path
 import re
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlparse
+import ssl
+import threading
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -41,7 +43,7 @@ GOOD = re.compile(r"newsletter|bulletin|parish.news|sunday|mass.sheet|weekly", r
 FILES = re.compile(r"\.(pdf|jpe?g|png)(?:$|[?#])", re.I)
 SOCIAL = {"facebook.com", "instagram.com", "youtube.com", "x.com", "twitter.com", "tiktok.com"}
 SHARED_UPLOAD_HOSTS = {"churchtv.ie", "dioceseofkerry.ie"}
-MAX_HTML = 1_250_000
+MAX_HTML = 6_000_000  # Wix / Webflow pages run 1.5–4 MB (Frank 02/12: 'the scanner is wrong')
 MAX_FILE = 12_000_000
 
 
@@ -61,36 +63,123 @@ def allowed(url: str) -> bool:
 FALLBACK_USER_AGENTS = ("Mozilla/5.0", "curl/8.5.0")
 
 
+_last_error = threading.local()
+
+
+def last_fetch_error() -> str:
+    """Why the last fetch() in this thread got nothing: timeout, ssl, dns,
+    http_<code>, too_large, refused, blocked_host or other."""
+    return getattr(_last_error, "reason", "")
+
+
+def url_variants(url: str) -> list[str]:
+    """The same page with/without www. and on http/https. Volunteer sites
+    often answer only one of these (Frank 02/12/2026)."""
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return [url]
+    hosts = [parsed.netloc]
+    hosts.append(parsed.netloc[4:] if parsed.netloc.startswith("www.") else "www." + parsed.netloc)
+    schemes = [parsed.scheme, "http" if parsed.scheme == "https" else "https"]
+    out = []
+    for scheme in schemes:
+        for name in hosts:
+            candidate = parsed._replace(scheme=scheme, netloc=name).geturl()
+            if candidate not in out:
+                out.append(candidate)
+    return out
+
+
 def fetch(url: str, limit: int, timeout: int = 12) -> tuple[bytes, str, str]:
-    data, kind, final = _fetch_once(url, limit, timeout, USER_AGENT)
-    if data or (kind and final):
-        # Got bytes, or a definite "too large" answer: do not retry.
-        return data, kind, final
-    for agent in FALLBACK_USER_AGENTS:
-        data, kind, final = _fetch_once(url, limit, timeout, agent)
+    """Tolerant GET for small volunteer-run sites.
+
+    Order: the URL as given (honest agent, then browser agents, the last one
+    with a longer timeout); then www/no-www and http/https variants; then, only
+    for a broken or expired certificate, once without checking it (reading a
+    public page; the harvest re-downloads and re-checks anything it uses).
+    """
+    _last_error.reason = ""
+    tries = [(url, USER_AGENT, timeout, True)] + [(url, a, timeout, True) for a in FALLBACK_USER_AGENTS]
+    tries.append((url, BROWSER_AGENT, max(timeout, 30), True))
+    for variant in url_variants(url)[1:]:
+        tries.append((variant, BROWSER_AGENT, max(timeout, 20), True))
+    ssl_failed = False
+    skip_agents = False
+    for target, agent, wait, verify in tries:
+        if skip_agents and target == url and agent in FALLBACK_USER_AGENTS:
+            continue
+        data, kind, final = _fetch_once(target, limit, wait, agent, verify)
         if data or (kind and final):
             return data, kind, final
+        reason = last_fetch_error()
+        ssl_failed = ssl_failed or reason == "ssl"
+        if reason in ("too_large", "blocked_host"):
+            break
+        if target == url and agent == USER_AGENT and reason in ("timeout", "dns", "refused", "reset", "ssl"):
+            # A timeout, DNS or connection problem is not about who is asking:
+            # skip the other short agent tries (keeps a dead site to ~1 minute).
+            skip_agents = True
+    if ssl_failed:
+        for target in url_variants(url):
+            data, kind, final = _fetch_once(target, limit, max(timeout, 20), BROWSER_AGENT, False)
+            if data or (kind and final):
+                return data, kind, final
+        _last_error.reason = "ssl"
     return b"", "", ""
 
 
-def _fetch_once(url: str, limit: int, timeout: int, agent: str) -> tuple[bytes, str, str]:
+BROWSER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                 "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+_NO_VERIFY = ssl.create_default_context()
+_NO_VERIFY.check_hostname = False
+_NO_VERIFY.verify_mode = ssl.CERT_NONE
+
+
+def _classify(exc: BaseException) -> str:
+    if isinstance(exc, HTTPError):
+        return f"http_{exc.code}"
+    inner = getattr(exc, "reason", exc)
+    text = f"{type(inner).__name__} {inner}".lower()
+    if isinstance(inner, ssl.SSLError) or "ssl" in text or "certificate" in text:
+        return "ssl"
+    if "timed out" in text or isinstance(inner, TimeoutError):
+        return "timeout"
+    if "name or service not known" in text or "nodename" in text or "getaddrinfo" in text or "no address" in text:
+        return "dns"
+    if "refused" in text:
+        return "refused"
+    if "reset" in text:
+        return "reset"
+    return "other"
+
+
+def _fetch_once(url: str, limit: int, timeout: int, agent: str, verify: bool = True) -> tuple[bytes, str, str]:
     if not allowed(url):
+        _last_error.reason = "blocked_host"
         return b"", "", ""
-    req = Request(url, headers={"User-Agent": agent, "Accept": "text/html,application/pdf,image/*;q=0.8,*/*;q=0.5"})
+    req = Request(url, headers={
+        "User-Agent": agent,
+        "Accept": "text/html,application/xhtml+xml,application/pdf,image/*;q=0.8,*/*;q=0.5",
+        "Accept-Language": "en-IE,en;q=0.9",
+    })
     try:
-        with urlopen(req, timeout=timeout) as res:
+        with urlopen(req, timeout=timeout, context=None if verify else _NO_VERIFY) as res:
             final = res.geturl()
             if not allowed(final):
+                _last_error.reason = "blocked_host"
                 return b"", "", ""
             kind = res.headers.get("Content-Type", "").lower()
             length = res.headers.get("Content-Length")
             if length and length.isdigit() and int(length) > limit:
+                _last_error.reason = "too_large"
                 return b"", kind, final
             data = res.read(limit + 1)
             if len(data) > limit:
+                _last_error.reason = "too_large"
                 return b"", kind, final
             return data, kind, final
-    except (HTTPError, URLError, TimeoutError, OSError, ValueError, InvalidURL):
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError, InvalidURL) as exc:
+        _last_error.reason = _classify(exc)
         return b"", "", ""
 
 
@@ -314,6 +403,7 @@ def probe_one(item: dict, sunday: date) -> dict:
             result["fallback_website"] = website
     if not content:
         result["reason"] = "unreachable_or_too_large"
+        result["fetch_error"] = last_fetch_error() or "other"
         return result
     if content.startswith(b"%PDF-"):
         from harvester.bulletin_freshness import heading_date_in_pdf_bytes

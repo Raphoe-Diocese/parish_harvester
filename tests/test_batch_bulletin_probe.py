@@ -373,7 +373,7 @@ class BatchProbeReachTests(TestCase):
     def test_fetch_retries_with_plain_agents_only_after_a_failure(self):
         agents = []
 
-        def once(url, limit, timeout, agent):
+        def once(url, limit, timeout, agent, verify=True):
             agents.append(agent)
             return (b"<html></html>", "text/html", url) if agent == "curl/8.5.0" else (b"", "", "")
 
@@ -381,6 +381,30 @@ class BatchProbeReachTests(TestCase):
             body, _kind, _final = batch.fetch(HOME, 1000)
         self.assertEqual(body, b"<html></html>")
         self.assertEqual(agents, [batch.USER_AGENT, "Mozilla/5.0", "curl/8.5.0"])
+
+    def test_fetch_tries_www_and_http_variants_then_skips_bad_certificate(self):
+        seen = []
+
+        def once(url, limit, timeout, agent, verify=True):
+            seen.append((url, verify))
+            if url.startswith("http://www.") and not verify:
+                return (b"<html>ok</html>", "text/html", url)
+            batch._last_error.reason = "ssl"
+            return (b"", "", "")
+
+        with patch.object(batch, "_fetch_once", side_effect=once):
+            body, _kind, final = batch.fetch("https://parish.ie/news", 1000)
+        self.assertEqual(body, b"<html>ok</html>")
+        self.assertIn(("https://www.parish.ie/news", True), seen)
+        self.assertIn(("http://parish.ie/news", True), seen)
+        self.assertEqual(batch.url_variants("https://www.a.ie/x"),
+                         ["https://www.a.ie/x", "https://a.ie/x", "http://www.a.ie/x", "http://a.ie/x"])
+
+    def test_fetch_reports_why_it_failed(self):
+        from urllib.error import URLError
+        with patch.object(batch, "urlopen", side_effect=URLError(TimeoutError("timed out"))):
+            batch._fetch_once("https://slow.ie/", 10, 1, "x")
+        self.assertEqual(batch.last_fetch_error(), "timeout")
 
     def test_fetch_does_not_retry_when_first_agent_works(self):
         with patch.object(batch, "_fetch_once", return_value=(b"x", "text/html", HOME)) as once:

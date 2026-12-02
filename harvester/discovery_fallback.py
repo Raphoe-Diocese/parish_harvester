@@ -83,7 +83,7 @@ def eligible_discovery_url(
             if not church_id or not any(mcn_upload_church_id(o) == church_id for o in origins if o):
                 continue
         if (
-            parsed.scheme != "https"
+            parsed.scheme not in ("http", "https")  # http-only parish sites count (Frank)
             or not parsed.path.lower().endswith(".pdf")
             or host not in origin_hosts
             or host in _SHARED_HOSTS
