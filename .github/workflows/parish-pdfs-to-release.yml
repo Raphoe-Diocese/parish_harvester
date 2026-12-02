@@ -1,0 +1,55 @@
+name: Parish PDFs to Release
+
+# GAMEPLAN C1 step a: keep each week's parish PDFs in the week's Release
+# (one zip per diocese, so ~1,300 parishes stay well under GitHub's 1,000
+# assets per release), next to the mega PDFs. Deploy fills any parish PDF
+# missing from the checkout from these zips. Nothing is removed from git yet:
+# that is step b, once a deploy has shown the fill works.
+on:
+  workflow_run:
+    workflows:
+      - "Generate OCR bulletin viewers"
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: parish-pdfs-to-release
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Zip parish PDFs per diocese and attach to the week's Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          week="$(python3 -c "import json;print(json.load(open('Bulletins/report.json'))['target_date'])")"
+          tag="bulletins-${week}"
+          if ! gh release view "${tag}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "::warning::No release ${tag} yet; nothing to attach."
+            exit 0
+          fi
+          mkdir -p _zips
+          for dir in docs/parishes/*/; do
+            diocese="$(basename "${dir}")"
+            shopt -s nullglob
+            pdfs=("${dir}"*.pdf)
+            shopt -u nullglob
+            [ ${#pdfs[@]} -gt 0 ] || continue
+            (cd "${dir}" && zip -q -X "${GITHUB_WORKSPACE}/_zips/parish-pdfs-${diocese}.zip" ./*.pdf)
+          done
+          ls -lh _zips
+          gh release upload "${tag}" _zips/*.zip --clobber --repo "${GITHUB_REPOSITORY}"
+          echo "### Parish PDFs attached to ${tag}: $(ls _zips | wc -l) dioceses, $(ls docs/parishes/*/*.pdf | wc -l) PDFs" >> "$GITHUB_STEP_SUMMARY"

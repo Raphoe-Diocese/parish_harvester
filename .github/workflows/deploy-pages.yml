@@ -240,6 +240,31 @@ jobs:
 
           echo "HAD_NEW_ARTIFACTS=${HAD_NEW_ARTIFACTS}" >> "$GITHUB_ENV"
 
+      # GAMEPLAN C1 step a: parish PDFs also live in the week's Release
+      # (parish-pdfs-<diocese>.zip). Fill any that are missing from the
+      # checkout; never overwrite a PDF that is already there.
+      - name: Fill missing parish PDFs from the week's Release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          week="$(python3 -c "import json;print(json.load(open('Bulletins/report.json'))['target_date'])" 2>/dev/null || true)"
+          [ -n "${week}" ] || { echo "No report week."; exit 0; }
+          mkdir -p _parish_zips
+          if ! gh release download "bulletins-${week}" --repo "${GITHUB_REPOSITORY}" --pattern 'parish-pdfs-*.zip' --dir _parish_zips --clobber; then
+            echo "No parish PDF zips in bulletins-${week} yet."
+            exit 0
+          fi
+          before="$(find docs/parishes -name '*.pdf' | wc -l)"
+          for z in _parish_zips/parish-pdfs-*.zip; do
+            diocese="$(basename "${z}" .zip)"; diocese="${diocese#parish-pdfs-}"
+            mkdir -p "docs/parishes/${diocese}"
+            unzip -q -n "${z}" -d "docs/parishes/${diocese}"
+          done
+          after="$(find docs/parishes -name '*.pdf' | wc -l)"
+          echo "Parish PDFs: ${before} in checkout, ${after} after filling from the Release."
+
       - name: Build Pages site (mega PDFs + extension zip)
         run: |
           set -euo pipefail
