@@ -2,18 +2,18 @@
   "generated_at": "2026-12-02",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 421,
+    "downloaded": 422,
     "html_links": 0,
-    "skipped": 345,
+    "skipped": 344,
     "failed": 381,
     "stale_rejected": 162
   },
   "action_counts": {
-    "ok": 509,
-    "skip": 734,
+    "ok": 510,
+    "skip": 730,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 36
+    "investigate": 39
   },
   "parishes": [
     {
@@ -14353,18 +14353,23 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/darveranddromiskin.json",
       "recipe": {
-        "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=25",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://www.ourladyqueenofpeacepa.ie/newsletters/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "pdf_download_list",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-09-29"
+        "operator_notes": [
+          "02/12/2026 Facebook-only hunt: Our Lady Queen of Peace Pastoral Area site (Darver & Dromiskin, Kilkerley, Knockbridge named on site), /newsletters/ 'Download Our Latest Bulletin' = app/uploads/2026/11/Bulletin-29thNovember-2026.pdf. Other parishes in the area to alias once the PDF text proves them."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -14372,8 +14377,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026)."
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "davidstown",
@@ -16622,27 +16627,32 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/dundalkstjosephs.json",
       "recipe": {
-        "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=31",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://redemptoristsdundalk.ie/newsletter/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "pdf_download_list",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-09-29"
+        "operator_notes": [
+          "02/12/2026 Facebook-only hunt: Redemptorists Dundalk site (pointer on churchservices.tv/dundalk), /newsletter/ links Sunday-Bulletin-November-29th-2026.pdf."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026)."
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "dundalkstpatricks",
@@ -31199,18 +31209,23 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/newbridge.json",
       "recipe": {
-        "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=59",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://www.sttreas.info/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "pdf_download_list",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-09-29"
+        "operator_notes": [
+          "02/12/2026 Facebook-only hunt: St Trea's Parish Newbridge & Ballymaguigan, sttreas.info homepage lists 'Parish Bulletin 29 November 2026' = uploads/downloads/2026_11_29.pdf (YYYY_MM_DD)."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -31218,8 +31233,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026)."
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "newcastlefourmilewater",
@@ -37942,7 +37957,7 @@
       "diocese": "derry",
       "recipe_file": "parishes/recipes/derry/strabane.json",
       "recipe": {
-        "start_url": "https://www.derrydiocese.org/parishes/strabane",
+        "start_url": "https://clonleighparish.com/",
         "site_type": "link_only",
         "playbook_type": "link_only",
         "status": "inactive",
@@ -37951,18 +37966,24 @@
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
+        "operator_notes": [
+          "02/12/2026 Facebook-only hunt: 29/11/2026 clonleighparish file text heads 'Parishes of Camus, Clonleigh and Leckpatrick', Immaculate Conception Strabane mass times. strabaneparish.com is dead."
+        ],
         "do_not": [],
         "recorded_date": "2026-09-29"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
-      "host_profile": null,
+      "host_profile": {
+        "total_timeout_s": 90,
+        "navigation_timeout_ms": 45000,
+        "notes": "Permanent /parish-bulletin/ URL \u2014 PDF filename changes weekly under /wp-content/uploads/YYYY/MM/. PDF is in object.wp-block-file__embed[data] \u2014 harvest scrapes the embed URL. Use url_pattern *bulletin*.pdf \u2014 never pin a dated filename."
+      },
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "website http://www.strabaneparish.com/ has no bulletin/newsletter file in HTML \u2014 Facebook/notices only"
+      "suggested_reason": "Same bulletin as Clonleigh \u2014 Strabane Pastoral Area Newsletter (Parishes of Camus, Clonleigh and Leckpatrick) is harvested via clonleighparish. Strabane parish (Camus) is not a separate bulletin."
     },
     {
       "parish_key": "stradbally",
@@ -39096,18 +39117,23 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/termonfechin.json",
       "recipe": {
-        "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=64",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://termonfechinparish.ie/newsletters/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "pdf_download_list",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-09-29"
+        "operator_notes": [
+          "02/12/2026 Facebook-only hunt: own site termonfechinparish.ie, /newsletters/ 'Download Latest Newsletter' then list newest first (Bulletin-__First-Sunday-Of-Advent-__-29th-November-2026.pdf, site-look run of 27005918)."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -39115,8 +39141,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026)."
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "termonmaguirc",
