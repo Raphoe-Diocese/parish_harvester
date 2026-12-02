@@ -619,9 +619,10 @@ def remember_discovery_win(
 ) -> bool:
     """Write how this parish's bulletin was found into the Brain's memory.
 
-    The memory is ``parishes/discovery_memory.json``: a file only the harvest
-    and the discovery probe write, so it can never block the harvest's push
-    with a rebase conflict (site_patterns.json is edited by other jobs).
+    The memory is ``parishes/discovery_memory.json``, written by the harvest,
+    the discovery probe and the batch scanner (``remember_wins``). The harvest
+    keeps its own copy on a push clash; the scanner re-adds its finds from its
+    week ledger every run, so nothing is lost for long.
 
     Returns True when the file changed. One row per parish, updated each
     week it is found again, so a proved technique is never forgotten.

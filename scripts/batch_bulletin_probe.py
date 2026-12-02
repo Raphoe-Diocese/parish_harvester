@@ -20,6 +20,7 @@ from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from harvester import site_discovery
 from harvester.config import target_sunday
 from harvester.utils import extract_date_from_string, extract_date_from_slug
 
@@ -29,6 +30,10 @@ HARVEST_REPORT = ROOT / "Bulletins/report.json"
 OUTPUT = ROOT / "docs/discovery/batch-bulletin-probes.json"
 CURSOR = ROOT / "parishes/batch_probe_cursor.json"
 ADDITIONAL = ROOT / "docs/discovery/additional-web-leads-2026-11-20.json"
+# The Brain's memory (GAMEPLAN E9): how each parish's bulletin was found.
+# The harvest's site discovery reads it first next week.
+DISCOVERY_MEMORY = ROOT / "parishes/discovery_memory.json"
+RECIPES = ROOT / "parishes/recipes"
 USER_AGENT = "ParishPress-BatchDiscovery/1.0 (+https://www.parishpress.ie/)"
 BAD = re.compile(r"gdpr|consent|standing.order|gift.aid|donat|privacy|cookie|safeguard|baptism.form|application.form|finance|accounts|lotto|raffle|poster|advert|logo|background|wedding", re.I)
 GOOD = re.compile(r"newsletter|bulletin|parish.news|sunday|mass.sheet|weekly", re.I)
@@ -203,6 +208,56 @@ def _own_parish_host(url: str) -> bool:
     )
 
 
+def _site_discovery_fetch(url: str, max_bytes: int) -> site_discovery.FetchResult:
+    """The scanner's fetch (honest agent, then plain agents) in site_discovery's shape."""
+    data, kind, final = fetch(url, max_bytes)
+    return (200 if data else 404, kind, data, final or url)
+
+
+def site_search(item: dict, website: str, sunday: date) -> dict | None:
+    """One finding engine (GAMEPLAN E8): the harvest's own site search.
+
+    ``harvester.site_discovery`` is what the Sunday harvest runs for parishes
+    without a working recipe (WordPress media search, the start page, the
+    page remembered from last week, newsletter pages one click away, Word and
+    image files). The scanner used to have its own, narrower copy of that
+    search. Now, when the scanner's quick look finds nothing, it runs the
+    harvest's search too. Only a PDF whose printed heading is this Sunday is
+    accepted here (the harvest may also take link-dated files, but the
+    scanner's ledger feeds late pickup, so it keeps the stricter rule).
+    """
+    if not website or not _own_parish_host(website):
+        return None
+    if not site_discovery.eligible_start_url(website):
+        return None
+    from harvester.bulletin_freshness import heading_date_in_pdf_bytes
+    import tempfile
+
+    key = str(item.get("matched_parish") or "")
+    remembered = site_discovery.remembered_page_for(key, DISCOVERY_MEMORY) if key else ""
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp) / "found.pdf"
+        found = site_discovery.discover_this_week_file(
+            website, sunday, dest, fetch=_site_discovery_fetch, remembered_page=remembered,
+        )
+        if not found or not dest.exists():
+            return None
+        body = dest.read_bytes()
+    if not body.startswith(b"%PDF-") or heading_date_in_pdf_bytes(body, target=sunday) != sunday:
+        return None
+    return {
+        "verdict": "candidate_verified_masthead",
+        "document_url": found.get("url"),
+        "file_kind": "pdf",
+        "bytes": len(body),
+        "issue_date": sunday.isoformat(),
+        "masthead_verified": True,
+        "found_by": "site_discovery:" + str(found.get("source") or ""),
+        "found_on": str(found.get("page") or ""),
+        "reason": "Harvest site search found a PDF with the target-Sunday masthead; parish identity still needs harvest check",
+    }
+
+
 def probe_one(item: dict, sunday: date) -> dict:
     initial = str(item.get("url") or "")
     result = {"parish": item.get("matched_parish"), "name": item.get("name"),
@@ -302,13 +357,17 @@ def probe_one(item: dict, sunday: date) -> dict:
                 and not BAD.search(urlparse(sub).path + " " + caption)):
             article_urls.append(sub)
     expanded = list(page.links)
+    found_on: dict[str, str] = {urljoin(final, href.strip()): final for href, _t in page.links}
     for article in list(dict.fromkeys(article_urls))[:2]:
         subcontent, subtype, suburl = fetch(article, MAX_HTML)
         if not subcontent or "html" not in subtype:
             continue
         subpage = Links()
         subpage.feed(subcontent.decode("utf-8", "replace"))
-        expanded.extend((urljoin(suburl or article, href), text) for href, text in subpage.links)
+        for href, text in subpage.links:
+            absolute = urljoin(suburl or article, href)
+            expanded.append((absolute, text))
+            found_on.setdefault(absolute, suburl or article)
 
     candidates = []
     undated_candidates = []
@@ -392,6 +451,8 @@ def probe_one(item: dict, sunday: date) -> dict:
             continue
         confirmed_masthead = masthead_date == sunday
         result.update(
+            found_by="scanner",
+            found_on=found_on.get(url, final),
             verdict=("candidate_verified_masthead" if confirmed_masthead
                      else "candidate_verified_bytes_and_link_date"),
             document_url=resolved or url, file_kind=file_kind,
@@ -401,6 +462,11 @@ def probe_one(item: dict, sunday: date) -> dict:
                     if confirmed_masthead else
                     "Document signature and link date verified; image-only or unreadable masthead needs OCR and parish identity check"),
         )
+        return result
+    root = urlparse(final)
+    searched = site_search(item, f"{root.scheme}://{root.netloc}/", sunday)
+    if searched:
+        result.update(searched)
         return result
     result["reason"] = "no_current_dated_file_with_valid_bytes"
     result["candidate_links"] = len(candidates)
@@ -501,6 +567,70 @@ def run(queue: dict, state: dict, sunday: date, limit: int, workers: int) -> tup
     return report, {"offset": (offset + len(batch)) % len(unique), "target_date": sunday.isoformat()}
 
 
+def _recipes() -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for path in RECIPES.glob("*/*.json"):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict):
+            out[path.stem] = data
+    return out
+
+
+def skipped_parish_leads(report: dict, recipes: dict[str, dict] | None = None) -> list[dict]:
+    """Leads for skipped parishes whose recipe start page is a real parish site."""
+    recipes = _recipes() if recipes is None else recipes
+    leads = []
+    for row in report.get("skipped") or []:
+        key = str((row or {}).get("parish") or "")
+        recipe = recipes.get(key)
+        if not key or not recipe or recipe.get("duplicate_of"):
+            continue
+        if not site_discovery.recipe_allows_discovery(recipe):
+            continue
+        start = str(recipe.get("start_url") or "")
+        if not _own_parish_host(start):
+            continue
+        leads.append({
+            "url": start, "name": row.get("display_name") or recipe.get("display_name") or key,
+            "matched_parish": key, "status_hint": "skipped",
+            "validation": "unverified_seed", "source_type": "website",
+        })
+    return leads
+
+
+def remember_wins(rows: list[dict], sunday: date, memory: Path | None = None) -> int:
+    """Every masthead-proved find goes into the Brain's memory (GAMEPLAN E9).
+
+    The harvest reads ``discovery_memory.json`` first next week, so a page
+    the scanner found the bulletin on is searched before anything else.
+    Only rows proved by the printed heading, on the parish's own host.
+    """
+    memory = memory or DISCOVERY_MEMORY
+    changed = 0
+    for row in rows:
+        if row.get("verdict") != "candidate_verified_masthead" or row.get("masthead_verified") is not True:
+            continue
+        key = str(row.get("parish") or "")
+        url = str(row.get("document_url") or "")
+        page = str(row.get("found_on") or "")
+        seed = str(row.get("fallback_website") or row.get("seed") or "")
+        if not key or not url or not _own_parish_host(url) or host(url) != host(seed or url):
+            continue
+        if page and host(page) != host(url):
+            page = ""
+        if FILES.search(page):
+            page = ""
+        proved = {"source": row.get("found_by") or "scanner", "page": page, "url": url,
+                  "date": row.get("issue_date") or sunday.isoformat(), "kind": row.get("file_kind") or "pdf"}
+        if site_discovery.remember_discovery_win(key, seed or url, proved, memory,
+                                                 display_name=str(row.get("name") or "")):
+            changed += 1
+    return changed
+
+
 def discovery_sunday(today: date) -> date:
     """Start the upcoming issue's discovery batch on Saturday."""
     if today.weekday() == 5:
@@ -513,7 +643,14 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=120)
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--date", default="")
+    ap.add_argument("--remember-only", action="store_true",
+                    help="Only copy masthead-proved finds from the saved ledger into discovery_memory.json")
     args = ap.parse_args()
+    if args.remember_only:
+        ledger = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        sunday = date.fromisoformat(str(ledger.get("target_date")))
+        print(f"{remember_wins(ledger.get('rows') or [], sunday)} find(s) remembered")
+        return 0
     today = datetime.now(ZoneInfo("Europe/Dublin")).date()
     sunday = date.fromisoformat(args.date) if args.date else discovery_sunday(today)
     queue = json.loads(QUEUE.read_text(encoding="utf-8"))
@@ -534,6 +671,9 @@ def main() -> int:
                         "validation": "unverified_seed", "source_type": "website",
                     })
         queue["leads"] = live_rows + queue["leads"]
+        # Skipped parishes with a real website (GAMEPLAN E8): the harvest's
+        # site search used to be the only thing looking at them, once a week.
+        queue["leads"] = queue["leads"] + skipped_parish_leads(historic)
     state = json.loads(CURSOR.read_text(encoding="utf-8")) if CURSOR.exists() else {}
     if state.get("target_date") != sunday.isoformat():
         state = {"offset": 0}
@@ -568,6 +708,9 @@ def main() -> int:
         for row in report["rows"]
     )
     OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    remembered = remember_wins(report["rows"], sunday)
+    if remembered:
+        print(f"{remembered} masthead-proved find(s) written to {DISCOVERY_MEMORY.name}")
     CURSOR.write_text(json.dumps(new_state, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], indent=2))
     return 0

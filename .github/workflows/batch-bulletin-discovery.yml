@@ -124,14 +124,31 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/discovery/batch-probe-run-status.json
           git add docs/discovery/batch-bulletin-probes.json parishes/batch_probe_cursor.json 2>/dev/null || true
+          git add parishes/discovery_memory.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
+          # Only this job writes the ledger, cursor and run status; the harvest
+          # also writes discovery_memory.json. On a clash, start again from
+          # main, put our own files back and re-add our finds to main's memory
+          # (never overwrite someone else's rows: see Arklow, 02/12/2026).
+          keep="$(mktemp -d)"
+          cp docs/discovery/batch-probe-run-status.json docs/discovery/batch-bulletin-probes.json "$keep"/ 2>/dev/null || true
+          cp parishes/batch_probe_cursor.json "$keep"/ 2>/dev/null || true
           git commit -m "discovery: inspect unresolved bulletin sources in batches [skip ci]"
           for attempt in 1 2 3 4; do
             if git push origin HEAD:main; then
               exit 0
             fi
             git fetch origin main
-            git rebase origin/main || { git rebase --abort; exit 1; }
+            if ! git rebase origin/main; then
+              git rebase --abort
+              git reset --hard origin/main
+              cp "$keep"/batch-probe-run-status.json "$keep"/batch-bulletin-probes.json docs/discovery/ 2>/dev/null || true
+              cp "$keep"/batch_probe_cursor.json parishes/ 2>/dev/null || true
+              PYTHONPATH=. python scripts/batch_bulletin_probe.py --remember-only || true
+              git add docs/discovery/batch-probe-run-status.json docs/discovery/batch-bulletin-probes.json parishes/batch_probe_cursor.json parishes/discovery_memory.json 2>/dev/null || true
+              git diff --cached --quiet && exit 0
+              git commit -m "discovery: inspect unresolved bulletin sources in batches [skip ci]"
+            fi
           done
           exit 1
 

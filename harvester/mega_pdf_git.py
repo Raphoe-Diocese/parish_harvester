@@ -57,7 +57,9 @@ GENERATED_HARVEST_FILES = frozenset(
         "parishes/stale_bulletins.json",
         "parishes/retry_queue.json",
         "parishes/training_backlog.json",
-        # Brain memory written only by the harvest / discovery probe.
+        # Brain memory: written by the harvest, the discovery probe and the
+        # batch scanner. The scanner re-adds its finds from its week ledger on
+        # every run, so a harvest keeping its own copy on a clash loses nothing.
         "parishes/discovery_memory.json",
     }
 )

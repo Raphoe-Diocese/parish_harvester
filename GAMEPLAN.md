@@ -230,6 +230,14 @@ Brain and Referee (one engine, one memory)
    (`scripts/batch_bulletin_probe.py`) so there is one finding engine.
 9. Every masthead-proved scanner find writes to `parishes/discovery_memory.json`
    (site discovery already does) so the harvest tries it first next week.
+   **E8 + E9 done 02/12**: when the scanner's quick look finds nothing it
+   now runs the harvest's own site search (`site_discovery`: WordPress
+   media search, remembered page, newsletter pages one click away), keeping
+   its stricter rule (printed heading must be this Sunday). Skipped parishes
+   with their own website join the scan queue. Every masthead-proved find is
+   written to `parishes/discovery_memory.json` (`remember_wins`), with the
+   page it was found on; the scanner job commits it. Prove: a scanner run
+   whose ledger has `found_by: site_discovery:*` rows and a memory commit.
 10. Generate `extension/site_memory.js` from `site_patterns.json` instead of
     hand-editing a copy.
 11. Recipe Brain hub scan: once a day, commit only on a real change.

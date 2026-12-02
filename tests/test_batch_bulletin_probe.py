@@ -407,3 +407,76 @@ class BatchProbeReachTests(TestCase):
             result = batch.probe_one(sample(seed), SUNDAY)
         fake.assert_called_once()
         self.assertEqual(result["reason"], "unreachable_or_too_large")
+
+
+class OneFindingEngineTests(TestCase):
+    """GAMEPLAN E8/E9: the scanner also runs the harvest's site search, and
+    masthead-proved finds go into the Brain's memory."""
+
+    UNDATED = HOME + "wp-content/uploads/2026/11/St-Mobhi-V6-review-A4.pdf"
+
+    def _fake_fetch(self, url, limit, timeout=12):
+        import json as _json
+        if url == HOME:
+            return b"<html><p>Welcome</p></html>", "text/html", HOME
+        if "/wp-json/wp/v2/media" in url:
+            payload = [{"source_url": self.UNDATED, "date": "2026-11-13T10:00:00",
+                        "title": {"rendered": "Advent and Christmas newsletter"}}]
+            return _json.dumps(payload).encode(), "application/json", url
+        if url == self.UNDATED:
+            return b"%PDF-1.7\n" + b"X" * 6000, "application/pdf", url
+        return b"", "", ""
+
+    def test_harvest_site_search_finds_undated_wordpress_newsletter(self):
+        with patch.object(batch, "fetch", side_effect=self._fake_fetch):
+            with patch("harvester.bulletin_freshness.heading_date_in_pdf_bytes",
+                       return_value=SUNDAY):
+                result = batch.probe_one(sample(), SUNDAY)
+        self.assertEqual(result["verdict"], "candidate_verified_masthead")
+        self.assertEqual(result["document_url"], self.UNDATED)
+        self.assertTrue(result["found_by"].startswith("site_discovery:"))
+
+    def test_harvest_site_search_needs_current_masthead(self):
+        with patch.object(batch, "fetch", side_effect=self._fake_fetch):
+            with patch("harvester.bulletin_freshness.heading_date_in_pdf_bytes",
+                       return_value=date(2026, 11, 8)):
+                result = batch.probe_one(sample(), SUNDAY)
+        self.assertEqual(result["verdict"], "not_verified")
+
+    def test_masthead_finds_are_remembered_once(self):
+        import json as _json
+        import tempfile
+        from pathlib import Path
+        rows = [
+            {"parish": "example", "name": "Example", "seed": HOME,
+             "verdict": "candidate_verified_masthead", "masthead_verified": True,
+             "document_url": PDF, "found_on": HOME + "newsletters/", "found_by": "scanner",
+             "issue_date": SUNDAY.isoformat(), "file_kind": "pdf"},
+            # link-date only: not remembered
+            {"parish": "other", "seed": "https://other.ie/", "masthead_verified": False,
+             "verdict": "candidate_verified_bytes_and_link_date",
+             "document_url": "https://other.ie/Bulletin-15-November-2026.pdf"},
+            # file on another host: not remembered
+            {"parish": "third", "seed": "https://third.ie/", "masthead_verified": True,
+             "verdict": "candidate_verified_masthead",
+             "document_url": "https://cdn.example.com/Bulletin.pdf"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            memory = Path(tmp) / "discovery_memory.json"
+            self.assertEqual(1, batch.remember_wins(rows, SUNDAY, memory))
+            self.assertEqual(0, batch.remember_wins(rows, SUNDAY, memory))
+            saved = _json.loads(memory.read_text())["parishes"]
+            self.assertEqual(["example"], list(saved))
+            self.assertEqual(HOME + "newsletters/", saved["example"]["site_discovery"]["page"])
+
+    def test_skipped_parishes_with_own_website_are_scanned(self):
+        report = {"skipped": [{"parish": "a"}, {"parish": "b"}, {"parish": "c"}, {"parish": "d"}]}
+        recipes = {
+            "a": {"start_url": "https://aparish.ie/", "steps": [{"action": "goto"}]},
+            "b": {"start_url": "https://www.facebook.com/b", "steps": []},
+            "c": {"start_url": "https://cparish.ie/", "duplicate_of": "a"},
+            "d": {"start_url": "https://dparish.ie/", "reason": "Facebook-only parish"},
+        }
+        leads = batch.skipped_parish_leads(report, recipes)
+        self.assertEqual(["a"], [lead["matched_parish"] for lead in leads])
+
