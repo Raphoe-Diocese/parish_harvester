@@ -244,8 +244,23 @@ jobs:
           if staged_count == 0:
               raise SystemExit("::error::No valid current-week PDF and page-map pairs were staged.")
 
+          # Never overwrite main's report with the artefact's copy. OCR runs
+          # queue for hours, so the artefact report is usually older than
+          # main; committing it rolled report.json back (01/12/2026: Arklow's
+          # row vanished and the next status rebuild called it no_evidence).
+          # Use the artefact copy for the site rebuild only when main has no
+          # report for this week. The commit step never stages it either.
           Path("Bulletins").mkdir(exist_ok=True)
-          shutil.copy2(report_path, "Bulletins/report.json")
+          main_report = Path("Bulletins/report.json")
+          main_week = None
+          if main_report.is_file():
+              try:
+                  main_week = json.loads(main_report.read_text(encoding="utf-8")).get("target_date")
+              except (OSError, json.JSONDecodeError):
+                  main_week = None
+          if main_week != week.isoformat():
+              shutil.copy2(report_path, main_report)
+              print(f"::notice::Using the harvest artefact report for {week} (main had {main_week}).")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               print(f"week={week}", file=output)
           print(f"Staged {len(pdfs)} PDF and page-index pairs for {week}.")
@@ -372,6 +387,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs Bulletins
           git add -f docs/mega_pdf/*_mega_bulletin.pdf docs/mega_pdf/*_mega_bulletin_p1.jpg docs/mega_pdf/*.pages.json docs/parishes 2>/dev/null || true
+          # report.json belongs to harvest runs. OCR must never commit it, or
+          # an older copy wins the rebase below and rolls rows back.
+          git reset -q HEAD -- Bulletins/report.json 2>/dev/null || true
+          git checkout -q HEAD -- Bulletins/report.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "::warning::OCR ran but nothing changed in docs/ — nothing to commit."
             exit 0
