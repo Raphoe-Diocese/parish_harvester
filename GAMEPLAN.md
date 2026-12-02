@@ -38,6 +38,11 @@ page counts visits to the *repository*, not to parishpress.ie.
    `scripts/build_search_files.py` — never remove), sitemap submitted.
 4. Weekly stats line in the Sunday email digest and on `ops-reports`
    (visitors this week vs last week, top 10 parishes, top search terms).
+   **Built 02/12** (`scripts/weekly_stats.py`, `weekly-stats.yml`, Monday
+   08:15 Dublin → `ops-reports` `weekly-stats/`). Needs secret
+   `GOATCOUNTER_API_TOKEN`; Google numbers need the Drive service account
+   added as a user in Search Console. Meaningful from 14/12 (two weeks of
+   figures). Email digest line still to do (digest SMTP secrets unset).
 
 ### B. Grow the audience organically
 
