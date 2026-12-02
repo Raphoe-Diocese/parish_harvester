@@ -1,16 +1,16 @@
-# Harvest kilmichael — run 46945395334
+# Harvest kilmichael — run 46953109138
 
 - Title: Harvest kilmichael
-- Event: workflow_dispatch · branch main · commit bc41e914
-- Started: 2026-12-02T18:55:55Z · updated: 2026-12-02T19:01:29Z
+- Event: workflow_dispatch · branch main · commit 4c78b1ef
+- Started: 2026-12-02T19:32:40Z · updated: 2026-12-02T19:36:53Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46945395334
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46953109138
 
 ## Jobs
 
 - harvest: success
-- stitch: skipped
 - diocese: skipped
+- stitch: skipped
 
 ## Warnings and errors (1)
 
