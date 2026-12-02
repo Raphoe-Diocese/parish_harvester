@@ -1,10 +1,10 @@
-# Run tests — run 46874618643
+# Run tests — run 46875346589
 
-- Title: Find more: scanner reaches more parish sites and scans the whole queu…
-- Event: push · branch main · commit 3b77e2c7
-- Started: 2026-12-02T11:47:09Z · updated: 2026-12-02T11:49:42Z
+- Title: Ballygall: retrain on WordPress media (St Mobhi Advent and Christmas …
+- Event: push · branch main · commit 28b060de
+- Started: 2026-12-02T11:51:35Z · updated: 2026-12-02T11:54:04Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46874618643
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46875346589
 
 ## Jobs
 
