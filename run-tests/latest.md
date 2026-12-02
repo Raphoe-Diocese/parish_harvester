@@ -1,10 +1,10 @@
-# Run tests — run 46927360116
+# Run tests — run 46927948684
 
-- Title: Find more: second look at a scanner file whose printed date the quick…
-- Event: push · branch main · commit 9e96e957
-- Started: 2026-12-02T16:37:51Z · updated: 2026-12-02T16:40:11Z
+- Title: HANDOVER: events fixes and OCR skip proof (02/12)
+- Event: push · branch main · commit fe2e2352
+- Started: 2026-12-02T16:42:13Z · updated: 2026-12-02T16:45:00Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46927360116
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46927948684
 
 ## Jobs
 
