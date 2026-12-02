@@ -97,6 +97,7 @@ jobs:
             echo "::warning::Repo files are for ${report_week}, not ${week}: archiving the Release mega PDFs only."
             rm -rf "${out}/parishes" "${out}/ocr" "${out}/events" "${out}/reports"
           fi
+          echo "Gathered $(find _archive -type f | wc -l) files ($(du -sh _archive | cut -f1)) for ${week}"
           echo "files=$(find _archive -type f | wc -l)" >> "$GITHUB_OUTPUT"
           echo "size=$(du -sh _archive | cut -f1)" >> "$GITHUB_OUTPUT"
 
@@ -115,10 +116,14 @@ jobs:
         run: |
           set -euo pipefail
           rclone copy _archive archive: --update --transfers 8 --checkers 16 --stats-one-line --stats 60s
+          # Read back what is on the drive (also printed in the log).
+          on_drive="$(rclone size "archive:${WEEK:0:4}/${WEEK}")"
+          echo "On the drive for ${WEEK}:"; echo "${on_drive}"
+          rclone lsf "archive:${WEEK:0:4}/${WEEK}" --dirs-only
           {
             echo "### Archived week ${WEEK} to Google Drive"
             echo "- ${{ steps.gather.outputs.files }} files, ${{ steps.gather.outputs.size }} sent to \`${WEEK:0:4}/${WEEK}/\`"
             echo '```'
-            rclone size "archive:${WEEK:0:4}/${WEEK}"
+            echo "${on_drive}"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
