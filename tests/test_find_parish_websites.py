@@ -101,3 +101,24 @@ def test_franks_list_keeps_own_sites_of_unfound_parishes(tmp_path):
     ]), encoding="utf-8")
     got = mod.franks_list_sites({"bohermeen": {"outcome": "failed"}, "doon": {"outcome": "ok"}}, path)
     assert list(got) == ["bohermeen"] and got["bohermeen"]["website"] == "https://www.bohermeenparish.ie/"
+
+
+def test_bing_results_are_decoded_and_engines_fall_back(monkeypatch):
+    import base64
+    from collections import Counter
+    import scripts.find_parish_websites as f
+
+    enc = "a1" + base64.urlsafe_b64encode(b"https://www.ramelton-parish.ie/").decode().rstrip("=")
+    page = (f'<li class="b_algo"><h2><a href="https://www.bing.com/ck/a?!&&p=x&u={enc}&ntb=1">Ramelton</a></h2></li>'
+            '<a href="https://www.microsoft.com/privacy">x</a>')
+    assert f.bing_result_links(page) == ["https://www.ramelton-parish.ie/"]
+
+    def fake_fetch(url, timeout=15):
+        if "bing.com" in url:
+            raise OSError("blocked")
+        return '<a href="https://duckduckgo.com/l/?uddg=https%3A%2F%2Fglenswillyparish.ie%2F">g</a>'
+
+    monkeypatch.setattr(f, "fetch", fake_fetch)
+    dead = Counter()
+    assert f.web_search("glenswilly parish", dead) == ["https://glenswillyparish.ie/"]
+    assert dead["bing"] == 1

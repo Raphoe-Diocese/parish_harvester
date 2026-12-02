@@ -168,6 +168,51 @@ def search_result_links(page_html: str) -> list[str]:
     return out
 
 
+def bing_result_links(page_html: str) -> list[str]:
+    """Result addresses from Bing's page (links may go via /ck/a?u=a1<base64>)."""
+    import base64
+    out = []
+    for href, _text in page_links(page_html, "https://www.bing.com/"):
+        target = href
+        if "bing.com/ck/a" in href:
+            u = (parse_qs(urlparse(href).query).get("u") or [""])[0]
+            if u.startswith("a1"):
+                raw = u[2:] + "=" * (-len(u[2:]) % 4)
+                try:
+                    target = base64.urlsafe_b64decode(raw).decode("utf-8", "replace")
+                except Exception:
+                    continue
+        if target.startswith(("http://", "https://")) and not re.search(r"bing\.com|microsoft|msn\.com", target):
+            out.append(target)
+    return out
+
+
+SEARCH_ENGINES = [
+    ("bing", "https://www.bing.com/search?setlang=en-IE&cc=IE&q=", bing_result_links),
+    ("duckduckgo", "https://html.duckduckgo.com/html/?q=", search_result_links),
+]
+
+
+def web_search(query: str, dead: Counter) -> list[str]:
+    """Try each free search page in turn; an engine that fails 3 times is skipped."""
+    last: Exception | None = None
+    for name, base, parse in SEARCH_ENGINES:
+        if dead[name] >= 3:
+            continue
+        try:
+            links = parse(fetch(base + quote_plus(query)))
+        except Exception as exc:  # noqa: BLE001
+            dead[name] += 1
+            last = exc
+            continue
+        dead[name] = 0
+        if links:
+            return links
+    if last is not None and all(dead[n] >= 3 for n, _, _ in SEARCH_ENGINES):
+        raise last
+    return []
+
+
 def pick_search_site(results: list[str], name: str) -> str:
     for url in results[:8]:
         if NOT_PARISH.search(host(url)) or "diocese" in host(url):
@@ -316,6 +361,7 @@ def main(argv: list[str] | None = None) -> int:
 
     deadline = time.time() + args.search_minutes * 60
     from_card = from_search = 0
+    dead_engines: Counter = Counter()
     for item in todo:
         key, name = item["key"], item["name"]
         furniture = {h for h, n in per_diocese.get(item["diocese"], Counter()).items() if n >= 3}
@@ -324,8 +370,7 @@ def main(argv: list[str] | None = None) -> int:
         if not site and not args.no_search and time.time() < deadline:
             query = f'"{name}" parish {item["diocese"].replace("_", " ")} newsletter'
             try:
-                page = fetch("https://html.duckduckgo.com/html/?q=" + quote_plus(query))
-                site = pick_search_site(search_result_links(page), name)
+                site = pick_search_site(web_search(query, dead_engines), name)
                 how = "web search"
             except Exception as exc:
                 print(f"  search failed: {key} ({type(exc).__name__})")
