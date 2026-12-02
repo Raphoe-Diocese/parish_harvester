@@ -1,6 +1,6 @@
 # 💷 Cost Dashboard
 
-_Auto-generated at 2026-12-02T14:20:32Z UTC._
+_Auto-generated at 2026-12-02T14:49:20Z UTC._
 
 _This file is rewritten on every harvest and OCR run. Do not edit manually._
 
@@ -11,7 +11,7 @@ _Month 2026-12. Counted from billed Mistral / Gemini / OpenAI pages only. Tesser
 | Provider | Pages this month | Free ceiling | % used | At 26 dioceses |
 |---|---:|---:|---:|---:|
 | Mistral | 0 | 2500 | 0.0% | 0 |
-| Gemini | 301 | unknown | unknown | 313 |
+| Gemini | 305 | unknown | unknown | 317 |
 | Groq | 30 | unknown | unknown | 31 |
 | OpenAI | 0 | unknown | unknown | 0 |
 
