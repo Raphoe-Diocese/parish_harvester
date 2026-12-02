@@ -1,0 +1,56 @@
+name: Webcam newsletter dig (read-only)
+
+# Lists every MCN camera (and optionally churchservices.tv players) with the
+# newsletter file each one offers, for the counties named in
+# .github/webcam-dig.txt (one county per line; a line "hosts: mcn,churchservices"
+# picks hosts). Writes nothing to the repo: rows go to the job log/summary.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/webcam-dig.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webcam-dig
+  cancel-in-progress: false
+
+jobs:
+  dig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Dig
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          set -uo pipefail
+          HOSTS="$(sed -n 's/^hosts:[[:space:]]*//p' .github/webcam-dig.txt | head -n 1)"
+          HOSTS="${HOSTS:-mcn}"
+          mkdir -p dig
+          grep -v '^#' .github/webcam-dig.txt | grep -v '^hosts:' | sed '/^[[:space:]]*$/d' | while read -r county; do
+            echo "=== ${county}"
+            python -m harvester.webcam_bulletin_dig --hosts mcn --county "${county}" --out "dig/mcn-${county}.json" || true
+          done
+          if echo "${HOSTS}" | grep -q churchservices; then
+            python -m harvester.webcam_bulletin_dig --hosts churchservices --out dig/churchservices.json || true
+          fi
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, glob
+          for f in sorted(glob.glob("dig/*.json")):
+              rows = json.load(open(f))
+              print(f"\n## {f} ({len(rows)} rows)\n")
+              for r in rows:
+                  print(f"- {r.get('title')} | {r.get('source_url')} | {r.get('stated_date') or '-'} | {r.get('newsletter_url') or 'no newsletter'}")
+          PY
