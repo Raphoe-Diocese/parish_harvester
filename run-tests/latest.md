@@ -1,15 +1,15 @@
-# Run tests — run 46973540431
+# Run tests — run 46973717915
 
-- Title: Freshness probe: carnlough
-- Event: push · branch main · commit a42ded14
-- Started: 2026-12-02T21:22:00Z · updated: 2026-12-02T21:23:03Z
+- Title: Hold pypdf at 4.3.1: same text as PyPDF2 on 120 real bulletins
+- Event: push · branch main · commit e84cb0f0
+- Started: 2026-12-02T21:22:59Z · updated: 2026-12-02T21:23:24Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46973540431
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46973717915
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/setup-node@v5': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
