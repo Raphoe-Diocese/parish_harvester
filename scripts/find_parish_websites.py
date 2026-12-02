@@ -188,6 +188,7 @@ def bing_result_links(page_html: str) -> list[str]:
 
 
 SEARCH_ENGINES = [
+    ("mojeek", "https://www.mojeek.com/search?q=", mojeek_result_links),
     ("bing", "https://www.bing.com/search?setlang=en-IE&cc=IE&q=", bing_result_links),
     ("duckduckgo", "https://html.duckduckgo.com/html/?q=", search_result_links),
 ]
@@ -200,7 +201,7 @@ def web_search(query: str, dead: Counter) -> list[str]:
         if dead[name] >= 3:
             continue
         try:
-            page = fetch(base + quote_plus(query))
+            page = fetch(base + quote_plus(query), agent=SEARCH_AGENT)
             links = parse(page)
         except Exception as exc:  # noqa: BLE001
             dead[name] += 1
@@ -219,6 +220,15 @@ def web_search(query: str, dead: Counter) -> list[str]:
     return []
 
 
+def mojeek_result_links(page_html: str) -> list[str]:
+    """Result addresses from Mojeek's page (plain links)."""
+    out = []
+    for href, _text in page_links(page_html, "https://www.mojeek.com/"):
+        if href.startswith(("http://", "https://")) and "mojeek." not in href:
+            out.append(href)
+    return out
+
+
 def pick_search_site(results: list[str], name: str) -> str:
     for url in results[:8]:
         if NOT_PARISH.search(host(url)) or "diocese" in host(url):
@@ -228,8 +238,13 @@ def pick_search_site(results: list[str], name: str) -> str:
     return ""
 
 
-def fetch(url: str, timeout: int = 15) -> str:  # noqa: D401
-    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*"})
+SEARCH_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+
+
+def fetch(url: str, timeout: int = 15, agent: str = "") -> str:  # noqa: D401
+    request = Request(url, headers={"User-Agent": agent or USER_AGENT, "Accept": "text/html,*/*",
+                                    "Accept-Language": "en-IE,en;q=0.8"})
     with urlopen(request, timeout=timeout) as response:
         return response.read(1_500_000).decode("utf-8", errors="replace")
 
@@ -374,7 +389,7 @@ def main(argv: list[str] | None = None) -> int:
         site = pick_card_site(card_links.get(key, []), name, furniture, item["shared"])
         how = "diocese card"
         if not site and not args.no_search and time.time() < deadline:
-            query = f'"{name}" parish {item["diocese"].replace("_", " ")} newsletter'
+            query = f'{name} parish {item["diocese"].replace("_", " ")} Ireland'
             try:
                 site = pick_search_site(web_search(query, dead_engines), name)
                 how = "web search"

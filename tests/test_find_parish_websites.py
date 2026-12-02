@@ -113,12 +113,13 @@ def test_bing_results_are_decoded_and_engines_fall_back(monkeypatch):
             '<a href="https://www.microsoft.com/privacy">x</a>')
     assert f.bing_result_links(page) == ["https://www.ramelton-parish.ie/"]
 
-    def fake_fetch(url, timeout=15):
-        if "bing.com" in url:
+    def fake_fetch(url, timeout=15, agent=""):
+        if "bing.com" in url or "mojeek.com" in url:
             raise OSError("blocked")
         return '<a href="https://duckduckgo.com/l/?uddg=https%3A%2F%2Fglenswillyparish.ie%2F">g</a>'
 
     monkeypatch.setattr(f, "fetch", fake_fetch)
     dead = Counter()
     assert f.web_search("glenswilly parish", dead) == ["https://glenswillyparish.ie/"]
-    assert dead["bing"] == 1
+    assert dead["bing"] == 1 and dead["mojeek"] == 1
+    assert f.mojeek_result_links('<a href="https://www.mojeek.com/about">m</a><a href="https://doeparish.ie/">d</a>') == ["https://doeparish.ie/"]
