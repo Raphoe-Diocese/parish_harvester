@@ -1,19 +1,47 @@
 {
+  "version": 2,
   "parish_key": "ballygall",
   "display_name": "Ballygall",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.ballygallparish.ie",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "recorded_date": "2026-12-02",
+  "start_url": "https://ballygallparish.ie/",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "wp_json_newest_media",
+  "href_patterns": [
+    "Newsletter",
+    "St-Mobhi"
+  ],
+  "href_skip_patterns": [
+    "finance",
+    "gdpr",
+    "privacy",
+    "roster",
+    "_page-0",
+    "-212x300",
+    ".jpg",
+    ".png"
+  ],
+  "weeks_ahead": 1,
+  "max_bulletin_pages": 16,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.ballygallparish.ie"
+      "url": "https://ballygallparish.ie/"
     }
   ],
-  "version": 1
+  "operator_notes": [
+    "02/12/2026: home page lists post https://ballygallparish.ie/index.php/2026/11/28/advent-and-christmas-newsletter/ (28/11/2026), which links https://ballygallparish.ie/wp-content/uploads/2026/11/St-Mobhi-V6-review-A4.pdf - 'our first Advent and Christmas newsletter as the St Mobhi Partnership of Parishes'.",
+    "Earlier weekly files were Newsletter-for-November-8th.pdf (old recipe ballygallparish pinned it). Filenames change, so pick the newest WordPress media PDF matching Newsletter or St-Mobhi; the undated St-Mobhi file falls back to its WP media date."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not pick finance briefing, GDPR or roster PDFs.",
+    "Do not take the page-0001 preview JPEG instead of the PDF."
+  ],
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  }
 }
