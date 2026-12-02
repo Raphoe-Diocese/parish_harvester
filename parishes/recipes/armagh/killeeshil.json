@@ -1,19 +1,39 @@
 {
+  "version": 2,
   "parish_key": "killeeshil",
   "display_name": "Killeeshil",
   "diocese": "armagh",
-  "recorded_date": "2026-09-29",
-  "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=42",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026).",
+  "start_url": "https://parishofkilleeshil.com/",
+  "site_type": "wp_json_newest_media",
+  "href_patterns": [
+    "Bulletin",
+    ".pdf"
+  ],
+  "href_skip_patterns": [
+    "jpg",
+    "jpeg",
+    "png",
+    "-300x"
+  ],
+  "max_bulletin_pages": 16,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=42"
+      "url": "https://parishofkilleeshil.com/"
     }
   ],
-  "version": 1
+  "operator_notes": [
+    "02/12/2026 Facebook-only hunt: own site parishofkilleeshil.com. Weekly post 'Sunday 29th of November' links wp-content/uploads/2026/12/Bulletin-November-29th.pdf (no year in the name). wp-json/wp/v2/media answers (site-look). Upload folder is the week after Sunday's month sometimes."
+  ],
+  "do_not": [
+    "Do not pin Bulletin-November-29th.pdf.",
+    "Do not harvest Facebook."
+  ],
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  }
 }
