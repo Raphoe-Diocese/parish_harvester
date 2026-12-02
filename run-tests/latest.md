@@ -1,10 +1,10 @@
-# Run tests — run 46874187397
+# Run tests — run 46874618643
 
-- Title: Find more: scanner finds proved by bytes + link date can rescue stale…
-- Event: push · branch main · commit 7b8fbacf
-- Started: 2026-12-02T11:44:33Z · updated: 2026-12-02T11:46:57Z
+- Title: Find more: scanner reaches more parish sites and scans the whole queu…
+- Event: push · branch main · commit 3b77e2c7
+- Started: 2026-12-02T11:47:09Z · updated: 2026-12-02T11:49:42Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46874187397
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46874618643
 
 ## Jobs
 
