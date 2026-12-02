@@ -187,6 +187,15 @@ def bing_result_links(page_html: str) -> list[str]:
     return out
 
 
+def mojeek_result_links(page_html: str) -> list[str]:
+    """Result addresses from Mojeek's page (plain links)."""
+    out = []
+    for href, _text in page_links(page_html, "https://www.mojeek.com/"):
+        if href.startswith(("http://", "https://")) and "mojeek." not in href:
+            out.append(href)
+    return out
+
+
 SEARCH_ENGINES = [
     ("mojeek", "https://www.mojeek.com/search?q=", mojeek_result_links),
     ("bing", "https://www.bing.com/search?setlang=en-IE&cc=IE&q=", bing_result_links),
@@ -218,15 +227,6 @@ def web_search(query: str, dead: Counter) -> list[str]:
     if last is not None and all(dead[n] >= 3 for n, _, _ in SEARCH_ENGINES):
         raise last
     return []
-
-
-def mojeek_result_links(page_html: str) -> list[str]:
-    """Result addresses from Mojeek's page (plain links)."""
-    out = []
-    for href, _text in page_links(page_html, "https://www.mojeek.com/"):
-        if href.startswith(("http://", "https://")) and "mojeek." not in href:
-            out.append(href)
-    return out
 
 
 def pick_search_site(results: list[str], name: str) -> str:
