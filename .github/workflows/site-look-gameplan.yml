@@ -1,0 +1,40 @@
+name: Site look - gameplan thread (read-only)
+
+# Prints what each listed parish website offers (bulletin links, newest
+# WordPress media) from a GitHub runner. Writes nothing to the repo.
+# Start it by pushing .github/site-look-gameplan.txt (one recipe folder/key per line).
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/site-look-gameplan.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-look-gameplan
+  cancel-in-progress: false
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Look
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python scripts/site_look.py --list .github/site-look-gameplan.txt | tee site-look.md; echo done
+          head -c 900000 site-look.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-look
+          path: site-look.md
