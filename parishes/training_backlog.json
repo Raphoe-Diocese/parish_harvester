@@ -2,15 +2,15 @@
   "generated_at": "2026-12-02",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 432,
+    "downloaded": 433,
     "html_links": 0,
-    "skipped": 339,
+    "skipped": 338,
     "failed": 378,
     "stale_rejected": 160
   },
   "action_counts": {
-    "ok": 518,
-    "skip": 726,
+    "ok": 519,
+    "skip": 725,
     "mark_inactive": 13,
     "retrain_image": 1,
     "investigate": 35
@@ -24025,27 +24025,32 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/killeeshil.json",
       "recipe": {
-        "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=42",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://parishofkilleeshil.com/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-09-29"
+        "operator_notes": [
+          "02/12/2026 Facebook-only hunt: own site parishofkilleeshil.com. Weekly post 'Sunday 29th of November' links wp-content/uploads/2026/12/Bulletin-November-29th.pdf (no year in the name). wp-json/wp/v2/media answers (site-look). Upload folder is the week after Sunday's month sometimes."
+        ],
+        "do_not": [
+          "Do not pin Bulletin-November-29th.pdf.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026)."
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "killeevan",
