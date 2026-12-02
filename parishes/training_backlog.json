@@ -2,18 +2,18 @@
   "generated_at": "2026-12-02",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 400,
+    "downloaded": 401,
     "html_links": 0,
     "skipped": 348,
-    "failed": 383,
-    "stale_rejected": 178
+    "failed": 384,
+    "stale_rejected": 176
   },
   "action_counts": {
     "ok": 503,
-    "skip": 739,
+    "skip": 737,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 37
+    "investigate": 39
   },
   "parishes": [
     {
@@ -94,7 +94,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -123,8 +123,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "abbeylara",
@@ -5981,27 +5981,29 @@
       "diocese": "cork_and_ross",
       "recipe_file": "parishes/recipes/cork_and_ross/bandon.json",
       "recipe": {
-        "start_url": "http://bandonparish.ie/bulletin/",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "",
+        "start_url": "http://bandonparish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to http://bandonparish.ie/wp-content/uploads/2026/09/Bulletin-13th-September-2026-1-1.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Bulletin-']; proved by single-parish test harvest or reverted.",
           "23/09/2026: bulletin list opened. Newest on page still Bulletin-13th-September-2026 (HTTP listing). No 20/09 file yet.",
           "site_type:http_scrape_newest_pdf. href_patterns Bulletin-. HTTPS home fails; HTTP works.",
           "Harvest may mark stale until a newer Bulletin- file appears \u2014 that is correct, not a pin."
         ],
         "do_not": [
           "Do not pin Bulletin-13th-September-2026.",
-          "Do not invent a 20 September filename."
+          "Do not invent a 20 September filename.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-09-13"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -6478,28 +6480,29 @@
       "diocese": "tuam",
       "recipe_file": "parishes/recipes/tuam/bekan.json",
       "recipe": {
-        "start_url": "https://bekan-parish.ie/wp-content/uploads/2026/11/bpn8nov26.png",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "https://bekan-parish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://bekan-parish.ie/wp-content/uploads/2026/11/bpn8nov26.png (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['bpn']; proved by single-parish test harvest or reverted.",
           "13/11/2026 leftover FAILED: skip recipe was link_only on http://www.bekan-parish.ie and harvest saved an error page. Homepage lists Bekan Parish Newsletter 8th November 2026. Same-name .jpg is 404. The sheet is bpn8nov26.png. GET 200 image/png 507255 bytes magic PNG. Last-Modified Sun 08/11/2026 19:09:42 GMT. Freshness in_bulletin_week 08/11/2026. Pin wordpress + direct_download of the PNG. Do not open the homepage. Do not pin the 1st November PNG."
         ],
         "do_not": [
           "Do not pin bekanparishnewsletter01nov26.png \u2014 that is 01/11.",
           "Do not invent bpn8nov26.jpg \u2014 that path 404s.",
           "Do not print_to_pdf the homepage. The logged-out HTML is empty of Mass text; the bulletin is the PNG.",
-          "Do not use predicted_dated_pdf.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -6998,30 +7001,29 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/blessington.json",
       "recipe": {
-        "start_url": "https://blessingtonparish.ie/wp-content/uploads/2026/11/Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "https://blessingtonparish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://blessingtonparish.ie/wp-content/uploads/2026/11/Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Newsletter-']; proved by single-parish test harvest or reverted.",
           "13/11/2026 leftover FAILED: harvest said recipe outdated on /newsletters/. HTML post /2026/11/05/newsletter-november-8th-2026/ is a DearFlip wrapper (og:description [/dflip), not the paper. File https://blessingtonparish.ie/wp-content/uploads/2026/11/Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf curl/8.5.0 GET 200 application/pdf 1131024 bytes magic %PDF-1.7 Last-Modified Thu 05/11/2026 11:15:54 GMT. Mozilla/5.0 long Chrome token 403. PDF text SATURDAY 7th November / SUNDAY 8th November / Community Diary Issue 1578 8th Nov 2026 / 10am Mass St. Joseph's Church, Valleymount. Freshness in_bulletin_week 08/11/2026. Pin wordpress + direct_download. Valleymount is the same paper \u2014 harvest once here. Do not print the HTML post. Do not open /newsletters/."
         ],
         "do_not": [
-          "Do not set start_url to https://blessingtonparish.ie/newsletters/ \u2014 listing timed out and is not the PDF.",
           "Do not print_to_pdf /2026/11/05/newsletter-november-8th-2026/ \u2014 that page is a DearFlip wrapper, not the paper.",
           "Do not pin Newsletter-4th-Oct-2026-NEWGraohic2-.pdf.",
           "Do not pin a 1st November or 15th November newsletter.",
-          "Do not use predicted_dated_pdf.",
-          "Do not use http_scrape_newest_html \u2014 scrape intercepts the PDF pin.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -7685,28 +7687,29 @@
       "diocese": "ferns",
       "recipe_file": "parishes/recipes/ferns/bree.json",
       "recipe": {
-        "start_url": "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "https://www.bree.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Newsletter-']; proved by single-parish test harvest or reverted.",
           "13/11/2026: predicted_dated_pdf GitHub miss on Newsletter-3745-Nov-7th-8th.pdf (this PC HEAD 200 720525). Harvest 43348479362. Browser download of the pinned PDF.",
           "09/11/2026: dual-date filename failed listing filter."
         ],
         "do_not": [
-          "Do not use predicted_dated_pdf \u2014 GitHub urllib misses bree.ie.",
           "Do not keep Newsletter-3742-Oct-17th-18th.pdf or 3744-Oct-31st-Nov-1st.pdf.",
           "Do not read 8th as the year 2018.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -11057,28 +11060,29 @@
       "diocese": "galway",
       "recipe_file": "parishes/recipes/galway/claregalway.json",
       "recipe": {
-        "start_url": "https://claregalwayparish.ie/wp-content/uploads/2026/11/Newsletter-8th-November-26-page-001.jpg",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "https://claregalwayparish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://claregalwayparish.ie/wp-content/uploads/2026/11/Newsletter-8th-November-26-page-001.jpg (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Newsletter-']; proved by single-parish test harvest or reverted.",
           "13/11/2026: source https://claregalwayparish.ie/newsletter/ links both files (page GET 200 text/html). page-001 GET 200 image/jpeg 634910 bytes magic ffd8ff. page-002 GET 200 image/jpeg 645124 bytes magic ffd8ff. Both filenames and the sheets say 8th November 2026. Media dates 06/11/2026. Stack both pages. Irish on the sheets stays Irish."
         ],
         "do_not": [
           "Do not keep only page 1.",
           "Do not require October or Sept in the filename.",
-          "Do not use predicted_dated_pdf.",
           "Do not open the listing in a browser.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "saved_wordpress",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -12311,26 +12315,28 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/clontarfstjohns.json",
       "recipe": {
-        "start_url": "https://www.stjohnsclontarf.ie/wp-content/uploads/2026/11/Newsletter-8th-November-2026.pdf",
-        "site_type": "predicted_dated_pdf",
-        "playbook_type": "",
+        "start_url": "https://www.stjohnsclontarf.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://www.stjohnsclontarf.ie/wp-content/uploads/2026/11/Newsletter-8th-November-2026.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Newsletter-']; proved by single-parish test harvest or reverted.",
           "08/11/2026: href_patterns required october, so the row stayed on Newsletter-1st-November-2026.pdf. Proved Newsletter-8th-November-2026.pdf GET 206 application/pdf magic %PDF, full size 1355698 bytes."
         ],
         "do_not": [
           "Do not require october in href_patterns.",
           "Do not keep Newsletter-1st-November-2026.pdf.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-08"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "News page with PDF links",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -15031,28 +15037,28 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/donnybrook.json",
       "recipe": {
-        "start_url": "https://donnybrookparish.ie/wp-content/uploads/Notices-8th-November-2026.pdf",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "https://donnybrookparish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://donnybrookparish.ie/wp-content/uploads/Notices-8th-November-2026.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Notices-']; proved by single-parish test harvest or reverted.",
           "13/11/2026: predicted_dated_pdf urllib miss on Notices-8th-November-2026.pdf for 08/11/2026. parish_status last_tested_at 09/11/2026. This PC HEAD 200 1137688. This cloud IP SiteGround sgcaptcha 202 HTML. Do not use predicted. Browser goto/download of the pinned PDF.",
           "09/11/2026: 1 November Notices PDF is 3MB and harvest timed out."
         ],
         "do_not": [
-          "Do not use predicted_dated_pdf \u2014 urllib misses or rewrites the pinned file.",
-          "Do not set start_url to the homepage \u2014 wp-json then newsletter_brain hangs.",
           "Do not keep Notices-1st-November-2026.pdf.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -15492,7 +15498,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15519,8 +15525,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "dromara",
@@ -15681,27 +15687,28 @@
       "diocese": "kerry",
       "recipe_file": "parishes/recipes/kerry/dromod.json",
       "recipe": {
-        "start_url": "https://dromodparish.ie/wp-content/uploads/2026/11/Dromod-8th-November-Newsletter.pdf",
-        "site_type": "predicted_dated_pdf",
-        "playbook_type": "",
+        "start_url": "https://dromodparish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://dromodparish.ie/wp-content/uploads/2026/11/Dromod-8th-November-Newsletter.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Dromod-']; proved by single-parish test harvest or reverted.",
           "08/11/2026: listing still had Dromod-1st-November-Newsletter.pdf. Proved Dromod-8th-November-Newsletter.pdf in /2026/11/ GET 206 application/pdf magic %PDF, full size 687003 bytes. Text is Parish of Dromod, 7-15 November 2026. ignore_https_errors stays on while the certificate is expired."
         ],
         "do_not": [
           "Do not keep Dromod-1st-November-Newsletter.pdf.",
-          "Do not set start_url to the listing page while the 8 November file is live.",
           "Do not drop ignore_https_errors while the dromodparish.ie certificate is expired.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-08"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "Kerry diocese parish card Download Newsletter",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -17645,29 +17652,29 @@
       "diocese": "cashel_and_emly",
       "recipe_file": "parishes/recipes/cashel_and_emly/emly.json",
       "recipe": {
-        "start_url": "https://emly.ie/wp-content/uploads/2026/11/Emly-Parish-Bulletin-8th-November-2026.docx",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "https://emly.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://emly.ie/wp-content/uploads/2026/11/Emly-Parish-Bulletin-8th-November-2026.docx (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Emly-Parish-Bulletin']; proved by single-parish test harvest or reverted.",
           "13/11/2026: leftover failed ERR_HTTP2 on /category/parish-bulletin/. wp-json media has Emly-Parish-Bulletin-8th-November-2026.docx. GET 200 application/vnd.openxmlformats-officedocument.wordprocessingml.document 97039 bytes PK zip. Last-Modified Sun 08/11/2026 16:13:05 GMT. Heading Emly Parish Bulletin 8th November 2026. Mass Times Sunday 11.15am. Same-name .pdf is 404. LibreOffice converts docx. Do not open the category listing."
         ],
         "do_not": [
           "Do not pin Emly-Parish-Bulletin-1st-November-2026-send.docx \u2014 that is 01/11.",
           "Do not pin Emly-Parish-Bulletin-25th-Octaber-2026.docx.",
-          "Do not set start_url to /category/parish-bulletin/ \u2014 harvest HTTP2 fails there.",
-          "Do not use predicted_dated_pdf.",
           "Do not invent an 8th November PDF \u2014 that path 404s.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -21845,10 +21852,10 @@
       "learned_pattern": "saved_link_only",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: HTTP-scrape listing https://johnstownkillineyparish.ie \u2014 no dated bulletin PDF matching ['warehouse', '.pdf'] (not a selector problem; parish may not have posted)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: HTTP-scrape listing https://johnstownkillineyparish.ie \u2014 no dated bulletin PDF matching ['warehouse', '.pdf'] (not a selector problem; par"
     },
     {
       "parish_key": "johnstown",
@@ -24944,10 +24951,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Too many pages: 11 pages (max 10)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Too many pages: 11 pages (max 10)"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "kilmoreerris",
@@ -25946,25 +25953,27 @@
       "diocese": "cork_and_ross",
       "recipe_file": "parishes/recipes/cork_and_ross/kinsale.json",
       "recipe": {
-        "start_url": "https://kinsale-parish.org/news-and-notices/the-beacon/",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "",
+        "start_url": "https://kinsale-parish.org/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://kinsale-parish.org/wp-content/uploads/2026/09/Beacon-20th-September-2026.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Beacon-']; proved by single-parish test harvest or reverted.",
           "23/09/2026: The Beacon list opened. Proved Beacon-20th-September-2026.pdf (HTTP 200, PDF).",
           "site_type:http_scrape_newest_pdf. href_patterns Beacon-."
         ],
         "do_not": [
-          "Do not pin Beacon-20th-September-2026.pdf."
+          "Do not pin Beacon-20th-September-2026.pdf.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-09-20"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "saved_http_scrape_newest_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -28015,27 +28024,29 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/lucansouth.json",
       "recipe": {
-        "start_url": "https://www.lucansouthparish.net/wp-content/uploads/2026/11/45-Lucan-South-Notices-November-8th-2026.pdf",
-        "site_type": "predicted_dated_pdf",
-        "playbook_type": "",
+        "start_url": "https://www.lucansouthparish.net/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://www.lucansouthparish.net/wp-content/uploads/2026/11/45-Lucan-South-Notices-November-8th-2026.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Lucan-South-Notices']; proved by single-parish test harvest or reverted.",
           "08/11/2026: href_patterns required October, so the row stayed on 44-Lucan-South-Notices-November-1st-2026.pdf. Proved 45-Lucan-South-Notices-November-8th-2026.pdf GET 206 application/pdf magic %PDF, full size 74461 bytes. The 44 November 8th filename is 404.",
           "Rewrite keeps issue 45 and changes 8th to 15th. Next Sunday may need 46."
         ],
         "do_not": [
           "Do not require October in href_patterns.",
           "Do not keep 44-Lucan-South-Notices-November-1st-2026.pdf.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-08"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -29609,24 +29620,26 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/monasterboice.json",
       "recipe": {
-        "start_url": "https://monasterboiceparish.com/parish-bulletin/",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "",
+        "start_url": "https://monasterboiceparish.com/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://monasterboiceparish.com/wp-content/uploads/2026/09/bulletin-26th-ord-a-27-september-2026.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['bulletin-']; proved by single-parish test harvest or reverted.",
           "29/09/2026: bulletin-26th-ord-a-27-september-2026.pdf on parish-bulletin."
         ],
         "do_not": [
-          "Do not pin this week's dated filename."
+          "Do not pin this week's dated filename.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-09-29"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -35150,29 +35163,29 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/sandyford.json",
       "recipe": {
-        "start_url": "https://sandyfordparish.org/wp-content/uploads/2026/11/Newsletter-2026-11-08.pdf",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "https://sandyfordparish.org/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://sandyfordparish.org/wp-content/uploads/2026/11/Newsletter-2026-11-08.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Newsletter-']; proved by single-parish test harvest or reverted.",
           "13/11/2026 later: this cloud HEAD 200 application/pdf 423870, GET 200 application/pdf 423870 bytes magic %PDF-1.7. Text: SANDYFORD PARISH NEWSLETTER 8th November 2026, St Mary's Sandyford. Short Mozilla/5.0. Homepage still 403. Do not use predicted. Browser goto/download of the pinned PDF.",
           "13/11/2026: parish_status still failed predicted_dated_pdf miss on Newsletter-2026-11-08.pdf for 08/11/2026. last_tested_at 08/11/2026. This cloud IP StackProtect 403/401. Do not use predicted. Browser goto/download of the pinned PDF.",
           "08/11/2026: proved Newsletter-2026-11-08.pdf GET 206 application/pdf magic %PDF, full size 423870 bytes. Text is 8 November 2026, Share Appeal Sunday, St Mary's Sandyford."
         ],
         "do_not": [
-          "Do not use predicted_dated_pdf \u2014 urllib misses the pinned file.",
-          "Do not set start_url to the homepage \u2014 scrape then newsletter_brain hangs.",
           "Do not keep Newsletter-2026-11-01.pdf.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -37108,16 +37121,17 @@
       "diocese": "down_and_connor",
       "recipe_file": "parishes/recipes/down_and_connor/stoliverplunkettparish.json",
       "recipe": {
-        "start_url": "https://stoliverplunkettparish.ie/wp-content/uploads/2026/11/Bulletin-8th-Nov-26.pdf",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "https://stoliverplunkettparish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "02/12/2026: was pinned to https://stoliverplunkettparish.ie/wp-content/uploads/2026/11/Bulletin-8th-Nov-26.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Bulletin-']; proved by single-parish test harvest or reverted.",
           "13/11/2026: /bulletins/ lists 8th November 2026 \u2192 Bulletin-8th-Nov-26.pdf and 15th November 2026 \u2192 15th-November-2026.pdf. Harvest Sunday is 08/11/2026. Pin the 8th Nov file. GET 200 application/pdf 710815 bytes magic %PDF-1.4. Five pages. Embedded text 8TH NOVEMBER / NOVEMBER 2026 SUNDAY 8. max_bulletin_pages=8 so the 5-page weekly is kept.",
           "Listing scrape can pick 15th-November-2026.pdf (next Sunday; also fresh under the 8-day grace). Do not scrape /bulletins/.",
           "1st-Nov-26.pdf is 01/11 All Saints. 25-Oct-26.pdf is last month."
@@ -37125,14 +37139,13 @@
         "do_not": [
           "Do not pin 15th-November-2026.pdf \u2014 that is 15/11/2026.",
           "Do not pin 1st-Nov-26.pdf or 25-Oct-26.pdf.",
-          "Do not scrape /bulletins/ or use http_scrape_newest_pdf.",
-          "Do not use predicted_dated_pdf.",
           "Do not keep the default 4-page cap for this parish.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "News page with PDF links",
       "host_profile": {
         "total_timeout_s": 190,
@@ -37337,10 +37350,10 @@
       "learned_pattern": "iframe_viewer",
       "host_profile": null,
       "has_extension_diagnosis": true,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within budget (not a permanent block; retry later)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within bu"
     },
     {
       "parish_key": "mayobridge",
