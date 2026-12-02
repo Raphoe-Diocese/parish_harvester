@@ -1,10 +1,10 @@
-# Harvest mourneroad — run 46945400102
+# Harvest mourneroad — run 46953147205
 
 - Title: Harvest mourneroad
-- Event: workflow_dispatch · branch main · commit bc41e914
-- Started: 2026-12-02T18:55:57Z · updated: 2026-12-02T19:00:01Z
+- Event: workflow_dispatch · branch main · commit d4f38067
+- Started: 2026-12-02T19:32:51Z · updated: 2026-12-02T19:37:09Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46945400102
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46953147205
 
 ## Jobs
 
