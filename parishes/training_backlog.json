@@ -2,19 +2,18 @@
   "generated_at": "2026-12-02",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 433,
+    "downloaded": 437,
     "html_links": 0,
     "skipped": 340,
-    "failed": 377,
-    "stale_rejected": 159,
-    "future_dated_rejected": 1
+    "failed": 374,
+    "stale_rejected": 158
   },
   "action_counts": {
     "ok": 517,
-    "skip": 727,
+    "skip": 728,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 35
+    "investigate": 34
   },
   "parishes": [
     {
@@ -7194,8 +7193,8 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+      "harvest_status": "unknown",
+      "last_error": "",
       "suggested_action": "skip",
       "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
     },
@@ -7301,22 +7300,20 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/bonnybrook.json",
       "recipe": {
-        "start_url": "https://www.bonnybrookparish.ie/",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "http_scrape",
-        "status": "",
-        "skip": false,
+        "start_url": "https://www.bonnybrookparish.ie",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "02/12/2026 test harvest: first test took a Dublin diocese CSPS PDF. Only the parish /warehouse/ files.",
-          "02/12/2026: was link_only https://www.bonnybrookparish.ie (skipped). Site look from GitHub 02/12 found this Sunday's issue: home page links /warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf. Now http_scrape_newest_pdf from https://www.bonnybrookparish.ie/.",
-          "Old skip reason: Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+          "02/12/2026: tried http_scrape_newest_pdf from the home page (runs 46976632492, 46982094609, 46983128963). It took a Dublin diocese CSPS PDF or an Easter image, never '/warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf'. Kept skipped. Train in the browser trainer."
         ],
         "do_not": [],
-        "recorded_date": "2026-12-02"
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -7324,8 +7321,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "booterstown",
@@ -12188,8 +12185,8 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+      "harvest_status": "unknown",
+      "last_error": "",
       "suggested_action": "skip",
       "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
     },
@@ -14069,10 +14066,10 @@
       "learned_pattern": "Curraha /bulletin/ dated Sunday PDFs",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Total timeout exceeded",
-      "suggested_action": "investigate",
-      "suggested_reason": "Total timeout exceeded"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "curraheenroad",
