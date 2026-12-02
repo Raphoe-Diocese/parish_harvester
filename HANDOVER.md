@@ -264,6 +264,19 @@ Format:
 - Next: Frank's Drive secrets → first archive run; A4 stats line; C1–C3
   (stop committing PDFs); check 06/12 harvest live.
 
+### 02/12/2026 (late) — Claude (project thread, dated pins)
+- Did: 21 week-pinned stale recipes tried on wp_json_newest_media, each
+  proved by a single-parish test harvest. Kept 9: Emly, Donnybrook,
+  Sandyford, Claregalway, Bekan, Shanagolden (ok 29/11), Kinsale, Dromod,
+  Clogherhead (newest on site). Reverted 12 with a note (f37c2018,
+  1cbb83b9, bc41e914, be5c5b8e). Frozen pin list now 87.
+- Proved live: status ok 406 (19:07). Live site not re-checked since 383.
+- Broke / unsure: Antrim showed ok on an undated October
+  "Bulletin-website.pdf" during its test; recipe reverted, row corrects at
+  the next Down & Connor harvest.
+- Next: Sunday 06/12 check (scheduled 21:00); remaining pins need a site
+  visit (trainer) or rely on the scanner rescue.
+
 ### 02/12/2026 (evening) — Claude (project thread, finding parishes)
 - Did: scanner finds now rescue stale/failed recipes when proved by bytes +
   link date (7b8fbacf), also when the recipe returns an old file (c34c48ae),
