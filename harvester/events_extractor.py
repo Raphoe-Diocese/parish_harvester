@@ -173,6 +173,7 @@ def write_events_json(
     ai_provider: str | None,
     error: str | None,
     repo_root: Path,
+    source_text_sha: str | None = None,
 ) -> None:
     """Write the events output file for a single parish."""
     from datetime import timezone
@@ -188,7 +189,9 @@ def write_events_json(
         "ai_provider": ai_provider,
         "error": error,
     }
-    out_path = repo_root / "Bulletins" / "events" / diocese / f"{parish_key}.json"
+    if source_text_sha:
+        payload["source_text_sha"] = source_text_sha
+    out_path = events_json_path(repo_root, diocese, parish_key)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     import os
     import tempfile
@@ -202,3 +205,51 @@ def write_events_json(
     finally:
         if os.path.exists(tmp):
             os.unlink(tmp)
+
+
+# Errors that say nothing about the bulletin, only that no AI answered.
+PROVIDER_ERRORS = frozenset({"provider_unavailable", "provider_error"})
+
+
+def events_json_path(repo_root: Path, diocese: str, parish_key: str) -> Path:
+    return repo_root / "Bulletins" / "events" / diocese / f"{parish_key}.json"
+
+
+def source_text_sha(text: str) -> str:
+    import hashlib
+
+    return hashlib.sha256((text or "")[:MAX_INPUT_CHARS].encode("utf-8")).hexdigest()
+
+
+def load_saved_events(repo_root: Path, diocese: str, parish_key: str) -> dict | None:
+    try:
+        data = json.loads(events_json_path(repo_root, diocese, parish_key).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def reusable_saved_events(saved: dict | None, bulletin_date: str, text_sha: str) -> bool:
+    """Saved events were read from exactly this week's text: no AI call needed."""
+    return bool(
+        saved
+        and saved.get("source_bulletin_date") == bulletin_date
+        and saved.get("source_text_sha") == text_sha
+        and not saved.get("error")
+        and isinstance(saved.get("events"), list)
+    )
+
+
+def keep_saved_events_on_outage(saved: dict | None, bulletin_date: str, error: str | None) -> bool:
+    """No AI answered this time, but this week's events were read earlier.
+
+    01–02/12/2026: OCR re-runs hit Gemini's daily limit and replaced good
+    event lists with ``[]`` + "provider_unavailable". Keep the good list.
+    """
+    return bool(
+        error in PROVIDER_ERRORS
+        and saved
+        and saved.get("source_bulletin_date") == bulletin_date
+        and not saved.get("error")
+        and saved.get("events")
+    )

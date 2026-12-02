@@ -1,0 +1,126 @@
+"""Skip dioceses whose mega PDF has not changed since their last OCR.
+
+Every late-pickup / one-diocese harvest uploads all 25 mega PDFs, and the
+OCR job used to read all 25 again each time. On 01–02/12/2026 the OCR queue
+ran eight times overnight (≈55 min each) for eight one-diocese harvests,
+burnt Gemini's 500 free reads a day on pages it had already read, and then
+overwrote good event lists with "AI unavailable".
+
+``Bulletins/ocr_done.json`` remembers, per diocese, the week and a
+fingerprint of the mega PDF that was last turned into pages. The
+fingerprint covers what OCR actually reads — the page map, each page's
+text and the raw bytes of each page's images — not the PDF file bytes,
+which change on every stitch (creation dates, random file ids).
+
+    python -m ocr.ocr_done check  DIOCESE WEEK PDF   # exit 0 = unchanged, skip
+    python -m ocr.ocr_done record DIOCESE WEEK PDF   # after pages were written
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RECORD_PATH = REPO_ROOT / "Bulletins" / "ocr_done.json"
+VIEWER_DIR = REPO_ROOT / "docs" / "bulletins"
+FINGERPRINT_VERSION = "1"
+
+
+def mega_fingerprint(pdf_path: str | Path) -> str | None:
+    """Hash of the page map + every page's text and image bytes, or None."""
+    try:
+        import pymupdf
+    except ImportError:
+        return None
+    pdf_path = Path(pdf_path)
+    sha = hashlib.sha256(f"v{FINGERPRINT_VERSION}\n".encode())
+    index = pdf_path.with_suffix(".pages.json")
+    if index.is_file():
+        try:
+            parishes = json.loads(index.read_text(encoding="utf-8")).get("parishes")
+        except (OSError, ValueError):
+            parishes = None
+        sha.update(json.dumps(parishes, sort_keys=True).encode())
+    try:
+        doc = pymupdf.open(str(pdf_path))
+    except Exception:
+        return None
+    try:
+        sha.update(f"pages={doc.page_count}\n".encode())
+        seen: dict[int, str] = {}
+        for page in doc:
+            rect = page.rect
+            sha.update(f"\f{rect.width:.1f}x{rect.height:.1f}r{page.rotation}\n".encode())
+            sha.update((page.get_text("text") or "").encode("utf-8", "replace"))
+            for image in page.get_images(full=True):
+                xref = image[0]
+                digest = seen.get(xref)
+                if digest is None:
+                    try:
+                        digest = hashlib.sha256(doc.xref_stream_raw(xref) or b"").hexdigest()
+                    except Exception:
+                        digest = "unreadable"
+                    seen[xref] = digest
+                sha.update(f"\nimg {image[2]}x{image[3]} {digest}".encode())
+    except Exception:
+        return None
+    finally:
+        doc.close()
+    return sha.hexdigest()
+
+
+def _load() -> dict:
+    try:
+        data = json.loads(RECORD_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def unchanged(diocese: str, week: str, pdf_path: str | Path) -> bool:
+    """True when this week's pages already came from an identical PDF."""
+    row = (_load().get("dioceses") or {}).get(diocese) or {}
+    if row.get("week") != week or not row.get("fingerprint"):
+        return False
+    if not (VIEWER_DIR / f"{diocese}-{week}.html").is_file():
+        return False
+    return mega_fingerprint(pdf_path) == row["fingerprint"]
+
+
+def record(diocese: str, week: str, pdf_path: str | Path) -> None:
+    fingerprint = mega_fingerprint(pdf_path)
+    if not fingerprint:
+        return
+    data = _load()
+    rows = data.setdefault("dioceses", {})
+    rows[diocese] = {
+        "week": week,
+        "fingerprint": fingerprint,
+        "ocr_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+    }
+    data["dioceses"] = dict(sorted(rows.items()))
+    RECORD_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = RECORD_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, RECORD_PATH)
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 4 or argv[0] not in {"check", "record"}:
+        print(__doc__)
+        return 2
+    action, diocese, week, pdf = argv
+    if action == "check":
+        return 0 if unchanged(diocese, week, pdf) else 1
+    record(diocese, week, pdf)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

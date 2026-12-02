@@ -268,6 +268,12 @@ def extract_all_page_lines(pdf_path: str | Path) -> list[list[str]] | None:
     path = Path(pdf_path)
     if not path.is_file():
         return None
+    from ocr.ocr_cache import cached_pdf_result
+
+    return cached_pdf_result("page-lines", path, "", lambda: _extract_all_page_lines_uncached(path))
+
+
+def _extract_all_page_lines_uncached(path: Path) -> list[list[str]] | None:
     pymu = _extract_pymupdf_pages(path)
     pypdf = _extract_pypdf_pages(path)
     if not pymu and not pypdf:

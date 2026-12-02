@@ -41,6 +41,16 @@ GEMINI_URL = (
 # ---------------------------------------------------------------------------
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = "llama-3.3-70b-versatile"
+# Tried in order. 02/12/2026: every events call got "HTTP Error 404" from
+# llama-3.3-70b-versatile, so all ~1,300 parishes fell through to Gemini and
+# used up its free daily OCR allowance. Override with GROQ_TEXT_MODELS.
+GROQ_TEXT_MODELS = (
+    GROQ_MODEL,
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "llama-3.1-8b-instant",
+    "qwen/qwen3.8-27b",
+)
 
 # ---------------------------------------------------------------------------
 # Mistral (free tier — rate limited ~1 req/sec)
@@ -118,6 +128,82 @@ def _openai_compat(prompt: str, api_key: str, url: str, model: str, label: str) 
         return None
 
 
+_GROQ_WORKING: str | None = None
+_GROQ_DEAD = False
+
+
+def _groq_text_models() -> list[str]:
+    raw = (os.getenv("GROQ_TEXT_MODELS") or "").strip()
+    if raw:
+        return [m.strip() for m in raw.split(",") if m.strip()]
+    return list(GROQ_TEXT_MODELS)
+
+
+def _groq(prompt: str, api_key: str) -> str | None:
+    """Groq with a model list: a retired model (404) moves on to the next.
+
+    When every model is missing, Groq is switched off for the rest of the
+    process instead of costing a failed call per parish.
+    """
+    global _GROQ_WORKING, _GROQ_DEAD
+    if _GROQ_DEAD:
+        return None
+    models = [_GROQ_WORKING] if _GROQ_WORKING else _groq_text_models()
+    for model in models:
+        result, missing = _openai_compat_status(prompt, api_key, GROQ_URL, model, "Groq")
+        if result is not None:
+            _GROQ_WORKING = model
+            return result
+        if not missing or _GROQ_WORKING:
+            return None
+    logger.warning("Groq AI provider: no model in the list exists — Groq off for this run")
+    _GROQ_DEAD = True
+    return None
+
+
+def _openai_compat_status(
+    prompt: str, api_key: str, url: str, model: str, label: str
+) -> tuple[str | None, bool]:
+    """Like :func:`_openai_compat`; also says whether the model was missing (404)."""
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.1,
+    }
+    req = request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "parishpress-harvester/1.0 (+https://www.parishpress.ie/)",
+        },
+    )
+    try:
+        with request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+        content = body["choices"][0]["message"]["content"]
+        if isinstance(content, str):
+            import re
+
+            content = re.sub(r"<think>.*?</think>", "", content, flags=re.S | re.I).strip()
+        return content, False
+    except error.HTTPError as exc:
+        missing = exc.code == 404
+        if not missing and exc.code == 400:
+            try:
+                detail = exc.read().decode("utf-8", "replace").lower()
+            except Exception:  # noqa: BLE001
+                detail = ""
+            missing = "model" in detail and ("not found" in detail or "decommissioned" in detail or "does not exist" in detail)
+        logger.warning("%s AI provider failed (%s): %s", label, model, exc)
+        return None, missing
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("%s AI provider failed (%s): %s", label, model, exc)
+        return None, False
+
+
 def call_ai(prompt: str) -> tuple[str | None, str | None]:
     """Try AI providers in priority order.
 
@@ -130,7 +216,7 @@ def call_ai(prompt: str) -> tuple[str | None, str | None]:
     # 150 OCR calls went to Gemini in one diocese.
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
     if groq_key:
-        result = _openai_compat(prompt, groq_key, GROQ_URL, GROQ_MODEL, "Groq")
+        result = _groq(prompt, groq_key)
         if result is not None:
             return result, "groq"
 

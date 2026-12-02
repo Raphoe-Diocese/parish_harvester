@@ -16,6 +16,11 @@ on:
         description: 'Harvest run id to OCR (optional; default = newest successful harvest with a mega PDF)'
         required: false
         default: ''
+      force_all:
+        description: 'Re-read every diocese, even ones whose PDF has not changed since their last OCR (use after changing OCR code)'
+        required: false
+        type: boolean
+        default: false
   # Push a change to .github/ocr-now.txt to rerun OCR on the latest harvest
   # (same idea as .github/harvest-now.txt for harvest.yml). Lets Claude start
   # OCR from a push, without needing the Actions "Run workflow" button.
@@ -278,8 +283,20 @@ jobs:
           OCR_SPACE_API_KEY: ${{ secrets.OCR_SPACE_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           PYTHONPATH: ${{ github.workspace }}
+          # convert_bulletin and generate_bulletin_pages share PDF text and
+          # Tesseract reads through this folder (ocr/ocr_cache.py).
+          OCR_PAGE_CACHE_DIR: ${{ runner.temp }}/ocr-page-cache
+          # One single-threaded Tesseract per CPU (ocr/sparse_page_ocr.py).
+          OCR_TESSERACT_WORKERS: '4'
+          OMP_THREAD_LIMIT: '1'
+          FORCE_ALL: ${{ github.event.inputs.force_all || 'false' }}
         run: |
           set -euo pipefail
+          # "force: yes" in .github/ocr-now.txt re-reads every diocese too.
+          if [ "${{ github.event_name }}" = "push" ] && [ -f .github/ocr-now.txt ] \
+             && grep -qiE '^force:[[:space:]]*(yes|true|1)' .github/ocr-now.txt; then
+            FORCE_ALL=true
+          fi
           # A push to .github/ocr-now.txt may name providers to leave out of
           # that one run ("skip_providers: gemini, mistral") so a fallback can
           # be tested. Only push runs read it, so Sunday OCR always uses all.
@@ -301,6 +318,7 @@ jobs:
           STAGED="/tmp/ocr-bulletins/staged"
           PROCESSED=0
           FAILURES=0
+          UNCHANGED=0
           for diocese in $(python -c "import json;print(' '.join(d['key'] for d in json.load(open('parishes/dioceses.json'))['dioceses']))"); do
             pdf_path="${STAGED}/${diocese}_mega_bulletin.pdf"
             if [ ! -f "${pdf_path}" ]; then
@@ -308,6 +326,13 @@ jobs:
               continue
             fi
             index_path="${pdf_path%.pdf}.pages.json"
+            # Every one-diocese harvest ships all 25 PDFs. Only re-read the
+            # dioceses whose pages or text changed since their last OCR.
+            if [ "${FORCE_ALL}" != "true" ] && python -m ocr.ocr_done check "${diocese}" "${WEEK}" "${pdf_path}"; then
+              echo "=== ${diocese}: same PDF content as its last OCR for ${WEEK}, kept"
+              UNCHANGED=$((UNCHANGED + 1))
+              continue
+            fi
             cp "${pdf_path}" "${index_path}" docs/mega_pdf/
             workdir="/tmp/ocr-bulletins/${diocese}"
             mkdir -p "${workdir}"
@@ -330,10 +355,16 @@ jobs:
               FAILURES=$((FAILURES + 1))
               continue
             fi
+            python -m ocr.ocr_done record "${diocese}" "${WEEK}" "${pdf_path}" || true
             PROCESSED=$((PROCESSED + 1))
             echo "OK: ${diocese}"
           done
           echo "processed=${PROCESSED}" >> "$GITHUB_OUTPUT"
+          echo "### OCR: ${PROCESSED} diocese(s) read, ${UNCHANGED} unchanged and kept, ${FAILURES} failed" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${PROCESSED}" -eq 0 ] && [ "${UNCHANGED}" -gt 0 ] && [ "${FAILURES}" -eq 0 ]; then
+            echo "::notice::Every diocese PDF is unchanged since its last OCR — nothing to do."
+            exit 0
+          fi
           if [ "${PROCESSED}" -eq 0 ]; then
             echo "::error::OCR produced no diocese viewers — check API keys and harvest PDF artifacts."
             exit 1
@@ -422,7 +453,7 @@ jobs:
       # nothing deployed after 20:57 although OCR committed at 04:38 and
       # 05:28. Start the deploy directly.
       - name: Start the Pages deploy
-        if: success() && github.event_name != 'workflow_run' && steps.harvest_run.outputs.skip != 'true'
+        if: success() && github.event_name != 'workflow_run' && steps.harvest_run.outputs.skip != 'true' && steps.ocr_generate.outputs.processed != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-pages.yml --ref main -R "${GITHUB_REPOSITORY}" || echo "::warning::Could not start the Pages deploy"

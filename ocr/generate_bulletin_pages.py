@@ -14,7 +14,14 @@ from pathlib import Path
 from PyPDF2 import PdfReader
 
 from harvester.ai_summaries import summarise_bulletin
-from harvester.events_extractor import extract_events_with_status, write_events_json
+from harvester.events_extractor import (
+    extract_events_with_status,
+    keep_saved_events_on_outage,
+    load_saved_events,
+    reusable_saved_events,
+    source_text_sha,
+    write_events_json,
+)
 from harvester.weekly_diff import diff_bulletins
 from harvester.diocese_intro import lookup_internal_href
 from harvester.parish_aliases import collapse_named_links
@@ -803,7 +810,9 @@ def _write_parish_reader_outputs(
         elif summaries_disabled:
             summary_payload = {"bullets": None, "error": "ai_summaries_disabled"}
         else:
-            if idx > 0:
+            # Only pace real calls: with no key this slept 0.5 s for each of
+            # ~1,300 parishes per OCR run (≈11 minutes) for nothing.
+            if idx > 0 and (mistral_api_key or "").strip():
                 time.sleep(0.5)
             summary_result = summarise_bulletin(parish_ocr, parish_name, mistral_api_key)
             if summary_result is None:
@@ -831,10 +840,19 @@ def _write_parish_reader_outputs(
         _write_json(DIFFS_DIR / diocese / f"{parish_key}.json", diff_payload)
         _update_bulletins_index(DIFFS_DIR, diocese, parish_key, bulletin_date)
 
+        text_sha = source_text_sha(parish_ocr) if parish_ocr.strip() else None
+        saved = load_saved_events(REPO_ROOT, diocese, parish_key)
+        if text_sha and reusable_saved_events(saved, bulletin_date, text_sha):
+            # Same week, same text as the saved list: no AI call (saves the
+            # free daily allowance for OCR of scanned pages).
+            continue
         events, provider, error = (
             extract_events_with_status(parish_ocr, parish_name, parish_key, diocese)
             if parish_ocr.strip() else ([], None, "parish_text_missing")
         )
+        if keep_saved_events_on_outage(saved, bulletin_date, error):
+            print(f"[events_extractor] {parish_key}: no AI answered — kept this week's saved events.")
+            continue
         write_events_json(
             events=events,
             parish_key=parish_key,
@@ -844,6 +862,7 @@ def _write_parish_reader_outputs(
             ai_provider=provider,
             error=error,
             repo_root=REPO_ROOT,
+            source_text_sha=text_sha,
         )
 
 def render_parish_link_grid(

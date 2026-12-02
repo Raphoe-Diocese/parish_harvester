@@ -1,0 +1,285 @@
+"""OCR speed-ups must give the same answers as the slow code (02/12/2026)."""
+
+from __future__ import annotations
+
+import random
+
+import pytest
+from PIL import Image, ImageDraw
+
+from ocr import sparse_page_ocr as spo
+
+
+def _reference_longest_runs(gray, y0, x0, x1):
+    pixels = gray.load()
+    _, height = gray.size
+    out = []
+    for x in range(x0, x1):
+        best = run = 0
+        for y in range(y0, height):
+            if pixels[x, y] < 200:
+                run += 1
+                best = max(best, run)
+            else:
+                run = 0
+        out.append(best)
+    return out
+
+
+def _reference_ink(gray, y0):
+    pixels = gray.load()
+    width, height = gray.size
+    return [sum(1 for y in range(y0, height) if pixels[x, y] < 200) for x in range(width)]
+
+
+def _page(seed: int, *, rule_x: int | None = None) -> Image.Image:
+    rng = random.Random(seed)
+    image = Image.new("L", (240, 320), 255)
+    draw = ImageDraw.Draw(image)
+    for _ in range(400):
+        x = rng.randrange(0, 230)
+        y = rng.randrange(0, 315)
+        draw.rectangle((x, y, x + rng.randrange(1, 10), y + rng.randrange(1, 4)), fill=rng.randrange(0, 256))
+    if rule_x is not None:
+        draw.line((rule_x, 40, rule_x, 310), fill=0, width=2)
+    return image
+
+
+@pytest.mark.parametrize("seed", range(6))
+def test_numpy_column_scans_match_pixel_loops(seed):
+    gray = _page(seed, rule_x=120 if seed % 2 else None)
+    y0 = int(gray.size[1] * 0.08)
+    assert spo._dark_pixels_per_column(gray, y0) == _reference_ink(gray, y0)
+    x0, x1 = int(gray.size[0] * 0.12), int(gray.size[0] * 0.88)
+    assert spo._longest_dark_runs(gray, y0, x0, x1) == _reference_longest_runs(gray, y0, x0, x1)
+
+
+def test_drawn_rule_still_found():
+    image = Image.new("RGB", (300, 400), "white")
+    draw = ImageDraw.Draw(image)
+    draw.line((100, 20, 100, 395), fill="black", width=2)
+    assert spo.column_rule_xs(image)
+
+
+def test_collapse_ocr_spacing_cache_gives_same_text():
+    from ocr.convert_bulletin import _collapse_ocr_spacing_cached, clean_ocr_line, collapse_ocr_spacing
+
+    line = "S e p t  Twenty -fourth Sunday 7: 00 pm Mass in theChurch"
+    first = collapse_ocr_spacing(line)
+    assert collapse_ocr_spacing(line) == first
+    assert _collapse_ocr_spacing_cached.__wrapped__(line) == first
+    assert clean_ocr_line(line) == clean_ocr_line(line)
+    assert collapse_ocr_spacing("") == ""
+    assert clean_ocr_line(None) is None
+
+
+def _tiny_pdf(path, text):
+    pymupdf = pytest.importorskip("pymupdf")
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), text)
+    doc.save(str(path))
+    doc.close()
+
+
+def test_page_cache_off_by_default(tmp_path, monkeypatch):
+    from ocr import ocr_cache
+
+    monkeypatch.delenv("OCR_PAGE_CACHE_DIR", raising=False)
+    calls = []
+    pdf = tmp_path / "a.pdf"
+    _tiny_pdf(pdf, "Hello")
+    for _ in range(2):
+        ocr_cache.cached_pdf_result("t", pdf, "", lambda: calls.append(1) or [["x"]])
+    assert len(calls) == 2
+
+
+def test_page_cache_reuses_and_follows_content(tmp_path, monkeypatch):
+    from ocr import ocr_cache
+    from ocr.text_extract import extract_all_page_lines
+
+    monkeypatch.setenv("OCR_PAGE_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.setattr(ocr_cache, "_MEMO", {})
+    pdf = tmp_path / "mega.pdf"
+    _tiny_pdf(pdf, "Weekend Masses Saturday 6pm")
+    first = extract_all_page_lines(pdf)
+    assert any("Weekend Masses" in line for line in first[0])
+    first[0].append("edited by caller")
+    assert extract_all_page_lines(pdf) != first  # callers get copies
+
+    calls = []
+    value = ocr_cache.cached_pdf_result("t", pdf, "1", lambda: calls.append(1) or ["a"])
+    monkeypatch.setattr(ocr_cache, "_MEMO", {})  # a second process: disk only
+    assert ocr_cache.cached_pdf_result("t", pdf, "1", lambda: calls.append(1) or ["b"]) == value
+    assert len(calls) == 1
+
+    _tiny_pdf(pdf, "Christmas Masses 24 December")  # new content, new key
+    again = extract_all_page_lines(pdf)
+    assert any("Christmas" in line for line in again[0])
+
+
+def _mega(path, texts, parishes):
+    pymupdf = pytest.importorskip("pymupdf")
+    doc = pymupdf.open()
+    for text in texts:
+        doc.new_page().insert_text((72, 72), text)
+    doc.save(str(path))
+    doc.close()
+    import json
+
+    path.with_suffix(".pages.json").write_text(json.dumps({"date": "2026-11-29", "parishes": parishes}))
+
+
+def test_unchanged_mega_is_skipped_until_content_changes(tmp_path, monkeypatch):
+    from ocr import ocr_done
+
+    monkeypatch.setattr(ocr_done, "RECORD_PATH", tmp_path / "ocr_done.json")
+    monkeypatch.setattr(ocr_done, "VIEWER_DIR", tmp_path / "bulletins")
+    pdf = tmp_path / "raphoe_mega_bulletin.pdf"
+    spans = {"ardara": {"start_page": 1, "end_page": 1}}
+    _mega(pdf, ["Ardara Masses 10am"], spans)
+    week = "2026-11-29"
+
+    assert not ocr_done.unchanged("raphoe", week, pdf)  # never read
+    ocr_done.record("raphoe", week, pdf)
+    assert not ocr_done.unchanged("raphoe", week, pdf)  # no viewer page yet
+    (tmp_path / "bulletins").mkdir()
+    (tmp_path / "bulletins" / f"raphoe-{week}.html").write_text("<html></html>")
+    assert ocr_done.unchanged("raphoe", week, pdf)
+
+    _mega(pdf, ["Ardara Masses 10am"], spans)  # re-stitched, same content
+    assert ocr_done.unchanged("raphoe", week, pdf)
+    assert not ocr_done.unchanged("raphoe", "2026-12-06", pdf)  # new week
+    assert not ocr_done.unchanged("derry", week, pdf)
+
+    _mega(pdf, ["Ardara Masses 11am"], spans)  # text changed
+    assert not ocr_done.unchanged("raphoe", week, pdf)
+    _mega(pdf, ["Ardara Masses 10am"], {"ardara": {"start_page": 1, "end_page": 2}})
+    assert not ocr_done.unchanged("raphoe", week, pdf)  # page map changed
+
+
+def test_ocr_workflow_skips_unchanged_and_can_force():
+    from pathlib import Path
+
+    workflow = (Path(__file__).resolve().parent.parent / ".github/workflows/ocr-bulletin.yml").read_text()
+    assert "python -m ocr.ocr_done check" in workflow
+    assert "python -m ocr.ocr_done record" in workflow
+    assert "force_all" in workflow
+    assert "OCR_PAGE_CACHE_DIR" in workflow
+
+
+def test_groq_text_skips_retired_model_then_remembers(monkeypatch):
+    import io
+    import json
+    from urllib import error
+
+    from harvester import ai_router
+
+    monkeypatch.setattr(ai_router, "_GROQ_WORKING", None)
+    monkeypatch.setattr(ai_router, "_GROQ_DEAD", False)
+    monkeypatch.setenv("GROQ_TEXT_MODELS", "old-model,new-model")
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    asked = []
+
+    class _Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=None):
+        model = json.loads(req.data)["model"]
+        asked.append(model)
+        if model == "old-model":
+            raise error.HTTPError(req.full_url, 404, "Not Found", {}, None)
+        return _Resp(json.dumps({"choices": [{"message": {"content": "<think>x</think>[]"}}]}).encode())
+
+    monkeypatch.setattr(ai_router.request, "urlopen", fake_urlopen)
+    assert ai_router.call_ai("p") == ("[]", "groq")
+    assert ai_router.call_ai("p") == ("[]", "groq")
+    assert asked == ["old-model", "new-model", "new-model"]
+
+
+def test_groq_switched_off_when_every_model_missing(monkeypatch):
+    import json
+    from urllib import error
+
+    from harvester import ai_router
+
+    monkeypatch.setattr(ai_router, "_GROQ_WORKING", None)
+    monkeypatch.setattr(ai_router, "_GROQ_DEAD", False)
+    monkeypatch.setenv("GROQ_TEXT_MODELS", "a,b")
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    asked = []
+
+    def fake_urlopen(req, timeout=None):
+        asked.append(json.loads(req.data)["model"])
+        raise error.HTTPError(req.full_url, 404, "Not Found", {}, None)
+
+    monkeypatch.setattr(ai_router.request, "urlopen", fake_urlopen)
+    assert ai_router.call_ai("p") == (None, None)
+    assert ai_router.call_ai("p") == (None, None)
+    assert asked == ["a", "b"]
+
+
+def _run_reader_outputs(tmp_path, monkeypatch, events_reply):
+    from harvester import events_extractor
+    from ocr import generate_bulletin_pages as gbp
+
+    monkeypatch.setattr(gbp, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(gbp, "SUMMARIES_DIR", tmp_path / "Bulletins" / "summaries")
+    monkeypatch.setattr(gbp, "DIFFS_DIR", tmp_path / "Bulletins" / "diffs")
+    monkeypatch.setattr(gbp, "_find_previous_viewer_path", lambda *a: None)
+    monkeypatch.setattr(gbp, "_load_parish_entries", lambda d, links: [("ardara", "Ardara")])
+    monkeypatch.setattr(gbp, "split_ocr_by_parish", lambda text, entries: {"ardara": text})
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    calls = []
+
+    def fake_extract(text, name, key, diocese):
+        calls.append(key)
+        return events_reply
+
+    monkeypatch.setattr(gbp, "extract_events_with_status", fake_extract)
+    return gbp, calls, events_extractor
+
+
+def test_events_reused_for_same_text_and_kept_on_outage(tmp_path, monkeypatch):
+    import json
+
+    good = ([{"title": "Bingo", "date_iso": "2026-12-04"}], "groq", None)
+    gbp, calls, ev = _run_reader_outputs(tmp_path, monkeypatch, good)
+    gbp._write_parish_reader_outputs("raphoe", "2026-11-29", "Bingo Friday 4 December", [("Ardara", "u")])
+    out = tmp_path / "Bulletins" / "events" / "raphoe" / "ardara.json"
+    assert json.loads(out.read_text())["events"][0]["title"] == "Bingo"
+    assert calls == ["ardara"]
+
+    # Same week, same text: no AI call at all.
+    gbp._write_parish_reader_outputs("raphoe", "2026-11-29", "Bingo Friday 4 December", [("Ardara", "u")])
+    assert calls == ["ardara"]
+
+    # Text changed but no AI answers: this week's good list is kept.
+    gbp, calls, ev = _run_reader_outputs(tmp_path, monkeypatch, ([], None, "provider_unavailable"))
+    gbp._write_parish_reader_outputs("raphoe", "2026-11-29", "Bingo Friday 4 December 8pm", [("Ardara", "u")])
+    assert calls == ["ardara"]
+    assert json.loads(out.read_text())["events"][0]["title"] == "Bingo"
+
+    # A new week never keeps last week's events.
+    gbp._write_parish_reader_outputs("raphoe", "2026-12-06", "Carols", [("Ardara", "u")])
+    saved = json.loads(out.read_text())
+    assert saved["events"] == [] and saved["source_bulletin_date"] == "2026-12-06"
+
+
+def test_prefetch_runs_pages_in_parallel_only_when_asked(monkeypatch):
+    monkeypatch.setattr(spo, "ocr_pdf_page_lines", lambda pdf, idx: [f"page {idx}"])
+    monkeypatch.delenv("OCR_TESSERACT_WORKERS", raising=False)
+    assert spo.prefetch_page_lines("x.pdf", [1, 2, 3]) == {}
+    monkeypatch.setenv("OCR_TESSERACT_WORKERS", "3")
+    assert spo.prefetch_page_lines("x.pdf", [3, 1, 3]) == {3: ["page 3"], 1: ["page 1"]}
+    assert spo.prefetch_page_lines("x.pdf", [5]) == {}
+    monkeypatch.setenv("OCR_TESSERACT_WORKERS", "lots")
+    assert spo.tesseract_workers() == 1

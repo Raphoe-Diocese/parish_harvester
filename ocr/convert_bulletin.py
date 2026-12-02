@@ -2,6 +2,7 @@
 # Requires: pip install openai pdf2image Pillow mistralai
 import os
 import base64
+import functools
 import io
 import re
 import time
@@ -1579,7 +1580,15 @@ def collapse_ocr_spacing(text: str) -> str:
     """
     if not text:
         return text
-    cleaned = _pull_spaced_urls(str(text))
+    return _collapse_ocr_spacing_cached(str(text))
+
+
+# The same line is cleaned 4–6 times per diocese (convert, viewer polish,
+# tighten, structure, parish pages). This is a pure function of its text and
+# was ~45% of page-building time (02/12/2026 profile), so remember results.
+@functools.lru_cache(maxsize=200_000)
+def _collapse_ocr_spacing_cached(text: str) -> str:
+    cleaned = _pull_spaced_urls(text)
     cleaned, parked_urls = _park_urls(cleaned)
     cleaned = join_letter_spaced_chunks(cleaned)
     cleaned = _normalize_ocr_glyphs(cleaned)
@@ -1725,7 +1734,12 @@ def clean_ocr_line(text: str) -> str:
     """Remove common OCR duplication artefacts before HTML render."""
     if not text:
         return text
-    cleaned = collapse_ocr_spacing(str(text))
+    return _clean_ocr_line_cached(str(text))
+
+
+@functools.lru_cache(maxsize=200_000)
+def _clean_ocr_line_cached(text: str) -> str:
+    cleaned = collapse_ocr_spacing(text)
     # 1717th → 17th
     cleaned = _ORDINAL_DUP_RE.sub(r"\1\2", cleaned)
     # 1 7th → 17th (common OCR split)

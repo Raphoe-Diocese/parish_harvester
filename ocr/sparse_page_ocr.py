@@ -9,11 +9,13 @@ those sparse pages from the rendered mega-PDF image and reuse that HTML
 everywhere (diocese viewer + parish slice).
 """
 
+import os
 import re
 import shutil
 import statistics
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
 
 from ocr.text_extract import (
@@ -233,6 +235,40 @@ def join_ocr_html_pages(pages: list[tuple[int, str]]) -> str:
     return "\n".join(parts)
 
 
+_RENDER_LOCK = threading.Lock()
+
+
+def tesseract_workers() -> int:
+    """Pages read by Tesseract at once (env OCR_TESSERACT_WORKERS, default 1).
+
+    The OCR workflow sets it to the runner's CPU count together with
+    OMP_THREAD_LIMIT=1: one single-threaded Tesseract per core is as fast
+    per page as one multi-threaded Tesseract (measured 02/12/2026), so
+    four at once on a 4-core runner read about four times as many pages.
+    """
+    try:
+        return max(1, int(os.environ.get("OCR_TESSERACT_WORKERS", "1")))
+    except ValueError:
+        return 1
+
+
+def prefetch_page_lines(pdf_path: str | Path, page_indexes: list[int]) -> dict[int, list[str]]:
+    """Run :func:`ocr_pdf_page_lines` for several pages in parallel.
+
+    Returns {} with one worker (callers then read pages one by one, exactly
+    as before), so tests and local runs are unchanged.
+    """
+    indexes = list(dict.fromkeys(page_indexes))
+    workers = min(tesseract_workers(), len(indexes))
+    if workers <= 1:
+        return {}
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(lambda idx: ocr_pdf_page_lines(pdf_path, idx), indexes))
+    return dict(zip(indexes, results))
+
+
 def render_pdf_page_image(pdf_path: str | Path, page_index: int, dpi: int = 200):
     """Return a PIL image for 0-based *page_index*, or None."""
     path = Path(pdf_path)
@@ -243,15 +279,17 @@ def render_pdf_page_image(pdf_path: str | Path, page_index: int, dpi: int = 200)
         import pymupdf
         from PIL import Image
 
-        doc = pymupdf.open(str(path))
-        try:
-            if page_index < 0 or page_index >= doc.page_count:
-                return None
-            pix = doc[page_index].get_pixmap(dpi=dpi)
-            mode = "RGBA" if pix.alpha else "RGB"
-            return Image.frombytes(mode, (pix.width, pix.height), pix.samples)
-        finally:
-            doc.close()
+        # PyMuPDF is not thread-safe; Tesseract workers render one at a time.
+        with _RENDER_LOCK:
+            doc = pymupdf.open(str(path))
+            try:
+                if page_index < 0 or page_index >= doc.page_count:
+                    return None
+                pix = doc[page_index].get_pixmap(dpi=dpi)
+                mode = "RGBA" if pix.alpha else "RGB"
+                return Image.frombytes(mode, (pix.width, pix.height), pix.samples)
+            finally:
+                doc.close()
     except Exception:
         pass
     try:
@@ -316,7 +354,8 @@ def _tesseract_image(image, psm: int = 6) -> str:
         return ""
     with tempfile.TemporaryDirectory() as tmp:
         img_path = Path(tmp) / "page.png"
-        image.save(img_path)
+        # Lossless either way; level 1 is several times faster to write.
+        image.save(img_path, compress_level=1)
         out_base = Path(tmp) / "out"
         try:
             subprocess.run(
@@ -355,6 +394,51 @@ def _tesseract_image(image, psm: int = 6) -> str:
         return txt.read_text(encoding="utf-8", errors="replace")
 
 
+def _dark_mask(gray, y0: int):
+    """Boolean ``pixel < 200`` array below *y0*, or None without numpy."""
+    try:
+        import numpy as np
+    except ImportError:
+        return None
+    return np.asarray(gray, dtype=np.uint8)[y0:, :] < 200
+
+
+def _longest_dark_runs(gray, y0: int, x0: int, x1: int):
+    """Longest vertical run of dark pixels in each column x0..x1-1.
+
+    Same answer as walking every pixel in Python, which took seconds per
+    page at 300 dpi (02/12/2026 profile). None when numpy is missing.
+    """
+    mask = _dark_mask(gray, y0)
+    if mask is None:
+        return None
+    import numpy as np
+
+    dark = mask[:, x0:x1]
+    if dark.size == 0:
+        return [0] * max(0, x1 - x0)
+    counts = np.cumsum(dark, axis=0, dtype=np.int64)
+    at_light = np.where(dark, 0, counts)
+    run = counts - np.maximum.accumulate(at_light, axis=0)
+    return run.max(axis=0).tolist()
+
+
+def _dark_pixels_per_column(gray, y0: int) -> list[int]:
+    mask = _dark_mask(gray, y0)
+    if mask is not None:
+        return mask.sum(axis=0).astype(int).tolist()
+    width, height = gray.size
+    pixels = gray.load()
+    ink = []
+    for x in range(width):
+        dark = 0
+        for y in range(y0, height):
+            if pixels[x, y] < 200:
+                dark += 1
+        ink.append(dark)
+    return ink
+
+
 def column_rule_xs(image) -> list[int]:
     """Return x positions of printed vertical column rules.
 
@@ -378,17 +462,23 @@ def column_rule_xs(image) -> list[int]:
     min_run = int(span * 0.6)
     left_edge, right_edge = int(width * 0.12), int(width * 0.88)
     runs: list[tuple[int, int]] = []
-    for x in range(left_edge, right_edge):
-        best = run = 0
-        for y in range(y0, height):
-            if pixels[x, y] < 200:
-                run += 1
-                if run > best:
-                    best = run
-            else:
-                run = 0
-        if best >= min_run:
-            runs.append((x, best))
+    longest = _longest_dark_runs(gray, y0, left_edge, right_edge)
+    if longest is not None:
+        for offset, best in enumerate(longest):
+            if best >= min_run:
+                runs.append((left_edge + offset, int(best)))
+    else:
+        for x in range(left_edge, right_edge):
+            best = run = 0
+            for y in range(y0, height):
+                if pixels[x, y] < 200:
+                    run += 1
+                    if run > best:
+                        best = run
+                else:
+                    run = 0
+            if best >= min_run:
+                runs.append((x, best))
     if not runs:
         return []
     # A rule is 1–3px wide; keep one x per group of adjacent hits.
@@ -425,15 +515,8 @@ def column_gutter_xs(image) -> list[int]:
     width, height = gray.size
     if width < 80 or height < 80:
         return []
-    pixels = gray.load()
     y0 = int(height * 0.08)
-    ink = []
-    for x in range(width):
-        dark = 0
-        for y in range(y0, height):
-            if pixels[x, y] < 200:
-                dark += 1
-        ink.append(dark)
+    ink = _dark_pixels_per_column(gray, y0)
     radius = max(3, width // 120)
     smooth = []
     for idx in range(width):
@@ -532,8 +615,16 @@ def ocr_page_image_columns(image) -> list[str]:
 
 
 def ocr_pdf_page_lines(pdf_path: str | Path, page_index: int) -> list[str]:
-    image = render_pdf_page_image(pdf_path, page_index)
-    return ocr_page_image_columns(image)
+    from ocr.ocr_cache import cached_pdf_result
+
+    # convert_bulletin and the viewer polish both Tesseract the same smashed
+    # pages; with OCR_PAGE_CACHE_DIR set the second read is free.
+    return cached_pdf_result(
+        "tesseract-columns",
+        pdf_path,
+        str(int(page_index)),
+        lambda: ocr_page_image_columns(render_pdf_page_image(pdf_path, page_index)),
+    )
 
 
 def fill_sparse_ocr_pages(
@@ -542,10 +633,11 @@ def fill_sparse_ocr_pages(
 ) -> list[list[str]]:
     """Replace banner-only page line lists with image OCR when it finds more text."""
     filled = [list(lines or []) for lines in pages_text]
+    ready = prefetch_page_lines(pdf_path, [i for i, lines in enumerate(filled) if page_is_sparse(lines)])
     for idx, lines in enumerate(filled):
         if not page_is_sparse(lines):
             continue
-        replacement = ocr_pdf_page_lines(pdf_path, idx)
+        replacement = ready[idx] if idx in ready else ocr_pdf_page_lines(pdf_path, idx)
         if (
             ocr_lines_look_usable(replacement)
             and page_text_char_count(replacement) > page_text_char_count(lines)
@@ -570,6 +662,14 @@ def fill_sparse_pages_in_ocr_html(
     pages = split_ocr_html_pages(fragment)
     if not pages:
         return fragment or ""
+    ready = prefetch_page_lines(
+        pdf_path,
+        [
+            num - 1
+            for num, body in pages
+            if (only_pages is None or num in only_pages) and page_html_is_sparse(body)
+        ],
+    )
     out: list[tuple[int, str]] = []
     for num, body in pages:
         if only_pages is not None and num not in only_pages:
@@ -578,7 +678,7 @@ def fill_sparse_pages_in_ocr_html(
         if not page_html_is_sparse(body):
             out.append((num, body))
             continue
-        lines = ocr_pdf_page_lines(pdf_path, num - 1)
+        lines = ready[num - 1] if num - 1 in ready else ocr_pdf_page_lines(pdf_path, num - 1)
         if not ocr_lines_look_usable(lines):
             out.append((num, body))
             continue
@@ -633,11 +733,19 @@ def repair_image_page_ocr(
         return pages_text
     embedded = extract_all_page_lines(pdf_path) or []
     filled = [list(lines or []) for lines in pages_text]
+    ready = prefetch_page_lines(
+        pdf_path,
+        [
+            idx
+            for idx, lines in enumerate(filled)
+            if page_ocr_needs_image_repair(lines, embedded[idx] if idx < len(embedded) else [])
+        ],
+    )
     for idx, lines in enumerate(filled):
         native = embedded[idx] if idx < len(embedded) else []
         if not page_ocr_needs_image_repair(lines, native):
             continue
-        replacement = ocr_pdf_page_lines(pdf_path, idx)
+        replacement = ready[idx] if idx in ready else ocr_pdf_page_lines(pdf_path, idx)
         if not replacement_is_better(replacement, lines):
             continue
         filled[idx] = replacement
@@ -656,6 +764,17 @@ def repair_image_pages_in_ocr_html(fragment: str, pdf_path: str | Path) -> str:
     if not pages:
         return fragment or ""
     embedded = extract_all_page_lines(pdf_path) or []
+    ready = prefetch_page_lines(
+        pdf_path,
+        [
+            num - 1
+            for num, body in pages
+            if page_ocr_needs_image_repair(
+                _plain(body).splitlines(),
+                embedded[num - 1] if 0 <= num - 1 < len(embedded) else [],
+            )
+        ],
+    )
     out: list[tuple[int, str]] = []
     for num, body in pages:
         vision_lines = _plain(body).splitlines()
@@ -663,7 +782,7 @@ def repair_image_pages_in_ocr_html(fragment: str, pdf_path: str | Path) -> str:
         if not page_ocr_needs_image_repair(vision_lines, native):
             out.append((num, body))
             continue
-        lines = ocr_pdf_page_lines(pdf_path, num - 1)
+        lines = ready[num - 1] if num - 1 in ready else ocr_pdf_page_lines(pdf_path, num - 1)
         if not replacement_is_better(lines, vision_lines):
             out.append((num, body))
             continue
