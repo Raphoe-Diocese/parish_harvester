@@ -1,42 +1,37 @@
 {
-  "version": 4,
+  "version": 3,
   "parish_key": "clontarfstjohns",
   "display_name": "Clontarf St John’s",
   "diocese": "dublin",
-  "start_url": "https://www.stjohnsclontarf.ie/",
-  "site_type": "wp_json_newest_media",
+  "start_url": "https://www.stjohnsclontarf.ie/wp-content/uploads/2026/11/Newsletter-8th-November-2026.pdf",
+  "site_type": "predicted_dated_pdf",
   "href_patterns": [
-    "Newsletter-"
+    "Newsletter",
+    ".pdf"
   ],
   "max_bulletin_pages": 16,
   "timeout_ms": 30000,
   "total_timeout_s": 90,
   "weeks_ahead": 1,
-  "recorded_date": "2026-12-02",
+  "recorded_date": "2026-11-08",
+  "example_url": "https://www.stjohnsclontarf.ie/wp-content/uploads/2026/11/Newsletter-8th-November-2026.pdf",
   "steps": [
     {
-      "action": "goto",
-      "url": "https://www.stjohnsclontarf.ie/"
+      "action": "download",
+      "url": "https://www.stjohnsclontarf.ie/wp-content/uploads/2026/11/Newsletter-8th-November-2026.pdf"
     }
   ],
   "operator_notes": [
-    "02/12/2026: was pinned to https://www.stjohnsclontarf.ie/wp-content/uploads/2026/11/Newsletter-8th-November-2026.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Newsletter-']; proved by single-parish test harvest or reverted.",
+    "02/12/2026: tried wp_json_newest_media (test harvest 46942301905) — media library did not give this week's issue; kept the old recipe. Scanner fallback can still rescue it weekly.",
     "08/11/2026: href_patterns required october, so the row stayed on Newsletter-1st-November-2026.pdf. Proved Newsletter-8th-November-2026.pdf GET 206 application/pdf magic %PDF, full size 1355698 bytes."
   ],
   "do_not": [
     "Do not require october in href_patterns.",
     "Do not keep Newsletter-1st-November-2026.pdf.",
-    "Do not harvest Facebook.",
-    "Do not pin a dated file again — the media library finds each week's issue."
+    "Do not harvest Facebook."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  },
-  "playbook_type": "wp_json_newest_media",
-  "href_skip_patterns": [
-    "funeral",
-    "gdpr",
-    "safeguard"
-  ]
+  }
 }

@@ -1,44 +1,49 @@
 {
-  "version": 4,
+  "version": 3,
   "parish_key": "blessington",
   "display_name": "Blessington",
   "diocese": "dublin",
-  "start_url": "https://blessingtonparish.ie/",
-  "site_type": "wp_json_newest_media",
-  "playbook_type": "wp_json_newest_media",
+  "start_url": "https://blessingtonparish.ie/wp-content/uploads/2026/11/Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf",
+  "site_type": "wordpress",
+  "playbook_type": "direct_download",
   "status": "active",
   "skip": false,
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-12-02",
+  "recorded_date": "2026-11-13",
+  "example_url": "https://blessingtonparish.ie/wp-content/uploads/2026/11/Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf",
   "href_patterns": [
-    "Newsletter-"
+    "Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf",
+    "8th-Nov-2026",
+    ".pdf"
   ],
   "steps": [
     {
       "action": "goto",
-      "url": "https://blessingtonparish.ie/"
+      "url": "https://blessingtonparish.ie/wp-content/uploads/2026/11/Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf"
+    },
+    {
+      "action": "download",
+      "url": "https://blessingtonparish.ie/wp-content/uploads/2026/11/Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf",
+      "use_captured_url": true
     }
   ],
   "operator_notes": [
-    "02/12/2026: was pinned to https://blessingtonparish.ie/wp-content/uploads/2026/11/Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Newsletter-']; proved by single-parish test harvest or reverted.",
+    "02/12/2026: tried wp_json_newest_media (test harvest 46942296438) — media library did not give this week's issue; kept the old recipe. Scanner fallback can still rescue it weekly.",
     "13/11/2026 leftover FAILED: harvest said recipe outdated on /newsletters/. HTML post /2026/11/05/newsletter-november-8th-2026/ is a DearFlip wrapper (og:description [/dflip), not the paper. File https://blessingtonparish.ie/wp-content/uploads/2026/11/Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf curl/8.5.0 GET 200 application/pdf 1131024 bytes magic %PDF-1.7 Last-Modified Thu 05/11/2026 11:15:54 GMT. Mozilla/5.0 long Chrome token 403. PDF text SATURDAY 7th November / SUNDAY 8th November / Community Diary Issue 1578 8th Nov 2026 / 10am Mass St. Joseph's Church, Valleymount. Freshness in_bulletin_week 08/11/2026. Pin wordpress + direct_download. Valleymount is the same paper — harvest once here. Do not print the HTML post. Do not open /newsletters/."
   ],
   "do_not": [
+    "Do not set start_url to https://blessingtonparish.ie/newsletters/ — listing timed out and is not the PDF.",
     "Do not print_to_pdf /2026/11/05/newsletter-november-8th-2026/ — that page is a DearFlip wrapper, not the paper.",
     "Do not pin Newsletter-4th-Oct-2026-NEWGraohic2-.pdf.",
     "Do not pin a 1st November or 15th November newsletter.",
-    "Do not harvest Facebook.",
-    "Do not pin a dated file again — the media library finds each week's issue."
+    "Do not use predicted_dated_pdf.",
+    "Do not use http_scrape_newest_html — scrape intercepts the PDF pin.",
+    "Do not harvest Facebook."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  },
-  "href_skip_patterns": [
-    "funeral",
-    "gdpr",
-    "safeguard"
-  ]
+  }
 }

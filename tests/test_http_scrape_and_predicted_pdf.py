@@ -2388,6 +2388,8 @@ class HarvestMissRecipeTests(unittest.TestCase):
             "down_and_connor/bangorparish.json": "06-SEPT-2026-bulletin.pdf",
             "down_and_connor/glenariffeparish.json": "THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf",
             "down_and_connor/parishofbright.json": "Bulletin-6-09-2026-.pdf",
+            # 13/11/2026 pin is Bulletin-8th-Nov-26.pdf (5 pages). Not 15th Nov.
+            "down_and_connor/stoliverplunkettparish.json": "Bulletin-8th-Nov-26.pdf",
             "down_and_connor/stpatricksdownpatrick.json": "06-September-2026.pdf",
             # Glenavy 13-Sep pin retired: dynamic November archive covered by GlenavyKilleadArchiveTests.
             # 29/10/2026 the example moved to Parish-Bulletin-25th-October-2026.pdf.
@@ -2584,10 +2586,18 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertIn("Sunday-8th-November-2026.pdf", athy["start_url"])
         self.assertNotIn("1st-November", athy["start_url"])
         self.assertNotIn("October", " ".join(athy.get("href_patterns") or []))
+        lucan = json.loads(
+            Path("parishes/recipes/dublin/lucansouth.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(lucan["site_type"], "predicted_dated_pdf")
+        self.assertIn("45-Lucan-South-Notices-November-8th-2026.pdf", lucan["start_url"])
+        self.assertNotIn("November-1st", lucan["start_url"])
+        self.assertNotIn("October", " ".join(lucan.get("href_patterns") or []))
 
     def test_four_more_nov8_pdfs_replace_1_november(self) -> None:
         cases = {
             "dublin/beaumont.json": "Newsletter08.11.26.pdf",
+            "dublin/clontarfstjohns.json": "Newsletter-8th-November-2026.pdf",
             "dublin/aughrimstreet.json": "Newsletter-08-11-2026.pdf",
             "achonry/straide.json": "Bohola-Straide-Newsletter-8th-November-2026.pdf",
         }
@@ -2719,6 +2729,13 @@ class HarvestMissRecipeTests(unittest.TestCase):
         )
         self.assertNotIn("Twenty-Sixth", termon["start_url"])
         self.assertNotIn("/bulletins/", termon["start_url"])
+        bree = json.loads(
+            Path("parishes/recipes/ferns/bree.json").read_text(encoding="utf-8")
+        )
+        self.assertNotEqual(bree["site_type"], "predicted_dated_pdf")
+        self.assertEqual(bree["playbook_type"], "direct_download")
+        self.assertIn("Newsletter-3745-Nov-7th-8th.pdf", bree["start_url"])
+        self.assertNotIn("3744", bree["start_url"])
         kilmoremoy = json.loads(
             Path("parishes/recipes/killala/kilmoremoy.json").read_text(encoding="utf-8")
         )
