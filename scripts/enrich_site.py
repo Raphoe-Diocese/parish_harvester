@@ -137,6 +137,135 @@ def christmas_items(page_html: str) -> list[tuple[str, str]]:
     return found
 
 
+# ── Christmas Eve / Christmas Day Mass times (the table) ──────────────
+_DAY_MARK = re.compile(
+    r"(?P<eve>christmas\s+eve\b|oíche\s+nollag|vigil\s+mass\s+of\s+christmas(?:\s+eve)?|midnight\s+mass"
+    r"|(?:thu(?:rs?(?:day)?)?,?\s+)?24(?:th)?\s+dec(?:ember|\.)?\b|(?:thu(?:rs?(?:day)?)?,?\s+)?dec(?:ember|\.)?\s+24(?:th)?\b"
+    r"|thu(?:rs?(?:day)?)?,?\s+24(?:th)?\b)"
+    r"|(?P<day>christmas\s+(?:day|morning)\b|lá\s+(?:na\s+)?nollag|dawn\s+mass"
+    r"|(?:fri(?:day)?,?\s+)?25(?:th)?\s+dec(?:ember|\.)?\b|(?:fri(?:day)?,?\s+)?dec(?:ember|\.)?\s+25(?:th)?\b"
+    r"|fri(?:day)?,?\s+25(?:th)?\b)"
+    r"|(?P<stop>st\.?\s+stephen|stephen'?s\s+day|new\s+year|weekend\s+(?:of|mass)|masses\s+as\s+usual"
+    r"|holy\s+family|epiphany|\b(?:26|27|31)(?:st|th)?\s+dec|\bjanuary\b|\bconfessions?\b|\bpenitential\b"
+    r"|\bchoir\s+practi[cs]e|\breaders?\b|\bministers?\b|\brota\b|\bcarols?\b|\bconcert\b|\breconciliation\b)",
+    re.I,
+)
+# A clock time in a timetable; bare "7.30" counts here (not after £/€).
+_CLOCK = re.compile(
+    r"(?<![£€\d.,:])\b(?:\d{1,2}(?:[.:]\d{2})?\s?(?:a\.?m\.?|p\.?m\.?)(?![a-z])"
+    r"|(?:1[0-2]|[1-9])[.:][0-5]\d(?![\d%])|(?:12\s+)?midnight\b(?!\s+mass)|12\s?noon\b|\bnoon\b)",
+    re.I,
+)
+# Words that show a mention is not the Mass timetable itself.
+_NOT_TIMETABLE = re.compile(
+    r"practi[cs]e|rehears|collection|envelope|bouquet|office|closed|deadline|book(?:ing)?"
+    r"|registration|from\s+christmas|after\s+christmas|until\s+christmas|before\s+christmas"
+    r"|dinner|lunch|party|held|draw|event|repose|anniversary|month'?s\s+mind|\brip\b"
+    r"|january|february|march|april|\bmay\b|june|july|august|september|october|november"
+    r"|in\s+preparation|excluding|\bnew\s+(?:weekend\s+)?mass\s+schedule|£|€",
+    re.I,
+)
+MAX_TIMES_CELL = 220
+
+
+def _cut_after_last_time(segment: str) -> str:
+    """Keep the segment up to its last time plus a church name after it."""
+    times = list(_CLOCK.finditer(segment))
+    if not times:
+        return ""
+    end = times[-1].end()
+    if segment[end - 1] == ".":  # "11am." ends the sentence, unless a church follows
+        church = re.match(r"\s+(?:St\.?|Saint|Church|Cathedral|Our\s+Lady)\s[^.;!?:]{0,40}", segment[end:])
+        return (segment[:end] + (church.group(0) if church else "")).strip(" ,–—-:&")
+    tail = re.match(r"(?:St\.|[^.;!?\n“”\"])*?(?=[.;!?“”\"]|\s[-–—]\s|$|\s(?:[A-Z][A-Z]+\b))", segment[end:end + 45])
+    tail_text = tail.group(0) if tail else ""
+    tail_text = re.split(
+        r"\s(?:Please|All|Everyone|There|This|We|Our|Parish|Reconciliation|Confessions?|Due|Synodal|Note|Update"
+        r"|The\s+(?!Cathedral|Church))\b",
+        tail_text,
+    )[0]
+    if len(tail_text) >= 44:  # cut by the length limit: drop the broken word
+        tail_text = tail_text.rsplit(" ", 1)[0]
+    tail_text = re.sub(r"\s*\([^)]*$", "", tail_text)  # "(with" with no closing bracket
+    return (segment[:end] + tail_text).strip(" ,–—-:&")
+
+
+def christmas_mass_times(page_html: str) -> dict[str, list[str]]:
+    """{"eve": [...], "day": [...]}: the printed Christmas Eve and Christmas
+    Day Mass time lines of one newsletter, as printed (churches kept).
+
+    Only text right after a Christmas Eve / Christmas Day / 24th / 25th
+    December heading, up to the next day heading, and only when a time comes
+    within a few words of it. Choir practice, collections and the like are left out.
+    """
+    out: dict[str, list[str]] = {"eve": [], "day": []}
+    seen: set[str] = set()
+    paras = _paragraphs(page_html)
+    merged: list[str] = []
+    i = 0
+    while i < len(paras):
+        para = paras[i]
+        # A heading on its own ("CHRISTMAS EVE", "VIGIL MASSES [Thurs 24th Dec]")
+        # takes the times printed in the paragraph under it.
+        if (len(para) < 70 and not _CLOCK.search(para) and i + 1 < len(paras)
+                and re.search(r"christmas\s+(?:eve|day|morning)|24(?:th)?\s+dec|25(?:th)?\s+dec", para, re.I)):
+            para = para + " " + paras[i + 1]
+            i += 1
+        merged.append(para)
+        i += 1
+    for para in merged:
+        marks = list(_DAY_MARK.finditer(para))
+        covered = -1
+        for i, m in enumerate(marks):
+            kind = "eve" if m.group("eve") else "day" if m.group("day") else None
+            if not kind or m.start() < covered:
+                continue
+            # "Thursday 24th December Christmas Eve" is one heading, not two.
+            first_mark = i
+            while i + 1 < len(marks) and marks[i + 1].lastgroup == kind and marks[i + 1].start() - marks[i].end() <= 3:
+                i += 1
+            start = marks[i].end()
+            # Runs to the next heading for another day ("Christmas Morning
+            # Mass in Holy Cross" inside the Christmas Day list stays in it).
+            nxt = next((j for j in range(i + 1, len(marks)) if marks[j].lastgroup != kind), len(marks))
+            end = marks[nxt].start() if nxt < len(marks) else len(para)
+            covered = end
+            m = marks[first_mark]
+            segment = para[start:end]
+            first = _CLOCK.search(segment)
+            if not first or first.start() > 70:
+                continue
+            before = para[max(0, m.start() - 40): m.start()]
+            if _NOT_TIMETABLE.search(segment[: first.start()]) or _NOT_TIMETABLE.search(before):
+                continue
+            if re.search(r"\b(?:from|until|till|finishing\s+on|starting\s+on|concludes\s+on|begins\s+on)\s*$", before, re.I):
+                continue
+            # "11am – 12noon & 2pm – 3pm" is opening hours (confessions), not Masses.
+            if _CLOCK.match(re.sub(r"^\s*[-–—]\s*", "", segment[first.end():], count=1)) and re.match(
+                    r"\s*[-–—]", segment[first.end():]):
+                continue
+            if re.search(r"midnight\s+mass", m.group(0), re.I):
+                segment = m.group(0) + segment  # the heading is itself the time
+            text = _cut_after_last_time(segment.strip(" :–—-,. "))
+            text = re.sub(r"\s+", " ", text).strip()
+            text = re.sub(r"^(?:(?:24|25)(?:th)?\b|dec(?:ember)?\b|20\d\d\b|masses\b|[\[\];:),.\-–—\s])+", "", text, flags=re.I)
+            # OCR garbage ("70pm", "&30am") is worse than leaving the parish out.
+            if re.search(r"(?<![.:\d])\b(?:1[3-9]|[2-9]\d)\s?[ap]\.?m\b|&\d|[a-z]{2}pm\b", text, re.I):
+                continue
+            # A rota of readers ("7pm – Eamon Murphy & Roisin Murphy") is not a timetable.
+            if re.search(r"[ap]m\s*[-–—]?\s*[A-Z][a-z]+ [A-Z][a-z]+ (?:&|and) [A-Z][a-z]+ [A-Z][a-z]+", text):
+                continue
+            if not text or len(text) > MAX_TIMES_CELL:
+                continue
+            key = re.sub(r"\W+", " ", text.lower()).strip()
+            if key in seen:
+                continue
+            seen.add(key)
+            if len(out[kind]) < 2:
+                out[kind].append(text)
+    return out
+
+
 def _highlight_times(text: str) -> str:
     safe = html.escape(text)
     return _TIME.sub(lambda m: f"<strong>{m.group(0)}</strong>", safe)
@@ -196,6 +325,20 @@ def _page_shell(title: str, description: str, canonical: str, body: str) -> str:
            background: #fff1c7; border-radius: 4px; padding: 0 5px; margin-right: 4px; }}
     .tag.service {{ color: #0d5a4f; background: #d8f1ea; }}
     .empty {{ color: #5b6a75; font-style: italic; }}
+    table.times {{ width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dfe9e7;
+                  border-radius: 10px; overflow: hidden; margin: 0 0 8px; font-size: .95rem; }}
+    table.times th, table.times td {{ text-align: left; vertical-align: top; padding: 8px 10px;
+                                     border-bottom: 1px solid #e8efee; }}
+    table.times th {{ background: #7a1f1f; color: #fff; font-weight: 700; }}
+    table.times td:first-child {{ font-weight: 700; width: 24%; }}
+    table.times .none {{ color: #8a979f; }}
+    .times-note {{ color: #5b6a75; font-size: .88rem; margin: 0 0 16px; }}
+    @media (max-width: 600px) {{
+      table.times thead {{ display: none; }}
+      table.times tr {{ display: block; border-bottom: 1px solid #dfe9e7; padding: 6px 0; }}
+      table.times td {{ display: block; border: 0; padding: 2px 10px; width: auto !important; }}
+      table.times td[data-label]::before {{ content: attr(data-label) ": "; font-weight: 700; color: #7a1f1f; }}
+    }}
     footer {{ color: #5b6a75; font-size: .85rem; margin: 30px 0 10px; }}
   </style>
 </head>
@@ -223,6 +366,40 @@ def _parish_block(entry: dict) -> str:
     )
 
 
+def _times_cell(lines: list[str]) -> str:
+    if not lines:
+        return '<span class="none">not printed yet</span>'
+    return "<br>".join(_highlight_clock(line) for line in lines)
+
+
+def _highlight_clock(text: str) -> str:
+    safe = html.escape(text)
+    return _CLOCK.sub(lambda m: f"<strong>{m.group(0)}</strong>", safe)
+
+
+def _times_table(entries: list[dict], waiting: int) -> str:
+    rows = [e for e in entries if e["times"]["eve"] or e["times"]["day"]]
+    if not rows:
+        return ""
+    body = "".join(
+        f'<tr><td><a href="{e["href"]}">{html.escape(e["name"])}</a></td>'
+        f'<td data-label="Christmas Eve">{_times_cell(e["times"]["eve"])}</td>'
+        f'<td data-label="Christmas Day">{_times_cell(e["times"]["day"])}</td></tr>'
+        for e in rows
+    )
+    later = (
+        f" {waiting} more {'parish has' if waiting == 1 else 'parishes have'} not printed their times yet; "
+        "the table fills up each week."
+        if waiting else ""
+    )
+    return (
+        '<table class="times"><thead><tr><th>Parish</th><th>Christmas Eve</th><th>Christmas Day</th></tr></thead>'
+        f"<tbody>{body}</tbody></table>"
+        '<p class="times-note">As printed in each parish\'s newsletter (click the parish to check it). '
+        f"Times can change.{later}</p>"
+    )
+
+
 def build_christmas(site: Path, status: dict, today: date) -> int:
     if not season_is_on(today):
         return 0
@@ -230,21 +407,26 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
     pages = {p.stem[: -len("-ocr")]: p for p in site.glob("parishes/*/*-ocr.html")}
     by_diocese: dict[str, list[dict]] = {}
     slug_for: dict[str, str] = {}
+    current_by_diocese: dict[str, int] = {}
     for key, row in parishes.items():
         if row.get("outcome") != "ok" or key not in pages:
             continue
         ocr_page = pages[key]
-        items = christmas_items(ocr_page.read_text(encoding="utf-8", errors="replace"))
-        if not items:
-            continue
+        page_html = ocr_page.read_text(encoding="utf-8", errors="replace")
+        items = christmas_items(page_html)
+        times = christmas_mass_times(page_html)
         folder = ocr_page.parent.name
         diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
+        current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
+        if not items and not (times["eve"] or times["day"]):
+            continue
         slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
         by_diocese.setdefault(diocese, []).append({
             "name": row.get("display_name") or key,
             "href": f"/parishes/{folder}/{key}.html",
             "date_uk": _date_uk(row),
             "items": items,
+            "times": times,
         })
     if not by_diocese:
         return 0
@@ -257,10 +439,16 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         "This page updates every week as new newsletters come in.</p>"
     )
     sections = []
+    timed = 0
     for d in order:
         entries = sorted(by_diocese[d], key=lambda e: e["name"].lower())
-        blocks = "".join(_parish_block(e) for e in entries)
-        sections.append(f'<h2 id="{slug_for[d]}"><a href="/christmas/{slug_for[d]}/">{html.escape(d)}</a></h2>{blocks}')
+        blocks = "".join(_parish_block(e) for e in entries if e["items"])
+        with_times = sum(1 for e in entries if e["times"]["eve"] or e["times"]["day"])
+        timed += with_times
+        table = _times_table(entries, current_by_diocese.get(d, 0) - with_times)
+        sections.append(
+            f'<h2 id="{slug_for[d]}"><a href="/christmas/{slug_for[d]}/">{html.escape(d)}</a></h2>{table}{blocks}'
+        )
         title = f"Christmas Mass times {year} – {d} parishes | Parish Press"
         desc = (
             f"Christmas Masses, carol services and parish events {year} in {d}, "
@@ -269,7 +457,9 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         body = (
             f"<h1>Christmas {year} in {html.escape(d)} parishes</h1>"
             f'<p class="lede">Christmas Masses, services and parish events from this week\'s newsletters. '
-            f'<a href="/christmas/">All dioceses</a></p>{note}{blocks}'
+            f'<a href="/christmas/">All dioceses</a></p>{note}'
+            + (f"<h2>Christmas Eve and Christmas Day Masses</h2>{table}" if table else "")
+            + (f"<h2>Christmas notices from each parish</h2>{blocks}" if blocks else "")
         )
         out = site / "christmas" / slug_for[d] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -290,7 +480,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         _page_shell(title, desc, f"{BASE}/christmas/", body), encoding="utf-8"
     )
     _add_home_banner(site, year, total)
-    print(f"Christmas pages: {total} parishes in {len(order)} dioceses.")
+    print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times table: {timed} parishes.")
     return total
 
 

@@ -200,6 +200,14 @@ Format:
 - Next: …
 ```
 
+### 02/12/2026 (evening) — Claude (gameplan thread)
+- Did: Christmas Mass times table (GAMEPLAN B8) in `scripts/enrich_site.py`
+  (`christmas_mass_times`): each /christmas/<diocese>/ page opens with
+  Parish | Christmas Eve | Christmas Day, times as printed. 31 parishes on
+  the 29/11 newsletters; tests in `tests/test_enrich_site.py`.
+- Drive archive re-laid as Diocese > Parish > dated PDF + text (see 02/12 late afternoon).
+- Next: check the table on the live site after deploy; Monday 07/12 harvest check.
+
 ### 02/12/2026 (late afternoon) — Claude (OCR speed thread)
 - Did: OCR speed (6b929782): skip dioceses whose mega PDF content is
   unchanged (`ocr/ocr_done.py`); shared cache for PDF text/Tesseract between

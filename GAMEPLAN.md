@@ -77,8 +77,13 @@ emails to parishes, dioceses, media or groups until Frank says so. Items
    penitential services and parish events from this week's newsletter text,
    current parishes only, linked to each newsletter; home banner 22/11–07/01.
    First run: 178 parishes, 25 dioceses. Most parishes print Christmas
-   timetables mid-December, so it fills up weekly. Later: pick out the
-   actual Christmas Eve/Day Mass times into a table.
+   timetables mid-December, so it fills up weekly.
+   **Mass times table — built 02/12**: each diocese's Christmas page opens
+   with a Parish | Christmas Eve | Christmas Day table of the times as
+   printed (churches kept), from text right after a Christmas Eve / Day /
+   24th / 25th December heading. Choir practice, dinners, collections,
+   confession hours, reader rotas and OCR-garbled times are left out. On
+   29/11 newsletters: 31 parishes. Phones show one card per parish.
 9. **Titles, descriptions, share previews — built 01/12**: parish pages
    "X Parish Newsletter – DD/MM/YYYY | Diocese | Parish Press", meta
    description + og: tags (nice WhatsApp/Facebook previews); diocese pages

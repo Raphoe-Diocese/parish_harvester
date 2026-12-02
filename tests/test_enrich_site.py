@@ -87,3 +87,45 @@ def test_titles_descriptions_and_share(tmp_path):
 def test_harvest_week_used_when_no_printed_date():
     assert mod._date_uk({"last_pdf_week": "2026-11-29"}) == "29/11/2026"
     assert mod._date_uk({}) == ""
+
+
+# Real timetables as printed in 29/11/2026 newsletters (Enniskeane, Lisnaskea,
+# Inver, Killeigh) and things that are not Mass times.
+TIMETABLE = """<div id="ocr-text">
+<p>Thursday 24th Christmas Eve 6pm Enniskeane 8pm Ahiohill</p>
+<p>Friday 25th Christmas Day 9:30am Castletown 11:30am Enniskeane</p>
+<p>Bohola Parish Choir Practice: In preparation for Christmas Eve Mass, a Choir Practice will be held on the Mondays of 30th November at 7pm.</p>
+<p>The annual CHRISTMAS DAY DINNER for people on their own on Christmas Day will be held at 1 pm in the Parish Hall.</p>
+<p>Thursday 24 April at 10am for the repose of his soul.</p>
+<p>Thurs Dec 24th 11am – 12noon &amp; 2pm – 3pm</p>
+<p>Christmas Day: £ 5.00 Priest's Due: £ 50.00</p>
+</div>"""
+
+HEADING_THEN_TIMES = """<div id="ocr-text">
+<p>CHRISTMAS EVE</p>
+<p>Ardaghey 6:00pm Drimarone 7:30pm Mountcharles 6:00pm Frosses 8:00pm</p>
+<p>Christmas morning: 9.00am Christmas Morning Mass in St. Mary's 11.00am Christmas Morning Mass in Holy Cross. Please support the appeal.</p>
+</div>"""
+
+
+def test_mass_times_keep_churches_and_skip_non_timetables():
+    times = mod.christmas_mass_times(TIMETABLE)
+    assert times["eve"] == ["6pm Enniskeane 8pm Ahiohill"]
+    assert times["day"] == ["9:30am Castletown 11:30am Enniskeane"]
+
+
+def test_mass_times_under_a_heading_and_repeated_day_words():
+    times = mod.christmas_mass_times(HEADING_THEN_TIMES)
+    assert times["eve"] == ["Ardaghey 6:00pm Drimarone 7:30pm Mountcharles 6:00pm Frosses 8:00pm"]
+    assert times["day"] == ["9.00am Christmas Morning Mass in St. Mary's 11.00am Christmas Morning Mass in Holy Cross"]
+
+
+def test_mass_times_table_on_diocese_page(tmp_path):
+    site, status = _site(tmp_path)
+    (site / "parishes" / "achonry" / "ballyroan-ocr.html").write_text(TIMETABLE)
+    mod.build_christmas(site, status, date(2026, 12, 6))
+    page = (site / "christmas" / "achonry" / "index.html").read_text()
+    assert '<table class="times">' in page
+    assert "<strong>6pm</strong> Enniskeane" in page
+    assert 'data-label="Christmas Day"' in page
+    assert "Christmas Eve and Christmas Day Masses" in page
