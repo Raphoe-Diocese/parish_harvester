@@ -195,7 +195,12 @@ Checked 01/12/2026:
   Tuesday 07:30 Dublin, copy-only (never deletes). Needs secrets
   `GDRIVE_SERVICE_ACCOUNT_JSON` + `GDRIVE_ARCHIVE_DRIVE_ID`; without them it
   skips green. Push `.github/archive-now.txt` (`week: YYYY-MM-DD`) to run it.
-  **Proved 02/12/2026** (run 46924819606): week 29/11 on the drive —
+  **Re-laid out 02/12/2026 (Frank: the first layout was unusable)**:
+  `<Diocese>/<Parish>/<date> <Parish> newsletter.pdf` + `.txt` of its
+  text, `<Diocese>/Whole diocese each week/`, `<Diocese>/Contents/`,
+  `Read me.txt`; raw JSON in "Technical data (for the website team)". No
+  OCR HTML. `scripts/build_drive_archive.py`.
+  First layout (superseded) proved 02/12/2026 (run 46924819606): week 29/11 on the drive —
   2,343 files, 359 MiB (events, mega_pdf, ocr, parishes, reports). Older
   weeks back to 20/09 copied from their Releases (mega PDFs only).
 

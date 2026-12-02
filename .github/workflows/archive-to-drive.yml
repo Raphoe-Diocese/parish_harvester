@@ -1,10 +1,13 @@
 name: Archive the week to Google Drive
 
 # GAMEPLAN C2 (Frank chose Google Drive, 02/12/2026): after each Sunday,
-# copy the week's mega PDFs, parish PDFs, OCR pages, events and reports to
-# the "Parish Press archive" shared drive, in <YYYY>/<YYYY-MM-DD>/.
+# copy the week to the "Parish Press archive" shared drive laid out for
+# people: <Diocese>/<Parish>/<date> <Parish> newsletter.pdf (+ a .txt of its
+# text), <Diocese>/Whole diocese each week/, <Diocese>/Contents/ (found and
+# not found that Sunday), Read me.txt. See scripts/build_drive_archive.py.
 # Copy only: nothing in the archive is ever deleted or overwritten by an
 # older file. Free: Google Drive API + a service account, no card.
+# Manual run: week = YYYY-MM-DD, several separated by spaces, or "all".
 #
 # Needs two repo secrets (Frank adds them once):
 #   GDRIVE_SERVICE_ACCOUNT_JSON  the service account's JSON key
@@ -58,7 +61,7 @@ jobs:
         with:
           ref: main
 
-      - name: Gather this week's files
+      - name: Lay out the archive by diocese and parish
         if: steps.secrets.outputs.ready == 'true'
         id: gather
         env:
@@ -66,38 +69,25 @@ jobs:
           WEEK_INPUT: ${{ github.event.inputs.week }}
         run: |
           set -euo pipefail
-          week="${WEEK_INPUT:-}"
-          if [ -z "${week}" ] && [ -f .github/archive-now.txt ]; then
-            week="$(sed -n 's/^week:[[:space:]]*//p' .github/archive-now.txt | head -1)"
+          weeks="${WEEK_INPUT:-}"
+          if [ -z "${weeks}" ] && [ "${GITHUB_EVENT_NAME}" = "push" ] && [ -f .github/archive-now.txt ]; then
+            weeks="$(sed -n 's/^week:[[:space:]]*//p' .github/archive-now.txt | head -1)"
           fi
-          if [ -z "${week}" ]; then
-            week="$(python3 -c "import json;print(json.load(open('Bulletins/report.json')).get('target_date',''))")"
-          fi
-          python3 -c "import datetime,sys;datetime.date.fromisoformat(sys.argv[1])" "${week}"
-          echo "week=${week}" >> "$GITHUB_OUTPUT"
-          out="_archive/${week:0:4}/${week}"
-          mkdir -p "${out}/mega_pdf" "${out}/parishes" "${out}/ocr" "${out}/reports"
-          # Mega PDFs live in the week's Release (not committed, S2).
-          gh release download "bulletins-${week}" --repo "${GITHUB_REPOSITORY}" \
-            --pattern '*_mega_bulletin.pdf' --dir "${out}/mega_pdf" || echo "::warning::No release bulletins-${week}"
-          # Parish PDFs and parish OCR pages, by diocese.
-          if [ -d docs/parishes ]; then
-            (cd docs/parishes && find . -type f \( -name '*.pdf' -o -name '*-ocr.html' \) -print0 \
-              | xargs -0 -I{} cp --parents {} "../../${out}/parishes/")
-          fi
-          # Diocese OCR viewer pages for this week only.
-          find docs/bulletins -maxdepth 1 -type f -name "*-${week}*" -exec cp {} "${out}/ocr/" \; 2>/dev/null || true
-          [ -d Bulletins/events ] && cp -r Bulletins/events "${out}/events" || true
-          for f in Bulletins/report.json parishes/parish_status.json docs/manifest.json docs/reliability.json; do
-            [ -f "$f" ] && cp "$f" "${out}/reports/" || true
-          done
-          # Only archive files that belong to this week's report.
           report_week="$(python3 -c "import json;print(json.load(open('Bulletins/report.json')).get('target_date',''))")"
-          if [ "${report_week}" != "${week}" ]; then
-            echo "::warning::Repo files are for ${report_week}, not ${week}: archiving the Release mega PDFs only."
-            rm -rf "${out}/parishes" "${out}/ocr" "${out}/events" "${out}/reports"
-          fi
-          echo "Gathered $(find _archive -type f | wc -l) files ($(du -sh _archive | cut -f1)) for ${week}"
+          weeks="${weeks:-${report_week}}"
+          [ "${weeks}" = "all" ] && weeks="$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq '.[].tag_name' | sed -n 's/^bulletins-//p' | sort)"
+          for week in ${weeks}; do
+            python3 -c "import datetime,sys;datetime.date.fromisoformat(sys.argv[1])" "${week}"
+            rm -rf _mega && mkdir -p _mega
+            gh release download "bulletins-${week}" --repo "${GITHUB_REPOSITORY}" \
+              --pattern '*_mega_bulletin.pdf' --dir _mega || echo "::warning::No release bulletins-${week}"
+            extra=""
+            # Parish PDFs and text only exist in the repo for the current week.
+            [ "${week}" = "${report_week}" ] && extra="--parish-files"
+            PYTHONPATH=. python3 scripts/build_drive_archive.py --week "${week}" --mega-dir _mega --out _archive ${extra}
+          done
+          echo "Laid out $(find _archive -type f | wc -l) files ($(du -sh _archive | cut -f1)) for: ${weeks}"
+          echo "weeks=$(echo ${weeks} | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           echo "files=$(find _archive -type f | wc -l)" >> "$GITHUB_OUTPUT"
           echo "size=$(du -sh _archive | cut -f1)" >> "$GITHUB_OUTPUT"
 
@@ -105,25 +95,32 @@ jobs:
         if: steps.secrets.outputs.ready == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone
 
-      - name: Copy to the shared drive (never deletes)
+      - name: Copy to the shared drive
         if: steps.secrets.outputs.ready == 'true'
         env:
           RCLONE_CONFIG_ARCHIVE_TYPE: drive
           RCLONE_CONFIG_ARCHIVE_SCOPE: drive
           RCLONE_CONFIG_ARCHIVE_SERVICE_ACCOUNT_CREDENTIALS: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
           RCLONE_CONFIG_ARCHIVE_TEAM_DRIVE: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
-          WEEK: ${{ steps.gather.outputs.week }}
+          WEEKS: ${{ steps.gather.outputs.weeks }}
         run: |
           set -euo pipefail
+          # Copy only: files already on the drive are never deleted.
           rclone copy _archive archive: --update --transfers 8 --checkers 16 --stats-one-line --stats 60s
-          # Read back what is on the drive (also printed in the log).
-          on_drive="$(rclone size "archive:${WEEK:0:4}/${WEEK}")"
-          echo "On the drive for ${WEEK}:"; echo "${on_drive}"
-          rclone lsf "archive:${WEEK:0:4}/${WEEK}" --dirs-only
+          # The first layout (02/12/2026) put everything under "2026/<date>/"
+          # in technical folders. This job made that folder itself; once the
+          # new layout is up, remove it.
+          if rclone lsf archive: --dirs-only | grep -qx '2026/'; then
+            echo "Removing the old 2026/ layout made by this job on 02/12/2026"
+            rclone purge archive:2026
+          fi
+          echo "Top of the drive:"; rclone lsf archive: | head -40
+          echo "Raphoe Diocese:"; rclone lsf "archive:Raphoe Diocese" | head -40
+          total="$(rclone size archive:)"; echo "${total}"
           {
-            echo "### Archived week ${WEEK} to Google Drive"
-            echo "- ${{ steps.gather.outputs.files }} files, ${{ steps.gather.outputs.size }} sent to \`${WEEK:0:4}/${WEEK}/\`"
+            echo "### Archived ${WEEKS} to Google Drive"
+            echo "- ${{ steps.gather.outputs.files }} files, ${{ steps.gather.outputs.size }} laid out by diocese and parish"
             echo '```'
-            echo "${on_drive}"
+            echo "${total}"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
