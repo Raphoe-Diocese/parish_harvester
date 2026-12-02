@@ -208,9 +208,16 @@ def _own_parish_host(url: str) -> bool:
     )
 
 
+# The extra site search can fetch ~15 addresses per parish. Keep the whole
+# scan inside the job's 45 minutes: a short timeout per address, and no new
+# site searches after SITE_SEARCH_BUDGET_S.
+SITE_SEARCH_BUDGET_S = 20 * 60
+_site_search_deadline: list[float] = []
+
+
 def _site_discovery_fetch(url: str, max_bytes: int) -> site_discovery.FetchResult:
-    """The scanner's fetch (honest agent, then plain agents) in site_discovery's shape."""
-    data, kind, final = fetch(url, max_bytes)
+    """The scanner's fetch, short timeout, in site_discovery's shape."""
+    data, kind, final = fetch(url, max_bytes, 6)
     return (200 if data else 404, kind, data, final or url)
 
 
@@ -226,6 +233,10 @@ def site_search(item: dict, website: str, sunday: date) -> dict | None:
     accepted here (the harvest may also take link-dated files, but the
     scanner's ledger feeds late pickup, so it keeps the stricter rule).
     """
+    import time
+
+    if _site_search_deadline and time.monotonic() > _site_search_deadline[0]:
+        return None
     if not website or not _own_parish_host(website):
         return None
     if not site_discovery.eligible_start_url(website):
@@ -553,6 +564,9 @@ def run(queue: dict, state: dict, sunday: date, limit: int, workers: int) -> tup
                 "reason": type(exc).__name__,
             }
 
+    import time
+
+    _site_search_deadline[:] = [time.monotonic() + SITE_SEARCH_BUDGET_S]
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         rows = list(pool.map(safe_probe, batch))
     verified = [r for r in rows if str(r.get("verdict", "")).startswith("candidate_verified_")]
