@@ -1,36 +1,46 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "mourneroad",
   "display_name": "Mourne Road",
   "diocese": "dublin",
-  "start_url": "https://mourneroad.ie/wp-content/uploads/2026/11/20261108n.pdf",
-  "site_type": "predicted_dated_pdf",
-  "href_patterns": [
-    ".pdf",
-    "2026"
-  ],
+  "start_url": "https://mourneroad.ie/",
+  "site_type": "wp_json_newest_media",
+  "href_patterns": [],
   "max_bulletin_pages": 16,
   "timeout_ms": 30000,
   "total_timeout_s": 90,
   "weeks_ahead": 1,
-  "recorded_date": "2026-11-08",
-  "example_url": "https://mourneroad.ie/wp-content/uploads/2026/11/20261108n.pdf",
+  "recorded_date": "2026-12-02",
   "steps": [
     {
-      "action": "download",
-      "url": "https://mourneroad.ie/wp-content/uploads/2026/11/20261108n.pdf"
+      "action": "goto",
+      "url": "https://mourneroad.ie/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was pinned to https://mourneroad.ie/wp-content/uploads/2026/11/20261108n.pdf. Trying wp_json_newest_media (newest dated media item); proved by test harvest or reverted.",
     "08/11/2026: archive listing kept 20261101n.pdf. Proved https://mourneroad.ie/wp-content/uploads/2026/11/20261108n.pdf GET 200 application/pdf 1131177 bytes magic %PDF. The n on the end stops the date rewrite, so start_url is this week's file."
   ],
   "do_not": [
     "Do not start on /newsletter-archive — that listing kept 1 November.",
     "Do not drop the trailing n from 20261108n.pdf.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not pin a dated file again."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "playbook_type": "wp_json_newest_media",
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard",
+    "form",
+    "poster",
+    "logo",
+    "christmas-schedule",
+    "lotto",
+    "finance"
+  ]
 }

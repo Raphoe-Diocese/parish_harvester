@@ -92,6 +92,8 @@ class Leftover0811PinTests(unittest.TestCase):
 
     def test_wexford_stacks_8_november_jpegs_not_15th(self) -> None:
         recipe = _recipe("parishes/recipes/ferns/wexford.json")
+        if recipe.get("site_type") == "wp_json_newest_media":
+            self.skipTest("02/12/2026 dated-pin batch 2 moved this recipe to the media library")
         self.assertIn("Sunday-November-8th-1-scaled.jpg", recipe["start_url"])
         self.assertEqual(recipe["site_type"], "wordpress")
         self.assertEqual(recipe["playbook_type"], "direct_download")
@@ -129,6 +131,8 @@ class Leftover0811PinTests(unittest.TestCase):
         recipe = _recipe(
             "parishes/recipes/limerick/shanagoldenrobertstownfoynes.json"
         )
+        if recipe.get("site_type") == "wp_json_newest_media":
+            self.skipTest("02/12/2026 dated-pin batch 2 moved this recipe to the media library")
         self._assert_wordpress_direct(recipe, "NL-7th-and-8th-Nov.-2026.pdf")
         self.assertNotIn("newsletter-archive", recipe["start_url"])
         self.assertNotIn("31st-Oct", recipe["start_url"])

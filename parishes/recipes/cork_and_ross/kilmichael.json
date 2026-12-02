@@ -1,34 +1,47 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "kilmichael",
   "display_name": "Kilmichael",
   "diocese": "cork_and_ross",
-  "start_url": "http://kilmichael.org/wp-content/uploads/2026/11/046_8Nov26-1.pdf",
-  "site_type": "predicted_dated_pdf",
-  "href_patterns": ["/uploads/"],
+  "start_url": "http://kilmichael.org/",
+  "site_type": "wp_json_newest_media",
+  "href_patterns": [],
   "timeout_ms": 30000,
   "total_timeout_s": 90,
-  "recorded_date": "2026-11-08",
-  "example_url": "http://kilmichael.org/wp-content/uploads/2026/11/046_8Nov26-1.pdf",
+  "recorded_date": "2026-12-02",
   "weeks_back": 4,
   "weeks_ahead": 0,
   "steps": [
     {
-      "action": "download",
-      "url": "http://kilmichael.org/wp-content/uploads/2026/11/046_8Nov26-1.pdf"
+      "action": "goto",
+      "url": "http://kilmichael.org/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was pinned to http://kilmichael.org/wp-content/uploads/2026/11/046_8Nov26-1.pdf. Trying wp_json_newest_media (newest dated media item); proved by test harvest or reverted.",
     "08/11/2026: 045_8Nov26.pdf is 404. Proved 046_8Nov26-1.pdf GET 206 application/pdf magic %PDF, full size 855882 bytes. The twin 046_8Nov26.pdf is the same size. Use the -1 file, which matches 045_1Nov26-1.pdf.",
     "The issue number 046 does not advance when the date is rewritten. Next Sunday may need the next number."
   ],
   "do_not": [
     "Do not pin 045_1Nov26-1.pdf or 039_20Sept26-1.pdf.",
     "Do not use 046_8Nov26.pdf when 046_8Nov26-1.pdf is the bulletin.",
-    "Do not invent a dated filename."
+    "Do not invent a dated filename.",
+    "Do not pin a dated file again."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "playbook_type": "wp_json_newest_media",
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard",
+    "form",
+    "poster",
+    "logo",
+    "christmas-schedule",
+    "lotto",
+    "finance"
+  ]
 }

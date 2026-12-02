@@ -1,23 +1,24 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "antrimparish",
   "display_name": "Antrim",
   "diocese": "down_and_connor",
-  "start_url": "https://www-static.antrimparish.com/wp-content/uploads/2026/08/23rd-August-2026.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://www.antrimparish.com/",
+  "site_type": "wp_json_newest_media",
   "weeks_ahead": 1,
   "weeks_back": 4,
-  "playbook_type": "dated_pdf_bulletin",
+  "playbook_type": "wp_json_newest_media",
   "steps": [
     {
-      "action": "download",
-      "url": "https://www-static.antrimparish.com/wp-content/uploads/2026/08/23rd-August-2026.pdf"
+      "action": "goto",
+      "url": "https://www.antrimparish.com/"
     }
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-08-28",
+  "recorded_date": "2026-12-02",
   "operator_notes": [
+    "02/12/2026: was pinned to https://www-static.antrimparish.com/wp-content/uploads/2026/08/23rd-August-2026.pdf. Trying wp_json_newest_media (newest dated media item); proved by test harvest or reverted.",
     "Do not open https://www.antrimparish.com/bulletinpage/ — GitHub Page.goto ERR_CONNECTION_TIMED_OUT (proved 28/08/2026).",
     "Predict dated files on www-static. Live newest 28/08/2026: https://www-static.antrimparish.com/wp-content/uploads/2026/08/30th-August-August-2026-1-1.pdf HTTP 200, 345797 bytes, %PDF. Visual masthead 30/08/2026, 22nd Sunday in Ordinary Time.",
     "https://www-static.antrimparish.com/wp-content/uploads/2026/08/30th-August-2026.pdf is HTTP 404. 23rd-August-2026.pdf is HTTP 200.",
@@ -25,9 +26,21 @@
     "Skip Volunteer-EOI-form.pdf."
   ],
   "do_not": [
-    "Do not set start_url back to /bulletinpage/.",
     "Do not open https://www.antrimparish.com/bulletinpage/.",
     "Do not harvest Volunteer-EOI-form.pdf.",
-    "Do not treat the leftover 2nd APRIL 2017 text layer as the heading."
+    "Do not treat the leftover 2nd APRIL 2017 text layer as the heading.",
+    "Do not pin a dated file again."
+  ],
+  "href_patterns": [],
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard",
+    "form",
+    "poster",
+    "logo",
+    "christmas-schedule",
+    "lotto",
+    "finance"
   ]
 }

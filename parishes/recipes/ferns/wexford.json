@@ -1,47 +1,52 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "wexford",
   "display_name": "Wexford",
   "diocese": "ferns",
-  "start_url": "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-1-scaled.jpg",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
-  "example_url": "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-1-scaled.jpg",
+  "start_url": "https://wexfordparish.com/",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "wp_json_newest_media",
   "fallback_document_urls": [
     "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-2-scaled.jpg",
     "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-3-scaled.jpg",
     "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-4-scaled.jpg"
   ],
   "href_patterns": [
-    "Sunday-November-8th",
-    ".jpg"
+    "Sunday-"
   ],
   "image_count": 4,
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "recorded_date": "2026-11-13",
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-1-scaled.jpg"
-    },
-    {
-      "action": "download",
-      "url": "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-1-scaled.jpg"
+      "url": "https://wexfordparish.com/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was pinned to https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-1-scaled.jpg. Trying wp_json_newest_media (newest dated media item matching ['Sunday-']); proved by test harvest or reverted.",
     "13/11/2026: leftover timeout on homepage image scrape. wp-json has Sunday-November-8th-1..4-scaled.jpg (media 06/11) and Sunday-November-15th (media 13/11). Pin the 8th set. GET 200 image/jpeg magic ffd8ff: page1 378934, page2 449263, page3 410520, page4 402981. Last-Modified Fri 06/11/2026. Stack all four. Do not scrape the homepage — 15th is still fresh under the 8-day grace."
   ],
   "do_not": [
     "Do not pin Sunday-November-15th-*-scaled.jpg — that is 15/11/2026.",
     "Do not pin Sunday-November-1st or Sunday-October-25th.",
-    "Do not set start_url to https://wexfordparish.com/ — scrape picks 15 November.",
-    "Do not use predicted_dated_pdf.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not pin a dated file again."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard",
+    "form",
+    "poster",
+    "logo",
+    "christmas-schedule",
+    "lotto",
+    "finance"
+  ]
 }
