@@ -75,7 +75,9 @@ jobs:
           fi
           report_week="$(python3 -c "import json;print(json.load(open('Bulletins/report.json')).get('target_date',''))")"
           weeks="${weeks:-${report_week}}"
-          [ "${weeks}" = "all" ] && weeks="$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq '.[].tag_name' | sed -n 's/^bulletins-//p' | sort)"
+          if [ "${weeks}" = "all" ]; then
+            weeks="$( { gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq '.[].tag_name' | sed -n 's/^bulletins-//p'; echo "${report_week}"; } | sort -u)"
+          fi
           for week in ${weeks}; do
             python3 -c "import datetime,sys;datetime.date.fromisoformat(sys.argv[1])" "${week}"
             rm -rf _mega && mkdir -p _mega
