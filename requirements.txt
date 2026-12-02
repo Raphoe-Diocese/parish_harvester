@@ -2,7 +2,10 @@
 playwright==1.49.1
 # Chrome TLS fingerprint. urllib GET of some parish PDFs is a 403 page.
 curl_cffi==0.16.3
-pypdf>=5.0,<7
+# PyPDF2's successor (GAMEPLAN 19). Held at 4.3.1: on 120 real bulletins it
+# reads text exactly as PyPDF2 3.0.1 did. pypdf 5.9/6.17 turned é into Ø on
+# 15 of them and split "29th" into "29 th", which lost 6 bulletin dates.
+pypdf==4.3.1
 pymupdf>=1.24.0
 
 # AI providers

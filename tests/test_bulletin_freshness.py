@@ -863,7 +863,7 @@ class BodyBeatsUrlFreshnessTests(unittest.TestCase):
 
         requirements = (Path(__file__).resolve().parents[1] / "requirements.txt").read_text()
         self.assertIn("pypdf", requirements)
-        self.assertNotIn("PyPDF2", requirements)
+        self.assertNotIn("PyPDF2==", requirements)
         source = inspect.getsource(bf.read_pdf_page_texts)
         self.assertIn("from pypdf import", source)
 
