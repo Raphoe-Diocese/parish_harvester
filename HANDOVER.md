@@ -116,9 +116,8 @@ Diagnostic tools added
 
 ## 5. Known open problems (start here)
 
-1. ~~Arklow → `no_evidence`~~ — cause found 02/12: OCR committed an older
-   `report.json` over main. Fixed in 81b0f10f; confirm Arklow is back after
-   Sunday 06/12's harvest.
+1. ~~Arklow → `no_evidence`~~ — fixed 02/12 (81b0f10f: OCR committed an older
+   `report.json` over main). Arklow ok and live on the Dublin page 02/12.
 2. `drive-1rjeey-ayy` (a Google Drive parish) still `stale 13/09/2026`.
 3. ~~OCR is slow~~ — 02/12 (b724bb79, 6b929782): unchanged dioceses are
    skipped (`Bulletins/ocr_done.json`; force a full re-read with the
@@ -256,6 +255,20 @@ Format:
   hiccup; the next ones passed.
 - Next: Frank's Drive secrets → first archive run; A4 stats line; C1–C3
   (stop committing PDFs); check 06/12 harvest live.
+
+### 02/12/2026 (evening) — Claude (project thread, finding parishes)
+- Did: scanner finds now rescue stale/failed recipes when proved by bytes +
+  link date (7b8fbacf), also when the recipe returns an old file (c34c48ae),
+  with a second date read (URL + saved-file reader) when the quick reader sees
+  no printed date (9e96e957). Scanner retries with plain agents, falls back
+  to the home page for dead dated seeds, sweeps all ~840 leads per run
+  (3b77e2c7). Derry preview re-made (3ee0a583). Three late pickups run.
+- Proved live: Arklow back on the Dublin page (29/11 text). Found this week
+  349 → 400 in parish_status (17:25); live site 383 at the 16:58 deploy.
+- Broke / unsure: Holywood + St Patrick's Belfast block GitHub runners;
+  Monkstown, St John's Kilkenny, Dunboyne still stale (dates not provable).
+  Dublin/Meath/Ossory round-3 harvests were still running at 17:25.
+- Next: Sunday 06/12 full harvest check; dated-pin batches (tests/data/dated_pin_recipes.txt).
 
 ### 02/12/2026 (afternoon) — Claude (project thread)
 - Did: Arklow `no_evidence` found and fixed: the OCR job committed the harvest
