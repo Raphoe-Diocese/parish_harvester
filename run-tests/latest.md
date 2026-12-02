@@ -1,17 +1,14 @@
-# Run tests — run 46893251962
+# Run tests — run 46914400025
 
-- Title: HANDOVER: OCR speed-up log for 02/12
-- Event: push · branch main · commit 6d4ea96a
-- Started: 2026-12-02T13:36:12Z · updated: 2026-12-02T13:38:39Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46893251962
+- Title: Find more: try the scanner's current file when a recipe returns a sta…
+- Event: push · branch main · commit c34c48ae
+- Started: 2026-12-02T15:25:29Z · updated: 2026-12-02T15:28:00Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46914400025
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
