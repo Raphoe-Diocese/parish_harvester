@@ -1,0 +1,35 @@
+name: Site look (read-only)
+
+# Prints what each listed parish website offers (bulletin links, newest
+# WordPress media) from a GitHub runner. Writes nothing to the repo.
+# Start it by pushing .github/site-look.txt (one recipe folder/key per line).
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/site-look.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-look
+  cancel-in-progress: false
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Look
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python scripts/site_look.py --list .github/site-look.txt | tee site-look.md
+          cat site-look.md >> "$GITHUB_STEP_SUMMARY"
