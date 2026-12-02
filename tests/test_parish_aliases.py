@@ -49,6 +49,9 @@ class ParishAliasTests(unittest.TestCase):
                 "strabane": "clonleighparish",
                 "strangford": "saulandballeeparish",
                 "glenarm": "carnlough",
+                "kilkerley": "darveranddromiskin",
+                "knockbridge": "darveranddromiskin",
+                "louth": "darveranddromiskin",
             },
         )
 
