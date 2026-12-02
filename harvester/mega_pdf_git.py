@@ -50,6 +50,9 @@ GENERATED_HARVEST_FILES = frozenset(
         "Bulletins/report.txt",
         "Bulletins/dashboard.html",
         "docs/manifest.json",
+        # Written next to manifest.json by build_manifest (02/12/2026: a
+        # Ballygall test run could not push because this clashed).
+        "docs/reliability.json",
         "docs/index.html",
         "parish_status.json",
         "parishes/parish_status.json",
