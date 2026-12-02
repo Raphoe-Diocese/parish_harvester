@@ -1,17 +1,14 @@
-# Run tests — run 46881125306
+# Run tests — run 46881155807
 
-- Title: OCR: much faster runs, same pages
-- Event: push · branch main · commit 6b929782
-- Started: 2026-12-02T12:26:33Z · updated: 2026-12-02T12:26:48Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46881125306
+- Title: Start OCR to time the faster pipeline on the 29/11 harvest
+- Event: push · branch main · commit a0958b8d
+- Started: 2026-12-02T12:26:45Z · updated: 2026-12-02T12:29:17Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46881155807
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
