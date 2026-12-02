@@ -126,6 +126,31 @@ class DiscoveryFallbackTests(unittest.TestCase):
             self.assertEqual(dest.read_bytes(), pdf)
             fetch.assert_called_once()
 
+    def test_unreadable_bytes_get_second_look_with_url_and_saved_file_reader(self) -> None:
+        for second, expected in ((self.TARGET, self.DOCUMENT), (date(2026, 11, 8), None), (None, None)):
+            with self.subTest(second=second), tempfile.TemporaryDirectory() as tmp:
+                ledger = Path(tmp) / "ledger.json"
+                dest = Path(tmp) / "recovered.pdf"
+                self._ledger(ledger, verdict="candidate_verified_bytes_and_link_date", masthead_verified=False)
+                pdf = b"%PDF-1.7\n" + b"B" * 9000
+                with patch(
+                    "harvester.replay._fetch_bytes_with_retries",
+                    return_value=(pdf, {"content-type": "application/pdf"}),
+                ), patch(
+                    "harvester.bulletin_freshness.heading_date_in_pdf_bytes", return_value=None,
+                ) as first, patch(
+                    "harvester.bulletin_freshness.heading_date_in_pdf", return_value=second,
+                ) as again:
+                    result = fetch_verified_discovery_pdf(
+                        "stpatricksbelfast", self.TARGET, [self.ORIGIN], dest, ledger_path=ledger
+                    )
+                self.assertEqual(result, expected)
+                self.assertEqual(first.call_args.kwargs.get("url"), self.DOCUMENT)
+                self.assertIsNone(first.call_args_list[0].kwargs.get("url"))
+                self.assertEqual(again.call_args.kwargs.get("url"), self.DOCUMENT)
+                self.assertEqual(dest.exists(), expected is not None)
+                self.assertEqual([p.name for p in Path(tmp).iterdir() if p.name.endswith(".check.pdf")], [])
+
     def test_mcn_redirect_to_another_church_is_rejected(self) -> None:
         url = "https://d3gxiup807zlof.cloudfront.net/live/Uploads/606/NewsLetter/week.pdf"
         with tempfile.TemporaryDirectory() as tmp, patch("harvester.discovery_fallback.urlopen") as get:

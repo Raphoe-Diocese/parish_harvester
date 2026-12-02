@@ -134,8 +134,26 @@ def fetch_verified_discovery_pdf(
         body, _headers = hit
     if not body.startswith(b"%PDF-") or len(body) < 4096:
         return None
-    if heading_date_in_pdf_bytes(body, target=target) != target:
+    printed = heading_date_in_pdf_bytes(body, target=target)
+    if printed is not None and printed != target:
+        # An older printed Sunday is never rescued by a newer file name.
         return None
+    if printed is None and heading_date_in_pdf_bytes(body, target=target, url=url) != target:
+        # Second look with the harvest's own reader for a saved file: same
+        # text rules plus free first-page tesseract OCR for photo scans.
+        # 02/12/2026: Monkstown, Donaghmore-Knockea, Togher and
+        # Termonmaguirc had this Sunday's file but no date the bytes-only
+        # reader could see. A different printed date still rejects.
+        from .bulletin_freshness import heading_date_in_pdf
+
+        Path(dest).parent.mkdir(parents=True, exist_ok=True)
+        probe = Path(dest).with_name(Path(dest).name + ".check.pdf")
+        try:
+            probe.write_bytes(body)
+            if heading_date_in_pdf(probe, target=target, url=url) != target:
+                return None
+        finally:
+            probe.unlink(missing_ok=True)
     Path(dest).parent.mkdir(parents=True, exist_ok=True)
     Path(dest).write_bytes(body)
     return url
