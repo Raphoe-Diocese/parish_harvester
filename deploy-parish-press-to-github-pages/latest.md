@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 46983265165
+# Deploy Parish Press to GitHub Pages — run 46983975927
 
 - Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_run · branch main · commit 5d667f7a
-- Started: 2026-12-02T22:16:30Z · updated: 2026-12-02T22:18:34Z
+- Event: workflow_run · branch main · commit 8cdcf053
+- Started: 2026-12-02T22:20:35Z · updated: 2026-12-02T22:22:23Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46983265165
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46983975927
 
 ## Jobs
 
@@ -25,31 +25,31 @@
 ## Failed step log (last 600 lines)
 
 ```
-deploy	Deploy to GitHub Pages	﻿2026-12-02T22:18:29.5386042Z ##[group]Run actions/deploy-pages@v4
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5386273Z with:
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5388243Z   token: ***
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5388409Z   timeout: 600000
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5388574Z   error_count: 10
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5388919Z   reporting_interval: 5000
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5389150Z   artifact_name: github-pages
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5389349Z   preview: false
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5389514Z env:
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5389671Z   HAD_NEW_ARTIFACTS: true
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5389871Z   EXTENSION_PREV_VERSION: unknown
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5390085Z   EXTENSION_NEW_VERSION: 1.61.49
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5390295Z   EXTENSION_MANIFEST_BUMPED: false
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5390675Z   EXTENSION_PACKAGE_URL: https://Raphoe-Diocese.github.io/parish_harvester/extension/parish_trainer.zip
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5391136Z   PAGES_BASE_URL: https://Raphoe-Diocese.github.io/parish_harvester
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.5391412Z ##[endgroup]
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.6855689Z (node:2585) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.6856765Z (Use `node --trace-deprecation ...` to show where the warning was created)
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:29.9234323Z Fetching artifact metadata for "github-pages" in this workflow run
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:30.1880383Z Found 0 artifact(s)
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:30.1897489Z ##[error]Fetching artifact metadata failed. Is githubstatus.com reporting issues with API requests, Pages, or Actions? Please re-run the deployment at a later time.
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:30.3187815Z ##[error]Error: No artifacts named "github-pages" were found for this workflow run. Ensure artifacts are uploaded with actions/upload-artifact@v4 or later.
+deploy	Deploy to GitHub Pages	﻿2026-12-02T22:22:19.3970478Z ##[group]Run actions/deploy-pages@v4
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3970686Z with:
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3972251Z   token: ***
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3972384Z   timeout: 600000
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3972514Z   error_count: 10
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3972651Z   reporting_interval: 5000
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3972809Z   artifact_name: github-pages
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3972962Z   preview: false
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3973090Z env:
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3973231Z   HAD_NEW_ARTIFACTS: true
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3973384Z   EXTENSION_PREV_VERSION: unknown
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3973547Z   EXTENSION_NEW_VERSION: 1.61.49
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3973721Z   EXTENSION_MANIFEST_BUMPED: false
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3974020Z   EXTENSION_PACKAGE_URL: https://Raphoe-Diocese.github.io/parish_harvester/extension/parish_trainer.zip
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3974365Z   PAGES_BASE_URL: https://Raphoe-Diocese.github.io/parish_harvester
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.3974586Z ##[endgroup]
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.5416306Z (node:2592) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.5416893Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:19.8277432Z Fetching artifact metadata for "github-pages" in this workflow run
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:20.1053110Z Found 0 artifact(s)
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:20.1074145Z ##[error]Fetching artifact metadata failed. Is githubstatus.com reporting issues with API requests, Pages, or Actions? Please re-run the deployment at a later time.
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:20.2169746Z ##[error]Error: No artifacts named "github-pages" were found for this workflow run. Ensure artifacts are uploaded with actions/upload-artifact@v4 or later.
 deploy	Deploy to GitHub Pages	    at getArtifactMetadata (/home/runner/work/_actions/actions/deploy-pages/v4/src/internal/api-client.js:85:1)
 deploy	Deploy to GitHub Pages	    at processTicksAndRejections (node:internal/process/task_queues:104:5)
 deploy	Deploy to GitHub Pages	    at Deployment.create (/home/runner/work/_actions/actions/deploy-pages/v4/src/internal/deployment.js:66:1)
 deploy	Deploy to GitHub Pages	    at main (/home/runner/work/_actions/actions/deploy-pages/v4/src/index.js:30:1)
-deploy	Deploy to GitHub Pages	2026-12-02T22:18:30.3191235Z ##[error]Error: No artifacts named "github-pages" were found for this workflow run. Ensure artifacts are uploaded with actions/upload-artifact@v4 or later.
+deploy	Deploy to GitHub Pages	2026-12-02T22:22:20.2173289Z ##[error]Error: No artifacts named "github-pages" were found for this workflow run. Ensure artifacts are uploaded with actions/upload-artifact@v4 or later.
 ```
