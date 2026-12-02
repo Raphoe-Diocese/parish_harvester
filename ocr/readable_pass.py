@@ -47,6 +47,10 @@ def readable_pass(text: str) -> str:
     if not text:
         return text or ""
     cleaned = text
+    # "(Peggy)Connolly" is a nickname then a surname, not a scrap: give it
+    # its space before the scrap check drops the whole token (gold set
+    # GAMEPLAN 13, 02/12/2026).
+    cleaned = re.sub(r"(\([A-Za-zÀ-ÿ'’. -]{1,30}\))(?=[A-Za-zÀ-ÿ])", r"\1 ", cleaned)
     cleaned = re.sub(
         r"\b(\d{1,2})_([A-Za-z]{3,})_(\d{4})\b",
         r"\1 \2 \3",

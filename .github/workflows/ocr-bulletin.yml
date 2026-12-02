@@ -361,6 +361,8 @@ jobs:
           done
           echo "processed=${PROCESSED}" >> "$GITHUB_OUTPUT"
           echo "### OCR: ${PROCESSED} diocese(s) read, ${UNCHANGED} unchanged and kept, ${FAILURES} failed" >> "$GITHUB_STEP_SUMMARY"
+          # GAMEPLAN 14g: pages per reader this week (PDF text, Gemini, Groq …).
+          python -m ocr.reader_count summary "${WEEK}" >> "$GITHUB_STEP_SUMMARY" || true
           if [ "${PROCESSED}" -eq 0 ] && [ "${UNCHANGED}" -gt 0 ] && [ "${FAILURES}" -eq 0 ]; then
             echo "::notice::Every diocese PDF is unchanged since its last OCR — nothing to do."
             exit 0

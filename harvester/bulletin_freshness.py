@@ -749,11 +749,64 @@ def _clock_stole_the_year(line: str, parsed: date) -> bool:
     return parsed.year not in printed
 
 
+_MONTH_WORDS = (
+    "January|February|March|April|May|June|July|August|September|October|"
+    "November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec"
+)
+_NUMERIC_MONTHS = (
+    "January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December",
+)
+_HEADING_DATE_TIDY = (
+    # "29th. November 2026" / "29Nov 2026" -> "29th November 2026"
+    (re.compile(rf"\b(\d{{1,2}}(?:st|nd|rd|th)?)\.?\s*({_MONTH_WORDS})\b\.?", re.I), r"\1 \2"),
+    # "29th November, 2026" -> "29th November 2026"
+    (re.compile(rf"\b({_MONTH_WORDS})\.?\s*,\s*(20\d\d)\b", re.I), r"\1 \2"),
+    # "November 28th & 29th 2026" / "November 29th, 2026" -> "29th November 2026"
+    (
+        re.compile(
+            rf"\b({_MONTH_WORDS})\s+(?:\d{{1,2}}(?:st|nd|rd|th)?\s*(?:&|and|-|–)\s*)?"
+            r"(\d{1,2}(?:st|nd|rd|th)?),?\s+(20\d\d)\b",
+            re.I,
+        ),
+        r"\2 \1 \3",
+    ),
+)
+_HEADING_DAY_RANGE_RE = re.compile(
+    rf"\b\d{{1,2}}(?:st|nd|rd|th)?\.?\s*(?:{_MONTH_WORDS})?\.?\s*[–—-]\s*\d{{1,2}}(?!\d)", re.I
+)
+_NUMERIC_HEADING_DATE_RE = re.compile(r"^\s*(\d{1,2})/(\d{1,2})/(20\d\d)\s*$")
+
+
+def _tidy_heading_date_text(line: str) -> str:
+    """Heading spellings the shared parser misses (GAMEPLAN 13 gold set).
+
+    Found on 02/12/2026 in real front pages: "29th November, 2026",
+    "29th. November 2026", "29Nov 2026", "November 28th & 29th 2026" and a
+    line that is only "29/11/2026".
+    """
+    text = line or ""
+    # Headings only: a short line, not a date range ("30th Nov – 5thDec
+    # 2026" is a Mass-times week, not the issue date).
+    if len(" ".join(text.split())) > 60 or _HEADING_DAY_RANGE_RE.search(text):
+        return text
+    m = _NUMERIC_HEADING_DATE_RE.match(text)
+    if m and 1 <= int(m.group(2)) <= 12:
+        return f"{int(m.group(1))} {_NUMERIC_MONTHS[int(m.group(2)) - 1]} {m.group(3)}"
+    for pattern, repl in _HEADING_DATE_TIDY:
+        text = pattern.sub(repl, text)
+    return text
+
+
 def _line_issue_date(line: str) -> date | None:
     """A date on this line. Memorials and clock-years stay None."""
     if _ADJACENT_BODY_PARAGRAPH_RE.search(line or ""):
         return None
     parsed = extract_date_from_string(line) or _irish_month_date_from_line(line)
+    if parsed is None:
+        tidy = _tidy_heading_date_text(line)
+        if tidy != line:
+            parsed = extract_date_from_string(tidy)
     if parsed is None or _clock_stole_the_year(line, parsed):
         return None
     return parsed

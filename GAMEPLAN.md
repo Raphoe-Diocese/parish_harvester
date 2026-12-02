@@ -297,6 +297,10 @@ OCR
 13. Gold sets: 50 real PDFs with hand-checked dates (freshness) and 30 pages
     with hand-checked text (OCR, incl. Irish); no freshness/OCR change merges
     if its score drops.
+    **Done 02/12**: `tests/gold/` 60 dates (50 bulletins + 10 wrong-week
+    checks) and 30 text lines from 30 bulletins (6 Irish); floors in
+    `tests/test_gold_sets.py` (dates 58/60, text 0.996). Raise a floor when
+    a change improves it.
 14. Vision providers — free only (checked 01/12/2026). Need at 90% of Ireland:
     ~2,400 pages/week, of which ~25% (~600; worst case 40%) need vision.
     a. **Gemini model is wrong — fix first.** `ocr/convert_bulletin.py` hard-codes
@@ -338,9 +342,12 @@ OCR
     g. Free limits change without notice (Gemini cut 250 → 20/day in 12/2025),
        so keep at least two working free providers and log per-page which one
        was used (see item 13 gold set) — weekly provider count in the OCR run
-       summary.
+       summary. **Done 02/12**: `ocr/reader_count.py`,
+       `Bulletins/ocr_readers.json` (8 weeks), table in the run summary.
 15. Delete the single-bulletin regex patches in `ocr/convert_bulletin.py`
     (Cunningham, Seattle, Jessie, Cathleen, `late r → later`).
+    **Done 02/12**: 76 patches gone; `join_split_words` (word frequency +
+    parish names) does it for every bulletin.
 
 Workflows and repo hygiene
 16. Tests that write into the repo (`Bulletins/events/*`, `retry_queue.json`)
@@ -357,6 +364,9 @@ Workflows and repo hygiene
     **Duplicates dropped 02/12**; `requirements-dev.txt` pinned a
     types-setuptools version that does not exist (fixed). The move to `pypdf`
     / `google-genai` touches the OCR code — left for the OCR work.
+    **Done 02/12**: pypdf held at 4.3.1 (same text as PyPDF2 on 120 real
+    bulletins; 5.x/6.x broke fadas and dates — do not bump without the gold
+    set). Gemini OCR now calls the REST API directly, no Google SDK.
 20. Split `replay_recipe` (1,145 lines) into step handlers; one date module
     instead of 186 date functions; page templates out of Python strings.
 21. Chrome extension: inject scripts on demand (not `<all_urls>`), a

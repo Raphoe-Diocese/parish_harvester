@@ -1098,6 +1098,15 @@ _OCR_GLYPH_MAP: tuple[tuple[str, str], ...] = (
     ("ﬄ", "ffl"),
     ("Ɵ", "ti"),  # Notice / Bulletin / Sacristies
     ("Ý", "ti"),  # committing
+    # Calibri ligatures pypdf/PyMuPDF hand back as odd letters (counted in
+    # 72,579 real lines, 02/12/2026): Bennett, Waterford, Coffee, Office.
+    ("Ʃ", "tt"),
+    ("ƞ", "tf"),
+)
+# Only between letters: ī and ǘ are real letters elsewhere.
+_LIGATURE_BETWEEN_LETTERS = (
+    (re.compile(r"(?<=[A-Za-z])ǘ(?=[a-z])"), "ffi"),
+    (re.compile(r"(?<=[A-Za-z])ī(?=[a-z])"), "ff"),
 )
 
 # Mid-word space splits (second half is the broken suffix).
@@ -1201,6 +1210,27 @@ def _repair_ordinary_time(text: str) -> str:
     return " ".join(out)
 
 
+_INTENTION_CODE_RE = re.compile(r"\([A-Za-z]{1,3}(?:/[A-Za-z]{1,3})*\)[.,;:]?")
+
+
+# "R.I.P.", "P.P.", "N.S." stay whole; "K.Brennan" and "Mass.Then" get a
+# space. Splitting the initials let the junk filter delete them (gold set,
+# 02/12/2026: 85 lines had "R.I.P." cut to "I.").
+
+
+def _space_after_sentence_dot(text: str) -> str:
+    def repl(match: re.Match[str]) -> str:
+        start = match.start()
+        before = text[start - 1] if start else ""
+        after_two = text[match.end(): match.end() + 1]
+        prev2 = text[start - 2] if start >= 2 else ""
+        if before.isupper() and not (prev2.isalnum()) and (after_two == "." or not after_two.isalpha()):
+            return match.group(0)  # R.I.P. / P.P. / N.S.
+        return ". " + match.group(1)
+
+    return re.sub(r"\.([A-ZÀ-Ÿ])", repl, text)
+
+
 def _strip_pdf_symbol_junk(text: str) -> str:
     """Drop glyph scraps such as ffi!fl, %@ and a trailing underscore on a time."""
     cleaned = re.sub(r"\bffi!+fl\b", " ", text, flags=re.I)
@@ -1233,6 +1263,10 @@ def _strip_pdf_symbol_junk(text: str) -> str:
             continue
         if not re.search(r"[A-Za-zÀ-ÿ]", token):
             continue
+        # Mass-intention codes: (A), (B/R), (M/M), (R/D) — gold set 02/12/2026.
+        if _INTENTION_CODE_RE.fullmatch(token):
+            kept.append(token)
+            continue
         letters = re.sub(r"[^A-Za-zÀ-ÿ]", "", token)
         if letters and (len(token) - len(letters)) > len(letters) and len(letters) <= 3:
             continue
@@ -1244,6 +1278,8 @@ def _normalize_ocr_glyphs(text: str) -> str:
     cleaned = text
     for src, dst in _OCR_GLYPH_MAP:
         cleaned = cleaned.replace(src, dst)
+    for pattern, dst in _LIGATURE_BETWEEN_LETTERS:
+        cleaned = pattern.sub(dst, cleaned)
     # Ō is a common stand-in for "ft" in Fifth / after (not Irish Ó)
     cleaned = re.sub(r"Fi\s*Ōh", "Fifth", cleaned)
     cleaned = re.sub(r"\ba\s*Ōer\b", "after", cleaned, flags=re.I)
@@ -1361,12 +1397,29 @@ def _run_is_letter_spaced(run: list[str]) -> bool:
     return all(_word_key(w) not in _REAL_SHORT_WORDS for w in run)
 
 
+def _is_title_abbreviation(word: str) -> bool:
+    """"Rev" ends a letter run: "V Rev Fr. John" is not "VRev" (gold set
+    02/12/2026). Fr / St / Co stay joinable: "Fr iday", "St Mar y’s"."""
+    if word in ("Rev", "Rev.", "REV", "REV."):
+        return True
+    # Mass-intention codes (A), (R/D), (M/M) are never part of a word.
+    return bool(_INTENTION_CODE_RE.fullmatch(word))
+
+
 def _join_letter_spaced_runs(words: list[str]) -> list[str]:
     out: list[str] = []
     i = 0
     while i < len(words):
+        if _is_title_abbreviation(words[i]):
+            out.append(words[i])
+            i += 1
+            continue
         j = i
-        while j < len(words) and 1 <= _joinable_alpha_len(words[j]) <= 3:
+        while (
+            j < len(words)
+            and 1 <= _joinable_alpha_len(words[j]) <= 3
+            and not _is_title_abbreviation(words[j])
+        ):
             j += 1
         run = words[i:j]
         if _run_is_letter_spaced(run):
@@ -1380,6 +1433,8 @@ def _join_letter_spaced_runs(words: list[str]) -> list[str]:
             and 2 <= _joinable_alpha_len(words[i + 1]) <= 3
             and words[i].lower() not in _REAL_SHORT_WORDS
             and words[i + 1].lower() not in _REAL_SHORT_WORDS
+            and not _is_title_abbreviation(words[i])
+            and not _is_title_abbreviation(words[i + 1])
         ):
             out.append(words[i] + words[i + 1])
             i += 2
@@ -1683,7 +1738,10 @@ def join_split_words(text: str) -> str:
             and m
             and len(m.group(1)) == 1
             and prev.group(1)[:1].isupper()
-            and len(prev.group(1)) <= 3  # "Aighe w ho" still gives "who"
+            and (
+                len(prev.group(1)) <= 3  # "Aighe w ho" still gives "who"
+                or prev.group(1)[-1] in "áéíóúÁÉÍÓÚ"  # "Tomá s and"
+            )
             and _is_word_fragment(prev.group(1), zipf_frequency)
         ):
             continue
@@ -1785,11 +1843,11 @@ def _collapse_ocr_spacing_cached(text: str) -> str:
     cleaned = re.sub(r"([,;:])([A-Za-zÀ-ÿ])", r"\1 \2", cleaned)
     # Period before a Capital only (sentence end). Do NOT split domain TLDs
     # like parish.website / stmarysonthehill.online (Frank harvest gate 29/09).
-    cleaned = re.sub(r"\.([A-ZÀ-Ÿ])", r". \1", cleaned)
+    cleaned = _space_after_sentence_dot(cleaned)
     # Trailing letter of a broken word: burie d / Kilcloone y / Sunda y / classe s.
     # Lowercase suffix only. A capital E is the start of "E ighth", not a suffix.
     cleaned = re.sub(
-        r"\b([A-Za-zÀ-ÿ]{3,})\s+([dysge])\b",
+        r"\b([A-Za-zÀ-ÿ]{3,})\s+([ysge]|d(?![’']))\b",  # not Irish "muid d’ainm"
         r"\1\2",
         cleaned,
     )
@@ -1830,7 +1888,7 @@ def _collapse_ocr_spacing_cached(text: str) -> str:
     cleaned = split_glued_camel_words(cleaned)
     cleaned = re.sub(r"\b(Mc|Mac|MC)\s+([A-ZÀ-Ÿ])", r"\1\2", cleaned)
     cleaned = re.sub(r"([,;:])([A-Za-zÀ-ÿ])", r"\1 \2", cleaned)
-    cleaned = re.sub(r"\.([A-ZÀ-Ÿ])", r". \1", cleaned)
+    cleaned = _space_after_sentence_dot(cleaned)
     # who was / passed away style glues still left as one token
     cleaned = re.sub(r"\bWith\s+in\b", "Within", cleaned)
     cleaned = re.sub(r"\bF\s+or\b", "For", cleaned)
@@ -2176,6 +2234,7 @@ def main():
     images = None
     native_all = None
     vision_indexes = None
+    sparse_reader = None  # who read the sparse pages (GAMEPLAN 14g count)
 
     try:
         from ocr.sparse_page_ocr import vision_page_cap
@@ -2252,6 +2311,7 @@ def main():
         if vision_pages:
             pages_text = merge_vision_into_pages(pages_text, vision_indexes, vision_pages)
             provider_used = f"Tier0+{sparse_provider}"
+            sparse_reader = sparse_provider
     elif pages_text is None and native_all:
         print(f"{len(native_all)} sparse pages sent to vision")
 
@@ -2347,6 +2407,23 @@ def main():
         record_convert_run(provider_used, pages_text, vision_indexes)
     except Exception as exc:  # noqa: BLE001
         print(f"  OCR quota log skipped ({type(exc).__name__}: {exc}).")
+
+    try:
+        from ocr import reader_count
+        from ocr.quota_log import repo_root
+
+        counts = reader_count.page_counts(
+            provider_used, len(pages_text or []), vision_indexes, sparse_reader
+        )
+        reader_count.record(
+            repo_root(),
+            date,
+            reader_count.diocese_from_pdf(pdf_file),
+            counts,
+        )
+        print("  Pages by reader: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+    except Exception as exc:  # noqa: BLE001
+        print(f"  Reader count skipped ({type(exc).__name__}: {exc}).")
 
     from ocr.sparse_page_ocr import fill_sparse_ocr_pages, repair_image_page_ocr
 

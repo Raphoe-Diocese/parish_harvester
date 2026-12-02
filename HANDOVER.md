@@ -200,6 +200,22 @@ Format:
 - Next: …
 ```
 
+### 02/12/2026 (night) — Claude (OCR thread: GAMEPLAN 15, 19, 13, 14g)
+- Did: 76 one-bulletin regex patches replaced by one dictionary rule,
+  `join_split_words` (7ca4c251); checked on 72,579 real lines. PyPDF2 → pypdf
+  **held at 4.3.1** (011fb8be, e84cb0f0): 5.9/6.17 turned é into Ø on 15 of
+  120 bulletins and lost 6 dates. Gemini OCR is a plain REST call, SDK removed.
+- Gold sets (item 13): `tests/gold/` 60 hand-checked bulletin dates + 30
+  hand-checked text lines (6 Irish); `tests/test_gold_sets.py` fails if a score
+  drops. They found and this fixed: 7 missed heading dates ("29th November,
+  2026", "29/11/2026"…), R.I.P./P.P./N.S. being deleted (85+ lines), (A)/(R/D)
+  codes dropped, "(Peggy)Connolly" lost, Irish "muid d’ainm" glued, Calibri
+  ligatures (BenneƩ, Oǘce, Coīee). Scores: dates 58/60, text 0.946 → 0.996.
+- Reader count (item 14g): `ocr/reader_count.py` → `Bulletins/ocr_readers.json`
+  and a "Pages by reader" table in each OCR run summary.
+- Next: first OCR run after this shows the reader table; Cookstown spaced date
+  and Moyvane "’26" years still missed (gold set lists them).
+
 ### 02/12/2026 (night) — Claude (gameplan thread)
 - Did: scanner fetch made tolerant of simple volunteer sites
   (`scripts/batch_bulletin_probe.py` `fetch`: browser agents, www/no-www,
