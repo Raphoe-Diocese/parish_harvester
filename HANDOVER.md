@@ -140,8 +140,8 @@ Diagnostic tools added
 3. Speed up OCR (item 3 above).
 4. Weekly stats line in the Sunday report (GoatCounter + Search Console) once
    there are 2 weeks of figures.
-5. Repo size / archive / mega volumes (GAMEPLAN C, C2) — after Frank picks
-   Google Drive or OneDrive.
+5. Repo size / archive / mega volumes (GAMEPLAN C, C2) — Frank chose
+   Google Drive on 02/12; archive job built, waiting on his two secrets.
 6. Later: community events page, community podcast (Frank's plans).
 
 ## 7. Secrets and settings (names only)
@@ -197,6 +197,29 @@ Format:
 - Broke / unsure: …
 - Next: …
 ```
+
+### 02/12/2026 (midday) — Claude (gameplan thread)
+- Did: Ballygall retrained on WordPress media (28b060de). Honest success
+  rates, Ardagh contacts BOM (17cd2d78). Cloghan-Banagher only in Ardagh,
+  keashparish duplicate (3125067b). Monday late pickups 09:30 + 15:30
+  (8177a309). One finding engine: scanner runs the harvest's site search and
+  writes finds to discovery_memory.json (cc6800a8, 0bee11f2). Harvest push
+  treats docs/reliability.json as generated (02f7a818). Recipe Brain daily,
+  commits only wins (5f14f6a1). Housekeeping E16–E19, E22 (a869774a).
+  Trainer catalog generated from site_patterns.json (c2d3ea12). Google Drive
+  archive job (33b29476).
+- Proved live: manifest.json shows Cashel 3/46 = 6.5%, Ardagh 11/40.
+  Scanner run 46877086889: 7 bulletins found by the merged engine, 65
+  parishes written to discovery memory (196f945f). Ballygall `ok` 29/11 in
+  parish_status (run 46877056547) but not on the live Dublin page until
+  Dublin is re-harvested.
+- Broke / unsure: Ballygall's saved file is a print of the 28/11 post page
+  (its wp-json was not reachable); the seasonal newsletter may read as stale
+  from 06/12. Archive job skips until Frank adds GDRIVE_SERVICE_ACCOUNT_JSON
+  and GDRIVE_ARCHIVE_DRIVE_ID. One Pages deploy failed on a GitHub API
+  hiccup; the next ones passed.
+- Next: Frank's Drive secrets → first archive run; A4 stats line; C1–C3
+  (stop committing PDFs); check 06/12 harvest live.
 
 ### 02/12/2026 (afternoon) — Claude (project thread)
 - Did: Arklow `no_evidence` found and fixed: the OCR job committed the harvest
