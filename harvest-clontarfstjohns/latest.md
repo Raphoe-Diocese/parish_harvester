@@ -1,10 +1,10 @@
-# Harvest clontarfstjohns — run 46942301905
+# Harvest clontarfstjohns — run 46953138798
 
 - Title: Harvest clontarfstjohns
-- Event: workflow_dispatch · branch main · commit f37c2018
-- Started: 2026-12-02T18:37:14Z · updated: 2026-12-02T18:49:03Z
+- Event: workflow_dispatch · branch main · commit d4f38067
+- Started: 2026-12-02T19:32:48Z · updated: 2026-12-02T19:42:09Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46942301905
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46953138798
 
 ## Jobs
 
