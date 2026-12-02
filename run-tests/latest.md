@@ -1,15 +1,15 @@
-# Run tests — run 46878988588
+# Run tests — run 46879176154
 
-- Title: Weekly archive to Google Drive (GAMEPLAN C2)
-- Event: push · branch main · commit 33b29476
-- Started: 2026-12-02T12:13:47Z · updated: 2026-12-02T12:15:00Z
+- Title: HANDOVER: log for 02/12 midday (gameplan thread)
+- Event: push · branch main · commit cdf7dc9d
+- Started: 2026-12-02T12:14:56Z · updated: 2026-12-02T12:17:08Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46878988588
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46879176154
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/setup-node@v5': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
