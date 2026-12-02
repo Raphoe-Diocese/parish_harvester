@@ -2,15 +2,15 @@
   "generated_at": "2026-12-02",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 432,
+    "downloaded": 431,
     "html_links": 0,
     "skipped": 340,
-    "failed": 377,
+    "failed": 378,
     "stale_rejected": 160
   },
   "action_counts": {
-    "ok": 518,
-    "skip": 725,
+    "ok": 517,
+    "skip": 726,
     "mark_inactive": 13,
     "retrain_image": 1,
     "investigate": 36
@@ -7300,32 +7300,29 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/bonnybrook.json",
       "recipe": {
-        "start_url": "https://www.bonnybrookparish.ie/",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "http_scrape",
-        "status": "",
-        "skip": false,
+        "start_url": "https://www.bonnybrookparish.ie",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "02/12/2026 second test: /warehouse/ also matched an Easter image. Only links with Newsletter in the name.",
-          "02/12/2026 test harvest: first test took a Dublin diocese CSPS PDF. Only the parish /warehouse/ files.",
-          "02/12/2026: was link_only https://www.bonnybrookparish.ie (skipped). Site look from GitHub 02/12 found this Sunday's issue: home page links /warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf. Now http_scrape_newest_pdf from https://www.bonnybrookparish.ie/.",
-          "Old skip reason: Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+          "02/12/2026: tried http_scrape_newest_pdf from the home page (runs 46976632492, 46982094609, 46983128963). It took a Dublin diocese CSPS PDF or an Easter image, never '/warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf'. Kept skipped. Train in the browser trainer."
         ],
         "do_not": [],
-        "recorded_date": "2026-12-02"
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "booterstown",
