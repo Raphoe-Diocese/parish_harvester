@@ -1,10 +1,10 @@
-# Run tests — run 46951673663
+# Run tests — run 46952024371
 
-- Title: Find more parishes: read each diocese card (or a free web search) for…
-- Event: push · branch main · commit f83d4099
-- Started: 2026-12-02T19:25:27Z · updated: 2026-12-02T19:27:51Z
+- Title: Repo size C1a: parish PDFs zipped per diocese into the week's Release…
+- Event: push · branch main · commit 7edf3648
+- Started: 2026-12-02T19:27:13Z · updated: 2026-12-02T19:29:31Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46951673663
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46952024371
 
 ## Jobs
 
