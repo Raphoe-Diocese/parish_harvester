@@ -116,10 +116,9 @@ Diagnostic tools added
 
 ## 5. Known open problems (start here)
 
-1. **Arklow → `no_evidence`** since the 01/12 20:05 status rebuild: its row
-   vanished from `Bulletins/report.json` though the evidence row in
-   `parishes/dublin_diocese_bulletin_urls.txt` is fine. Find why a report
-   rebuild dropped one parish; Sunday's harvest should bring it back.
+1. ~~Arklow → `no_evidence`~~ — cause found 02/12: OCR committed an older
+   `report.json` over main. Fixed in 81b0f10f; confirm Arklow is back after
+   Sunday 06/12's harvest.
 2. `drive-1rjeey-ayy` (a Google Drive parish) still `stale 13/09/2026`.
 3. OCR is slow: 50–100 min per diocese, mostly page building, events and
    summaries — not the reading.
@@ -171,6 +170,25 @@ Format:
 - Broke / unsure: …
 - Next: …
 ```
+
+### 02/12/2026 (afternoon) — Claude (project thread)
+- Did: Arklow `no_evidence` found and fixed: the OCR job committed the harvest
+  artefact's older `report.json` over main (rebase `-X theirs`), rolling rows
+  back; Arklow's row was lost (81b0f10f). Status no longer calls shared
+  parishes (Grange Park, Moone, Kilmacrenan) or duplicate recipes
+  `no_evidence`; six duplicate recipes marked inactive with `duplicate_of`;
+  test that every active recipe has an evidence row (8223db40). Dated-pin
+  ratchet: 96 pinned recipes frozen in `tests/data/dated_pin_recipes.txt`,
+  no new ones allowed (GAMEPLAN E4 step 1).
+- Proved live: nothing yet. parishpress.ie still shows "Updated 29/11/2026"
+  with stamps from 01/12 20:05. Arklow should return with Sunday 06/12's harvest.
+- Broke / unsure: 1 test fails before and after these changes:
+  `derry_mega_bulletin_p1.jpg` is 272 KB (limit 200 KB). Tracked parishes go
+  1,318 → 1,312 at the next status rebuild (duplicates no longer counted).
+  Ballygall needs a retrain on key `ballygall` (site posted an "Advent and
+  Christmas newsletter" 28/11). Arklow's 29/11 file was once read as 04/10.
+- Next: check 06/12 harvest + Arklow live; fix dated pins in batches; merge
+  `site_discovery.py` into the batch scanner; OCR speed (section 6).
 
 ### 02/12/2026 — Claude
 - Did: freshness trap, year misreads, duplicate guard, OCR readers and

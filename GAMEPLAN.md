@@ -186,6 +186,8 @@ Harvest and recipes
 2. Ballinteer and Roslea (and any similar) have recipes but **no evidence-file
    row**, so the harvest never sees them. Add a test that every active recipe
    has an evidence row, then fix the rows.
+   **Done 02/12** (8223db40): none really lacked a row — they were shared
+   parishes or duplicate recipes. Test added.
 2b. **Freshness trap — fixed 01/12** (`7e3448be2`): the date check fell back
    to the old proof copy `Bulletins/<key>.pdf` when the download had moved,
    and a stale verdict never refreshes that copy, so parishes stayed stale
@@ -201,6 +203,8 @@ Harvest and recipes
    reads the free-text `reason`.
 4. Ban dated pins and month-name selectors in recipes (119 recipes with month
    names, 103 with dated pins) — CI check, then fix in batches.
+   **CI ratchet done 02/12**: 96 active recipes frozen in
+   `tests/data/dated_pin_recipes.txt`; new pins fail the tests. Batches next.
 5. Honest success rates in `docs/manifest.json` (Cashel showed 100%, really
    3/46; Tuam 100%, really 10/51).
 6. Retry stale/failed parishes Monday 09:00 as well as Sunday evening.
