@@ -1,10 +1,10 @@
-# Run tests — run 46975210355
+# Run tests — run 46975278318
 
-- Title: Finder also searches for Raphoe parishes missing from every list
-- Event: push · branch main · commit bdae1d59
-- Started: 2026-12-02T21:31:15Z · updated: 2026-12-02T21:31:42Z
+- Title: HANDOVER: log night session
+- Event: push · branch main · commit 860525ab
+- Started: 2026-12-02T21:31:37Z · updated: 2026-12-02T21:31:52Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46975210355
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46975278318
 
 ## Jobs
 
