@@ -1,6 +1,6 @@
 # 💷 Cost Dashboard
 
-_Auto-generated at 2026-12-02T16:39:44Z UTC._
+_Auto-generated at 2026-12-02T16:52:56Z UTC._
 
 _This file is rewritten on every harvest and OCR run. Do not edit manually._
 
@@ -41,8 +41,8 @@ _Providers can change free tiers. Read the OCR table above for this month’s pa
 
 ## 🟢 Repository storage
 
-**Used:** 1.075 GB / 5.0 GB hard cap
-**Progress:** [████░░░░░░░░░░░░░░░░] 21.5%
+**Used:** 1.049 GB / 5.0 GB hard cap
+**Progress:** [████░░░░░░░░░░░░░░░░] 21.0%
 
 Plenty of space. No action needed.
 

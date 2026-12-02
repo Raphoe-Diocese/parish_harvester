@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Armagh Text Bulletin</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="armaghparish.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">ARMAGH Text Bulletin</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-armagh" data-parish-name="Armagh"><h2 class="ocr-parish-name">Armagh</h2></header>
+<p class="page-label">Page 1</p>
+<p>St Patrick’s Caedral Parish, Armagh</p>
+<h3 class="b-head">Mass Times</h3>
+<p>St Patrick’s Cathedral Monday - Saturday: 10am Sunday Vigil: 6.30pm Sunday: 11am, 12.30pm &amp; 5.30pm St Malachy’s Church Tuesday—Friday: 8am Mon, Wed &amp; Fri: 7:30pm Tues &amp; Thurs: Prayer Service - 7:30pm Sunday: 8am &amp; 9.30am Church of the Immaculate Conception Sunday: 10am St Colmcille’s Church Saturday: 6pm Confessions in St Malachy’s Church on Saturdays 12 noon.</p>
+<p>St Patrick’s Cathedral: <a href="tel:+442837522638" style="color:#1d4ed8;font-weight:600;">028 3752 2638</a></p>
+<p>St Malachy’s Church: <a href="tel:+442837510516" style="color:#1d4ed8;font-weight:600;">028 3751 0516</a></p>
+<p>Sacristans: Roger Duggan, Gary McGuirk &amp; Jimmy McKee</p>
+<h3 class="b-head">Parish Contacts</h3>
+<p>Parochial House: <a href="tel:+442837522802" style="color:#1d4ed8;font-weight:600;">028 3752 2802</a></p>
+<p>Emergency Phone: <a href="tel:+3537596899" style="color:#1d4ed8;font-weight:600;">07596 899</a> 031</p>
+<p>Fr Barry Matthews, Adm <a href="mailto:administrator@armaghparish.net" target="_blank" rel="noopener noreferrer">administrator@armaghparish.net</a> Fr David Nugent, CC <a href="mailto:frdavidnugent@gmail.com" target="_blank" rel="noopener noreferrer">frdavidnugent@gmail.com</a> Fr James Adawai, SMMM, CC <a href="mailto:jfaustin84@gmail.com" target="_blank" rel="noopener noreferrer">jfaustin84@gmail.com</a> Fr Giacomo Ta3, CC <a href="mailto:ta8i94@gmail.com" target="_blank" rel="noopener noreferrer">ta8i94@gmail.com</a> Fr. Gabriel Neal, CC <a href="mailto:gabrielneal366@gmail.com" target="_blank" rel="noopener noreferrer">gabrielneal366@gmail.com</a> Deacon Paul Mallon <a href="mailto:paul.mallon@tudublin.ie" target="_blank" rel="noopener noreferrer">paul.mallon@tudublin.ie</a> Deacon Eunan McCreesh <a href="mailto:eunan.mccreesh@gmail.com" target="_blank" rel="noopener noreferrer">eunan.mccreesh@gmail.com</a> Parish O3ce Cathedral Gate Lodge, 41a Cathedral Rd.</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+442837522813" style="color:#1d4ed8;font-weight:600;">028 3752 2813</a></p>
+<p>Opening Hours: Mon - Fri: 10am-3pm Caroline Caherty, Finance Manager armaghparish= <a href="mailto:nance@gmail.com" target="_blank" rel="noopener noreferrer">nance@gmail.com</a> Claire Corr, Parish Secretary <a href="mailto:armaghparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">armaghparishoffice@gmail.com</a> Thecla Brolly &amp; Moneena Delaney Parish Safeguarding Reps <a href="mailto:armaghparishsafeguarding@gmail.com" target="_blank" rel="noopener noreferrer">armaghparishsafeguarding@gmail.com</a> Baptisms &amp; Weddings To book a baptism or wedding, please contact the Parish Of=ce. <a href="https://www.armaghparish.net" target="_blank" rel="noopener noreferrer">www.armaghparish.net</a> SVP Helpline: 07733 482604</p>
+<p>Tickets are available to purchase from the</p>
+<p>Parish O3ce and the Cathedral Gift Shop.</p>
+<p>You can also scan our QR Code to purchase a</p>
+<p>ticket online</p>
+<p>Divine Mercy for Peace Join our Monday, Wednesday and Friday hour of mercy in the Cathedral at 3pm. We dedicate this hour to pray for world peace.</p>
+<p>All welcome. St Patrick’s Cathedral Gift Shop is open each day from 10.30am – 1.30pm and stocks a lovely variety of cards and gifts for special occasions, including traditional Irish crafts and gifts and souvenir booklets on the Cathedral.</p>
+<p>A large selection of Christmas gift items and cards are available in the Shop.</p>
+<p>The shop will also be open each Sunday of Advent after the 11am Mass.</p>
+<p>Please consider giving a faith gift this year.</p>
+<p>OCIA Programme is an opportunity for adults who may not have any formal catechesis to learn about the faith while developing their relationship with Jesus.</p>
+<p>We meet on Thursday at 6:30pm in the</p>
+<h3 class="b-head">Parochial House</h3>
+<p>&quot;Christmas at the Cathedral&quot; Concert with Malachi Cush, Karl McGuckin, St Catherine&#x27;s College Choir and special guests on</p>
+<p>Friday 11th December. Tickets are £25 and are available online by scanning the QR code.</p>
+<p>Thank you We thank Fr Alex for his time here ministering in the Parish and wish him every blessing in his new appointment in Keady Parish.</p>
+<p>LEAP Young Adult Group continues in the Parochial Hall each Tuesday at 8pm with a cup of tea, a bit of craic and light discussion on a topic.</p>
+<p>All young people aged 18-35 are welcome to join.</p>
+<p>Christmas Food Hamper Appeal Together with our social outreach partners, the Parish is hoping to prepare food hampers for Christmas to give to those who need them.</p>
+<p>Items to donate: Tea, Co8ee, Sugar, Pasta, Pasta Sauce, Tinned Fruit, Tinned Beans, Tinned Vegetables, Cereal, Porridge, Tins of Sweets, Tinned Custard, Rice, Biscuits. (Non-perishable items only).</p>
+<p>Donations can be left to the Parochial Hall on Mondays between 3:30pm &amp; 5pm or to the sacristy of any of our churches.</p>
+<p>We are accepting donations until</p>
+<p>Monday 14th December. Armagh Parish Holy Spirit Prayer Group welcome you to join us at the Synod Hall on Tues evenings from 8-9.30pm to experience spiritual growth &amp; community.</p>
+<p>Rosary at 7.45pm. All welcome. Lectio Divina All are welcome to join for Lectio Divina with Sr Mary Roe in the Parochial Hall each Wednesday immediately after the 10am Mass.</p>
+<p>Cathedral Partnership Advent Evening will take place on</p>
+<p>Thursday 3rd December in the Marketplace Theatre.</p>
+<p>Guest Speakers: Canon Matthew Hagan &amp; Sr Fiona Galligan.</p>
+<p>Mince pies and light refreshments provided afterwards.</p>
+<p>This is a free event, however, tickets must be booked through the Marketplace Theatre.</p>
+<p>All welcome. Schools Singing Programme Advent Mass will take place on</p>
+<p>Wednesday 2nd December at 10am in St Patrick&#x27;s Cathedral.</p>
+<p>P6 children from =ve primary schools involved with the Schools Singing Programme will participate in this unique mass singing hymns and mass parts.</p>
+<p>Everyone is most welcome to come along and celebrate their beautiful singing in the =rst week of Advent.</p>
+<p>LEAP Clothing Collection Thank you to everyone who donated to the clothing collection.</p>
+<p>Our young adult group are currently sorting through the donations and will deliver them to the People&#x27;s Kitchen in Belfast to be distributed to the homeless.</p>
+<p>Vocations Society of St. Joseph The next Armagh Branch meeting will take place on</p>
+<p>Wed 2nd Dec in the Parochial Hall, immediately following 7.30pm Mass.</p>
+<p>Please consider joining us in praying for Diocesan Vocations to the Priesthood &amp; Religious Life.</p>
+<p>Children&#x27;s Book Willie Nugent’s Children’s Christmas book &quot;Maisie’s dream takes her back to Armagh of is now on sale in the Cathedral Gift shop, as well as other outlets.</p>
+<p>They are £5 each and entire proceeds will be divided between three charities.</p>
+<p>Blessing of the Graves 2027 Tullysaran Old Graveyard -</p>
+<p>Friday 4th June at 7pm Knockaconey Graveyard -</p>
+<p>Saturday 5th June at 6pm Tullysaran New Graveyard -</p>
+<p>Sunday 6th June at 10am St Patrick&#x27;s Cemetery -</p>
+<p>Sunday 27th June at 12noon Prayer for the Advent Wreath Lord, our God, we praise You for Your Son, Jesus Christ, for He is Emmanuel, the Hope of all people.</p>
+<p>He is the Wisdom that teaches and guides us.</p>
+<p>He is the Saviour of us all. O Lord, let your blessing come upon us as we light the =rst candle of this wreath.</p>
+<p>May the wreath and its light be a sign of Christ&#x27;s promise of salvation.</p>
+<p>May He come quickly and not delay. We ask this in His holy name.</p>
+<p>Amen.</p>
+<p>Anniversaries &amp; Month’s Mind Masses should be left in the Parish OMce no later than 12noon on the Thursday of the week before the anniversary is due to be remembered, this includes Saturday Anniversaries.</p>
+<p>Anniversaries are read out at all Masses on weekday or one Sunday Mass.</p>
+<p>Months Minds will be remembered at the 12:30pm Mass on Sunday following the Months Mind.</p>
+<p>We request that you leave your anniversary in as early as possible to avoid disappointment.</p>
+<p>Eucharistic Adoration takes place each day in St Malachy&#x27;s Church from after Mass (8:30am weekdays) until evening (7pm weekdays - 5pm weekend).</p>
+<p>Please sign the attendance sheet in the Church &amp; encourage family &amp; friends to engage with this special apostolate.</p>
+<p>Adoration from 7-10pm each Tuesday &amp; Thursday in the Adoration Chapel.</p>
+<p>All welcome to join. Weekly Collection £6126 &amp; €152.76</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>We pray for: May Traynor, Gerard Wiggins, Peter Cartmill, Sean Donnelly, Jenn=er Sam, Damian Corvan, Bernadette Burns and Terence Smyth.</p>
+<h3 class="b-head">MONTHS MIND</h3>
+<p>We pray this week for: Kevin Traynor, Kieran McKenna &amp; Fr Malachy Hanratty.</p>
+<p>May they rest in peace Dear Friends, Today is a day of new beginnings, new opportunities and hopes for the future that dreams may be realised - blessings may be used with greater purpose.</p>
+<p>As we begin this New Church Year we are all called to look at our&#x27;resolutions&#x27;, those aspects of our lives that we can work towards making a di8erence in the future.</p>
+<p>Regarding our relationship with Jesus, this week&#x27;s Gospel reminds us to &quot;stay awake&quot; be ready for whatever the future holds - be ready to meet God at a moment&#x27;s notice by ensuring that we are free from the baggage and regrets of this life.</p>
+<p>To stay awake in the world that we live in is important, each of us must be awake to reality and truth in a time where arti=cial seems to be the order of the day.</p>
+<p>As a community we must also be awake to the propaganda &amp; political rhetoric that can distort the reality of the ordinary everyday in favour of an agenda that seeks to distort &amp; destruct.</p>
+<p>We must also be awake to our own responsibilities in life whether it be towards handing on the gift of faith or speaking out where we see injustice and persecution - we are called to be a voice for the voiceless.</p>
+<p>This week we witnessed two wonderful celebrations in our Cathedral which marked new beginnings and were a sign of the brighter tomorrow that many worked towards and that we all dream of.</p>
+<p>On Monday the Catholic Guild of the PSNI gathered for Mass to mark 25 years since its foundation, on Tuesday we were joined by Fire=ghters and Emergency Services personnel from all across The North together with their Chief Fire OMcer and family members of deceased =re=ghters.</p>
+<p>Often as a faith community we gather in stark contrast to the political rhetoric, we gather for Peace, Hope, Joy &amp; Charity (Love) as this season of Advent invites us to and we do so proudly in Jesus&#x27; name.</p>
+<p>As we begin our Advent journey let us do so =rmly focused on the impact of Jesus&#x27; coming into the world - let us focus on the person of Jesus and how He impacts our lives, increases our Hope, o8ers our hearts Peace and walks with us daily in Love.</p>
+<p>Let us be joyful followers of our Saviour in a season where Joy can be limited and veiled by the madness of shopping and tra Mcjams. Let this season of preparation be a true ADVEN Ture into a deeper faith &amp; a reminder of what is truly important.</p>
+<p>With every blessing, Fr Barry Matthews Adm.</p>
+<p>Armagh <a href="https://armaghparish.net/" target="_blank" rel="noopener noreferrer">https://armaghparish.net/</a></p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>
