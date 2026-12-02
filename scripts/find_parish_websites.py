@@ -223,6 +223,31 @@ def targets(contacts_files: list[Path], status: dict) -> list[dict]:
     return out
 
 
+FRANKS_LIST = ROOT / "parishes" / "cloud_sites_2026-10-29.json"
+SHARED_HOSTS = {"onefaith.ie", "bantryfamilyofparishes.ie", "corkcathedralfop.ie", "parishestogether.ie",
+                "churchtv.ie", "dioceseofkerry.ie", "sma.ie"}
+
+
+def franks_list_sites(status: dict, path: Path | None = None) -> dict[str, dict]:
+    """Sites Frank pasted on 29/10/2026 (396 parishes) for parishes not found
+    this week, on the parish's own host. Family-of-parishes sites shared by
+    several parishes are left to their recipes."""
+    try:
+        rows = json.loads(Path(path or FRANKS_LIST).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for row in rows if isinstance(rows, list) else []:
+        key, url = str(row.get("key") or ""), str(row.get("url") or "")
+        state = (status.get(key) or {}).get("outcome")
+        if not key or not url.startswith("http") or state in ("ok", "disabled"):
+            continue
+        if host(url) in SHARED_HOSTS or NOT_PARISH.search(host(url)) or "diocese" in host(url):
+            continue
+        out[key] = {"website": url, "how": "Frank's list (29/10/2026)", "display_name": row.get("name") or key}
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--limit", type=int, default=600)
@@ -240,6 +265,12 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError):
         found = {}
     print(f"{len(todo)} parishes have no website of their own on record.")
+    today = datetime.now(timezone.utc).date().isoformat()
+    franks = franks_list_sites(status)
+    for key, row in franks.items():
+        if (found.get(key) or {}).get("how") in (None, "", row["how"]):
+            found[key] = {**row, "checked": today}
+    print(f"{len(franks)} parishes from Frank's website list are not found this week; all go to the scanner.")
 
     # 1. Read every card first, so links shared by many cards can be dropped.
     card_links: dict[str, list[tuple[str, str]]] = {}
@@ -258,7 +289,6 @@ def main(argv: list[str] | None = None) -> int:
         hosts = {host(h) for h, _ in card_links.get(item["key"], [])}
         per_diocese.setdefault(item["diocese"], Counter()).update(hosts)
 
-    today = datetime.now(timezone.utc).date().isoformat()
     from_card = from_search = 0
     for item in todo:
         key, name = item["key"], item["name"]

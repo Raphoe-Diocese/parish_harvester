@@ -86,3 +86,14 @@ def test_scanner_and_harvest_read_found_websites(tmp_path, monkeypatch):
     url = discovery_fallback.eligible_discovery_url(
         "adamstown", date(2026, 12, 6), ["https://ferns.ie/adamstown/"], ledger_path=ledger)
     assert url == "https://saintabbans.com/wp-content/uploads/news.pdf"
+
+
+def test_franks_list_keeps_own_sites_of_unfound_parishes(tmp_path):
+    path = tmp_path / "list.json"
+    path.write_text(json.dumps([
+        {"key": "bohermeen", "name": "Bohermeen", "url": "https://www.bohermeenparish.ie/"},
+        {"key": "clonakilty", "name": "Clonakilty", "url": "https://onefaith.ie/newsletter"},
+        {"key": "doon", "name": "Doon", "url": "https://doonparish.ie/"},
+    ]), encoding="utf-8")
+    got = mod.franks_list_sites({"bohermeen": {"outcome": "failed"}, "doon": {"outcome": "ok"}}, path)
+    assert list(got) == ["bohermeen"] and got["bohermeen"]["website"] == "https://www.bohermeenparish.ie/"
