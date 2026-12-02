@@ -1,10 +1,10 @@
-# Run tests — run 46978367073
+# Run tests — run 46983130813
 
-- Title: HANDOVER: log Facebook-only parishes sweep
-- Event: push · branch main · commit e1bf116f
-- Started: 2026-12-02T21:48:45Z · updated: 2026-12-02T21:51:38Z
+- Title: Bonnybrook: Newsletter links only
+- Event: push · branch main · commit 5d667f7a
+- Started: 2026-12-02T22:15:44Z · updated: 2026-12-02T22:18:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46978367073
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46983130813
 
 ## Jobs
 
