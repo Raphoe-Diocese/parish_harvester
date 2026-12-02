@@ -14,7 +14,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from PIL import Image
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 
 from harvester.replay import _try_wp_json_newest_post_images, _extract_post_page_images
 

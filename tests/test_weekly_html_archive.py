@@ -18,7 +18,7 @@ def test_prints_only_the_requested_sunday(tmp_path):
 
 
 def test_weekly_issue_date_survives_an_unreadable_font_map(tmp_path, monkeypatch):
-    from PyPDF2._page import PageObject
+    from pypdf._page import PageObject
     from harvester.bulletin_freshness import heading_date_in_pdf_bytes
     from harvester.fetcher import extract_pdf_bulletin_date
 

@@ -2,13 +2,12 @@
 playwright==1.49.1
 # Chrome TLS fingerprint. urllib GET of some parish PDFs is a 403 page.
 curl_cffi==0.16.3
-PyPDF2==3.0.1
+pypdf>=5.0,<7
 pymupdf>=1.24.0
 
 # AI providers
 # 1.0.x has no client.ocr — every Mistral OCR call failed until 30/11/2026.
 mistralai>=1.5.1,<2
-google-generativeai==0.8.0
 # 1.54.x crashes with httpx>=0.28 ("unexpected keyword argument proxies"),
 # which silently broke Groq, GitHub Models and OpenAI OCR until 30/11/2026.
 openai>=1.55.3,<2
@@ -26,7 +25,7 @@ wordfreq>=3.0
 # pixel loops took seconds per page.
 numpy>=1.26
 
-# Testing and file conversion (PyPDF2, schedule and google-generativeai are
+# Testing and file conversion (pypdf and schedule are
 # pinned once above; listing them twice let pip pick either rule).
 pytest==8.3.3
 Pillow>=10.0.0

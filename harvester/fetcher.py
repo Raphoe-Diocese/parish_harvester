@@ -33,7 +33,7 @@ try:
 except Exception:
     _TargetClosedError = Exception  # type: ignore[assignment,misc]
 
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 
 from .config import (
     CONCURRENCY,

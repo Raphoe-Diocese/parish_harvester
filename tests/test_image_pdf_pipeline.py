@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from PIL import Image
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 
 from harvester.fetcher import _download_images_as_single_pdf
 

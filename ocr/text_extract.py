@@ -9,7 +9,7 @@ to Mistral / Gemini / OpenAI.
 import re
 from pathlib import Path
 
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 
 _URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
 
@@ -50,7 +50,7 @@ def _lines_from_raw(raw: str) -> list[str]:
 def _safe_pypdf_page_text(page) -> str:
     """One broken page must not lose the whole diocese.
 
-    PyPDF2 raises on some parish PDFs (``Odd-length string``,
+    pypdf raises on some parish PDFs (``Odd-length string``,
     ``KeyError: '/Subtype'``). Before 30/11/2026 that exception escaped,
     so Ardagh, Armagh, Clogher, Cork & Ross and Dublin got no Tier-0 text
     at all, fell through to whole-PDF vision and kept last week's viewer.
@@ -204,11 +204,11 @@ def prefer_pymupdf_page_lines(
     pymu: list[list[str]] | None,
     pypdf: list[list[str]] | None,
 ) -> list[list[str]]:
-    """PyMuPDF first; PyPDF2 only where PyMuPDF has nothing usable.
+    """PyMuPDF first; pypdf only where PyMuPDF has nothing usable.
 
-    PyPDF2 often glues words across line ends ("4thDecember",
+    pypdf often glues words across line ends ("4thDecember",
     "AnnouncedYouth") and splits ligatures ("cof fee", "dif ficult",
-    "1 1am"). The old "richer page wins" rule picked PyPDF2 whenever it
+    "1 1am"). The old "richer page wins" rule picked pypdf whenever it
     had more characters, which put those errors on the public viewer.
     """
     pymu = list(pymu or [])
@@ -261,7 +261,7 @@ def pick_richer_page_lines(
 
 
 def extract_all_page_lines(pdf_path: str | Path) -> list[list[str]] | None:
-    """Return per-page lines from PyMuPDF + PyPDF2, keeping the richer page.
+    """Return per-page lines from PyMuPDF + pypdf, keeping the richer page.
 
     Does not reject mixed megas (image pages + born-digital pages).
     """

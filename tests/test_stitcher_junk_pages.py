@@ -11,7 +11,7 @@ from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 
-import PyPDF2
+import pypdf
 from reportlab.pdfgen import canvas
 
 from harvester.stitcher import _MAX_BULLETIN_PAGES, stitch_mega_pdf
@@ -61,7 +61,7 @@ class StitcherJunkPageTests(unittest.TestCase):
 
             output = bulletins_dir / "all_bulletins_2026-07-26.pdf"
             self.assertTrue(output.exists())
-            reader = PyPDF2.PdfReader(str(output))
+            reader = pypdf.PdfReader(str(output))
             all_text = "\n".join(page.extract_text() or "" for page in reader.pages)
             self.assertIn("Mass times", all_text)
             self.assertNotIn("Security Check", all_text)
@@ -85,7 +85,7 @@ class StitcherJunkPageTests(unittest.TestCase):
 
             output = bulletins_dir / "all_bulletins_2026-07-26.pdf"
             self.assertTrue(output.exists())
-            reader = PyPDF2.PdfReader(str(output))
+            reader = pypdf.PdfReader(str(output))
             all_text = "\n".join(page.extract_text() or "" for page in reader.pages)
             self.assertIn("Aifreann", all_text)
             index_path = output.with_name(output.stem + ".pages.json")
@@ -136,7 +136,7 @@ class StitcherJunkPageTests(unittest.TestCase):
 
             output = bulletins_dir / f"all_bulletins_{target.isoformat()}.pdf"
             self.assertTrue(output.exists())
-            reader = PyPDF2.PdfReader(str(output))
+            reader = pypdf.PdfReader(str(output))
             all_text = "\n".join(page.extract_text() or "" for page in reader.pages)
             self.assertIn("Aifrinn na Seachtaine", all_text)
             self.assertIn("8th November 2026", all_text)
@@ -179,6 +179,6 @@ class StitcherRepeatedPageTests(unittest.TestCase):
 
             stitch_mega_pdf([_fake_result("salthill", pdf)], current_dir, bulletins_dir, date(2026, 11, 29))
 
-            reader = PyPDF2.PdfReader(str(bulletins_dir / "all_bulletins_2026-11-29.pdf"))
+            reader = pypdf.PdfReader(str(bulletins_dir / "all_bulletins_2026-11-29.pdf"))
             # Page 1 carries the parish banner, so it differs from page 3.
             self.assertEqual(len(reader.pages), 3)

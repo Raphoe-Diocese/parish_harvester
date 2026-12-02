@@ -21,7 +21,7 @@ class TextExtractTests(unittest.TestCase):
         self.assertIsNone(extract_text_pages("/no/such/file.pdf"))
 
     def test_extract_returns_none_for_empty_pdf(self) -> None:
-        from PyPDF2 import PdfWriter
+        from pypdf import PdfWriter
 
         with tempfile.TemporaryDirectory() as tmpdir:
             path = Path(tmpdir) / "empty.pdf"

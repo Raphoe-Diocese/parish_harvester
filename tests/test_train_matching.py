@@ -603,11 +603,11 @@ https://www.antrimparish.com
     def test_stitch_mega_pdf_skips_oversized_bulletins(self) -> None:
         """An undated PDF over _MAX_BULLETIN_PAGES is excluded. It has no issue date."""
         try:
-            import PyPDF2
+            import pypdf
             from reportlab.lib.pagesizes import A4
             from reportlab.pdfgen import canvas as rl_canvas
         except ImportError:
-            self.skipTest("reportlab or PyPDF2 not available")
+            self.skipTest("reportlab or pypdf not available")
 
         def _make_pdf(n_pages: int) -> bytes:
             buf = io.BytesIO()
@@ -673,7 +673,7 @@ https://www.antrimparish.com
             # The mega PDF must exist and contain only pages from the 2-page bulletin
             mega = bulletins_dir / "all_bulletins_2026-04-27.pdf"
             self.assertTrue(mega.exists())
-            reader = PyPDF2.PdfReader(str(mega))
+            reader = pypdf.PdfReader(str(mega))
             text = "\n".join((page.extract_text() or "") for page in reader.pages)
             self.assertNotIn("Missing & Online-Only", text)
             # Mega PDF should have pages from the ok bulletin only — no
@@ -687,11 +687,11 @@ https://www.antrimparish.com
         An undated long PDF, and a long PDF with a stale heading date, stay out.
         """
         try:
-            import PyPDF2
+            import pypdf
             from reportlab.lib.pagesizes import A4
             from reportlab.pdfgen import canvas as rl_canvas
         except ImportError:
-            self.skipTest("reportlab or PyPDF2 not available")
+            self.skipTest("reportlab or pypdf not available")
 
         from datetime import date
         from harvester.config import MIN_PDF_BYTES
@@ -799,7 +799,7 @@ https://www.antrimparish.com
 
             mega = bulletins_dir / "all_bulletins_2026-04-27.pdf"
             self.assertTrue(mega.exists())
-            reader = PyPDF2.PdfReader(str(mega))
+            reader = pypdf.PdfReader(str(mega))
             text = "\n".join((page.extract_text() or "") for page in reader.pages)
             self.assertIn("SHORT OK INCLUDED", text)
             self.assertIn("FRESH LONG INCLUDED", text)

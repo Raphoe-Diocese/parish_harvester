@@ -41,7 +41,7 @@ def _pdf_error_page_reason(path: Path) -> str | None:
     """Return a reason string if *path* is a scraped error/security page saved
     as a PDF, else ``None``. Only matches on explicit junk phrases."""
     try:
-        from PyPDF2 import PdfReader
+        from pypdf import PdfReader
         reader = PdfReader(str(path))
         for page in reader.pages:
             text = page.extract_text() or ""

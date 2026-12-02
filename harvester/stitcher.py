@@ -188,7 +188,7 @@ def stitch_mega_pdf(
     output location (used for per-diocese mega PDFs).
     """
     try:
-        import PyPDF2
+        import pypdf
         from reportlab.lib import colors
         from reportlab.pdfgen import canvas
     except ImportError as exc:
@@ -251,7 +251,7 @@ def stitch_mega_pdf(
     )
 
     output_path = output_path or (bulletins_dir / f"all_bulletins_{target}.pdf")
-    merger = PyPDF2.PdfWriter()
+    merger = pypdf.PdfWriter()
     real_count = 0
     page_ranges: dict[str, dict[str, str | int]] = {}
 
@@ -282,7 +282,7 @@ def stitch_mega_pdf(
                     )
                     missing_entries.append((display_name, parish_url, website))
                     continue
-                reader = PyPDF2.PdfReader(str(pdf_path))
+                reader = pypdf.PdfReader(str(pdf_path))
                 page_count = len(reader.pages)
                 page_limit = _max_bulletin_pages_for_parish(parish_key)
                 if page_count > page_limit:
@@ -321,8 +321,13 @@ def stitch_mega_pdf(
                             colors,
                             canvas,
                         )
-                        header_reader = PyPDF2.PdfReader(header_pdf)
+                        header_reader = pypdf.PdfReader(header_pdf)
                         if header_reader.pages:
+                            # pypdf only merges onto a page that belongs to
+                            # a writer; a scratch writer keeps the junk-page
+                            # check below seeing the page with its header.
+                            scratch = pypdf.PdfWriter()
+                            page = scratch.add_page(page)
                             page.merge_page(header_reader.pages[0])
                     # Skip blank or near-blank pages (no real text content).
                     # Strips all invisible/filler characters before counting —

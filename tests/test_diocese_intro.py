@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 
-import PyPDF2
+import pypdf
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas as rl_canvas
 
@@ -274,7 +274,7 @@ class StitcherMissingPageTests(unittest.TestCase):
             stitch_mega_pdf(results, current, bulletins, date(2026, 8, 23))
             mega = bulletins / "all_bulletins_2026-08-23.pdf"
             self.assertTrue(mega.exists())
-            reader = PyPDF2.PdfReader(str(mega))
+            reader = pypdf.PdfReader(str(mega))
             text = "\n".join((page.extract_text() or "") for page in reader.pages)
             self.assertNotIn("Missing & Online-Only", text)
             self.assertNotIn("Ballintra Parish", text)

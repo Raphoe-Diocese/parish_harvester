@@ -35,7 +35,7 @@ from playwright.async_api import (
     Page,
     TimeoutError as PlaywrightTimeoutError,
 )
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 
 from .bulletin_freshness import (
     _issue_schedule_covers_target_sunday,

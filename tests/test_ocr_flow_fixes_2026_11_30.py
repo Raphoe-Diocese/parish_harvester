@@ -14,7 +14,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 class PerPageExtractionTests(unittest.TestCase):
     def test_one_broken_pypdf_page_does_not_lose_the_pdf(self):
-        """PyPDF2 'Odd-length string' / KeyError('/Subtype') on one page used
+        """pypdf 'Odd-length string' / KeyError('/Subtype') on one page used
         to wipe Tier-0 text for Ardagh, Armagh, Clogher, Cork & Ross, Dublin."""
         import ocr.text_extract as te
 

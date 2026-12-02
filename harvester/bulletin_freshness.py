@@ -939,7 +939,7 @@ def _pdf_page_texts(reader: object, max_pages: int | None, source: Path | bytes 
             failed.append(index)
             chunks.append("")
     if failed and source is not None:
-        # Some valid Unicode font maps cannot be decoded by PyPDF2.
+        # Some valid Unicode font maps cannot be decoded by pypdf.
         import fitz
         try:
             with (fitz.open(stream=source, filetype="pdf") if isinstance(source, bytes) else fitz.open(source)) as doc:
@@ -1031,7 +1031,7 @@ def heading_date_in_pdf_bytes(
     try:
         from io import BytesIO
 
-        from PyPDF2 import PdfReader
+        from pypdf import PdfReader
 
         reader = PdfReader(BytesIO(data))
     except Exception:
@@ -1049,7 +1049,7 @@ def heading_date_in_pdf_bytes(
 def read_pdf_page_texts(path: Path, max_pages: int | None = None) -> list[str]:
     """Embedded text of each page, in order. Empty when the PDF cannot be read."""
     try:
-        from PyPDF2 import PdfReader
+        from pypdf import PdfReader
 
         reader = PdfReader(str(path))
     except Exception:
@@ -1076,9 +1076,9 @@ def heading_date_in_pdf(
 def read_pdf_text_head(path: Path, max_pages: int = 4) -> str:
     """Embedded PDF text from the first pages (same text born-digital OCR sees).
 
-    Uses PyPDF2 — that is what CI installs (requirements.txt). Importing
-    ``pypdf`` here failed silently on GitHub Actions, returned empty text,
-    and let Ardara/Attymass skip the body stale gate (08/10/2026).
+    Uses pypdf, which requirements.txt installs (GAMEPLAN 19, 02/12/2026:
+    PyPDF2 is retired). Importing a PDF library CI did not install once
+    returned empty text and let Ardara/Attymass skip the stale gate.
     """
     return "\n".join(read_pdf_page_texts(path, max_pages))
 

@@ -475,6 +475,66 @@ def gemini_quota_is_daily(exc) -> bool:
     return bool(re.search(r"PerDay|per[_ ]day|RequestsPerDay", text, re.I))
 
 
+class _GeminiRestModel:
+    """Gemini generateContent over plain HTTPS (GAMEPLAN 19, 02/12/2026).
+
+    The old google-generativeai SDK is retired by Google. The REST call is
+    all OCR needs, the same one harvester/ai_router.py already makes, and
+    it adds no package. The key goes in a header, never the URL, so error
+    text can be printed safely.
+    """
+
+    URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+    def __init__(self, name: str, api_key: str, timeout: float = 120.0):
+        self.name = name
+        self._api_key = api_key
+        self._timeout = timeout
+
+    def generate_content(self, payload):
+        import json
+        import urllib.error
+        import urllib.request
+
+        parts = []
+        for item in payload:
+            if isinstance(item, str):
+                parts.append({"text": item})
+            else:
+                parts.append({
+                    "inline_data": {
+                        "mime_type": item["mime_type"],
+                        "data": base64.b64encode(item["data"]).decode("ascii"),
+                    }
+                })
+        body = json.dumps({"contents": [{"parts": parts}]}).encode("utf-8")
+        request = urllib.request.Request(
+            self.URL.format(model=self.name),
+            data=body,
+            headers={"Content-Type": "application/json", "x-goog-api-key": self._api_key},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self._timeout) as response:
+                data = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", "replace")[:1500]
+            # "429 ... GenerateRequestsPerDay..." keeps gemini_quota_is_daily
+            # and is_model_missing_error ("404") working on the text.
+            raise RuntimeError(f"{exc.code} {exc.reason}: {detail}") from None
+        texts = []
+        for candidate in data.get("candidates") or []:
+            for part in (candidate.get("content") or {}).get("parts") or []:
+                if part.get("text"):
+                    texts.append(part["text"])
+        return _GeminiAnswer("".join(texts))
+
+
+class _GeminiAnswer:
+    def __init__(self, text: str):
+        self.text = text
+
+
 def _gemini_generate_with_minute_retry(model, payload):
     """generate_content, waiting out per-minute 429s; daily 429s are raised."""
     for attempt in range(GEMINI_MINUTE_RETRIES + 1):
@@ -507,11 +567,8 @@ def ocr_images_with_gemini(images):
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set.")
 
-    import google.generativeai as genai
-
     from harvester.gemini_models import gemini_models, is_model_missing_error
 
-    genai.configure(api_key=api_key)
     candidates = [_GEMINI_WORKING_MODEL] if _GEMINI_WORKING_MODEL else gemini_models()
     pages_text = []
     model = None
@@ -524,7 +581,7 @@ def ocr_images_with_gemini(images):
             for name in candidates:
                 print(f"  OCR on page {i}/{len(images)} via Gemini ({name}) ...", flush=True)
                 try:
-                    trial = genai.GenerativeModel(name)
+                    trial = _GeminiRestModel(name, api_key)
                     response = _gemini_generate_with_minute_retry(trial, payload)
                 except Exception as exc:  # noqa: BLE001
                     if is_model_missing_error(exc):
