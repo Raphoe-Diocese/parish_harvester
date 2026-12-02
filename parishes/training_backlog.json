@@ -2,18 +2,19 @@
   "generated_at": "2026-12-02",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 432,
+    "downloaded": 433,
     "html_links": 0,
     "skipped": 340,
-    "failed": 378,
-    "stale_rejected": 159
+    "failed": 377,
+    "stale_rejected": 159,
+    "future_dated_rejected": 1
   },
   "action_counts": {
     "ok": 517,
-    "skip": 726,
+    "skip": 727,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 36
+    "investigate": 35
   },
   "parishes": [
     {
@@ -94,7 +95,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -123,8 +124,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "investigate",
-      "suggested_reason": ""
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "abbeylara",
@@ -7300,29 +7301,31 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/bonnybrook.json",
       "recipe": {
-        "start_url": "https://www.bonnybrookparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://www.bonnybrookparish.ie/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "http_scrape",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "02/12/2026: tried http_scrape_newest_pdf from the home page (runs 46976632492, 46982094609, 46983128963). It took a Dublin diocese CSPS PDF or an Easter image, never '/warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf'. Kept skipped. Train in the browser trainer."
+          "02/12/2026 test harvest: first test took a Dublin diocese CSPS PDF. Only the parish /warehouse/ files.",
+          "02/12/2026: was link_only https://www.bonnybrookparish.ie (skipped). Site look from GitHub 02/12 found this Sunday's issue: home page links /warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf. Now http_scrape_newest_pdf from https://www.bonnybrookparish.ie/.",
+          "Old skip reason: Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
         ],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "booterstown",
@@ -15534,7 +15537,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15561,8 +15564,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "dromara",
@@ -21901,10 +21904,10 @@
       "learned_pattern": "saved_link_only",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: HTTP-scrape listing https://johnstownkillineyparish.ie \u2014 no dated bulletin PDF matching ['warehouse', '.pdf'] (not a selector problem; parish may not have posted)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: HTTP-scrape listing https://johnstownkillineyparish.ie \u2014 no dated bulletin PDF matching ['warehouse', '.pdf'] (not a selector problem; par"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "johnstown",
@@ -28119,9 +28122,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: wp-json media at https://www.lucansouthparish.net/ \u2014 no dated bulletin PDF matching ['lucan-south-notices'] (listing page was not opened)",
+      "last_error": "Recipe replay failed: Predicted dated PDF URL(s) from https://www.lucansouthparish.net/wp-content/uploads/2026/11/45-Lucan-South-Notices-November-8th-2026.pdf for 2026-11-29 did not resolve to a real file (listing page was not opened)",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: wp-json media at https://www.lucansouthparish.net/ \u2014 no dated bulletin PDF matching ['lucan-south-notices'] (listing page was not opened)"
+      "suggested_reason": "Recipe replay failed: Predicted dated PDF URL(s) from https://www.lucansouthparish.net/wp-content/uploads/2026/11/45-Lucan-South-Notices-November-8th-2026.pdf f"
     },
     {
       "parish_key": "lurgankilmore",
@@ -33651,10 +33654,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Total timeout exceeded",
+      "suggested_action": "investigate",
+      "suggested_reason": "Total timeout exceeded"
     },
     {
       "parish_key": "rathfarnham",
