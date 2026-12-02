@@ -200,6 +200,13 @@ Format:
 - Next: …
 ```
 
+### 02/12/2026 (night) — Claude (dated-pin rework thread)
+- Did: 28 broken dated pins reworked from GitHub site looks (scripts/site_look.py; a bare URL line lists every link). 21 recipes now read the parish listing page (449b77f5, 71fbac3a, 46d1a40d). The scraper reads DearFlip flipbook PDFs and camelCase filename dates. The St Carlo twins mirror Ardfinnan. Unskipped/repointed Bonnybrook, Tullamore, Clonduff, Ballymun Road, St Pappin's and Westport (3c3ddbab, d32a7b63).
+- Proved (single-parish test harvests, ok for 29/11): Kilmichael, Sacred Heart Belfast, Tullylish, Mourne Road, Bree, Bearna, Cherry Orchard, Blessington, Mohill, Blackrock Road, Caherdaniel, Lurgan St Paul's, Ardfinnan, Westport, St Pappin's, Ballymun Road, Tullamore (via site discovery).
+- Waiting on parish (recipe ready, nothing newer online): St Oliver Plunkett, Clontarf St John's, Killeentierna, Faughart, Boherbue, Killorglin. Nothing online: Bandon (since Sept), Wexford.
+- Needs Frank in the trainer: Monasterboice, Charleville, Lucan South, Doonbeg.
+- Next: check Clonduff/Bonnybrook retests; Midleton (undated slug) and Holy Family Killothegrange still open; 73 dated pins left in tests/data/dated_pin_recipes.txt.
+
 ### 02/12/2026 (night) — Claude (OCR thread: GAMEPLAN 15, 19, 13, 14g)
 - Did: 76 one-bulletin regex patches replaced by one dictionary rule,
   `join_split_words` (7ca4c251); checked on 72,579 real lines. PyPDF2 → pypdf
