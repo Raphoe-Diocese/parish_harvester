@@ -1,15 +1,15 @@
-# Run tests — run 46878706679
+# Run tests — run 46878988588
 
-- Title: HANDOVER: how browser work was done (Claude in Chrome) and options fo…
-- Event: push · branch main · commit 6b818e8c
-- Started: 2026-12-02T12:12:05Z · updated: 2026-12-02T12:14:02Z
+- Title: Weekly archive to Google Drive (GAMEPLAN C2)
+- Event: push · branch main · commit 33b29476
+- Started: 2026-12-02T12:13:47Z · updated: 2026-12-02T12:15:00Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46878706679
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46878988588
 
 ## Jobs
 
 - test: cancelled
-    - step 'Install dependencies': cancelled
+    - step 'Run actions/setup-node@v5': cancelled
 
 ## Warnings and errors (2)
 
