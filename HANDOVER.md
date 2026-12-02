@@ -1,0 +1,183 @@
+# Handover — Parish Press / parish_harvester
+
+Written 02/12/2026 by Claude (Frank's AI assistant) for a colleague joining
+the project. Owner: **Frank Mc Neill** (digitaladmin@raphoepastoral.ie).
+
+**Please read this file, `AGENTS.md` and `GAMEPLAN.md` before changing
+anything.** Then, as you work, keep the **"What's happening" log** at the
+bottom of this file up to date (see the last section) — Frank and Claude
+both read it to know what you have done.
+
+---
+
+## 1. What this is
+
+A volunteer, **zero-cost** project. Every Sunday it collects the weekly
+newsletter (bulletin) of every Catholic parish in Ireland it can find,
+stitches each diocese's bulletins into one "mega" PDF, reads the text (OCR)
+and publishes it all at **https://www.parishpress.ie/** (GitHub Pages, `docs/`).
+
+Pipeline:
+
+```
+recipes (parishes/recipes/<diocese>/<key>.json) + evidence rows
+(parishes/<diocese>_bulletin_urls.txt)
+  → harvest.yml  (25-diocese matrix + stitch, or one diocese, or one parish)
+  → Bulletins/report.json + parishes/parish_status.json  (truth for "what's wrong")
+  → docs/mega_pdf/<diocese>_mega_bulletin.pdf
+  → ocr-bulletin.yml  (text, per-parish pages split from the diocese OCR)
+  → deploy-pages.yml  (adds stats, sitemap, Christmas pages, titles, share)
+  → parishpress.ie
+```
+
+## 2. Ground rules (Frank's — do not break)
+
+- **Zero cost, always.** No service that needs a card on file or can bill.
+  Free tiers only (Gemini free, Groq free, OCR.space free, GoatCounter,
+  GitHub Pages). If something would cost money, ask Frank first.
+- **No outreach yet.** Frank: "not ready for primetime". No emails or
+  messages to parishes, dioceses, media or groups until he says so.
+- **Don't say "done" without checking the live site** (`AGENTS.md`). Tests
+  passing is not enough: check the generated `docs/` files and the live URL.
+- **Dates shown to people: DD/MM/YYYY.** JSON keeps ISO dates.
+- **Mega PDF is core** — never turn it off.
+- Three lists only: `AGENTS.md` (product order), `docs/WEBSITE_OCR_BACKLOG.md`
+  (website/OCR), `GAMEPLAN.md` (everything else). Don't start a fourth.
+- Commit to `main`; push with `git -c push.negotiate=true push origin main`.
+  Bots push to `main` constantly — pull/rebase before pushing.
+- Tests: `python -m pytest -q` (≈1,337 pass). Tests change `Bulletins/` and
+  `parishes/retry_queue.json` — run `git checkout -- Bulletins parishes/retry_queue.json`
+  afterwards, never commit those changes by accident.
+
+## 3. Where things stand (02/12/2026, harvest week 29/11/2026)
+
+| | |
+|---|---|
+| Parishes tracked | 1,318 |
+| Found this week (`ok`) | **349** (was 322 on 30/11) |
+| Stale (old bulletin) | 201 (was 234) |
+| Failed | 406 · Skipped 347 · No evidence row 10 · Disabled 5 |
+
+OCR for all 25 dioceses ran after the 01/12 re-harvests (OCR runs finished
+02/12 03:49). Live site published.
+
+## 4. What was done 30/11 – 02/12 (Claude)
+
+Harvest / freshness
+- **Freshness trap fixed**: the date check used to judge a fresh download by
+  the *old saved copy* `Bulletins/<key>.pdf`, so a parish once "stale" stayed
+  stale for weeks. Now only this download is judged. Re-harvest of 8
+  dioceses recovered Buncrana, Carndonagh, DMA, Borrisokane, Tawnawilly,
+  Mullingar, Carrickmacross, Enniskillen, St Brigid's Belfast and more.
+- Split years ("29th November 202 6" read as 2020 — Straide) mended; a
+  printed year that is exactly last year (Ballymoney's typo) accepted only
+  with three proofs (dated file address + this year mentioned). Both now ok.
+- **Duplicate-page guard**: one website page printed for many parishes (37
+  Meath "bulletins" were the diocese homepage) now goes to `failed`.
+- Late pickup (`late-pickup.yml`): harvests dioceses **one at a time**
+  (parallel runs could not push), takes a hand-picked list
+  (`dioceses` input), hands OCR to the **OCR queue** (`ocr-queue.yml`), which
+  runs OCR one at a time and passes leftovers to a fresh run before its
+  time limit.
+
+OCR
+- Readers for scanned pages, in order: **Gemini Flash-Lite** (free, ~15/min,
+  500/day — paced 5 s/page, waits out per-minute limits) → Groq → GitHub
+  Models (broken: answers "OK", switches itself off) → **OCR.space** (free
+  key, last resort; its line breaks are rejoined into paragraphs).
+- A reader that is out for the day is switched off for the rest of the run.
+- Mistral and OpenAI keys removed (no credit). Born-digital pages (≈85%)
+  are read straight from the PDF, free.
+- **Tool:** `ocr-provider-test.yml` — push `.github/ocr-provider-test.txt`
+  to test any reader on one page in ~2 minutes.
+
+Website
+- **Visitor stats**: GoatCounter (cookie-free) on every page —
+  https://parishpress.goatcounter.com (Frank's login). Counts PDF opens,
+  searches, shares, links out. Frank's IP ignored.
+- **Google Search Console** verified (file `docs/googlec15831f07604e4bd.html`
+  — never delete) and **Bing** verified (meta tag in
+  `scripts/build_search_files.py` — never remove). `sitemap.xml` +
+  `robots.txt` written at every deploy (1,595 pages).
+- **Christmas pages** `/christmas/` + `/christmas/<diocese>/`: Christmas
+  Masses, services and events from this week's newsletter text, rebuilt every
+  deploy, 22/11 → Baptism of the Lord.
+- **Advent/Christmas touches** (`docs/assets/season.js`): violet + Advent
+  wreath, then gold star "Nollaig Shona Daoibh"; on and off by the Church
+  calendar automatically.
+- Search-friendly page titles, descriptions, WhatsApp/Facebook previews, and
+  a small **Share** button on parish pages.
+
+Diagnostic tools added
+- `freshness-probe.yml` — push `.github/freshness-probe.txt`
+  (`target:` / `keys:`) to see how the date reader judges a parish's current
+  file, line by line. Read-only.
+- `run-reports.yml`, `discovery-probe.yml`, `late-pickup.yml`, `ocr-queue.yml`.
+
+## 5. Known open problems (start here)
+
+1. **Arklow → `no_evidence`** since the 01/12 20:05 status rebuild: its row
+   vanished from `Bulletins/report.json` though the evidence row in
+   `parishes/dublin_diocese_bulletin_urls.txt` is fine. Find why a report
+   rebuild dropped one parish; Sunday's harvest should bring it back.
+2. `drive-1rjeey-ayy` (a Google Drive parish) still `stale 13/09/2026`.
+3. OCR is slow: 50–100 min per diocese, mostly page building, events and
+   summaries — not the reading.
+4. Gemini's free daily allowance (≈500) is shared with events extraction —
+   watch `Bulletins/ocr_quota.json`.
+5. GitHub Models returns plain "OK" instead of JSON — parked.
+6. Repo is large (`.git` ≈1.2 GB, `docs/` ≈560 MB). Plan in GAMEPLAN C/C2:
+   stop committing PDFs, archive to Frank's free nonprofit Google Drive or
+   OneDrive (**Frank hasn't chosen which**), split mega PDFs into ≤20 MB
+   volumes.
+
+## 6. What's next (from GAMEPLAN.md)
+
+1. Prove Sunday 06/12's full harvest + late pickup end to end (counts, OCR,
+   live pages). Check Arklow comes back.
+2. Find more bulletins (GAMEPLAN E): evidence rows for Ballinteer, Roslea and
+   the other `no_evidence` parishes; recipes with hard-coded dates; merge
+   `harvester/site_discovery.py` into the batch scanner.
+3. Speed up OCR (item 3 above).
+4. Weekly stats line in the Sunday report (GoatCounter + Search Console) once
+   there are 2 weeks of figures.
+5. Repo size / archive / mega volumes (GAMEPLAN C, C2) — after Frank picks
+   Google Drive or OneDrive.
+6. Later: community events page, community podcast (Frank's plans).
+
+## 7. Secrets and settings (names only)
+
+Repo secrets: `GEMINI_API_KEY`, `GROQNOV2026`, `OCR_SPACE_API_KEY`.
+Repo variable: `GOATCOUNTER_CODE=parishpress`. GitHub Models use the
+workflow token (`models: read`). Never print secret values in logs or chat.
+
+---
+
+## What's happening — keep this log going
+
+**Please add a dated entry here every time you work on the project** (newest
+at the top): what you changed (commit hash), what you proved live, what
+broke, and what you left half-done. Keep it short — 3–6 lines. This is how
+Frank and Claude find out what has happened between sessions; Claude reads
+this section first when Frank asks it to pick up the work. If you are using
+an AI assistant, ask it to write the entry before you finish.
+
+Format:
+
+```
+### DD/MM/YYYY — <your name>
+- Did: …  (commit abc1234)
+- Proved live: … (run id / URL)
+- Broke / unsure: …
+- Next: …
+```
+
+### 02/12/2026 — Claude
+- Did: freshness trap, year misreads, duplicate guard, OCR readers and
+  pacing, late pickup + OCR queue, stats, Search Console, Bing, Christmas
+  pages, seasonal touches, titles, share button (30/11–02/12; see section 4).
+- Proved live: 8-diocese re-harvest 46700950276 → 349 found; OCR queue
+  46798253046 done 02/12 03:49; GoatCounter visits; Search Console sitemap
+  read (1,595 pages).
+- Broke / unsure: Arklow dropped to `no_evidence` (section 5.1).
+- Next: section 6.
