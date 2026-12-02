@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Portlaoise Bulletin</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #f4f6f6;
+      color: #1a1a2e;
+      line-height: 1.55;
+    }
+    a { color: #1a6b6b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .page { max-width: 960px; margin: 0 auto; padding: 20px 18px 48px; }
+    .back-link { display: inline-block; margin-bottom: 16px; font-weight: 600; color: #1a6b6b; font-size: 0.95rem; }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      background: #fff;
+      border: 1px solid #dde5e4;
+      padding: 28px 20px 22px;
+    }
+    .diocese-label {
+      margin: 0 0 8px;
+      color: #14524f;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 8px;
+      color: #14524f;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+    .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    .stale-note {
+      color: #7a3b00;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0.35rem 0 0.7rem;
+    }
+    .download-link-top {
+      display: inline-block;
+      margin-top: 4px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1a6b6b;
+    }
+
+    /* Mobile-only jump + download (hidden on desktop) */
+    .mobile-jump {
+      display: none;
+      text-align: center;
+      margin: 0 0 22px;
+    }
+    .mobile-jump-btn {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 12px;
+      padding: 12px 16px;
+      border: 1px solid #1a6b6b;
+      background: #fff;
+      color: #1a6b6b;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    .mobile-jump-btn:hover { background: #f0f7f7; text-decoration: none; }
+    .mobile-jump-download {
+      display: inline-block;
+      font-weight: 700;
+      color: #1a6b6b;
+      font-size: 1rem;
+    }
+
+    .section-heading {
+      margin: 34px 0 14px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #4a5560;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .viewer-block {
+      background: #fff;
+      border: 1px solid #dde5e4;
+      padding: 14px;
+      margin-bottom: 4px;
+    }
+
+    .ocr-open-text {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      margin-left: 8px;
+      padding: 8px 14px;
+      background: #14524f;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .pdf-wait-note {
+      display: none;
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      color: #5a6a68;
+      line-height: 1.45;
+    }
+
+    .pdf-frame-wrap {
+      position: relative;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: hidden;
+      border: 1px solid #c9d4d3;
+      background: #3a3f42;
+    }
+    .pdf-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .fullscreen-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #1a6b6b;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1a6b6b;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .fullscreen-btn:hover { background: #fff; }
+    .pdf-frame-wrap .fullscreen-btn { display: none !important; }
+    
+    .pdf-inpage-viewer,
+    .pdf-mobile-fallback {
+      display: flex !important;
+      flex-direction: column;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: hidden;
+      flex: 1 1 auto;
+      background: #3a3f42;
+      color: #e8eeed;
+      border: 1px solid #c9d4d3;
+      box-sizing: border-box;
+    }
+    .pdf-inpage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #14524f;
+      color: #fff;
+      flex: 0 0 auto;
+    }
+    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
+    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    .pdf-inpage-pages {
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      /* Reserve the scrollbar gutter from the first paint. Without it the
+         first page is sized to the full width, the vertical scrollbar then
+         appears, and the page is suddenly ~16px too wide — a horizontal
+         scrollbar under a strip of the bulletin. */
+      scrollbar-gutter: stable;
+      background: #525659;
+      padding: 8px 0 16px;
+    }
+    #ocr-panel {
+      box-sizing: border-box;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: auto;
+      overflow-y: auto;
+    }
+    .pdf-inpage-page-slot {
+      margin: 0 auto 10px;
+      background: #3a3f42;
+      min-height: 180px;
+      max-width: 100%;
+      position: relative;
+    }
+    .pdf-inpage-page-slot canvas { display: block; width: 100%; height: auto; background: #fff; }
+    .pdf-first-preview { display: block; width: 100%; height: auto; background: #fff; }
+    /* `overflow: hidden` clips a link annotation whose PDF rect lands off the
+       page — one of those used to stretch the box's scrollWidth to 2988px. */
+    .pdf-link-layer {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      overflow: hidden; pointer-events: none;
+    }
+    .pdf-annot-link {
+      position: absolute; z-index: 2; pointer-events: auto;
+      background: rgba(26, 107, 107, 0.08); border-radius: 2px;
+    }
+    .pdf-frame-wrap,
+    .pdf-standalone-shell {
+      display: flex;
+      flex-direction: column;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: hidden;
+      border: 1px solid #c9d4d3;
+      box-sizing: border-box;
+    }
+    .pdf-frame-wrap iframe,
+    .pdf-standalone-shell iframe.pdf-frame,
+    body.is-native-pdf iframe.pdf-frame {
+      display: none !important;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+    }
+    .pdf-frame-wrap.is-native-pdf,
+    .pdf-standalone-shell.is-native-pdf,
+    body.is-native-pdf .pdf-standalone-shell {
+      display: flex;
+      flex-direction: column;
+      height: 850px !important;
+      min-height: 850px !important;
+      max-height: 850px !important;
+      overflow: hidden !important;
+      background: #3a3f42;
+    }
+    @media (max-width: 1024px) {
+      .pdf-frame-wrap,
+      .pdf-standalone-shell,
+      .pdf-frame-wrap.is-native-pdf,
+      .pdf-standalone-shell.is-native-pdf,
+      body.is-native-pdf .pdf-standalone-shell {
+        height: 450px !important;
+        min-height: 450px !important;
+        max-height: 450px !important;
+        overflow: hidden !important;
+        display: flex;
+        flex-direction: column;
+        background: #3a3f42;
+      }
+      .pdf-inpage-viewer,
+      .pdf-mobile-fallback {
+        height: 450px !important;
+        min-height: 450px !important;
+        max-height: 450px !important;
+        overflow: hidden !important;
+      }
+      .pdf-inpage-pages,
+      #ocr-panel,
+      .pdf-frame-wrap iframe,
+      .pdf-standalone-shell iframe.pdf-frame {
+        height: 450px !important;
+        min-height: 450px !important;
+        max-height: 450px !important;
+        overflow: auto !important;
+        overflow-y: auto !important;
+      }
+      .pdf-inpage-pages { overflow-x: hidden !important; }
+      .pdf-inpage-page-slot { max-width: 100%; }
+      .pdf-frame-wrap iframe,
+      .pdf-standalone-shell iframe.pdf-frame {
+        display: none !important;
+      }
+    }
+
+    @media (min-width: 701px) and (min-height: 501px) {
+      .pdf-frame-wrap,
+      .pdf-standalone-shell,
+      .pdf-frame-wrap.is-native-pdf,
+      .pdf-standalone-shell.is-native-pdf,
+      body.is-native-pdf .pdf-standalone-shell,
+      .pdf-inpage-viewer,
+      .pdf-mobile-fallback {
+        height: 850px !important;
+        min-height: 850px !important;
+        max-height: 850px !important;
+        overflow: hidden !important;
+      }
+      .pdf-inpage-pages,
+      #ocr-panel,
+      .pdf-frame-wrap iframe,
+      .pdf-standalone-shell iframe.pdf-frame {
+        height: 850px !important;
+        min-height: 850px !important;
+        max-height: 850px !important;
+        overflow: auto !important;
+        overflow-y: auto !important;
+      }
+      /* `overflow: auto` above resets both axes, so re-hide the horizontal one:
+         a single stray PDF link annotation off the right edge of a page used to
+         give the whole box a horizontal scrollbar. */
+      .pdf-inpage-pages { overflow-x: hidden !important; }
+      /* Nothing to enlarge — the box is already the locked 850px. */
+      .az-expand { display: none; }
+    }
+
+
+    /* Search comes first in the OCR block and reads like the JUMP TO bar, so
+       a reader cannot scroll past it looking for "where is the search". */
+    .ocr-search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      padding: 8px 10px;
+      background: #f7fafa;
+      border: 1px solid #dde5e4;
+    }
+    .ocr-search-label {
+      flex: 0 0 auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #14524f;
+    }
+    .search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: auto;
+      border: 1px solid #1a6b6b;
+      border-radius: 4px;
+      padding: 11px 42px 11px 14px;
+      font-size: 1rem;
+      background: #fff;
+    }
+    .search-clear {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #6b7280;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 0;
+      border-radius: 4px;
+      background: #1a6b6b;
+      color: white;
+      font-weight: 600;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { background: #9bbfbd; cursor: not-allowed; }
+    .match-count { color: #6b7280; font-size: 0.9rem; font-weight: 600; }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #fff;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    
+    .az-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 10px;
+      padding: 8px 10px;
+      background: #f7fafa;
+      border: 1px solid #dde5e4;
+    }
+    .az-row-label {
+      margin-right: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #14524f;
+    }
+    .az-letter {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 6px;
+      background: #fff;
+      border: 1px solid #cfdedd;
+      border-radius: 4px;
+      color: #1a6b6b;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .az-letter:hover,
+    .az-letter:focus-visible {
+      background: #1a6b6b;
+      border-color: #1a6b6b;
+      color: #fff;
+    }
+    /* Enlarge control removed. Hide any leftover .az-expand in old HTML. */
+    .az-expand { display: none; }
+    /* A letter jump scrolls inside a locked box, so nothing moves on screen
+       except the text. Flag the parish the reader landed on. */
+    .az-landed {
+      background: #fff6da;
+      box-shadow: 0 0 0 3px #f0d089;
+      border-radius: 3px;
+      transition: background 400ms ease, box-shadow 400ms ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .az-landed { transition: none; }
+    }
+    .diocese-intro {
+      margin: 0 0 22px;
+      padding: 18px 18px 16px;
+      background: #fff;
+      border: 1px solid #dde5e4;
+    }
+    .diocese-intro p { margin: 0 0 10px; color: #1a1a2e; }
+    .diocese-intro .intro-welcome { font-size: 1.05rem; }
+    .diocese-intro .intro-wip {
+      font-size: 0.92rem;
+      color: #5a6a68;
+      font-style: italic;
+    }
+    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro h3 {
+      margin: 14px 0 8px;
+      font-size: 0.92rem;
+      color: #14524f;
+    }
+    .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
+    .diocese-intro .intro-names {
+      margin: 0;
+      padding-left: 1.15em;
+    }
+    .diocese-intro .intro-names li { margin: 0 0 4px; }
+    
+    /* Letters and text size share ONE bar, so neither hides the other and
+       neither pushes the search box off a short screen. The wrapper draws the
+       box; the letter row and zoom group go transparent inside it. */
+    .ocr-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      margin: 0 0 10px;
+      padding: 8px 10px;
+      background: #f7fafa;
+      border: 1px solid #dde5e4;
+    }
+    .ocr-controls-row .az-row,
+    .ocr-controls-row .ocr-zoom-bar {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+    .ocr-controls-row .az-row { flex: 1 1 auto; }
+    .ocr-controls-row .ocr-zoom-bar { flex: 0 0 auto; margin-left: auto; }
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 8px 10px;
+      background: #f7fafa;
+      border: 1px solid #dde5e4;
+    }
+    .ocr-zoom-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #14524f;
+    }
+    .ocr-zoom-bar button {
+      min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.05rem; line-height: 1; cursor: pointer;
+    }
+    .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
+    .ocr-zoom-pct {
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
+    
+    #ocr-panel {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    #ocr-panel h1, #ocr-panel h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    #ocr-panel h2.b-title, #ocr-panel .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    #ocr-panel h3.b-head, #ocr-panel .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    #ocr-panel h4.b-sub, #ocr-panel .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    #ocr-panel h3, #ocr-panel h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    #ocr-panel p {
+      margin: 0 0 0.95em;
+    }
+    #ocr-panel h3.ocr-page-heading,
+    #ocr-panel .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    #ocr-panel p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    #ocr-panel hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    #ocr-panel strong { color: #0f2b5b; }
+    #ocr-panel a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    #ocr-panel a:visited { color: #6535a5; }
+    #ocr-panel a:hover, #ocr-panel a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    #ocr-panel a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    #ocr-panel mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    #ocr-panel mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    #ocr-panel table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #ocr-panel table.b-table td, #ocr-panel table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    #ocr-panel table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    #ocr-panel table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    #ocr-panel img, #ocr-panel iframe, #ocr-panel video {
+      max-width: 100%;
+      height: auto;
+    }
+    #ocr-panel > :first-child {
+      margin-top: 0;
+    }
+    
+    #ocr-panel .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    #ocr-panel .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    #ocr-panel h2.ocr-parish-name,
+    #ocr-panel .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    #ocr-panel .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    #ocr-panel .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    #ocr-panel h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    #ocr-panel {
+      box-sizing: border-box;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: auto;
+      overflow-y: auto;
+      border: 1px solid #d4ddd9;
+      padding: 22px 24px 32px;
+    }
+    .pdf-frame-wrap iframe {
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+    }
+    .note-box {
+      margin-top: 12px;
+      color: #8a3b3b;
+      font-weight: 400;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 4px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .empty-state[hidden],
+    #parish-empty[hidden] { display: none !important; }
+    .parish-section {
+      margin-top: 36px;
+      padding: 8px 0 0;
+      background: transparent;
+      border: 0;
+    }
+    .parish-section h2.section-heading {
+      color: #14524f;
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+    }
+    .parish-filter {
+      width: 100%;
+      max-width: 420px;
+      display: block;
+      margin: 0 auto 18px;
+      border: 1px solid #d0d8d7;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    ul.parish-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 28px;
+      padding: 0;
+      margin: 0;
+    }
+    .parish-item {
+      margin: 0;
+      padding: 2px 0 2px 1.1em;
+      position: relative;
+    }
+    .parish-item::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      color: #1a6b6b;
+      font-weight: 700;
+    }
+    .parish-link {
+      color: #1a6b6b;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      min-height: 0;
+      display: inline;
+    }
+    .parish-link:hover { text-decoration: underline; }
+    .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
+
+    footer {
+      margin-top: 40px;
+      background: #114b4b;
+      color: white;
+      padding: 16px 20px;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+
+    @media (max-width: 1024px) {
+      /* Harvest + OCR both call this generator — keep both panels here.
+         Desktop: locked 850px visible boxes, inner scroll.
+         Tablet/phone (max-width 1024px): locked 450px. Never grow with the document. */
+      .pdf-frame-wrap,
+      .pdf-inpage-viewer {
+        height: 450px;
+        min-height: 450px;
+        max-height: 450px;
+        overflow: hidden;
+      }
+      .pdf-frame-wrap iframe,
+      .pdf-inpage-pages,
+      #ocr-panel {
+        height: 450px;
+        min-height: 450px;
+        max-height: 450px;
+        overflow: auto;
+        overflow-y: auto;
+      }
+      /* Enlarge control removed — never show a leftover button. */
+      .az-expand { display: none !important; }
+      /* Tap targets big enough for a thumb. */
+      .az-letter,
+      .ocr-zoom-bar button {
+        min-width: 40px;
+        height: 40px;
+        font-size: 0.95rem;
+      }
+      /* Only the panel the reader tapped grows — the other one stays 450px.
+         Scoped to that panel's id so a phone never ends up with two 850px
+         boxes stacked on one screen. */
+      #panel-pdf.az-expanded .pdf-frame-wrap,
+      #panel-pdf.az-expanded .pdf-inpage-viewer {
+        min-height: 850px !important;
+      }
+      #panel-pdf.az-expanded .pdf-frame-wrap iframe,
+      #panel-pdf.az-expanded .pdf-inpage-pages,
+      #panel-ocr.az-expanded #ocr-panel {
+        height: 850px !important;
+        min-height: 850px !important;
+        max-height: 850px !important;
+      }
+    }
+    @media (max-width: 900px) {
+      ul.parish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .page { padding: 14px 12px 36px; }
+      .mobile-jump { display: block; }
+      .pdf-wait-note { display: block; }
+      .download-link-top { display: none; }
+      .ocr-open-text { margin-left: 0; width: 100%; }
+      ul.parish-grid { grid-template-columns: 1fr; gap: 6px 0; max-width: 320px; margin: 0 auto; }
+      #ocr-panel {
+        padding: 16px 14px 28px;
+      }
+      .ocr-search-tools { flex-direction: column; }
+      .ocr-search-tools > div {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+      }
+      .ocr-search-tools button {
+        min-height: 44px;
+        width: 100%;
+      }
+      /* One column on a phone: letters, then text size. Neither covers the
+         search box above them. */
+      .ocr-controls-row { flex-direction: column; }
+      .ocr-controls-row .az-row,
+      .ocr-controls-row .ocr-zoom-bar { flex: 1 1 auto; }
+      .ocr-search-bar { flex-wrap: wrap; }
+      .ocr-search-bar .search-input { flex: 1 1 100%; }
+    }
+  </style>
+  <script src="/assets/pdf-inpage-viewer.js?v=20261130a" defer></script>
+</head>
+<body>
+  <div class="page">
+    <a class="back-link" href="../../dioceses/kildare_and_leighlin/index.html" target="_blank" rel="noopener noreferrer">← Back to Kildare and Leighlin Diocese bulletin</a>
+    <header class="header">
+      <p class="diocese-label">KILDARE AND LEIGHLIN</p>
+      <h1>Portlaoise Parish Bulletin</h1>
+      
+      <p class="meta">Bulletin for Portlaoise. Part of the Kildare and Leighlin Diocese collated bulletin.</p>
+      <a class="download-link-top pdf-force-download" href="portlaoise.pdf" download="portlaoise.pdf">Download PDF</a>
+    </header>
+    
+
+    <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+    </div>
+
+    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <div id="panel-pdf" class="viewer-block">
+      
+      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <div class="pdf-frame-wrap" id="pdf-frame-wrap">
+        <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
+        <iframe data-pdf-url="portlaoise.pdf" title="Portlaoise bulletin PDF"></iframe>
+        
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="portlaoise.pdf">
+          <div class="pdf-inpage-toolbar">
+            <div class="pdf-inpage-backup">
+              <a class="pdf-open-newtab" href="portlaoise.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="portlaoise.pdf" download="portlaoise.pdf">Download</a>
+            </div>
+          </div>
+          <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
+          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <div id="panel-ocr" class="viewer-block">
+      <div class="ocr-sticky-chrome">
+      <div class="ocr-search-bar">
+        <label class="ocr-search-label" for="ocr-search">Search</label>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled aria-label="Previous search match">← Prev match</button>
+          <button id="ocr-next" type="button" disabled aria-label="Next search match">Next match →</button>
+        </div>
+      </div>
+      </div>
+      <div class="ocr-controls-row">
+        
+        <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+          <span class="ocr-zoom-label">Text size</span>
+          <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+          <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+          <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+          <span class="ocr-zoom-hint">or pinch to zoom</span>
+        </div>
+        <a class="ocr-open-text" href="portlaoise-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
+      </div>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-portlaoise" data-parish-name="Portlaoise"><h2 class="ocr-parish-name">Portlaoise</h2></header>
+<p class="page-label">Page 83</p>
+<p>Portlaoise PARISH lok 29th November 2026 <a href="https://www.portlaoiseparish.ie/First" target="_blank" rel="noopener noreferrer">https://www.portlaoiseparish.ie/First</a> Sunday of Advent Be on your guard, stay awake, because you never know when the time will come.</p>
+<p>Mark 13:33 OICE PARE The Parish Centre <a href="tel:+353578621142" style="color:#1d4ed8;font-weight:600;">057 8621142</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:info@portlaoiseparish.ie" target="_blank" rel="noopener noreferrer">info@portlaoiseparish.ie</a> ) FOLLOW US @x.com/portlaoiseparis like and share! f rb.com/portiaoiselinkup fb.com/portlaoiseparishlaois Parish and Diocesan Websites: <a href="https://www.portlaoiseparish.ie" target="_blank" rel="noopener noreferrer">www.portlaoiseparish.ie</a> <a href="https://www.kandle.ie" target="_blank" rel="noopener noreferrer">www.kandle.ie</a></p>
+<hr>
+<p class="page-label">Page 84</p>
+<p>3</p>
+<p>WEEKLY</p>
+<p>SPECIAL</p>
+<p>Mulhall’s</p>
+<p>Irish Silverside Roast</p>
+<p>Only €16.99/kg</p>
+<p>Mon 23 November - Sun 7 December</p>
+<p>Raised on Tradition. <a href="tel:+353578621044" style="color:#1d4ed8;font-weight:600;">057 86 21044</a></p>
+<p>AUDIOLOGIST</p>
+<p>HEARING AID</p>
+<p>Consultant</p>
+<p>Patricia Kilmartin</p>
+<p>B.A.A.T., M.I.S.H.A.A., M.I.A.A. (36+ years experience with Private &amp; Public Sector Comprehensive Hearing Assessment Adults &amp; Children 5 years + Full range of rechargeable Digital Hearing Aids available with Bluetooth connectivity incl.</p>
+<p>FREE PRSI HEARING AIDS TO VALUE OF €1000 TO ELIGIBLE CLIENTS Social Welfare grants Pre–employment tests/Occupational Screening Tests Ear Wax Removal Service Ear Irrigation, Microsuction, Earway Pro Ear moulds, Custom made Swim Plugs, Musicians Moulds, etc.</p>
+<p>Hearing Aid Batteries, Minor Repairs, etc. (incl. postal service)</p>
+<p>In Attendance</p>
+<p>10 Lismard Court, Portlaoise Co. Laois. R32AF58 (Entrance beside Macra Na Feirme Hall on Timahoe Road)</p>
+<p>By Appointment Only</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353578692289" style="color:#1d4ed8;font-weight:600;">057 8692289</a></p>
+<p>Mobile: <a href="tel:+353858568808" style="color:#1d4ed8;font-weight:600;">085 8568808</a></p>
+<h4 class="b-sub">E-mail</h4>
+<p><a href="mailto:patriciakilmartin@kilmartinaudiology.ie" target="_blank" rel="noopener noreferrer">patriciakilmartin@kilmartinaudiology.ie</a></p>
+<p>Website: <a href="https://www.kilmartinaudiology.ie" target="_blank" rel="noopener noreferrer">www.kilmartinaudiology.ie</a></p>
+<hr>
+<p class="page-label">Page 85</p>
+<p>4</p>
+<p>Specialist Foot Care Services</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353851088553" style="color:#1d4ed8;font-weight:600;">085 108 8553</a></p>
+<p>Professional foot care in the comfort of your home Nail Cutting &amp; Treatment Corns, Callus and Hard Skin Removal Ingrown &amp; Tickened Toenail Care Fungal Nail &amp; Skin Infection Management House Visits Only Registered &amp; Insured Practitioner</p>
+<p>Missed the</p>
+<p>Christmas</p>
+<p>Part?</p>
+<p>We’re keeping it</p>
+<p>festve all January at the</p>
+<p>Killeshin Hotel</p>
+<p>Too busy in December? Bring your team, fiends or family together in January for a Christmas part with no rush.</p>
+<p>Private bar available for groups A range of food optons to suit every group Festve atmosphere all month long</p>
+<p>WE HAVEN’T!</p>
+<p><a href="tel:+353578631200" style="color:#1d4ed8;font-weight:600;">057 863 1200</a> | <a href="mailto:sales@thekilleshin.com" target="_blank" rel="noopener noreferrer">sales@thekilleshin.com</a></p>
+<hr>
+<p class="page-label">Page 86</p>
+<p>5 From business cards to history books, to signage, vehicle graphics, promotional merchandise and targeted mail campaigns – our experienced team works with you to create marketing that gets noticed and delivers results.</p>
+<p>Newbridge, Co. Kildare, W12 TF83 <a href="tel:+35345433569" style="color:#1d4ed8;font-weight:600;">045 433569</a> 43</p>
+<p>Main Street, Naas, Co. Kildare, W91 ED0Y Portlaoise, Co. Laois, R32 EH11 <a href="tel:+353578634050" style="color:#1d4ed8;font-weight:600;">057 8634050</a> 69 0</p>
+<p>Portlaoise, Co. Laois, R32 EH11 057 8634</p>
+<hr>
+<p class="page-label">Page 87</p>
+<p>6 Dunamase College is calling on young creative minds across local primary schools to take part in its exciting STEAM Creative Challenge 2026, with this year’s theme, “My World in 2050”. As a proud STEAM school, Dunamase College is delighted to provide pupils with an opportunity to showcase their creativity, imagination and innovation while exploring what the world might look like in the future.</p>
+<p>The competition is open to pupils in 4th, 5th and 6th Class, who can enter individually or in teams of up to three.</p>
+<p>Participants are encouraged to think outside the box and bring their futuristic ideas to life using a creative medium of their choice.</p>
+<p>Whether it&#x27;s designing a futuristic city in Minecraft, building an innovative LEGO creation, producing an eye-catching A3 poster or constructing a sustainable model using recycled materials, the possibilities are endless.</p>
+<p>The challenge encourages pupils to explore how science, technology, engineering, art and mathematics (STEAM) could shape the world of tomorrow.</p>
+<p>From sustainable cities and environmentally friendly transport to groundbreaking inventions and new ways of living, pupils are invited to let their imaginations lead the way.</p>
+<p>Prizes will be awarded across four categories: Most Creative Design, Best Digital Creation, Best Sustainable Creation and Best Engineering/LEGO Creation.</p>
+<p>Each entry must include a short description of no more than 100 words explaining the creation and how it connects to the theme.</p>
+<p>The competition will culminate in a special prize-giving ceremony and STEAM showcase at Portlaoise Library, providing an opportunity to celebrate the creativity, talents and achievements of the participating pupils.</p>
+<p>Through this initiative, Dunamase College hopes to inspire the next generation of innovators, problem-solvers and creative thinkers, while strengthening connections with local primary schools and promoting the importance of STEAM education.</p>
+<p>The closing date for entries is Friday, 4th December 2026, at 3:30pm. To enter, pupils should email a photograph of their completed project, along with their short description, to: <a href="mailto:sm@dunamasecollege.ie" target="_blank" rel="noopener noreferrer">sm@dunamasecollege.ie</a> Dunamase College looks forward to seeing the imaginative ideas and wonderful creations that local pupils will produce as they explore one exciting question: What will our world look like in 2050?</p>
+<p>DUNAMASE COLLEGE INVITES</p>
+<p>PRIMARY SCHOOL STUDENTS</p>
+<p>TO IMAGINE THE FUTURE IN</p>
+<p>STEAM CREATIVE CHALLENGE 2026</p>
+<hr>
+<p class="page-label">Page 88</p>
+<p>7</p>
+<p>Parish Shop</p>
+<p>At the Parish Centre Call in and browse our large selection of; Cribs/Na vity Sets Christmas Ornaments and Gis Cards for all occasions Diaries and Calendars Bibles and Books 1 Christmas Mass Bouquets €3</p>
+<p>OPEN</p>
+<p>SATURDAYS</p>
+<p>IN DECEMBER</p>
+<p>Christmas Opening Hours Monday to Friday 9am-5pm Saturdays 5th, 12th &amp; 19th Dec. 10am-1p T</p>
+<hr>
+<p class="page-label">Page 89</p>
+<p>8</p>
+<p>PLUMBER AVAILABLE</p>
+<p>All Domestic Plumbing Solid Fuel &amp; Oil Servicing Water Softener Installation Full Bathroom Renovations</p>
+<p>CONTACT ALAN</p>
+<p><a href="tel:+353851141395" style="color:#1d4ed8;font-weight:600;">085 114 1395</a></p>
+<p>LK BYRNE PLUMBING</p>
+<p>&amp; HEATING</p>
+<p>For all your plumbing needs.</p>
+<p>CALL LORCAN</p>
+<p><a href="tel:+353852876043" style="color:#1d4ed8;font-weight:600;">085 287 6043</a></p>
+<p>WINDOW &amp; DOOR REPAIRS Hinges &amp; Handles Letterboxes Sliding Patio Door Rollers Window &amp; Door Draught ProoƂng Fully Insured <a href="tel:+353833153211" style="color:#1d4ed8;font-weight:600;">083 315 3211</a></p>
+<p>GARDEN SERVICES</p>
+<p>Hedge trimming/tree pruning Tidy ups/fallen trees cut up Lawn Turf/spraying etc. Tree and Hedge Planting.</p>
+<p>TEXT OR RING RICHARD</p>
+<p><a href="tel:+353879828558" style="color:#1d4ed8;font-weight:600;">087 982 8558</a></p>
+<p>PAINTING &amp;</p>
+<p>DECORATING</p>
+<p>Interior &amp; Exterior Power Washing 15 Years’ Experience Fully Insured <a href="tel:+353894459958" style="color:#1d4ed8;font-weight:600;">089 445 9958</a></p>
+<p>GREG</p>
+<p>THE HANDYMAN</p>
+<p>CALL <a href="tel:+353899567135" style="color:#1d4ed8;font-weight:600;">089 956 7135</a></p>
+<p>Home improvements and repairs Flooring, tiling, carpets Fence maintenance and repair Repairs of toilet, faucet and shower units Furniture assembly and installation</p>
+<p>SB CARPENTRY</p>
+<p>&amp; SONS</p>
+<p>All aspects of Carpentry covered 2nd Fix Carpentry Wardrobes, Flooring etc.</p>
+<p>PH: <a href="tel:+353870624431" style="color:#1d4ed8;font-weight:600;">087-0624431</a> 24/7 Emergency Service Auto - Home - Commercial <a href="tel:+353862624270" style="color:#1d4ed8;font-weight:600;">086 2624270</a> | <a href="tel:+353852833064" style="color:#1d4ed8;font-weight:600;">085 2833064</a></p>
+<p>SHOP: <a href="tel:+353578620135" style="color:#1d4ed8;font-weight:600;">057 8620135</a></p>
+<p>EXPERIENCED</p>
+<p>PLASTER</p>
+<p>AVAILABLE</p>
+<p>ALL TYPES OF PLASTERING</p>
+<p>CONTACT: <a href="tel:+353894567213" style="color:#1d4ed8;font-weight:600;">089-4567213</a></p>
+<p>TILER AVAILABLE</p>
+<p>Tile work installation Tile removing and grouting Tile work replacement Also exterior and interior painting PH. <a href="tel:+353871083588" style="color:#1d4ed8;font-weight:600;">087 108 3588</a></p>
+<p>FREE COLLECTION OF SCRAP METAL Washing Machines, cookers, lawnmowers etc.</p>
+<p>Also Garden sheds cleared, Fences and sewer issues resolved Mini digger and small tipper truck available for hire.</p>
+<p>CONTACT RICHARD <a href="tel:+353852529893" style="color:#1d4ed8;font-weight:600;">085 252 9893</a></p>
+<p>CHIROPODIST/</p>
+<p>PODIATRIST</p>
+<p>May Collins</p>
+<p>Foot Clinic closed due to illness please contact Podiatry Ireland <a href="tel:+353864672046" style="color:#1d4ed8;font-weight:600;">086 467 2046</a> or Corú check the register for qualiƂed Podiatrist /Chiropodist.</p>
+<p>TV SERVICES</p>
+<p>Repairs to TVs and home entertainment equipment. Supply, wt, and repair; Saorview, aerial, and satellite systems.</p>
+<h3 class="b-head">CONTACT</h3>
+<p><a href="tel:+353578732998" style="color:#1d4ed8;font-weight:600;">057 873 2998</a> <a href="tel:+353873636497" style="color:#1d4ed8;font-weight:600;">087 363 6497</a> <a href="tel:+353833742600" style="color:#1d4ed8;font-weight:600;">083 374 2600</a></p>
+<p>ABBEYLEIX CHRISTMAS MARKET December 5th 2pm – 7pm Santa 2.30pm Music, Food, Novelty Stalls CONTACT: <a href="tel:+353831554400" style="color:#1d4ed8;font-weight:600;">083-1554400</a> 8</p>
+<hr>
+<p class="page-label">Page 90</p>
+<p>9</p>
+<p>PMC HOME</p>
+<p>IMPROVEMENTS</p>
+<p>CALL <a href="tel:+353851134470" style="color:#1d4ed8;font-weight:600;">085 113 4470</a></p>
+<p>RooƂng Guttering Gutter Cleaning Replacement Tiles Roof Cleaning Roof leak &amp; repairs Steam Cleaning SofƂts Repair &amp; Replacement Painting &amp; Decorating Home Renovations</p>
+<p>DOLLS HOUSE - FOR</p>
+<p>SALE</p>
+<p>As New/Excellent Condition Includes dolls, furniture &amp; accessories Ideal Christmas Gift – can be viewed anytime.</p>
+<p>CONTACT: <a href="tel:+353861081529" style="color:#1d4ed8;font-weight:600;">086-1081529</a></p>
+<p>EQUICOM C.C.T.V. D.I.Y. CCTV Kits for Businesses, Farms &amp; Homes</p>
+<p>WHATSAPP OR CALL</p>
+<p><a href="tel:+353876491238" style="color:#1d4ed8;font-weight:600;">087-6491238</a></p>
+<p>EXPERIENCED</p>
+<p>GARDENER / PAINTER</p>
+<p>AVAILABLE</p>
+<p>TEL <a href="tel:+353876885017" style="color:#1d4ed8;font-weight:600;">087 688 5017</a></p>
+<p>9 ADVERTISE WITH LINK UP TODAY!</p>
+<h3 class="b-head">CONTACT</h3>
+<p><a href="tel:+353578692154" style="color:#1d4ed8;font-weight:600;">057 869 2154</a></p>
+<p>Helping Local Brands Make a BIG IMPACT</p>
+<p>PORTLAOISE</p>
+<p>PARISH</p>
+<p>PORTLAOISE</p>
+<p>PARISH</p>
+<p>ADVERTISE WITH LINK UP TODAY!</p>
+<h3 class="b-head">CONTACT</h3>
+<p><a href="tel:+353578692154" style="color:#1d4ed8;font-weight:600;">057 869 2154</a></p>
+<p>Helping Local Brands Make a</p>
+<p>BIG IMPACT</p>
+<hr>
+<p class="page-label">Page 91</p>
+<p>10</p>
+<p>LAOIS HOSPICE AND</p>
+<p>PORTLAOISE LIONS CLUB</p>
+<p>CHRISTMAS TREE SALE</p>
+<p>2026 Will take place at EQUESTRIAN CENTRE (Beside District A Gym) Timahoe Rd, Portlaoise R32 HY05</p>
+<p>Friday 4th to</p>
+<p>Saturday 5th December 11am to 4pm</p>
+<p>Sunday 6th December 2pm to 4pm</p>
+<p>Thursday 10th to</p>
+<p>Saturday 12th December 11am to 4pm</p>
+<p>Sunday 13th December 2pm to 4pm</p>
+<p>First Friday Devotion</p>
+<p>4th December 2026 St. Peter &amp; Paul’s Church, Portlaoise 6:00pm</p>
+<p>Adoration</p>
+<p>6.45pm</p>
+<p>Divine Mercy</p>
+<p>7.00pm</p>
+<p>Rosary</p>
+<p>7.15pm Benediction 7.30pm</p>
+<p>Mass</p>
+<p>EUCHARISTIC</p>
+<p>ADORATION SIGN-UP</p>
+<p>You are warmly invited to spend a quiet hour with our Lord.</p>
+<p>Eucharistic Adoration takes place daily in our church.</p>
+<p>Please scan the QR Code below to check currently available timeslots and securely sign up for your preferred hour.</p>
+<p>Alternatively, you are most welcome to assist by sending a text message or calling our team directly at <a href="tel:+353879611331" style="color:#1d4ed8;font-weight:600;">087 961 1331</a> . Fr. Simon Jin, Adoration Ministry Portlaoise Scan Here</p>
+<hr>
+<p class="page-label">Page 92</p>
+<p>11 Have you successfully worn the same comfortable dentures for years, but now find they need to be replaced?</p>
+<p>At Midland Denture Clinic Portlaoise, our Comfort Dentures are digitally designed and 3D printed with older patients in mind.</p>
+<p>We can design a new denture using your existing denture as a template, while making minor improvements but keeping the familiar shape and feel you love, allowing a smoother transition.</p>
+<p>We also securely store a digital copy of your design for quick, stress-free reprints if they are ever lost or damaged.</p>
+<p>Only two visits are required, making the process as straightforward and convenient as possible.</p>
+<p>Medical Cards accepted. 23 Church Street, Portlaoise</p>
+<p>Call us today: <a href="tel:+353578681780" style="color:#1d4ed8;font-weight:600;">057 868 1780</a></p>
+<hr>
+<p class="page-label">Page 93</p>
+<p>14 LOCAL DELIVERY FEE FROM €1.99 111 Bridge Street | Portlaoise | R32 RC7V</p>
+<p>Phone: <a href="tel:+35345241300" style="color:#1d4ed8;font-weight:600;">045 241 300</a></p>
+<p>OPENING HOURS:</p>
+<p>Monday – Wednesday: CLOSED Thursday: 6.00pm – 10.00pm Friday: 5.00pm – 12.00am (Midnight) Saturday: 3.00pm – 12.00am (Midnight) Sunday: 3.00pm – 10.00pm</p>
+<p>Tacos</p>
+<p>Thursdays 20% DISCOUNT</p>
+<p>ON TACOS TRIO</p>
+<p>Christmas Menu Deal Starter, Main Course Dessert &amp; Drink From only €35pp For allergens please contact Mexy Chill STUDENT DEALS Student ID Card required.</p>
+<p>The Student Deal €7.99 Chicken Burrito Wrap made with large 12” wrap, Mexican rice, flame grilled Irish chicken, red mature grated cheese, Italian mixed lettuces, chipotle sauce &amp; a can.</p>
+<p>Cheeky Wrap €3.50 mixed lettuce, Mexican seasoned fries &amp; garlic sauce Chicken Wings Deal €6.90 8 x chicken wings, no bones just meat.</p>
+<p>Chicken Nuggets Deal €5.90 6 x chicken nuggets, just delicious nuggets.</p>
+<p>CHIPS and FRIES Chips - Fries €3.99 Box with premium semi skinned chips with or without salt &amp; vinegar.</p>
+<p>Choice of dip. Taco Wedges €6.00 Loaded wedges with creamy taco sauce, Mexican seasoned &amp; garnished with Jalapeños &amp; cheesy nachos on top.</p>
+<p>Add smoked bacon (extra). Vegetarian/Vegan option available.</p>
+<p>Mexy Wedges €5.00 Mexy seasoned fried potato wedges.</p>
+<p>Nutella Fries €5.90 Fried chips with delicious Nutella sauce.</p>
+<p>Garlic Cheese Fries €5.99 Box with fries, cheese &amp; garlic on top.</p>
+<p>Loaded Dirty Fries €10.90 Semi skinned fries with chicken goujons, bacon, cheese sauce &amp; red grated cheese.</p>
+<p>Twisty Curly Fries €5.00 Chips, Bacon &amp; Cheese Sauce €6.90 Onion Rings 10 x battered onion rings €5.99 LATE NIGHT CINEMA and SNACKS Couples’ Popcorn Deal €13.90 2x large popcorn, 2x cans soft drink.</p>
+<p>Popcorn €3.99 Fresh popcorn made daily. Butter or Caraml Nachos €3.90 Bowl of nachos with choice of sauce.</p>
+<p>Guacamole &amp; salsa cheedar cheese sauce &amp; jalapenos.</p>
+<p>Abuela’s Brownie €3.90 MEXICAN CHEF MENU features 100% authentic items, Halal Chicken &amp; Gluten-Free Options.</p>
+<p>All Veggie option include: Mixed pinto, kidney, haricot &amp; sweet corn beans, mixed lettuce, organic farm tomatoes, red onion, spring onions &amp; mixed peppers.</p>
+<p>Burritos are top quality made with Irish farm meats.</p>
+<p>Mexy Burrito</p>
+<p>from €7.90 (Build your own) choice of meats or pork carnitas, grilled Irish chicken, pulled beef, smoked bacon OR Vegetarian.</p>
+<p>Signature Mexy Burrito</p>
+<p>€14.90 Our Signature Burrito is a one click option that comes standard in a large fluffy 12” wrap with Grilled Chicken Breast, 12h slow cooked Beef, Mexican Rice, Red Cheddar Grated Cheese, Taco Beans, Mixed Lettuce, Red Onion, Fresh Organic Tomatoes, creamy chipotle sauce &amp; Garlic.</p>
+<p>Gorditas Duo</p>
+<p>€12.00 2 x Large Gorditas made fresh with love by our Chef. Gluten free. Halal Chicken. Choice of meats.</p>
+<p>La Fiesta Verde (v)</p>
+<p>€8.90 Large Vegetarian Burrito. Mexican Rice, Taco Beans, Red Mature Cheddar, Lettuce, Red Onion, Corn, Tomatoes, Mixed Peppers, Jalapenos, Crunch tortilla nachos, Guacamole.</p>
+<p>Tacos Trio</p>
+<p>€12.00 3 Large Tacos, homemade, fresh &amp; authentic 100%. You can select your own toppings, gluten free, halal chicken. Choice of meats.</p>
+<p>El Carnitas del Escobar</p>
+<p>€19.50 Extra large burrito made with Santa Maria fresh wrap, Mexican seasoned rice, full of 4 x types of meats: grilled chicken, succulent pork, mexy savoury beef, smoked bacon, red mature grated cheese, red onion, crunch mexican nachos, jalapeños, taco sauce, taco beans &amp; chipotle sauce.</p>
+<p>Bikini Burrito</p>
+<p>€14.00 Mexy Large Bikini Burrito with Mexican Rice, red mature cheese, beef, crunched nachos, taco beans, taco sauce &amp; Jalapeños.</p>
+<p>The “Big Boy” Burrito €19.50 Extra Large Burrito Wrap Toasted with Mexican Rice, Extra Chicken, Extra Beef, Extra Bacon, Extra Grated Cheese, Italian Mixed Salads, Taco Beans, Red Onion, Crunched Nachos, Jalapeños &amp; Chipotle Sauce.</p>
+<p>Sweet Diablo!</p>
+<p>€14.20 Delicious &amp; fresh burrito wrap with spicy shredded chicken, Mexican rice, garlic sauce, red grated cheese, lettuce, jalapenos &amp; sweet chilli sauce.</p>
+<p>Large size. Top quality meats from local farm.</p>
+<p>Wing-it! Burrito</p>
+<p>€14.20 The only large burrito in town that gives you wings.</p>
+<p>Contains boneless wings fried, Mexican rice, red grated cheese, lettuce, red onion, sweet chilli sauce &amp; garlic sauce.</p>
+<p>Grande Quesadillas (v)</p>
+<p>€11.90 A massive flour 12” tortilla toasted to a golden crisp, stuffed to the brim with melted red cheddar cheese, your choice of seasoned filling, fresh cooked meats &amp; a hint of smoky chipotle.</p>
+<p>Folded, sliced &amp; served piping hot with a side of cool sour cream &amp; fresh holy guacamole.</p>
+<p>Choice of meats or</p>
+<p>Pequena Quesadillas (v)</p>
+<p>€7.50 3 x pequena triangle quesadillas with grated cheese &amp; salsa. MEAL COMBOS</p>
+<p>Porky Chip Wrap</p>
+<p>€7.50 12” Large Wrap with tomato &amp; basil base, mexy fried chips, succulent pork carnitas, red grated cheddar, red onion, spring onions, tomatoes, mixed lettuce &amp; garlic sauce.</p>
+<p>Mexican Family Night</p>
+<p>€39.90 2 x Burritos (#No.1: Mexi Rice, Chicken, Cheese, Mixed Salads, Taco Beans, Chipotle; #No.2: Mexi Rice, Beef, Cheese, Mixed Salads, Taco Beans, Taco Sauce), 2 x Tacos (#No.1: Chicken, Cheese, Mixed Salads, Chipotle; #No.2: Beef, Cheese, Mixed Salads, Taco Sauce), 2 x Nachos (#No.1: Cheese Sauce &amp; Jalapenos, #No.2: Guacamole &amp; Salsa), 5 x Drinks (Cola, Pepsi, Fanta, Sprite/7up, Capri Sun).</p>
+<p>Signature Couples Deal</p>
+<p>from €21.90 2 ×large burrito wraps, 2 x cans soft drink &amp; a portion of chips or nachos.</p>
+<p>Burrito Meal</p>
+<p>from €11.90 One large burrito, semi skinned fries, drink &amp; choice of dip.</p>
+<p>Mexy Platter</p>
+<p>€13.50 5 x Chicken Dippers with 5 x Boneless Wings &amp; premium semi skinned fries.</p>
+<p>Spice Box Large</p>
+<p>€9.99 Spice box with shredded chilli chicken, semi skinned fries &amp; choice of sauce.</p>
+<p>Spice-Bag Wrap</p>
+<p>€8.50 Made fresh with Large Tortilla Wrap, Fried Spicy Shredded Chicken, Fried Chips, Fried Peppers &amp; Onions &amp; a selection of sauce/dip.</p>
+<p>Family Feast Bucket</p>
+<p>€25.90 6 x boneless wings, 3 goujons, 4 chicken balls, portion of chilli shredded chicken, chips, garlic dip, 5 x Onion Rings &amp; 2 x Coke Cans.</p>
+<p>Spice Box Small</p>
+<p>€7.00 Spice box with shredded chilli chicken, semi skinned fries &amp; curry dip.</p>
+<p>Fried Chicken Dippers Meal</p>
+<p>€7.99 7 x Large Chicken Dippers &amp; Garlic Sauce.</p>
+<p>Nuggets Meal</p>
+<p>€7.50 6 x chicken nuggets, semi skinned fries &amp; drink.</p>
+<p>Chicken Chip Wrap</p>
+<p>€6.99 Fresh wrap with 2 x chicken goujons, 1 x salad, cheese sauce or garlic sauce, chips inside.</p>
+<p>Chicken Goujons Meal</p>
+<p>€9.90 Meal menu with 4 x chicken goujons, semi skinned fries/chips &amp; a can of drink.</p>
+<p>Chicken Wings Meal</p>
+<p>€9.99 6 x chicken wings - boneless with semi skinned fries &amp; a choice of dip.</p>
+<p>Family Pancake Deal</p>
+<p>€22.00 30 x mini pancakes, 4 sauces, 1 crumb &amp; 4 x drinks (Cola, Fanta, Sprite, Capri Sun).</p>
+<p>Book your table on <a href="https://www.mexychill.ie" target="_blank" rel="noopener noreferrer">www.mexychill.ie</a> Walk-ins also available DIPS and SAUCES Dip Sauce €1.50 Creamy &amp; delicious sauces made specially to season our products.</p>
+<p>Red Cheddar Melted Dip €1.50 Melted cheese sauce. dessert Pancakes €4.90 Crepes €4.99 €7.99 Brownie &amp; Ice Cream €8.50 Brownie &amp; ice cream with choice of toppings. €10.90 Ice Cream from €4.00 Milkshakes from €4.00 DRINKS Jarritos Soda €3.75 370ml bottle of cold authentic Mexican Jarritos soda.</p>
+<p>Cola/Guava/Pineapple/Tamarind/Mandarin/Strawberry Can (330ml) €2.50 Coca Cola/Coke Zero/Sprite/7Up/Fanta Can Hot Chocolate (8oz Cup) €4.50 Red Bull €3.50 Capri Sun €2.00 Lucozade Classic (380ml) €3.50 San Pellegrino Limonata (330ml) €2.50 Monster Ultra, Mango Loco, Classic €3.50 from €3.20 Americano, Cappucino, Large Latte, Espresso Booking a table via mexychill.ie is essential for Christmas Period</p>
+<hr>
+<p class="page-label">Page 94</p>
+<p>15 <a href="https://www.originaltherapies.ie" target="_blank" rel="noopener noreferrer">www.originaltherapies.ie</a> <a href="mailto:info@originaltherapies.ie" target="_blank" rel="noopener noreferrer">info@originaltherapies.ie</a> <a href="tel:+353831506755" style="color:#1d4ed8;font-weight:600;">0831506755</a></p>
+<p>OCCUPATIONAL</p>
+<p>THERAPY</p>
+<p>Experienced OTs delivering home-based and clinic services across Laois.</p>
+<p>We help adults, older adults and children improve safety, independence, and everyday function with clear, practical recommendations.</p>
+<p>Adult Services:</p>
+<p>Paediatric Services:</p>
+<p>Housing Grant Reports (Stairlifts, bathrooms, ramps etc.) Seating Assessments</p>
+<p>Book your appointment today</p>
+<p>Workplace Assessments Handwriting Assessments Sensory Interventions Assistive Technology School Visits</p>
+<hr>
+<p class="page-label">Page 95</p>
+<p>16</p>
+<h3 class="b-head">Community Notices</h3>
+<p>Religious Notes</p>
+<p>DIVINE MERCY CHAPLET Every Sunday at 3pm in the Parish Church.</p>
+<p>ROSARY IN THE CHURCH OF THE ASSUMPTION, THE HEATH Daily 3pm. ROSARY will be recited in Sts.</p>
+<p>Peter and Paul’s Parish Church, every evening at 7pm. VOCATIONS SOCIETY OF ST. JOSEPH Holy Hour, Adoration, and Prayer for Vocations.</p>
+<p>Every Friday at 3pm in the Parish Church.</p>
+<p>LEGION OF MARY invites you to join us every Wednesday at 7:00PM in the Parish Prayer Hall as we come together in prayer and service to Our Lady.</p>
+<p>COMMUNITY PRAYER GROUP Please join us in community prayers every Tuesday at 11:00am via WhatsApp. For further details, please contact Noreen on <a href="tel:+353852689767" style="color:#1d4ed8;font-weight:600;">085-2689767</a> . All are welcome.</p>
+<p>PORTLAOISE GROUP PILGRIMAGE TO LOURDES 23rd-27th August 2027 4nights/5 days Flying direct Dublin to Lourdes &amp; return Lourdes to Knock Airport accompanied by spiritual director. €850 p/p/s Agena Hotel. €200 deposit secures your seat (ideal Christmas gift).</p>
+<p>Options of weekly installments available.</p>
+<p>Limited places.</p>
+<p>Contact John Egan <a href="tel:+353871254841" style="color:#1d4ed8;font-weight:600;">087-1254841</a> or Mary Byrne <a href="tel:+353852829231" style="color:#1d4ed8;font-weight:600;">085- 2829231</a> . EMMANUEL HOUSE CLONFERT DAY OF PRAYER with First Saturday Devotions &amp; Healing Service led by Eddie Stones &amp; Team. Sat.</p>
+<p>Dec. 6th 11am. Please bring packed lunch.</p>
+<p>OUR LADY OF FATIMA 1st Saturday devotions - 5th December - in the Old Vestry in St. Peter &amp; Paul’s Church, Portlaoise at 8.30am and 3.45pm in Holy Rosary Church, Abbeyleix.</p>
+<p>ROSARY AT THE GROTTO – 1st Friday - 4th December at 8pm and</p>
+<p>Sunday 6th December at the Shrine at 2.30pm. RESULTS OF WHIST DRIVE HELD IN PARISH CENTRE ON TUESDAY, 24TH NOVEMBER Top score: Bernie Cahill. 1st Lady: Mary Malone, 2nd Lady: Betty O Neill. 1st Gent: Frank Keenan, 2nd Gent: Tom Jacob. 1st Half: Betty Murphy, 2nd Half: Mary Dunne.</p>
+<p>Tanks to all for your support. Whist continues every Tuesday at 7.30 in the Parish Centre, new players always welcome, lessons available if required;</p>
+<p>Contact <a href="tel:+353868812228" style="color:#1d4ed8;font-weight:600;">086 8812228</a> . ACTIVE RETIREMENT</p>
+<p>Monday 30th. NOV - BOWLS IN ST. MARY’S HALL 2-4pm.</p>
+<p>WEDNESDAY 2ND DECEMBER Exercise with Moez from 3pm in Parish Centre.</p>
+<p>Tursday 3rd. In Sue Ryder centre Kilminchy cards and chat from 3pm new members welcome to any/all for further information contact Maria at <a href="tel:+353879187157" style="color:#1d4ed8;font-weight:600;">087-9187157</a></p>
+<p>BRIDGE BALLYROAN in the Sue Ryder Centre, Ballyroan, every Tursday at 7.20pm. New members welcome.</p>
+<p>Contact <a href="tel:+353871258734" style="color:#1d4ed8;font-weight:600;">087 1258734</a> . LINE DANCING - all are welcome to join us Tursdays 8pm Seanchistin, Ballyfin, R32AY99 with gentle exercise to the best of music.</p>
+<p>Ph Maureen <a href="tel:+353876482038" style="color:#1d4ed8;font-weight:600;">0876482038</a> / <a href="mailto:seanchistin@gmail.com" target="_blank" rel="noopener noreferrer">seanchistin@gmail.com</a> WEDNESDAY SINGERS CHOIR Do you enjoy singing, making new friends and having a cuppa and chat – if so come along on the Wednesday Singers Choir at Treo Nua Community Centre, Harpers Lane.</p>
+<p>Wednesday mornings 11am-12.30pm. Open to all.</p>
+<p>LAOIS CO. BRIDGE CLUB PORTLAOISE New members welcome and also recruiting Beginners – lessons will be given – Bridge takes place Wednesday MORNINGS, contact William <a href="tel:+353870929898" style="color:#1d4ed8;font-weight:600;">087-0929898</a> . CÉILÍ AND SET DANCES All are welcome to join us Wednesdays at 8pm at Seanchistin, Irey, Ballyfin R32AY99 to dance our native céilí and set dances in a relaxed and inclusive environment at a gentle pace - beginners very welcome - come alone or bring a partner.</p>
+<p>Further details Maureen <a href="tel:+353876482038" style="color:#1d4ed8;font-weight:600;">0876482038</a> or <a href="mailto:seanchistin@gmail.com" target="_blank" rel="noopener noreferrer">seanchistin@gmail.com</a>.</p>
+<p>FOURTH WALL LAOIS THEATRE GROUP seeking Actors/Actresses all Also looking for Backstage People.</p>
+<p>Contact Kevin: <a href="tel:+353879614235" style="color:#1d4ed8;font-weight:600;">087-9614235</a> – follow us on Facebook.</p>
+<p>An ideal group to be part of performing in various theatres around Ireland including the Dunamaise Arts Centre.</p>
+<p>HEARING AID LOST in Portlaoise. If found, Contact <a href="tel:+353873951925" style="color:#1d4ed8;font-weight:600;">087-3951925</a> . PORTLAOISE TIDY TOWNS NEW VOLUNTEERS are always welcome. if you would like to meet new people and enjoy the outdoors why not join us on Saturday mornings 9am in Lyster Square opposite Mulhalls Supervalu. “love where you live”. SEAN DOYLE LIGHT ENGINEERING, BALLACOLLA Call <a href="tel:+353872068972" style="color:#1d4ed8;font-weight:600;">087-2068972</a> | seandoylelightengineering.</p>
+<p>Clothesline poles, rotary clotheslines, winders, pulleys, sawhorses, bicycle stands.</p>
+<p>PORTLAOISE COMMUNITY CHESS CLUB meet every Saturday in the Portlaoise Library between 1 p.m. and 4 p.m. open to all ages.</p>
+<p>We welcome beginners and experienced chess players.</p>
+<p>Tere is no money involved and chess sets are provided in the library. 16</p>
+<hr>
+<p class="page-label">Page 96</p>
+<p>17</p>
+<p>IN LOVING MEMORY OF</p>
+<p>PATRICK (PADDY) CONNOLLY</p>
+<p>Stradbally Rd., Portlaoise. Whose 1st Anniversary occurs December 1st 2026. Paddy’s 1st Anniversary Mass will be celebrated in Sts Peter &amp; Paul’s Church, Portlaoise on</p>
+<p>Saturday 5th December 2026 at 6.30pm. Tefamily of the late Paddy Connolly would like to express our sincere appreciation to all those who sympathised with us on our sad loss.</p>
+<p>To Fr. Tom O’Reilly SSC for his very meaningful Mass and Msgr John Byrne P.P. Fr. Liam Merrigan P.P. Monasterevin, and Fr. Simon Jin who made many calls to Dad in his final weeks.</p>
+<p>To the doctors and nurses and staff of Portlaoise Regional Hospital for all their care and compassion during his illness.</p>
+<p>To Dr. Robert Lawlor and the staff of the Cedar Clinic who cared for him over the years.</p>
+<p>To his carers Steven, Michael, Emma who were fantastic to Dad.</p>
+<p>To Hughes Pharmacy for always doing their best for Dad for over 50 years.</p>
+<p>To Matthew Keegan Funeral Director who carried his duties with compassion and a dignified manner.</p>
+<p>To Heather Fogarty for her beautiful singing enriching Dad’s funeral Mass.</p>
+<p>To Portlaoise GAA Club for the Guard of Honour.</p>
+<p>He would have appreciated it and we thank you for this gesture.</p>
+<p>As it is impossible to thank everyone individually please accept this acknowledgement as a token of our heartfelt thanks.</p>
+<p>Te Holy Sacrifice of the Mass has been offered for your intentions.</p>
+<p>May Paddy Rest in Peace</p>
+<p>Our Prayers are asked for those who recently died Mary Clarken (née Egan) Mosse Lane, Dublin Rd, Portlaoise Nicholas (Nick) Sweeney Dublin 24 late of Portlaoise Patrick (Patsy) Heffernan Brockera, Ballyfin Kennelly Mary (née Dooley) Vesey Hill, Abbeyleix</p>
+<p>Christmas</p>
+<p>Memorials</p>
+<p>IN LOVING MEMORY OF</p>
+<p>TOM &amp; JULIA</p>
+<p>BALDWIN</p>
+<p>Ballymaddock, Stradbally. Tose we love don’t go away Tey walk beside us every day Each of us in our ownway Have special thoughts of you today.</p>
+<p>Also remembering their son Seán and daughter Maureen at this time.</p>
+<p>Remembered with love from all their family.</p>
+<p>May they Rest in Peace</p>
+<p>The Link Up office is currently taking bookings for Christmas Memorials N.B. PLEASE NOTE as the Link Up is now collated externally: ALL MEMORIALS MUST BE RECEIVED BY 5PM THURSDAY DECEMBER 10TH for inclusion in the Christmas edition of the Link Up (December 20th) this will be the last Link Up of 2026. The First Link Up of 2027 will be Sunday January 10th.</p>
+<p>Thank you for your support and co-operation.</p>
+<hr>
+<p class="page-label">Page 97</p>
+<p>18</p>
+<p>IN LOVING MEMORY OF</p>
+<p>TOM SCULLY</p>
+<p>Ballyfin Road. Portlaoise. 3rd Anniversary - 26th November 2026.</p>
+<p>Anniversary Mass in St. Peter &amp; Pauls Church on</p>
+<p>Sunday 29th November at 11:15am. Will those who think of Tom today a little prayer to Jesus say.</p>
+<p>Always remembered by your loving wife Brenda &amp; Family - Brian, Kathryn, Philip, Tommy, Son-in-law John, daughters-in-law Jackie, Gemma &amp; Niamh, grandchildren Ryan, Charlie, Faye, Ruby, Sadie, and Harry, extended family &amp; friends.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Tom</p>
+<p>IN LOVING MEMORY OF</p>
+<p>GEORGE</p>
+<p>GALLAGHER</p>
+<p>San Miguel, Mosse Lane, Portlaoise. 1st Anniversary - 27th November 2026. Always remembered by his brother Frank and sister Mary.</p>
+<p>May George Rest in Peace</p>
+<p>IN LOVING MEMORY OF</p>
+<p>WILLIAM</p>
+<p>(WILLARD)</p>
+<p>DOWNEY</p>
+<p>Formerly 8 Triogue Place, Portlaoise. 9th Anniversary - 4th December 2026 . Mass at 10am Friday Dec. 4th.</p>
+<p>Will those who think of Willard today, A little prayer to Jesus say.</p>
+<p>Tinking of you always, your good friend Andy.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Bill</p>
+<p>IN LOVING MEMORY OF</p>
+<p>KEVIN YOUNG</p>
+<p>St Brigids Place, Portlaoise. 8th anniversary occurs on 28th November.</p>
+<p>Not a day goes by that you are not in our thoughts.</p>
+<p>Forever loved, sadly missed, and always remembered by your family and friends.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Kevin</p>
+<p>IN LOVING MEMORY OF</p>
+<p>KEVIN YOUNG</p>
+<p>34St. Brigid’s Place, Portlaoise and formerly Derreen, Cloneygowan, Co. Offaly. 8th Anniversary occurs 29th November 2026.</p>
+<p>Anniversary Mass will be celebrated in Sts. Peter &amp; Paul’s Parish Church,</p>
+<p>Saturday 28th November at 6:30pm. Eight years have passed since you left us in November, Treasured memories still fill our hearts, Fond times we all remember.</p>
+<p>Eight years away from home you are, and missed dearly every day, to have one last minute to sit with you, “I love you”, I would say.</p>
+<p>Tinking of you always, from Rosie, Marc, Nicole, Lauren, Oisín, Fionn.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Kevin</p>
+<p>IN LOVING MEMORY OF</p>
+<p>NOREEN CONROY</p>
+<p>11 Roselawn, Portlaoise. 15th Anniversary - 30th November 2026.</p>
+<p>Anniversary Mass will be celebrated in Sts. Peter &amp; Paul’s Parish Church</p>
+<p>Saturday 28th November at 6.30pm. Remembering also at this time Noreen’s father Michael and Mother Hannah, and also Stephen and Pauline (Polly) Conroy, Marian Avenue.</p>
+<p>From John, Kathy, Jennifer &amp; Jack Conroy and Hazel and grandchildren Robyn &amp; &amp; Aoife</p>
+<p>JAMES O’DONOVAN</p>
+<p>Oola, Limerick. (27th November). His wife Kathleen and Kathleen’s sister Bríd Herbert and her brother Bob Nash. From Kathy, John, James, Margaret and Willie.</p>
+<p>May They Rest in Peace</p>
+<hr>
+<p class="page-label">Page 98</p>
+<p>19</p>
+<p>ACKNOWLEGEMENT AND</p>
+<h3 class="b-head">MONTHS MIND</h3>
+<p>IN LOVING MEMORY OF</p>
+<p>HENRY (HAR)</p>
+<p>FINGLETON</p>
+<p>Munny, Stradbally Who passed away on October 30th 2026. Har’s Months Mind will be celebrated in Church of the Holy Cross, Ratheniska on</p>
+<p>Sunday 6th December at 10am. We the family of Har would like to extend our sincere thanks to relations, friends and neighbours who supported us over the past few months, those who attended Dad’s wake, funeral Mass and burial, who sent Mass cards and messages of condolences.</p>
+<p>A special word of thanks to Dr Sharma’s team and all the staff on the Emo Court ward MRHP and the staff of the T.C.U. Abbeyleix who cared for dad during his short illness.</p>
+<p>To Sonya and the palliative care team, night nurses, Sandra PHN and Filip Dad’s carer, your care was a support to us all and is much appreciated.</p>
+<p>Tank you to the staff of Stradbally Medical Practice and Stradbally Pharmacy.</p>
+<p>To the Portlaoise 10am choir for your lovely hymns that made Dad’s funeral Mass so meaningful.</p>
+<p>Tank you to Mons John Byrne and Fr. Caoimhín O’Rourke for concelebrating the Mass.</p>
+<p>Also to Fr. Kelly for your visits and kindness.</p>
+<p>Tanks to Park Ratheniska GAA Club and Abbeyleix Golf Club for your guard of honour for Dad.</p>
+<p>We are so grateful to you all. Sincere thanks to Richard &amp; John and Comerford’s funeral directors for the respect and kindness shown throughout the funeral celebrations.</p>
+<p>Tank you to Bosco and team for providing the refreshments in the hall afterwards.</p>
+<p>It would be impossible to thank everyone individually, please accept this acknowledgement as a token of our appreciation.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Dad x</p>
+<p>IN LOVING MEMORY OF</p>
+<p>RITA COSTIGAN</p>
+<p>23 Carrick Hill, Portlaoise. Whose second anniversary occurs on November 29th.</p>
+<p>Teworld moves on, the seasons change, and another year passes without you.</p>
+<p>Love has a memory that time cannot erase.</p>
+<p>You remain in the smallest details of our lives, in familiar places, in conversations, in laughter and in the quiet moments when we wish you were here.</p>
+<p>Two years without you, and a lifetime of loving you.</p>
+<p>Love always Jackie, Marita and Mark, Michelle and David.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Rita</p>
+<p>IN LOVING MEMORY OF</p>
+<p>PAT DWYER</p>
+<p>20 Grenville, Dublin Road, Portlaoise. 7th Anniversary - 28th November 2026. Gone are the days we used to share But in our hearts, you are always there.</p>
+<p>Tegates of memory will never close. We miss you more than anybody knows.</p>
+<p>With tender love and deep regret, We who loved you will never forget.</p>
+<p>Fondly remembered always by Joan, Martina, Paul, Isabel, extended family and friends.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Pat</p>
+<p>IN LOVING MEMORY OF</p>
+<p>MARGARET BERGIN</p>
+<p>Mill House, Boley, Abbeyleix. 4th Anniversary occurs 30th November 2026.</p>
+<p>Anniversary Mass will be celebrated in St. Brigid’s Church, Shanahoe on</p>
+<p>Sunday 29th November at 12.15pm. If we could have one wish come true We’d wish for one more day with you To hear your laugh, to see your smile To hold you close just for a while Four years have passed but still we find You’re in our hearts and on our minds No words can sayhow much we care Or how we wish you were still here.</p>
+<p>Sadly missed, loved and remembered by her loving husband Jimmy, sons James, John and Owen, extended family and friends.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Margaret</p>
+<hr>
+<p class="page-label">Page 99</p>
+<p>20</p>
+<p>IN LOVING MEMORY OF</p>
+<p>JEAN</p>
+<p>FITZPATRICK</p>
+<p>Te Hermitage, Portlaoise. Remembering with much love our dearest Jean on this her 2nd Anniversary 28th November 2026. 1 earth, 7 seas, 7 continents, 196 countries, 7 billion people and I was lucky enough to find you.</p>
+<p>Two souls don&#x27;t find each other simply by accident.</p>
+<p>My soul chose yours; it saw you and it kind of went “oh, there you are, I&#x27;ve been looking for you”. Imagine finding both love and friendship in one person.</p>
+<p>You were my right and my left, my reason and my way, my morning and my night.</p>
+<p>When you smiled, the stars sparkled, the moon glowed, and the sun shone.</p>
+<p>Teuniverse knew how rare you were. You were pure love.</p>
+<p>Some people are just born, walking the earth shining their love on everything they touch.</p>
+<p>All the love you created is still here. All the memories are still here.</p>
+<p>You live on in the hearts of everybody you have touched and nurtured while you were here.</p>
+<p>Being loved by you was one of the most special things about me and the thing I am most proud of.</p>
+<p>But the end came too fast. You had so much life left to live.</p>
+<p>So many sunrises to wake up to, so many memories to make, so much more love to give.</p>
+<p>It will forever break our hearts that you didn&#x27;t get that time.</p>
+<p>And we needed more time too, more time to memorise every inch of your face and more time listening to the sound of your laugh.</p>
+<p>We needed a thousand more tomorrow&#x27;s and a thousand more I love you’s.</p>
+<p>And we are not done loving you, we will carry you in our hearts until there are no more days left to us.</p>
+<p>We were blessed to have someone who made saying goodbye so hard.</p>
+<p>If there is something after this, know that I will meet you there because no distance can separate what is bound by eternity, no time can fade what is written in the stars.</p>
+<p>Some souls are meant to find each other, over and over again.</p>
+<p>You will forever be my always. And even though you didn&#x27;t make it to the end of our story, I will always have the corner folded down on your page because it was my favourite. &quot;In God’s presence is fullness of Joy” Loved always Billy, Carol, Kenneth, Gerard &amp; James Also at this time we remember our much loved Aunts Phyllis 2025, Mary 2026.</p>
+<p>May they Rest in Peace</p>
+<p>FIRST ANNIVERSARY REMEMBRANCE</p>
+<p>IN LOVING MEMORY OF</p>
+<p>DAVID MULHARE</p>
+<p>Sheffield, Portlaoise, who died on 26th November 2025.</p>
+<p>Anniversary Mass will take place in St. Peter and Paul’s</p>
+<p>Church on Saturday, 28th November at 6.30pm. A smile for all, a heart of gold, Tevery best this world could hold, Never selfish, always kind, Tose are the memories you left behind.</p>
+<p>Sadly missed by his loving wife Margaret</p>
+<p>and all his family, extended family and friends.</p>
+<p>May David Rest in Peace</p>
+<p>IN LOVING MEMORY OF</p>
+<p>FINGLETON</p>
+<p>Ratheniska, Stradbally, Co. Laois. 1st Anniversary occurs 8th December 2026.</p>
+<p>Anniversary Mass will be celebrated in Church of the Holy Cross, Ratheniska on</p>
+<p>Sunday 6th December at 10am. We hold you close within our hearts And there you shall remain, To walk with us throughout our lives, Until we meet again.</p>
+<p>So rest in peace dear loved one And thanks for all you’ve done We pray that God has given you, Tecrown you’ve truly won.</p>
+<p>Lovingly remembered by all his family and friends.</p>
+<p>Tefamily of Fr. Jim Fingleton would like to thank you most sincerely for your kind expression of sympathy at the time of Fr. Jim’s death.</p>
+<p>Your kindness and thoughtfulness meant so much to us.</p>
+<p>Te Holy Sacrifice of the Mass has been offered for your intentions.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Fr. Jim</p>
+<hr>
+<p class="page-label">Page 100</p>
+<p>21</p>
+<p>IN LOVING MEMORY OF</p>
+<p>CATHERINE</p>
+<p>QUIGLEY</p>
+<p>Rockdale, Mountrath Rd. Portlaoise. 4th Anniversary away from Home occurs 24th November ‘26.</p>
+<p>Anniversary Mass will be celebrated in Sts. Peter &amp; Paul’s Parish Church on</p>
+<p>Sunday 29th November at 10am. I’m closer than I ever was, I’m there inside your heart, I’m with you when you greet each day, And while the sun shines bright, I’m there to share the sunsets too, I’m with you every night.</p>
+<p>Sadly missed, loved and dearly remembered by her loving husband Kevin, daughters Selene and Siobhán, son Ronán and Noreen.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Catherine</p>
+<p>IN LOVING MEMORY OF</p>
+<p>ANTHONY WALSH</p>
+<p>Te Heath, Portlaoise. 3rd Anniversary - 5th December 2026.</p>
+<p>Anniversary Mass will be celebrated in Te Heath Church on Sunday, 6th December at 9.30am. In our hearts your memory lingers, Sweetly tender, fond and true, Tere is not a day dear Anthony, Tat we do not think of you.</p>
+<p>Sadly missed by his wife Irene, daughters Ellen, Laura &amp; son Tony.</p>
+<p>Always in our hearts and never forgotten.</p>
+<h3 class="b-head">Rest In Peace</h3>
+<p>Anthony</p>
+<p>IN LOVING MEMORY OF A SPECIAL MUM AND GRAN</p>
+<p>ALICE HILLIARD</p>
+<p>63 Marian Avenue Portlaoise – 14th year away from home.</p>
+<p>AND HER HUSBAND</p>
+<p>JIMMY HILLIARD</p>
+<p>On his 7th Birthday away from home. Our love is forever and although we are apart, Our love only grows stronger, deep within our hearts.</p>
+<p>Sadly missed by her son Noel, daughter Elizabeth, son-in-law Diarmuid, grandchildren Faith, Brooke, Jennifer, Nicole, Bernard, Rebecca and their partners, great-grandchildren and Alice’s brother Andrew.</p>
+<p>May They Rest in Peace</p>
+<h3 class="b-head">MONTHS MIND</h3>
+<p>REMEMBRANCE</p>
+<p>IN LOVING MEMORY OF</p>
+<p>FINT DUFF</p>
+<p>Rathnamanagh, Portlaoise, Co. Laois.</p>
+<h3 class="b-head">Months Mind</h3>
+<p>Mass for Fint in Te Heath Church Saturday the 5th of December at 1pm. Sheila and family would like to express our sincere and heartfelt gratitude to all those who sympathised with us on the recent loss of Fint.</p>
+<p>We would also like to thank Clonad GAA for their help with traffic management at the wake, the food, and the touching guard of honour on the day of the funeral.</p>
+<p>It was a lovely tribute to Fint. Renditions of some of Fint’s favourite songs and fitting hymns.</p>
+<p>Tanks also to Monsignor John, Fr. Simon, and Fr. Tom Lalor for celebrating the funeral Mass.</p>
+<p>We wish to acknowledge John Moloney Funeral Directors for their professional and compassionate care in giving Fint a dignified and fitting farewell.</p>
+<p>And neighbours who helped with everything, from cleaning, bringing food, to providing continuous tea and coffee.</p>
+<p>It is impossible to thank everyone individually, but please know we appreciated every expression of condolence, all your sympathy, and Mass cards.</p>
+<p>Also, a special mention to Laois Pharmacy, Cedar Clinic, and Nurse Elaine for all their support over the years.</p>
+<p>Te Holy Sacrifice of the Mass will be offered for your intentions.</p>
+<p>May Fint’s soul Rest in Peace</p>
+<p>IN LOVING MEMORY OF</p>
+<p>ELEANOR WALSH</p>
+<p>Capoley Lane, Portlaoise. 14th Anniversary occurs 3rd December 2026. &quot;Tebest way to feel better is to make someone else feel good&quot; - Eleanor Walsh Dearly missed by all her loving family and friends.</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Eleanor</p>
+<hr>
+<p class="page-label">Page 101</p>
+<p>22 Special Memorial Stationery For Your Loved One Special Memorial Stationery Special Memorial For Your Loved One Stationery For Your Loved One Special Memorial Stationery For Your Loved One Clonminam Business Park Portlaoise, Co. Laois <a href="tel:+353578634050" style="color:#1d4ed8;font-weight:600;">057 86 34050</a> <a href="mailto:info@mochuaprint.ie" target="_blank" rel="noopener noreferrer">info@mochuaprint.ie</a> <a href="https://www.mochuaprint.ie" target="_blank" rel="noopener noreferrer">www.mochuaprint.ie</a> IN LOVING MEMORY OF PASCHAL FARRELL 56St. Brigid’s Place, Portlaoise. 50th Anniversary occurs on the 1st December 2026. Fifty years have passed since you went away, in our hearts you’re here every day.</p>
+<p>A loving son, a brother so dear, Your memory grows stronger with every year. /T_hough heaven holds you far away, we miss your smile more than words can say.</p>
+<p>Not a day goes by that we don’t think of you, our love remains forever true.</p>
+<p>Until we meet again someday in Heaven above, where we’ll never part.</p>
+<p>You’ll live forever in our hearts. Sadly missed and remembered by his loving dad, brothers and sister, sisters-in- law, nieces, nephews and extended family.</p>
+<p>Also remembering his Mam at this time. May they Rest in Peace</p>
+<hr>
+<p class="page-label">Page 102</p>
+<p>23 SAFEGUARDING All safeguarding statements and policies can be viewed on our website and our Church Porches.</p>
+<p>Diocesan Designated Liaison Person Michelle Hughes <a href="mailto:safeguarding@kandle.ie" target="_blank" rel="noopener noreferrer">safeguarding@kandle.ie</a></p>
+<p>This week Masses for the Dead List</p>
+<p>will be celebrated on:</p>
+<p>Monday at 7.30am</p>
+<p>Wednesday at 7.30pm</p>
+<p>Friday at 7.30am.</p>
+<hr>
+<p class="page-label">Page 103</p>
+<p>DUNKEEN OIL OUR LOCAL OIL DISTRIBUTOR OIL TANK REPLACEMENTS SAFE RELIABLE PROFESSIONALLY INSTALLED Upgrade to a new, compliant oil tank with Dunkeen Oil.</p>
+<p>We make the process simple and hassle-free.</p>
+<p>BE WINTER READY* TO ORDER YOUR HEATING OIL, CALL US TODAY FAST, EFFICIENT &amp; FRIENDLY SERVICE <a href="https://www.dunkeenoil.ie" target="_blank" rel="noopener noreferrer">www.dunkeenoil.ie</a> DUNKEEN OIL YOUR LOCAL OIL DISTRIBUTOR Oil Tank Replacement Service GAS &amp; AIR TO WATER CUSTOMERS - Oil / Oil Tank Removal Service Call us today! <a href="tel:+353578662777" style="color:#1d4ed8;font-weight:600;">057 8662777</a></p>
+<p>DUNKEEN OIL DEPOT MOUNTMELICA, PORLADS FULL TANK INSTALLATION OLD TANK REMOVAL SERVICE KEEP YOUR HOME SAFE &amp; EFFICIENT HEATING OIL DELIVERIES 6 DAYS A WEEK MARCUS OFFICE <a href="tel:+353862904029" style="color:#1d4ed8;font-weight:600;">086 290 4029</a> <a href="tel:+353578662777" style="color:#1d4ed8;font-weight:600;">057 866 2777</a> <a href="https://www.dunkeenoil.ie" target="_blank" rel="noopener noreferrer">www.dunkeenoil.ie</a> Mochua Print &amp; Design | <a href="https://www.mochuaprint.ie" target="_blank" rel="noopener noreferrer">www.mochuaprint.ie</a></p>
+<hr></div>
+      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+    </div>
+
+    <section class="parish-section">
+      <h2 class="section-heading">Other KILDARE AND LEIGHLIN Parishes</h2>
+      <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonegal"><a class="parish-link" href="clonegal.html" target="_blank" rel="noopener noreferrer">Clonegal</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kildare"><a class="parish-link" href="kildareparish.html" target="_blank" rel="noopener noreferrer">Kildare</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portarlington"><a class="parish-link" href="portarlington.html" target="_blank" rel="noopener noreferrer">Portarlington</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li><li class="parish-item" data-name="tullow"><a class="parish-link" href="tullow.html" target="_blank" rel="noopener noreferrer">Tullow</a></li></ul>
+    </section>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Parish Press</span>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // PDF fullscreen shortcut (the browser's own PDF viewer already
+    // supplies page number / zoom / print controls inside the iframe).
+    (function () {
+      var wrap = document.getElementById('pdf-frame-wrap');
+      var btn = document.getElementById('pdf-fullscreen-btn');
+      if (!wrap || !btn) return;
+      btn.addEventListener('click', function () {
+        try {
+          if (wrap.requestFullscreen) {
+            wrap.requestFullscreen();
+          } else if (wrap.webkitRequestFullscreen) {
+            wrap.webkitRequestFullscreen();
+          }
+        } catch (e) {}
+      });
+    })();
+
+    
+    (function () {
+      function activateWrap(wrap) {
+        if (!wrap) return;
+        wrap.classList.add('is-native-pdf');
+        var iframe = wrap.querySelector('iframe');
+        if (iframe) {
+          iframe.setAttribute('hidden', '');
+          try { iframe.removeAttribute('src'); } catch (e) {}
+        }
+      }
+
+      document.querySelectorAll('.pdf-frame-wrap').forEach(activateWrap);
+
+      var standalone = document.querySelector('iframe.pdf-frame');
+      if (standalone && !standalone.closest('.pdf-frame-wrap')) {
+        document.body.classList.add('is-native-pdf');
+        standalone.setAttribute('hidden', '');
+        try { standalone.removeAttribute('src'); } catch (e) {}
+      }
+
+      if (!document.querySelector('script[src="/assets/pdf-inpage-viewer.js?v=20261130a"]')) {
+        var s = document.createElement('script');
+        s.src = '/assets/pdf-inpage-viewer.js?v=20261130a';
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+    })();
+
+
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-panel');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+
+    (function () {
+      const ocrPanel = document.getElementById('ocr-panel');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      const parishFilter = document.getElementById('parish-filter');
+      const parishItems = Array.from(document.querySelectorAll('.parish-item'));
+      const parishEmpty = document.getElementById('parish-empty');
+      if (!ocrPanel || !ocrSearch) return;
+      const originalOcrHtml = ocrPanel.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+
+      function escapeRegExp(text) {
+        const specials = new Set(['\\', '^', '$', '.', '|', '?', '*', '+', '(', ')', '[', ']', '{', '}']);
+        return Array.from(text).map((ch) => specials.has(ch) ? `\\${ch}` : ch).join('');
+      }
+
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        const target = ocrMatches[idx];
+        target.classList.add('search-active');
+        const details = target.closest('details.parish-block');
+        if (details) details.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function updateMatchUi() {
+        if (!matchCount || !prevMatchBtn || !nextMatchBtn) return;
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} / ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+
+      function applyOcrSearch(query) {
+        ocrPanel.innerHTML = originalOcrHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrPanel, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) {
+            nodes.push(node);
+          }
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) {
+            return;
+          }
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match = null;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            }
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          }
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrPanel.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+
+      ocrSearch.addEventListener('input', function (event) {
+        applyOcrSearch(event.target.value.trim());
+      });
+      clearSearch.addEventListener('click', function () {
+        ocrSearch.value = '';
+        applyOcrSearch('');
+        ocrSearch.focus();
+      });
+      prevMatchBtn.addEventListener('click', function () {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', function () {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && ocrMatches.length) {
+          event.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+
+      if (parishFilter) {
+        parishFilter.addEventListener('input', function (event) {
+          const term = event.target.value.trim().toLowerCase();
+          let visibleCount = 0;
+          parishItems.forEach((item) => {
+            const name = (item.dataset.name || '').toLowerCase();
+            const matches = !term || name.includes(term);
+            item.hidden = !matches;
+            if (matches) {
+              visibleCount += 1;
+            }
+          });
+          if (parishEmpty) {
+            parishEmpty.hidden = visibleCount !== 0;
+          }
+        });
+      }
+      if (parishEmpty) {
+        parishEmpty.hidden = parishItems.length === 0 ? false : true;
+      }
+
+      updateMatchUi();
+    })();
+
+    // ── View Counter (localStorage) ──────────────────────────────────
+    (function() {
+      var key = 'ph_views_' + location.pathname;
+      var weekKey = 'ph_views_week';
+      var now = new Date();
+      var weekId = now.getFullYear() + '-W' + String(Math.ceil((now - new Date(now.getFullYear(),0,1)) / 86400000 / 7)).padStart(2,'0');
+      try {
+        var views = JSON.parse(localStorage.getItem(key) || '{}'  );
+        if (views.week !== weekId) { views = { week: weekId, count: 0 }; }
+        views.count += 1;
+        localStorage.setItem(key, JSON.stringify(views));
+        // Update total weekly views across all pages
+        var total = JSON.parse(localStorage.getItem(weekKey) || '{}'  );
+        if (total.week !== weekId) { total = { week: weekId, count: 0 }; }
+        total.count += 1;
+        localStorage.setItem(weekKey, JSON.stringify(total));
+        var el = document.getElementById('view-count');
+        if (el) el.textContent = total.count;
+      } catch(e) {}
+    })();
+
+    // ── Self-Check: Is this week's bulletin available? ───────────────
+    (function() {
+      var generated = document.querySelector('.meta');
+      if (!generated) return;
+      var text = generated.textContent || '';
+      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) {
+        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
+        if (match) match = [null, match[3], match[2], match[1]];
+      }
+      if (!match) return;
+      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
+      var now = new Date();
+      var daysSince = Math.floor((now - bulletinDate) / 86400000);
+      if (daysSince > 8) {
+        var banner = document.createElement('div');
+        banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
+        var page = document.querySelector('.page');
+        if (page) page.insertBefore(banner, page.firstChild);
+      }
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+    
+    (function () {
+      // Read the page index lazily: this script runs before the
+      // #parish-page-index JSON later in the body exists, so reading it now
+      // would leave every PDF jump with an empty index.
+      var index = null;
+      function pageIndex() {
+        if (index) return index;
+        index = {};
+        var node = document.getElementById('parish-page-index');
+        if (node) {
+          try { index = JSON.parse(node.textContent || '{}') || {}; } catch (e) {}
+        }
+        return index;
+      }
+      function reduceMotion() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+      function norm(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+      }
+      function coreName(s) {
+        return String(s || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+      }
+      function scrollBoxTo(box, el) {
+        if (!box || !el) return false;
+        var br = box.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        var top = box.scrollTop + (er.top - br.top) - 8;
+        if (box.scrollTo) {
+          box.scrollTo({ top: Math.max(0, top), behavior: reduceMotion() ? 'auto' : 'smooth' });
+        } else {
+          box.scrollTop = Math.max(0, top);
+        }
+        return true;
+      }
+      function slugOf(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      }
+      function findOcr(box, name) {
+        if (!box) return null;
+        var wanted = [norm(name), norm(coreName(name))];
+        var nodes = box.querySelectorAll('.ocr-parish-masthead, [id^="ocr-parish-"]');
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var label = el.getAttribute('data-parish-name') || ((el.querySelector('.ocr-parish-name') || el).textContent || '');
+          var got = norm(label);
+          if (wanted.indexOf(got) >= 0 || wanted.indexOf(norm(coreName(label))) >= 0) return el;
+        }
+        // The search box rebuilds #ocr-panel innerHTML, so fall back to the
+        // masthead id the layout writes (ocr-parish-<slug>).
+        var byId = box.querySelector('#ocr-parish-' + slugOf(name))
+          || box.querySelector('#ocr-parish-' + slugOf(coreName(name)));
+        return byId || null;
+      }
+      function flashLanding(el) {
+        if (!el || !el.classList) return;
+        el.classList.remove('az-landed');
+        void el.offsetWidth;
+        el.classList.add('az-landed');
+        window.setTimeout(function () { el.classList.remove('az-landed'); }, 1800);
+      }
+      function landInBox(box, el) {
+        // Move the box instantly (one smooth animation only — a second one on
+        // the same scroll chain used to be cancelled halfway, which left the
+        // reader in the middle of another parish), then bring the box itself
+        // on screen, then re-check because zoom/fonts can reflow the text.
+        var br = box.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        box.scrollTop = Math.max(0, box.scrollTop + (er.top - br.top) - 8);
+        showBox(box);
+        var tries = 0;
+        (function settle() {
+          if (tries++ > 6) return;
+          var b2 = box.getBoundingClientRect();
+          var e2 = el.getBoundingClientRect();
+          var off = Math.round(e2.top - b2.top - 8);
+          if (Math.abs(off) > 3) box.scrollTop = Math.max(0, box.scrollTop + off);
+          window.setTimeout(settle, 150);
+        })();
+        flashLanding(el);
+      }
+      function pageFor(name) {
+        var map = pageIndex();
+        if (map[name]) return map[name];
+        var n = norm(name);
+        var keys = Object.keys(map);
+        for (var i = 0; i < keys.length; i++) {
+          if (norm(keys[i]) === n || norm(coreName(keys[i])) === n || n === norm(coreName(keys[i]))) {
+            var val = map[keys[i]];
+            if (typeof val === 'number') return val;
+          }
+        }
+        return 0;
+      }
+      function showBox(box) {
+        // The jump happens inside the locked box, so make sure the box itself
+        // is on screen first or a phone reader sees nothing move. Leave room
+        // for the sticky search bar when a term is typed, otherwise it covers
+        // the parish header the reader just asked for.
+        if (!box || !box.getBoundingClientRect) return;
+        var r = box.getBoundingClientRect();
+        var h = window.innerHeight || document.documentElement.clientHeight || 0;
+        var sticky = document.querySelector('.ocr-sticky-chrome.is-searching');
+        var pad = sticky ? Math.round(sticky.getBoundingClientRect().height) + 8 : 0;
+        if (r.top < pad || r.top > h - 120) {
+          window.scrollTo({
+            top: Math.max(0, (window.scrollY || window.pageYOffset || 0) + r.top - pad),
+            behavior: reduceMotion() ? 'auto' : 'smooth',
+          });
+        }
+      }
+      function jumpPdf(names) {
+        var pages = document.querySelector('.pdf-inpage-pages');
+        if (!pages) return false;
+        for (var i = 0; i < names.length; i++) {
+          var page = pageFor(names[i]);
+          if (!page) continue;
+          showBox(pages);
+          /* Lazy mega: slots after page 1 do not exist yet. Still start the
+             jump — the viewer loads the mega and scrolls when the slot lands. */
+          if (window.parishPressScrollPdfToPage) {
+            window.parishPressScrollPdfToPage(page);
+            return true;
+          }
+          var slot = pages.querySelector('[data-page="' + page + '"]');
+          if (!slot) continue;
+          scrollBoxTo(pages, slot);
+          return true;
+        }
+        return false;
+      }
+      function jumpOcr(names) {
+        var ocr = document.getElementById('ocr-panel') || document.getElementById('ocr-text');
+        if (!ocr) return false;
+        for (var i = 0; i < names.length; i++) {
+          var hit = findOcr(ocr, names[i]);
+          if (!hit) continue;
+          landInBox(ocr, hit);
+          return true;
+        }
+        return false;
+      }
+      function jump(target, names, tries) {
+        var done = target === 'pdf' ? jumpPdf(names) : jumpOcr(names);
+        // PDF.js paints page slots as it streams, so the slot may not exist
+        // for a second or two after load; the OCR panel is rebuilt whenever a
+        // search is cleared. Retry briefly instead of failing silently.
+        if (!done && (tries || 0) < 12) {
+          window.setTimeout(function () { jump(target, names, (tries || 0) + 1); }, 400);
+        }
+      }
+      function namesOf(btn) {
+        var raw = btn.getAttribute('data-az-names') || btn.getAttribute('data-parish-name') || '';
+        var out = [];
+        raw.split('|').forEach(function (part) {
+          var name = String(part || '').trim();
+          if (name) out.push(name);
+        });
+        return out;
+      }
+      document.addEventListener('click', function (ev) {
+        if (!ev.target || !ev.target.closest) return;
+        var btn = ev.target.closest('.az-letter');
+        if (!btn) return;
+        ev.preventDefault();
+        jump(btn.getAttribute('data-az-target') || 'ocr', namesOf(btn), 0);
+      });
+    })();
+    
+  </script>
+  <script type="application/json" id="parish-page-index">{}</script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>
