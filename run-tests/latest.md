@@ -1,10 +1,10 @@
-# Run tests — run 46975180183
+# Run tests — run 46975210355
 
-- Title: Unskip/repoint 6 parishes with this Sunday's issue on their own page …
-- Event: push · branch main · commit 3c3ddbab
-- Started: 2026-12-02T21:31:05Z · updated: 2026-12-02T21:31:19Z
+- Title: Finder also searches for Raphoe parishes missing from every list
+- Event: push · branch main · commit bdae1d59
+- Started: 2026-12-02T21:31:15Z · updated: 2026-12-02T21:31:42Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46975180183
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46975210355
 
 ## Jobs
 
