@@ -47,6 +47,7 @@ class ParishAliasTests(unittest.TestCase):
                 "newcastlefourmilewater": "ardfinnan",
                 "touraneena": "ardfinnan",
                 "strabane": "clonleighparish",
+                "strangford": "saulandballeeparish",
             },
         )
 
