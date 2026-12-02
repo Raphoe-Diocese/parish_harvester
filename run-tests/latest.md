@@ -1,10 +1,10 @@
-# Run tests — run 46974048114
+# Run tests — run 46974130771
 
-- Title: Strangford (Kilclief): alias of saulandballeeparish (joint Saul & Bal…
-- Event: push · branch main · commit e0ae73a7
-- Started: 2026-12-02T21:24:48Z · updated: 2026-12-02T21:25:20Z
+- Title: Website finder: read diocese cards in parallel, cap web search at 35 …
+- Event: push · branch main · commit a52b358e
+- Started: 2026-12-02T21:25:16Z · updated: 2026-12-02T21:25:39Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46974048114
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46974130771
 
 ## Jobs
 
