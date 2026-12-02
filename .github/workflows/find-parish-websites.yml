@@ -35,7 +35,7 @@ jobs:
           python-version: '3.12'
 
       - name: Find parish websites
-        run: python scripts/find_parish_websites.py --limit 700 2>&1 | tee find-websites.log
+        run: python -u scripts/find_parish_websites.py --limit 700 2>&1 | tee find-websites.log
 
       - name: Commit found websites
         run: |

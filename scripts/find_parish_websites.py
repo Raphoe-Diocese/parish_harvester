@@ -177,7 +177,7 @@ def pick_search_site(results: list[str], name: str) -> str:
     return ""
 
 
-def fetch(url: str, timeout: int = 15) -> str:
+def fetch(url: str, timeout: int = 15) -> str:  # noqa: D401
     request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*"})
     with urlopen(request, timeout=timeout) as response:
         return response.read(1_500_000).decode("utf-8", errors="replace")
@@ -252,7 +252,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--limit", type=int, default=600)
     parser.add_argument("--no-search", action="store_true")
-    parser.add_argument("--search-pause", type=float, default=4.0)
+    parser.add_argument("--search-pause", type=float, default=3.0)
+    parser.add_argument("--search-minutes", type=float, default=35.0)
     args = parser.parse_args(argv)
 
     try:
@@ -272,16 +273,24 @@ def main(argv: list[str] | None = None) -> int:
             found[key] = {**row, "checked": today}
     print(f"{len(franks)} parishes from Frank's website list are not found this week; all go to the scanner.")
 
-    # 1. Read every card first, so links shared by many cards can be dropped.
-    card_links: dict[str, list[tuple[str, str]]] = {}
-    pages: dict[str, list[tuple[str, str]]] = {}
-    for item in todo:
+    # 1. Read every card first (in parallel), so links shared by many cards can be dropped.
+    import concurrent.futures
+
+    def read_card(card: str) -> tuple[str, list[tuple[str, str]] | None]:
         try:
-            if item["card"] not in pages:
-                pages[item["card"]] = outside_links(fetch(item["card"]), item["card"])
-            card_links[item["key"]] = pages[item["card"]]
+            return card, outside_links(fetch(card, timeout=12), card)
         except Exception as exc:
-            print(f"  card unreadable: {item['key']} {item['card']} ({type(exc).__name__})")
+            print(f"  card unreadable: {card} ({type(exc).__name__})", flush=True)
+            return card, None
+
+    pages: dict[str, list[tuple[str, str]]] = {}
+    cards = sorted({item["card"] for item in todo})
+    with concurrent.futures.ThreadPoolExecutor(12) as pool:
+        for card, links in pool.map(read_card, cards):
+            if links is not None:
+                pages[card] = links
+    card_links = {item["key"]: pages[item["card"]] for item in todo if item["card"] in pages}
+    print(f"Read {len(pages)} of {len(cards)} diocese cards.", flush=True)
     per_diocese: dict[str, Counter] = {}
     for item in todo:
         if item["shared"]:
@@ -289,13 +298,21 @@ def main(argv: list[str] | None = None) -> int:
         hosts = {host(h) for h, _ in card_links.get(item["key"], [])}
         per_diocese.setdefault(item["diocese"], Counter()).update(hosts)
 
+    def save() -> None:
+        OUTPUT.write_text(json.dumps({
+            "about": "Parish websites found from diocese cards and web search (scripts/find_parish_websites.py). "
+                     "The batch scanner looks for this Sunday's newsletter on each.",
+            "updated": today, "parishes": dict(sorted(found.items())),
+        }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    deadline = time.time() + args.search_minutes * 60
     from_card = from_search = 0
     for item in todo:
         key, name = item["key"], item["name"]
         furniture = {h for h, n in per_diocese.get(item["diocese"], Counter()).items() if n >= 3}
         site = pick_card_site(card_links.get(key, []), name, furniture, item["shared"])
         how = "diocese card"
-        if not site and not args.no_search:
+        if not site and not args.no_search and time.time() < deadline:
             query = f'"{name}" parish {item["diocese"].replace("_", " ")} newsletter'
             try:
                 page = fetch("https://html.duckduckgo.com/html/?q=" + quote_plus(query))
@@ -312,13 +329,11 @@ def main(argv: list[str] | None = None) -> int:
             from_search += 1
         found[key] = {"website": site, "how": how, "card": item["card"], "display_name": name,
                       "diocese": item["diocese"], "checked": today}
-        print(f"  {key}: {site} ({how})")
+        print(f"  {key}: {site} ({how})", flush=True)
+        if (from_card + from_search) % 20 == 0:
+            save()
 
-    OUTPUT.write_text(json.dumps({
-        "about": "Parish websites found from diocese cards and web search (scripts/find_parish_websites.py). "
-                 "The batch scanner looks for this Sunday's newsletter on each.",
-        "updated": today, "parishes": dict(sorted(found.items())),
-    }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    save()
     print(f"Found {from_card} from diocese cards and {from_search} from web search; {len(found)} on record.")
     return 0
 
