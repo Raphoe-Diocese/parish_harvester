@@ -1,19 +1,37 @@
 {
+  "version": 2,
   "parish_key": "darveranddromiskin",
   "display_name": "Darver & Dromiskin",
   "diocese": "armagh",
-  "recorded_date": "2026-09-29",
-  "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=25",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026).",
+  "start_url": "https://www.ourladyqueenofpeacepa.ie/newsletters/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "pdf_download_list",
+  "timeout_ms": 55000,
+  "total_timeout_s": 180,
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=25"
+      "url": "https://www.ourladyqueenofpeacepa.ie/newsletters/"
     }
   ],
-  "version": 1
+  "href_patterns": [
+    "Bulletin-"
+  ],
+  "href_skip_patterns": [
+    "-300x",
+    "jpg",
+    "png"
+  ],
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "02/12/2026 Facebook-only hunt: Our Lady Queen of Peace Pastoral Area site (Darver & Dromiskin, Kilkerley, Knockbridge named on site), /newsletters/ 'Download Our Latest Bulletin' = app/uploads/2026/11/Bulletin-29thNovember-2026.pdf. Other parishes in the area to alias once the PDF text proves them."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook."
+  ]
 }

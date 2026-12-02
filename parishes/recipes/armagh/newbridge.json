@@ -1,19 +1,37 @@
 {
+  "version": 2,
   "parish_key": "newbridge",
   "display_name": "Newbridge (Ardtrea North)",
   "diocese": "armagh",
-  "recorded_date": "2026-09-29",
-  "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=59",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026).",
+  "start_url": "https://www.sttreas.info/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "pdf_download_list",
+  "timeout_ms": 55000,
+  "total_timeout_s": 180,
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=59"
+      "url": "https://www.sttreas.info/"
     }
   ],
-  "version": 1
+  "href_patterns": [
+    "uploads/downloads/20"
+  ],
+  "href_skip_patterns": [
+    "-300x",
+    "jpg",
+    "png"
+  ],
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "02/12/2026 Facebook-only hunt: St Trea's Parish Newbridge & Ballymaguigan, sttreas.info homepage lists 'Parish Bulletin 29 November 2026' = uploads/downloads/2026_11_29.pdf (YYYY_MM_DD)."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook."
+  ]
 }

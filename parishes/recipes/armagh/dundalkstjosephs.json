@@ -1,19 +1,38 @@
 {
+  "version": 2,
   "parish_key": "dundalkstjosephs",
   "display_name": "Dundalk, St. Joseph's",
   "diocese": "armagh",
-  "recorded_date": "2026-09-29",
-  "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=31",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026).",
+  "start_url": "https://redemptoristsdundalk.ie/newsletter/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "pdf_download_list",
+  "timeout_ms": 55000,
+  "total_timeout_s": 180,
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=31"
+      "url": "https://redemptoristsdundalk.ie/newsletter/"
     }
   ],
-  "version": 1
+  "href_patterns": [
+    "Sunday-Bulletin",
+    ".pdf"
+  ],
+  "href_skip_patterns": [
+    "-300x",
+    "jpg",
+    "png"
+  ],
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "02/12/2026 Facebook-only hunt: Redemptorists Dundalk site (pointer on churchservices.tv/dundalk), /newsletter/ links Sunday-Bulletin-November-29th-2026.pdf."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook."
+  ]
 }

@@ -1,19 +1,37 @@
 {
+  "version": 2,
   "parish_key": "termonfechin",
   "display_name": "Termonfechin",
   "diocese": "armagh",
-  "recorded_date": "2026-09-29",
-  "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=64",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026).",
+  "start_url": "https://termonfechinparish.ie/newsletters/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "pdf_download_list",
+  "timeout_ms": 55000,
+  "total_timeout_s": 180,
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=64"
+      "url": "https://termonfechinparish.ie/newsletters/"
     }
   ],
-  "version": 1
+  "href_patterns": [
+    ".pdf"
+  ],
+  "href_skip_patterns": [
+    "-300x",
+    "jpg",
+    "png"
+  ],
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "02/12/2026 Facebook-only hunt: own site termonfechinparish.ie, /newsletters/ 'Download Latest Newsletter' then list newest first (Bulletin-__First-Sunday-Of-Advent-__-29th-November-2026.pdf, site-look run of 27005918)."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook."
+  ]
 }
