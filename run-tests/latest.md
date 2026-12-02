@@ -1,15 +1,15 @@
-# Run tests — run 46983920044
+# Run tests — run 46983970860
 
-- Title: Website finder: search Bing first, DuckDuckGo as fallback (DuckDuckGo…
-- Event: push · branch main · commit 28fdea73
-- Started: 2026-12-02T22:20:16Z · updated: 2026-12-02T22:20:37Z
+- Title: OCR: full re-read so the gold-set text fixes reach every page
+- Event: push · branch main · commit 8cdcf053
+- Started: 2026-12-02T22:20:33Z · updated: 2026-12-02T22:22:05Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46983920044
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46983970860
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
