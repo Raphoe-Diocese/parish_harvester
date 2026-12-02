@@ -200,6 +200,12 @@ Format:
 - Next: …
 ```
 
+### 02/12/2026 (late) — Claude (Facebook-only parishes thread)
+- Did: checked all 58 parked Facebook-only parishes (Armagh, Clogher, Down & Connor, Derry, Raphoe) for a non-Facebook bulletin; no Facebook scraping. New recipes: Coalisland, Kildress, Termonfechin, Dundalk St Joseph's, Newbridge, Darver & Dromiskin, Haggardstown & Blackrock, Killeeshil, Carnlough (Wix). New aliases: Strabane→Clonleigh, Strangford→Saul & Ballee, Glenarm→Carnlough, Kilkerley/Knockbridge/Louth→Darver & Dromiskin (bdcfeda4 and before). New read-only `webcam-dig.yml` (MCN/churchservices newsletter finder). Fixed a crash in scripts/freshness_probe.py.
+- Proved (single-parish test harvests, ok for 29/11): all 9 recipes above; aliases proved from the bulletin text. Late pickup for armagh, down_and_connor, derry started 21:48 UTC to build the pages.
+- Unsure: Carnlough PDF prints its date as a split word, so the date read is empty (bulletin is the 29/11 one).
+- Next: Portrush & Bushmills share Portstewart's bulletin, but the portstewartparish recipe is stale since 2021 (fix it, then alias). Ardee & Collon may be on churchmedia (church-of-the-nativity-of-our-lady). MCN cameras with newsletters and no recipe: Emyvale, Banbridge St Patrick's, Ballykinlar, Dundrum & Tyrella, several Donegal ones (see webcam-dig run). The other ~40 have nothing outside Facebook.
+
 ### 02/12/2026 (night) — Claude (dated-pin rework thread)
 - Did: 28 broken dated pins reworked from GitHub site looks (scripts/site_look.py; a bare URL line lists every link). 21 recipes now read the parish listing page (449b77f5, 71fbac3a, 46d1a40d). The scraper reads DearFlip flipbook PDFs and camelCase filename dates. The St Carlo twins mirror Ardfinnan. Unskipped/repointed Bonnybrook, Tullamore, Clonduff, Ballymun Road, St Pappin's and Westport (3c3ddbab, d32a7b63).
 - Proved (single-parish test harvests, ok for 29/11): Kilmichael, Sacred Heart Belfast, Tullylish, Mourne Road, Bree, Bearna, Cherry Orchard, Blessington, Mohill, Blackrock Road, Caherdaniel, Lurgan St Paul's, Ardfinnan, Westport, St Pappin's, Ballymun Road, Tullamore (via site discovery).
