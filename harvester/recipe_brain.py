@@ -6,8 +6,10 @@ hint_for_url() is click-memory: one proved host must suggest the same
 recipe shape for the next similar URL. remember_win() writes the trick
 back into parishes/site_patterns.json.
 
-The harvest does not call this. The brain is for teaching a technique and
-for finding a new bulletin, not for rewriting memory during a harvest.
+The harvest uses the read-only helpers: ``missed_week_should_retry`` and
+``download_missed_week`` (fetcher.py / report.py) retry a parish whose
+bulletin missed a week. Only the hub scan writes memory (``remember_win``);
+the harvest never rewrites site_patterns.json.
 """
 from __future__ import annotations
 

@@ -6,7 +6,9 @@ name: Recipe Brain hub scan
 
 on:
   schedule:
-    - cron: '20 */6 * * *'
+    # Once a day (GAMEPLAN C5/E11). It ran every 6 hours and committed its
+    # cursor every time: ~240 commits a month for about one win in 60 runs.
+    - cron: '20 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -27,18 +29,36 @@ jobs:
         with:
           python-version: '3.12'
 
+      # The cursor (where in the skip list the next scan starts) lives in the
+      # Actions cache, so moving it never needs a commit.
+      - name: Restore scan cursor
+        uses: actions/cache/restore@v4
+        with:
+          path: parishes/recipe_brain_cursor.json
+          key: recipe-brain-cursor-${{ github.run_id }}
+          restore-keys: recipe-brain-cursor-
+
       - name: Hub scan skipped recipes
         env:
           PYTHONPATH: ${{ github.workspace }}
-        run: python scripts/recipe_brain_hub_scan.py --limit 25 --apply
+        run: python scripts/recipe_brain_hub_scan.py --limit 100 --apply
+
+      - name: Save scan cursor
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: parishes/recipe_brain_cursor.json
+          key: recipe-brain-cursor-${{ github.run_id }}
 
       - name: Commit Recipe Brain wins
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add parishes/recipes parishes/site_patterns.json parishes/recipe_brain_cursor.json
-          git diff --cached --quiet && exit 0
+          # Commit only real wins: recipes or site_patterns.json changed.
+          git checkout -- parishes/recipe_brain_cursor.json 2>/dev/null || true
+          git add parishes/recipes parishes/site_patterns.json
+          git diff --cached --quiet && { echo "No new recipe or pattern: nothing to commit."; exit 0; }
           git commit -m "Recipe Brain: remember proved skip-parish hub wins. [skip ci]"
           # Diocesan matrix workers commit to main throughout Sunday. One
           # non-fast-forward must not discard the entire 25-site brain scan.

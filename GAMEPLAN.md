@@ -241,8 +241,12 @@ Brain and Referee (one engine, one memory)
 10. Generate `extension/site_memory.js` from `site_patterns.json` instead of
     hand-editing a copy.
 11. Recipe Brain hub scan: once a day, commit only on a real change.
+    **Done 02/12** (with C5): daily at 03:20 UTC, 100 parishes, cursor kept
+    in the Actions cache, commits only when a recipe or site_patterns.json
+    changes.
 12. Fix `docs/RECIPE_BRAIN.md` (says harvest 09:00 UTC; it is 14:00 Dublin)
     and the "harvest does not call this" docstring in `recipe_brain.py`.
+    **Done 02/12.**
 
 OCR
 13. Gold sets: 50 real PDFs with hand-checked dates (freshness) and 30 pages

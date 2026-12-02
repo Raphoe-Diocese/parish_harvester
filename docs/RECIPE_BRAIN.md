@@ -27,14 +27,14 @@ Kitchen-sink search (Google / Bing / Yahoo) stays in [`DIOCESE_HUNT.md`](DIOCESE
 
 ## 24/7
 
-1. Sunday harvest on GitHub Actions (`harvest.yml` 09:00 UTC) still downloads this week's PDFs. This PC must not run a full harvest or mega PDF.
-2. **Skip-parish hub scan** runs every 6 hours (`recipe-brain-hunt.yml`). It only retries remembered tricks (MCN, churchmedia, mayo.ie, `/current-newsletter/`, WordPress media / newsletters). Unskip only after GET 200 + `%PDF` or JPEG + a date on the file. Wins are written into `parishes/site_patterns.json`. Facebook and diocese directory cards stay skip. Kitchen-sink Google/Bing stays in cloud hunts, not this scanner.
+1. Sunday harvest on GitHub Actions (`harvest.yml` 14:00 UTC Sunday, i.e. 14:00 Dublin in winter, 15:00 in summer) still downloads this week's PDFs. This PC must not run a full harvest or mega PDF.
+2. **Skip-parish hub scan** runs once a day, 03:20 UTC, 100 parishes (`recipe-brain-hunt.yml`). It commits only when a recipe or `site_patterns.json` really changes; its place in the list (cursor) is kept in the Actions cache, not in git. It only retries remembered tricks (MCN, churchmedia, mayo.ie, `/current-newsletter/`, WordPress media / newsletters). Unskip only after GET 200 + `%PDF` or JPEG + a date on the file. Wins are written into `parishes/site_patterns.json`. Facebook and diocese directory cards stay skip. Kitchen-sink Google/Bing stays in cloud hunts, not this scanner.
 
 ## Code
 
 - Hints from a URL: `harvester/recipe_brain.py` `hint_for_url`
 - Remember a win: `harvester/recipe_brain.py` `remember_win` → `parishes/site_patterns.json`
 - 24/7 scan: `scripts/recipe_brain_hub_scan.py` + `.github/workflows/recipe-brain-hunt.yml`
-- Scan cursor (next batch of skips): `parishes/recipe_brain_cursor.json`
+- Scan cursor (next batch of skips): `parishes/recipe_brain_cursor.json` — saved in the Actions cache between runs; the committed copy is only the starting point
 - Trainer catalog: `extension/site_memory.js`
 - Hunt command (kitchen-sink, not 24/7): `docs/DIOCESE_HUNT.md`
