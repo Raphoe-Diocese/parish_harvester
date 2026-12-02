@@ -167,6 +167,14 @@ Checked 01/12/2026:
   the live site then only keep the current week. Frank to choose Google or
   Microsoft.
 - **GitHub keeps code + recipes + small JSON only** (see C1–C5).
+- **02/12/2026: Frank chose Google Drive** (nonprofit account, 1 TB).
+  `archive-to-drive.yml` copies each week (Release mega PDFs, parish PDFs
+  and OCR pages, diocese OCR viewers, events, report/status/manifest) to the
+  shared drive "Parish Press archive" as `<YYYY>/<YYYY-MM-DD>/`, Monday and
+  Tuesday 07:30 Dublin, copy-only (never deletes). Needs secrets
+  `GDRIVE_SERVICE_ACCOUNT_JSON` + `GDRIVE_ARCHIVE_DRIVE_ID`; without them it
+  skips green. Push `.github/archive-now.txt` (`week: YYYY-MM-DD`) to run it.
+  Not proved until a run's summary shows files on the drive.
 
 ### E. Fix recommendations (from the 30/11/2026 forensic assessment and audit)
 

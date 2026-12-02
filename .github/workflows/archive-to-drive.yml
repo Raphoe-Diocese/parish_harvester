@@ -1,0 +1,124 @@
+name: Archive the week to Google Drive
+
+# GAMEPLAN C2 (Frank chose Google Drive, 02/12/2026): after each Sunday,
+# copy the week's mega PDFs, parish PDFs, OCR pages, events and reports to
+# the "Parish Press archive" shared drive, in <YYYY>/<YYYY-MM-DD>/.
+# Copy only: nothing in the archive is ever deleted or overwritten by an
+# older file. Free: Google Drive API + a service account, no card.
+#
+# Needs two repo secrets (Frank adds them once):
+#   GDRIVE_SERVICE_ACCOUNT_JSON  the service account's JSON key
+#   GDRIVE_ARCHIVE_DRIVE_ID      the shared drive's id (from its web address)
+# Without them the job says so and stops green.
+on:
+  schedule:
+    # Monday and Tuesday morning: after Sunday's harvest, late pickups and
+    # OCR. The second run catches anything OCR finished late; copying the
+    # same week twice only adds what changed.
+    - cron: '30 7 * * 1,2'
+      timezone: 'Europe/Dublin'
+  push:
+    branches: [main]
+    paths:
+      - '.github/archive-now.txt'
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'Harvest Sunday to archive (YYYY-MM-DD). Empty = the week in Bulletins/report.json'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archive-to-drive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check the Drive secrets are set
+        id: secrets
+        env:
+          SA: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          DRIVE: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
+        run: |
+          if [ -z "${SA}" ] || [ -z "${DRIVE}" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "### Archive skipped: GDRIVE_SERVICE_ACCOUNT_JSON / GDRIVE_ARCHIVE_DRIVE_ID not set yet" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          ref: main
+
+      - name: Gather this week's files
+        if: steps.secrets.outputs.ready == 'true'
+        id: gather
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK_INPUT: ${{ github.event.inputs.week }}
+        run: |
+          set -euo pipefail
+          week="${WEEK_INPUT:-}"
+          if [ -z "${week}" ] && [ -f .github/archive-now.txt ]; then
+            week="$(sed -n 's/^week:[[:space:]]*//p' .github/archive-now.txt | head -1)"
+          fi
+          if [ -z "${week}" ]; then
+            week="$(python3 -c "import json;print(json.load(open('Bulletins/report.json')).get('target_date',''))")"
+          fi
+          python3 -c "import datetime,sys;datetime.date.fromisoformat(sys.argv[1])" "${week}"
+          echo "week=${week}" >> "$GITHUB_OUTPUT"
+          out="_archive/${week:0:4}/${week}"
+          mkdir -p "${out}/mega_pdf" "${out}/parishes" "${out}/ocr" "${out}/reports"
+          # Mega PDFs live in the week's Release (not committed, S2).
+          gh release download "bulletins-${week}" --repo "${GITHUB_REPOSITORY}" \
+            --pattern '*_mega_bulletin.pdf' --dir "${out}/mega_pdf" || echo "::warning::No release bulletins-${week}"
+          # Parish PDFs and parish OCR pages, by diocese.
+          if [ -d docs/parishes ]; then
+            (cd docs/parishes && find . -type f \( -name '*.pdf' -o -name '*-ocr.html' \) -print0 \
+              | xargs -0 -I{} cp --parents {} "../../${out}/parishes/")
+          fi
+          # Diocese OCR viewer pages for this week only.
+          find docs/bulletins -maxdepth 1 -type f -name "*-${week}*" -exec cp {} "${out}/ocr/" \; 2>/dev/null || true
+          [ -d Bulletins/events ] && cp -r Bulletins/events "${out}/events" || true
+          for f in Bulletins/report.json parishes/parish_status.json docs/manifest.json docs/reliability.json; do
+            [ -f "$f" ] && cp "$f" "${out}/reports/" || true
+          done
+          # Only archive files that belong to this week's report.
+          report_week="$(python3 -c "import json;print(json.load(open('Bulletins/report.json')).get('target_date',''))")"
+          if [ "${report_week}" != "${week}" ]; then
+            echo "::warning::Repo files are for ${report_week}, not ${week}: archiving the Release mega PDFs only."
+            rm -rf "${out}/parishes" "${out}/ocr" "${out}/events" "${out}/reports"
+          fi
+          echo "files=$(find _archive -type f | wc -l)" >> "$GITHUB_OUTPUT"
+          echo "size=$(du -sh _archive | cut -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Install rclone
+        if: steps.secrets.outputs.ready == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone
+
+      - name: Copy to the shared drive (never deletes)
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          RCLONE_CONFIG_ARCHIVE_TYPE: drive
+          RCLONE_CONFIG_ARCHIVE_SCOPE: drive
+          RCLONE_CONFIG_ARCHIVE_SERVICE_ACCOUNT_CREDENTIALS: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          RCLONE_CONFIG_ARCHIVE_TEAM_DRIVE: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
+          WEEK: ${{ steps.gather.outputs.week }}
+        run: |
+          set -euo pipefail
+          rclone copy _archive archive: --update --transfers 8 --checkers 16 --stats-one-line --stats 60s
+          {
+            echo "### Archived week ${WEEK} to Google Drive"
+            echo "- ${{ steps.gather.outputs.files }} files, ${{ steps.gather.outputs.size }} sent to \`${WEEK:0:4}/${WEEK}/\`"
+            echo '```'
+            rclone size "archive:${WEEK:0:4}/${WEEK}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
