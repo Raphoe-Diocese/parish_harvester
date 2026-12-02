@@ -223,6 +223,17 @@ Format:
   46896631420–46906416220 kept 25 / re-read only Meath (~2 min); Meath
   events via Groq + Gemini, 2 parishes kept saved events when no AI answered.
 
+### 02/12/2026 (late afternoon) — Claude (gameplan thread)
+- Did: Frank added the Drive secrets. Archive job reads back what landed
+  (9c896036). Weekly stats report built (df172da0), waiting on
+  GOATCOUNTER_API_TOKEN. Plan for C1–C3 written in GAMEPLAN C.
+- Proved live: Google Drive shared drive "Parish Press archive" holds
+  2026/2026-11-29 (2,343 files, 359 MiB: events, mega_pdf, ocr, parishes,
+  reports; run 46924819606) and mega PDFs for every week back to 20/09
+  (Releases; 27/09 and 20/09 have 5 dioceses only).
+- Next: check 06/12 harvest live (Mon 07/12 09:00), then C1–C3 with the
+  OCR work; C4 history rewrite on a date Frank picks.
+
 ### 02/12/2026 (midday) — Claude (gameplan thread)
 - Did: Ballygall retrained on WordPress media (28b060de). Honest success
   rates, Ardagh contacts BOM (17cd2d78). Cloghan-Banagher only in Ardagh,

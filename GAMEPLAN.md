@@ -118,6 +118,22 @@ about half of the second, growing every week.
    working but local clones must re-clone.
 5. Cut commit noise: recipe-brain-hunt commits its cursor 4×/day (about 240
    commits a month for 1 win in 60 runs) — commit only when a recipe changes.
+   **Done 02/12** (see E11).
+
+**Measured 02/12/2026:** 1,096 PDF adds/changes committed since 23/11 (ten
+days); 712 MB of PDFs tracked now (367 parish PDFs in `docs/parishes`, 25+25
+mega PDFs, 11 in `Bulletins/current`). This is where the repo grows.
+**Plan for C1–C3 (after Sunday 06/12 is proved, together with the OCR work,
+because harvest, OCR and deploy all change at once):**
+a. Harvest/OCR attach parish PDFs to the week's Release (as the mega PDFs
+   already are); deploy downloads mega + parish PDFs from the Release into
+   `_site` instead of reading them from git.
+b. Stop `git add` of `*.pdf` in harvest.yml (one-diocese path) and
+   ocr-bulletin.yml; add `docs/parishes/**/*.pdf`, `docs/mega_pdf/*.pdf`,
+   `mega_pdf/*.pdf` to `.gitignore`; `git rm --cached` them once.
+c. Prove one Sunday live with no PDF commits; the Drive archive keeps every
+   week's files.
+d. Then C4 (history rewrite) on a date Frank picks.
 
 ### D. How many visitors before GitHub Pages complains
 
@@ -179,7 +195,9 @@ Checked 01/12/2026:
   Tuesday 07:30 Dublin, copy-only (never deletes). Needs secrets
   `GDRIVE_SERVICE_ACCOUNT_JSON` + `GDRIVE_ARCHIVE_DRIVE_ID`; without them it
   skips green. Push `.github/archive-now.txt` (`week: YYYY-MM-DD`) to run it.
-  Not proved until a run's summary shows files on the drive.
+  **Proved 02/12/2026** (run 46924819606): week 29/11 on the drive —
+  2,343 files, 359 MiB (events, mega_pdf, ocr, parishes, reports). Older
+  weeks back to 20/09 copied from their Releases (mega PDFs only).
 
 ### E. Fix recommendations (from the 30/11/2026 forensic assessment and audit)
 
