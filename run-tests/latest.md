@@ -1,14 +1,15 @@
-# Run tests — run 46952024371
+# Run tests — run 46952422758
 
-- Title: Repo size C1a: parish PDFs zipped per diocese into the week's Release…
-- Event: push · branch main · commit 7edf3648
-- Started: 2026-12-02T19:27:13Z · updated: 2026-12-02T19:29:31Z
+- Title: Site look: a bare URL line lists every link on that page; second look…
+- Event: push · branch main · commit eb7aaba8
+- Started: 2026-12-02T19:29:14Z · updated: 2026-12-02T19:31:37Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46952024371
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46952422758
 
 ## Jobs
 
 - test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
