@@ -1,10 +1,10 @@
-# Run tests — run 46881155807
+# Run tests — run 46890624187
 
-- Title: Start OCR to time the faster pipeline on the 29/11 harvest
-- Event: push · branch main · commit a0958b8d
-- Started: 2026-12-02T12:26:45Z · updated: 2026-12-02T12:29:17Z
+- Title: Start OCR again to prove unchanged dioceses are skipped
+- Event: push · branch main · commit a21ccd17
+- Started: 2026-12-02T13:21:35Z · updated: 2026-12-02T13:24:05Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46881155807
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46890624187
 
 ## Jobs
 
