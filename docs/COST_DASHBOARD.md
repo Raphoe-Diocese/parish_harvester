@@ -1,6 +1,6 @@
 # 💷 Cost Dashboard
 
-_Auto-generated at 2026-12-02T00:36:18Z UTC._
+_Auto-generated at 2026-12-02T01:42:34Z UTC._
 
 _This file is rewritten on every harvest and OCR run. Do not edit manually._
 
