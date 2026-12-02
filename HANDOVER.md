@@ -217,6 +217,11 @@ Format:
   38 "AI returned non-list" events replies in the full run. Galway shrinks
   only after the next Galway stitch.
 - Next: look at the non-list events replies; pace Groq events calls.
+- Later 02/12: events spread over Groq's free models on 429 (fc8ccda0);
+  wrapped/cut-off replies read; empty Groq answers try the next model and
+  gpt-oss gets reasoning_effort=low (ba123b8e). Proved: OCR runs
+  46896631420–46906416220 kept 25 / re-read only Meath (~2 min); Meath
+  events via Groq + Gemini, 2 parishes kept saved events when no AI answered.
 
 ### 02/12/2026 (midday) — Claude (gameplan thread)
 - Did: Ballygall retrained on WordPress media (28b060de). Honest success
