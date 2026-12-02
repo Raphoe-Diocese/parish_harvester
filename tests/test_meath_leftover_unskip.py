@@ -55,7 +55,8 @@ class MeathLeftoverUnskipTests(unittest.TestCase):
 
     def test_meath_tullamore_and_already_harvestable_untouched(self):
         tullamore = _load("tullamore")
-        self.assertTrue(tullamore["skip"])
+        # 02/12/2026: unskipped; home page links /s/Bulletin29thNov2026.pdf.
+        self.assertEqual(tullamore["site_type"], "http_scrape_newest_pdf")
         self.assertNotIn("alias_of", tullamore)
         for key in (
             "ashbourne",

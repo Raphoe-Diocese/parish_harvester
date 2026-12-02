@@ -2,29 +2,24 @@
   "parish_key": "ballymunroad",
   "display_name": "Ballymun Road",
   "diocese": "dublin",
-  "recorded_date": "2026-11-13",
-  "start_url": "https://olv.ie/wp-content/uploads/2026/11/Newsletter-8-Nov-26.webp",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
+  "recorded_date": "2026-12-02",
+  "start_url": "https://olv.ie/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "http_scrape",
   "status": "active",
-  "skip": false,
   "example_url": "https://olv.ie/wp-content/uploads/2026/11/Newsletter-8-Nov-26.webp",
   "steps": [
     {
       "action": "goto",
-      "url": "https://olv.ie/wp-content/uploads/2026/11/Newsletter-8-Nov-26.webp"
-    },
-    {
-      "action": "download",
-      "url": "https://olv.ie/wp-content/uploads/2026/11/Newsletter-8-Nov-26.webp"
+      "url": "https://olv.ie/"
     }
   ],
-  "version": 2,
+  "version": 3,
   "href_patterns": [
-    "Newsletter-8-Nov-26",
-    ".webp"
+    "/wp-content/uploads/2026/"
   ],
   "operator_notes": [
+    "02/12/2026: was wordpress https://olv.ie/wp-content/uploads/2026/11/Newsletter-8-Nov-26.webp. Site look from GitHub 02/12 found this Sunday's issue: the home page shows the newsletter as an image, /wp-content/uploads/2026/11/29-November-26.png (earlier weeks .jpg/.webp). Images are turned into a PDF. Now http_scrape_newest_pdf from https://olv.ie/.",
     "13/11/2026: source page https://olv.ie/ links the file. URL https://olv.ie/wp-content/uploads/2026/11/Newsletter-8-Nov-26.webp GET 200 image/webp 371352 bytes magic RIFF/WEBP (long Chrome token). Sheet heading SUNDAY 8 NOVEMBER."
   ],
   "do_not": [
@@ -32,5 +27,7 @@
     "Do not use predicted_dated_pdf.",
     "Do not take the elementor thumb or an older week.",
     "Do not harvest Facebook."
-  ]
+  ],
+  "timeout_ms": 45000,
+  "total_timeout_s": 180
 }

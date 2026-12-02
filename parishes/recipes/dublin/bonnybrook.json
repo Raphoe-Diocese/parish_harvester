@@ -2,18 +2,24 @@
   "parish_key": "bonnybrook",
   "display_name": "Bonnybrook",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.bonnybrookparish.ie",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "recorded_date": "2026-12-02",
+  "start_url": "https://www.bonnybrookparish.ie/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "http_scrape",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.bonnybrookparish.ie"
+      "url": "https://www.bonnybrookparish.ie/"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    ".pdf"
+  ],
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "operator_notes": [
+    "02/12/2026: was link_only https://www.bonnybrookparish.ie (skipped). Site look from GitHub 02/12 found this Sunday's issue: home page links /warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf. Now http_scrape_newest_pdf from https://www.bonnybrookparish.ie/.",
+    "Old skip reason: Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+  ]
 }

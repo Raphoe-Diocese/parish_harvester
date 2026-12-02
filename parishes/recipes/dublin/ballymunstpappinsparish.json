@@ -1,19 +1,29 @@
 {
   "parish_key": "ballymunstpappinsparish",
-  "display_name": "Ballymun St Pappin\u2019s",
+  "display_name": "Ballymun St Pappin’s",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.stpappinsparish.net",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "recorded_date": "2026-12-02",
+  "start_url": "https://www.stpappinsparish.net/",
+  "site_type": "http_scrape_newest_html",
+  "playbook_type": "http_scrape",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.stpappinsparish.net"
+      "url": "https://www.stpappinsparish.net/"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "version": 2,
+  "post_slug_patterns": [
+    "/post/"
+  ],
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "operator_notes": [
+    "02/12/2026: was link_only https://www.stpappinsparish.net (skipped). Site look from GitHub 02/12 found this Sunday's issue: the Wix post /post/first-sunday-of-advent-~-29th-november-2026. Score dated /post/ slugs, print the newest. Now http_scrape_newest_html from https://www.stpappinsparish.net/.",
+    "Old skip reason: Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+  ]
 }

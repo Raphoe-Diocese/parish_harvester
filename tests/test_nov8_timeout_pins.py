@@ -28,6 +28,9 @@ class Nov8TimeoutPinTests(unittest.TestCase):
 
     def test_ballymun_pins_8_november_webp(self) -> None:
         recipe = _recipe("parishes/recipes/dublin/ballymunroad.json")
+        if recipe["site_type"] == "http_scrape_newest_pdf":  # 02/12/2026 home page scrape
+            self.assertEqual(recipe["start_url"], "https://olv.ie/")
+            return
         self.assertIn("/2026/11/Newsletter-8-Nov-26.webp", recipe["start_url"])
         self.assertTrue(_looks_like_direct_document_url(recipe["start_url"]))
         self.assertEqual(recipe["site_type"], "wordpress")
