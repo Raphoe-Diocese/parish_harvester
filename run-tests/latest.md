@@ -1,14 +1,16 @@
-# Run tests — run 46950655689
+# Run tests — run 46951673663
 
-- Title: Tool: read-only site look from a GitHub runner; first list = 28 broke…
-- Event: push · branch main · commit ac6559bf
-- Started: 2026-12-02T19:20:24Z · updated: 2026-12-02T19:23:21Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46950655689
+- Title: Find more parishes: read each diocese card (or a free web search) for…
+- Event: push · branch main · commit f83d4099
+- Started: 2026-12-02T19:25:27Z · updated: 2026-12-02T19:27:51Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46951673663
 
 ## Jobs
 
-- test: in_progress
+- test: cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
+- **failure**: The operation was canceled.
