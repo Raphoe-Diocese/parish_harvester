@@ -2,18 +2,18 @@
   "generated_at": "2026-12-02",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 425,
+    "downloaded": 432,
     "html_links": 0,
-    "skipped": 341,
-    "failed": 381,
-    "stale_rejected": 162
+    "skipped": 339,
+    "failed": 378,
+    "stale_rejected": 160
   },
   "action_counts": {
-    "ok": 513,
-    "skip": 727,
+    "ok": 518,
+    "skip": 726,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 39
+    "investigate": 35
   },
   "parishes": [
     {
@@ -5595,10 +5595,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "investigate",
-      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "ballynacally",
@@ -7310,6 +7310,7 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
+          "02/12/2026 test harvest: first test took a Dublin diocese CSPS PDF. Only the parish /warehouse/ files.",
           "02/12/2026: was link_only https://www.bonnybrookparish.ie (skipped). Site look from GitHub 02/12 found this Sunday's issue: home page links /warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf. Now http_scrape_newest_pdf from https://www.bonnybrookparish.ie/.",
           "Old skip reason: Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
         ],
@@ -7320,10 +7321,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "investigate",
-      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "booterstown",
@@ -9009,7 +9010,8 @@
         "click_count": 1,
         "has_terminal": true,
         "operator_notes": [
-          "02/12/2026 Facebook-only hunt: joint site carnloughglenarmparishes.com (Carnlough & Glenarm). Homepage menu 'Weekly Bulletin' is a Wix hashed PDF (_files/ugd/61186b_\u2026pdf, site-look run 46953098280). Same pattern as Errigal Truagh."
+          "02/12/2026 Facebook-only hunt: joint site carnloughglenarmparishes.com (Carnlough & Glenarm). Homepage menu 'Weekly Bulletin' is a Wix hashed PDF (_files/ugd/61186b_\u2026pdf, site-look run 46953098280). Same pattern as Errigal Truagh.",
+          "02/12/2026 test harvest 46954400923 ok; freshness probe page 1 '1st Sunday of Advent, Year B 29th Novem ber 2026' (split word, so the date reader leaves bulletin_date empty)."
         ],
         "do_not": [
           "Do not pin the Wix _files/ugd hash.",
@@ -11804,6 +11806,7 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
+          "02/12/2026 test harvest: first test took clonduff-calendar (2026/03). Only Sunday-* files.",
           "02/12/2026: was http_scrape_newest_pdf https://clonduffparish.com/bulletin/. Site look from GitHub 02/12 found this Sunday's issue: 'Latest Bulletin' links /app/uploads/2026/11/Sunday-29th-November-2026.pdf. Now http_scrape_newest_pdf from https://clonduffparish.com/.",
           "06/11/2026: old listing /about/bulletin 404s after the Hotpress rebuild. Live archive is /bulletin/. Proved Sunday-1st-November-2026.pdf GET 200 application/pdf 2289713 bytes magic %PDF-1.3.",
           "Do not pin the dated filename. Do not go back to /about/bulletin or /wp-content/uploads/2026/09/Sunday-27th-September-2026.pdf."
@@ -11819,10 +11822,10 @@
       "learned_pattern": "saved_http_scrape_newest_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "No valid content found",
-      "suggested_action": "investigate",
-      "suggested_reason": "No valid content found"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "clonegal",
@@ -14384,10 +14387,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "investigate",
-      "suggested_reason": ""
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "davidstown",
@@ -19502,7 +19505,7 @@
       "diocese": "down_and_connor",
       "recipe_file": "parishes/recipes/down_and_connor/glenarm.json",
       "recipe": {
-        "start_url": "https://www.facebook.com/downandconnor",
+        "start_url": "https://www.carnloughglenarmparishes.com/",
         "site_type": "link_only",
         "playbook_type": "link_only",
         "status": "inactive",
@@ -19511,7 +19514,9 @@
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
+        "operator_notes": [
+          "02/12/2026 Facebook-only hunt: freshness probe of the carnlough Weekly Bulletin PDF, page 1 'Parishes of Carnlough & Tickmacreevan (Glenarm) \u2026 1st Sunday of Advent, Year B 29th November 2026'."
+        ],
         "do_not": [],
         "recorded_date": "2026-09-29"
       },
@@ -19522,7 +19527,7 @@
       "harvest_status": "skipped",
       "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "No parish website on the official directory \u2014 diocese card link only (Facebook page listed)"
+      "suggested_reason": "Same bulletin as Carnlough \u2014 'Parishes of Carnlough & Tickmacreevan (Glenarm)' weekly bulletin is harvested via carnlough."
     },
     {
       "parish_key": "glenavyandkilleadparish",
@@ -20773,27 +20778,32 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/haggardstownandblackrock.json",
       "recipe": {
-        "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=37",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://www.hbp.ie/parish-bulletin/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "pdf_download_list",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-09-29"
+        "operator_notes": [
+          "02/12/2026 Facebook-only hunt: own site hbp.ie (Parish of Haggardstown & Blackrock), /parish-bulletin/ lists PDFs newest first: Parish-Bulletin-Sun-29th-Nov-26.pdf (2-digit year)."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026)."
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "halstonstreet",
