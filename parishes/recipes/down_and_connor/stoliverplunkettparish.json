@@ -18,6 +18,7 @@
     }
   ],
   "operator_notes": [
+    "02/12/2026 test harvest: the /wp-content/uploads/ pattern let the Ministers rota .docx through. PDF links only.",
     "02/12/2026: was wordpress pinned to https://stoliverplunkettparish.ie/wp-content/uploads/2026/11/Bulletin-8th-Nov-26.pdf (stuck on one week). Now http_scrape_newest_pdf from https://stoliverplunkettparish.ie/bulletins/. The bulletins page lists dated PDFs (newest there 15th-November-2026.pdf on 02/12, so the parish is behind). Listing order is not trusted: the scraper takes the file dated this Sunday first, and a next-Sunday file only when this Sunday's is missing.",
     "02/12/2026: tried wp_json_newest_media (test harvest 46942290841) — media library did not give this week's issue; kept the old recipe. Scanner fallback can still rescue it weekly.",
     "13/11/2026: /bulletins/ lists 8th November 2026 → Bulletin-8th-Nov-26.pdf and 15th November 2026 → 15th-November-2026.pdf. Harvest Sunday is 08/11/2026. Pin the 8th Nov file. GET 200 application/pdf 710815 bytes magic %PDF-1.4. Five pages. Embedded text 8TH NOVEMBER / NOVEMBER 2026 SUNDAY 8. max_bulletin_pages=8 so the 5-page weekly is kept.",
@@ -30,7 +31,7 @@
     "Do not harvest Facebook."
   ],
   "href_patterns": [
-    "/wp-content/uploads/"
+    ".pdf"
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",

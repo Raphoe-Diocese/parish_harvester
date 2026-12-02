@@ -6,7 +6,7 @@
   "start_url": "https://mourneroad.ie/newsletter-archive",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "/wp-content/uploads/"
+    ".pdf"
   ],
   "max_bulletin_pages": 16,
   "timeout_ms": 30000,
@@ -21,6 +21,7 @@
     }
   ],
   "operator_notes": [
+    "02/12/2026 test harvest: the /wp-content/uploads/ pattern took a 20261129n-0 preview image. PDF links only.",
     "02/12/2026: was predicted_dated_pdf pinned to https://mourneroad.ie/wp-content/uploads/2026/11/20261108n.pdf (stuck on one week). Now http_scrape_newest_pdf from https://mourneroad.ie/newsletter-archive. The archive lists YYYYMMDD(n).pdf, newest 20261129n.pdf.",
     "02/12/2026: tried wp_json_newest_media (test harvest 46945400102): newest dated item was a July missalette. Kept the old recipe.",
     "08/11/2026: archive listing kept 20261101n.pdf. Proved https://mourneroad.ie/wp-content/uploads/2026/11/20261108n.pdf GET 200 application/pdf 1131177 bytes magic %PDF. The n on the end stops the date rewrite, so start_url is this week's file."

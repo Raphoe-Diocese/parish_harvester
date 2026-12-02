@@ -11,8 +11,8 @@
     "sunday-of-",
     "-2026/"
   ],
-  "timeout_ms": 45000,
-  "total_timeout_s": 120,
+  "timeout_ms": 60000,
+  "total_timeout_s": 300,
   "max_bulletin_pages": 8,
   "recorded_date": "2026-12-02",
   "example_url": "https://mohillparish.ie/newsletter-7th-november-2026/",
@@ -27,6 +27,7 @@
     }
   ],
   "operator_notes": [
+    "02/12/2026 test harvest: run 46953910110 hit the 120s total budget while printing. Budget 300s.",
     "02/12/2026: was http_scrape_newest_html pinned to https://mohillparish.ie/newsletter-7th-november-2026/ (stuck on one week). Now http_scrape_newest_html from https://mohillparish.ie/newsletter/. Site look 02/12: /newsletter/ now lists every week up to first-sunday-of-advent-29th-november-2026 (that slug has no 'newsletter-'). Score dated slugs, print the newest post.",
     "13/11/2026: wp-json newest is newsletter-7th-november-2026 (published 10/11). newsletter-8th-november-2026 is 404. Pin the 7th HTML page + print_to_pdf so listing/print hang loses.",
     "02/11/2026: /newsletter/ HTML archive lagged. WP pages API is truth.",
