@@ -6,7 +6,7 @@
   "start_url": "https://clonduffparish.com/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "/app/uploads/"
+    "Sunday-"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 120,
@@ -19,6 +19,7 @@
     }
   ],
   "operator_notes": [
+    "02/12/2026 test harvest: first test took clonduff-calendar (2026/03). Only Sunday-* files.",
     "02/12/2026: was http_scrape_newest_pdf https://clonduffparish.com/bulletin/. Site look from GitHub 02/12 found this Sunday's issue: 'Latest Bulletin' links /app/uploads/2026/11/Sunday-29th-November-2026.pdf. Now http_scrape_newest_pdf from https://clonduffparish.com/.",
     "06/11/2026: old listing /about/bulletin 404s after the Hotpress rebuild. Live archive is /bulletin/. Proved Sunday-1st-November-2026.pdf GET 200 application/pdf 2289713 bytes magic %PDF-1.3.",
     "Do not pin the dated filename. Do not go back to /about/bulletin or /wp-content/uploads/2026/09/Sunday-27th-September-2026.pdf."
