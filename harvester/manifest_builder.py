@@ -40,7 +40,7 @@ def _load_parish_keys(repo_root: Path, diocese: str) -> set[str]:
     if not contacts_path.exists():
         return set()
     try:
-        payload = json.loads(contacts_path.read_text(encoding="utf-8"))
+        payload = json.loads(contacts_path.read_text(encoding="utf-8-sig"))
     except Exception:
         return set()
     if not isinstance(payload, dict):
@@ -103,7 +103,7 @@ def _all_parish_keys(repo_root: Path) -> list[str]:
     keys: set[str] = set()
     for contacts_path in parishes_dir.glob("*_contacts.json"):
         try:
-            payload = json.loads(contacts_path.read_text(encoding="utf-8"))
+            payload = json.loads(contacts_path.read_text(encoding="utf-8-sig"))
         except Exception:
             continue
         if not isinstance(payload, dict):
@@ -463,6 +463,8 @@ def build_manifest(
     report_downloaded = _coerce_rows(report.get("downloaded"))
     report_html_links = _coerce_rows(report.get("html_links"))
     report_failed = _coerce_rows(report.get("failed"))
+    report_stale = _coerce_rows(report.get("stale_rejected"))
+    report_skipped = _coerce_rows(report.get("skipped"))
 
     repo_root = report_path.resolve().parent.parent
     mega_dir = mega_dir if mega_dir is not None else repo_root / "mega_pdf"
@@ -484,8 +486,13 @@ def build_manifest(
         downloaded = _count_parishes(report_downloaded, parish_keys)
         html_links = _count_parishes(report_html_links, parish_keys)
         failed = _count_parishes(report_failed, parish_keys)
-        total = downloaded + failed
-        success_rate = f"{(downloaded / total * 100) if total else 0.0:.1f}%"
+        stale = _count_parishes(report_stale, parish_keys)
+        skipped = _count_parishes(report_skipped, parish_keys)
+        # Honest rate (GAMEPLAN E5): found this week out of every parish the
+        # diocese has, not out of "downloaded + failed" — that left out stale
+        # and skipped parishes, so Cashel showed 100% when it was 3 of 46.
+        tracked = len(parish_keys)
+        success_rate = f"{(downloaded / tracked * 100) if tracked else 0.0:.1f}%"
         diocese_page = f"{PAGES_BASE_URL}/dioceses/{ocr_slug.replace('_', '-')}/"
 
         entry: dict[str, object] = {
@@ -496,6 +503,9 @@ def build_manifest(
             "downloaded": downloaded,
             "html_links": html_links,
             "failed": failed,
+            "stale": stale,
+            "skipped": skipped,
+            "tracked": tracked,
             "success_rate": success_rate,
         }
 
@@ -505,6 +515,20 @@ def build_manifest(
                 entry["ocr_viewer"] = f"{PAGES_BASE_URL}/bulletins/{ocr_slug}-{target_date}.html"
 
         dioceses[normalized_diocese] = entry
+
+    # A one-diocese run must not wipe the other 24 dioceses from the manifest:
+    # keep earlier entries for dioceses this run did not touch (same week only).
+    try:
+        previous = json.loads(output_path.read_text(encoding="utf-8"))
+    except Exception:
+        previous = {}
+    if isinstance(previous, dict) and str(previous.get("target_date") or "") == target_date:
+        old_rows = previous.get("dioceses")
+        if isinstance(old_rows, dict):
+            for key, row in old_rows.items():
+                if key not in dioceses and isinstance(row, dict):
+                    dioceses[key] = row
+    dioceses = dict(sorted(dioceses.items()))
 
     generated_at_dt = datetime.now(timezone.utc).replace(microsecond=0)
     generated_at = generated_at_dt.isoformat().replace("+00:00", "Z")

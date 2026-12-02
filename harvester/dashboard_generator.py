@@ -268,7 +268,13 @@ def _summary_cards(report: dict) -> str:
     downloaded = summary.get("downloaded", 0)
     failed = summary.get("failed", 0)
     html_links = summary.get("html_links", 0)
-    total = downloaded + failed
+    # Honest rate (GAMEPLAN E5): stale and skipped parishes count too.
+    total = (
+        downloaded
+        + failed
+        + summary.get("stale_rejected", summary.get("stale", 0))
+        + summary.get("skipped", 0)
+    )
     success_rate = (downloaded / total * 100) if total > 0 else 0.0
 
     return f"""
