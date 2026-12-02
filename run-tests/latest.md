@@ -1,15 +1,14 @@
-# Run tests — run 46953377834
+# Run tests — run 46954155094
 
-- Title: Site look for the gameplan thread: diocese directories + 237 sites fr…
-- Event: push · branch main · commit b068eada
-- Started: 2026-12-02T19:34:02Z · updated: 2026-12-02T19:36:28Z
+- Title: Scanner: tolerant fetch for small volunteer sites; http-only parish P…
+- Event: push · branch main · commit 2f3d6b2c
+- Started: 2026-12-02T19:38:03Z · updated: 2026-12-02T19:38:23Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46953377834
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46954155094
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
