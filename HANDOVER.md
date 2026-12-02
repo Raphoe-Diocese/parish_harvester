@@ -200,6 +200,25 @@ Format:
 - Next: …
 ```
 
+### 02/12/2026 (night) — Claude (gameplan thread)
+- Did: scanner fetch made tolerant of simple volunteer sites
+  (`scripts/batch_bulletin_probe.py` `fetch`: browser agents, www/no-www,
+  http/https variants, one no-cert-check pass after SSL failure; unreachable
+  rows now carry `fetch_error`). On 54 "blocked" sites the old fetch opened 1,
+  the new one 20; 14 addresses no longer exist (DNS).
+- Plain http parish sites are accepted by late pickup (`discovery_fallback`). Never force https.
+- New `scripts/find_parish_websites.py` + `find-parish-websites.yml` (Wed/Sat 04:40):
+  finds own websites for unfound parishes from diocese cards, Frank's 29/10
+  list and web search; writes `parishes/found_websites.json`, which the scanner
+  and harvest site-discovery now use. `parishes/missing_parishes.json` lists
+  Raphoe parishes on no list (searched by web only).
+- File-name dates: 29Nov26, 2026.11.29, nearest-reading for D-M-YY (`harvester/utils.py`).
+- Repo size step a: `parish-pdfs-to-release.yml` zips parish PDFs to the week's
+  Release; deploy fills missing PDFs from it. Step b (stop committing PDFs) waits
+  on a deploy proving the fill, and needs the OCR thread.
+- Next: read the finder results, add found Raphoe parishes as evidence blocks;
+  recipes for the ~168 few-clicks-deep sites (Arklow thread has the evidence).
+
 ### 02/12/2026 (evening) — Claude (gameplan thread)
 - Did: Christmas Mass times table (GAMEPLAN B8) in `scripts/enrich_site.py`
   (`christmas_mass_times`): each /christmas/<diocese>/ page opens with
