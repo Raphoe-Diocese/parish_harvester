@@ -5,7 +5,7 @@ Frank unlocked this on 23/09/2026. The written list is in `GAMEPLAN.md` (23/09 l
 ## What we agreed it must do
 
 1. **Stale harder** — refuse a file whose best date is older than harvest-week Sunday. Do not promote a yearless archive into this week. *Shipped and live-proved 29/09 (Aughavas).*
-2. **Click memory** — when a hunt or Send & test wins, write the trick into `parishes/site_patterns.json` and `extension/site_memory.js` the same day. One win must open many more.
+2. **Click memory** — when a hunt or Send & test wins, write the trick into `parishes/site_patterns.json` (trainer tricks go in its `trainer_catalog` section, then run `python scripts/build_site_memory_js.py` to regenerate `extension/site_memory.js`) the same day. One win must open many more.
 3. **Fingerprint** — host + listing shape + filename pattern, so the next similar page is not a blank Guess.
 4. **Picker challenge** — if the listing has a newer dated PDF than the recipe pin, re-pick. Do not quietly stitch the stale pin. *Code exists as `_challenge_pin_against_listing` in `harvester/replay.py`. Not proved as a parish hunt pass.*
 5. **Guess date** — no invented future dates. Proved patterns only.
@@ -36,5 +36,5 @@ Kitchen-sink search (Google / Bing / Yahoo) stays in [`DIOCESE_HUNT.md`](DIOCESE
 - Remember a win: `harvester/recipe_brain.py` `remember_win` → `parishes/site_patterns.json`
 - 24/7 scan: `scripts/recipe_brain_hub_scan.py` + `.github/workflows/recipe-brain-hunt.yml`
 - Scan cursor (next batch of skips): `parishes/recipe_brain_cursor.json` — saved in the Actions cache between runs; the committed copy is only the starting point
-- Trainer catalog: `extension/site_memory.js`
+- Trainer catalog: `parishes/site_patterns.json` → `trainer_catalog`, generated into `extension/site_memory.js` by `scripts/build_site_memory_js.py`
 - Hunt command (kitchen-sink, not 24/7): `docs/DIOCESE_HUNT.md`

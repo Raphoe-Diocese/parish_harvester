@@ -240,6 +240,10 @@ Brain and Referee (one engine, one memory)
    whose ledger has `found_by: site_discovery:*` rows and a memory commit.
 10. Generate `extension/site_memory.js` from `site_patterns.json` instead of
     hand-editing a copy.
+    **Done 02/12**: catalog moved to `site_patterns.json` → `trainer_catalog`
+    (42 tricks); `scripts/build_site_memory_js.py` writes the JS block; a
+    test fails if they drift. Same catalog object in the extension (checked
+    with node), so no trainer change for Frank.
 11. Recipe Brain hub scan: once a day, commit only on a real change.
     **Done 02/12** (with C5): daily at 03:20 UTC, 100 parishes, cursor kept
     in the Actions cache, commits only when a recipe or site_patterns.json

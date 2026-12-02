@@ -64,7 +64,7 @@ When a **major** step is proved — not routine work — fire the Cursor confett
 - remember successful patterns
 - use confidence scores
 - flag human review cases
-- **Diocese hunt command (all ~24 remaining dioceses):** follow [`docs/DIOCESE_HUNT.md`](docs/DIOCESE_HUNT.md). Kitchen-sink search + fingerprint/snapshot. When a new trick works, write it into `extension/html_fingerprint.js`, `extension/site_memory.js`, and `parishes/site_patterns.json`.
+- **Diocese hunt command (all ~24 remaining dioceses):** follow [`docs/DIOCESE_HUNT.md`](docs/DIOCESE_HUNT.md). Kitchen-sink search + fingerprint/snapshot. When a new trick works, write it into `extension/html_fingerprint.js` and `parishes/site_patterns.json` (the trainer catalog is its `trainer_catalog` section), then run `python scripts/build_site_memory_js.py` to regenerate `extension/site_memory.js` — never hand-edit its CATALOG.
 
 ### Phase 5: Chrome extension
 - simplify recipe maker

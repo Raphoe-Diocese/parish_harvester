@@ -13,7 +13,7 @@ Clogher 22/08/2026 proved why: Expand-all cards said “no website.” The Paris
 3c. **Bulk digger (repo, Frank go 29/10/2026)** — `python -m harvester.webcam_bulletin_dig --county Donegal` (MCN). `--hosts churchmedia,churchservices` too. Full island: `--ireland` on **Cursor cloud only**. Match leftovers → recipes.
 4. **Fingerprint + snapshot + Trainer tools** — do not trust view-source or urllib. Open the page in a browser / Playwright (`channel="chrome"`). Run Trainer **Find bulletin**, **Guess**, **Save guessed link**, fingerprint (`html_fingerprint.js`). If the listing is JS, the live DOM has the Sunday row even when HTTP scrape is blank.
 5. **Prove before you claim** — source page, found URL, HTTP 200, file type, **date on the file or page**. Do not invent this Sunday. Stale-but-real (Bundoran Feb 2025, Dromore June 2026) is harvest + stale, not skip.
-6. **Remember the trick** — write it into `docs/DIOCESE_HUNT.md`, `extension/html_fingerprint.js`, `extension/site_memory.js` (Back room catalog), `parishes/site_patterns.json`, and the recipe `operator_notes` / `do_not`. Bump Parish Trainer and tell Frank to Reload.
+6. **Remember the trick** — write it into `docs/DIOCESE_HUNT.md`, `extension/html_fingerprint.js`, `parishes/site_patterns.json` (Back room catalog = its `trainer_catalog` section; then run `python scripts/build_site_memory_js.py` to regenerate `extension/site_memory.js`), and the recipe `operator_notes` / `do_not`. Bump Parish Trainer and tell Frank to Reload.
 
 ## Trainer / Back room tools (use them)
 
@@ -21,7 +21,7 @@ Clogher 22/08/2026 proved why: Expand-all cards said “no website.” The Paris
 - **Guess** + **Save guessed link** / **Use this link** — writes a real recipe step.
 - **Long bulletin** — 8-page weeklies need `max_bulletin_pages` above the default 4.
 - **Save page as PDF** — HTML overwritten in place (`skip_listing_nav: true`).
-- **site_memory.js** — this is the Back room memory. New playbook goes here so the next diocese sees it.
+- **site_memory.js** — this is the Back room memory, generated from `site_patterns.json` `trainer_catalog`. Add a new playbook there and rebuild, so the next diocese sees it.
 
 ## Tricks already learned (reuse these)
 
