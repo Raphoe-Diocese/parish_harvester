@@ -2,26 +2,21 @@
   "parish_key": "bonnybrook",
   "display_name": "Bonnybrook",
   "diocese": "dublin",
-  "recorded_date": "2026-12-02",
-  "start_url": "https://www.bonnybrookparish.ie/",
-  "site_type": "http_scrape_newest_pdf",
-  "playbook_type": "http_scrape",
+  "recorded_date": "2026-10-03",
+  "start_url": "https://www.bonnybrookparish.ie",
+  "site_type": "link_only",
+  "playbook_type": "link_only",
+  "status": "inactive",
+  "skip": true,
+  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.bonnybrookparish.ie/"
+      "url": "https://www.bonnybrookparish.ie"
     }
   ],
-  "version": 2,
-  "href_patterns": [
-    "Newsletter"
-  ],
-  "timeout_ms": 45000,
-  "total_timeout_s": 180,
+  "version": 1,
   "operator_notes": [
-    "02/12/2026 second test: /warehouse/ also matched an Easter image. Only links with Newsletter in the name.",
-    "02/12/2026 test harvest: first test took a Dublin diocese CSPS PDF. Only the parish /warehouse/ files.",
-    "02/12/2026: was link_only https://www.bonnybrookparish.ie (skipped). Site look from GitHub 02/12 found this Sunday's issue: home page links /warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf. Now http_scrape_newest_pdf from https://www.bonnybrookparish.ie/.",
-    "Old skip reason: Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+    "02/12/2026: tried http_scrape_newest_pdf from the home page (runs 46976632492, 46982094609, 46983128963). It took a Dublin diocese CSPS PDF or an Easter image, never '/warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf'. Kept skipped. Train in the browser trainer."
   ]
 }
