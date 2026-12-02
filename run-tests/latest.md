@@ -1,16 +1,13 @@
-# Run tests — run 46954155094
+# Run tests — run 46955386295
 
-- Title: Scanner: tolerant fetch for small volunteer sites; http-only parish P…
-- Event: push · branch main · commit 2f3d6b2c
-- Started: 2026-12-02T19:38:03Z · updated: 2026-12-02T19:38:23Z
+- Title: Site look batch 4: Redemptorists Dundalk newsletter page
+- Event: push · branch main · commit 0b15de1c
+- Started: 2026-12-02T19:44:24Z · updated: 2026-12-02T19:44:38Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46954155094
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46955386295
 
 ## Jobs
 
-- test: cancelled
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
