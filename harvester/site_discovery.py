@@ -598,6 +598,20 @@ def file_name_shape(url: str) -> str:
     return _DATE_BITS_RE.sub(repl, name)[:120]
 
 
+FOUND_WEBSITES = Path(__file__).resolve().parent.parent / "parishes" / "found_websites.json"
+
+
+def found_website_for(parish_key: str, path: Path | None = None) -> str:
+    """The parish's own site found from its diocese card or web search
+    (scripts/find_parish_websites.py), or "" (GAMEPLAN F1)."""
+    try:
+        data = json.loads(Path(path or FOUND_WEBSITES).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    site = str(((data.get("parishes") or {}).get(parish_key) or {}).get("website") or "")
+    return site if eligible_start_url(site) else ""
+
+
 def remembered_page_for(parish_key: str, patterns_path: Path) -> str:
     try:
         data = json.loads(Path(patterns_path).read_text(encoding="utf-8"))

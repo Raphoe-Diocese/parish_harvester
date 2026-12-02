@@ -1,0 +1,68 @@
+name: Find parish websites
+
+# GAMEPLAN F1: ~470 unfound parishes are known only by their diocese card.
+# Read each card (and, if empty, a free web search) for the parish's own site,
+# save parishes/found_websites.json, then start the batch scanner so it looks
+# for this Sunday's newsletter on every new site.
+on:
+  schedule:
+    - cron: '40 4 * * 3,6'   # Wednesday and Saturday, before the scanner runs
+  push:
+    branches: [main]
+    paths:
+      - '.github/find-websites-now.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: find-parish-websites
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Find parish websites
+        run: python scripts/find_parish_websites.py --limit 700 2>&1 | tee find-websites.log
+
+      - name: Commit found websites
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp parishes/found_websites.json /tmp/found_websites.json
+          if git diff --quiet -- parishes/found_websites.json && git ls-files --error-unmatch parishes/found_websites.json >/dev/null 2>&1; then
+            echo "No change."; exit 0
+          fi
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/found_websites.json parishes/found_websites.json
+            git add parishes/found_websites.json
+            git commit -m "Find parish websites: $(python -c "import json;print(len(json.load(open('parishes/found_websites.json'))['parishes']))") parish sites on record" || exit 0
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+      - name: Start the batch scanner on the new sites
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/batch-bulletin-discovery.yml/dispatches" -f ref=main
+
+      - name: Summary
+        if: always()
+        run: |
+          { echo "### Parish websites"; tail -n 5 find-websites.log || true; } >> "$GITHUB_STEP_SUMMARY"

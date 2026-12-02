@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Find the parish's own website for parishes we only know by their diocese
+card (GAMEPLAN F1, Frank 02/12/2026: "I need many more parishes found").
+
+About 500 parishes that are not found each week have no website of their own
+on record: ``website`` in ``parishes/*contacts.json`` is the diocese's page
+about the parish (ferns.ie/annacurra/, achonryelphin.ie/parish/ahamlish/,
+tuamarchdiocese.org ... parishID=55) or is empty. Their recipe opens that card,
+which never holds a newsletter, so they fail or are skipped every Sunday.
+
+This script, run in GitHub Actions (it needs the open internet):
+
+1. Opens every such parish's diocese card and keeps links to other sites.
+   A site linked from three or more cards of the same diocese is page
+   furniture (diocese shop, Trócaire, webcam company), not a parish site.
+2. When the card has no parish site, asks DuckDuckGo's plain HTML search
+   (free, no key) and keeps a result only when the site's address carries a
+   word of the parish's name, so another parish's site is never taken.
+3. Writes ``parishes/found_websites.json``. The batch scanner reads it and
+   searches each site for this Sunday's newsletter; only a newsletter whose
+   printed heading is this Sunday is ever used.
+
+    python scripts/find_parish_websites.py [--limit 600] [--no-search]
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+import time
+from collections import Counter
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qs, quote_plus, urljoin, urlparse
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "parishes" / "found_websites.json"
+STATUS = ROOT / "parishes" / "parish_status.json"
+USER_AGENT = "Mozilla/5.0 (compatible; ParishPress-WebsiteFinder/1.0; +https://www.parishpress.ie/)"
+
+# Never a parish's own site.
+NOT_PARISH = re.compile(
+    r"facebook|instagram|youtube|youtu\.be|twitter|x\.com|tiktok|linkedin|whatsapp|google|goo\.gl"
+    r"|apple\.com|microsoft|bing\.|duckduckgo|wikipedia|wikimedia|tripadvisor|yelp|booking\.com"
+    r"|catholicbishops\.ie|vatican|trocaire|accord\.ie|cura|safeguarding|tusla|gov\.ie|gov\.uk"
+    r"|mcn\.live|churchservices\.tv|churchtv|churchcamlive|parishcam|ewtn|wordonfire|magnificat"
+    r"|veritas|irishcatholic|independent\.ie|irishtimes|rte\.ie|thejournal|bbc\.|amazon|paypal"
+    r"|stripe|givealittle|idonate|donorbox|eventbrite|mailchimp|wix\.com$|wordpress\.org|w3\.org"
+    r"|schema\.org|gravatar|cloudflare|jquery|fonts\.|cdn\.|maps\.|openstreetmap|eircode|logainm"
+    r"|findachurch|masstimes|catholicireland|churchesireland|irishchurches|ourparish\.ie$",
+    re.I,
+)
+STOP_WORDS = {
+    "parish", "parishes", "and", "the", "of", "st", "saint", "church", "cathedral", "with",
+    "union", "family", "grouping", "group", "pastoral", "area", "community", "our", "lady",
+    "holy", "sacred", "heart", "mary", "marys", "patricks", "patrick", "josephs", "joseph",
+    "johns", "john", "michaels", "michael", "upper", "lower", "north", "south", "east", "west",
+}
+
+
+def host(url: str) -> str:
+    return urlparse(url or "").netloc.lower().removeprefix("www.")
+
+
+def name_words(name: str) -> list[str]:
+    """Distinctive words of a parish name, accents and apostrophes removed."""
+    text = name.lower()
+    for a, b in (("á", "a"), ("é", "e"), ("í", "i"), ("ó", "o"), ("ú", "u"), ("’", ""), ("'", "")):
+        text = text.replace(a, b)
+    words = re.findall(r"[a-z]+", text)
+    return [w for w in words if len(w) >= 4 and w not in STOP_WORDS]
+
+
+def host_matches_name(url: str, name: str) -> bool:
+    flat = re.sub(r"[^a-z]", "", host(url))
+    return any(word in flat for word in name_words(name))
+
+
+class _Links(HTMLParser):
+    def __init__(self, base: str) -> None:
+        super().__init__(convert_charrefs=True)
+        self.base = base
+        self.links: list[tuple[str, str]] = []
+        self._href: str | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href") or ""
+            self._href = urljoin(self.base, href.strip()) if href.strip() else None
+            self._text = []
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._href is not None:
+            self.links.append((self._href, re.sub(r"\s+", " ", "".join(self._text)).strip()))
+            self._href = None
+
+
+def page_links(page_html: str, base: str) -> list[tuple[str, str]]:
+    parser = _Links(base)
+    try:
+        parser.feed(page_html)
+    except Exception:  # broken markup: keep what was read
+        pass
+    return parser.links
+
+
+def site_root(url: str) -> str:
+    parsed = urlparse(url)
+    return f"{parsed.scheme}://{parsed.netloc}/"
+
+
+def outside_links(page_html: str, card_url: str) -> list[tuple[str, str]]:
+    """(site address, link text) for every link to another website."""
+    own = host(card_url)
+    out = []
+    for href, text in page_links(page_html, card_url):
+        if not href.startswith(("http://", "https://")):
+            continue
+        name = host(href)
+        if not name or name == own or name.endswith("." + own) or NOT_PARISH.search(name):
+            continue
+        if re.search(r"\.(pdf|jpe?g|png|docx?)(?:$|[?#])", href, re.I):
+            continue
+        out.append((href, text))
+    return out
+
+
+def pick_card_site(links: list[tuple[str, str]], name: str, furniture: set[str], shared: bool = False) -> str:
+    """The parish's own site among a card's outside links, or "".
+
+    A *shared* card is a diocese list of every parish: there only a site
+    whose address carries the parish's name counts.
+    """
+    best, best_score = "", 0
+    for href, text in links:
+        if host(href) in furniture or (shared and not host_matches_name(href, name)):
+            continue
+        score = 1
+        if re.search(r"website|web site|www\.|visit|parish site|homepage|home page", text, re.I):
+            score += 3
+        if host_matches_name(href, name):
+            score += 2
+        if re.search(r"parish|church|catholic", host(href)):
+            score += 1
+        if score > best_score:
+            best, best_score = href, score
+    return site_root(best) if best else ""
+
+
+def search_result_links(page_html: str) -> list[str]:
+    """Result addresses from DuckDuckGo's HTML page (links go via /l/?uddg=)."""
+    out = []
+    for href, _text in page_links(page_html, "https://html.duckduckgo.com/"):
+        target = href
+        if "duckduckgo.com/l/" in href:
+            target = (parse_qs(urlparse(href).query).get("uddg") or [""])[0]
+        if target.startswith(("http://", "https://")) and "duckduckgo.com" not in target:
+            out.append(target)
+    return out
+
+
+def pick_search_site(results: list[str], name: str) -> str:
+    for url in results[:8]:
+        if NOT_PARISH.search(host(url)) or "diocese" in host(url):
+            continue
+        if host_matches_name(url, name):
+            return site_root(url)
+    return ""
+
+
+def fetch(url: str, timeout: int = 15) -> str:
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*"})
+    with urlopen(request, timeout=timeout) as response:
+        return response.read(1_500_000).decode("utf-8", errors="replace")
+
+
+def card_url(row: dict) -> str:
+    """The diocese's page about this parish, if that is all we have."""
+    website = str(row.get("website") or "")
+    card = str(row.get("diocese_card") or "")
+    if website and (host(website) == host(card) or "diocese" in host(website)):
+        return website
+    if website:
+        return ""  # the parish already has its own site on record
+    return card
+
+
+def targets(contacts_files: list[Path], status: dict) -> list[dict]:
+    out = []
+    for path in sorted(contacts_files):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        diocese = path.name.split("_contacts")[0].replace("_diocese", "")
+        for key, row in data.items():
+            if not isinstance(row, dict):
+                continue
+            state = status.get(key) or {}
+            if state.get("outcome") in ("ok", "disabled"):
+                continue
+            card = card_url(row)
+            if not card:
+                continue
+            out.append({
+                "key": key, "name": str(row.get("display_name") or state.get("display_name") or key),
+                "diocese": diocese, "card": card,
+            })
+    uses = Counter(item["card"] for item in out)
+    for item in out:
+        item["shared"] = uses[item["card"]] > 1
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--limit", type=int, default=600)
+    parser.add_argument("--no-search", action="store_true")
+    parser.add_argument("--search-pause", type=float, default=4.0)
+    args = parser.parse_args(argv)
+
+    try:
+        status = json.loads(STATUS.read_text(encoding="utf-8")).get("parishes", {})
+    except (OSError, ValueError):
+        status = {}
+    todo = targets(list((ROOT / "parishes").glob("*contacts.json")), status)[: args.limit]
+    try:
+        found = json.loads(OUTPUT.read_text(encoding="utf-8")).get("parishes", {})
+    except (OSError, ValueError):
+        found = {}
+    print(f"{len(todo)} parishes have no website of their own on record.")
+
+    # 1. Read every card first, so links shared by many cards can be dropped.
+    card_links: dict[str, list[tuple[str, str]]] = {}
+    pages: dict[str, list[tuple[str, str]]] = {}
+    for item in todo:
+        try:
+            if item["card"] not in pages:
+                pages[item["card"]] = outside_links(fetch(item["card"]), item["card"])
+            card_links[item["key"]] = pages[item["card"]]
+        except Exception as exc:
+            print(f"  card unreadable: {item['key']} {item['card']} ({type(exc).__name__})")
+    per_diocese: dict[str, Counter] = {}
+    for item in todo:
+        if item["shared"]:
+            continue
+        hosts = {host(h) for h, _ in card_links.get(item["key"], [])}
+        per_diocese.setdefault(item["diocese"], Counter()).update(hosts)
+
+    today = datetime.now(timezone.utc).date().isoformat()
+    from_card = from_search = 0
+    for item in todo:
+        key, name = item["key"], item["name"]
+        furniture = {h for h, n in per_diocese.get(item["diocese"], Counter()).items() if n >= 3}
+        site = pick_card_site(card_links.get(key, []), name, furniture, item["shared"])
+        how = "diocese card"
+        if not site and not args.no_search:
+            query = f'"{name}" parish {item["diocese"].replace("_", " ")} newsletter'
+            try:
+                page = fetch("https://html.duckduckgo.com/html/?q=" + quote_plus(query))
+                site = pick_search_site(search_result_links(page), name)
+                how = "web search"
+            except Exception as exc:
+                print(f"  search failed: {key} ({type(exc).__name__})")
+            time.sleep(args.search_pause)
+        if not site:
+            continue
+        if how == "diocese card":
+            from_card += 1
+        else:
+            from_search += 1
+        found[key] = {"website": site, "how": how, "card": item["card"], "display_name": name,
+                      "diocese": item["diocese"], "checked": today}
+        print(f"  {key}: {site} ({how})")
+
+    OUTPUT.write_text(json.dumps({
+        "about": "Parish websites found from diocese cards and web search (scripts/find_parish_websites.py). "
+                 "The batch scanner looks for this Sunday's newsletter on each.",
+        "updated": today, "parishes": dict(sorted(found.items())),
+    }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Found {from_card} from diocese cards and {from_search} from web search; {len(found)} on record.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

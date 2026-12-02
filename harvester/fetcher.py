@@ -2400,10 +2400,17 @@ async def _site_discovery_result(
     """
     if os.environ.get("HARVEST_SITE_DISCOVERY", "1") == "0":
         return None
+    key = entry.key
+    # GAMEPLAN F1: the recipe only knows the diocese's card for this parish;
+    # search the parish's own site found from that card instead.
+    own_site = _site_discovery.found_website_for(key)
+    if own_site and not (recipe_meta or {}).get("alias_of") and not (recipe_meta or {}).get("shared_with") \
+            and not (recipe_meta or {}).get("duplicate_of"):
+        recipe_meta = {**(recipe_meta or {}), "start_url": own_site, "reason": "", "dead_reason": "",
+                       "status": "active"}
     if not _site_discovery.recipe_allows_discovery(recipe_meta or {}):
         return None
     start = str((recipe_meta or {}).get("start_url") or "")
-    key = entry.key
     remembered = _site_discovery.remembered_page_for(key, PARISHES_DIR / "discovery_memory.json")
     try:
         proved = await asyncio.wait_for(

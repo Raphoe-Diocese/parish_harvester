@@ -57,6 +57,9 @@ def eligible_discovery_url(
     if not isinstance(ledger, dict) or ledger.get("target_date") != target.isoformat():
         return None
     origin_hosts = {_host(source) for source in origins if source}
+    # The parish's own site found from its diocese card (GAMEPLAN F1).
+    from .site_discovery import found_website_for
+    origin_hosts.add(_host(found_website_for(parish_key)))
     origin_hosts.discard("")
     if not origin_hosts:
         return None

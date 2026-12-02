@@ -33,6 +33,7 @@ ADDITIONAL = ROOT / "docs/discovery/additional-web-leads-2026-11-20.json"
 # The Brain's memory (GAMEPLAN E9): how each parish's bulletin was found.
 # The harvest's site discovery reads it first next week.
 DISCOVERY_MEMORY = ROOT / "parishes/discovery_memory.json"
+FOUND_WEBSITES = ROOT / "parishes/found_websites.json"
 RECIPES = ROOT / "parishes/recipes"
 USER_AGENT = "ParishPress-BatchDiscovery/1.0 (+https://www.parishpress.ie/)"
 BAD = re.compile(r"gdpr|consent|standing.order|gift.aid|donat|privacy|cookie|safeguard|baptism.form|application.form|finance|accounts|lotto|raffle|poster|advert|logo|background|wedding", re.I)
@@ -615,6 +616,27 @@ def skipped_parish_leads(report: dict, recipes: dict[str, dict] | None = None) -
     return leads
 
 
+def found_website_leads(report: dict, path: Path | None = None) -> list[dict]:
+    """Parish sites found from diocese cards / web search (scripts/find_parish_websites.py),
+    for every parish not already found this week."""
+    path = path or FOUND_WEBSITES
+    try:
+        found = json.loads(path.read_text(encoding="utf-8")).get("parishes", {})
+    except (OSError, ValueError):
+        return []
+    done = {str((row or {}).get("parish") or "") for row in report.get("downloaded") or []}
+    leads = []
+    for key, row in sorted(found.items()):
+        site = str((row or {}).get("website") or "")
+        if not site or key in done or not allowed(site):
+            continue
+        leads.append({
+            "url": site, "name": row.get("display_name") or key, "matched_parish": key,
+            "status_hint": "found_website", "validation": "unverified_seed", "source_type": "website",
+        })
+    return leads
+
+
 def remember_wins(rows: list[dict], sunday: date, memory: Path | None = None) -> int:
     """Every masthead-proved find goes into the Brain's memory (GAMEPLAN E9).
 
@@ -688,6 +710,8 @@ def main() -> int:
         # Skipped parishes with a real website (GAMEPLAN E8): the harvest's
         # site search used to be the only thing looking at them, once a week.
         queue["leads"] = queue["leads"] + skipped_parish_leads(historic)
+        # Parish sites found from diocese cards (GAMEPLAN F1) go first.
+        queue["leads"] = found_website_leads(historic) + queue["leads"]
     state = json.loads(CURSOR.read_text(encoding="utf-8")) if CURSOR.exists() else {}
     if state.get("target_date") != sunday.isoformat():
         state = {"offset": 0}
