@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-01",
+  "generated_at": "2026-12-02",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 351,
+    "downloaded": 352,
     "html_links": 0,
     "skipped": 349,
-    "failed": 407,
+    "failed": 406,
     "stale_rejected": 201
   },
   "action_counts": {
-    "ok": 480,
-    "skip": 731,
+    "ok": 474,
+    "skip": 737,
     "mark_inactive": 12,
     "investigate": 68,
     "retrain_image": 1,
@@ -2983,8 +2983,8 @@
         "start_url": "https://www.baldoyleparish.ie/parish-newsletter",
         "site_type": "http_scrape_newest_pdf",
         "playbook_type": "pdf_download_list",
-        "status": "",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
@@ -3005,8 +3005,8 @@
       "has_extension_diagnosis": true,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Duplicate of baldoyle (the evidence row and working recipe use that key)."
     },
     {
       "parish_key": "ballamayoabbey",
@@ -3088,8 +3088,8 @@
         "start_url": "https://www.ballaghaderreenparish.com/blog/categories/parish-newsletter",
         "site_type": "html_text_bulletin",
         "playbook_type": "wix_html",
-        "status": "",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 2,
         "click_count": 0,
@@ -3111,8 +3111,8 @@
       "has_extension_diagnosis": true,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Duplicate of achonry/ballaghaderreen, filed under the wrong diocese. Its only step pointed at a September 2023 newsletter post. Canonical recipe is skipped (no weekly bulletin)."
     },
     {
       "parish_key": "ballaghmeehan",
@@ -3861,8 +3861,8 @@
         "start_url": "https://www.ballinteerparish.ie/Sunday_Message_20261108.pdf",
         "site_type": "predicted_dated_pdf",
         "playbook_type": "direct_download",
-        "status": "",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
@@ -3883,8 +3883,8 @@
       "has_extension_diagnosis": true,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Duplicate of ballinteer (the evidence row and working recipe use that key; ok 29/11/2026). Its own start_url was a dated pin."
     },
     {
       "parish_key": "ballintemple",
@@ -4213,8 +4213,8 @@
         "start_url": "https://www.ballybrack-killiney-parish.org/news.html",
         "site_type": "html_text_bulletin",
         "playbook_type": "html_text_bulletin",
-        "status": "",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 3,
         "click_count": 1,
@@ -4235,8 +4235,8 @@
       "has_extension_diagnosis": true,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Duplicate of ballybrackkilliney (the evidence row and working recipe use that key; ok 29/11/2026)."
     },
     {
       "parish_key": "ballybrickenbohermore",
@@ -4868,18 +4868,25 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/ballygall.json",
       "recipe": {
-        "start_url": "https://www.ballygallparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://ballygallparish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "02/12/2026: home page lists post https://ballygallparish.ie/index.php/2026/11/28/advent-and-christmas-newsletter/ (28/11/2026), which links https://ballygallparish.ie/wp-content/uploads/2026/11/St-Mobhi-V6-review-A4.pdf - 'our first Advent and Christmas newsletter as the St Mobhi Partnership of Parishes'.",
+          "Earlier weekly files were Newsletter-for-November-8th.pdf (old recipe ballygallparish pinned it). Filenames change, so pick the newest WordPress media PDF matching Newsletter or St-Mobhi; the undated St-Mobhi file falls back to its WP media date."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not pick finance briefing, GDPR or roster PDFs.",
+          "Do not take the page-0001 preview JPEG instead of the PDF."
+        ],
+        "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -4889,10 +4896,10 @@
         "notes": "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom. Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday. Do not worry if the filename or date in the link text chan"
       },
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "ballygallparish",
@@ -4903,8 +4910,8 @@
         "start_url": "https://ballygallparish.ie/wp-content/uploads/2026/11/Newsletter-for-November-8th.pdf",
         "site_type": "predicted_dated_pdf",
         "playbook_type": "pdf_download_list",
-        "status": "",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
@@ -4930,8 +4937,8 @@
       "has_extension_diagnosis": true,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Duplicate of ballygall (the evidence row uses that key). 02/12/2026: ballygall retrained on WordPress media (St Mobhi Advent and Christmas newsletter)."
     },
     {
       "parish_key": "ballygar",
@@ -11404,8 +11411,8 @@
         "start_url": "https://www.cloghanbanagherparish.ie/newsletters-2026.html",
         "site_type": "http_scrape_newest_pdf",
         "playbook_type": "",
-        "status": "",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
@@ -11427,8 +11434,8 @@
       "has_extension_diagnosis": true,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Cloghan-Banagher (Gallen & Reynagh) is in Ardagh and Clonmacnoise, not Achonry. Harvested once under ardagh/cloghanbanagher (02/12/2026, GAMEPLAN E7)."
     },
     {
       "parish_key": "clogheen",
@@ -22038,7 +22045,7 @@
         "start_url": "https://www.keashparish.ie/newsletters/",
         "site_type": "http_scrape_newest_pdf",
         "playbook_type": "",
-        "status": "",
+        "status": "inactive",
         "skip": true,
         "placeholder": false,
         "step_count": 0,
@@ -34509,8 +34516,8 @@
         "start_url": "https://parishofroslea.com/",
         "site_type": "pdf_download_list",
         "playbook_type": "pdf_download_list",
-        "status": "",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 4,
         "click_count": 2,
@@ -34539,8 +34546,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Duplicate of roslea (the evidence row and working recipe use that key; ok 29/11/2026)."
     },
     {
       "parish_key": "rosmuc",
