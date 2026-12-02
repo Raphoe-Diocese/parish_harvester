@@ -153,3 +153,32 @@ class StitcherJunkPageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StitcherRepeatedPageTests(unittest.TestCase):
+    def test_repeated_pages_of_one_parish_kept_once(self) -> None:
+        body = (
+            "Salthill Parish News. Mass times Saturday 6pm Vigil, Sunday 9am, 11am and 7pm. "
+            "Parish office open Monday to Friday 10am to 1pm. Baptisms by appointment. "
+            "Christmas confessions Saturday 19 December after 11am Mass. "
+            "Advent reflection evening Thursday 3 December at 7.30pm in the church hall."
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            current_dir = tmp_path / "current"
+            current_dir.mkdir()
+            bulletins_dir = tmp_path / "bulletins"
+            pdf = current_dir / "salthill.pdf"
+            c = canvas.Canvas(str(pdf))
+            for page_no in range(4):
+                text = body if page_no % 2 == 0 else body.replace("Salthill", "Other notices")
+                for line_no in range(0, len(text), 80):
+                    c.drawString(40, 760 - line_no // 4, text[line_no : line_no + 80])
+                c.showPage()
+            c.save()
+
+            stitch_mega_pdf([_fake_result("salthill", pdf)], current_dir, bulletins_dir, date(2026, 11, 29))
+
+            reader = PyPDF2.PdfReader(str(bulletins_dir / "all_bulletins_2026-11-29.pdf"))
+            # Page 1 carries the parish banner, so it differs from page 3.
+            self.assertEqual(len(reader.pages), 3)

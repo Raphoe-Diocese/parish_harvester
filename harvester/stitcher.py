@@ -33,6 +33,9 @@ _FILLER_PATTERN = re.compile(
 # catches truly blank pages (0 chars), dot/dash separator pages,
 # near-blank pages with only a page number, and control-character-only pages.
 _MIN_MEANINGFUL_CHARS = 30
+# A page is a repeat only when it has real text (not a photo with a caption)
+# and that text matches an earlier page of the same parish file exactly.
+_REPEAT_PAGE_MIN_CHARS = 200
 # Website error/security/captcha pages saved as a "PDF" (e.g. via print-to-PDF
 # on a blocked page) always carry one of these exact phrases and are always
 # short. Real bulletin pages never match this combination, so this only
@@ -300,6 +303,13 @@ def stitch_mega_pdf(
                         f"{fresh_heading.isoformat()} is this week's bulletin"
                     )
                 start_page = len(merger.pages) + 1
+                # Salthill's own 29/11/2026 file was 1,680 pages: the same
+                # four pages repeated ~400 times. Every copy went into the
+                # mega PDF, the site download and OCR (≈14 min a run). A
+                # page whose full text matches an earlier page of the same
+                # parish file adds nothing; keep only the first.
+                seen_page_texts: set[str] = set()
+                repeated_pages = 0
                 for idx, page in enumerate(reader.pages):
                     if idx == 0:
                         page_w = float(page.mediabox.width)
@@ -331,9 +341,16 @@ def stitch_mega_pdf(
                                 "website error/security page, not a bulletin"
                             )
                             continue
+                        if len(meaningful) >= _REPEAT_PAGE_MIN_CHARS:
+                            if meaningful in seen_page_texts:
+                                repeated_pages += 1
+                                continue
+                            seen_page_texts.add(meaningful)
                     except Exception:
                         pass  # If we can't extract text, include the page to be safe
                     merger.add_page(page)
+                if repeated_pages:
+                    print(f"    ✂️  {parish_key}: left out {repeated_pages} repeated page(s) (same text as an earlier page)")
                 end_page = len(merger.pages)
                 if end_page >= start_page:
                     page_ranges[parish_key] = {
