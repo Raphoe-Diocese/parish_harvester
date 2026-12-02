@@ -1,26 +1,26 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "kilmichael",
   "display_name": "Kilmichael",
   "diocese": "cork_and_ross",
-  "start_url": "http://kilmichael.org/wp-content/uploads/2026/11/046_8Nov26-1.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "http://kilmichael.org/newsletter/",
+  "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "/uploads/"
+    "/wp-content/uploads/"
   ],
   "timeout_ms": 30000,
   "total_timeout_s": 90,
-  "recorded_date": "2026-11-08",
+  "recorded_date": "2026-12-02",
   "example_url": "http://kilmichael.org/wp-content/uploads/2026/11/046_8Nov26-1.pdf",
-  "weeks_back": 4,
   "weeks_ahead": 0,
   "steps": [
     {
-      "action": "download",
-      "url": "http://kilmichael.org/wp-content/uploads/2026/11/046_8Nov26-1.pdf"
+      "action": "goto",
+      "url": "http://kilmichael.org/newsletter/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was predicted_dated_pdf pinned to http://kilmichael.org/wp-content/uploads/2026/11/046_8Nov26-1.pdf (stuck on one week). Now http_scrape_newest_pdf from http://kilmichael.org/newsletter/. Site look from GitHub 02/12 showed the page links 049_29Nov26-1.pdf; the date reader gives 29/11/2026.",
     "02/12/2026: tried wp_json_newest_media (test harvest 46945395334): no dated item. Kept the old recipe.",
     "08/11/2026: 045_8Nov26.pdf is 404. Proved 046_8Nov26-1.pdf GET 206 application/pdf magic %PDF, full size 855882 bytes. The twin 046_8Nov26.pdf is the same size. Use the -1 file, which matches 045_1Nov26-1.pdf.",
     "The issue number 046 does not advance when the date is rewritten. Next Sunday may need the next number."

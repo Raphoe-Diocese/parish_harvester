@@ -1,29 +1,25 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "killorglin",
   "display_name": "Killorglin",
   "diocese": "kerry",
   "start_url": "https://www.dioceseofkerry.ie/parish/killorglin/",
-  "site_type": "http_scrape_newest_pdf",
+  "site_type": "archive_pdf_with_printed_date",
   "href_patterns": [
-    ".pdf",
-    "Newsletter",
-    "October",
-    "September",
-    "Sunday",
-    "uploads"
+    "Current-Newsletter"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-10-02",
+  "recorded_date": "2026-12-02",
   "example_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/4th-October-2026.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/4th-October-2026.pdf"
+      "action": "goto",
+      "url": "https://www.dioceseofkerry.ie/parish/killorglin/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was http_scrape_newest_pdf pinned to https://www.dioceseofkerry.ie/parish/killorglin/ (stuck on one week). Now archive_pdf_with_printed_date from https://www.dioceseofkerry.ie/parish/killorglin/. The page links five undated Current-Newsletter-in-Word-October-2026-N.pdf files. Take the one whose printed heading is this Sunday.",
     "02/10/2026: newsletter PDF is on the Kerry diocese parish card. Proved GET 200 application/pdf. Do not pin the dated filename."
   ],
   "do_not": [
@@ -34,5 +30,6 @@
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "weeks_ahead": 0
 }

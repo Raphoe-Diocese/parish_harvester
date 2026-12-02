@@ -46,3 +46,48 @@ class DatedPinBatch1Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DatedPinRework3Tests(unittest.TestCase):
+    """02/12/2026 batch 3: listing pages proved by the GitHub site look."""
+
+    def test_listing_filenames_date_to_29_november(self) -> None:
+        from datetime import date
+        from harvester.replay import _http_scrape_item_date
+
+        target = date(2026, 11, 29)
+        for url in (
+            "http://kilmichael.org/wp-content/uploads/2026/11/049_29Nov26-1.pdf",
+            "https://www.sacredheartparishbelfast.com/images/document/29535019/"
+            "ParishBulletin29thNovember2026-s4Czyx6_6CMSMJQpESphQw.pdf",
+            "https://sma.ie/wp-content/uploads/2026/11/First-Sunday-of-Advent.-29th-November-2026.pdf",
+            "https://www.tullylish.com/images/stories/BULLETINS/2026/bulletin%2029.11.26.doc.pdf",
+            "https://mourneroad.ie/wp-content/uploads/2026/11/20261129n.pdf",
+            "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3748-Nov-28th-29th.pdf",
+            "https://barnafurboparish.ie/wp-content/uploads/2026/11/29thNov2026.pdf",
+            "https://www.dioceseofkerry.ie/wp-content/uploads/2026/11/Caherdaniel-29th-November-Newsletter-1.pdf",
+        ):
+            self.assertEqual(_http_scrape_item_date(url, target), target, url)
+
+    def test_camel_case_split_reads_only_the_filename(self) -> None:
+        from datetime import date
+        from harvester.replay import _http_scrape_item_date
+
+        url = (
+            "https://www.sacredheartparishbelfast.com/images/document/29522763/"
+            "ParishBulletin22ndNovember2026-sAArsPi-mAJTQYKBEfwFiA.pdf"
+        )
+        self.assertEqual(_http_scrape_item_date(url, date(2026, 11, 29)), date(2026, 11, 22))
+
+    def test_tullylish_follows_newest_article(self) -> None:
+        from datetime import date
+        from harvester.replay import _newest_dated_post_url_from_listing
+
+        html = (
+            '<a href="/bulletin/4202-bulletin-221126">Bulletin 22.11.26</a>'
+            '<a href="/bulletin/4203-bulletin-291126">Bulletin 29.11.26</a>'
+        )
+        got = _newest_dated_post_url_from_listing(
+            html, "https://www.tullylish.com/bulletin", ["-bulletin-"], date(2026, 11, 29)
+        )
+        self.assertEqual(got, "https://www.tullylish.com/bulletin/4203-bulletin-291126")

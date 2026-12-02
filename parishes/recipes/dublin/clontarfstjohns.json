@@ -1,27 +1,27 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "clontarfstjohns",
   "display_name": "Clontarf St John’s",
   "diocese": "dublin",
-  "start_url": "https://www.stjohnsclontarf.ie/wp-content/uploads/2026/11/Newsletter-8th-November-2026.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://www.stjohnsclontarf.ie/newsletter/",
+  "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "Newsletter",
-    ".pdf"
+    "/wp-content/uploads/"
   ],
   "max_bulletin_pages": 16,
   "timeout_ms": 30000,
   "total_timeout_s": 90,
   "weeks_ahead": 1,
-  "recorded_date": "2026-11-08",
+  "recorded_date": "2026-12-02",
   "example_url": "https://www.stjohnsclontarf.ie/wp-content/uploads/2026/11/Newsletter-8th-November-2026.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "https://www.stjohnsclontarf.ie/wp-content/uploads/2026/11/Newsletter-8th-November-2026.pdf"
+      "action": "goto",
+      "url": "https://www.stjohnsclontarf.ie/newsletter/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was predicted_dated_pdf pinned to https://www.stjohnsclontarf.ie/wp-content/uploads/2026/11/Newsletter-8th-November-2026.pdf (stuck on one week). Now http_scrape_newest_pdf from https://www.stjohnsclontarf.ie/newsletter/. The /newsletter/ page lists Newsletter-<date>.pdf (newest 15th November on 02/12, so the parish is behind). wp-json is closed.",
     "02/12/2026: tried wp_json_newest_media (test harvest 46942301905) — media library did not give this week's issue; kept the old recipe. Scanner fallback can still rescue it weekly.",
     "08/11/2026: href_patterns required october, so the row stayed on Newsletter-1st-November-2026.pdf. Proved Newsletter-8th-November-2026.pdf GET 206 application/pdf magic %PDF, full size 1355698 bytes."
   ],

@@ -69,6 +69,9 @@ class Leftover0811PinTests(unittest.TestCase):
 
     def test_stoliver_pins_8th_nov_pdf_not_15th(self) -> None:
         recipe = _recipe("parishes/recipes/down_and_connor/stoliverplunkettparish.json")
+        if recipe.get("site_type") == "http_scrape_newest_pdf":  # dated-pin rework 02/12
+            self.assertEqual(recipe["start_url"], "https://stoliverplunkettparish.ie/bulletins/")
+            return
         self._assert_wordpress_direct(recipe, "Bulletin-8th-Nov-26.pdf")
         self.assertGreaterEqual(int(recipe["max_bulletin_pages"]), 8)
         self.assertNotIn("15th-November-2026", recipe["start_url"])

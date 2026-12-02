@@ -1,31 +1,26 @@
 {
-  "version": 4,
+  "version": 5,
   "parish_key": "bree",
   "display_name": "Bree",
   "diocese": "ferns",
-  "start_url": "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf",
-  "site_type": "wordpress",
+  "start_url": "https://www.bree.ie/",
+  "site_type": "http_scrape_newest_pdf",
   "playbook_type": "direct_download",
   "href_patterns": [
-    "Newsletter-",
-    "Nov",
-    ".pdf"
+    "/wp-content/uploads/20"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "recorded_date": "2026-11-13",
+  "recorded_date": "2026-12-02",
   "example_url": "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf"
-    },
-    {
-      "action": "download",
-      "url": "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf"
+      "url": "https://www.bree.ie/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was wordpress pinned to https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf (stuck on one week). Now http_scrape_newest_pdf from https://www.bree.ie/. The home page links 'See our newletter here' Newsletter-3748-Nov-28th-29th.pdf.",
     "02/12/2026: tried wp_json_newest_media (test harvest 46942323557) — media library did not give this week's issue; kept the old recipe. Scanner fallback can still rescue it weekly.",
     "13/11/2026: predicted_dated_pdf GitHub miss on Newsletter-3745-Nov-7th-8th.pdf (this PC HEAD 200 720525). Harvest 43348479362. Browser download of the pinned PDF.",
     "09/11/2026: dual-date filename failed listing filter."

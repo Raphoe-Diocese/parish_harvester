@@ -1,27 +1,26 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "bearna",
   "display_name": "Bearna / na Forbacha",
   "diocese": "galway",
-  "start_url": "https://barnafurboparish.ie/wp-content/uploads/2026/11/8thNov2026.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://barnafurboparish.ie/index.php/weekly-duilleog-newsletter/",
+  "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "Nov",
-    "2026",
-    ".pdf"
+    "/wp-content/uploads/"
   ],
   "timeout_ms": 30000,
   "total_timeout_s": 90,
   "weeks_ahead": 1,
-  "recorded_date": "2026-11-07",
+  "recorded_date": "2026-12-02",
   "example_url": "https://barnafurboparish.ie/wp-content/uploads/2026/11/8thNov2026.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "https://barnafurboparish.ie/wp-content/uploads/2026/11/8thNov2026.pdf"
+      "action": "goto",
+      "url": "https://barnafurboparish.ie/index.php/weekly-duilleog-newsletter/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was predicted_dated_pdf pinned to https://barnafurboparish.ie/wp-content/uploads/2026/11/8thNov2026.pdf (stuck on one week). Now http_scrape_newest_pdf from https://barnafurboparish.ie/index.php/weekly-duilleog-newsletter/. The Duilleog page links 29thNov2026.pdf.",
     "02/12/2026: tried wp_json_newest_media (test harvest 46945405277): newest dated item was 30/08. Kept the old recipe.",
     "07/11/2026: first Nov harvest got /2026/10/1stNov2026.pdf then dated it 01/10 (folder October + 1st). Weekly Duilleog page now lists 8thNov2026. Proved https://barnafurboparish.ie/wp-content/uploads/2026/11/8thNov2026.pdf GET 200 application/pdf 409991 bytes magic %PDF-1.7. Folder is /2026/11/ so the date is November. Keep Irish (Duilleog, Aifrinn, An Domhnach). start_url is the PDF."
   ],

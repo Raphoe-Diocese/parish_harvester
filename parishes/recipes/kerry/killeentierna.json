@@ -1,29 +1,25 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "killeentierna",
   "display_name": "Killeentierna",
   "diocese": "kerry",
   "start_url": "https://www.dioceseofkerry.ie/parish/killeentierna/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    ".pdf",
-    "Newsletter",
-    "October",
-    "September",
-    "Sunday",
-    "uploads"
+    "/wp-content/uploads/"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-10-02",
+  "recorded_date": "2026-12-02",
   "example_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/Killeentierna-Parish-Newsletter-4th-October-2026.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/Killeentierna-Parish-Newsletter-4th-October-2026.pdf"
+      "action": "goto",
+      "url": "https://www.dioceseofkerry.ie/parish/killeentierna/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was http_scrape_newest_pdf pinned to https://www.dioceseofkerry.ie/parish/killeentierna/ (stuck on one week). Now http_scrape_newest_pdf from https://www.dioceseofkerry.ie/parish/killeentierna/. The diocese parish page links Killeentierna-Parish-Newsletter-<date>.pdf (newest 22nd November on 02/12).",
     "02/10/2026: newsletter PDF is on the Kerry diocese parish card. Proved GET 200 application/pdf. Do not pin the dated filename."
   ],
   "do_not": [

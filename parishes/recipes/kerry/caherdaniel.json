@@ -1,27 +1,26 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "caherdaniel",
   "display_name": "Caherdaniel",
   "diocese": "kerry",
-  "start_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/Caherdaniel-1st-November-Newsletter.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://www.dioceseofkerry.ie/parish/caherdaniel/",
+  "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "Caherdaniel",
-    "Newsletter",
-    ".pdf"
+    "/wp-content/uploads/"
   ],
   "timeout_ms": 30000,
   "total_timeout_s": 90,
   "weeks_ahead": 1,
-  "recorded_date": "2026-11-07",
+  "recorded_date": "2026-12-02",
   "example_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/Caherdaniel-1st-November-Newsletter.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/Caherdaniel-1st-November-Newsletter.pdf"
+      "action": "goto",
+      "url": "https://www.dioceseofkerry.ie/parish/caherdaniel/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was predicted_dated_pdf pinned to https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/Caherdaniel-1st-November-Newsletter.pdf (stuck on one week). Now http_scrape_newest_pdf from https://www.dioceseofkerry.ie/parish/caherdaniel/. The diocese parish page links Caherdaniel-29th-November-Newsletter-1.pdf.",
     "07/11/2026: href_patterns required October or September so November was skipped. Proved Caherdaniel-1st-November-Newsletter.pdf GET 200 application/pdf 1891661 bytes magic %PDF-1.4. Folder is /2026/10/. start_url is the PDF so the diocese card listing is skipped."
   ],
   "do_not": [

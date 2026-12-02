@@ -1,36 +1,38 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "tullylish",
   "display_name": "Tullylish",
   "diocese": "dromore",
-  "start_url": "https://www.tullylish.com/images/stories/BULLETINS/2026/08.11.26.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://www.tullylish.com/bulletin",
+  "site_type": "http_scrape_newest_pdf",
   "timeout_ms": 30000,
   "total_timeout_s": 90,
   "weeks_ahead": 1,
-  "recorded_date": "2026-11-08",
+  "recorded_date": "2026-12-02",
   "example_url": "https://www.tullylish.com/images/stories/BULLETINS/2026/08.11.26.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "https://www.tullylish.com/images/stories/BULLETINS/2026/08.11.26.pdf"
+      "action": "goto",
+      "url": "https://www.tullylish.com/bulletin"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was predicted_dated_pdf pinned to https://www.tullylish.com/images/stories/BULLETINS/2026/08.11.26.pdf (stuck on one week). Now http_scrape_newest_pdf from https://www.tullylish.com/bulletin. The /bulletin list has article links like 4203-bulletin-291126; each article links /images/stories/BULLETINS/2026/bulletin 29.11.26.doc.pdf. Follow the newest article, then take its PDF.",
     "08/11/2026: predicted rewrite of 01.11.26.pdf asked for 8.11.26.pdf, which 404s. The real file is 08.11.26.pdf. Proved GET 200 application/pdf 512931 bytes magic %PDF-1.7. start_url is that file."
   ],
   "do_not": [
-    "Do not scrape /bulletin for .pdf hrefs — that page only has article links.",
-    "Do not pin 08.11.26.pdf forever — predicted_dated_pdf rewrites the date.",
     "Do not ask for 8.11.26.pdf — that name 404s. The file is 08.11.26.pdf.",
     "Do not use the old bulletin%2027.09.26pub1.pdf name.",
     "Do not harvest Facebook."
   ],
   "href_patterns": [
-    ".pdf"
+    "/images/stories/BULLETINS/"
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "post_slug_patterns": [
+    "-bulletin-"
+  ]
 }

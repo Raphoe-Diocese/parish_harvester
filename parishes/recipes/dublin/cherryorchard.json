@@ -1,16 +1,14 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "cherryorchard",
   "display_name": "Cherry Orchard",
   "diocese": "dublin",
-  "recorded_date": "2026-11-02",
-  "start_url": "https://cherryorchardparish.com/2026/09/12/newsletters/",
-  "site_type": "http_scrape_newest_pdf",
+  "recorded_date": "2026-12-02",
+  "start_url": "https://cherryorchardparish.com/",
+  "site_type": "wp_json_newest_media",
   "playbook_type": "pdf_download_list",
   "href_patterns": [
-    "Sunday-2026",
-    "Sunday-",
-    ".pdf"
+    "Sunday-2026"
   ],
   "timeout_ms": 55000,
   "total_timeout_s": 190,
@@ -18,10 +16,11 @@
   "steps": [
     {
       "action": "goto",
-      "url": "https://cherryorchardparish.com/2026/09/12/newsletters/"
+      "url": "https://cherryorchardparish.com/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was http_scrape_newest_pdf pinned to https://cherryorchardparish.com/2026/09/12/newsletters/ (stuck on one week). Now wp_json_newest_media from https://cherryorchardparish.com/. Files are named by liturgical Sunday (Advent-1-Sunday-2026.pdf, 34th-Sunday-2026...) all in the 2026/09 folder, so the list cannot be dated. The media library upload date (Advent-1 on 26/11) is newest-first.",
     "02/11/2026: directory site is cherryorchardparish.com. The Dublin card had no website, so the recipe was skipped.",
     "Weekly list is /2026/09/12/newsletters/. Files are named Nth-Sunday-2026.pdf under /wp-content/uploads/. Newest at the top. Do not pin the Sunday number.",
     "Proved 31st-Sunday-2026.pdf GET application/pdf 708528 bytes %PDF-1.6. Body has November Lists of the Dead, Mass of Remembrance next Saturday 7 November, First Communion prep next Sunday 8 November. Raffle line still says Sunday 25th Oct 2026.",

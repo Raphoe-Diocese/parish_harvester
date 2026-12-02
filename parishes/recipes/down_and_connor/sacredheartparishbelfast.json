@@ -1,23 +1,23 @@
 {
-  "version": 1,
+  "version": 2,
   "parish_key": "sacredheartparishbelfast",
   "display_name": "Sacred Heart Belfast",
   "diocese": "down_and_connor",
-  "start_url": "https://www.sacredheartparishbelfast.com/Parish-Bulletins/",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://www.sacredheartparishbelfast.com/bulletins/",
+  "site_type": "http_scrape_newest_pdf",
   "example_url": "https://www.sacredheartparishbelfast.com/gallery/Parish%20Bulletin%206th%20September%202026.pdf",
-  "weeks_back": 8,
   "timeout_ms": 45000,
   "total_timeout_s": 180,
   "playbook_type": "dated_pdf_bulletin",
-  "recorded_date": "2026-09-08",
+  "recorded_date": "2026-12-02",
   "steps": [
     {
-      "action": "download",
-      "url": "https://www.sacredheartparishbelfast.com/gallery/Parish%20Bulletin%206th%20September%202026.pdf"
+      "action": "goto",
+      "url": "https://www.sacredheartparishbelfast.com/bulletins/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was predicted_dated_pdf pinned to https://www.sacredheartparishbelfast.com/Parish-Bulletins/ (stuck on one week). Now http_scrape_newest_pdf from https://www.sacredheartparishbelfast.com/bulletins/. The bulletins page links ParishBulletin29thNovember2026-<hash>.pdf under /images/document/; the old /gallery/ name is gone.",
     "Harvest 07/09/2026: no recipe on GitHub. Status URL had a space in Parish Bulletin 6th September 2026.pdf.",
     "08/09/2026: encoded gallery URL is HTTP 200, application/pdf, 804992 bytes, 3 pages, masthead Sunday 6th September 2026.",
     "site_type:predicted_dated_pdf rewrites the Sunday in the filename. Do not pin only September."
@@ -26,5 +26,8 @@
     "Do not leave this parish without a recipe file.",
     "Do not use the unencoded space URL — harvest cannot fetch it.",
     "Do not download wedding / GDPR PDFs."
+  ],
+  "href_patterns": [
+    "/images/document/"
   ]
 }

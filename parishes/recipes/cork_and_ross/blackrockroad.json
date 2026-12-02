@@ -1,13 +1,12 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "blackrockroad",
   "display_name": "Blackrock Road (SMA)",
   "diocese": "cork_and_ross",
-  "start_url": "https://sma.ie/wp-content/uploads/2026/11/Thirty-Second-Sunday-in-Ordinary-Time.-8th-November-2026.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://sma.ie/sma-parish-blackrock-road-cork/",
+  "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "November",
-    ".pdf"
+    "/wp-content/uploads/"
   ],
   "href_skip_patterns": [
     ".mp3",
@@ -17,15 +16,16 @@
   "timeout_ms": 30000,
   "total_timeout_s": 90,
   "weeks_ahead": 1,
-  "recorded_date": "2026-11-08",
+  "recorded_date": "2026-12-02",
   "example_url": "https://sma.ie/wp-content/uploads/2026/11/Thirty-Second-Sunday-in-Ordinary-Time.-8th-November-2026.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "https://sma.ie/wp-content/uploads/2026/11/Thirty-Second-Sunday-in-Ordinary-Time.-8th-November-2026.pdf"
+      "action": "goto",
+      "url": "https://sma.ie/sma-parish-blackrock-road-cork/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was predicted_dated_pdf pinned to https://sma.ie/wp-content/uploads/2026/11/Thirty-Second-Sunday-in-Ordinary-Time.-8th-November-2026.pdf (stuck on one week). Now http_scrape_newest_pdf from https://sma.ie/sma-parish-blackrock-road-cork/. The SMA parish page links First-Sunday-of-Advent.-29th-November-2026.pdf ('Here').",
     "08/11/2026: start_url was still All Saints 1 November. Proved Thirty-Second-Sunday-in-Ordinary-Time.-8th-November-2026.pdf GET 200 application/pdf 1867694 bytes magic %PDF-1.3. start_url is that file."
   ],
   "do_not": [

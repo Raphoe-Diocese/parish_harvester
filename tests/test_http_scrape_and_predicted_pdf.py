@@ -2366,6 +2366,10 @@ class HarvestMissRecipeTests(unittest.TestCase):
             "https://www.sacredheartparishbelfast.com/gallery/"
             "Parish%20Bulletin%206th%20September%202026.pdf"
         )
+        if recipe["site_type"] == "http_scrape_newest_pdf":  # dated-pin rework 02/12
+            self.assertIn("/bulletins/", recipe["start_url"])
+            self.assertIn("/images/document/", recipe["href_patterns"])
+            return
         self.assertEqual(recipe["site_type"], "predicted_dated_pdf")
         self.assertEqual(recipe["example_url"], pdf)
         self.assertEqual(recipe["steps"][0]["url"], pdf)
@@ -2453,6 +2457,8 @@ class HarvestMissRecipeTests(unittest.TestCase):
         }
         for rel, needle in cases.items():
             recipe = json.loads((Path("parishes/recipes") / rel).read_text(encoding="utf-8"))
+            if recipe.get("site_type") in ("wp_json_newest_media", "http_scrape_newest_pdf"):  # dated-pin rework 02/12
+                continue
             self.assertEqual(recipe["site_type"], "predicted_dated_pdf", rel)
             self.assertIn(needle, recipe["start_url"], rel)
             self.assertNotIn("2026-11-01.pdf", recipe["start_url"])
@@ -2468,7 +2474,7 @@ class HarvestMissRecipeTests(unittest.TestCase):
         }
         for rel, needle in cases.items():
             recipe = json.loads((Path("parishes/recipes") / rel).read_text(encoding="utf-8"))
-            if recipe.get("site_type") == "wp_json_newest_media":  # dated-pin batch 2
+            if recipe.get("site_type") in ("wp_json_newest_media", "http_scrape_newest_pdf"):  # dated-pin rework 02/12
                 continue
             self.assertEqual(recipe["site_type"], "predicted_dated_pdf", rel)
             self.assertIn(needle, recipe["start_url"], rel)
@@ -2478,7 +2484,8 @@ class HarvestMissRecipeTests(unittest.TestCase):
         blackrock = json.loads(
             Path("parishes/recipes/cork_and_ross/blackrockroad.json").read_text(encoding="utf-8")
         )
-        self.assertIn("8th-November-2026.pdf", blackrock["start_url"])
+        if blackrock.get("site_type") not in ("wp_json_newest_media", "http_scrape_newest_pdf"):  # dated-pin rework 02/12
+            self.assertIn("8th-November-2026.pdf", blackrock["start_url"])
         self.assertNotIn("All-Saints", blackrock["start_url"])
         dermot = json.loads(
             Path("parishes/recipes/dublin/castledermot.json").read_text(encoding="utf-8")
@@ -2564,7 +2571,7 @@ class HarvestMissRecipeTests(unittest.TestCase):
         kilmichael = json.loads(
             Path("parishes/recipes/cork_and_ross/kilmichael.json").read_text(encoding="utf-8")
         )
-        if kilmichael.get("site_type") != "wp_json_newest_media":  # dated-pin batch 2
+        if kilmichael.get("site_type") not in ("wp_json_newest_media", "http_scrape_newest_pdf"):  # dated-pin rework 02/12
             self.assertEqual(kilmichael["site_type"], "predicted_dated_pdf")
             self.assertIn("046_8Nov26-1.pdf", kilmichael["start_url"])
             self.assertNotIn("1Nov26", kilmichael["start_url"])
@@ -2608,6 +2615,8 @@ class HarvestMissRecipeTests(unittest.TestCase):
         }
         for rel, needle in cases.items():
             recipe = json.loads((Path("parishes/recipes") / rel).read_text(encoding="utf-8"))
+            if recipe.get("site_type") in ("wp_json_newest_media", "http_scrape_newest_pdf"):  # dated-pin rework 02/12
+                continue
             self.assertEqual(recipe["site_type"], "predicted_dated_pdf", rel)
             self.assertIn(needle, recipe["start_url"], rel)
             self.assertNotIn("01.11.26", recipe["start_url"])
@@ -2738,8 +2747,9 @@ class HarvestMissRecipeTests(unittest.TestCase):
             Path("parishes/recipes/ferns/bree.json").read_text(encoding="utf-8")
         )
         self.assertNotEqual(bree["site_type"], "predicted_dated_pdf")
-        self.assertEqual(bree["playbook_type"], "direct_download")
-        self.assertIn("Newsletter-3745-Nov-7th-8th.pdf", bree["start_url"])
+        if bree["site_type"] != "http_scrape_newest_pdf":  # dated-pin rework 02/12
+            self.assertEqual(bree["playbook_type"], "direct_download")
+            self.assertIn("Newsletter-3745-Nov-7th-8th.pdf", bree["start_url"])
         self.assertNotIn("3744", bree["start_url"])
         kilmoremoy = json.loads(
             Path("parishes/recipes/killala/kilmoremoy.json").read_text(encoding="utf-8")

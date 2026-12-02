@@ -2627,7 +2627,7 @@ def _http_scrape_item_date(text: str, target_date: date) -> date | None:
     # Prefer the filename's own date over WordPress /uploads/YYYY/MM/
     # folder dates — Malin uploads March bulletins into /2026/04/, and
     # extract_bulletin_date then treats "29th-March" as 29/04.
-    return (
+    found = (
         extract_date_from_string(blob)
         or liturgical_date_from_text(
             blob, year_hint_from_upload_url(blob, target_date.year)
@@ -2635,6 +2635,15 @@ def _http_scrape_item_date(text: str, target_date: date) -> date | None:
         or extract_bulletin_date(blob)
         or yearless_slug_date(blob, target_date.year, near=target_date)
     )
+    if found:
+        return found
+    # Sacred Heart Belfast names files ParishBulletin29thNovember2026-<hash>.pdf
+    # (02/12/2026). Only the filename, split at camelCase joins, is re-read.
+    name = unquote(urlparse(blob).path.rsplit("/", 1)[-1]) if "/" in blob else blob
+    split = re.sub(r"(?<=[a-z])(?=[A-Z0-9])|(?<=[0-9])(?=[A-Z])", " ", name)
+    if split != name:
+        return extract_date_from_string(split)
+    return None
 
 
 def _date_in_explicit_bulletin_range(label: str, target_date: date) -> bool:
