@@ -1,10 +1,10 @@
-# Run tests — run 46974130771
+# Run tests — run 46974191752
 
-- Title: Website finder: read diocese cards in parallel, cap web search at 35 …
-- Event: push · branch main · commit a52b358e
-- Started: 2026-12-02T21:25:16Z · updated: 2026-12-02T21:25:39Z
+- Title: Dated pins batch 3/4 fixes: PDF-only links for Blackrock Road, St Oli…
+- Event: push · branch main · commit 46d1a40d
+- Started: 2026-12-02T21:25:36Z · updated: 2026-12-02T21:26:24Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46974130771
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46974191752
 
 ## Jobs
 
