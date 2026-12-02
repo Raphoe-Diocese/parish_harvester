@@ -1,10 +1,10 @@
-# Harvest bonnybrook — run 46983128963
+# Harvest bonnybrook — run 46984196067
 
 - Title: Harvest bonnybrook
-- Event: workflow_dispatch · branch main · commit 5d667f7a
-- Started: 2026-12-02T22:15:44Z · updated: 2026-12-02T22:20:30Z
+- Event: workflow_dispatch · branch main · commit f2eb5c21
+- Started: 2026-12-02T22:21:53Z · updated: 2026-12-02T22:26:40Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46983128963
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46984196067
 
 ## Jobs
 
