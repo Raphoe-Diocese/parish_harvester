@@ -147,6 +147,14 @@ _GLUED_DAY_MONTH_YEAR_RE = re.compile(
     rf"(?<!\d)(\d{{1,2}})({_MONTH_ALT})(20\d{{2}})(?!\d)",
     re.IGNORECASE,
 )
+# 02/12/2026 (Frank's list): Johnstown-Killiney 29Nov26.pdf, Tullamore
+# Bulletin29thNov2026.pdf — glued, optional ordinal, two- or four-digit year.
+_GLUED_DAY_MONTH_ANYYEAR_RE = re.compile(
+    rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?({_MONTH_ALT})(20\d{{2}}|\d{{2}})(?!\d)",
+    re.IGNORECASE,
+)
+# Rosbercon Upload-2026.11.29-1.pdf, St Benedict's 2026.11.29.pdf.
+_ISO_DOT_RE = re.compile(r"(?<!\d)(20\d{2})[._](\d{1,2})[._](\d{1,2})(?!\d)")
 # Our Lady of the Rosary, Limerick: OLR-News-2026-10-Oct-04.pdf is 4 Oct 2026.
 # The slug matcher otherwise reads the inner "10-Oct-04" as 10 Oct 2004.
 _YEAR_MONTHNUM_MONTHNAME_DAY_RE = re.compile(
@@ -458,6 +466,16 @@ def extract_date_from_string(text: str) -> date | None:
         except ValueError:
             pass
 
+    # ISO with dots / underscores: 2026.11.29
+    m = _first_match_outside_hash(_ISO_DOT_RE, text, spans)
+    if m:
+        try:
+            candidate = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            if _is_plausible_bulletin_year(candidate.year):
+                return candidate
+        except ValueError:
+            pass
+
     # ISO without dashes (8 digits)
     m = _first_match_outside_hash(_ISO_NODASH_RE, text, spans)
     if m:
@@ -548,7 +566,10 @@ def extract_date_from_string(text: str) -> date | None:
             pass
         plausible_dashed = [c for c in dashed if _is_plausible_bulletin_year(c.year)]
         if plausible_dashed:
-            dashed_date = max(plausible_dashed, key=lambda d: (d.year, d.month, d.day))
+            # Nearer today wins (St Peter's Drogheda Newsletter-27-11-26 is
+            # 27/11/2026, not 26/11/2027), as for the dotted form below.
+            today = date.today()
+            dashed_date = min(plausible_dashed, key=lambda d: (abs((d - today).days), -d.year))
             # Palmerstown 10/11/2026: Nov-No.-2-07-08-Nov-2026.pdf. The issue
             # token 2-07-08 is a real 02/07/2008 and used to hide Sunday
             # 08/11/2026. Same shape: Oct-No.-2-10-11-Oct-2026.pdf was
@@ -665,6 +686,19 @@ def extract_date_from_string(text: str) -> date | None:
         if month:
             try:
                 candidate = date(int(m.group(3)), month, int(m.group(1)))
+                if _is_plausible_bulletin_year(candidate.year):
+                    return candidate
+            except ValueError:
+                pass
+
+    m = _first_match_outside_hash(_GLUED_DAY_MONTH_ANYYEAR_RE, text, spans)
+    if m:
+        month = _MONTH_MAP.get(m.group(2).lower())
+        year = int(m.group(3))
+        year = year + 2000 if year < 100 else year
+        if month:
+            try:
+                candidate = date(year, month, int(m.group(1)))
                 if _is_plausible_bulletin_year(candidate.year):
                     return candidate
             except ValueError:
