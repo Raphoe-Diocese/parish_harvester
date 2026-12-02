@@ -4,16 +4,16 @@
   "summary": {
     "downloaded": 422,
     "html_links": 0,
-    "skipped": 345,
+    "skipped": 344,
     "failed": 381,
-    "stale_rejected": 161
+    "stale_rejected": 162
   },
   "action_counts": {
-    "ok": 509,
+    "ok": 510,
     "skip": 730,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 40
+    "investigate": 39
   },
   "parishes": [
     {
@@ -6856,7 +6856,6 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "02/12/2026 test harvest: the /wp-content/uploads/ pattern let a 2023 photo (DSC5437 jpg) through. PDF links only.",
           "02/12/2026: was predicted_dated_pdf pinned to https://sma.ie/wp-content/uploads/2026/11/Thirty-Second-Sunday-in-Ordinary-Time.-8th-November-2026.pdf (stuck on one week). Now http_scrape_newest_pdf from https://sma.ie/sma-parish-blackrock-road-cork/. The SMA parish page links First-Sunday-of-Advent.-29th-November-2026.pdf ('Here').",
           "08/11/2026: start_url was still All Saints 1 November. Proved Thirty-Second-Sunday-in-Ordinary-Time.-8th-November-2026.pdf GET 200 application/pdf 1867694 bytes magic %PDF-1.3. start_url is that file."
         ],
@@ -14376,10 +14375,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "investigate",
-      "suggested_reason": ""
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "davidstown",
@@ -29465,7 +29464,6 @@
         "click_count": 0,
         "has_terminal": true,
         "operator_notes": [
-          "02/12/2026 test harvest: run 46953910110 hit the 120s total budget while printing. Budget 300s.",
           "02/12/2026: was http_scrape_newest_html pinned to https://mohillparish.ie/newsletter-7th-november-2026/ (stuck on one week). Now http_scrape_newest_html from https://mohillparish.ie/newsletter/. Site look 02/12: /newsletter/ now lists every week up to first-sunday-of-advent-29th-november-2026 (that slug has no 'newsletter-'). Score dated slugs, print the newest post.",
           "13/11/2026: wp-json newest is newsletter-7th-november-2026 (published 10/11). newsletter-8th-november-2026 is 404. Pin the 7th HTML page + print_to_pdf so listing/print hang loses.",
           "02/11/2026: /newsletter/ HTML archive lagged. WP pages API is truth.",
@@ -30171,7 +30169,6 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "02/12/2026 test harvest: the /wp-content/uploads/ pattern took a 20261129n-0 preview image. PDF links only.",
           "02/12/2026: was predicted_dated_pdf pinned to https://mourneroad.ie/wp-content/uploads/2026/11/20261108n.pdf (stuck on one week). Now http_scrape_newest_pdf from https://mourneroad.ie/newsletter-archive. The archive lists YYYYMMDD(n).pdf, newest 20261129n.pdf.",
           "02/12/2026: tried wp_json_newest_media (test harvest 46945400102): newest dated item was a July missalette. Kept the old recipe.",
           "08/11/2026: archive listing kept 20261101n.pdf. Proved https://mourneroad.ie/wp-content/uploads/2026/11/20261108n.pdf GET 200 application/pdf 1131177 bytes magic %PDF. The n on the end stops the date rewrite, so start_url is this week's file."
@@ -37178,7 +37175,6 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "02/12/2026 test harvest: the /wp-content/uploads/ pattern let the Ministers rota .docx through. PDF links only.",
           "02/12/2026: was wordpress pinned to https://stoliverplunkettparish.ie/wp-content/uploads/2026/11/Bulletin-8th-Nov-26.pdf (stuck on one week). Now http_scrape_newest_pdf from https://stoliverplunkettparish.ie/bulletins/. The bulletins page lists dated PDFs (newest there 15th-November-2026.pdf on 02/12, so the parish is behind). Listing order is not trusted: the scraper takes the file dated this Sunday first, and a next-Sunday file only when this Sunday's is missing.",
           "02/12/2026: tried wp_json_newest_media (test harvest 46942290841) \u2014 media library did not give this week's issue; kept the old recipe. Scanner fallback can still rescue it weekly.",
           "13/11/2026: /bulletins/ lists 8th November 2026 \u2192 Bulletin-8th-Nov-26.pdf and 15th November 2026 \u2192 15th-November-2026.pdf. Harvest Sunday is 08/11/2026. Pin the 8th Nov file. GET 200 application/pdf 710815 bytes magic %PDF-1.4. Five pages. Embedded text 8TH NOVEMBER / NOVEMBER 2026 SUNDAY 8. max_bulletin_pages=8 so the 5-page weekly is kept.",
@@ -38113,7 +38109,7 @@
       "diocese": "down_and_connor",
       "recipe_file": "parishes/recipes/down_and_connor/strangford.json",
       "recipe": {
-        "start_url": "https://www.saulandballeeparish.com/",
+        "start_url": "https://www.facebook.com/downandconnor",
         "site_type": "link_only",
         "playbook_type": "link_only",
         "status": "inactive",
@@ -38122,9 +38118,7 @@
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "02/12/2026 Facebook-only hunt: 29/11/2026 saulandballeeparish file page 1 'Downpatrick Family of Parishes \u2014 Parishes of Saul & Ballee and Kilclief Weekly Bulletin', separate Kilclief collection and anniversaries."
-        ],
+        "operator_notes": [],
         "do_not": [],
         "recorded_date": "2026-09-29"
       },
@@ -38135,7 +38129,7 @@
       "harvest_status": "skipped",
       "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Same bulletin as Saul and Ballee \u2014 'Parishes of Saul & Ballee and Kilclief Weekly Bulletin' (Stella Maris Strangford, St Malachy's Kilclief) is harvested via saulandballeeparish."
+      "suggested_reason": "No parish website on the official directory \u2014 diocese card link only (Facebook page listed)"
     },
     {
       "parish_key": "stranorlarparish",
