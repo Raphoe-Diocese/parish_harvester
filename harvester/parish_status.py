@@ -81,6 +81,13 @@ _RECIPE_FOLDER_DIOCESE: dict[str, str] = {
 NO_EVIDENCE_ERROR = (
     "Recipe on GitHub but no evidence-file row — harvest never sees this parish."
 )
+MISSING_REPORT_ROW_ERROR = (
+    "Evidence row exists but this week's harvest report has no row for this "
+    "parish — the report was rebuilt without it. The next harvest re-checks it."
+)
+SHARED_BULLETIN_ERROR = (
+    "Shares the bulletin of {canonical} — harvested once under that key."
+)
 
 
 def _recipe_harvest_note(recipe_meta: dict | None) -> str:
@@ -510,20 +517,57 @@ def build_parish_status(
             },
         )
 
+    from .parish_aliases import ALIAS_TO_CANONICAL
+
     for key, meta, diocese in _iter_recipe_files(parishes_dir):
         if key in parishes or _recipe_is_inactive(meta):
             continue
+        canonical = ALIAS_TO_CANONICAL.get(key)
+        if canonical and canonical != key:
+            # Grange Park / Moone / Kilmacrenan print one bulletin with a
+            # neighbour. The report keeps them only in shared coverage, so they
+            # are not missing evidence and not work for the Problems tab.
+            detail = SHARED_BULLETIN_ERROR.format(canonical=canonical)
+            _upsert(
+                key,
+                {
+                    "outcome": "skipped",
+                    "category": "skipped",
+                    "error": detail,
+                    "url": str(meta.get("start_url") or ""),
+                    "bulletin_date": None,
+                    "bulletin_date_uk": None,
+                    "last_tested_at": generated_at,
+                    "consecutive_failures": int(consecutive_failures.get(key) or 0),
+                    "diagnosis": {
+                        "reason": "shared_bulletin",
+                        "detail": detail,
+                        "shared_with": canonical,
+                    },
+                    "actionable": False,
+                    "display_name": str(meta.get("display_name") or key),
+                    "diocese": diocese,
+                    "recipe_steps": len(meta.get("steps") or []),
+                },
+            )
+            continue
+        # Arklow 01/12/2026: the evidence row was fine but an older report
+        # copy had dropped its row. Say what actually happened.
+        missing_error = MISSING_REPORT_ROW_ERROR if key in parish_index else NO_EVIDENCE_ERROR
         diagnosis, error_text = _with_harvest_note(
-            {"reason": "no_evidence", "detail": NO_EVIDENCE_ERROR},
+            {
+                "reason": "missing_report_row" if key in parish_index else "no_evidence",
+                "detail": missing_error,
+            },
             meta,
-            NO_EVIDENCE_ERROR,
+            missing_error,
         )
         _upsert(
             key,
             {
                 "outcome": "no_evidence",
                 "category": "no_evidence",
-                "error": error_text or NO_EVIDENCE_ERROR,
+                "error": error_text or missing_error,
                 "url": str(meta.get("start_url") or ""),
                 "bulletin_date": None,
                 "bulletin_date_uk": None,
