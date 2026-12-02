@@ -207,10 +207,23 @@ Harvest and recipes
    `tests/data/dated_pin_recipes.txt`; new pins fail the tests. Batches next.
 5. Honest success rates in `docs/manifest.json` (Cashel showed 100%, really
    3/46; Tuam 100%, really 10/51).
+   **Done 02/12** (17cd2d78): rate = found / every parish in the diocese;
+   manifest adds stale/skipped/tracked and keeps other dioceses' rows on a
+   one-diocese run. Cashel now 6.5%, Tuam 19.6%. Ardagh's contacts file had
+   a byte-order mark (counted as 0 parishes) — fixed, test added.
 6. Retry stale/failed parishes Monday 09:00 as well as Sunday evening.
+   **Done 02/12**: the scanner already rescans every stale/failed parish
+   every 6 hours; late pickup now re-harvests its proved finds on Monday at
+   09:30 and 15:30 (was one run at 08:40, often before the 08:15 UTC scan had
+   finished). A full Monday re-harvest was ruled out: a one-diocese run does
+   not keep Sunday's `ok` rows if a site is down on Monday.
 7. Diocese assignment fixes: Cloghan-Banagher is filed under Achonry
    (check: Ardagh & Clonmacnoise), `keash`/`keashparish` duplicate, two Galway
    folders in `docs/dioceses/`.
+   **Done 02/12** (3125067b): Achonry copy of Cloghan-Banagher removed (it is
+   harvested under `ardagh/cloghanbanagher`), `keashparish` marked
+   `duplicate_of: keash`. The second Galway folder
+   (`kilfenora-and-kilmacduagh`) is a deliberate redirect page — kept.
 
 Brain and Referee (one engine, one memory)
 8. Merge `harvester/site_discovery.py` into the batch scanner

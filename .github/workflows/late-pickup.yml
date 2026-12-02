@@ -12,7 +12,13 @@ on:
       timezone: 'Europe/Dublin'
     - cron: '40 21 * * 0'
       timezone: 'Europe/Dublin'
-    - cron: '40 8 * * 1'
+    # Monday retries (GAMEPLAN E6): many parishes post on Monday morning.
+    # The scanner (batch-bulletin-discovery) rescans every stale/failed parish
+    # at 08:15 and 14:15 UTC and often starts 15-20 min late, so pick up its
+    # finds at 09:30 and again at 15:30.
+    - cron: '30 9 * * 1'
+      timezone: 'Europe/Dublin'
+    - cron: '30 15 * * 1'
       timezone: 'Europe/Dublin'
   push:
     branches: [main]
