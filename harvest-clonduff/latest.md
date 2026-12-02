@@ -1,10 +1,10 @@
-# Harvest clonduff — run 46975192827
+# Harvest clonduff — run 46976632492
 
 - Title: Harvest clonduff
-- Event: workflow_dispatch · branch main · commit 3c3ddbab
-- Started: 2026-12-02T21:31:09Z · updated: 2026-12-02T21:35:19Z
+- Event: workflow_dispatch · branch main · commit d32a7b63
+- Started: 2026-12-02T21:39:12Z · updated: 2026-12-02T21:43:25Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46975192827
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46976632492
 
 ## Jobs
 
