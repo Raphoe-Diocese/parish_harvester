@@ -1,10 +1,10 @@
-# Run tests — run 46976540779
+# Run tests — run 46976635565
 
-- Title: Glenarm: alias of carnlough (joint Carnlough & Tickmacreevan bulletin…
-- Event: push · branch main · commit ef449f7e
-- Started: 2026-12-02T21:38:42Z · updated: 2026-12-02T21:39:16Z
+- Title: Clonduff and Bonnybrook: narrower link patterns after first test
+- Event: push · branch main · commit d32a7b63
+- Started: 2026-12-02T21:39:13Z · updated: 2026-12-02T21:39:34Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46976540779
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46976635565
 
 ## Jobs
 
