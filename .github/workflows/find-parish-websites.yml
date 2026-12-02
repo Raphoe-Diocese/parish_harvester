@@ -13,9 +13,9 @@ on:
       - '.github/find-websites-now.txt'
   workflow_dispatch:
     inputs:
-      search_minutes:
+      search_minutes:  # web search from Actions gets junk (Bing) or refused (DuckDuckGo, Mojeek), so off by default
         description: Minutes to spend on web search
-        default: '35'
+        default: '0'
 
 permissions:
   contents: write
@@ -39,7 +39,7 @@ jobs:
           python-version: '3.12'
 
       - name: Find parish websites
-        run: python -u scripts/find_parish_websites.py --limit 700 --search-minutes "${{ inputs.search_minutes || '35' }}" 2>&1 | tee find-websites.log
+        run: python -u scripts/find_parish_websites.py --limit 700 --search-minutes "${{ inputs.search_minutes || '0' }}" 2>&1 | tee find-websites.log
 
       - name: Commit found websites
         run: |
