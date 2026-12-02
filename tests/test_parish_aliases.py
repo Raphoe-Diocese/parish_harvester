@@ -46,6 +46,7 @@ class ParishAliasTests(unittest.TestCase):
                 "butlerstown": "stpaulswaterford",
                 "newcastlefourmilewater": "ardfinnan",
                 "touraneena": "ardfinnan",
+                "strabane": "clonleighparish",
             },
         )
 
