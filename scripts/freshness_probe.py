@@ -35,7 +35,7 @@ def main() -> int:
     for key in keys:
         row = status.get(key) or {}
         url = row.get("url") or ""
-        print(f"\n## {key}  status={row.get('outcome')} {row.get('bulletin_date')}  ({row.get('error', '')[:80]})")
+        print(f"\n## {key}  status={row.get('outcome')} {row.get('bulletin_date')}  ({(row.get('error') or '')[:80]})")
         print(f"   url: {url}")
         print(f"   url date: {bf.extract_bulletin_date(url) if url else None}")
         if not url:
