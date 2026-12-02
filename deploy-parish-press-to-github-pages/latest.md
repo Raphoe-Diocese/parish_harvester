@@ -1,15 +1,13 @@
-# Deploy Parish Press to GitHub Pages — run 46943860337
+# Deploy Parish Press to GitHub Pages — run 46944503367
 
 - Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_run · branch main · commit d59a4047
-- Started: 2026-12-02T18:46:39Z · updated: 2026-12-02T18:50:25Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46943860337
+- Event: workflow_run · branch main · commit b5a92665
+- Started: 2026-12-02T18:50:46Z · updated: 2026-12-02T18:51:01Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46944503367
 
 ## Jobs
 
-- deploy: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- **warning**: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/deploy-pages@v4, actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
