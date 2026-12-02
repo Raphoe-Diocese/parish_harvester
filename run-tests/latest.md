@@ -1,10 +1,10 @@
-# Run tests — run 46976473537
+# Run tests — run 46976540779
 
-- Title: Gold sets for dates and OCR text, fixes they found, weekly reader cou…
-- Event: push · branch main · commit 78aa01ec
-- Started: 2026-12-02T21:38:19Z · updated: 2026-12-02T21:38:45Z
+- Title: Glenarm: alias of carnlough (joint Carnlough & Tickmacreevan bulletin…
+- Event: push · branch main · commit ef449f7e
+- Started: 2026-12-02T21:38:42Z · updated: 2026-12-02T21:39:16Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46976473537
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46976540779
 
 ## Jobs
 
