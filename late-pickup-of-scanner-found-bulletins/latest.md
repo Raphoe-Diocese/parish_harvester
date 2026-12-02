@@ -1,10 +1,10 @@
-# Late pickup of scanner-found bulletins — run 46700950276
+# Late pickup of scanner-found bulletins — run 46873757351
 
-- Title: Late pickup of scanner-found bulletins
-- Event: workflow_dispatch · branch main · commit d9221ee8
-- Started: 2026-12-01T17:15:15Z · updated: 2026-12-01T19:54:38Z
+- Title: Late pickup: re-harvest 6 dioceses with 9 scanner-proved bulletins fo…
+- Event: push · branch main · commit 3b9c4f92
+- Started: 2026-12-02T11:41:56Z · updated: 2026-12-02T13:27:56Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46700950276
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46873757351
 
 ## Jobs
 
