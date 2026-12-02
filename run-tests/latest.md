@@ -1,14 +1,17 @@
-# Run tests — run 46955944461
+# Run tests — run 46973540431
 
-- Title: Strabane: alias of clonleighparish (Strabane Pastoral Area newsletter…
-- Event: push · branch main · commit 95c9cb94
-- Started: 2026-12-02T19:47:17Z · updated: 2026-12-02T19:50:11Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46955944461
+- Title: Freshness probe: carnlough
+- Event: push · branch main · commit a42ded14
+- Started: 2026-12-02T21:22:00Z · updated: 2026-12-02T21:23:03Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46973540431
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/setup-node@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
+- **failure**: The operation was canceled.
