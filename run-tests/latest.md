@@ -1,17 +1,14 @@
-# Run tests — run 46955626217
+# Run tests — run 46955944461
 
-- Title: Site look batch 6: Killeeshil, Newbridge (St Trea's), Cill Chluana, D…
-- Event: push · branch main · commit 5848049a
-- Started: 2026-12-02T19:45:37Z · updated: 2026-12-02T19:47:34Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46955626217
+- Title: Strabane: alias of clonleighparish (Strabane Pastoral Area newsletter…
+- Event: push · branch main · commit 95c9cb94
+- Started: 2026-12-02T19:47:17Z · updated: 2026-12-02T19:50:11Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46955944461
 
 ## Jobs
 
-- test: cancelled
-    - step 'Install dependencies': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
