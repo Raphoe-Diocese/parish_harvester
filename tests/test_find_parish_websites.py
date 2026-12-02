@@ -56,7 +56,11 @@ def test_targets_only_parishes_without_their_own_site(tmp_path):
         "found": {"display_name": "Found", "website": "https://ferns.ie/found/",
                   "diocese_card": "https://ferns.ie/diocese-of-ferns-parishes/"},
     }), encoding="utf-8")
-    rows = mod.targets([contacts], {"found": {"outcome": "ok"}})
+    missing = tmp_path / "missing.json"
+    missing.write_text(json.dumps({"parishes": [{"key": "gweedore", "name": "Gweedore", "diocese": "raphoe"}]}))
+    rows = mod.targets([contacts], {"found": {"outcome": "ok"}}, missing)
+    assert rows[-1] == {"key": "gweedore", "name": "Gweedore", "diocese": "raphoe", "card": "", "shared": False}
+    rows = rows[:-1]
     assert [r["key"] for r in rows] == ["adamstown"]
     assert rows[0]["card"] == "https://ferns.ie/adamstown/" and rows[0]["diocese"] == "ferns"
 

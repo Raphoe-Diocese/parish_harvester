@@ -194,7 +194,7 @@ def card_url(row: dict) -> str:
     return card
 
 
-def targets(contacts_files: list[Path], status: dict) -> list[dict]:
+def targets(contacts_files: list[Path], status: dict, missing_path: Path | None = None) -> list[dict]:
     out = []
     for path in sorted(contacts_files):
         try:
@@ -217,9 +217,18 @@ def targets(contacts_files: list[Path], status: dict) -> list[dict]:
                 "key": key, "name": str(row.get("display_name") or state.get("display_name") or key),
                 "diocese": diocese, "card": card,
             })
-    uses = Counter(item["card"] for item in out)
+    # Parishes not on any list yet (parishes/missing_parishes.json): web search only.
+    try:
+        missing = json.loads(Path(missing_path or ROOT / "parishes" / "missing_parishes.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        missing = {}
+    for row in missing.get("parishes") or []:
+        if row.get("key") and row["key"] not in status:
+            out.append({"key": row["key"], "name": row.get("name") or row["key"],
+                        "diocese": row.get("diocese") or "", "card": ""})
+    uses = Counter(item["card"] for item in out if item["card"])
     for item in out:
-        item["shared"] = uses[item["card"]] > 1
+        item["shared"] = bool(item["card"]) and uses[item["card"]] > 1
     return out
 
 
@@ -284,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
             return card, None
 
     pages: dict[str, list[tuple[str, str]]] = {}
-    cards = sorted({item["card"] for item in todo})
+    cards = sorted({item["card"] for item in todo if item["card"]})
     with concurrent.futures.ThreadPoolExecutor(12) as pool:
         for card, links in pool.map(read_card, cards):
             if links is not None:
