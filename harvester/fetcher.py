@@ -2183,6 +2183,56 @@ def _retry_pdf_still_stale(url: str, dest: Path, target: date) -> bool:
     return freshness_after_unknown_url(url, pdf_path, target).status == "stale"
 
 
+async def _stale_rescue_from_discovery(
+    result: FetchResult,
+    entry: ParishEntry,
+    target: date,
+    dest: Path,
+    recipe_meta: dict,
+) -> FetchResult | None:
+    from .discovery_fallback import fetch_verified_discovery_pdf
+
+    alt = dest.with_name(dest.stem + ".discovery.pdf")
+    try:
+        found_url = await asyncio.to_thread(
+            fetch_verified_discovery_pdf,
+            entry.key,
+            target,
+            [
+                str(recipe_meta.get("start_url") or ""),
+                str(result.url or ""),
+                str(getattr(entry, "bulletin_page", "") or ""),
+                str(getattr(entry, "website", "") or ""),
+            ],
+            alt,
+        )
+        if (
+            found_url
+            and alt.exists()
+            and _is_real_pdf(alt, entry.key, max_pages=recipe_max_bulletin_pages(recipe_meta))
+            and not _retry_pdf_still_stale(found_url, alt, target)
+        ):
+            os.replace(alt, dest)
+            print(f"  ✅ {entry.key}: batch discovery replaced the stale file with this week's")
+            return FetchResult(
+                key=entry.key,
+                display_name=entry.display_name,
+                status="ok",
+                url=found_url,
+                file_path=dest,
+                file_type="pdf",
+                diagnosis={
+                    "recovery": "batch_discovery_after_stale",
+                    "stale_url": result.url or "",
+                },
+            )
+    except Exception as exc:  # best effort; never lose the stale verdict
+        print(f"  ↩️  {entry.key}: discovery rescue skipped ({type(exc).__name__})")
+    finally:
+        alt.unlink(missing_ok=True)
+    return None
+
+
 async def _recover_stale_bulletin(
     result: FetchResult,
     entry: ParishEntry,
@@ -2228,6 +2278,16 @@ async def _recover_stale_bulletin(
         f"  ⚠️  {entry.key}: stale bulletin ({verdict.extracted_date}) "
         f"— retry via {strategy}"
     )
+
+    # A recipe that "works" but returns an old file never reached the batch
+    # discovery fallback, which only ran on recipe failure. 02/12/2026:
+    # Monkstown, Newmarket, Cloyne, Donaghmore-Knockea stayed stale although
+    # the scanner had this Sunday's file. Same rule as on failure: same host,
+    # this week, re-downloaded, printed heading must be this Sunday, and the
+    # ordinary staleness check must pass too.
+    rescued = await _stale_rescue_from_discovery(result, entry, target, dest, recipe_meta)
+    if rescued is not None:
+        return rescued
 
     host_profile = host_profile or {}
     navigation_timeout_ms = int(
