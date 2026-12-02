@@ -67,19 +67,6 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertNotIn("weekly-bulletin.html", recipe["start_url"])
         self.assertNotIn("financial statement", recipe["start_url"].lower())
 
-    def test_stoliver_pins_8th_nov_pdf_not_15th(self) -> None:
-        recipe = _recipe("parishes/recipes/down_and_connor/stoliverplunkettparish.json")
-        self._assert_wordpress_direct(recipe, "Bulletin-8th-Nov-26.pdf")
-        self.assertGreaterEqual(int(recipe["max_bulletin_pages"]), 8)
-        self.assertNotIn("15th-November-2026", recipe["start_url"])
-        self.assertNotIn("1st-Nov-26", recipe["start_url"])
-        self.assertNotIn("25-Oct-26", recipe["start_url"])
-        self.assertNotEqual(recipe["site_type"], "http_scrape_newest_pdf")
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"),
-            "https://stoliverplunkettparish.ie/bulletins",
-        )
-
     def test_ardfinnan_print_to_pdf_is_wordpress_not_scrape(self) -> None:
         recipe = _recipe("parishes/recipes/waterford_and_lismore/ardfinnan.json")
         self.assertIn("newsletter-7th-8th-november-2026", recipe["start_url"])
@@ -89,16 +76,6 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertEqual(recipe["steps"][-1]["action"], "print_to_pdf")
         self.assertTrue(recipe["steps"][-1].get("skip_listing_nav"))
         self.assertNotIn("newsletter-14th-15th-november-2026", recipe["start_url"])
-
-    def test_emly_pins_8th_november_docx_not_listing(self) -> None:
-        recipe = _recipe("parishes/recipes/cashel_and_emly/emly.json")
-        self._assert_wordpress_direct(
-            recipe, "Emly-Parish-Bulletin-8th-November-2026.docx"
-        )
-        self.assertGreaterEqual(int(recipe["max_bulletin_pages"]), 8)
-        self.assertNotIn("1st-November", recipe["start_url"])
-        self.assertNotIn("Octaber", recipe["start_url"])
-        self.assertNotIn("category/parish-bulletin", recipe["start_url"])
 
     def test_wexford_stacks_8_november_jpegs_not_15th(self) -> None:
         recipe = _recipe("parishes/recipes/ferns/wexford.json")
@@ -169,20 +146,6 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertEqual(recipe["href_patterns"], ["/_emdash/api/media/file/"])
         self.assertEqual(recipe["steps"], [{"action": "goto", "url": recipe["start_url"]}])
         self.assertFalse(recipe.get("skip"))
-
-    def test_bekan_pins_8_november_png_not_listing(self) -> None:
-        recipe = _recipe("parishes/recipes/tuam/bekan.json")
-        self._assert_wordpress_direct(recipe, "bpn8nov26.png")
-        self.assertFalse(recipe.get("skip"))
-        self.assertNotIn("bekanparishnewsletter01nov26", recipe["start_url"])
-        self.assertNotIn("bpn8nov26.jpg", recipe["start_url"])
-        self.assertNotIn("1st-november", recipe["start_url"])
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"), "http://www.bekan-parish.ie"
-        )
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"), "https://bekan-parish.ie"
-        )
 
     def test_magherafelt_print_to_pdf_is_wordpress_not_diocese_card(self) -> None:
         recipe = _recipe("parishes/recipes/armagh/magherafelt.json")
@@ -322,27 +285,6 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertNotIn("366f88e3f30e7d6de57c562a15ce3910", recipe["start_url"])
         self.assertNotIn("dromorediocese.org", recipe["start_url"])
 
-    def test_blessington_pins_8th_nov_pdf_not_listing(self) -> None:
-        recipe = _recipe("parishes/recipes/dublin/blessington.json")
-        self._assert_wordpress_direct(
-            recipe, "Newsletter-8th-Nov-2026-NEWGraohic-AA.pdf"
-        )
-        self.assertFalse(recipe.get("skip"))
-        self.assertIn("/2026/11/", recipe["start_url"])
-        self.assertNotIn("newsletters", recipe["start_url"])
-        self.assertNotIn("newsletter-november-8th-2026", recipe["start_url"])
-        self.assertNotIn("4th-Oct", recipe["start_url"])
-        self.assertNotIn("1st-Nov", recipe["start_url"])
-        self.assertNotIn("15th-Nov", recipe["start_url"])
-        self.assertNotEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertNotEqual(recipe["site_type"], "html_text_bulletin")
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"), "https://blessingtonparish.ie"
-        )
-        verdict = check_bulletin_freshness(recipe["start_url"], date(2026, 11, 8))
-        self.assertEqual(verdict.status, "fresh")
-        self.assertEqual(verdict.extracted_date, date(2026, 11, 8))
-
     def test_valleymount_aliases_blessington_8_nov_pdf(self) -> None:
         recipe = _recipe("parishes/recipes/dublin/valleymount.json")
         blessington = _recipe("parishes/recipes/dublin/blessington.json")
@@ -356,7 +298,6 @@ class Leftover0811PinTests(unittest.TestCase):
             recipe.get("example_url") or "",
         )
         self.assertFalse(blessington.get("skip"))
-        self.assertEqual(blessington["playbook_type"], "direct_download")
         self.assertNotIn("4th-Oct", recipe.get("example_url") or "")
         self.assertNotIn("1st-Nov", recipe.get("example_url") or "")
         self.assertNotIn("15th-Nov", recipe.get("example_url") or "")

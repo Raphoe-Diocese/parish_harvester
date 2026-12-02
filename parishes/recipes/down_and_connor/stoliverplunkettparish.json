@@ -1,28 +1,23 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "stoliverplunkettparish",
   "display_name": "St Oliver Plunkett",
   "diocese": "down_and_connor",
-  "start_url": "https://stoliverplunkettparish.ie/wp-content/uploads/2026/11/Bulletin-8th-Nov-26.pdf",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
+  "start_url": "https://stoliverplunkettparish.ie/",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "wp_json_newest_media",
   "max_bulletin_pages": 8,
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "recorded_date": "2026-11-13",
-  "example_url": "https://stoliverplunkettparish.ie/wp-content/uploads/2026/11/Bulletin-8th-Nov-26.pdf",
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://stoliverplunkettparish.ie/wp-content/uploads/2026/11/Bulletin-8th-Nov-26.pdf"
-    },
-    {
-      "action": "download",
-      "url": "https://stoliverplunkettparish.ie/wp-content/uploads/2026/11/Bulletin-8th-Nov-26.pdf",
-      "use_captured_url": true
+      "url": "https://stoliverplunkettparish.ie/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was pinned to https://stoliverplunkettparish.ie/wp-content/uploads/2026/11/Bulletin-8th-Nov-26.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Bulletin-']; proved by single-parish test harvest or reverted.",
     "13/11/2026: /bulletins/ lists 8th November 2026 → Bulletin-8th-Nov-26.pdf and 15th November 2026 → 15th-November-2026.pdf. Harvest Sunday is 08/11/2026. Pin the 8th Nov file. GET 200 application/pdf 710815 bytes magic %PDF-1.4. Five pages. Embedded text 8TH NOVEMBER / NOVEMBER 2026 SUNDAY 8. max_bulletin_pages=8 so the 5-page weekly is kept.",
     "Listing scrape can pick 15th-November-2026.pdf (next Sunday; also fresh under the 8-day grace). Do not scrape /bulletins/.",
     "1st-Nov-26.pdf is 01/11 All Saints. 25-Oct-26.pdf is last month."
@@ -30,17 +25,20 @@
   "do_not": [
     "Do not pin 15th-November-2026.pdf — that is 15/11/2026.",
     "Do not pin 1st-Nov-26.pdf or 25-Oct-26.pdf.",
-    "Do not scrape /bulletins/ or use http_scrape_newest_pdf.",
-    "Do not use predicted_dated_pdf.",
     "Do not keep the default 4-page cap for this parish.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not pin a dated file again — the media library finds each week's issue."
   ],
   "href_patterns": [
-    "Bulletin-8th-Nov-26",
-    ".pdf"
+    "Bulletin-"
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard"
+  ]
 }

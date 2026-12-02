@@ -1,43 +1,41 @@
 {
-  "version": 4,
+  "version": 5,
   "parish_key": "sandyford",
   "display_name": "Sandyford",
   "diocese": "dublin",
-  "start_url": "https://sandyfordparish.org/wp-content/uploads/2026/11/Newsletter-2026-11-08.pdf",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
+  "start_url": "https://sandyfordparish.org/",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "wp_json_newest_media",
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "recorded_date": "2026-11-13",
-  "example_url": "https://sandyfordparish.org/wp-content/uploads/2026/11/Newsletter-2026-11-08.pdf",
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://sandyfordparish.org/wp-content/uploads/2026/11/Newsletter-2026-11-08.pdf"
-    },
-    {
-      "action": "download",
-      "url": "https://sandyfordparish.org/wp-content/uploads/2026/11/Newsletter-2026-11-08.pdf",
-      "use_captured_url": true
+      "url": "https://sandyfordparish.org/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was pinned to https://sandyfordparish.org/wp-content/uploads/2026/11/Newsletter-2026-11-08.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Newsletter-']; proved by single-parish test harvest or reverted.",
     "13/11/2026 later: this cloud HEAD 200 application/pdf 423870, GET 200 application/pdf 423870 bytes magic %PDF-1.7. Text: SANDYFORD PARISH NEWSLETTER 8th November 2026, St Mary's Sandyford. Short Mozilla/5.0. Homepage still 403. Do not use predicted. Browser goto/download of the pinned PDF.",
     "13/11/2026: parish_status still failed predicted_dated_pdf miss on Newsletter-2026-11-08.pdf for 08/11/2026. last_tested_at 08/11/2026. This cloud IP StackProtect 403/401. Do not use predicted. Browser goto/download of the pinned PDF.",
     "08/11/2026: proved Newsletter-2026-11-08.pdf GET 206 application/pdf magic %PDF, full size 423870 bytes. Text is 8 November 2026, Share Appeal Sunday, St Mary's Sandyford."
   ],
   "do_not": [
-    "Do not use predicted_dated_pdf — urllib misses the pinned file.",
-    "Do not set start_url to the homepage — scrape then newsletter_brain hangs.",
     "Do not keep Newsletter-2026-11-01.pdf.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not pin a dated file again — the media library finds each week's issue."
   ],
   "href_patterns": [
-    "Newsletter",
-    ".pdf"
+    "Newsletter-"
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard"
+  ]
 }

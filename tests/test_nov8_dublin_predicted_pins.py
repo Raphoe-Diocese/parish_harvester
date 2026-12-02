@@ -22,13 +22,6 @@ class Nov8DublinPredictedPinTests(unittest.TestCase):
         self.assertIn(needle, recipe["steps"][1]["url"])
         self.assertTrue(recipe["steps"][1].get("use_captured_url"))
 
-    def test_sandyford_pins_8_november_pdf(self) -> None:
-        recipe = _load("dublin/sandyford.json")
-        self._assert_wordpress_pin(recipe, "Newsletter-2026-11-08.pdf")
-        self.assertNotIn("2026-11-01", recipe["start_url"])
-        self.assertNotIn("November-1st", recipe["start_url"])
-        self.assertTrue(recipe["start_url"].lower().endswith(".pdf"))
-
     def test_foxrock_uses_dated_media_titles_without_looking_ahead(self) -> None:
         recipe = _load("dublin/foxrock.json")
         self.assertEqual(recipe["start_url"], "https://foxrockparish.ie/news/")

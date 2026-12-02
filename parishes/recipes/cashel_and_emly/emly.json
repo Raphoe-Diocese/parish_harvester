@@ -1,44 +1,42 @@
 {
-  "version": 4,
+  "version": 5,
   "parish_key": "emly",
   "display_name": "Emly",
   "diocese": "cashel_and_emly",
-  "start_url": "https://emly.ie/wp-content/uploads/2026/11/Emly-Parish-Bulletin-8th-November-2026.docx",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
+  "start_url": "https://emly.ie/",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "wp_json_newest_media",
   "max_bulletin_pages": 8,
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "recorded_date": "2026-11-13",
-  "example_url": "https://emly.ie/wp-content/uploads/2026/11/Emly-Parish-Bulletin-8th-November-2026.docx",
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://emly.ie/wp-content/uploads/2026/11/Emly-Parish-Bulletin-8th-November-2026.docx"
-    },
-    {
-      "action": "download",
-      "url": "https://emly.ie/wp-content/uploads/2026/11/Emly-Parish-Bulletin-8th-November-2026.docx",
-      "use_captured_url": true
+      "url": "https://emly.ie/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was pinned to https://emly.ie/wp-content/uploads/2026/11/Emly-Parish-Bulletin-8th-November-2026.docx (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Emly-Parish-Bulletin']; proved by single-parish test harvest or reverted.",
     "13/11/2026: leftover failed ERR_HTTP2 on /category/parish-bulletin/. wp-json media has Emly-Parish-Bulletin-8th-November-2026.docx. GET 200 application/vnd.openxmlformats-officedocument.wordprocessingml.document 97039 bytes PK zip. Last-Modified Sun 08/11/2026 16:13:05 GMT. Heading Emly Parish Bulletin 8th November 2026. Mass Times Sunday 11.15am. Same-name .pdf is 404. LibreOffice converts docx. Do not open the category listing."
   ],
   "do_not": [
     "Do not pin Emly-Parish-Bulletin-1st-November-2026-send.docx — that is 01/11.",
     "Do not pin Emly-Parish-Bulletin-25th-Octaber-2026.docx.",
-    "Do not set start_url to /category/parish-bulletin/ — harvest HTTP2 fails there.",
-    "Do not use predicted_dated_pdf.",
     "Do not invent an 8th November PDF — that path 404s.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not pin a dated file again — the media library finds each week's issue."
   ],
   "href_patterns": [
-    "Emly-Parish-Bulletin-8th-November-2026",
-    ".docx"
+    "Emly-Parish-Bulletin"
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard"
+  ]
 }

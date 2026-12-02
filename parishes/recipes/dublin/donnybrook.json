@@ -1,42 +1,40 @@
 {
-  "version": 5,
+  "version": 6,
   "parish_key": "donnybrook",
   "display_name": "Donnybrook",
   "diocese": "dublin",
-  "start_url": "https://donnybrookparish.ie/wp-content/uploads/Notices-8th-November-2026.pdf",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
+  "start_url": "https://donnybrookparish.ie/",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "wp_json_newest_media",
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "recorded_date": "2026-11-13",
-  "example_url": "https://donnybrookparish.ie/wp-content/uploads/Notices-8th-November-2026.pdf",
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://donnybrookparish.ie/wp-content/uploads/Notices-8th-November-2026.pdf"
-    },
-    {
-      "action": "download",
-      "url": "https://donnybrookparish.ie/wp-content/uploads/Notices-8th-November-2026.pdf",
-      "use_captured_url": true
+      "url": "https://donnybrookparish.ie/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was pinned to https://donnybrookparish.ie/wp-content/uploads/Notices-8th-November-2026.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Notices-']; proved by single-parish test harvest or reverted.",
     "13/11/2026: predicted_dated_pdf urllib miss on Notices-8th-November-2026.pdf for 08/11/2026. parish_status last_tested_at 09/11/2026. This PC HEAD 200 1137688. This cloud IP SiteGround sgcaptcha 202 HTML. Do not use predicted. Browser goto/download of the pinned PDF.",
     "09/11/2026: 1 November Notices PDF is 3MB and harvest timed out."
   ],
   "do_not": [
-    "Do not use predicted_dated_pdf — urllib misses or rewrites the pinned file.",
-    "Do not set start_url to the homepage — wp-json then newsletter_brain hangs.",
     "Do not keep Notices-1st-November-2026.pdf.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not pin a dated file again — the media library finds each week's issue."
   ],
   "href_patterns": [
-    "Notices",
-    ".pdf"
+    "Notices-"
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard"
+  ]
 }

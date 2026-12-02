@@ -95,22 +95,6 @@ class Nov8TimeoutPinTests(unittest.TestCase):
                     asyncio.run(replay_recipe(recipe_path, dest, BoomBrowser()))
         self.assertIn("browser was not opened", str(ctx.exception).lower())
 
-    def test_claregalway_stacks_both_8_november_pages(self) -> None:
-        recipe = _recipe("parishes/recipes/galway/claregalway.json")
-        self.assertIn("Newsletter-8th-November-26-page-001.jpg", recipe["start_url"])
-        self.assertIn(
-            "Newsletter-8th-November-26-page-002.jpg",
-            recipe["fallback_document_urls"][0],
-        )
-        grouped = _same_dated_image_group(
-            [recipe["example_url"], recipe["fallback_document_urls"][0]]
-        )
-        self.assertEqual(len(grouped), 2)
-        self.assertTrue(grouped[0].endswith("page-001.jpg"))
-        self.assertTrue(grouped[1].endswith("page-002.jpg"))
-        self.assertEqual(recipe["site_type"], "wordpress")
-        self.assertEqual(recipe["playbook_type"], "direct_download")
-
     def test_cloyne_discovers_current_newsletter_in_wordpress_media(self) -> None:
         recipe = _recipe("parishes/recipes/cloyne/cloyneparish.json")
         self.assertEqual(recipe["start_url"], "https://cloyneparish.com/")

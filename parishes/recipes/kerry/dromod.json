@@ -1,39 +1,42 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "dromod",
   "display_name": "Dromod/Waterville",
   "diocese": "kerry",
-  "recorded_date": "2026-11-08",
-  "start_url": "https://dromodparish.ie/wp-content/uploads/2026/11/Dromod-8th-November-Newsletter.pdf",
-  "site_type": "predicted_dated_pdf",
+  "recorded_date": "2026-12-02",
+  "start_url": "https://dromodparish.ie/",
+  "site_type": "wp_json_newest_media",
   "ignore_https_errors": true,
   "href_patterns": [
-    "Dromod-",
-    "Newsletter",
-    ".pdf"
+    "Dromod-"
   ],
   "timeout_ms": 30000,
   "total_timeout_s": 90,
-  "weeks_back": 0,
   "weeks_ahead": 0,
-  "example_url": "https://dromodparish.ie/wp-content/uploads/2026/11/Dromod-8th-November-Newsletter.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "https://dromodparish.ie/wp-content/uploads/2026/11/Dromod-8th-November-Newsletter.pdf"
+      "action": "goto",
+      "url": "https://dromodparish.ie/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was pinned to https://dromodparish.ie/wp-content/uploads/2026/11/Dromod-8th-November-Newsletter.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Dromod-']; proved by single-parish test harvest or reverted.",
     "08/11/2026: listing still had Dromod-1st-November-Newsletter.pdf. Proved Dromod-8th-November-Newsletter.pdf in /2026/11/ GET 206 application/pdf magic %PDF, full size 687003 bytes. Text is Parish of Dromod, 7-15 November 2026. ignore_https_errors stays on while the certificate is expired."
   ],
   "do_not": [
     "Do not keep Dromod-1st-November-Newsletter.pdf.",
-    "Do not set start_url to the listing page while the 8 November file is live.",
     "Do not drop ignore_https_errors while the dromodparish.ie certificate is expired.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not pin a dated file again — the media library finds each week's issue."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "playbook_type": "wp_json_newest_media",
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard"
+  ]
 }

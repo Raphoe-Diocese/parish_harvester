@@ -1,41 +1,41 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "claregalway",
   "display_name": "Claregalway",
   "diocese": "galway",
-  "start_url": "https://claregalwayparish.ie/wp-content/uploads/2026/11/Newsletter-8th-November-26-page-001.jpg",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
-  "example_url": "https://claregalwayparish.ie/wp-content/uploads/2026/11/Newsletter-8th-November-26-page-001.jpg",
+  "start_url": "https://claregalwayparish.ie/",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "wp_json_newest_media",
   "fallback_document_urls": [
     "https://claregalwayparish.ie/wp-content/uploads/2026/11/Newsletter-8th-November-26-page-002.jpg"
   ],
   "href_patterns": [
-    "Newsletter-8th-November-26",
-    ".jpg"
+    "Newsletter-"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "recorded_date": "2026-11-13",
+  "recorded_date": "2026-12-02",
   "image_count": 2,
   "steps": [
     {
       "action": "goto",
-      "url": "https://claregalwayparish.ie/wp-content/uploads/2026/11/Newsletter-8th-November-26-page-001.jpg"
-    },
-    {
-      "action": "download",
-      "url": "https://claregalwayparish.ie/wp-content/uploads/2026/11/Newsletter-8th-November-26-page-001.jpg"
+      "url": "https://claregalwayparish.ie/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was pinned to https://claregalwayparish.ie/wp-content/uploads/2026/11/Newsletter-8th-November-26-page-001.jpg (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Newsletter-']; proved by single-parish test harvest or reverted.",
     "13/11/2026: source https://claregalwayparish.ie/newsletter/ links both files (page GET 200 text/html). page-001 GET 200 image/jpeg 634910 bytes magic ffd8ff. page-002 GET 200 image/jpeg 645124 bytes magic ffd8ff. Both filenames and the sheets say 8th November 2026. Media dates 06/11/2026. Stack both pages. Irish on the sheets stays Irish."
   ],
   "do_not": [
     "Do not keep only page 1.",
     "Do not require October or Sept in the filename.",
-    "Do not use predicted_dated_pdf.",
     "Do not open the listing in a browser.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not pin a dated file again — the media library finds each week's issue."
+  ],
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard"
   ]
 }

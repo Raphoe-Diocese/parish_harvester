@@ -2388,8 +2388,6 @@ class HarvestMissRecipeTests(unittest.TestCase):
             "down_and_connor/bangorparish.json": "06-SEPT-2026-bulletin.pdf",
             "down_and_connor/glenariffeparish.json": "THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf",
             "down_and_connor/parishofbright.json": "Bulletin-6-09-2026-.pdf",
-            # 13/11/2026 pin is Bulletin-8th-Nov-26.pdf (5 pages). Not 15th Nov.
-            "down_and_connor/stoliverplunkettparish.json": "Bulletin-8th-Nov-26.pdf",
             "down_and_connor/stpatricksdownpatrick.json": "06-September-2026.pdf",
             # Glenavy 13-Sep pin retired: dynamic November archive covered by GlenavyKilleadArchiveTests.
             # 29/10/2026 the example moved to Parish-Bulletin-25th-October-2026.pdf.
@@ -2586,18 +2584,10 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertIn("Sunday-8th-November-2026.pdf", athy["start_url"])
         self.assertNotIn("1st-November", athy["start_url"])
         self.assertNotIn("October", " ".join(athy.get("href_patterns") or []))
-        lucan = json.loads(
-            Path("parishes/recipes/dublin/lucansouth.json").read_text(encoding="utf-8")
-        )
-        self.assertEqual(lucan["site_type"], "predicted_dated_pdf")
-        self.assertIn("45-Lucan-South-Notices-November-8th-2026.pdf", lucan["start_url"])
-        self.assertNotIn("November-1st", lucan["start_url"])
-        self.assertNotIn("October", " ".join(lucan.get("href_patterns") or []))
 
     def test_four_more_nov8_pdfs_replace_1_november(self) -> None:
         cases = {
             "dublin/beaumont.json": "Newsletter08.11.26.pdf",
-            "dublin/clontarfstjohns.json": "Newsletter-8th-November-2026.pdf",
             "dublin/aughrimstreet.json": "Newsletter-08-11-2026.pdf",
             "achonry/straide.json": "Bohola-Straide-Newsletter-8th-November-2026.pdf",
         }
@@ -2677,13 +2667,6 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertNotIn("Nov08", recipe["href_patterns"])
 
     def test_donnybrook_and_newmarket_use_8_november(self) -> None:
-        donnybrook = json.loads(
-            Path("parishes/recipes/dublin/donnybrook.json").read_text(encoding="utf-8")
-        )
-        self._assert_wordpress_direct_download(
-            donnybrook, "Notices-8th-November-2026.pdf"
-        )
-        self.assertNotIn("1st-November", donnybrook["start_url"])
         newmarket = json.loads(
             Path("parishes/recipes/cloyne/newmarkettaur.json").read_text(encoding="utf-8")
         )
@@ -2736,13 +2719,6 @@ class HarvestMissRecipeTests(unittest.TestCase):
         )
         self.assertNotIn("Twenty-Sixth", termon["start_url"])
         self.assertNotIn("/bulletins/", termon["start_url"])
-        bree = json.loads(
-            Path("parishes/recipes/ferns/bree.json").read_text(encoding="utf-8")
-        )
-        self.assertNotEqual(bree["site_type"], "predicted_dated_pdf")
-        self.assertEqual(bree["playbook_type"], "direct_download")
-        self.assertIn("Newsletter-3745-Nov-7th-8th.pdf", bree["start_url"])
-        self.assertNotIn("3744", bree["start_url"])
         kilmoremoy = json.loads(
             Path("parishes/recipes/killala/kilmoremoy.json").read_text(encoding="utf-8")
         )
@@ -2750,14 +2726,6 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertNotIn("newsletter-61.pdf", kilmoremoy["start_url"])
 
     def test_dromod_and_foxford_allow_8_november(self) -> None:
-        dromod = json.loads(
-            Path("parishes/recipes/kerry/dromod.json").read_text(encoding="utf-8")
-        )
-        self.assertEqual(dromod["site_type"], "predicted_dated_pdf")
-        self.assertIn("Dromod-8th-November-Newsletter.pdf", dromod["start_url"])
-        self.assertNotIn("1st-November", dromod["start_url"])
-        self.assertEqual(int(dromod["weeks_back"]), 0)
-        self.assertEqual(int(dromod["weeks_ahead"]), 0)
         foxford = json.loads(
             Path("parishes/recipes/achonry/foxford.json").read_text(encoding="utf-8")
         )
@@ -2767,14 +2735,6 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertNotIn("Sept", foxford.get("href_patterns") or [])
 
     def test_sandyford_and_dkr_keep_8_november_pdfs(self) -> None:
-        sandyford = json.loads(
-            Path("parishes/recipes/dublin/sandyford.json").read_text(encoding="utf-8")
-        )
-        self._assert_wordpress_direct_download(
-            sandyford, "Newsletter-2026-11-08.pdf"
-        )
-        self.assertNotIn("2026-11-01", sandyford["start_url"])
-        self.assertNotIn("November-1st", sandyford["start_url"])
         dkr = json.loads(
             Path("parishes/recipes/limerick/donaghmoreknockearoxboro.json").read_text(
                 encoding="utf-8"

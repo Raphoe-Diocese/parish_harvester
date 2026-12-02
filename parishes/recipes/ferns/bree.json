@@ -1,42 +1,41 @@
 {
-  "version": 4,
+  "version": 5,
   "parish_key": "bree",
   "display_name": "Bree",
   "diocese": "ferns",
-  "start_url": "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
+  "start_url": "https://www.bree.ie/",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "wp_json_newest_media",
   "href_patterns": [
-    "Newsletter-",
-    "Nov",
-    ".pdf"
+    "Newsletter-"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "recorded_date": "2026-11-13",
-  "example_url": "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf",
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf"
-    },
-    {
-      "action": "download",
-      "url": "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf"
+      "url": "https://www.bree.ie/"
     }
   ],
   "operator_notes": [
+    "02/12/2026: was pinned to https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3745-Nov-7th-8th.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Newsletter-']; proved by single-parish test harvest or reverted.",
     "13/11/2026: predicted_dated_pdf GitHub miss on Newsletter-3745-Nov-7th-8th.pdf (this PC HEAD 200 720525). Harvest 43348479362. Browser download of the pinned PDF.",
     "09/11/2026: dual-date filename failed listing filter."
   ],
   "do_not": [
-    "Do not use predicted_dated_pdf — GitHub urllib misses bree.ie.",
     "Do not keep Newsletter-3742-Oct-17th-18th.pdf or 3744-Oct-31st-Nov-1st.pdf.",
     "Do not read 8th as the year 2018.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not pin a dated file again — the media library finds each week's issue."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard"
+  ]
 }
