@@ -1,10 +1,10 @@
-# Run tests — run 46955426469
+# Run tests — run 46955540053
 
-- Title: Freshness probe: carnlough, coalisland
-- Event: push · branch main · commit 88ddb305
-- Started: 2026-12-02T19:44:37Z · updated: 2026-12-02T19:45:16Z
+- Title: Site look batch 5: Haggardstown, Termonfechin, OLQP pastoral area, Ar…
+- Event: push · branch main · commit 27005918
+- Started: 2026-12-02T19:45:12Z · updated: 2026-12-02T19:45:42Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46955426469
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46955540053
 
 ## Jobs
 
