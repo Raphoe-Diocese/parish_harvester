@@ -150,6 +150,33 @@ Repo secrets: `GEMINI_API_KEY`, `GROQNOV2026`, `OCR_SPACE_API_KEY`.
 Repo variable: `GOATCOUNTER_CODE=parishpress`. GitHub Models use the
 workflow token (`models: read`). Never print secret values in logs or chat.
 
+## 8. Browser work — how it was done (and how to do it)
+
+Most work needs **no browser**:
+- GitHub: the `gh` command line with the repo token (runs, logs, pushes).
+- Checking the live site: a web-fetch tool, or the deploy logs.
+- Anything that must reach outside websites (parish PDFs, OCR readers): the
+  diagnostic workflows that run on GitHub's machines and print to the log —
+  `freshness-probe.yml`, `ocr-provider-test.yml`, `discovery-probe.yml`
+  (push their `.github/*.txt` file to start them).
+
+Only Google Search Console and Bing Webmaster Tools needed a browser
+(01/12/2026). Claude used **Frank's own Chrome** through the **Claude in
+Chrome** extension:
+1. It acts in new tabs in Frank's real Chrome, with his existing sign-ins —
+   not a separate browser. Chrome must be open with the extension connected.
+2. Each new site asks Frank's permission the first time; if clicks do
+   nothing, it is usually waiting for that approval.
+3. Sign-ins and account-choice/approval screens are left to Frank — the agent
+   stops there and never types passwords.
+4. After a redirect to another site (e.g. bing.com → accounts.google.com),
+   look again at which tab/site you are on before the next action.
+
+**Not Claude?** (Cursor, ChatGPT, …) Claude in Chrome is not available to
+you. Use your own browser tool (a Playwright/browser MCP server, or Cursor's
+built-in browser), or do it the way most work here is done: `gh` + the probe
+workflows, leaving sign-ins and approvals to Frank.
+
 ---
 
 ## What's happening — keep this log going
