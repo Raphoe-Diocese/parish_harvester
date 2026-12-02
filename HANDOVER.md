@@ -120,8 +120,11 @@ Diagnostic tools added
    `report.json` over main. Fixed in 81b0f10f; confirm Arklow is back after
    Sunday 06/12's harvest.
 2. `drive-1rjeey-ayy` (a Google Drive parish) still `stale 13/09/2026`.
-3. OCR is slow: 50–100 min per diocese, mostly page building, events and
-   summaries — not the reading.
+3. ~~OCR is slow~~ — 02/12 (b724bb79, 6b929782): unchanged dioceses are
+   skipped (`Bulletins/ocr_done.json`; force a full re-read with the
+   `force_all` input or `force: yes` in `.github/ocr-now.txt`), page building
+   ~10x faster. A first full run is still ~50 min, now mostly real AI work
+   (Gemini page reads, events).
 4. Gemini's free daily allowance (≈500) is shared with events extraction —
    watch `Bulletins/ocr_quota.json`.
 5. GitHub Models returns plain "OK" instead of JSON — parked.
@@ -197,6 +200,23 @@ Format:
 - Broke / unsure: …
 - Next: …
 ```
+
+### 02/12/2026 (late afternoon) — Claude (OCR speed thread)
+- Did: OCR speed (6b929782): skip dioceses whose mega PDF content is
+  unchanged (`ocr/ocr_done.py`); shared cache for PDF text/Tesseract between
+  convert + generate (`ocr/ocr_cache.py`); cleaned-line memo; 4 Tesseracts at
+  once; numpy column finding; no 0.5 s/parish summary sleep without a Mistral
+  key; Groq text model list (llama-3.3-70b-versatile = 404); events reused for
+  same week+text and never wiped to [] when no AI answers. Stitcher drops
+  repeated pages within one parish file (b724bb79; Salthill = 1,680 pages).
+- Proved live: local A/B on 29/11 megas, pages byte-identical (Cork & Ross
+  5 min → 41 s, Achonry 107 s → 31 s). OCR run 46881155955 (all 25, first
+  run, AI working) 54 min; rerun 46890624343 kept 22, re-read the 3 that a
+  newer harvest changed, ~10 min. Kerry text page live 13:35.
+- Broke / unsure: Groq gpt-oss-120b now answers events but hits 429 often;
+  38 "AI returned non-list" events replies in the full run. Galway shrinks
+  only after the next Galway stitch.
+- Next: look at the non-list events replies; pace Groq events calls.
 
 ### 02/12/2026 (midday) — Claude (gameplan thread)
 - Did: Ballygall retrained on WordPress media (28b060de). Honest success
