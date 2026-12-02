@@ -82,21 +82,57 @@ def _validate_event(item: Any) -> dict | None:
 
 
 def _parse_events_json(raw: str) -> list[dict] | None:
-    """Try to extract a JSON array from the AI response text."""
-    text = raw.strip()
+    """Try to extract a JSON array from the AI response text.
+
+    Also reads replies that are not a bare array (02/12/2026: 38 replies in
+    one OCR run were dropped as "non-list"): ``{"events": [...]}`` objects,
+    ``<think>`` blocks before the JSON, and arrays cut off mid-way when the
+    reply hit its length limit (the complete events before the cut are kept).
+    """
+    import re
+
+    text = re.sub(r"<think>.*?</think>", "", raw or "", flags=re.S | re.I).strip()
     # Strip markdown code fences if present
     if text.startswith("```"):
         lines = text.splitlines()
         text = "\n".join(lines[1:-1] if lines[-1].strip() == "```" else lines[1:])
+    try:
+        whole = json.loads(text)
+    except (json.JSONDecodeError, ValueError):
+        whole = None
+    if isinstance(whole, list):
+        return whole
+    if isinstance(whole, dict):
+        for key in ("events", "items", "data", "results"):
+            if isinstance(whole.get(key), list):
+                return whole[key]
+        lists = [value for value in whole.values() if isinstance(value, list)]
+        if len(lists) == 1:
+            return lists[0]
+        return [] if not whole else None
     # Find first '[' … last ']'
     start = text.find("[")
+    if start == -1:
+        return None
     end = text.rfind("]")
-    if start == -1 or end == -1 or end <= start:
-        return None
-    try:
-        return json.loads(text[start : end + 1])
-    except json.JSONDecodeError:
-        return None
+    if end > start:
+        try:
+            return json.loads(text[start : end + 1])
+        except json.JSONDecodeError:
+            pass
+    # Cut off mid-array: keep every complete object before the cut.
+    body = text[start:]
+    cut = len(body)
+    for _ in range(50):
+        cut = body.rfind("}", 0, cut)
+        if cut == -1:
+            return None
+        try:
+            salvaged = json.loads(body[: cut + 1] + "]")
+        except json.JSONDecodeError:
+            continue
+        return salvaged if isinstance(salvaged, list) else None
+    return None
 
 
 def extract_events(
@@ -143,7 +179,11 @@ def extract_events_with_status(
 
     raw_items = _parse_events_json(raw_text)
     if not isinstance(raw_items, list):
-        print(f"[events_extractor] AI returned non-list for {parish_key} — returning []")
+        snippet = " ".join(str(raw_text).split())
+        print(
+            f"[events_extractor] AI ({provider}) returned non-list for {parish_key} — returning [] "
+            f"(reply starts: {snippet[:120]!r}, ends: {snippet[-60:]!r})"
+        )
         return [], provider, "invalid_response"
 
     valid: list[dict] = []

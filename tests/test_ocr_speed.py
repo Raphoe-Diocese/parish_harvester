@@ -168,6 +168,14 @@ def test_ocr_workflow_skips_unchanged_and_can_force():
     assert "OCR_PAGE_CACHE_DIR" in workflow
 
 
+def _reset_groq(monkeypatch, ai_router):
+    monkeypatch.setattr(ai_router, "_GROQ_WORKING", None)
+    monkeypatch.setattr(ai_router, "_GROQ_DEAD", False)
+    monkeypatch.setattr(ai_router, "_GROQ_MISSING", set())
+    monkeypatch.setattr(ai_router, "_GROQ_NEXT", 0)
+    monkeypatch.setattr(ai_router, "_GROQ_RESTING_UNTIL", 0.0)
+
+
 def test_groq_text_skips_retired_model_then_remembers(monkeypatch):
     import io
     import json
@@ -175,8 +183,7 @@ def test_groq_text_skips_retired_model_then_remembers(monkeypatch):
 
     from harvester import ai_router
 
-    monkeypatch.setattr(ai_router, "_GROQ_WORKING", None)
-    monkeypatch.setattr(ai_router, "_GROQ_DEAD", False)
+    _reset_groq(monkeypatch, ai_router)
     monkeypatch.setenv("GROQ_TEXT_MODELS", "old-model,new-model")
     monkeypatch.setenv("GROQ_API_KEY", "k")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
@@ -209,8 +216,7 @@ def test_groq_switched_off_when_every_model_missing(monkeypatch):
 
     from harvester import ai_router
 
-    monkeypatch.setattr(ai_router, "_GROQ_WORKING", None)
-    monkeypatch.setattr(ai_router, "_GROQ_DEAD", False)
+    _reset_groq(monkeypatch, ai_router)
     monkeypatch.setenv("GROQ_TEXT_MODELS", "a,b")
     monkeypatch.setenv("GROQ_API_KEY", "k")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
@@ -283,3 +289,60 @@ def test_prefetch_runs_pages_in_parallel_only_when_asked(monkeypatch):
     assert spo.prefetch_page_lines("x.pdf", [5]) == {}
     monkeypatch.setenv("OCR_TESSERACT_WORKERS", "lots")
     assert spo.tesseract_workers() == 1
+
+
+def test_groq_busy_model_hands_call_to_next_then_rests(monkeypatch):
+    import io
+    import json
+    from urllib import error
+
+    from harvester import ai_router
+
+    _reset_groq(monkeypatch, ai_router)
+    monkeypatch.setenv("GROQ_TEXT_MODELS", "a,b,c")
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    busy = {"a"}
+    asked = []
+
+    class _Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=None):
+        model = json.loads(req.data)["model"]
+        asked.append(model)
+        if model in busy:
+            raise error.HTTPError(req.full_url, 429, "Too Many Requests", {}, None)
+        return _Resp(json.dumps({"choices": [{"message": {"content": "[]"}}]}).encode())
+
+    monkeypatch.setattr(ai_router.request, "urlopen", fake_urlopen)
+    assert ai_router.call_ai("p") == ("[]", "groq")
+    assert asked == ["a", "b"]
+    busy.update({"b", "c"})
+    assert ai_router.call_ai("p") == (None, None)  # all busy
+    assert asked == ["a", "b", "b", "c", "a"]
+    assert ai_router.call_ai("p") == (None, None)  # resting: no calls
+    assert asked == ["a", "b", "b", "c", "a"]
+
+
+@pytest.mark.parametrize(
+    "reply, titles",
+    [
+        ('[{"title": "Bingo"}]', ["Bingo"]),
+        ('{"events": [{"title": "Bingo"}]}', ["Bingo"]),
+        ('<think>hmm [x]</think>\n```json\n[{"title": "Bingo"}]\n```', ["Bingo"]),
+        ('[{"title": "Bingo"}, {"title": "Quiz"}, {"title": "Cut', ["Bingo", "Quiz"]),
+        ('{"events": []}', []),
+        ("No events here.", None),
+    ],
+)
+def test_events_reply_shapes(reply, titles):
+    from harvester.events_extractor import _parse_events_json
+
+    parsed = _parse_events_json(reply)
+    assert (None if parsed is None else [item["title"] for item in parsed]) == titles

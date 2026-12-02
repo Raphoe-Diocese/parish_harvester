@@ -130,6 +130,11 @@ def _openai_compat(prompt: str, api_key: str, url: str, model: str, label: str) 
 
 _GROQ_WORKING: str | None = None
 _GROQ_DEAD = False
+_GROQ_MISSING: set[str] = set()
+_GROQ_NEXT = 0
+_GROQ_RESTING_UNTIL = 0.0
+# When every Groq model is at its per-minute limit, leave Groq alone this long.
+GROQ_REST_SECONDS = 20.0
 
 
 def _groq_text_models() -> list[str]:
@@ -140,31 +145,50 @@ def _groq_text_models() -> list[str]:
 
 
 def _groq(prompt: str, api_key: str) -> str | None:
-    """Groq with a model list: a retired model (404) moves on to the next.
+    """Groq across a list of free models.
 
-    When every model is missing, Groq is switched off for the rest of the
-    process instead of costing a failed call per parish.
+    - A retired model (404) is dropped for the rest of the run.
+    - A busy model (429, per-minute limit) hands the call to the next model:
+      each free Groq model has its own per-minute allowance, so spreading
+      calls gets far more events read than one model (02/12/2026: 19 of 20
+      calls to gpt-oss-120b in Kerry were 429 and fell through to Gemini).
+    - When every model is busy, Groq rests for GROQ_REST_SECONDS.
+    - When every model is missing, Groq is off for the rest of the process.
     """
-    global _GROQ_WORKING, _GROQ_DEAD
-    if _GROQ_DEAD:
+    global _GROQ_WORKING, _GROQ_DEAD, _GROQ_NEXT, _GROQ_RESTING_UNTIL
+    import time
+
+    if _GROQ_DEAD or time.monotonic() < _GROQ_RESTING_UNTIL:
         return None
-    models = [_GROQ_WORKING] if _GROQ_WORKING else _groq_text_models()
-    for model in models:
-        result, missing = _openai_compat_status(prompt, api_key, GROQ_URL, model, "Groq")
+    models = [m for m in _groq_text_models() if m not in _GROQ_MISSING]
+    first = _GROQ_NEXT % len(models) if models else 0
+    busy = 0
+    for step in range(len(models)):
+        position = (first + step) % len(models)
+        model = models[position]
+        result, status = _openai_compat_status(prompt, api_key, GROQ_URL, model, "Groq")
         if result is not None:
             _GROQ_WORKING = model
+            _GROQ_NEXT = position
             return result
-        if not missing or _GROQ_WORKING:
-            return None
-    logger.warning("Groq AI provider: no model in the list exists — Groq off for this run")
-    _GROQ_DEAD = True
+        if status == "missing":
+            _GROQ_MISSING.add(model)
+        elif status == "busy":
+            busy += 1
+    alive = [m for m in _groq_text_models() if m not in _GROQ_MISSING]
+    if not alive:
+        logger.warning("Groq AI provider: no model in the list exists — Groq off for this run")
+        _GROQ_DEAD = True
+    elif busy == len(models):
+        _GROQ_RESTING_UNTIL = time.monotonic() + GROQ_REST_SECONDS
+    _GROQ_NEXT = first + 1
     return None
 
 
 def _openai_compat_status(
     prompt: str, api_key: str, url: str, model: str, label: str
 ) -> tuple[str | None, bool]:
-    """Like :func:`_openai_compat`; also says whether the model was missing (404)."""
+    """Like :func:`_openai_compat`; status is ok, missing (404), busy (429) or error."""
     payload = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
@@ -188,7 +212,7 @@ def _openai_compat_status(
             import re
 
             content = re.sub(r"<think>.*?</think>", "", content, flags=re.S | re.I).strip()
-        return content, False
+        return content, "ok"
     except error.HTTPError as exc:
         missing = exc.code == 404
         if not missing and exc.code == 400:
@@ -198,10 +222,12 @@ def _openai_compat_status(
                 detail = ""
             missing = "model" in detail and ("not found" in detail or "decommissioned" in detail or "does not exist" in detail)
         logger.warning("%s AI provider failed (%s): %s", label, model, exc)
-        return None, missing
+        if missing:
+            return None, "missing"
+        return None, "busy" if exc.code == 429 else "error"
     except Exception as exc:  # noqa: BLE001
         logger.warning("%s AI provider failed (%s): %s", label, model, exc)
-        return None, False
+        return None, "error"
 
 
 def call_ai(prompt: str) -> tuple[str | None, str | None]:
