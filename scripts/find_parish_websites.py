@@ -200,11 +200,17 @@ def web_search(query: str, dead: Counter) -> list[str]:
         if dead[name] >= 3:
             continue
         try:
-            links = parse(fetch(base + quote_plus(query)))
+            page = fetch(base + quote_plus(query))
+            links = parse(page)
         except Exception as exc:  # noqa: BLE001
             dead[name] += 1
             last = exc
             continue
+        dead["_shown"] += 1
+        if dead["_shown"] <= 4:  # a few samples in the log show what the engine sends back
+            title = re.search(r"<title>(.*?)</title>", page, re.S | re.I)
+            print(f"  search sample ({name}): {len(page)} bytes, title {title.group(1).strip()[:60] if title else '-'!r}, "
+                  f"{len(links)} links, first {links[:3]}")
         dead[name] = 0
         if links:
             return links
