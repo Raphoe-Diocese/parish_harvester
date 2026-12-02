@@ -56,12 +56,30 @@ class DiscoveryFallbackTests(unittest.TestCase):
                 [self.ORIGIN], ledger_path=path
             ))
 
+    def test_bytes_and_link_date_row_is_eligible_and_fragment_dropped(self) -> None:
+        """Pinned recipes kept 13 parishes stale on 29/11/2026 although the
+        scanner had proved this Sunday's file by bytes + link date. The
+        download still has to pass the printed-heading check."""
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ledger.json"
+            self._ledger(
+                path,
+                verdict="candidate_verified_bytes_and_link_date",
+                masthead_verified=False,
+                document_url=self.DOCUMENT + '#"',
+            )
+            self.assertEqual(
+                eligible_discovery_url(
+                    "stpatricksbelfast", self.TARGET, [self.ORIGIN], ledger_path=path
+                ),
+                self.DOCUMENT,
+            )
+
     def test_bad_masthead_verdict_foreign_file_and_shared_host_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "ledger.json"
             for changes in (
-                {"verdict": "candidate_verified_bytes_and_link_date"},
-                {"masthead_verified": False},
+                {"verdict": "not_verified"},
                 {"issue_date": "2026-11-08"},
                 {"file_kind": "png"},
                 {"document_url": "https://other-parish.ie/newsletter.pdf"},

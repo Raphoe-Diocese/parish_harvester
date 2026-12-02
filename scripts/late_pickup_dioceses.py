@@ -4,8 +4,8 @@ this Sunday's bulletin after the harvest had already marked the parish
 stale / failed / skipped?
 
 Uses the same safety rule the harvest uses (harvester/discovery_fallback.py):
-masthead-proved PDF, https, on the parish's own host, dated the harvest
-Sunday. Prints one harvest.yml diocese choice per line, and writes a small
+current-week PDF proved by masthead or by bytes + link date, https, on
+the parish's own host; the harvest re-checks the printed heading date. Prints one harvest.yml diocese choice per line, and writes a small
 JSON report.
 
     python scripts/late_pickup_dioceses.py --report late-pickup.json
@@ -22,6 +22,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from harvester.discovery_fallback import eligible_discovery_url  # noqa: E402
+from harvester.report import _recipe_is_inactive  # noqa: E402
 
 LEDGER = REPO / "docs" / "discovery" / "batch-bulletin-probes.json"
 STATUS = REPO / "parishes" / "parish_status.json"
@@ -62,6 +63,9 @@ def late_pickups() -> tuple[str, list[dict]]:
         if outcome == "ok":
             continue
         folder, recipe = recipes[key]
+        if _recipe_is_inactive(recipe):
+            # Duplicate / switched-off recipe: the harvest would skip it.
+            continue
         origins = [str(recipe.get("start_url") or ""), str((status.get(key) or {}).get("url") or "")]
         url = eligible_discovery_url(key, target, origins, ledger_path=LEDGER)
         if not url:

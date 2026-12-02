@@ -24,6 +24,17 @@ _SHARED_HOSTS = {
 }
 
 
+# A masthead-proved row, or one whose bytes and link date match this Sunday.
+# Either way fetch_verified_discovery_pdf re-downloads the file and accepts it
+# only when the printed heading date is this Sunday, so a ledger row alone is
+# never proof. 02/12/2026: 13 parishes had current files the scanner proved by
+# bytes + link date while week-old pinned recipes kept them stale.
+_ELIGIBLE_VERDICTS = {
+    "candidate_verified_masthead",
+    "candidate_verified_bytes_and_link_date",
+}
+
+
 def _host(url: str) -> str:
     parsed = urlparse(url or "")
     if parsed.scheme not in {"http", "https"} or not parsed.hostname:
@@ -38,7 +49,7 @@ def eligible_discovery_url(
     *,
     ledger_path: Path = _LEDGER,
 ) -> str | None:
-    """Only exact, masthead-proved PDF matches on the parish's own host."""
+    """Only exact current-week PDF matches on the parish's own host."""
     try:
         ledger = json.loads(Path(ledger_path).read_text(encoding="utf-8"))
     except (OSError, ValueError, TypeError):
@@ -54,13 +65,14 @@ def eligible_discovery_url(
             continue
         if (
             str(row.get("parish") or "") != parish_key
-            or row.get("verdict") != "candidate_verified_masthead"
-            or row.get("masthead_verified") is not True
+            or row.get("verdict") not in _ELIGIBLE_VERDICTS
             or row.get("issue_date") != target.isoformat()
             or row.get("file_kind") != "pdf"
         ):
             continue
-        url = str(row.get("document_url") or "").strip()
+        # The scanner sometimes keeps a stray fragment from the page's HTML
+        # (Newmarket 29/11/2026: '…2026.pdf#"'). The fragment is never sent.
+        url = str(row.get("document_url") or "").strip().split("#", 1)[0]
         parsed = urlparse(url)
         host = _host(url)
         if host == "d3gxiup807zlof.cloudfront.net":
