@@ -194,6 +194,10 @@ def _openai_compat_status(
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.1,
     }
+    if model.startswith("openai/gpt-oss"):
+        # Reasoning models spent their whole reply on hidden reasoning and
+        # answered "" for long bulletins (02/12/2026: dromahair, clara, …).
+        payload["reasoning_effort"] = "low"
     req = request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
@@ -212,6 +216,10 @@ def _openai_compat_status(
             import re
 
             content = re.sub(r"<think>.*?</think>", "", content, flags=re.S | re.I).strip()
+        if not content:
+            # An empty answer is a failure, not "no events": try another model.
+            logger.warning("%s AI provider (%s) answered with empty text", label, model)
+            return None, "error"
         return content, "ok"
     except error.HTTPError as exc:
         missing = exc.code == 404

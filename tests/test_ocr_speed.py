@@ -346,3 +346,35 @@ def test_events_reply_shapes(reply, titles):
 
     parsed = _parse_events_json(reply)
     assert (None if parsed is None else [item["title"] for item in parsed]) == titles
+
+
+def test_groq_empty_answer_tries_next_model(monkeypatch):
+    import io
+    import json
+
+    from harvester import ai_router
+
+    _reset_groq(monkeypatch, ai_router)
+    monkeypatch.setenv("GROQ_TEXT_MODELS", "openai/gpt-oss-120b,llama-3.1-8b-instant")
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    sent = []
+
+    class _Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=None):
+        payload = json.loads(req.data)
+        sent.append(payload)
+        content = "" if payload["model"].startswith("openai/") else "[]"
+        return _Resp(json.dumps({"choices": [{"message": {"content": content}}]}).encode())
+
+    monkeypatch.setattr(ai_router.request, "urlopen", fake_urlopen)
+    assert ai_router.call_ai("p") == ("[]", "groq")
+    assert sent[0]["reasoning_effort"] == "low"
+    assert "reasoning_effort" not in sent[1]
