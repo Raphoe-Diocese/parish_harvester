@@ -48,10 +48,29 @@ def allowed(url: str) -> bool:
     return p.scheme in ("https", "http") and bool(p.hostname) and host(url) not in SOCIAL
 
 
+# Some parish hosts refuse an unknown client name but serve the short
+# "Mozilla/5.0" or curl/8.5.0 strings the harvest already uses (recipe notes
+# for Togher, Donaghmore-Knockea, Sandyford). 02/12/2026: 156 of 836 leads
+# were "unreachable". Try the honest name first, the others only on failure.
+FALLBACK_USER_AGENTS = ("Mozilla/5.0", "curl/8.5.0")
+
+
 def fetch(url: str, limit: int, timeout: int = 12) -> tuple[bytes, str, str]:
+    data, kind, final = _fetch_once(url, limit, timeout, USER_AGENT)
+    if data or (kind and final):
+        # Got bytes, or a definite "too large" answer: do not retry.
+        return data, kind, final
+    for agent in FALLBACK_USER_AGENTS:
+        data, kind, final = _fetch_once(url, limit, timeout, agent)
+        if data or (kind and final):
+            return data, kind, final
+    return b"", "", ""
+
+
+def _fetch_once(url: str, limit: int, timeout: int, agent: str) -> tuple[bytes, str, str]:
     if not allowed(url):
         return b"", "", ""
-    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,image/*;q=0.8,*/*;q=0.5"})
+    req = Request(url, headers={"User-Agent": agent, "Accept": "text/html,application/pdf,image/*;q=0.8,*/*;q=0.5"})
     try:
         with urlopen(req, timeout=timeout) as res:
             final = res.geturl()
@@ -171,6 +190,19 @@ def wordpress_media_candidates(page_url: str, sunday: date) -> list[str]:
     return list(dict.fromkeys(results))[:5]
 
 
+def _own_parish_host(url: str) -> bool:
+    """A parish's own site, not a shared upload host, CDN or cloud drive."""
+    name = host(url)
+    return bool(name) and (
+        name not in SHARED_UPLOAD_HOSTS
+        and "cdn" not in name
+        and "google" not in name
+        and "wordpress.com" not in name
+        and "wsimg.com" not in name
+        and "website-files.com" not in name
+    )
+
+
 def probe_one(item: dict, sunday: date) -> dict:
     initial = str(item.get("url") or "")
     result = {"parish": item.get("matched_parish"), "name": item.get("name"),
@@ -204,6 +236,15 @@ def probe_one(item: dict, sunday: date) -> dict:
         return result
 
     content, kind, final = fetch(initial, MAX_FILE if FILES.search(initial) else MAX_HTML)
+    if not content and FILES.search(initial) and _own_parish_host(initial):
+        # A seed that is last month's file often 404s once the parish tidies
+        # its uploads (Bellaghy, Kilmovee, Edgeworthstown 22/11/2026 seeds).
+        # The parish's own home page is still the right place to look.
+        root = urlparse(initial)
+        website = f"{root.scheme}://{root.netloc}/"
+        content, kind, final = fetch(website, MAX_HTML)
+        if content:
+            result["fallback_website"] = website
     if not content:
         result["reason"] = "unreachable_or_too_large"
         return result

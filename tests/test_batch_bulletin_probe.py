@@ -365,3 +365,45 @@ class BatchProbeTests(TestCase):
             result = batch.probe_one({"name": "Unknown", "url": "https://facebook.com/example"}, SUNDAY)
         self.assertEqual(result["verdict"], "not_verified")
         fetch.assert_not_called()
+
+
+class BatchProbeReachTests(TestCase):
+    """02/12/2026: 156 of 836 leads were 'unreachable'."""
+
+    def test_fetch_retries_with_plain_agents_only_after_a_failure(self):
+        agents = []
+
+        def once(url, limit, timeout, agent):
+            agents.append(agent)
+            return (b"<html></html>", "text/html", url) if agent == "curl/8.5.0" else (b"", "", "")
+
+        with patch.object(batch, "_fetch_once", side_effect=once):
+            body, _kind, _final = batch.fetch(HOME, 1000)
+        self.assertEqual(body, b"<html></html>")
+        self.assertEqual(agents, [batch.USER_AGENT, "Mozilla/5.0", "curl/8.5.0"])
+
+    def test_fetch_does_not_retry_when_first_agent_works(self):
+        with patch.object(batch, "_fetch_once", return_value=(b"x", "text/html", HOME)) as once:
+            batch.fetch(HOME, 1000)
+        once.assert_called_once()
+
+    def test_dead_dated_seed_falls_back_to_parish_home_page(self):
+        calls = []
+
+        def fake_fetch(url, limit, timeout=12):
+            calls.append(url)
+            return (b"", "", "") if url == OLD else (b"<html><body>no links</body></html>", "text/html", url)
+
+        with patch.object(batch, "fetch", side_effect=fake_fetch), \
+                patch.object(batch, "wordpress_media_candidates", return_value=[]):
+            result = batch.probe_one(sample(OLD), SUNDAY)
+        self.assertEqual(calls[:2], [OLD, HOME])
+        self.assertEqual(result.get("fallback_website"), HOME)
+        self.assertNotEqual(result.get("reason"), "unreachable_or_too_large")
+
+    def test_dead_seed_on_cloud_host_does_not_pivot(self):
+        seed = "https://irp.cdn-website.com/8e819f4b/files/uploaded/2026_11_08+Newsletter.pdf"
+        with patch.object(batch, "fetch", return_value=(b"", "", "")) as fake:
+            result = batch.probe_one(sample(seed), SUNDAY)
+        fake.assert_called_once()
+        self.assertEqual(result["reason"], "unreachable_or_too_large")

@@ -1,6 +1,7 @@
 name: Batch parish bulletin discovery
 
-# Research queue includes 456 deduplicated leads; unresolved sources are prioritised.
+# Research queue: ~840 leads. Each run now covers the whole queue (--limit 900,
+# 02/12/2026; a 120-lead run took about a minute). Unresolved sources first.
 on:
   schedule:
     - cron: '15 2,8,14,20 * * *'
@@ -74,7 +75,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _batch_diagnostics
-          python scripts/batch_bulletin_probe.py --limit 120 --workers 16 2>&1 | tee _batch_diagnostics/scan.log
+          python scripts/batch_bulletin_probe.py --limit 900 --workers 16 2>&1 | tee _batch_diagnostics/scan.log
 
       - name: Record scanner result status
         if: always()
