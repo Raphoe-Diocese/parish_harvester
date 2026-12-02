@@ -1,10 +1,10 @@
-# Run tests — run 46873757128
+# Run tests — run 46874187397
 
-- Title: Late pickup: re-harvest 6 dioceses with 9 scanner-proved bulletins fo…
-- Event: push · branch main · commit 3b9c4f92
-- Started: 2026-12-02T11:41:56Z · updated: 2026-12-02T11:44:28Z
+- Title: Find more: scanner finds proved by bytes + link date can rescue stale…
+- Event: push · branch main · commit 7b8fbacf
+- Started: 2026-12-02T11:44:33Z · updated: 2026-12-02T11:46:57Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46873757128
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46874187397
 
 ## Jobs
 
