@@ -1,10 +1,10 @@
-# Run tests — run 46928476983
+# Run tests — run 46942370787
 
-- Title: GAMEPLAN/HANDOVER: Drive archive proved; C1-C3 plan
-- Event: push · branch main · commit e9b82146
-- Started: 2026-12-02T16:46:02Z · updated: 2026-12-02T16:48:28Z
+- Title: Dated pins batch 1: 14 stale recipes read the parish's WordPress medi…
+- Event: push · branch main · commit f37c2018
+- Started: 2026-12-02T18:37:37Z · updated: 2026-12-02T18:40:07Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46928476983
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46942370787
 
 ## Jobs
 
