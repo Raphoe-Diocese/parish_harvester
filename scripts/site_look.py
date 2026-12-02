@@ -72,7 +72,7 @@ def evidence_pages(key: str) -> list[str]:
     return pages
 
 
-def look_page(url: str, out: list[str]) -> list[str]:
+def look_page(url: str, out: list[str], every: bool = False) -> list[str]:
     body, kind, final = fetch(url, MAX_HTML, timeout=20)
     out.append(f"- GET {url} -> {len(body)} bytes {kind or '-'} {('final ' + final) if final and final != url else ''}")
     if not body or "html" not in (kind or "html"):
@@ -85,10 +85,10 @@ def look_page(url: str, out: list[str]) -> list[str]:
     found = []
     for href, text in parser.links:
         full = urljoin(final or url, href.strip())
-        if full.startswith("http") and INTEREST.search(full + " " + text) and full not in found:
+        if full.startswith("http") and (every or INTEREST.search(full + " " + text)) and full not in found:
             found.append(full)
             out.append(f"    - {text!r} {full}")
-            if len(found) >= 30:
+            if len(found) >= (150 if every else 30):
                 break
     return found
 
@@ -161,6 +161,12 @@ def main() -> int:
     print("# Site look\n")
     for rel in rels:
         try:
+            if rel.startswith("http"):
+                # A bare URL: list every link on that one page.
+                out = [f"## {rel} (all links)"]
+                look_page(rel, out, every=True)
+                print("\n".join(out))
+                continue
             print(look(rel))
         except Exception as exc:  # one bad site must not stop the rest
             print(f"## {rel}\n- error {type(exc).__name__}: {exc}")
