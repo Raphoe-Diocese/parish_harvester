@@ -1,15 +1,15 @@
-# Run tests — run 46973717915
+# Run tests — run 46973783178
 
-- Title: Hold pypdf at 4.3.1: same text as PyPDF2 on 120 real bulletins
-- Event: push · branch main · commit e84cb0f0
-- Started: 2026-12-02T21:22:59Z · updated: 2026-12-02T21:23:24Z
+- Title: Site look batch 7: Haggardstown, Killeeshil, Donaghmore, Cill Chluana
+- Event: push · branch main · commit b1158ec6
+- Started: 2026-12-02T21:23:20Z · updated: 2026-12-02T21:24:54Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46973717915
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46973783178
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
