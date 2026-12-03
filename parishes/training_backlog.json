@@ -2,17 +2,18 @@
   "generated_at": "2026-12-03",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 441,
+    "downloaded": 434,
     "html_links": 0,
-    "skipped": 336,
-    "failed": 424,
-    "stale_rejected": 108
+    "skipped": 335,
+    "failed": 428,
+    "stale_rejected": 112,
+    "future_dated_rejected": 3
   },
   "action_counts": {
-    "ok": 509,
-    "skip": 721,
+    "ok": 504,
+    "skip": 723,
     "mark_inactive": 13,
-    "investigate": 49,
+    "investigate": 52,
     "retrain_image": 1
   },
   "parishes": [
@@ -94,7 +95,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -123,8 +124,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "investigate",
-      "suggested_reason": ""
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "abbeylara",
@@ -1268,10 +1269,10 @@
         "notes": "Antrim bulletin PDF CDN \u2014 direct PDF download from pdfemb network loads."
       },
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Total timeout exceeded",
+      "suggested_action": "investigate",
+      "suggested_reason": "Total timeout exceeded"
     },
     {
       "parish_key": "ardagh",
@@ -7316,7 +7317,6 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "03/12/2026 test 15:34 took dublindiocese.ie CSPS-Newsletter-Jan-2026.pdf ('.pdf' pattern matched any PDF). Patterns now name Bonnybrook's own 'DDth Month YYYY Newsletter Bonnybrook Parish.pdf'.",
           "03/12/2026 site look (run 47112888262): home page links /warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf (spaces in name). Newest dated Newsletter PDF.",
           "02/12/2026: tried http_scrape_newest_pdf from the home page (runs 46976632492, 46982094609, 46983128963). It took a Dublin diocese CSPS PDF or an Easter image, never '/warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf'. Kept skipped. Train in the browser trainer."
         ],
@@ -7327,10 +7327,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "booterstown",
@@ -13915,7 +13915,7 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
       "suggested_action": "skip",
       "suggested_reason": "No parish website on the official directory \u2014 diocese card link only (Facebook page listed)"
@@ -15542,7 +15542,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15569,8 +15569,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "dromara",
@@ -23569,10 +23569,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "killalaparish",
@@ -25033,10 +25033,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Too many pages: 11 pages (max 10)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Too many pages: 11 pages (max 10)"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "kilmoreerris",
@@ -34916,10 +34916,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "sacredheartgalway",
@@ -37454,10 +37454,10 @@
       "learned_pattern": "iframe_viewer",
       "host_profile": null,
       "has_extension_diagnosis": true,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within budget (not a permanent block; retry later)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within bu"
     },
     {
       "parish_key": "mayobridge",
