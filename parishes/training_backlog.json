@@ -2,18 +2,18 @@
   "generated_at": "2026-12-03",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 441,
+    "downloaded": 442,
     "html_links": 0,
-    "skipped": 338,
+    "skipped": 337,
     "failed": 374,
     "stale_rejected": 156
   },
   "action_counts": {
-    "ok": 519,
-    "skip": 728,
+    "ok": 521,
+    "skip": 725,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 32
+    "investigate": 33
   },
   "parishes": [
     {
@@ -94,7 +94,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -123,8 +123,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "abbeylara",
@@ -1501,27 +1501,33 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/ardeeandcollon.json",
       "recipe": {
-        "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=8",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://churchmedia.tv/church-of-the-nativity-of-our-lady",
+        "site_type": "churchmedia_newsletter",
+        "playbook_type": "churchmedia_latest_newsletter",
+        "status": "",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
-        "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-09-29"
+        "step_count": 2,
+        "click_count": 1,
+        "has_terminal": true,
+        "operator_notes": [
+          "Weekly 'PARISH of ARDEE-COLLON' newsletter is the churchmedia.tv 'View Our Latest Newsletter' on Church of the Nativity of Our Lady, Ardee (found 02/12/2026; parish otherwise Facebook-only).",
+          "GET /api/getChannelAbout?slug=church-of-the-nativity-of-our-lady -> data.newsletter_url. Token and ?cb= change every upload; never pin them."
+        ],
+        "do_not": [
+          "Do not pin churchmedia /newsletter/<token>.<slug>.pdf?cb=...",
+          "Do not scrape Facebook."
+        ],
+        "recorded_date": "2026-12-03"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026)."
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "ardfert",
@@ -15534,7 +15540,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15561,8 +15567,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "dromara",
