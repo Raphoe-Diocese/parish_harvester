@@ -199,7 +199,7 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
             gsc = search_console_week(creds, os.environ.get("GSC_SITE", DEFAULT_GSC_SITE), start, end)
         except Exception as exc:
             reason = _why(exc)
-            if "403" in reason:
+            if "403" in reason and "has not been used" not in reason:
                 try:
                     who = json.loads(creds).get("client_email") or "the service account"
                 except ValueError:
