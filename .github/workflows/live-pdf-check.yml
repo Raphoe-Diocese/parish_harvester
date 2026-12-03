@@ -1,0 +1,32 @@
+name: Live PDF check (read-only)
+
+# GAMEPLAN C2: proves PDFs on the live site load from the Cloudflare files
+# site (CORS, Range, in-page viewer draws pages). Edit .github/live-pdf-check.txt
+# (one line: page paths separated by spaces) or run by hand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/live-pdf-check.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium
+      - name: Check
+        run: python scripts/live_pdf_check.py https://www.parishpress.ie $(cat .github/live-pdf-check.txt) | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-pdf-check
+          path: live-check/
