@@ -1,10 +1,10 @@
-# Run tests — run 47142144340
+# Run tests — run 47154735788
 
-- Title: Bonnybrook: only take its own 'Newsletter Bonnybrook Parish' PDF (tes…
-- Event: push · branch main · commit 38f85d68
-- Started: 2026-12-03T15:44:19Z · updated: 2026-12-03T15:47:10Z
+- Title: HANDOVER: 03/12 newsletter hunt log
+- Event: push · branch main · commit ef867a25
+- Started: 2026-12-03T16:47:17Z · updated: 2026-12-03T16:50:15Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47142144340
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47154735788
 
 ## Jobs
 
