@@ -2,21 +2,30 @@
   "parish_key": "bonnybrook",
   "display_name": "Bonnybrook",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.bonnybrookparish.ie",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "recorded_date": "2026-12-03",
+  "start_url": "https://www.bonnybrookparish.ie/",
+  "site_type": "http_scrape_newest_pdf",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.bonnybrookparish.ie"
+      "url": "https://www.bonnybrookparish.ie/"
     }
   ],
-  "version": 1,
+  "version": 2,
   "operator_notes": [
+    "03/12/2026 site look (run 47112888262): home page links /warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf (spaces in name). Newest dated Newsletter PDF.",
     "02/12/2026: tried http_scrape_newest_pdf from the home page (runs 46976632492, 46982094609, 46983128963). It took a Dublin diocese CSPS PDF or an Easter image, never '/warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf'. Kept skipped. Train in the browser trainer."
-  ]
+  ],
+  "href_patterns": [
+    "Newsletter",
+    ".pdf"
+  ],
+  "max_bulletin_pages": 16,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "status": "active"
 }

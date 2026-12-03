@@ -2,18 +2,33 @@
   "parish_key": "rush",
   "display_name": "Rush",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://rushparish.ie",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "recorded_date": "2026-12-03",
+  "start_url": "https://rushparish.ie/bulletin-2/",
+  "site_type": "http_scrape_newest_html",
   "steps": [
     {
       "action": "goto",
-      "url": "https://rushparish.ie"
+      "url": "https://rushparish.ie/bulletin-2/"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "version": 2,
+  "playbook_type": "html_text_bulletin",
+  "post_slug_patterns": [
+    "parish-bulletin-"
+  ],
+  "timeout_ms": 60000,
+  "total_timeout_s": 300,
+  "max_bulletin_pages": 8,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "status": "active",
+  "operator_notes": [
+    "03/12/2026 site look (run 47112888262): /bulletin-2/ lists weekly posts /YYYY/MM/parish-bulletin-28th-29th-november-2026/. Print the newest dated post."
+  ]
 }

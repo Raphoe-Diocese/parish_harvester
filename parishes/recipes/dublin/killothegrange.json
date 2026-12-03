@@ -2,18 +2,37 @@
   "parish_key": "killothegrange",
   "display_name": "Kill o&#8217; the Grange",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://holyfamilyparish.ie",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "recorded_date": "2026-12-03",
+  "start_url": "https://www.holyfamilyparish.ie/",
+  "site_type": "http_scrape_newest_html",
   "steps": [
     {
       "action": "goto",
-      "url": "https://holyfamilyparish.ie"
+      "url": "https://www.holyfamilyparish.ie/"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "version": 2,
+  "playbook_type": "html_text_bulletin",
+  "post_slug_patterns": [
+    "-sunday-of-",
+    "-sunday-in-",
+    "november-2026",
+    "december-2026",
+    "-2026-"
+  ],
+  "timeout_ms": 60000,
+  "total_timeout_s": 300,
+  "max_bulletin_pages": 8,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "status": "active",
+  "operator_notes": [
+    "03/12/2026 site look (run 47112888262): home page links weekly posts /2026/11/25/29-november-2026-1st-sunday-of-advent-b/. Print the newest dated post."
+  ]
 }
