@@ -1,17 +1,14 @@
-# Run tests — run 47142008552
+# Run tests — run 47142144340
 
-- Title: Found websites: pass 3 web search finds; scanner sweep
-- Event: push · branch main · commit 1b5e1683
-- Started: 2026-12-03T15:43:38Z · updated: 2026-12-03T15:44:23Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47142008552
+- Title: Bonnybrook: only take its own 'Newsletter Bonnybrook Parish' PDF (tes…
+- Event: push · branch main · commit 38f85d68
+- Started: 2026-12-03T15:44:19Z · updated: 2026-12-03T15:47:10Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47142144340
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
