@@ -1,6 +1,6 @@
 # 💷 Cost Dashboard
 
-_Auto-generated at 2026-12-03T01:05:16Z UTC._
+_Auto-generated at 2026-12-03T01:15:33Z UTC._
 
 _This file is rewritten on every harvest and OCR run. Do not edit manually._
 
@@ -11,7 +11,7 @@ _Month 2026-12. Counted from billed Mistral / Gemini / OpenAI pages only. Tesser
 | Provider | Pages this month | Free ceiling | % used | At 26 dioceses |
 |---|---:|---:|---:|---:|
 | Mistral | 0 | 2500 | 0.0% | 0 |
-| Gemini | 352 | unknown | unknown | 366 |
+| Gemini | 357 | unknown | unknown | 371 |
 | Groq | 34 | unknown | unknown | 35 |
 | OpenAI | 0 | unknown | unknown | 0 |
 
@@ -41,8 +41,8 @@ _Providers can change free tiers. Read the OCR table above for this month’s pa
 
 ## 🟢 Repository storage
 
-**Used:** 1.200 GB / 5.0 GB hard cap
-**Progress:** [████░░░░░░░░░░░░░░░░] 24.0%
+**Used:** 1.157 GB / 5.0 GB hard cap
+**Progress:** [████░░░░░░░░░░░░░░░░] 23.1%
 
 Plenty of space. No action needed.
 
