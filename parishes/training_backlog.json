@@ -2,18 +2,18 @@
   "generated_at": "2026-12-03",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 442,
+    "downloaded": 441,
     "html_links": 0,
-    "skipped": 337,
-    "failed": 374,
-    "stale_rejected": 156
+    "skipped": 338,
+    "failed": 375,
+    "stale_rejected": 155
   },
   "action_counts": {
-    "ok": 521,
-    "skip": 725,
+    "ok": 520,
+    "skip": 724,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 33
+    "investigate": 35
   },
   "parishes": [
     {
@@ -1524,10 +1524,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
+      "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "ardfert",
@@ -18583,27 +18583,30 @@
       "diocese": "cashel_and_emly",
       "recipe_file": "parishes/recipes/cashel_and_emly/fethardkillusty.json",
       "recipe": {
-        "start_url": "https://cashel-emly.ie/parish/fethard-killusty/",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://fethard.com/mainpages/cnews.html",
+        "site_type": "wordpress",
+        "playbook_type": "html_text_bulletin",
+        "status": "",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
+        "has_terminal": true,
+        "operator_notes": [
+          "03/12/2026: was link_only on the Cashel & Emly card (https://cashel-emly.ie/parish/fethard-killusty/), which fell back to the diocese home page's July file. The gameplan thread found fethard.com prints the weekly parish and town news at /mainpages/cnews.html (the archives are /news_archive_YYYY/cnews.YYMMDD.html). Print the current page.",
+          "Old skip reason: No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-02"
+        "recorded_date": "2026-12-03"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "print_to_pdf",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: \u274c Too many pages: 14 pages (max 8)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: \u274c Too many pages: 14 pages (max 8)"
     },
     {
       "parish_key": "finglas",
