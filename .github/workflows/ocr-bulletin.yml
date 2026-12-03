@@ -288,6 +288,10 @@ jobs:
           OCR_PAGE_CACHE_DIR: ${{ runner.temp }}/ocr-page-cache
           # One single-threaded Tesseract per CPU (ocr/sparse_page_ocr.py).
           OCR_TESSERACT_WORKERS: '4'
+          # Gemini's free daily requests are kept for scanned pages: the
+          # events step used up all 500 on 02/12 before OCR needed them.
+          # Events fall back to last week's saved list when Groq is busy.
+          AI_ROUTER_GEMINI_MAX: '0'
           OMP_THREAD_LIMIT: '1'
           FORCE_ALL: ${{ github.event.inputs.force_all || 'false' }}
         run: |

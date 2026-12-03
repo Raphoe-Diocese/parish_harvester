@@ -306,13 +306,40 @@ def _switch_off_for_run(name: str, exc) -> None:
         pass
 
 
+# Who read each sparse page of the last call (GAMEPLAN 14g count).
+LAST_SPARSE_READERS: list[str | None] = []
+_LAST_CALL_AT: dict[str, float] = {}
+
+
+def _pace(name: str) -> None:
+    """Keep a reader's per-minute limit now that pages go one at a time."""
+    gap = {"gemini": GEMINI_SECONDS_BETWEEN_PAGES, "groq": GROQ_SECONDS_BETWEEN_PAGES}.get(name, 0)
+    last = _LAST_CALL_AT.get(name)
+    if gap and last is not None:
+        wait = gap - (time.monotonic() - last)
+        if wait > 0:
+            time.sleep(wait)
+    _LAST_CALL_AT[name] = time.monotonic()
+
+
 def ocr_selected_images_with_fallbacks(images):
     """Gemini, Groq, GitHub Models, OpenAI, then OCR.space — sparse pages only.
 
-    A provider whose daily quota or billing is gone is switched off for the
-    rest of the run (01/12/2026: every sparse page retried all four dead
-    providers, adding over an hour per diocese for nothing).
+    03/12/2026 (Frank: make the free readers last all 25 dioceses):
+    - Each page is read on its own, so a reader that runs out mid-diocese
+      keeps the pages it already read (Groq read 3 of Armagh's 10 pages on
+      02/12, then all 10 went to OCR.space).
+    - A page read before (same pixels, last 14 days) is not sent again:
+      ``ocr/vision_cache.py``. A saved plain OCR.space read is reused only
+      when no AI reader has allowance left.
+    - A reader whose daily allowance or billing is gone is switched off for
+      the rest of the run.
+    Returns (pages, label of the reader that read most pages); per-page
+    readers are left in LAST_SPARSE_READERS.
     """
+    from ocr import vision_cache
+    from ocr.quota_log import repo_root
+
     chain = (
         ("gemini", "Gemini", "GEMINI_API_KEY", ocr_images_with_gemini),
         ("groq", "Groq", "GROQ_API_KEY", ocr_images_with_groq),
@@ -320,17 +347,61 @@ def ocr_selected_images_with_fallbacks(images):
         ("openai", "OpenAI", "OPENAI_API_KEY", ocr_images_with_openai),
         ("ocrspace", "OCR.space", "OCR_SPACE_API_KEY", ocr_images_with_ocrspace),
     )
-    for name, label, env_key, fn in chain:
-        if not os.environ.get(env_key) or provider_switched_off(name):
+    root = repo_root()
+    saved = vision_cache.load(root)
+    pages: list[list[str]] = []
+    readers: list[str | None] = []
+    changed = False
+    for number, image in enumerate(images, start=1):
+        key = vision_cache.image_key(image)
+        hit = saved.get(key)
+        if hit and not vision_cache.is_weak(hit):
+            print(f"  Page {number}/{len(images)}: saved read from {hit['reader']} (no request sent)")
+            pages.append(list(hit["lines"]))
+            readers.append(f"Saved read ({hit['reader']})")
             continue
-        print(f"Sparse-page image OCR via {label} ...")
+        got = None
+        for name, label, env_key, fn in chain:
+            if not os.environ.get(env_key) or provider_switched_off(name):
+                continue
+            if name == "ocrspace" and hit:
+                break  # a saved plain read: keep OCR.space's allowance too
+            _pace(name)
+            try:
+                lines_list, provider = fn([image])
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::{label} OCR failed ({type(e).__name__}: {str(e)[:300]}).")
+                if _is_out_for_the_run(e):
+                    _switch_off_for_run(name, e)
+                continue
+            lines = list((lines_list or [[]])[0] or [])
+            got = (lines, provider)
+            break
+        if got is not None:
+            lines, provider = got
+            pages.append(lines)
+            readers.append(provider)
+            vision_cache.remember(saved, key, lines, provider)
+            changed = True
+        elif hit:
+            print(f"  Page {number}/{len(images)}: saved read from {hit['reader']}")
+            pages.append(list(hit["lines"]))
+            readers.append(f"Saved read ({hit['reader']})")
+        else:
+            pages.append([])
+            readers.append(None)
+    if changed:
         try:
-            return fn(images)
-        except Exception as e:  # noqa: BLE001
-            print(f"::warning::{label} OCR failed ({type(e).__name__}: {str(e)[:300]}).")
-            if _is_out_for_the_run(e):
-                _switch_off_for_run(name, e)
-    return None, None
+            vision_cache.save(root, saved)
+        except OSError as exc:
+            print(f"  Vision read cache not saved ({exc}).")
+    LAST_SPARSE_READERS[:] = readers
+    named = [r for r in readers if r]
+    if not named:
+        return None, None
+    # Unread pages stay [] here; the caller keeps their PDF text.
+    top = max(set(named), key=named.count)
+    return pages, top
 
 
 MISTRAL_PAGES_PER_REQUEST = 25
@@ -556,11 +627,17 @@ def _gemini_generate_with_minute_retry(model, payload):
     raise RuntimeError("unreachable")
 
 
+_GEMINI_SPENT_MODELS: set[str] = set()
+
+
 def ocr_images_with_gemini(images):
     """Run Gemini OCR across images and return (pages_text, provider_summary).
 
     Tries the models in ``harvester.gemini_models`` in order (Flash-Lite
     first: 500 free requests/day vs 20 for Flash, checked 01/12/2026).
+    Each model has its own free daily allowance, so when one model's
+    PER-DAY quota is used up the next model is tried (03/12/2026) before
+    Gemini is switched off for the run.
     """
     global _GEMINI_WORKING_MODEL
     api_key = os.environ.get("GEMINI_API_KEY")
@@ -569,34 +646,40 @@ def ocr_images_with_gemini(images):
 
     from harvester.gemini_models import gemini_models, is_model_missing_error
 
-    candidates = [_GEMINI_WORKING_MODEL] if _GEMINI_WORKING_MODEL else gemini_models()
     pages_text = []
-    model = None
     for i, image in enumerate(images, start=1):
         payload = [OCR_PROMPT, {"mime_type": "image/jpeg", "data": base64.b64decode(_groq_image_b64(image))}]
         if i > 1:
             time.sleep(GEMINI_SECONDS_BETWEEN_PAGES)
-        if model is None:
-            last_missing = None
-            for name in candidates:
-                print(f"  OCR on page {i}/{len(images)} via Gemini ({name}) ...", flush=True)
-                try:
-                    trial = _GeminiRestModel(name, api_key)
-                    response = _gemini_generate_with_minute_retry(trial, payload)
-                except Exception as exc:  # noqa: BLE001
-                    if is_model_missing_error(exc):
-                        print(f"    Gemini model {name} not available; trying the next one.")
-                        last_missing = exc
-                        continue
-                    raise
-                model = trial
-                _GEMINI_WORKING_MODEL = name
-                break
-            if model is None:
-                raise RuntimeError(f"No Gemini model in the list answered (last: {last_missing}).")
-        else:
-            print(f"  OCR on page {i}/{len(images)} via Gemini ({_GEMINI_WORKING_MODEL}) ...", flush=True)
-            response = _gemini_generate_with_minute_retry(model, payload)
+        names = [n for n in gemini_models() if n not in _GEMINI_SPENT_MODELS]
+        if _GEMINI_WORKING_MODEL in names:
+            names.remove(_GEMINI_WORKING_MODEL)
+            names.insert(0, _GEMINI_WORKING_MODEL)
+        response = None
+        last_error = None
+        for name in names:
+            print(f"  OCR on page {i}/{len(images)} via Gemini ({name}) ...", flush=True)
+            try:
+                response = _gemini_generate_with_minute_retry(_GeminiRestModel(name, api_key), payload)
+            except Exception as exc:  # noqa: BLE001
+                last_error = exc
+                if is_model_missing_error(exc):
+                    print(f"    Gemini model {name} not available; trying the next one.")
+                    _GEMINI_SPENT_MODELS.add(name)
+                    continue
+                if gemini_quota_is_daily(exc):
+                    print(f"    Gemini {name}: today's free allowance used up; trying the next model.")
+                    _GEMINI_SPENT_MODELS.add(name)
+                    if _GEMINI_WORKING_MODEL == name:
+                        _GEMINI_WORKING_MODEL = None
+                    continue
+                raise
+            _GEMINI_WORKING_MODEL = name
+            break
+        if response is None:
+            if last_error is not None and gemini_quota_is_daily(last_error):
+                raise RuntimeError(f"Gemini daily quota used up (PerDay) on every model: {last_error}")
+            raise RuntimeError(f"No Gemini model in the list answered (last: {last_error}).")
         try:
             text = getattr(response, "text", "") or ""
         except ValueError:
@@ -658,6 +741,9 @@ def _groq_image_b64(image) -> str:
     return base64.standard_b64encode(buf.getvalue()).decode("utf-8")
 
 
+_GROQ_VISION_INDEX = 0
+
+
 def ocr_images_with_groq(images):
     """Groq vision OCR (key: GROQ_API_KEY, from the GROQNOV2026 secret)."""
     import time
@@ -667,9 +753,10 @@ def ocr_images_with_groq(images):
         raise RuntimeError("GROQ_API_KEY is not set.")
     from openai import OpenAI
 
+    global _GROQ_VISION_INDEX
     client = OpenAI(api_key=api_key, base_url=GROQ_BASE_URL)
     models = _groq_models()
-    model_index = 0
+    model_index = min(_GROQ_VISION_INDEX, len(models) - 1)
     pages_text = []
     for i, image in enumerate(images, start=1):
         if i > 1:
@@ -697,11 +784,18 @@ def ocr_images_with_groq(images):
             except Exception as exc:
                 if _model_unavailable(exc) and model_index + 1 < len(models):
                     model_index += 1
+                    _GROQ_VISION_INDEX = model_index
                     print(f"  Groq model unavailable, trying {models[model_index]} ...")
                     continue
                 message = str(exc)
                 if "tokens per day" in message or "(TPD)" in message:
-                    # Daily allowance used up: stop calling Groq this run.
+                    # Each Groq model has its own daily tokens (03/12/2026):
+                    # move to the next vision model before giving up.
+                    if model_index + 1 < len(models):
+                        model_index += 1
+                        _GROQ_VISION_INDEX = model_index
+                        print(f"  Groq daily tokens used up; trying {models[model_index]} ...")
+                        continue
                     raise
                 if "429" in message and attempts < 4:
                     time.sleep(30 * attempts)  # per-minute limit
@@ -2301,17 +2395,27 @@ def main():
         if not vision_pages and len(vision_indexes) > MAX_VISION_PAGES_PER_PDF:
             # Free fallbacks (Gemini, GitHub Models) keep the 10-page cap.
             vision_indexes = vision_indexes[:MAX_VISION_PAGES_PER_PDF]
+        page_readers = [sparse_provider] * len(vision_pages or []) if vision_pages else []
         if not vision_pages:
             try:
                 sparse_images = pdf_images_for_pages(pdf_file, vision_indexes)
                 vision_pages, sparse_provider = ocr_selected_images_with_fallbacks(sparse_images)
+                page_readers = list(LAST_SPARSE_READERS)
             except Exception as e:
                 print(f"  Sparse-page vision failed ({type(e).__name__}: {e}).")
                 vision_pages = None
         if vision_pages:
-            pages_text = merge_vision_into_pages(pages_text, vision_indexes, vision_pages)
+            # A page no reader answered keeps its own PDF text.
+            read = [
+                (idx, lines)
+                for idx, lines, who in zip(vision_indexes, vision_pages, page_readers)
+                if who
+            ]
+            pages_text = merge_vision_into_pages(
+                pages_text, [idx for idx, _ in read], [lines for _, lines in read]
+            )
             provider_used = f"Tier0+{sparse_provider}"
-            sparse_reader = sparse_provider
+            sparse_reader = page_readers
     elif pages_text is None and native_all:
         print(f"{len(native_all)} sparse pages sent to vision")
 

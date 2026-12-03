@@ -20,7 +20,9 @@ STATE_REL = Path("Bulletins") / "ocr_readers.json"
 KEEP_WEEKS = 8
 PDF_TEXT = "PDF text"
 NO_READER = "No reader (Tesseract fill)"
+SAVED = "Saved read (no request)"
 _READERS = (
+    ("saved read", SAVED),
     ("mistral", "Mistral"),
     ("gemini", "Gemini"),
     ("groq", "Groq"),
@@ -43,7 +45,7 @@ def page_counts(
     provider_used: str | None,
     total_pages: int,
     vision_indexes: list | None,
-    vision_provider: str | None,
+    vision_provider: str | list | None,
 ) -> dict[str, int]:
     """Pages per reader for one convert run.
 
@@ -63,8 +65,15 @@ def page_counts(
     if total - sparse:
         counts[PDF_TEXT] = total - sparse
     if sparse:
-        label = reader_label(vision_provider) if vision_provider else NO_READER
-        counts[label] = counts.get(label, 0) + sparse
+        if isinstance(vision_provider, (list, tuple)):
+            # One reader per sparse page (page-by-page reading, 03/12/2026).
+            who = list(vision_provider)[:sparse] + [None] * max(0, sparse - len(vision_provider))
+            for reader in who:
+                label = reader_label(reader) if reader else NO_READER
+                counts[label] = counts.get(label, 0) + 1
+        else:
+            label = reader_label(vision_provider) if vision_provider else NO_READER
+            counts[label] = counts.get(label, 0) + sparse
     return counts
 
 

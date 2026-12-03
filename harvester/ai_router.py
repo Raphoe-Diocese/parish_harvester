@@ -49,7 +49,9 @@ GROQ_TEXT_MODELS = (
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
     "llama-3.1-8b-instant",
-    "qwen/qwen3.8-27b",
+    # qwen/qwen3.8-27b left out on purpose (03/12/2026): it is the OCR
+    # vision model, and events text used up its 200,000 daily tokens
+    # before the scanned pages were read.
 )
 
 # ---------------------------------------------------------------------------

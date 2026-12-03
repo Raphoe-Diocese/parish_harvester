@@ -59,8 +59,13 @@ def test_dead_provider_skipped_after_first_failure(monkeypatch, tmp_path):
 
     monkeypatch.setattr(cb, "ocr_images_with_gemini", dead_gemini)
     monkeypatch.setattr(cb, "ocr_images_with_groq", good_groq)
-    for _ in range(3):
-        pages, provider = cb.ocr_selected_images_with_fallbacks([object()])
+    monkeypatch.setattr(cb, "_pace", lambda name: None)
+    monkeypatch.setenv("OCR_REPO_ROOT", str(tmp_path))
+    from PIL import Image
+
+    for shade in range(3):
+        image = Image.new("RGB", (4, 4), (shade, shade, shade))
+        pages, provider = cb.ocr_selected_images_with_fallbacks([image])
         assert provider == "Groq"
     assert calls == {"gemini": 1, "groq": 3}
 
