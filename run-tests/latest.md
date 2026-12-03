@@ -1,10 +1,10 @@
-# Run tests — run 47183598224
+# Run tests — run 47183841613
 
-- Title: Recipes: 6 hand-found parish sites (Kilcloon, Killina, Kilsherdany, S…
-- Event: push · branch main · commit 2e9c0983
-- Started: 2026-12-03T19:18:50Z · updated: 2026-12-03T19:20:25Z
+- Title: Recipes: 8 scanner-proved parishes the harvest still missed (Booterst…
+- Event: push · branch main · commit e32a455e
+- Started: 2026-12-03T19:20:08Z · updated: 2026-12-03T19:22:13Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47183598224
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47183841613
 
 ## Jobs
 
