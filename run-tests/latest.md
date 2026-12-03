@@ -1,10 +1,10 @@
-# Run tests — run 47106980582
+# Run tests — run 47107091342
 
-- Title: weekly-stats: print which GoatCounter secret/variable names exist (na…
-- Event: push · branch main · commit 25c4bad7
-- Started: 2026-12-03T12:34:38Z · updated: 2026-12-03T12:35:21Z
+- Title: Revert weekly-stats secret-names diagnostic (run was held for approval)
+- Event: push · branch main · commit 7ba96bf7
+- Started: 2026-12-03T12:35:17Z · updated: 2026-12-03T12:35:43Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47106980582
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47107091342
 
 ## Jobs
 
