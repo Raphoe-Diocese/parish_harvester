@@ -1,16 +1,16 @@
-# Harvest armagh_diocese — run 46997963330
+# Harvest armagh_diocese — run 47128017088
 
 - Title: Harvest armagh_diocese
-- Event: workflow_dispatch · branch main · commit 99c25256
-- Started: 2026-12-02T23:48:47Z · updated: 2026-12-03T00:10:34Z
+- Event: workflow_dispatch · branch main · commit abbb4fae
+- Started: 2026-12-03T14:33:25Z · updated: 2026-12-03T14:56:18Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46997963330
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47128017088
 
 ## Jobs
 
 - harvest: success
-- diocese: skipped
 - stitch: skipped
+- diocese: skipped
 
 ## Warnings and errors (1)
 
