@@ -1,15 +1,15 @@
-# Run tests — run 47118304834
+# Run tests — run 47118346008
 
-- Title: Late pickup: harvest the 15 hand-found parishes the scanner proved fo…
-- Event: push · branch main · commit c54792e6
-- Started: 2026-12-03T13:41:13Z · updated: 2026-12-03T13:41:31Z
+- Title: GAMEPLAN/HANDOVER: Cloudflare PDFs live and proved
+- Event: push · branch main · commit 598a8e99
+- Started: 2026-12-03T13:41:27Z · updated: 2026-12-03T13:42:24Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47118304834
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47118346008
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run actions/setup-node@v5': cancelled
 
 ## Warnings and errors (2)
 
