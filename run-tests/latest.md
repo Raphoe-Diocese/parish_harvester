@@ -1,10 +1,10 @@
-# Run tests — run 46996193816
+# Run tests — run 46999270349
 
-- Title: Website finder: define Mojeek parser before the engine list
-- Event: push · branch main · commit e827f5af
-- Started: 2026-12-02T23:36:44Z · updated: 2026-12-02T23:38:58Z
+- Title: Finder: web search off by default (Actions gets junk or refusals); no…
+- Event: push · branch main · commit 75e5296a
+- Started: 2026-12-02T23:57:58Z · updated: 2026-12-03T00:00:17Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46996193816
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46999270349
 
 ## Jobs
 
