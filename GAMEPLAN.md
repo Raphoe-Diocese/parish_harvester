@@ -68,7 +68,11 @@ page counts visits to the *repository*, not to parishpress.ie.
    `GOATCOUNTER_API_KEY`, `GOATCOUNTER_KEY`, `GOATCOUNTER_API`, `GOATCOUNTER`,
    `GOAT_COUNTER_TOKEN`, `GOAT_COUNTER_API_TOKEN`, `GOATCOUNTER_SECRET`.
    Search Console now answers (service account is set) but refuses: the
-   service account's email must be added as a user of the property. Meaningful from 14/12 (two weeks of
+   service account's email must be added as a user of the property.
+   **GoatCounter proved 03/12/2026 13:10** (run 47112424042): the token was
+   missing, Frank added `GOATCOUNTER_API_TOKEN`; API start/end now full
+   date-times. Week 26/11–02/12: 287 visitors, 3 PDF opens, top parish
+   pages listed. Search Console still 403. Meaningful from 14/12 (two weeks of
    figures). Email digest line still to do (digest SMTP secrets unset).
 
 ### B. Grow the audience organically
