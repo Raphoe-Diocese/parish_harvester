@@ -16,4 +16,4 @@ Top parish pages:
 
 Top searches: graiguecullen killeshin newsletter (1)
 
-_Search Console not read: HTTPError 403 (add archive-bot@parish-press.iam.gserviceaccount.com as a user of the parishpress.ie property in Search Console)_
+_Search Console not read: HTTPError 403 (Google Search Console API has not been used in project 724337934493 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=724337934493 then retry. If you enabled this API recently, wait a few minutes for the actio) (add archive-bot@parish-press.iam.gserviceaccount.com as a user of the parishpress.ie property in Search Console)_
