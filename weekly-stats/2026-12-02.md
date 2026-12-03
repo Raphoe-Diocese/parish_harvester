@@ -16,4 +16,5 @@ Top parish pages:
 
 Top searches: graiguecullen killeshin newsletter (1)
 
-_Search Console not read: HTTPError 403 (Google Search Console API has not been used in project 724337934493 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/searchconsole.googleapis.com/overview?project=724337934493 then retry. If you enabled this API recently, wait a few minutes for the actio) (add archive-bot@parish-press.iam.gserviceaccount.com as a user of the parishpress.ie property in Search Console)_
+**Google search: 282 clicks, 14,303 impressions**
+Top queries: bonniconlon newsletter today (4/9), loughgiel parish bulletin (4/6), magheracloone parish bulletin (3/4), "francesco de martino" (2/2), bonniconlon newsletter (2/34), castlederg parish newsletter (2/8), clones parish bulletin (2/23), culdaff parish newsletter (2/9), kilrea parish bulletin (2/7), mullinavat parish newsletter (2/3)
