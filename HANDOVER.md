@@ -212,7 +212,8 @@ Format:
 ### 03/12/2026 — Claude (gameplan / GoatCounter / Cloudflare thread)
 - Did: GAMEPLAN gets Frank's "find first, ask later" priority, item F (generated pages for parishes without a website, plan only until Frank shows his examples) and the Cloudflare Pages PDF plan in C2. Built `scripts/offload_pdfs.py` + deploy step "Serve PDFs from Cloudflare Pages (free)", off until the two Cloudflare secrets exist. weekly-stats.yml accepts other GoatCounter token secret names; reports say why a read failed (HTTP status).
 - Proved: weekly-stats run 47105638627 (before the fix) still had no GOATCOUNTER_API_TOKEN, so Frank's secret has another name; Search Console now returns an HTTP error (service account not yet a user of the property).
-- Next: check the re-run after this push picks up the token; Frank to make the free Cloudflare account and add the two secrets.
+- Unsure: re-run 47106651308 after the fix still found no token under any of the nine names, so Frank's secret name is unknown (asked him). Search Console: HTTP 403, the service account must be added as a user of the property.
+- Next: wire the real token name; Frank to make the free Cloudflare account and add the two secrets.
 
 ### 03/12/2026 (early) — Claude (Facebook-only parishes thread, follow-up)
 - Did: mDocs scrape no longer lets an old yearless row ("6th December", a 2020 file) beat this week's dated row; Portstewart was stuck on that. Portrush & Bushmills → alias of portstewartparish. Ardee & Collon now churchmedia (slug church-of-the-nativity-of-our-lady). Kildress skips the undated Oct 'Weekly-Bulletin.pdf'.
