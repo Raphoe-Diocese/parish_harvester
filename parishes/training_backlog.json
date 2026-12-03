@@ -2,18 +2,18 @@
   "generated_at": "2026-12-03",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 443,
+    "downloaded": 444,
     "html_links": 0,
     "skipped": 336,
-    "failed": 388,
-    "stale_rejected": 142
+    "failed": 390,
+    "stale_rejected": 139
   },
   "action_counts": {
-    "ok": 511,
-    "skip": 726,
+    "ok": 509,
+    "skip": 723,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 42
+    "investigate": 47
   },
   "parishes": [
     {
@@ -1062,7 +1062,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -3409,7 +3409,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -4579,7 +4579,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -4959,7 +4959,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -5492,7 +5492,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -6911,7 +6911,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -7306,20 +7306,21 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/bonnybrook.json",
       "recipe": {
-        "start_url": "https://www.bonnybrookparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://www.bonnybrookparish.ie/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "",
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
+          "03/12/2026 site look (run 47112888262): home page links /warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf (spaces in name). Newest dated Newsletter PDF.",
           "02/12/2026: tried http_scrape_newest_pdf from the home page (runs 46976632492, 46982094609, 46983128963). It took a Dublin diocese CSPS PDF or an Easter image, never '/warehouse/29th November 2026 Newsletter Bonnybrook Parish.pdf'. Kept skipped. Train in the browser trainer."
         ],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -7327,8 +7328,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "booterstown",
@@ -7732,10 +7733,10 @@
       "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Total timeout exceeded",
+      "suggested_action": "investigate",
+      "suggested_reason": "Total timeout exceeded"
     },
     {
       "parish_key": "parishofbright",
@@ -8522,7 +8523,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -8994,7 +8995,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -9316,7 +9317,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -9609,7 +9610,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -11926,7 +11927,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -12465,7 +12466,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -13445,7 +13446,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -13649,7 +13650,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -14191,7 +14192,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -14420,7 +14421,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -16573,7 +16574,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -20023,7 +20024,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -21283,10 +21284,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Total timeout exceeded",
+      "suggested_action": "investigate",
+      "suggested_reason": "Total timeout exceeded"
     },
     {
       "parish_key": "hospitalherbertstown",
@@ -22250,7 +22251,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -22278,7 +22279,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -23548,27 +23549,29 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/killothegrange.json",
       "recipe": {
-        "start_url": "https://holyfamilyparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://www.holyfamilyparish.ie/",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_text_bulletin",
+        "status": "active",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
+        "has_terminal": true,
+        "operator_notes": [
+          "03/12/2026 site look (run 47112888262): home page links weekly posts /2026/11/25/29-november-2026-1st-sunday-of-advent-b/. Print the newest dated post."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-03"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "html",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "killalaparish",
@@ -25186,7 +25189,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -25345,7 +25348,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -25474,7 +25477,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -28681,7 +28684,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -29578,7 +29581,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -31214,7 +31217,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -32209,7 +32212,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -32418,7 +32421,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -32483,7 +32486,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -32807,7 +32810,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -33456,7 +33459,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -33550,7 +33553,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -33941,7 +33944,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -34239,7 +34242,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -34893,27 +34896,29 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/rush.json",
       "recipe": {
-        "start_url": "https://rushparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://rushparish.ie/bulletin-2/",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_text_bulletin",
+        "status": "active",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
+        "has_terminal": true,
+        "operator_notes": [
+          "03/12/2026 site look (run 47112888262): /bulletin-2/ lists weekly posts /YYYY/MM/parish-bulletin-28th-29th-november-2026/. Print the newest dated post."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-03"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "html",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "sacredheartgalway",
@@ -38433,7 +38438,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -38489,7 +38494,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -39061,7 +39066,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
@@ -40730,9 +40735,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: wp-json media at https://wexfordparish.com/ \u2014 no dated bulletin PDF matching ['sunday-'] (listing page was not opened)",
+      "last_error": "Recipe replay failed: HTTP download failed for https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-1-scaled.jpg (browser was not opened)",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: wp-json media at https://wexfordparish.com/ \u2014 no dated bulletin PDF matching ['sunday-'] (listing page was not opened)"
+      "suggested_reason": "Recipe replay failed: HTTP download failed for https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-1-scaled.jpg (browser was not opened)"
     },
     {
       "parish_key": "whitecross",
