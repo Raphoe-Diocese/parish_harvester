@@ -10,9 +10,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: #eef1f0;
-      color: #1a1f1e;
-      line-height: 1.65;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
       font-size: 1.125rem;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
@@ -20,7 +20,7 @@
     }
     a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
     .page {
-      max-width: min(72ch, 100%);
+      max-width: min(68ch, 100%);
       margin: 0 auto;
       padding: 14px 18px 40px;
     }
@@ -35,7 +35,7 @@
       color: #14524f; text-decoration: none;
     }
     .title-line {
-      font-size: 1rem; font-weight: 700; color: #1a1f1e;
+      font-size: 1rem; font-weight: 700; color: #141918;
     }
     .font-size-controls { display: none; }
     
@@ -43,7 +43,7 @@
       position: relative;
       top: auto;
       z-index: 8;
-      background: #eef1f0;
+      background: #f3f5f4;
       padding: 8px 0 10px;
       margin: 0 0 8px;
     }
@@ -110,12 +110,12 @@
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
     
     .ocr-body {
-      background: #eef1f0;
-      color: #1a1f1e;
+      background: #f3f5f4;
+      color: #141918;
       font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
       font-size: calc(1.125rem * var(--ocr-scale, 1));
-      line-height: 1.65;
-      max-width: min(72ch, 100%);
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
       margin-left: auto;
       margin-right: auto;
       overflow-x: hidden;
@@ -142,29 +142,34 @@
       margin-top: 1.5em;
     }
     .ocr-body h3.b-head, .ocr-body .b-head {
-      font-size: 1.15em;
-      color: #0f3d3d;
-      margin: 1.35em 0 0.45em;
-      padding-bottom: 0.2em;
-      border-bottom: 1px solid #d4ddd9;
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.35;
       max-width: 100%;
+      letter-spacing: 0.01em;
     }
     .ocr-body h4.b-sub, .ocr-body .b-sub {
-      font-size: 1.04em;
-      color: #1f6f4a;
-      margin: 0.95em 0 0.3em;
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
     }
     .ocr-body h3, .ocr-body h4 {
       color: #1a6b6b;
-      margin: 1.1em 0 0.35em;
+      margin: 1.2em 0 0.4em;
       font-weight: 700;
       line-height: 1.35;
       max-width: 100%;
     }
     .ocr-body p {
-      margin: 0 0 0.85em;
+      margin: 0 0 0.95em;
     }
     .ocr-body h3.ocr-page-heading,
     .ocr-body .page-label {
@@ -187,9 +192,21 @@
     }
     .ocr-body strong { color: #0f2b5b; }
     .ocr-body a {
-      color: #1a6b6b;
-      font-weight: 600;
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
       overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
     }
     .ocr-body mark {
       background: #fef08a;
@@ -289,7 +306,7 @@
     .search-input {
       width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
       padding: 8px 36px 8px 12px; font-size: 1rem;
-      color: #1a1f1e; background: #fff;
+      color: #141918; background: #fff;
     }
     .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
     .search-clear[hidden] { display: none; }
@@ -359,8 +376,98 @@
       </div>
     </div>
     </div>
-    <div class="ocr-body" id="ocr-text"><header data-issue-iso="2026-09-20" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-ss-peter-paul-s" data-parish-name="Ss. Peter &amp; Paul&#x27;s"><h2 class="ocr-parish-name">Ss. Peter &amp; Paul&#x27;s</h2></header>
-<p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p></div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-ss-peter-paul-s" data-parish-name="Ss. Peter &amp; Paul&#x27;s"><h2 class="ocr-parish-name">Ss. Peter &amp; Paul&#x27;s</h2></header>
+<p class="page-label">Page 1</p>
+<p>CORK CATHEDRAL FAMILY OF PARISHES</p>
+<p>South Parish - St Patrick’s - Ss Peter &amp; Paul’s</p>
+<p>Blackpool – The Glen – Ballyvolane - Sunday’s Well</p>
+<p>First Sunday of Advent</p>
+<p>Cork Cathedral Family of Parishes</p>
+<p>Lotto</p>
+<p>Lotto Numbers: 13, 15, 17 Bonus: 03</p>
+<p>Jackpot: No winner</p>
+<p>Consolation prize: No winner</p>
+<p>This week’s Jackpot is €11,800</p>
+<p>Consolation Jackpot €550</p>
+<p>Blessing of the Advent Wreath</p>
+<p>Heavenly Father, we thank you for the gift of this Advent wreath.</p>
+<p>May its circular shape remind us of your everlasting love and the light of the candles symbolise the coming of Christ into the world.</p>
+<p>As we light each candle throughout the Advent season, fill our hearts with the hope, peace, joy, and love they represent.</p>
+<p>May we grow closer to you and prepare our hearts to welcome your Son our saviour.</p>
+<p>Bless this wreath and all who gather around it.</p>
+<p>May this season be one of reflection, joy and preparation as we look forward to the joy of Christmas.</p>
+<p>We make this prayer through Christ our Lord.</p>
+<p>Amen.</p>
+<p>Prayer for the Lighting of the First Advent Candle</p>
+<p>Heavenly Father, As we gather today to light the first candle of Advent, we pause in gratitude for the gift of your Son, Jesus Christ, the light of the world.</p>
+<p>This candle represents hope, a reminder that in the midst of our darkness, your light shines brightly.</p>
+<p>We pray that as this candle flickers and glows, it ignites in our hearts the hope that comes from knowing you.</p>
+<p>May it serve as a symbol of our longing for peace, joy, and love, as we prepare for the celebration of Christ’s birth.</p>
+<p>Help us to keep our hearts open during this Advent season, to reflect on the hope that Jesus brings to our lives.</p>
+<p>May we share this hope with others, and be a light in our families and communities.</p>
+<p>As we light this candle, may we commit ourselves to the journey of Advent, looking forward to the joy of Christmas and the promise of your eternal love.</p>
+<p>We ask this through Christ our Lord. Amen.</p>
+<p>We remember and pray for our</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>James O’Gorman</p>
+<p>Died on 17th November and whose funeral Mass took place at the Cathedral on 21st November at 10am and was buried at St Catherine’s Cemetery Kilcully</p>
+<p>Carmel Hendrick</p>
+<p>Died on 23rd November and whose funeral Mass took place at St Finbarr’s South Church on 27th November at 11am and went to the Island Crematorium</p>
+<p>Cathedral Emmaus Café</p>
+<p>Opening Times</p>
+<p>Monday to Friday 9.30am-3pm</p>
+<p>Sunday 9.30am-2pm</p>
+<p>Collections Taken Last Weekend Offertory Cathedral €1,105 South Parish €661 St Patrick’s/Holy Family €698 Ss Peter &amp; Paul’s €2,072 Blackpool /The Glen /Ballyvolane €2,025 Maintenance Cathedral €500 South Parish €404 St Patrick’s/Holy Family €490 Ss Peter &amp; Paul’s €829 Blackpool /The Glen /Ballyvolane €1,336</p>
+<p>Autumn Dues Feast Days of the Week</p>
+<p>Autumn Dues Envelopes are now available in the Family of Parishes.</p>
+<p>Your contributions are always appreciated.</p>
+<p>St Andrew 30 November St Francis Xavier 3 December CORK CATHEDRAL FAMILY OF PARISHES South Parish/Ss Peter &amp; Paul’s/St. Patrick’s/Blackpool/Glen/Ballyvolane/Sunday’s Well +Canon John O’Donovan, Fr. Shinu Varghese, Fr Kenneth Cooney, Fr Fergus Ryan, Fr Mathew Jacob | Cathedral Parish Office</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353214304325" style="color:#1d4ed8;font-weight:600;">021 4304325</a> | Parish Mobile Emergency: <a href="tel:+353864570292" style="color:#1d4ed8;font-weight:600;">0864570292</a> |</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:cathedralinfo@corkandross.org" target="_blank" rel="noopener noreferrer">cathedralinfo@corkandross.org</a> | <a href="https://www.facebook.com/corkcathedral" target="_blank" rel="noopener noreferrer">www.facebook.com/corkcathedral</a> | South Parish Office</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stfinbarrsouthparish@gmail.com" target="_blank" rel="noopener noreferrer">stfinbarrsouthparish@gmail.com</a> | Ss Peter &amp; Paul’s Parish Office</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353214276573" style="color:#1d4ed8;font-weight:600;">021 4276573</a> |</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:sspeterandpaulsparishoffice@corkandross.org" target="_blank" rel="noopener noreferrer">sspeterandpaulsparishoffice@corkandross.org</a> St Patrick’s Parish Office</p>
+<h4 class="b-sub">Tel</h4>
+<p>021</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stpatricksparishoffice1@gmail.com" target="_blank" rel="noopener noreferrer">stpatricksparishoffice1@gmail.com</a> - Family of Parishes Website: <a href="https://www.corkcathedralfop.ie" target="_blank" rel="noopener noreferrer">www.corkcathedralfop.ie</a> Ss.</p>
+<p>Peter &amp; Paul&#x27;s <a href="https://corkcathedralfop.ie/parishes/ss-peter-pauls" target="_blank" rel="noopener noreferrer">https://corkcathedralfop.ie/parishes/ss-peter-pauls</a></p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>Christmas Cards</p>
+<p>Christmas Bouquet Cards are now available in the Family of Parishes. €3 each or a pack of 8 for €20 Rory Gallagher Square, Paul Street Opening Times Monday to</p>
+<p>Friday 8.30am to 4.15pm</p>
+<p>Saturday 9.30am to 4.15pm</p>
+<p>Sunday 10.30am to 4.15pm Reflection Prepare room for Christ in your heart.</p>
+<p>Emmaus Café invites us to open ourselves, noticing God in ordinary life, like the disciples realizing He had been with them all along. “Prepare the way of the Lord.” (Luke 3:4) Help Keep our Parishes and Churches Going and in Good Repair!</p>
+<p>Planned Giving to your parish reduces financial pressure to give and makes it sustainable.</p>
+<p>Using the boxes of offertory envelopes reminds us to get our planned offering ready for Sunday and holyday Mass; people say getting a new box helps them think what regular offering they would like to give and would fit their budget; the envelopes are also returned from neighbouring parishes when our parishioners go there for Mass and drop their envelope into the offertory basket.</p>
+<p>Instead, you might prefer cheques, Standing Orders, Pay Zone (via our website), and other electronic funds transfers; they are alternative easy ways to support the parish in a planned and non-pressured fashion.</p>
+<p>If you wish to use the envelope system, next weekend we will provide a form for you to register.</p>
+<p>We will then arrange for your box to be in the sacristy of your choice for you to collect before Christmas.</p>
+<p>The boxes of envelopes are arranged to be used from 1st January to 31st December.</p>
+<p>Income Tax Relief Scheme - making your generosity go further For those who pay income tax, the state offers you the possibility of diverting some of your tax to the charity of your choice, provided you give at least €250 per year to that charity and have some record of the donation, e.g. through the envelope system, a cheque, payments from a standing order.</p>
+<p>Participating in the Income Tax Relief Scheme in favour of your parish - the charity - does not cost you any more than what you have already donated, the state simply adds to your generosity at no additional cost to you.</p>
+<p>An annual contribution from you to the parish of €250 can mean €100 extra for the parish from the tax you already paid to the state: at no extra cost to you.</p>
+<p>This scheme is entirely confidential and gives the government no more information about your finances than it already has.</p>
+<p>Details of your giving to the parish is known only by those who need to know - the person applying to the government for the tax back.</p>
+<p>The priests do not get involved in dealing with your information.</p>
+<p>If you wish to participate in the income tax relief scheme in favour of your parish, again next week we will have another form for you to sign up to the scheme and you can return it in complete confidence to any sacristy after any Mass.</p>
+<p>You will need to provide the PPS number of the person named on the form, and that person needs to be paying income tax.</p>
+<p>The mandate lasts five years from the first year you participate, so every so often it is important to fill out a new mandate should you wish to continue participating in the scheme.</p>
+<p>Please recall that in order to participate in the tax relief scheme *we need some record of your giving to the parish (using the envelope system, or giving a cheque, or having a standard order, etc.)*the minimum you give over the calendar year, set by the government, is €250 (that could be €5 in the offertory envelope each Sunday without missing a Sunday) *you need to have given us a completed tax relief scheme form for the year(s) Thank you for your generosity to your parish and please do consider these two ideas: ‘Planned Giving’ and the ‘Tax Relief Scheme’. Remember, your donation is for the parish, not the family of parishes, even though we are cooperating in these projects as a family of parishes.</p>
+<p>Your donation, and any tax back, is for the parish.</p>
+<p>Members of the finance committees will speak at Masses over the next two weekends where offertory envelope boxes will be available and the two forms will also be available to you at that time.</p>
+<p>Thank you again for your generosity to the parish finances in these challenging times.</p>
+<p>Office Hours in the Family of Parishes Cathedral Parish Office Monday to</p>
+<p>Thursday 8:30am-4pm</p>
+<p>Friday 8:30am-2pm St Finbarr’s South Parish Office Monday 9am-11am Genealogy Enquiries</p>
+<p>Monday 9:30am-11am St Patrick’s Parish Office Monday to Thursday 9am-12pm Friday 9am-10:30am Ss Peter &amp; Paul’s Parish Office Monday 11am-1pm Tuesday 10am to 12pm Wednesday, Thursday, Friday 10am to 2pm</p></div>
     <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
   </div>
   <script>
