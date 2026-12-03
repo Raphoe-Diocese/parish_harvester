@@ -200,6 +200,11 @@ Format:
 - Next: …
 ```
 
+### 03/12/2026 (early) — Claude (Facebook-only parishes thread, follow-up)
+- Did: mDocs scrape no longer lets an old yearless row ("6th December", a 2020 file) beat this week's dated row; Portstewart was stuck on that. Portrush & Bushmills → alias of portstewartparish. Ardee & Collon now churchmedia (slug church-of-the-nativity-of-our-lady). Kildress skips the undated Oct 'Weekly-Bulletin.pdf'.
+- Proved live: Armagh, Derry and Down & Connor re-harvested; Portstewart (Portrush & Bushmills), Clonleigh & Strabane, Carnlough & Glenarm pages built, ok 29/11.
+- Unsure: Ardee & Collon's churchmedia file was still the 22/11 issue on 03/12, so it may read a week behind.
+
 ### 02/12/2026 (late) — Claude (Facebook-only parishes thread)
 - Did: checked all 58 parked Facebook-only parishes (Armagh, Clogher, Down & Connor, Derry, Raphoe) for a non-Facebook bulletin; no Facebook scraping. New recipes: Coalisland, Kildress, Termonfechin, Dundalk St Joseph's, Newbridge, Darver & Dromiskin, Haggardstown & Blackrock, Killeeshil, Carnlough (Wix). New aliases: Strabane→Clonleigh, Strangford→Saul & Ballee, Glenarm→Carnlough, Kilkerley/Knockbridge/Louth→Darver & Dromiskin (bdcfeda4 and before). New read-only `webcam-dig.yml` (MCN/churchservices newsletter finder). Fixed a crash in scripts/freshness_probe.py.
 - Proved (single-parish test harvests, ok for 29/11): all 9 recipes above; aliases proved from the bulletin text. Late pickup for armagh, down_and_connor, derry started 21:48 UTC to build the pages.
