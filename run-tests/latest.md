@@ -1,15 +1,15 @@
-# Run tests — run 47140699731
+# Run tests — run 47140990427
 
-- Title: Harvest: a re-run in the same week keeps a parish's accepted newslett…
-- Event: push · branch main · commit a9f7c6ff
-- Started: 2026-12-03T15:37:03Z · updated: 2026-12-03T15:38:47Z
+- Title: Harvest: a midweek re-harvest keeps a newsletter already found for th…
+- Event: push · branch main · commit f7f7ec1d
+- Started: 2026-12-03T15:38:32Z · updated: 2026-12-03T15:38:54Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47140699731
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47140990427
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+    - step 'Set up job': cancelled
 
 ## Warnings and errors (2)
 
