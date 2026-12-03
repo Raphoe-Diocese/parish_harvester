@@ -2,18 +2,18 @@
   "generated_at": "2026-12-03",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 444,
+    "downloaded": 443,
     "html_links": 0,
     "skipped": 337,
-    "failed": 375,
-    "stale_rejected": 153
+    "failed": 373,
+    "stale_rejected": 156
   },
   "action_counts": {
-    "ok": 520,
-    "skip": 726,
+    "ok": 522,
+    "skip": 725,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 33
+    "investigate": 32
   },
   "parishes": [
     {
@@ -94,7 +94,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -123,8 +123,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "abbeylara",
@@ -15540,7 +15540,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15567,8 +15567,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "dromara",
@@ -18583,31 +18583,29 @@
       "diocese": "cashel_and_emly",
       "recipe_file": "parishes/recipes/cashel_and_emly/fethardkillusty.json",
       "recipe": {
-        "start_url": "https://fethard.com/mainpages/cnews.html",
-        "site_type": "wordpress",
-        "playbook_type": "html_text_bulletin",
-        "status": "",
-        "skip": false,
+        "start_url": "https://cashel-emly.ie/parish/fethard-killusty/",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "03/12/2026 test harvest 47002029307: cnews.html printed to 14 pages (parish + town news). Cap 16.",
-          "03/12/2026: was link_only on the Cashel & Emly card (https://cashel-emly.ie/parish/fethard-killusty/), which fell back to the diocese home page's July file. The gameplan thread found fethard.com prints the weekly parish and town news at /mainpages/cnews.html (the archives are /news_archive_YYYY/cnews.YYMMDD.html). Print the current page.",
-          "Old skip reason: No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
+          "03/12/2026: tried printing fethard.com/mainpages/cnews.html (runs 47002029307 and the retest). It is 14 pages dated October 2023, so it is no longer updated. Kept link_only."
         ],
         "do_not": [],
-        "recorded_date": "2026-12-03"
+        "recorded_date": "2026-10-02"
       },
-      "bulletin_format": "print_to_pdf",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
     },
     {
       "parish_key": "finglas",
@@ -25026,10 +25024,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Too many pages: 11 pages (max 10)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Too many pages: 11 pages (max 10)"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "kilmoreerris",
@@ -33167,7 +33165,7 @@
       "diocese": "down_and_connor",
       "recipe_file": "parishes/recipes/down_and_connor/portrushandbushmills.json",
       "recipe": {
-        "start_url": "https://www.facebook.com/downandconnor",
+        "start_url": "https://portstewartparish.website/weekly-bulletin/",
         "site_type": "link_only",
         "playbook_type": "link_only",
         "status": "inactive",
@@ -33176,18 +33174,29 @@
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
+        "operator_notes": [
+          "03/12/2026: freshness probe of Portstewart's 29/11/2026 bulletin (?mdocs-file=9619), page 1 'THE PARISHES OF PORTSTEWART, PORTRUSH & BUSHMILLS & ST. MALACHY'S COLERAINE'."
+        ],
         "do_not": [],
         "recorded_date": "2026-09-29"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
-      "host_profile": null,
+      "host_profile": {
+        "navigation_timeout_ms": 180000,
+        "wait_after_load_ms": 180000,
+        "total_timeout_s": 600,
+        "max_retries": 2,
+        "prefer_headful": true,
+        "navigation_wait_until": "commit",
+        "ignore_https_errors": true,
+        "notes": "Listing HTML is server-rendered. HTTP-scrape newest ?mdocs-file= row; Playwright Download-column click is fallback. HTTPS works; ignore TLS errors if the cert lapses. HTTP 301s to HTTPS."
+      },
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "No parish website on the official directory \u2014 diocese card link only (Facebook page listed)"
+      "suggested_reason": "Same bulletin as Portstewart: 'The Parishes of Portstewart, Portrush & Bushmills & St. Malachy's Coleraine' weekly bulletin is harvested via portstewartparish."
     },
     {
       "parish_key": "portstewartparish",
@@ -37434,10 +37443,10 @@
       "learned_pattern": "iframe_viewer",
       "host_profile": null,
       "has_extension_diagnosis": true,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within budget (not a permanent block; retry later)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within bu"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "mayobridge",
