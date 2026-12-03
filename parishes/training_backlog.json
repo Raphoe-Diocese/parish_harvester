@@ -2,18 +2,18 @@
   "generated_at": "2026-12-03",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 443,
+    "downloaded": 441,
     "html_links": 0,
-    "skipped": 337,
-    "failed": 375,
-    "stale_rejected": 154
+    "skipped": 338,
+    "failed": 372,
+    "stale_rejected": 158
   },
   "action_counts": {
     "ok": 521,
-    "skip": 724,
+    "skip": 728,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 34
+    "investigate": 30
   },
   "parishes": [
     {
@@ -94,7 +94,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -123,8 +123,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "investigate",
-      "suggested_reason": ""
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "abbeylara",
@@ -1501,33 +1501,27 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/ardeeandcollon.json",
       "recipe": {
-        "start_url": "https://churchmedia.tv/church-of-the-nativity-of-our-lady",
-        "site_type": "churchmedia_newsletter",
-        "playbook_type": "churchmedia_latest_newsletter",
-        "status": "",
-        "skip": false,
+        "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=8",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
-        "step_count": 2,
-        "click_count": 1,
-        "has_terminal": true,
-        "operator_notes": [
-          "Weekly 'PARISH of ARDEE-COLLON' newsletter is the churchmedia.tv 'View Our Latest Newsletter' on Church of the Nativity of Our Lady, Ardee (found 02/12/2026; parish otherwise Facebook-only).",
-          "GET /api/getChannelAbout?slug=church-of-the-nativity-of-our-lady -> data.newsletter_url. Token and ?cb= change every upload; never pin them."
-        ],
-        "do_not": [
-          "Do not pin churchmedia /newsletter/<token>.<slug>.pdf?cb=...",
-          "Do not scrape Facebook."
-        ],
-        "recorded_date": "2026-12-03"
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-09-29"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
+      "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026)."
     },
     {
       "parish_key": "ardfert",
@@ -15540,7 +15534,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15567,8 +15561,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "dromara",
@@ -18583,31 +18577,27 @@
       "diocese": "cashel_and_emly",
       "recipe_file": "parishes/recipes/cashel_and_emly/fethardkillusty.json",
       "recipe": {
-        "start_url": "https://fethard.com/mainpages/cnews.html",
-        "site_type": "wordpress",
-        "playbook_type": "html_text_bulletin",
-        "status": "",
-        "skip": false,
+        "start_url": "https://cashel-emly.ie/parish/fethard-killusty/",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
-        "operator_notes": [
-          "03/12/2026 test harvest 47002029307: cnews.html printed to 14 pages (parish + town news). Cap 16.",
-          "03/12/2026: was link_only on the Cashel & Emly card (https://cashel-emly.ie/parish/fethard-killusty/), which fell back to the diocese home page's July file. The gameplan thread found fethard.com prints the weekly parish and town news at /mainpages/cnews.html (the archives are /news_archive_YYYY/cnews.YYMMDD.html). Print the current page.",
-          "Old skip reason: No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
-        ],
+        "has_terminal": false,
+        "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-12-03"
+        "recorded_date": "2026-10-02"
       },
-      "bulletin_format": "print_to_pdf",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: \u274c Too many pages: 14 pages (max 8)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: \u274c Too many pages: 14 pages (max 8)"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
     },
     {
       "parish_key": "finglas",
@@ -25026,10 +25016,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Too many pages: 11 pages (max 10)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Too many pages: 11 pages (max 10)"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "kilmoreerris",
@@ -37434,10 +37424,10 @@
       "learned_pattern": "iframe_viewer",
       "host_profile": null,
       "has_extension_diagnosis": true,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within budget (not a permanent block; retry later)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within bu"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "mayobridge",
