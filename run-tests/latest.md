@@ -1,15 +1,15 @@
-# Run tests — run 47004208641
+# Run tests — run 47004503935
 
-- Title: Stitch probe: rebuild a Raphoe mega from 13 live files with the real …
-- Event: push · branch main · commit 13f4f241
-- Started: 2026-12-03T00:33:11Z · updated: 2026-12-03T00:35:35Z
+- Title: Freshness probe: Portstewart 29/11 (check it names Portrush & Bushmills)
+- Event: push · branch main · commit 911d4a38
+- Started: 2026-12-03T00:35:19Z · updated: 2026-12-03T00:35:58Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47004208641
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47004503935
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
