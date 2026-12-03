@@ -1,12 +1,106 @@
 # Handover — Parish Press / parish_harvester
 
-Written 02/12/2026 by Claude (Frank's AI assistant) for a colleague joining
+Written 02/12/2026, updated 03/12/2026 by Claude (Frank's AI assistant) for a colleague joining
 the project. Owner: **Frank Mc Neill** (digitaladmin@raphoepastoral.ie).
 
 **Please read this file, `AGENTS.md` and `GAMEPLAN.md` before changing
 anything.** Then, as you work, keep the **"What's happening" log** at the
 bottom of this file up to date (see the last section) — Frank and Claude
 both read it to know what you have done.
+
+---
+
+## 0. START HERE — handover of 03/12/2026 (13:50 Irish time)
+
+Frank may run out of Claude credits soon. This section is for whoever picks
+up next (a person or another AI agent). Everything below it is background;
+sections 3–6 are a 02/12 snapshot and are superseded by this one.
+
+### Frank's rules (non-negotiable)
+- **Nothing that costs money.** Free tiers only; no card on file anywhere.
+- **No emails or outreach** to parishes, dioceses, media or groups without
+  Frank's yes. Do not hand out uploader links.
+- **Verify on the live site** (https://www.parishpress.ie/) before calling
+  anything done. Tests passing is not enough.
+- **Don't wait.** Run items in parallel; don't hold work for Sunday/Monday.
+- Push straight to `main` (approved); `python -m pytest -q` first; pull/rebase
+  before pushing (bots push constantly). Add a dated entry to the log at the
+  bottom of this file every session.
+- Facebook-only parishes (~40): **parked by Frank. Don't re-propose** browser
+  saving or Facebook widgets. Never scrape Facebook.
+
+### Where things stand (harvest week 29/11/2026, `parishes/parish_status.json` 03/12 13:36)
+| | |
+|---|---|
+| Parishes tracked | 1,312 |
+| Found this week (`ok`) | **441** (was 349 on 02/12); ~409 were on the live site at the 03/12 morning survey |
+| Stale (old bulletin) | 142 (most: Cashel 42, Dublin 15, Kerry 13) |
+| Failed | 387 · Skipped/parked 337 · Disabled 5 |
+
+Late pickups are still re-harvesting dioceses to push ~48 more `ok` parishes
+onto the live pages (a single-parish test harvest does **not** rebuild the
+diocese page; only a diocese harvest / late pickup does). Check the next
+Deploy run and the live diocese pages.
+
+### Priority 1 (Frank, 03/12): get the absolute maximum number of bulletins
+Work these pools in this order (survey report:
+https://claude.ai/artifact/GvJEaVRupuTQdd2FPfe3P8):
+1. **~150 "placeholder" parishes** whose recipe only points at a diocese
+   directory page, so they look failed/stale but really have no source yet:
+   Cashel & Emly (41, cashel-emly.ie), Ferns (38, ferns.ie), Elphin (34) and
+   Killala (18) (achonryelphin.ie cards), Armagh (11), Dromore (6). 73 pages
+   were hand-found by web search on 03/12 (`parishes/found_websites.json`,
+   commits 1ca4288, a28a81f) and the scanner swept them (4709da1): turn the
+   finds into recipes, test, then late-pickup the diocese.
+2. **337 parked/unknown (`skipped`)** — 296 of them last tested before
+   November, so retest them; many will just work now.
+3. **142 stale** — mostly Cashel, Dublin, Kerry (and Galway): recipe points
+   at an old file or the site moved.
+Tools (all run on GitHub, the cloud container can't reach parish sites):
+push `.github/site-look.txt`, `.github/batch-discovery-now.txt`,
+`.github/late-pickup-now.txt`, `.github/freshness-probe.txt`,
+`.github/webcam-dig.txt`; or dispatch `late-pickup.yml` with `dioceses`.
+WebSearch in "extended" mode finds far more parish pages than "standard".
+Plain-http parish sites must be harvested too ("blocked" usually means our
+fetch was too strict).
+
+### Switched on / working
+- **GoatCounter stats**: variable `GOATCOUNTER_CODE` + secret
+  `GOATCOUNTER_API_TOKEN` set; `weekly-stats.yml` runs Monday 08:15 Dublin and
+  writes to branch `ops-reports` → `weekly-stats/` (proved run 47112424042:
+  287 visitors 26/11–02/12). Meaningful from 14/12.
+- **PDFs on free Cloudflare Pages** (GAMEPLAN C2): secrets
+  `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` added 03/12 13:33. Deploy
+  47117124344 (13:35 UTC) moved 440 PDFs (356 MB) to
+  https://parishpress-files.pages.dev and repointed 4,552 links; HTML stays on
+  GitHub Pages. `live-pdf-check.yml` (abacde8) proves the PDFs open — first run
+  47117834495 was still running at handover: **check its result**, and spot-check
+  a parish page's PDF link on the live site.
+- Tests: 1,450 passed locally at handover. CI run 47114708222 (13:20 UTC) had
+  4 failures in `tests/test_vision_reader_limits.py` that pass on current
+  main; confirm the next "Run tests" run is green.
+
+### Open — waiting on Frank (don't build further until he answers)
+| Item | What Frank needs to do / decide |
+|---|---|
+| Search Console stats | Service account archive-bot@parish-press.iam.gserviceaccount.com is added as a Restricted user. Frank still has to **Enable the Search Console API** in Google Cloud project 724337934493. Then re-run `weekly-stats.yml`. |
+| Parish uploader (GAMEPLAN G) | Built, switched off. Frank does the 5 steps in `uploader/SETUP.md` and sends the `/exec` URL → put it in `docs/upload/config.js`, test with one Raphoe parish. **No links to parishes** (outreach parked). |
+| Reader email alerts | Recommended: one Google Group per diocese in Frank's nonprofit Workspace (plan: https://claude.ai/artifact/UHL6CqsoNrFJtTcsU6inC3). Waiting on Frank's pick. DNS is at Blacknight; parishpress.ie has no email today, so Google MX/SPF/DKIM can be added freely. Subscriber lists must never be committed (repo is public). |
+| Pages for parishes without a website (GAMEPLAN F) | Plan only; waiting on Frank's example pages. |
+| Rename "mega bulletin" → "Diocesan Weekly" | Waiting on Frank's yes. |
+| Parish Trainer list | ~4–5 parishes need Frank in the trainer (Monasterboice, Charleville, Lucan South, Doonbeg so far). |
+| Repo history clean-up (GAMEPLAN C) | Needs a date from Frank (rewrites history; `.git` ≈1.2 GB). |
+| Archive to Google Drive | Chosen 02/12; layout Diocese > Parish > dated newsletter + text. Job built (`archive-to-drive.yml`). |
+
+### Background work that keeps itself going
+Sunday harvest (`harvest.yml`) → late pickup → OCR queue → deploy, all on
+GitHub Actions. OCR readers are free (Gemini → Groq → OCR.space); watch
+`Bulletins/ocr_quota.json` if pages come out unread.
+
+### If you are not Claude
+Read `AGENTS.md` and `GAMEPLAN.md`, then the newest entries in the log at the
+bottom of this file. Use the `gh` CLI for runs and logs. Leave all sign-ins,
+payments and messages to outside people to Frank.
 
 ---
 
@@ -208,6 +302,11 @@ Format:
 - Broke / unsure: …
 - Next: …
 ```
+
+### 03/12/2026 (13:50) — Claude (handover thread)
+- Did: section 0 "START HERE" at the top of this file: Frank's rules, counts (441 ok / 1,312), priority pools, what is switched on, what waits on Frank.
+- Proved: Cloudflare PDF offload ran in deploy 47117124344 (440 PDFs to parishpress-files.pages.dev); live-pdf-check 47117834495 still running.
+- Next: see section 0.
 
 ### 03/12/2026 — Claude (parish uploader thread)
 - Did: Frank's WordPress uploader rebuilt for the static site (GAMEPLAN G1): `docs/upload/` page, Google Apps Script receiver `uploader/apps_script/Code.gs` saving to the archive shared drive, `harvester/parish_uploads.py` hook in `main.py` (upload of the week beats the recipe), `scripts/fetch_parish_uploads.sh` in both harvest jobs, `parish-uploads.yml` pickup every 30 min, `/upload/` kept out of search. Tests: `tests/test_parish_uploads.py`; receiver checked in a mock run, page checked in Chromium.
