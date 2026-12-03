@@ -1,10 +1,10 @@
-# Run tests — run 47184708636
+# Run tests — run 47187630152
 
-- Title: Merge branch 'claude/project-thread-ayv2r8' of https://github.com/rap…
-- Event: push · branch main · commit 10688eb0
-- Started: 2026-12-03T19:24:50Z · updated: 2026-12-03T19:27:46Z
+- Title: HANDOVER: refresh section 0 for the evening of 03/12 (460 ok, uploade…
+- Event: push · branch main · commit b7105718
+- Started: 2026-12-03T19:40:41Z · updated: 2026-12-03T19:43:27Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47184708636
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47187630152
 
 ## Jobs
 
