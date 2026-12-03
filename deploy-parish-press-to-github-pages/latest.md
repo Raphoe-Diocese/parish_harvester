@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47107444913
+# Deploy Parish Press to GitHub Pages — run 47117124344
 
-- Title: Parish uploader for the static site (GAMEPLAN G1)
-- Event: push · branch main · commit fd2509f9
-- Started: 2026-12-03T12:37:26Z · updated: 2026-12-03T12:39:23Z
+- Title: Deploy Parish Press to GitHub Pages
+- Event: workflow_dispatch · branch main · commit 46f54ee0
+- Started: 2026-12-03T13:34:28Z · updated: 2026-12-03T13:37:27Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47107444913
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47117124344
 
 ## Jobs
 
