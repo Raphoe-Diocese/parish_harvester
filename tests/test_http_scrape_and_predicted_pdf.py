@@ -1564,6 +1564,21 @@ class PortstewartMdocsRecipeTests(unittest.TestCase):
         picked = _pick_newest_mdocs_download(scored, date(2026, 8, 16))
         self.assertEqual(picked, self.NEWEST)
 
+    def test_old_yearless_row_does_not_beat_this_week(self) -> None:
+        # 03/12/2026: an old "6th December" row (2020 file 5241, no year in
+        # its title) read as 06/12/2026 and beat the real 29/11/2026 row.
+        html = """
+        <table id="mdocs-list-table"><tbody>
+        <tr><td><a href="#">29th November 2026 - <small>29 November 2026.pdf</small></a></td>
+          <td class="mdocs-download"><a href="https://portstewartparish.website/?mdocs-file=9619">Download</a></td></tr>
+        <tr><td><a href="#">6th December - <small>6th December.pdf</small></a></td>
+          <td class="mdocs-download"><a href="https://portstewartparish.website/?mdocs-file=5241">Download</a></td></tr>
+        </tbody></table>
+        """
+        scored = _extract_mdocs_dated_downloads(html, self.LISTING, year_hint=2026)
+        picked = _pick_newest_mdocs_download(scored, date(2026, 11, 29))
+        self.assertEqual(picked, "https://portstewartparish.website/?mdocs-file=9619")
+
     def test_listing_url_tries_http_when_https_given(self) -> None:
         urls = _mdocs_listing_url_candidates(self.LISTING)
         self.assertEqual(urls[0], self.LISTING)

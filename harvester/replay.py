@@ -2076,6 +2076,7 @@ def _extract_mdocs_dated_downloads(
     from .bulletin_freshness import extract_bulletin_date
 
     scored: list[tuple[date, str]] = []
+    yearless_rows: list[tuple[date, str]] = []
     seen: set[str] = set()
     for row in _MDOCS_TABLE_ROW_RE.findall(html or ""):
         href_match = _MDOCS_DOWNLOAD_HREF_RE.search(row)
@@ -2085,15 +2086,25 @@ def _extract_mdocs_dated_downloads(
         if not url or url in seen or _is_non_bulletin_url(url):
             continue
         text = unquote(re.sub(r"<[^>]+>", " ", row))
-        found = (
-            extract_date_from_string(text)
-            or extract_bulletin_date(text)
-            or yearless_slug_date(text, year_hint)
-        )
+        found = extract_date_from_string(text) or extract_bulletin_date(text)
         if found is None:
+            yearless = yearless_slug_date(text, year_hint)
+            if yearless is not None:
+                seen.add(url)
+                yearless_rows.append((yearless, url))
             continue
         seen.add(url)
         scored.append((found, url))
+    # A row titled only "6th December" gets this year's date. Portstewart's
+    # listing (03/12/2026) has an old ?mdocs-file=5241 row like that (a 2020
+    # bulletin), which beat the real 29/11/2026 row (9619). Trust a yearless
+    # row only when its file id is at least as new as every row with a year.
+    newest_dated_id = max((_mdocs_file_id(u) for _, u in scored), default=0)
+    scored.extend(
+        (found, url)
+        for found, url in yearless_rows
+        if _mdocs_file_id(url) >= newest_dated_id
+    )
     return scored
 
 
