@@ -193,7 +193,11 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
         except Exception as exc:
             reason = _why(exc)
             if "403" in reason:
-                reason += " (add the service account's email as a user of the parishpress.ie property in Search Console)"
+                try:
+                    who = json.loads(creds).get("client_email") or "the service account"
+                except ValueError:
+                    who = "the service account"
+                reason += f" (add {who} as a user of the parishpress.ie property in Search Console)"
             notes.append(f"Search Console not read: {reason}")
     else:
         notes.append("Search Console not read: no service account set")
