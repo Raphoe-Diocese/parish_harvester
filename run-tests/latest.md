@@ -1,15 +1,15 @@
-# Run tests — run 47112670287
+# Run tests — run 47112888201
 
-- Title: GAMEPLAN/HANDOVER: GoatCounter weekly stats proved
-- Event: push · branch main · commit a536c9a2
-- Started: 2026-12-03T13:08:49Z · updated: 2026-12-03T13:10:12Z
+- Title: Site look: 124 parishes whose own site had no file dated 29/11
+- Event: push · branch main · commit b63f9931
+- Started: 2026-12-03T13:10:08Z · updated: 2026-12-03T13:10:39Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47112670287
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47112888201
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
