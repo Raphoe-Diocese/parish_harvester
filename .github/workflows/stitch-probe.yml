@@ -1,0 +1,33 @@
+name: Stitch probe
+
+# Read-only: shows what each mega-PDF stitch stage leaves on a parish PDF's
+# first page. Push URLs (one per line) to .github/stitch-probe.txt.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/stitch-probe.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -y >/dev/null
+          sudo apt-get install -y --no-install-recommends ghostscript >/dev/null
+          pip install -q -r requirements.txt
+      - name: Probe
+        run: |
+          set -o pipefail
+          PYTHONPATH=. python scripts/stitch_probe.py | tee probe.txt
+          { echo '```'; cat probe.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
