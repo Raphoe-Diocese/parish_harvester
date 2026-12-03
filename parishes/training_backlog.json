@@ -2,18 +2,18 @@
   "generated_at": "2026-12-03",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 442,
+    "downloaded": 444,
     "html_links": 0,
     "skipped": 337,
-    "failed": 372,
-    "stale_rejected": 158
+    "failed": 375,
+    "stale_rejected": 153
   },
   "action_counts": {
-    "ok": 522,
-    "skip": 727,
+    "ok": 520,
+    "skip": 726,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "investigate": 30
+    "investigate": 33
   },
   "parishes": [
     {
@@ -18583,29 +18583,31 @@
       "diocese": "cashel_and_emly",
       "recipe_file": "parishes/recipes/cashel_and_emly/fethardkillusty.json",
       "recipe": {
-        "start_url": "https://cashel-emly.ie/parish/fethard-killusty/",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://fethard.com/mainpages/cnews.html",
+        "site_type": "wordpress",
+        "playbook_type": "html_text_bulletin",
+        "status": "",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
+        "has_terminal": true,
         "operator_notes": [
-          "03/12/2026: tried printing fethard.com/mainpages/cnews.html (runs 47002029307 and the retest). It is 14 pages dated October 2023, so it is no longer updated. Kept link_only."
+          "03/12/2026 test harvest 47002029307: cnews.html printed to 14 pages (parish + town news). Cap 16.",
+          "03/12/2026: was link_only on the Cashel & Emly card (https://cashel-emly.ie/parish/fethard-killusty/), which fell back to the diocese home page's July file. The gameplan thread found fethard.com prints the weekly parish and town news at /mainpages/cnews.html (the archives are /news_archive_YYYY/cnews.YYMMDD.html). Print the current page.",
+          "Old skip reason: No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
         ],
         "do_not": [],
-        "recorded_date": "2026-10-02"
+        "recorded_date": "2026-12-03"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "print_to_pdf",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "finglas",
@@ -19639,10 +19641,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Page.goto: Timeout 55000ms exceeded.\nCall log:\n  - navigating to \"https://carrickonline.net/links/st-columbas-church-newsletter\", waiting until \"domcontentloaded\"\n",
+      "suggested_action": "investigate",
+      "suggested_reason": "Page.goto: Timeout 55000ms exceeded.\nCall log:\n  - navigating to \"https://carrickonline.net/links/st-columbas-church-newsletter\", waiting until \"domcontentloade"
     },
     {
       "parish_key": "glendalough",
@@ -25024,10 +25026,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Too many pages: 11 pages (max 10)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Too many pages: 11 pages (max 10)"
     },
     {
       "parish_key": "kilmoreerris",
@@ -37432,10 +37434,10 @@
       "learned_pattern": "iframe_viewer",
       "host_profile": null,
       "has_extension_diagnosis": true,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within budget (not a permanent block; retry later)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within bu"
     },
     {
       "parish_key": "mayobridge",
