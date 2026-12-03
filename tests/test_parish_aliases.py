@@ -52,6 +52,7 @@ class ParishAliasTests(unittest.TestCase):
                 "kilkerley": "darveranddromiskin",
                 "knockbridge": "darveranddromiskin",
                 "louth": "darveranddromiskin",
+                "portrushandbushmills": "portstewartparish",
             },
         )
 

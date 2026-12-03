@@ -36,6 +36,7 @@ ALIAS_TO_CANONICAL: dict[str, str] = {
     "kilkerley": "darveranddromiskin",
     "knockbridge": "darveranddromiskin",
     "louth": "darveranddromiskin",
+    "portrushandbushmills": "portstewartparish",
 }
 
 # Harvest / workflow input names that are not skip-aliases. Bruckless is the
@@ -66,6 +67,7 @@ COMBINED_DISPLAY_NAMES: dict[str, str] = {
     "saulandballeeparish": "Saul and Ballee (Strangford & Kilclief)",
     "carnlough": "Carnlough & Glenarm (Tickmacreevan)",
     "darveranddromiskin": "Darver & Dromiskin (Kilkerley, Knockbridge & Louth)",
+    "portstewartparish": "Portstewart (Portrush & Bushmills)",
 }
 
 # Display-name spellings that must collapse to the same grid / jump row.
@@ -155,6 +157,10 @@ _NAME_TO_CANONICAL: dict[str, str] = {
     "tickmacreevan": "carnlough",
     "carnlough": "carnlough",
     "carnlough & glenarm (tickmacreevan)": "carnlough",
+    "portrush and bushmills": "portstewartparish",
+    "portrush & bushmills": "portstewartparish",
+    "portstewart": "portstewartparish",
+    "portstewart (portrush & bushmills)": "portstewartparish",
     "kilkerley": "darveranddromiskin",
     "knockbridge": "darveranddromiskin",
     "louth": "darveranddromiskin",
