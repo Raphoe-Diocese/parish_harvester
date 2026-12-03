@@ -51,6 +51,13 @@ def _why(exc: Exception) -> str:
     """Short reason for a failed read: the exception name plus any HTTP status."""
     status = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
     detail = f" ({exc.msg})" if isinstance(exc, HTTPError) and exc.msg else ""
+    response = getattr(exc, "response", None)
+    if not detail and response is not None:
+        try:
+            message = response.json().get("error", {}).get("message", "")
+        except Exception:
+            message = ""
+        detail = f" ({message[:300]})" if message else ""
     return f"{type(exc).__name__} {status}{detail}" if status else type(exc).__name__
 
 
