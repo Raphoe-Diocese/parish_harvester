@@ -1,15 +1,15 @@
-# Run tests — run 47183841613
+# Run tests — run 47184674537
 
-- Title: Recipes: 8 scanner-proved parishes the harvest still missed (Booterst…
-- Event: push · branch main · commit e32a455e
-- Started: 2026-12-03T19:20:08Z · updated: 2026-12-03T19:22:13Z
+- Title: HANDOVER: Search Console numbers flowing into weekly stats
+- Event: push · branch main · commit d2684a44
+- Started: 2026-12-03T19:24:39Z · updated: 2026-12-03T19:24:53Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47183841613
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47184674537
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
