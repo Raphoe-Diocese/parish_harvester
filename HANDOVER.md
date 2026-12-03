@@ -307,6 +307,12 @@ Format:
 - Proved: Cloudflare PDF offload ran in deploy 47117124344 (440 PDFs to parishpress-files.pages.dev); live-pdf-check 47117834495 passed.
 - Next: see section 0.
 
+### 03/12/2026 (afternoon) — Claude (survey + newsletter hunt thread)
+- Did: forensic survey (report doc for Frank). Web-searched all 448 parishes with no own website (6 agents in parallel hit the shared search limit; pace 1 agent, ~170 searches/hour, no fetches). 94 hand-found pages/leads in `parishes/found_websites.json` (`how: "hand: …"`; the weekly finder never replaces them, 1ca4288, a28a81f). Galway's cards moved to clonfertgalway.ie (6 parish sites added). Recipes: Rush, Holy Family Killothegrange (weekly HTML posts), Bonnybrook (own PDF only). Fixed: vision-cache tests read the real cache on runners, so EVERY single-parish test harvest failed today (conftest autouse fixture). Fixed: midweek one-diocese re-harvests demoted 12 of Sunday's ok parishes (next issue up, timeouts) — `keep_this_weeks_downloads` in harvester/report.py (f7f7ec1).
+- Proved: test harvests ok 29/11 for Rush, Killothegrange, Bonnybrook; scanner proved 14 hand-found parishes for 29/11 (Athlone, Donore, Duleek, Johnstown, Kilcloon, Kilsherdany, Knockninny, Shrule, Templeglantine …). Late pickups queued (serial; slow).
+- Unsure: the 12 parishes lost today (Castleblayney, Magheracloone, Edgeworthstown, Rathowen, Mohill, Ardfinnan, Bree, Durrow, Inistioge, Kilmacow, Mooncoin, Ardee) stay lost until Sunday's harvest. mayo.ie council page (20 parishes, 13 used) runs 1–2 weeks late. An undated file can still be accepted as ok (Bonnybrook took a Jan diocese PDF until its patterns were narrowed).
+- Next: check the late pickups put the 14 + Dublin 3 live; ~300 searched parishes have no website at all (Facebook or nothing) — they need the parish uploader (GAMEPLAN Priority).
+
 ### 03/12/2026 — Claude (parish uploader thread)
 - Did: Frank's WordPress uploader rebuilt for the static site (GAMEPLAN G1): `docs/upload/` page, Google Apps Script receiver `uploader/apps_script/Code.gs` saving to the archive shared drive, `harvester/parish_uploads.py` hook in `main.py` (upload of the week beats the recipe), `scripts/fetch_parish_uploads.sh` in both harvest jobs, `parish-uploads.yml` pickup every 30 min, `/upload/` kept out of search. Tests: `tests/test_parish_uploads.py`; receiver checked in a mock run, page checked in Chromium.
 - Proved live: not yet. Nothing happens until Frank does `uploader/SETUP.md` (no secrets needed beyond the Drive ones he already set).
