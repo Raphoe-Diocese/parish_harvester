@@ -1,10 +1,10 @@
-# Harvest galway_diocese — run 47169968214
+# Harvest galway_diocese — run 47207845868
 
 - Title: Harvest galway_diocese
-- Event: workflow_dispatch · branch main · commit 9dde18ec
-- Started: 2026-12-03T18:06:15Z · updated: 2026-12-03T18:24:50Z
+- Event: workflow_dispatch · branch main · commit 57e8e73d
+- Started: 2026-12-03T21:33:15Z · updated: 2026-12-03T21:44:53Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47169968214
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47207845868
 
 ## Jobs
 
