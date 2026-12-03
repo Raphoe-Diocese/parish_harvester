@@ -1,15 +1,15 @@
-# Run tests — run 47183432591
+# Run tests — run 47183598224
 
-- Title: HANDOVER: log 03/12 keep-this-week fix
-- Event: push · branch main · commit 967b6603
-- Started: 2026-12-03T19:17:56Z · updated: 2026-12-03T19:18:53Z
+- Title: Recipes: 6 hand-found parish sites (Kilcloon, Killina, Kilsherdany, S…
+- Event: push · branch main · commit 2e9c0983
+- Started: 2026-12-03T19:18:50Z · updated: 2026-12-03T19:20:25Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47183432591
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47183598224
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
