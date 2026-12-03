@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47106633267
+# Deploy Parish Press to GitHub Pages — run 47107444913
 
-- Title: Gameplan: find-first priority, parish pages plan (F), Cloudflare Page…
-- Event: push · branch main · commit 27e36343
-- Started: 2026-12-03T12:32:32Z · updated: 2026-12-03T12:34:27Z
+- Title: Parish uploader for the static site (GAMEPLAN G1)
+- Event: push · branch main · commit fd2509f9
+- Started: 2026-12-03T12:37:26Z · updated: 2026-12-03T12:39:23Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47106633267
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47107444913
 
 ## Jobs
 
