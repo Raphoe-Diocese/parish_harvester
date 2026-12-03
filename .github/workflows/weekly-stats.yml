@@ -33,7 +33,9 @@ jobs:
       - name: Build the stats report
         env:
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
-          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+          # The token secret may have been saved under another name; the first
+          # one that is set wins (the report says which name it used).
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN || secrets.GOATCOUNTER_TOKEN || secrets.GOATCOUNTER_API_KEY || secrets.GOATCOUNTER_KEY || secrets.GOATCOUNTER_API || secrets.GOATCOUNTER || secrets.GOAT_COUNTER_TOKEN || secrets.GOAT_COUNTER_API_TOKEN || secrets.GOATCOUNTER_SECRET }}
           # Same service account as the Drive archive, added as a
           # (restricted) user in Search Console.
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}

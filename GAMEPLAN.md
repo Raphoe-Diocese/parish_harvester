@@ -5,6 +5,25 @@
 Do these in order. Each item says how to prove it worked. Do not tick an item
 until the proof is on the live site or in an `ops-reports` run report.
 
+### Priority — find first, ask later (Frank, 03/12/2026)
+
+**Exhaust every way of finding parish newsletters ourselves before any
+emailing of parishes.** A lot of parishes can't be found yet, and that
+avenue has to be worked to the end first: diocese directory pages, parish
+websites, WordPress media, PDF hosts, webcam/churchservices pages, Google
+Drive and Dropbox links, diocese-wide bulletins (GAMEPLAN E, discovery
+tools, the 03/12 survey's placeholder dioceses: Cashel, Ferns, Elphin,
+Killala, Armagh, Dromore). Only after that:
+
+1. the parish upload option (Frank's uploader, ported to this site — the
+   secretary clicks a link, presses a button, the newsletter is on
+   parishpress.ie that week), then
+2. outreach to parishes asking them to use it, and generated pages for the
+   parishes that have no website (item F).
+
+Outreach stays parked (B) until Frank says so; this order holds when it
+starts.
+
 ### A. Visitor stats (do first, not on 30/11 — Frank's instruction)
 
 Today the site has **no analytics at all**, so the number of real visitors is
@@ -41,7 +60,14 @@ page counts visits to the *repository*, not to parishpress.ie.
    **Built 02/12** (`scripts/weekly_stats.py`, `weekly-stats.yml`, Monday
    08:15 Dublin → `ops-reports` `weekly-stats/`). Needs secret
    `GOATCOUNTER_API_TOKEN`; Google numbers need the Drive service account
-   added as a user in Search Console. Meaningful from 14/12 (two weeks of
+   added as a user in Search Console.
+   **03/12**: Frank added a GoatCounter token secret, but a test run
+   (47105638627) still got no `GOATCOUNTER_API_TOKEN`, so it was saved under
+   another name. The workflow now also accepts `GOATCOUNTER_TOKEN`,
+   `GOATCOUNTER_API_KEY`, `GOATCOUNTER_KEY`, `GOATCOUNTER_API`, `GOATCOUNTER`,
+   `GOAT_COUNTER_TOKEN`, `GOAT_COUNTER_API_TOKEN`, `GOATCOUNTER_SECRET`.
+   Search Console now answers (service account is set) but refuses: the
+   service account's email must be added as a user of the property. Meaningful from 14/12 (two weeks of
    figures). Email digest line still to do (digest SMTP secrets unset).
 
 ### B. Grow the audience organically
@@ -208,6 +234,91 @@ Checked 01/12/2026:
   First layout (superseded) proved 02/12/2026 (run 46924819606): week 29/11 on the drive —
   2,343 files, 359 MiB (events, mega_pdf, ocr, parishes, reports). Older
   weeks back to 20/09 copied from their Releases (mega PDFs only).
+
+**03/12/2026 — PDFs to free Cloudflare Pages, built and switched off until
+Frank makes a free account (Frank: "offload the PDF weight to Cloudflare").**
+R2 stays ruled out (needs a card). Cloudflare Pages free plan checked again
+03/12 (developers.cloudflare.com/pages/platform/limits): no card, 20,000
+files per site, 25 MiB per file, 500 deploys a month, no bandwidth limit
+listed. Design — smallest change, nothing moves until it is proved:
+
+- GitHub Pages keeps all the HTML at www.parishpress.ie. A second,
+  **PDF-only Cloudflare Pages project `parishpress-files`** serves every PDF
+  at the same path (`/parishes/<diocese>/<key>.pdf`, `/mega_pdf/…`), first
+  at `https://parishpress-files.pages.dev`, later `files.parishpress.ie`
+  (one CNAME at the domain's DNS host; the domain does not have to move to
+  Cloudflare for a subdomain).
+- `deploy-pages.yml` step "Serve PDFs from Cloudflare Pages (free)" with
+  `scripts/offload_pdfs.py`: **stage** copies PDFs ≤ 24 MiB to `_files`
+  (+ `_headers` with CORS so the in-page viewer's fetch/Range reads work,
+  + `manifest.json` of every file and URL), `wrangler pages deploy`, checks
+  one file answers, then **apply** points links at Cloudflare and drops
+  those PDFs from the GitHub Pages copy. No secrets, upload failure or
+  unreachable file → PDFs stay on GitHub Pages as today.
+- PDFs over 24 MiB (Dublin's mega PDF, 28.8 MB) stay on GitHub Pages until
+  mega PDFs are split into ≤ 20 MB volumes (above).
+- Known side effect to check on the first live run: browsers ignore
+  `download=` on another host, so "Download PDF" may open the PDF instead of
+  saving it (the viewer's own blob save still works).
+- **Frank's one step**: make a free Cloudflare account (no card), then add
+  two repo secrets: `CLOUDFLARE_ACCOUNT_ID` (dashboard → Workers & Pages,
+  right-hand side) and `CLOUDFLARE_API_TOKEN` (My Profile → API Tokens →
+  Create Custom Token → Account · Cloudflare Pages · Edit). The next deploy
+  creates the project itself. Proof: a parish PDF link on the live site
+  opens from parishpress-files.pages.dev and the in-page viewer shows it.
+- **Uploader compatibility**: the parish uploader (Frank's WordPress
+  plugin, to be ported) can run as a free Cloudflare Worker on the same
+  account. Pages deploys replace the whole files site each time, so the
+  uploader must not write into `parishpress-files` directly; it hands the
+  file to GitHub (commit or Release asset under the parish key) so the
+  next harvest/deploy publishes it, and it can read `manifest.json` to
+  show the parish what is live now. Keep the `/parishes/<diocese>/<key>.pdf`
+  layout as the shared contract.
+
+### F. A generated page for every parish without its own website (Frank, 03/12/2026)
+
+**Status: plan only. Frank has example web pages to show — do not build
+past this plan until he has shared them** (layout, tone and sections come
+from his examples).
+
+Why: many parishes have no website, or one that never carries the
+newsletter. Parish Press can give each a decent, findable page of its own,
+and it becomes the natural home for an uploaded newsletter (Priority above).
+
+What a page holds, all from public diocesan sources:
+1. Parish name, diocese, churches (name, townland/address, map link),
+   priest(s) and parish office phone/email **as printed on the diocesan
+   site** — no guessing, every fact linked to where it came from.
+2. Mass times per church from the diocesan directory (and the newsletter
+   when we have it, which wins because it is weekly).
+3. Church photos: only images the diocese or parish published, credited
+   and linked; a plain placeholder where none can be used. No images
+   from random sites.
+4. This week's newsletter where one exists — from our harvest, from a
+   diocese-wide bulletin that has the parish's section, or later from the
+   uploader — with the in-page viewer and text, as on today's parish pages.
+5. "Is this your parish? Send us corrections / upload your newsletter"
+   link (switched on only when outreach starts).
+
+How (when approved):
+- Source per diocese: the diocesan parish-directory pages we already know
+  from recipes that only point at a directory (the 03/12 survey's ~150
+  placeholder parishes — Cashel, Ferns, Elphin, Killala, Armagh, Dromore)
+  are the first candidates. A small per-diocese reader writes
+  `parishes/profiles/<diocese>/<key>.json` (facts + source URL + date read),
+  refreshed monthly, never overwriting a hand correction.
+- Generator builds the page at deploy into the existing parish page slot
+  (`/parishes/<diocese>/<key>.html`), using the shared site chrome, so no new
+  URLs to learn and Search Console sees one page per parish.
+- Pages for parishes **with** their own website keep linking out to it;
+  generated pages are only for parishes without one (or a dead one).
+- Zero cost: static pages on the same hosting; images stay at their source
+  URL or are copied small to the Cloudflare files site (C2).
+- Proof: three parishes from one placeholder diocese, checked by Frank
+  against his examples, then the rest of that diocese.
+
+Questions for Frank before building: the example pages; whether to show
+priests' names; whether photos may be copied or only linked.
 
 ### E. Fix recommendations (from the 30/11/2026 forensic assessment and audit)
 

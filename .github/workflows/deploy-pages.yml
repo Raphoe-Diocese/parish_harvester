@@ -389,6 +389,47 @@ jobs:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: python3 scripts/build_search_files.py _site "${GOOGLE_SITE_VERIFICATION:-}"
 
+      # GAMEPLAN C2: the PDFs are served from a free Cloudflare Pages project
+      # (no card, no bandwidth bill) so GitHub Pages only carries the light
+      # HTML. Off until repo secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and
+      # CLOUDFLARE_ACCOUNT_ID exist. Repo variable PDF_FILES_BASE can later
+      # name files.parishpress.ie; default is the free pages.dev address.
+      # Any failure leaves the PDFs on GitHub Pages, exactly as before.
+      - name: Serve PDFs from Cloudflare Pages (free)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PDF_FILES_BASE: ${{ vars.PDF_FILES_BASE }}
+          CF_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'parishpress-files' }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+            echo "No Cloudflare secrets set: PDFs stay on GitHub Pages."
+            exit 0
+          fi
+          base="${PDF_FILES_BASE:-https://${CF_PROJECT}.pages.dev}"
+          python3 scripts/offload_pdfs.py stage _site _files "${base}"
+          probe="$(python3 -c "import json; f=json.load(open('_files/manifest.json'))['files']; print(f[0]['url'] if f else '')")"
+          if [ -z "${probe}" ]; then
+            echo "No PDFs small enough to move."
+            exit 0
+          fi
+          wrangler="npx --yes wrangler@4.40.0"
+          ${wrangler} pages project create "${CF_PROJECT}" --production-branch main >/dev/null 2>&1 || true
+          if ! ${wrangler} pages deploy _files --project-name "${CF_PROJECT}" --branch main --commit-dirty=true; then
+            echo "::warning::Cloudflare upload failed: PDFs stay on GitHub Pages this time."
+            exit 0
+          fi
+          # Prove a file is really there before pointing links at it.
+          for attempt in 1 2 3 4 5 6; do
+            if curl -sfI "${probe}" >/dev/null; then
+              python3 scripts/offload_pdfs.py apply _site _files "${base}"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::${probe} not reachable: PDFs stay on GitHub Pages this time."
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

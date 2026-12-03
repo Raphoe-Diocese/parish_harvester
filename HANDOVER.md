@@ -143,12 +143,21 @@ Diagnostic tools added
 4. Weekly stats line in the Sunday report (GoatCounter + Search Console) once
    there are 2 weeks of figures.
 5. Repo size / archive / mega volumes (GAMEPLAN C, C2) — Frank chose
-   Google Drive on 02/12; archive job built, waiting on his two secrets.
+   Google Drive on 02/12; archive job built and proved. PDFs to free
+   Cloudflare Pages built 03/12, off until Frank adds `CLOUDFLARE_ACCOUNT_ID`
+   + `CLOUDFLARE_API_TOKEN` (GAMEPLAN C2).
+5a. **Priority (Frank 03/12):** exhaust every way of finding newsletters
+   before any emailing of parishes; uploader and outreach come after
+   (GAMEPLAN "Priority"). Generated pages for parishes without a website:
+   plan in GAMEPLAN F, waiting on Frank's example pages.
 6. Later: community events page, community podcast (Frank's plans).
 
 ## 7. Secrets and settings (names only)
 
-Repo secrets: `GEMINI_API_KEY`, `GROQNOV2026`, `OCR_SPACE_API_KEY`.
+Repo secrets: `GEMINI_API_KEY`, `GROQNOV2026`, `OCR_SPACE_API_KEY`,
+`GDRIVE_SERVICE_ACCOUNT_JSON`, `GDRIVE_ARCHIVE_DRIVE_ID`, a GoatCounter API
+token (weekly-stats.yml accepts several names, see GAMEPLAN A4), later
+`CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (GAMEPLAN C2).
 Repo variable: `GOATCOUNTER_CODE=parishpress`. GitHub Models use the
 workflow token (`models: read`). Never print secret values in logs or chat.
 
@@ -199,6 +208,11 @@ Format:
 - Broke / unsure: …
 - Next: …
 ```
+
+### 03/12/2026 — Claude (gameplan / GoatCounter / Cloudflare thread)
+- Did: GAMEPLAN gets Frank's "find first, ask later" priority, item F (generated pages for parishes without a website, plan only until Frank shows his examples) and the Cloudflare Pages PDF plan in C2. Built `scripts/offload_pdfs.py` + deploy step "Serve PDFs from Cloudflare Pages (free)", off until the two Cloudflare secrets exist. weekly-stats.yml accepts other GoatCounter token secret names; reports say why a read failed (HTTP status).
+- Proved: weekly-stats run 47105638627 (before the fix) still had no GOATCOUNTER_API_TOKEN, so Frank's secret has another name; Search Console now returns an HTTP error (service account not yet a user of the property).
+- Next: check the re-run after this push picks up the token; Frank to make the free Cloudflare account and add the two secrets.
 
 ### 03/12/2026 (early) — Claude (Facebook-only parishes thread, follow-up)
 - Did: mDocs scrape no longer lets an old yearless row ("6th December", a 2020 file) beat this week's dated row; Portstewart was stuck on that. Portrush & Bushmills → alias of portstewartparish. Ardee & Collon now churchmedia (slug church-of-the-nativity-of-our-lady). Kildress skips the undated Oct 'Weekly-Bulletin.pdf'.

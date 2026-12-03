@@ -40,6 +40,12 @@ def http_get_json(url: str, headers: dict) -> object:
         return json.loads(response.read().decode("utf-8"))
 
 
+def _why(exc: Exception) -> str:
+    """Short reason for a failed read: the exception name plus any HTTP status."""
+    status = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
+    return f"{type(exc).__name__} {status}" if status else type(exc).__name__
+
+
 def week_bounds(end: date) -> tuple[date, date]:
     """The 7 days ending on *end* (inclusive)."""
     return end - timedelta(days=6), end
@@ -159,7 +165,10 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
             gc_now = goatcounter_week(code, token, start, end, get)
             gc_before = goatcounter_week(code, token, prev_start, prev_end, get)
         except Exception as exc:  # one source failing must not hide the other
-            notes.append(f"GoatCounter not read: {type(exc).__name__}")
+            reason = _why(exc)
+            if "401" in reason or "403" in reason:
+                reason += " (token refused: make an API token with 'Read statistics' ticked)"
+            notes.append(f"GoatCounter not read: {reason}")
     else:
         notes.append("GoatCounter not read: GOATCOUNTER_API_TOKEN not set")
 
@@ -169,7 +178,10 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
         try:
             gsc = search_console_week(creds, os.environ.get("GSC_SITE", DEFAULT_GSC_SITE), start, end)
         except Exception as exc:
-            notes.append(f"Search Console not read: {type(exc).__name__}")
+            reason = _why(exc)
+            if "403" in reason:
+                reason += " (add the service account's email as a user of the parishpress.ie property in Search Console)"
+            notes.append(f"Search Console not read: {reason}")
     else:
         notes.append("Search Console not read: no service account set")
 
