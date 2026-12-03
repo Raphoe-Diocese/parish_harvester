@@ -213,6 +213,20 @@ Format:
 - Needs Frank in the trainer: Monasterboice, Charleville, Lucan South, Doonbeg.
 - Next: check Clonduff/Bonnybrook retests; Midleton (undated slug) and Holy Family Killothegrange still open; 73 dated pins left in tests/data/dated_pin_recipes.txt.
 
+### 03/12/2026 — Claude (OCR thread: free reader limits, odd dates)
+- Did: free AI readers made to last all dioceses (feeb2b49). On 02/12 the
+  events step had used Gemini's 500/day and Groq's vision-model tokens before
+  OCR; OCR now keeps Gemini (`AI_ROUTER_GEMINI_MAX=0` in ocr-bulletin.yml) and
+  events don't use `qwen/qwen3.8-27b`. Pages are read one at a time, each read
+  saved 14 days in `Bulletins/ocr_vision_cache.json` (`ocr/vision_cache.py`),
+  next Gemini/Groq model tried when one model's day is used up.
+- Dates: undated-link rows (Carnlough) now record the front page's printed
+  date; weekend week ranges ("Sat 28 Nov – Sun 6 Dec 2026", "’26") read as
+  that Sunday. 10 of 65 undated rows this week get a date; gold set 59/60.
+  Monkstown, Donaghmore, Togher were already counted with 29/11/2026.
+- Next: check the first OCR run after 08:00 UTC (allowances reset) shows
+  Gemini/Groq across many dioceses and "Saved read" lines in the reader table.
+
 ### 02/12/2026 (night) — Claude (OCR thread: GAMEPLAN 15, 19, 13, 14g)
 - Did: 76 one-bulletin regex patches replaced by one dictionary rule,
   `join_split_words` (7ca4c251); checked on 72,579 real lines. PyPDF2 → pypdf

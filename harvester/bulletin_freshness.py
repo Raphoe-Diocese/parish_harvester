@@ -819,6 +819,50 @@ def _adjacent_issue_date(line: str) -> date | None:
     return parsed
 
 
+_MONTH_NUMBER = {
+    name[:3].lower(): number
+    for number, name in enumerate(_NUMERIC_MONTHS, start=1)
+}
+_WEEKDAY_WORD = r"(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)[a-z]*\.?,?\s+"
+# "29 Nov – 5 Dec 2026", "Sat. 28th Nov. 2026 – Sun. 6th Dec. 2026",
+# "Sunday 29th November - 6th December 2026" (front pages, 03/12/2026).
+_ISSUE_RANGE_RE = re.compile(
+    rf"(?:{_WEEKDAY_WORD})?\b(\d{{1,2}})(?:st|nd|rd|th)?\.?\s*(?:({_MONTH_WORDS})\.?,?\s*)?(20\d\d|[’']\d\d)?"
+    rf"\s*(?:[–—-]|to)\s*(?:{_WEEKDAY_WORD})?(\d{{1,2}})(?:st|nd|rd|th)?\.?\s*({_MONTH_WORDS})\.?,?\s*(20\d\d|[’']\d\d)\b",
+    re.IGNORECASE,
+)
+
+
+def _issue_range_start(line: str) -> date | None:
+    """First day of a printed week range on one line, or None."""
+    m = _ISSUE_RANGE_RE.search(line or "")
+    if not m:
+        return None
+    end_month = _MONTH_NUMBER.get(m.group(5)[:3].lower())
+    start_month = _MONTH_NUMBER.get((m.group(2) or m.group(5))[:3].lower())
+    def _year(raw: str) -> int:
+        digits = raw.lstrip("’'")
+        return int(digits) + 2000 if len(digits) == 2 else int(digits)  # ’26
+
+    end_year = _year(m.group(6))
+    start_year = _year(m.group(3)) if m.group(3) else end_year
+    if start_month and end_month and start_month > end_month and not m.group(3):
+        start_year -= 1  # "28 Dec – 3 Jan 2027"
+    try:
+        start = date(start_year, start_month, int(m.group(1)))
+        end = date(end_year, end_month, int(m.group(4)))
+    except (TypeError, ValueError):
+        return None
+    if not 0 < (end - start).days <= 8:
+        return None
+    # Only a weekend start is an issue range. "30th Nov – 5th Dec" starts
+    # on a Monday: that is next week's Mass list in last Sunday's paper.
+    if start.weekday() not in (5, 6):
+        return None
+    # A Saturday vigil start is that weekend's Sunday paper.
+    return start + timedelta(days=1) if start.weekday() == 5 else start
+
+
 def _front_page_issue_dates(text: str) -> list[date]:
     """Every issue date in the first 40 front-page lines, any week."""
     found: list[date] = []
@@ -826,6 +870,11 @@ def _front_page_issue_dates(text: str) -> list[date]:
         parsed = _line_issue_date(line)
         if parsed is not None:
             found.append(parsed)
+        # A week range names its first day too: "29 Nov – 5 Dec 2026" is
+        # this Sunday's paper, not only 5 December's.
+        start = _issue_range_start(line)
+        if start is not None and start not in found:
+            found.append(start)
     if not found:
         for line in _nonempty_text_lines(text):
             if _KING_OF_UNIVERSE_HEADING_RE.fullmatch(line):
@@ -1868,6 +1917,22 @@ def reclassify_stale_downloaded_in_report(
                 actual_date = verdict.extracted_date.isoformat()
                 item["bulletin_date"] = actual_date
                 item["bulletin_date_uk"] = _format_issue_date(actual_date)
+            elif not item.get("bulletin_date") and pdf_path is not None:
+                # 03/12/2026: Carnlough's file name has no date, so its row
+                # had none although its front page prints "29th November
+                # 2026". Record a date only from the paper's own front page
+                # (not a later notice), and only inside this week.
+                printed, proof = saved_bulletin_issue_date(pdf_path, target=target, url=url or None)
+                if (
+                    printed is not None
+                    and proof == "front_page"
+                    and _pick_in_week([printed], target) is not None
+                ):
+                    from .utils import format_uk_date as _format_issue_date
+
+                    printed_date = printed.isoformat()
+                    item["bulletin_date"] = printed_date
+                    item["bulletin_date_uk"] = _format_issue_date(printed_date)
             kept.append(item)
             continue
 
