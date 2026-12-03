@@ -1,0 +1,145 @@
+name: Pick up parish uploads
+
+# GAMEPLAN G1 (03/12/2026). Parishes upload their newsletter at
+# https://www.parishpress.ie/upload/ with a private link; the Google Apps
+# Script receiver (uploader/apps_script/Code.gs) saves it to the
+# "Uploaded by parishes" folder of the Parish Press archive shared drive.
+# Every 30 minutes (or straight away when the receiver pings this workflow)
+# this re-harvests each diocese that has a new upload, one at a time like
+# late-pickup.yml, then hands the runs to the OCR queue. The harvest itself
+# reads the uploads (scripts/fetch_parish_uploads.sh + harvester/parish_uploads.py),
+# so the Sunday harvest uses them too even if this job never ran.
+# Needs the Drive secrets GDRIVE_SERVICE_ACCOUNT_JSON + GDRIVE_ARCHIVE_DRIVE_ID;
+# without them it stops green.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/parish-uploads-now.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: parish-uploads
+  cancel-in-progress: false
+
+jobs:
+  pickup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Check the Drive secrets are set
+        id: secrets
+        env:
+          SA: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          DRIVE: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
+        run: |
+          if [ -z "${SA}" ] || [ -z "${DRIVE}" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "### Parish uploads skipped: Drive secrets not set" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          ref: main
+
+      - name: List uploads and find dioceses to re-harvest
+        id: find
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          RCLONE_CONFIG_UPLOADS_TYPE: drive
+          RCLONE_CONFIG_UPLOADS_SCOPE: drive.readonly
+          RCLONE_CONFIG_UPLOADS_SERVICE_ACCOUNT_CREDENTIALS: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          RCLONE_CONFIG_UPLOADS_TEAM_DRIVE: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
+        run: |
+          set -euo pipefail
+          command -v rclone >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq rclone; }
+          if ! rclone lsf "uploads:" --dirs-only | grep -qx 'Uploaded by parishes/'; then
+            echo "count=0" >> "$GITHUB_OUTPUT"
+            echo "No 'Uploaded by parishes' folder yet."
+            exit 0
+          fi
+          rclone lsf "uploads:Uploaded by parishes" --files-only --max-age 3d > listing.txt
+          python3 scripts/parish_upload_pickup.py find listing.txt --new-out new-uploads.txt > dioceses.txt
+          echo "count=$(grep -c . dioceses.txt || true)" >> "$GITHUB_OUTPUT"
+          echo "new=$(grep -c . new-uploads.txt || true)" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Parish uploads"
+            echo "New uploads: $(grep -c . new-uploads.txt || true)"
+            sed 's/^/- /' new-uploads.txt
+            echo "Dioceses to re-harvest:"
+            sed 's/^/- /' dioceses.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Re-harvest each diocese in turn, then start OCR
+        id: harvest
+        if: steps.find.outputs.count != '0' && steps.find.outputs.count != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Never pile onto a full harvest or a late pickup: try again next time.
+          if gh run list --workflow harvest.yml --status in_progress --json displayTitle \
+               --jq '.[].displayTitle' | grep -qiE 'sunday-all-dioceses|full|harvest all'; then
+            echo "::notice::A full harvest is running; uploads wait for the next check."
+            echo "waited=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "$(gh run list --workflow late-pickup.yml --status in_progress --json databaseId --jq '.[].databaseId')" ]; then
+            echo "::notice::Late pickup is running; uploads wait for the next check."
+            echo "waited=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          : > runs.txt
+          while read -r diocese; do
+            [ -n "${diocese}" ] || continue
+            STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "Re-harvesting ${diocese} for parish uploads"
+            gh workflow run harvest.yml --ref main -f diocese="${diocese}" -f target_parish="" -f run_tests=false
+            run_id=""
+            for _ in $(seq 1 20); do
+              sleep 15
+              run_id="$(gh run list --workflow harvest.yml --event workflow_dispatch --created ">=${STARTED}" \
+                --json databaseId,displayTitle --jq "[.[] | select(.displayTitle | contains(\"${diocese}\"))][0].databaseId // empty")"
+              [ -n "${run_id}" ] && break
+            done
+            if [ -z "${run_id}" ]; then
+              echo "::warning::Could not find the harvest run for ${diocese}; moving on."
+              continue
+            fi
+            gh run watch "${run_id}" --interval 60 > /dev/null 2>&1 || true
+            conclusion="$(gh run view "${run_id}" --json conclusion --jq .conclusion)"
+            echo "${diocese} ${run_id} ${conclusion}" | tee -a runs.txt
+          done < dioceses.txt
+          ids="$(awk '$3 == "success" {printf "%s ", $2}' runs.txt)"
+          if [ -n "${ids}" ]; then
+            gh workflow run ocr-queue.yml --ref main -f harvest_run_ids="${ids}"
+            echo "OCR queued for harvest runs: ${ids}" | tee -a runs.txt
+          fi
+          { echo "### Upload re-harvests"; sed 's/^/- /' runs.txt; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remember the uploads picked up
+        if: steps.find.outputs.new != '0' && steps.find.outputs.new != '' && steps.harvest.outputs.waited != 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp new-uploads.txt /tmp/new-uploads.txt
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/parish_upload_pickup.py mark /tmp/new-uploads.txt
+            git add parishes/parish_uploads_seen.json
+            git commit -m "Parish uploads: $(grep -c . /tmp/new-uploads.txt) picked up [skip ci]" || exit 0
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 10))
+          done
+          exit 1

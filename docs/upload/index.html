@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<title>Upload your newsletter | Parish Press</title>
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="/assets/site.css" />
+<style>
+  .up-wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+  .up-wrap h1 { font-size: 1.6rem; margin: 8px 0 4px; }
+  .up-sub { color: var(--muted); margin: 0 0 18px; }
+  .up-panel { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+  .up-drop { display: block; border: 2px dashed var(--border); border-radius: 14px; padding: 26px 14px; text-align: center; cursor: pointer; }
+  .up-drop.over { border-color: var(--accent); }
+  .up-drop strong { display: block; font-size: 1.1rem; color: var(--accent); }
+  .up-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .up-files { list-style: none; padding: 0; margin: 14px 0 0; }
+  .up-files li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
+  .up-files img, .up-files .up-doc { width: 52px; height: 68px; object-fit: cover; border: 1px solid var(--border); border-radius: 6px; background: #fff; flex: none; }
+  .up-files .up-doc { display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; color: #b91c1c; }
+  .up-files .up-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: .95rem; }
+  .up-files button { min-width: 40px; min-height: 40px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 1rem; cursor: pointer; }
+  .up-publish { width: 100%; margin-top: 16px; padding: 14px; font-size: 1.1rem; font-weight: 700; border: 0; border-radius: 12px; background: var(--accent); color: #fff; cursor: pointer; }
+  .up-publish:disabled { opacity: .5; cursor: default; }
+  .up-msg { margin-top: 14px; padding: 12px; border-radius: 10px; display: none; }
+  .up-msg.show { display: block; }
+  .up-msg.ok { background: #dcfce7; color: #14532d; }
+  .up-msg.err { background: #fee2e2; color: #7f1d1d; }
+  .up-msg.info { background: var(--bg); border: 1px solid var(--border); }
+  .up-help { color: var(--muted); font-size: .95rem; }
+  .up-help li { margin-bottom: 6px; }
+  .up-status { font-size: .95rem; color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="up-wrap" style="padding-top:10px;padding-bottom:10px">
+    <a href="/" style="font-weight:700;text-decoration:none;color:var(--text)">Parish Press</a>
+  </div>
+</header>
+<main class="up-wrap">
+  <div id="up-nolink" hidden>
+    <h1>Upload your parish newsletter</h1>
+    <p>This page needs your parish's own private upload link. If you have one, open it again from where it was saved (email, bookmark or shortcut).</p>
+  </div>
+
+  <div id="up-main" hidden>
+    <h1 id="up-title">Upload this week's newsletter</h1>
+    <p class="up-sub" id="up-sub"></p>
+    <p class="up-status" id="up-check">Checking your link…</p>
+
+    <section class="up-panel">
+      <label class="up-drop" id="up-drop">
+        <strong>Choose your newsletter</strong>
+        A PDF, a Word document (.docx), or photos of each page
+        <input type="file" id="up-input" multiple accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+      </label>
+      <ul class="up-files" id="up-files"></ul>
+      <button type="button" class="up-publish" id="up-publish" disabled>Publish newsletter</button>
+      <div class="up-msg" id="up-msg" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="up-panel up-help">
+      <strong>Help</strong>
+      <ul>
+        <li>Photos are put together into one PDF, in the order shown. Use ↑ and ↓ to change the order and ⟳ to turn a photo.</li>
+        <li>Several PDFs are joined into one. A Word document is sent on its own.</li>
+        <li>Files up to 20 MB. Your newsletter appears on Parish Press within about an hour.</li>
+        <li>Uploaded the wrong file? Just upload the right one: the newest upload is used.</li>
+        <li>Keep this link private. Bookmark this page, or add it to your home screen, to find it next week.</li>
+      </ul>
+      <p id="up-current" hidden><a id="up-current-link" href="#" target="_blank" rel="noopener">See your parish on Parish Press</a></p>
+    </section>
+  </div>
+</main>
+<script src="/upload/config.js"></script>
+<script src="/assets/vendor/pdf-lib.min.js" defer></script>
+<script src="/assets/uploader.js" defer></script>
+</body>
+</html>

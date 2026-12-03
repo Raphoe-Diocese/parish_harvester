@@ -307,10 +307,26 @@ def main() -> int:
         loop = asyncio.new_event_loop()
         loop.set_exception_handler(_silence_playwright_shutdown)
         asyncio.set_event_loop(loop)
+        # Newsletters the parish uploaded itself this week win over the
+        # recipe (harvester/parish_uploads.py, GAMEPLAN G1).
+        from harvester.parish_uploads import take_uploaded_entries
+
+        entries_to_fetch, upload_results = take_uploaded_entries(entries, target, RAW_DIR)
         try:
-            results = loop.run_until_complete(fetch_all(entries, RAW_DIR, target))
+            results = (
+                loop.run_until_complete(fetch_all(entries_to_fetch, RAW_DIR, target))
+                if entries_to_fetch
+                else []
+            )
         finally:
             loop.close()
+        if upload_results:
+            # Keep the evidence-file order: the mega PDF follows it.
+            order = {e.key: i for i, e in enumerate(entries)}
+            results = sorted(
+                upload_results + list(results),
+                key=lambda r: order.get(r.key, len(order)),
+            )
         results = [reject_drive_folder_listing(r) for r in results]
 
         ok_count = sum(1 for r in results if r.status == "ok")

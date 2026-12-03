@@ -17,7 +17,8 @@ Killala, Armagh, Dromore). Only after that:
 
 1. the parish upload option (Frank's uploader, ported to this site — the
    secretary clicks a link, presses a button, the newsletter is on
-   parishpress.ie that week), then
+   parishpress.ie that week; **built 03/12, item G**, switched off until
+   Frank does `uploader/SETUP.md`), then
 2. outreach to parishes asking them to use it, and generated pages for the
    parishes that have no website (item F).
 
@@ -125,6 +126,34 @@ emails to parishes, dioceses, media or groups until Frank says so. Items
 14. Weekly "your newsletter by email" — needs a free mailing service; check
     zero-cost rule first (parked).
 15. Local media story (parked).
+
+### G. Parish uploader — parishes send their own newsletter (Frank, 03/12/2026)
+
+Frank's WordPress plugin (Parish Press Uploader 16.0.23: a secretary opens a
+private link, presses one button, the PDF/photo is on the site) rebuilt for
+the static site, zero cost. **Not to be offered to parishes until Frank
+says so** — first exhaust finding parishes' newsletters ourselves (E).
+
+1. **Built 03/12** — upload page `docs/upload/` (`docs/assets/uploader.js`,
+   noindex, not in sitemap; photos/PDFs joined into one PDF in the browser
+   with vendored pdf-lib), receiver = Google Apps Script web app on Frank's
+   nonprofit Google account (`uploader/apps_script/Code.gs`: per-parish HMAC
+   link codes, type check by first bytes, 20 MB, 12/hour per parish, link
+   replacement), files saved to "Uploaded by parishes" on the archive shared
+   drive. Harvest jobs copy the last 15 days (`scripts/fetch_parish_uploads.sh`)
+   and `harvester/parish_uploads.py` uses the newest upload of the week
+   (Monday before → Saturday after the Sunday) instead of the recipe; it then
+   goes through freshness, mega PDF, OCR, pages and the Drive archive as
+   usual. `parish-uploads.yml` re-harvests a diocese within 30 min of an
+   upload. Cloudflare R2 was ruled out (card needed, C2); a Worker would have
+   needed a new account plus a GitHub token.
+   **Waiting on Frank:** the 5 steps in `uploader/SETUP.md` (paste the
+   script, run setup, deploy as web app, send Claude the `/exec` URL for
+   `docs/upload/config.js`). Proof: a test upload for one parish appears in
+   "Uploaded by parishes", the pickup run re-harvests its diocese, and the
+   parish page shows it live.
+2. Later (with outreach): QR poster per parish (B11), "add to home screen"
+   shortcut, and the plugin's per-parish "latest bulletin" short link.
 
 ### C. Repo size — needs paring
 
@@ -266,14 +295,12 @@ listed. Design — smallest change, nothing moves until it is proved:
   Create Custom Token → Account · Cloudflare Pages · Edit). The next deploy
   creates the project itself. Proof: a parish PDF link on the live site
   opens from parishpress-files.pages.dev and the in-page viewer shows it.
-- **Uploader compatibility**: the parish uploader (Frank's WordPress
-  plugin, to be ported) can run as a free Cloudflare Worker on the same
-  account. Pages deploys replace the whole files site each time, so the
-  uploader must not write into `parishpress-files` directly; it hands the
-  file to GitHub (commit or Release asset under the parish key) so the
-  next harvest/deploy publishes it, and it can read `manifest.json` to
-  show the parish what is live now. Keep the `/parishes/<diocese>/<key>.pdf`
-  layout as the shared contract.
+- **Uploader compatibility**: the parish uploader was built 03/12 (item G)
+  as a Google Apps Script on the nonprofit Google account, not a Worker: no
+  extra account or GitHub token. It saves to the archive shared drive and
+  the next harvest/deploy publishes it, so it never writes into
+  `parishpress-files`. Keep the `/parishes/<diocese>/<key>.pdf` layout as
+  the shared contract.
 
 ### F. A generated page for every parish without its own website (Frank, 03/12/2026)
 

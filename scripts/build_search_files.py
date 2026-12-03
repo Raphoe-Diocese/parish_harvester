@@ -25,7 +25,8 @@ INCLUDE = (
     re.compile(r"^bulletins/[^/]+\.html$"),
     re.compile(r"^christmas/(?:[^/]+/)?index\.html$"),
 )
-DISALLOW = ("/audit/", "/discovery/", "/extension/", "/*.md$", "/embed-examples.html")
+# /upload/ is the parishes' private uploader (GAMEPLAN G1): never in search.
+DISALLOW = ("/audit/", "/discovery/", "/extension/", "/upload/", "/*.md$", "/embed-examples.html")
 _VERIFY = re.compile(r"^[A-Za-z0-9_-]{20,100}$")
 # Bing Webmaster Tools ownership (added 01/12/2026, account digitaladmin@).
 # Public by design — it is a meta tag on the home page. Do not remove.

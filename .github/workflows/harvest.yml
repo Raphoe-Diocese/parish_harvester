@@ -172,6 +172,14 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      # Newsletters parishes uploaded themselves (GAMEPLAN G1): main.py uses
+      # the newest one of the harvest week instead of the parish's recipe.
+      - name: Fetch parish uploads from Drive
+        env:
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          GDRIVE_ARCHIVE_DRIVE_ID: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
+        run: bash scripts/fetch_parish_uploads.sh
+
       - name: Run Bulletin Harvester
         id: harvest_run
         run: |
@@ -634,6 +642,14 @@ jobs:
           set -euo pipefail
           sudo apt-get update -y
           sudo apt-get install -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng
+
+      # Newsletters parishes uploaded themselves (GAMEPLAN G1): main.py uses
+      # the newest one of the harvest week instead of the parish's recipe.
+      - name: Fetch parish uploads from Drive
+        env:
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          GDRIVE_ARCHIVE_DRIVE_ID: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
+        run: bash scripts/fetch_parish_uploads.sh
 
       - name: Harvest one diocese
         id: harvest_run

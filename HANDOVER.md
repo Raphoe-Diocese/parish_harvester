@@ -209,6 +209,11 @@ Format:
 - Next: …
 ```
 
+### 03/12/2026 — Claude (parish uploader thread)
+- Did: Frank's WordPress uploader rebuilt for the static site (GAMEPLAN G1): `docs/upload/` page, Google Apps Script receiver `uploader/apps_script/Code.gs` saving to the archive shared drive, `harvester/parish_uploads.py` hook in `main.py` (upload of the week beats the recipe), `scripts/fetch_parish_uploads.sh` in both harvest jobs, `parish-uploads.yml` pickup every 30 min, `/upload/` kept out of search. Tests: `tests/test_parish_uploads.py`; receiver checked in a mock run, page checked in Chromium.
+- Proved live: not yet. Nothing happens until Frank does `uploader/SETUP.md` (no secrets needed beyond the Drive ones he already set).
+- Next: put Frank's `/exec` URL in `docs/upload/config.js`, do one test upload for a Raphoe parish, check the re-harvest and the live page. No links go to parishes until Frank says so.
+
 ### 03/12/2026 — Claude (gameplan / GoatCounter / Cloudflare thread)
 - Did: GAMEPLAN gets Frank's "find first, ask later" priority, item F (generated pages for parishes without a website, plan only until Frank shows his examples) and the Cloudflare Pages PDF plan in C2. Built `scripts/offload_pdfs.py` + deploy step "Serve PDFs from Cloudflare Pages (free)", off until the two Cloudflare secrets exist. weekly-stats.yml accepts other GoatCounter token secret names; reports say why a read failed (HTTP status).
 - Proved: weekly-stats run 47105638627 (before the fix) still had no GOATCOUNTER_API_TOKEN, so Frank's secret has another name; Search Console now returns an HTTP error (service account not yet a user of the property).

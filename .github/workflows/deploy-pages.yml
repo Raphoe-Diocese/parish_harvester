@@ -381,6 +381,11 @@ jobs:
       - name: Add Christmas pages, page titles and share button
         run: python3 scripts/enrich_site.py _site parishes/parish_status.json
 
+      # Parish uploader page (GAMEPLAN G1): this week's parish list, so the
+      # page can greet the parish by name and link its newsletter page.
+      - name: Refresh the uploader's parish list
+        run: python3 scripts/build_upload_parish_list.py _site parishes/parish_status.json
+
       # Search engines (GAMEPLAN A3): sitemap.xml + robots.txt, and the Google
       # Search Console tag on the home page when repo variable
       # GOOGLE_SITE_VERIFICATION holds the content="…" value Google gives.
