@@ -1,10 +1,10 @@
-# Harvest cork_and_ross — run 47100642234
+# Harvest cork_and_ross — run 47212004873
 
 - Title: Harvest cork_and_ross
-- Event: workflow_dispatch · branch main · commit fd9b1db2
-- Started: 2026-12-03T11:55:56Z · updated: 2026-12-03T12:06:18Z
+- Event: workflow_dispatch · branch main · commit 208a60ef
+- Started: 2026-12-03T21:56:21Z · updated: 2026-12-03T22:06:32Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47100642234
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47212004873
 
 ## Jobs
 
