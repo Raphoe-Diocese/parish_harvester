@@ -328,6 +328,14 @@ def main() -> int:
                 key=lambda r: order.get(r.key, len(order)),
             )
         results = [reject_drive_folder_listing(r) for r in results]
+        if not target_parish_key:
+            # A re-run in the same week must never drop a parish that already
+            # has this week's newsletter (03/12/2026: a Thursday re-run lost 18).
+            from harvester.keep_this_week import keep_this_weeks_good
+
+            kept = keep_this_weeks_good(results, target, RAW_DIR)
+            if kept:
+                print(f"  📌 Kept this week's newsletter for {len(kept)} parish(es) whose re-run failed: {', '.join(kept)}")
 
         ok_count = sum(1 for r in results if r.status == "ok")
         html_count = sum(1 for r in results if r.status == "html_link")
