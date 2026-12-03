@@ -1,10 +1,10 @@
-# Run tests — run 47118506478
+# Run tests — run 47118540599
 
-- Title: HANDOVER: section 0 start-here handover for a colleague (03/12)
-- Event: push · branch main · commit 5218dc84
-- Started: 2026-12-03T13:42:21Z · updated: 2026-12-03T13:42:35Z
+- Title: Dublin: Rush, Holy Family Killothegrange (weekly bulletin posts) and …
+- Event: push · branch main · commit 44ef2c26
+- Started: 2026-12-03T13:42:33Z · updated: 2026-12-03T13:42:51Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47118506478
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47118540599
 
 ## Jobs
 
