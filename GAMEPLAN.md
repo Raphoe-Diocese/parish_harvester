@@ -299,6 +299,16 @@ listed. Design — smallest change, nothing moves until it is proved:
   Create Custom Token → Account · Cloudflare Pages · Edit). The next deploy
   creates the project itself. Proof: a parish PDF link on the live site
   opens from parishpress-files.pages.dev and the in-page viewer shows it.
+- **LIVE 03/12/2026 13:37** (deploy 47117124344): Frank added both secrets;
+  440 PDFs (356 MB) moved to parishpress-files.pages.dev, 4,552 links
+  repointed. Dublin's mega PDF (now 38.6 MB) stays on GitHub Pages. Proved by
+  `live-pdf-check.yml` run 47117834495: Raphoe diocese page and Ardara parish
+  page load their PDFs from Cloudflare in Chromium ("PDF fully loaded — 31 /
+  4 pages"), no console errors, CORS `*`. Note: pages.dev answers Range
+  requests with a full 200, so the viewer's Range path (files > 24 MiB) must
+  not be used for Cloudflare files; it isn't today (those stay on GitHub).
+  Next: `files.parishpress.ie` CNAME (optional), split mega PDFs so Dublin
+  moves too.
 - **Uploader compatibility**: the parish uploader was built 03/12 (item G)
   as a Google Apps Script on the nonprofit Google account, not a Worker: no
   extra account or GitHub token. It saves to the archive shared drive and
