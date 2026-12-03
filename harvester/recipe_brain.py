@@ -723,7 +723,10 @@ def load_skip_recipes(recipes_dir: Path | None = None) -> list[dict[str, Any]]:
             continue
         if data.get("skip") is not True:
             continue
-        if data.get("alias_of"):
+        if data.get("alias_of") or data.get("duplicate_of"):
+            # A duplicate is skipped on purpose (wrong diocese, same parish
+            # harvested elsewhere). Proving its file is live is no reason to
+            # switch it back on.
             continue
         data["_path"] = str(path)
         rows.append(data)
