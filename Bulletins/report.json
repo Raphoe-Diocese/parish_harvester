@@ -5676,7 +5676,9 @@
       "last_pdf_sha256": "67c7e5e8c76f5b9739628fa75eab2065f69e07f69f943b59a869d71b7156de15",
       "last_pdf_week": "2026-11-29",
       "last_pdf_text_sha256": "deb297cb49d4029d56d5c2aa5b6bd9c227cdf42e488664224c931fa2b3801aa7",
-      "last_tested_at": "2026-12-03T01:08:39+00:00"
+      "last_tested_at": "2026-12-03T01:08:39+00:00",
+      "bulletin_date": "2026-11-29",
+      "bulletin_date_uk": "29/11/2026"
     },
     {
       "parish": "ballyclareballygowan",
@@ -5817,7 +5819,9 @@
       "last_pdf_sha256": "2b50ec6476a68dade8f862d9cd6dfd6bfedca8c5fd10fc680f0719eb7e328bf2",
       "last_pdf_week": "2026-11-29",
       "last_pdf_text_sha256": "c12784418ddbbf2115d0459730fca40acf9bffc68e00b919bcaa2c19e0e40e47",
-      "last_tested_at": "2026-12-03T01:08:39+00:00"
+      "last_tested_at": "2026-12-03T01:08:39+00:00",
+      "bulletin_date": "2026-11-29",
+      "bulletin_date_uk": "29/11/2026"
     },
     {
       "parish": "loughshoreparishes",
@@ -5990,7 +5994,9 @@
       "last_pdf_sha256": "67c7e5e8c76f5b9739628fa75eab2065f69e07f69f943b59a869d71b7156de15",
       "last_pdf_week": "2026-11-29",
       "last_pdf_text_sha256": "deb297cb49d4029d56d5c2aa5b6bd9c227cdf42e488664224c931fa2b3801aa7",
-      "last_tested_at": "2026-12-03T01:08:39+00:00"
+      "last_tested_at": "2026-12-03T01:08:39+00:00",
+      "bulletin_date": "2026-11-29",
+      "bulletin_date_uk": "29/11/2026"
     },
     {
       "parish": "stagnesbelfast",
@@ -9187,24 +9193,6 @@
         "recipe_total_timeout_s": null,
         "step_count": 1,
         "recipe_path": "parishes/recipes/ferns/duncannon.json",
-        "recipe_recorded_date": "2026-10-02",
-        "last_step_action": "goto",
-        "failure_stage": "error"
-      }
-    },
-    {
-      "parish": "enniscorthystaidans",
-      "display_name": "Enniscorthy St Aidans",
-      "url": "https://ferns.ie/enniscorthy-st-aidans/",
-      "error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
-      "diagnosis": {
-        "total_timeout_s": 190,
-        "navigation_timeout_ms": 40000,
-        "observed_load_ms": null,
-        "recipe_timeout_ms": null,
-        "recipe_total_timeout_s": null,
-        "step_count": 1,
-        "recipe_path": "parishes/recipes/ferns/enniscorthystaidans.json",
         "recipe_recorded_date": "2026-10-02",
         "last_step_action": "goto",
         "failure_stage": "error"
@@ -13546,6 +13534,18 @@
       "bulletin_date": "2017-04-02",
       "bulletin_date_uk": "02/04/2017",
       "last_tested_at": "2026-12-03T01:08:39+00:00"
+    },
+    {
+      "parish": "enniscorthystaidans",
+      "display_name": "Enniscorthy St Aidans",
+      "url": "https://www.staidanscathedral.ie/current-newsletter/",
+      "reason": "date_behind_of_target",
+      "retry_strategy": "manual_review",
+      "error": "Stale bulletin rejected for mega PDF (bulletin date 2026-11-15, date_behind_of_target)",
+      "file": "enniscorthystaidans.pdf",
+      "bulletin_date": "2026-11-15",
+      "bulletin_date_uk": "15/11/2026",
+      "last_tested_at": "2026-12-03T12:00:23+00:00"
     }
   ],
   "shared_bulletin_coverage": [
@@ -13707,10 +13707,10 @@
     "downloaded": 444,
     "html_links": 0,
     "skipped": 337,
-    "failed": 375,
-    "stale_rejected": 153
+    "failed": 374,
+    "stale_rejected": 154
   },
-  "last_patched_at": "2026-12-03T01:08:39+00:00",
+  "last_patched_at": "2026-12-03T12:00:23+00:00",
   "shared_download_aliases": [
     {
       "alias": "grangepark",
