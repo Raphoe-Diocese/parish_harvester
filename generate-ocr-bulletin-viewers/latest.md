@@ -1,10 +1,10 @@
-# Generate OCR bulletin viewers — run 47006919742
+# Generate OCR bulletin viewers — run 47008181725
 
 - Title: Generate OCR bulletin viewers
-- Event: workflow_run · branch main · commit bdb820c1
-- Started: 2026-12-03T00:53:04Z · updated: 2026-12-03T00:59:35Z
+- Event: workflow_run · branch main · commit 361b2ac2
+- Started: 2026-12-03T01:02:22Z · updated: 2026-12-03T01:08:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47006919742
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47008181725
 
 ## Jobs
 
@@ -12,4 +12,4 @@
 
 ## Warnings and errors (1)
 
-- **warning**: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4.1.3, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+- **notice**: Harvest run 47007620219 has no mega PDF artefact (single-parish test or failed stitch). Existing viewers were kept.
