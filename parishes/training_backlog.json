@@ -2,15 +2,17 @@
   "generated_at": "2026-12-03",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 444,
+    "downloaded": 447,
     "html_links": 0,
     "skipped": 337,
     "failed": 374,
-    "stale_rejected": 154
+    "stale_rejected": 151,
+    "future_dated_rejected": 1,
+    "duplicate_page_rejected": 5
   },
   "action_counts": {
-    "ok": 522,
-    "skip": 723,
+    "ok": 519,
+    "skip": 726,
     "mark_inactive": 13,
     "retrain_image": 1,
     "investigate": 34
@@ -94,7 +96,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -123,8 +125,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "investigate",
-      "suggested_reason": ""
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "abbeylara",
@@ -6015,10 +6017,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: HTTP-scrape listing http://bandonparish.ie/bulletin/ \u2014 no dated bulletin PDF matching ['bulletin-'] (not a selector problem; parish may not have posted)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: HTTP-scrape listing http://bandonparish.ie/bulletin/ \u2014 no dated bulletin PDF matching ['bulletin-'] (not a selector problem; parish may no"
     },
     {
       "parish_key": "bangorparish",
@@ -6882,10 +6884,10 @@
       "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Too many pages: 10 pages (max 4)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Too many pages: 10 pages (max 4)"
     },
     {
       "parish_key": "blackwater",
@@ -15544,7 +15546,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15571,8 +15573,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "dromara",
@@ -17803,32 +17805,27 @@
       "diocese": "ferns",
       "recipe_file": "parishes/recipes/ferns/enniscorthystaidans.json",
       "recipe": {
-        "start_url": "https://www.staidanscathedral.ie/current-newsletter/",
-        "site_type": "permanent_redirect_document",
-        "playbook_type": "direct_download",
-        "status": "",
-        "skip": false,
+        "start_url": "https://ferns.ie/enniscorthy-st-aidans/",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
-        "operator_notes": [
-          "03/12/2026: was link_only on the Ferns card (https://ferns.ie/enniscorthy-st-aidans/). The cathedral site's /current-newsletter/ redirects to the current PDF (site look 03/12: Newsletter-15th-November-2026.pdf, 957878 bytes application/pdf). Same pattern as Blackrock /current-newsletter/.",
-          "Old skip reason: No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
-        ],
-        "do_not": [
-          "Do not pin the dated upload the redirect points at."
-        ],
-        "recorded_date": "2026-12-03"
+        "has_terminal": false,
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-02"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://ferns.ie/diocese-of-ferns-parishes/",
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official Ferns row / kitchen-sink still open. Do not invent Facebook PDFs."
     },
     {
       "parish_key": "enniscorthystsenans",
@@ -19998,10 +19995,10 @@
       "learned_pattern": "Parishes Together prefix-DD-MM-YY.pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Predicted dated PDF URL(s) from https://parishestogether.ie/images/newsletters/Glounthaune-8-11-26.pdf for 2026-11-29 did not resolve to a real file (listing page was not opened)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Predicted dated PDF URL(s) from https://parishestogether.ie/images/newsletters/Glounthaune-8-11-26.pdf for 2026-11-29 did not resolve to a"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "glynn",
@@ -34970,8 +34967,8 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "unknown",
+      "last_error": "",
       "suggested_action": "skip",
       "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
