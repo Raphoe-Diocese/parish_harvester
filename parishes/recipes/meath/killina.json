@@ -2,18 +2,37 @@
   "parish_key": "killina",
   "display_name": "Killina",
   "diocese": "meath",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+  "recorded_date": "2026-12-03",
+  "start_url": "https://rahanparish.ie/current-newsletter/",
+  "site_type": "wp_json_newest_media",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.dioceseofmeath.ie/map-of-parishes"
+      "url": "https://rahanparish.ie/current-newsletter/"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "Sunday",
+    "Newsletter"
+  ],
+  "href_skip_patterns": [
+    "png"
+  ],
+  "timeout_ms": 45000,
+  "total_timeout_s": 150,
+  "weeks_ahead": 1,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "status": "active",
+  "operator_notes": [
+    "Scanner 03/12/2026 proved rahanparish.ie/wp-content/uploads/2026/11/First-Sunday-of-Advent-29th-November-2026-1.pdf (Rahan, Mucklagh and The Island; Killina church).",
+    "Was a diocese-directory placeholder (link_only) before 03/12/2026."
+  ],
+  "do_not": [
+    "Do not pin the dated filename.",
+    "Do not harvest Facebook."
+  ]
 }

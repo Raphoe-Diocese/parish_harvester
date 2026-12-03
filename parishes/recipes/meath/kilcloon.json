@@ -2,18 +2,37 @@
   "parish_key": "kilcloon",
   "display_name": "Kilcloon",
   "diocese": "meath",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+  "recorded_date": "2026-12-03",
+  "start_url": "https://kilcloonparish.ie/newsletters/",
+  "site_type": "wp_json_newest_media",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.dioceseofmeath.ie/map-of-parishes"
+      "url": "https://kilcloonparish.ie/newsletters/"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "Bulletin",
+    "Newsletter"
+  ],
+  "href_skip_patterns": [
+    "png"
+  ],
+  "timeout_ms": 45000,
+  "total_timeout_s": 150,
+  "weeks_ahead": 1,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "status": "active",
+  "operator_notes": [
+    "Hand web search 03/12/2026: WP site, PDFs named Bulletin-DD.MM.YY.pdf; newest seen 29/11/2026.",
+    "Was a diocese-directory placeholder (link_only) before 03/12/2026."
+  ],
+  "do_not": [
+    "Do not pin the dated filename.",
+    "Do not harvest Facebook."
+  ]
 }
