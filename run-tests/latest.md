@@ -1,15 +1,15 @@
-# Run tests — run 47112418355
+# Run tests — run 47112670287
 
-- Title: weekly-stats: GoatCounter start/end as full date-times; failed reads …
-- Event: push · branch main · commit b9f6eefd
-- Started: 2026-12-03T13:07:17Z · updated: 2026-12-03T13:08:52Z
+- Title: GAMEPLAN/HANDOVER: GoatCounter weekly stats proved
+- Event: push · branch main · commit a536c9a2
+- Started: 2026-12-03T13:08:49Z · updated: 2026-12-03T13:10:12Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47112418355
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47112670287
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/setup-python@v6': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
