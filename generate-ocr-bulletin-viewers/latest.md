@@ -1,10 +1,10 @@
-# Generate OCR bulletin viewers — run 47004275218
+# Generate OCR bulletin viewers — run 47004447955
 
 - Title: Generate OCR bulletin viewers
-- Event: workflow_run · branch main · commit e055c1a6
-- Started: 2026-12-03T00:33:40Z · updated: 2026-12-03T00:35:18Z
+- Event: workflow_run · branch main · commit 42088f0f
+- Started: 2026-12-03T00:34:56Z · updated: 2026-12-03T00:36:42Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47004275218
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47004447955
 
 ## Jobs
 
@@ -12,4 +12,4 @@
 
 ## Warnings and errors (1)
 
-- **notice**: Harvest run 47003691693 has no mega PDF artefact (single-parish test or failed stitch). Existing viewers were kept.
+- **notice**: Harvest run 47003742745 has no mega PDF artefact (single-parish test or failed stitch). Existing viewers were kept.
