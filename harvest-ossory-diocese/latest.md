@@ -1,10 +1,10 @@
-# Harvest ossory_diocese — run 46996586799
+# Harvest ossory_diocese — run 47112708495
 
 - Title: Harvest ossory_diocese
-- Event: workflow_dispatch · branch main · commit 7cd59c60
-- Started: 2026-12-02T23:39:26Z · updated: 2026-12-02T23:46:57Z
+- Event: workflow_dispatch · branch main · commit a536c9a2
+- Started: 2026-12-03T13:09:03Z · updated: 2026-12-03T13:29:15Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46996586799
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47112708495
 
 ## Jobs
 
