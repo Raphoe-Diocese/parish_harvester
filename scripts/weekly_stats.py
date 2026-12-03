@@ -25,7 +25,8 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
-from urllib.parse import quote, urlencode
+from urllib.error import HTTPError
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 DEFAULT_GSC_SITE = "https://www.parishpress.ie/"
@@ -36,14 +37,21 @@ GetJson = Callable[[str, dict], object]
 
 def http_get_json(url: str, headers: dict) -> object:
     request = Request(url, headers={"User-Agent": "ParishPress-WeeklyStats/1.0", **headers})
-    with urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+    try:
+        with urlopen(request, timeout=30) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        # Say which call failed and what the server said (never the token).
+        body = exc.read(300).decode("utf-8", "replace").replace("\n", " ").strip()
+        exc.msg = f"{urlsplit(url).path}: {body}"
+        raise
 
 
 def _why(exc: Exception) -> str:
     """Short reason for a failed read: the exception name plus any HTTP status."""
     status = getattr(exc, "code", None) or getattr(getattr(exc, "response", None), "status_code", None)
-    return f"{type(exc).__name__} {status}" if status else type(exc).__name__
+    detail = f" ({exc.msg})" if isinstance(exc, HTTPError) and exc.msg else ""
+    return f"{type(exc).__name__} {status}{detail}" if status else type(exc).__name__
 
 
 def week_bounds(end: date) -> tuple[date, date]:
@@ -61,7 +69,12 @@ def _pct(now: int, before: int) -> str:
 def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson) -> dict:
     base = f"https://{code}.goatcounter.com/api/v0"
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-    span = urlencode({"start": start.isoformat(), "end": end.isoformat()})
+    # The API wants full date-times rounded to the hour; end is exclusive
+    # midnight after the last day.
+    span = urlencode({
+        "start": f"{start.isoformat()}T00:00:00Z",
+        "end": f"{(end + timedelta(days=1)).isoformat()}T00:00:00Z",
+    })
     total = get(f"{base}/stats/total?{span}", headers)
     hits_payload = get(f"{base}/stats/hits?{span}&limit=100", headers)
     hits = hits_payload.get("hits", []) if isinstance(hits_payload, dict) else []
