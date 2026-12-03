@@ -1,19 +1,39 @@
 {
+  "version": 2,
   "parish_key": "ardeeandcollon",
   "display_name": "Ardee & Collon",
   "diocese": "armagh",
-  "recorded_date": "2026-09-29",
-  "start_url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=8",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official card / search is Facebook-only \u2014 cannot scrape Facebook (checked 29/09/2026).",
+  "start_url": "https://churchmedia.tv/church-of-the-nativity-of-our-lady",
+  "site_type": "churchmedia_newsletter",
+  "playbook_type": "churchmedia_latest_newsletter",
+  "churchmedia_slug": "church-of-the-nativity-of-our-lady",
+  "recorded_date": "2026-12-03",
+  "max_bulletin_pages": 8,
+  "timeout_ms": 90000,
+  "total_timeout_s": 180,
+  "navigation_wait_until": "domcontentloaded",
   "steps": [
     {
-      "action": "goto",
-      "url": "https://www.armagharchdiocese.org/parishes/parish-details/?page=ddb_parish_details&parishID=8"
+      "action": "click",
+      "selector": "a[href*='/newsletter/'][href*='church-of-the-nativity-of-our-lady.pdf']",
+      "text": "View Our Latest Newsletter",
+      "pick_strategy": "first_match",
+      "fallback_selectors": [
+        "a[href*='churchmedia.tv/newsletter/'][href*='.pdf']",
+        "a[href*='newsletter'][href*='.pdf']"
+      ]
+    },
+    {
+      "action": "download",
+      "url_pattern": "*.pdf"
     }
   ],
-  "version": 1
+  "operator_notes": [
+    "Weekly 'PARISH of ARDEE-COLLON' newsletter is the churchmedia.tv 'View Our Latest Newsletter' on Church of the Nativity of Our Lady, Ardee (found 02/12/2026; parish otherwise Facebook-only).",
+    "GET /api/getChannelAbout?slug=church-of-the-nativity-of-our-lady -> data.newsletter_url. Token and ?cb= change every upload; never pin them."
+  ],
+  "do_not": [
+    "Do not pin churchmedia /newsletter/<token>.<slug>.pdf?cb=...",
+    "Do not scrape Facebook."
+  ]
 }
