@@ -10,7 +10,7 @@ both read it to know what you have done.
 
 ---
 
-## 0. START HERE — handover of 03/12/2026 (13:50 Irish time)
+## 0. START HERE — handover of 03/12/2026 (updated 19:45 Irish time)
 
 Frank may run out of Claude credits soon. This section is for whoever picks
 up next (a person or another AI agent). Everything below it is background;
@@ -29,18 +29,26 @@ sections 3–6 are a 02/12 snapshot and are superseded by this one.
 - Facebook-only parishes (~40): **parked by Frank. Don't re-propose** browser
   saving or Facebook widgets. Never scrape Facebook.
 
-### Where things stand (harvest week 29/11/2026, `parishes/parish_status.json` 03/12 13:36)
+### Where things stand (harvest week 29/11/2026, `parishes/parish_status.json` 03/12 19:29 UTC)
 | | |
 |---|---|
 | Parishes tracked | 1,312 |
-| Found this week (`ok`) | **441** (was 349 on 02/12); ~409 were on the live site at the 03/12 morning survey |
-| Stale (old bulletin) | 142 (most: Cashel 42, Dublin 15, Kerry 13) |
-| Failed | 387 · Skipped/parked 337 · Disabled 5 |
+| Found this week (`ok`) | **460** (441 at 13:36, 349 on 02/12) |
+| Stale (old bulletin) | 112 (most: Dublin 16, Kerry 13, Down & Connor 13) |
+| Failed | 399 · Skipped/parked 336 · Disabled 5 |
 
-Late pickups are still re-harvesting dioceses to push ~48 more `ok` parishes
-onto the live pages (a single-parish test harvest does **not** rebuild the
-diocese page; only a diocese harvest / late pickup does). Check the next
-Deploy run and the live diocese pages.
+- A same-week re-harvest now **keeps** a parish's accepted newsletter instead
+  of dropping it (a9f7c6f, f7f7ec1). With that fix in, ~45 more parishes are
+  reaching the live pages tonight through late pickups. A single-parish test
+  harvest does **not** rebuild the diocese page; only a diocese harvest / late
+  pickup does. Check the next Deploy run and the live diocese pages.
+- All 448 parishes with no known website were web-searched on 03/12; 17 of
+  them now have this week's newsletter (`parishes/found_websites.json`, new
+  recipes e.g. 2e9c098, e32a455).
+- **Mayo**: Mayo County Council's page https://www.mayo.ie/en-ie/parish-newsletters
+  carries 20 parishes' newsletters but runs about a week behind, so each
+  parish's own site is being hunted first (site look ef4cf7c). Use mayo.ie only
+  as a fallback.
 
 ### Priority 1 (Frank, 03/12): get the absolute maximum number of bulletins
 Work these pools in this order (survey report:
@@ -52,9 +60,9 @@ https://claude.ai/artifact/GvJEaVRupuTQdd2FPfe3P8):
    were hand-found by web search on 03/12 (`parishes/found_websites.json`,
    commits 1ca4288, a28a81f) and the scanner swept them (4709da1): turn the
    finds into recipes, test, then late-pickup the diocese.
-2. **337 parked/unknown (`skipped`)** — 296 of them last tested before
+2. **336 parked/unknown (`skipped`)** — 296 of them last tested before
    November, so retest them; many will just work now.
-3. **142 stale** — mostly Cashel, Dublin, Kerry (and Galway): recipe points
+3. **112 stale** — mostly Dublin, Kerry, Down & Connor (and Galway): recipe points
    at an old file or the site moved.
 Tools (all run on GitHub, the cloud container can't reach parish sites):
 push `.github/site-look.txt`, `.github/batch-discovery-now.txt`,
@@ -75,21 +83,29 @@ fetch was too strict).
   https://parishpress-files.pages.dev and repointed 4,552 links; HTML stays on
   GitHub Pages. `live-pdf-check.yml` (abacde8) run 47117834495 **passed**
   (PDFs load from the Cloudflare files site). Watch the next Sunday deploy.
-- Tests: 1,450 passed locally at handover. CI run 47114708222 (13:20 UTC) had
+- **Google Search Console stats**: Frank enabled the Search Console API in
+  Google Cloud project parish-press (724337934493); Google search figures now
+  flow into the Monday report (week to 02/12: 282 clicks, 14,303 impressions;
+  d2684a4).
+- **Parish uploader** (GAMEPLAN G): Frank set up the Apps Script on
+  digitaladmin@ (archive shared drive id 0AMAcHPJZZPKVUk9PVA, setup "Ready",
+  deployed as a web app); its `/exec` URL is in `docs/upload/config.js`
+  (49ea7d7), with `uploader-check.yml` as a probe. Next: one test upload for a
+  Raphoe parish, then check the re-harvest and live page. **Links are NOT
+  handed out to parishes** — outreach stays parked until Frank says so.
+- **Archive to Google Drive**: job `archive-to-drive.yml`, layout Diocese > Parish > dated newsletter + text.
+- Tests: 1,450 passed locally at 13:50. CI run 47114708222 (13:20 UTC) had
   4 failures in `tests/test_vision_reader_limits.py` that pass on current
   main; confirm the next "Run tests" run is green.
 
 ### Open — waiting on Frank (don't build further until he answers)
 | Item | What Frank needs to do / decide |
 |---|---|
-| Search Console stats | Service account archive-bot@parish-press.iam.gserviceaccount.com is added as a Restricted user. Frank still has to **Enable the Search Console API** in Google Cloud project 724337934493. Then re-run `weekly-stats.yml`. |
-| Parish uploader (GAMEPLAN G) | Built, switched off. Frank does the 5 steps in `uploader/SETUP.md` and sends the `/exec` URL → put it in `docs/upload/config.js`, test with one Raphoe parish. **No links to parishes** (outreach parked). |
-| Reader email alerts | Recommended: one Google Group per diocese in Frank's nonprofit Workspace (plan: https://claude.ai/artifact/UHL6CqsoNrFJtTcsU6inC3). Waiting on Frank's pick. DNS is at Blacknight; parishpress.ie has no email today, so Google MX/SPF/DKIM can be added freely. Subscriber lists must never be committed (repo is public). |
+| Reader email alerts (pick a route) | Recommended: one Google Group per diocese in Frank's nonprofit Workspace (plan: https://claude.ai/artifact/UHL6CqsoNrFJtTcsU6inC3). Waiting on Frank's pick. DNS is at Blacknight; parishpress.ie has no email today, so Google MX/SPF/DKIM can be added freely. Subscriber lists must never be committed (repo is public). |
 | Pages for parishes without a website (GAMEPLAN F) | Plan only; waiting on Frank's example pages. |
 | Rename "mega bulletin" → "Diocesan Weekly" | Waiting on Frank's yes. |
 | Parish Trainer list | ~4–5 parishes need Frank in the trainer (Monasterboice, Charleville, Lucan South, Doonbeg so far). |
 | Repo history clean-up (GAMEPLAN C) | Needs a date from Frank (rewrites history; `.git` ≈1.2 GB). |
-| Archive to Google Drive | Chosen 02/12; layout Diocese > Parish > dated newsletter + text. Job built (`archive-to-drive.yml`). |
 
 ### Background work that keeps itself going
 Sunday harvest (`harvest.yml`) → late pickup → OCR queue → deploy, all on
@@ -301,6 +317,9 @@ Format:
 - Broke / unsure: …
 - Next: …
 ```
+
+### 03/12/2026 (19:45) — Claude (handover thread)
+- Did: section 0 refreshed: 460 ok, keep-this-week fix, 448 no-website parishes searched (17 found), Mayo council page caveat, Search Console stats and uploader receiver now on; "waiting on Frank" table trimmed to five items.
 
 ### 03/12/2026 (13:50) — Claude (handover thread)
 - Did: section 0 "START HERE" at the top of this file: Frank's rules, counts (441 ok / 1,312), priority pools, what is switched on, what waits on Frank.
