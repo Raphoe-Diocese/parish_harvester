@@ -1,10 +1,10 @@
-# Recipe Brain hub scan — run 46877312664
+# Recipe Brain hub scan — run 47029008459
 
 - Title: Recipe Brain hub scan
-- Event: workflow_dispatch · branch main · commit 5f14f6a1
-- Started: 2026-12-02T12:03:37Z · updated: 2026-12-02T12:23:25Z
+- Event: schedule · branch main · commit ef26d6ef
+- Started: 2026-12-03T03:37:00Z · updated: 2026-12-03T03:56:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46877312664
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47029008459
 
 ## Jobs
 
@@ -12,4 +12,4 @@
 
 ## Warnings and errors (1)
 
-- **warning**: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+- **warning**: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
