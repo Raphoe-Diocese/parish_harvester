@@ -1,15 +1,15 @@
-# Run tests — run 47114445349
+# Run tests — run 47114480558
 
-- Title: weekly-stats: show Google's error message when Search Console refuses
-- Event: push · branch main · commit 520dd4e3
-- Started: 2026-12-03T13:19:12Z · updated: 2026-12-03T13:19:29Z
+- Title: Found websites: 20 more parish newsletter pages and leads from web se…
+- Event: push · branch main · commit a28a81fb
+- Started: 2026-12-03T13:19:26Z · updated: 2026-12-03T13:20:47Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47114445349
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47114480558
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
