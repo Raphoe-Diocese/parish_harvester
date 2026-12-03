@@ -3,17 +3,31 @@
   "display_name": "Larkhill, Whitehall and Santry",
   "diocese": "dublin",
   "recorded_date": "2026-10-03",
-  "start_url": "https://www.whitehall.dublindiocese.ie",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "start_url": "https://holychildnativity.ie/",
+  "site_type": "http_scrape_newest_pdf",
+  "status": "active",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.whitehall.dublindiocese.ie"
+      "url": "https://holychildnativity.ie/"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "/newsletters/"
+  ],
+  "href_skip_patterns": [
+    "Privacy",
+    "Safeguarding"
+  ],
+  "max_bulletin_pages": 12,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "03/12/2026: scanner proved holychildnativity.ie/wp-content/uploads/newsletters/2026/11/Newsletter29.11.26.pdf (Holy Child / Nativity, Larkhill-Whitehall-Santry). Was a diocese placeholder."
+  ]
 }

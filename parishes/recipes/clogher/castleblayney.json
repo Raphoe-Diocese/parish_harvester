@@ -1,12 +1,12 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "castleblayney",
   "display_name": "Castleblayney (Muckno, includes Clontibret)",
   "diocese": "clogher",
-  "start_url": "https://mucknoparish.ie/category/weekly-bulletin/",
-  "site_type": "http_scrape_newest_pdf",
+  "start_url": "https://www.mucknoparish.ie/",
+  "site_type": "wp_json_newest_media",
   "href_patterns": [
-    "clontibret-muckno-bulletin"
+    "Muckno-Bulletin"
   ],
   "post_slug_patterns": [
     "/202"
@@ -18,10 +18,11 @@
   "steps": [
     {
       "action": "goto",
-      "url": "https://mucknoparish.ie/category/weekly-bulletin/"
+      "url": "https://www.mucknoparish.ie/"
     }
   ],
   "operator_notes": [
+    "03/12/2026: category page had no matching PDF link. Scanner proved wp-content/uploads/2026/11/F-Clontibret-Muckno-Bulletin-29th-Nov-2026.pdf, so read the WordPress media list.",
     "Joint Castleblayney / Clontibret bulletin. Re-proved 23/08/2026: https://mucknoparish.ie/wp-content/uploads/2020/09/F-Clontibret-Muckno-Bulletin-23rd-AUG-2026.pdf is HTTP 200, application/pdf, 676682 bytes. Filename date is 23rd AUG 2026.",
     "Homepage and wp-json media do not open the listing. /category/weekly-bulletin/ HTML has no .pdf hrefs — only post permalinks. Follow the newest dated /202 post (23rd-august-2026 this week), then scrape the wp-block-file PDF.",
     "Harvest 32667440113 after PR #99 failed because urlopen HTTPS dies on a missing Sectigo intermediate (leaf only). HTTP listing/post work; PDF http:// 302s to https://www.mucknoparish.ie/... and needs the same SSL fallback. Encode spaces in fetch URLs.",
@@ -36,5 +37,6 @@
     "Do not use wp_json_newest_media — harvest 23/08/2026 failed without opening the listing.",
     "Do not download wedding / GDPR / Order of Mass / parish-draw posters.",
     "Do not harvest the shared Clontibret-Muckno file twice under clontibret."
-  ]
+  ],
+  "weeks_ahead": 1
 }

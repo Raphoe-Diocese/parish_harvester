@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "parish_key": "booterstown",
   "display_name": "Booterstown",
   "diocese": "dublin",
@@ -14,7 +14,8 @@
   "recorded_date": "2026-11-21",
   "example_url": "https://booterstownparish.ie/wp-content/uploads/2026/11/bp-bfecaa62bd5afda614093164719472b3a0b43a547d953544eeaff018f7075ffc.pdf",
   "href_patterns": [
-    "Booterstown-Weekly-Newsletter"
+    "Booterstown-Weekly-Newsletter",
+    "/bp-"
   ],
   "steps": [
     {
@@ -23,6 +24,7 @@
     }
   ],
   "operator_notes": [
+    "03/12/2026: scanner proved this week's file is a hashed name wp-content/uploads/2026/11/bp-9321…pdf (no 'Booterstown-Weekly-Newsletter' in it). Added '/bp-' so the media-list upload date picks it.",
     "13/11/2026 leftover FAILED: harvest Total timeout exceeded. Old recipe was predicted_dated_pdf of Sun-1-November-2026. This week is the hashed upload bp-bfecaa62bd5afda614093164719472b3a0b43a547d953544eeaff018f7075ffc.pdf. wp-json media title bfecaa62bd5afda6-Sun-8-November-2026-Booterstown-Weekly-Newsletter, date 2026-11-06T13:03:20. curl/8.5.0 GET 200 application/pdf 1190154 bytes magic %PDF-1.4 Last-Modified Fri 06/11/2026 13:03:20 GMT. Mozilla/5.0 403. PDF text Church of the Assumption, Booterstown / Sunday 8th November – Thirty Second. Source post https://booterstownparish.ie/parish-newsletter-2026-11-08/ title Parish Newsletter 8th November 2026. Pin wordpress + direct_download. Do not use predicted. Do not pin the 15 November hash.",
     "21/11/2026: batch discovery produced genuine 15 Nov weekly document with target-date masthead. proven current 15 November hashed PDF, old hash fixed to 8 November. Changed to dynamic source to avoid weekly stale pins. Requires targeted live harvest before counting as recovered."
   ],

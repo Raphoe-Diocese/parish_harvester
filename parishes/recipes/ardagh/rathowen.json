@@ -1,15 +1,16 @@
 {
-  "version": 4,
+  "version": 5,
   "parish_key": "rathowen",
   "display_name": "Rathowen & Streete",
   "diocese": "ardagh",
   "start_url": "https://edgeworthstownparish.ie/",
   "site_type": "wp_json_newest_media",
   "href_patterns": [
-    "rathowenstreete_compressed.pdf"
+    "rathowenstreete_compressed.pdf",
+    "sunday-newsletter"
   ],
-  "timeout_ms": 30000,
-  "total_timeout_s": 90,
+  "timeout_ms": 60000,
+  "total_timeout_s": 240,
   "weeks_back": 0,
   "weeks_ahead": 0,
   "recorded_date": "2026-11-20",
@@ -20,6 +21,7 @@
     }
   ],
   "operator_notes": [
+    "03/12/2026: timed out; this week's file is sunday-newsletter-29-11-2026-thought-for-the-week_compressed.pdf (one combined newsletter for Edgeworthstown and Rathowen/Streete, scanner-proved). Added the pattern and more time.",
     "20/11/2026: 15 November harvest report shows predicted_dated_pdf failed using 08-11 template despite the report identifying expected filename /wp-content/uploads/2026/11/sunday-newsletter-15-11-2026-rathowenstreete_compressed.pdf. PDF filenames vary by Sunday; replace guessed date URL with discovery of newest WordPress media filtered by parish-specific suffix.",
     "Verify actual PDF Sunday and do not use adjacent parish file; new discovery route requires live test.",
     "20/11/2026: narrowed href_patterns to the unique parish file token. Replay uses OR matching across patterns; a generic '.pdf' or 'sunday-newsletter' would admit unrelated parish PDFs from the same WordPress media library."

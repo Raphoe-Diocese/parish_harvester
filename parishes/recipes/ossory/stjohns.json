@@ -1,26 +1,26 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "stjohns",
   "display_name": "St John's",
   "diocese": "ossory",
-  "start_url": "https://www.stjohnskilkenny.com/wp-content/uploads/2026/11/NL45-08-11-2026.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://www.stjohnskilkenny.com/",
+  "site_type": "wp_json_newest_media",
   "href_patterns": [
-    "NL",
-    ".pdf"
+    "/NL"
   ],
   "timeout_ms": 30000,
-  "total_timeout_s": 90,
+  "total_timeout_s": 150,
   "weeks_ahead": 1,
   "recorded_date": "2026-11-08",
   "example_url": "https://www.stjohnskilkenny.com/wp-content/uploads/2026/11/NL45-08-11-2026.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "https://www.stjohnskilkenny.com/wp-content/uploads/2026/11/NL45-08-11-2026.pdf"
+      "action": "goto",
+      "url": "https://www.stjohnskilkenny.com/"
     }
   ],
   "operator_notes": [
+    "03/12/2026: predicted NL45-08-11-2026 stuck on 08/11. Scanner proved NL48-29-11-2026.pdf. Read the WordPress media list for the newest NLnn-DD-MM-YYYY.pdf instead of predicting.",
     "08/11/2026: listing kept NL44-01-11-2026.pdf. Proved NL45-08-11-2026.pdf GET 200 application/pdf 285169 bytes magic %PDF. NL44-08-11-2026.pdf 404. start_url is the PDF."
   ],
   "do_not": [
