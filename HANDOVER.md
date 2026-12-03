@@ -378,6 +378,18 @@ Format:
 - Next: first OCR run after this shows the reader table; Cookstown spaced date
   and Moyvane "’26" years still missed (gold set lists them).
 
+### 03/12/2026 — Claude (gameplan thread)
+- Did: `harvester/keep_this_week.py` (called from main.py after fetch): a re-run in the
+  same target week keeps a parish's already-accepted newsletter (published
+  docs/parishes PDF + parish_status last_pdf_week == target) instead of dropping it.
+  Before this a Thursday re-run of 13 dioceses gained 13 but lost 18. Proved live:
+  "📌 Kept" lines for St Patrick's Belfast and Salthill.
+- Live-vs-records gap: parishes made ok by one-diocese harvests reach the site only
+  when OCR runs for that harvest (late pickup starts OCR at its end; GITHUB_TOKEN
+  dispatched harvests do not trigger OCR by themselves).
+- Next: confirm live count after the queued late pickups; Skibbereen / Ardfinnan
+  "same web page as 2 other parishes" need recipe work.
+
 ### 02/12/2026 (night) — Claude (gameplan thread)
 - Did: scanner fetch made tolerant of simple volunteer sites
   (`scripts/batch_bulletin_probe.py` `fetch`: browser agents, www/no-www,
