@@ -1,10 +1,10 @@
-# Harvest fethardkillusty — run 47002029307
+# Harvest fethardkillusty — run 47003691693
 
 - Title: Harvest fethardkillusty
-- Event: workflow_dispatch · branch main · commit 4d770eb6
-- Started: 2026-12-03T00:17:24Z · updated: 2026-12-03T00:28:01Z
+- Event: workflow_dispatch · branch main · commit ef4658ea
+- Started: 2026-12-03T00:29:29Z · updated: 2026-12-03T00:33:35Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47002029307
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47003691693
 
 ## Jobs
 
