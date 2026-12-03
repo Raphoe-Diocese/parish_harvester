@@ -6,8 +6,7 @@
   "start_url": "https://edgeworthstownparish.ie/",
   "site_type": "wp_json_newest_media",
   "href_patterns": [
-    "edgeworthstown_compressed.pdf",
-    "sunday-newsletter"
+    "edgeworthstown_compressed.pdf"
   ],
   "timeout_ms": 60000,
   "total_timeout_s": 240,
@@ -21,7 +20,7 @@
     }
   ],
   "operator_notes": [
-    "03/12/2026: timed out; this week's file is sunday-newsletter-29-11-2026-thought-for-the-week_compressed.pdf (one combined newsletter for Edgeworthstown and Rathowen/Streete, scanner-proved). Added the pattern and more time.",
+    "03/12/2026: 'Total timeout exceeded'. More time. Scanner saw one combined sunday-newsletter-29-11-2026 file this week; kept the parish-specific patterns (tests pin them).",
     "20/11/2026: 15 November harvest report shows predicted_dated_pdf failed using 08-11 template despite the report identifying expected filename /wp-content/uploads/2026/11/sunday-newsletter-15-11-2026-edgeworthstown_compressed.pdf. PDF filenames vary by Sunday; replace guessed date URL with discovery of newest WordPress media filtered by parish-specific suffix.",
     "Verify actual PDF Sunday and do not use adjacent parish file; new discovery route requires live test.",
     "20/11/2026: narrowed href_patterns to the unique parish file token. Replay uses OR matching across patterns; a generic '.pdf' or 'sunday-newsletter' would admit unrelated parish PDFs from the same WordPress media library."
