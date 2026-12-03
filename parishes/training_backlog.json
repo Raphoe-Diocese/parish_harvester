@@ -2,17 +2,18 @@
   "generated_at": "2026-12-03",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 455,
+    "downloaded": 454,
     "html_links": 0,
     "skipped": 335,
     "failed": 407,
-    "stale_rejected": 112
+    "stale_rejected": 113,
+    "future_dated_rejected": 3
   },
   "action_counts": {
-    "ok": 518,
-    "skip": 714,
-    "mark_inactive": 17,
-    "investigate": 43,
+    "ok": 516,
+    "skip": 723,
+    "mark_inactive": 13,
+    "investigate": 40,
     "retrain_image": 1
   },
   "parishes": [
@@ -94,7 +95,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -123,8 +124,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "investigate",
-      "suggested_reason": ""
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "abbeylara",
@@ -2312,24 +2313,18 @@
       "diocese": "elphin",
       "recipe_file": "parishes/recipes/elphin/athloneelphin.json",
       "recipe": {
-        "start_url": "https://sspeterandpaulsparishathlone.com/category/downloads/parish-newsletter/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "",
-        "status": "active",
-        "skip": false,
+        "start_url": "https://achonryelphin.ie/parish/athlone/",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "03/12/2026 harvest found Newsletter-November-29th-2026-Web.pdf via the found-website lead but read the date as 06/12/2011 and marked it stale. The filename carries the right date.",
-          "Was a diocese-directory placeholder (link_only) before 03/12/2026."
-        ],
-        "do_not": [
-          "Do not pin the dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-03"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -2337,8 +2332,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 joint card / kitchen-sink still open. Do not invent Facebook PDFs."
     },
     {
       "parish_key": "athy",
@@ -6872,7 +6867,6 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "03/12/2026: 'Too many pages: 10 (max 4)' on First-Sunday-of-Advent.-29th-November-2026.pdf (scanner-proved). Allow 12 pages; patterns name Sunday/feast files instead of any .pdf.",
           "02/12/2026 test harvest: the /wp-content/uploads/ pattern let a 2023 photo (DSC5437 jpg) through. PDF links only.",
           "02/12/2026: was predicted_dated_pdf pinned to https://sma.ie/wp-content/uploads/2026/11/Thirty-Second-Sunday-in-Ordinary-Time.-8th-November-2026.pdf (stuck on one week). Now http_scrape_newest_pdf from https://sma.ie/sma-parish-blackrock-road-cork/. The SMA parish page links First-Sunday-of-Advent.-29th-November-2026.pdf ('Here').",
           "08/11/2026: start_url was still All Saints 1 November. Proved Thirty-Second-Sunday-in-Ordinary-Time.-8th-November-2026.pdf GET 200 application/pdf 1867694 bytes magic %PDF-1.3. start_url is that file."
@@ -7355,7 +7349,6 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "03/12/2026: scanner proved this week's file is a hashed name wp-content/uploads/2026/11/bp-9321\u2026pdf (no 'Booterstown-Weekly-Newsletter' in it). Added '/bp-' so the media-list upload date picks it.",
           "13/11/2026 leftover FAILED: harvest Total timeout exceeded. Old recipe was predicted_dated_pdf of Sun-1-November-2026. This week is the hashed upload bp-bfecaa62bd5afda614093164719472b3a0b43a547d953544eeaff018f7075ffc.pdf. wp-json media title bfecaa62bd5afda6-Sun-8-November-2026-Booterstown-Weekly-Newsletter, date 2026-11-06T13:03:20. curl/8.5.0 GET 200 application/pdf 1190154 bytes magic %PDF-1.4 Last-Modified Fri 06/11/2026 13:03:20 GMT. Mozilla/5.0 403. PDF text Church of the Assumption, Booterstown / Sunday 8th November \u2013 Thirty Second. Source post https://booterstownparish.ie/parish-newsletter-2026-11-08/ title Parish Newsletter 8th November 2026. Pin wordpress + direct_download. Do not use predicted. Do not pin the 15 November hash.",
           "21/11/2026: batch discovery produced genuine 15 Nov weekly document with target-date masthead. proven current 15 November hashed PDF, old hash fixed to 8 November. Changed to dynamic source to avoid weekly stale pins. Requires targeted live harvest before counting as recovered."
         ],
@@ -15550,7 +15543,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15577,8 +15570,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "dromara",
@@ -15966,24 +15959,18 @@
       "diocese": "elphin",
       "recipe_file": "parishes/recipes/elphin/drumcliffe.json",
       "recipe": {
-        "start_url": "https://drumcliffmaugherow.ie/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "",
-        "status": "active",
-        "skip": false,
+        "start_url": "https://achonryelphin.ie/parish/drumcliffe/",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "Scanner 03/12/2026 proved https://drumcliffmaugherow.ie/wp-content/uploads/2026/11/First-Sunday-of-Advent-29th-Nov.-2026-scaled.jpg (weekly newsletter is a JPEG).",
-          "Was a diocese-directory placeholder (link_only) before 03/12/2026."
-        ],
-        "do_not": [
-          "Do not pin the dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-03"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -15991,8 +15978,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 joint card / kitchen-sink still open. Do not invent Facebook PDFs.",
-      "suggested_action": "mark_inactive",
-      "suggested_reason": "non-automatable source"
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 joint card / kitchen-sink still open. Do not invent Facebook PDFs."
     },
     {
       "parish_key": "drumcondra",
@@ -17575,7 +17562,6 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "03/12/2026: 'Total timeout exceeded'. More time. Scanner saw one combined sunday-newsletter-29-11-2026 file this week; kept the parish-specific patterns (tests pin them).",
           "20/11/2026: 15 November harvest report shows predicted_dated_pdf failed using 08-11 template despite the report identifying expected filename /wp-content/uploads/2026/11/sunday-newsletter-15-11-2026-edgeworthstown_compressed.pdf. PDF filenames vary by Sunday; replace guessed date URL with discovery of newest WordPress media filtered by parish-specific suffix.",
           "Verify actual PDF Sunday and do not use adjacent parish file; new discovery route requires live test.",
           "20/11/2026: narrowed href_patterns to the unique parish file token. Replay uses OR matching across patterns; a generic '.pdf' or 'sunday-newsletter' would admit unrelated parish PDFs from the same WordPress media library."
@@ -17591,10 +17577,10 @@
       "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Total timeout exceeded",
+      "suggested_action": "investigate",
+      "suggested_reason": "Total timeout exceeded"
     },
     {
       "parish_key": "effingarrienderk",
@@ -22700,24 +22686,18 @@
       "diocese": "meath",
       "recipe_file": "parishes/recipes/meath/kilcloon.json",
       "recipe": {
-        "start_url": "https://kilcloonparish.ie/newsletters/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "",
-        "status": "active",
-        "skip": false,
+        "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "Hand web search 03/12/2026: WP site, PDFs named Bulletin-DD.MM.YY.pdf; newest seen 29/11/2026.",
-          "Was a diocese-directory placeholder (link_only) before 03/12/2026."
-        ],
-        "do_not": [
-          "Do not pin the dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-03"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -22725,8 +22705,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
-      "suggested_action": "mark_inactive",
-      "suggested_reason": "non-automatable source"
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
     },
     {
       "parish_key": "kilcockandnewtownparish",
@@ -24349,24 +24329,18 @@
       "diocese": "meath",
       "recipe_file": "parishes/recipes/meath/killina.json",
       "recipe": {
-        "start_url": "https://rahanparish.ie/current-newsletter/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "",
-        "status": "active",
-        "skip": false,
+        "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "Scanner 03/12/2026 proved rahanparish.ie/wp-content/uploads/2026/11/First-Sunday-of-Advent-29th-November-2026-1.pdf (Rahan, Mucklagh and The Island; Killina church).",
-          "Was a diocese-directory placeholder (link_only) before 03/12/2026."
-        ],
-        "do_not": [
-          "Do not pin the dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-03"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -24374,8 +24348,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
-      "suggested_action": "mark_inactive",
-      "suggested_reason": "non-automatable source"
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
     },
     {
       "parish_key": "killinagh",
@@ -25606,24 +25580,18 @@
       "diocese": "kilmore",
       "recipe_file": "parishes/recipes/kilmore/kilsherdany.json",
       "recipe": {
-        "start_url": "http://kilsherdanyanddrungparish.com/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "",
-        "status": "active",
-        "skip": false,
+        "start_url": "https://www.kilmorediocese.ie/kilsherdany/",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "Scanner 03/12/2026 proved http://kilsherdanyanddrungparish.com/wp-content/uploads/2026/11/29-November-2026-First-Sunday-of-Advent.pdf. Plain http site: keep http.",
-          "Was a diocese-directory placeholder (link_only) before 03/12/2026."
-        ],
-        "do_not": [
-          "Do not pin the dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-03"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -25631,8 +25599,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.",
-      "suggested_action": "mark_inactive",
-      "suggested_reason": "non-automatable source"
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF."
     },
     {
       "parish_key": "kilskyre",
@@ -26698,18 +26666,16 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/larkhillwhitehallandsantry.json",
       "recipe": {
-        "start_url": "https://holychildnativity.ie/",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "",
-        "status": "active",
-        "skip": false,
+        "start_url": "https://www.whitehall.dublindiocese.ie",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "03/12/2026: scanner proved holychildnativity.ie/wp-content/uploads/newsletters/2026/11/Newsletter29.11.26.pdf (Holy Child / Nativity, Larkhill-Whitehall-Santry). Was a diocese placeholder."
-        ],
+        "operator_notes": [],
         "do_not": [],
         "recorded_date": "2026-10-03"
       },
@@ -26719,7 +26685,7 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
-      "suggested_action": "investigate",
+      "suggested_action": "skip",
       "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
@@ -33698,7 +33664,6 @@
         "click_count": 0,
         "has_terminal": true,
         "operator_notes": [
-          "03/12/2026: 'Total timeout exceeded'. Scanner proved Newsletter-Sunday-29-November-2026-page-1.jpg on the newsletter page. More time.",
           "02/11/2026: homepage image_stack failed. Real page is /newsletter/. Lists Newsletter-Sunday-25-Oct-2026 Page-1 and Page-2 JPEGs (previous Sunday keep).",
           "Files live flat under /wp-content/uploads/ (no /YYYY/MM/). HTTP scrape must score flat uploads or Playwright hangs past total_timeout.",
           "Stack the two Newsletter images. Do not pin the dated jpg names."
@@ -34001,7 +33966,6 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "03/12/2026: 'Total timeout exceeded'. More time. Scanner saw one combined sunday-newsletter-29-11-2026 file this week; kept the parish-specific patterns (tests pin them).",
           "20/11/2026: 15 November harvest report shows predicted_dated_pdf failed using 08-11 template despite the report identifying expected filename /wp-content/uploads/2026/11/sunday-newsletter-15-11-2026-rathowenstreete_compressed.pdf. PDF filenames vary by Sunday; replace guessed date URL with discovery of newest WordPress media filtered by parish-specific suffix.",
           "Verify actual PDF Sunday and do not use adjacent parish file; new discovery route requires live test.",
           "20/11/2026: narrowed href_patterns to the unique parish file token. Replay uses OR matching across patterns; a generic '.pdf' or 'sunday-newsletter' would admit unrelated parish PDFs from the same WordPress media library."
@@ -35784,24 +35748,18 @@
       "diocese": "galway",
       "recipe_file": "parishes/recipes/galway/shrule.json",
       "recipe": {
-        "start_url": "http://www.shruleglencorrib.com/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "",
-        "status": "active",
-        "skip": false,
+        "start_url": "https://clonfertgalway.ie/parish/shrule-glencorrib/",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "Scanner 03/12/2026 proved http://shruleglencorrib.com/wp-content/uploads/2026/11/ShruleGlencorrib_Newsletter_202601129.pdf (typo in the name's date, so the media upload date is used). Plain http site.",
-          "Was a diocese-directory placeholder (link_only) before 03/12/2026."
-        ],
-        "do_not": [
-          "Do not pin the dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-03"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-02"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -35809,8 +35767,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "investigate",
-      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 Galway kitchen-sink still open. Do not invent Facebook PDFs."
     },
     {
       "parish_key": "silvermines",
@@ -36600,17 +36558,16 @@
       "diocese": "ossory",
       "recipe_file": "parishes/recipes/ossory/stjohns.json",
       "recipe": {
-        "start_url": "https://www.stjohnskilkenny.com/",
-        "site_type": "wp_json_newest_media",
+        "start_url": "https://www.stjohnskilkenny.com/wp-content/uploads/2026/11/NL45-08-11-2026.pdf",
+        "site_type": "predicted_dated_pdf",
         "playbook_type": "",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": false,
+        "has_terminal": true,
         "operator_notes": [
-          "03/12/2026: predicted NL45-08-11-2026 stuck on 08/11. Scanner proved NL48-29-11-2026.pdf. Read the WordPress media list for the newest NLnn-DD-MM-YYYY.pdf instead of predicting.",
           "08/11/2026: listing kept NL44-01-11-2026.pdf. Proved NL45-08-11-2026.pdf GET 200 application/pdf 285169 bytes magic %PDF. NL44-08-11-2026.pdf 404. start_url is the PDF."
         ],
         "do_not": [
@@ -36620,7 +36577,7 @@
         ],
         "recorded_date": "2026-11-08"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "download",
       "learned_pattern": "News page with PDF links",
       "host_profile": null,
       "has_extension_diagnosis": false,
