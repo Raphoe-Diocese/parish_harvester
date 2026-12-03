@@ -30,23 +30,6 @@ jobs:
           python-version: '3.12'
       - name: Install google-auth (Search Console only)
         run: pip install -q google-auth requests
-      # Names only, never values: shows which secret/variable holds the
-      # GoatCounter token when it is not under an expected name.
-      - name: Which GoatCounter settings exist (names only)
-        env:
-          SECRET_NAMES: ${{ toJSON(secrets) }}
-          VAR_NAMES: ${{ toJSON(vars) }}
-        run: |
-          python3 - <<'PY'
-          import json, os
-          for kind in ("SECRET_NAMES", "VAR_NAMES"):
-              try:
-                  names = sorted(json.loads(os.environ.get(kind) or "{}"))
-              except ValueError:
-                  names = []
-              goat = [n for n in names if "GOAT" in n.upper() or "COUNTER" in n.upper()]
-              print(f"{kind.split('_')[0].lower()}s with GOAT/COUNTER in the name: {goat or 'none'}")
-          PY
       - name: Build the stats report
         env:
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
