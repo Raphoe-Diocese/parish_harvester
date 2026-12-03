@@ -169,8 +169,30 @@ jobs:
           set -euo pipefail
           mkdir -p _harvest_artifacts
           # S2: harvest artifacts win. Committed docs/mega_pdf may be last week's file.
+          # A one-diocese harvest also uploads every other diocese's mega PDF
+          # as it was in that run's checkout. Those copies can be older than
+          # the committed docs/mega_pdf (Raphoe 03/12/2026: a Derry run put
+          # back Raphoe's blank Dunfanaghy page after Raphoe was rebuilt).
+          # Keep only the diocese the run harvested; the rest come from git.
+          keep_only_harvested_diocese() {
+            title="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$1" --jq '.display_title' 2>/dev/null || true)"
+            case "${title}" in
+              "Harvest "*) d="${title#Harvest }"; d="${d%_diocese}" ;;
+              *) return 0 ;;
+            esac
+            case "${d}" in *" "*|"") return 0 ;; esac
+            [ -d "parishes/recipes/${d}" ] || return 0
+            while IFS= read -r -d '' pdf; do
+              stem="$(basename "${pdf}" _mega_bulletin.pdf)"
+              if [ "${stem}" != "${d}" ]; then
+                rm -f "${pdf}" "${pdf%.pdf}.pages.json" "${pdf%.pdf}_p1.jpg"
+              fi
+            done < <(find _harvest_artifacts -type f -name '*_mega_bulletin.pdf' -print0)
+            echo "Run $1 harvested ${d}: kept only ${d}_mega_bulletin.pdf from its artifacts"
+          }
           if find _harvest_artifacts -type f -name '*_mega_bulletin.pdf' | grep -q .; then
             echo "Mega PDFs already present from the triggering harvest run"
+            keep_only_harvested_diocese "${{ github.event.workflow_run.id }}"
             exit 0
           fi
           FOUND=""
@@ -182,6 +204,7 @@ jobs:
               gh run download "${run_id}" --repo "${GITHUB_REPOSITORY}" --name all-mega-bulletin-pdf --dir _harvest_artifacts || \
                 gh run download "${run_id}" --repo "${GITHUB_REPOSITORY}" --dir _harvest_artifacts
               FOUND="yes"
+              keep_only_harvested_diocese "${run_id}"
               break
             fi
           done < <(gh run list --repo "${GITHUB_REPOSITORY}" --workflow harvest.yml --limit 80 --json databaseId,conclusion --jq '.[] | select(.conclusion == "success" or .conclusion == "failure") | .databaseId')
