@@ -29,5 +29,5 @@ jobs:
       - name: Probe
         run: |
           set -o pipefail
-          PYTHONPATH=. python scripts/stitch_probe.py | tee probe.txt
+          PYTHONPATH=. python scripts/stitch_probe_full.py | tee probe.txt
           { echo '```'; cat probe.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
