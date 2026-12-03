@@ -321,7 +321,8 @@ Format:
 ### 03/12/2026 (afternoon) — Claude (gameplan / GoatCounter / Cloudflare thread)
 - Did: PDFs now served from free Cloudflare Pages (parishpress-files.pages.dev) after Frank added CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN. New read-only `live-pdf-check.yml` (+ scripts/live_pdf_check.py). Weekly stats: GoatCounter working (287 visitors 26/11–02/12).
 - Proved live: deploy 47117124344 moved 440 PDFs, 4,552 links; live-pdf-check 47117834495 shows Raphoe + Ardara PDFs load from Cloudflare in a browser, no errors. Dublin mega (38.6 MB) stays on GitHub.
-- Waiting on Frank: enable the Search Console API in Google Cloud project 724337934493 (archive-bot already added as a user); example parish pages for GAMEPLAN F.
+- Search Console working 03/12 evening (run 47184307208): 282 Google clicks, 14,303 impressions for 26/11–02/12, top queries "<parish> newsletter/bulletin".
+- Waiting on Frank: example parish pages for GAMEPLAN F.
 
 ### 03/12/2026 — Claude (gameplan / GoatCounter / Cloudflare thread)
 - Did: GAMEPLAN gets Frank's "find first, ask later" priority, item F (generated pages for parishes without a website, plan only until Frank shows his examples) and the Cloudflare Pages PDF plan in C2. Built `scripts/offload_pdfs.py` + deploy step "Serve PDFs from Cloudflare Pages (free)", off until the two Cloudflare secrets exist. weekly-stats.yml accepts other GoatCounter token secret names; reports say why a read failed (HTTP status).
