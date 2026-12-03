@@ -43,7 +43,7 @@ from harvester.harvest_log import (
 )
 from harvester.manifest_builder import build_manifest
 from harvester.priority_queue import prioritise
-from harvester.report import generate_report, patch_report_for_parishes
+from harvester.report import generate_report, keep_this_weeks_downloads, patch_report_for_parishes
 from harvester.parish_aliases import reject_drive_folder_listing, resolve_harvest_key
 from harvester.parish_status import write_parish_status
 from harvester.recipe_health import apply_dns_inactive_flags
@@ -459,6 +459,9 @@ def main() -> int:
         # One diocese (or a named subset) must MERGE into the existing report.
         # A full rewrite here wiped Raphoe/Derry/etc to "0 of N found" after the
         # Cork-only harvest (Frank 24/09/2026).
+        kept = keep_this_weeks_downloads(all_results, REPORT_JSON, target, CURRENT_DIR)
+        if kept:
+            print(f"  📌 Kept this week's file found by an earlier run: {', '.join(kept)}")
         update_consecutive_failures(all_results)
         prune_inactive_consecutive_failures()
         patch_report_for_parishes(

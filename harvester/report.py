@@ -796,6 +796,80 @@ def merge_diocese_reports(reports: list[dict]) -> dict:
     return out
 
 
+def _saved_copies(current_dir: Path, key: str) -> list[Path]:
+    copies = [current_dir / f"{key}.pdf", _proof_pdf_path(current_dir, key)]
+    docs = current_dir.parent.parent / "docs" / "parishes"
+    copies += sorted(docs.glob(f"*/{key}.pdf")) if docs.is_dir() else []
+    return [p for p in copies if p.is_file()]
+
+
+def _same_file_as(entry: dict, copies: list[Path]) -> Path | None:
+    from .bulletin_freshness import pdf_sha256, pdf_text_sha256
+
+    for path in copies:
+        if entry.get("last_pdf_sha256") and pdf_sha256(path) == entry["last_pdf_sha256"]:
+            return path
+        if entry.get("last_pdf_text_sha256") and pdf_text_sha256(path) == entry["last_pdf_text_sha256"]:
+            return path
+    return None
+
+
+def keep_this_weeks_downloads(
+    results: list,
+    report_path: Path,
+    target: date,
+    current_dir: Path,
+) -> list[str]:
+    """A re-harvest later in the week must not lose a newsletter already found
+    for the same Sunday (03/12/2026: Wednesday re-harvests of Clogher, Ossory,
+    Ardagh and Ferns turned 12 of Sunday's found parishes into failed or stale,
+    because the site had since posted the next issue, changed its listing or
+    timed out).
+
+    For each result that is not ``ok``, when the existing report already has
+    that parish in ``downloaded`` for *target* and the saved proof copy
+    ``Bulletins/<key>.pdf`` is byte-for-byte that file (sha256 on record),
+    the result is replaced in place by an ``ok`` result for the saved file.
+    The saved copy may be ``Bulletins/current/<key>.pdf``, the proof copy
+    ``Bulletins/<key>.pdf`` or the published ``docs/parishes/*/<key>.pdf``;
+    it must match the recorded file or text fingerprint.
+    Returns the keys kept.
+    """
+    from .fetcher import FetchResult
+
+    try:
+        report = json.loads(Path(report_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if not isinstance(report, dict) or str(report.get("target_date") or "") != target.isoformat():
+        return []
+    earlier = {
+        str(e.get("parish") or ""): e
+        for e in report.get("downloaded") or []
+        if isinstance(e, dict) and str(e.get("last_pdf_week") or "") == target.isoformat()
+        and e.get("last_pdf_sha256")
+    }
+    kept: list[str] = []
+    for i, r in enumerate(results):
+        if (r.status == "ok" and not r.is_stale) or r.key not in earlier:
+            continue
+        entry = earlier[r.key]
+        proof = _same_file_as(entry, _saved_copies(Path(current_dir), r.key))
+        if proof is None:
+            continue
+        results[i] = FetchResult(
+            key=r.key,
+            display_name=r.display_name or str(entry.get("display_name") or r.key),
+            status="ok",
+            url=str(entry.get("url") or r.url),
+            file_path=proof,
+            file_type=str(entry.get("file_type") or "pdf"),
+            diagnosis={"kept_from_earlier_run": True, "this_run_error": (r.error or r.stale_reason or "")[:300]},
+        )
+        kept.append(r.key)
+    return kept
+
+
 def merge_single_parish_report(base: dict, mine: dict, parish_key: str) -> dict:
     """Return *base* report with only *parish_key*'s entry taken from *mine*.
 
