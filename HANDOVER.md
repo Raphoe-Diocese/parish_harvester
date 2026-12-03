@@ -73,9 +73,8 @@ fetch was too strict).
   `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` added 03/12 13:33. Deploy
   47117124344 (13:35 UTC) moved 440 PDFs (356 MB) to
   https://parishpress-files.pages.dev and repointed 4,552 links; HTML stays on
-  GitHub Pages. `live-pdf-check.yml` (abacde8) proves the PDFs open — first run
-  47117834495 was still running at handover: **check its result**, and spot-check
-  a parish page's PDF link on the live site.
+  GitHub Pages. `live-pdf-check.yml` (abacde8) run 47117834495 **passed**
+  (PDFs load from the Cloudflare files site). Watch the next Sunday deploy.
 - Tests: 1,450 passed locally at handover. CI run 47114708222 (13:20 UTC) had
   4 failures in `tests/test_vision_reader_limits.py` that pass on current
   main; confirm the next "Run tests" run is green.
@@ -305,7 +304,7 @@ Format:
 
 ### 03/12/2026 (13:50) — Claude (handover thread)
 - Did: section 0 "START HERE" at the top of this file: Frank's rules, counts (441 ok / 1,312), priority pools, what is switched on, what waits on Frank.
-- Proved: Cloudflare PDF offload ran in deploy 47117124344 (440 PDFs to parishpress-files.pages.dev); live-pdf-check 47117834495 still running.
+- Proved: Cloudflare PDF offload ran in deploy 47117124344 (440 PDFs to parishpress-files.pages.dev); live-pdf-check 47117834495 passed.
 - Next: see section 0.
 
 ### 03/12/2026 — Claude (parish uploader thread)
