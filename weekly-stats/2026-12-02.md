@@ -1,5 +1,19 @@
 # Parish Press — week 26/11/2026 to 02/12/2026
 
+**Visitors: 287** (last week 0, new) · PDF opens 3 · shares 0
 
-_GoatCounter not read: HTTPError 404_
+Top parish pages:
+1. Tawnawilly Parish Newsletter – 29/11/2026 | Raphoe | Parish Press — 5
+2. Clones Parish Newsletter – 29/11/2026 | Clogher | Parish Press — 5
+3. Ballybay (Tullycorbet) Bulletin — 29/11/2026 — 5
+4. Bonniconlon Parish Newsletter | Achonry | Parish Press — 4
+5. Navan (St Mary's) Parish Newsletter (text) – 29/11/2026 | Meath | Parish Press — 3
+6. Castlederg Parish Newsletter – 29/11/2026 | Derry | Parish Press — 3
+7. Corcaghan-Threemilehouse (Kilmore & Drumsnatt) Parish Newsletter – 29/11/2026 | Clogher | Parish Press — 3
+8. Dundrum and Tyrella Parish Newsletter – 29/11/2026 | Down & Connor | Parish Press — 3
+9. Buncrana Parish Newsletter – 29/11/2026 | Derry | Parish Press — 2
+10. Seapatrick (Banbridge) Parish Newsletter (text) – 29/11/2026 | Dromore | Parish Press — 2
+
+Top searches: graiguecullen killeshin newsletter (1)
+
 _Search Console not read: HTTPError 403 (add the service account's email as a user of the parishpress.ie property in Search Console)_
