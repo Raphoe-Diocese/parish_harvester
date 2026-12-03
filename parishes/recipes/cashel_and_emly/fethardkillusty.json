@@ -2,27 +2,21 @@
   "parish_key": "fethardkillusty",
   "display_name": "Fethard & Killusty",
   "diocese": "cashel_and_emly",
-  "recorded_date": "2026-12-03",
-  "start_url": "https://fethard.com/mainpages/cnews.html",
-  "site_type": "wordpress",
-  "playbook_type": "html_text_bulletin",
+  "recorded_date": "2026-10-02",
+  "start_url": "https://cashel-emly.ie/parish/fethard-killusty/",
+  "site_type": "link_only",
+  "playbook_type": "link_only",
+  "status": "inactive",
+  "skip": true,
+  "reason": "No this-week bulletin file proved yet on 02/10/2026 — official card / kitchen-sink still open. Do not invent Facebook PDFs.",
   "steps": [
     {
       "action": "goto",
-      "url": "https://fethard.com/mainpages/cnews.html"
-    },
-    {
-      "action": "print_to_pdf",
-      "skip_listing_nav": true
+      "url": "https://cashel-emly.ie/parish/fethard-killusty/"
     }
   ],
-  "version": 2,
+  "version": 1,
   "operator_notes": [
-    "03/12/2026 test harvest 47002029307: cnews.html printed to 14 pages (parish + town news). Cap 16.",
-    "03/12/2026: was link_only on the Cashel & Emly card (https://cashel-emly.ie/parish/fethard-killusty/), which fell back to the diocese home page's July file. The gameplan thread found fethard.com prints the weekly parish and town news at /mainpages/cnews.html (the archives are /news_archive_YYYY/cnews.YYMMDD.html). Print the current page.",
-    "Old skip reason: No this-week bulletin file proved yet on 02/10/2026 — official card / kitchen-sink still open. Do not invent Facebook PDFs."
-  ],
-  "max_bulletin_pages": 16,
-  "timeout_ms": 45000,
-  "total_timeout_s": 180
+    "03/12/2026: tried printing fethard.com/mainpages/cnews.html (runs 47002029307 and the retest). It is 14 pages dated October 2023, so it is no longer updated. Kept link_only."
+  ]
 }
