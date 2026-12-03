@@ -1,0 +1,45 @@
+name: Check the parish uploader receiver
+
+# GAMEPLAN G1: the cloud sessions cannot reach script.google.com, so this
+# checks the live Apps Script receiver from GitHub. Push
+# .github/uploader-check.txt to run. Line "link: <full private upload link>"
+# (a TEST parish key only, e.g. zz-test-parish) also sends a one-page test
+# PDF with it. Never put a real parish's link in that file: the repo is public.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/uploader-check.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the receiver
+        run: |
+          set -uo pipefail
+          URL="$(sed -n 's/.*PP_UPLOAD_ENDPOINT = "\(.*\)";/\1/p' docs/upload/config.js)"
+          echo "Receiver: ${URL}"
+          echo "--- bad code (expect code key):"
+          curl -sSL -m 60 "${URL}?action=check&p=ardara&k=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"; echo
+          echo "--- CORS header on the answer (expect access-control-allow-origin):"
+          curl -sSL -m 60 -D - -o /dev/null -H 'Origin: https://www.parishpress.ie' "${URL}?action=check&p=ardara&k=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" | grep -i '^HTTP\|^access-control' || true
+          echo "--- bad code on upload (expect code key):"
+          curl -sSL -m 60 -H 'Content-Type: text/plain;charset=utf-8' --data '{"p":"ardara","k":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","ext":"pdf","data":"JVBERi0x"}' "${URL}"; echo
+          LINK="$(sed -n 's/^link: *//p' .github/uploader-check.txt | head -1)"
+          if [ -n "${LINK}" ]; then
+            P="$(printf '%s' "${LINK}" | sed -n 's/.*[#&]p=\([a-z0-9_-]*\).*/\1/p')"
+            K="$(printf '%s' "${LINK}" | sed -n 's/.*[#&]k=\([A-Za-z0-9_-]*\).*/\1/p')"
+            case "${P}" in zz-test*) ;; *) echo "::error::Test uploads only for a zz-test key"; exit 1;; esac
+            echo "--- good code check for ${P}:"
+            curl -sSL -m 60 "${URL}?action=check&p=${P}&k=${K}"; echo
+            python3 -c "import base64,json;pdf=b'%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF';print(json.dumps({'p':'${P}','k':'${K}','ext':'pdf','name':'uploader-test.pdf','reference':'PPU-00000000000000AA','data':base64.b64encode(pdf).decode()}))" > body.json
+            echo "--- test upload (expect status success, saved_as):"
+            curl -sSL -m 120 -H 'Content-Type: text/plain;charset=utf-8' --data @body.json "${URL}"; echo
+          fi
