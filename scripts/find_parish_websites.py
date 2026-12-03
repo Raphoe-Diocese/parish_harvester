@@ -385,6 +385,8 @@ def main(argv: list[str] | None = None) -> int:
     dead_engines: Counter = Counter()
     for item in todo:
         key, name = item["key"], item["name"]
+        if str((found.get(key) or {}).get("how") or "").startswith("hand"):
+            continue  # checked by hand (web search + page opened); never replace
         furniture = {h for h, n in per_diocese.get(item["diocese"], Counter()).items() if n >= 3}
         site = pick_card_site(card_links.get(key, []), name, furniture, item["shared"])
         how = "diocese card"
