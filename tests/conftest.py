@@ -29,6 +29,18 @@ def _keep_retry_queue_out_of_the_repo(tmp_path, monkeypatch):
     yield
 
 
+@pytest.fixture(autouse=True)
+def _keep_vision_cache_out_of_the_repo(tmp_path, monkeypatch):
+    """Tests must never read or write Bulletins/ocr_vision_cache.json. On a
+    GitHub runner repo_root() is GITHUB_WORKSPACE, so a test that read the
+    real cache got another run's saved pages (single-parish harvests failed
+    their test step on 03/12/2026)."""
+    from ocr import vision_cache
+
+    monkeypatch.setattr(vision_cache, "_path", lambda root: tmp_path / "ocr_vision_cache.json")
+    yield
+
+
 @pytest.fixture(scope="session", autouse=True)
 def test_environment():
     """Set up test environment variables for the entire test session."""

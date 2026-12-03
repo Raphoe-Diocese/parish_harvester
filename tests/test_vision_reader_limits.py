@@ -14,6 +14,9 @@ def readers(monkeypatch, tmp_path):
     monkeypatch.setattr(cb, "_PROVIDER_OFF_DIR", tmp_path / "off")
     (tmp_path / "off").mkdir()
     monkeypatch.setattr(cb, "_pace", lambda name: None)
+    # GITHUB_WORKSPACE wins over OCR_REPO_ROOT in ocr.quota_log.repo_root(); on a
+    # GitHub runner the tests would read and write the real Bulletins/ cache.
+    monkeypatch.delenv("GITHUB_WORKSPACE", raising=False)
     monkeypatch.setenv("OCR_REPO_ROOT", str(tmp_path))
     for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "GITHUB_TOKEN", "OPENAI_API_KEY", "OCR_SPACE_API_KEY"):
         monkeypatch.delenv(key, raising=False)
