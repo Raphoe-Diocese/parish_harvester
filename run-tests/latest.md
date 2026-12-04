@@ -1,15 +1,15 @@
-# Run tests — run 47449987134
+# Run tests — run 47450197441
 
-- Title: fetch-check: verify Clonfert page live
-- Event: push · branch main · commit f8c1cb39
-- Started: 2026-12-04T23:51:11Z · updated: 2026-12-04T23:52:57Z
+- Title: fetch-check: verify Clonfert page (index.html)
+- Event: push · branch main · commit d8cdf243
+- Started: 2026-12-04T23:52:54Z · updated: 2026-12-04T23:55:30Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47449987134
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47450197441
 
 ## Jobs
 
 - test: cancelled
-    - step 'Install dependencies': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
