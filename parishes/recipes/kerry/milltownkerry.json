@@ -1,32 +1,32 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "milltownkerry",
   "display_name": "Milltown",
   "diocese": "kerry",
-  "start_url": "https://www.dioceseofkerry.ie/parish/milltown/",
-  "site_type": "http_scrape_newest_pdf",
-  "href_patterns": [
-    ".pdf",
-    "Newsletter",
-    "October",
-    "September",
-    "Sunday",
-    "uploads",
-    "Publication",
-    "Oct"
-  ],
+  "start_url": "https://churchmedia.tv/church-of-the-sacred-heart",
+  "site_type": "churchmedia_newsletter",
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-10-05",
-  "example_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/09/2026.09.27_26th-Sunday-in-ordinary-Time-2.pdf",
+  "recorded_date": "2026-12-04",
   "steps": [
     {
-      "action": "goto",
-      "url": "https://www.dioceseofkerry.ie/parish/milltown/"
+      "action": "click",
+      "selector": "a[href*='/newsletter/'][href*='church-of-the-sacred-heart.pdf']",
+      "text": "View Our Latest Newsletter",
+      "pick_strategy": "first_match",
+      "fallback_selectors": [
+        "a[href*='churchmedia.tv/newsletter/'][href*='.pdf']",
+        "a[href*='newsletter'][href*='.pdf']"
+      ]
+    },
+    {
+      "action": "download",
+      "url_pattern": "*.pdf"
     }
   ],
   "operator_notes": [
-    "05/10/2026 leftover skip hunt: Kerry diocese parish card Download Newsletter. Proved https://www.dioceseofkerry.ie/wp-content/uploads/2026/09/2026.09.27_26th-Sunday-in-ordinary-Time-2.pdf GET 200 application/pdf 4360789 bytes %PDF. PDF/file text date 27th September 2026 (Milltown card Download Newsletter). Score filename date on the card. Do not pin the dated filename."
+    "05/10/2026 leftover skip hunt: Kerry diocese parish card Download Newsletter. Proved https://www.dioceseofkerry.ie/wp-content/uploads/2026/09/2026.09.27_26th-Sunday-in-ordinary-Time-2.pdf GET 200 application/pdf 4360789 bytes %PDF. PDF/file text date 27th September 2026 (Milltown card Download Newsletter). Score filename date on the card. Do not pin the dated filename.",
+    "04/12/2026: ChurchMedia sweep — channel 'Church of the Sacred Heart, Milltown' lists www.milltownlistryparish.com; newsletter uploaded Thu 03/12 (for 06/12). The diocese card scrape had failed since 27/09."
   ],
   "do_not": [
     "Do not pin the dated PDF.",
@@ -36,5 +36,7 @@
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "playbook_type": "churchmedia_latest_newsletter",
+  "churchmedia_slug": "church-of-the-sacred-heart"
 }

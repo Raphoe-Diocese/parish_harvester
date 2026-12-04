@@ -79,6 +79,7 @@ from .utils import (
     newest_dated_url_on_or_before,
     churchmedia_channel_about_url,
     churchmedia_newsletter_url_from_about,
+    churchmedia_newsletter_upload_sunday,
     churchmedia_slug_from_url,
     extract_mcn_church_id,
     extract_newsletter_number,
@@ -2043,9 +2044,12 @@ def _churchmedia_fetch_newsletter_url(listing_url: str, slug: str = "") -> str |
             payload = json.loads(response.read().decode("utf-8", "ignore") or "{}")
     except Exception:
         return None
-    return churchmedia_newsletter_url_from_about(
-        payload if isinstance(payload, dict) else None
-    )
+    body = payload if isinstance(payload, dict) else None
+    url = churchmedia_newsletter_url_from_about(body)
+    sunday = churchmedia_newsletter_upload_sunday(body)
+    if url and sunday is not None and extract_bulletin_date(url) is None:
+        url = url_with_stated_issue_date(url, sunday)
+    return url
 
 
 async def _try_churchmedia_newsletter(

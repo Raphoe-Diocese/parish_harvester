@@ -7,7 +7,7 @@ import io
 import re
 import time
 import unicodedata
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urlparse, urlunparse
 
@@ -2530,12 +2530,40 @@ def mcn_newsletter_upload_sunday(payload: dict | None) -> date | None:
         return None
     if uploaded.year < 2000:  # MCN's empty value is 0001-01-01
         return None
+    return sunday_nearest_upload(uploaded)
+
+
+def sunday_nearest_upload(uploaded: date) -> date:
+    """The Sunday a newsletter uploaded on *uploaded* is for.
+
+    Mon–Tue belongs to the Sunday before, Wed–Sat to the Sunday coming.
+    """
     weekday = uploaded.weekday()  # Mon=0 … Sun=6
     if weekday == 6:
         return uploaded
     if weekday <= 1:
         return uploaded - timedelta(days=weekday + 1)
     return uploaded + timedelta(days=6 - weekday)
+
+
+def churchmedia_newsletter_upload_sunday(payload: dict | None) -> date | None:
+    """Sunday for a ChurchMedia newsletter from its ``?cb=`` upload timestamp.
+
+    04/12/2026: the file name has no date, and ``cb`` is the upload time in
+    Unix seconds (Balally 1730806726 = 05/11/2024; Milltown 1796310902 =
+    03/12/2026). Without it a 2024 file could pass as this week's.
+    """
+    if not isinstance(payload, dict):
+        return None
+    data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
+    url = str((data or {}).get("newsletter_url") or "")
+    match = re.search(r"[?&]cb=(\d{9,11})\b", url)
+    if not match:
+        return None
+    seconds = int(match.group(1))
+    if not 1_400_000_000 < seconds < 2_500_000_000:
+        return None
+    return sunday_nearest_upload(datetime.fromtimestamp(seconds, tz=timezone.utc).date())
 
 
 def url_with_stated_issue_date(url: str, stated: date | None) -> str:
