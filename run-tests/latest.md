@@ -1,10 +1,10 @@
-# Run tests — run 47422610740
+# Run tests — run 47424749458
 
-- Title: MCN sweep: list every MCN.live church profile that carries a newsletter
-- Event: push · branch main · commit 694fcc13
-- Started: 2026-12-04T20:50:15Z · updated: 2026-12-04T20:52:40Z
+- Title: MCN sweep: --ids mode and church name/town/county in output
+- Event: push · branch main · commit 722aa19d
+- Started: 2026-12-04T21:03:13Z · updated: 2026-12-04T21:05:55Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47422610740
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47424749458
 
 ## Jobs
 
