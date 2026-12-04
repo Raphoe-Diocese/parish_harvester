@@ -2,16 +2,15 @@
   "generated_at": "2026-12-04",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 456,
+    "downloaded": 466,
     "html_links": 0,
     "skipped": 335,
-    "failed": 393,
-    "stale_rejected": 125,
-    "future_dated_rejected": 17
+    "failed": 392,
+    "stale_rejected": 116
   },
   "action_counts": {
-    "ok": 530,
-    "skip": 716,
+    "ok": 532,
+    "skip": 714,
     "mark_inactive": 13,
     "retrain_image": 1,
     "investigate": 33
@@ -95,7 +94,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -124,8 +123,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "abbeylara",
@@ -549,7 +548,7 @@
         "recorded_date": "2026-08-01"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -1258,15 +1257,16 @@
           "Do not harvest Volunteer-EOI-form.pdf.",
           "Do not treat the leftover 2nd APRIL 2017 text layer as the heading."
         ],
-        "recorded_date": "2026-08-28"
+        "recorded_date": "2026-12-04"
       },
       "bulletin_format": "download",
-      "learned_pattern": "",
+      "learned_pattern": "WordPress permanent bulletin page (wp-block-file)",
       "host_profile": {
-        "navigation_timeout_ms": 60000,
+        "navigation_timeout_ms": 45000,
         "wait_after_load_ms": 2000,
         "ignore_https_errors": true,
-        "notes": "Antrim bulletin PDF CDN \u2014 direct PDF download from pdfemb network loads."
+        "notes": "Antrim bulletin PDF CDN \u2014 direct PDF download from pdfemb network loads.",
+        "total_timeout_s": 180
       },
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -2367,7 +2367,7 @@
         "recorded_date": "2026-11-08"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -2381,27 +2381,28 @@
       "diocese": "achonry",
       "recipe_file": "parishes/recipes/achonry/attymass.json",
       "recipe": {
-        "start_url": "https://www.mayo.ie/en-ie/parish-newsletters/attymass-parish-newsletter",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "",
+        "start_url": "http://www.attymassparish.org/newsletter_archive/latest/newsletter.pdf",
+        "site_type": "permanent_redirect_document",
+        "playbook_type": "direct_download",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": false,
+        "has_terminal": true,
         "operator_notes": [
           "29/10/2026: attymassparish.org latest/newsletter.pdf aborted / lagged. mayo.ie listing shows October 25th 2026 (hub card 28-10-2026).",
-          "Same Belmullet mayo.ie pattern. Scrape listing. Do not pin getmedia GUID."
+          "Same Belmullet mayo.ie pattern. Scrape listing. Do not pin getmedia GUID.",
+          "04/12/2026: Frank re-trained it on the parish's own site (trainer saved it as 'attymassparish' in Down & Connor by mistake). mayo.ie copy lagged at 15/11. /newsletter_archive/latest/newsletter.pdf is overwritten weekly; fetch it directly."
         ],
         "do_not": [
           "Do not pin attymassparish.org/newsletter_archive/latest/newsletter.pdf.",
           "Do not pin the getmedia GUID or dated filename.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-10-29"
+        "recorded_date": "2026-12-04"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "download",
       "learned_pattern": "Mayo County Council parish-newsletters",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -2480,18 +2481,19 @@
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
           "29/09/2026: NL1773.pdf is dated 19th July 2026 (page-1) \u2014 parish has not posted since July. Shared Aughavas & Cloone newsletter.",
-          "Listing labels are 'View File' with no date \u2014 harvest falls back to Pattern H number+1 from the evidence example; check the PDF date in OCR."
+          "Listing labels are 'View File' with no date \u2014 harvest falls back to Pattern H number+1 from the evidence example; check the PDF date in OCR.",
+          "04/12/2026: Frank re-trained it (trainer saved it as 'aughavascloone' in Cork & Ross by mistake). Newest is NL1777.pdf (newsletter numbers rise). Scrape the Docdownloads listing for the highest /uploads/NLnnnn.pdf; never pin a number."
         ],
         "do_not": [
           "Do not pin one Newsletter number.",
           "Do not read the listing upload-date column as the bulletin date."
         ],
-        "recorded_date": "2026-09-29"
+        "recorded_date": "2026-12-04"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -4287,7 +4289,8 @@
         "has_terminal": false,
         "operator_notes": [
           "29/10/2026: Parish Newsletter tab lists Thirtieth-Sunday-in-Ordinary-Time-25th-October-2026.pdf (HEAD 200 application/pdf). Old recipe pinned 27 September download step \u2014 failed. Scrape newest dated PDF on the diocese parish card. Do not pin the dated filename.",
-          "29/10/2026 harvest: Too many pages 5 (max 4) \u2014 set max_bulletin_pages 8."
+          "29/10/2026 harvest: Too many pages 5 (max 4) \u2014 set max_bulletin_pages 8.",
+          "04/12/2026: Frank re-trained it (trainer saved it as 'dioceseofkerry' in Down & Connor by mistake). Newest on the parish card is SECOND-SUNDAY-OF-ADVENT-6TH-DECEMBER-2026.pdf. Patterns had month names (October, November) \u2014 removed; never lock patterns to a month."
         ],
         "do_not": [
           "Do not pin the dated PDF.",
@@ -4296,7 +4299,7 @@
           "Do not harvest Facebook.",
           "Do not keep the default 4-page cap \u2014 this week is 5 pages."
         ],
-        "recorded_date": "2026-10-29"
+        "recorded_date": "2026-12-04"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "saved_http_scrape_newest_pdf",
@@ -4716,7 +4719,7 @@
         "recorded_date": "2026-11-21"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -5913,7 +5916,7 @@
         "recorded_date": "2026-10-03"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_permanent_redirect_document",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -8226,7 +8229,7 @@
         "recorded_date": "2026-11-22"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -9931,7 +9934,7 @@
         "recorded_date": "2026-11-08"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -12380,7 +12383,7 @@
         "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -12849,10 +12852,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Total timeout exceeded",
-      "suggested_action": "investigate",
-      "suggested_reason": "Total timeout exceeded"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "congcrosstheneale",
@@ -13295,7 +13298,8 @@
           "23/09/2026: Cathedral FOP list opened. Proved Newsletter_-_25th_Sunday_in_Ordinary_Time_2026_1.pdf labelled 20th September 2026.",
           "Also covers Blackpool/Glen/Ballyvolane, St Finbarrs South, Ss Peter and Pauls, St Patricks. Harvest once under thecathedral.",
           "site_type:http_scrape_newest_pdf. href_patterns /images/Newsletter/.",
-          "10/11/2026 One-hop: the newsletter list links Newsletter_-_32nd_Sunday_in_Odrinary_Time1_2026.pdf. The link text is 8th November 2026. Do not pin that filename. Do not add recipes for the other family keys."
+          "10/11/2026 One-hop: the newsletter list links Newsletter_-_32nd_Sunday_in_Odrinary_Time1_2026.pdf. The link text is 8th November 2026. Do not pin that filename. Do not add recipes for the other family keys.",
+          "04/12/2026: trainer overwrote this with a pinned Newsletter_Sunday_6th_December_FINAL.pdf; restored the listing scrape (that file is the newest on the listing)."
         ],
         "do_not": [
           "Do not pin the 25th Sunday filename.",
@@ -13306,7 +13310,11 @@
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "saved_http_scrape_newest_pdf",
-      "host_profile": null,
+      "host_profile": {
+        "total_timeout_s": 190,
+        "navigation_timeout_ms": 55000,
+        "notes": "Cork family listing (OneFaith, West Cork, The Parishioner, OurParish, Bantry, Cathedral, Parishes Together, Kilbrittain). Point at this week's PDF on this page. Harvest the list once. Official /parishes/Name may 404 \u2014 stay on /newsletter, /newsletters or /notices."
+      },
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
@@ -14589,7 +14597,7 @@
         "recorded_date": "2026-11-08"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -14997,7 +15005,7 @@
         "recorded_date": "2026-11-13"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "Limerick diocese card website newsletter listing",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -15551,7 +15559,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15578,8 +15586,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "dromara",
@@ -17873,7 +17881,7 @@
         "recorded_date": "2026-10-24"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "sunday_named_upload",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -21361,7 +21369,7 @@
         "recorded_date": "2026-11-08"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -23199,7 +23207,7 @@
         "recorded_date": "2026-11-22"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -29305,7 +29313,7 @@
         "recorded_date": "2026-11-21"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -29793,7 +29801,7 @@
         "recorded_date": "2026-10-05"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "Kandle /current-newsletter/ permanent redirect",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -29857,7 +29865,7 @@
         "recorded_date": "2026-11-20"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_http_scrape_newest_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -30264,7 +30272,7 @@
         "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -30793,7 +30801,7 @@
         "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_http_scrape_newest_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -31097,7 +31105,7 @@
         "recorded_date": "2026-11-21"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -31445,7 +31453,7 @@
         "recorded_date": "2026-11-13"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -34048,7 +34056,7 @@
         "recorded_date": "2026-10-03"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -36622,7 +36630,7 @@
         "recorded_date": "2026-11-08"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -39279,7 +39287,7 @@
         "recorded_date": "2026-11-13"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -40935,7 +40943,7 @@
         "recorded_date": "2026-10-30"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
