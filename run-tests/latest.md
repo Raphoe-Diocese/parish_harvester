@@ -1,10 +1,10 @@
-# Run tests — run 47347032232
+# Run tests — run 47347465380
 
-- Title: Freshness probe: Bruckless (right Drive file, rejected as 13/09)
-- Event: push · branch main · commit 863fc1c0
-- Started: 2026-12-04T13:46:16Z · updated: 2026-12-04T13:48:48Z
+- Title: Stop tracking leftover Bulletins/current/*.pdf (gitignored, force-add…
+- Event: push · branch main · commit c39c7396
+- Started: 2026-12-04T13:48:52Z · updated: 2026-12-04T13:51:42Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47347032232
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47347465380
 
 ## Jobs
 
