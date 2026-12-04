@@ -128,6 +128,10 @@ def main() -> int:
             for it in items if isinstance(items, list) else []:
                 print(f"- {str(it.get('date',''))[:10]} {it.get('source_url','')}")
         return 0
+    if re.search(r"^mode:\s*churchmedia-sweep\s*$", text, re.M):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import churchmedia_sweep
+        return churchmedia_sweep.main()
     m_ids = re.search(r"^mode:\s*mcn-ids\s+([\d ]+)$", text, re.M)
     if m_ids:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
