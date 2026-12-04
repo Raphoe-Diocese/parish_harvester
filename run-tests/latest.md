@@ -1,10 +1,10 @@
-# Run tests — run 47418499046
+# Run tests — run 47422610740
 
-- Title: HANDOVER: placeholder sweep, Muckno fetch fix
-- Event: push · branch main · commit 5ba6c34b
-- Started: 2026-12-04T20:25:49Z · updated: 2026-12-04T20:28:12Z
+- Title: MCN sweep: list every MCN.live church profile that carries a newsletter
+- Event: push · branch main · commit 694fcc13
+- Started: 2026-12-04T20:50:15Z · updated: 2026-12-04T20:52:40Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47418499046
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47422610740
 
 ## Jobs
 
