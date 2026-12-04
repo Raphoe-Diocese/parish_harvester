@@ -1,10 +1,10 @@
-# Harvest antrimparish — run 46945410120
+# Harvest antrimparish — run 47352833978
 
 - Title: Harvest antrimparish
-- Event: workflow_dispatch · branch main · commit bc41e914
-- Started: 2026-12-02T18:56:00Z · updated: 2026-12-02T18:59:38Z
+- Event: workflow_dispatch · branch main · commit b151ccf1
+- Started: 2026-12-04T14:20:10Z · updated: 2026-12-04T14:24:04Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46945410120
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47352833978
 
 ## Jobs
 
