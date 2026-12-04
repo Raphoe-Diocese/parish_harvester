@@ -2,26 +2,21 @@
   "parish_key": "stamullen",
   "display_name": "Stamullen",
   "diocese": "meath",
-  "recorded_date": "2026-12-04",
-  "start_url": "https://sjparish.ie/newsletter/",
-  "site_type": "http_scrape_newest_html",
-  "playbook_type": "html_capture",
+  "recorded_date": "2026-10-03",
+  "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
+  "site_type": "link_only",
+  "playbook_type": "link_only",
+  "status": "inactive",
+  "skip": true,
+  "reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
   "steps": [
     {
       "action": "goto",
-      "url": "https://sjparish.ie/newsletter/"
-    },
-    {
-      "action": "print_to_pdf",
-      "skip_listing_nav": true
+      "url": "https://www.dioceseofmeath.ie/map-of-parishes"
     }
   ],
-  "version": 3,
+  "version": 1,
   "operator_notes": [
-    "04/12/2026: own website found (found_websites.json). Posts /newsletter/first-sunday-of-advent-29th-november-2026/ etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it.",
-    "04/12/2026: harvest browser gets ERR_HTTP2_PROTOCOL_ERROR; plain HTTP works. Pick the newest dated /newsletter/<sunday>-<date>/ post over HTTP and print it."
-  ],
-  "post_slug_patterns": [
-    "/newsletter/"
+    "04/12/2026: own site sjparish.ie/newsletter/ posts weekly text newsletters (first-sunday-of-advent-29th-november-2026/). Harvest browser gets ERR_HTTP2_PROTOCOL_ERROR; the plain-HTTP copy printed nearly blank (678 bytes) — content likely built by JavaScript. Needs a hand look."
   ]
 }
