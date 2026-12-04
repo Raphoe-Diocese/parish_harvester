@@ -2,17 +2,17 @@
   "generated_at": "2026-12-04",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 455,
+    "downloaded": 456,
     "html_links": 0,
     "skipped": 335,
     "failed": 393,
-    "stale_rejected": 126
+    "stale_rejected": 125
   },
   "action_counts": {
     "ok": 531,
     "investigate": 35,
-    "skip": 713,
-    "mark_inactive": 13,
+    "skip": 710,
+    "mark_inactive": 16,
     "retrain_image": 1
   },
   "parishes": [
@@ -8336,18 +8336,20 @@
       "diocese": "cashel_and_emly",
       "recipe_file": "parishes/recipes/cashel_and_emly/caherconlishinchstlawrence.json",
       "recipe": {
-        "start_url": "https://cashel-emly.ie/parish/caherconlish-inch-st-laurence/",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://ccpp.ie/newsletter/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "direct_download",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
+        "operator_notes": [
+          "04/12/2026: own website ccpp.ie found. Weekly parish_notes_wkNN_-_DD.MM.YY.pdf; the date is the Thursday before the Sunday."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-02"
+        "recorded_date": "2026-12-04"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -8355,8 +8357,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs.",
-      "suggested_action": "skip",
-      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
+      "suggested_action": "mark_inactive",
+      "suggested_reason": "non-automatable source"
     },
     {
       "parish_key": "caherdaniel",
@@ -10038,18 +10040,20 @@
       "diocese": "meath",
       "recipe_file": "parishes/recipes/meath/castlepollard.json",
       "recipe": {
-        "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "http://castlepollardparish.blogspot.com/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "direct_download",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
+        "operator_notes": [
+          "04/12/2026: own website found (found_websites.json); fetch-check listed 291126.pdf, 151126.pdf \u2026 on the blog. Files are DDMMYY.pdf on infinityfreeapp.com."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-04"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -10057,8 +10061,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
-      "suggested_action": "skip",
-      "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
+      "suggested_action": "mark_inactive",
+      "suggested_reason": "non-automatable source"
     },
     {
       "parish_key": "castlerahan",
@@ -21269,10 +21273,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs.",
+      "suggested_action": "mark_inactive",
+      "suggested_reason": "non-automatable source"
     },
     {
       "parish_key": "horeswood",
@@ -30429,27 +30433,29 @@
       "diocese": "meath",
       "recipe_file": "parishes/recipes/meath/moynalvey.json",
       "recipe": {
-        "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "http://www.moynalveykiltaleparish.com/Bulletin.php",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "direct_download",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
+        "operator_notes": [
+          "04/12/2026: own website found. Bulletin.php links /resources/Moynalvey Kiltale Bulletin DD.MM.YY.pdf."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-04"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
-      "suggested_action": "skip",
-      "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "moyraverty",
