@@ -1,15 +1,15 @@
-# Run tests — run 47416033656
+# Run tests — run 47416378128
 
-- Title: fetch-check: trace Castleblayney
-- Event: push · branch main · commit 835a3964
-- Started: 2026-12-04T20:11:29Z · updated: 2026-12-04T20:13:43Z
+- Title: fetch-check: compare fetches on mucknoparish.ie
+- Event: push · branch main · commit 92fcf351
+- Started: 2026-12-04T20:13:28Z · updated: 2026-12-04T20:15:30Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47416033656
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47416378128
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
