@@ -1,17 +1,14 @@
-# Run tests — run 47334602755
+# Run tests — run 47334969022
 
-- Title: Parish Trainer 1.61.51: description; first hands-off auto-update test
-- Event: push · branch main · commit a71623f2
-- Started: 2026-12-04T12:28:44Z · updated: 2026-12-04T12:31:13Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47334602755
+- Title: Freshness probe: Antrim, Athlone (URL dated 29/11, read as 2017/2011)
+- Event: push · branch main · commit e331adbc
+- Started: 2026-12-04T12:31:03Z · updated: 2026-12-04T12:33:51Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47334969022
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
