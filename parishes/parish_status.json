@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "target_date": "2026-11-29",
-  "generated_at": "2026-12-04T17:05:44+00:00",
-  "last_patched_at": "2026-12-04T17:03:37+00:00",
+  "generated_at": "2026-12-04T17:06:45+00:00",
+  "last_patched_at": "2026-12-04T17:04:38+00:00",
   "summary": {
     "total": 1312,
     "ok": 456,
-    "actionable": 514,
+    "actionable": 515,
     "disabled": 5
   },
   "parishes": {
@@ -23051,20 +23051,20 @@
       "recipe_steps": 1
     },
     "templeogue": {
-      "outcome": "skipped",
-      "category": "other",
-      "error": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG.",
+      "outcome": "failed",
+      "category": "recipe outdated",
+      "error": "Recipe for Templeogue is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Templeogue\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/parish-newsletter-']: Locator.get_attribute: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"a[href*='/parish-newsletter-']\").first\n))",
       "slice_missing": false,
-      "url": "https://www.dublindiocese.ie/parish/templeogue/",
+      "url": "https://stpiusx.ie/newsletters/",
       "bulletin_date": null,
       "bulletin_date_uk": null,
-      "last_tested_at": "2026-10-05T13:45:01+00:00",
-      "consecutive_failures": 0,
+      "last_tested_at": "2026-12-04T17:04:38+00:00",
+      "consecutive_failures": 1,
       "diagnosis": null,
-      "actionable": false,
+      "actionable": true,
       "display_name": "Templeogue",
       "diocese": "Dublin Archdiocese",
-      "recipe_steps": 1
+      "recipe_steps": 3
     },
     "valleymount": {
       "outcome": "skipped",
@@ -24434,6 +24434,7 @@
     "tarmonbarry",
     "templeboy",
     "templemoreclonmorekillea",
+    "templeogue",
     "templeport",
     "templetown",
     "templetuohymoyne",
