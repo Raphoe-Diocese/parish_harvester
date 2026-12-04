@@ -318,10 +318,16 @@ Format:
 - Next: …
 ```
 
+### 04/12/2026 (19:40) — Claude (DearFlip flipbooks — Frank's find)
+- Frank spotted Templeogue's newsletter is a **DearFlip flipbook** (PDF behind the ⋯ menu). Mullagh is the same plugin. Both now `http_scrape_newest_pdf` + `post_slug_patterns` → **ok 29/11** (run 19:35). ok = 461.
+- Real bug found on the way: the scraper scored any *undated* file whose address changed since last week as "this Sunday" — so the site **favicon** won and was wrapped into a 3–5 KB PDF. The rule now covers undated documents only, never images/logos (9545da7). No ok parish relied on it.
+- Trainer 1.61.52: fingerprint recognises DearFlip and offers the hidden PDF.
+- fetch-check modes for next time: `links`, `compare`, `scrape` (step trace), `replay` (runs replay_recipe on GitHub). Note: replay there uses a different file name, so last week's URL is not looked up — the favicon bug only showed in a real harvest.
+
 ### 04/12/2026 (18:00) — Claude (parishes stuck on the diocese page)
 - 42 parishes show "stale" only because they posted **06/12 early**; they come back on Sunday's harvest by themselves. The keep-this-week fix stops midweek re-harvests dropping found parishes from now on, but can't bring back ones already dropped on 03/12.
 - New tools: `discovery_probe.py --source found` (put `source: found` in `.github/discovery-probe.txt`) probes parishes' own websites from `found_websites.json`; `fetch-check` with `mode: links` lists the newsletter links each page offers.
-- Moved off the diocese page onto their own site: **ok 29/11** Holycross-Ballycahill, Edenderry, Caherconlish-Inch, Rathmolyon (Enfield), Castlepollard (browser download — InfinityFree blocks scripts); Churchtown-Liscarroll ok (monthly); Ballygar (picked 06/12 post early); Moynalvey (only 06/12 up yet). Mullagh, Stamullen, Templeogue: own-site weekly posts found and the right 29/11 post picked, but the print comes out nearly blank (embed/JavaScript) — old recipes restored, leads in operator_notes. Added a plain-HTTP fallback for printing posts when the browser is refused (f107f4e).
+- Moved off the diocese page onto their own site: **ok 29/11** Holycross-Ballycahill, Edenderry, Caherconlish-Inch, Rathmolyon (Enfield), Castlepollard (browser download — InfinityFree blocks scripts); Churchtown-Liscarroll ok (monthly); Ballygar (picked 06/12 post early); Moynalvey (only 06/12 up yet). Stamullen (and, until 19:35, Mullagh/Templeogue): own-site weekly posts found and the right 29/11 post picked, but the print comes out nearly blank (embed/JavaScript) — old recipes restored, leads in operator_notes. Added a plain-HTTP fallback for printing posts when the browser is refused (f107f4e).
 - Leads not done: Ballyvourney (newsletter is screenshots in a post), Listowel, Larne (Wix), Abbeyfeale shared by Templeglantine/Tournafulla? (ask Frank), Kildysart/Kilfidane (last posts 2024–25, dead).
 
 ### 04/12/2026 (15:00) — Claude (trainer saving fixes under the wrong parish)
