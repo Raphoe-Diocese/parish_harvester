@@ -1,10 +1,10 @@
-# Run tests — run 47330473709
+# Run tests — run 47334035971
 
-- Title: HANDOVER: 04/12 auto-updater + late pickup log
-- Event: push · branch main · commit 49d1f377
-- Started: 2026-12-04T12:01:53Z · updated: 2026-12-04T12:04:44Z
+- Title: Updater: read version.txt from a file (PowerShell 5.1 returns release…
+- Event: push · branch main · commit 86bf37d1
+- Started: 2026-12-04T12:25:02Z · updated: 2026-12-04T12:27:50Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47330473709
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47334035971
 
 ## Jobs
 
