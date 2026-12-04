@@ -1,10 +1,10 @@
-# Harvest clogher_diocese — run 47330574913
+# Harvest clogher_diocese — run 47355134177
 
 - Title: Harvest clogher_diocese
-- Event: workflow_dispatch · branch main · commit 49d1f377
-- Started: 2026-12-04T12:02:34Z · updated: 2026-12-04T12:12:01Z
+- Event: workflow_dispatch · branch main · commit 612b10ad
+- Started: 2026-12-04T14:33:04Z · updated: 2026-12-04T14:42:22Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47330574913
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47355134177
 
 ## Jobs
 
