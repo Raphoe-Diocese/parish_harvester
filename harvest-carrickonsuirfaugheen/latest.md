@@ -1,10 +1,10 @@
-# Harvest carrickonsuirfaugheen — run 47425391773
+# Harvest carrickonsuirfaugheen — run 47427163507
 
 - Title: Harvest carrickonsuirfaugheen
-- Event: workflow_dispatch · branch main · commit bc27cce1
-- Started: 2026-12-04T21:07:04Z · updated: 2026-12-04T21:11:40Z
+- Event: workflow_dispatch · branch main · commit cf50f62d
+- Started: 2026-12-04T21:17:36Z · updated: 2026-12-04T21:22:22Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47425391773
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47427163507
 
 ## Jobs
 
