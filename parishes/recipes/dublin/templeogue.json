@@ -2,28 +2,21 @@
   "parish_key": "templeogue",
   "display_name": "Templeogue",
   "diocese": "dublin",
-  "recorded_date": "2026-12-04",
-  "start_url": "https://stpiusx.ie/newsletters/",
-  "site_type": "html_text_bulletin",
-  "playbook_type": "html_capture",
+  "recorded_date": "2026-10-03",
+  "start_url": "https://www.dublindiocese.ie/parish/templeogue/",
+  "site_type": "link_only",
+  "playbook_type": "link_only",
+  "status": "inactive",
+  "skip": true,
+  "reason": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG.",
   "steps": [
     {
       "action": "goto",
-      "url": "https://stpiusx.ie/newsletters/"
-    },
-    {
-      "action": "click",
-      "selector": "a[href*='/parish-newsletter-']",
-      "pick_strategy": "first_match",
-      "bulletin_position": "top"
-    },
-    {
-      "action": "print_to_pdf",
-      "skip_listing_nav": true
+      "url": "https://www.dublindiocese.ie/parish/templeogue/"
     }
   ],
-  "version": 2,
+  "version": 1,
   "operator_notes": [
-    "04/12/2026: own website found (found_websites.json). St Pius X: /parish-newsletter-29th-november-2026-2/ etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it."
+    "04/12/2026: own site stpiusx.ie/newsletters/ posts weekly text newsletters (parish-newsletter-29th-november-2026-2/), but in the harvest browser the post links never appeared (Locator timeout, run on 04/12) — likely a bot check. Needs a hand look."
   ]
 }

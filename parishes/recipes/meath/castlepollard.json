@@ -4,20 +4,34 @@
   "diocese": "meath",
   "recorded_date": "2026-12-04",
   "start_url": "http://castlepollardparish.blogspot.com/",
-  "site_type": "http_scrape_newest_pdf",
-  "playbook_type": "direct_download",
+  "site_type": "pdf_link_list",
+  "playbook_type": "click_then_pdf",
   "steps": [
     {
       "action": "goto",
       "url": "http://castlepollardparish.blogspot.com/"
+    },
+    {
+      "action": "click",
+      "selector": "a[href*='infinityfreeapp.com/'][href$='.pdf']",
+      "pick_strategy": "newest_dated",
+      "bulletin_position": "top",
+      "fallback_selectors": [
+        "a[href*='infinityfreeapp.com/']"
+      ]
+    },
+    {
+      "action": "download",
+      "use_captured_url": true
     }
   ],
-  "version": 2,
+  "version": 3,
   "href_patterns": [
     "infinityfreeapp.com/"
   ],
   "example_url": "http://castlepollardparish.infinityfreeapp.com/291126.pdf",
   "operator_notes": [
-    "04/12/2026: own website found (found_websites.json); fetch-check listed 291126.pdf, 151126.pdf … on the blog. Files are DDMMYY.pdf on infinityfreeapp.com."
+    "04/12/2026: own website found (found_websites.json); fetch-check listed 291126.pdf, 151126.pdf … on the blog. Files are DDMMYY.pdf on infinityfreeapp.com.",
+    "04/12/2026: plain-HTTP scrape failed — InfinityFree hosting answers scripts with a JavaScript cookie check instead of the PDF. Use the browser: click the newest DDMMYY.pdf link on the blog and download it."
   ]
 }
