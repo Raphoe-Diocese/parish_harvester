@@ -245,15 +245,24 @@
       "page_type": "wix_html",
       "recipe_flow": "html_capture",
       "label": "Wix HTML bulletin",
-      "advice": "Bulletin text is on the web page — not a downloadable PDF file. Use Save page as PDF on the newsletter article page. Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs).",
+      "advice": "Bulletin text is on the web page — not a downloadable PDF file. Use Save page as PDF on the newsletter article page. 29/10/2026 Clonleigh: start on the homepage, not /category/newsletter/ (that listing lagged a week). Click top Strabane Pastoral Area Newsletter, then print_to_pdf. Publish day can be Sunday, not only Saturday. 29/10/2026 Ballybrack-Killiney: start on news.html, click top Newsletter title (24th & 25th October), print_to_pdf. Do not pin last week's article URL. 29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list → click top Parish Newsletter (ArticleDetail) → print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file). 02/11/2026 City Quay: cityquayparish.com/newsletter (Squarespace). Click the top title that starts with Newsletter (All Saints 01/11/2026 proved). Skip Remembering and Reflection. print_to_pdf + skip_listing_nav. Do not pin the random post slug. 02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 — set max_bulletin_pages 12 on Squarespace print_to_pdf.",
       "operator_notes": [
         "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
-        "Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs)."
+        "29/10/2026 Clonleigh: start on the homepage, not /category/newsletter/ (that listing lagged a week). Click top Strabane Pastoral Area Newsletter, then print_to_pdf. Publish day can be Sunday, not only Saturday.",
+        "29/10/2026 Ballybrack-Killiney: start on news.html, click top Newsletter title (24th & 25th October), print_to_pdf. Do not pin last week's article URL.",
+        "29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list → click top Parish Newsletter (ArticleDetail) → print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file).",
+        "02/11/2026 City Quay: cityquayparish.com/newsletter (Squarespace). Click the top title that starts with Newsletter (All Saints 01/11/2026 proved). Skip Remembering and Reflection. print_to_pdf + skip_listing_nav. Do not pin the random post slug.",
+        "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 — set max_bulletin_pages 12 on Squarespace print_to_pdf."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only — need print_to_pdf as the final step."
+        "Do not stop at click-only — need print_to_pdf as the final step.",
+        "Do not train only on /category/newsletter/ when the homepage already shows a newer post.",
+        "Do not pin a dated /news/newsletter-… URL.",
+        "Do not pin ArticleDetail.aspx?articleid=… on ASP.NET parish news lists.",
+        "Do not print City Quay Remembering or Reflection posts as the weekly newsletter.",
+        "Do not leave City Quay max_bulletin_pages at 4."
       ],
       "html_fingerprint": "wordpress_html_post",
       "html_markers": [
@@ -271,9 +280,10 @@
         "knocknacarra",
         "churchtv",
         "cloghanbanagherparish",
-        "ballybrack-killiney-parish"
+        "ballybrack-killiney-parish",
+        "templeogue"
       ],
-      "success_count": 10
+      "success_count": 11
     },
     "html_click_chain+click_chain": {
       "page_type": "html_click_chain",
@@ -4386,6 +4396,34 @@
         "strategy": "newest_dated",
         "position": "bottom"
       }
+    },
+    "templeogue": {
+      "page_type": "wix_html",
+      "recipe_flow": "html_capture",
+      "combined_key": "wix_html+html_capture",
+      "display_name": "Templeogue",
+      "start_url_host": "stpiusx.ie",
+      "updated": "2026-12-04",
+      "step_count": 2,
+      "playbook_type": "wix_html",
+      "operator_notes": [
+        "Bulletin text is on the web page — not a downloadable PDF file.",
+        "Use Save page as PDF on the newsletter article page.",
+        "29/10/2026 Clonleigh: start on the homepage, not /category/newsletter/ (that listing lagged a week). Click top Strabane Pastoral Area Newsletter, then print_to_pdf. Publish day can be Sunday, not only Saturday.",
+        "29/10/2026 Ballybrack-Killiney: start on news.html, click top Newsletter title (24th & 25th October), print_to_pdf. Do not pin last week's article URL.",
+        "29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list → click top Parish Newsletter (ArticleDetail) → print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file).",
+        "02/11/2026 City Quay: cityquayparish.com/newsletter (Squarespace). Click the top title that starts with Newsletter (All Saints 01/11/2026 proved). Skip Remembering and Reflection. print_to_pdf + skip_listing_nav. Do not pin the random post slug.",
+        "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 — set max_bulletin_pages 12 on Squarespace print_to_pdf."
+      ],
+      "do_not": [
+        "Do not use Pick bulletin image when the page is mostly text paragraphs.",
+        "Do not stop at click-only — need print_to_pdf as the final step.",
+        "Do not train only on /category/newsletter/ when the homepage already shows a newer post.",
+        "Do not pin a dated /news/newsletter-… URL.",
+        "Do not pin ArticleDetail.aspx?articleid=… on ASP.NET parish news lists.",
+        "Do not print City Quay Remembering or Reflection posts as the weekly newsletter.",
+        "Do not leave City Quay max_bulletin_pages at 4."
+      ]
     }
   },
   "trainer_catalog": {
