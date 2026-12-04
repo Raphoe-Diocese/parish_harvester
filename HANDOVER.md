@@ -318,6 +318,11 @@ Format:
 - Next: …
 ```
 
+### 04/12/2026 (20:45) — Claude (sweep of the ~485 "diocese page only" parishes)
+- Sorted them by their notes: 236 Facebook-only (parked), 136 confirmed no website, ~45 shared/duplicate keys already harvested under a neighbour (Bantry family, OneFaith, Mountrath-Ballyfin, Kildare town, Shannon West, Kinvara…). Re-probed the 41 own sites with fetch-check links: every live one is already covered by its partner parish. So the pool is mostly genuinely unharvestable until parishes post or get the uploader.
+- Honest stale (parish hasn't posted): Barryroe/OneFaith (12/10 — covers 7 West Cork parishes, worth a nudge when outreach opens), Greenhills (22/11), Ballybunion (no 29/11). Holy Rosary Belfast: Wix embed, scraper can't see it.
+- Fixed: harvester HTTP fetch now retries short/honest user-agents *unverified* after a Chrome 403 on a broken-certificate site (mucknoparish.ie) — 0bcce30. Castleblayney ok 29/11 (this run via discovery rescue). ok = 462.
+
 ### 04/12/2026 (19:40) — Claude (DearFlip flipbooks — Frank's find)
 - Frank spotted Templeogue's newsletter is a **DearFlip flipbook** (PDF behind the ⋯ menu). Mullagh is the same plugin. Both now `http_scrape_newest_pdf` + `post_slug_patterns` → **ok 29/11** (run 19:35). ok = 461.
 - Real bug found on the way: the scraper scored any *undated* file whose address changed since last week as "this Sunday" — so the site **favicon** won and was wrapped into a 3–5 KB PDF. The rule now covers undated documents only, never images/logos (9545da7). No ok parish relied on it.
