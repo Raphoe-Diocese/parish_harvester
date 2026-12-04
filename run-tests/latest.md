@@ -1,10 +1,10 @@
-# Run tests — run 47433382221
+# Run tests — run 47433649986
 
-- Title: fetch-check: 'mode: api-endpoints' lists /api/ paths in a site's scripts
-- Event: push · branch main · commit c1667c31
-- Started: 2026-12-04T21:56:15Z · updated: 2026-12-04T21:58:11Z
+- Title: fetch-check: rerun ChurchMedia endpoints
+- Event: push · branch main · commit 6ee6acf7
+- Started: 2026-12-04T21:58:02Z · updated: 2026-12-04T21:59:39Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47433382221
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47433649986
 
 ## Jobs
 
