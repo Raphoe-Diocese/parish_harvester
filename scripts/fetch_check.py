@@ -60,7 +60,17 @@ def compare(url: str) -> str:
     got = _fetch_bytes_with_retries(url, max_attempts=2, per_attempt_timeout_s=20.0, total_budget_s=45.0)
     hb, hh = (got or (b"", {}))
     head = lambda b: (b[:90] if isinstance(b, bytes) else str(b)[:90].encode()).decode("latin-1").replace("\n", " ")
-    return (f"### {url}\n- probe:     {len(body or b'')} bytes {kind!r} {head(body or b'')!r}\n"
+    from urllib.request import Request
+    from harvester.replay import _urlopen_ipv4, _insecure_ssl_context
+    diag = []
+    for label, ctx in (("verified", None), ("unverified", _insecure_ssl_context())):
+        for ua in ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36", "ParishPress/1.0"):
+            try:
+                with _urlopen_ipv4(Request(url, headers={"User-Agent": ua}), timeout=20, context=ctx) as r:
+                    diag.append(f"{label}/{ua[:10]}: {getattr(r, 'status', '?')} {len(r.read(200000))}b")
+            except Exception as exc:
+                diag.append(f"{label}/{ua[:10]}: {type(exc).__name__} {str(exc)[:110]}")
+    return (f"### {url}\n" + "".join(f"- {d}\n" for d in diag) + f"- probe:     {len(body or b'')} bytes {kind!r} {head(body or b'')!r}\n"
             f"- harvester: {len(hb)} bytes {hh.get('content-type','')!r} {head(hb)!r}\n")
 
 
