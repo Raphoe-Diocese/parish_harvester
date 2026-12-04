@@ -51,8 +51,25 @@ def links(url: str) -> str:
     return f"### {url}\n" + "".join(f"- {u}\n" for u in keep) + ("- (no newsletter-looking links)\n" if not keep else "")
 
 
+def compare(url: str) -> str:
+    """'mode: compare' — probe fetch vs the harvester's fetch (04/12/2026)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from harvester.replay import _fetch_bytes_with_retries
+
+    body, kind, _f = probe.fetch(url, probe.MAX_HTML * 20)
+    got = _fetch_bytes_with_retries(url, max_attempts=2, per_attempt_timeout_s=20.0, total_budget_s=45.0)
+    hb, hh = (got or (b"", {}))
+    head = lambda b: (b[:90] if isinstance(b, bytes) else str(b)[:90].encode()).decode("latin-1").replace("\n", " ")
+    return (f"### {url}\n- probe:     {len(body or b'')} bytes {kind!r} {head(body or b'')!r}\n"
+            f"- harvester: {len(hb)} bytes {hh.get('content-type','')!r} {head(hb)!r}\n")
+
+
 def main() -> int:
     text = Path(sys.argv[1]).read_text()
+    if re.search(r"^mode:\s*compare\s*$", text, re.M):
+        urls = [u.strip() for u in text.splitlines() if u.strip().startswith("http")]
+        print("\n".join(compare(u) for u in urls))
+        return 0
     urls = [u.strip() for u in text.splitlines() if u.strip().startswith("http")]
     if re.search(r"^mode:\s*links\s*$", text, re.M):
         with concurrent.futures.ThreadPoolExecutor(12) as pool:
