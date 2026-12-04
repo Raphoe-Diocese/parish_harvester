@@ -1,10 +1,10 @@
-# Run tests — run 47346508976
+# Run tests — run 47347032232
 
-- Title: HANDOVER: 04/12 13:45 fixes log
-- Event: push · branch main · commit d300ee0f
-- Started: 2026-12-04T13:43:08Z · updated: 2026-12-04T13:45:36Z
+- Title: Freshness probe: Bruckless (right Drive file, rejected as 13/09)
+- Event: push · branch main · commit 863fc1c0
+- Started: 2026-12-04T13:46:16Z · updated: 2026-12-04T13:48:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47346508976
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47347032232
 
 ## Jobs
 
