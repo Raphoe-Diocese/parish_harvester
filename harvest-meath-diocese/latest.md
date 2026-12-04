@@ -1,16 +1,16 @@
-# Harvest meath_diocese — run 47192007360
+# Harvest meath_diocese — run 47344678336
 
 - Title: Harvest meath_diocese
-- Event: workflow_dispatch · branch main · commit fa3edc81
-- Started: 2026-12-03T20:04:43Z · updated: 2026-12-03T20:27:22Z
+- Event: workflow_dispatch · branch main · commit 2707a78b
+- Started: 2026-12-04T13:31:54Z · updated: 2026-12-04T13:43:57Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47192007360
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47344678336
 
 ## Jobs
 
 - harvest: success
-- diocese: skipped
 - stitch: skipped
+- diocese: skipped
 
 ## Warnings and errors (1)
 
