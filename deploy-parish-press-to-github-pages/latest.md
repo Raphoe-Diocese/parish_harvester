@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47449593020
+# Deploy Parish Press to GitHub Pages — run 47450511282
 
-- Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_dispatch · branch main · commit 9d843664
-- Started: 2026-12-04T23:48:07Z · updated: 2026-12-04T23:49:46Z
+- Title: Site: rebuild with Clonfert diocese page
+- Event: push · branch main · commit 99fc4aca
+- Started: 2026-12-04T23:55:23Z · updated: 2026-12-04T23:57:10Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47449593020
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47450511282
 
 ## Jobs
 
