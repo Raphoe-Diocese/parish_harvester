@@ -8,9 +8,11 @@ own user agent) against the tolerant fetch now in batch_bulletin_probe.
 from __future__ import annotations
 
 import concurrent.futures
+import re
 import sys
 import time
 from pathlib import Path
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -28,8 +30,33 @@ def check(url: str) -> str:
             f"{time.time() - started:.0f}s |")
 
 
+_DOC_HREF = re.compile(r"""(?:href|src|data-src)=["']([^"'#]+)["']""", re.I)
+_DOC_HINT = re.compile(r"(\.pdf|\.docx?|\.jpe?g|\.png|newsletter|bulletin|nuacht)", re.I)
+
+
+def links(url: str) -> str:
+    """'mode: links' — list the newsletter-looking links a page offers (04/12/2026)."""
+    body, _k, final = probe.fetch(url, probe.MAX_HTML)
+    if not body:
+        return f"### {url}\n- could not open ({probe.last_fetch_error() or 'other'})\n"
+    html = body.decode("utf-8", "replace") if isinstance(body, bytes) else str(body)
+    seen: list[str] = []
+    for href in _DOC_HREF.findall(html):
+        full = urljoin(final or url, href.strip())
+        if _DOC_HINT.search(full) and "wp-includes" not in full and full not in seen:
+            seen.append(full)
+    keep = [u for u in seen if re.search(r"\.(pdf|docx?|jpe?g|png)(\?|$)", u, re.I)][:12]
+    keep += [u for u in seen if u not in keep][: max(0, 18 - len(keep))]
+    return f"### {url}\n" + "".join(f"- {u}\n" for u in keep) + ("- (no newsletter-looking links)\n" if not keep else "")
+
+
 def main() -> int:
-    urls = [u.strip() for u in Path(sys.argv[1]).read_text().splitlines() if u.strip().startswith("http")]
+    text = Path(sys.argv[1]).read_text()
+    urls = [u.strip() for u in text.splitlines() if u.strip().startswith("http")]
+    if re.search(r"^mode:\s*links\s*$", text, re.M):
+        with concurrent.futures.ThreadPoolExecutor(12) as pool:
+            print("\n".join(pool.map(links, urls)))
+        return 0
     print("| URL | old fetch | new fetch | bytes | final URL | time |\n|---|---|---|---|---|---|")
     with concurrent.futures.ThreadPoolExecutor(12) as pool:
         rows = list(pool.map(check, urls))
