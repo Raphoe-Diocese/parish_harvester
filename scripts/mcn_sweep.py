@@ -78,6 +78,7 @@ def main() -> int:
     ap.add_argument("--last", type=int, default=1200)
     ap.add_argument("--out", default="mcn-sweep.json")
     ap.add_argument("--keys-of", type=int, default=153, help="print the raw field names of this church once")
+    ap.add_argument("--ids", default="", help="space-separated church ids instead of a range")
     a = ap.parse_args()
 
     try:
@@ -90,7 +91,8 @@ def main() -> int:
 
     rows, errors = [], 0
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        for row in pool.map(profile, range(a.first, a.last + 1)):
+        ids = [int(x) for x in a.ids.split()] if a.ids.strip() else range(a.first, a.last + 1)
+        for row in pool.map(profile, ids):
             if not row:
                 continue
             if row.get("error"):
@@ -102,7 +104,8 @@ def main() -> int:
     print(f"SUMMARY profiles={len(rows)} with_newsletter={len(with_nl)} errors={errors}")
     for r in sorted(with_nl, key=lambda r: r.get("stated_date") or ""):
         name = r["info"].get("name") or r["info"].get("churchName") or next(iter(r["info"].values()), "")
-        print(f"NL {r['id']} | {r.get('stated_date')} | {r.get('newsletter_title')} | {name} | {json.dumps(r['info'])[:300]}")
+        names = sorted({str(v) for k, v in r["info"].items() if k.split(".")[-1].lower() in ("churchname", "town", "countyname", "slug", "parishname", "dioceseName".lower()) and str(v).strip()})
+        print(f"NL {r['id']} | {r.get('stated_date')} | {r.get('newsletter_title')} | {' / '.join(names)[:200]}")
     return 0
 
 
