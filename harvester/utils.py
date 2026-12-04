@@ -425,7 +425,13 @@ def join_split_years(text: str) -> str:
 # as 2012, so a current newsletter was rejected as 15 years old (04/12/2026).
 _TIME_AFTER_MONTH_RE = re.compile(
     r"((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?)"
+    # Aughrim-Kilconnell (04/12/2026): "Sun. 6th Dec. - 10.30 am" read as
+    # 2010 — allow a dash or en dash between the month and the time.
+    # A dash only counts before an unmistakable time (am/pm/noon or "10.30"):
+    # "Sept-06-26.pdf" is a date, not a "06-26" time range.
     r"(\s+\d{1,2}(?:[.:]\d{2})?\s*(?:a\.?m\.?|p\.?m\.?|noon|(?:-|–|to)\s*\d{1,2}(?:[.:]\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)?)"
+    r"|\s*[-–]\s*\d{1,2}(?:[.:]\d{2})?\s*(?:a\.?m\.?|p\.?m\.?|noon)"
+    r"|\s*[-–]\s*\d{1,2}[.:]\d{2}\b"
     r"|\s+\d{1,2}[.:]\d{2}\b)",
     re.I,
 )

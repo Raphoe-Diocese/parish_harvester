@@ -62,3 +62,11 @@ def test_clock_time_after_month_is_not_a_year():
     assert extract_date_from_string("Nursery Open Day - 8th December  12  -  2pm") is None
     assert extract_date_from_string("29th November 2026") == TARGET
     assert extract_date_from_string("Sunday 29 Nov 26") == TARGET
+
+
+def test_dash_between_month_and_time_is_not_a_year():
+    """Aughrim-Kilconnell 04/12/2026: 'Sun. 6th Dec. - 10.30 am' read as 2010."""
+    from harvester.utils import extract_date_from_string
+
+    assert extract_date_from_string("Sun. 6th Dec. - 10.30 am - Frank & Rita Melvin") != date(2010, 12, 6)
+    assert extract_date_from_string("Sunday 6th December 2026 - 11am Mass") == date(2026, 12, 6)
