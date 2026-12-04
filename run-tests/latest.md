@@ -1,17 +1,14 @@
-# Run tests — run 47444021693
+# Run tests — run 47444240828
 
-- Title: fetch-check: Loughrea, Tynagh, Woodford sites
-- Event: push · branch main · commit 0ac62a2f
-- Started: 2026-12-04T23:06:50Z · updated: 2026-12-04T23:08:32Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47444021693
+- Title: fetch-check: Loughrea and Tynagh newsletter pages
+- Event: push · branch main · commit 76421cfb
+- Started: 2026-12-04T23:08:24Z · updated: 2026-12-04T23:11:02Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47444240828
 
 ## Jobs
 
-- test: cancelled
-    - step 'Install dependencies': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
