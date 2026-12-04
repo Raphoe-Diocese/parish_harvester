@@ -2,51 +2,20 @@
   "generated_at": "2026-12-04",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 458,
+    "downloaded": 459,
     "html_links": 0,
-    "skipped": 334,
-    "failed": 392,
+    "skipped": 335,
+    "failed": 390,
     "stale_rejected": 125
   },
   "action_counts": {
-    "ok": 533,
-    "investigate": 35,
+    "ok": 534,
+    "investigate": 36,
     "skip": 704,
-    "mark_inactive": 19,
-    "retrain_image": 1,
-    "retrain": 1
+    "mark_inactive": 18,
+    "retrain_image": 1
   },
   "parishes": [
-    {
-      "parish_key": "templeogue",
-      "display_name": "Templeogue",
-      "diocese": "dublin",
-      "recipe_file": "parishes/recipes/dublin/templeogue.json",
-      "recipe": {
-        "start_url": "https://stpiusx.ie/newsletters/",
-        "site_type": "html_text_bulletin",
-        "playbook_type": "html_capture",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 3,
-        "click_count": 1,
-        "has_terminal": true,
-        "operator_notes": [
-          "04/12/2026: own website found (found_websites.json). St Pius X: /parish-newsletter-29th-november-2026-2/ etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it."
-        ],
-        "do_not": [],
-        "recorded_date": "2026-12-04"
-      },
-      "bulletin_format": "html",
-      "learned_pattern": "",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe for Templeogue is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Templeogue\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/parish-newsletter-']: Locator.get_attribu",
-      "suggested_action": "retrain",
-      "suggested_reason": "outdated selectors"
-    },
     {
       "parish_key": "abbeydorney",
       "display_name": "Abbeydorney",
@@ -10869,10 +10838,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs.",
-      "suggested_action": "mark_inactive",
-      "suggested_reason": "non-automatable source"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "churchtv",
@@ -39050,6 +39019,36 @@
       "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
+    },
+    {
+      "parish_key": "templeogue",
+      "display_name": "Templeogue",
+      "diocese": "dublin",
+      "recipe_file": "parishes/recipes/dublin/templeogue.json",
+      "recipe": {
+        "start_url": "https://stpiusx.ie/newsletters/",
+        "site_type": "html_text_bulletin",
+        "playbook_type": "html_capture",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 3,
+        "click_count": 1,
+        "has_terminal": true,
+        "operator_notes": [
+          "04/12/2026: own website found (found_websites.json). St Pius X: /parish-newsletter-29th-november-2026-2/ etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it."
+        ],
+        "do_not": [],
+        "recorded_date": "2026-12-04"
+      },
+      "bulletin_format": "html",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "skipped",
+      "last_error": "",
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "templeorum",
