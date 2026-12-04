@@ -1,10 +1,10 @@
-# Run tests — run 47409275559
+# Run tests — run 47410497702
 
-- Title: http-scrape: a changed undated favicon/logo/image is never 'this Sunday'
-- Event: push · branch main · commit 9545da76
-- Started: 2026-12-04T19:32:00Z · updated: 2026-12-04T19:34:52Z
+- Title: HANDOVER: DearFlip parishes ok, favicon scoring bug
+- Event: push · branch main · commit 9ecc8434
+- Started: 2026-12-04T19:39:03Z · updated: 2026-12-04T19:41:30Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47409275559
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47410497702
 
 ## Jobs
 
