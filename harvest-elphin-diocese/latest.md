@@ -1,16 +1,16 @@
-# Harvest elphin_diocese — run 47210114781
+# Harvest elphin_diocese — run 47342762668
 
 - Title: Harvest elphin_diocese
-- Event: workflow_dispatch · branch main · commit 605dca53
-- Started: 2026-12-03T21:45:49Z · updated: 2026-12-03T21:55:40Z
+- Event: workflow_dispatch · branch main · commit 714db46d
+- Started: 2026-12-04T13:20:18Z · updated: 2026-12-04T13:31:12Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47210114781
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47342762668
 
 ## Jobs
 
 - harvest: success
-- stitch: skipped
 - diocese: skipped
+- stitch: skipped
 
 ## Warnings and errors (1)
 
