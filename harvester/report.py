@@ -814,6 +814,54 @@ def _same_file_as(entry: dict, copies: list[Path]) -> Path | None:
     return None
 
 
+def _copy_dated_this_week(entry: dict, copies: list[Path], target: date) -> Path | None:
+    """A saved copy that proves itself to be *target*'s newsletter.
+
+    Fallback when no copy matches the recorded fingerprint (copies get
+    compressed and re-saved; 04/12/2026 Swords, Crumlin, Marino, Shankill,
+    Ayrfield, Aughrim St, Derrygonnelly, Lisnaskea and Dundrum lost their
+    29/11 newsletter once the 06/12 one was posted midweek). Accepted:
+      - a copy whose own front page or heading date is in *target*'s week;
+      - for a newsletter with no printed date at all, the published copy
+        (docs/parishes/…) when the accepted file's own address is dated in
+        *target*'s week.
+    Published copies are tried first.
+    """
+    from .bulletin_freshness import (
+        extract_bulletin_date,
+        front_page_issue_date,
+        pdf_body_heading_verdict,
+        read_pdf_page_texts,
+        week_window,
+    )
+
+    start, end = week_window(target)
+    ordered = sorted(copies, key=lambda p: 0 if "docs" in p.parts else 1)
+    undated_published: Path | None = None
+    for path in ordered:
+        try:
+            pages = read_pdf_page_texts(path, max_pages=1)
+            front = front_page_issue_date(pages[0] if pages else "", target)
+            if front is not None:
+                if start <= front <= end:
+                    return path
+                continue
+            verdict = pdf_body_heading_verdict(path, target)
+        except Exception:  # noqa: BLE001 — an unreadable copy is just not proof
+            continue
+        if verdict is not None:
+            if verdict.status == "fresh":
+                return path
+            continue
+        if undated_published is None and "docs" in path.parts:
+            undated_published = path
+    if undated_published is not None:
+        url_date = extract_bulletin_date(str(entry.get("url") or ""))
+        if url_date is not None and start <= url_date <= end:
+            return undated_published
+    return None
+
+
 def keep_this_weeks_downloads(
     results: list,
     report_path: Path,
@@ -854,7 +902,8 @@ def keep_this_weeks_downloads(
         if (r.status == "ok" and not r.is_stale) or r.key not in earlier:
             continue
         entry = earlier[r.key]
-        proof = _same_file_as(entry, _saved_copies(Path(current_dir), r.key))
+        copies = _saved_copies(Path(current_dir), r.key)
+        proof = _same_file_as(entry, copies) or _copy_dated_this_week(entry, copies, target)
         if proof is None:
             continue
         results[i] = FetchResult(
