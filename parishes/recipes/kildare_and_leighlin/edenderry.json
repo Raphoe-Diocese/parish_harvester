@@ -1,33 +1,34 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "edenderry",
   "display_name": "Edenderry",
   "diocese": "kildare_and_leighlin",
-  "start_url": "https://mcn.live/Camera/st-marys-church-3",
-  "site_type": "mcn_live_parish_page",
-  "playbook_type": "mcn_pdf_near_camera",
+  "start_url": "https://www.edenderryparish.ie/newsletter/",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "direct_download",
   "mcn_church_id": 434,
   "timeout_ms": 90000,
   "total_timeout_s": 180,
   "navigation_wait_until": "commit",
-  "recorded_date": "2026-10-29",
+  "recorded_date": "2026-12-04",
   "steps": [
     {
       "action": "goto",
-      "url": "https://mcn.live/Camera/st-marys-church-3"
-    },
-    {
-      "action": "download",
-      "url_pattern": "*.pdf"
+      "url": "https://www.edenderryparish.ie/newsletter/"
     }
   ],
   "operator_notes": [
-    "29/10/2026 Ireland MCN dig: st-marys-church-3 (Edenderry) church_id 434 Latest Bulletin — dig card date 28/10/2026. Site image_stack lagged on 18/10 JPEGs. Do not pin CloudFront UUID. Camera slug is numbered (st-marys-church-3), not edenderry in the path."
+    "29/10/2026 Ireland MCN dig: st-marys-church-3 (Edenderry) church_id 434 Latest Bulletin — dig card date 28/10/2026. Site image_stack lagged on 18/10 JPEGs. Do not pin CloudFront UUID. Camera slug is numbered (st-marys-church-3), not edenderry in the path.",
+    "04/12/2026: recipe was on the mcn.live webcam page (stale). Discovery probe 47377620487 found Edenderry-29th-Nov-2026-1-1.jpg on the parish's own /newsletter/ page. Read the WordPress media library; never pin a dated name."
   ],
   "do_not": [
     "Do not pin the CloudFront UUID PDF.",
     "Do not screenshot the camera feed.",
     "Do not pin Edenderry-*-Oct-2026.jpg.",
     "Do not harvest Facebook."
-  ]
+  ],
+  "href_patterns": [
+    "Edenderry-"
+  ],
+  "example_url": "https://www.edenderryparish.ie/wp-content/uploads/2026/11/Edenderry-29th-Nov-2026-1-1.jpg"
 }
