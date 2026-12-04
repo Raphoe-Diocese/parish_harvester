@@ -25,6 +25,14 @@ Killala, Armagh, Dromore). Only after that:
 Outreach stays parked (B) until Frank says so; this order holds when it
 starts.
 
+### H. Clonfert — the one diocese not covered (found 04/12/2026, needs Frank's yes)
+- 25 of Ireland's 26 dioceses have a parish list. **Clonfert has none** (Ballinasloe, Loughrea, Portumna, Eyrecourt, Kilconnell, Caltra, Woodford …). It shares a bishop and website (clonfertgalway.ie) with Galway, which is probably why it was missed.
+- Head start: churchtv.ie already hosts weekly PDFs for Aughrim-Kilconnell and Caltra (found with fetch-check `mode: wp-media`).
+- Work: parish list from clonfertgalway.ie → `parishes/clonfert_diocese_bulletin_urls.txt` + recipes → diocese page on the site.
+
+### I. Webcam / aggregator hosts (04/12/2026)
+- MCN.live: `scripts/mcn_sweep.py` (all church ids). churchtv.ie: WordPress media library lists every hosted parish newsletter (`mode: wp-media`). Mayo County Council (mayo.ie) hosts 26 parishes. Still to sweep: ChurchMedia.tv (API by channel slug; needs a channel list) and churchservices.tv.
+
 ### A. Visitor stats (do first, not on 30/11 — Frank's instruction)
 
 Today the site has **no analytics at all**, so the number of real visitors is

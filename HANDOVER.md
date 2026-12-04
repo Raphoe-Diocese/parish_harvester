@@ -318,6 +318,12 @@ Format:
 - Next: …
 ```
 
+### 04/12/2026 (22:30) — Claude (shared bulletins, churchtv.ie, Clonfert)
+- **Shared bulletins:** 61 parishes share a neighbour's bulletin. Only 26 were linked in `harvester/parish_aliases.py`; 35 were just a recipe note, so the site showed Schull, Goleen, Clonakilty, Glin, Sallins… as missing. All 35 linked now with combined names (e.g. "Bantry Family: Bantry, Caheragh, Goleen, Muintir Bháire, Schull"), plus a guard test: a "Harvest once under X" note without the alias fails CI (957d459). Kildysart left out (its shared newsletter stopped in 2025).
+- **churchtv.ie** hosts ~12 parishes' weekly PDFs in one WordPress media library (fetch-check `mode: wp-media`). All the ones in our dioceses are already ok; Aughrim-Kilconnell and Caltra are **Clonfert**.
+- **Clonfert is the only diocese of 26 with no parish list at all** — GAMEPLAN H, needs Frank's yes.
+- Councils: only Mayo (mayo.ie) hosts parish newsletters that we know of; searches found nothing similar elsewhere.
+
 ### 04/12/2026 (21:45) — Claude (MCN sweep — Frank's idea)
 - `scripts/mcn_sweep.py` reads every MCN.live church profile (POST /Website/ProfileDataByJson/{id}). Run via fetch-check: `mode: mcn-sweep 1 1300` (all) or `mode: mcn-ids 42 306 …`. 1,300 ids → 71 churches carry a newsletter; ~20 Irish ones we weren't using, nearly all for parishes already ok via their own site (Kimmage, Monaghan, Dunfanaghy, Killybegs, Banbridge, Rathmore, Donagh; Kentstown = Beauparc 629; Aclare = Tourlestrane).
 - New: **Carrick-on-Suir & Faugheen** (MCN 726) ok 29/11. Ballaghaderreen (MCN 306) recipe added, but its MCN file is Easter 2024 → honest stale; it'll pick up a new upload.
