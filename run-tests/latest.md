@@ -1,15 +1,15 @@
-# Run tests — run 47438405408
+# Run tests — run 47438615570
 
-- Title: fetch-check: clonfertgalway.ie find-your-parish links
-- Event: push · branch main · commit fbb99716
-- Started: 2026-12-04T22:28:09Z · updated: 2026-12-04T22:29:42Z
+- Title: fetch-check: clonfertgalway parish post type
+- Event: push · branch main · commit 00811aac
+- Started: 2026-12-04T22:29:37Z · updated: 2026-12-04T22:32:04Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47438405408
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47438615570
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
