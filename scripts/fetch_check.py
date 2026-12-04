@@ -176,7 +176,10 @@ def main() -> int:
             eps = set(re.findall(r"""/api/[A-Za-z0-9_/]+""", html))
             for js in scripts[:12]:
                 jb, _k2, _f2 = probe.fetch(js, probe.MAX_HTML * 200)
-                eps |= set(re.findall(r"""/api/[A-Za-z0-9_/]+""", jb.decode("utf-8", "replace") if jb else ""))
+                jt = jb.decode("utf-8", "replace") if jb else ""
+                eps |= set(re.findall(r"""/api/[A-Za-z0-9_/]+""", jt))
+                eps |= {"name:" + m for m in re.findall(r"""["'`/](get[A-Z][A-Za-z]{3,40}|search[A-Z][A-Za-z]{2,40}|list[A-Z][A-Za-z]{2,40})["'`?]""", jt)}
+                eps |= {"host:" + m for m in re.findall(r"""https?://[a-z0-9.-]*churchmedia[a-z0-9.-]*""", jt)}
             print(f"### {url} — scripts {len(scripts)}")
             for e in sorted(eps):
                 print(f"- {e}")
