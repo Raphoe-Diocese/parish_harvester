@@ -4,20 +4,15 @@
   "diocese": "dublin",
   "recorded_date": "2026-12-04",
   "start_url": "https://stpiusx.ie/newsletters/",
-  "site_type": "html_text_bulletin",
-  "playbook_type": "wix_html",
-  "reason": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG.",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
-      "url": "https://stpiusx.ie/parish-newsletter-6th-december-2026/"
-    },
-    {
-      "action": "download",
-      "url": "https://stpiusx.ie/newsletters/#top"
+      "url": "https://stpiusx.ie/newsletters/"
     }
   ],
-  "version": 1,
+  "version": 2,
   "operator_notes": [
     "Bulletin text is on the web page — not a downloadable PDF file.",
     "Use Save page as PDF on the newsletter article page.",
@@ -25,7 +20,8 @@
     "29/10/2026 Ballybrack-Killiney: start on news.html, click top Newsletter title (24th & 25th October), print_to_pdf. Do not pin last week's article URL.",
     "29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list → click top Parish Newsletter (ArticleDetail) → print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file).",
     "02/11/2026 City Quay: cityquayparish.com/newsletter (Squarespace). Click the top title that starts with Newsletter (All Saints 01/11/2026 proved). Skip Remembering and Reflection. print_to_pdf + skip_listing_nav. Do not pin the random post slug.",
-    "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 — set max_bulletin_pages 12 on Squarespace print_to_pdf."
+    "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 — set max_bulletin_pages 12 on Squarespace print_to_pdf.",
+    "04/12/2026 (Frank): each weekly post is a DearFlip flipbook — the PDF (Church-29-November-2026.pdf) is behind the ⋯ menu, in the flipbook's source=. Follow the newest dated parish-newsletter- post and read the flipbook source."
   ],
   "observed_load_ms": 17997.699951171875,
   "timeout_ms": 55000,
@@ -38,5 +34,12 @@
     "Do not pin ArticleDetail.aspx?articleid=… on ASP.NET parish news lists.",
     "Do not print City Quay Remembering or Reflection posts as the weekly newsletter.",
     "Do not leave City Quay max_bulletin_pages at 4."
-  ]
+  ],
+  "href_patterns": [
+    "/wp-content/uploads/"
+  ],
+  "post_slug_patterns": [
+    "parish-newsletter-"
+  ],
+  "example_url": "https://stpiusx.ie/wp-content/uploads/2026/11/Church-29-November-2026.pdf"
 }

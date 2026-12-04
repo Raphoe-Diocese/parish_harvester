@@ -2,21 +2,26 @@
   "parish_key": "mullaghkilmore",
   "display_name": "Mullagh and Cross",
   "diocese": "kilmore",
-  "recorded_date": "2026-10-02",
-  "start_url": "https://www.kilmorediocese.ie/mullagh/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.",
+  "recorded_date": "2026-12-04",
+  "start_url": "https://mullaghparish.ie/category/newsletter/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.kilmorediocese.ie/mullagh/"
+      "url": "https://mullaghparish.ie/category/newsletter/"
     }
   ],
-  "version": 1,
+  "version": 2,
   "operator_notes": [
-    "04/12/2026: own site mullaghparish.ie/category/newsletter/ has weekly posts newsletter-sunday-<date>, but the printed post is only ~9.6 KB — the newsletter is probably an embedded viewer, not text. Needs a hand look at one post."
-  ]
+    "04/12/2026: own site mullaghparish.ie/category/newsletter/ has weekly posts newsletter-sunday-<date>, but the printed post is only ~9.6 KB — the newsletter is probably an embedded viewer, not text. Needs a hand look at one post.",
+    "04/12/2026: same DearFlip flipbook as Templeogue (Frank spotted it). Weekly post newsletter-sunday-<date> → flipbook source K-NL29November2026-1.pdf. Follow the newest dated post and read the flipbook source."
+  ],
+  "href_patterns": [
+    "/wp-content/uploads/"
+  ],
+  "post_slug_patterns": [
+    "newsletter-sunday-"
+  ],
+  "example_url": "https://mullaghparish.ie/wp-content/uploads/2026/11/K-NL29November2026-1.pdf"
 }
