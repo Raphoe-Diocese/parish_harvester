@@ -2,16 +2,16 @@
   "generated_at": "2026-12-04",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 465,
+    "downloaded": 466,
     "html_links": 0,
-    "skipped": 334,
+    "skipped": 333,
     "failed": 385,
     "stale_rejected": 125
   },
   "action_counts": {
-    "ok": 540,
-    "investigate": 34,
-    "skip": 705,
+    "ok": 541,
+    "investigate": 35,
+    "skip": 703,
     "mark_inactive": 13,
     "retrain_image": 1
   },
@@ -3026,34 +3026,41 @@
       "diocese": "achonry",
       "recipe_file": "parishes/recipes/achonry/ballaghaderreen.json",
       "recipe": {
-        "start_url": "https://www.ballaghaderreenparish.com/newsletter",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://mcn.live/Camera/cathedral-of-the-annunciation-and-st-nathy-ballaghaderreen",
+        "site_type": "mcn_live_parish_page",
+        "playbook_type": "mcn_pdf_near_camera",
+        "status": "",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
+        "has_terminal": true,
         "operator_notes": [
           "06/11/2026 hunt: no current PDF. Do not scrape achonrydiocese.org/parishes/\u2026 (admin card).",
-          "Re-open when they post a weekly file on the Wix site or elsewhere."
+          "Re-open when they post a weekly file on the Wix site or elsewhere.",
+          "04/12/2026: MCN sweep found church id 306 (Cathedral of the Annunciation & St Nathy) with a 'Parish Newsletter'. The parish website only has an email signup. Read the MCN profile JSON."
         ],
         "do_not": [
           "Do not harvest achonrydiocese.org parish card.",
           "Do not treat the 2023 blog PDF as this week.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-06"
+        "recorded_date": "2026-12-04"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
-      "host_profile": null,
+      "host_profile": {
+        "navigation_timeout_ms": 90000,
+        "wait_after_load_ms": 8000,
+        "total_timeout_s": 180,
+        "navigation_wait_until": "commit",
+        "notes": "MCN.live parish page \u2014 bulletin PDF link renders in JS beside the camera panel; scrape a[href*='.pdf'] after load."
+      },
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "No weekly downloadable bulletin. Wix newsletter is email signup only; blog last Castlemore Newsletter 11 Sept 2023. Diocese parish card is admin/wrong-file."
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "ballaghaderreenparish",
@@ -9162,27 +9169,35 @@
       "diocese": "waterford_and_lismore",
       "recipe_file": "parishes/recipes/waterford_and_lismore/carrickonsuirfaugheen.json",
       "recipe": {
-        "start_url": "https://waterfordlismore.ie/parishes/?parishID=22",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://mcn.live/Camera/st-nicholas-catholic-church-carrick-on-suir",
+        "site_type": "mcn_live_parish_page",
+        "playbook_type": "mcn_pdf_near_camera",
+        "status": "",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
+        "has_terminal": true,
+        "operator_notes": [
+          "04/12/2026: MCN sweep found church id 726 (St Nicholas, Carrick-on-Suir) with 'This weeks newsletter'. Read the MCN profile JSON."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-04"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
-      "host_profile": null,
+      "host_profile": {
+        "navigation_timeout_ms": 90000,
+        "wait_after_load_ms": 8000,
+        "total_timeout_s": 180,
+        "navigation_wait_until": "commit",
+        "notes": "MCN.live parish page \u2014 bulletin PDF link renders in JS beside the camera panel; scrape a[href*='.pdf'] after load."
+      },
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG."
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "carrickbegwindgap",
