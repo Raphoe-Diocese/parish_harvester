@@ -1,10 +1,10 @@
-# Run tests — run 47382349341
+# Run tests — run 47384020657
 
-- Title: Six parishes off the diocese page onto their own websites
-- Event: push · branch main · commit 939b0141
-- Started: 2026-12-04T17:00:58Z · updated: 2026-12-04T17:03:48Z
+- Title: Castlepollard: browser download (InfinityFree JS check); Templeogue: …
+- Event: push · branch main · commit 754d29af
+- Started: 2026-12-04T17:10:05Z · updated: 2026-12-04T17:12:42Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47382349341
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47384020657
 
 ## Jobs
 
