@@ -115,6 +115,19 @@ def scrape_trace(line: str) -> str:
 
 def main() -> int:
     text = Path(sys.argv[1]).read_text()
+    if re.search(r"^mode:\s*wp-media\s*$", text, re.M):
+        import json as _json
+        for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
+            body, _k, _f = probe.fetch(url, probe.MAX_HTML * 40)
+            try:
+                items = _json.loads(body.decode("utf-8", "replace")) if body else []
+            except ValueError:
+                print(f"### {url}\n- not JSON ({len(body or b'')} bytes)")
+                continue
+            print(f"### {url} — {len(items)} items")
+            for it in items if isinstance(items, list) else []:
+                print(f"- {str(it.get('date',''))[:10]} {it.get('source_url','')}")
+        return 0
     m_ids = re.search(r"^mode:\s*mcn-ids\s+([\d ]+)$", text, re.M)
     if m_ids:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
