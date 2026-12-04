@@ -1,10 +1,10 @@
-# Run tests — run 47417210886
+# Run tests — run 47418499046
 
-- Title: HTTP fetch: after an unverified Chrome 403, try the short/honest toke…
-- Event: push · branch main · commit 0bcce307
-- Started: 2026-12-04T20:18:18Z · updated: 2026-12-04T20:23:08Z
+- Title: HANDOVER: placeholder sweep, Muckno fetch fix
+- Event: push · branch main · commit 5ba6c34b
+- Started: 2026-12-04T20:25:49Z · updated: 2026-12-04T20:28:12Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47417210886
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47418499046
 
 ## Jobs
 
