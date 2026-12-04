@@ -321,7 +321,8 @@ Format:
 ### 04/12/2026 (15:00) — Claude (trainer saving fixes under the wrong parish)
 - Found: when the Parish Trainer doesn't recognise a website it invents a key from the hostname and files it under the **last diocese picked** (`ph_last_diocese`). No evidence row has that key, so the harvest never runs it. Today: aughavascloone (Cork & Ross) = Ardagh's `aughavas`; attymassparish / dioceseofkerry (Down & Connor) = Achonry `attymass` / Kerry `ballybunion`; corofinbelclare (Cashel) = Tuam `cummerkilmoylan`. It also overwrote `thecathedral` with a pinned dated PDF.
 - Did: moved each fix onto the real parish, unpinned Aughavas (NL1773 → scrape Docdownloads for newest NL) and the Cathedral (ddbfe43, 10e7cb0). Added `scripts/tidy_trainer_recipes.py` — does that automatically (match recipe addresses to evidence rows; never overwrites a parish that is already ok). Manual for now: `python scripts/tidy_trainer_recipes.py --dry-run`, then without `--dry-run`.
-- Proved: Aughavas test harvest 47353881666 → ok, NL1777.pdf.
+- Proved: Aughavas test harvest 47353881666 → ok, NL1777.pdf. Cathedral ok 29/11. Attymass: the parish site's "latest" PDF is from 2022, so kept mayo.ie (b88e768). Ballybunion: no 29/11 issue posted (22/11 then 06/12); it wrongly falls back to 25/10 rather than 22/11 — check after Sunday.
+- 14:45 check: late pickup 47330388816 success; CI green on dd32df3; ok = 456. 9 early-06/12 parishes (Swords, Crumlin…) still stale until Dublin/Clogher/D&C late pickup 47346434668 finishes (running), Raphoe 47348293934 queued.
 - Next: Frank to decide whether the tidy runs hourly by itself (commit + test harvest). Proper fix is in the trainer: refuse to push a key with no evidence row and ask "which parish is this?".
 
 ### 04/12/2026 (14:00) — Claude (Bruckless)
