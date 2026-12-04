@@ -1,15 +1,14 @@
-# Site discovery probe — run 46538101107
+# Site discovery probe — run 47377620487
 
-- Title: Brain memory for site discovery; fix yearless dates in old upload fol…
-- Event: push · branch main · commit ebcfbc4e
-- Started: 2026-11-30T23:36:25Z · updated: 2026-11-30T23:40:24Z
+- Title: discovery probe: --source found probes parishes' own websites when th…
+- Event: push · branch main · commit b76eb2ff
+- Started: 2026-12-04T16:35:14Z · updated: 2026-12-04T16:38:42Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46538101107
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47377620487
 
 ## Jobs
 
 - probe: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- **warning**: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
