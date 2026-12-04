@@ -1,10 +1,10 @@
-# Harvest templeogue — run 47402817312
+# Harvest templeogue — run 47406084883
 
 - Title: Harvest templeogue
-- Event: workflow_dispatch · branch main · commit 7be485e5
-- Started: 2026-12-04T18:55:15Z · updated: 2026-12-04T19:00:39Z
+- Event: workflow_dispatch · branch main · commit e3f029e8
+- Started: 2026-12-04T19:13:43Z · updated: 2026-12-04T19:18:13Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47402817312
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47406084883
 
 ## Jobs
 
