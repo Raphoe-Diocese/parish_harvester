@@ -168,6 +168,19 @@ def main() -> int:
         print("\n".join(compare(u) for u in urls))
         return 0
     urls = [u.strip() for u in text.splitlines() if u.strip().startswith("http")]
+    if re.search(r"^mode:\s*api-endpoints\s*$", text, re.M):
+        for url in urls:
+            body, _k, final = probe.fetch(url, probe.MAX_HTML * 10)
+            html = body.decode("utf-8", "replace") if body else ""
+            scripts = [urljoin(final or url, s_) for s_ in re.findall(r"""<script[^>]+src=["']([^"']+)""", html)]
+            eps = set(re.findall(r"""/api/[A-Za-z0-9_/]+""", html))
+            for js in scripts[:12]:
+                jb, _k2, _f2 = probe.fetch(js, probe.MAX_HTML * 200)
+                eps |= set(re.findall(r"""/api/[A-Za-z0-9_/]+""", jb.decode("utf-8", "replace") if jb else ""))
+            print(f"### {url} — scripts {len(scripts)}")
+            for e in sorted(eps):
+                print(f"- {e}")
+        return 0
     if re.search(r"^mode:\s*pages\s*$", text, re.M):
         for url in urls:
             body, _k, final = probe.fetch(url, probe.MAX_HTML * 40)
