@@ -1,10 +1,10 @@
-# Run tests — run 47404387657
+# Run tests — run 47405036617
 
-- Title: fetch-check: 'mode: compare' — probe fetch vs harvester fetch
-- Event: push · branch main · commit f01699d8
-- Started: 2026-12-04T19:04:11Z · updated: 2026-12-04T19:06:51Z
+- Title: fetch-check: 'mode: scrape' traces http_scrape_newest_pdf step by step
+- Event: push · branch main · commit 8ab83bcb
+- Started: 2026-12-04T19:07:50Z · updated: 2026-12-04T19:10:43Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47404387657
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47405036617
 
 ## Jobs
 
