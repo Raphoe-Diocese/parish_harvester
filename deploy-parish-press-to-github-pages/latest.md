@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47330062557
+# Deploy Parish Press to GitHub Pages — run 47334035949
 
-- Title: Parish Trainer updates itself: GitHub feed + Windows task + self-relo…
-- Event: push · branch main · commit cc93f611
-- Started: 2026-12-04T11:59:15Z · updated: 2026-12-04T12:01:22Z
+- Title: Updater: read version.txt from a file (PowerShell 5.1 returns release…
+- Event: push · branch main · commit 86bf37d1
+- Started: 2026-12-04T12:25:02Z · updated: 2026-12-04T12:27:21Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47330062557
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47334035949
 
 ## Jobs
 
