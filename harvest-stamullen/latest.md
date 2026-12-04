@@ -1,10 +1,10 @@
-# Harvest stamullen — run 47382356346
+# Harvest stamullen — run 47384026176
 
 - Title: Harvest stamullen
-- Event: workflow_dispatch · branch main · commit 939b0141
-- Started: 2026-12-04T17:01:01Z · updated: 2026-12-04T17:05:07Z
+- Event: workflow_dispatch · branch main · commit 754d29af
+- Started: 2026-12-04T17:10:07Z · updated: 2026-12-04T17:14:13Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47382356346
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47384026176
 
 ## Jobs
 
