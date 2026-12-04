@@ -2507,7 +2507,35 @@ def mcn_newsletter_stated_date(payload: dict | None) -> date | None:
         found = extract_date_from_string(str(newsletter.get(key) or ""))
         if found is not None:
             return found
-    return None
+    return mcn_newsletter_upload_sunday(payload)
+
+
+def mcn_newsletter_upload_sunday(payload: dict | None) -> date | None:
+    """Sunday nearest the MCN upload, for cards whose title has no date.
+
+    Ballaghaderreen (04/12/2026): card "Parish Newsletter", file from Easter
+    2024, and nothing on the front page the reader could date — it passed as
+    this week's. ``createdAt`` is the upload time: Mon–Tue belongs to the
+    Sunday before, Wed–Sat to the Sunday coming.
+    """
+    if not isinstance(payload, dict):
+        return None
+    newsletter = payload.get("newsletter")
+    if not isinstance(newsletter, dict):
+        return None
+    raw = str(newsletter.get("createdAt") or "").strip()
+    try:
+        uploaded = datetime.fromisoformat(raw[:19]).date()
+    except ValueError:
+        return None
+    if uploaded.year < 2000:  # MCN's empty value is 0001-01-01
+        return None
+    weekday = uploaded.weekday()  # Mon=0 … Sun=6
+    if weekday == 6:
+        return uploaded
+    if weekday <= 1:
+        return uploaded - timedelta(days=weekday + 1)
+    return uploaded + timedelta(days=6 - weekday)
 
 
 def url_with_stated_issue_date(url: str, stated: date | None) -> str:
