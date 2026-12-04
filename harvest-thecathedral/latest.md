@@ -1,10 +1,10 @@
-# Harvest thecathedral — run 47349130947
+# Harvest thecathedral — run 47350457041
 
 - Title: Harvest thecathedral
-- Event: workflow_dispatch · branch main · commit 6fbc69ec
-- Started: 2026-12-04T13:58:57Z · updated: 2026-12-04T14:03:31Z
+- Event: workflow_dispatch · branch main · commit 244e020b
+- Started: 2026-12-04T14:06:34Z · updated: 2026-12-04T14:10:38Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47349130947
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47350457041
 
 ## Jobs
 
