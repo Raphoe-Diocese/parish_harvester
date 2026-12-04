@@ -1,17 +1,14 @@
-# Run tests — run 47441975850
+# Run tests — run 47442197428
 
-- Title: fetch-check: clonfertdiocese.ie media library
-- Event: push · branch main · commit e9afa987
-- Started: 2026-12-04T22:52:20Z · updated: 2026-12-04T22:53:59Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47441975850
+- Title: fetch-check: predicted Clonfert newsletter names for 29/11
+- Event: push · branch main · commit 907cc890
+- Started: 2026-12-04T22:53:55Z · updated: 2026-12-04T22:56:22Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47442197428
 
 ## Jobs
 
-- test: cancelled
-    - step 'Install dependencies': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
