@@ -2,18 +2,22 @@
   "parish_key": "caherconlishinchstlawrence",
   "display_name": "Caherconlish & Inch St. Lawrence",
   "diocese": "cashel_and_emly",
-  "recorded_date": "2026-10-02",
-  "start_url": "https://cashel-emly.ie/parish/caherconlish-inch-st-laurence/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs.",
+  "recorded_date": "2026-12-04",
+  "start_url": "https://ccpp.ie/newsletter/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
-      "url": "https://cashel-emly.ie/parish/caherconlish-inch-st-laurence/"
+      "url": "https://ccpp.ie/newsletter/"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "/content/newsletters/"
+  ],
+  "example_url": "https://ccpp.ie/content/newsletters/parish_notes_wk48_-_26.11.26.pdf",
+  "operator_notes": [
+    "04/12/2026: own website ccpp.ie found. Weekly parish_notes_wkNN_-_DD.MM.YY.pdf; the date is the Thursday before the Sunday."
+  ]
 }

@@ -2,18 +2,23 @@
   "parish_key": "moynalvey",
   "display_name": "Moynalvey",
   "diocese": "meath",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+  "recorded_date": "2026-12-04",
+  "start_url": "http://www.moynalveykiltaleparish.com/Bulletin.php",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.dioceseofmeath.ie/map-of-parishes"
+      "url": "http://www.moynalveykiltaleparish.com/Bulletin.php"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "/resources/",
+    "Bulletin"
+  ],
+  "example_url": "http://www.moynalveykiltaleparish.com/resources/Moynalvey%20Kiltale%20Bulletin%2006.12.26.pdf",
+  "operator_notes": [
+    "04/12/2026: own website found. Bulletin.php links /resources/Moynalvey Kiltale Bulletin DD.MM.YY.pdf."
+  ]
 }

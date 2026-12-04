@@ -2,18 +2,22 @@
   "parish_key": "castlepollard",
   "display_name": "Castlepollard",
   "diocese": "meath",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+  "recorded_date": "2026-12-04",
+  "start_url": "http://castlepollardparish.blogspot.com/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.dioceseofmeath.ie/map-of-parishes"
+      "url": "http://castlepollardparish.blogspot.com/"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "infinityfreeapp.com/"
+  ],
+  "example_url": "http://castlepollardparish.infinityfreeapp.com/291126.pdf",
+  "operator_notes": [
+    "04/12/2026: own website found (found_websites.json); fetch-check listed 291126.pdf, 151126.pdf … on the blog. Files are DDMMYY.pdf on infinityfreeapp.com."
+  ]
 }
