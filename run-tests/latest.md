@@ -1,10 +1,10 @@
-# Run tests — run 47334969022
+# Run tests — run 47335527680
 
-- Title: Freshness probe: Antrim, Athlone (URL dated 29/11, read as 2017/2011)
-- Event: push · branch main · commit e331adbc
-- Started: 2026-12-04T12:31:03Z · updated: 2026-12-04T12:33:51Z
+- Title: Dates: a clock time after a month is not a two-digit year
+- Event: push · branch main · commit 546b5dc5
+- Started: 2026-12-04T12:34:40Z · updated: 2026-12-04T12:37:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47334969022
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47335527680
 
 ## Jobs
 
