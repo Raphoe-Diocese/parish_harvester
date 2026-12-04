@@ -1,10 +1,10 @@
-# Recipe Brain hub scan — run 47029008459
+# Recipe Brain hub scan — run 47259498822
 
 - Title: Recipe Brain hub scan
-- Event: schedule · branch main · commit ef26d6ef
-- Started: 2026-12-03T03:37:00Z · updated: 2026-12-03T03:56:48Z
+- Event: schedule · branch main · commit 172d5fd9
+- Started: 2026-12-04T03:28:58Z · updated: 2026-12-04T03:45:10Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47029008459
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47259498822
 
 ## Jobs
 
