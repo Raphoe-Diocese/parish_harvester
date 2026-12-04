@@ -318,6 +318,10 @@ Format:
 - Next: …
 ```
 
+### 04/12/2026 (14:00) — Claude (Bruckless)
+- Found: 11 `Bulletins/current/*.pdf` were tracked in git though gitignored, so old copies came back with every checkout and the date check judged them when the fresh download wasn't at hand. Bruckless (Drive folder, right file 26.11.29.pdf picked) was rejected as 13/09 for weeks. Untracked them (c39c739).
+- Proved: Bruckless test harvest 47347464244 → ok 29/11. Raphoe late pickup queued to put it on the page.
+
 ### 04/12/2026 (13:45) — Claude (auto-updater thread, fixes)
 - Did: clock time after a month no longer read as a 2-digit year (546b5dc; Athlone "29th Nov. 11.15 am" was 2011). Keep-this-week fallback: a saved copy whose own printed date is this week, or the published copy of an undated newsletter with a this-week file address (c2f7abc) — 9 parishes had lost 29/11 when 06/12 was posted midweek.
 - Proved: Athlone test harvest 47335527210 → ok 29/11. Parish Trainer self-update installed on Frank's PC (1.61.49 → 1.61.50 by the updater, 12:27).
