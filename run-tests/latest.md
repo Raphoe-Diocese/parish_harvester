@@ -1,15 +1,15 @@
-# Run tests — run 47441928395
+# Run tests — run 47441975850
 
-- Title: Add Clonfert — the one Irish diocese with no parish list (24 parishes)
-- Event: push · branch main · commit d673b333
-- Started: 2026-12-04T22:52:01Z · updated: 2026-12-04T22:52:23Z
+- Title: fetch-check: clonfertdiocese.ie media library
+- Event: push · branch main · commit e9afa987
+- Started: 2026-12-04T22:52:20Z · updated: 2026-12-04T22:53:59Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47441928395
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47441975850
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
