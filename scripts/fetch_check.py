@@ -91,6 +91,15 @@ def scrape_trace(line: str) -> str:
         ps = _score_http_scrape_pdf_hrefs([h for h, _ in pp], target)
         out.append(f"- post {len(ph)} chars; hrefs {[h for h, _ in pp][:8]}")
         out.append(f"- post scored {[(str(d), u) for d, u in ps][:6]}; same Sunday {same_sunday_urls(ps, target)}")
+    import asyncio, tempfile
+    from harvester.replay import _try_http_scrape_newest_pdf
+    with tempfile.TemporaryDirectory() as td:
+        dest = Path(td) / "out.pdf"
+        found = asyncio.run(_try_http_scrape_newest_pdf(
+            url, dest, href_patterns=[p.lower() for p in pats], target_date=target,
+            post_slug_patterns=[p.lower() for p in slugs] or None))
+        size = dest.stat().st_size if dest.exists() else 0
+        out.append(f"- REAL scraper returned {found}; wrote {size:,} bytes; starts {dest.read_bytes()[:12] if size else b''!r}")
     return "\n".join(out) + "\n"
 
 
