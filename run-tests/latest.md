@@ -1,17 +1,14 @@
-# Run tests — run 47416378128
+# Run tests — run 47416703694
 
-- Title: fetch-check: compare fetches on mucknoparish.ie
-- Event: push · branch main · commit 92fcf351
-- Started: 2026-12-04T20:13:28Z · updated: 2026-12-04T20:15:30Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47416378128
+- Title: fetch-check compare: show raw verified/unverified errors per user-agent
+- Event: push · branch main · commit 70fdc963
+- Started: 2026-12-04T20:15:21Z · updated: 2026-12-04T20:18:10Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47416703694
 
 ## Jobs
 
-- test: cancelled
-    - step 'Install dependencies': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
