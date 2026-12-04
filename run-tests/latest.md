@@ -1,10 +1,10 @@
-# Run tests — run 47381411891
+# Run tests — run 47382349341
 
-- Title: Castlepollard, Caherconlish and Moynalvey: scrape the parish's own si…
-- Event: push · branch main · commit 1dfb4fed
-- Started: 2026-12-04T16:55:49Z · updated: 2026-12-04T16:58:47Z
+- Title: Six parishes off the diocese page onto their own websites
+- Event: push · branch main · commit 939b0141
+- Started: 2026-12-04T17:00:58Z · updated: 2026-12-04T17:03:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47381411891
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47382349341
 
 ## Jobs
 
