@@ -318,6 +318,12 @@ Format:
 - Next: …
 ```
 
+### 04/12/2026 (21:45) — Claude (MCN sweep — Frank's idea)
+- `scripts/mcn_sweep.py` reads every MCN.live church profile (POST /Website/ProfileDataByJson/{id}). Run via fetch-check: `mode: mcn-sweep 1 1300` (all) or `mode: mcn-ids 42 306 …`. 1,300 ids → 71 churches carry a newsletter; ~20 Irish ones we weren't using, nearly all for parishes already ok via their own site (Kimmage, Monaghan, Dunfanaghy, Killybegs, Banbridge, Rathmore, Donagh; Kentstown = Beauparc 629; Aclare = Tourlestrane).
+- New: **Carrick-on-Suir & Faugheen** (MCN 726) ok 29/11. Ballaghaderreen (MCN 306) recipe added, but its MCN file is Easter 2024 → honest stale; it'll pick up a new upload.
+- Fix: MCN cards with no date in the title now take the **upload date** (createdAt → nearest Sunday; Mon–Tue = Sunday before, Wed–Sat = Sunday coming). Before, Ballaghaderreen's 2024 file passed as this week's (cf50f62). ok = 463.
+- Re-run the sweep now and then: new churches join MCN.
+
 ### 04/12/2026 (20:45) — Claude (sweep of the ~485 "diocese page only" parishes)
 - Sorted them by their notes: 236 Facebook-only (parked), 136 confirmed no website, ~45 shared/duplicate keys already harvested under a neighbour (Bantry family, OneFaith, Mountrath-Ballyfin, Kildare town, Shannon West, Kinvara…). Re-probed the 41 own sites with fetch-check links: every live one is already covered by its partner parish. So the pool is mostly genuinely unharvestable until parishes post or get the uploader.
 - Honest stale (parish hasn't posted): Barryroe/OneFaith (12/10 — covers 7 West Cork parishes, worth a nudge when outreach opens), Greenhills (22/11), Ballybunion (no 29/11). Holy Rosary Belfast: Wix embed, scraper can't see it.
