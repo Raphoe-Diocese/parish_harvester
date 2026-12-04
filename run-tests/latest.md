@@ -1,10 +1,10 @@
-# Run tests — run 47357327948
+# Run tests — run 47377619659
 
-- Title: HANDOVER: 04/12 trainer-key fixes and 14:45 check
-- Event: push · branch main · commit 684ea319
-- Started: 2026-12-04T14:45:29Z · updated: 2026-12-04T14:48:11Z
+- Title: discovery probe: --source found probes parishes' own websites when th…
+- Event: push · branch main · commit b76eb2ff
+- Started: 2026-12-04T16:35:14Z · updated: 2026-12-04T16:37:49Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47357327948
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47377619659
 
 ## Jobs
 
