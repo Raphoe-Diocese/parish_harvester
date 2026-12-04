@@ -318,6 +318,12 @@ Format:
 - Next: …
 ```
 
+### 04/12/2026 (23:15) — Claude (webcam-provider sweep)
+- **ChurchMedia.tv:** `scripts/churchmedia_sweep.py` (fetch-check `mode: churchmedia-sweep`) — /api/search finds 123 channels, 25 carry a newsletter. New: **Milltown (Kerry)** and **Burren / St Mary's Clonallon** (Dromore) now read ChurchMedia; both already show 06/12, so ok from Sunday. Balally's ChurchMedia file is from Nov 2024 — no gain.
+- Fix: ChurchMedia's `?cb=` is the **upload time** (Unix seconds). Newsletters are now stamped with the nearest Sunday, like MCN (8aa2240). Ardee, Portaferry, Castlegar were "ok, no date"; my re-test fetched their 06/12 file, so they show stale until Sunday (ok 463 → 460 — my doing, self-heals Sunday).
+- **churchservices.tv:** WordPress media has no weekly newsletters (newest July 2026, novenas) — nothing to gain.
+- New fetch-check modes: `pages`, `api-endpoints`, `json`, `wp-media`.
+
 ### 04/12/2026 (22:30) — Claude (shared bulletins, churchtv.ie, Clonfert)
 - **Shared bulletins:** 61 parishes share a neighbour's bulletin. Only 26 were linked in `harvester/parish_aliases.py`; 35 were just a recipe note, so the site showed Schull, Goleen, Clonakilty, Glin, Sallins… as missing. All 35 linked now with combined names (e.g. "Bantry Family: Bantry, Caheragh, Goleen, Muintir Bháire, Schull"), plus a guard test: a "Harvest once under X" note without the alias fails CI (957d459). Kildysart left out (its shared newsletter stopped in 2025).
 - **churchtv.ie** hosts ~12 parishes' weekly PDFs in one WordPress media library (fetch-check `mode: wp-media`). All the ones in our dioceses are already ok; Aughrim-Kilconnell and Caltra are **Clonfert**.

@@ -31,7 +31,7 @@ starts.
 - Work: parish list from clonfertgalway.ie → `parishes/clonfert_diocese_bulletin_urls.txt` + recipes → diocese page on the site.
 
 ### I. Webcam / aggregator hosts (04/12/2026)
-- MCN.live: `scripts/mcn_sweep.py` (all church ids). churchtv.ie: WordPress media library lists every hosted parish newsletter (`mode: wp-media`). Mayo County Council (mayo.ie) hosts 26 parishes. Still to sweep: ChurchMedia.tv (API by channel slug; needs a channel list) and churchservices.tv.
+- MCN.live: `scripts/mcn_sweep.py` (all church ids). churchtv.ie: WordPress media library lists every hosted parish newsletter (`mode: wp-media`). Mayo County Council (mayo.ie) hosts 26 parishes. ChurchMedia.tv swept 04/12 (`scripts/churchmedia_sweep.py`, 25 newsletters); churchservices.tv has no weekly newsletters. Re-run MCN and ChurchMedia sweeps monthly.
 
 ### A. Visitor stats (do first, not on 30/11 — Frank's instruction)
 
