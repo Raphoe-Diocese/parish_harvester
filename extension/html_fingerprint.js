@@ -376,6 +376,46 @@
       doNot: [],
     },
     {
+      // Templeogue St Pius X / Mullagh (04/12/2026): each weekly post is a
+      // DearFlip flipbook. The PDF is only behind the ⋯ menu ("Download PDF
+      // File"); in the HTML it is source="…pdf" or "source":"…pdf" in an
+      // option_df_* script — never an <a href>. Blessington too (13/11/2026).
+      id: "wordpress_dearflip",
+      label: "WordPress DearFlip flipbook",
+      pageType: "wp_dearflip_post",
+      captureMethod: "direct_download",
+      playbookType: "dearflip",
+      minScore: 28,
+      markers: [
+        { re: /_df_book|_df_thumb|_df_button|df-container|dflip/i, weight: 22, label: "DearFlip flipbook" },
+        { re: /wp-content\/plugins\/(?:3d-flipbook-dflip-lite|dflip|dearflip)/i, weight: 15, label: "DearFlip plugin path" },
+        { re: /option_df_\d+|"source"\s*:\s*"[^"]+\.pdf/i, weight: 10, label: "flipbook PDF source" },
+      ],
+      pickDownloadUrl: (doc) => {
+        const found = [];
+        const add = (raw) => {
+          const v = String(raw || "").replace(/\\\//g, "/").trim();
+          if (!/\.pdf(\?|$)/i.test(v)) return;
+          try {
+            const abs = new URL(v, doc.location?.href || "").href;
+            if (!found.includes(abs)) found.push(abs);
+          } catch (_e) {}
+        };
+        doc.querySelectorAll("[source], [data-source], [data-df-source]").forEach((el) => {
+          add(el.getAttribute("source") || el.getAttribute("data-source") || el.getAttribute("data-df-source"));
+        });
+        doc.querySelectorAll("script").forEach((sc) => {
+          const re = /"source"\s*:\s*"([^"]+?\.pdf[^"]*)"/gi;
+          let m;
+          while ((m = re.exec(sc.textContent || ""))) add(m[1]);
+        });
+        return found[0] || "";
+      },
+      advice:
+        "DearFlip flipbook — the PDF is behind the ⋯ menu (Download PDF File). On the newsletter listing use http_scrape_newest_pdf with post_slug_patterns for the weekly post (e.g. parish-newsletter-) and href_patterns /wp-content/uploads/; the harvester reads the flipbook source.",
+      doNot: ["Do not print the flipbook page — it prints blank.", "Do not pin this week's PDF."],
+    },
+    {
       id: "parish_messenger_widget",
       label: "Parish Messenger (theparishmessenger.com)",
       pageType: "parish_messenger_embed",
