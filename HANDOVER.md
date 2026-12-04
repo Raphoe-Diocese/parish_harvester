@@ -318,6 +318,12 @@ Format:
 - Next: …
 ```
 
+### 04/12/2026 (18:00) — Claude (parishes stuck on the diocese page)
+- 42 parishes show "stale" only because they posted **06/12 early**; they come back on Sunday's harvest by themselves. The keep-this-week fix stops midweek re-harvests dropping found parishes from now on, but can't bring back ones already dropped on 03/12.
+- New tools: `discovery_probe.py --source found` (put `source: found` in `.github/discovery-probe.txt`) probes parishes' own websites from `found_websites.json`; `fetch-check` with `mode: links` lists the newsletter links each page offers.
+- Moved off the diocese page onto their own site: **ok 29/11** Holycross-Ballycahill, Edenderry, Caherconlish-Inch, Rathmolyon (Enfield), Castlepollard (browser download — InfinityFree blocks scripts); Churchtown-Liscarroll ok (monthly); Ballygar (picked 06/12 post early); Moynalvey (only 06/12 up yet). Mullagh, Stamullen, Templeogue moved to `http_scrape_newest_html` (harvest browser blocked there) — test runs pending.
+- Leads not done: Ballyvourney (newsletter is screenshots in a post), Listowel, Larne (Wix), Abbeyfeale shared by Templeglantine/Tournafulla? (ask Frank), Kildysart/Kilfidane (last posts 2024–25, dead).
+
 ### 04/12/2026 (15:00) — Claude (trainer saving fixes under the wrong parish)
 - Found: when the Parish Trainer doesn't recognise a website it invents a key from the hostname and files it under the **last diocese picked** (`ph_last_diocese`). No evidence row has that key, so the harvest never runs it. Today: aughavascloone (Cork & Ross) = Ardagh's `aughavas`; attymassparish / dioceseofkerry (Down & Connor) = Achonry `attymass` / Kerry `ballybunion`; corofinbelclare (Cashel) = Tuam `cummerkilmoylan`. It also overwrote `thecathedral` with a pinned dated PDF.
 - Did: moved each fix onto the real parish, unpinned Aughavas (NL1773 → scrape Docdownloads for newest NL) and the Cathedral (ddbfe43, 10e7cb0). Added `scripts/tidy_trainer_recipes.py` — does that automatically (match recipe addresses to evidence rows; never overwrites a parish that is already ok). Manual for now: `python scripts/tidy_trainer_recipes.py --dry-run`, then without `--dry-run`.
