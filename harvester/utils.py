@@ -420,9 +420,24 @@ def join_split_years(text: str) -> str:
     return _SPLIT_YEAR_AFTER_MONTH_RE.sub(lambda m: m.group(1) + m.group(2) + m.group(3), text or "")
 
 
+# A clock time right after a month is not a two-digit year: Athlone's
+# "29th Nov. 11.15 am" was read as 29/11/2011 and "8th December 12 - 2pm"
+# as 2012, so a current newsletter was rejected as 15 years old (04/12/2026).
+_TIME_AFTER_MONTH_RE = re.compile(
+    r"((?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?)"
+    r"(\s+\d{1,2}(?:[.:]\d{2})?\s*(?:a\.?m\.?|p\.?m\.?|noon|(?:-|–|to)\s*\d{1,2}(?:[.:]\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)?)"
+    r"|\s+\d{1,2}[.:]\d{2}\b)",
+    re.I,
+)
+
+
+def drop_times_after_months(text: str) -> str:
+    return _TIME_AFTER_MONTH_RE.sub(lambda m: m.group(1) + " ", text or "")
+
+
 def extract_date_from_string(text: str) -> date | None:
     """Try to parse a date from a filename/URL fragment. Returns None on failure."""
-    text = join_split_years(text)
+    text = drop_times_after_months(join_split_years(text))
     irish = _irish_october_date(text)
     if irish:
         return irish

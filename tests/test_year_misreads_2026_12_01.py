@@ -54,3 +54,11 @@ def test_body_verdict_uses_typo_rule(tmp_path):
     assert fresh is not None and fresh.status == "fresh" and fresh.extracted_date == TARGET
     plain = bf.pdf_body_heading_verdict(pdf, TARGET)
     assert plain is not None and plain.status == "stale"
+
+
+def test_clock_time_after_month_is_not_a_year():
+    # Athlone 04/12/2026: "29th Nov. 11.15 am" was read as 29/11/2011.
+    assert extract_date_from_string("29th Nov.   11.15 am  (SP) First Sunday of Advent") is None
+    assert extract_date_from_string("Nursery Open Day - 8th December  12  -  2pm") is None
+    assert extract_date_from_string("29th November 2026") == TARGET
+    assert extract_date_from_string("Sunday 29 Nov 26") == TARGET
