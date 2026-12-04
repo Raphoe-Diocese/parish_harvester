@@ -1,10 +1,10 @@
-# Harvest ballaghaderreen — run 47425385371
+# Harvest ballaghaderreen — run 47427159150
 
 - Title: Harvest ballaghaderreen
-- Event: workflow_dispatch · branch main · commit bc27cce1
-- Started: 2026-12-04T21:07:03Z · updated: 2026-12-04T21:10:20Z
+- Event: workflow_dispatch · branch main · commit cf50f62d
+- Started: 2026-12-04T21:17:35Z · updated: 2026-12-04T21:21:42Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47425385371
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47427159150
 
 ## Jobs
 
