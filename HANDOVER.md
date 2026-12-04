@@ -318,6 +318,12 @@ Format:
 - Next: …
 ```
 
+### 04/12/2026 (13:45) — Claude (auto-updater thread, fixes)
+- Did: clock time after a month no longer read as a 2-digit year (546b5dc; Athlone "29th Nov. 11.15 am" was 2011). Keep-this-week fallback: a saved copy whose own printed date is this week, or the published copy of an undated newsletter with a this-week file address (c2f7abc) — 9 parishes had lost 29/11 when 06/12 was posted midweek.
+- Proved: Athlone test harvest 47335527210 → ok 29/11. Parish Trainer self-update installed on Frank's PC (1.61.49 → 1.61.50 by the updater, 12:27).
+- Running: late pickup 47330388816 (9 scanner-proved parishes); late pickup 47346434668 queued for Dublin, Clogher, Down & Connor to win back the 9.
+- Open: Antrim prints "2nd APRIL 2017 – 5th SUNDAY OF LENT" at the top of its 29/11 newsletter (parish template); still stale. Dunboyne read as 13/02/2027.
+
 ### 04/12/2026 — Claude (auto-updater thread)
 - Did: **Parish Trainer updates itself** (cc93f61, 1.61.50): `extension-latest.yml` publishes `parish_trainer.zip` + `version.txt` to release **trainer-latest** on every `extension/` change; `extension/updater/` (one-time `install-updater.ps1`, scheduled `update-parish-trainer.ps1` every 15 min) copies new versions into the folder Brave loads; `background.js` reloads itself when manifest.json on disk changes. To ship: bump the manifest version, push. Setup steps: `extension/updater/README.md`.
 - Proved: release trainer-latest has the zip (605 KB) and version.txt "1.61.50". Not yet proved on Frank's PC (needs his one-time setup line + one reload).
