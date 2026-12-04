@@ -1,16 +1,16 @@
-# Harvest woodford — run 47444636381
+# Harvest woodford — run 47445602268
 
 - Title: Harvest woodford
-- Event: workflow_dispatch · branch main · commit 8c59a2bb
-- Started: 2026-12-04T23:11:11Z · updated: 2026-12-04T23:16:54Z
+- Event: workflow_dispatch · branch main · commit 85561249
+- Started: 2026-12-04T23:18:05Z · updated: 2026-12-04T23:22:53Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47444636381
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47445602268
 
 ## Jobs
 
 - harvest: success
-- diocese: skipped
 - stitch: skipped
+- diocese: skipped
 
 ## Warnings and errors (1)
 
