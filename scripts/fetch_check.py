@@ -115,6 +115,20 @@ def scrape_trace(line: str) -> str:
 
 def main() -> int:
     text = Path(sys.argv[1]).read_text()
+    m_grep = re.search(r"^mode:\s*grep\s+(.+)$", text, re.M)
+    if m_grep:
+        pat = re.compile(m_grep.group(1).strip(), re.I)
+        for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
+            body, _k, _f = probe.fetch(url, probe.MAX_HTML * 40)
+            raw = (body or b"").decode("utf-8", "replace").replace("\\/", "/")
+            hits = []
+            for m in pat.finditer(raw):
+                frag = re.sub(r"<[^>]+>", " ", raw[max(0, m.start() - 160): m.end() + 160])
+                hits.append(re.sub(r"\s+", " ", frag).strip())
+            print(f"### {url} — {len(hits)} matches")
+            for h in hits[:400]:
+                print(f"- {h}")
+        return 0
     if re.search(r"^mode:\s*json\s*$", text, re.M):
         for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
             body, kind, _f = probe.fetch(url, probe.MAX_HTML * 10)
