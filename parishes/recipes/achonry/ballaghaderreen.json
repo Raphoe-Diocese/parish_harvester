@@ -1,28 +1,31 @@
 {
-  "version": 1,
+  "version": 2,
   "parish_key": "ballaghaderreen",
   "display_name": "Ballaghaderreen",
   "diocese": "achonry",
-  "start_url": "https://www.ballaghaderreenparish.com/newsletter",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No weekly downloadable bulletin. Wix newsletter is email signup only; blog last Castlemore Newsletter 11 Sept 2023. Diocese parish card is admin/wrong-file.",
-  "recorded_date": "2026-11-06",
+  "start_url": "https://mcn.live/Camera/cathedral-of-the-annunciation-and-st-nathy-ballaghaderreen",
+  "site_type": "mcn_live_parish_page",
+  "playbook_type": "mcn_pdf_near_camera",
+  "recorded_date": "2026-12-04",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.ballaghaderreenparish.com/newsletter"
+      "url": "https://mcn.live/Camera/cathedral-of-the-annunciation-and-st-nathy-ballaghaderreen"
+    },
+    {
+      "action": "download",
+      "url_pattern": "*.pdf"
     }
   ],
   "operator_notes": [
     "06/11/2026 hunt: no current PDF. Do not scrape achonrydiocese.org/parishes/… (admin card).",
-    "Re-open when they post a weekly file on the Wix site or elsewhere."
+    "Re-open when they post a weekly file on the Wix site or elsewhere.",
+    "04/12/2026: MCN sweep found church id 306 (Cathedral of the Annunciation & St Nathy) with a 'Parish Newsletter'. The parish website only has an email signup. Read the MCN profile JSON."
   ],
   "do_not": [
     "Do not harvest achonrydiocese.org parish card.",
     "Do not treat the 2023 blog PDF as this week.",
     "Do not harvest Facebook."
-  ]
+  ],
+  "mcn_church_id": 306
 }
