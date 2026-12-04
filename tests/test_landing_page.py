@@ -101,7 +101,7 @@ class LandingPageTests(unittest.TestCase):
             # one-click link to its collated (mega) bulletin and its text
             # bulletin — not a full-size "coming soon" card.
             self.assertIn("Live dioceses", index_html)
-            self.assertEqual(index_html.count("live-card\""), 25)
+            self.assertEqual(index_html.count("live-card\""), 26)  # Clonfert added 05/12/2026
             self.assertIn("Clogher Diocese", index_html)
             self.assertIn("Derry Diocese", index_html)
             self.assertIn("Down &amp; Connor Diocese", index_html)
@@ -190,7 +190,7 @@ class LandingPageTests(unittest.TestCase):
             self.assertNotIn("Parish of Raphoe", index_html)
 
             links = re.findall(r'href="dioceses/([a-z0-9-]+)/"', index_html)
-            self.assertEqual(len(links), 25)
+            self.assertEqual(len(links), 26)  # Clonfert added 05/12/2026
             self.assertNotIn("kilfenora-and-kilmacduagh", links)
             self.assertIn("limerick", links)
             for key in links:

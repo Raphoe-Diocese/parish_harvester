@@ -563,6 +563,7 @@ _CANONICAL_DIOCESES = [
     "Armagh",
     "Cashel and Emly",
     "Clogher",
+    "Clonfert",
     "Cloyne",
     "Cork and Ross",
     "Derry",
