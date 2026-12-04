@@ -30,7 +30,8 @@ def check(url: str) -> str:
             f"{time.time() - started:.0f}s |")
 
 
-_DOC_HREF = re.compile(r"""(?:href|src|data-src)=["']([^"'#]+)["']""", re.I)
+_DOC_HREF = re.compile(r"""(?:href|src|data-src|source|data-source)=["']([^"'#]+)["']""", re.I)
+_JSON_SOURCE = re.compile(r'"source"\s*:\s*"([^"]+)"', re.I)  # DearFlip option_df_*
 _DOC_HINT = re.compile(r"(\.pdf|\.docx?|\.jpe?g|\.png|newsletter|bulletin|nuacht)", re.I)
 
 
@@ -41,7 +42,7 @@ def links(url: str) -> str:
         return f"### {url}\n- could not open ({probe.last_fetch_error() or 'other'})\n"
     html = body.decode("utf-8", "replace") if isinstance(body, bytes) else str(body)
     seen: list[str] = []
-    for href in _DOC_HREF.findall(html):
+    for href in _DOC_HREF.findall(html) + [m.replace("\\/", "/") for m in _JSON_SOURCE.findall(html)]:
         full = urljoin(final or url, href.strip())
         if _DOC_HINT.search(full) and "wp-includes" not in full and full not in seen:
             seen.append(full)
