@@ -1,17 +1,14 @@
-# Run tests — run 47450197441
+# Run tests — run 47450511101
 
-- Title: fetch-check: verify Clonfert page (index.html)
-- Event: push · branch main · commit d8cdf243
-- Started: 2026-12-04T23:52:54Z · updated: 2026-12-04T23:55:30Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47450197441
+- Title: Site: rebuild with Clonfert diocese page
+- Event: push · branch main · commit 99fc4aca
+- Started: 2026-12-04T23:55:22Z · updated: 2026-12-04T23:58:24Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47450511101
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
