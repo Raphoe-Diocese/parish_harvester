@@ -3097,6 +3097,11 @@ async def _try_http_scrape_newest_pdf(
     if not file_result:
         return None
     file_body, file_headers = file_result
+    print(
+        f"   📄 http-scrape picked {pdf_url} "
+        f"({len(file_body):,} bytes, {(file_headers.get('content-type') or '?')[:40]})",
+        flush=True,
+    )
     path_lower = urlparse(pdf_url).path.lower()
     is_rtf = _office_bytes_look_like_rtf(file_body) or path_lower.endswith(".rtf")
     is_image = (
