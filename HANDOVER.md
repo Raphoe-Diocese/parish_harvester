@@ -318,6 +318,13 @@ Format:
 - Next: …
 ```
 
+### 05/12/2026 (00:30) — Claude (Clonfert added — Frank's yes)
+- **Clonfert is now the 26th diocese**: 24 parishes (gcatholic.org + catholicbishops.ie), `parishes/clonfert_diocese_bulletin_urls.txt`, `_contacts.json`, `recipes/clonfert/`. Registered in dioceses.json, site_builder (LIVE_DIOCESES, OCR and evidence keys), parish_status, newsletter_brain, harvest.yml, trainer 1.61.53. No hero slide yet (optional).
+- clonfertgalway.ie cards (20 of 24 found by guessing slugs) carry no parish website links; the site's API is closed; its old diocese site hosted newsletters only up to 2024. Websites found by hand search.
+- **ok 29/11:** Tynagh (+ Duniry & Abbey, alias — one "TKAD" newsletter on tynaghkilleen.com), Loughrea (loughreacathedral.ie newsletter page, printed). **Aughrim-Kilconnell** ok (churchtv.ie numbered PDFs; already 06/12). Woodford: woodfordgalway.com/newsletter page not updated since 30/08 — honest stale.
+- Fix on the way: "Sun. 6th Dec. - 10.30 am" read as 2010 — dash before a clear time no longer a year (841bd63).
+- Late pickup 47446511833 builds the Clonfert page. Still placeholders: 19 parishes (no site found yet) — candidates for the uploader.
+
 ### 04/12/2026 (23:15) — Claude (webcam-provider sweep)
 - **ChurchMedia.tv:** `scripts/churchmedia_sweep.py` (fetch-check `mode: churchmedia-sweep`) — /api/search finds 123 channels, 25 carry a newsletter. New: **Milltown (Kerry)** and **Burren / St Mary's Clonallon** (Dromore) now read ChurchMedia; both already show 06/12, so ok from Sunday. Balally's ChurchMedia file is from Nov 2024 — no gain.
 - Fix: ChurchMedia's `?cb=` is the **upload time** (Unix seconds). Newsletters are now stamped with the nearest Sunday, like MCN (8aa2240). Ardee, Portaferry, Castlegar were "ok, no date"; my re-test fetched their 06/12 file, so they show stale until Sunday (ok 463 → 460 — my doing, self-heals Sunday).
