@@ -58,6 +58,7 @@ LIVE_DIOCESES = {
     "kerry",
     "kildare-and-leighlin",
     "limerick",
+    "clonfert",
 }
 # site_builder uses hyphenated diocese keys; ocr.generate_bulletin_pages /
 # ocr.parish_pages use the underscored keys from parishes/dioceses.json.
@@ -84,6 +85,7 @@ OCR_DIOCESE_KEYS = {
     "killaloe": "killaloe",
     "kilmore": "kilmore",
     "limerick": "limerick",
+    "clonfert": "clonfert",
     "meath": "meath",
     "ossory": "ossory",
     "tuam": "tuam",
@@ -114,6 +116,7 @@ EVIDENCE_DIOCESE_KEYS = {
     "tuam": "tuam_diocese",
     "waterford-and-lismore": "waterford_and_lismore_diocese",
     "limerick": "limerick_diocese",
+    "clonfert": "clonfert_diocese",
     "clogher": "clogher_diocese",
     "cork-and-ross": "cork_and_ross",
     "derry": "derry_diocese",

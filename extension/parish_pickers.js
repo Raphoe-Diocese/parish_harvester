@@ -40,6 +40,7 @@
     { path: "parishes/killaloe_diocese_bulletin_urls.txt", diocese: "killaloe" },
     { path: "parishes/kilmore_diocese_bulletin_urls.txt", diocese: "kilmore" },
     { path: "parishes/limerick_diocese_bulletin_urls.txt", diocese: "limerick" },
+    { path: "parishes/clonfert_diocese_bulletin_urls.txt", diocese: "clonfert" },
     { path: "parishes/meath_diocese_bulletin_urls.txt", diocese: "meath" },
     { path: "parishes/ossory_diocese_bulletin_urls.txt", diocese: "ossory" },
     { path: "parishes/raphoe_diocese_bulletin_urls.txt", diocese: "raphoe" },

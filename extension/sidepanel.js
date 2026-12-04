@@ -266,6 +266,7 @@ const PD_EVIDENCE_FILES_FALLBACK = {
   "Killaloe Diocese": "parishes/killaloe_diocese_bulletin_urls.txt",
   "Kilmore Diocese": "parishes/kilmore_diocese_bulletin_urls.txt",
   "Limerick Diocese": "parishes/limerick_diocese_bulletin_urls.txt",
+  "Clonfert Diocese": "parishes/clonfert_diocese_bulletin_urls.txt",
   "Meath Diocese": "parishes/meath_diocese_bulletin_urls.txt",
   "Ossory Diocese": "parishes/ossory_diocese_bulletin_urls.txt",
   "Raphoe Diocese": "parishes/raphoe_diocese_bulletin_urls.txt",

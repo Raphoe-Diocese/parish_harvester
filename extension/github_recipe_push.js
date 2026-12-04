@@ -25,6 +25,7 @@
     "killaloe",
     "kilmore",
     "limerick",
+    "clonfert",
     "meath",
     "ossory",
     "raphoe",

@@ -47,6 +47,7 @@ DIOCESE_ORDER = (
     "killaloe",
     "kilmore",
     "limerick",
+    "clonfert",
     "meath",
     "ossory",
     "raphoe",

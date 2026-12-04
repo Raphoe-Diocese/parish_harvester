@@ -1228,6 +1228,7 @@ const _RECIPE_DIOCESE_FOLDERS = [
   "killaloe",
   "kilmore",
   "limerick",
+  "clonfert",
   "meath",
   "ossory",
   "raphoe",
