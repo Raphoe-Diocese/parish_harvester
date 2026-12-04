@@ -105,6 +105,25 @@ def scrape_trace(line: str) -> str:
 
 def main() -> int:
     text = Path(sys.argv[1]).read_text()
+    if re.search(r"^mode:\s*replay\s*$", text, re.M):
+        import asyncio, tempfile
+        from datetime import date as _d
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from harvester.replay import replay_recipe
+        from harvester.fetcher import _is_real_pdf
+        for rel in [ln.strip() for ln in text.splitlines() if ln.strip().startswith("parishes/recipes/")]:
+            with tempfile.TemporaryDirectory() as td:
+                dest = Path(td) / "out.pdf"
+                try:
+                    got = asyncio.run(replay_recipe(recipe_path=Path(rel), dest=dest, browser=None,
+                                                    target_url=None, target_date=_d(2026, 11, 29)))
+                    rp = Path(got[0])
+                    size = rp.stat().st_size if rp.exists() else 0
+                    print(f"### {rel}\n- replay -> {got[1]} {got[2]} {size:,} bytes (dest {dest.stat().st_size if dest.exists() else 0:,})")
+                    print(f"- _is_real_pdf: {_is_real_pdf(rp, 'x')}; after check {rp.stat().st_size if rp.exists() else 0:,} bytes")
+                except Exception as exc:
+                    print(f"### {rel}\n- EXC {type(exc).__name__}: {str(exc)[:300]}")
+        return 0
     if re.search(r"^mode:\s*scrape\s*$", text, re.M):
         lines = [u.strip() for u in text.splitlines() if u.strip().startswith("http")]
         print("\n".join(scrape_trace(u) for u in lines))
