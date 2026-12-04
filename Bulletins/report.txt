@@ -2,8 +2,8 @@ Parish Bulletin Harvest Report — 2026-11-29
 ==================================================
 Downloaded : 462
 HTML links : 0
-Skipped    : 335
-Failed     : 387
+Skipped    : 334
+Failed     : 388
 Stale rej. : 125
 
 Downloaded bulletins:
@@ -807,7 +807,6 @@ Skipped parishes:
   ⏭️ Upper Mourne (Kilkeel) — https://www.facebook.com/downandconnor
   ⏭️ Mevagh — https://www.facebook.com/profile.php?id=100079250566866
   ⏭️ Rathmullan — https://milfordrathmullanparishes.ie/bulletins/
-  ⏭️ Templeogue — https://stpiusx.ie/newsletters/
 
 Failed parishes:
 
@@ -1001,7 +1000,6 @@ Call log:
   ❌ Drumgoon (Cootehill) — No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.
   ❌ Kilmore (Ballinagh) — No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.
   ❌ Kinawley (Swanlinbar) — Parish website checked this Sunday: no file dated this week found
-  ❌ Mullagh and Cross — No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.
   ❌ Castletara (Ballyhaise) — No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.
   ❌ Kilmainhamwood — No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.
   ❌ Annagh (Belturbet, Redhills) — No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.
@@ -1218,9 +1216,17 @@ Call log:
   ❌ St Gerards — Recipe replay failed: WAF-flaky site https://stgerardsparish.org/parish-news-events/ — could not fetch listing/post via plain-HTTP retries within budget (not a permanent block; retry later)
   ❌ Kilmore and Killyleagh — Too many pages: 11 pages (max 10)
   ❌ St Colmcille's Holywood — Recipe replay failed: WAF-flaky site https://www.stcolmcillesholywood.org/weekly-bulletins/ — could not fetch listing/post via plain-HTTP retries within budget (not a permanent block; retry later)
-  ❌ Stamullen — Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sjparish.ie/newsletter/
+  ❌ Templeogue — Recipe for Templeogue is outdated — the website may have changed. Re-train with: python main.py --train "Templeogue" (detail: Recipe outdated — re-train with --train (all selectors failed: a[href*='/parish-newsletter-']: Locator.get_attribute: Timeout 30000ms exceeded.
 Call log:
-  - navigating to "https://sjparish.ie/newsletter/", waiting until "domcontentloaded"
+  - waiting for locator("a[href*='/parish-newsletter-']").first
+))
+  ❌ Mullagh and Cross — Recipe for Mullagh and Cross is outdated — the website may have changed. Re-train with: python main.py --train "Mullagh and Cross" (detail: Recipe outdated — re-train with --train (all selectors failed: a[href*='/newsletter-sunday-']: Locator.get_attribute: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("a[href*='/newsletter-sunday-']").first
+))
+  ❌ Stamullen — Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sjparish.ie/newsletter/first-sunday-of-advent-29th-november-2026/
+Call log:
+  - navigating to "https://sjparish.ie/newsletter/first-sunday-of-advent-29th-november-2026/", waiting until "domcontentloaded"
 
 
 Stale bulletins rejected:

@@ -4,18 +4,81 @@
   "summary": {
     "downloaded": 462,
     "html_links": 0,
-    "skipped": 335,
-    "failed": 387,
+    "skipped": 334,
+    "failed": 388,
     "stale_rejected": 125
   },
   "action_counts": {
     "ok": 537,
     "investigate": 36,
-    "skip": 705,
-    "mark_inactive": 14,
-    "retrain_image": 1
+    "skip": 704,
+    "mark_inactive": 13,
+    "retrain_image": 1,
+    "retrain": 2
   },
   "parishes": [
+    {
+      "parish_key": "mullaghkilmore",
+      "display_name": "Mullagh and Cross",
+      "diocese": "kilmore",
+      "recipe_file": "parishes/recipes/kilmore/mullaghkilmore.json",
+      "recipe": {
+        "start_url": "https://mullaghparish.ie/category/newsletter/",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_capture",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 2,
+        "click_count": 0,
+        "has_terminal": true,
+        "operator_notes": [
+          "04/12/2026: own website found (found_websites.json). Posts newsletter-sunday-29th-november-2026 etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it.",
+          "04/12/2026: browser never saw the post links (bot check?); plain HTTP does. Pick the newest dated newsletter-sunday-<date> post over HTTP and print it."
+        ],
+        "do_not": [],
+        "recorded_date": "2026-12-04"
+      },
+      "bulletin_format": "html",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "failed",
+      "last_error": "Recipe for Mullagh and Cross is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Mullagh and Cross\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/newsletter-sunday-']: Locat",
+      "suggested_action": "retrain",
+      "suggested_reason": "outdated selectors"
+    },
+    {
+      "parish_key": "templeogue",
+      "display_name": "Templeogue",
+      "diocese": "dublin",
+      "recipe_file": "parishes/recipes/dublin/templeogue.json",
+      "recipe": {
+        "start_url": "https://stpiusx.ie/newsletters/",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_capture",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 2,
+        "click_count": 0,
+        "has_terminal": true,
+        "operator_notes": [
+          "04/12/2026: own site stpiusx.ie/newsletters/ posts weekly text newsletters (parish-newsletter-29th-november-2026-2/), but in the harvest browser the post links never appeared (Locator timeout, run on 04/12) \u2014 likely a bot check. Needs a hand look.",
+          "04/12/2026: browser never saw the post links; plain HTTP does. Pick the newest dated parish-newsletter-<date> post over HTTP and print it."
+        ],
+        "do_not": [],
+        "recorded_date": "2026-12-04"
+      },
+      "bulletin_format": "html",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "failed",
+      "last_error": "Recipe for Templeogue is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Templeogue\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/parish-newsletter-']: Locator.get_attribu",
+      "suggested_action": "retrain",
+      "suggested_reason": "outdated selectors"
+    },
     {
       "parish_key": "abbeydorney",
       "display_name": "Abbeydorney",
@@ -30672,36 +30735,6 @@
       "suggested_reason": "downloaded or not in failure list"
     },
     {
-      "parish_key": "mullaghkilmore",
-      "display_name": "Mullagh and Cross",
-      "diocese": "kilmore",
-      "recipe_file": "parishes/recipes/kilmore/mullaghkilmore.json",
-      "recipe": {
-        "start_url": "https://mullaghparish.ie/category/newsletter/",
-        "site_type": "html_text_bulletin",
-        "playbook_type": "html_capture",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 3,
-        "click_count": 1,
-        "has_terminal": true,
-        "operator_notes": [
-          "04/12/2026: own website found (found_websites.json). Posts newsletter-sunday-29th-november-2026 etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it."
-        ],
-        "do_not": [],
-        "recorded_date": "2026-12-04"
-      },
-      "bulletin_format": "html",
-      "learned_pattern": "",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.",
-      "suggested_action": "mark_inactive",
-      "suggested_reason": "non-automatable source"
-    },
-    {
       "parish_key": "mullahoranloughduff",
       "display_name": "Mullahoran & Loughduff (Drumlumman North)",
       "diocese": "ardagh",
@@ -38019,16 +38052,17 @@
       "recipe_file": "parishes/recipes/meath/stamullen.json",
       "recipe": {
         "start_url": "https://sjparish.ie/newsletter/",
-        "site_type": "html_text_bulletin",
+        "site_type": "http_scrape_newest_html",
         "playbook_type": "html_capture",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 3,
-        "click_count": 1,
+        "step_count": 2,
+        "click_count": 0,
         "has_terminal": true,
         "operator_notes": [
-          "04/12/2026: own website found (found_websites.json). Posts /newsletter/first-sunday-of-advent-29th-november-2026/ etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it."
+          "04/12/2026: own website found (found_websites.json). Posts /newsletter/first-sunday-of-advent-29th-november-2026/ etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it.",
+          "04/12/2026: harvest browser gets ERR_HTTP2_PROTOCOL_ERROR; plain HTTP works. Pick the newest dated /newsletter/<sunday>-<date>/ post over HTTP and print it."
         ],
         "do_not": [],
         "recorded_date": "2026-12-04"
@@ -38038,9 +38072,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sjparish.ie/newsletter/\nCall log:\n  - navigating to \"https://sjparish.ie/newsletter/\", waiting until \"domcontentloaded\"\n",
+      "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sjparish.ie/newsletter/first-sunday-of-advent-29th-november-2026/\nCall log:\n  - navigating to \"https://sjparish.ie/newsletter/first-sunday-of-advent-29th-november-202",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sjparish.ie/newsletter/\nCall log:\n  - navigating to \"https://sjparish.ie/newsletter/\","
+      "suggested_reason": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sjparish.ie/newsletter/first-sunday-of-advent-29th-november-2026/\nCall log:\n  - naviga"
     },
     {
       "parish_key": "steelstownparish",
@@ -39020,36 +39054,6 @@
       "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
-    },
-    {
-      "parish_key": "templeogue",
-      "display_name": "Templeogue",
-      "diocese": "dublin",
-      "recipe_file": "parishes/recipes/dublin/templeogue.json",
-      "recipe": {
-        "start_url": "https://www.dublindiocese.ie/parish/templeogue/",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
-        "placeholder": false,
-        "step_count": 1,
-        "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [
-          "04/12/2026: own site stpiusx.ie/newsletters/ posts weekly text newsletters (parish-newsletter-29th-november-2026-2/), but in the harvest browser the post links never appeared (Locator timeout, run on 04/12) \u2014 likely a bot check. Needs a hand look."
-        ],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
-      },
-      "bulletin_format": "pdf_download",
-      "learned_pattern": "",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
-      "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG."
     },
     {
       "parish_key": "templeorum",
