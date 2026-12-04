@@ -1,10 +1,10 @@
-# Run tests — run 47347465380
+# Run tests — run 47348334331
 
-- Title: Stop tracking leftover Bulletins/current/*.pdf (gitignored, force-add…
-- Event: push · branch main · commit c39c7396
-- Started: 2026-12-04T13:48:52Z · updated: 2026-12-04T13:51:42Z
+- Title: HANDOVER: Bruckless fix log
+- Event: push · branch main · commit 5820b03c
+- Started: 2026-12-04T13:54:07Z · updated: 2026-12-04T13:56:36Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47347465380
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47348334331
 
 ## Jobs
 
