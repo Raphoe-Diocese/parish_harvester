@@ -18,12 +18,12 @@
   },
   "parishes": [
     {
-      "parish_key": "templeogue",
-      "display_name": "Templeogue",
-      "diocese": "dublin",
-      "recipe_file": "parishes/recipes/dublin/templeogue.json",
+      "parish_key": "mullaghkilmore",
+      "display_name": "Mullagh and Cross",
+      "diocese": "kilmore",
+      "recipe_file": "parishes/recipes/kilmore/mullaghkilmore.json",
       "recipe": {
-        "start_url": "https://stpiusx.ie/newsletters/",
+        "start_url": "https://mullaghparish.ie/category/newsletter/",
         "site_type": "http_scrape_newest_html",
         "playbook_type": "html_capture",
         "status": "",
@@ -33,8 +33,8 @@
         "click_count": 0,
         "has_terminal": true,
         "operator_notes": [
-          "04/12/2026: own site stpiusx.ie/newsletters/ posts weekly text newsletters (parish-newsletter-29th-november-2026-2/), but in the harvest browser the post links never appeared (Locator timeout, run on 04/12) \u2014 likely a bot check. Needs a hand look.",
-          "04/12/2026: browser never saw the post links; plain HTTP does. Pick the newest dated parish-newsletter-<date> post over HTTP and print it."
+          "04/12/2026: own website found (found_websites.json). Posts newsletter-sunday-29th-november-2026 etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it.",
+          "04/12/2026: browser never saw the post links (bot check?); plain HTTP does. Pick the newest dated newsletter-sunday-<date> post over HTTP and print it."
         ],
         "do_not": [],
         "recorded_date": "2026-12-04"
@@ -44,7 +44,7 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe for Templeogue is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Templeogue\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/parish-newsletter-']: Locator.get_attribu",
+      "last_error": "Recipe for Mullagh and Cross is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Mullagh and Cross\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/newsletter-sunday-']: Locat",
       "suggested_action": "retrain",
       "suggested_reason": "outdated selectors"
     },
@@ -30704,37 +30704,6 @@
       "suggested_reason": "downloaded or not in failure list"
     },
     {
-      "parish_key": "mullaghkilmore",
-      "display_name": "Mullagh and Cross",
-      "diocese": "kilmore",
-      "recipe_file": "parishes/recipes/kilmore/mullaghkilmore.json",
-      "recipe": {
-        "start_url": "https://mullaghparish.ie/category/newsletter/",
-        "site_type": "http_scrape_newest_html",
-        "playbook_type": "html_capture",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 2,
-        "click_count": 0,
-        "has_terminal": true,
-        "operator_notes": [
-          "04/12/2026: own website found (found_websites.json). Posts newsletter-sunday-29th-november-2026 etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it.",
-          "04/12/2026: browser never saw the post links (bot check?); plain HTTP does. Pick the newest dated newsletter-sunday-<date> post over HTTP and print it."
-        ],
-        "do_not": [],
-        "recorded_date": "2026-12-04"
-      },
-      "bulletin_format": "html",
-      "learned_pattern": "",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "No valid content found",
-      "suggested_action": "investigate",
-      "suggested_reason": "No valid content found"
-    },
-    {
       "parish_key": "mullahoranloughduff",
       "display_name": "Mullahoran & Loughduff (Drumlumman North)",
       "diocese": "ardagh",
@@ -39054,6 +39023,37 @@
       "last_error": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs.",
       "suggested_action": "skip",
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
+    },
+    {
+      "parish_key": "templeogue",
+      "display_name": "Templeogue",
+      "diocese": "dublin",
+      "recipe_file": "parishes/recipes/dublin/templeogue.json",
+      "recipe": {
+        "start_url": "https://stpiusx.ie/newsletters/",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_capture",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 2,
+        "click_count": 0,
+        "has_terminal": true,
+        "operator_notes": [
+          "04/12/2026: own site stpiusx.ie/newsletters/ posts weekly text newsletters (parish-newsletter-29th-november-2026-2/), but in the harvest browser the post links never appeared (Locator timeout, run on 04/12) \u2014 likely a bot check. Needs a hand look.",
+          "04/12/2026: browser never saw the post links; plain HTTP does. Pick the newest dated parish-newsletter-<date> post over HTTP and print it."
+        ],
+        "do_not": [],
+        "recorded_date": "2026-12-04"
+      },
+      "bulletin_format": "html",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "failed",
+      "last_error": "No valid content found",
+      "suggested_action": "investigate",
+      "suggested_reason": "No valid content found"
     },
     {
       "parish_key": "templeorum",
