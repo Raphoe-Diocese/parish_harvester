@@ -1,15 +1,15 @@
-# Run tests — run 47380225685
+# Run tests — run 47380272647
 
-- Title: Holycross-Ballycahill and Edenderry: harvest the parish's own website…
-- Event: push · branch main · commit 26ac5304
-- Started: 2026-12-04T16:49:18Z · updated: 2026-12-04T16:49:38Z
+- Title: Holycross-Ballycahill evidence row: own website
+- Event: push · branch main · commit fef7ff4b
+- Started: 2026-12-04T16:49:33Z · updated: 2026-12-04T16:51:00Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47380225685
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47380272647
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
