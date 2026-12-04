@@ -1,26 +1,27 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "aughavas",
   "display_name": "Aughavas",
   "diocese": "ardagh",
   "start_url": "http://www.aughavascloone.ie/Docdownloads.aspx?par=3&ContentId=0",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "/uploads/N"
+    "/uploads/NL"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-09-29",
-  "example_url": "http://www.aughavascloone.ie/uploads/NL1773.pdf",
+  "recorded_date": "2026-12-04",
+  "example_url": "http://www.aughavascloone.ie/uploads/NL1777.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "http://www.aughavascloone.ie/uploads/NL1773.pdf"
+      "action": "goto",
+      "url": "http://www.aughavascloone.ie/Docdownloads.aspx?par=3&ContentId=0"
     }
   ],
   "operator_notes": [
     "29/09/2026: NL1773.pdf is dated 19th July 2026 (page-1) — parish has not posted since July. Shared Aughavas & Cloone newsletter.",
-    "Listing labels are 'View File' with no date — harvest falls back to Pattern H number+1 from the evidence example; check the PDF date in OCR."
+    "Listing labels are 'View File' with no date — harvest falls back to Pattern H number+1 from the evidence example; check the PDF date in OCR.",
+    "04/12/2026: Frank re-trained it (trainer saved it as 'aughavascloone' in Cork & Ross by mistake). Newest is NL1777.pdf (newsletter numbers rise). Scrape the Docdownloads listing for the highest /uploads/NLnnnn.pdf; never pin a number."
   ],
   "do_not": [
     "Do not pin one Newsletter number.",
