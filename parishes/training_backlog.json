@@ -2,16 +2,16 @@
   "generated_at": "2026-12-04",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 456,
+    "downloaded": 454,
     "html_links": 0,
     "skipped": 335,
-    "failed": 395,
-    "stale_rejected": 123,
-    "future_dated_rejected": 6
+    "failed": 394,
+    "stale_rejected": 126,
+    "future_dated_rejected": 4
   },
   "action_counts": {
-    "ok": 528,
-    "investigate": 35,
+    "ok": 529,
+    "investigate": 34,
     "skip": 716,
     "mark_inactive": 13,
     "retrain_image": 1
@@ -2382,28 +2382,28 @@
       "diocese": "achonry",
       "recipe_file": "parishes/recipes/achonry/attymass.json",
       "recipe": {
-        "start_url": "http://www.attymassparish.org/newsletter_archive/latest/newsletter.pdf",
-        "site_type": "permanent_redirect_document",
-        "playbook_type": "direct_download",
+        "start_url": "https://www.mayo.ie/en-ie/parish-newsletters/attymass-parish-newsletter",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
           "29/10/2026: attymassparish.org latest/newsletter.pdf aborted / lagged. mayo.ie listing shows October 25th 2026 (hub card 28-10-2026).",
           "Same Belmullet mayo.ie pattern. Scrape listing. Do not pin getmedia GUID.",
-          "04/12/2026: Frank re-trained it on the parish's own site (trainer saved it as 'attymassparish' in Down & Connor by mistake). mayo.ie copy lagged at 15/11. /newsletter_archive/latest/newsletter.pdf is overwritten weekly; fetch it directly."
+          "04/12/2026: attymassparish.org/newsletter_archive/latest/newsletter.pdf prints 14/08/2022 \u2014 dead. Keep mayo.ie listing (test harvest 47354311764 proved the parish path stale)."
         ],
         "do_not": [
           "Do not pin attymassparish.org/newsletter_archive/latest/newsletter.pdf.",
           "Do not pin the getmedia GUID or dated filename.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-12-04"
+        "recorded_date": "2026-10-29"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "Mayo County Council parish-newsletters",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -19671,10 +19671,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Page.goto: Timeout 55000ms exceeded.\nCall log:\n  - navigating to \"https://carrickonline.net/links/st-columbas-church-newsletter\", waiting until \"domcontentloaded\"\n",
-      "suggested_action": "investigate",
-      "suggested_reason": "Page.goto: Timeout 55000ms exceeded.\nCall log:\n  - navigating to \"https://carrickonline.net/links/st-columbas-church-newsletter\", waiting until \"domcontentloade"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "glendalough",
