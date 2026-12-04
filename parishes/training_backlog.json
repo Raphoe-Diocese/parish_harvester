@@ -10,44 +10,13 @@
   },
   "action_counts": {
     "ok": 537,
-    "investigate": 36,
+    "investigate": 37,
     "skip": 704,
     "mark_inactive": 13,
     "retrain_image": 1,
-    "retrain": 2
+    "retrain": 1
   },
   "parishes": [
-    {
-      "parish_key": "mullaghkilmore",
-      "display_name": "Mullagh and Cross",
-      "diocese": "kilmore",
-      "recipe_file": "parishes/recipes/kilmore/mullaghkilmore.json",
-      "recipe": {
-        "start_url": "https://mullaghparish.ie/category/newsletter/",
-        "site_type": "http_scrape_newest_html",
-        "playbook_type": "html_capture",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 2,
-        "click_count": 0,
-        "has_terminal": true,
-        "operator_notes": [
-          "04/12/2026: own website found (found_websites.json). Posts newsletter-sunday-29th-november-2026 etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it.",
-          "04/12/2026: browser never saw the post links (bot check?); plain HTTP does. Pick the newest dated newsletter-sunday-<date> post over HTTP and print it."
-        ],
-        "do_not": [],
-        "recorded_date": "2026-12-04"
-      },
-      "bulletin_format": "html",
-      "learned_pattern": "",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe for Mullagh and Cross is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Mullagh and Cross\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/newsletter-sunday-']: Locat",
-      "suggested_action": "retrain",
-      "suggested_reason": "outdated selectors"
-    },
     {
       "parish_key": "templeogue",
       "display_name": "Templeogue",
@@ -30735,6 +30704,37 @@
       "suggested_reason": "downloaded or not in failure list"
     },
     {
+      "parish_key": "mullaghkilmore",
+      "display_name": "Mullagh and Cross",
+      "diocese": "kilmore",
+      "recipe_file": "parishes/recipes/kilmore/mullaghkilmore.json",
+      "recipe": {
+        "start_url": "https://mullaghparish.ie/category/newsletter/",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_capture",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 2,
+        "click_count": 0,
+        "has_terminal": true,
+        "operator_notes": [
+          "04/12/2026: own website found (found_websites.json). Posts newsletter-sunday-29th-november-2026 etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it.",
+          "04/12/2026: browser never saw the post links (bot check?); plain HTTP does. Pick the newest dated newsletter-sunday-<date> post over HTTP and print it."
+        ],
+        "do_not": [],
+        "recorded_date": "2026-12-04"
+      },
+      "bulletin_format": "html",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "failed",
+      "last_error": "No valid content found",
+      "suggested_action": "investigate",
+      "suggested_reason": "No valid content found"
+    },
+    {
       "parish_key": "mullahoranloughduff",
       "display_name": "Mullahoran & Loughduff (Drumlumman North)",
       "diocese": "ardagh",
@@ -38072,9 +38072,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sjparish.ie/newsletter/first-sunday-of-advent-29th-november-2026/\nCall log:\n  - navigating to \"https://sjparish.ie/newsletter/first-sunday-of-advent-29th-november-202",
+      "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sjparish.ie/newsletter/\nCall log:\n  - navigating to \"https://sjparish.ie/newsletter/\", waiting until \"domcontentloaded\"\n",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sjparish.ie/newsletter/first-sunday-of-advent-29th-november-2026/\nCall log:\n  - naviga"
+      "suggested_reason": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://sjparish.ie/newsletter/\nCall log:\n  - navigating to \"https://sjparish.ie/newsletter/\","
     },
     {
       "parish_key": "steelstownparish",
