@@ -1,15 +1,15 @@
-# Run tests — run 47386388185
+# Run tests — run 47386645223
 
-- Title: HANDOVER: 04/12 diocese-page parishes
-- Event: push · branch main · commit 822f5d1f
-- Started: 2026-12-04T17:22:57Z · updated: 2026-12-04T17:24:25Z
+- Title: Print a newsletter post from plain HTTP when the harvest browser is r…
+- Event: push · branch main · commit f107f4e4
+- Started: 2026-12-04T17:24:21Z · updated: 2026-12-04T17:24:49Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47386388185
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47386645223
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/setup-python@v6': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
