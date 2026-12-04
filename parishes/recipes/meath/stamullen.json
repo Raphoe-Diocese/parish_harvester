@@ -2,18 +2,28 @@
   "parish_key": "stamullen",
   "display_name": "Stamullen",
   "diocese": "meath",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+  "recorded_date": "2026-12-04",
+  "start_url": "https://sjparish.ie/newsletter/",
+  "site_type": "html_text_bulletin",
+  "playbook_type": "html_capture",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.dioceseofmeath.ie/map-of-parishes"
+      "url": "https://sjparish.ie/newsletter/"
+    },
+    {
+      "action": "click",
+      "selector": "a[href*='/newsletter/'][href*='-20']",
+      "pick_strategy": "first_match",
+      "bulletin_position": "top"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "version": 2,
+  "operator_notes": [
+    "04/12/2026: own website found (found_websites.json). Posts /newsletter/first-sunday-of-advent-29th-november-2026/ etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it."
+  ]
 }
