@@ -1,10 +1,10 @@
-# Harvest castlepollard — run 47381410699
+# Harvest castlepollard — run 47384019635
 
 - Title: Harvest castlepollard
-- Event: workflow_dispatch · branch main · commit 1dfb4fed
-- Started: 2026-12-04T16:55:49Z · updated: 2026-12-04T17:02:05Z
+- Event: workflow_dispatch · branch main · commit 754d29af
+- Started: 2026-12-04T17:10:05Z · updated: 2026-12-04T17:15:00Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47381410699
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47384019635
 
 ## Jobs
 
