@@ -3,17 +3,21 @@
   "display_name": "Tynagh",
   "diocese": "clonfert",
   "recorded_date": "2026-12-04",
-  "start_url": "https://clonfertgalway.ie/find-your-parish/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "New diocese 04/12/2026: diocese card only so far. Website finder and webcam sweeps to follow. Do not invent a Facebook PDF.",
+  "start_url": "https://www.tynaghkilleen.com/newsletters.html",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
-      "url": "https://clonfertgalway.ie/find-your-parish/"
+      "url": "https://www.tynaghkilleen.com/newsletters.html"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "/uploads/4/8/7/0/48705127/"
+  ],
+  "example_url": "https://www.tynaghkilleen.com/uploads/4/8/7/0/48705127/tkad_29th_nov_2026.pdf",
+  "operator_notes": [
+    "04/12/2026: tynaghkilleen.com/newsletters.html lists weekly dated PDFs (tkad_29th_nov_2026.pdf). TKAD = Tynagh, Killeen, Abbey & Duniry — one newsletter for both parishes. Scrape; do not pin."
+  ]
 }

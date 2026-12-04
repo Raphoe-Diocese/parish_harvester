@@ -3,17 +3,21 @@
   "display_name": "Loughrea (St Brendan's Cathedral)",
   "diocese": "clonfert",
   "recorded_date": "2026-12-04",
-  "start_url": "https://clonfertgalway.ie/parish/loughrea/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "New diocese 04/12/2026: diocese card only so far. Website finder and webcam sweeps to follow. Do not invent a Facebook PDF.",
+  "start_url": "https://www.loughreacathedral.ie/pages/parish-newsletter.php",
+  "site_type": "html_text_bulletin",
+  "playbook_type": "html_capture",
   "steps": [
     {
       "action": "goto",
-      "url": "https://clonfertgalway.ie/parish/loughrea/"
+      "url": "https://www.loughreacathedral.ie/pages/parish-newsletter.php"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "version": 2,
+  "operator_notes": [
+    "04/12/2026: loughreacathedral.ie/pages/parish-newsletter.php shows the newsletter as a web page (older issues at ?display=N). Print the current page."
+  ]
 }

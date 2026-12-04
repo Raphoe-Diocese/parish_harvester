@@ -3,17 +3,21 @@
   "display_name": "Woodford & Looscaun",
   "diocese": "clonfert",
   "recorded_date": "2026-12-04",
-  "start_url": "https://clonfertgalway.ie/parish/woodford-looscaun/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "New diocese 04/12/2026: diocese card only so far. Website finder and webcam sweeps to follow. Do not invent a Facebook PDF.",
+  "start_url": "https://woodfordgalway.com/newsletter/",
+  "site_type": "html_text_bulletin",
+  "playbook_type": "html_capture",
   "steps": [
     {
       "action": "goto",
-      "url": "https://clonfertgalway.ie/parish/woodford-looscaun/"
+      "url": "https://woodfordgalway.com/newsletter/"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "version": 2,
+  "operator_notes": [
+    "04/12/2026: woodfordgalway.com/newsletter is the weekly Woodford/Looscaun newsletter as a web page (overwritten weekly). Print it."
+  ]
 }

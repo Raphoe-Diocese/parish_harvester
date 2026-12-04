@@ -89,6 +89,7 @@ class ParishAliasTests(unittest.TestCase):
                 "glenmore": "rosbercon",
                 "slieverue": "ferrybank",
                 "kilmeena": "westportaughaval",
+                "duniryabbey": "tynagh",
             },
         )
 
