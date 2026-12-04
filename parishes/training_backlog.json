@@ -5,14 +5,14 @@
     "downloaded": 467,
     "html_links": 0,
     "skipped": 332,
-    "failed": 385,
+    "failed": 384,
     "stale_rejected": 126
   },
   "action_counts": {
-    "ok": 542,
-    "investigate": 34,
-    "skip": 703,
-    "mark_inactive": 13,
+    "ok": 543,
+    "investigate": 33,
+    "skip": 702,
+    "mark_inactive": 14,
     "retrain_image": 1
   },
   "parishes": [
@@ -29348,33 +29348,34 @@
       "diocese": "kerry",
       "recipe_file": "parishes/recipes/kerry/milltownkerry.json",
       "recipe": {
-        "start_url": "https://www.dioceseofkerry.ie/parish/milltown/",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "",
+        "start_url": "https://churchmedia.tv/church-of-the-sacred-heart",
+        "site_type": "churchmedia_newsletter",
+        "playbook_type": "churchmedia_latest_newsletter",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 1,
-        "click_count": 0,
-        "has_terminal": false,
+        "step_count": 2,
+        "click_count": 1,
+        "has_terminal": true,
         "operator_notes": [
-          "05/10/2026 leftover skip hunt: Kerry diocese parish card Download Newsletter. Proved https://www.dioceseofkerry.ie/wp-content/uploads/2026/09/2026.09.27_26th-Sunday-in-ordinary-Time-2.pdf GET 200 application/pdf 4360789 bytes %PDF. PDF/file text date 27th September 2026 (Milltown card Download Newsletter). Score filename date on the card. Do not pin the dated filename."
+          "05/10/2026 leftover skip hunt: Kerry diocese parish card Download Newsletter. Proved https://www.dioceseofkerry.ie/wp-content/uploads/2026/09/2026.09.27_26th-Sunday-in-ordinary-Time-2.pdf GET 200 application/pdf 4360789 bytes %PDF. PDF/file text date 27th September 2026 (Milltown card Download Newsletter). Score filename date on the card. Do not pin the dated filename.",
+          "04/12/2026: ChurchMedia sweep \u2014 channel 'Church of the Sacred Heart, Milltown' lists www.milltownlistryparish.com; newsletter uploaded Thu 03/12 (for 06/12). The diocese card scrape had failed since 27/09."
         ],
         "do_not": [
           "Do not pin the dated PDF.",
           "Do not use the diocese Facebook page as this parish link.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-10-05"
+        "recorded_date": "2026-12-04"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "No valid content found",
-      "suggested_action": "investigate",
-      "suggested_reason": "No valid content found"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "milltown",
@@ -37122,27 +37123,29 @@
       "diocese": "dromore",
       "recipe_file": "parishes/recipes/dromore/stmarysclonallon.json",
       "recipe": {
-        "start_url": "https://www.dromorediocese.org/parishes/",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://churchmedia.tv/saint-marys-parish-church-burren",
+        "site_type": "churchmedia_newsletter",
+        "playbook_type": "churchmedia_latest_newsletter",
+        "status": "",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
-        "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
+        "step_count": 2,
+        "click_count": 1,
+        "has_terminal": true,
+        "operator_notes": [
+          "04/12/2026: ChurchMedia sweep \u2014 channel 'Saint Mary's Parish Church, Burren' (84 Milltown St) carries the weekly newsletter; uploaded Wed 02/12 (for 06/12). Was diocese-page only."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-02"
+        "recorded_date": "2026-12-04"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No this-week (27/09/2026) bulletin file proved yet on 02/10/2026 \u2014 official table / kitchen-sink still open. Do not invent Facebook PDFs.",
-      "suggested_action": "skip",
-      "suggested_reason": "No this-week (27/09/2026) bulletin file proved yet on 02/10/2026 \u2014 official table / kitchen-sink still open. Do not invent Facebook PDFs."
+      "suggested_action": "mark_inactive",
+      "suggested_reason": "non-automatable source"
     },
     {
       "parish_key": "stmatthewsparish",
