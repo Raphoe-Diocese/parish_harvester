@@ -1,14 +1,17 @@
-# Run tests — run 47385387875
+# Run tests — run 47386388185
 
-- Title: Mullagh, Stamullen, Templeogue: newest dated post over plain HTTP (th…
-- Event: push · branch main · commit 5a1ea330
-- Started: 2026-12-04T17:17:30Z · updated: 2026-12-04T17:20:18Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47385387875
+- Title: HANDOVER: 04/12 diocese-page parishes
+- Event: push · branch main · commit 822f5d1f
+- Started: 2026-12-04T17:22:57Z · updated: 2026-12-04T17:24:25Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47386388185
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/setup-python@v6': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
+- **failure**: The operation was canceled.
