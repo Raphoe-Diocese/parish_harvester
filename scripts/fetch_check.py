@@ -64,8 +64,42 @@ def compare(url: str) -> str:
             f"- harvester: {len(hb)} bytes {hh.get('content-type','')!r} {head(hb)!r}\n")
 
 
+def scrape_trace(line: str) -> str:
+    """'mode: scrape' — LISTING | href,patterns | slug,patterns: show each scraper step."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from datetime import date as _d
+    from harvester.newsletter_brain import same_sunday_urls
+    from harvester.replay import (_extract_matching_href_texts, _fetch_bytes_with_retries,
+                                  _newest_dated_post_url_from_listing, _score_http_scrape_pdf_hrefs)
+    parts = [p.strip() for p in line.split("|")]
+    url, pats, slugs = parts[0], [p for p in parts[1].split(",") if p], [p for p in parts[2].split(",") if p]
+    target = _d.fromisoformat(parts[3]) if len(parts) > 3 else _d(2026, 11, 29)
+    out = [f"### {url} target {target}"]
+    got = _fetch_bytes_with_retries(url, max_attempts=2, per_attempt_timeout_s=20.0, total_budget_s=45.0)
+    html = got[0].decode("utf-8", "ignore") if got else ""
+    pairs = _extract_matching_href_texts(html, url, pats)
+    scored = _score_http_scrape_pdf_hrefs([h for h, _ in pairs], target)
+    out.append(f"- listing {len(html)} chars; {len(pairs)} matching hrefs: {[h for h, _ in pairs][:8]}")
+    out.append(f"- scored: {[(str(d), u) for d, u in scored][:6]}")
+    out.append(f"- same Sunday: {same_sunday_urls(scored, target)}")
+    post = _newest_dated_post_url_from_listing(html, url, slugs, target)
+    out.append(f"- newest post: {post}")
+    if post:
+        g2 = _fetch_bytes_with_retries(post, max_attempts=2, per_attempt_timeout_s=20.0, total_budget_s=45.0)
+        ph = g2[0].decode("utf-8", "ignore") if g2 else ""
+        pp = _extract_matching_href_texts(ph, post, pats)
+        ps = _score_http_scrape_pdf_hrefs([h for h, _ in pp], target)
+        out.append(f"- post {len(ph)} chars; hrefs {[h for h, _ in pp][:8]}")
+        out.append(f"- post scored {[(str(d), u) for d, u in ps][:6]}; same Sunday {same_sunday_urls(ps, target)}")
+    return "\n".join(out) + "\n"
+
+
 def main() -> int:
     text = Path(sys.argv[1]).read_text()
+    if re.search(r"^mode:\s*scrape\s*$", text, re.M):
+        lines = [u.strip() for u in text.splitlines() if u.strip().startswith("http")]
+        print("\n".join(scrape_trace(u) for u in lines))
+        return 0
     if re.search(r"^mode:\s*compare\s*$", text, re.M):
         urls = [u.strip() for u in text.splitlines() if u.strip().startswith("http")]
         print("\n".join(compare(u) for u in urls))
