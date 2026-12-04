@@ -2,14 +2,14 @@
   "generated_at": "2026-12-04",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 463,
+    "downloaded": 464,
     "html_links": 0,
     "skipped": 335,
     "failed": 392,
-    "stale_rejected": 119
+    "stale_rejected": 118
   },
   "action_counts": {
-    "ok": 532,
+    "ok": 533,
     "skip": 714,
     "mark_inactive": 13,
     "retrain_image": 1,
@@ -548,7 +548,7 @@
         "recorded_date": "2026-08-01"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -2366,7 +2366,7 @@
         "recorded_date": "2026-11-08"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -4715,7 +4715,7 @@
         "recorded_date": "2026-11-21"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -5912,7 +5912,7 @@
         "recorded_date": "2026-10-03"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_permanent_redirect_document",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -8225,7 +8225,7 @@
         "recorded_date": "2026-11-22"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -9930,7 +9930,7 @@
         "recorded_date": "2026-11-08"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -12379,7 +12379,7 @@
         "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -13276,43 +13276,6 @@
       "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
-      "parish_key": "thecathedral",
-      "display_name": "Cork Cathedral Family of Parishes",
-      "diocese": "cork_and_ross",
-      "recipe_file": "parishes/recipes/cork_and_ross/thecathedral.json",
-      "recipe": {
-        "start_url": "https://corkcathedralfop.ie/notices/newsletter",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 1,
-        "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [
-          "23/09/2026: Cathedral FOP list opened. Proved Newsletter_-_25th_Sunday_in_Ordinary_Time_2026_1.pdf labelled 20th September 2026.",
-          "Also covers Blackpool/Glen/Ballyvolane, St Finbarrs South, Ss Peter and Pauls, St Patricks. Harvest once under thecathedral.",
-          "site_type:http_scrape_newest_pdf. href_patterns /images/Newsletter/.",
-          "10/11/2026 One-hop: the newsletter list links Newsletter_-_32nd_Sunday_in_Odrinary_Time1_2026.pdf. The link text is 8th November 2026. Do not pin that filename. Do not add recipes for the other family keys."
-        ],
-        "do_not": [
-          "Do not pin the 25th Sunday filename.",
-          "Do not add recipes for blackpooltheglenballyvolane, stfinbarrssouth, sspeterpauls, or stpatricks from this list.",
-          "Do not pin a dated filename."
-        ],
-        "recorded_date": "2026-09-20"
-      },
-      "bulletin_format": "pdf_download",
-      "learned_pattern": "saved_http_scrape_newest_pdf",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
-    },
-    {
       "parish_key": "corlough",
       "display_name": "Corlough",
       "diocese": "kilmore",
@@ -13370,6 +13333,54 @@
       "learned_pattern": "spelled_month_listing_pdf+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
+    },
+    {
+      "parish_key": "corofinbelclare",
+      "display_name": "Corofinbelclare",
+      "diocese": "cashel_and_emly",
+      "recipe_file": "parishes/recipes/cashel_and_emly/corofinbelclare.json",
+      "recipe": {
+        "start_url": "https://www.corofinbelclare.ie/streaming",
+        "site_type": "pdf_link_list",
+        "playbook_type": "pdf_download_list",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 2,
+        "click_count": 1,
+        "has_terminal": true,
+        "operator_notes": [
+          "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+          "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
+          "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed \u2014 prefer http_scrape_newest_pdf; never pin the download URL.",
+          "01/11/2026: keep last Sunday's file for the whole target week. The Sunday-only clock check still dropped 42 Dublin and Tuam files dated 25/10/2026. Two weeks behind stays stale. When both Sundays are listed, this Sunday still wins. A distance of 0 days was treated as missing, so last Sunday was picked instead.",
+          "02/11/2026 Knocklyon: /news/weekly-newsletters/ lists Sunday rows. The PDF is /download/media/NNNN/ with no date in the path. Newest is at the top. Content-Disposition carries Sunday 1st November.pdf. Do not pin the media id.",
+          "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired \u2014 ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
+          "02/11/2026 Balally: open /category/parish-newsletters/ then the top balally-parish-newsletter post. PDF name is Newsletter-31st-October-1st-November.pdf under recycled /uploads/2020/06/. Later day wins. Folder year is junk.",
+          "02/11/2026 Killarney: killarneyparish.com/parish-newsletter/ has Newsletter-November-2nd-2026.pdf. Do not pin. Prefer the parish site over the Kerry diocese card.",
+          "10/11/2026: a bulletin dated this Sunday is kept however many pages it has. A long file with no date is not this week. A stale date is not this week."
+        ],
+        "do_not": [
+          "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) \u2014 it breaks next week.",
+          "Do not drop this Sunday's dated bulletin because it has many pages.",
+          "Do not keep a long file with no date as this week.",
+          "Do not keep a stale date as this week.",
+          "Do not pick GDPR, Gift Aid, or financial statement PDFs.",
+          "Do not pin /download/media/NNNN/ on Knocklyon.",
+          "Do not leave Dromod on the Kerry diocese card while dromodparish.ie has a newer newsletter.",
+          "Do not scrape only Balally homepage \u2014 PDFs are on the dated posts.",
+          "Do not leave Killarney on a pinned Kerry diocese October file."
+        ],
+        "recorded_date": "2026-12-04"
+      },
+      "bulletin_format": "download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": true,
       "harvest_status": "unknown",
       "last_error": "",
       "suggested_action": "ok",
@@ -14588,7 +14599,7 @@
         "recorded_date": "2026-11-08"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -14996,7 +15007,7 @@
         "recorded_date": "2026-11-13"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "Limerick diocese card website newsletter listing",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -17872,7 +17883,7 @@
         "recorded_date": "2026-10-24"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "sunday_named_upload",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -21360,7 +21371,7 @@
         "recorded_date": "2026-11-08"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -23198,7 +23209,7 @@
         "recorded_date": "2026-11-22"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -29304,7 +29315,7 @@
         "recorded_date": "2026-11-21"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -29792,7 +29803,7 @@
         "recorded_date": "2026-10-05"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "Kandle /current-newsletter/ permanent redirect",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -29856,7 +29867,7 @@
         "recorded_date": "2026-11-20"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_http_scrape_newest_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -30263,7 +30274,7 @@
         "recorded_date": "2026-12-02"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -30792,7 +30803,7 @@
         "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_http_scrape_newest_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -31096,7 +31107,7 @@
         "recorded_date": "2026-11-21"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -31444,7 +31455,7 @@
         "recorded_date": "2026-11-13"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -34047,7 +34058,7 @@
         "recorded_date": "2026-10-03"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -36621,7 +36632,7 @@
         "recorded_date": "2026-11-08"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -39278,7 +39289,7 @@
         "recorded_date": "2026-11-13"
       },
       "bulletin_format": "download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -39321,6 +39332,42 @@
       "last_error": "",
       "suggested_action": "skip",
       "suggested_reason": "No weekly PDF on the Killaloe diocese parish card. Hub-scan wp-json had pinned a Synodal Working Document. Re-open when a real parish newsletter URL is found."
+    },
+    {
+      "parish_key": "thecathedral",
+      "display_name": "The Cathedral",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/thecathedral.json",
+      "recipe": {
+        "start_url": "https://corkcathedralfop.ie/notices/newsletter",
+        "site_type": "pdf_link_list",
+        "playbook_type": "pdf_download_list",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": true,
+        "operator_notes": [
+          "Cork family listing (OneFaith, West Cork, The Parishioner, OurParish, Bantry, Cathedral, Parishes Together, Kilbrittain).",
+          "Point at this week's PDF on this page. Harvest the list once.",
+          "Official /parishes/Name may 404 \u2014 stay on /newsletter, /newsletters or /notices."
+        ],
+        "do_not": [
+          "Do not pin a dated PDF filename.",
+          "Do not make a second recipe for each parish name on the same list.",
+          "Do not treat familyofparishes.ie/news as a weekly newsletter \u2014 notices only."
+        ],
+        "recorded_date": "2026-12-04"
+      },
+      "bulletin_format": "download",
+      "learned_pattern": "saved_http_scrape_newest_pdf",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "ballincollig",
@@ -40934,7 +40981,7 @@
         "recorded_date": "2026-10-30"
       },
       "bulletin_format": "pdf_download",
-      "learned_pattern": "News page with PDF links",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
