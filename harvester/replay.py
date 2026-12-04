@@ -2857,6 +2857,28 @@ async def _save_brain_file(url: str, dest: Path) -> tuple[str, str] | None:
     return None
 
 
+def _with_base_href(html: str, url: str) -> str:
+    """Make relative links and images in fetched HTML resolve against *url*."""
+    if re.search(r"<base\s", html[:5000], re.I):
+        return html
+    tag = f'<base href="{url}">'
+    m = re.search(r"<head[^>]*>", html, re.I)
+    return html[: m.end()] + tag + html[m.end():] if m else tag + html
+
+
+def _http_html_for_print(url: str) -> str:
+    """Plain-HTTP copy of a post page for printing when the browser is refused."""
+    fetched = _fetch_bytes_with_retries(
+        url, max_attempts=3, per_attempt_timeout_s=15.0, total_budget_s=40.0
+    )
+    if not fetched:
+        return ""
+    body, headers = fetched
+    if "text/html" not in (headers.get("content-type") or "").lower():
+        return ""
+    return _with_base_href(body.decode("utf-8", errors="replace"), url)
+
+
 async def _print_brain_html(
     url: str,
     dest: Path,
@@ -2868,7 +2890,16 @@ async def _print_brain_html(
     context = await browser.new_context(accept_downloads=True)
     page = await context.new_page()
     try:
-        await _navigate_page(page, url, 30_000, wait_until="domcontentloaded")
+        try:
+            await _navigate_page(page, url, 30_000, wait_until="domcontentloaded")
+        except Exception as exc:
+            # Stamullen sjparish.ie (04/12/2026): the harvest browser gets
+            # ERR_HTTP2_PROTOCOL_ERROR while plain HTTP serves the post.
+            html = await asyncio.to_thread(_http_html_for_print, url)
+            if not html:
+                raise
+            print(f"   ↪ browser could not open {url} ({str(exc)[:120]}); printing the HTTP copy", flush=True)
+            await page.set_content(html, wait_until="domcontentloaded", timeout=30_000)
         await _smart_print_page_to_pdf(
             page,
             dest,
