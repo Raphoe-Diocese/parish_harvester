@@ -1,10 +1,10 @@
-# Run tests — run 47427161502
+# Run tests — run 47428157585
 
-- Title: MCN: when the card title has no date, date the file by its upload (ne…
-- Event: push · branch main · commit cf50f62d
-- Started: 2026-12-04T21:17:35Z · updated: 2026-12-04T21:20:05Z
+- Title: HANDOVER: MCN sweep
+- Event: push · branch main · commit 6838da64
+- Started: 2026-12-04T21:23:30Z · updated: 2026-12-04T21:26:04Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47427161502
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47428157585
 
 ## Jobs
 
