@@ -2,14 +2,14 @@
   "generated_at": "2026-12-04",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 465,
+    "downloaded": 466,
     "html_links": 0,
     "skipped": 335,
     "failed": 392,
-    "stale_rejected": 117
+    "stale_rejected": 116
   },
   "action_counts": {
-    "ok": 533,
+    "ok": 534,
     "skip": 714,
     "mark_inactive": 13,
     "retrain_image": 1,
@@ -1257,7 +1257,7 @@
           "Do not harvest Volunteer-EOI-form.pdf.",
           "Do not treat the leftover 2nd APRIL 2017 text layer as the heading."
         ],
-        "recorded_date": "2026-08-28"
+        "recorded_date": "2026-12-04"
       },
       "bulletin_format": "download",
       "learned_pattern": "",
@@ -2489,6 +2489,54 @@
           "Do not read the listing upload-date column as the bulletin date."
         ],
         "recorded_date": "2026-09-29"
+      },
+      "bulletin_format": "download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
+    },
+    {
+      "parish_key": "aughavascloone",
+      "display_name": "Aughavascloone",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/aughavascloone.json",
+      "recipe": {
+        "start_url": "http://www.aughavascloone.ie/Docdownloads.aspx?par=3&ContentId=0",
+        "site_type": "pdf_link_list",
+        "playbook_type": "pdf_download_list",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": true,
+        "operator_notes": [
+          "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+          "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
+          "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed \u2014 prefer http_scrape_newest_pdf; never pin the download URL.",
+          "01/11/2026: keep last Sunday's file for the whole target week. The Sunday-only clock check still dropped 42 Dublin and Tuam files dated 25/10/2026. Two weeks behind stays stale. When both Sundays are listed, this Sunday still wins. A distance of 0 days was treated as missing, so last Sunday was picked instead.",
+          "02/11/2026 Knocklyon: /news/weekly-newsletters/ lists Sunday rows. The PDF is /download/media/NNNN/ with no date in the path. Newest is at the top. Content-Disposition carries Sunday 1st November.pdf. Do not pin the media id.",
+          "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired \u2014 ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
+          "02/11/2026 Balally: open /category/parish-newsletters/ then the top balally-parish-newsletter post. PDF name is Newsletter-31st-October-1st-November.pdf under recycled /uploads/2020/06/. Later day wins. Folder year is junk.",
+          "02/11/2026 Killarney: killarneyparish.com/parish-newsletter/ has Newsletter-November-2nd-2026.pdf. Do not pin. Prefer the parish site over the Kerry diocese card.",
+          "10/11/2026: a bulletin dated this Sunday is kept however many pages it has. A long file with no date is not this week. A stale date is not this week."
+        ],
+        "do_not": [
+          "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) \u2014 it breaks next week.",
+          "Do not drop this Sunday's dated bulletin because it has many pages.",
+          "Do not keep a long file with no date as this week.",
+          "Do not keep a stale date as this week.",
+          "Do not pick GDPR, Gift Aid, or financial statement PDFs.",
+          "Do not pin /download/media/NNNN/ on Knocklyon.",
+          "Do not leave Dromod on the Kerry diocese card while dromodparish.ie has a newer newsletter.",
+          "Do not scrape only Balally homepage \u2014 PDFs are on the dated posts.",
+          "Do not leave Killarney on a pinned Kerry diocese October file."
+        ],
+        "recorded_date": "2026-12-04"
       },
       "bulletin_format": "download",
       "learned_pattern": "",
