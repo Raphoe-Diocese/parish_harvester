@@ -1,10 +1,10 @@
-# Run tests — run 47438615570
+# Run tests — run 47438956801
 
-- Title: fetch-check: clonfertgalway parish post type
-- Event: push · branch main · commit 00811aac
-- Started: 2026-12-04T22:29:37Z · updated: 2026-12-04T22:32:04Z
+- Title: fetch-check: 'mode: grep <regex>' prints raw-HTML matches with context
+- Event: push · branch main · commit a1fc1988
+- Started: 2026-12-04T22:31:48Z · updated: 2026-12-04T22:34:20Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47438615570
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47438956801
 
 ## Jobs
 
