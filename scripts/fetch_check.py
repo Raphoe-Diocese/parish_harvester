@@ -115,6 +115,11 @@ def scrape_trace(line: str) -> str:
 
 def main() -> int:
     text = Path(sys.argv[1]).read_text()
+    if re.search(r"^mode:\s*json\s*$", text, re.M):
+        for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
+            body, kind, _f = probe.fetch(url, probe.MAX_HTML * 10)
+            print(f"### {url}\n- {(body or b'').decode('utf-8', 'replace')[:2500]}")
+        return 0
     if re.search(r"^mode:\s*wp-media\s*$", text, re.M):
         import json as _json
         for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
