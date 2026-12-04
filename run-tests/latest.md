@@ -1,14 +1,17 @@
-# Run tests — run 47380492474
+# Run tests — run 47381207221
 
-- Title: fetch-check: 'mode: links' lists newsletter links per page; probe 40 …
-- Event: push · branch main · commit 183db939
-- Started: 2026-12-04T16:50:45Z · updated: 2026-12-04T16:53:30Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47380492474
+- Title: fetch-check: look inside weekly newsletter posts
+- Event: push · branch main · commit fd27ad07
+- Started: 2026-12-04T16:54:43Z · updated: 2026-12-04T16:55:53Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47381207221
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/setup-node@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
+- **failure**: The operation was canceled.
