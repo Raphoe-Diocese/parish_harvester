@@ -1,14 +1,17 @@
-# Run tests — run 47449594759
+# Run tests — run 47449987134
 
-- Title: Site: Clonfert gets its diocese page (26 live dioceses)
-- Event: push · branch main · commit 9d843664
-- Started: 2026-12-04T23:48:07Z · updated: 2026-12-04T23:50:31Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47449594759
+- Title: fetch-check: verify Clonfert page live
+- Event: push · branch main · commit f8c1cb39
+- Started: 2026-12-04T23:51:11Z · updated: 2026-12-04T23:52:57Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47449987134
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Install dependencies': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
+- **failure**: The operation was canceled.
