@@ -53,6 +53,42 @@ class ParishAliasTests(unittest.TestCase):
                 "knockbridge": "darveranddromiskin",
                 "louth": "darveranddromiskin",
                 "portrushandbushmills": "portstewartparish",
+                # 04/12/2026: proved shared bulletins that were only recipe notes.
+                "ardfieldrathbarry": "barryroe",
+                "clonakilty": "barryroe",
+                "kilmeencastleventry": "barryroe",
+                "rosscarberylisavaird": "barryroe",
+                "timoleague": "barryroe",
+                "caheragh": "bantry",
+                "goleen": "bantry",
+                "muintirbhaire": "bantry",
+                "schull": "bantry",
+                "drumgooland": "dromara",
+                "kinsealy": "portmarnock",
+                "newcastledublin": "saggart",
+                "ballinderreen": "kinvara",
+                "ballyfin": "mountrath",
+                "bennekerry": "askea",
+                "tinryland": "askea",
+                "nurneykildangan": "kildareparish",
+                "sallins": "naas",
+                "twomilehouse": "naas",
+                "bournea": "roscrea",
+                "kyleandknock": "roscrea",
+                "crusheen": "corofin",
+                "ruandysart": "corofin",
+                "tubberkilkeedy": "corofin",
+                "shannon": "newmarketonfergus",
+                "sixmilebridge": "newmarketonfergus",
+                "coolcappakilcolman": "shanagoldenrobertstownfoynes",
+                "glin": "shanagoldenrobertstownfoynes",
+                "loughillballyhahill": "shanagoldenrobertstownfoynes",
+                "stmarys": "stnicholas",
+                "ardcath": "curraha",
+                "holyfamilydrogheda": "stmarysdrogheda",
+                "glenmore": "rosbercon",
+                "slieverue": "ferrybank",
+                "kilmeena": "westportaughaval",
             },
         )
 
@@ -317,3 +353,32 @@ class ParishAliasTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SharedNotesAreLinked(unittest.TestCase):
+    """A recipe that says 'Harvest once under X' must be an alias of X (04/12/2026).
+
+    35 shared parishes were only notes, so the site showed Schull, Goleen,
+    Clonakilty… as missing instead of under their partner's bulletin.
+    """
+
+    def test_every_harvest_once_under_note_is_an_alias(self) -> None:
+        import json
+        import re
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        statuses = json.loads((root / "parishes" / "parish_status.json").read_text(encoding="utf-8"))["parishes"]
+        missing = []
+        for path in sorted((root / "parishes" / "recipes").glob("*/*.json")):
+            try:
+                meta = json.loads(path.read_text(encoding="utf-8-sig"))
+            except ValueError:
+                continue
+            if meta.get("site_type") != "link_only":
+                continue
+            m = re.search(r"[Hh]arvest once under ([a-z0-9_-]+)", str(meta.get("reason") or ""))
+            if m and m.group(1).rstrip(".") in statuses and ALIAS_TO_CANONICAL.get(path.stem) != m.group(1).rstrip("."):
+                missing.append((path.stem, m.group(1)))
+        self.assertEqual(missing, [])
+
