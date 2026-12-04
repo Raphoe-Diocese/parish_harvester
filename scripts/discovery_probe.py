@@ -42,6 +42,47 @@ def eligible_recipes(recipes_dir: Path) -> list[dict]:
     return rows
 
 
+# Found websites that are not parish newsletter sites (schools, webcams, shops).
+_JUNK_SITE = (
+    "scoilnet", "ns.ie", "ns.com", "nss.com", "school", "weebly.com", "twitch.tv", "payzone",
+    "mcnmedia", "mcn.live", "churchservices.tv", "churchmedia.tv", "ipcamlive", "facebook.com",
+    "communitycouncil",
+)
+
+
+def found_website_rows(repo: Path) -> list[dict]:
+    """Non-ok parishes whose recipe ignores the parish's own found website
+    (04/12/2026: ~126 recipes still start on the diocese page)."""
+    from urllib.parse import urlparse
+
+    def host(u: object) -> str:
+        return (urlparse(str(u or "")).hostname or "").lower().removeprefix("www.")
+
+    found = json.loads((repo / "parishes" / "found_websites.json").read_text(encoding="utf-8"))["parishes"]
+    status = json.loads((repo / "parishes" / "parish_status.json").read_text(encoding="utf-8"))["parishes"]
+    rows = []
+    for path in sorted((repo / "parishes" / "recipes").glob("*/*.json")):
+        key = path.stem
+        site = str((found.get(key) or {}).get("website") or "")
+        if not site or (status.get(key) or {}).get("outcome") == "ok":
+            continue
+        if any(j in site.lower() for j in _JUNK_SITE):
+            continue
+        try:
+            recipe = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            continue
+        if host(site) == host(recipe.get("start_url")):
+            continue
+        rows.append({
+            "diocese": path.parent.name,
+            "key": key,
+            "start_url": site,
+            "reason": f"recipe starts on {host(recipe.get('start_url')) or 'nothing'}; outcome {(status.get(key) or {}).get('outcome')}",
+        })
+    return rows
+
+
 def probe_one(row: dict, target: date) -> dict:
     started = time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
@@ -72,10 +113,15 @@ def main() -> int:
     parser.add_argument("--out", default="probe-out")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--source", choices=["skipped", "found"], default="skipped",
+                        help="found = probe parishes' own found websites (parishes/found_websites.json)")
     args = parser.parse_args()
 
     target = date.fromisoformat(args.target)
-    rows = eligible_recipes(REPO / "parishes" / "recipes")
+    if args.source == "found":
+        rows = found_website_rows(REPO)
+    else:
+        rows = eligible_recipes(REPO / "parishes" / "recipes")
     if args.limit:
         rows = rows[: args.limit]
     print(f"Probing {len(rows)} skipped parishes for {target.isoformat()} ...", flush=True)

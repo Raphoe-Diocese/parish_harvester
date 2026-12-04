@@ -4,7 +4,8 @@ name: Site discovery probe
 # real website. Writes nothing to recipes or status; saves its report to the
 # ops-reports branch (discovery-probe/latest.md). Start it by pushing a change
 # to .github/discovery-probe.txt — the first line may be "target: YYYY-MM-DD"
-# (defaults to last Sunday).
+# (defaults to last Sunday); a "source: found" line probes parishes' own
+# found websites instead of skipped recipes' start pages.
 on:
   push:
     branches: [main]
@@ -43,7 +44,8 @@ jobs:
           if [ -z "${TARGET}" ]; then
             TARGET="$(TZ=Europe/Dublin python -c "from datetime import date,timedelta;t=date.today();print(t-timedelta(days=(t.weekday()+1)%7))")"
           fi
-          python scripts/discovery_probe.py --target "${TARGET}" --out probe-out
+          SOURCE="$(sed -n 's/^source:[[:space:]]*//p' .github/discovery-probe.txt 2>/dev/null | head -n 1)"
+          python scripts/discovery_probe.py --target "${TARGET}" --source "${SOURCE:-skipped}" --out probe-out
           cat probe-out/discovery-probe.md >> "$GITHUB_STEP_SUMMARY"
       - name: Teach the Brain (discovery_memory.json)
         run: |
