@@ -168,6 +168,18 @@ def main() -> int:
         print("\n".join(compare(u) for u in urls))
         return 0
     urls = [u.strip() for u in text.splitlines() if u.strip().startswith("http")]
+    if re.search(r"^mode:\s*pages\s*$", text, re.M):
+        for url in urls:
+            body, _k, final = probe.fetch(url, probe.MAX_HTML * 40)
+            html = body.decode("utf-8", "replace") if body else ""
+            from urllib.parse import urlparse as _up
+            host = _up(final or url).netloc
+            found = sorted({urljoin(final or url, h) for h in re.findall(r"""(?:href|<loc>)=?["']?([^"'<> ]+)""", html)
+                            if _up(urljoin(final or url, h)).netloc == host})
+            print(f"### {url} — {len(html)} chars, {len(found)} same-site links")
+            for u in found[:600]:
+                print(f"- {u}")
+        return 0
     if re.search(r"^mode:\s*links\s*$", text, re.M):
         with concurrent.futures.ThreadPoolExecutor(12) as pool:
             print("\n".join(pool.map(links, urls)))
