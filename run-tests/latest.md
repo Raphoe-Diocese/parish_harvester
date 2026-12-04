@@ -1,10 +1,10 @@
-# Run tests — run 47424749458
+# Run tests — run 47425386556
 
-- Title: MCN sweep: --ids mode and church name/town/county in output
-- Event: push · branch main · commit 722aa19d
-- Started: 2026-12-04T21:03:13Z · updated: 2026-12-04T21:05:55Z
+- Title: Ballaghaderreen and Carrick-on-Suir: newsletter from their MCN.live c…
+- Event: push · branch main · commit bc27cce1
+- Started: 2026-12-04T21:07:03Z · updated: 2026-12-04T21:09:25Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47424749458
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47425386556
 
 ## Jobs
 
