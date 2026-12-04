@@ -184,7 +184,7 @@ https://www.antrimparish.com
         self.assertEqual(manifest["manifest_version"], 3)
         self.assertEqual(
             manifest["permissions"],
-            ["activeTab", "tabs", "scripting", "storage", "downloads"],
+            ["activeTab", "tabs", "scripting", "storage", "downloads", "alarms"],
         )
         self.assertEqual(manifest.get("host_permissions"), ["<all_urls>"])
         self.assertNotIn("sidePanel", manifest.get("permissions", []))

@@ -2114,3 +2114,38 @@ chrome.downloads.onCreated.addListener((downloadItem) => {
   if (!looksPdf) return;
   chrome.tabs.sendMessage(tabId, { type: "auto_download_detected", url }).catch(() => {});
 });
+
+// ── Self-update (04/12/2026) ────────────────────────────────────────────
+// The Windows updater (extension/updater/) copies new files into the folder
+// Brave loads this unpacked extension from. Brave keeps running the old code
+// until the extension is reloaded, so every few minutes compare the
+// manifest.json on disk with the running version and reload when it changed.
+// Settings are kept: the manifest "key" pins the extension ID.
+const PH_SELF_UPDATE_ALARM = "ph_self_update_check";
+
+async function phReloadIfFilesChanged() {
+  try {
+    const running = chrome.runtime.getManifest().version;
+    const res = await fetch(chrome.runtime.getURL("manifest.json"), { cache: "no-store" });
+    if (!res.ok) return;
+    const onDisk = String((await res.json()).version || "").trim();
+    if (onDisk && onDisk !== running) {
+      await chrome.storage.local.set({
+        ph_self_update_last: { from: running, to: onDisk, at: new Date().toISOString() },
+      });
+      chrome.runtime.reload();
+    }
+  } catch (_err) {
+    // A half-copied folder can fail to parse; the next check tries again.
+  }
+}
+
+try {
+  chrome.alarms?.create(PH_SELF_UPDATE_ALARM, { periodInMinutes: 5 });
+  chrome.alarms?.onAlarm.addListener((alarm) => {
+    if (alarm?.name === PH_SELF_UPDATE_ALARM) void phReloadIfFilesChanged();
+  });
+} catch (_err) {
+  // alarms permission missing: the startup check below still runs.
+}
+chrome.runtime.onStartup.addListener(() => void phReloadIfFilesChanged());

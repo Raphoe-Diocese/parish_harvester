@@ -1,0 +1,50 @@
+name: Parish Trainer latest (auto-update feed)
+
+# Publishes the Parish Trainer extension to a fixed address every time
+# extension/ changes on main, for the Windows updater on Frank's PC
+# (extension/updater/). Two files on the rolling release "trainer-latest":
+#   parish_trainer.zip  — the extension (manifest.json at the zip root)
+#   version.txt         — its version, so the PC checks without downloading
+# https://github.com/Raphoe-Diocese/parish_harvester/releases/download/trainer-latest/version.txt
+on:
+  push:
+    branches: [main]
+    paths: ['extension/**', '.github/workflows/extension-latest.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extension-latest
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build zip
+        id: build
+        run: |
+          set -euo pipefail
+          VERSION=$(python3 -c "import json; print(json.load(open('extension/manifest.json'))['version'])")
+          mkdir -p out
+          ( cd extension && zip -qr ../out/parish_trainer.zip . -x 'updater/*' )
+          python3 -c "import zipfile,sys; z=zipfile.ZipFile('out/parish_trainer.zip'); sys.exit(0 if 'manifest.json' in z.namelist() else 1)"
+          printf '%s\n' "$VERSION" > out/version.txt
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Publish to release trainer-latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          if ! gh release view trainer-latest >/dev/null 2>&1; then
+            gh release create trainer-latest --title "Parish Trainer (latest)" \
+              --notes "Rolling build for the Windows auto-updater. Do not delete." --latest=false
+          fi
+          gh release upload trainer-latest out/parish_trainer.zip out/version.txt --clobber
+          gh release edit trainer-latest --notes "Rolling build for the Windows auto-updater. Do not delete. Version ${VERSION}, commit ${GITHUB_SHA::8}."
+          echo "Published Parish Trainer ${VERSION}" >> "$GITHUB_STEP_SUMMARY"

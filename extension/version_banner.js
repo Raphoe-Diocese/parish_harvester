@@ -24,7 +24,7 @@
   }
 
   function behindMessage(installed, newest) {
-    return `Installed ${installed} · newest ${newest} — Reload / Load unpacked from Desktop latest ext`;
+    return `Installed ${installed} · newest ${newest} — updates itself within ~20 min if the auto-updater is set up (extension/updater/README.md); otherwise Reload in brave://extensions`;
   }
 
   async function fetchNewestVersion() {
