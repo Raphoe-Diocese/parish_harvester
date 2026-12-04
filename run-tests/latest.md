@@ -1,10 +1,10 @@
-# Run tests — run 47415589730
+# Run tests — run 47416033656
 
-- Title: fetch-check: re-check 41 own-site parishes
-- Event: push · branch main · commit 36c4a15e
-- Started: 2026-12-04T20:08:56Z · updated: 2026-12-04T20:11:36Z
+- Title: fetch-check: trace Castleblayney
+- Event: push · branch main · commit 835a3964
+- Started: 2026-12-04T20:11:29Z · updated: 2026-12-04T20:13:43Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47415589730
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47416033656
 
 ## Jobs
 
