@@ -1,10 +1,10 @@
-# Run tests — run 47386717999
+# Run tests — run 47387936159
 
-- Title: Mullagh: back to the old recipe; own-site lead noted (post is an embe…
-- Event: push · branch main · commit 2490f627
-- Started: 2026-12-04T17:24:46Z · updated: 2026-12-04T17:27:21Z
+- Title: HANDOVER: Mullagh/Stamullen/Templeogue outcome
+- Event: push · branch main · commit 718a030b
+- Started: 2026-12-04T17:31:35Z · updated: 2026-12-04T17:34:14Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47386717999
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47387936159
 
 ## Jobs
 
