@@ -2759,7 +2759,17 @@ def _score_http_scrape_pdf_hrefs(
             found = _http_scrape_item_date(href, target_date)
             if not found and labels:
                 found = _http_scrape_item_date(labels.get(href, ""), target_date)
-        if not found and bulletin_url_changed(previous_url, href):
+        # A changed *undated* address only stands in for this Sunday when it is
+        # a document. Templeogue / Mullagh (04/12/2026): favicon.webp and
+        # favicon.jpg differed from last week's diocese-page URL, scored as
+        # "this Sunday", and were wrapped into 3–5 KB PDFs instead of the
+        # dated newsletter.
+        if (
+            not found
+            and not _is_site_furniture(href)
+            and not path.endswith((".jpg", ".jpeg", ".png", ".webp"))
+            and bulletin_url_changed(previous_url, href)
+        ):
             found = target_date
         if found and found <= ahead:
             scored.append((found, href))
@@ -2983,6 +2993,17 @@ async def _try_newsletter_brain(
         return await _save_brain_file(url, dest)
     except Exception:
         return None
+
+
+_SITE_FURNITURE_RE = re.compile(
+    r"(?:^|[/_.-])(?:favicon|apple-touch-icon|site-?icon|logo|cropped-[^/]*|avatar|placeholder|spinner|loader)[^/]*$",
+    re.IGNORECASE,
+)
+
+
+def _is_site_furniture(href: str) -> bool:
+    """Favicons, logos and theme images that sit on every page of a site."""
+    return bool(_SITE_FURNITURE_RE.search(urlparse(href).path or ""))
 
 
 async def _try_http_scrape_newest_pdf(
