@@ -19,6 +19,7 @@ $Base = 'https://github.com/Raphoe-Diocese/parish_harvester/releases/download/tr
 function Write-Log([string]$Text) {
     $line = '{0:dd/MM/yyyy HH:mm:ss}  {1}' -f (Get-Date), $Text
     Add-Content -Path $Log -Value $line -Encoding UTF8
+    Write-Host $line
     # Keep the log short.
     $all = Get-Content -Path $Log -ErrorAction SilentlyContinue
     if ($all.Count -gt 400) { $all | Select-Object -Last 300 | Set-Content -Path $Log -Encoding UTF8 }
@@ -36,11 +37,15 @@ try {
     $folders = @((Get-Content $Config -Raw | ConvertFrom-Json).folders) | Where-Object { $_ -and (Test-Path $_) }
     if (-not $folders) { Write-Log 'No extension folder found on this PC.'; exit 1 }
 
-    $latestText = (Invoke-WebRequest -UseBasicParsing -Uri "$Base/version.txt" -Headers @{ 'Cache-Control' = 'no-cache' }).Content
-    $latest = [version]([string]$latestText).Trim()
+    # Save to a file and read it back: Windows PowerShell 5.1 returns a
+    # GitHub release file as raw bytes, not text (04/12/2026 first install
+    # stopped here and left 1.61.49 in place).
+    $verFile = Join-Path $Home_ 'latest-version.txt'
+    Invoke-WebRequest -UseBasicParsing -Uri "$Base/version.txt" -OutFile $verFile -Headers @{ 'Cache-Control' = 'no-cache' }
+    $latest = [version]((Get-Content -Path $verFile -Raw).Trim())
 
     $stale = @($folders | Where-Object { (Get-LocalVersion $_) -lt $latest })
-    if (-not $stale) { exit 0 }
+    if (-not $stale) { Write-Log "Up to date ($latest)."; exit 0 }
 
     $tmp = Join-Path $env:TEMP ('parish-trainer-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Force -Path $tmp | Out-Null
