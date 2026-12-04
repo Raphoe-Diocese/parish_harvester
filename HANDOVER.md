@@ -318,6 +318,12 @@ Format:
 - Next: …
 ```
 
+### 04/12/2026 — Claude (auto-updater thread)
+- Did: **Parish Trainer updates itself** (cc93f61, 1.61.50): `extension-latest.yml` publishes `parish_trainer.zip` + `version.txt` to release **trainer-latest** on every `extension/` change; `extension/updater/` (one-time `install-updater.ps1`, scheduled `update-parish-trainer.ps1` every 15 min) copies new versions into the folder Brave loads; `background.js` reloads itself when manifest.json on disk changes. To ship: bump the manifest version, push. Setup steps: `extension/updater/README.md`.
+- Proved: release trainer-latest has the zip (605 KB) and version.txt "1.61.50". Not yet proved on Frank's PC (needs his one-time setup line + one reload).
+- Started late pickup 47330388816 for 9 scanner-proved parishes in 6 dioceses (464 ok before).
+- Next: Frank runs the setup line; check the late pickup lifted the count.
+
 ### 03/12/2026 (19:45) — Claude (handover thread)
 - Did: section 0 refreshed: 460 ok, keep-this-week fix, 448 no-website parishes searched (17 found), Mayo council page caveat, Search Console stats and uploader receiver now on; "waiting on Frank" table trimmed to five items.
 
