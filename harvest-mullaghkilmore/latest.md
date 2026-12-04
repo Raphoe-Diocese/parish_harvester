@@ -1,10 +1,10 @@
-# Harvest mullaghkilmore — run 47402822079
+# Harvest mullaghkilmore — run 47406090402
 
 - Title: Harvest mullaghkilmore
-- Event: workflow_dispatch · branch main · commit 7be485e5
-- Started: 2026-12-04T18:55:16Z · updated: 2026-12-04T18:59:31Z
+- Event: workflow_dispatch · branch main · commit e3f029e8
+- Started: 2026-12-04T19:13:45Z · updated: 2026-12-04T19:17:20Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47402822079
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47406090402
 
 ## Jobs
 
