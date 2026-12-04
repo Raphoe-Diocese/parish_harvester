@@ -11,43 +11,11 @@
   "action_counts": {
     "ok": 537,
     "investigate": 37,
-    "skip": 704,
+    "skip": 705,
     "mark_inactive": 13,
-    "retrain_image": 1,
-    "retrain": 1
+    "retrain_image": 1
   },
   "parishes": [
-    {
-      "parish_key": "mullaghkilmore",
-      "display_name": "Mullagh and Cross",
-      "diocese": "kilmore",
-      "recipe_file": "parishes/recipes/kilmore/mullaghkilmore.json",
-      "recipe": {
-        "start_url": "https://mullaghparish.ie/category/newsletter/",
-        "site_type": "http_scrape_newest_html",
-        "playbook_type": "html_capture",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 2,
-        "click_count": 0,
-        "has_terminal": true,
-        "operator_notes": [
-          "04/12/2026: own website found (found_websites.json). Posts newsletter-sunday-29th-november-2026 etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it.",
-          "04/12/2026: browser never saw the post links (bot check?); plain HTTP does. Pick the newest dated newsletter-sunday-<date> post over HTTP and print it."
-        ],
-        "do_not": [],
-        "recorded_date": "2026-12-04"
-      },
-      "bulletin_format": "html",
-      "learned_pattern": "",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe for Mullagh and Cross is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Mullagh and Cross\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/newsletter-sunday-']: Locat",
-      "suggested_action": "retrain",
-      "suggested_reason": "outdated selectors"
-    },
     {
       "parish_key": "abbeydorney",
       "display_name": "Abbeydorney",
@@ -30704,6 +30672,37 @@
       "suggested_reason": "downloaded or not in failure list"
     },
     {
+      "parish_key": "mullaghkilmore",
+      "display_name": "Mullagh and Cross",
+      "diocese": "kilmore",
+      "recipe_file": "parishes/recipes/kilmore/mullaghkilmore.json",
+      "recipe": {
+        "start_url": "https://mullaghparish.ie/category/newsletter/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "direct_download",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "04/12/2026: own site mullaghparish.ie/category/newsletter/ has weekly posts newsletter-sunday-<date>, but the printed post is only ~9.6 KB \u2014 the newsletter is probably an embedded viewer, not text. Needs a hand look at one post.",
+          "04/12/2026: same DearFlip flipbook as Templeogue (Frank spotted it). Weekly post newsletter-sunday-<date> \u2192 flipbook source K-NL29November2026-1.pdf. Follow the newest dated post and read the flipbook source."
+        ],
+        "do_not": [],
+        "recorded_date": "2026-12-04"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "failed",
+      "last_error": "No valid content found",
+      "suggested_action": "investigate",
+      "suggested_reason": "No valid content found"
+    },
+    {
       "parish_key": "mullahoranloughduff",
       "display_name": "Mullahoran & Loughduff (Drumlumman North)",
       "diocese": "ardagh",
@@ -38020,30 +38019,29 @@
       "diocese": "meath",
       "recipe_file": "parishes/recipes/meath/stamullen.json",
       "recipe": {
-        "start_url": "https://sjparish.ie/newsletter/",
-        "site_type": "http_scrape_newest_html",
-        "playbook_type": "html_capture",
-        "status": "",
-        "skip": false,
+        "start_url": "https://www.dioceseofmeath.ie/map-of-parishes",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "04/12/2026: own website found (found_websites.json). Posts /newsletter/first-sunday-of-advent-29th-november-2026/ etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it.",
-          "04/12/2026: harvest browser gets ERR_HTTP2_PROTOCOL_ERROR; plain HTTP works. Pick the newest dated /newsletter/<sunday>-<date>/ post over HTTP and print it."
+          "04/12/2026: own site sjparish.ie/newsletter/ posts weekly text newsletters (first-sunday-of-advent-29th-november-2026/). Harvest browser gets ERR_HTTP2_PROTOCOL_ERROR; the plain-HTTP copy printed nearly blank (678 bytes) \u2014 content likely built by JavaScript. Needs a hand look."
         ],
         "do_not": [],
-        "recorded_date": "2026-12-04"
+        "recorded_date": "2026-10-03"
       },
-      "bulletin_format": "html",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No valid content found",
-      "suggested_action": "investigate",
-      "suggested_reason": "No valid content found"
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
     },
     {
       "parish_key": "steelstownparish",
@@ -39031,24 +39029,42 @@
       "recipe_file": "parishes/recipes/dublin/templeogue.json",
       "recipe": {
         "start_url": "https://stpiusx.ie/newsletters/",
-        "site_type": "http_scrape_newest_html",
-        "playbook_type": "html_capture",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "direct_download",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "04/12/2026: own site stpiusx.ie/newsletters/ posts weekly text newsletters (parish-newsletter-29th-november-2026-2/), but in the harvest browser the post links never appeared (Locator timeout, run on 04/12) \u2014 likely a bot check. Needs a hand look.",
-          "04/12/2026: browser never saw the post links; plain HTTP does. Pick the newest dated parish-newsletter-<date> post over HTTP and print it."
+          "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+          "Use Save page as PDF on the newsletter article page.",
+          "29/10/2026 Clonleigh: start on the homepage, not /category/newsletter/ (that listing lagged a week). Click top Strabane Pastoral Area Newsletter, then print_to_pdf. Publish day can be Sunday, not only Saturday.",
+          "29/10/2026 Ballybrack-Killiney: start on news.html, click top Newsletter title (24th & 25th October), print_to_pdf. Do not pin last week's article URL.",
+          "29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list \u2192 click top Parish Newsletter (ArticleDetail) \u2192 print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file).",
+          "02/11/2026 City Quay: cityquayparish.com/newsletter (Squarespace). Click the top title that starts with Newsletter (All Saints 01/11/2026 proved). Skip Remembering and Reflection. print_to_pdf + skip_listing_nav. Do not pin the random post slug.",
+          "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 \u2014 set max_bulletin_pages 12 on Squarespace print_to_pdf.",
+          "04/12/2026 (Frank): each weekly post is a DearFlip flipbook \u2014 the PDF (Church-29-November-2026.pdf) is behind the \u22ef menu, in the flipbook's source=. Follow the newest dated parish-newsletter- post and read the flipbook source."
         ],
-        "do_not": [],
+        "do_not": [
+          "Do not use Pick bulletin image when the page is mostly text paragraphs.",
+          "Do not stop at click-only \u2014 need print_to_pdf as the final step.",
+          "Do not train only on /category/newsletter/ when the homepage already shows a newer post.",
+          "Do not pin a dated /news/newsletter-\u2026 URL.",
+          "Do not pin ArticleDetail.aspx?articleid=\u2026 on ASP.NET parish news lists.",
+          "Do not print City Quay Remembering or Reflection posts as the weekly newsletter.",
+          "Do not leave City Quay max_bulletin_pages at 4."
+        ],
         "recorded_date": "2026-12-04"
       },
       "bulletin_format": "html",
-      "learned_pattern": "",
-      "host_profile": null,
+      "learned_pattern": "Wix HTML bulletin",
+      "host_profile": {
+        "total_timeout_s": 250,
+        "navigation_timeout_ms": 55000,
+        "notes": "Bulletin text is on the web page \u2014 not a downloadable PDF file. Use Save page as PDF on the newsletter article page. 29/10/2026 Clonleigh: start on the homepage, not /category/newsletter/ (that listing lagged a week). Click top Strabane Pastoral Area Newsletter, then print_to_pdf"
+      },
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No valid content found",
