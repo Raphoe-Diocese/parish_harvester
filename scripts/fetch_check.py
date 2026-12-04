@@ -115,6 +115,12 @@ def scrape_trace(line: str) -> str:
 
 def main() -> int:
     text = Path(sys.argv[1]).read_text()
+    m = re.search(r"^mode:\s*mcn-sweep\s+(\d+)\s+(\d+)\s*$", text, re.M)
+    if m:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import mcn_sweep
+        sys.argv = ["mcn_sweep", "--first", m.group(1), "--last", m.group(2), "--out", "mcn-sweep.json"]
+        return mcn_sweep.main()
     if re.search(r"^mode:\s*replay\s*$", text, re.M):
         import asyncio, tempfile
         from datetime import date as _d
