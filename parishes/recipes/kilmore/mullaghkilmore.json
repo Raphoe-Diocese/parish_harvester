@@ -2,26 +2,21 @@
   "parish_key": "mullaghkilmore",
   "display_name": "Mullagh and Cross",
   "diocese": "kilmore",
-  "recorded_date": "2026-12-04",
-  "start_url": "https://mullaghparish.ie/category/newsletter/",
-  "site_type": "http_scrape_newest_html",
-  "playbook_type": "html_capture",
+  "recorded_date": "2026-10-02",
+  "start_url": "https://www.kilmorediocese.ie/mullagh/",
+  "site_type": "link_only",
+  "playbook_type": "link_only",
+  "status": "inactive",
+  "skip": true,
+  "reason": "No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.",
   "steps": [
     {
       "action": "goto",
-      "url": "https://mullaghparish.ie/category/newsletter/"
-    },
-    {
-      "action": "print_to_pdf",
-      "skip_listing_nav": true
+      "url": "https://www.kilmorediocese.ie/mullagh/"
     }
   ],
-  "version": 3,
+  "version": 1,
   "operator_notes": [
-    "04/12/2026: own website found (found_websites.json). Posts newsletter-sunday-29th-november-2026 etc. Newest post is first on the listing; the newsletter is the post text (no file). Click the top post and print it.",
-    "04/12/2026: browser never saw the post links (bot check?); plain HTTP does. Pick the newest dated newsletter-sunday-<date> post over HTTP and print it."
-  ],
-  "post_slug_patterns": [
-    "newsletter-sunday-"
+    "04/12/2026: own site mullaghparish.ie/category/newsletter/ has weekly posts newsletter-sunday-<date>, but the printed post is only ~9.6 KB — the newsletter is probably an embedded viewer, not text. Needs a hand look at one post."
   ]
 }
