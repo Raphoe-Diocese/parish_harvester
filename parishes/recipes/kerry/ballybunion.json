@@ -6,13 +6,8 @@
   "start_url": "https://www.dioceseofkerry.ie/parish/ballybunion/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    ".pdf",
-    "Newsletter",
-    "Sunday",
-    "Ordinary",
-    "October",
-    "November",
-    "uploads"
+    "/wp-content/uploads/",
+    ".pdf"
   ],
   "href_skip_patterns": [
     "statement",
@@ -23,7 +18,7 @@
   "max_bulletin_pages": 8,
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-10-29",
+  "recorded_date": "2026-12-04",
   "example_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/Thirtieth-Sunday-in-Ordinary-Time-25th-October-2026.pdf",
   "steps": [
     {
@@ -33,7 +28,8 @@
   ],
   "operator_notes": [
     "29/10/2026: Parish Newsletter tab lists Thirtieth-Sunday-in-Ordinary-Time-25th-October-2026.pdf (HEAD 200 application/pdf). Old recipe pinned 27 September download step — failed. Scrape newest dated PDF on the diocese parish card. Do not pin the dated filename.",
-    "29/10/2026 harvest: Too many pages 5 (max 4) — set max_bulletin_pages 8."
+    "29/10/2026 harvest: Too many pages 5 (max 4) — set max_bulletin_pages 8.",
+    "04/12/2026: Frank re-trained it (trainer saved it as 'dioceseofkerry' in Down & Connor by mistake). Newest on the parish card is SECOND-SUNDAY-OF-ADVENT-6TH-DECEMBER-2026.pdf. Patterns had month names (October, November) — removed; never lock patterns to a month."
   ],
   "do_not": [
     "Do not pin the dated PDF.",
