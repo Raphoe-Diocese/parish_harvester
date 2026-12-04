@@ -1,10 +1,10 @@
-# Harvest ardeeandcollon — run 47001855299
+# Harvest ardeeandcollon — run 47351051744
 
 - Title: Harvest ardeeandcollon
-- Event: workflow_dispatch · branch main · commit 18df11fd
-- Started: 2026-12-03T00:16:10Z · updated: 2026-12-03T00:20:59Z
+- Event: workflow_dispatch · branch main · commit 244e020b
+- Started: 2026-12-04T14:10:01Z · updated: 2026-12-04T14:14:46Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47001855299
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47351051744
 
 ## Jobs
 
