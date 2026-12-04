@@ -1394,6 +1394,7 @@ def _fetch_short_ua_hit(
     url: str,
     timeout_s: float,
     cookie_jar: CookieJar | None = None,
+    context: ssl.SSLContext | None = None,
 ) -> tuple[bytes, dict[str, str]] | None:
     """Short-token GET. SiteGround's long Chrome token often stays on 202.
 
@@ -1418,6 +1419,7 @@ def _fetch_short_ua_hit(
             with _urlopen_ipv4(
                 request,
                 timeout=timeout_s,
+                context=context,
                 cookie_jar=cookie_jar,
             ) as response:
                 hit = _ok_http_body(response)
@@ -1782,6 +1784,19 @@ def _fetch_bytes_with_retries(
             except HTTPError as ssl_exc:
                 if ssl_exc.code in {404, 410}:
                     return None
+                # Muckno (04/12/2026): broken certificate chain AND a WAF that
+                # 403s the long Chrome token. The short-token retry above ran
+                # with verification on, so it never got past the certificate.
+                # Try the short/honest tokens unverified before giving up.
+                if ssl_exc.code == 403:
+                    short_hit = _fetch_short_ua_hit(
+                        url, per_attempt_timeout_s, None, context=insecure_ctx
+                    )
+                    if short_hit and (
+                        not want_file
+                        or _dropfiles_body_looks_like_file(short_hit[1], short_hit[0])
+                    ):
+                        return short_hit
                 if _hard_page_forbidden(ssl_exc):
                     return _chrome_file_or_none(
                         url, per_attempt_timeout_s, want_file
