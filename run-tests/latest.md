@@ -1,10 +1,10 @@
-# Run tests — run 47433874233
+# Run tests — run 47434417076
 
-- Title: fetch-check: guess ChurchMedia list endpoints
-- Event: push · branch main · commit a478e605
-- Started: 2026-12-04T21:59:32Z · updated: 2026-12-04T22:02:12Z
+- Title: ChurchMedia sweep: find every churchmedia.tv channel with a newsletter
+- Event: push · branch main · commit 81d4f143
+- Started: 2026-12-04T22:02:50Z · updated: 2026-12-04T22:05:41Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47433874233
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47434417076
 
 ## Jobs
 
