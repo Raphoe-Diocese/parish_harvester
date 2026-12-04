@@ -1,10 +1,10 @@
-# Run tests — run 47415237502
+# Run tests — run 47415589730
 
-- Title: fetch-check: trace Barryroe, Greenhills, Holy Rosary
-- Event: push · branch main · commit 51d3e9ac
-- Started: 2026-12-04T20:06:53Z · updated: 2026-12-04T20:09:12Z
+- Title: fetch-check: re-check 41 own-site parishes
+- Event: push · branch main · commit 36c4a15e
+- Started: 2026-12-04T20:08:56Z · updated: 2026-12-04T20:11:36Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47415237502
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47415589730
 
 ## Jobs
 
