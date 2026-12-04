@@ -1,17 +1,14 @@
-# Run tests — run 47386645223
+# Run tests — run 47386717999
 
-- Title: Print a newsletter post from plain HTTP when the harvest browser is r…
-- Event: push · branch main · commit f107f4e4
-- Started: 2026-12-04T17:24:21Z · updated: 2026-12-04T17:24:49Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47386645223
+- Title: Mullagh: back to the old recipe; own-site lead noted (post is an embe…
+- Event: push · branch main · commit 2490f627
+- Started: 2026-12-04T17:24:46Z · updated: 2026-12-04T17:27:21Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47386717999
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
