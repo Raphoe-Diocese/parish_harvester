@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T14:33:49.063168+00:00",
+  "generated_at": "2026-12-04T20:34:25.587654+00:00",
   "target_date": "2026-11-29",
-  "total_unresolved_leads": 749,
+  "total_unresolved_leads": 742,
   "window_start": 0,
   "rows": [
     {
@@ -2216,8 +2216,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "http_403"
     },
     {
       "parish": "ratoath",
@@ -3390,9 +3390,15 @@
       "seed": "https://www.stmarysparishcreggan.com/bulletins",
       "status_hint": "stale_rejected",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "verdict": "candidate_verified_masthead",
+      "found_by": "scanner",
+      "found_on": "https://www.stmarysparishcreggan.com/bulletins",
+      "document_url": "https://files.leadconnectorhq.com/file/6b12f6eb8e45109a9adf1314/mergedpdf29nov.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-11-29",
+      "bytes": 907736,
+      "masthead_verified": true,
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
     },
     {
       "parish": "drive-1kna8f6t54",
@@ -4752,7 +4758,7 @@
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 10
+      "candidate_links": 11
     },
     {
       "parish": "brayqueenofpeace",
@@ -4781,14 +4787,14 @@
       "status_hint": "stale",
       "source_type": "website",
       "verdict": "candidate_verified_masthead",
-      "found_by": "scanner",
-      "found_on": "https://www.bree.ie/",
       "document_url": "https://www.bree.ie/wp-content/uploads/2026/11/Newsletter-3748-Nov-28th-29th.pdf",
       "file_kind": "pdf",
-      "issue_date": "2026-11-29",
       "bytes": 623753,
+      "issue_date": "2026-11-29",
       "masthead_verified": true,
-      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
+      "found_by": "site_discovery:wordpress_media",
+      "found_on": "https://www.bree.ie/wp-json/wp/v2/media?search=newsletter&per_page=20&orderby=date&order=desc&_fields=source_url,title,date,mime_type",
+      "reason": "Harvest site search found a PDF with the target-Sunday masthead; parish identity still needs harvest check"
     },
     {
       "parish": "bundoran",
@@ -4900,7 +4906,7 @@
       "parish": "churchtown",
       "name": "Churchtown",
       "seed": "https://churchtownparish.com/newsletter/",
-      "status_hint": "stale",
+      "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "no_current_dated_file_with_valid_bytes",
@@ -4914,7 +4920,7 @@
       "source_type": "google_drive",
       "verdict": "not_verified",
       "reason": "unreachable_or_too_large",
-      "fetch_error": "http_404"
+      "fetch_error": "other"
     },
     {
       "parish": "parishofclaudy",
@@ -4956,7 +4962,7 @@
       "parish": "aughavas",
       "name": "Cloone",
       "seed": "http://www.aughavascloone.ie/Docdownloads.aspx?par=3&ContentId=0",
-      "status_hint": "found_website",
+      "status_hint": "stale",
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "no_current_dated_file_with_valid_bytes",
@@ -5056,7 +5062,7 @@
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "unreachable_or_too_large",
-      "fetch_error": "http_500"
+      "fetch_error": "http_404"
     },
     {
       "parish": "donabate",
@@ -5194,15 +5200,9 @@
       "seed": "https://www.drumgathparish.org",
       "status_hint": "found_website",
       "source_type": "website",
-      "verdict": "candidate_verified_bytes_and_link_date",
-      "found_by": "scanner",
-      "found_on": "https://www.drumgathparish.org",
-      "document_url": "https://cdn.prod.website-files.com/611a3c259f744676accd2be9/6b099196403265ac8f172c6e_2026-11-29%201st%20Sunday%20of%20Advent%20Cycle%20B.png",
-      "file_kind": "png",
-      "issue_date": "2026-11-29",
-      "bytes": 1229313,
-      "masthead_verified": false,
-      "reason": "Document signature and link date verified; image-only or unreadable masthead needs OCR and parish identity check"
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "candidate_links": 0
     },
     {
       "parish": "dunboyne",
@@ -5309,8 +5309,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "http_403"
     },
     {
       "parish": "eglish",
@@ -5463,7 +5463,7 @@
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "unreachable_or_too_large",
-      "fetch_error": "other"
+      "fetch_error": "timeout"
     },
     {
       "parish": "headford",
@@ -5848,7 +5848,8 @@
       "status_hint": "failed",
       "source_type": "google_drive",
       "verdict": "not_verified",
-      "reason": "direct_pdf_stale_or_undated"
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "other"
     },
     {
       "parish": "limavadyparish",
@@ -5857,7 +5858,8 @@
       "status_hint": "failed",
       "source_type": "google_drive",
       "verdict": "not_verified",
-      "reason": "direct_pdf_stale_or_undated"
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "other"
     },
     {
       "parish": "lismoreballysaggart",
@@ -5876,7 +5878,8 @@
       "status_hint": "failed",
       "source_type": "google_drive",
       "verdict": "not_verified",
-      "reason": "direct_pdf_stale_or_undated"
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "other"
     },
     {
       "parish": "longtowerchurch",
@@ -6251,15 +6254,9 @@
       "seed": "https://salthillparish.ie/",
       "status_hint": "stale",
       "source_type": "website",
-      "verdict": "candidate_verified_masthead",
-      "found_by": "scanner",
-      "found_on": "https://salthillparish.ie/",
-      "document_url": "https://salthillparish.ie/wp-content/uploads/2026/11/Parish-News-Nov-29th-2026-1.pdf",
-      "file_kind": "pdf",
-      "issue_date": "2026-11-29",
-      "bytes": 9609611,
-      "masthead_verified": true,
-      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "candidate_links": 0
     },
     {
       "parish": "sandyford",
@@ -6730,13 +6727,8 @@
       "seed": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/628/NewsLetter/44261246-fe1c-4fd9-9b8d-bc15c74c69c9.pdf",
       "status_hint": "unmatched",
       "source_type": "mcn_live",
-      "verdict": "candidate_verified_masthead",
-      "document_url": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/628/NewsLetter/71a7d0f3-72ef-42af-a9a5-c4d2ab232c4f.pdf",
-      "file_kind": "pdf",
-      "bytes": 125986,
-      "issue_date": "2026-11-29",
-      "masthead_verified": true,
-      "reason": "Same MCN church ID and requested printed Sunday"
+      "verdict": "not_verified",
+      "reason": "mcn_file_or_issue_date_unverified"
     },
     {
       "parish": null,
@@ -6744,13 +6736,8 @@
       "seed": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/620/NewsLetter/12c2b4e1-f982-415b-a0a7-31e5fd4edc5a.pdf",
       "status_hint": "unmatched",
       "source_type": "mcn_live",
-      "verdict": "candidate_verified_masthead",
-      "document_url": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/620/NewsLetter/5b9dd28b-3e08-4d09-aedd-9b0a895c1c3d.pdf",
-      "file_kind": "pdf",
-      "bytes": 419105,
-      "issue_date": "2026-11-29",
-      "masthead_verified": true,
-      "reason": "Same MCN church ID and requested printed Sunday"
+      "verdict": "not_verified",
+      "reason": "mcn_file_or_issue_date_unverified"
     },
     {
       "parish": "parishofstjohncoleraine",
@@ -8526,8 +8513,7 @@
       "status_hint": "failed",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "unreachable_or_too_large",
-      "fetch_error": "dns"
+      "reason": "not_html"
     },
     {
       "parish": "parishofclaudy",
@@ -9209,8 +9195,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "refused"
     },
     {
       "parish": "tallaghtstaengus",
@@ -9796,8 +9782,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "refused"
     },
     {
       "parish": "bunninadden",
@@ -11156,12 +11142,15 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "candidate_verified_masthead",
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check",
+      "fallback_website": "https://www.naasparish.ie/",
+      "found_by": "scanner",
+      "found_on": "https://www.naasparish.ie/parish-newsletter/",
       "document_url": "https://www.naasparish.ie/wp-content/uploads/2026/11/newsletter-29th-November-2026.pdf",
       "file_kind": "pdf",
       "issue_date": "2026-11-29",
-      "masthead_verified": true,
       "bytes": 1065278,
-      "reason": "Direct PDF has target-Sunday masthead; parish identity still needs checking"
+      "masthead_verified": true
     },
     {
       "parish": "blackrockroad",
@@ -12097,7 +12086,8 @@
       "status_hint": "stale_rejected",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "direct_pdf_stale_or_undated"
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "other"
     },
     {
       "parish": "dundrum-and-tyrella-parish-dundrum",
@@ -12218,18 +12208,214 @@
       "reason": "no_current_dated_file_with_valid_bytes",
       "fallback_website": "https://roscommonkilteevanparish.ie/",
       "candidate_links": 0
+    },
+    {
+      "parish": "attymass",
+      "name": "Attymass",
+      "seed": "http://www.attymassparish.org/newsletter_archive/latest/newsletter.pdf",
+      "status_hint": "failed",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "direct_pdf_stale_or_undated"
+    },
+    {
+      "parish": "balbriggan",
+      "name": "Balbriggan",
+      "seed": "https://download-files.wixmp.com/ugd/576dd9_c32cc7cecb3e42bba592999d65b879d5.pdf?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJvYmoiOltbeyJwYXRoIjoiL3VnZC81NzZkZDlfYzMyY2M3Y2VjYjNlNDJiYmE1OTI5OTlkNjViODc5ZDUucGRmIn1dXSwiZGlzIjp7ImZpbGVuYW1lIjoiQmFsYnJpZ2dhbl9QYXJpc2hfTmV3c2xldHRlcl8yNC0yNV9PY3RfMjAyNl91cGRhdGVkLnBkZiIsInR5cGUiOiJhdHRhY2htZW50In0sImF1ZCI6WyJ1cm46c2VydmljZTpmaWxlLmRvd25sb2FkIl0sImV4cCI6MTc5NjQyODc3OCwianRpIjoiZjA2N2Y2M2QtYTcxYy00N2RiLWI5OGYtZGYzM2E4OWIwNjhmIiwiaWF0IjoxNzk2MzkyNzc4LCJpc3MiOiJ1cm46YXBwOmU2NjYzMGU3MTRmMDQ5MGFhZWExZjE0OWIzYjY5ZTMyIiwic3ViIjoidXJuOmFwcDplNjY2MzBlNzE0ZjA0OTBhYWVhMWYxNDliM2I2OWUzMiJ9.7faN0MOlw0Gc-5GRIUiRhV4X4V_vtCf2z76-H0HxpAE",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "direct_pdf_stale_or_undated"
+    },
+    {
+      "parish": "cherryorchard",
+      "name": "Cherry Orchard",
+      "seed": "https://cherryorchardparish.com/wp-content/uploads/2026/09/Advent-2-Sunday-2026.pdf",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "candidate_verified_masthead",
+      "document_url": "https://cherryorchardparish.com/wp-content/uploads/2026/09/Advent-2-Sunday-2026.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-11-29",
+      "masthead_verified": true,
+      "bytes": 1050983,
+      "reason": "Direct PDF has target-Sunday masthead; parish identity still needs checking"
+    },
+    {
+      "parish": "arklow",
+      "name": "Arklow",
+      "seed": "http://www.arklowparish.ie/publications/newsletter/Newsletter_6th_December_2026%5B2026-12-06%5D.pdf",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "direct_pdf_stale_or_undated"
+    },
+    {
+      "parish": "bayside",
+      "name": "Bayside",
+      "seed": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/453/NewsLetter/aca2af37-34b3-445a-b671-4aed86c464da.pdf?bulletin_date=2026-12-06",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "mcn_file_or_issue_date_unverified"
+    },
+    {
+      "parish": "cityquay",
+      "name": "City Quay",
+      "seed": "https://cityquayparish.com/newsletter/newsletter-2nd-sunday-of-advent",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "candidate_links": 0
+    },
+    {
+      "parish": "loughlinstown",
+      "name": "Loughlinstown",
+      "seed": "https://loughlinstownparish.ie/wp-content/uploads/2026/12/Dec-6th.pdf",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://loughlinstownparish.ie/",
+      "candidate_links": 0
+    },
+    {
+      "parish": "sallynoggin",
+      "name": "Sallynoggin",
+      "seed": "https://sallynogginandglenagearyparish.com/wp-content/uploads/2026/12/Bulletin-6th-December-2026.pdf",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "candidate_verified_bytes_and_link_date",
+      "reason": "Document signature and link date verified; image-only or unreadable masthead needs OCR and parish identity check",
+      "fallback_website": "https://sallynogginandglenagearyparish.com/",
+      "found_by": "scanner",
+      "found_on": "https://sallynogginandglenagearyparish.com/",
+      "document_url": "https://sallynogginandglenagearyparish.com/wp-content/uploads/2026/11/Bulletin-29th-November-2026-cover.jpg",
+      "file_kind": "jpeg",
+      "issue_date": "2026-11-29",
+      "bytes": 110800,
+      "masthead_verified": false
+    },
+    {
+      "parish": "sandyford",
+      "name": "Sandyford",
+      "seed": "https://sandyfordparish.org/wp-content/uploads/2026/12/Newsletter-2026-12-06.pdf",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "candidate_verified_bytes_and_link_date",
+      "reason": "Document signature and link date verified; image-only or unreadable masthead needs OCR and parish identity check",
+      "fallback_website": "https://sandyfordparish.org/",
+      "found_by": "scanner",
+      "found_on": "https://sandyfordparish.org/category/parish-news/",
+      "document_url": "https://sandyfordparish.org/wp-content/uploads/2026/11/Newsletter-2026-11-29-front.png",
+      "file_kind": "png",
+      "issue_date": "2026-11-29",
+      "bytes": 220030,
+      "masthead_verified": false
+    },
+    {
+      "parish": "sutton",
+      "name": "Sutton",
+      "seed": "https://www.stfintansparish.ie/s/Newsletter-47-5th-December-2026.pdf",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "direct_pdf_stale_or_undated"
+    },
+    {
+      "parish": "aghagallonandballinderryparish",
+      "name": "Aghagallon and Ballinderry",
+      "seed": "https://www.aghagallonandballinderryparish.ie/wp-content/uploads/2026/12/6th-December-2026.pdf",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "candidate_verified_masthead",
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check",
+      "fallback_website": "https://www.aghagallonandballinderryparish.ie/",
+      "found_by": "scanner",
+      "found_on": "http://www.aghagallonandballinderryparish.ie/newsletter/",
+      "document_url": "http://www.aghagallonandballinderryparish.ie/wp-content/uploads/2026/11/29th-November-2026.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-11-29",
+      "bytes": 455241,
+      "masthead_verified": true
+    },
+    {
+      "parish": "antrimparish",
+      "name": "Antrim",
+      "seed": "https://www-static.antrimparish.com/wp-content/uploads/2026/12/6th-Dec-2026.pdf",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "dns"
+    },
+    {
+      "parish": "saintmichaelthearchangel",
+      "name": "St Michael the Archangel",
+      "seed": "https://img1.wsimg.com/blobby/go/e73a69df-356f-43e2-b8ea-e6260e39aad7/downloads/bd3a9512-d201-4424-ac4a-1069ead9fa71/Parish%20Bulletin%206th%20December%202026.pdf?ver=1796387594642",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "direct_pdf_stale_or_undated"
+    },
+    {
+      "parish": "annagryparish",
+      "name": "Annagry",
+      "seed": "https://annagryparish.ie/wp-content/uploads/2026/12/061226.pdf",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://annagryparish.ie/",
+      "candidate_links": 0
+    },
+    {
+      "parish": "naomhfionan",
+      "name": "Falcarragh",
+      "seed": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/403/NewsLetter/de8c5de8-3cce-4d7f-ab33-931b849d230b.pdf?bulletin_date=2026-12-06",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "mcn_file_or_issue_date_unverified"
+    },
+    {
+      "parish": "st-carthas-church-kilcar-f94-h2y5",
+      "name": "Kilcar",
+      "seed": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/652/NewsLetter/4c30a4e1-6018-4abc-8dca-023f5daf4dc7.pdf?bulletin_date=2026-12-06",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "mcn_file_or_issue_date_unverified"
+    },
+    {
+      "parish": "stranorlarparish",
+      "name": "Stranolar",
+      "seed": "https://www.stranorlarparish.ie/wp-content/uploads/2026/12/6th-December-2026-1.pdf",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "candidate_verified_masthead",
+      "reason": "Harvest site search found a PDF with the target-Sunday masthead; parish identity still needs harvest check",
+      "fallback_website": "https://www.stranorlarparish.ie/",
+      "document_url": "https://www.stranorlarparish.ie/wp-content/uploads/2026/11/29th-November-2026.pdf",
+      "file_kind": "pdf",
+      "bytes": 222995,
+      "issue_date": "2026-11-29",
+      "masthead_verified": true,
+      "found_by": "site_discovery:bulletin_page",
+      "found_on": "https://www.stranorlarparish.ie/newsletter/"
     }
   ],
   "summary": {
-    "probed": 749,
+    "probed": 742,
     "verified_candidate_links": 83,
-    "not_verified": 666,
+    "not_verified": 659,
     "probe_exceptions": 0,
     "requires_masthead_check": 33,
     "masthead_verified": 50,
-    "total_checked_this_week": 1133,
-    "total_verified_links_this_week": 181,
-    "total_masthead_verified_this_week": 112,
+    "total_checked_this_week": 1150,
+    "total_verified_links_this_week": 183,
+    "total_masthead_verified_this_week": 113,
     "total_candidates_needing_identity_review": 0
   }
 }
