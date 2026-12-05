@@ -1,10 +1,10 @@
-# Run tests — run 47550764128
+# Run tests — run 47553843531
 
-- Title: fetch-check: replay failing parishes with the short-token fix [skip h…
-- Event: push · branch main · commit f4d0c579
-- Started: 2026-12-05T17:56:48Z · updated: 2026-12-05T17:59:26Z
+- Title: fetch-check: harvester GET on 19 failing parishes [skip harvest]
+- Event: push · branch main · commit 37760a53
+- Started: 2026-12-05T18:27:44Z · updated: 2026-12-05T18:30:12Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47550764128
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47553843531
 
 ## Jobs
 
