@@ -143,10 +143,12 @@ def main() -> int:
         for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
             got = _rp._fetch_bytes_with_retries(url, max_attempts=3, per_attempt_timeout_s=15.0, total_budget_s=40.0)
             print(f"### {url}\n- harvester GET: {'%d bytes %s' % (len(got[0]), got[1].get('content-type')) if got else 'None'}")
-            for ua in (_rp.__dict__.get("_SHORT_UA") or "Mozilla/5.0", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"):
+            for ua in ("Mozilla/5.0", "curl/8.5.0", "ParishPress-BatchDiscovery/1.0 (+https://www.parishpress.ie/)",
+                       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"):
                 try:
                     with _ur.urlopen(_ur.Request(url, headers={"User-Agent": ua}), timeout=15) as r:
-                        print(f"- urllib UA {ua[:25]}: {r.status} {len(r.read())} bytes")
+                        b = r.read()
+                        print(f"- urllib UA {ua[:25]}: {r.status} {len(b)} bytes {b[:300]!r if r.status != 200 else ''}")
                 except Exception as exc:
                     print(f"- urllib UA {ua[:25]}: {type(exc).__name__} {str(exc)[:160]}")
         return 0
