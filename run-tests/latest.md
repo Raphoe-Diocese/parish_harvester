@@ -1,10 +1,10 @@
-# Run tests — run 47531109544
+# Run tests — run 47531860238
 
-- Title: Archive: public check reads the folder page title (the Sign in button…
-- Event: push · branch main · commit 960ced5c
-- Started: 2026-12-05T14:32:28Z · updated: 2026-12-05T14:35:25Z
+- Title: Archive: public check unescapes the page title (Down & Connor)
+- Event: push · branch main · commit d56b569f
+- Started: 2026-12-05T14:40:33Z · updated: 2026-12-05T14:43:22Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47531109544
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47531860238
 
 ## Jobs
 
