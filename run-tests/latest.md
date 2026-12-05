@@ -1,15 +1,15 @@
-# Run tests — run 47567244283
+# Run tests — run 47567378739
 
-- Title: fetch-check: Charleville 6 Dec link [skip harvest]
-- Event: push · branch main · commit 6f89d359
-- Started: 2026-12-05T20:45:16Z · updated: 2026-12-05T20:46:43Z
+- Title: fetch-check: Charleville 2026 links [skip harvest]
+- Event: push · branch main · commit eda65d05
+- Started: 2026-12-05T20:46:40Z · updated: 2026-12-05T20:48:34Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47567244283
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47567378739
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/setup-python@v6': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
