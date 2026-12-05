@@ -1,15 +1,15 @@
-# Run tests — run 47534170188
+# Run tests — run 47534328531
 
-- Title: fetch-check: trace Cong and Doonbeg scrapes [skip harvest]
-- Event: push · branch main · commit 2a4ca51d
-- Started: 2026-12-05T15:05:28Z · updated: 2026-12-05T15:07:15Z
+- Title: fetch-check: Cong page response [skip harvest]
+- Event: push · branch main · commit 9705d6d9
+- Started: 2026-12-05T15:07:09Z · updated: 2026-12-05T15:09:14Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47534170188
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47534328531
 
 ## Jobs
 
 - test: cancelled
-    - step 'Install dependencies': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
