@@ -1,10 +1,10 @@
-# Run tests — run 47583952113
+# Run tests — run 47584498170
 
-- Title: Outreach: wait until the parish list carries websites
-- Event: push · branch main · commit 1d587882
-- Started: 2026-12-05T23:43:35Z · updated: 2026-12-05T23:46:29Z
+- Title: Outreach: diocese-hosted parish pages read only the parish's own page…
+- Event: push · branch main · commit 0d7115f2
+- Started: 2026-12-05T23:49:54Z · updated: 2026-12-05T23:52:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47583952113
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47584498170
 
 ## Jobs
 
