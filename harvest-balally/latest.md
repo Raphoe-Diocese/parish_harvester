@@ -1,10 +1,10 @@
-# Harvest balally — run 47456106244
+# Harvest balally — run 47457106090
 
 - Title: Harvest balally
-- Event: workflow_dispatch · branch main · commit bf9c08b5
-- Started: 2026-12-05T00:40:45Z · updated: 2026-12-05T00:45:24Z
+- Event: workflow_dispatch · branch main · commit 4613d8f3
+- Started: 2026-12-05T00:49:09Z · updated: 2026-12-05T00:53:04Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47456106244
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47457106090
 
 ## Jobs
 
