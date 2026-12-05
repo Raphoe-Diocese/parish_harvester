@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47516625780
+# Deploy Parish Press to GitHub Pages — run 47521822401
 
-- Title: docs: home page with Clonfert slide
-- Event: push · branch main · commit eeda9c3c
-- Started: 2026-12-05T11:51:50Z · updated: 2026-12-05T11:55:27Z
+- Title: Backlog: archive links (waiting on Drive sharing); two-week issue tex…
+- Event: push · branch main · commit e74f4e2a
+- Started: 2026-12-05T12:50:56Z · updated: 2026-12-05T12:53:18Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47516625780
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47521822401
 
 ## Jobs
 
