@@ -13,7 +13,6 @@
     "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-4-scaled.jpg"
   ],
   "href_patterns": [
-    "/wp-content/uploads/",
     "Sunday-"
   ],
   "image_count": 4,
@@ -29,7 +28,8 @@
   "operator_notes": [
     "02/12/2026: tried wp_json_newest_media (test harvest 46945415092): no dated item. Kept the old recipe.",
     "13/11/2026: leftover timeout on homepage image scrape. wp-json has Sunday-November-8th-1..4-scaled.jpg (media 06/11) and Sunday-November-15th (media 13/11). Pin the 8th set. GET 200 image/jpeg magic ffd8ff: page1 378934, page2 449263, page3 410520, page4 402981. Last-Modified Fri 06/11/2026. Stack all four. Do not scrape the homepage — 15th is still fresh under the 8-day grace.",
-    "05/12/2026: was pinned to Sunday-November-8th-1-scaled.jpg (stale since 08/11). Homepage posts two page images Sunday-<Month>-<day>-1/-2-scaled.jpg each week; stack the newest week's pages (up to 4; 08/11 had 4). Do not pin."
+    "05/12/2026: was pinned to Sunday-November-8th-1-scaled.jpg (stale since 08/11). Homepage posts two page images Sunday-<Month>-<day>-1/-2-scaled.jpg each week; stack the newest week's pages (up to 4; 08/11 had 4). Do not pin.",
+    "05/12/2026: '/wp-content/uploads/' alone let in other files (calendar / page01 images); match only Sunday- files."
   ],
   "do_not": [
     "Do not pin Sunday-November-15th-*-scaled.jpg — that is 15/11/2026.",

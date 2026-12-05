@@ -3146,6 +3146,7 @@ async def _try_http_scrape_newest_pdf(
     changed = [item for item in same_day if bulletin_url_changed(previous_url, item)]
     pool = changed or same_day
     pdf_url = pick_same_day_file(pool, href_patterns) or pool[0]
+    scored_date = {u: d for d, u in scored}.get(pdf_url)
     # Joomla route-download links are an HTML thank-you landing page. The
     # corresponding /download/ path returns PDF bytes despite the .html suffix
     # (Ballybrack-Killiney, 14–15 November 2026). Resolve only this named
@@ -3163,6 +3164,12 @@ async def _try_http_scrape_newest_pdf(
     if not file_result:
         return None
     file_body, file_headers = file_result
+    # Balally (05/12/2026): a yearless name in an old /2020/06/ folder is
+    # this week's; stamp the scorer's date so the freshness check that runs
+    # later does not re-read the folder as the issue date.
+    report_url = pdf_url
+    if scored_date is not None and extract_bulletin_date(pdf_url) != scored_date:
+        report_url = url_with_stated_issue_date(pdf_url, scored_date)
     print(
         f"   📄 http-scrape picked {pdf_url} "
         f"({len(file_body):,} bytes, {(file_headers.get('content-type') or '?')[:40]})",
@@ -3188,13 +3195,13 @@ async def _try_http_scrape_newest_pdf(
         return None
     if is_image and not _is_pdf_content(file_body):
         await _images_bytes_to_pdf(dest, [file_body])
-        return pdf_url, "image_to_pdf"
+        return report_url, "image_to_pdf"
     if is_rtf or (file_body[:2] == b"PK" and not _is_pdf_content(file_body)):
         pdf_bytes = await _convert_docx_to_pdf_bytes(file_body)
         dest.write_bytes(pdf_bytes)
-        return pdf_url, "docx_to_pdf"
+        return report_url, "docx_to_pdf"
     dest.write_bytes(file_body)
-    return pdf_url, "pdf"
+    return report_url, "pdf"
 
 
 async def _try_archive_pdf_with_printed_date(
