@@ -84,6 +84,19 @@ var STATUS_RANK = { '': 0, 'not sent': 0, 'sent': 1, 'no reply yet': 2, 'follow-
 
 /** Finds addresses on parish websites. Carries on by itself until done. Sends nothing. */
 function findParishEmails() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) {
+    Logger.log('The finder (or another job) is already running. Try again in a few minutes.');
+    return;
+  }
+  try {
+    findParishEmailsLocked_();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function findParishEmailsLocked_() {
   var started = Date.now();
   var book = sendersBook_();
   var tab = outreachTab_(book);
@@ -357,6 +370,16 @@ function safeFetchAll_(reqs) {
 
 /** Run once to empty the Mailing list tab and stop the finder (e.g. before a fresh run). */
 function resetMailingList() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) throw new Error('The finder is still running. Wait a few minutes and try again.');
+  try {
+    resetMailingListLocked_();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function resetMailingListLocked_() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'findParishEmails') ScriptApp.deleteTrigger(t);
   });
