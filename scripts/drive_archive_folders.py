@@ -60,10 +60,13 @@ def join(folder_map: dict, dirs: list[dict], previous: dict | None = None) -> di
     return out
 
 
-def opens_without_sign_in(folder_id: str, timeout: float = 20.0) -> bool:
+def opens_without_sign_in(folder_id: str, name: str = "", timeout: float = 20.0) -> bool:
     """True when the folder page loads for a visitor who is not signed in.
 
     A private folder answers with a redirect to accounts.google.com (or 404).
+    A public one loads with the folder's own name in the page title. (Every
+    Drive page carries a "Sign in" button, so a ServiceLogin link proves
+    nothing — that fooled the first check on 05/12/2026.)
     """
     class _NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *args, **kwargs):  # noqa: D401 - urllib hook
@@ -74,11 +77,21 @@ def opens_without_sign_in(folder_id: str, timeout: float = 20.0) -> bool:
     try:
         with opener.open(req, timeout=timeout) as resp:
             body = resp.read(400_000).decode("utf-8", "replace")
-            return resp.status == 200 and "accounts.google.com/ServiceLogin" not in body
+            return resp.status == 200 and is_public_folder_page(body, name)
     except urllib.error.HTTPError:
         return False
     except (urllib.error.URLError, TimeoutError, OSError):
         return False
+
+
+def is_public_folder_page(body: str, name: str = "") -> bool:
+    import re
+
+    m = re.search(r"<title>([^<]*)</title>", body or "", re.I)
+    title = (m.group(1) if m else "").strip()
+    if not title.endswith("- Google Drive") or "you need access" in (body or "").lower()[:20000]:
+        return False
+    return not name or title.startswith(name)
 
 
 def main() -> int:
@@ -98,7 +111,7 @@ def main() -> int:
     data = join(folder_map, dirs, previous)
     if args.probe:
         for row in data.values():
-            row["public"] = opens_without_sign_in(row["folder_id"])
+            row["public"] = opens_without_sign_in(row["folder_id"], row.get("name") or "")
     out_path.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     public = sum(1 for r in data.values() if r.get("public"))
     parishes = sum(len(r["parishes"]) for r in data.values())

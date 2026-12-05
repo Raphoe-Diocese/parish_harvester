@@ -59,6 +59,18 @@ class JoinTests(unittest.TestCase):
             self.assertEqual(data["raphoe"]["parishes"], {"ardara": "Ardara", "inver": "Inver"})
 
 
+class PublicCheckTests(unittest.TestCase):
+    def test_public_folder_page_with_sign_in_button(self):
+        body = ('<html><head><title>Raphoe Diocese - Google Drive</title></head><body>'
+                '<a href="https://accounts.google.com/ServiceLogin?x">Sign in</a> Ardara</body></html>')
+        self.assertTrue(folders_mod.is_public_folder_page(body, "Raphoe Diocese"))
+
+    def test_sign_in_or_no_access_page_is_not_public(self):
+        self.assertFalse(folders_mod.is_public_folder_page("<title>Google Drive: Sign-in</title>", "Raphoe Diocese"))
+        self.assertFalse(folders_mod.is_public_folder_page(
+            "<title>Raphoe Diocese - Google Drive</title> You need access", "Raphoe Diocese"))
+
+
 class SiteLinkTests(unittest.TestCase):
     def _site(self, td: str) -> Path:
         site = Path(td)
