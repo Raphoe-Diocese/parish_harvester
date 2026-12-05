@@ -550,15 +550,8 @@ def read_parish_issue_date(text: str, *, not_after: str = "") -> str:
             ceiling = date.fromisoformat(raw_ceiling)
         except ValueError:
             ceiling = None
-    lines = [_SPACE_RE.sub(" ", line).strip() for line in (text or "").splitlines()]
-    for line in lines:
-        if not line or not _line_is_issue_stamp(line):
-            continue
-        parsed = _date_on_issue_line(line, ceiling)
-        if parsed is None:
-            continue
-        return parsed.isoformat()
-    return ""
+    found = _winning_issue_line(text, raw_ceiling if ceiling else "")
+    return found[1] if found else ""
 
 
 # Shown instead of a bulletin dated before this harvest week.

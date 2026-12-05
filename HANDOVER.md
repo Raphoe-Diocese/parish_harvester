@@ -318,6 +318,12 @@ Format:
 - Next: …
 ```
 
+### 05/12/2026 (13:00) — Claude (archive links; text-view fixes)
+- Frank: link the Google Drive archive from every diocese and parish page. Built: `archive-to-drive.yml` now records each folder's Drive id + whether it opens without signing in → `parishes/drive_archive_folders.json` (run 47519445658: 26 diocese, 447 parish folders, **0 public**). `scripts/enrich_site.py add_archive_links` adds "Past weeks — the archive" / "Past newsletters" boxes, **public folders only**, so nothing shows until Frank shares the diocese folders (not "Technical data"). Tests: test_archive_links_2026_12_05.
+- Portumna's two-week issue ("Sunday 22nd … & Sunday 29th November 2026") was hidden as last week's → `_joined_second_sunday` in `ocr/bulletin_layout.py` (body + masthead label). Live: Portumna text shows; label still 22/11 until the next OCR run.
+- Loughrea was a false ok: the html print captured the cathedral's *list* of newsletters. Now the diocese card PDF; live text is the real 29/11 newsletter.
+- The existing Christmas pages (/christmas/, built 01–02/12) already do what I re-proposed — check them after 06/12.
+
 ### 05/12/2026 (11:00) — Claude (Clonfert finished properly)
 - Frank thought Clonfert was done; it was only 5 of 24. Missed on 04/12: each clonfertgalway.ie parish card has a **Download Newsletter** button → `/wp-content/uploads/2021/01/<Parish>-29th-November.pdf` (the diocese reuses the 2021/01 folder, so folder ≠ date; the media API shows them as 2021, which is why they were invisible).
 - 18 Clonfert recipes now `http_scrape_newest_pdf` on the card (href `/wp-content/uploads/2021/01/`). Woodford moved to the shared Ballinakill/Woodford file (its own site stopped 30/08). Dry-run replay: all 18 real PDFs, dates right (12 at 22–29/11; Killimor 2025, Lawrencetown May, Lusmagh/Mullagh July = honest stale).
