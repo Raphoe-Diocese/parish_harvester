@@ -1,10 +1,10 @@
-# Run tests — run 47450897728
+# Run tests — run 47453120986
 
-- Title: fetch-check: Clonfert live check
-- Event: push · branch main · commit db221df1
-- Started: 2026-12-04T23:58:34Z · updated: 2026-12-05T00:01:30Z
+- Title: fetch-check: relook at every non-ok parish's found website
+- Event: push · branch main · commit 29d75310
+- Started: 2026-12-05T00:16:11Z · updated: 2026-12-05T00:18:35Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47450897728
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47453120986
 
 ## Jobs
 
