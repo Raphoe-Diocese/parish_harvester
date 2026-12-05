@@ -1,16 +1,16 @@
-# Harvest wexford — run 46945415092
+# Harvest wexford — run 47455376594
 
 - Title: Harvest wexford
-- Event: workflow_dispatch · branch main · commit bc41e914
-- Started: 2026-12-02T18:56:02Z · updated: 2026-12-02T19:08:01Z
+- Event: workflow_dispatch · branch main · commit 97ada32a
+- Started: 2026-12-05T00:34:42Z · updated: 2026-12-05T00:39:14Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46945415092
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47455376594
 
 ## Jobs
 
 - harvest: success
-- diocese: skipped
 - stitch: skipped
+- diocese: skipped
 
 ## Warnings and errors (1)
 
