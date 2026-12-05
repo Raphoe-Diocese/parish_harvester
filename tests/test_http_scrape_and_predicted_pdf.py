@@ -2681,12 +2681,16 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertNotIn("Newsletter01.11.26.pdf", joined)
         self.assertEqual(len(urls), 5)
 
-    def test_doonbeg_uses_8_november_underscore_pdf(self) -> None:
+    def test_doonbeg_scrapes_churches_listing(self) -> None:
+        # 05/12/2026: the 08/11 pin could never move on; /churches lists each
+        # week's YYYY_MM_DD+Newsletter.pdf.
         recipe = json.loads(
             Path("parishes/recipes/killaloe/doonbeg.json").read_text(encoding="utf-8")
         )
-        self._assert_wordpress_direct_download(recipe, "2026_11_08+Newsletter.pdf")
-        self.assertNotIn("2026_11_01", recipe["start_url"])
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
+        self.assertEqual(recipe["start_url"], "https://www.doonbegparish.com/churches")
+        self.assertIn("Newsletter.pdf", recipe["href_patterns"])
+        self.assertNotIn("2026_", recipe["start_url"])
         example = (
             "https://irp.cdn-website.com/8e819f4b/files/uploaded/"
             "2026_11_01+Newsletter.pdf"

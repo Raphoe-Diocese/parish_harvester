@@ -1699,21 +1699,23 @@ def _fetch_bytes_with_retries(
             ) as response:
                 status = getattr(response, "status", None)
                 if status not in {None, 200}:
-                    # 202 + sgcaptcha is not an HTTP error. One short token.
+                    # 202 is a bot challenge, not an HTTP error. One short
+                    # token. Cong Cross & The Neale (05/12/2026): its 202 body
+                    # did not say "sgcaptcha", the long token stayed on 202/502
+                    # and Mozilla/5.0, curl and the ParishPress token all got
+                    # the 200 page — so any 202 earns the short-token try.
                     if status == 202 and not tried_short_ua:
-                        sniff = response.read(800) or b""
-                        if b"sgcaptcha" in sniff.lower():
-                            tried_short_ua = True
-                            short_hit = _fetch_short_ua_hit(
-                                url, per_attempt_timeout_s, None
+                        tried_short_ua = True
+                        short_hit = _fetch_short_ua_hit(
+                            url, per_attempt_timeout_s, None
+                        )
+                        if short_hit and (
+                            not want_file
+                            or _dropfiles_body_looks_like_file(
+                                short_hit[1], short_hit[0]
                             )
-                            if short_hit and (
-                                not want_file
-                                or _dropfiles_body_looks_like_file(
-                                    short_hit[1], short_hit[0]
-                                )
-                            ):
-                                return short_hit
+                        ):
+                            return short_hit
                     continue
                 hit = _ok_http_body(response)
                 if hit and (
@@ -1726,6 +1728,16 @@ def _fetch_bytes_with_retries(
             # shared retry budget on 404/410 (newtownkillea dated uploads).
             if exc.code in {404, 410}:
                 return None
+            # A 5xx/429 to the long Chrome token (Cong's host: 502 to Chrome,
+            # 200 to short tokens, 05/12/2026). One short-token try first.
+            if exc.code in {429, 500, 502, 503, 504} and not tried_short_ua:
+                tried_short_ua = True
+                short_hit = _fetch_short_ua_hit(url, per_attempt_timeout_s, None)
+                if short_hit and (
+                    not want_file
+                    or _dropfiles_body_looks_like_file(short_hit[1], short_hit[0])
+                ):
+                    return short_hit
             # 403 is final for the long Chrome token. One short token
             # (Cloyne / Churchtown Apache page), then one Chrome GET.
             # Do not loop the long token until the parish budget dies.
