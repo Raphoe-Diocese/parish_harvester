@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-05T08:33:16.649911+00:00",
+  "generated_at": "2026-12-05T14:31:53.364520+00:00",
   "target_date": "2026-12-06",
-  "total_unresolved_leads": 770,
+  "total_unresolved_leads": 763,
   "window_start": 0,
   "rows": [
     {
@@ -3520,10 +3520,8 @@
       "name": "Delvin",
       "seed": "http://www.delvinparish.ie/",
       "status_hint": "found_website",
-      "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "verdict": "probe_exception",
+      "reason": "IncompleteRead"
     },
     {
       "parish": "killucan",
@@ -4437,7 +4435,8 @@
       "status_hint": "stale_rejected",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "direct_pdf_stale_or_undated"
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "dns"
     },
     {
       "parish": "chapelizod",
@@ -5459,7 +5458,7 @@
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 3
+      "candidate_links": 2
     },
     {
       "parish": "booterstown",
@@ -7007,9 +7006,15 @@
       "seed": "https://stjohnsfallsroad.org/index.php/bulletin/",
       "status_hint": "stale",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "verdict": "candidate_verified_masthead",
+      "found_by": "scanner",
+      "found_on": "https://stjohnsfallsroad.org/index.php/bulletin/",
+      "document_url": "https://stjohnsfallsroad.org/wp-content/uploads/2022/06/Sunday-6th-Dec-ws.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-06",
+      "bytes": 391927,
+      "masthead_verified": true,
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
     },
     {
       "parish": "stmacnissirandalstown",
@@ -7470,9 +7475,15 @@
       "seed": "https://bantryfamilyofparishes.ie/notices",
       "status_hint": "skipped",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "verdict": "candidate_verified_masthead",
+      "found_by": "scanner",
+      "found_on": "https://bantryfamilyofparishes.ie/notices",
+      "document_url": "https://bantryfamilyofparishes.ie/pdf/6th_December_2026.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-06",
+      "bytes": 482669,
+      "masthead_verified": true,
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
     },
     {
       "parish": null,
@@ -7517,8 +7528,13 @@
       "seed": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/153/NewsLetter/305e17fe-34fe-49db-9eb9-84db90d029cb.pdf",
       "status_hint": "unmatched",
       "source_type": "mcn_live",
-      "verdict": "not_verified",
-      "reason": "mcn_file_or_issue_date_unverified"
+      "verdict": "candidate_verified_masthead",
+      "document_url": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/153/NewsLetter/75ec6396-c116-4eb6-b8f5-0af86b1c738b.pdf",
+      "file_kind": "pdf",
+      "bytes": 406438,
+      "issue_date": "2026-12-06",
+      "masthead_verified": true,
+      "reason": "Same MCN church ID and requested printed Sunday"
     },
     {
       "parish": "stlukesparishbelfast",
@@ -7536,8 +7552,13 @@
       "seed": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/554/NewsLetter/66a2c436-d36a-4848-ad60-d5ca953ff873.pdf",
       "status_hint": "unmatched",
       "source_type": "mcn_live",
-      "verdict": "not_verified",
-      "reason": "mcn_file_or_issue_date_unverified"
+      "verdict": "candidate_verified_masthead",
+      "document_url": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/554/NewsLetter/832451d1-19b3-42cf-a511-2013eb67ad07.pdf",
+      "file_kind": "pdf",
+      "bytes": 406438,
+      "issue_date": "2026-12-06",
+      "masthead_verified": true,
+      "reason": "Same MCN church ID and requested printed Sunday"
     },
     {
       "parish": null,
@@ -8070,18 +8091,117 @@
       "found_by": "site_discovery:remembered_page",
       "found_on": "https://www.swordsparish.ie/newsletters/",
       "reason": "Harvest site search found a PDF with the target-Sunday masthead; parish identity still needs harvest check"
+    },
+    {
+      "parish": "woodford",
+      "name": "Woodford & Looscaun",
+      "seed": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Ballinakill-Derrybrien-Woodford-Looscaun-15th-November-.pdf?bulletin_date=2026-11-15",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://clonfertgalway.ie/",
+      "candidate_links": 0
+    },
+    {
+      "parish": "ballinakillclonfert",
+      "name": "Ballinakill & Derrybrien",
+      "seed": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Ballinakill-Derrybrien-Woodford-Looscaun-15th-November-1-1.pdf?bulletin_date=2026-11-15",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://clonfertgalway.ie/",
+      "candidate_links": 0
+    },
+    {
+      "parish": "clontuskert",
+      "name": "Clontuskert",
+      "seed": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Clontuskert-22nd-November-.pdf?bulletin_date=2026-11-22",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://clonfertgalway.ie/",
+      "candidate_links": 0
+    },
+    {
+      "parish": "clostoken",
+      "name": "Clostoken (Kilconieron)",
+      "seed": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Clostoken-22nd-November.pdf?bulletin_date=2026-11-22",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://clonfertgalway.ie/",
+      "candidate_links": 0
+    },
+    {
+      "parish": "fahyquansboro",
+      "name": "Fahy & Quansboro",
+      "seed": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Fahy-3rd-Nov.pdf?bulletin_date=2026-11-03",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://clonfertgalway.ie/",
+      "candidate_links": 0
+    },
+    {
+      "parish": "killimor",
+      "name": "Killimor & Tiranascragh",
+      "seed": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Killimor-17th-Dec.pdf?bulletin_date=2025-12-17",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://clonfertgalway.ie/",
+      "candidate_links": 0
+    },
+    {
+      "parish": "lawrencetownkiltormer",
+      "name": "Lawrencetown & Kiltormer",
+      "seed": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Lawrencetown-and-Kiltormer-25th-May-.pdf?bulletin_date=2026-05-25",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://clonfertgalway.ie/",
+      "candidate_links": 0
+    },
+    {
+      "parish": "lusmagh",
+      "name": "Lusmagh",
+      "seed": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Lusmagh-July-16th.pdf?bulletin_date=2026-07-16",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://clonfertgalway.ie/",
+      "candidate_links": 0
+    },
+    {
+      "parish": "mullaghkilloran",
+      "name": "Mullagh & Killoran",
+      "seed": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Mullagh-23rd-July.pdf?bulletin_date=2026-07-23",
+      "status_hint": "stale_rejected",
+      "source_type": "website",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "fallback_website": "https://clonfertgalway.ie/",
+      "candidate_links": 0
     }
   ],
   "summary": {
-    "probed": 770,
-    "verified_candidate_links": 73,
-    "not_verified": 697,
-    "probe_exceptions": 0,
+    "probed": 763,
+    "verified_candidate_links": 77,
+    "not_verified": 686,
+    "probe_exceptions": 1,
     "requires_masthead_check": 28,
-    "masthead_verified": 45,
-    "total_checked_this_week": 770,
-    "total_verified_links_this_week": 72,
-    "total_masthead_verified_this_week": 44,
+    "masthead_verified": 49,
+    "total_checked_this_week": 779,
+    "total_verified_links_this_week": 76,
+    "total_masthead_verified_this_week": 48,
     "total_candidates_needing_identity_review": 1
   }
 }
