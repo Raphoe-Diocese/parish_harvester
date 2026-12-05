@@ -134,6 +134,22 @@ def main() -> int:
             body, kind, _f = probe.fetch(url, probe.MAX_HTML * 10)
             print(f"### {url}\n- {(body or b'').decode('utf-8', 'replace')[:2500]}")
         return 0
+    if re.search(r"^mode:\s*harvester-fetch\s*$", text, re.M):
+        # The harvester's own plain-HTTP GET (replay._fetch_bytes_with_retries)
+        # — shows why it fails where probe.fetch works (05/12/2026, Cong).
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        import urllib.request as _ur
+        from harvester import replay as _rp
+        for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
+            got = _rp._fetch_bytes_with_retries(url, max_attempts=3, per_attempt_timeout_s=15.0, total_budget_s=40.0)
+            print(f"### {url}\n- harvester GET: {'%d bytes %s' % (len(got[0]), got[1].get('content-type')) if got else 'None'}")
+            for ua in (_rp.__dict__.get("_SHORT_UA") or "Mozilla/5.0", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"):
+                try:
+                    with _ur.urlopen(_ur.Request(url, headers={"User-Agent": ua}), timeout=15) as r:
+                        print(f"- urllib UA {ua[:25]}: {r.status} {len(r.read())} bytes")
+                except Exception as exc:
+                    print(f"- urllib UA {ua[:25]}: {type(exc).__name__} {str(exc)[:160]}")
+        return 0
     if re.search(r"^mode:\s*wp-media\s*$", text, re.M):
         import json as _json
         for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
