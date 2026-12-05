@@ -324,6 +324,7 @@ Format:
 - Code: post picker reads 'bulletin-29th-of-november-2026'; falls back to dated link text (two-Sunday 'X & Y Month Year' counts from Y−7); scraper reads WordPress Download Manager cards (title date + ?wpdmdl link) and converts old Word .doc (OLE) via LibreOffice.
 - Already fine for Sunday: Cloghan & Banagher (page has 29.11.2026). Faughart's /archives/ has newsboard-06-12-2026 — check Sunday why 29/11 missed.
 - Honest stale (parish stopped posting there): Bundoran/Magh Ene (media library stops 08/02/2025), Holy Redeemer (bulletin page frozen 2008), Killenummery (last upload 18/11, file name reused 'Tempate-May…' but printed 21/22 Nov).
+- 22:00: **Ardlea** (St John Vianney) — page links only optimised copies '…page one.jpg.opt…' since mid-Nov; image finder now uses the original and reads yearless '6 Dec, page one'. Dry-run: 29/11 images → PDF. **Glenariffe** — recipe now /whats-on (Bulletin menu); 'Sunday of the Year' read as Ordinary Time; newest is 15/11 (honest). **Chapelizod** — archive stops 31/05, home page 08/11: parish not posting (honest).
 - Still pinned / not done: dromoreparish (stcolmans bulletins.php has no plain links), dromara (Weebly, links not in HTML), mulhuddart (Wix list has no readable dates), churchtown. Chapelizod/Glenariffe/Ardlea pages show no links — not checked (WebFetch approval pending). 11 kandle.ie parishes have no date at all — look at what kandle.ie actually holds.
 
 ### 05/12/2026 (19:45) — Claude (failing-fetch triage)
