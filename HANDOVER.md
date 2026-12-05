@@ -321,7 +321,9 @@ Format:
 ### 05/12/2026 (11:00) — Claude (Clonfert finished properly)
 - Frank thought Clonfert was done; it was only 5 of 24. Missed on 04/12: each clonfertgalway.ie parish card has a **Download Newsletter** button → `/wp-content/uploads/2021/01/<Parish>-29th-November.pdf` (the diocese reuses the 2021/01 folder, so folder ≠ date; the media API shows them as 2021, which is why they were invisible).
 - 18 Clonfert recipes now `http_scrape_newest_pdf` on the card (href `/wp-content/uploads/2021/01/`). Woodford moved to the shared Ballinakill/Woodford file (its own site stopped 30/08). Dry-run replay: all 18 real PDFs, dates right (12 at 22–29/11; Killimor 2025, Lawrencetown May, Lusmagh/Mullagh July = honest stale).
-- Left: Kiltulla (card has no PDF), Fohenagh & Killure (card slug unknown), Aughrim stays churchtv. Hero slide not done.
+- Proved live 05/12: late-pickup run 47511341049 (input must be `clonfert_diocese`) → OCR → deploy. parishpress.ie/dioceses/clonfert/ says '12 of 23 parish bulletins were found' (+Duniry via Tynagh). Site ok 466 → 475. Clonfert hero slide (St Brendan's Cathedral, Loughrea, Vanessa Kennedy CC BY 2.0) live on the home page.
+- Left: Kiltulla (card has no PDF), Fohenagh & Killure (card slug unknown). Stale on card: Clontuskert/Clostoken 22/11, Ballinakill+Woodford 15/11, Fahy, Lawrencetown, Lusmagh, Mullagh, Killimor.
+- Bug to look at: Portumna and Loughrea PDFs are in the collated PDF but their text view says 'There is no bulletin for this Sunday' — `ocr/bulletin_layout.body_should_be_hidden` probably reads Portumna's two-week '22nd–29th November' issue line as 22/11 (before the week). Loughrea not checked (robots block WebFetch).
 
 ### 05/12/2026 (02:00) — Claude (relook at 275 found websites)
 - fetch-check `mode: links` on every non-ok parish's found website; 26 showed a 22/11–06/12 link. Most were shared partners, honest stale (Corofin, Gorey, St Oliver Plunkett) or junk matches.
