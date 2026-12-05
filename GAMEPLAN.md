@@ -25,7 +25,8 @@ Killala, Armagh, Dromore). Only after that:
 Outreach stays parked (B) until Frank says so; this order holds when it
 starts.
 
-### H. Clonfert — added 05/12/2026 (Frank's yes); 4 of 24 harvesting, 19 still diocese-card only
+### H. Clonfert — added 05/12/2026 (Frank's yes); 05/12 card buttons wired: ~17 of 24 current
+- 05/12/2026: every clonfertgalway.ie parish card has a 'Download Newsletter' PDF (old 2021/01 folder reused; the file name carries the date). 18 recipes scrape the card. Still to do: Kiltulla and Fohenagh & Killure (card has no PDF / card address unknown), Clonfert hero slide (Loughrea Cathedral). Old on card: Lawrencetown (May), Lusmagh (July), Mullagh (July), Killimor (Dec 2025), Fahy (3 Nov).
 - 25 of Ireland's 26 dioceses have a parish list. **Clonfert has none** (Ballinasloe, Loughrea, Portumna, Eyrecourt, Kilconnell, Caltra, Woodford …). It shares a bishop and website (clonfertgalway.ie) with Galway, which is probably why it was missed.
 - Head start: churchtv.ie already hosts weekly PDFs for Aughrim-Kilconnell and Caltra (found with fetch-check `mode: wp-media`).
 - Work: parish list from clonfertgalway.ie → `parishes/clonfert_diocese_bulletin_urls.txt` + recipes → diocese page on the site.

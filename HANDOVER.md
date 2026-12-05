@@ -318,6 +318,11 @@ Format:
 - Next: …
 ```
 
+### 05/12/2026 (11:00) — Claude (Clonfert finished properly)
+- Frank thought Clonfert was done; it was only 5 of 24. Missed on 04/12: each clonfertgalway.ie parish card has a **Download Newsletter** button → `/wp-content/uploads/2021/01/<Parish>-29th-November.pdf` (the diocese reuses the 2021/01 folder, so folder ≠ date; the media API shows them as 2021, which is why they were invisible).
+- 18 Clonfert recipes now `http_scrape_newest_pdf` on the card (href `/wp-content/uploads/2021/01/`). Woodford moved to the shared Ballinakill/Woodford file (its own site stopped 30/08). Dry-run replay: all 18 real PDFs, dates right (12 at 22–29/11; Killimor 2025, Lawrencetown May, Lusmagh/Mullagh July = honest stale).
+- Left: Kiltulla (card has no PDF), Fohenagh & Killure (card slug unknown), Aughrim stays churchtv. Hero slide not done.
+
 ### 05/12/2026 (02:00) — Claude (relook at 275 found websites)
 - fetch-check `mode: links` on every non-ok parish's found website; 26 showed a 22/11–06/12 link. Most were shared partners, honest stale (Corofin, Gorey, St Oliver Plunkett) or junk matches.
 - **Now ok 29/11:** St John's Kilkenny (stuck since June — /newsletter/ NLnn-DD-MM-YYYY.pdf), Wexford (was pinned to 08/11 — now stacks newest Sunday-<Month>-<day>-N-scaled.jpg, up to 4), Balally (first current file since 2020). Ardagh-Carrigkerry now on its own site (newest 22/11 → honest stale).
