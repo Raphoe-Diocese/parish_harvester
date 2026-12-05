@@ -3758,6 +3758,10 @@ def _score_wordpress_post_hrefs(
             or extract_date_from_string(slug)
             or liturgical_date_from_text(slug, target_date.year)
         )
+        if not found and re.search(r"-of-", slug, re.I):
+            # Magherafelt (05/12/2026): bulletin-29th-of-november-2026.
+            plain = re.sub(r"-of-", "-", slug, flags=re.I)
+            found = extract_date_from_slug(plain) or extract_date_from_string(plain)
         if found and found <= target_date + timedelta(days=3):
             scored.append((found, href))
     return scored

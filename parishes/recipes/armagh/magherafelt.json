@@ -1,10 +1,10 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "magherafelt",
   "display_name": "Magherafelt",
   "diocese": "armagh",
-  "start_url": "https://www.magherafeltparish.org/bulletin-8th-of-november-2026/",
-  "site_type": "wordpress",
+  "start_url": "https://www.magherafeltparish.org/category/bulletin/",
+  "site_type": "http_scrape_newest_html",
   "playbook_type": "html_text_bulletin",
   "status": "active",
   "skip": false,
@@ -15,12 +15,12 @@
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-11-13",
-  "example_url": "https://www.magherafeltparish.org/bulletin-8th-of-november-2026/",
+  "recorded_date": "2026-12-05",
+  "example_url": "https://www.magherafeltparish.org/bulletin-29th-of-november-2026/",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.magherafeltparish.org/bulletin-8th-of-november-2026/"
+      "url": "https://www.magherafeltparish.org/category/bulletin/"
     },
     {
       "action": "print_to_pdf",
@@ -29,7 +29,8 @@
   ],
   "operator_notes": [
     "13/11/2026 leftover harvest: Page.goto net::ERR_HTTP2_PROTOCOL_ERROR on /bulletin-8th-of-november-2026/. This cloud GET 200 text/html 59910 bytes HTTP/1.1 Mozilla/5.0 and curl/8.5.0. Title Bulletin 8th of November 2026. Body: Masses Saturday Vigil 6.15pm Magherafelt; Sunday 9am Castledawson, 11.30am Magherafelt. Anniversaries Sat. 7 Nov. and Sun. 8 Nov. No PDF in the post. http_first: urllib short UA then print_to_pdf from fetched HTML. Do not Playwright goto (Chromium HTTP2).",
-    "13/11/2026 leftover: harvest saved the Armagh diocese card. wp-json/HTML post Bulletin 8th of November 2026. GET 200 text/html on /bulletin-8th-of-november-2026/. Title Bulletin 8th of November 2026. Body: Masses Saturday Vigil 6.15pm Magherafelt; Sunday 9am Castledawson, 11.30am Magherafelt. Anniversaries Sat. 7 Nov. and Sun. 8 Nov. No PDF in the post. Pin wordpress + print_to_pdf skip_listing_nav. Do not open the homepage or armagharchdiocese.org."
+    "13/11/2026 leftover: harvest saved the Armagh diocese card. wp-json/HTML post Bulletin 8th of November 2026. GET 200 text/html on /bulletin-8th-of-november-2026/. Title Bulletin 8th of November 2026. Body: Masses Saturday Vigil 6.15pm Magherafelt; Sunday 9am Castledawson, 11.30am Magherafelt. Anniversaries Sat. 7 Nov. and Sun. 8 Nov. No PDF in the post. Pin wordpress + print_to_pdf skip_listing_nav. Do not open the homepage or armagharchdiocese.org.",
+    "05/12/2026: was pinned to /bulletin-8th-of-november-2026/ (stuck). The home page and /category/bulletin/ list each week's post bulletin-<Nth>-of-<month>-<year>/ (29th up on 05/12). Print the newest post; do not pin."
   ],
   "do_not": [
     "Do not set start_url to https://www.magherafeltparish.org — that is the homepage, not this week's post.",
