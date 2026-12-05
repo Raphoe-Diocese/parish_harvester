@@ -1,10 +1,10 @@
-# Run tests — run 47511088714
+# Run tests — run 47511304663
 
-- Title: Clonfert: 18 parishes read the diocese card's Download Newsletter PDF
-- Event: push · branch main · commit 18dbff88
-- Started: 2026-12-05T10:46:36Z · updated: 2026-12-05T10:48:58Z
+- Title: HANDOVER/GAMEPLAN: Clonfert card newsletters 05/12
+- Event: push · branch main · commit b7ed4da4
+- Started: 2026-12-05T10:49:13Z · updated: 2026-12-05T10:51:50Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47511088714
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47511304663
 
 ## Jobs
 
