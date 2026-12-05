@@ -1,10 +1,10 @@
-# Run tests — run 47563851954
+# Run tests — run 47566500503
 
-- Title: HANDOVER 05/12 19:45: failing-fetch triage
-- Event: push · branch main · commit b0eb0541
-- Started: 2026-12-05T20:10:47Z · updated: 2026-12-05T20:13:11Z
+- Title: fetch-check: listing pages for 7 pinned recipes [skip harvest]
+- Event: push · branch main · commit e9c46d42
+- Started: 2026-12-05T20:37:32Z · updated: 2026-12-05T20:39:54Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47563851954
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47566500503
 
 ## Jobs
 
