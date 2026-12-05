@@ -132,6 +132,32 @@ jobs:
       # 05/12/2026 (Frank): the website links each diocese and parish page to
       # its archive folder. Record every folder's Drive address and whether it
       # opens without signing in; the site links public folders only.
+      # 05/12/2026 (Frank: "I want people to be able to view the archive for
+      # their diocese or parish and links to be live on the website"): every
+      # diocese folder is shared "anyone with the link - viewer". Only the
+      # diocese folders: the drive root and "Technical data" stay private.
+      # Re-run each week so a new diocese folder is shared too; harmless if
+      # already shared.
+      - name: Share each diocese folder (view only, anyone with the link)
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          RCLONE_CONFIG_ARCHIVE_TYPE: drive
+          RCLONE_CONFIG_ARCHIVE_SCOPE: drive
+          RCLONE_CONFIG_ARCHIVE_SERVICE_ACCOUNT_CREDENTIALS: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          RCLONE_CONFIG_ARCHIVE_TEAM_DRIVE: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
+        run: |
+          set -uo pipefail
+          shared=0; failed=0
+          while IFS= read -r name; do
+            case "$name" in *Diocese|*Archdiocese) ;; *) continue ;; esac
+            if rclone link "archive:${name}" >/dev/null 2>_link_err.txt; then
+              shared=$((shared+1))
+            else
+              failed=$((failed+1)); echo "Could not share ${name}: $(head -c 300 _link_err.txt)"
+            fi
+          done < <(rclone lsf archive: --dirs-only | sed 's:/$::')
+          echo "Diocese folders shared (view only): ${shared}; failed: ${failed}" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Record archive folder addresses for the website
         if: steps.secrets.outputs.ready == 'true'
         env:
