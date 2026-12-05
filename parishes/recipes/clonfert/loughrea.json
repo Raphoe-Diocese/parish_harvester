@@ -2,22 +2,23 @@
   "parish_key": "loughrea",
   "display_name": "Loughrea (St Brendan's Cathedral)",
   "diocese": "clonfert",
-  "recorded_date": "2026-12-04",
-  "start_url": "https://www.loughreacathedral.ie/pages/parish-newsletter.php",
-  "site_type": "html_text_bulletin",
-  "playbook_type": "html_capture",
+  "recorded_date": "2026-12-05",
+  "start_url": "https://clonfertgalway.ie/parish/loughrea/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.loughreacathedral.ie/pages/parish-newsletter.php"
-    },
-    {
-      "action": "print_to_pdf",
-      "skip_listing_nav": true
+      "url": "https://clonfertgalway.ie/parish/loughrea/"
     }
   ],
-  "version": 2,
+  "version": 3,
+  "href_patterns": [
+    "/wp-content/uploads/2021/01/Loughrea-"
+  ],
+  "example_url": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Loughrea-29th-November.pdf",
   "operator_notes": [
-    "04/12/2026: loughreacathedral.ie/pages/parish-newsletter.php shows the newsletter as a web page (older issues at ?display=N). Print the current page."
+    "04/12/2026: loughreacathedral.ie/pages/parish-newsletter.php shows the newsletter as a web page (older issues at ?display=N). Print the current page.",
+    "05/12/2026: the html print of loughreacathedral.ie/pages/parish-newsletter.php captured the cathedral's LIST of newsletters (Sunday, 30th August 2026 … downloads: 245), not a newsletter — a false ok. Now the diocese card's Download Newsletter PDF (href Loughrea- so the Bishop-John jpg in the same folder is never picked)."
   ]
 }

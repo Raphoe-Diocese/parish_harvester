@@ -598,13 +598,45 @@ def _winning_issue_line(text: str, not_after: str = "") -> tuple[str, str] | Non
         except ValueError:
             ceiling = None
     lines = [_SPACE_RE.sub(" ", line).strip() for line in (text or "").splitlines()]
-    for line in lines:
+    for idx, line in enumerate(lines):
         if not line or not _line_is_issue_stamp(line):
             continue
         parsed = _date_on_issue_line(line, ceiling)
         if parsed is None:
             continue
+        later = _joined_second_sunday(lines, idx, parsed, ceiling)
+        if later is not None:
+            return later[0], later[1].isoformat()
         return line, parsed.isoformat()
+    return None
+
+
+_ISSUE_JOINER_ONLY_RE = re.compile(r"^\s*(?:&|and|to|–|-)\s*$", re.I)
+
+
+def _joined_second_sunday(lines: list[str], idx: int, first: date, ceiling: date | None):
+    """A two-week issue: 'Sunday 22nd November 2026 & Sunday 29th November 2026'.
+
+    Portumna (05/12/2026) prints both Sundays a few lines apart with a lone
+    '&' between them; the paper covers the later one, so the first date alone
+    hid a current newsletter. Only a later issue line within 14 days, joined
+    by '&' / 'and' / 'to' / a dash, counts.
+    """
+    between = [lines[idx]]
+    for nxt in lines[idx + 1: idx + 6]:
+        if not nxt:
+            continue
+        if _line_is_issue_stamp(nxt):
+            second = _date_on_issue_line(nxt, ceiling)
+            joined = (
+                any(_ISSUE_JOINER_ONLY_RE.match(part) for part in between[1:])
+                or bool(re.search(r"(?:&|\band|\bto|[–-])\s*$", lines[idx], re.I))
+                or bool(re.match(r"\s*(?:&|and\b|to\b|[–-])", nxt, re.I))
+            )
+            if second and 0 < (second - first).days <= 14 and joined:
+                return nxt, second
+            return None
+        between.append(nxt)
     return None
 
 
