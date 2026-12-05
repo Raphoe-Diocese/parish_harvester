@@ -1,15 +1,15 @@
-# Run tests — run 47534503852
+# Run tests — run 47534700175
 
-- Title: fetch-check: Cong links [skip harvest]
-- Event: push · branch main · commit a7a42ec5
-- Started: 2026-12-05T15:08:59Z · updated: 2026-12-05T15:11:14Z
+- Title: fetch-check: Cong WP media [skip harvest]
+- Event: push · branch main · commit 30255897
+- Started: 2026-12-05T15:10:59Z · updated: 2026-12-05T15:12:41Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47534503852
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47534700175
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
