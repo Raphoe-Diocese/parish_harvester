@@ -4,7 +4,8 @@
 The upload page (docs/upload/) reads it to greet the parish by name and link
 its current newsletter page; the Apps Script's makeUploadLinks() reads it to
 list every parish's private link. Public data only: keys and names that are
-already on parishpress.ie. Parishes that share another parish's newsletter
+already on parishpress.ie (and each parish's public website, which the
+Apps Script's email finder, Outreach.gs, reads). Parishes that share another parish's newsletter
 (harvester/parish_aliases.py) are left out — the shared parish uploads.
 
 Usage: build_upload_parish_list.py <site dir> [parish_status.json]
@@ -24,7 +25,25 @@ sys.path.insert(0, str(REPO))
 from harvester.parish_aliases import ALIAS_TO_CANONICAL  # noqa: E402
 
 
+def websites(parishes_dir: Path) -> dict[str, str]:
+    """Each parish's own website, from the public contacts files (Facebook left out)."""
+    out: dict[str, str] = {}
+    for path in sorted(parishes_dir.glob("*_contacts.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        for key, row in data.items():
+            url = str((row or {}).get("website") or "").strip() if isinstance(row, dict) else ""
+            if url.startswith(("http://", "https://")) and "facebook.com" not in url.lower():
+                out[key] = url
+    return out
+
+
 def build(site: Path, status_path: Path, dioceses_path: Path) -> dict:
+    sites = websites(dioceses_path.parent)
     status = json.loads(status_path.read_text(encoding="utf-8")).get("parishes") or {}
     dioceses = json.loads(dioceses_path.read_text(encoding="utf-8")).get("dioceses") or []
     by_name = {d["display_name"]: d for d in dioceses}
@@ -46,6 +65,9 @@ def build(site: Path, status_path: Path, dioceses_path: Path) -> dict:
             "diocese": diocese["key"],
             "diocese_name": diocese["display_name"],
             "page": "/" + page_rel if (site / page_rel).exists() else "",
+            "website": sites.get(key, ""),
+            # Outreach.gs looks for the parishes we could NOT get first.
+            "found": str(row.get("category") or "") == "ok",
         })
     rows.sort(key=lambda r: (r["diocese_name"], r["name"].lower()))
     return {"generated": date.today().isoformat(), "parishes": rows}

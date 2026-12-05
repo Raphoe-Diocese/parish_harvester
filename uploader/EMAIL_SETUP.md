@@ -64,3 +64,18 @@ archive" shared drive):
 
 Optional: to send reminders *from* bulletins@, add it in Gmail → Settings →
 Accounts → **Send mail as**. Without that, drafts come from digitaladmin@.
+
+## 6. Mailing list (Outreach.gs) — finding and checking parish addresses
+
+1. Add `Outreach.gs` to the same Apps Script project (and paste the updated `EmailIn.gs`).
+2. Run **findParishEmails** once. It reads each parish's own website (parishes we
+   could not get first), writes the address it finds into the **Mailing list** tab
+   of the private senders sheet and checks the address's domain can take mail.
+   It carries on by itself, a batch a minute, until every parish is done. It sends nothing.
+3. Type an address into the **Email** column for any parish it missed, then run **checkAddresses**.
+4. When Frank is happy with the wording, type **yes** in "Send?" for the rows to
+   email and run **sendRequests** (40 a run). Nothing is ever sent on a timer.
+5. Every 15 minutes the Status column updates itself: bounced (dead address),
+   auto-reply (address works), replied, sending newsletters, no reply yet.
+6. After the agreed interval run **sendFollowUps**: one follow-up, only to rows
+   that never answered.

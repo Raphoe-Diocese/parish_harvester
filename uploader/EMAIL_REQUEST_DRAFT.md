@@ -1,36 +1,44 @@
 # Request to parishes — DRAFT (not sent; Frank decides when and to whom)
 
-**Subject:** Could Parish Press join your newsletter email list?
+The live wording is in `uploader/apps_script/Outreach.gs` (REQUEST_BODY,
+FOLLOW_UP_BODY); keep the two in step. `{parish}` becomes the parish name.
+It asks for a one-word reply on purpose: a reply is the only reliable proof
+that a person read it (no tracking pictures — see Outreach.gs).
+
+**Subject:** Parish Press — could we receive your parish newsletter?
 
 Hello,
 
-I run Parish Press (www.parishpress.ie), a free, volunteer website where
-people can read this week's parish newsletters from across Ireland in one
-place, along with Mass times and parish events.
+My name is Frank and I run Parish Press (www.parishpress.ie), a free,
+volunteer website where people can read this week's parish newsletters from
+all over Ireland in one place.
 
-If your parish emails its newsletter each week, could you add
-**bulletins@raphoepastoral.ie** to that list? There is nothing else to do.
-Your newsletter then appears on your parish's page on Parish Press each week,
-with a link to your own website.
+We would love to include the {parish} parish newsletter. If you email it out
+each week, the simplest way is to add bulletins@raphoepastoral.ie to your
+list. It then appears on your parish's page automatically, with a link back
+to your own website. There is nothing else to do and it costs nothing.
 
-If you would rather it did not appear, just let me know and I will take it
-down.
+Could you reply with a quick "yes" or "no thanks", just so I know this
+reached the right person? If you would rather not be included, that's no
+problem at all and I won't trouble you again.
 
-Many thanks,
+Thank you for all you do for the parish,
 Frank
-Parish Press — www.parishpress.ie
+Parish Press · www.parishpress.ie
 
 ---
 
-## One follow-up, about two weeks later, only to parishes that did not reply
+## One follow-up, only to parishes that did not reply (interval: Frank to agree; default 14 days)
 
-**Subject:** Re: Could Parish Press join your newsletter email list?
+**Subject:** Re: Parish Press — could we receive your parish newsletter?
 
 Hello again,
 
-Just following up on my note about Parish Press. If your parish emails a
-weekly newsletter, adding bulletins@raphoepastoral.ie to the list is all
-that is needed. If it is not for you, no need to reply — I won't write again.
+Just a gentle follow-up in case my note about Parish Press got buried. If
+your parish emails a weekly newsletter, adding bulletins@raphoepastoral.ie
+to the list is all that is needed.
+
+If it's not for you, no need to reply — this is the last you'll hear from me.
 
 Many thanks,
 Frank

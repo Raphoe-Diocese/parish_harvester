@@ -5,6 +5,7 @@ const assert = require('assert');
 const ctx = { MAX_BYTES: 20 * 1024 * 1024, console };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(__dirname + '/EmailIn.gs', 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(__dirname + '/Outreach.gs', 'utf8'), ctx);
 
 assert.strictEqual(ctx.emailAddress_('"St Mary\'s Parish" <Office@StMarys.ie>'), 'office@stmarys.ie');
 assert.strictEqual(ctx.emailAddress_('office@stmarys.ie'), 'office@stmarys.ie');
@@ -57,4 +58,56 @@ assert.ok(!ctx.looksLikeNewsletterText_('Lorem ipsum '.repeat(300)), 'long but n
 const cleaned = ctx.cleanEmailHtml_('<p>Hi</p><script>x()</script><img src="t.gif" width="1" height="1"><a href="u">Unsubscribe</a>');
 assert.ok(!/script|width="1"|Unsubscribe/.test(cleaned));
 
+
+// ── Outreach.gs ──
+// Real Cloudflare encoding of "office@stmarys.ie" with key 0x42:
+const enc = (s, k) => k.toString(16).padStart(2, '0') + Array.from(s).map(c => (c.charCodeAt(0) ^ k).toString(16).padStart(2, '0')).join('');
+assert.strictEqual(ctx.decodeCfEmail_(enc('office@stmarys.ie', 0x42)), 'office@stmarys.ie');
+assert.strictEqual(ctx.decodeCfEmail_('zz'), '');
+
+const html = '<a href="mailto:Office@StMarys.ie">Email us</a> <span class="__cf_email__" data-cfemail="' +
+  enc('priest@stmarys.ie', 0x17) + '">[email protected]</span> secretary [at] stmarys [dot] ie ' +
+  '<img src="logo@2x.png"> webmaster@designco.ie noreply@stmarys.ie';
+const found = Array.from(ctx.emailsInHtml_(html));
+assert.ok(found.includes('office@stmarys.ie'), found);
+assert.ok(found.includes('priest@stmarys.ie'), found);
+assert.ok(found.includes('secretary@stmarys.ie'), found);
+assert.ok(ctx.scoreEmail_('office@stmarys.ie', 'stmarys.ie') > ctx.scoreEmail_('priest@stmarys.ie', 'stmarys.ie'));
+assert.ok(ctx.scoreEmail_('priest@stmarys.ie', 'stmarys.ie') > ctx.scoreEmail_('webmaster@designco.ie', 'stmarys.ie'));
+assert.ok(ctx.scoreEmail_('noreply@stmarys.ie', 'stmarys.ie') <= -50);
+assert.ok(ctx.scoreEmail_('logo@2x.png', 'stmarys.ie') <= -50);
+assert.ok(ctx.scoreEmail_('stmarysparish@gmail.com', 'stmarys.ie') > 0, 'gmail parish office is fine');
+
+assert.strictEqual(ctx.siteRoot_('http://ardara.ie/news/'), 'http://ardara.ie/');
+assert.strictEqual(ctx.hostOf_('https://www.Ardara.ie/news/'), 'ardara.ie');
+assert.deepStrictEqual(Array.from(ctx.contactLinks_(
+  '<a href="/contact-us/">Contact</a><a href="https://facebook.com/x">Contact on FB</a>' +
+  '<a href="https://other.ie/contact">Contact</a><a href="about.html">About the parish</a><a href="/mass">Mass</a>',
+  'https://stmarys.ie/')), ['https://stmarys.ie/contact-us/', 'https://stmarys.ie/about.html']);
+
+const byEmail = { 'office@stmarys.ie': {}, 'info@deadparish.ie': {} };
+assert.deepStrictEqual(Array.from(ctx.bouncedAddresses_('', "Your message wasn't delivered to info@deadparish.ie because the address couldn't be found.", byEmail)),
+  ['info@deadparish.ie']);
+assert.deepStrictEqual(Array.from(ctx.bouncedAddresses_('Office@StMarys.ie', '', byEmail)), ['office@stmarys.ie']);
+assert.deepStrictEqual(Array.from(ctx.bouncedAddresses_('', 'mailer-daemon@googlemail.com', byEmail)), []);
+
+assert.strictEqual(ctx.domainVerdict_({ Status: 3 }, null), 'dead domain');
+assert.strictEqual(ctx.domainVerdict_({ Status: 0, Answer: [{ type: 15, data: '10 mx.stmarys.ie.' }] }, null), 'ok');
+assert.strictEqual(ctx.domainVerdict_({ Status: 0, Answer: [{ type: 15, data: '0 .' }] }, { Status: 0 }), 'no mail server');
+assert.strictEqual(ctx.domainVerdict_({ Status: 0 }, { Status: 0, Answer: [{ type: 1, data: '1.2.3.4' }] }), 'ok');
+assert.strictEqual(ctx.domainVerdict_({ Status: 0 }, { Status: 0 }), 'no mail server');
+
+assert.ok(ctx.isYes_('Yes') && ctx.isYes_(' y ') && ctx.isYes_(true) && !ctx.isYes_('') && !ctx.isYes_('no'));
+const day = 86400000, now = new Date('2026-12-20T12:00:00Z');
+assert.ok(ctx.needsFollowUp_({ status: 'sent', sent: new Date(now - 15 * day), followUp: '', email: 'a@b.ie' }, now));
+assert.ok(ctx.needsFollowUp_({ status: 'no reply yet', sent: new Date(now - 20 * day), followUp: '', email: 'a@b.ie' }, now));
+assert.ok(!ctx.needsFollowUp_({ status: 'sent', sent: new Date(now - 5 * day), followUp: '', email: 'a@b.ie' }, now), 'too soon');
+assert.ok(!ctx.needsFollowUp_({ status: 'replied', sent: new Date(now - 30 * day), followUp: '', email: 'a@b.ie' }, now));
+assert.ok(!ctx.needsFollowUp_({ status: 'no reply yet', sent: new Date(now - 30 * day), followUp: new Date(), email: 'a@b.ie' }, now), 'only one follow-up');
+assert.ok(ctx.STATUS_RANK['sending newsletters'] > ctx.STATUS_RANK['replied'] && ctx.STATUS_RANK['replied'] > ctx.STATUS_RANK['bounced (dead address)'] &&
+  ctx.STATUS_RANK['bounced (dead address)'] > ctx.STATUS_RANK['sent']);
+assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, 'Ardara').includes('include the Ardara parish newsletter'));
+assert.ok(!ctx.fillIn_(ctx.FOLLOW_UP_BODY, '').includes('{parish}'));
+assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, "St Mary's Parish").includes("the St Mary's parish newsletter"));
+assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, '').includes('include your parish newsletter'));
 console.log('EmailIn self-test: all passed');

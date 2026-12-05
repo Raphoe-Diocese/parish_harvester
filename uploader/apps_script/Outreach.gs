@@ -1,0 +1,480 @@
+/**
+ * Parish Press outreach: find each parish's email address, check it can take
+ * mail, send Frank's request ONLY to rows he has marked "yes", and keep score
+ * of what happened (Apps Script, same project as Code.gs and EmailIn.gs).
+ *
+ * Everything lives in the "Mailing list" tab of the private senders sheet —
+ * never in the public GitHub repo. No tracking pictures: an address is judged
+ * by what really happens to the email.
+ *
+ *   findParishEmails()  reads each parish's own website (homepage + contact
+ *                       page) for its email address and checks the address's
+ *                       domain has a mail server. Runs in batches by itself
+ *                       until every parish is done. Sends nothing.
+ *   checkAddresses()    checks addresses Frank typed in by hand.
+ *   sendRequests()      sends the request to rows with "yes" in "Send?" that
+ *                       have not been sent yet (at most SEND_PER_RUN a run).
+ *   sendFollowUps()     ONE follow-up to rows sent FOLLOW_UP_DAYS+ days ago
+ *                       that never answered. Run by hand, never on a timer.
+ *
+ * Every 15 minutes checkBulletinEmails() (EmailIn.gs) calls trackOutreach_():
+ *   bounced            the address does not exist (a "not delivered" reply)
+ *   auto-reply         an out-of-office came back: the address works
+ *   replied            a person answered
+ *   sending newsletters  their newsletter arrived at bulletins@ and was saved
+ *   no reply yet       sent FOLLOW_UP_DAYS+ days ago, nothing back
+ *
+ * Uses from Code.gs / EmailIn.gs: PARISH_LIST_URL, EMAIL_ADDRESS,
+ * sendersBook_(), emailAddress_(), isAutoReply_().
+ */
+
+var OUTREACH_TAB = 'Mailing list';
+var OUTREACH_HEADERS = ['Parish key', 'Parish', 'Diocese', 'Email', 'Found on',
+  'Address check', 'Send? (type yes)', 'Status', 'Sent on', 'Follow-up on', 'Last news'];
+var COL = { key: 1, parish: 2, diocese: 3, email: 4, foundOn: 5, check: 6, send: 7,
+  status: 8, sent: 9, followUp: 10, news: 11 };
+var SEND_PER_RUN = 40;
+var FOLLOW_UP_DAYS = 14;
+var FIND_PER_RUN = 120;
+var FIND_TIME_LIMIT_MS = 4.5 * 60 * 1000;
+
+var REQUEST_SUBJECT = 'Parish Press — could we receive your parish newsletter?';
+var REQUEST_BODY = [
+  'Hello,',
+  '',
+  'My name is Frank and I run Parish Press (www.parishpress.ie), a free, volunteer website where people ' +
+  "can read this week's parish newsletters from all over Ireland in one place.",
+  '',
+  "We would love to include the {parish} parish newsletter. If you email it out each week, the simplest way is to add " +
+  "bulletins@raphoepastoral.ie to your list. It then appears on your parish's page automatically, with a link " +
+  'back to your own website. There is nothing else to do and it costs nothing.',
+  '',
+  'Could you reply with a quick "yes" or "no thanks", just so I know this reached the right person? ' +
+  "If you would rather not be included, that's no problem at all and I won't trouble you again.",
+  '',
+  'Thank you for all you do for the parish,',
+  'Frank',
+  'Parish Press · www.parishpress.ie'
+].join('\n');
+var FOLLOW_UP_SUBJECT = 'Re: ' + REQUEST_SUBJECT;
+var FOLLOW_UP_BODY = [
+  'Hello again,',
+  '',
+  'Just a gentle follow-up in case my note about Parish Press got buried. If your parish emails a weekly ' +
+  'newsletter, adding bulletins@raphoepastoral.ie to the list is all that is needed.',
+  '',
+  "If it's not for you, no need to reply — this is the last you'll hear from me.",
+  '',
+  'Many thanks,',
+  'Frank'
+].join('\n');
+
+/** The email text with the parish's name in it. */
+function fillIn_(text, parish) {
+  var name = String(parish || '').replace(/\s+parish$/i, '').trim();
+  return String(text).replace(/the \{parish\} parish/g, name ? 'the ' + name + ' parish' : 'your parish')
+    .replace(/\{parish\}/g, name || 'your parish');
+}
+
+// Higher number wins: a later, stronger sign never gets overwritten by a weaker one.
+var STATUS_RANK = { '': 0, 'not sent': 0, 'sent': 1, 'no reply yet': 2, 'follow-up sent': 3,
+  'auto-reply (address works)': 4, 'bounced (dead address)': 5, 'replied': 6, 'sending newsletters': 7 };
+
+// ── Run these from the editor ───────────────────────────────────────────
+
+/** Finds addresses on parish websites. Carries on by itself until done. Sends nothing. */
+function findParishEmails() {
+  var started = Date.now();
+  var book = sendersBook_();
+  var tab = outreachTab_(book);
+  var rows = readOutreach_(tab);
+  var have = {};
+  rows.forEach(function (r) { have[r.key] = true; });
+  var parishes = JSON.parse(UrlFetchApp.fetch(PARISH_LIST_URL).getContentText()).parishes
+    .filter(function (p) { return !have[p.key]; })
+    .sort(function (a, b) { return (a.found ? 1 : 0) - (b.found ? 1 : 0); }); // missing parishes first
+  var todo = parishes.slice(0, FIND_PER_RUN);
+  var domainCache = {};
+  for (var i = 0; i < todo.length && Date.now() - started < FIND_TIME_LIMIT_MS; i += 20) {
+    var batch = todo.slice(i, i + 20);
+    var found = findEmailsFor_(batch);
+    var out = batch.map(function (p, j) {
+      var f = found[j];
+      var check = f.email ? checkDomain_(domainOf_(f.email), domainCache) :
+        (p.website ? 'no email found on website' : 'no website');
+      return [p.key, p.name, p.diocese_name, f.email, f.page, check, '', 'not sent', '', '', ''];
+    });
+    tab.getRange(tab.getLastRow() + 1, 1, out.length, OUTREACH_HEADERS.length).setValues(out);
+    SpreadsheetApp.flush();
+  }
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'findParishEmails') ScriptApp.deleteTrigger(t);
+  });
+  var left = readOutreach_(tab).length;
+  if (parishes.length > todo.length || Date.now() - started >= FIND_TIME_LIMIT_MS) {
+    ScriptApp.newTrigger('findParishEmails').timeBased().after(60 * 1000).create();
+    Logger.log('Batch done (' + left + ' parishes in the list). Carrying on in a minute.');
+  } else {
+    Logger.log('All parishes looked at. ' + summary_(tab) + ' Sheet: ' + book.getUrl());
+  }
+}
+
+/** Checks the domain of every address that has no check yet (e.g. typed in by hand). */
+function checkAddresses() {
+  var tab = outreachTab_(sendersBook_());
+  var cache = {};
+  readOutreach_(tab).forEach(function (r) {
+    var email = emailAddress_(r.email);
+    if (email && (!r.check || /no email found|no website/.test(r.check))) {
+      tab.getRange(r.row, COL.check).setValue(checkDomain_(domainOf_(email), cache));
+    }
+  });
+  Logger.log(summary_(tab));
+}
+
+/** Sends the request to rows marked "yes" that have not had it. Frank runs this. */
+function sendRequests() {
+  var tab = outreachTab_(sendersBook_());
+  var sent = 0;
+  readOutreach_(tab).some(function (r) {
+    if (sent >= SEND_PER_RUN) return true;
+    if (!isYes_(r.send) || (r.status && r.status !== 'not sent') || r.check !== 'ok') return false;
+    var email = emailAddress_(r.email);
+    if (!email) return false;
+    GmailApp.sendEmail(email, REQUEST_SUBJECT, fillIn_(REQUEST_BODY, r.parish), sendOptions_());
+    var now = new Date();
+    tab.getRange(r.row, COL.status, 1, 2).setValues([['sent', now]]);
+    tab.getRange(r.row, COL.news).setValue('request sent ' + dmy_(now));
+    sent += 1;
+    return false;
+  });
+  Logger.log('Sent ' + sent + ' request(s). ' + summary_(tab));
+}
+
+/** ONE follow-up to rows that never answered after FOLLOW_UP_DAYS days. Frank runs this. */
+function sendFollowUps() {
+  var tab = outreachTab_(sendersBook_());
+  var sent = 0;
+  readOutreach_(tab).some(function (r) {
+    if (sent >= SEND_PER_RUN) return true;
+    if (!needsFollowUp_(r, new Date())) return false;
+    GmailApp.sendEmail(emailAddress_(r.email), FOLLOW_UP_SUBJECT, fillIn_(FOLLOW_UP_BODY, r.parish), sendOptions_());
+    var now = new Date();
+    tab.getRange(r.row, COL.status).setValue('follow-up sent');
+    tab.getRange(r.row, COL.followUp).setValue(now);
+    tab.getRange(r.row, COL.news).setValue('follow-up sent ' + dmy_(now));
+    sent += 1;
+    return false;
+  });
+  Logger.log('Sent ' + sent + ' follow-up(s). ' + summary_(tab));
+}
+
+// ── Called every 15 minutes from checkBulletinEmails() ─────────────────
+
+function trackOutreach_(book) {
+  var tab = book.getSheetByName(OUTREACH_TAB);
+  if (!tab || tab.getLastRow() < 2) return;
+  var rows = readOutreach_(tab);
+  var byEmail = {};
+  var earliest = null;
+  rows.forEach(function (r) {
+    var e = emailAddress_(r.email);
+    if (!e || !(isDate_(r.sent))) return;
+    byEmail[e] = r;
+    if (!earliest || r.sent < earliest) earliest = r.sent;
+  });
+  if (!earliest) return;
+  var days = Math.min(60, Math.ceil((Date.now() - earliest.getTime()) / 86400000) + 1);
+
+  // "Not delivered" replies from mail servers.
+  GmailApp.search('from:(mailer-daemon OR postmaster) newer_than:' + days + 'd', 0, 100).forEach(function (t) {
+    t.getMessages().forEach(function (m) {
+      if (/delay|delayed|incomplete|will retry/i.test(m.getSubject() || '')) return;
+      bouncedAddresses_(m.getHeader('X-Failed-Recipients'), m.getPlainBody(), byEmail).forEach(function (e) {
+        update_(tab, byEmail[e], 'bounced (dead address)', 'not delivered ' + dmy_(m.getDate()));
+      });
+    });
+  });
+
+  // Anything a parish sent back after our email, to digitaladmin@ or bulletins@.
+  GmailApp.search('newer_than:' + days + 'd -from:me -from:mailer-daemon -from:postmaster', 0, 200).forEach(function (t) {
+    if (t.getLastMessageDate() < earliest) return;
+    t.getMessages().forEach(function (m) {
+      var r = byEmail[emailAddress_(m.getFrom())];
+      if (!r || m.getDate() < r.sent) return;
+      var auto = isAutoReply_(m.getSubject() || '') || !!m.getHeader('Auto-Submitted') &&
+        m.getHeader('Auto-Submitted') !== 'no';
+      update_(tab, r, auto ? 'auto-reply (address works)' : 'replied',
+        (auto ? 'automatic reply ' : 'replied ') + dmy_(m.getDate()));
+    });
+  });
+
+  // Quiet for FOLLOW_UP_DAYS days.
+  var now = new Date();
+  rows.forEach(function (r) {
+    if (r.status === 'sent' && isDate_(r.sent) && now - r.sent >= FOLLOW_UP_DAYS * 86400000) {
+      update_(tab, r, 'no reply yet', '');
+    }
+  });
+}
+
+/** handleMessage_() calls this when a newsletter from these parishes was saved. */
+function markSendingNewsletters_(book, keys, when) {
+  var tab = book.getSheetByName(OUTREACH_TAB);
+  if (!tab || tab.getLastRow() < 2) return;
+  readOutreach_(tab).forEach(function (r) {
+    if (keys.indexOf(r.key) >= 0) update_(tab, r, 'sending newsletters', 'newsletter saved ' + dmy_(when));
+  });
+}
+
+// ── Sheet helpers ───────────────────────────────────────────────────────
+
+function outreachTab_(book) {
+  var tab = book.getSheetByName(OUTREACH_TAB) || book.insertSheet(OUTREACH_TAB);
+  if (tab.getLastRow() === 0) {
+    tab.getRange(1, 1, 1, OUTREACH_HEADERS.length).setValues([OUTREACH_HEADERS]).setFontWeight('bold');
+    tab.setFrozenRows(1);
+    tab.getRange('I2:J').setNumberFormat('dd/mm/yyyy');
+  }
+  return tab;
+}
+
+function readOutreach_(tab) {
+  if (tab.getLastRow() < 2) return [];
+  return tab.getRange(2, 1, tab.getLastRow() - 1, OUTREACH_HEADERS.length).getValues().map(function (v, i) {
+    return { row: i + 2, key: String(v[0]), parish: v[1], email: String(v[3] || ''), check: String(v[5] || ''),
+      send: v[6], status: String(v[7] || ''), sent: v[8], followUp: v[9] };
+  }).filter(function (r) { return r.key; });
+}
+
+function update_(tab, r, status, news) {
+  if (!r || (STATUS_RANK[status] || 0) <= (STATUS_RANK[r.status] || 0)) return;
+  tab.getRange(r.row, COL.status).setValue(status);
+  if (news) tab.getRange(r.row, COL.news).setValue(news);
+  r.status = status;
+}
+
+function summary_(tab) {
+  var counts = {};
+  readOutreach_(tab).forEach(function (r) {
+    var k = r.status && r.status !== 'not sent' ? r.status : (r.check === 'ok' ? 'address ready' : r.check || 'no address');
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  return Object.keys(counts).sort().map(function (k) { return k + ': ' + counts[k]; }).join(', ') + '.';
+}
+
+function sendOptions_() {
+  var opts = { name: 'Frank — Parish Press', replyTo: EMAIL_ADDRESS };
+  try {
+    if (GmailApp.getAliases().map(function (a) { return a.toLowerCase(); }).indexOf(EMAIL_ADDRESS) >= 0) {
+      opts.from = EMAIL_ADDRESS;
+    }
+  } catch (e) { /* send from the account itself; replies still go to bulletins@ */ }
+  return opts;
+}
+
+// ── Finding addresses on websites ───────────────────────────────────────
+
+function findEmailsFor_(parishes) {
+  var results = parishes.map(function () { return { email: '', page: '' }; });
+  var homeIdx = [];
+  var homeReqs = [];
+  parishes.forEach(function (p, i) {
+    if (!p.website) return;
+    homeIdx.push(i);
+    homeReqs.push(fetchRequest_(siteRoot_(p.website)));
+  });
+  var homes = safeFetchAll_(homeReqs);
+  var nextIdx = [];
+  var nextReqs = [];
+  var htmlSoFar = {};
+  homes.forEach(function (res, n) {
+    var i = homeIdx[n];
+    var p = parishes[i];
+    var html = res ? res.html : '';
+    htmlSoFar[i] = [{ url: siteRoot_(p.website), html: html }];
+    if (p.website !== siteRoot_(p.website)) {
+      nextIdx.push(i); nextReqs.push(fetchRequest_(p.website));
+    }
+    contactLinks_(html, siteRoot_(p.website)).forEach(function (u) {
+      nextIdx.push(i); nextReqs.push(fetchRequest_(u));
+    });
+  });
+  safeFetchAll_(nextReqs).forEach(function (res, n) {
+    if (res) htmlSoFar[nextIdx[n]].push({ url: res.url, html: res.html });
+  });
+  Object.keys(htmlSoFar).forEach(function (i) {
+    var host = hostOf_(parishes[i].website);
+    var best = null;
+    htmlSoFar[i].forEach(function (pg) {
+      emailsInHtml_(pg.html).forEach(function (e) {
+        var s = scoreEmail_(e, host);
+        if (s > -50 && (!best || s > best.score)) best = { email: e, page: pg.url, score: s };
+      });
+    });
+    if (best) results[i] = { email: best.email, page: best.page };
+  });
+  return results;
+}
+
+function fetchRequest_(url) {
+  return { url: url, muteHttpExceptions: true, followRedirects: true, validateHttpsCertificates: false,
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ParishPress/1.0; +https://www.parishpress.ie)' } };
+}
+
+/** fetchAll that never throws: one bad site must not stop the batch. */
+function safeFetchAll_(reqs) {
+  if (!reqs.length) return [];
+  var out;
+  try {
+    out = UrlFetchApp.fetchAll(reqs);
+  } catch (e) {
+    out = reqs.map(function (r) {
+      try { return UrlFetchApp.fetch(r.url, r); } catch (err) { return null; }
+    });
+  }
+  return out.map(function (res, i) {
+    if (!res || res.getResponseCode() >= 400) return null;
+    var html = '';
+    try { html = res.getContentText().slice(0, 600000); } catch (e) { return null; }
+    return { url: reqs[i].url, html: html };
+  });
+}
+
+// ── Pure helpers (tested by emailin_selftest.js) ───────────────────────
+
+function siteRoot_(url) {
+  var m = String(url || '').match(/^(https?:\/\/[^\/?#]+)/i);
+  return m ? m[1] + '/' : '';
+}
+
+function hostOf_(url) {
+  var m = String(url || '').match(/^https?:\/\/([^\/?#:]+)/i);
+  return m ? m[1].toLowerCase().replace(/^www\./, '') : '';
+}
+
+function domainOf_(email) {
+  return String(email || '').split('@')[1] || '';
+}
+
+/** Cloudflare hides addresses as data-cfemail="<hex>"; this undoes it. */
+function decodeCfEmail_(hex) {
+  hex = String(hex || '');
+  if (!/^[0-9a-f]{4,}$/i.test(hex) || hex.length % 2) return '';
+  var key = parseInt(hex.substr(0, 2), 16);
+  var s = '';
+  for (var i = 2; i < hex.length; i += 2) s += String.fromCharCode(parseInt(hex.substr(i, 2), 16) ^ key);
+  return s;
+}
+
+var EMAIL_RE_ = /[a-z0-9._%+\-]+@[a-z0-9\-]+(?:\.[a-z0-9\-]+)*\.[a-z]{2,}/ig;
+
+function emailsInHtml_(html) {
+  html = String(html || '');
+  var found = [];
+  var m;
+  var cf = /data-cfemail="([0-9a-f]+)"|\/cdn-cgi\/l\/email-protection#([0-9a-f]+)/ig;
+  while ((m = cf.exec(html))) found.push(decodeCfEmail_(m[1] || m[2]));
+  var text = html
+    .replace(/&#64;|&#x40;|&commat;/gi, '@').replace(/&#46;|&period;/gi, '.')
+    .replace(/%40/g, '@')
+    .replace(/\s*[\[\(\{]\s*at\s*[\]\)\}]\s*/gi, '@')
+    .replace(/\s*[\[\(\{]\s*dot\s*[\]\)\}]\s*/gi, '.');
+  (text.match(EMAIL_RE_) || []).forEach(function (e) { found.push(e); });
+  var seen = {};
+  return found.map(function (e) { return e.toLowerCase().replace(/^mailto:/, '').replace(/\.$/, ''); })
+    .filter(function (e) {
+      if (!e || seen[e] || !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)) return false;
+      seen[e] = true;
+      return true;
+    });
+}
+
+function scoreEmail_(email, siteHost) {
+  var local = email.split('@')[0];
+  var domain = domainOf_(email);
+  if (/\.(png|jpe?g|gif|webp|svg|css|js)$/.test(email) || /@\d+x\./.test(email)) return -100;
+  if (/(^|\.)(example\.(com|org)|domain\.com|email\.com|yourdomain|sentry|wixpress\.com|sentry\.io|godaddy|wordpress\.(com|org)|squarespace\.com|schema\.org|w3\.org)$/.test(domain)) return -100;
+  if (/^(no-?reply|donotreply|privacy|gdpr|abuse|postmaster|hostmaster|dpo|safeguarding|designated|childprotection)/.test(local)) return -60;
+  var score = 0;
+  var bareSite = siteHost.replace(/^www\./, '');
+  if (bareSite && (domain === bareSite || domain.slice(-bareSite.length - 1) === '.' + bareSite)) score += 3;
+  if (/office|parish|secretar|admin|info|newsletter|bulletin|contact|enquir|presbytery|church/.test(local)) score += 2;
+  if (/webmaster|web|design|tech|site/.test(local)) score -= 3;
+  return score;
+}
+
+function contactLinks_(html, root) {
+  var out = [];
+  var re = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/ig;
+  var m;
+  var host = hostOf_(root);
+  while ((m = re.exec(String(html || ''))) && out.length < 2) {
+    var href = m[1];
+    var label = m[2].replace(/<[^>]+>/g, ' ');
+    if (!/contact|about|find.?us|office|get.?in.?touch/i.test(href + ' ' + label)) continue;
+    if (/^mailto:|^tel:|facebook|twitter|instagram/i.test(href)) continue;
+    var abs = /^https?:/i.test(href) ? href : root.replace(/\/$/, '') + '/' + href.replace(/^\.?\//, '');
+    if (hostOf_(abs) !== host || out.indexOf(abs) >= 0) continue;
+    out.push(abs);
+  }
+  return out;
+}
+
+/** Addresses named in a "not delivered" reply that we actually sent to. */
+function bouncedAddresses_(failedHeader, body, byEmail) {
+  var named = [];
+  String(failedHeader || '').split(/[,\s]+/).forEach(function (e) { if (e) named.push(e.toLowerCase()); });
+  (String(body || '').match(EMAIL_RE_) || []).forEach(function (e) { named.push(e.toLowerCase()); });
+  var seen = {};
+  return named.filter(function (e) {
+    if (seen[e] || !byEmail[e]) return false;
+    seen[e] = true;
+    return true;
+  });
+}
+
+function needsFollowUp_(r, now) {
+  return (r.status === 'sent' || r.status === 'no reply yet') && isDate_(r.sent) && !r.followUp &&
+    now - r.sent >= FOLLOW_UP_DAYS * 86400000 && !!emailAddress_(r.email);
+}
+
+function isYes_(v) {
+  return /^\s*(yes|y|true|✓|x)\s*$/i.test(String(v === true ? 'yes' : v || ''));
+}
+
+/** Reading Google's public DNS answer for a domain: 'ok' | 'dead domain' | 'no mail server'. */
+function domainVerdict_(mxJson, aJson) {
+  if (mxJson && mxJson.Status === 3) return 'dead domain';
+  var hasMx = mxJson && mxJson.Status === 0 && (mxJson.Answer || []).some(function (a) {
+    return a.type === 15 && !/^0\s+\.$/.test(String(a.data || '').trim());
+  });
+  if (hasMx) return 'ok';
+  var hasA = aJson && aJson.Status === 0 && (aJson.Answer || []).some(function (a) { return a.type === 1; });
+  return hasA ? 'ok' : 'no mail server';
+}
+
+function checkDomain_(domain, cache) {
+  domain = String(domain || '').toLowerCase();
+  if (!domain) return '';
+  if (cache && cache[domain]) return cache[domain];
+  var ask = function (type) {
+    try {
+      var res = UrlFetchApp.fetch('https://dns.google/resolve?name=' + encodeURIComponent(domain) + '&type=' + type,
+        { muteHttpExceptions: true });
+      return res.getResponseCode() === 200 ? JSON.parse(res.getContentText()) : null;
+    } catch (e) { return null; }
+  };
+  var mx = ask('MX');
+  var verdict = mx ? domainVerdict_(mx, mx.Status === 0 ? ask('A') : null) : 'could not check';
+  if (cache) cache[domain] = verdict;
+  return verdict;
+}
+
+function dmy_(d) {
+  return Utilities.formatDate(d, 'Europe/Dublin', 'dd/MM/yyyy');
+}
+
+function isDate_(v) {
+  return Object.prototype.toString.call(v) === '[object Date]' && !isNaN(v.getTime());
+}

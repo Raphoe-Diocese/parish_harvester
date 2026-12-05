@@ -149,6 +149,8 @@ def test_upload_parish_list_leaves_out_aliases(tmp_path):
     assert payload["parishes"] == [{
         "key": "ardara", "name": "Ardara", "diocese": "raphoe",
         "diocese_name": "Raphoe Diocese", "page": "/parishes/raphoe/ardara.html",
+        "website": build_upload_parish_list.websites(REPO / "parishes").get("ardara", ""),
+        "found": False,
     }]
 
 

@@ -75,6 +75,12 @@ function checkBulletinEmails() {
       });
       settleLabels_(thread);
     });
+    // Outreach.gs: bounces, replies and "no reply yet" for the mailing list.
+    try {
+      trackOutreach_(book);
+    } catch (err) {
+      console.error('Outreach tracking failed', err && err.stack || err);
+    }
   } finally {
     lock.releaseLock();
   }
@@ -185,6 +191,11 @@ function handleMessage_(msg, senders, me, book) {
   });
   thread.removeLabel(label_(LABEL_CHECK));
   thread.addLabel(label_(LABEL_DONE));
+  try {
+    markSendingNewsletters_(book, keys, msg.getDate());
+  } catch (err) {
+    console.error('Could not update the mailing list', err && err.stack || err);
+  }
   pingGitHub_();
   return { final: true, result: 'saved ' + saved.join(', ') + ' (' + found.how + ')' };
 }

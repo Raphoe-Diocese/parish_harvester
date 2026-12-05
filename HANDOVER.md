@@ -301,6 +301,25 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 05/12/2026 23:45 — email-in live test + mailing list (Outreach.gs)
+
+- **bulletins@raphoepastoral.ie works up to the script:** alias added to digitaladmin@, Gmail filter labels it
+  "Parish bulletins" and skips the inbox, EmailIn.gs is in the "Parish Press Uploader" Apps Script project. A test
+  email (Inver's real PDF, from falcarraghapp@gmail.com) arrived and was labelled at 23:31. **Waiting on Frank:**
+  the Apps Script "Authorisation required" → Allow (only he can approve it). Then map falcarraghapp@gmail.com →
+  inverparish in the Senders tab to finish the test.
+- **No parish email addresses existed anywhere** (contacts files have websites only). New
+  `uploader/apps_script/Outreach.gs`: finds addresses on parish websites (missing parishes first; Cloudflare-hidden
+  and "[at]" addresses too), checks each domain has a mail server (Google public DNS), keeps everything in the
+  private sheet's "Mailing list" tab (repo is public — never commit addresses). Sends ONLY rows Frank marks "yes",
+  only when he runs sendRequests / sendFollowUps by hand. Tracks bounced / auto-reply / replied / sending
+  newsletters / no reply yet every 15 min.
+- **No open tracking**, on purpose: Apple Mail fakes opens, Outlook hides them, and EU/Irish rules want consent for
+  tracking pixels. The email asks for a one-word reply instead — the honest "a human read it" signal.
+- `upload/parishes.json` now carries each parish's public `website` and `found` (for the finder's order).
+  801 parishes not found this week, 621 of them with a website; ~180 have none (diocese directories next).
+- Still to agree with Frank: wording (uploader/EMAIL_REQUEST_DRAFT.md), follow-up interval, quiet-sender reminders.
+
 **Please add a dated entry here every time you work on the project** (newest
 at the top): what you changed (commit hash), what you proved live, what
 broke, and what you left half-done. Keep it short — 3–6 lines. This is how
