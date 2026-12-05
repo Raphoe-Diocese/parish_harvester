@@ -1,10 +1,10 @@
-# Run tests — run 47515890356
+# Run tests — run 47516186420
 
-- Title: fetch-check: verify live Clonfert page; Loughrea photo licence [skip …
-- Event: push · branch main · commit f75395f5
-- Started: 2026-12-05T11:43:08Z · updated: 2026-12-05T11:45:34Z
+- Title: fetch-check: Loughrea Cathedral photo licence [skip harvest]
+- Event: push · branch main · commit c23dc0b0
+- Started: 2026-12-05T11:46:38Z · updated: 2026-12-05T11:49:02Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47515890356
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47516186420
 
 ## Jobs
 
