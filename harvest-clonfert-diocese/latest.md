@@ -1,16 +1,16 @@
-# Harvest clonfert_diocese — run 47511413086
+# Harvest clonfert_diocese — run 47520581965
 
 - Title: Harvest clonfert_diocese
-- Event: workflow_dispatch · branch main · commit b7ed4da4
-- Started: 2026-12-05T10:50:30Z · updated: 2026-12-05T10:56:55Z
+- Event: workflow_dispatch · branch main · commit 947776a0
+- Started: 2026-12-05T12:36:45Z · updated: 2026-12-05T12:44:00Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47511413086
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47520581965
 
 ## Jobs
 
 - harvest: success
-- diocese: skipped
 - stitch: skipped
+- diocese: skipped
 
 ## Warnings and errors (1)
 
