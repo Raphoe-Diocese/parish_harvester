@@ -1,15 +1,15 @@
-# Run tests — run 47535547680
+# Run tests — run 47535742685
 
-- Title: fetch-check: harvester-fetch mode (why the harvester GET fails) [skip…
-- Event: push · branch main · commit a322c400
-- Started: 2026-12-05T15:19:38Z · updated: 2026-12-05T15:21:51Z
+- Title: fetch-check: harvester-fetch shows each UA and the 202 body [skip har…
+- Event: push · branch main · commit 84b3f858
+- Started: 2026-12-05T15:21:34Z · updated: 2026-12-05T15:22:09Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47535547680
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47535742685
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
