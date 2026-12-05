@@ -1,10 +1,10 @@
-# Bulletin Email Digest — run 47455334753
+# Bulletin Email Digest — run 47455367744
 
 - Title: Bulletin Email Digest
-- Event: workflow_run · branch main · commit a07160c1
-- Started: 2026-12-05T00:34:21Z · updated: 2026-12-05T00:35:09Z
+- Event: workflow_run · branch main · commit 09626787
+- Started: 2026-12-05T00:34:37Z · updated: 2026-12-05T00:35:25Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47455334753
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47455367744
 
 ## Jobs
 
