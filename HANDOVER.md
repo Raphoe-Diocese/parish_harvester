@@ -318,6 +318,15 @@ Format:
 - Next: …
 ```
 
+### 05/12/2026 (19:45) — Claude (failing-fetch triage)
+- harvester-fetch on the 19 'replay failed / blocked / timeout / ssl' start pages (run 47553843554):
+  - **Load fine now** (failure is in the recipe, check after Sunday 06/12): attymass, confey, derriaghycatholicparish, ederney, killorglin, melmountparish, monasterboice, rathdrum, stmarysbelfast.
+  - **SiteGround sgcaptcha to every token** (needs the browser path): stcolmcillesholywood, stgerardsparish, stmarysportglenone, threepatrons.
+  - **403 to everything from GitHub** : iskaheenparish, malinparish, lucansouth (also pinned to 8/11 PDF).
+  - **Dead start URL (404)**: ardboe (canva site gone), bandon (/bulletin/). Web search found no replacement yet.
+  - Timeout: stmatthewsparish.
+- fetch-check `replay` mode has no browser: >15 replays that need one exceed the 30-min limit (run 47550764123 cancelled). Use harvester-fetch for bulk triage.
+
 ### 05/12/2026 (15:40) — Claude (new sources; SiteGround fix)
 - Mailchimp/email-archive search: search engines barely index campaign-archive pages — dead end. The same searches surfaced parish sites; most already ok.
 - **Cong, Cross & The Neale (Tuam)** — was link_only on the diocese page. Its own site lists every weekly PDF since 2023; recipe now `wp_json_newest_media` on congcrossnealeparish.com. Dry-run: 6th-December-2026.pdf (624 KB).
