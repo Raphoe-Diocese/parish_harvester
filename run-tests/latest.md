@@ -1,10 +1,10 @@
-# Run tests — run 47455376724
+# Run tests — run 47456103699
 
-- Title: Wexford: scrape the newest Sunday page images (was pinned to 08/11)
-- Event: push · branch main · commit 97ada32a
-- Started: 2026-12-05T00:34:42Z · updated: 2026-12-05T00:37:36Z
+- Title: Scraper stamps its file-name date (Balally's old folder); narrow Arda…
+- Event: push · branch main · commit bf9c08b5
+- Started: 2026-12-05T00:40:44Z · updated: 2026-12-05T00:43:17Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47455376724
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47456103699
 
 ## Jobs
 
