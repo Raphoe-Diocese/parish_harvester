@@ -48,3 +48,12 @@ def test_scraper_stamps_name_date_over_old_folder(tmp_path):
             "https://www.balallyparish.ie/category/parish-newsletters/", tmp_path / "balally.pdf",
             href_patterns=["/wp-content/uploads/"], target_date=T))
     assert found is not None and extract_bulletin_date(found[0]) == date(2026, 11, 29)
+
+
+def test_far_off_folder_gives_no_address_date():
+    from harvester.bulletin_freshness import extract_bulletin_date
+
+    assert extract_bulletin_date(NL) is None  # printed heading decides
+    assert extract_bulletin_date(
+        "https://dromodparish.ie/wp-content/uploads/2026/10/Dromod-1st-November-Newsletter.pdf"
+    ) == date(2026, 11, 1)

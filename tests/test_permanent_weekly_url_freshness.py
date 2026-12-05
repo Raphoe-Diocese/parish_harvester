@@ -45,7 +45,9 @@ class PermanentWeeklyUrlTests(unittest.TestCase):
                 verdict = freshness_verdict_for_ok_result(self._result(pdf), self.SUNDAY)
             self.assertEqual(verdict.status, "fresh")
             self.assertEqual(verdict.extracted_date, self.SUNDAY)
-            self.assertEqual(verdict.reason, "printed_current_issue_overrides_old_source")
+            # 05/12/2026: a far-off upload folder no longer gives the address a
+            # date, so the printed masthead decides directly.
+            self.assertIn(verdict.reason, {"printed_current_issue_overrides_old_source", "in_bulletin_week"})
 
     def test_outdated_masthead_does_not_override_old_wp_directory(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

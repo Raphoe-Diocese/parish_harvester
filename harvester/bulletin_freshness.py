@@ -118,6 +118,18 @@ def week_window(target: date) -> tuple[date, date]:
     return target - timedelta(days=WEEK_LOOKBACK_DAYS), target
 
 
+_MONTH_NUMBER_BY_ABBR = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7,
+    "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+
+
+def _month_word_number(name: str) -> int | None:
+    """Month named in a file name (november, nov, sept…), else None."""
+    m = re.search(r"(?<![a-z])(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?![a-z])", name or "", re.I)
+    return _MONTH_NUMBER_BY_ABBR.get(m.group(1).lower()) if m else None
+
+
 def extract_bulletin_date(url_or_text: str) -> date | None:
     """Extract the most likely bulletin date from a URL or link label."""
     # Wix's `/_files/ugd/<hash>.docx?dn=<original filename>` pattern (and
@@ -142,6 +154,19 @@ def extract_bulletin_date(url_or_text: str) -> date | None:
             folder_year = int(wp_uploads.group(1))
             folder_month = int(wp_uploads.group(2))
             basename = text.rsplit("/", 1)[-1].lower()
+            # Balally (05/12/2026) uploads every newsletter into /2020/06/:
+            # "Newsletter-28th-29th-November.pdf" is not 28/06/2020. When the
+            # name gives another month and no year, the folder proves nothing;
+            # leave the date to the printed heading.
+            named_month = _month_word_number(basename)
+            if (
+                named_month is not None
+                and min((named_month - folder_month) % 12, (folder_month - named_month) % 12) > 1
+                and not re.search(r"(?<!\d)20\d{2}(?!\d)", basename)
+            ):
+                # A neighbouring month (Dromod: 1st-November in /2026/10/) is
+                # still read below; only a far-off folder is ignored.
+                return None
             if re.search(r"sun.?ot|sunday|ordinary.?time", basename, re.I):
                 bulletin_dm = re.search(r"bulletin(\d{2})(\d{2})", basename, re.I)
                 if bulletin_dm:
