@@ -1,10 +1,10 @@
-# Run tests — run 47571302588
+# Run tests — run 47581625953
 
-- Title: HANDOVER: Ardlea, Glenariffe, Chapelizod
-- Event: push · branch main · commit 68539252
-- Started: 2026-12-05T21:27:41Z · updated: 2026-12-05T21:30:42Z
+- Title: Email-in: parishes email newsletters to bulletins@raphoepastoral.ie
+- Event: push · branch main · commit 6fb6b64d
+- Started: 2026-12-05T23:17:38Z · updated: 2026-12-05T23:20:10Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47571302588
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47581625953
 
 ## Jobs
 
