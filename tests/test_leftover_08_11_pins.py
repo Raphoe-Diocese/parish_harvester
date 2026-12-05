@@ -95,34 +95,14 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertTrue(recipe["steps"][-1].get("skip_listing_nav"))
         self.assertNotIn("newsletter-14th-15th-november-2026", recipe["start_url"])
 
-    def test_wexford_stacks_8_november_jpegs_not_15th(self) -> None:
+    def test_wexford_scrapes_newest_page_images_not_a_pin(self) -> None:
+        # 05/12/2026: the 08/11 pin left Wexford stale for four weeks. The
+        # homepage posts Sunday-<Month>-<day>-N-scaled.jpg pages each week.
         recipe = _recipe("parishes/recipes/ferns/wexford.json")
-        if recipe.get("site_type") == "wp_json_newest_media":
-            self.skipTest("02/12/2026 dated-pin batch 2 moved this recipe to the media library")
-        self.assertIn("Sunday-November-8th-1-scaled.jpg", recipe["start_url"])
-        self.assertEqual(recipe["site_type"], "wordpress")
-        self.assertEqual(recipe["playbook_type"], "direct_download")
-        self.assertNotEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertNotEqual(recipe["site_type"], "http_scrape_newest_images")
-        fallbacks = recipe.get("fallback_document_urls") or []
-        self.assertIn(
-            "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-2-scaled.jpg",
-            fallbacks,
-        )
-        self.assertIn(
-            "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-3-scaled.jpg",
-            fallbacks,
-        )
-        self.assertIn(
-            "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-4-scaled.jpg",
-            fallbacks,
-        )
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_images")
+        self.assertEqual(recipe["start_url"].rstrip("/"), "https://wexfordparish.com")
         self.assertEqual(int(recipe["image_count"]), 4)
-        self.assertNotIn("Sunday-November-15th", recipe["start_url"])
-        self.assertNotIn("Sunday-November-15th", json.dumps(fallbacks))
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"), "https://wexfordparish.com"
-        )
+        self.assertNotIn("November-8th", json.dumps(recipe["steps"]))
 
     def test_dkr_pins_8_november_pdf_not_predicted(self) -> None:
         recipe = _recipe("parishes/recipes/limerick/donaghmoreknockearoxboro.json")
