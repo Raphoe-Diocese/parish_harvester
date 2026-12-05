@@ -2,24 +2,26 @@
   "parish_key": "woodford",
   "display_name": "Woodford & Looscaun",
   "diocese": "clonfert",
-  "recorded_date": "2026-12-04",
-  "start_url": "https://woodfordgalway.com/newsletter/",
-  "site_type": "html_text_bulletin",
-  "playbook_type": "html_capture",
+  "recorded_date": "2026-12-05",
+  "start_url": "https://clonfertgalway.ie/parish/woodford-looscaun/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
-      "url": "https://woodfordgalway.com/newsletter/"
-    },
-    {
-      "action": "print_to_pdf",
-      "skip_listing_nav": true
+      "url": "https://clonfertgalway.ie/parish/woodford-looscaun/"
     }
   ],
-  "version": 2,
+  "version": 3,
+  "href_patterns": [
+    "/wp-content/uploads/2021/01/"
+  ],
+  "example_url": "https://clonfertgalway.ie/wp-content/uploads/2021/01/Ballinakill-Derrybrien-Woodford-Looscaun-15th-November-.pdf",
   "operator_notes": [
     "04/12/2026: woodfordgalway.com/newsletter is the weekly Woodford/Looscaun newsletter as a web page (overwritten weekly). Print it.",
-    "04/12/2026: printed page runs to 5 pages; allow up to 8."
+    "04/12/2026: printed page runs to 5 pages; allow up to 8.",
+    "05/12/2026: the clonfertgalway.ie parish card's 'Download Newsletter' button links this week's PDF. The diocese re-uses the old 2021/01 upload folder, so the folder is not the date; the file name (e.g. 29th-November) is. Scrape the card; do not pin.",
+    "05/12/2026: one shared newsletter for Ballinakill & Derrybrien and Woodford & Looscaun. woodfordgalway.com stopped at 30/08/2026."
   ],
   "max_bulletin_pages": 8
 }

@@ -2,18 +2,22 @@
   "parish_key": "newinnbullaun",
   "display_name": "New Inn & Bullaun",
   "diocese": "clonfert",
-  "recorded_date": "2026-12-04",
+  "recorded_date": "2026-12-05",
   "start_url": "https://clonfertgalway.ie/parish/new-inn-bullaun/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "New diocese 04/12/2026: diocese card only so far. Website finder and webcam sweeps to follow. Do not invent a Facebook PDF.",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
       "url": "https://clonfertgalway.ie/parish/new-inn-bullaun/"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "/wp-content/uploads/2021/01/"
+  ],
+  "example_url": "https://clonfertgalway.ie/wp-content/uploads/2021/01/New-Inn-29th-November.pdf",
+  "operator_notes": [
+    "05/12/2026: the clonfertgalway.ie parish card's 'Download Newsletter' button links this week's PDF. The diocese re-uses the old 2021/01 upload folder, so the folder is not the date; the file name (e.g. 29th-November) is. Scrape the card; do not pin."
+  ]
 }
