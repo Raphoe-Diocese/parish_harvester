@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47521909899
+# Deploy Parish Press to GitHub Pages — run 47532471322
 
 - Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_dispatch · branch main · commit e74f4e2a
-- Started: 2026-12-05T12:51:55Z · updated: 2026-12-05T12:54:52Z
+- Event: workflow_dispatch · branch main · commit 9d45e7dd
+- Started: 2026-12-05T14:47:07Z · updated: 2026-12-05T14:48:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47521909899
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47532471322
 
 ## Jobs
 
