@@ -148,7 +148,8 @@ def main() -> int:
                 try:
                     with _ur.urlopen(_ur.Request(url, headers={"User-Agent": ua}), timeout=15) as r:
                         b = r.read()
-                        print(f"- urllib UA {ua[:25]}: {r.status} {len(b)} bytes {b[:300]!r if r.status != 200 else ''}")
+                        tail = repr(b[:300]) if r.status != 200 else ""
+                        print(f"- urllib UA {ua[:25]}: {r.status} {len(b)} bytes {tail}")
                 except Exception as exc:
                     print(f"- urllib UA {ua[:25]}: {type(exc).__name__} {str(exc)[:160]}")
         return 0
