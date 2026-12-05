@@ -168,6 +168,19 @@ says so** — first exhaust finding parishes' newsletters ourselves (E).
 2. Later (with outreach): QR poster per parish (B11), "add to home screen"
    shortcut, and the plugin's per-parish "latest bulletin" short link.
 
+3. **Email-in (05/12/2026, Frank: bulletins@raphoepastoral.ie)** — parishes add
+   that address to the list they already email their newsletter to.
+   `uploader/apps_script/EmailIn.gs` (same Apps Script project as the
+   uploader) checks the Gmail label "Parish bulletins" every 15 min and saves
+   the newsletter (PDF / .docx / photos / linked PDF / newsletter written in
+   the email) into "Uploaded by parishes" with the upload name, so nothing
+   downstream changes. New senders wait under "Parish bulletins/Check" until
+   Frank names the parish in the private senders sheet. Reminders: none
+   weekly; ONE draft (Frank sends) when a parish that emailed goes quiet for
+   3 Sundays; ONE follow-up to non-repliers of the first request
+   (`uploader/EMAIL_REQUEST_DRAFT.md`). **Waiting on Frank:** the 5 steps in
+   `uploader/EMAIL_SETUP.md`; sending the request is his decision.
+
 ### C. Repo size — needs paring
 
 Measured 30/11/2026: full checkout ~1.4 GB, `.git` pack **1.17 GiB**,

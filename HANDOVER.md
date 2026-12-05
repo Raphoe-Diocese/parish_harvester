@@ -318,6 +318,11 @@ Format:
 - Next: …
 ```
 
+### 05/12/2026 (23:30) — Claude (email-in)
+- Frank: parishes email newsletters to **bulletins@raphoepastoral.ie** instead of using the uploader. Built `uploader/apps_script/EmailIn.gs` (+ `emailin_selftest.js`, test_email_in_selftest_2026_12_05), `uploader/EMAIL_SETUP.md` (alias + Gmail filter + paste + setupEmailIn), `uploader/EMAIL_REQUEST_DRAFT.md` (request + one follow-up; NOT sent). Saves into "Uploaded by parishes" with the upload naming → harvester/parish_uploads.py unchanged.
+- Safety: unknown sender → Check label until Frank maps it in the private sheet; non-newsletter emails wait; 'please confirm' → Confirm label; reminders only as Gmail drafts (one per quiet spell of 3 Sundays). Gmail threads a parish's weekly same-subject emails, so the query does not exclude Done — the Log tab dedupes by message id.
+- Waiting on Frank: EMAIL_SETUP.md steps; his yes before any parish is emailed.
+
 ### 05/12/2026 (21:30) — Claude (stale ≥4 weeks: pinned recipes)
 - 62 parishes stale at 08/11 or older. Main fault: the 13/11 'leftover 08/11' session **pinned** recipes to that week's file/post, so they can never move on (tests in test_leftover_08_11_pins.py enforced the pins).
 - Unpinned (scrape the listing; tests updated): **Magherafelt** (newest_html, /category/bulletin/, post slug 'bulletin-'), **Moyraverty** (http_scrape ugd list; dry-run 22/11), **Charleville** (/newsletters-2026/ WPDM cards — JAN 2027 change to /newsletters-2027/), **Dungannon** (newest_html, home page, link text).
