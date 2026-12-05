@@ -629,6 +629,24 @@ def _insert_before_parish_list(page_html: str, block: str) -> str:
     return page_html[:anchor] + block + page_html[anchor:]
 
 
+_TOP_DOWNLOAD_RE = re.compile(r'<a class="download-link-top[^"]*"[^>]*>.*?</a>', re.S)
+
+
+def _add_top_button(page_html: str, url: str, label: str) -> str:
+    """Put the archive button beside the top 'Download PDF' button."""
+    if "archive-link-top" in page_html:
+        return page_html
+    m = _TOP_DOWNLOAD_RE.search(page_html)
+    if not m:
+        return page_html
+    button = (
+        f' <a class="download-link-top archive-link-top" href="{html.escape(url)}" '
+        'target="_blank" rel="noopener noreferrer" style="margin-left:8px;" '
+        f'title="Earlier weeks, to view or download">{html.escape(label)}</a>'
+    )
+    return page_html[: m.end()] + button + page_html[m.end():]
+
+
 def add_archive_links(site: Path, folders: dict) -> int:
     """Link each diocese page and parish page to its archive folder."""
     url = "https://drive.google.com/drive/folders/{}"
@@ -645,10 +663,11 @@ def add_archive_links(site: Path, folders: dict) -> int:
                 "Past weeks — the archive",
                 f"Every week's newsletters for {dname} are kept in the Parish Press archive: "
                 "a folder for each parish with its newsletter PDF and text, and the whole diocese "
-                "in one PDF each Sunday.",
+                "in one PDF each Sunday. View online or download any week.",
                 url.format(row["folder_id"]),
                 f"Open the {dname} archive",
             ))
+            new = _add_top_button(new, url.format(row["folder_id"]), "Past weeks (archive)")
             if new != text:
                 dpage.write_text(new, encoding="utf-8")
                 changed += 1
@@ -661,10 +680,11 @@ def add_archive_links(site: Path, folders: dict) -> int:
             new = _insert_before_parish_list(text, _archive_section(
                 "Past newsletters",
                 f"Earlier weeks of the {pname} newsletter are kept in the Parish Press archive, "
-                "newest at the bottom, with the text of each one.",
+                "newest at the bottom, with the text of each one. View them online or download any week.",
                 url.format(prow["folder_id"]),
                 f"Open {pname}'s past newsletters",
             ))
+            new = _add_top_button(new, url.format(prow["folder_id"]), "Past newsletters (archive)")
             if new != text:
                 ppage.write_text(new, encoding="utf-8")
                 changed += 1

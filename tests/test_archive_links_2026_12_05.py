@@ -24,7 +24,7 @@ enrich = _load("enrich_site")
 archive = _load("build_drive_archive")
 
 PARISH_HTML = (
-    "<html><body><div>bulletin</div>\n"
+    '<html><body><a class="download-link-top pdf-force-download" href="x.pdf">Download PDF</a><div>bulletin</div>\n'
     '<section class="parish-section"><h2>Other RAPHOE Parishes</h2></section>\n'
     "<footer>f</footer></body></html>"
 )
@@ -82,6 +82,10 @@ class SiteLinkTests(unittest.TestCase):
             self.assertIn("https://drive.google.com/drive/folders/P1", par)
             self.assertIn("Open Ardara&#x27;s past newsletters", par)
             self.assertLess(par.index("archive-section"), par.index('<section class="parish-section">'))
+            # top button sits right after the Download PDF button
+            self.assertIn('Download PDF</a> <a class="download-link-top archive-link-top"', par)
+            self.assertIn("Past newsletters (archive)", par)
+            self.assertIn("Past weeks (archive)", dio)
             # text page untouched; running twice adds nothing
             self.assertNotIn("archive-section", (site / "parishes" / "raphoe" / "ardara-ocr.html").read_text())
             self.assertEqual(enrich.add_archive_links(site, folders), 0)
