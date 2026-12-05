@@ -1,10 +1,10 @@
-# Run tests — run 47455026168
+# Run tests — run 47455376724
 
-- Title: Test: Balally follows its weekly post (wp_json was stuck on 2020)
-- Event: push · branch main · commit de5afed2
-- Started: 2026-12-05T00:31:46Z · updated: 2026-12-05T00:34:17Z
+- Title: Wexford: scrape the newest Sunday page images (was pinned to 08/11)
+- Event: push · branch main · commit 97ada32a
+- Started: 2026-12-05T00:34:42Z · updated: 2026-12-05T00:37:36Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47455026168
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47455376724
 
 ## Jobs
 
