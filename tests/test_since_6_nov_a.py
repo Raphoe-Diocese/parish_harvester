@@ -15,15 +15,14 @@ def _recipe(rel: str) -> dict:
 
 
 class Since6NovRecipeTests(unittest.TestCase):
-    def test_balally_uses_wp_json_not_a_pinned_pdf(self) -> None:
+    def test_balally_follows_weekly_post_not_a_pinned_pdf(self) -> None:
+        # 05/12/2026: wp_json_newest_media stuck on a 2020 file. The weekly
+        # post balally-parish-newsletter-<date> links the PDF.
         recipe = _recipe("parishes/recipes/dublin/balally.json")
-        self.assertEqual(recipe["site_type"], "wp_json_newest_media")
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
         self.assertTrue(recipe["start_url"].startswith("https://www.balallyparish.ie/"))
         self.assertFalse(recipe["start_url"].lower().endswith(".pdf"))
-        self.assertNotIn("example_url", recipe)
-        patterns = [str(p).lower() for p in recipe["href_patterns"]]
-        self.assertIn("newsletter", patterns)
-        self.assertIn(".pdf", patterns)
+        self.assertIn("balally-parish-newsletter-", recipe["post_slug_patterns"])
         self.assertIn("pin", " ".join(recipe.get("do_not") or []).lower())
         for step in recipe["steps"]:
             self.assertFalse(str(step.get("url") or "").lower().endswith(".pdf"))
