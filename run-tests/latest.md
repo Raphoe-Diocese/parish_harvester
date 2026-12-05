@@ -1,10 +1,10 @@
-# Run tests — run 47566927879
+# Run tests — run 47567097549
 
-- Title: Moyraverty reads its page's dated PDF list (was pinned to 8th November)
-- Event: push · branch main · commit 25f21fd2
-- Started: 2026-12-05T20:41:58Z · updated: 2026-12-05T20:43:56Z
+- Title: fetch-check: Dungannon link text, Charleville download links [skip ha…
+- Event: push · branch main · commit 96f7822f
+- Started: 2026-12-05T20:43:45Z · updated: 2026-12-05T20:45:27Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47566927879
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47567097549
 
 ## Jobs
 
