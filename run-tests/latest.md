@@ -1,10 +1,10 @@
-# Run tests — run 47456103699
+# Run tests — run 47457107132
 
-- Title: Scraper stamps its file-name date (Balally's old folder); narrow Arda…
-- Event: push · branch main · commit bf9c08b5
-- Started: 2026-12-05T00:40:44Z · updated: 2026-12-05T00:43:17Z
+- Title: Freshness: a far-off upload folder (Balally /2020/06/ holding Novembe…
+- Event: push · branch main · commit 4613d8f3
+- Started: 2026-12-05T00:49:10Z · updated: 2026-12-05T00:51:41Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47456103699
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47457107132
 
 ## Jobs
 
