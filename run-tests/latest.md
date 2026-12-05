@@ -1,10 +1,10 @@
-# Run tests — run 47519447460
+# Run tests — run 47520503213
 
-- Title: Archive links: diocese and parish pages link their Google Drive archi…
-- Event: push · branch main · commit 29a4e5cd
-- Started: 2026-12-05T12:24:04Z · updated: 2026-12-05T12:26:32Z
+- Title: Text view: two-week issues use the later Sunday; Loughrea reads the r…
+- Event: push · branch main · commit 947776a0
+- Started: 2026-12-05T12:35:52Z · updated: 2026-12-05T12:38:35Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47519447460
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47520503213
 
 ## Jobs
 
