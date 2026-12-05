@@ -8,6 +8,14 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Archive links (Frank 2026-12-05)
+
+- [ ] 2026-12-05 · Each diocese page ("Past weeks — the archive") and each parish page ("Past newsletters") links its Google Drive archive folder. Built in `scripts/enrich_site.py` (`add_archive_links`) from `parishes/drive_archive_folders.json` (written by `archive-to-drive.yml`: 26 diocese + 447 parish folders). **Links show only for folders that open without signing in — 0 of 26 today.** Waits on Frank's sharing decision (diocese folders only; not "Technical data"). Then check a diocese and a parish page live. (This surfaces the Drive archive; the parked removal of the old `bulletins/` archive page in AGENTS.md is a different thing.)
+
+## Text view: two-week issues (2026-12-05)
+
+- [ ] 2026-12-05 · Portumna prints "Sunday 22nd November 2026 & Sunday 29th November 2026"; the text view hid it as last week's. `ocr/bulletin_layout._joined_second_sunday` now takes the later Sunday when joined by a lone "&"/and/to/dash. Verify Portumna's text on the live Clonfert page.
+
 ## Published parish counts
 
 - [ ] 2026-11-29 · Use the current PDF index for the introduction when available. Raphoe’s 29 November PDF contains 20 of 26 entries. Confirm the public introduction after deployment.
