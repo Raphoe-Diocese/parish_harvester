@@ -1,10 +1,10 @@
-# Run tests — run 47536655895
+# Run tests — run 47550764128
 
-- Title: HANDOVER 05/12 15:40: Cong, Doonbeg, SiteGround short-token fix
-- Event: push · branch main · commit 781ef19e
-- Started: 2026-12-05T15:31:07Z · updated: 2026-12-05T15:33:49Z
+- Title: fetch-check: replay failing parishes with the short-token fix [skip h…
+- Event: push · branch main · commit f4d0c579
+- Started: 2026-12-05T17:56:48Z · updated: 2026-12-05T17:59:26Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47536655895
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47550764128
 
 ## Jobs
 
