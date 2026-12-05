@@ -2,15 +2,15 @@
   "generated_at": "2026-12-05",
   "target_date": "2026-11-29",
   "summary": {
-    "downloaded": 465,
+    "downloaded": 468,
     "html_links": 0,
-    "skipped": 352,
+    "skipped": 351,
     "failed": 383,
-    "stale_rejected": 133
+    "stale_rejected": 131
   },
   "action_counts": {
-    "ok": 548,
-    "investigate": 34,
+    "ok": 549,
+    "investigate": 33,
     "skip": 721,
     "mark_inactive": 13,
     "retrain_image": 1
@@ -1327,10 +1327,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "investigate",
-      "suggested_reason": ""
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "ardaghandmoydow",
@@ -41470,18 +41470,19 @@
       "diocese": "ferns",
       "recipe_file": "parishes/recipes/ferns/wexford.json",
       "recipe": {
-        "start_url": "https://wexfordparish.com/wp-content/uploads/2026/11/Sunday-November-8th-1-scaled.jpg",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "https://wexfordparish.com/",
+        "site_type": "http_scrape_newest_images",
+        "playbook_type": "image_stack",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
         "has_terminal": true,
         "operator_notes": [
           "02/12/2026: tried wp_json_newest_media (test harvest 46945415092): no dated item. Kept the old recipe.",
-          "13/11/2026: leftover timeout on homepage image scrape. wp-json has Sunday-November-8th-1..4-scaled.jpg (media 06/11) and Sunday-November-15th (media 13/11). Pin the 8th set. GET 200 image/jpeg magic ffd8ff: page1 378934, page2 449263, page3 410520, page4 402981. Last-Modified Fri 06/11/2026. Stack all four. Do not scrape the homepage \u2014 15th is still fresh under the 8-day grace."
+          "13/11/2026: leftover timeout on homepage image scrape. wp-json has Sunday-November-8th-1..4-scaled.jpg (media 06/11) and Sunday-November-15th (media 13/11). Pin the 8th set. GET 200 image/jpeg magic ffd8ff: page1 378934, page2 449263, page3 410520, page4 402981. Last-Modified Fri 06/11/2026. Stack all four. Do not scrape the homepage \u2014 15th is still fresh under the 8-day grace.",
+          "05/12/2026: was pinned to Sunday-November-8th-1-scaled.jpg (stale since 08/11). Homepage posts two page images Sunday-<Month>-<day>-1/-2-scaled.jpg each week; stack the newest week's pages (up to 4; 08/11 had 4). Do not pin."
         ],
         "do_not": [
           "Do not pin Sunday-November-15th-*-scaled.jpg \u2014 that is 15/11/2026.",
@@ -41490,9 +41491,9 @@
           "Do not use predicted_dated_pdf.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-05"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "image_stack",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
