@@ -1,17 +1,14 @@
-# Run tests — run 47536485977
+# Run tests — run 47536655895
 
-- Title: Harvester GET: any 202 challenge or 5xx to the Chrome token tries sho…
-- Event: push · branch main · commit aa4d89f4
-- Started: 2026-12-05T15:29:28Z · updated: 2026-12-05T15:31:18Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47536485977
+- Title: HANDOVER 05/12 15:40: Cong, Doonbeg, SiteGround short-token fix
+- Event: push · branch main · commit 781ef19e
+- Started: 2026-12-05T15:31:07Z · updated: 2026-12-05T15:33:49Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47536655895
 
 ## Jobs
 
-- test: cancelled
-    - step 'Install dependencies': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
