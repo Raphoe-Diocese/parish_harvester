@@ -1,15 +1,15 @@
-# Run tests — run 47535212581
+# Run tests — run 47535377782
 
-- Title: fetch-check: Cong guessed names [skip harvest]
-- Event: push · branch main · commit 01b03cff
-- Started: 2026-12-05T15:16:09Z · updated: 2026-12-05T15:18:04Z
+- Title: fetch-check: Cong media timing [skip harvest]
+- Event: push · branch main · commit c6a97749
+- Started: 2026-12-05T15:17:51Z · updated: 2026-12-05T15:19:42Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47535212581
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47535377782
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+    - step 'Run actions/setup-python@v6': cancelled
 
 ## Warnings and errors (2)
 
