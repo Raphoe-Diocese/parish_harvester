@@ -318,6 +318,12 @@ Format:
 - Next: …
 ```
 
+### 05/12/2026 (02:00) — Claude (relook at 275 found websites)
+- fetch-check `mode: links` on every non-ok parish's found website; 26 showed a 22/11–06/12 link. Most were shared partners, honest stale (Corofin, Gorey, St Oliver Plunkett) or junk matches.
+- **Now ok 29/11:** St John's Kilkenny (stuck since June — /newsletter/ NLnn-DD-MM-YYYY.pdf), Wexford (was pinned to 08/11 — now stacks newest Sunday-<Month>-<day>-N-scaled.jpg, up to 4), Balally (first current file since 2020). Ardagh-Carrigkerry now on its own site (newest 22/11 → honest stale).
+- Bugs fixed: (1) scraper scored site icons/thumbnails (cropped-…-32x32.jpg) as dated files; (2) a yearless file name in a far-off upload folder (Balally /2020/06/Newsletter-28th-29th-November.pdf) was dated by the folder — scraper now reads the name and stamps the date, and freshness ignores a folder 2+ months from the named month (Dromod's neighbouring-month case kept). (3) Recipe patterns of '/wp-content/uploads/' alone let in calendars and other posts' images — use a file-name pattern.
+- Left: Ballyvourney (screenshots in a post), St Anthony's Clontarf (thumbnails only), Drumgath (Webflow PNG), Stamullen (blank print). `parishofroslea` is an old unused duplicate of `roslea` (ok). ok = 466.
+
 ### 05/12/2026 (00:30) — Claude (Clonfert added — Frank's yes)
 - **Clonfert is now the 26th diocese**: 24 parishes (gcatholic.org + catholicbishops.ie), `parishes/clonfert_diocese_bulletin_urls.txt`, `_contacts.json`, `recipes/clonfert/`. Registered in dioceses.json, site_builder (LIVE_DIOCESES, OCR and evidence keys), parish_status, newsletter_brain, harvest.yml, trainer 1.61.53. No hero slide yet (optional).
 - clonfertgalway.ie cards (20 of 24 found by guessing slugs) carry no parish website links; the site's API is closed; its old diocese site hosted newsletters only up to 2024. Websites found by hand search.
