@@ -65,6 +65,10 @@ class PublicCheckTests(unittest.TestCase):
                 '<a href="https://accounts.google.com/ServiceLogin?x">Sign in</a> Ardara</body></html>')
         self.assertTrue(folders_mod.is_public_folder_page(body, "Raphoe Diocese"))
 
+    def test_ampersand_in_name(self):
+        body = "<title>Down &amp; Connor Diocese - Google Drive</title>"
+        self.assertTrue(folders_mod.is_public_folder_page(body, "Down & Connor Diocese"))
+
     def test_sign_in_or_no_access_page_is_not_public(self):
         self.assertFalse(folders_mod.is_public_folder_page("<title>Google Drive: Sign-in</title>", "Raphoe Diocese"))
         self.assertFalse(folders_mod.is_public_folder_page(

@@ -88,7 +88,9 @@ def is_public_folder_page(body: str, name: str = "") -> bool:
     import re
 
     m = re.search(r"<title>([^<]*)</title>", body or "", re.I)
-    title = (m.group(1) if m else "").strip()
+    import html as _html
+
+    title = _html.unescape(m.group(1) if m else "").strip()
     if not title.endswith("- Google Drive") or "you need access" in (body or "").lower()[:20000]:
         return False
     return not name or title.startswith(name)
