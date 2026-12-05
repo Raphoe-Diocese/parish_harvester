@@ -2627,7 +2627,27 @@ def _extract_matching_href_texts(
             continue
         seen.add(file_url)
         out.append((file_url, ""))
+    # WordPress Download Manager (Charleville, 05/12/2026): each newsletter is
+    # a package card — title "6th December 2026", then a button whose
+    # ?wpdmdl=<id> link sits in a data/onclick attribute, never an <a href>.
+    # Pair each link with the last title text before it.
+    for m in _WPDM_LINK_RE.finditer(plain):
+        file_url = urljoin(base_url, m.group(1).replace("&amp;", "&"))
+        if not _want(file_url) or file_url in seen:
+            continue
+        before = re.sub(r"<[^>]+>", " ", plain[max(0, m.start() - 2500): m.start()])
+        dates = _WPDM_TITLE_DATE_RE.findall(before)
+        seen.add(file_url)
+        out.append((file_url, dates[-1] if dates else ""))
     return out
+
+
+_WPDM_LINK_RE = re.compile(r"""(https?://[^"'\s<>]*?[?&](?:amp;)?wpdmdl=\d+[^"'\s<>]*)""", re.I)
+_WPDM_TITLE_DATE_RE = re.compile(
+    r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|"
+    r"September|October|November|December)\s+20\d\d\b",
+    re.I,
+)
 
 
 def _extract_matching_hrefs(html: str, base_url: str, keyword_patterns: list[str]) -> list[str]:
