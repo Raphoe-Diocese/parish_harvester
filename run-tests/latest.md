@@ -1,10 +1,10 @@
-# Run tests — run 47520503213
+# Run tests — run 47521822410
 
-- Title: Text view: two-week issues use the later Sunday; Loughrea reads the r…
-- Event: push · branch main · commit 947776a0
-- Started: 2026-12-05T12:35:52Z · updated: 2026-12-05T12:38:35Z
+- Title: Backlog: archive links (waiting on Drive sharing); two-week issue tex…
+- Event: push · branch main · commit e74f4e2a
+- Started: 2026-12-05T12:50:56Z · updated: 2026-12-05T12:53:25Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47520503213
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47521822410
 
 ## Jobs
 
