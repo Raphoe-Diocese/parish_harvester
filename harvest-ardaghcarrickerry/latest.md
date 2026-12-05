@@ -1,10 +1,10 @@
-# Harvest ardaghcarrickerry — run 47454790238
+# Harvest ardaghcarrickerry — run 47456103155
 
 - Title: Harvest ardaghcarrickerry
-- Event: workflow_dispatch · branch main · commit 3a5097ab
-- Started: 2026-12-05T00:29:57Z · updated: 2026-12-05T00:34:32Z
+- Event: workflow_dispatch · branch main · commit bf9c08b5
+- Started: 2026-12-05T00:40:44Z · updated: 2026-12-05T00:45:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47454790238
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47456103155
 
 ## Jobs
 
