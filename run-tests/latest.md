@@ -1,14 +1,17 @@
-# Run tests — run 47566500503
+# Run tests — run 47566727487
 
-- Title: fetch-check: listing pages for 7 pinned recipes [skip harvest]
-- Event: push · branch main · commit e9c46d42
-- Started: 2026-12-05T20:37:32Z · updated: 2026-12-05T20:39:54Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47566500503
+- Title: Magherafelt prints its newest bulletin post; post dates written 'Nth-…
+- Event: push · branch main · commit 2f8b8eef
+- Started: 2026-12-05T20:39:58Z · updated: 2026-12-05T20:42:13Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47566727487
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
+- **failure**: The operation was canceled.
