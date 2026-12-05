@@ -99,10 +99,11 @@ function findParishEmails() {
     .filter(function (p) { return !have[p.key]; })
     .sort(function (a, b) { return (a.found ? 1 : 0) - (b.found ? 1 : 0); }); // missing parishes first
   var todo = parishes.slice(0, FIND_PER_RUN);
+  var hubs = hubHosts_(everyone);
   var domainCache = {};
   for (var i = 0; i < todo.length && Date.now() - started < FIND_TIME_LIMIT_MS; i += 20) {
     var batch = todo.slice(i, i + 20);
-    var found = findEmailsFor_(batch);
+    var found = findEmailsFor_(batch, hubs);
     var out = batch.map(function (p, j) {
       var f = found[j];
       var check = f.email ? checkDomain_(domainOf_(f.email), domainCache) :
@@ -115,6 +116,7 @@ function findParishEmails() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'findParishEmails') ScriptApp.deleteTrigger(t);
   });
+  markSharedAddresses_(tab);
   var left = readOutreach_(tab).length;
   if (parishes.length > todo.length || Date.now() - started >= FIND_TIME_LIMIT_MS) {
     ScriptApp.newTrigger('findParishEmails').timeBased().after(60 * 1000).create();
@@ -280,14 +282,17 @@ function sendOptions_() {
 
 // ── Finding addresses on websites ───────────────────────────────────────
 
-function findEmailsFor_(parishes) {
+function findEmailsFor_(parishes, hubs) {
+  hubs = hubs || {};
   var results = parishes.map(function () { return { email: '', page: '' }; });
   var homeIdx = [];
   var homeReqs = [];
   parishes.forEach(function (p, i) {
     if (!p.website) return;
     homeIdx.push(i);
-    homeReqs.push(fetchRequest_(siteRoot_(p.website)));
+    // A page on a diocese's site shared by many parishes: read only this parish's own page,
+    // never the diocese homepage (its address is the diocese office's).
+    homeReqs.push(fetchRequest_(hubs[hostOf_(p.website)] ? p.website : siteRoot_(p.website)));
   });
   var homes = safeFetchAll_(homeReqs);
   var nextIdx = [];
@@ -297,6 +302,10 @@ function findEmailsFor_(parishes) {
     var i = homeIdx[n];
     var p = parishes[i];
     var html = res ? res.html : '';
+    if (hubs[hostOf_(p.website)]) {
+      htmlSoFar[i] = [{ url: p.website, html: stripChrome_(html) }];
+      return;
+    }
     htmlSoFar[i] = [{ url: siteRoot_(p.website), html: html }];
     if (p.website !== siteRoot_(p.website)) {
       nextIdx.push(i); nextReqs.push(fetchRequest_(p.website));
@@ -346,7 +355,59 @@ function safeFetchAll_(reqs) {
   });
 }
 
+/** Run once to empty the Mailing list tab and stop the finder (e.g. before a fresh run). */
+function resetMailingList() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'findParishEmails') ScriptApp.deleteTrigger(t);
+  });
+  var tab = outreachTab_(sendersBook_());
+  var sent = readOutreach_(tab).some(function (r) { return isDate_(r.sent); });
+  if (sent) throw new Error('Some rows have been emailed already — not clearing the list.');
+  if (tab.getLastRow() > 1) tab.deleteRows(2, tab.getLastRow() - 1);
+  Logger.log('Mailing list emptied. Run findParishEmails to start again.');
+}
+
+/** Rows whose address turns up for 3+ parishes are an office address, not the parish's. */
+function markSharedAddresses_(tab) {
+  var rows = readOutreach_(tab);
+  var count = sharedCounts_(rows.map(function (r) { return emailAddress_(r.email); }));
+  rows.forEach(function (r) {
+    var e = emailAddress_(r.email);
+    if (e && count[e] >= 3 && r.check === 'ok') {
+      tab.getRange(r.row, COL.check).setValue('shared by ' + count[e] + ' parishes (office address?)');
+    }
+  });
+}
+
 // ── Pure helpers (tested by emailin_selftest.js) ───────────────────────
+
+function sharedCounts_(emails) {
+  var count = {};
+  emails.forEach(function (e) { if (e) count[e] = (count[e] || 0) + 1; });
+  return count;
+}
+
+/** Websites (hosts) that 3 or more parishes share: a diocese site with a page per parish. */
+function hubHosts_(parishes) {
+  var count = {};
+  parishes.forEach(function (p) {
+    var h = hostOf_(p.website);
+    if (h) count[h] = (count[h] || 0) + 1;
+  });
+  var out = {};
+  Object.keys(count).forEach(function (h) { if (count[h] >= 3) out[h] = true; });
+  return out;
+}
+
+/** Drops the header, footer and side menus, where a diocese site puts its own office address. */
+function stripChrome_(html) {
+  return String(html || '')
+    .replace(/<header\b[\s\S]*?<\/header>/gi, ' ')
+    .replace(/<footer\b[\s\S]*?<\/footer>/gi, ' ')
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, ' ')
+    .replace(/<aside\b[\s\S]*?<\/aside>/gi, ' ');
+}
+
 
 function siteRoot_(url) {
   var m = String(url || '').match(/^(https?:\/\/[^\/?#]+)/i);

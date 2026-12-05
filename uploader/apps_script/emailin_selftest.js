@@ -110,4 +110,10 @@ assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, 'Ardara').includes('include the Ardara p
 assert.ok(!ctx.fillIn_(ctx.FOLLOW_UP_BODY, '').includes('{parish}'));
 assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, "St Mary's Parish").includes("the St Mary's parish newsletter"));
 assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, '').includes('include your parish newsletter'));
+const hubs = ctx.hubHosts_([{ website: 'https://www.ardaghdiocese.org/a' }, { website: 'https://ardaghdiocese.org/b' },
+  { website: 'https://ardaghdiocese.org/c' }, { website: 'https://ardara.ie/' }, { website: '' }]);
+assert.ok(hubs['ardaghdiocese.org'] && !hubs['ardara.ie']);
+assert.strictEqual(ctx.sharedCounts_(['a@x.ie', 'a@x.ie', 'b@x.ie', ''])['a@x.ie'], 2);
+const page = '<header>info@ardaghdiocese.org</header><main>Parish office: granardparish@gmail.com</main><footer>info@ardaghdiocese.org</footer>';
+assert.deepStrictEqual(Array.from(ctx.emailsInHtml_(ctx.stripChrome_(page))), ['granardparish@gmail.com']);
 console.log('EmailIn self-test: all passed');
