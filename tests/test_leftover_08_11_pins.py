@@ -152,40 +152,25 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertFalse(recipe.get("skip"))
 
     def test_magherafelt_print_to_pdf_is_wordpress_not_diocese_card(self) -> None:
+        # 05/12/2026: the 8 November pin never moved on. Print the newest
+        # bulletin-<Nth>-of-<month>-<year> post from the category listing.
         recipe = _recipe("parishes/recipes/armagh/magherafelt.json")
-        self.assertIn("bulletin-8th-of-november-2026", recipe["start_url"])
-        self.assertEqual(recipe["site_type"], "wordpress")
-        self.assertEqual(recipe["playbook_type"], "html_text_bulletin")
-        self.assertTrue(recipe.get("http_first"))
-        self.assertNotEqual(recipe["site_type"], "http_scrape_newest_html")
-        self.assertNotEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertFalse(recipe.get("skip"))
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_html")
+        self.assertEqual(recipe["start_url"], "https://www.magherafeltparish.org/category/bulletin/")
+        self.assertIn("bulletin-", recipe["post_slug_patterns"])
+        self.assertNotIn("2026", recipe["start_url"])
         self.assertEqual(recipe["steps"][-1]["action"], "print_to_pdf")
         self.assertTrue(recipe["steps"][-1].get("skip_listing_nav"))
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"), "https://www.magherafeltparish.org"
-        )
         self.assertNotIn("armagharchdiocese.org", recipe["start_url"])
-        self.assertNotIn("1st-of-november", recipe["start_url"])
-        self.assertNotIn("15th-of-november", recipe["start_url"])
-
     def test_charleville_pins_8th_november_doc_not_15th_or_diocese_card(self) -> None:
+        # 05/12/2026: the 8th November pin never moved on. Read the dated
+        # Download Manager cards on /newsletters-2026/ (Word .doc converted).
         recipe = _recipe("parishes/recipes/cloyne/charleville.json")
-        self._assert_wordpress_direct(
-            recipe, "8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc"
-        )
-        self.assertIn("wpdmdl=6240", recipe["start_url"])
-        self.assertNotIn("wpdmdl=6241", recipe["start_url"])
-        self.assertNotIn("15th-november", recipe["start_url"])
-        self.assertNotIn("1st-november", recipe["start_url"])
-        self.assertNotIn("newsletters-2026", recipe["start_url"])
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
+        self.assertEqual(recipe["start_url"], "https://charlevilleparish.ie/newsletters-2026/")
+        self.assertIn("wpdmdl", recipe["href_patterns"])
         self.assertNotIn("cloynediocese.ie", recipe["start_url"])
-        verdict = check_bulletin_freshness(
-            recipe["start_url"], date(2026, 11, 8)
-        )
-        self.assertEqual(verdict.status, "fresh")
-        self.assertEqual(verdict.extracted_date, date(2026, 11, 8))
-
+        self.assertFalse(recipe.get("skip"))
     def test_dungannon_print_to_pdf_is_this_week_post_not_diocese_card(self) -> None:
         recipe = _recipe("parishes/recipes/armagh/dungannon.json")
         self.assertIn("a_id=903", recipe["start_url"])
@@ -341,23 +326,14 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertNotIn("bp-bfecaa62bd5afda", recipe["start_url"])
 
     def test_moyraverty_pins_8_nov_wix_pdf_not_october_button(self) -> None:
+        # 05/12/2026: the 8 November pin never moved on. Scrape the dated
+        # ugd list on the Moyraverty page.
         recipe = _recipe("parishes/recipes/dromore/moyraverty.json")
-        self._assert_wordpress_direct(
-            recipe, "a352bf_d2b0e355c1804e3c911420345dd28207.pdf"
-        )
-        self.assertFalse(recipe.get("skip"))
-        self.assertNotIn("ec73f0cc2f09497c9e8b00c82f78527a", recipe["start_url"])
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
+        self.assertEqual(recipe["start_url"], "https://www.stanthonyscraigavon.org/moyravertyparish")
+        self.assertIn("/_files/ugd/", recipe["href_patterns"])
+        self.assertNotIn(".pdf", recipe["start_url"])
         self.assertNotIn("dromorediocese.org", recipe["start_url"])
-        self.assertNotEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertNotEqual(recipe["site_type"], "link_only")
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"), "https://www.moyravertyparish.com"
-        )
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"),
-            "https://www.stanthonyscraigavon.org/moyravertyparish",
-        )
-
     def test_seagoe_aliases_moyraverty_same_08_11_file(self) -> None:
         recipe = _recipe("parishes/recipes/dromore/seagoe.json")
         self.assertEqual(recipe["alias_of"], "moyraverty")
@@ -414,27 +390,10 @@ class Leftover0811PinTests(unittest.TestCase):
         charleville = _recipe("parishes/recipes/cloyne/charleville.json")
         self.assertTrue(recipe.get("skip"))
         self.assertEqual(recipe.get("alias_of"), "charleville")
-        self.assertNotEqual(recipe["site_type"], "predicted_dated_pdf")
         self.assertIn("charlevilleparish.ie", recipe["start_url"])
         self.assertNotIn("cloynediocese.ie", recipe["start_url"])
-        self.assertIn(
-            "8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc",
-            recipe.get("example_url") or "",
-        )
-        self.assertIn("wpdmdl=6240", recipe.get("example_url") or "")
-        self.assertNotIn("wpdmdl=6241", recipe.get("example_url") or "")
-        self.assertNotIn("15th-november", (recipe.get("example_url") or "").lower())
         self.assertFalse(charleville.get("skip"))
-        self.assertNotEqual(charleville["site_type"], "predicted_dated_pdf")
         self.assertEqual(charleville["playbook_type"], "direct_download")
-        verdict = check_bulletin_freshness(
-            charleville["start_url"],
-            date(2026, 11, 8),
-        )
-        self.assertEqual(verdict.status, "fresh")
-        self.assertEqual(verdict.extracted_date, date(2026, 11, 8))
-
-
 if __name__ == "__main__":
     unittest.main()
 

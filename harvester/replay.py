@@ -13,7 +13,7 @@ import ssl
 import subprocess
 import tempfile
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from http.client import HTTPConnection, HTTPSConnection
 from pathlib import Path
 from urllib.error import HTTPError
@@ -988,7 +988,11 @@ def _office_bytes_look_like_rtf(body: bytes) -> bool:
 async def _convert_docx_to_pdf_bytes(docx_bytes: bytes) -> bytes:
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_path = Path(tmpdir)
-        suffix = ".rtf" if _office_bytes_look_like_rtf(docx_bytes) else ".docx"
+        suffix = (
+            ".rtf" if _office_bytes_look_like_rtf(docx_bytes)
+            else ".doc" if docx_bytes[:4] == b"\xd0\xcf\x11\xe0"
+            else ".docx"
+        )
         docx_path = tmp_path / f"bulletin{suffix}"
         out_pdf = tmp_path / "bulletin.pdf"
         docx_path.write_bytes(docx_bytes)
@@ -2869,8 +2873,47 @@ def _newest_dated_post_url_from_listing(
     hrefs = _extract_matching_hrefs(html, base_url, post_slug_patterns)
     scored = _score_wordpress_post_hrefs(hrefs, target_date)
     if not scored:
+        scored = _score_post_link_texts(html, base_url, post_slug_patterns, target_date)
+    if not scored:
         return None
     return max(scored)[1]
+
+
+_TWO_SUNDAY_LABEL_RE = re.compile(
+    r"&\s*(\d{1,2})(?:st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|"
+    r"September|October|November|December)\s+(20\d\d)",
+    re.I,
+)
+
+
+def _score_post_link_texts(
+    html: str, base_url: str, post_slug_patterns: list[str], target_date: date
+) -> list[tuple[date, str]]:
+    """Dates from the link text when post URLs carry none.
+
+    Dungannon (05/12/2026): parish-bulletin----december-.html?a_id=905, text
+    'Parish Bulletin 22 & 29 November 2026'. A two-Sunday paper counts from
+    its first Sunday (the later date less 7 days), so 'X & 13 December'
+    covers 6 December even when X is garbled.
+    """
+    scored: list[tuple[date, str]] = []
+    for href, text in _extract_matching_href_texts(html, base_url, post_slug_patterns):
+        text = text or ""
+        found = None
+        two = _TWO_SUNDAY_LABEL_RE.search(text)
+        if two:
+            try:
+                later = datetime.strptime(" ".join(two.groups()), "%d %B %Y").date()
+                found = later - timedelta(days=7)
+            except ValueError:
+                found = None
+        if found is None:
+            dates = _WPDM_TITLE_DATE_RE.findall(text)
+            if dates:
+                found = extract_date_from_string(dates[-1])
+        if found and found <= target_date + timedelta(days=3):
+            scored.append((found, href))
+    return scored
 
 
 _JUNK_BULLETIN_RE = re.compile(
@@ -3215,12 +3258,15 @@ async def _try_http_scrape_newest_pdf(
         or (len(file_body) > 12 and file_body[:4] == b"RIFF" and file_body[8:12] == b"WEBP")
         or path_lower.endswith((".jpg", ".jpeg", ".png", ".webp"))
     )
+    # Old Word .doc (OLE, D0 CF 11 E0): Charleville's WPDM newsletters, 05/12/2026.
+    is_ole_doc = file_body[:4] == b"\xd0\xcf\x11\xe0"
     if not (
         _dropfiles_body_looks_like_file(file_headers, file_body)
         and (
             _is_pdf_content(file_body)
             or file_body[:2] == b"PK"
             or is_rtf
+            or is_ole_doc
             or is_image
         )
     ):
@@ -3228,7 +3274,7 @@ async def _try_http_scrape_newest_pdf(
     if is_image and not _is_pdf_content(file_body):
         await _images_bytes_to_pdf(dest, [file_body])
         return report_url, "image_to_pdf"
-    if is_rtf or (file_body[:2] == b"PK" and not _is_pdf_content(file_body)):
+    if is_rtf or is_ole_doc or (file_body[:2] == b"PK" and not _is_pdf_content(file_body)):
         pdf_bytes = await _convert_docx_to_pdf_bytes(file_body)
         dest.write_bytes(pdf_bytes)
         return report_url, "docx_to_pdf"

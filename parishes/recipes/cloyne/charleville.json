@@ -1,35 +1,30 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "charleville",
   "display_name": "Charleville",
   "diocese": "cloyne",
-  "start_url": "https://charlevilleparish.ie/download/8th-november-2026/8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc?wpdmdl=6240",
-  "site_type": "wordpress",
+  "start_url": "https://charlevilleparish.ie/newsletters-2026/",
+  "site_type": "http_scrape_newest_pdf",
   "playbook_type": "direct_download",
   "status": "active",
   "skip": false,
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-11-13",
+  "recorded_date": "2026-12-05",
   "example_url": "https://charlevilleparish.ie/download/8th-november-2026/8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc?wpdmdl=6240",
   "href_patterns": [
-    "8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc",
-    "wpdmdl=6240",
-    ".doc"
+    "wpdmdl"
   ],
   "steps": [
     {
       "action": "goto",
-      "url": "https://charlevilleparish.ie/download/8th-november-2026/8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc?wpdmdl=6240"
-    },
-    {
-      "action": "download",
-      "url": "https://charlevilleparish.ie/download/8th-november-2026/8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc?wpdmdl=6240"
+      "url": "https://charlevilleparish.ie/newsletters-2026/"
     }
   ],
   "operator_notes": [
-    "13/11/2026 leftover: harvest saved the Cloyne diocese card. Own-site WPDM pack 6240 is 8th November 2026. GET 200 application/msword 293888 bytes OLE magic D0 CF 11 E0. Content-Disposition filename 8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc. File text: THIRTY SECOND SUNDAY IN ORDINARY TIME 8TH NOVEMBER 2026 HOLY CROSS CHURCH, CHARLEVILLE. Freshness in_bulletin_week 08/11/2026. WPDM serves the same bytes for /download/8th-november-2026/?wpdmdl=6240; the .doc path is that filename so harvest treats it as a Word file. Pin wordpress + direct_download. Do not open /newsletters-2026/ or cloynediocese.ie."
+    "13/11/2026 leftover: harvest saved the Cloyne diocese card. Own-site WPDM pack 6240 is 8th November 2026. GET 200 application/msword 293888 bytes OLE magic D0 CF 11 E0. Content-Disposition filename 8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc. File text: THIRTY SECOND SUNDAY IN ORDINARY TIME 8TH NOVEMBER 2026 HOLY CROSS CHURCH, CHARLEVILLE. Freshness in_bulletin_week 08/11/2026. WPDM serves the same bytes for /download/8th-november-2026/?wpdmdl=6240; the .doc path is that filename so harvest treats it as a Word file. Pin wordpress + direct_download. Do not open /newsletters-2026/ or cloynediocese.ie.",
+    "05/12/2026: was pinned to the 8th November WPDM pack (stuck). /newsletters-2026/ lists each week as a Download Manager card (title '29th November 2026', ?wpdmdl=<id> link in the button); the scraper now reads those cards and converts the Word .doc. JANUARY 2027: the page will be /newsletters-2027/ — update start_url."
   ],
   "do_not": [
     "Do not pin wpdmdl=6241 / 15th-november-2026 — that is 15/11/2026 (grace-fresh, not 08/11).",
