@@ -1,15 +1,15 @@
-# Run tests — run 47566727487
+# Run tests — run 47566927879
 
-- Title: Magherafelt prints its newest bulletin post; post dates written 'Nth-…
-- Event: push · branch main · commit 2f8b8eef
-- Started: 2026-12-05T20:39:58Z · updated: 2026-12-05T20:42:13Z
+- Title: Moyraverty reads its page's dated PDF list (was pinned to 8th November)
+- Event: push · branch main · commit 25f21fd2
+- Started: 2026-12-05T20:41:58Z · updated: 2026-12-05T20:43:56Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47566727487
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47566927879
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
