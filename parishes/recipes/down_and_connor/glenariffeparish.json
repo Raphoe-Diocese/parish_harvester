@@ -1,24 +1,27 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "glenariffeparish",
   "display_name": "Glenariffe",
   "diocese": "down_and_connor",
-  "start_url": "https://glenariffeparish.org/",
+  "start_url": "https://glenariffeparish.org/whats-on",
   "site_type": "http_scrape_newest_pdf",
-  "playbook_type": "pdf_download_list",
-  "href_patterns": [".pdf"],
+  "playbook_type": "direct_download",
+  "href_patterns": [
+    "/wp-content/uploads/"
+  ],
   "timeout_ms": 30000,
   "total_timeout_s": 90,
-  "recorded_date": "2026-11-10",
+  "recorded_date": "2026-12-05",
   "example_url": "https://glenariffeparish.org/wp-content/uploads/2026/11/THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf",
   "steps": [
     {
       "action": "goto",
-      "url": "https://glenariffeparish.org/"
+      "url": "https://glenariffeparish.org/whats-on"
     }
   ],
   "operator_notes": [
-    "10/11/2026: THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf in /2026/11/ GET 206 application/pdf 372416 bytes %PDF-1.7. Scrape the site. Do not pin the Sunday name. The October All Saints file is older."
+    "10/11/2026: THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf in /2026/11/ GET 206 application/pdf 372416 bytes %PDF-1.7. Scrape the site. Do not pin the Sunday name. The October All Saints file is older.",
+    "05/12/2026: the home page has no PDF links; the Bulletin menu item is /whats-on, listing each week's PDF named by the liturgical Sunday (THIRTY-THIRD-SUNDAY-OF-THE-YEAR.pdf = 15/11). 'Sunday of the Year' is now read as 'in Ordinary Time'."
   ],
   "do_not": [
     "Do not pin THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf or Feast-of-All-Saints.pdf.",

@@ -201,6 +201,8 @@ def normalize_liturgical_phrase(text: str) -> str:
     phrase = re.sub(r"[^a-z0-9 ]+", " ", phrase)
     phrase = re.sub(r"\s+", " ", phrase).strip()
     phrase = phrase.replace(" of ordinary time", " in ordinary time")
+    # Older Irish usage: 'Thirty-Third Sunday of the Year' (Glenariffe, 05/12/2026).
+    phrase = re.sub(r"\bsunday of the year\b", "sunday in ordinary time", phrase)
     for word, number in sorted(_WORD_ORDINALS.items(), key=lambda item: len(item[0]), reverse=True):
         phrase = re.sub(rf"\b{re.escape(word)}\b", _ordinal(number), phrase)
     phrase = re.sub(r"\b(\d{1,2})\s+(st|nd|rd|th)\b", r"\1\2", phrase)

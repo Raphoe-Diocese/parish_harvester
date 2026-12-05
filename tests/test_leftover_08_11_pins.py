@@ -172,20 +172,15 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertNotIn("cloynediocese.ie", recipe["start_url"])
         self.assertFalse(recipe.get("skip"))
     def test_dungannon_print_to_pdf_is_this_week_post_not_diocese_card(self) -> None:
+        # 05/12/2026: the a_id=903 pin never moved on. Print the newest post
+        # from the home page, dated by its link text.
         recipe = _recipe("parishes/recipes/armagh/dungannon.json")
-        self.assertIn("a_id=903", recipe["start_url"])
-        self.assertEqual(recipe["site_type"], "wordpress")
-        self.assertNotEqual(recipe["site_type"], "http_scrape_newest_html")
-        self.assertNotEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertFalse(recipe.get("skip"))
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_html")
+        self.assertEqual(recipe["start_url"], "http://parishofdungannon.com/")
+        self.assertIn("parish-bulletin", recipe["post_slug_patterns"])
+        self.assertNotIn("a_id=", recipe["start_url"])
         self.assertEqual(recipe["steps"][-1]["action"], "print_to_pdf")
-        self.assertTrue(recipe["steps"][-1].get("skip_listing_nav"))
         self.assertNotIn("armagharchdiocese.org", recipe["start_url"])
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"), "http://parishofdungannon.com"
-        )
-        self.assertNotIn("imagews?id=1443", recipe["start_url"])
-
     def test_mourneabbey_aliases_mallow_8_nov_pdf_not_diocese_card(self) -> None:
         recipe = _recipe("parishes/recipes/cloyne/mourneabbey.json")
         mallow = _recipe("parishes/recipes/cloyne/mallow.json")

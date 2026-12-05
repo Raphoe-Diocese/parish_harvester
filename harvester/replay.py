@@ -4212,19 +4212,28 @@ def _extract_scored_upload_images(
     for match in _RESOURCE_DATED_IMAGE_RE.finditer(html or ""):
         raw = unescape(match.group(1)).strip()
         url = urljoin(base_url, raw)
+        # St John Vianney / Ardlea (05/12/2026): from mid-November the page
+        # links only the CMS's optimised copy '…page one.jpg.opt798x1127…jpg'.
+        # Use the original '…page one.jpg' it was made from.
+        opt = re.search(r"\.(jpe?g|png)\.opt", url, re.I)
+        if opt:
+            url = url[: opt.start() + 1 + len(opt.group(1))]
         if url in seen:
             continue
         seen.add(url)
         name = unquote(urlparse(url).path).rsplit("/", 1)[-1]
-        if ".opt" in name.lower():
-            continue
         if _RESIZED_IMAGE_SUFFIX_RE.search(name) or _SKIP_IMAGE_NAME_RE.search(name):
             continue
         if href_patterns and not _href_matches_patterns(url, href_patterns):
             continue
         if _is_non_bulletin_url(url):
             continue
-        found = extract_date_from_string(name) or extract_bulletin_date(url)
+        found = (
+            extract_date_from_string(name)
+            or extract_bulletin_date(url)
+            # '6 Dec, page one.jpg' has no year.
+            or yearless_slug_date(re.sub(r"[,_]+", " ", name), target_date.year, near=target_date)
+        )
         if found is None:
             continue
         if found <= target_date + timedelta(days=3):
