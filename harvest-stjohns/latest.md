@@ -1,16 +1,16 @@
-# Harvest stjohns — run 47184189899
+# Harvest stjohns — run 47454786911
 
 - Title: Harvest stjohns
-- Event: workflow_dispatch · branch main · commit 8cb30b59
-- Started: 2026-12-03T19:22:01Z · updated: 2026-12-03T19:31:21Z
+- Event: workflow_dispatch · branch main · commit 3a5097ab
+- Started: 2026-12-05T00:29:55Z · updated: 2026-12-05T00:34:18Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47184189899
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47454786911
 
 ## Jobs
 
 - harvest: success
-- diocese: skipped
 - stitch: skipped
+- diocese: skipped
 
 ## Warnings and errors (1)
 
