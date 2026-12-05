@@ -318,6 +318,14 @@ Format:
 - Next: …
 ```
 
+### 05/12/2026 (21:30) — Claude (stale ≥4 weeks: pinned recipes)
+- 62 parishes stale at 08/11 or older. Main fault: the 13/11 'leftover 08/11' session **pinned** recipes to that week's file/post, so they can never move on (tests in test_leftover_08_11_pins.py enforced the pins).
+- Unpinned (scrape the listing; tests updated): **Magherafelt** (newest_html, /category/bulletin/, post slug 'bulletin-'), **Moyraverty** (http_scrape ugd list; dry-run 22/11), **Charleville** (/newsletters-2026/ WPDM cards — JAN 2027 change to /newsletters-2027/), **Dungannon** (newest_html, home page, link text).
+- Code: post picker reads 'bulletin-29th-of-november-2026'; falls back to dated link text (two-Sunday 'X & Y Month Year' counts from Y−7); scraper reads WordPress Download Manager cards (title date + ?wpdmdl link) and converts old Word .doc (OLE) via LibreOffice.
+- Already fine for Sunday: Cloghan & Banagher (page has 29.11.2026). Faughart's /archives/ has newsboard-06-12-2026 — check Sunday why 29/11 missed.
+- Honest stale (parish stopped posting there): Bundoran/Magh Ene (media library stops 08/02/2025), Holy Redeemer (bulletin page frozen 2008), Killenummery (last upload 18/11, file name reused 'Tempate-May…' but printed 21/22 Nov).
+- Still pinned / not done: dromoreparish (stcolmans bulletins.php has no plain links), dromara (Weebly, links not in HTML), mulhuddart (Wix list has no readable dates), churchtown. Chapelizod/Glenariffe/Ardlea pages show no links — not checked (WebFetch approval pending). 11 kandle.ie parishes have no date at all — look at what kandle.ie actually holds.
+
 ### 05/12/2026 (19:45) — Claude (failing-fetch triage)
 - harvester-fetch on the 19 'replay failed / blocked / timeout / ssl' start pages (run 47553843554):
   - **Load fine now** (failure is in the recipe, check after Sunday 06/12): attymass, confey, derriaghycatholicparish, ederney, killorglin, melmountparish, monasterboice, rathdrum, stmarysbelfast.
