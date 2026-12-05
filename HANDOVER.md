@@ -318,6 +318,14 @@ Format:
 - Next: …
 ```
 
+### 05/12/2026 (15:40) — Claude (new sources; SiteGround fix)
+- Mailchimp/email-archive search: search engines barely index campaign-archive pages — dead end. The same searches surfaced parish sites; most already ok.
+- **Cong, Cross & The Neale (Tuam)** — was link_only on the diocese page. Its own site lists every weekly PDF since 2023; recipe now `wp_json_newest_media` on congcrossnealeparish.com. Dry-run: 6th-December-2026.pdf (624 KB).
+- **Harvester GET fix (all SiteGround-type hosts):** the Chrome token got 202 (body without 'sgcaptcha') then 502; short tokens got 200. `_fetch_bytes_with_retries` now tries the short-token ladder once on any 202 and on 429/5xx. Test: test_challenge_short_token_2026_12_05. New fetch-check mode `harvester-fetch` shows each token's answer.
+- **Doonbeg (Killaloe)** — was pinned to 2026_11_08+Newsletter.pdf; now scrapes doonbegparish.com/churches (06/12 already up; no 29/11 issue, so it lands at Sunday's harvest).
+- Celbridge & Straffan: newsletter page is a JS app (no links in HTML) — not done.
+- Both new recipes prove themselves at Sunday 06/12's harvest; check them then.
+
 ### 05/12/2026 (13:00) — Claude (archive links; text-view fixes)
 - Frank: link the Google Drive archive from every diocese and parish page. Built: `archive-to-drive.yml` now records each folder's Drive id + whether it opens without signing in → `parishes/drive_archive_folders.json` (run 47519445658: 26 diocese, 447 parish folders, **0 public**). `scripts/enrich_site.py add_archive_links` adds "Past weeks — the archive" / "Past newsletters" boxes, **public folders only**, so nothing shows until Frank shares the diocese folders (not "Technical data"). Tests: test_archive_links_2026_12_05.
 - **14:55 live:** Frank said yes to public viewing. The archive job now shares every diocese folder view-only (anyone with the link; viewers can download — Frank's shared-drive settings allow outside access and viewer download). Public check fixed twice (every Drive page has a Sign in button; '&amp;' in Down & Connor). Run: 26/26 public, 449 parish folders. Deploy added archive buttons beside 'Download PDF' + a box above the other-parishes list on 475 pages; verified live (Raphoe, Ardara, Ardara folder signed-out).
