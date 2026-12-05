@@ -1,27 +1,24 @@
 {
-  "version": 4,
+  "version": 5,
   "parish_key": "stjohns",
   "display_name": "St John's",
   "diocese": "ossory",
-  "start_url": "https://www.stjohnskilkenny.com/",
-  "site_type": "wp_json_newest_media",
-  "href_patterns": [
-    "/NL"
-  ],
+  "start_url": "https://www.stjohnskilkenny.com/newsletter/",
+  "site_type": "http_scrape_newest_pdf",
   "timeout_ms": 30000,
   "total_timeout_s": 150,
   "weeks_ahead": 1,
-  "recorded_date": "2026-11-08",
-  "example_url": "https://www.stjohnskilkenny.com/wp-content/uploads/2026/11/NL45-08-11-2026.pdf",
+  "recorded_date": "2026-12-05",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.stjohnskilkenny.com/"
+      "url": "https://www.stjohnskilkenny.com/newsletter/"
     }
   ],
   "operator_notes": [
     "03/12/2026: predicted NL45-08-11-2026 stuck on 08/11. Scanner proved NL48-29-11-2026.pdf. Read the WordPress media list for the newest NLnn-DD-MM-YYYY.pdf instead of predicting.",
-    "08/11/2026: listing kept NL44-01-11-2026.pdf. Proved NL45-08-11-2026.pdf GET 200 application/pdf 285169 bytes magic %PDF. NL44-08-11-2026.pdf 404. start_url is the PDF."
+    "08/11/2026: listing kept NL44-01-11-2026.pdf. Proved NL45-08-11-2026.pdf GET 200 application/pdf 285169 bytes magic %PDF. NL44-08-11-2026.pdf 404. start_url is the PDF.",
+    "05/12/2026: stuck at 01/06 via WP media; /newsletter/ lists NLnn-DD-MM-YYYY.pdf (NL48-29-11-2026.pdf proved by fetch-check scrape). Scrape the listing."
   ],
   "do_not": [
     "Do not start on /newsletter/ — that listing kept 1 November.",
@@ -31,5 +28,10 @@
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "playbook_type": "direct_download",
+  "href_patterns": [
+    "/wp-content/uploads/"
+  ],
+  "example_url": "https://www.stjohnskilkenny.com/wp-content/uploads/2026/11/NL48-29-11-2026.pdf"
 }

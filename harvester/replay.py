@@ -2648,6 +2648,11 @@ _NEWSLETTER_MDY_RE = re.compile(
 )
 
 
+_MONTH_WORD_RE = re.compile(
+    r"(?<![a-z])(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*(?![a-z])", re.I
+)
+
+
 def _http_scrape_item_date(text: str, target_date: date) -> date | None:
     """Date from a URL or listing-page label. Empty text is a miss."""
     from .bulletin_freshness import extract_bulletin_date
@@ -2669,6 +2674,23 @@ def _http_scrape_item_date(text: str, target_date: date) -> date | None:
                 continue
         if candidates:
             return min(candidates, key=lambda d: abs((d - target_date).days))
+    # Balally (05/12/2026) uploads every newsletter into an old /2020/06/
+    # folder: "Newsletter-28th-29th-November.pdf" was dated 28/06/2020. A day
+    # and month written in the file name beat the folder; a name with no
+    # year takes the year nearest the harvest Sunday.
+    if "/" in blob:
+        fname = unquote(urlparse(blob).path.rsplit("/", 1)[-1])
+        if _MONTH_WORD_RE.search(fname):
+            # Weekend names ("Nov-28th-29th") mean the Sunday: the yearless
+            # reader picks it, so it goes first.
+            named = yearless_slug_date(
+                fname, target_date.year, near=target_date
+            ) or extract_date_from_string(fname)
+            folder = re.search(r"/(20\d\d)/(\d\d)/", urlparse(blob).path)
+            # Only overrule a folder that disagrees with the name's month
+            # (Bree "Nov-28th-29th" in /2026/11/ keeps the old reading, 29/11).
+            if named and folder and int(folder.group(2)) != named.month:
+                return named
     # Prefer the filename's own date over WordPress /uploads/YYYY/MM/
     # folder dates — Malin uploads March bulletins into /2026/04/, and
     # extract_bulletin_date then treats "29th-March" as 29/04.
@@ -2748,6 +2770,10 @@ def _score_http_scrape_pdf_hrefs(
         if _is_non_bulletin_url(href):
             continue
         path = urlparse(href).path.lower()
+        # Logos, favicons and WordPress thumbnails (-32x32.jpg) are never the
+        # bulletin; Balally's cropped site icons scored as dated files.
+        if _is_site_furniture(href) or re.search(r"-\d{2,4}x\d{2,4}\.(?:jpe?g|png|webp)$", path):
+            continue
         # Cappagh /b/13 is a PDF with no .pdf suffix (GET application/pdf).
         # Joomla download_gallery dlc.php (Tourlestrane / Kilmactigue) also
         # returns application/pdf with no .pdf in the path (found 28/09/2026).
