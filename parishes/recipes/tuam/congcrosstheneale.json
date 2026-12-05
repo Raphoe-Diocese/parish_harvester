@@ -2,18 +2,22 @@
   "parish_key": "congcrosstheneale",
   "display_name": "Cong-Cross-The Neale",
   "diocese": "tuam",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.tuamarchdiocese.org/parish-details/?page=ddb_parish_details&parishID=13",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG.",
+  "recorded_date": "2026-12-05",
+  "start_url": "https://congcrossnealeparish.com/elementor-23901/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.tuamarchdiocese.org/parish-details/?page=ddb_parish_details&parishID=13"
+      "url": "https://congcrossnealeparish.com/elementor-23901/"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    ".pdf"
+  ],
+  "example_url": "https://congcrossnealeparish.com/wp-content/uploads/2026/12/6th-December-2026.pdf",
+  "operator_notes": [
+    "05/12/2026: the parish site's newsletter page (linked as 'Download the latest parish newsletter') lists every weekly PDF back to 2023, newest first (6th-December-2026.pdf, 29th-Nov-Adv-1.pdf). Only newsletter PDFs on the page, so href '.pdf'. Scrape; do not pin."
+  ]
 }

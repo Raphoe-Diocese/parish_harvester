@@ -1,43 +1,25 @@
 {
-  "version": 5,
   "parish_key": "doonbeg",
   "display_name": "Doonbeg (Killard)",
   "diocese": "killaloe",
-  "start_url": "https://irp.cdn-website.com/8e819f4b/files/uploaded/2026_11_08+Newsletter.pdf",
-  "site_type": "wordpress",
+  "recorded_date": "2026-12-05",
+  "start_url": "https://www.doonbegparish.com/churches",
+  "site_type": "http_scrape_newest_pdf",
   "playbook_type": "direct_download",
-  "href_patterns": [
-    "Newsletter",
-    ".pdf"
-  ],
-  "timeout_ms": 45000,
-  "total_timeout_s": 120,
-  "recorded_date": "2026-11-13",
-  "example_url": "https://irp.cdn-website.com/8e819f4b/files/uploaded/2026_11_08+Newsletter.pdf",
   "steps": [
     {
       "action": "goto",
-      "url": "https://irp.cdn-website.com/8e819f4b/files/uploaded/2026_11_08+Newsletter.pdf"
-    },
-    {
-      "action": "download",
-      "url": "https://irp.cdn-website.com/8e819f4b/files/uploaded/2026_11_08+Newsletter.pdf",
-      "use_captured_url": true
+      "url": "https://www.doonbegparish.com/churches"
     }
   ],
+  "version": 6,
+  "href_patterns": [
+    "Newsletter.pdf"
+  ],
+  "example_url": "https://irp.cdn-website.com/8e819f4b/files/uploaded/2026_12_06+Newsletter.pdf",
   "operator_notes": [
     "13/11/2026: predicted_dated_pdf urllib miss on 2026_11_08+Newsletter.pdf for 08/11/2026. This cloud GET 200 application/pdf 256842 bytes magic %PDF-1.7. rewrite_date_url does not change 2026_11_01 into 2026_11_08. Do not use predicted. Browser goto/download of the pinned PDF.",
-    "08/11/2026: Listing /churches shows both files."
-  ],
-  "do_not": [
-    "Do not use predicted_dated_pdf — urllib misses the CDN file and rewrite leaves 2026_11_01 unchanged.",
-    "Do not keep 2026_11_01+Newsletter.pdf.",
-    "Do not scrape killaloediocese.ie/parish/doonbeg-killard/.",
-    "Do not use wp-json media on the diocese card.",
-    "Do not harvest Facebook."
-  ],
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "top"
-  }
+    "08/11/2026: Listing /churches shows both files.",
+    "05/12/2026: was pinned to 2026_11_08+Newsletter.pdf so it could never move on. /churches lists each week's YYYY_MM_DD+Newsletter.pdf (06/12 up on 05/12). Scrape the listing; do not pin."
+  ]
 }
