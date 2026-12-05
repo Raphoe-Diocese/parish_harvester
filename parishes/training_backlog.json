@@ -28496,22 +28496,23 @@
       "diocese": "clonfert",
       "recipe_file": "parishes/recipes/clonfert/loughrea.json",
       "recipe": {
-        "start_url": "https://www.loughreacathedral.ie/pages/parish-newsletter.php",
-        "site_type": "html_text_bulletin",
-        "playbook_type": "html_capture",
+        "start_url": "https://clonfertgalway.ie/parish/loughrea/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "direct_download",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "04/12/2026: loughreacathedral.ie/pages/parish-newsletter.php shows the newsletter as a web page (older issues at ?display=N). Print the current page."
+          "04/12/2026: loughreacathedral.ie/pages/parish-newsletter.php shows the newsletter as a web page (older issues at ?display=N). Print the current page.",
+          "05/12/2026: the html print of loughreacathedral.ie/pages/parish-newsletter.php captured the cathedral's LIST of newsletters (Sunday, 30th August 2026 \u2026 downloads: 245), not a newsletter \u2014 a false ok. Now the diocese card's Download Newsletter PDF (href Loughrea- so the Bishop-John jpg in the same folder is never picked)."
         ],
         "do_not": [],
-        "recorded_date": "2026-12-04"
+        "recorded_date": "2026-12-05"
       },
-      "bulletin_format": "html",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
