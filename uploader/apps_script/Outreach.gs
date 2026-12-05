@@ -90,7 +90,12 @@ function findParishEmails() {
   var rows = readOutreach_(tab);
   var have = {};
   rows.forEach(function (r) { have[r.key] = true; });
-  var parishes = JSON.parse(UrlFetchApp.fetch(PARISH_LIST_URL).getContentText()).parishes
+  var everyone = JSON.parse(UrlFetchApp.fetch(PARISH_LIST_URL).getContentText()).parishes;
+  if (!everyone.some(function (p) { return 'website' in p; })) {
+    Logger.log('The parish list on parishpress.ie has no websites yet (site not redeployed). Try again later.');
+    return;
+  }
+  var parishes = everyone
     .filter(function (p) { return !have[p.key]; })
     .sort(function (a, b) { return (a.found ? 1 : 0) - (b.found ? 1 : 0); }); // missing parishes first
   var todo = parishes.slice(0, FIND_PER_RUN);
