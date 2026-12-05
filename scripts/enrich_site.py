@@ -598,6 +598,80 @@ def add_season_script(site: Path) -> int:
     return changed
 
 
+# ── Archive links (05/12/2026, Frank) ───────────────────────────────────
+# Every week is kept in the "Parish Press archive" on Google Drive, one
+# folder per diocese and parish. parishes/drive_archive_folders.json is
+# written by archive-to-drive.yml; only folders that open without signing in
+# ("public") are linked, so no visitor lands on a Google sign-in page.
+ARCHIVE_MARK = "<!-- pp-archive -->"
+
+
+def _archive_section(heading: str, text: str, url: str, label: str) -> str:
+    return (
+        f'{ARCHIVE_MARK}<section class="parish-section archive-section" '
+        'style="margin:24px 0;padding:16px 18px;border:1px solid #d7e3df;border-radius:10px;background:#f7faf9;">'
+        f'<h2 class="section-heading" style="margin-top:0;">{html.escape(heading)}</h2>'
+        f'<p style="margin:6px 0 12px;">{html.escape(text)}</p>'
+        f'<a class="open-btn" href="{html.escape(url)}" target="_blank" rel="noopener noreferrer" '
+        'style="display:inline-block;padding:8px 14px;border-radius:8px;background:#0f3d3d;color:#fff;'
+        f'text-decoration:none;font-weight:600;">{html.escape(label)} →</a></section>\n'
+    )
+
+
+def _insert_before_parish_list(page_html: str, block: str) -> str:
+    if ARCHIVE_MARK in page_html:
+        return page_html
+    anchor = page_html.find('<section class="parish-section">')
+    if anchor < 0:
+        anchor = page_html.find("<footer")
+    if anchor < 0:
+        return page_html
+    return page_html[:anchor] + block + page_html[anchor:]
+
+
+def add_archive_links(site: Path, folders: dict) -> int:
+    """Link each diocese page and parish page to its archive folder."""
+    url = "https://drive.google.com/drive/folders/{}"
+    changed = 0
+    for key, row in sorted(folders.items()):
+        if not row.get("public") or not row.get("folder_id"):
+            continue
+        dname = str(row.get("name") or key)
+        slug = FOLDER_TO_DIOCESE_SLUG.get(key, key.replace("_", "-"))
+        dpage = site / "dioceses" / slug / "index.html"
+        if dpage.exists():
+            text = dpage.read_text(encoding="utf-8", errors="replace")
+            new = _insert_before_parish_list(text, _archive_section(
+                "Past weeks — the archive",
+                f"Every week's newsletters for {dname} are kept in the Parish Press archive: "
+                "a folder for each parish with its newsletter PDF and text, and the whole diocese "
+                "in one PDF each Sunday.",
+                url.format(row["folder_id"]),
+                f"Open the {dname} archive",
+            ))
+            if new != text:
+                dpage.write_text(new, encoding="utf-8")
+                changed += 1
+        for pkey, prow in (row.get("parishes") or {}).items():
+            ppage = site / "parishes" / key / f"{pkey}.html"
+            if not ppage.exists() or not prow.get("folder_id"):
+                continue
+            pname = str(prow.get("name") or pkey)
+            text = ppage.read_text(encoding="utf-8", errors="replace")
+            new = _insert_before_parish_list(text, _archive_section(
+                "Past newsletters",
+                f"Earlier weeks of the {pname} newsletter are kept in the Parish Press archive, "
+                "newest at the bottom, with the text of each one.",
+                url.format(prow["folder_id"]),
+                f"Open {pname}'s past newsletters",
+            ))
+            if new != text:
+                ppage.write_text(new, encoding="utf-8")
+                changed += 1
+    print(f"Archive links: {changed} pages.")
+    return changed
+
+
 def main(argv: list[str]) -> int:
     site = Path(argv[1])
     status_path = Path(argv[2]) if len(argv) > 2 else Path("parishes/parish_status.json")
@@ -610,6 +684,11 @@ def main(argv: list[str]) -> int:
     build_christmas(site, status, today)
     improve_pages(site, status)
     add_season_script(site)
+    try:
+        folders = json.loads(Path("parishes/drive_archive_folders.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        folders = {}
+    add_archive_links(site, folders)
     return 0
 
 

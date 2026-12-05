@@ -32,7 +32,9 @@ on:
         default: ''
 
 permissions:
-  contents: read
+  # write: commit parishes/drive_archive_folders.json (folder addresses for
+  # the website's archive links, 05/12/2026).
+  contents: write
 
 concurrency:
   group: archive-to-drive
@@ -86,7 +88,7 @@ jobs:
             extra=""
             # Parish PDFs and text only exist in the repo for the current week.
             [ "${week}" = "${report_week}" ] && extra="--parish-files"
-            PYTHONPATH=. python3 scripts/build_drive_archive.py --week "${week}" --mega-dir _mega --out _archive ${extra}
+            PYTHONPATH=. python3 scripts/build_drive_archive.py --week "${week}" --mega-dir _mega --out _archive --map _folder_map.json ${extra}
           done
           echo "Laid out $(find _archive -type f | wc -l) files ($(du -sh _archive | cut -f1)) for: ${weeks}"
           echo "weeks=$(echo ${weeks} | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
@@ -126,3 +128,26 @@ jobs:
             echo "${total}"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # 05/12/2026 (Frank): the website links each diocese and parish page to
+      # its archive folder. Record every folder's Drive address and whether it
+      # opens without signing in; the site links public folders only.
+      - name: Record archive folder addresses for the website
+        if: steps.secrets.outputs.ready == 'true'
+        env:
+          RCLONE_CONFIG_ARCHIVE_TYPE: drive
+          RCLONE_CONFIG_ARCHIVE_SCOPE: drive
+          RCLONE_CONFIG_ARCHIVE_SERVICE_ACCOUNT_CREDENTIALS: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          RCLONE_CONFIG_ARCHIVE_TEAM_DRIVE: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
+        run: |
+          set -euo pipefail
+          [ -f _folder_map.json ] || { echo "No folder map this run."; exit 0; }
+          rclone lsjson archive: --dirs-only --max-depth 2 > _dirs.json
+          python3 scripts/drive_archive_folders.py --map _folder_map.json --dirs _dirs.json \
+            --out parishes/drive_archive_folders.json --probe | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add parishes/drive_archive_folders.json
+          if git diff --cached --quiet; then echo "Folder list unchanged."; exit 0; fi
+          git commit -m "archive: Drive folder addresses for the website [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

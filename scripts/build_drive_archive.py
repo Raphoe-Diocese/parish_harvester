@@ -162,10 +162,14 @@ def _contacts(slug: str) -> dict:
 
 
 def build_week(week: date, out: Path, mega_dir: Path | None, parish_files: bool) -> dict:
+    """Lay out one week. ``summary["folders"]`` maps diocese key → its folder
+    name and {parish key: parish folder name}, so the website can link each
+    page to its archive folder (05/12/2026, Frank)."""
     dioceses = _dioceses()
     status = _status_rows() if parish_files else {}
     iso = week.isoformat()
-    summary = {"week": iso, "dioceses": 0, "parish_pdfs": 0, "text_files": 0, "whole_diocese_pdfs": 0}
+    summary = {"week": iso, "dioceses": 0, "parish_pdfs": 0, "text_files": 0, "whole_diocese_pdfs": 0,
+               "folders": {}}
     week_lines = [f"Parish Press — Sunday {uk(week)}", ""]
 
     for slug, cfg in sorted(dioceses.items(), key=lambda kv: kv[1].display_name):
@@ -226,6 +230,7 @@ def build_week(week: date, out: Path, mega_dir: Path | None, parish_files: bool)
         if not ddir.exists():
             continue
         summary["dioceses"] += 1
+        summary["folders"][slug] = {"name": dname, "parishes": {k: n for n, k in used_names.items()}}
         lines = [f"{cfg.display_name} — newsletters for Sunday {uk(week)}", ""]
         if mega and mega.exists():
             lines.append(f"Every parish found this week in one PDF: folder \"{WHOLE_DIOCESE}\".")
@@ -279,15 +284,33 @@ def write_readme(out: Path) -> None:
     )
 
 
+def merge_folder_map(path: Path, folders: dict) -> dict:
+    """Merge this week's folder names into *path*; earlier parishes are kept."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    for slug, entry in folders.items():
+        row = data.setdefault(slug, {"name": entry["name"], "parishes": {}})
+        row["name"] = entry["name"]
+        row.setdefault("parishes", {}).update(entry.get("parishes") or {})
+    path.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    return data
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--week", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--mega-dir", default="")
     parser.add_argument("--parish-files", action="store_true")
+    parser.add_argument("--map", default="", help="JSON file: diocese/parish keys → folder names (merged)")
     args = parser.parse_args()
     week = date.fromisoformat(args.week)
     summary = build_week(week, Path(args.out), Path(args.mega_dir) if args.mega_dir else None, args.parish_files)
+    folders = summary.pop("folders")
+    if args.map:
+        merge_folder_map(Path(args.map), folders)
     print("\n".join(summary.pop("week_lines")))
     print(json.dumps(summary))
     return 0
