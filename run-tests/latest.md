@@ -1,15 +1,15 @@
-# Run tests — run 47567378739
+# Run tests — run 47567534393
 
-- Title: fetch-check: Charleville 2026 links [skip harvest]
-- Event: push · branch main · commit eda65d05
-- Started: 2026-12-05T20:46:40Z · updated: 2026-12-05T20:48:34Z
+- Title: fetch-check: Charleville WPDM API [skip harvest]
+- Event: push · branch main · commit e0cee168
+- Started: 2026-12-05T20:48:18Z · updated: 2026-12-05T20:50:16Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47567378739
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47567534393
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
