@@ -504,6 +504,18 @@ HERO_SLIDES: list[HeroSlide] = [
         title="St John's Cathedral, Limerick",
         subtitle="This week's Limerick parish bulletins.",
     ),
+    HeroSlide(
+        diocese_key="clonfert",
+        image=(
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/"
+            "Loughrea_Cathedral.jpg/1280px-Loughrea_Cathedral.jpg"
+        ),
+        credit="Photo: Vanessa Kennedy / Wikimedia Commons / CC BY 2.0",
+        gradient="linear-gradient(135deg, #23331f 0%, #46663d 55%, #a9c79a 100%)",
+        eyebrow="Clonfert Diocese",
+        title="St Brendan's Cathedral, Loughrea",
+        subtitle="This week's Clonfert parish bulletins.",
+    ),
 ]
 
 

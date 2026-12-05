@@ -378,7 +378,7 @@ class HeroSliderRenderTests(unittest.TestCase):
         self.assertNotIn("Jane Doe", markup)
 
     def test_default_hero_slides_are_real_cathedral_photos_with_cc_credit(self) -> None:
-        self.assertEqual(len(site_builder.HERO_SLIDES), 25)
+        self.assertEqual(len(site_builder.HERO_SLIDES), 26)
         for slide in site_builder.HERO_SLIDES:
             self.assertTrue(slide.image and slide.image.startswith("https://upload.wikimedia.org/"))
             self.assertTrue(slide.credit and "Wikimedia Commons" in slide.credit)
@@ -413,12 +413,14 @@ class HeroSliderRenderTests(unittest.TestCase):
         self.assertIn("St Mary's Cathedral, Killarney", titles)
         self.assertIn("Cathedral of the Assumption, Carlow", titles)
         self.assertIn("St John's Cathedral, Limerick", titles)
+        self.assertIn("St Brendan's Cathedral, Loughrea", titles)
 
         eyebrows = {slide.eyebrow for slide in site_builder.HERO_SLIDES}
         self.assertEqual(
             eyebrows,
             {
                 "Clogher Diocese",
+                "Clonfert Diocese",
                 "Raphoe Diocese",
                 "Derry Diocese",
                 "Down & Connor Diocese",
