@@ -1,10 +1,10 @@
-# Run tests — run 47534328531
+# Run tests — run 47534503852
 
-- Title: fetch-check: Cong page response [skip harvest]
-- Event: push · branch main · commit 9705d6d9
-- Started: 2026-12-05T15:07:09Z · updated: 2026-12-05T15:09:14Z
+- Title: fetch-check: Cong links [skip harvest]
+- Event: push · branch main · commit a7a42ec5
+- Started: 2026-12-05T15:08:59Z · updated: 2026-12-05T15:11:14Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47534328531
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47534503852
 
 ## Jobs
 
