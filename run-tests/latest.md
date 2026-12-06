@@ -1,15 +1,15 @@
-# Run tests — run 47706901402
+# Run tests — run 47707098345
 
-- Title: Monasterboice: browser recipe on the new /bulletins page (Frank's fin…
-- Event: push · branch main · commit 5962994d
-- Started: 2026-12-06T21:55:49Z · updated: 2026-12-06T21:58:06Z
+- Title: Celbridge: browser recipe on celbridgeparish.ie/newsletter (Frank's f…
+- Event: push · branch main · commit cd557f81
+- Started: 2026-12-06T21:57:50Z · updated: 2026-12-06T22:00:04Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47706901402
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47707098345
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
