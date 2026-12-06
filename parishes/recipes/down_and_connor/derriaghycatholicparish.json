@@ -1,18 +1,30 @@
 {
-  "version": 1,
+  "version": 2,
   "parish_key": "derriaghycatholicparish",
   "display_name": "Derriaghy",
   "diocese": "down_and_connor",
   "start_url": "https://derriaghycatholicparish.com/?page_id=262",
   "steps": [
     {
-      "action": "image",
-      "url": "https://derriaghycatholicparish.com/wp-content/uploads/2026/09/Bulletin_23rd_Sun_OT_A-724x1024.png"
+      "action": "goto",
+      "url": "https://derriaghycatholicparish.com/?page_id=262"
     }
   ],
-  "observed_load_ms": 45055,
-  "timeout_ms": 300000,
-  "total_timeout_s": 600,
-  "navigation_wait_until": "commit",
-  "recorded_date": "2026-09-14"
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "recorded_date": "2026-12-06",
+  "site_type": "http_scrape_newest_images",
+  "href_patterns": [
+    "Bulletin",
+    "Sunday"
+  ],
+  "image_count": 1,
+  "bulletin_format": "image_stack",
+  "example_url": "https://derriaghycatholicparish.com/wp-content/uploads/2026/12/Derriaghy_Bulletin_6_Dec.png",
+  "operator_notes": [
+    "06/12/2026: was pinned to a September image (Bulletin_23rd_Sun_OT_A). Bulletins page ?page_id=262 shows the newest bulletin image first (Derriaghy_Bulletin_6_Dec.png, 1714px). Names vary week to week; scrape newest."
+  ],
+  "do_not": [
+    "Do not pin a dated image URL."
+  ]
 }
