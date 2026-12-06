@@ -2,19 +2,18 @@
   "generated_at": "2026-12-06",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 463,
+    "downloaded": 465,
     "html_links": 0,
     "skipped": 333,
-    "failed": 400,
+    "failed": 398,
     "stale_rejected": 137
   },
   "action_counts": {
-    "ok": 558,
-    "investigate": 38,
+    "ok": 560,
+    "investigate": 37,
     "skip": 704,
     "mark_inactive": 14,
     "retrain_image": 1,
-    "verify_autofix": 1,
     "retrain": 1
   },
   "parishes": [
@@ -13147,8 +13146,8 @@
       "diocese": "tuam",
       "recipe_file": "parishes/recipes/tuam/congcrosstheneale.json",
       "recipe": {
-        "start_url": "https://congcrossnealeparish.com/",
-        "site_type": "wp_json_newest_media",
+        "start_url": "https://congcrossnealeparish.com/elementor-23901/",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "direct_download",
         "status": "",
         "skip": false,
@@ -13158,10 +13157,11 @@
         "has_terminal": false,
         "operator_notes": [
           "05/12/2026: the parish site's newsletter page (linked as 'Download the latest parish newsletter') lists every weekly PDF back to 2023, newest first (6th-December-2026.pdf, 29th-Nov-Adv-1.pdf). Only newsletter PDFs on the page, so href '.pdf'. Scrape; do not pin.",
-          "05/12/2026 later: the newsletter page is huge (every PDF since 2023) and the harvester's plain GET timed out, so replay fell to a browser pick of 11th-October. The WordPress media library (/wp-json/wp/v2/media) lists only the weekly PDFs with upload dates (6th-December-2026.pdf uploaded 04/12). Read the media library."
+          "05/12/2026 later: the newsletter page is huge (every PDF since 2023) and the harvester's plain GET timed out, so replay fell to a browser pick of 11th-October. The WordPress media library (/wp-json/wp/v2/media) lists only the weekly PDFs with upload dates (6th-December-2026.pdf uploaded 04/12). Read the media library.",
+          "06/12/2026: wp-json found no new media; the newsletters page /elementor-23901/ lists '6th-December-2026.pdf' first. fetch-check scrape proved: real scraper wrote 623,873-byte PDF for 2026-12-06."
         ],
         "do_not": [],
-        "recorded_date": "2026-12-05"
+        "recorded_date": "2026-12-06"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
@@ -14828,17 +14828,21 @@
       "recipe_file": "parishes/recipes/down_and_connor/derriaghycatholicparish.json",
       "recipe": {
         "start_url": "https://derriaghycatholicparish.com/?page_id=262",
-        "site_type": "",
+        "site_type": "http_scrape_newest_images",
         "playbook_type": "",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-09-14"
+        "has_terminal": false,
+        "operator_notes": [
+          "06/12/2026: was pinned to a September image (Bulletin_23rd_Sun_OT_A). Bulletins page ?page_id=262 shows the newest bulletin image first (Derriaghy_Bulletin_6_Dec.png, 1714px). Names vary week to week; scrape newest."
+        ],
+        "do_not": [
+          "Do not pin a dated image URL."
+        ],
+        "recorded_date": "2026-12-06"
       },
       "bulletin_format": "image",
       "learned_pattern": "image_bulletin",
@@ -14852,10 +14856,10 @@
         "notes": "One.com WordPress \u2014 TLS ~0.6s but domcontentloaded often exceeds 60s; harvest uses commit navigation. Plan ~2\u20133 min per run."
       },
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Invalid image content for bulletin conversion: https://derriaghycatholicparish.com/wp-content/uploads/2026/09/Bulletin_23rd_Sun_OT_A-724x1024.png; headful fallback: Recipe replay failed: Page.goto: net::ERR_CONNECTION_",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Invalid image content for bulletin conversion: https://derriaghycatholicparish.com/wp-content/uploads/2026/09/Bulletin_23rd_Sun_OT_A-724x1"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "derrygonnelly",
@@ -24949,14 +24953,15 @@
         "has_terminal": false,
         "operator_notes": [
           "02/12/2026: was http_scrape_newest_pdf pinned to https://www.dioceseofkerry.ie/parish/killorglin/ (stuck on one week). Now archive_pdf_with_printed_date from https://www.dioceseofkerry.ie/parish/killorglin/. The page links five undated Current-Newsletter-in-Word-October-2026-N.pdf files. Take the one whose printed heading is this Sunday.",
-          "02/10/2026: newsletter PDF is on the Kerry diocese parish card. Proved GET 200 application/pdf. Do not pin the dated filename."
+          "02/10/2026: newsletter PDF is on the Kerry diocese parish card. Proved GET 200 application/pdf. Do not pin the dated filename.",
+          "06/12/2026: Kerry's Killorglin page now also lists '5th-December-2026.pdf'; added '-2026.pdf'. Scraper finds it, but the printed-date check refused it for 2026-12-06 (heading not this Sunday / maybe not Killorglin's). Guard kept; check the PDF's heading before trusting it."
         ],
         "do_not": [
           "Do not pin the dated PDF.",
           "Do not use the diocese Facebook page as this parish link.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-12-02"
+        "recorded_date": "2026-12-06"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "saved_archive_pdf_with_printed_date",
@@ -35875,10 +35880,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Page.goto: Timeout 90000ms exceeded.\nCall log:\n  - navigating to \"https://www.saintmalachysparish.com/\", waiting until \"domcontentloaded\"\n",
-      "suggested_action": "verify_autofix",
-      "suggested_reason": "retry after recipe autofix"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "sallins",
