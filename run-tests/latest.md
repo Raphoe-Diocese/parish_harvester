@@ -1,14 +1,17 @@
-# Run tests — run 47585795244
+# Run tests — run 47586483373
 
-- Title: Outreach: note each parish website's condition (no https, years stale…
-- Event: push · branch main · commit 66249f44
-- Started: 2026-12-06T00:04:37Z · updated: 2026-12-06T00:07:30Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47585795244
+- Title: Outreach: drop school/template addresses (also from rows already foun…
+- Event: push · branch main · commit 1de28e9d
+- Started: 2026-12-06T00:12:09Z · updated: 2026-12-06T00:12:59Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47586483373
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
+- **failure**: The operation was canceled.
