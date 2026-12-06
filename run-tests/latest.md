@@ -1,10 +1,10 @@
-# Run tests — run 47691887480
+# Run tests — run 47692379531
 
-- Title: GAMEPLAN: refreshed 06/12 after Sunday harvest
-- Event: push · branch main · commit 6e9af69c
-- Started: 2026-12-06T19:30:43Z · updated: 2026-12-06T19:33:25Z
+- Title: GAMEPLAN: Frank's 06/12 decisions — parishpress.ie address; no parish…
+- Event: push · branch main · commit ccb7ec8d
+- Started: 2026-12-06T19:35:23Z · updated: 2026-12-06T19:37:55Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47691887480
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47692379531
 
 ## Jobs
 
