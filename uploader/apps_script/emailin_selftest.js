@@ -110,6 +110,8 @@ assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, 'Ardara').includes('include the Ardara p
 assert.ok(!ctx.fillIn_(ctx.FOLLOW_UP_BODY, '').includes('{parish}'));
 assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, "St Mary's Parish").includes("the St Mary's parish newsletter"));
 assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, '').includes('include your parish newsletter'));
+assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, 'Ardara').startsWith('Dear Ardara Parish Office,'));
+assert.ok(ctx.fillIn_(ctx.REQUEST_BODY, '').startsWith('Dear Parish Office,'));
 const hubs = ctx.hubHosts_([{ website: 'https://www.ardaghdiocese.org/a' }, { website: 'https://ardaghdiocese.org/b' },
   { website: 'https://ardaghdiocese.org/c' }, { website: 'https://ardara.ie/' }, { website: '' }]);
 assert.ok(hubs['ardaghdiocese.org'] && !hubs['ardara.ie']);

@@ -5,32 +5,41 @@ FOLLOW_UP_BODY); keep the two in step. `{parish}` becomes the parish name.
 It asks for a one-word reply on purpose: a reply is the only reliable proof
 that a person read it (no tracking pictures — see Outreach.gs).
 
-**Subject:** Parish Press — could we receive your parish newsletter?
+**Subject:** Parish Press — your parish newsletter online, free
 
-Hello,
+Dear {parish} Parish Office,
 
-My name is Frank and I run Parish Press (www.parishpress.ie), a free,
-volunteer website where people can read this week's parish newsletters from
-all over Ireland in one place.
+My name is Frank, and I am the Digital Administrator for the Diocese of
+Raphoe. Alongside that role I run Parish Press (www.parishpress.ie), a free,
+not-for-profit website that brings this week's parish newsletters from across
+Ireland together in one place, so parishioners, visitors and families abroad
+can easily find Mass times and parish news.
 
-We would love to include the {parish} parish newsletter. If you email it out
-each week, the simplest way is to add bulletins@raphoepastoral.ie to your
-list. It then appears on your parish's page automatically, with a link back
-to your own website. There is nothing else to do and it costs nothing.
+We would love to include the {parish} parish newsletter. If you already email
+it out each week, simply add bulletins@raphoepastoral.ie to your list. Your
+newsletter will then be published automatically each week on a dedicated page
+for your parish, free of charge, with a link to your own website if you have one.
 
-Could you reply with a quick "yes" or "no thanks", just so I know this
-reached the right person? If you would rather not be included, that's no
-problem at all and I won't trouble you again.
+If your parish doesn't have a website, or you would like advice on keeping
+your current one secure and up to date, I'd be glad to help. Just mention it
+in your reply.
 
-Thank you for all you do for the parish,
+Could you reply with a quick "yes" or "no thanks", so I know this has reached
+the right person? If you'd like a gentle reminder on a Friday when your
+newsletter hasn't arrived, just add "remind me". And if you'd prefer not to
+take part, that's absolutely fine and I won't contact you again.
+
+With thanks for all you do for the parish,
+
 Frank
+Digital Administrator, Diocese of Raphoe
 Parish Press · www.parishpress.ie
 
 ---
 
 ## One follow-up, only to parishes that did not reply (interval: Frank to agree; default 14 days)
 
-**Subject:** Re: Parish Press — could we receive your parish newsletter?
+**Subject:** Re: Parish Press — your parish newsletter online, free
 
 Hello again,
 
