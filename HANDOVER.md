@@ -301,6 +301,21 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 06/12/2026 22:25 — Frank's finds: 4 more parishes fixed and test-harvested ok
+
+- **Monasterboice** (Frank: www.monasterboiceparish.com/bulletins) — JavaScript app, PDFs on public Supabase storage
+  named YYYY-MM-DD-…; browser recipe (newest dated PDF link). ✅ test harvest.
+- **Celbridge** (Frank: celbridgeparish.ie/newsletter) — same platform, signed links that expire (never pin);
+  browser recipe; evidence row repointed. ✅.
+- **Killorglin** — Kerry page's Newsletter tab dates it by the Saturday (5th December); switched from
+  archive_pdf_with_printed_date to http_scrape_newest_pdf. ✅.
+- **Dungannon** (Frank: news.html?bc=News) — two-week bulletin titled 'Parish Bulletin ^ & 13 December 2026'.
+  Two engine fixes: link-text dates now compete with slug dates (an old dated slug won before), and a repeated
+  link keeps its title text instead of the first empty picture link; `&amp;` unescaped. ✅ (prints the post, 4 images).
+- Refused once and not to retry: reading a site's Supabase API key from its scripts to list storage directly.
+- Magherafelt confirmed merely late (newest 29/11) — off the needs_frank list. Greenhills' page still shows 22/11.
+- Lesson (Frank): search "<parish> bulletin" first before calling anything stuck.
+
 ### 06/12/2026 22:00 — extension showed no parishes: status file over 1 MB (fixed)
 
 - Cause: `parishes/parish_status.json` passed 1 MB with the 14:56 harvest (1,150,085 bytes; 1,034,634 at 01:41).
