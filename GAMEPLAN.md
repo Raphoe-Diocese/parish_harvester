@@ -8,11 +8,27 @@ evening re-run). 1,276 parishes on the list; 801 not found this week. Email-in w
 been sent to any parish.** Frank's rule stands: nothing goes out without his say-so.
 
 ### 1. Frank decides (nothing moves on these until he does)
+
+**Decided 06/12/2026 19:40 (Frank):**
+- D1 → **bulletins@parishpress.ie**, in its own Parish Press account. Frank: create a free Gmail for Parish Press
+  and say who the parishpress.ie registrar is; Claude then moves the email-in and outreach scripts there and sets
+  up forwarding + the sending record (SPF). EMAIL_ADDRESS in EmailIn.gs is the one-line switch.
+- **No emails to parishes until the second week of January 2027** — sending, pilot size and reminder pattern
+  are all decided then. Put on the January list below. The mailing list stays private and unsent.
+- Sample parish pages: not answered → built with plain photo placeholders and **no priests' names** until
+  Frank says otherwise.
+
+### January 2027 (week of 11/01) — outreach decisions
+- Pilot or full send (344 addresses found 06/12; refresh the list first — run findParishEmails again).
+- Follow-up interval (14 or 21 days) and "remind me" Friday reminders.
+- Website safety note (D4) — separate week from the request.
+- Charleville recipe → /newsletters-2027/.
+
 | # | Decision | Recommendation |
 |---|---|---|
 | D1 | Which address parishes add | Parish Press's own: bulletins@parishpress.ie in a separate free Parish Press Google account (solves "two hats"; diocesan Workspace no longer involved). Decide **before** the first send — changing later means asking parishes twice. |
-| D2 | First send | Pilot ~30 parishes (Raphoe, Derry, Clogher) now; the rest early January (December is the offices' busiest month). |
-| D3 | Follow-up | One follow-up after 14 days to non-repliers; Friday reminders only for parishes that reply "remind me". |
+| D2 | First send | **Deferred to week of 11/01/2027 (Frank).** |
+| D3 | Follow-up | **Deferred to week of 11/01/2027 (Frank).** |
 | D4 | Website safety note | 27 missing parishes (59 overall) show real risk signs. Separate email, different week (uploader/SECURITY_ADVICE_DRAFT.md). |
 | D5 | Paid parish-website service | Tell the diocese before launch; run it under its own name; parish owns its .ie. Pricing never in the first email. |
 
