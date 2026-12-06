@@ -1,10 +1,10 @@
-# Run tests — run 47707885139
+# Run tests — run 47708473575
 
-- Title: Dungannon: News page + link-text dates compete with slug dates (&amp;…
-- Event: push · branch main · commit 0c861c66
-- Started: 2026-12-06T22:05:16Z · updated: 2026-12-06T22:08:08Z
+- Title: fetch-check: Dungannon rerun with link-text fix
+- Event: push · branch main · commit b8b85364
+- Started: 2026-12-06T22:10:47Z · updated: 2026-12-06T22:13:43Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47707885139
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47708473575
 
 ## Jobs
 
