@@ -382,7 +382,13 @@ def _resolve_conflicts_for(
             mine = _load_json_file(mine_path) if mine_path else {}
             merged = merge_parish_rows_file(path, upstream, mine, row_keys)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(json.dumps(merged, indent=2), encoding="utf-8")
+            # parish_status.json stays compact: over 1 MB GitHub's contents API returns no
+            # content and the extension shows no parishes (06/12/2026).
+            compact = str(path).replace("\\", "/").endswith("parish_status.json")
+            dest.write_text(
+                json.dumps(merged, separators=(",", ":")) if compact else json.dumps(merged, indent=2),
+                encoding="utf-8",
+            )
         elif snap_file is not None and snap_file.is_file():
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(snap_file, dest)

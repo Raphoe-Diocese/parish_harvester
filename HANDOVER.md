@@ -301,6 +301,16 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 06/12/2026 22:00 — extension showed no parishes: status file over 1 MB (fixed)
+
+- Cause: `parishes/parish_status.json` passed 1 MB with the 14:56 harvest (1,150,085 bytes; 1,034,634 at 01:41).
+  Over 1 MB GitHub's contents API returns empty content, so the extension's Problems (and its refresh) failed —
+  not the PAT, not the needs_frank change (that shrank the file slightly).
+- Fixes: (1) the file is now written compact (862 KB) by `write_parish_status`, `apply_slice_missing`,
+  `mega_pdf_git` merge and `date_saved_bulletins.py` — works for the extension Frank has now; test guards < 1 MB.
+  (2) Extension 1.61.55/1.61.56: content-less API answers fall back to the raw file; reading never needs the PAT
+  (raw public files when no key, refused key or rate limit); the key is only for sending.
+
 ### 06/12/2026 21:20 — Problems tab = only parishes Claude is stuck on (Frank)
 
 - Frank: show him only "the really hard ones ... the ones you're banging your head against", not stale parishes a

@@ -719,7 +719,7 @@ def apply_slice_missing(
             changed = True
     if changed:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        path.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     return data
 
 
@@ -747,5 +747,7 @@ def write_parish_status(
         previous_status=previous if isinstance(previous, dict) else {},
     )
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(status, indent=2), encoding="utf-8")
+    # Compact (06/12/2026): with indent=2 the file passed 1 MB and GitHub's contents API
+    # then returns no content, so the extension (≤1.61.54) showed no parishes.
+    output_path.write_text(json.dumps(status, separators=(",", ":")), encoding="utf-8")
     return status

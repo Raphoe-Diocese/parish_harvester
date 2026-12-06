@@ -135,7 +135,7 @@ def apply_saved_dates(
         if key not in dated_keys:
             _record(key, found, way)
     if status_changed:
-        status_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        status_path.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")  # compact: under 1 MB
     on_sunday = sum(1 for item in rows if item["uk"] == format_uk_date(target.isoformat()))
     return {
         "dated": len(rows),

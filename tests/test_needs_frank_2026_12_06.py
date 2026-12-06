@@ -35,3 +35,12 @@ def test_repo_list_is_short_and_real():
     assert 0 < len(keys) <= 40
     status = json.loads((root / "parishes/parish_status.json").read_text(encoding="utf-8"))["parishes"]
     assert keys <= set(status), keys - set(status)
+
+
+def test_status_file_stays_under_github_1mb_limit():
+    """Over 1 MB GitHub's contents API returns no content and the extension shows nothing."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    assert (root / "parishes/parish_status.json").stat().st_size < 1_000_000
+    for rel in ("harvester/parish_status.py", "harvester/mega_pdf_git.py", "scripts/date_saved_bulletins.py"):
+        assert 'separators=(",", ":")' in (root / rel).read_text(encoding="utf-8"), rel
