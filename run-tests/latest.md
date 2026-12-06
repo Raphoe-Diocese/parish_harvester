@@ -1,17 +1,14 @@
-# Run tests — run 47682943465
+# Run tests — run 47683096005
 
-- Title: Keep duplicate_of recipes off when a scan proves a file; re-skip Acho…
-- Event: push · branch main · commit c5992036
-- Started: 2026-12-06T18:04:15Z · updated: 2026-12-06T18:05:46Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47682943465
+- Title: Handover: Sunday 06/12 harvest report
+- Event: push · branch main · commit ed72cc1b
+- Started: 2026-12-06T18:05:41Z · updated: 2026-12-06T18:08:30Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47683096005
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
