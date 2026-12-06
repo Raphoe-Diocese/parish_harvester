@@ -301,6 +301,18 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 06/12/2026 21:20 — Problems tab = only parishes Claude is stuck on (Frank)
+
+- Frank: show him only "the really hard ones ... the ones you're banging your head against", not stale parishes a
+  volunteer will update. New `parishes/needs_frank.json` ({key: why}). When it exists, `parish_status.py`
+  (`_apply_needs_frank`) makes ONLY those parishes actionable, and each row gets `frank_reason`; a listed parish
+  drops off by itself once it is ok. Delete the file to go back to the old rule.
+- 15 on the list now: magherafelt, dungannon, monasterboice, ederney, stmarysbelfast, killorglin,
+  stmarysportglenone, threepatrons, iskaheenparish, lucansouth, celbridge, ardboe, bandon, kiltulla, fohenagh.
+  Not listed on purpose: stale-but-working parishes (138), kandle.ie's 27 unchanged files, Clonfert stale cards.
+- Extension 1.61.54 shows "Claude is stuck: <why>" first. **Claude: add a parish only after real tries fail;
+  remove it if you fix it.**
+
 ### 06/12/2026 20:30 — failing-parish fixes after the Sunday harvest
 
 - **Fixed and live-harvested 06/12:** Derriaghy (was pinned to a September image → `http_scrape_newest_images` on
