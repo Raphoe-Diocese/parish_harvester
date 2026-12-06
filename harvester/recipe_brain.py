@@ -1439,6 +1439,10 @@ def _unskip_recipe(recipe: dict[str, Any], *, site_type: str, start_url: str, no
         return
     path = Path(recipe["_path"])
     data = json.loads(path.read_text(encoding="utf-8"))
+    # A copy of another parish's recipe stays off: the real parish harvests it
+    # (Achonry's Cloghan-Banagher copy was switched back on by the 06/12 scan).
+    if recipe.get("duplicate_of") or data.get("duplicate_of"):
+        return
     data["skip"] = False
     data.pop("reason", None)
     if data.get("status") == "inactive":
