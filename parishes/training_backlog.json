@@ -2,11 +2,12 @@
   "generated_at": "2026-12-06",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 473,
+    "downloaded": 475,
     "html_links": 0,
     "skipped": 333,
     "failed": 392,
-    "stale_rejected": 135
+    "stale_rejected": 133,
+    "duplicate_page_rejected": 3
   },
   "action_counts": {
     "ok": 565,
@@ -26401,22 +26402,30 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/kimmagemanor.json",
       "recipe": {
-        "start_url": "https://www.kimmagemanorparish.com",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
+        "start_url": "https://mcn.live/Camera/holy-spirit-parish-church-kimmage",
+        "site_type": "mcn_live_parish_page",
+        "playbook_type": "mcn_pdf_near_camera",
         "status": "inactive",
-        "skip": true,
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
+        "has_terminal": true,
+        "operator_notes": [
+          "06/12/2026: MCN sweep \u2014 Holy Spirit Parish Church, Kimmage, Dublin 12 (MCN church 42) uploads its weekly newsletter ('29th Nov Newsletter'). kimmagemanorparish.com had no weekly file."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-06"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
-      "host_profile": null,
+      "host_profile": {
+        "navigation_timeout_ms": 90000,
+        "wait_after_load_ms": 8000,
+        "total_timeout_s": 180,
+        "navigation_wait_until": "commit",
+        "notes": "MCN.live parish page \u2014 bulletin PDF link renders in JS beside the camera panel; scrape a[href*='.pdf'] after load."
+      },
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
