@@ -1,10 +1,10 @@
-# Run tests — run 47705850458
+# Run tests — run 47706459502
 
-- Title: parish_status.json written compact (was over GitHub's 1 MB contents l…
-- Event: push · branch main · commit 44d90adb
-- Started: 2026-12-06T21:45:26Z · updated: 2026-12-06T21:48:24Z
+- Title: fetch-check: Monasterboice /bulletins (Frank's link) [06/12]
+- Event: push · branch main · commit 71a08c8f
+- Started: 2026-12-06T21:51:26Z · updated: 2026-12-06T21:54:14Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47705850458
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47706459502
 
 ## Jobs
 
