@@ -1,17 +1,14 @@
-# Run tests — run 47694132802
+# Run tests — run 47694336868
 
-- Title: fetch-check: replay 06/12
-- Event: push · branch main · commit 3bb08c21
-- Started: 2026-12-06T19:52:51Z · updated: 2026-12-06T19:55:12Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47694132802
+- Title: Killorglin: note the 06/12 printed-date refusal
+- Event: push · branch main · commit b16ee000
+- Started: 2026-12-06T19:54:56Z · updated: 2026-12-06T19:57:40Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47694336868
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
