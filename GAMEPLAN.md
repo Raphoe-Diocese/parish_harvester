@@ -1,5 +1,41 @@
 # Game plan
 
+## Refreshed 06/12/2026 (Claude, after the Sunday harvest — Frank: "re-run the game plan")
+
+**Where we are:** 456 parishes published this week (Sunday run 454 vs ≈382 last Sunday; Clonfert 14/24 after the
+evening re-run). 1,276 parishes on the list; 801 not found this week. Email-in works end to end (test saved
+06/12 01:32). Mailing list built privately: 344 of the 801 missing parishes have a checked address. **Nothing has
+been sent to any parish.** Frank's rule stands: nothing goes out without his say-so.
+
+### 1. Frank decides (nothing moves on these until he does)
+| # | Decision | Recommendation |
+|---|---|---|
+| D1 | Which address parishes add | Parish Press's own: bulletins@parishpress.ie in a separate free Parish Press Google account (solves "two hats"; diocesan Workspace no longer involved). Decide **before** the first send — changing later means asking parishes twice. |
+| D2 | First send | Pilot ~30 parishes (Raphoe, Derry, Clogher) now; the rest early January (December is the offices' busiest month). |
+| D3 | Follow-up | One follow-up after 14 days to non-repliers; Friday reminders only for parishes that reply "remind me". |
+| D4 | Website safety note | 27 missing parishes (59 overall) show real risk signs. Separate email, different week (uploader/SECURITY_ADVICE_DRAFT.md). |
+| D5 | Paid parish-website service | Tell the diocese before launch; run it under its own name; parish owns its .ie. Pricing never in the first email. |
+
+### 2. Claude does now (no approval needed — find first)
+1. **Recipes still failing this week:** Clonfert's last 10 (Kiltulla, Fohenagh & Killure, the stale cards),
+   Melmount (17 pages — supplement?), Monasterboice (yearless slug), Dungannon, Cong-Cross-the-Neale,
+   Killorglin, Derriaghy, Magherafelt (crash). Prove each on GitHub before calling it done.
+2. **The hard core:** the ~370 missing parishes with no website (180) or no findable address (193) —
+   diocesan directory pages for addresses and newsletter links; Facebook-only parishes stay parked.
+3. **Generated parish pages (F) — prototype.** Frank's parishpress.net pages (Kilmacrenan, Pobal Chríost Rí,
+   Iniskeel) are the model: welcome, newsletter, Mass times per church, gallery, sacraments, information,
+   contact/map. Weekly parts come from the newsletter; fixed parts from the diocese directory. Build three for
+   parishes with no website, shown to Frank only. Needs from Frank: photos, and whether to show priests' names.
+4. **Repo size (C1–C3)** — was due "after 06/12 is proved": parish PDFs to the Release, stop committing PDFs.
+5. **Mega PDF split** into ≤ 20 MB parts so Dublin moves to Cloudflare too.
+6. Small dated jobs: Charleville recipe → /newsletters-2027/ in January; weekly stats meaningful from 14/12;
+   Search Console still needs the service account added as a user (Frank, 2 minutes).
+
+### 3. Parked
+Media, diaspora, QR posters, podcast — until the pilot shows what parishes say.
+
+---
+
 ## Next work — written 01/12/2026 (Claude, agreed with Frank)
 
 Do these in order. Each item says how to prove it worked. Do not tick an item
