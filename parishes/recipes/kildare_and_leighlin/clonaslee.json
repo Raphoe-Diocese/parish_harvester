@@ -2,24 +2,29 @@
   "parish_key": "clonaslee",
   "display_name": "Clonaslee",
   "diocese": "kildare_and_leighlin",
-  "recorded_date": "2026-10-18",
-  "start_url": "https://www.kandle.ie/parish/clonaslee/",
-  "site_type": "wp_json_newest_media",
+  "recorded_date": "2026-12-06",
+  "start_url": "https://clonasleeparish.ie/newsletters-2026.html",
+  "site_type": "http_scrape_newest_pdf",
   "playbook_type": "direct_download",
   "status": "active",
   "skip": false,
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.kandle.ie/parish/clonaslee/"
+      "url": "https://clonasleeparish.ie/newsletters-2026.html"
     }
   ],
   "version": 1,
   "operator_notes": [
-    "18/10/2026 Recipe Brain hub scan: proved GET 200 pdf 256000 bytes dated 17/10/2026. Do not pin https://www.kandle.ie/wp-content/uploads/2026/09/Working-Document-of-the-National-Synodal-Assembly-on-17-October-2026.pdf."
+    "18/10/2026 Recipe Brain hub scan: proved GET 200 pdf 256000 bytes dated 17/10/2026. Do not pin https://www.kandle.ie/wp-content/uploads/2026/09/Working-Document-of-the-National-Synodal-Assembly-on-17-October-2026.pdf.",
+    "06/12/2026 (found via ChurchMedia): own site clonasleeparish.ie/newsletters-2026.html lists files/Newsletter_<d>_<Mon>_2026.pdf (newest 29 Nov on 06/12). kandle.ie card was stale. Change to newsletters-2027.html in January."
   ],
   "do_not": [
     "Do not pin a dated filename.",
     "Do not harvest Facebook."
+  ],
+  "href_patterns": [
+    "Newsletter_",
+    ".pdf"
   ]
 }

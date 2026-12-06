@@ -343,28 +343,14 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertNotIn("ec73f0cc2f09497c9e8b00c82f78527a", recipe.get("example_url") or "")
         self.assertNotIn("a352bf_d2b0e355c1804e3c911420345dd28207.pdf", recipe["start_url"])
 
-    def test_togher_pins_8th_november_pdf_not_diocese_card(self) -> None:
+    def test_togher_scrapes_bulletins_listing_not_a_pin(self) -> None:
+        # 06/12/2026: the 8 Nov pin went stale for weeks; scrape the listing.
         recipe = _recipe("parishes/recipes/armagh/togher.json")
-        self._assert_wordpress_direct(
-            recipe, "bulletin-32nd-ord-a-8th-november-2026.pdf"
-        )
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
+        self.assertEqual(recipe["start_url"], "https://togherparish.com/parish-bulletins/")
+        self.assertIn("bulletin-", recipe["href_patterns"])
         self.assertFalse(recipe.get("skip"))
-        self.assertEqual(recipe.get("status"), "active")
-        self.assertIn("/2026/11/", recipe["start_url"])
-        self.assertNotIn("1st-november", recipe["start_url"])
-        self.assertNotIn("all-saints", recipe["start_url"])
-        self.assertNotIn("parish-bulletins", recipe["start_url"])
-        self.assertNotIn("familyofparishes.ie", recipe["start_url"])
-        self.assertNotIn("armagharchdiocese.org", recipe["start_url"])
-        self.assertNotEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertNotEqual(recipe["site_type"], "http_scrape_newest_pdf")
-        self.assertNotEqual(recipe["site_type"], "link_only")
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"), "https://togherparish.com"
-        )
-        verdict = check_bulletin_freshness(recipe["start_url"], date(2026, 11, 8))
-        self.assertEqual(verdict.status, "fresh")
-        self.assertEqual(verdict.extracted_date, date(2026, 11, 8))
+        self.assertNotIn(".pdf", recipe["start_url"])
 
     def test_killasser_now_harvests_fresh_archive_instead_of_8_nov_pin(self) -> None:
         # The 13 November emergency pin was valid for one week only. Killasser
