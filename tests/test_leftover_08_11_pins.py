@@ -176,7 +176,7 @@ class Leftover0811PinTests(unittest.TestCase):
         # from the home page, dated by its link text.
         recipe = _recipe("parishes/recipes/armagh/dungannon.json")
         self.assertEqual(recipe["site_type"], "http_scrape_newest_html")
-        self.assertEqual(recipe["start_url"], "http://parishofdungannon.com/")
+        self.assertEqual(recipe["start_url"], "https://parishofdungannon.com/news.html?bc=News")  # 06/12: News page has titles
         self.assertIn("parish-bulletin", recipe["post_slug_patterns"])
         self.assertNotIn("a_id=", recipe["start_url"])
         self.assertEqual(recipe["steps"][-1]["action"], "print_to_pdf")

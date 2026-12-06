@@ -4,10 +4,11 @@
   "display_name": "Killorglin",
   "diocese": "kerry",
   "start_url": "https://www.dioceseofkerry.ie/parish/killorglin/",
-  "site_type": "archive_pdf_with_printed_date",
+  "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
     "Current-Newsletter",
-    "-2026.pdf"
+    "-2026.pdf",
+    "-2027.pdf"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 180,
@@ -22,7 +23,8 @@
   "operator_notes": [
     "02/12/2026: was http_scrape_newest_pdf pinned to https://www.dioceseofkerry.ie/parish/killorglin/ (stuck on one week). Now archive_pdf_with_printed_date from https://www.dioceseofkerry.ie/parish/killorglin/. The page links five undated Current-Newsletter-in-Word-October-2026-N.pdf files. Take the one whose printed heading is this Sunday.",
     "02/10/2026: newsletter PDF is on the Kerry diocese parish card. Proved GET 200 application/pdf. Do not pin the dated filename.",
-    "06/12/2026: Kerry's Killorglin page now also lists '5th-December-2026.pdf'; added '-2026.pdf'. Scraper finds it, but the printed-date check refused it for 2026-12-06 (heading not this Sunday / maybe not Killorglin's). Guard kept; check the PDF's heading before trusting it."
+    "06/12/2026: Kerry's Killorglin page now also lists '5th-December-2026.pdf'; added '-2026.pdf'. Scraper finds it, but the printed-date check refused it for 2026-12-06 (heading not this Sunday / maybe not Killorglin's). Guard kept; check the PDF's heading before trusting it.",
+    "06/12/2026 (Frank): the Kerry page's 'Parish Newsletter' tab lists '5th December 2026' — Killorglin dates its newsletter by the Saturday, so archive_pdf_with_printed_date refused it. Switched to http_scrape_newest_pdf (fetch-check proved it picks 5th-December-2026.pdf for 06/12)."
   ],
   "do_not": [
     "Do not pin the dated PDF.",

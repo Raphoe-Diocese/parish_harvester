@@ -7,6 +7,7 @@ from concurrent.futures import TimeoutError as FuturesTimeout
 import fnmatch
 import io
 import json
+import html as html_lib
 import re
 import socket
 import ssl
@@ -2871,9 +2872,11 @@ def _newest_dated_post_url_from_listing(
     if not html or not post_slug_patterns:
         return None
     hrefs = _extract_matching_hrefs(html, base_url, post_slug_patterns)
-    scored = _score_wordpress_post_hrefs(hrefs, target_date)
-    if not scored:
-        scored = _score_post_link_texts(html, base_url, post_slug_patterns, target_date)
+    scored = list(_score_wordpress_post_hrefs(hrefs, target_date))
+    # Link-text dates too, not only when slugs give none (Dungannon 06/12/2026: one old
+    # slug 'pentecost-sunday' (June) was dated, so 'Parish Bulletin ^ & 13 December 2026'
+    # was never read). The newest wins.
+    scored += _score_post_link_texts(html, base_url, post_slug_patterns, target_date)
     if not scored:
         return None
     return max(scored)[1]
@@ -2898,7 +2901,8 @@ def _score_post_link_texts(
     """
     scored: list[tuple[date, str]] = []
     for href, text in _extract_matching_href_texts(html, base_url, post_slug_patterns):
-        text = text or ""
+        # '&amp;' in the raw anchor text hid the '&' (Dungannon 06/12/2026).
+        text = html_lib.unescape(text or "")
         found = None
         two = _TWO_SUNDAY_LABEL_RE.search(text)
         if two:

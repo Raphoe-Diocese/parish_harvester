@@ -3,7 +3,7 @@
   "parish_key": "dungannon",
   "display_name": "Dungannon (Drumglass, Killyman & Tullyniskin)",
   "diocese": "armagh",
-  "start_url": "http://parishofdungannon.com/",
+  "start_url": "https://parishofdungannon.com/news.html?bc=News",
   "site_type": "http_scrape_newest_html",
   "playbook_type": "html_text_bulletin",
   "status": "active",
@@ -11,12 +11,12 @@
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-12-05",
+  "recorded_date": "2026-12-06",
   "example_url": "https://parishofdungannon.com/parish-bulletin----november-.html?a_id=903",
   "steps": [
     {
       "action": "goto",
-      "url": "http://parishofdungannon.com/"
+      "url": "https://parishofdungannon.com/news.html?bc=News"
     },
     {
       "action": "print_to_pdf",
@@ -25,7 +25,8 @@
   ],
   "operator_notes": [
     "13/11/2026 leftover: harvest saved the Armagh diocese card. Own-site post Parish Bulletin 8 & 15 November 2026, a_id=903, published 06/11/2026. GET 200 text/html. Page title Parish Bulletin 8 & 15 November 2026. Sheet images on the page: imagews id=1448 front page reads Sunday 8 November & Sunday 15 November 2026, Parish of Dungannon, Drumglass, Killyman & Tullyniskin. Further pages 1450-1452 are the rest of this fortnightly sheet (Mass times, November List of the Dead). Decorative imagews id=1443 is only a Parish Bulletin graphic, not the dated sheet. Pin wordpress + print_to_pdf skip_listing_nav of a_id=903 so the images print. Do not open Bulletin.html listing or armagharchdiocese.org.",
-    "05/12/2026: was pinned to a_id=903 (8 & 15 November). The home page lists each post 'Parish Bulletin 22 & 29 November 2026' (URL has no date, a_id=904/905…); the post picker now reads the link text, a two-Sunday paper counting from its first Sunday. Print the newest; do not pin."
+    "05/12/2026: was pinned to a_id=903 (8 & 15 November). The home page lists each post 'Parish Bulletin 22 & 29 November 2026' (URL has no date, a_id=904/905…); the post picker now reads the link text, a two-Sunday paper counting from its first Sunday. Print the newest; do not pin.",
+    "06/12/2026 (Frank): read the News page (titles like 'Parish Bulletin ^ & 13 December 2026' — two-week bulletin, 4 page images in the post). Homepage links carry no titles."
   ],
   "do_not": [
     "Do not set start_url to http://parishofdungannon.com or Bulletin.html — that listing also has 23 October.",
