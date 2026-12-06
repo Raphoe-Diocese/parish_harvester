@@ -463,6 +463,8 @@ function _pdAuthHeader(pat) {
   return p.startsWith("github_pat_") ? `Bearer ${p}` : `token ${p}`;
 }
 
+let _pdPatLooksExpired = false;
+
 async function _pdGhFetch(path) {
   const cfg = await _pdGetGithubConfig();
   if (!cfg) throw new Error("GitHub PAT or repo not configured.");
@@ -481,10 +483,26 @@ async function _pdGhFetch(path) {
         "Cache-Control": "no-cache",
       },
     });
-    if (resp.status === 404) throw new Error(`File not found: ${path}`);
-    if (!resp.ok) throw new Error(`GitHub ${resp.status}: ${resp.statusText}`);
-    const data = await resp.json();
-    return { content: _pdDecodeGithubContent(data), sha: data.sha };
+    let okResp = resp;
+    if (resp.status === 401) {
+      // Expired/revoked PAT: the repo is public, so read it without the token.
+      okResp = await fetch(apiUrl, {
+        cache: "no-store",
+        signal: controller.signal,
+        headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+      });
+      _pdPatLooksExpired = true;
+    }
+    if (okResp.status === 404) throw new Error(`File not found: ${path}`);
+    if (!okResp.ok) throw new Error(`GitHub ${okResp.status}: ${okResp.statusText}`);
+    const data = await okResp.json();
+    let content = _pdDecodeGithubContent(data);
+    // Files over 1 MB come back with no content from the contents API: read the raw file.
+    if (!content && data.download_url && Number(data.size || 0) > 0) {
+      const raw = await fetch(data.download_url, { cache: "no-store", signal: controller.signal });
+      if (raw.ok) content = await raw.text();
+    }
+    return { content, sha: data.sha };
   } catch (err) {
     if (err?.name === "AbortError") {
       throw new Error(`Timed out loading ${path} from GitHub.`);
@@ -2436,6 +2454,9 @@ async function loadProblemsDashboard() {
       hint.textContent = parts.join(" · ") + ".";
     }
     _problemsSetRefreshedLine(parishStatus);
+    if (_pdPatLooksExpired && hint) {
+      hint.textContent = "⚠ GitHub refused your key (PAT) — reading the public repo instead. Renew it in Directory → GitHub Settings before sending recipes. " + hint.textContent;
+    }
     await _problemsRenderRows(visible);
   } catch (_e) {
     if (warning) warning.style.display = "block";

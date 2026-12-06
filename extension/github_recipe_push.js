@@ -97,12 +97,20 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      return await fetch(url, {
+      const resp = await fetch(url, {
         cache: "no-store",
         ...init,
         headers,
         signal: controller.signal,
       });
+      // Expired/revoked PAT (06/12/2026): the repo is public, so reads still work
+      // without it. Only GET requests are retried; pushes still need a valid PAT.
+      const method = String(init?.method || "GET").toUpperCase();
+      if (resp.status === 401 && method === "GET" && headers && headers.Authorization) {
+        const { Authorization: _drop, ...anon } = headers;
+        return await fetch(url, { cache: "no-store", ...init, headers: anon, signal: controller.signal });
+      }
+      return resp;
     } catch (err) {
       if (err && err.name === "AbortError") {
         throw new Error(`GitHub timed out after ${Math.round(timeoutMs / 1000)}s`);
@@ -557,7 +565,10 @@
         );
         if (resp.ok) {
           const data = await resp.json();
-          return attachStatusFetchMeta(JSON.parse(decodeGithubContent(data.content) || "{}"), commit);
+          // GitHub sends no content for files over 1 MB (parish_status.json passed 1 MB on
+          // 06/12/2026): fall through to the raw download at the same commit.
+          const text = decodeGithubContent(data.content);
+          if (text) return attachStatusFetchMeta(JSON.parse(text), commit);
         }
       } catch (_e) {
         // fall through to raw at the same commit
