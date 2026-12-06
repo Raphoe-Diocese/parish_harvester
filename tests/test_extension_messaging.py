@@ -164,7 +164,8 @@ class ExtensionMessagingTests(unittest.TestCase):
         self.assertIn("Long bulletin — allow extra pages", content)
         self.assertIn("previousTestedAt", push)
         self.assertIn("commits?path=", push)
-        self.assertIn("if (!ref) return null", push)
+        # 06/12/2026: no commit answer (no/refused key, rate limit) reads main — public repo.
+        self.assertIn("const ref = commit?.sha || \"main\"", push)
         self.assertIn("timedOut: true", push)
         self.assertIn("formatUkDateFromIso", push)
         self.assertNotIn("_problemsDeadPollRemoved", sidepanel)
