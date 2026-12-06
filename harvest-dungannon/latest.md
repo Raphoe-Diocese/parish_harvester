@@ -1,10 +1,10 @@
-# Harvest dungannon — run 47707883683
+# Harvest dungannon — run 47709191699
 
 - Title: Harvest dungannon
-- Event: workflow_dispatch · branch main · commit 0c861c66
-- Started: 2026-12-06T22:05:16Z · updated: 2026-12-06T22:09:36Z
+- Event: workflow_dispatch · branch main · commit 1d6ceff9
+- Started: 2026-12-06T22:17:38Z · updated: 2026-12-06T22:21:37Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47707883683
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47709191699
 
 ## Jobs
 
