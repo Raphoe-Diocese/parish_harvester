@@ -10,8 +10,8 @@
   },
   "action_counts": {
     "ok": 564,
-    "investigate": 35,
-    "skip": 702,
+    "investigate": 36,
+    "skip": 701,
     "mark_inactive": 13,
     "retrain_image": 1,
     "retrain": 2
@@ -10789,27 +10789,32 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/celbridge.json",
       "recipe": {
-        "start_url": "https://celbridgeparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://celbridgeparish.ie/newsletter",
+        "site_type": "",
+        "playbook_type": "",
+        "status": "",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
-        "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "step_count": 3,
+        "click_count": 1,
+        "has_terminal": true,
+        "operator_notes": [
+          "06/12/2026 (Frank found it by searching 'Celbridge bulletin'): celbridgeparish.ie/newsletter is a JavaScript app. In a browser it lists Supabase signed links named by date (december-6th-2026.pdf). The ?token= expires in ~7 days and changes per visit \u2014 never pin it; open the page in a browser each week."
+        ],
+        "do_not": [
+          "Do not pin a signed Supabase URL (token expires).",
+          "Do not query the site's Supabase API with its key."
+        ],
+        "recorded_date": "2026-12-06"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "chapelizod",
@@ -30348,10 +30353,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: HTTP-scrape listing https://monasterboiceparish.com/parish-bulletin/ \u2014 no dated bulletin PDF matching ['uploads/', 'bulletin', '.pdf'] (not a selector problem; parish may not have posted)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: HTTP-scrape listing https://monasterboiceparish.com/parish-bulletin/ \u2014 no dated bulletin PDF matching ['uploads/', 'bulletin', '.pdf'] (no"
     },
     {
       "parish_key": "monasterevin",
