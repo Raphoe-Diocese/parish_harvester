@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T08:29:49.169025+00:00",
+  "generated_at": "2026-12-06T09:32:12.657359+00:00",
   "target_date": "2026-12-06",
   "total_unresolved_leads": 1186,
-  "window_start": 900,
+  "window_start": 0,
   "rows": [
     {
       "parish": "ardaghcarrickerry",
@@ -1955,8 +1955,7 @@
       "status_hint": "failed",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "unreachable_or_too_large",
-      "fetch_error": "dns"
+      "reason": "not_html"
     },
     {
       "parish": "threepatrons",
@@ -3632,8 +3631,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "dns"
     },
     {
       "parish": "clonskeagh",
@@ -8438,14 +8437,14 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "candidate_verified_masthead",
+      "found_by": "scanner",
+      "found_on": "https://donorerossnareeparish.com/parish-newsletter/",
       "document_url": "https://donorerossnareeparish.com/wp-content/uploads/2026/12/donore-newsletter-6th-december-2026.pdf",
       "file_kind": "pdf",
-      "bytes": 544904,
       "issue_date": "2026-12-06",
+      "bytes": 544904,
       "masthead_verified": true,
-      "found_by": "site_discovery:wordpress_media",
-      "found_on": "https://donorerossnareeparish.com/wp-json/wp/v2/media?search=newsletter&per_page=20&orderby=date&order=desc&_fields=source_url,title,date,mime_type",
-      "reason": "Harvest site search found a PDF with the target-Sunday masthead; parish identity still needs harvest check"
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
     },
     {
       "parish": "drumcliffe",
@@ -8475,8 +8474,8 @@
       "bytes": 489407,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
-      "found_on": "https://duleekbellewstownparish.com/parish-newsletter-06-12-2026/",
+      "found_by": "site_discovery:wordpress_media",
+      "found_on": "https://duleekbellewstownparish.com/wp-json/wp/v2/media?search=newsletter&per_page=20&orderby=date&order=desc&_fields=source_url,title,date,mime_type",
       "reason": "Harvest site search found a PDF with the target-Sunday masthead; parish identity still needs harvest check"
     },
     {
@@ -8831,7 +8830,7 @@
       "bytes": 165614,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://www.clarecastleballyeaparish.ie/newsletter/"
     },
     {
@@ -8926,7 +8925,7 @@
       "bytes": 2251758,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://www.kilrushparish.com/newsletter/"
     },
     {
@@ -9569,8 +9568,16 @@
       "seed": "https://dkrparish.ie/wp-content/uploads/2026/11/Newsletter-2026-11-29.pdf",
       "status_hint": "stale_rejected",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "stale_pdf_and_website_unreachable"
+      "verdict": "candidate_verified_bytes_and_link_date",
+      "reason": "Document signature and link date verified; image-only or unreadable masthead needs OCR and parish identity check",
+      "fallback_website": "https://dkrparish.ie/",
+      "found_by": "scanner",
+      "found_on": "https://dkrparish.ie/useful-links/newsletters/",
+      "document_url": "https://dkrparish.ie/wp-content/uploads/2026/12/Newsletter-2026-12-06.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-06",
+      "bytes": 392434,
+      "masthead_verified": false
     },
     {
       "parish": "adare",
@@ -9624,7 +9631,7 @@
       "bytes": 338180,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://www.ourladyoftherosaryparishlimerick.ie/newsletters/"
     },
     {
@@ -9641,7 +9648,7 @@
       "bytes": 288581,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://stjosephsparish.ie/newsletter/"
     },
     {
@@ -9682,10 +9689,13 @@
       "seed": "https://www.balynaparish.ie/current-newsletter/",
       "status_hint": "stale_rejected",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "fallback_website": "https://www.balynaparish.ie/",
-      "candidate_links": 1
+      "verdict": "candidate_verified_masthead",
+      "document_url": "https://www.balynaparish.ie/wp-content/uploads/2026/12/2nd-Sunday-of-Advent-2026.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-06",
+      "masthead_verified": true,
+      "bytes": 441021,
+      "reason": "Direct PDF has target-Sunday masthead; parish identity still needs checking"
     },
     {
       "parish": "borris",
@@ -10585,10 +10595,16 @@
       "seed": "https://parishofkilleeshil.com/wp-content/uploads/2026/12/Bulletin-November-29th.pdf",
       "status_hint": "stale_rejected",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
+      "verdict": "candidate_verified_masthead",
+      "reason": "Harvest site search found a PDF with the target-Sunday masthead; parish identity still needs harvest check",
       "fallback_website": "https://parishofkilleeshil.com/",
-      "candidate_links": 0
+      "document_url": "https://parishofkilleeshil.com/wp-content/uploads/2026/12/Bulletin-December-6th.pdf",
+      "file_kind": "pdf",
+      "bytes": 905690,
+      "issue_date": "2026-12-06",
+      "masthead_verified": true,
+      "found_by": "site_discovery:wordpress_media",
+      "found_on": "https://parishofkilleeshil.com/wp-json/wp/v2/media?search=bulletin&per_page=20&orderby=date&order=desc&_fields=source_url,title,date,mime_type"
     },
     {
       "parish": "middlekilleavy",
@@ -10760,7 +10776,7 @@
       "bytes": 299316,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://kilmyshallparish.com/?page_id=3115"
     },
     {
@@ -11841,7 +11857,7 @@
       "bytes": 739944,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://www.rathdowneyparish.ie/newsletter/"
     },
     {
@@ -11929,7 +11945,7 @@
       "bytes": 1885150,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://www.stmantan.ie/newsletters/parish/wicklow_rathnew/"
     },
     {
@@ -11990,10 +12006,16 @@
       "seed": "https://assumptionballyfermot.ie/wp-content/uploads/2026/11/Sunday-Message-First-Sunday-in-Advent-29-November-2026-A4-Double.pdf",
       "status_hint": "stale_rejected",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
+      "verdict": "candidate_verified_masthead",
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check",
       "fallback_website": "https://assumptionballyfermot.ie/",
-      "candidate_links": 3
+      "found_by": "scanner",
+      "found_on": "https://assumptionballyfermot.ie/newsletter-current-week/",
+      "document_url": "https://assumptionballyfermot.ie/wp-content/uploads/2026/12/LOOK-6-Dec-2026-2nd-Sunday-of-Advent.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-06",
+      "bytes": 2190609,
+      "masthead_verified": true
     },
     {
       "parish": "ballygall",
@@ -12083,7 +12105,7 @@
       "bytes": 788363,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://www.blanchardstownparish.ie/newsletters/"
     },
     {
@@ -12147,10 +12169,16 @@
       "seed": "https://www.castleknockparish.ie/wp-content/uploads/2026/11/2026-11-29.pdf",
       "status_hint": "stale_rejected",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
+      "verdict": "candidate_verified_bytes_and_link_date",
+      "reason": "Document signature and link date verified; image-only or unreadable masthead needs OCR and parish identity check",
       "fallback_website": "https://www.castleknockparish.ie/",
-      "candidate_links": 0
+      "found_by": "scanner",
+      "found_on": "https://www.castleknockparish.ie/newsletters/",
+      "document_url": "https://www.castleknockparish.ie/wp-content/uploads/newsletters/2026/12/2026-12-06.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-06",
+      "bytes": 198473,
+      "masthead_verified": false
     },
     {
       "parish": "clondalkin",
@@ -12250,7 +12278,7 @@
       "bytes": 362920,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://stbenedicts-stmonicas.ie/newsletter/"
     },
     {
@@ -12292,10 +12320,10 @@
       "fallback_website": "https://foxrockparish.ie/",
       "found_by": "scanner",
       "found_on": "https://foxrockparish.ie/",
-      "document_url": "https://foxrockparish.ie/wp-content/uploads/2026/12/01-7244a402c5d8.pdf",
-      "file_kind": "pdf",
+      "document_url": "https://foxrockparish.ie/wp-content/uploads/2026/12/01-7244a402c5d8.png",
+      "file_kind": "png",
       "issue_date": "2026-12-06",
-      "bytes": 1122984,
+      "bytes": 392682,
       "masthead_verified": false
     },
     {
@@ -12358,7 +12386,7 @@
       "bytes": 1885150,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://www.stmantan.ie/newsletters/parish/wicklow_rathnew/"
     },
     {
@@ -12503,7 +12531,7 @@
       "bytes": 1073202,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://www.narraghmoreandmoone.ie/newsletter/"
     },
     {
@@ -12627,7 +12655,7 @@
       "bytes": 1885150,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://www.stmantan.ie/newsletters/parish/wicklow_rathnew/"
     },
     {
@@ -13320,15 +13348,15 @@
     }
   ],
   "summary": {
-    "probed": 286,
-    "verified_candidate_links": 48,
-    "not_verified": 238,
+    "probed": 900,
+    "verified_candidate_links": 175,
+    "not_verified": 725,
     "probe_exceptions": 0,
-    "requires_masthead_check": 21,
-    "masthead_verified": 27,
+    "requires_masthead_check": 55,
+    "masthead_verified": 120,
     "total_checked_this_week": 1206,
-    "total_verified_links_this_week": 219,
-    "total_masthead_verified_this_week": 145,
+    "total_verified_links_this_week": 224,
+    "total_masthead_verified_this_week": 148,
     "total_candidates_needing_identity_review": 1
   }
 }
