@@ -1,34 +1,42 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "monasterboice",
   "display_name": "Monasterboice (Tenure)",
   "diocese": "armagh",
-  "start_url": "https://monasterboiceparish.com/parish-bulletin/",
-  "site_type": "http_scrape_newest_pdf",
-  "href_patterns": [
-    "uploads/",
-    "bulletin",
-    ".pdf"
-  ],
-  "timeout_ms": 45000,
-  "total_timeout_s": 180,
-  "recorded_date": "2026-09-29",
-  "example_url": "https://monasterboiceparish.com/wp-content/uploads/2026/09/bulletin-26th-ord-a-27-september-2026.pdf",
+  "start_url": "https://www.monasterboiceparish.com/bulletins",
   "steps": [
     {
+      "action": "goto",
+      "url": "https://www.monasterboiceparish.com/bulletins"
+    },
+    {
+      "action": "click",
+      "selector": "a[href*='parish-media/bulletins/'][href$='.pdf']",
+      "pick_strategy": "newest_dated",
+      "fallback_selectors": [
+        "a[href*='supabase.co/storage'][href$='.pdf']",
+        "a[href$='.pdf']"
+      ]
+    },
+    {
       "action": "download",
-      "url": "https://monasterboiceparish.com/wp-content/uploads/2026/09/bulletin-26th-ord-a-27-september-2026.pdf"
+      "url_pattern": "*.pdf"
     }
   ],
-  "operator_notes": [
-    "02/12/2026: tried wp_json_newest_media (test harvest 46942268587) — media library did not give this week's issue; kept the old recipe. Scanner fallback can still rescue it weekly.",
-    "29/09/2026: bulletin-26th-ord-a-27-september-2026.pdf on parish-bulletin."
-  ],
-  "do_not": [
-    "Do not pin this week's dated filename."
-  ],
+  "timeout_ms": 60000,
+  "total_timeout_s": 240,
+  "navigation_wait_until": "networkidle",
+  "recorded_date": "2026-12-06",
+  "example_url": "https://vkuedrqdpixdzlnpskzl.supabase.co/storage/v1/object/public/parish-media/bulletins/2026-12-06-Bulletin%20__Second%20Sunday%20Of%20Advent%20__%20%206th%20December%202026.pdf",
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "operator_notes": [
+    "06/12/2026 (Frank found it): new site www.monasterboiceparish.com/bulletins is a JavaScript app — plain fetch gets a 1.7 KB shell. In a browser it lists 'Download PDF' links to public Supabase storage, file names start YYYY-MM-DD (2026-12-06-Bulletin ... Second Sunday Of Advent ... 6th December 2026.pdf). Browser recipe: newest dated PDF link."
+  ],
+  "do_not": [
+    "Do not pin this week's dated filename.",
+    "Do not query the site's Supabase API with its key (refused 06/12) — read the rendered page like a visitor."
+  ]
 }
