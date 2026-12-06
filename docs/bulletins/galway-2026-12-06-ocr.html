@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Galway Diocese Text Bulletin — 06/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="galway-2026-12-06.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">GALWAY Text Bulletin · 06/12/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-an-spid-al" data-parish-name="An Spidéal"><h2 class="ocr-parish-name">An Spidéal</h2></header>
+<p class="page-label">Page 1</p>
+<p>Paróiste An Spidéil</p>
+<p>An Dara Domhnach den Aidbhint B</p>
+<p>5ú &amp; 6Ú Nollaig 2026</p>
+<p>An tAthair Daniel Gallagher S.P. <a href="https://www.cilleinde.ie" target="_blank" rel="noopener noreferrer">www.cilleinde.ie</a></p>
+<p>Oifig: <a href="tel:+353838126745" style="color:#1d4ed8;font-weight:600;">083 8126745</a></p>
+<p>Ríomhphost: <a href="mailto:cilleinde@outlook.ie" target="_blank" rel="noopener noreferrer">cilleinde@outlook.ie</a> Uaireanta Oscailte: Dé Máirt, Déardaoin, Dé hAoine 10.00-2.00</p>
+<p>Cill Éinde, Spidéal</p>
+<p>Dé Domhnaigh 6ú 11.00r.n. Seán MacFlannadha Sidheán Pádraic &amp; Barbra Breathnach &amp; a muintir Coilleach Máirtín Sheáin Joe Ó Gamhnáin 4ú Cuimhneachán Seanaghurráin Cáit O Connell 3ú Cuimhneachán Baile Éamonn/Bothúna Dé Máirt 8ú 10.00r.n</p>
+<p>Giniúint Gan Smál na Maighdine Muire</p>
+<p>Dé Céadaoin 9ú 10.00r.n Déardaoin 10ú 10.00r.n Missa Pro Populo Dé hAoine 11ú 10.00r.n Dé Domhnaigh 13ú 11:00r.n. Fearghas MacLochlainn Aifreann Cinn Míosa Spidéal/BAC Cill Treasa, Ros a’Mhíl, Dé Sathairn 5ú 6.30i.n. Billy Breathnach (Mhiceal Phatch) fuair bás le gairid Gleann Mhic Mhuirinn/Boston Dé Máirt 8ú 8.00r.n.</p>
+<p>Giniúint Gan Smál na Maighdine Muire</p>
+<p>Dé Sathairn 12ú 6:30i.n. John &amp; Mary Costello, mac Henry &amp; iníon Mary Ann Glann Mhic Mhuirinn Pete McKeown 3ú Cuimhneachán, a bhean Kay agus mac Brendan Ros a’Mhíl Liam Malone Ros a’Mhíl</p>
+<p>Cill Mhuire, Na Minna</p>
+<p>Dé Domhnaigh 6ú 9:30am Dé Domhnaigh 13ú 9:30am Pádraic &amp; Bairbre Ó Máille a dhá mhac Colm &amp; Seán, iníon Biddín agus Tomás Ó Máille Minna Dora &amp; Pádraic Ó Tuathail &amp; a muintir Cartúr Caol</p>
+<p>Aifrinn &amp; Intinní na Seachtaine</p>
+<p>Veni Emmanuel Tar chugainn, tar, Emmanuel, Is scaoil ó ghéibheann Iosrael Atá ar díbirt chásmhar ag caoi Go bhfoilsítear MacDé arís.</p>
+<p>Déan gairdeachas, a Iosrael, Mar béarfar dhuit Emmanuel.</p>
+<p>Tar chugainn, a Réalt na Maidne, tar, Tabhair sólás dhúinn is tú ag teacht, Ó! díbir oíche is néalta dubha Is uafás ciar na hoíche uainn.</p>
+<p>Déan gairdeachas.</p>
+<p>Buíochas leat, a Dhia</p>
+<p>Buíochas leat, a Dhia, as ucht na híobartha seo.</p>
+<p>Go líona sé ár gcroíthe le grásta. Go raibh againn i gcónaí a shuaimhneas is a shíocháin.</p>
+<p>Moladh go deo le Dian a glóire. (x2) Bíodh grá againn d’ár gcomharsain gach oíche ‘s lá, Is grá againn do Íosa, ár Slánaitheoir, Go gcanaimid le chéile an t-amhrán seoar neamh.</p>
+<p>Moladh go deo le Dian a glóire. (x2) Más mian leat síntiús a thabhairt don paróiste ar líne, seo leanas uimhir chuntais: Cill Éinde (Paróiste) IBAN: IE81AIBK93740104660088</p>
+<p>BIC: AIBKIE2D Cill Éinde (Tuarastal an tSagairt) IBAN: IE50AIBK93740104660161</p>
+<p>BIC: AIBKIE2D Oibreacha deisiúcháin riachtanacha IBAN IE02AIBK937401046608 31</p>
+<p>Míle Buíochas as bhur dtacaíocht</p>
+<p>Tamall ag guí i láthair na hEocairiste i gCill Éinde, An Spidéal Gach Satharn 10am—11am Páidrín gach Domhnach 5.00i.n. Fáilte roimh cách</p>
+<p>Scoil Éinne</p>
+<p>Rollachán- Scoilbhliain 2027-2028- Tá Scoil Éinne ag glacadh le hiarratais don scoilbhliain seo chugainn.</p>
+<p>Eolas ar fáil ón scoil nó ón suíomh idirlín Ag: <a href="https://scoileinne.ie/" target="_blank" rel="noopener noreferrer">https://scoileinne.ie/</a>. Suirbhé ar Bhunscoileanna Torthaí i gcás theaghlaigh Scoil Éinne. ar fáil ag <a href="https://assets.gov.ie/static/documents/b7418318/Galway_ga.pdf" target="_blank" rel="noopener noreferrer">https://assets.gov.ie/static/documents/b7418318/Galway_ga.pdf</a>.</p>
+<p>Más mian leat aiseolas a dhéanamh iarrtar ort teach- taireacht ríomhphoist a sheoladh chuig Rúnaí an Bhord Bainistíochta ag an seoladh seopri- <a href="mailto:omhoide@scoileinne.net" target="_blank" rel="noopener noreferrer">omhoide@scoileinne.net</a> roimh Aoine, 20 Samhain 2026.</p>
+<p>Comhdháil Naomh Uinseann de</p>
+<p>Pól</p>
+<p>Beidh bailiúchán taobh amuigh de gheataí na Séipéil an deireadh seachtaine seo chugainn 5ú &amp; 6ú Nollaig ar mhaithe le Comhdháil Naomh Uinseann de Pól, Comhdháil Mhic Dara.</p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>Loinneog don Iontróid – Ís 30:19-30 A mhuintir Shíón, féach, tá an Tiarna ag teacht chun na ciníocha a fhuascailt agus tabharfaidh sé a ghuth glórmhar le cloisteáil i ngliondar ar bhur gcroí. Gníomh Aithrí Tusa a seoladh chun na daoine atá croíbhrúite a shlánú: A Thiarna, déan trócaire.</p>
+<p>A Thiarna, déan trócaire. Tusa a tháinig chun glaoch ar na peacaigh: A Chríost, déan trócaire.</p>
+<p>A Chríost, déan trócaire. Tusa atá i do shuí ar dheis an Athar, chun idirghuí ar árson: A Thiarna, déan trócaire.</p>
+<p>A Thiarna, déan trócaire. Go ndéana Dia uilechumhachtach trócaire orainn, go maithe sé ár bpeacai dúinn, agus go dtreoraí sé chun na beatha síoraí sinn.</p>
+<p>Amen. An Chomhurnaí A Dhia uilechumhachtaigh na trócaire, ná cuireadh riachtanais ár saothair shaolta aon bhac orainn agus muid ag brostú in airicis do Mhic; achtrí thuiscint ar an eagna neamhaí go gcuirtear muid i gcumann leis.</p>
+<p>Eisean a mhaireann agus a rialaíonn leatsa in aontacht an Spioraid Naoimh, ina Dhia, trí shaol na saol.</p>
+<p>Amen.</p>
+<p>Liotúirge an Bhriathair</p>
+<h3 class="b-head">An Chéad Léacht</h3>
+<p>Sliocht as Leabhar Ísáia fáidh 40:1-5, 9-11 ‘Sólás, beirigí sólás chuig mo mhuintir,’ a deir bhur nDia. ‘Labhraígí le croí Iarúsailéim agus fógraígí di: go bhfuil aimsir a buannachta istigh, go bhfuil a peaca maite, go bhfuair sí ó láimh an Tiarna a dhá oiread pionóis ina cionta go léir.</p>
+<p>Tá glór ag fógairt: ‘Réitígí sa bhfásach cosán don Tiarna.</p>
+<p>Déanaigí díreach thar an mhachaire bealach mórdár nDia.</p>
+<p>Líontar isteach chuile ghleann, agus íslítear chuile shliabh is chuile chnoc; déantar achréidh de na hailltreacha agus gleann den iomaire.</p>
+<p>Ansin feicfidh chuile dhuine é in éineacht.</p>
+<p>Óirtá béal an Tiarna taréis labhairt.’ Suas leat ar shliabh ard, tusa a bhfuil dea-scéal agat do Shión.</p>
+<p>Ardaigh do ghlór go láidir, tusa a bhfuil dea- scéal agat do Iarúsailéim.</p>
+<p>Ardaigh do ghlór gan faitíos, abair le bailte Iúda: ‘Seo é bhur nDia.</p>
+<p>Breathnaigh, tá an Tiarna Dia ag teacht lena neart, agus a lámh ag smachtú roimhe!</p>
+<p>Tá luach saothair ina sheilbh aige, agus an chreach a bhailigh sé amach roimhe.</p>
+<p>Tá sé mar a bheadh aoire ag aoireacht a thréada, ag bailiú chuige féin ina bhachlainn na n-uan, á n-iompar ar chlár a uchta agus ag fosaíocht na gcaorach atá le haghaidh uan.</p>
+<p>Briathar an Tiarna. Buíochas le Dia. Salm le Freagra Salm 84 Fr: Taispeáin dúinn, a Thiarna, do thrócaire agus tabhair dúinn do shlánú. 1. Éistfidh mé leis an ní a déarfaidh an Tiarna Dia; déarfaidh sé go deimhin lena phobal: ‘Síocháin daoibh!</p>
+<p>Tá a shlánú i ngar do lucht a eaglaithe chun go gcónóidh an ghlóir inár dtír. (Fr) 2. Casadh ar a chéile an trócaire is an dílseacht, phóg an fhíréantacht is an tsíocháin a chéile.</p>
+<p>Eascróidh an dílseacht as an talamh agus breathnóidh an fhíréantacht anuas ó neamh (Fr) 3. Tabharfaidh an Tiarna fós an mhaith, agus tabharfaidh an talamh a thoradh uaidh.</p>
+<p>Rachaidh an fhíréantacht roimhe amach, agus an tsíocháin i lorg a choiscéimeanna.(Fr)</p>
+<h3 class="b-head">An Dara Léacht</h3>
+<p>Sliocht as dara litir N. Peadar 3:8-14 A chlann ionúin, bíodh a fhios agaibh, gur mar a chéile ag an Tiarna lá agus míle bliain, agus gur mar a chéile aige míle bliain agus lá. Ní hamhlaidh go bhfuil an Tiarna ag déanamh faillí sna geallúintí a thug sé mar a dhéanann daoine eile, ach is amhlaidh atá sé foighdeach linn, agus ní maith leis go gcaillfí aon duine, ach go ndéanfadh chuile dhuine aithrí. Tiocfaidh lá an Tiarna mar ghadaí san oíche, beidh na spéartha ag pléascadh le torann, réabfar na heilimintí le mórtheas agus loiscfear an domhan is a bhfuil ann le tine.</p>
+<p>Agus ó tharla go scriosfar chuile ní mar sin, ní foláir daoibhse maireachtáil go diaganta, cráifeach agus sibh ag súil agus ag fanacht le lá an Tiarna a theacht, nuair a scriosfar na spéartha agus a réabfar na heilimintí le mórtheas.</p>
+<p>Agus tá muid ag súil le spéartha nua agus le domhan nua, an áit a mairfidh an ceart agus an chóir.</p>
+<p>Dá bhrí sin, a chlann ionúin, caithigí bhur saol gan locht, gan cháim agus sibh ag súil leis na nithe sin, le go bhfaighidh sé faoi shíocháin sibh.</p>
+<p>Briathar an Tiarna. Buíochas le Dia. Alleluia!</p>
+<p>Réitígí bóthar an Tiarna, déanaigí díreach a chosáin.</p>
+<p>Agus feicfidh chuile cholainn slánú Dé. Alleluia!</p>
+<h3 class="b-head">An Soiscéal</h3>
+<p>Go raibh an Tiarna libh. Agus le do spiorad féin.</p>
+<p>Sliocht as an Soiscéal naofa de réir N. Marcas 1:1-8 Glóir duit, a Thiarna.</p>
+<p>Tosach an dea-scéil faoi Íosa Críost, MacDé: De réir mar atá scríofa in Ísáia fáidh: ‘Féach, cuirim mo theachtaire romhat a réiteoidh do bhóthar.</p>
+<p>Glór duine ag éamh san fhásach: “Réitígí bóthar an Tiarna, déanaigí díreach a chosáin”.’ Tháinig Eoin ag baisteadh san fhásach agus ag fógairt baiste aithrí chun peacaí a mhaitheamh.</p>
+<p>Agus bhí ag teacht amach chuige na daoine ó thír Iúdáia go léir, agus muintir uile Iarúsailéim, agus iad ag fáil baiste uaidh in abhainn na Iordáine ag admháil a bpeacaí. Bhírón camaill mar éadach ar Eoin, crios leathair faoina chom aige, lócaistí agus mil fhiáin mar bheatha aige.</p>
+<p>Agus bhíodh sé ag seanmóir á rá:‘Tá ag teacht i mo dhiaidh an téatá níos treise námé, agus ní fiú mé cromadh síos chun iall a chuarán a scaoileadh.</p>
+<p>Bhaist mise le huisce sibh, ach baistfidh seisean sibh sa Spiorad Naomh.</p>
+<p>Soiscéal an Tiarna. Moladh duit, a Chríost. An Chré: Creidim in aon Dia amháin, an tAthair uilechumhachtach, a rinne neamh agus talamh, agus an uile ní sofheicthe agus dofheicthe.</p>
+<p>Agus in aon Tiarna amháin Íosa Críost, MacAonghine Dé, an té a rugadh ón Athair sula raibh aon saol ann, Diaó Dhia, solas ó sholas, Fíor- Dhia ó Fhíor-Dhia; an té a gineadh agus nach ndearnadh, agus atá d’aon substaint leis an Athair: is tríd a rinneadh an uile ní. Ar ár son-na, an cine daonna, agus ar sonár slánaithe, thuirling sé ó neamh.</p>
+<p>Ionchollaíodh le cumhacht an Spioraid Naoimh é i mbroinn na Maighdine Muire agus ghlac sé nádúr daonna.</p>
+<p>Céasadh ar an gcros é freisin ar árson faoi Phointias Píoláit; d&#x27;fhulaing sé páis, agus adhlacadh é. D&#x27;aiséirigh an treas láde réir mar a d&#x27;fhógair na Scrioptúir; chuaigh suas ar neamh; táina shuí ar dheis an Athar.</p>
+<p>Tiocfaidh sé an athuair faoi ghlóir, le breithiúnas a thabhairt ar bheo agus ar mhairbh, agus ní bheidh deireadh lena ríocht.</p>
+<p>Creidim sa Spiorad Naomh, Tiarna agus bronntóir na beatha, an té a ghluaiseann ón Athair agus ón Mac.</p>
+<p>Tugtar dó adhradh agus glóir, mar aon leis an Athair agus leis an Mac: is é a labhair trí na fáithe.</p>
+<p>Creidim san aon Eaglais, naofa, chaitliceach, aspalda.</p>
+<p>Admhaím an t-aon bhaisteadh amháin chun maithiúnas na bpeacaí. Agus táim ag súil le haiséirí na marbh, agus le beatha an tsaoil atá le teacht.</p>
+<p>Amen.</p>
+<p>Liotúirge na hEocairiste</p>
+<p>Guígí go nglacfaidh Dia, an tAthair uilechumhachtach, leis an íobairt seo uaimse agus uaibhse.</p>
+<p>Go nglaca an Tiarna leis an íobairt seo ó do lámha, chun onóra agus glóire a ainm, agus chun sochair dúinne agus dá Naomh-Eaglais uile.</p>
+<p>Os Cionn na nOfrálacha (Seasann) Glac go fabhrach, impímid ort, a Thiarna, lenár bpaidreacha agus ár n-ofrálacha uirísle, agus, ó táimid gan luaíochtaí mar thaca linn, fóir orainn le do thrócaire.</p>
+<p>Trí Chríost ár dTiarna. Amen.</p>
+<p>Tacaíocht Airgeadais an Pharóiste</p>
+<p>Beidh na clúdaigh nua do 2027 ar fáil go gairid.</p>
+<p>Arís, impím ar dhaoine na clúdaigh seo a úsáid mar go gcabhraíonn siad le ioncam an pharóiste a choinneáil leibhéal ó sheachtain go seachtain.</p>
+<p>Cabhraíonn siad go speisialta i gcás daoine a íocann cáin, mar go mbíonn an paróiste in ann an cáin a fháil ar ais.</p>
+<p>Má tá daoine nuaatá sásta bosca a thógáil, bhéinn an-bhuíoch ach an fhoirm a líonadh. (Tá na foirmeacha ar fáil ag na doirse) agus san Oifig nó ríomhphoist a sheoladh chuig cil- <a href="mailto:leinde@outlook.ie" target="_blank" rel="noopener noreferrer">leinde@outlook.ie</a>.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-bearna-na-forbacha" data-parish-name="Bearna / na Forbacha"><h2 class="ocr-parish-name">Bearna / na Forbacha</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 3</p>
+<p>2s PARISH PRIEST: An tAth. Micheál Ó Braonáin – ‘phone <a href="tel:+353868338878" style="color:#1d4ed8;font-weight:600;">086 8338878</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:miclbrennn3@gmail.com" target="_blank" rel="noopener noreferrer">miclbrennn3@gmail.com</a></p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>Secretary – Joan Concannon, ‘Phone <a href="tel:+35391590956" style="color:#1d4ed8;font-weight:600;">091 590956</a> – Mon. Tue. Thurs. and Fri. 10am - 3pm Parish</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:bearna@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">bearna@galwaydiocese.ie</a></p>
+<h4 class="b-sub">Web</h4>
+<p>barnafurboparish.ie *Lectio Divina: Last Sunday monthly at 5pm – Meeting Room in the Mainséar. *Weekly Adoration in Furbo Church: Mondays 7pm. *Weekly Adoration in Barna Church: Wednesdays 3pm and Saturdays after the 6.30pm Vigil Mass. *Gluten Intolerance: Low Gluten Hosts can be received from the Altar.</p>
+<h3 class="b-head">MASS TIMES AND INTENTIONS</h3>
+<p>CHURCH OF MARY IMMACULATE QUEEN, BARNA, H91 A2T7 (Teampall Mhuire Banríon gan Smál) All services available on webcam – church tv.ie/barna – and on local radio 106.6f AIFRINN AGUS INTINNÍ NA SEACHTAINE i SÉIPÉAL RÉALT NA MARA, na bhForbacha, H91 NY09 (Star of the Sea Church, Furbo) Na seirbhísí uilig ar fail ar webcam – churchtv.ie/furbo AS A PARISH COMMUNITY, WE EXTEND SYMPATHY TO THE FAMILY, RELATIVES AND FRIENDS OF: *Gerard Kelly, Glinsk, Castlerea (brother of Paddy Kelly, Lacklea) *Julien Nivard, Thornberry/Bondy, Paris, France *Kevin Byrne, Bushypark/Tirellan Heights/Henry Street (brother of John Byrne, Gleann na Coille) Give them eternal rest, O Lord – Suaimhneas síoraí tabhair doibh a Thiarna.</p>
+<p>BAILIÚCHÁN NAOMH UINSEANN DEPÓL Beidh bailiúchán taobh amuigh de gheataí Séipéal Réalt na Mara inniu 6ú Nollaig- ar mhaithe le Comhdháil Naomh Uinseann de Pól, Comhdháil Mhic Dara.</p>
+<p>Míle buíochas as bhur dtacaíocht. VINCENT DE PAUL The annual Christmas collection in Barna Church will take place on</p>
+<p>Sunday 20th December. MEET AND GREET today in the Cillín after the 12noon Mass in Barna Church. Drop in for a Cuppa and a chat!</p>
+<p>‘Drawn like a moth to the candle flame’</p>
+<p>During my visit to one of the school classes last Tuesday, I was greeted with a splash of colour; hanging lights, baubles, multi coloured decorations, Advent wreaths, and pictures of cribs.</p>
+<p>Certainly the 1st week of Advent, as it is known within Christian Churches, seems to herald the lighting of lights, the erecting of Christmas trees, and of course, ‘text messages’ heading for the North Pole!</p>
+<p>I was intrigued to hear the teacher mention that when he grew up, he was led to believe that the green leaf of the holly represented the crown of thorns, and the red berries the blood of Christ. It was my first time hearing of such.</p>
+<p>There is so much symbolism, and custom, associated with the season from a Christian perspective.</p>
+<p>The Advent Wreath originated within the Lutheran tradition as early back as the 16th Century.</p>
+<p>However, it was not until three centuries later that the modern</p>
+<p>Saturday 5th December 6.30pm Vigil Mass</p>
+<p>Sunday 6th December Second Sunday of Advent 12noon *John McGuire, Aille *Padraig Walsh, Cloughscoilte *Kathleen Dooley (née Griffin) The Wood *John Geraghty, Chicago (brother-in-law of Angela Mulcaire, Cappagh Road) *Rita &amp; Tommy Walsh, Doire Crith *Frank Kenny, Michigan/Rahoon Road *Kevin Byrne, Bushy Park (brother of John Byrne, Gleann na Coille) First Anniversary 4th Anniversary</p>
+<h3 class="b-head">Anniversary</h3>
+<h3 class="b-head">Anniversaries</h3>
+<p>2nd Anniversary Rec.dec. Monday 7th December 10.00am *Thomas McNamara, Barna/Louisburg</p>
+<h3 class="b-head">Anniversary</h3>
+<p>Tuesday 8th December (Holy day of Obligation) 10.00am Immaculate Conception of the Blessed Virgin Mary *Pat, June and Susan O’Flynn, Coventry/Waterford *Kieran and Michael Power, London</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Wednesday 9th December 10.00am Communion Service (churchtv.ie/barna) (radio 106.6fm locally)</p>
+<p>Thursday 10th December 10.00am Mass RIP</p>
+<p>Friday 11th December 10.00am Mass</p>
+<p>Saturday 12th December 6.30pm *Margaret Conneely, Buaile Beag *Dr. Jim Costello, Woodfield *Mary Ann Flaherty, Carraroe Month’s Mind</p>
+<h3 class="b-head">Anniversary</h3>
+<p>Birthday Remembrance</p>
+<p>Sunday 13th December Gaudete Sunday 12noon *Larry Tighe, Cappagh Road *John Callaghan, Freeport *Andrew Brady, Cavan *Michael and Catherine Caulfield, Monaghan/Mayo *Gerry Wilson, Dublin *Maura O’Donoghue, Monaghan</p>
+<h3 class="b-head">Anniversary</h3>
+<p>Remembrance An Domhnach 6ú Nollaig An Dara Domhnach den Aidbhint 10.00rn *Patrick and Ellen Faherty agus a mhuintir atá imithe ar Slí na Firinne *Aifreann le d’intinní Comóradh Báis An Mháirt 8ú Nollaig (Lá Naofa Oibleagáideach) 11.15rn Giniúint gan Smál na Maighdine Beannaithe Muire *James and Nora Cassidy, Elfin</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>An Domhnach 13ú Nollaig Domhnach Gaudete 10.00rn *Paul Dunne, Poilliní *Fr. Paddy Hegarty, Killala, Co. Mayo 4ú Comóradh Báis</p>
+<p>DUILLEOG - Paróiste Bhearna &amp; na bhForbacha</p>
+<p>5th//6th December 2026 Vol. 38 Cycle B No. 48</p>
+<p>Second Sunday of Advent / An Dara Domhnach den Aidbhint</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Contact by ‘phone/email/post box for Mass Intentions and requests for Baptism/ Marriage Queries etc.</p>
+<p>Various cards for sale. Please note: The Post Box is on the wall at the right side of the Parish Office door.</p>
+<p>Please feel free to leave in any weekly envelopes, messages, requests etc.</p>
+<p>There is also a Post Box on the wall on the right at the entrance door to Séipéal Réalt na Mara.</p>
+<p>Boxes are opened daily. Our Parish is committed to the protection of all children and young people in our Churches.</p>
+<p>Please see Church Notice boards for contact persons.</p>
+<p>Live Streaming in Church: Masses and Communion Services are live streamed on the Webcam in both Churches. *When giving an envelope for a Mass Intention, please write the name and the date of the Intention on the outside of the envelope.</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>Advent wreath took shape. At the time, it is said that during Advent, children would ask daily the Lutheran pastor Johann Hinrich Wichern, founder of a Mission school in Hamburg, Germany, if Christmas had arrived.</p>
+<p>In 1839, he took a large wooden ring from an old cartwheel and decorated it with 24 small red candles and four large white candles.</p>
+<p>So here we are in Séipéal Réalt na Mara, and Mary Immaculate Queen with the wreath placed in a dominant spot near the Sanctuary.</p>
+<p>We can see it as a nice decoration, representing the countdown to the Nativity.</p>
+<p>But symbolically it carries a deeper meaning, very much in keeping with the Advent theme of ‘Staying Awake’, ‘Being prepared’. The wreath is circular, representing God&#x27;s infinite love, and is usually made of evergreen leaves, which represents the hope of eternal life brought by Jesus Christ. Within the Advent wreath are “4 candles that represent the four weeks of the Advent season” as well as &quot;the light of God coming into the world through the birth of Jesus Christ&quot; Each of the candles is attributed with its own significance as well, symbolizing Christian concepts of hope, peace, joy and love.</p>
+<p>The white candle in the center, is known as the&#x27;Christ candle&#x27;, lit during our Christmas Eve and Christmas day liturgies.</p>
+<p>The feast of the Nativity has culturally been replaced by a new focus.</p>
+<p>Xhas become the go-to letter in the tech world, but before the tech world made its mark, Xmas as a logo was taking root, with the focus on a festive season, a holiday time during Midwinter.</p>
+<p>People in the work place have their annual dinner party or outing.</p>
+<p>It is a special time for family with fantasy and table fellowship adding to the sense of wonder and connection.</p>
+<p>Seasonally it is a transition time, having bid adieu to the Winter Solstice, the shortest day, the longest night, midwinter, and the welcoming of a new calendar year.</p>
+<p>Within the Christian tradition we are invited to refrain from indulging in the festive side of the celebration just yet.</p>
+<p>In order to truly celebrate the significance of the birth of the Christ Child, we are encouraged to give attention to a form of rebirthing; renewal that, ideally speaking, happens within the person or community.</p>
+<p>We are very familiar with the basic flow of the Christian story, but in a sense, we are invited to become part of that same story in our own lifetime.</p>
+<p>That thought is epitomized in the statement written over 6000 years ago by Meister Eckhart What good is it for me if Mary gave birth to the Son of God 1400 years ago and I don&#x27;t give birth to God&#x27;s son in my person and my culture and my time.</p>
+<p>The stable in Bethlehem, was purpose built as a shelter for the animals.</p>
+<p>They were the indigenous residents of the lowly abode.</p>
+<p>It was made for them, and during the lead into the feast of the Nativity, they alone sheltered in what was to become, perhaps, the most heralded dwelling on earth.</p>
+<p>The concept therefore of viewing the manger as a place where the animals received their ‘daily bread’, up to that Christmas night, is a timely reminder, of the lowly nature of the entry made by the ‘Word made Flesh’ in our midst. Be that as it may, we find ourselves on Christmas Eve night and Christmas day, in the words of Johnny Duhan… ‘drawn like a moth to the candle flame that burned on the altar to the infant&#x27;s name’. One of the titles given to the child is Prince of Peace.</p>
+<p>Where is that promise of peace! Why hasn’t it come about?</p>
+<p>Was the mission entrusted to the Christ to end in failure?</p>
+<p>In a sense, just as the means through which the ‘Son of God, reached out to us in such a human way, exposed to all the moods of the human community; love, adulation, hatred and venom, in the same way this peace that has come and gone over the ages, will only come about through the resolve of humans, imbued with the Divine urge.</p>
+<p>If you want, the Virgin will come walking down the road pregnant with the Holy Child and say, “I need shelter for the night.</p>
+<p>Please take me inside your heart, my time is so close.” Then, under the roof of your soul, you will witness the sublime intimacy, the divine, the Christ, taking birth forever, as she grasps your hand for help, for each of us is the midwife of God, each of us.</p>
+<p>St John of the Cross Let the Spirit of the Lord touch our souls this Advent Season as we await Birthing time.</p>
+<p>Fr. Michael A reminder – proceeds from the Crib this Christmas will go to support children in Gaza Anointing of the Sick: On</p>
+<p>Monday 14th Dec. at 12noon, we will have the Anointing of the Sick in Barna Church at 12noon.</p>
+<p>This a sacred and touching ceremony, during which, as a community, we pray for healing, for courage, for inner peace.</p>
+<p>In allowing ourselves to be blessed with the Sacred Oil of the Sick, we entrust ourselves to the healing powers of God and the prayers of the assembly.</p>
+<p>Afterwards you are invited to relax awhile in the company of friends and neighbour over a bowl of soup.</p>
+<p>If any person is in need of a lift, please let us know.</p>
+<p>Bambinelli Sunday in 2026 falls on Sunday, December 13th which is Gaudete Sunday (the Third Sunday of Advent).</p>
+<p>This tradition was started by Pope Saint John Paul families bring the Baby Jesus figurine (Bambinelli) from their home to church for a special blessing.</p>
+<p>Formally place the baby in the Crib on Christmas Night.</p>
+<p>Christmas Cards - Cartaí Nollaig The Parish Christmas Card is available from this weekend in the church or in the office.</p>
+<p>Inside is printed the lovely poem by Máirtín Ó Direáin: Cuireadh ó Mhuire - An Invitation to Mary.</p>
+<p>Also, a promise that you will remember the recipient/s of the card during Mass this Christmas. (€5 for package of 5 cards).</p>
+<p>SCOIL SHEAMAIS NAOFA, BARNA, CHRISTMAS SCHOOL FAIR…TODAY</p>
+<p>Sunday 6th Dec. starting at 2pm – 4pm. VOICES OF THE WEST: SCÉAL NA NOLLAG – This SUNDAY at 4pm a bilingual Christmas Cantata in Irish and English, composed and directed by Máire Ní Dhuibhir, will be performed in Bearna Parish Church at 4pm. Suggested donation €20. ANNUAL CHRISTMAS FAIR IN THE CILLÍN next weekend12th/13th Dec. after both Masses.</p>
+<p>All donations of home-made produce…i.e. cakes, puddings, chutneys, jams, Christmas Wreaths etc. will be gratefully accepted.</p>
+<p>Donations of Christmas items for sale can be left into the Parish Office during opening hours.</p>
+<p>Raffle Cards now available from the Office.</p>
+<p>ANNUAL MASS OF REMEMBRANCE Mass remembering babies who have died on or around the time of birth (stillbirth, neonatal, will be held 13th Dec. at 5pm in the Church of the Immaculate Conception, Oranmore.</p>
+<p>Details from Róisín <a href="tel:+353830322262" style="color:#1d4ed8;font-weight:600;">083 0322262</a> . BEARNA NA FORBACHA AONTAITHE – At the recent AGM of the soccer club the following were elected for the coming year.</p>
+<p>Aengus Ó Broin – Cathaoirleach, Helena Mahon – Cisteoir, Avril Lydon, Ray Nolan, Oisin O&#x27;Shea, Declan McKenna, Fionnuala Ni Chonchubhair, Nicole Burns; &amp; O</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-castlegar-coolough" data-parish-name="Castlegar / Coolough"><h2 class="ocr-parish-name">Castlegar / Coolough</h2></header>
+<p class="page-label">Page 5</p>
+<p>Supporting your Parish Church for last 2 weeks €874.00</p>
+<p>Míle Buíochas</p>
+<p>St. Columba’s Castlegar</p>
+<p>Sun 6th 10.00 am Sean Corcoran, Brierhill, 1st Anniv. —— John Joe Corcoran, Parkmore, 1st Anniv. —— Nellie Carter, Ballybrit, Anniv. —— Mick Leader, Castlegar, Anniv.</p>
+<p>Sun 13th 10.00 am Private Intention. —— Willie Keane, 5th Anniv. St. Peter &amp; St Paul’s Church, Coolough</p>
+<p>Sun 6th 9.00 am Mary &amp; John Persse, Remembrance.</p>
+<p>Sun 13th 9.00 am Morning Mass 6th Dec 2026 Second Sunday of Advent Parish Phone Number <a href="tel:+35391766718" style="color:#1d4ed8;font-weight:600;">091-766718</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>opening times Mon &amp; Thurs 10.00am to 1.00pm</p>
+<h4 class="b-sub">Email</h4>
+<p>castle- <a href="mailto:gar@parishes.galway" target="_blank" rel="noopener noreferrer">gar@parishes.galway</a> diocese.ie Parish Mobile Phone Number <a href="tel:+353892221006" style="color:#1d4ed8;font-weight:600;">089-2221006</a></p>
+<p>Please leave any Parish queries on it and we will return your call. Please note for emergencies only! Call <a href="tel:+353872527124" style="color:#1d4ed8;font-weight:600;">087 2527124</a></p>
+<p>Eucharistic Adoration Castlegar</p>
+<p>Tues 8.00pm– 9.00pm. Fri- 6.30pm - 7.20pm Seeing Your Life Through the Lens of The Gospel Mark 1:1-8 1. John the Baptist is presented as a messenger to prepare the way for Jesus.</p>
+<p>Who have been messengers to you, preparing the way for the Lord by alerting you to ways in which you could improve your life?</p>
+<p>To whom have you been such a messenger? 2. John calls the people to repentance a change of heart), as a way to a new life.</p>
+<p>Can you recall times when you had a change of heart, and the change led to new life for you? 3. John baptised people with water as a gesture to mark their change of heart.</p>
+<p>Sometimes we perform an action to symbolise our change of heart – write a letter, throw away our last cigarettes, etc.</p>
+<p>Can you remember a symbolic gesture with which you marked a change of heart?</p>
+<p>Anniversaries this week from the Book of Remembrance Eileen Costello, Phil Leonard, Frank McDermott, Patrick Doherty, Maria McDonnell, Nora Glynn, Paddy &amp; Kathleen Glynn, John McGath, Norah Kyne, Tony Pathe, Beetie Nealon, Thomas Jennings, Mona O’Brien (Nee Solan), Lorrie Solan, Mick Leader.</p>
+<p>Aifreann I nGaeilge sa séipéal in gCúil Each, Dé Máirt 8 Nollaig, 2023 ar 7.30 I. N. Christmas Liturgies and Confession in Castlegar &amp; Coolough Penitential (Confession) Service in Mervue Church at 7.00 pm on</p>
+<p>Monday 21st Dec. Confessions on request. Christmas Eve—Mass at 7.00 pm in Castlegar.</p>
+<p>Ladies purse found in St. Columba’s Church on 29th Nov., owner can collect from the Sacristy.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-claregalway" data-parish-name="Claregalway"><h2 class="ocr-parish-name">Claregalway</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 6</p>
+<p>) Report from Parish Pastoral Council meeting</p>
+<p>Monday 30th November. | Planning began for Christmas Liturgies and a request for additional volunteers was | made.</p>
+<table class="b-table">
+<tr><td>Fr.lan gave an update on a number of Diocesan supports for parishes in the</td></tr>
+</table>
+<p>i future - namely Religious Education in our Parish, Lay Liturgical Ministry, a Parish | Youth Officer and the Amalgamation of Diocese, which involves sharing of resources. j</p>
+<table class="b-table">
+<tr><td>Update on Old Abbey in Ruins works carried out.</td></tr>
+<tr><td>Plans discussed for upcoming St. Bridget's workshop on Thursday 28th January 2027</td></tr>
+</table>
+<p>First Holy Communion preparation Mass takes place next</p>
+<p>Saturday 12th December at 7.30pm. The children and parents/guardians will participate in the Mass.</p>
+<p>A special welcome to Coláiste Bhaile Chláir Choir who will sing at the mass.</p>
+<p>Bambinelli</p>
+<p>Sunday 13th December - Gaudete Sunday. This tradition has taken place in Rome for decades.</p>
+<p>This is a wonderful way to encourage families to have Nativity Cribs at home, at school and helps children focus on the real, true reason for Christmas, the birth of our Lord Jesus Christ. In Rome the baby Jesus is blessed and put into a gift box &amp; left under the tree to be opened by the family on Christmas morning.</p>
+<p>A prayer of blessing will be said at all Masses next weekend.</p>
+<p>Please bring your Infant Jesus for the Blessing.</p>
+<p>Carnmore Christmas Remembrance Tree lighting this</p>
+<p>Sunday 6th December at 6pm. Join us in remembering our loved ones this Christmas. “Together WWe Remember”. Galway Alzheimer Café is a free monthly gathering, and anyone affected by dementia is welcome to attend.</p>
+<p>The next café will be on</p>
+<p>Monday 7th December in the new location of the Galmont Hotel from 12pm — 2pm. Activity: Christmas crafting and Music from Medtronic Choir.</p>
+<p>Contact: Bertie Reaney <a href="tel:+353873428663" style="color:#1d4ed8;font-weight:600;">0873428663</a> email bertie.reaney(@alzheimer.ie Vocations Society of St. Joseph. A meeting will be held in Cairdeas on</p>
+<p>Thursday 10th December at 8pm.lf you like to help priests / students for the priesthood either by prayer or financially, please come to this meeting.</p>
+<p>Thank you. YOUTH GROUP! -for all secondary school students.</p>
+<p>Faith, Fellowship and free pizza! every 2nd</p>
+<p>Friday 6.00pm-7.30pm at Aras Naofa, Renmore Parish Church. H91 YV52. Run by Galway Diocese&#x27;NET Team WhatsApp <a href="tel:+353830271441" style="color:#1d4ed8;font-weight:600;">0830271441</a></p>
+<p>Claregalway Cammore Senior Citizens Monday nights continue in Anam Croí 8pm-10pm. Claregalway Active Retirement in the SMA House every Tuesday from 1lam. Defibrillator Life saving Cardiac Equipment located in the box outside Cairdeas meeting room.</p>
+<p>Claregalway Parish Facebook. Thanks to all of you who have liked the page, more likes n welcome.</p>
+<p>Please let your family &amp; friend abroad know about our facebook page.</p>
+<p>The Assumption &amp; St James Church is committed to the Safeguarding of children &amp; young peoplein the parish.</p>
+<p>Names of parish representatives on church noticeboard.</p>
+<p>Diocesan Designated Liaison Person - Ms. Aileen Cawley</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353852288047" style="color:#1d4ed8;font-weight:600;">0852288047</a> . Local Safeguarding representative Mr. Joe Cormican</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+35391798741" style="color:#1d4ed8;font-weight:600;">091-798741</a></p>
+<p>Claregalway Parish respects &amp; protects the Sacramental records, financial contributions, contact information, booking forms etc it holds in respect of the services it provides to parishioners &amp; others.</p>
+<p>Recent Civil legislation 2018) on data retention and protection now require the parish to implement some new procedures on how we collect, utilise and retain this personal data.</p>
+<p>We now require explicit written permission from all volunteers to hold their contact details &amp; to make contact with.</p>
+<p>Church of The Assumption &amp; St James Lakeview, Claregalway, Co. Galway H91 YHOS Séipéal na Deastogala agus Naomh Séamas Droim na Gaoithe, Baile Chlair na Gaillimhe Contae na Gaillimhe H91 YHO5 |</p>
+<h3 class="b-head">Sunday Masses</h3>
+<p>Saturday: 7.30 p.m.“ii. -. Sunday: 9 a.m. &amp; 11am. sai imme Weekdays: Monday: 7.30 p.m. Tuesday, Friday &amp; Saturday: acai</p>
+<p>sat 9.30 am.</p>
+<p>Thursday 7.30 p.m Cat Dayo: 7.30 p.m. (Vigil) &amp; lla.m.</p>
+<p>Confessiane: 1” Saturday of the month 6.45 p.m —7.00 p.m.</p>
+<p>Baptiome: 1“ Sunday of the month &amp; 3&quot; Saturday of the month - Contact parish office.</p>
+<p>Baptismal preparation meeting: 1st Tuesday of the month-Contact parish office Fr. Ian O&#x27;Neill P.P.</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+35391798104" style="color:#1d4ed8;font-weight:600;">091-798104</a></p>
+<h3 class="b-head">Parish Office</h3>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+35391798741" style="color:#1d4ed8;font-weight:600;">091-798741</a></p>
+<p>Monday to Friday (10 a.m. - 1</p>
+<h4 class="b-sub">Email</h4>
+<p>claregalway@galway diocese.ie Website: clare galwayparish.ie oer a Radio Mass: FM 106.4 i!</p>
+<h4 class="b-sub">Facebook</h4>
+<p>claregalwayparish. dnd Sunday Live broadcast www .churchtv.ie/claregalway of Advent</p>
+<h4 class="b-sub">Instagram</h4>
+<p>claregalwaychurch THE CANDLE OF PEACE</p>
+<p>Sunday 6th December 2026 2nd Sunday in Advent Today’s Gospel is taken from the beginning of Mark.</p>
+<p>Unlike Luke and Si&quot; Matthew, Mark does not include any details of Jesus’ birth.</p>
+<p>Instead Mark la begins with the appearance of John the Baptist in the desert.</p>
+<p>On this the sás Ist PR Second Sunday of Advent, we are invited to reflect upon the role of John the Sed A con ipen, MF Baptist, who prepared the way for Jesus and the salvation that he would bring Second Sunday tous.</p>
+<p>Of APM Mark’s description of the appearance of John the Baptist highlights John’s continuity with the Jewish prophetic tradition.</p>
+<p>Mark combines quotations from the Old Testament books of Malachi, Isaiah, and Exodus.</p>
+<p>Mark’s description of John as an ascetic, living in the desert, clothed in camel hair, and eating locusts and wild honey, is reminiscent of the description of the prophet Elijah found in Second Kings.</p>
+<p>The people of Judea and Jerusalem flock to him, listening to his message of repentance and forgiveness; they also come to him to be baptized.</p>
+<p>Mark’s Gospel is clear, however, that John the Baptist’s role is only to prepare the way for another who will come, one who is greater than John.</p>
+<p>Many scholars believe that the Gospels reflect the tension that likely existed between followers of John the Baptist and disciples of Jesus.</p>
+<p>Each of the four Evangelists report on John’s preaching and baptizing, and they each emphasize the importance of Jesus’ baptism by John.</p>
+<p>The four Gospels also explain that John was sent to preach in preparation for another.</p>
+<p>In the Gospel of Luke, the question is raised as to whether John the Baptist was himself the Messiah.</p>
+<p>Just as in today’s Gospel, however, John speaks quite explicitly that the Messiah was to come after him.</p>
+<p>In today’s Gospel we hear John the Baptist contrast his baptism of repentance with the baptism that Jesus will inaugurate.</p>
+<p>John says that he has baptized with water, but that the one who is to come will baptize with the Holy Spirit.</p>
+<p>John’s baptism was not yet a Christian baptism, but a preparation for the Sacrament of Baptism through which sins are forgiven and the gift of the Holy Spirit is received.</p>
+<p>John the Baptist is presented to us as a model during Advent.</p>
+<p>We, too, are called upon to prepare a way for the Lord.</p>
+<p>Like John the Baptist, we are messengers in service to one who is greater than we are.</p>
+<p>Our Baptism commissions us to call others to life as disciples of Jesus.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-galway-cathedral" data-parish-name="Galway Cathedral"><h2 class="ocr-parish-name">Galway Cathedral</h2></header>
+<p class="page-label">Page 7</p>
+<p>6 December 2026 Second Sunday of Advent Galway Cathedral Galway, H91 A780 091–563577 <a href="mailto:info@galwaycathedral.ie" target="_blank" rel="noopener noreferrer">info@galwaycathedral.ie</a> w <a href="https://www.galwaycathedral.ie" target="_blank" rel="noopener noreferrer">www.galwaycathedral.ie</a> Clergy Mgr Peter Rabbitte Fr John Gerard Acton Mass on Sunday Sat. 6:00pm; Sun. 9:00am (Gaeilge), 10:30am (choir), 12:30pm, 6:00pm Mass on Holy Days Vigil Mass at 6:00pm; Mass on the day at 11:00am, 6:00pm Mass on Weekdays 11:00am, 6:00pm</p>
+<h3 class="b-head">Sacrament of Reconciliation</h3>
+<p>Monday–Saturday, 5:30pm–5:50pm</p>
+<h3 class="b-head">Eucharistic Adoration</h3>
+<p>Monday–Friday, 11:30am–6:00pm Sunday, 1:30pm–6:00pm Marriage &amp; Baptism For details &amp; requirements see <a href="https://www.galwaycathedral.ie/liturgy" target="_blank" rel="noopener noreferrer">www.galwaycathedral.ie/liturgy</a> Cathedral Bookshop 091–531433 Monday–Saturday, 9:30am – 5:15pm; Sunday after each morning Mass Bethany Bereavement Support Contact the group at 085–2258827 Legion of Mary Contact: 087–2423068 Safeguarding Ms Aileen Cawley: 085–2288047 Music at today’s 10:30am Mass Missa cum jubilo (plainchant) Lead me, Lord (Wesley) Lead me, Lord, in thy righteousness, make thyway plain before my face.</p>
+<p>For it is thou, Lord, only, that makest me dwell in safety.</p>
+<p>A Clare benediction (Rutter) May the Lord show his mercy upon you; may the light of his presence be your guide.</p>
+<p>May he guard you and uphold you; may his spirit be ever by your side.</p>
+<p>When you sleep, may his angels watch over you; when you wake, make he fill you with his grace.</p>
+<p>May you love him and serve him all your days, then in heaven may you see his face.</p>
+<p>Organ postlude: Nun komm der Heiden Heiland, BWV 661 (Bach) Weekly music listings are available on the Cathedral website.</p>
+<p>CATHEDRAL NEWS</p>
+<p>Lourdes Mass will be celebrated in the Cathedral on</p>
+<p>Tuesday 8 December, the feast of the Immaculate Conception, at 6:00pm. Live Crib — This year’s live crib takes place in the Cathedral grounds on</p>
+<p>Wednesday 16 December, between 11:30am and 4:00pm. Carol Service — The annual Cathedral Carol Service takes place on</p>
+<p>Tuesday 22 December at 7:30pm. Guided Holy Hour on Monday next at 8:00pm. Youth 2000 Gathering on Wednesday at 7:00pm. Christmas Poinsettias may be sponsored in memory of deceased loved ones: envelopes are available beside the mortuary chapel.</p>
+<p>Those remembered in this way are included in the Cathedral Christmas Novena, which begins on 16 December. he Offertory Collection last Sunday came to €3,575.34: our sincere thanks to all who continue to support the Cathedral financially.</p>
+<p>Diocesan Family Services Collection — We are very grateful to all who supported last Sunday’s collection, which amounted to €1,045.94. Christmas Dues Envelopes are available at the doors.</p>
+<p>Celebrations This Week — Solemnity of the Immaculate Conception of the Blessed Virgin Mary (8 December); optional memorials of St Ambrose, bishop &amp; doctor of the Church (7 December), St Juan Diego Cuauhtlatoatzin (9 December), Our Lady of Loreto (10 December), St Damasus I, pope (11 December), Our Lady of Guadalupe (12 December), and St Finnian, bishop (12 December; a feast in the Diocese of Meath).</p>
+<p>St Nicholas, bishop (6 December), is not celebrated this year as the Sunday of Advent takes precedence.</p>
+<p>OTHER NEWS</p>
+<p>Advent Talks continue on</p>
+<p>Wednesday 9 and 16 December at 8:00pm, in the Padre Pio Room, Sacred Heart Church, Westside (H91 E781).</p>
+<p>The speakers this year are Róisín O’Rourke, Fr Jacopo Pozzerle OFM and Bishop Michael Duignan.</p>
+<p>Admission is free but a donation is appreciated.</p>
+<p>Galway Alzheimer Café takes place on</p>
+<p>Monday 7 December at 12:00 noon in the Galmont Hotel, and is open to anyone affected by dementia.</p>
+<p>Society of St Vincent de Paul is seeking volunteers to visit long-term patients in Merlin Park hospital: please contact Tom at 086–1625248 to find out more.</p>
+<p>Sat 6:00 Pat, Nora &amp; Mary Heavey; Heavey &amp; Burke families</p>
+<p>Sun 10:30 Gene Egan 6:00 Michael &amp; Maura Greaney</p>
+<p>Mon 11:00 Lucille &amp; Jack Carter; James Butler 6:00 Julia Mahon</p>
+<p>Tue 11:00 Ellen Keane 6:00 November Lists of the Dead</p>
+<p>Wed 11:00 Anthony Folan 6:00 Clarence &amp; Shane O’Flaherty Thur 11:00 Catherine Small</p>
+<p>Fri 11:00 John &amp; Ellen McLoughlin 6:00 Golden Book of Remembrance</p>
+<p>Sat 11:00 Jack Collins; Tom &amp; Mary Finnegan 6:00 PJ Veldon</p>
+<p>Sun 10:30 Jack Cunningham 6:00 Nora &amp; Thomas Mullane</p>
+<p>MASS INTENTIONS THIS WEEK</p>
+<p>Masses for the living are not listed here, though are celebrated as usual. Solemnity of the Immaculate Conception:</p>
+<p>Tuesday 8 December A holy day of obligation.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-kinvara" data-parish-name="Kinvara"><h2 class="ocr-parish-name">Kinvara</h2></header>
+<p class="page-label">Page 8</p>
+<h3 class="b-head">BALLINDERREEN AND KINVARA PARISHES</h3>
+<p>DIOCESE OF GALWAY, KILMACDUAGH &amp; KILFENORA Newsletter Sunday, November 2026</p>
+<p>Parish Information</p>
+<p>Parish Priest: Fr Hugh Clifford Phone <a href="tel:+35391637154" style="color:#1d4ed8;font-weight:600;">091-637154</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:bkpp@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">bkpp@galwaydiocese.ie</a> Parish Secretary: Orla Vesey Parish Office Phone <a href="tel:+353868577644" style="color:#1d4ed8;font-weight:600;">086-8577644</a> (office hours only).</p>
+<p>Office Opening Hours: Tuesday—Friday (inclusive) 9.30am—12.30pm Ballinderreen: Tuesday &amp; Wednesday Kinvara: Thursday &amp; Friday Parish Office</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:bkoffice@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">bkoffice@galwaydiocese.ie</a> Website: ballinderreenandkinvaraparishes.ie</p>
+<h4 class="b-sub">Facebook</h4>
+<p>Ballinderreen and Kinvara Parishes Galway Diocesan Designated Liaison Person for Safeguarding Children: Aileen Cawley <a href="tel:+353852288047" style="color:#1d4ed8;font-weight:600;">085 2288047</a> <a href="mailto:acawley@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">acawley@galwaydiocese.ie</a> Exposition of the Blessed Sacrament: Ballinderreen—Tuesdays 6pm until before 7pm Mass.</p>
+<p>Kinvara—Thursday from after 10am Mass until 7.30pm in Adoration Chapel (except July &amp; August), Friday until 11.00am on main altar.</p>
+<p>Monthly Communion&#x27;First Friday&#x27; Calls: First Friday of the month and the day before it.</p>
+<p>Confessions: Every Saturday 6pm—6.45pm in St. Joseph&#x27;s Church, Kinvara.</p>
+<p>Every Tuesday 6pm—6.45pm in Ballinderreen Baptisms: Saturdays at 12 noon.</p>
+<p>Please contact the parish office to book.</p>
+<p>Marriages: All couples must give at least 6 months notice and meet Parish Priest for pre-nuptial enquiry forms and to discuss date, in order to book.</p>
+<p>Last week&#x27;s parish offertory collections</p>
+<p>Kinvara: €1728.20 Ballinderreen: €599.00 Thank you for your contributions.</p>
+<p>Coeliac Hosts:</p>
+<p>Please indicate to the Priest as you receive.</p>
+<h3 class="b-head">Mass Times</h3>
+<p>&amp; Intentions for the week ahead</p>
+<header class="ocr-parish-masthead" id="ocr-parish-ballinderreen" data-parish-name="Ballinderreen"><h2 class="ocr-parish-name">Ballinderreen</h2></header>
+<p>Sunday December—10:30am Christy Burke, Ballinderreen &amp; Oldham, anniversary; Richard Allen, Killeeneen, Craughwell, recently deceased.</p>
+<p>Immaculate Conception, Tuesday December—7:00pm John and Mary Cormican, Killeenavara, anniversary; Noel Nally, Turloughmore, Birthday remembrance.</p>
+<p>Wednesday December—9:15am Mary Angela, Shane &amp; David Bishop, Drumacoo, anniversary.</p>
+<p>Sunday December—10:30am Billy Carr, Keamsella, anniversary.</p>
+<p>Saturday December— St Joseph&#x27;s—7:00pm Denis and Teresa Flannery, Dublin, anniversary; Paddy Gallagher, Valentia, anniversary.</p>
+<p>Sunday December—Doorus—9:00am Michael Curtin, Knockaculleen, anniversary; Louise O&#x27;Connor, anniversary; Fr. Seán Ó Gormaile, Tuam and Wales, anniversary and deceased family members.</p>
+<p>St Colman&#x27;s Church—12:00 noon Paddy Naughton, Shanclough, anniversary.</p>
+<p>Immaculate Conception, Tues Dec—St. Joseph’s—10am Mass.</p>
+<p>Colman&#x27;s—12:00noon** Bridget and Patrick Connolly, Main Street, anniversary.</p>
+<p>Thursday December—St Joseph&#x27;s—10:00am Mass.</p>
+<p>Friday December—St Joseph&#x27;s—10.00am Redmond &amp; Chrissy Kelly, Rosscahill, anniversary; Paddy &amp; Bridget Costello, Aughinish, anniversary.</p>
+<p>Saturday December—St Joseph&#x27;s—7:00pm Michael &amp; Kathleen Staunton, Loughcurra, anniversary; Patrick &amp; Mary Kate Nolan, Moy, anniversary; Martin Joyce, Moy &amp; deceased members of the Nolan &amp; Joyce family; Joe Corless and his son Kieran Corless, Main Street, anniversary and deceased members of the Corless family.</p>
+<p>Sunday December— Doorus—9:00am Bridget Costello, Aughinish South, anniversary and deceased members of the Costello and Mogan family; Delia Mahon, Geeha, 5th anniversary.</p>
+<p>St Colman&#x27;s, Kinvara—12:00 noon John Connole, Main Street, Kinvara, anniversary, and his wife Martina Connole, anniversary; Drahoslav Janku, Czech Republic, anniversary.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-knocknacarra" data-parish-name="Knocknacarra"><h2 class="ocr-parish-name">Knocknacarra</h2></header>
+<p class="page-label">Page 9</p>
+<p>6th December, 2026 Knocknacarra Parish Paróiste Naomh Eoin, Aspal Cnoc na Cathrach, Gallimh Priest of the Parish Canon Tadhg Quinn PPFr. James Parish Office <a href="tel:+35391590059" style="color:#1d4ed8;font-weight:600;">091-590059</a></p>
+<h3 class="b-head">Confessions</h3>
+<p>Friday 6.30pm - 8pm</p>
+<h3 class="b-head">Eucharistic Adoration</h3>
+<p>Mon-Fri. 8.30am to 9.20am 10.00am to 10.30am Friday 6.30pm-8pm</p>
+<h3 class="b-head">Mass Times</h3>
+<p>Mon-Fri 9.30am Sat. 9.30am &amp; 6.00pm (Sun Vigil) Sun. 9.30am, 10.45am 12 noon &amp; 5.30pm Baptisms Saturdays only Please give three weeks notice.<br>
+Gluten Free Holy Communion Available from Main celebrant Peace Rosary Sundays 3.00pm (with Adoration) Prayer Meeting Mondays 7.00pm St. Anthony’s Room Collection Thank you for your support Email <a href="mailto:tadhgknocknacarra@gmail.com" target="_blank" rel="noopener noreferrer">tadhgknocknacarra@gmail.com</a> Website <a href="https://www.knocknacarraparish.ie" target="_blank" rel="noopener noreferrer">www.knocknacarraparish.ie</a> churchtv.ie/</p>
+<p>Anniversary Masses etc. from 5th Dec. to 13th Dec. 2026</p>
+<p>Dfm means deceased family members - MM means - Months Mind Fidelma Dunne, Sheila O’Callaghan, John &amp; Mona Caulfield (A), Nancy O’Driscoll, Catherine Kiely &amp; Get Well</p>
+<p>Sat 9.30am Patritzio Vercellone Eithne Howley (A), Joan Forrest (A), &amp; Patrick Ward (A)</p>
+<p>Wed 9.30am Delia &amp; Luke O’Malley (A) &amp; dfm, Richard Fahy, Teresa Quirke, Mary Cleary, Margaret Hickey, Thomas Lydon (1st Fidelma Dunne, Merlin Page Richard Fahy &amp; Michael Kennelly</p>
+<p>Sat 6.00pm &amp; Get Well Thur 9.30am Ann Higgins (A) Sean O’Leidhinn Anne Cleary (A), Merlin Page, &amp; Anne &amp; Des McDunphy (A)</p>
+<p>Sun 9.30am Joe Mahoney, Margaret Stephens, John Deasy, Sean Hosty, Dec’d Linden &amp; Hannock families Sean O’Leidhinn &amp; John Cloherty</p>
+<p>Sun 10.45am &amp; Birthday</p>
+<p>Fri 9.30am Lila McKee (A), Seamus Flood (A), Liam (A) Fallon &amp; dfm, Noreen Murray (A), Kevin Burns &amp; Owen Keane</p>
+<p>Sun 12 noon Patritzio Vercellone, Bill Jestin (1st A) Dec’d Mooney &amp; Carroll families, &amp; Birthday</p>
+<p>Sat 9.30am Tony Quinn &amp; Diarmuid Fadden (A)</p>
+<p>Sun 5.30pm Mary (A) &amp; Pat Tobin, Sal O’Sullivan, Dead Lists, Phyllis &amp; Tommy Mulveen (A), Dec’d Madden family, Michael Farragher (A) Patritzio Vercellone &amp; Michael Walshe</p>
+<p>Mon 9.30am Sean &amp; Kathleen Gallagher (A) &amp; Terri Phillips, Sean O’Leidhinn, Jim &amp; Norrie Reilly (A)</p>
+<p>Sat 6.00pm Mary O’Dea &amp; Padraic McNally</p>
+<p>Mon 6.00pm Tony O’Donoghue, Kathleen O’Shaughnessy dfm Nora Donoghue (A), Bob Haynes (A), Anthony Chacku &amp; Ita O’Connell</p>
+<p>Sun 9.30am Joe &amp; Nora Duggan (A), Declan Morris, John Keating (A), Michael Walshe &amp; Thanksgiving</p>
+<p>Tue 9.30am &amp; Kathleen Canney</p>
+<p>Sun 10.45am Ethna, Michael &amp; Micheal Mitchell, James &amp; Maura Gallagher (A), Helen Gardiner &amp; Birthday</p>
+<p>Tue 10.45am Matt Keaveney (A), Paddy O’Dea Matt O’Connell (A &amp; B. Remb), &amp; Michael Finnerty MM</p>
+<p>Sun 12 noon Sean O’Leidhinn &amp; James Devine</p>
+<p>Tue 7.30pm Mike Naughton &amp; dfm, Daryl Goldbey (A) &amp; Dec’d O’Gorman familly</p>
+<p>Sun 5.30pm We offer prayers &amp; sypmathy to: Pat Canney, Cnoc na Rion the death of his wife Kathleen Canney. Parish Novena Christmas Cards Available from the</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Sacristy. A packet of 5 cards - - €5.</p>
+<p>WALL OF HOPE</p>
+<p>If you are finding it difficult to make ends meet, this year, please write to Fr. Tadhg outlining your situation.</p>
+<p>Place your requests in the box in the church marked Wall of Hope.</p>
+<p>All requests etc. must be in by tomorrow Mon. 7th NO LATER. A very sincere thanks to all who have already contributed into the Wall of Hope.</p>
+<p>Your generosity has been overwhelming. If you are in a position to help please put your donation in an envelope with your name/address and drop to Fr. Tadhg/Parish Office.</p>
+<p>This is essential if you fill-in a CHY Form.</p>
+<p>Jesse Tree Each week we will place symbols of Jesus’ life on it as we prepare for Christmas</p>
+<p>ADVENT ADORATION</p>
+<p>Will take place in the Church each Sunday evening for Advent 6.30pm – 7.30pm with Music.</p>
+<p>Second Week of Advent</p>
+<p>John the Baptist calls us to prepare the way for the coming of the Lord as the second purple candle is lit on the Advent Wreath today.</p>
+<p>HOLY DAY OF OBLIGATION</p>
+<p>FEAST OF THE IMMACULATE CONCEPTION</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>MONDAY. 7TH DEC – VIGIL MASS 6.00pm</p>
+<p>TUESDAY 8TH – 9.30am, 10.45am &amp; 7.30pm Penitential Service - Mon.</p>
+<p>Dec. 14th 7.00pm. A number of priests will be available.</p>
+<p>It is an ideal opportunity to prepare for the coming of Christ and receive the grace of the Sacrament.</p>
+<p>DISTRIBUTORS: The Christmas Dues envelopes are</p>
+<p>available for collection in the Sacristy. Thank you for</p>
+<p>your continued support &amp; dedication to the Parish.</p>
+<p>PLEASE NOTE Fr. Tadhg will visit the sick</p>
+<p>for Christmas on Monday 14th December. NO FIRST FRIDAY CALLS IN JANUARY.</p>
+<p>Wedding: Congratulations to: Aoife Doherty, Grattan Road &amp; Paddy</p>
+<p>O’Rourke, Drom Oir married in St. Joseph’s.</p>
+<p>Financial Team Meeting tomorrow night</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-moycullen" data-parish-name="Moycullen"><h2 class="ocr-parish-name">Moycullen</h2></header>
+<p class="page-label">Page 10</p>
+<p>Church of The Immaculate Conception Muire gan Smál, Maigh Cuilinn Moycullen Parish Newsletter Fr. Martin Whelan PP <a href="tel:+35391555106" style="color:#1d4ed8;font-weight:600;">091-555106</a> / <a href="tel:+353858253379" style="color:#1d4ed8;font-weight:600;">085-8253379</a> (text/Whats App ONLY)</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-joseph" data-parish-name="St Joseph"><h2 class="ocr-parish-name">St Joseph</h2></header>
+<p class="page-label">Page 11</p>
+<hr>
+<p class="page-label">Page 12</p>
+<p>St. Joseph’s Church. 6th December 2026. Second Sunday of Advent. St. Paul’s Missal Pg 385. Fr. Richard O’Dwyer S.J.—Administrator. <a href="tel:+353862849805" style="color:#1d4ed8;font-weight:600;">086 284 9805</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>24 Presentation Road Wed, Thurs &amp; Fri 9:30 3:30 p.m. <a href="tel:+35391562276" style="color:#1d4ed8;font-weight:600;">091-562276</a></p>
+<p>Diocesan website: CLONFERTGALWAY.IE</p>
+<h3 class="b-head">Confessions</h3>
+<p>Any time on request. Baptisms &amp; Weddings Contact Parish Office.</p>
+<h3 class="b-head">Weekday Masses</h3>
+<p>Monday-Friday 11am Weekend Masses: Vigil Saturdays 7pm Sundays 11:30am</p>
+<h3 class="b-head">Mass Intentions</h3>
+<p>Saturday 5th 7pm Joe (30th A) &amp; Eileen (7th A) Burke Jackie Burke R.I.P. Sr. Josephine Ward R.I.P. Adriana &amp; Michele Rebollini (A) Tom &amp; Bridget Higgins (A) Joe Flaherty (A) Martin &amp; Barbara Wallace (A)</p>
+<p>Sunday 6th 11:30am Peg &amp; Mary Connolly (A) Patrick A. Browne (10th A) Alphonsus (Phonsie) McCallion (4th A) The Ward Family deceased (Lower Salthill) The Holland family deceased (Williamsgate St.) Packie &amp; Lily Flannery (A) (Newcastle)</p>
+<p>Monday 7th 11am Bridie Tannian R.I.P.</p>
+<p>Tuesday 8th 11am Michael &amp; Jenny Lawless (A)</p>
+<p>Wednesday 9th Dorothy Jordan R.I.P.</p>
+<p>Thursday 10th 11am Mary Owen R.I.P.</p>
+<p>Friday 11th 11am Geraldine Cregan (née Cannon) R.I.P. Bernie and James Kelly (A) &amp; son David R.I.P.</p>
+<p>Saturday 12th 7pm Clíona Tierney (A) Austin Comerton (30th A) John J. O’Sullivan (69th A)</p>
+<p>Sunday 13th 11:30am John Canavan First Anniversary John &amp; Nora Maye Reardon (A) &amp; family.</p>
+<p>Willie &amp; Rita Walsh (A) &amp; family. Sandra French (A) Samaritans 116123 Pieta House <a href="tel:+35391502921" style="color:#1d4ed8;font-weight:600;">091-502921</a></p>
+<p>Westdoc 0818-36000 <a href="tel:+35391747710" style="color:#1d4ed8;font-weight:600;">091-747710</a></p>
+<p>Garda Mill St. <a href="tel:+35391538000" style="color:#1d4ed8;font-weight:600;">091-538000</a></p>
+<p>Accord <a href="tel:+35391562331" style="color:#1d4ed8;font-weight:600;">091-562331</a></p>
+<p>Pastoral Centre <a href="tel:+35391565066" style="color:#1d4ed8;font-weight:600;">091-565066</a></p>
+<h3 class="b-head">Parish Notices</h3>
+<p>We pray for all of the recently deceased especially those who have no one to remember them.</p>
+<p>May all of their gentle souls rest in peace.</p>
+<p>Feast of the Immaculate Conception:</p>
+<p>Tuesday 8th December: Holy Mary, Immaculate Virgin, chosen by God before the world began, you were filled with grace from the first moment of your life so that you could welcome the Son of God into the world.</p>
+<p>Pray for us, who are still struggling with sin, that we may be healed by the grace of your Son.</p>
+<p>Watch over our families and our country, which is entrusted to your care, and lead us in this Advent to welcome Jesus with pure and generous hearts.</p>
+<p>Amen. Missal 2027 and Triduum cards: available to buy from the parish office Wed-Fri 9:30am to 3:30pm or from the sacristy before or after mass.</p>
+<p>Missals €5 each, cards €2 each. Advent Talks: Padre Pio Room, Sacred Heart Church.</p>
+<p>H91 E781 8pm: Wednesday December 9th Fr. Jacopo Pozzerle OFM and Wednesday December 16th Bishop Michael Duignan, 45 minutes long with tea/coffee afterwards.</p>
+<p>Free, but a voluntary collection is taken to help with speakers’ expenses.</p>
+<p>See poster for details. Youth 2000 Christmas Retreat | 11th-13th December 2026: Calling all young people aged 16–35! Christmas Retreat in Newbridge College, Co. Kildare.</p>
+<p>Donation-only event, with free buses across the country and all meals included.</p>
+<p>All are welcome. To register visit youth2000.ie or follow @Youth2000Ireland.</p>
+<p>Many thanks for your continued generosity in envelopes &amp; baskets.</p>
+<p>Our collections from last weekend: €653. Prayer for Vocations O Lord our God, we pray that the Lord of the Harvest may open the hearts of our young people to the possibility of a life in priesthood or religious life.</p>
+<p>Grant this through Christ our Lord. Amen.</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stjosephs@parishes.galwaydiocese.ie" target="_blank" rel="noopener noreferrer">stjosephs@parishes.galwaydiocese.ie</a> Live stream Mass: <a href="https://www.mcn.live" target="_blank" rel="noopener noreferrer">www.mcn.live</a></p>
+<h4 class="b-sub">Facebook</h4>
+<p>stjosephparishgalway</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

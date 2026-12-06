@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Ossory Diocese Text Bulletin — 06/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="ossory-2026-12-06.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">OSSORY Text Bulletin · 06/12/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-ballyhale" data-parish-name="Ballyhale"><h2 class="ocr-parish-name">Ballyhale</h2></header>
+<p class="page-label">Page 1</p>
+<p>Second Sunday Of Advent</p>
+<p>Anniversary Mass: 7.30 p.m. 9 a.m. Eugene Coffey 11 a.m. Agnes Lennon, Steve &amp; Rita Edwards,</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Jimmy O’Keeffe, Kilcurl, Knocktopher</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Kathleen Kavanagh Anastasia Brophy, Friday at 10 a.m.</p>
+<p>Next Week’s Anniversaries: 9 a.m. Brigid O’Shea, Mary Dermody 7.30 p.m.</p>
+<p>Una &amp; Maurice Curtin 11 a.m. Máire T Hession Ministers of the Word &amp; Eucharistic Ministers next weekend Ballyhale Carmel Fennelly, Ger Long, Holly Long Knocktopher Anna Walsh, Eleanor Phelan, John O’Keeffe Feast of the Immaculate Conception Monday, 7th Vigil Mass, Knocktopher 7 p.m.</p>
+<p>Tuesday, 8th Mass, Ballyhale 11 a.m. Annual St. Vincent de Paul Collection This important collection, coming up to Christmas, takes place this weekend 5th &amp; 6th December.</p>
+<p>Your generosity is greatly appreciated. The Parish Of Ballyhale – Parish Church of Knocktopher The Tower is 18ft from east to west and 16ft from north to south.</p>
+<p>The entrance door in the west wall has three round-headed arches, built of cut gritstone with a bead mounding around the edge and carvings on the capitals underneath the imposts.</p>
+<p>The inner arch is 9ft and 4ft wide. This door might be taken for purely Celtic or Hiberno-Romanesque work, were it not for the Early English foliage observable on the capitals of the middle arch, dating around 1200. Facing this is another round- headed door which gave immediate entrance to the nave (to be continued…) Carrigan Christmas Day – Knockmoylan Church All singers/musicians of all ages are welcome to join us for our yearly performance on Christmas Day in Knockmoylan Church.</p>
+<p>First practice,</p>
+<p>Tuesday 8th in Knockmoylan Church at 7.15 p.m.</p>
+<p>Trinity Homeless Outreach Looking for warm adult clothes: coats, jumpers, hoodies, tracksuits, new socks, scarves, hats, new underwear, runners, hurling socks, sleeping bags, tea and coffee, chocolate bars, sweets, biscuits etc.</p>
+<p>Contact Larry Cody <a href="tel:+353879834031" style="color:#1d4ed8;font-weight:600;">087 9834031</a> /Eamon Murphy <a href="tel:+353872940598" style="color:#1d4ed8;font-weight:600;">087 2940598</a> 15th Annual Tractor Run For Murt &amp; Minty Monday, 28th December Registration of €25 at Ballyhale GAA Grounds at 10 a, m.</p>
+<p>Tractor Run starts at 12 noon. Refreshments in Ballyhale Hall afterwards.</p>
+<p>Music in Andys Bar, Ballyhale later that evening.</p>
+<p>Proceeds going to C.E.R.T., Southend United FC and PICU, Crumlin Hospital.</p>
+<p>Please support! Dates For 2027 Sacrament of Confirmation, Friday, 12th March 2027 in Knocktopher.</p>
+<p>First Holy Communion, Saturday, 8th May 2027 in Knocktopher.</p>
+<p>Ossory Pilgrimage To Lourdes, 14th May - 19th May, inclusive.</p>
+<p>Details to follow. Parishioners who would like to, and are unable to give their contribution to the parish, can do so through the Parish Bank Account.</p>
+<p>Details: Bank of Ireland IBAN: IE68 BOFI 9060 9911 7047 59</p>
+<p>BIC: BOFIIE2D Sincere thanks to all who contribute so generously every weekend to all the various collections.</p>
+<p>If you wish to make a donation to the parish, you may do so by logging on to our parish website <a href="https://www.ballyhaleparish.ie" target="_blank" rel="noopener noreferrer">www.ballyhaleparish.ie</a> select the “donate to a parish” option and follow the instructions and organise a once off donation or set up a monthly direct payment through PayPal.</p>
+<p>All Saints Pastoral Area</p>
+<p>Parishes - Aghaviller, Ballyhale &amp; Mullinavat</p>
+<p>Priests In The Pastoral Area Fr. Seán O’Connor P.P. (Ballyhale) <a href="tel:+353863895911" style="color:#1d4ed8;font-weight:600;">086 3895911</a> <a href="mailto:ballyhalekkparish@gmail.com" target="_blank" rel="noopener noreferrer">ballyhalekkparish@gmail.com</a> Fr. Liam Cassin (Hugginstown) <a href="tel:+353872312354" style="color:#1d4ed8;font-weight:600;">087 2312354</a> <a href="mailto:liamcassin@ossory.ie" target="_blank" rel="noopener noreferrer">liamcassin@ossory.ie</a> Fr. Liam Barron (Mullinavat) <a href="tel:+353872722824" style="color:#1d4ed8;font-weight:600;">087 2722824</a> <a href="mailto:mullinavat@ossory.ie" target="_blank" rel="noopener noreferrer">mullinavat@ossory.ie</a> Fr. Peter Hoyne (Newmarket – Retired) <a href="tel:+353567768678" style="color:#1d4ed8;font-weight:600;">056 7768678</a>/<a href="tel:+353863738492" style="color:#1d4ed8;font-weight:600;">086 373 8492</a></p>
+<p>Ballyhale, Knocktopher &amp; Knockmoylan Parish Newsletter</p>
+<p>Fr. Seán O’Connor P.P. <a href="tel:+353567766696" style="color:#1d4ed8;font-weight:600;">056 7766696</a> / <a href="tel:+353863895911" style="color:#1d4ed8;font-weight:600;">086 3895911</a></p>
+<p>Parish Email <a href="mailto:ballyhalekkparish@gmail.com" target="_blank" rel="noopener noreferrer">ballyhalekkparish@gmail.com</a> Website <a href="https://www.ballyhaleparish.ie" target="_blank" rel="noopener noreferrer">www.ballyhaleparish.ie</a> St. Vincent de Paul, Ballyhale Parish Area Confidential Contact No.: <a href="tel:+353874289516" style="color:#1d4ed8;font-weight:600;">087 4289516</a> between 6 p.m. - 9 p.m.</p>
+<p>Please submit items for Parish Newsletter by</p>
+<p>Friday 9 a.m. please Christmas Mass Times Christmas Eve Knocktopher 5 p.m.</p>
+<p>Ballyhale 7.30 p.m. Christmas Day Knockmoylan 9 a.m.</p>
+<p>Knocktopher 11 a.m. Advent – 2nd Sunday The Advent Wreath is made in the shape of a circle, to express God’s eternity.</p>
+<p>He has no beginning and no end. The evergreen symbolises that God is always with us and will never change.</p>
+<p>The four candles, one for each week of Advent, represent the thousands of years that the People of God awaited the promised Messiah.</p>
+<p>The purple candles are a reminder of the spirit of reconciliation, a turning back to God, which marks the Advent season.</p>
+<p>A rose candle, used on the third Sunday of Advent (“Gaudete or Joyful Sunday”) symbolises joy and hope in awaiting Jesus’ birthday.</p>
+<p>During Advent, we are preparing for the coming of Jesus Christ. In the readings at Mass, we are asked to prepare the way of the Lord.</p>
+<p>Preparations are important during Advent.</p>
+<p>We prepare at home, in school and at the church.</p>
+<p>But the most important preparation is the preparation of our hearts.</p>
+<p>This second Sunday of Advent, we light the second purple candle.</p>
+<p>This candle represents PEACE. This week why not start or end your day with one of the following prayer phrases taken from the Scripture readings of the Second Sunday of Advent! “Put on the beauty of the glory of God for ever, wrap the cloak of integrity around you.” “Prepare a way for the Lord, make straight a path.</p>
+<p>And all will see the salvation of God.”“God will guide us in joy by the light of his glory, with his mercy and integrity for escort.” “What marvels the Lord has worked for us!</p>
+<p>Indeed we are glad.” “Come Lord Jesus” Pope’s Monthly Intention – December Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
+<p>Christmas Offerings are due around this time.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-ferrybank" data-parish-name="Ferrybank"><h2 class="ocr-parish-name">Ferrybank</h2></header>
+<p class="page-label">Page 2</p>
+<p>. Ferrybank/Slieverue Parish Office Tel. <a href="tel:+35351830813" style="color:#1d4ed8;font-weight:600;">051-830813</a></p>
+<p>Mon.-Fri. 10am to 1pm Closed on Holy Days &amp; Bank Holidays Ms. Marie Cashin/Ms. Angela O’Brien email <a href="mailto:Slieverue@osory.ie" target="_blank" rel="noopener noreferrer">Slieverue@osory.ie</a> / <a href="mailto:ferrybank@ossory.ie" target="_blank" rel="noopener noreferrer">ferrybank@ossory.ie</a> Website <a href="https://www.ferrybankslieverueparishes.ie" target="_blank" rel="noopener noreferrer">www.ferrybankslieverueparishes.ie</a></p>
+<h3 class="b-head">Mass Schedule</h3>
+<h3 class="b-head">Daily Mass</h3>
+<p>Monday to Thursday 10am Mass from Ferrybank Friday - 10.00am from Slieverue Saturday Vigil 6pm Slieverue and 7pm</p>
+<p>Sunday 9.30am Ferrybank 10.30am Slieverue 11.30am Ferrybank Eucharistic Adoration Every Wednesday in the Blessed Sacrament Chapel Ferrybank Church from 10.30am to 11.30am</p>
+<h3 class="b-head">Adoration of the Blessed Sacrament</h3>
+<p>Every Tuesday in Slieverue Church from 7.30pm – 8.30pm Every Wednesday in Slieverue Church from 2.30pm – 3.30pm Every Friday in Slieverue Church from 10.30pm – 11.00am</p>
+<p>FERRYBANK &amp; SLIEVERUE PARISHES</p>
+<p>The Church of the Sacred Heart Ferrybank The Church of the Assumption Slieverue Use QR Code to go to our parish website, facebook page &amp; newsletter online Very Rev. Roderick Whearty P.P. Tel. <a href="tel:+353868133661" style="color:#1d4ed8;font-weight:600;">086 813 3661</a> 6</p>
+<p>th December 2026</p>
+<p>SECOND SUNDAY OF ADVENT</p>
+<p>Remembering all our loved ones who have died …</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Phyllis Vereker (née Dobbyn) Tinvacoose, Kilmacow, Kilkenny / Slieverue, Kilkenny / Ferrybank, Waterford Pauline O&#x27;Brien, Leonardsville, St. Patricks Cheshire, Tullow, Carlow/Ferrybank, Waterford.</p>
+<p>Ann Mulcahy (née Moore), Marian Park, Waterford Month’s Mind Sun. 11.30am Bill Walsh</p>
+<h3 class="b-head">Anniversary</h3>
+<p>Sat. 6.00pm Frank Keogh, Gurteens, Richard, Alice &amp; Denis Vereker, Ballincrea Vincent Cuddy and deceased members of the Cuddy &amp; Cassin Families, Slieverue Sat. 7.00pm Phylis Grant Sun. 9.30am Michael &amp; Johanna Fielding and their son Edward Joseph &amp; Brigid Stephens and their daughters Antoinette &amp; Claire &amp; deceased members of the Stephens Family Mary &amp; Eamon Breen Kathleen, Elizabeth &amp; William Stephens Ruzica, Dusan, Radenko, Vanila, Dalibor, Ana, Mika, Milos, Bosilko, Mico &amp; Radomir Sun. 10.30am: Aidan &amp; Richard Rockett and deceased members of the Rockett Family, Airmount, Slieverue Ned &amp; Anne Freyne and their sons Buddy &amp; Raymond Sun. 11.30am: Ann Knox and Bridget Foran Billy Hearne (Anniv. &amp; 80th Birthday Remembrance) Oisín Ryan Mon. 10.00am Michael O’Neill Tues. 10.00am All on our Anniversary Lists Wed. 10.00am Bernard Calton Thur. 10.00am Stase Igariene &amp; Lukas Dauksas Fri. 10.00am Karl Cummins &amp; deceased members of the Griffith Family, Milepost William Knox, Drumdowney Mary &amp; Martin Roche Eileen, Tom, Michael &amp; Angela McGrath Chrissie &amp; Kitty Dunphy Joleen, Jimmy &amp; Brian Hetherington May they rest in peace … Solemnity of The Immaculate Conception - Holy Day</p>
+<p>Tuesday 8th December 2026</p>
+<h3 class="b-head">Mass Times</h3>
+<p>as follows:- Vigil Mass Slieverue Church</p>
+<p>Monday 7th Dec. at 7.00pm Holy Day Ferrybank Church</p>
+<p>Tuesday 8th Dec. at 10.00am Sacrament of Confession – the best preparation for Christmas To prepare our hearts to be ready for Christ and the Christmas season, the Sacrament of Confession takes place as follows:- Ferrybank Church</p>
+<p>Monday 7th Dec. from 8.00pm-9.00pm Slieverue Church</p>
+<p>Tuesday 8th Dec. from 7.00pm-8.00pm Ferrybank &amp; Slieverue Parish Christmas Shared Mass Cards Share the joy of Christ’s birth with our Parish Christmas cards.</p>
+<p>You and your recipients will be remembered in our Masses over the Christmas period in both Ferrybank &amp; Slieverue Churches beginning on Christmas Eve.</p>
+<p>The cards are now available from the Parish Office and after weekend Masses in Slieverue Church at a cost of €3.00 per card.</p>
+<p>Advent Intentions Board If you have any intentions that you would like us to include in our Masses during the Advent Season please pin to Advent Intentions Board in the Church.</p>
+<p>Ferrybank/Slieverue Paris Office The Parish Office will be closed on Tuesday next, 8th December for the Solemnity of The Immaculate Conception - Holy Day Ferrybank Church Christmas Clean-Up!</p>
+<p>The Christmas Clean-up in Ferrybank Church takes place on Wednesday evening next, 9th December at 6.30pm. So if you have an hour to spare and would like to give a hand you would be most welcome to join us.</p>
+<p>Christmas Craft Fair &amp; Bazaar 2.00-5.00pm Dec. 6th Slieverue Parish Centre Free Admission.</p>
+<p>Come meet Santa and Mrs. Claus, browse a selection of handmade crafts, food, jewellery, cake sale, kids activities and so much more!</p>
+<p>Enjoy the festivities! All welcome! Date for your diary.</p>
+<p>Slieverue Simply Singing group, Church choir and guests will hold their annual Christmas Carol Service in the Church on Monday Dec 14th at 7.30pm. Donations collected will be given to Waterford and South Kilkenny Down Syndrome Association.</p>
+<p>Let&#x27;s begin our Christmas Journey to Bethlehem.</p>
+<p>Christmas Coffee Morning in support of Ferrybank Parish</p>
+<p>Tuesday 15th December 2026 at 10.30am, Hill’s Field Community Centre, Belmont Rd., Ferrybank.</p>
+<p>All are most welcome. St. Mary’s Cathedral Restoration December 2026 Draw Please note the December draw will take place earlier this month on</p>
+<p>Wednesday 16th December. Ossory Adult Faith Development Advent 2026 Please see full details for Season of Advent Posters at the back of our Churches. ‘Prepare the way for the Lord, make straight paths for Him.</p>
+<p>Mark 1;3 Ferrybank (Slieverue) <a href="https://ferrybankslieverueparishes.ie" target="_blank" rel="noopener noreferrer">https://ferrybankslieverueparishes.ie</a></p>
+<hr>
+<p class="page-label">Page 3</p>
+<p>Ferrybank Ministers of the Eucharist 12th &amp; 13th Dec. 2026</p>
+<p>Saturday 7.00pm Elaine Searson &amp; Susan Freeman</p>
+<p>Sunday 9.30am Boba Perovic &amp; Mary McEvoy</p>
+<p>Sunday 11.30am Angela O’Brien Ferrybank Ministers of the Word 12th &amp; 13th Dec. 2026</p>
+<p>Saturday 7.00pm Bríd Mallon</p>
+<p>Sunday 9.30am Julie Kelly</p>
+<p>Sunday 11.30am Eileen Slattery Slieverue Ministers of the Eucharist 12th &amp; 13th Dec. 2026</p>
+<p>Saturday 6.00pm Keira Doyle</p>
+<p>Sunday 10.30am Eileen O’Donovan &amp; Declan Power Slieverue Ministers of the Word 12th &amp; 13th Dec. 2026</p>
+<p>Saturday 6.00pm Martin Quilty</p>
+<p>Sunday 10.30am Paddy Drennan Church Collections for last weekend Ferrybank Envelopes € 572.00 Offertory € 644.50 Retired Priests (Total to date €697.50) € 95.00 Total Standing Orders for November’26 € 512.00 Slieverue Envelopes € 225.00 0ffertory € 379.40 Ossory Priests (Total to date €737.00) € 96.00 Many thanks to all parishioners in both Ferrybank &amp; Slieverue parishes who contribute weekly, monthly &amp; yearly and to those who donate online and by Standing Order.</p>
+<p>Your support is very much appreciated! Ferrybank &amp; Slieverue Parishes Newsletter is kindly sponsored by Powers Funeral Directors / Powers Monumental Works Ferrybank <a href="http://www.powersfuneraldirectors.com/Complete&amp;amp;amp;ComprehensiveFuneralServices&amp;amp;amp;MonumentalWorks" target="_blank" rel="noopener noreferrer">http://www.powersfuneraldirectors.com/Complete&amp;amp;amp;ComprehensiveFuneralServices&amp;amp;amp;MonumentalWorks</a> Phone Martin or Claire on <a href="tel:+353868380033" style="color:#1d4ed8;font-weight:600;">086 8380033</a> / 353 (0)51 832081 Our Parish Safeguarding Representatives Ferrybank - Jerry Hughes &amp; Mary Griffin Slieverue - Mary Kenny &amp; Catherine Manning If you, or anyone you know, has a Safeguarding concern please contact: Diocesan Director of Safeguarding and Designated Liaison Person, DLP, Fintan Fanning at <a href="tel:+353858021633" style="color:#1d4ed8;font-weight:600;">085 802 1633</a> or</p>
+<h4 class="b-sub">Email</h4>
+<p>@ossory.ie An Garda Síochána: 1800 555 222 (or your local Garda Station). TUSLA Waterford <a href="tel:+35351301450" style="color:#1d4ed8;font-weight:600;">051-301450</a></p>
+<p>Wexford <a href="tel:+353539198201" style="color:#1d4ed8;font-weight:600;">053-9198201</a> /TUSLA: Kilkenny <a href="tel:+353526177302" style="color:#1d4ed8;font-weight:600;">052 6177302</a></p>
+<p>Counselling Services Towards Healing Confidential Helpline: 1800 303 416 <a href="https://www.towardshealing.ie" target="_blank" rel="noopener noreferrer">www.towardshealing.ie</a> Towards Peace Helpline: 01 5053028 <a href="https://www.towardspeace.ie" target="_blank" rel="noopener noreferrer">www.towardspeace.ie</a> Ferrybank Library - Family Bingo Join us on Wednesday, 16th December at 6:00pm for festive family fun with Christmas Picture Bingo, where parents and little ones can team up to spot and mark off seasonal pictures!</p>
+<p>All are welcome, no booking is required, and it’s recommended for ages 5+. Storytime and Craft – Sat. 19th December at 12:00pm Bring the kids for cosy picture book stories followed by a fun, hands-on craft.</p>
+<p>All are welcome! Youth 2000 Christmas Retreat 11th-13th December 2026 Calling all young people aged 16–35! Join us at the Youth 2000 Christmas Retreat in Newbridge College, Co. Kildare.</p>
+<p>This is a donation- only event, with free buses available across the country and all meals included.</p>
+<p>To register or find out more, visit youth2000.ie or follow @Youth2000Ireland Slieverue &amp; District Active Retirement Association</p>
+<p>Wednesday 9th December chairyoga as usual in St Mary&#x27;s Parish Hall at 11.40am followed by a short meeting after which we will have a speaker Enda Walsh.</p>
+<p>We would like to thank Kilkenny and Carlow Education and training board for providing a tutor for 2hrs per week for 6 weeks Arts and Crafts.</p>
+<p>History Talk: Christmas in Kilkenny 100 Years Ago – Wed, 9th Dec at 11:00am Join Ann Murtagh as she uses the 1926 census and local archives to explore how Kilkenny celebrated Christmas a century ago.</p>
+<p>Booking required: call <a href="tel:+35357897200" style="color:#1d4ed8;font-weight:600;">057 897200</a> or email <a href="mailto:Ferrybank@kilkennylibrary.ie" target="_blank" rel="noopener noreferrer">Ferrybank@kilkennylibrary.ie</a>.</p>
+<p>Anam Cara&#x27;s next Online Bereavement Information Evening Anam Cara, the organisation that supports bereaved parents, will hold its monthly Support Evening for bereaved parents on</p>
+<p>Tuesday 8th December at 7.30pm in the Brandon House Hotel, New Ross.</p>
+<p>This event is free and open to all bereaved parents regardless of the age your child died, the circumstances of their death, or how recent their death was.</p>
+<p>You do not need to register in advance. We also offer an online support group meeting.</p>
+<p>To find out more call 01 4045378 or email <a href="mailto:info@anamcara.ie" target="_blank" rel="noopener noreferrer">info@anamcara.ie</a> St Joseph’s A.C. St Joseph’s AC is delighted to announce that we will be hosting our Annual St Stephen’s Day 5K Family Fun Walk/Run on</p>
+<p>Saturday 26th December. The event will start and finish at the Glenmore Greenway Carpark with a start time of 12 noon.</p>
+<p>Everyone is welcome to come along, enjoy some fresh air and exercise, and take part in what promises to be a lovely community event for all ages.</p>
+<p>Donations on the day will be divided equally between the Irish Cancer Society and St Joseph’s Ac.</p>
+<p>We would love to see as many people as possible come out and support these two great causes.</p>
+<p>Looking forward to seeing you all there!</p>
+<p>Sanctuary Lamp burns in our Church every hour of every day this week before the Blessed Sacrament in … Ferrybank Special Remembrance M.B. Slieverue - Special Intention Congratulations Every blessing and good wishes to … Brendan Purcell &amp; Grace Carroll who were married recently in the Church of The Assumption, Slieverue and to Luke Flynn &amp; Rachael Finnegan who were married recently in The Church of the Sacred Heart, Ferrybank.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-inistioge" data-parish-name="Inistioge"><h2 class="ocr-parish-name">Inistioge</h2></header>
+<p class="page-label">Page 4</p>
+<p>Second Sunday of Advent - 6th December 2026 Bereavements.</p>
+<p>Month’s Mind: Sadie Kelly, Mangan (7.30pm); Ken Digby, Oldcourt (9.30am); Margaret Cotterell, Kilmacshane (11.00am).</p>
+<p>Anniversaries: Eily Murphy, Kiltown; Jimmy Prendergast, Garranavabby (7.30pm); Jimmy Malone, Mill Road &amp; deceased members of the Malone Family; Dick &amp; Annastasia Lyng, Carrenroe &amp; deceased members of the Lyng Family; Jim Hennessy, Ballavarra; Andy Cotterell, Kilmacshane (11.00am).</p>
+<p>Next w/e: Tom Digby, Lennaught; Bridie &amp; Jimmy Ryan, Mangan &amp; their children, Marie, Paddy, Bridget &amp; Tom (7.30pm); Dick &amp; Bridget Tierney, Kilcross; Tommy Hackett, Kilcross; Tom Roche, Bohilla &amp; deceased members of the Roche family; Paddy Grant, Mill Road; Stella &amp; Peter Lawless, Dublin; Kathleen &amp; Patrick Farrell, Dublin; Charles, Noel &amp; Dick Dempsey, High Street (11.00am).</p>
+<p>St Colmcille’s Pastoral Area Thomastown &amp; Inistioge Parishes IN IS TIOGE PARISH Inistioge Parish Mass Times Vigil: The Rower 7.30 p.m.</p>
+<p>Sundays: Clodiagh 9.30 Inistioge 11.00 a.m.</p>
+<p>Weekdays: The Rower 9.30 a.m. Tuesday Inistioge 9.30 a.m.</p>
+<p>Thursday Thomastown Parish Mass Times Vigil: Thomastown 6.00 p.m.</p>
+<p>Sundays: Thomastown 10.00 a.m. Weekdays: Thomastown 9.30 a.m. - Wednesdays &amp; Fridays. (NB:</p>
+<h3 class="b-head">weekday mass</h3>
+<p>times may occasionally change according to circumstances) Last Week’s Collection Plate: € 966 Thank You For Your Support Address: Kilcross, Inistioge, County Kilkenny, R95 P5P0</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:inistioge@ossory.ie" target="_blank" rel="noopener noreferrer">inistioge@ossory.ie</a> Website: inistiogeparish.ie Office Hours: Wed. 9 - 2 &amp; Thur. 2 - 4 Newsletter Deadline:</p>
+<p>Thursday 3.00 pm Secretary: Sandra Cullen Office: <a href="tel:+353567758581" style="color:#1d4ed8;font-weight:600;">056 775 8581</a></p>
+<p>Parish Priest: Fr Frank Purcell <a href="tel:+353866010001" style="color:#1d4ed8;font-weight:600;">086 601 0001</a></p>
+<p>SAFEGUARDING:</p>
+<p>If you have a safeguarding concern contact: The Diocesan Designated Liaison Person: Mr Fintan Fanning, <a href="tel:+353858021633" style="color:#1d4ed8;font-weight:600;">085 802 1633</a>, <a href="mailto:dlp@ossory.ie" target="_blank" rel="noopener noreferrer">dlp@ossory.ie</a> Deputy DLPs: Rose Brophy, <a href="tel:+353873314330" style="color:#1d4ed8;font-weight:600;">087 331 4330</a> &amp; Cathal Cullen, <a href="tel:+353567752448" style="color:#1d4ed8;font-weight:600;">056 7752448</a></p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:ddlp@ossory.ie" target="_blank" rel="noopener noreferrer">ddlp@ossory.ie</a> Our Parish Safeguarding Representatives are: Marie Hayden - Suzanne Cottrell - Betty Gannon cf.</p>
+<p>Full Safeguarding details: <a href="https://www.ossory.ie" target="_blank" rel="noopener noreferrer">www.ossory.ie</a> Roman Catholic Diocese and Parishes of Ossory - Regd.</p>
+<p>Charity No. 20015831</p>
+<p>PREPARING THE WAY</p>
+<p>As we light the second candle on our Advent wreath, we are reminded of our need for peace – peace in our hearts, in our homes, in our communities and throughout our troubled world.</p>
+<p>In today’s Gospel, John the Baptist invites us to prepare the way of the Lord.</p>
+<p>Amid the busyness of Christmas preparations, may we find time to prepare our hearts through prayer, kindness, forgiveness and generosity towards others.</p>
+<p>A simple act of friendship, a word of encouragement or a visit to someone who is lonely can make a real difference.</p>
+<p>In welcoming others, we prepare a place for Christ himself.</p>
+<p>The Rower Prepares …</p>
+<p>Please come along to help with the Church cleaning for Christmas - this WEDNESDAY at 6.00 pm.</p>
+<p>Ossory Priests Society</p>
+<p>Thank you for your recent contribution of €485.00. It is much appreciated.</p>
+<p>St Colmcille’s NS - Inistioge</p>
+<p>Currently accepting applications for admission for next Sept.</p>
+<p>Children must be 4 by 1st Sept. Closing 29th Jan. 2027. Application form from the school office <a href="tel:+353567758660" style="color:#1d4ed8;font-weight:600;">056 7758660</a> or email <a href="mailto:stcolinistiogens@gmail.com" target="_blank" rel="noopener noreferrer">stcolinistiogens@gmail.com</a>.</p>
+<p>Forms also from Clever Cats Creche. ———————- “Advent is gentle, not sentimental.</p>
+<p>It calls us to repentance, to tender- ness, to a willingness to be changed.” Feast of The Immaculate Conception This Tuesday is the feast of The Immaculate Conception of The Blessed Virgin Mary and is a Church Holy Day.</p>
+<p>Masses at 11.00am in Inistioge, and 10.00am in Thomastown.</p>
+<p>There will be no vigil Masses. Penance Services for Advent Inistioge and Thomastown: at all Masses Dec. 19/20th</p>
+<p>INISTIOGE CELEBRATES CHRISTMAS!</p>
+<p>Sunday, 20th December at 7.00pm Another Christmas approaches and again our planned annual Candlelight Carols Concert will be produced in the church.</p>
+<p>The Parish Choir, In Caelo Chamber Choir, pupils from St Colmcille’s School, members of the local Scouts will be joined by a group of talented musicians on the night.</p>
+<p>And of course, traditional carolling with all the old favourites, in- cluding audience participation with the Twelve Days of Christmas.</p>
+<p>Come along and join in - let’s celebrate together!</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-kilmacow" data-parish-name="Kilmacow"><h2 class="ocr-parish-name">Kilmacow</h2></header>
+<p class="page-label">Page 5</p>
+<h3 class="b-head">Mass Times</h3>
+<p>Kilmacow Monday, Vigil 6.30 p.m. Tuesday, The Immaculate Conception 10.00 a.m.</p>
+<p>Friday 9.30 a, m.</p>
+<p>Sunday 11.15 a.m. Mooncoin Wednesday –</p>
+<p>Friday 9.30 a.m.</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Judy Fleming, Ballymountain Phyllis Vereker, Tinvacoose</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>11.15 a.m. Joan Cooke Patrick &amp; Margaret Grant Safe Guarding Witness</p>
+<p>Sun 13th Michael Drohan Extraordinary Ministers of Holy Communion</p>
+<p>Sun 13th Josephine Rockett, Valerie O’Callaghan, Michelle Mullally, Frank Lahiffe Readers</p>
+<p>Sun 13th Mary Sullivan, Elizabeth Blanche Feast Days For The Week Monday St. Ambrose, bishop Tuesday The Immaculate Conception Of The Blessed Virgin Mary Wednesday St. Juan Diego Cuauhtlatoatzin Thursday Our Lady Of Loreto Friday St. Damasus I, pope Saturday St. Finnian, bishop Our Lady of Guadalupe Christmas Confessions Monday Mass 14th December 6.30 p.m.</p>
+<p>Christmas Masses Christmas Eve</p>
+<p>Wednesday 24th 6.00 p.m. Christmas Day</p>
+<p>Thursday 25th 10.00 a.m. St. Stephen’s Day</p>
+<p>Saturday 26th 10.00 a.m. Advent The Advent season helps us to bear in mind our ultimate destiny.</p>
+<p>It causes us to call to mind that, God willing, we will at the end of our earthly lives be in union with our Lord for eternity.</p>
+<p>God came into the world to redeem the entire human race, but he will also come again as he promised us.</p>
+<p>To think about the Second Coming as we prepare to remember his First Coming brings everything full circle.</p>
+<p>Christ came into the world so that sin would have no reign over us.</p>
+<p>And when he returns again at the end of the world, he will bring all those that follow him into heaven, where only his love reigns supreme and where the effects of sin will be non-existent.</p>
+<p>This is what the season of Advent looks forward to in the truest sense.</p>
+<p>In the first Advent, God became man. But in the second Advent, when our Lord reunites our souls with our bodies, we as men will become like God.</p>
+<p>Truly, we must always ponder these two types of ‘advents’, especially at this time of the year.</p>
+<p>St. Vincent de Paul, Kilmacow SVP envelopes are provided in the church porch for anyone wishing to contribute to our annual appeal.</p>
+<p>These, or any envelope marked St. Vincent de Paul, can be placed in the safe deposit boxes in the Church or given to any SVP member.</p>
+<p>Thank you for your generosity and continued support.</p>
+<p>November Offerings Sincere thanks to all who returned their November Offerings.</p>
+<p>If you have not already done so, they can still be returned at this time.</p>
+<p>Parish Priest: Fr. Martin Tobin ADM Weekend Masses: Mobile: <a href="tel:+353862401278" style="color:#1d4ed8;font-weight:600;">086 2401278</a></p>
+<p>Sunday 11.15 a.m. Email priest: <a href="mailto:martintobin@ossory.ie" target="_blank" rel="noopener noreferrer">martintobin@ossory.ie</a> Priests of the Fr. Michael Kelly SJ</p>
+<h3 class="b-head">Parish Office</h3>
+<p><a href="tel:+353874796533" style="color:#1d4ed8;font-weight:600;">087 4796533</a></p>
+<p>Pastoral Area: <a href="tel:+353873791406" style="color:#1d4ed8;font-weight:600;">087 3791406</a></p>
+<p>Parish</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:kilmacow@ossory.ie" target="_blank" rel="noopener noreferrer">kilmacow@ossory.ie</a> Fr. Paschal Moore Parish Website: <a href="https://www.kilmacowparish.com" target="_blank" rel="noopener noreferrer">www.kilmacowparish.com</a> <a href="tel:+353872408078" style="color:#1d4ed8;font-weight:600;">087 2408078</a></p>
+<p>Baptisms: Baptisms will be celebrated in Kilmacow on the 4th Sunday of each month at 12 noon and bookings can be made through Kilmacow Parish Office.</p>
+<p>If a Funeral is taking place on that Sunday, Baptisms will move to 1 p.m.</p>
+<p>Funerals: All arrangements for Funerals to be made with Fr. Tobin.</p>
+<p>In the event of a Funeral, there will be no 9.30 a.m.</p>
+<p>Mass. Further information is available on the Parish Website <a href="https://www.kilmacowparish.com" target="_blank" rel="noopener noreferrer">www.kilmacowparish.com</a> 6th December 2026</p>
+<hr>
+<hr>
+<p class="page-label">Page 6</p>
+<p>Kilmacow Safeguarding Information In the event of concerns about the safeguarding of children or vulnerable adults engaged in church activities contact the Designated Liaison Person, Mr. Fintan Fanning <a href="tel:+353858021633" style="color:#1d4ed8;font-weight:600;">085 8021633</a></p>
+<p>Ms. Rose Brophy <a href="tel:+353873314330" style="color:#1d4ed8;font-weight:600;">087 3314330</a></p>
+<p>Mr. Cathal Cullen <a href="tel:+353567762448" style="color:#1d4ed8;font-weight:600;">056 7762448</a></p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:dlp@ossory.ie" target="_blank" rel="noopener noreferrer">dlp@ossory.ie</a> TUSLA 059/9115570 <a href="https://www.ossory.ie/safeguarding" target="_blank" rel="noopener noreferrer">www.ossory.ie/safeguarding</a> Parish Safeguarding Representatives: Bernadette Moloney, Anthony Young Advent This is the second Sunday of Advent.</p>
+<p>The purple reminds us of the spirit of prayer and penance that marks this time of preparation.</p>
+<p>The red/rose candle lit on the third Sunday symbolises the joy and hope Christ has to offer us.</p>
+<p>The white candle lit on Christmas Day represents Christ and the peace that He brings.</p>
+<p>Pope’s Monthly Intention – December Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
+<p>Christmas Offerings are now due for the support of our priest’s income.</p>
+<p>Kindly use the envelope in your box or alternatively use your own marked ‘Christmas Offerings’. Thank you for your continued support.</p>
+<p>Christmas Cards in aid of the Hospice Movement are on sale in local retail outlets.</p>
+<p>Cost per packet of 12 cards is €10. Your support is much appreciated.</p>
+<p>Bake Sale &amp; Rosedale Residents Christmas Party Bake Sale will be on Saturday, 12th December, 10 a.m. to 2 p.m. and your support would be most welcome.</p>
+<p>This is then followed up by the Rosedale Residents Christmas Party at 3 p.m. with a fundraising raffle on the day.</p>
+<p>Marian Hall Kilmacow Christmas Market, on</p>
+<p>Saturday 13th December, 11 a.m. – 4 p.m. in The Marian Hall, Strangsmills, Kilmacow.</p>
+<p>A wide variety of home- made crafts and baked goods from local makers, with lots of parking.</p>
+<p>Festivities include: Niamh Manning School of Irish Dancing - “Christmas Showcase”; The Kilmacow Parish Choir - “Sing Along Carol Hour”; Free tea &amp; coffee for all and an Autism Friendly Half Hour at 3.30 p.m.(no music or loud noises.</p>
+<p>Christmas Party Dance Get your dancing shoes on for our Christmas Party Dance with music by ‘Checkers’.</p>
+<p>Monday 21st December, 8.30 p.m. – 11 p.m. in the Marian Hall X91 KP57. Admission €10. Hot finger food served.</p>
+<p>Date For The Diary 2026/2027 St. Senan’s Carol Service, 10th December 7 p.m.</p>
+<p>Confirmation - 15th April, 11 a.m. First Holy Communion - 22nd May, 11 a.m Ossory Pilgrimage to Lourdes 14th – 19th May Direct Debit Donations These can be made using our Bank details: Kilmacow Parochial Current Account IBAN: IE40 AIBK 93427585444014 BIC: AIBK IE2D Collection Offertory €460 November Envelopes €2,405.00 Mass Bookings for</p>
+<h3 class="b-head">Anniversary</h3>
+<p>Masses, Baptisms, Weddings etc. can be made with Aoife at the Parish Office or at <a href="mailto:kilmacow@ossory.ie" target="_blank" rel="noopener noreferrer">kilmacow@ossory.ie</a> Kilmacow Parish Choir Practice Mondays in Kilmacow Church,7.30 p.m.-8.45 p.m.</p>
+<p>New singers welcome.</p>
+<p>Contact Una <a href="tel:+353872706977" style="color:#1d4ed8;font-weight:600;">087 2706977</a></p>
+<p>Parish Schools Enrolment Applications are now welcome for the school year 2027/2028. St. Senan&#x27;s NS, Kilmacow - Enrolments open on 23rd November until 15th January 2027.</p>
+<p>Contact the school <a href="tel:+35351885361" style="color:#1d4ed8;font-weight:600;">051885361</a> / <a href="mailto:info@stsenansns.ie" target="_blank" rel="noopener noreferrer">info@stsenansns.ie</a> or <a href="https://www.stsenansns.ie/St" target="_blank" rel="noopener noreferrer">https://www.stsenansns.ie/St</a>. Patrick&#x27;s NS, Strangsmills - Enrolments open on 23rd November until 15th January 2027.</p>
+<p>Contact the school <a href="tel:+35351874474" style="color:#1d4ed8;font-weight:600;">051874474</a> / <a href="mailto:schooloffice@strangsmillsns.ie" target="_blank" rel="noopener noreferrer">schooloffice@strangsmillsns.ie</a> or <a href="http://www.strangsmillsns.ie/pages/enrolment.phpPubquiz" target="_blank" rel="noopener noreferrer">http://www.strangsmillsns.ie/pages/enrolment.phpPubquiz</a> in aid of Kilmacow-GLAS Pub Quiz in The Foxes Den this Monday, 7th at 8 p.m. to raise funds for Kilmacow-GLAS to bring more colour, flowers and biodiversity to Kilmacow village through new planting, and we&#x27;d love your support!</p>
+<p>Table of 4 €20</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Signed Sympathy Cards, Mass &amp; Christmas Bouquets are available from the Parish Office. The Parish Office opens at the following times -</p>
+<p>Tuesday 9.30 a.m. to 2 p.m.</p>
+<p>Friday 2 p.m. to 4 p.m. Mass bookings, items for inclusion in the Parish Newsletter etc. can be emailed to Aoife at <a href="mailto:kilmacow@ossory.ie" target="_blank" rel="noopener noreferrer">kilmacow@ossory.ie</a>, Parish phone <a href="tel:+353874796533" style="color:#1d4ed8;font-weight:600;">087 4796533</a> or dropped into the post box at the Parish Office before 12 noon on Friday.</p>
+<p>Prayer Of Blessing For The Advent Wreath Lord God, your Church joyfully awaits the coming of its Saviour, who enlightens our hearts and dispels the darkness of ignorance and sin.</p>
+<p>Pour forth your blessings upon us as we light the candles of this wreath; may their light reflect the splendour of Christ, who is Lord, for ever and ever.</p>
+<p>Amen.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-mooncoin" data-parish-name="Mooncoin"><h2 class="ocr-parish-name">Mooncoin</h2></header>
+<p class="page-label">Page 7</p>
+<p>2 MOONCOIN CHURCH ACCOUNT - 1 8 income White/Monthly envelopes £ Offeratory/Mass Collections ~ Donations Received Shrine/Candles Rental Curates House - Mooncoin Share Charity VAT refund - Mooncoin Share Mooncoin Hall - Loan to Vision Mooncoin Cleared Cards, etc in Parish Shop Grapevine Advertising Refund re VHI Interest Received Total income MOONCOIN CHURCH ACCOUNT Balance Forward 1/1/2020 income to 31st December 2020 Expenditure to 31st December 2020 Balance on hand at 31/12/2020</p>
+<p>Months for year ending 31st December 2020 sa Tmm Bishops Collection 14,350.72] Retired &amp; Sick Priests Fund 940.00) Retired Priest re 2019 6,381.00) Special Education Needs Holy Shrines/Holy Father Light &amp; Heat Mooncoin Church Light &amp; Heat Parochial House/Office Property Taxes and Refuse Collectior 3,135.00] Security - House/Office Security - Church 598.97] Insurance - Mooncoin 3,618.551 Church Services Online Religious &amp; Sacramental Formation Sanctuary Expenses Sacristan Gratuities Books, Candies, Shrines for resale Hygiene Supplies Telephone &amp; Postage Computer Hardware &amp; Software 900.00) Missatettes, Printing and Stationery Wages - Parish Office Employer PRS! 474.84) Priest&#x27;s VHI Repairs &amp; Maintenance Church Tree Cutting and Hedge Cutting Church Heating and Plumbing Sound System Speakers in Church Yard General Repairs &amp; Maintenance House &amp; Office Tree Cutting Contribution to CE Scheme General Repairs &amp; Maintenance 6.55! Bank Charges Total Expenditure € Basket Collections 2019 Basket Collections 2020 in Basket Collections due to Covid closures 53,184.68 47,234.56 42,330.61</p>
+<p>annsa“ 7,967.18 5,131.14 100.00 400.00 200.00 2,476.33 1,470.64 652.65 282.15 615.00 5,838.32 1,548.21 3,844.09 3,000.00 442.50 340.03 216.50 780.27 633.89 3,415.89 2,325.60 316.33 438.93 450.00 2,883.40 344.40 242.84 422.92 150.00 184.68 162.45 498.22 47,231.56 33,052.90 14,350.72 48,702.18</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-rathdowney" data-parish-name="Rathdowney"><h2 class="ocr-parish-name">Rathdowney</h2><p class="ocr-parish-date">05/12/2026</p></header>
+<p class="page-label">Page 8</p>
+<p>Rathdowney / Errill St Vincent de Paul Collection takes place this weekend at both Churches.</p>
+<p>Your support would be greatly appreciated.</p>
+<p>Epilepsy Ireland Annual Church Gate Collection Will take place in Rathdowney on</p>
+<p>Saturday 12th &amp; in Errill on</p>
+<p>Sunday 13th December 2026 Errill Live Crib Come and visit the Live Crib on</p>
+<p>Saturday 5th from 6pm Santa will arrive to turn on the Christmas lights 7:15 Also open</p>
+<p>Sunday 20th from 12pm with Errill’s Christmas tractor run kicking off @5pm</p>
+<p>MASSES THIS WEEKEND IN RATHDOWNEY PARISH</p>
+<p>SATURDAY 5TH DECEMBER 2026</p>
+<p>Rathdowney 6pm: Mary Bergin, Church Rd., Donaghmore.</p>
+<h3 class="b-head">Months Mind</h3>
+<p>Stella Higgins, Kildare Delia &amp; Pat Phelan, Glebe House, Donaghmore Thomas, Catherine &amp; Judy Kelly, Main St.</p>
+<p>SUNDAY 6TH DECEMBER 2026</p>
+<p>Errill 9.30 am: First Holy Communion Preparation Mass Bridget Tynan, Errill 1st Anniversary Josie &amp; Paddy Fox, Errill.</p>
+<p>Thomas &amp; Nora Behan, Ballagh, Errill. John &amp; Maura Bourke, Clonmeen.</p>
+<p>MASSES DURING THE WEEK</p>
+<p>Wed to Friday: Mass at 10am</p>
+<p>MASSES NEXT WEEKEND</p>
+<p>SATURDAY 12TH DECEMBER 2026</p>
+<p>Rathdowney 6pm: Presentation of Confirmation Candidates Stephen Phelan Sheeran, Harp Rd.</p>
+<h3 class="b-head">Months Mind</h3>
+<p>. Eddie &amp; Lil Bergin, Daly Terrace Sally &amp; Joe Kennedy &amp; their daughter Eileen. Deirdre O’Gorman Giltrap, The Square.</p>
+<p>SUNDAY 13TH DECEMBER 2026</p>
+<p>Errill 9.30 am: Charlie Campion, Lisduff Michael Campion, Lisduff &amp; his parents Michael &amp; Johanna.</p>
+<h3 class="b-head">Recent Death</h3>
+<p>Margaret Bergin, nee Bracken, Tullamore &amp; late of Erkina House.</p>
+<p>Anniversaries: John Madden UK &amp; Turfarney &amp; his deceased family members.</p>
+<p>Mai &amp; Bill Whelan, Conoboro; Sally Whelan, Castletown, Donaghmore.</p>
+<p>Sr Mary Tighe, Errill 1st Anniversary Robert &amp; Mai McGrath &amp; their deceased family members Billy Keyes, Knockardgannon Ann Howard, Pound St. Collections Weekend 28th/29th Nov 2026 Loose Plate - €460 Envelopes - €998 Adoration in Rathdowney on Thursday after 10am Mass No adoration in Errill until the New Year Rosary available each evening - Monday to Friday at 5.30pm on the Webcam.</p>
+<p>MASSES THIS WEEKEND IN DURROW PARISH</p>
+<p>SATURDAY 5TH DECEMBER 2026</p>
+<p>Cullohill 7.30 pm: Margaret (Peggy) &amp; Joe Dunphy, Upper Oldtown &amp; their deceased family members.</p>
+<p>SUNDAY 6TH DECEMBER 2026</p>
+<p>Durrow 11 am: First Holy Communion Preparation Mass Mary Ryan, The Forge, Swan Rd.</p>
+<p>Durrow 1st Anniversary Joseph O’Leary, Tinweir Elizabeth Fogarty, Ballyragget.</p>
+<p>Maisie Dooley, Castleview, Durrow.</p>
+<p>MASSES DURING THE WEEK</p>
+<p>Wed to Friday: Due to Canon O’Doherty’s illness there will be no daily Mass this week.</p>
+<p>MASSES NEXT WEEKEND</p>
+<p>SATURDAY 12TH DECEMBER 2026</p>
+<p>Cullohill 7.30 pm: Presentation of Confirmation Candidates Julie Lalor, Cork Road, Durrow Months Mind Eamonn Lalor, Cork Road, Durrow.</p>
+<p>SUNDAY 13TH DECEMBER 2026</p>
+<p>Durrow 11 am: Baby Rían Kelly, Barnhill, Durrow.</p>
+<h3 class="b-head">Months Mind</h3>
+<p>. Vincent Cooney, Mary St., Durrow Martin Mahony, Derren, Durrow. Patrick &amp; Mary Dunphy, Derry Road.</p>
+<h3 class="b-head">Recent Death</h3>
+<p>Bernadette Gray (nee Maher), Rathangan, Kildare.</p>
+<p>Jack (John) Donohue, Derry Road, Durrow.</p>
+<p>Collections Weekend 28th / 29th November 2026 Loose Plate - €530 Envelopes - €1380 Adoration in Cullohill Church every Thursday morning from 10am - 11am. Newsletter for the Parishes of Durrow and Rathdowney 5th / 6th December 2026 Second Sunday of Advent</p>
+<p>SAFEGUARDING</p>
+<p>Designated Liaison Person - Ailish Higgins <a href="tel:+353858021633" style="color:#1d4ed8;font-weight:600;">085 802 1633</a> <a href="mailto:safeguarding@ossory.ie" target="_blank" rel="noopener noreferrer">safeguarding@ossory.ie</a> Gardaí 1800 555 222</p>
+<p>TUSLA – Laois/Offaly <a href="tel:+353449353997" style="color:#1d4ed8;font-weight:600;">044 935 3997</a></p>
+<p>Towards Healing Helpline: 1800 313 416 <a href="https://www.towardshealing.ie" target="_blank" rel="noopener noreferrer">www.towardshealing.ie</a> Towards Peace Helpline: 01-505 3028 <a href="https://www.towardspeace.ie" target="_blank" rel="noopener noreferrer">www.towardspeace.ie</a> Parish Representatives Rathdowney John Casey &amp; Helen Campion Durrow Michael Killeen &amp; Sarah Brophy Pastoral Council Members Rathdowney Assumpta Casey; Helen Campion; Tony Holohan; Fran Doyle; Maureen Guilfoyle; Oliver Kennedy Mary Nolan, Mary O’Dea, Tadhg Keane; Sr Anita O’Leary; Fr. Martin Delaney Durrow Martin Lawlor; Mary Lawlor; James Walsh; Vicky Murphy; Julie Lynch: Margaret Murphy; Seamus Clancy; Liam Kavanagh; Pádraig Kiely; Anne-Marie Kiely Sr. Anita O’Leary; Fr. Martin Delaney Remembrance Mass Candles You are invited to collect the candles from our November Mass If you take a candle for a friend or neighbour, please make sure you let them know.</p>
+<p>Durrow Society of St Vincent de Paul Will hold a church door collection on</p>
+<p>Sunday 13th of December. Your generosity would be greatly appreciated. Cullohill St Vincent de Paul Will hold a church door collection on</p>
+<p>Saturday 12th of December. Your donations would be gratefully accepted.</p>
+<p>Family Carers Ireland Are you caring for a loved one at home with additional needs?</p>
+<p>A spouse, partner, child, close relative, or neighbour?</p>
+<p>Then you are a family carer! Become a member of Family Carers Ireland, the national charity supporting Ireland’s 624,000+ family carers nationwide.</p>
+<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can support you or for more info visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a>. Advent Reflections St Kieran’s College, Kilkenny at 7.30 pm</p>
+<p>Monday 7th December Rev. Dr Michael Shortall – Social Media and our Children – a truly moral question.</p>
+<p>Wed 9th December Rev Dr Dermot Ryan – Teaching the Sacraments. The work that makes the Celebration. Christmas Mass Arrangements</p>
+<p>Thursday 24th December: Christmas Eve 5.00pm Durrow – Children &amp; Family Mass 5.00 pm Rathdowney – Children &amp; Family Mass 7.30pm Cullohill 9.00 pm Errill<br>
+Friday 25th December: Christmas Day 10am Rathdowney 11am</p>
+<header class="ocr-parish-masthead" id="ocr-parish-durrow" data-parish-name="Durrow"><h2 class="ocr-parish-name">Durrow</h2></header>
+<p>Saturday 26th December: St Stephen’s Day 6pm Rathdowney 7.30pm Cullohill</p>
+<p>Sunday 27th December 9.30am Errill 11.00am Durrow Book Launch A Stroke in Time - Recovery, Resilience and Finding My Voice Again by Martin Quinn will be officially launched on Saturday, December 12th at 2:30pm at the Tipperary Excel Centre, Tipperary Town, by Dr. Tim Cassidy, Consultant in Stroke and Elderly Medicine at St. Vincent&#x27;s University Hospital, Dublin, and Chairperson of the Irish National Audit of Stroke Governance Committee.</p>
+<p>All are welcome to attend. Feast of the Immaculate Conception of the Blessed Virgin Mary</p>
+<p>Monday 7th December Vigil Mass in Cullohill at 8pm</p>
+<p>Tuesday 8th December 10am Mass in Rathdowney – John Peters, Mooreville &amp; Ber Smeaton, Daly Tce 11am Mass in Durrow – Grandparents Day Mass Feast of the Immaculate Conception of the Blessed Virgin Mary</p>
+<p>Monday 7th December Vigil Mass in Cullohill at 8pm</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-rosbercon" data-parish-name="Rosbercon"><h2 class="ocr-parish-name">Rosbercon</h2></header>
+<p class="page-label">Page 9</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:rosbercon@ossory.ie" target="_blank" rel="noopener noreferrer">rosbercon@ossory.ie</a></p>
+<h4 class="b-sub">Web</h4>
+<p><a href="https://www.rosberconparish.ie" target="_blank" rel="noopener noreferrer">www.rosberconparish.ie</a> Phone: <a href="tel:+35351421515" style="color:#1d4ed8;font-weight:600;">051 421515</a> or <a href="tel:+353868180954" style="color:#1d4ed8;font-weight:600;">086 818 0954</a></p>
+<p>Pray For Our Deceased Loved Ones</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Michael Cleary, New Ross. Mary Mulligan (nee Lawlor) Artane, Dublin / Glenpipe, Tullogher. Biddy Doyle (nee Hayes) New Ross.</p>
+<p>Anniversaries: Fr. Johnny Murphy, Brownsford Castle (Sat 7.30pm) Jackie Johns, Ballyknock, (1st Ann), Shared with: Pat O&#x27;Neill, Tinneranny, David Wilson, Ardross, New Ross (14th Ann), Ned &amp; Nan Wilson, Castlemoyle (7th &amp;26th Ann)(Sun 10am) Paul &amp; Mary Fitzgerald &amp; Jack Fitsgerald, Knockbrack, Julie Fleming, Kilmacow (recently deceased) (Tues 10am) Anniversary Masses Next Weekend: Margaret (Peg) Ryan, Guilcough (11th Ann)(Sat 7.30pm) Marian Rogers, nee Hendrick, Flower Hill / Cork (1st Ann) Shared with: Michael, Eileen &amp; Catherine Cashin, Shanbogh &amp; Stephen Murphy, Castlebar; Nora Woods, Ballymartin (7th Ann), Patrick Scarff, Garrenbeg Lodge, Rosbercon (9th Ann); Richard (Dick) Hennessy, Hoodsgrove; Wally &amp; Peggy Walsh, Hoodsgrove (Sun 10am) Rosbercon Parish Collection Last Week: Rosbercon €694 Listerlin €451 Thank you very much for your support.</p>
+<p>Please use your weekly envelopes where possible.</p>
+<p>Booking Anniversaries, Baptisms Etc. ALL parish queries should be made only to <a href="mailto:rosbercon@ossory.ie" target="_blank" rel="noopener noreferrer">rosbercon@ossory.ie</a> or to the phone numbers above.</p>
+<p>Santa will be joining Listerlin Tidy Towns to turn on the Christmas lights in the village this</p>
+<p>Sunday 6th December at 5pm. All are welcome. The New Ross Singers perform a ‘Christmas Celebration’ on</p>
+<p>Thursday 10th December at 7.30pm in St. Mary’s Church, New Ross Y34 DN82. Voluntary Retiring Collection for St. Vincent de Paul on the night.</p>
+<p>Rosbercon Tullogher St Vincent de Paul: Annual collection envelopes now in Churches.</p>
+<p>Please support our appeal. Helpline <a href="tel:+353877140112" style="color:#1d4ed8;font-weight:600;">087 7140112</a></p>
+<p>Rosbercon &amp;</p>
+<header class="ocr-parish-masthead" id="ocr-parish-glenmore" data-parish-name="Glenmore"><h2 class="ocr-parish-name">Glenmore</h2></header>
+<p>Fr Liam Taylor Rosbercon and Glenmore.</p>
+<p>Contact: <a href="tel:+353868180954" style="color:#1d4ed8;font-weight:600;">086 818 0954</a> . Address: Parish House, Robinstown, Glenmore.</p>
+<p>Y34 NP08 Date: 6th December 2026 Issue 1/19 Regular Mass Times.</p>
+<p>Monday 10am Glenmore 6pm, Glenmore (Holy day) Tuesday 10am Rosbercon 7pm Glenmore (Advent Mass) Wednesday No Mass Thursday 10am Glenmore 7pm Listerlin (Advent Mass) Friday 10am Rosbercon Saturday 6pm Glenmore Tullogher 1st Saturday of the month 7.30pm All other Saturday’s, Listerlin 7.30pm Sunday 10am Rosbercon 11.30am Glenmore Confessions: After any Mass or by request Baptisms:</p>
+<p>Contact the Parish office in Rosbercon, or Fr. Liam to book a baptism.</p>
+<p>Baptisms are on Saturday’s at 2pm. Whichever church is booked first; the baptisms will be held there that weekend.</p>
+<p>Weddings: At least 6 months’ notice to Church and State.<br>
+Make sure to check the availability of the church and priest. Ossory Registered Charity No. 20015831</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Monday to Thursday, 10.30am to 2.30pm.</p>
+<p>SAFEGUARDING</p>
+<p>Designated Liaison Person: Fintan Fanning 085 802 16 33 <a href="mailto:dlp@ossory.ie" target="_blank" rel="noopener noreferrer">dlp@ossory.ie</a> Parish Safeguarding Reps: Rosbercon: Anne O’ Sullivan &amp; Bríd Vereker.</p>
+<p>Glenmore: Anne Marie Harney &amp; Annette Comiskey.</p>
+<p>Free &amp; Confidential Counselling <a href="https://www.towardhealing.ie" target="_blank" rel="noopener noreferrer">www.towardhealing.ie</a> or 1800 303 416</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:glenmore@ossory.ie" target="_blank" rel="noopener noreferrer">glenmore@ossory.ie</a></p>
+<h4 class="b-sub">Web</h4>
+<p><a href="https://www.glenmoreparish.ie" target="_blank" rel="noopener noreferrer">www.glenmoreparish.ie</a> Phone: <a href="tel:+353868180954" style="color:#1d4ed8;font-weight:600;">086 818 0954</a></p>
+<p>Pray For Our Deceased Loved Ones</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Judy Fleming (nee Fitzgerald), Ballymount and Knockbrack Anniversaries Michael Heffernan, Kearney Bay &amp; deceased members of the Heffernan family.</p>
+<p>Shared with: Pat O’ Connor, Rathenure. Tom Greene Moulerstown (1st Ann).</p>
+<p>Also, Thomas &amp; Maggie Greene, Moulerstown &amp; Ellen Purcell (Sat 6pm) Dawn Doherty, Ballinlammy &amp; Mary Kehoe, Rathenure.</p>
+<p>Shared with: Willie &amp; Pauline Hennessy, Kilmackevogue.</p>
+<p>Bridget, John &amp; Michael Kirwan, Gaulstown (Sun 11.30) Anna &amp; Ned Heffernan, Rochestown (Mon 10am).</p>
+<p>Victor Mullally, Busherstown &amp; Mai Sweetman Carrick-on-Bannon (Thurs 10am) Anniversary Masses Next Weekend: No anniversaries booked Glenmore Parish Collection Last Week Offertory €744 Envelopes €381 Thank you very much for your support.</p>
+<p>Please use your weekly envelopes where possible.</p>
+<p>Noeleen’s Tractor Run: A huge ‘Thank You’</p>
+<p>to the tractor run committee for including the parish in their list of recipients from this year’s run.</p>
+<p>The money, €2,000, will be put to Christmas Carol Service: Rosbercon and Glenmore Choirs, Glenmore Church,</p>
+<p>Friday 11th December. Music and reflection for the upcoming holy season. All welcome Switching On the Christmas Lights in Glenmore village, this</p>
+<p>Sunday 6th December at 5pm. Special guest Eoin Murphy and Santa.</p>
+<p>Collection for Tidy Towns. Chair Exercise: Mondays at 10.45am in Glenmore Hall.</p>
+<p>Join us and bring a friend. Glenmore Camogie Club will host a BAKE SALE fundraiser in the parish hall on Sunday December 13th 12 noon.</p>
+<p>Please support Immaculate Conception, Rosbercon &amp; Glenmore: This special solemnity, dedicated to Mary’s birth takes place this Tuesday.</p>
+<p>It is a Holy day of Obligation. See Mass times opposite.</p>
+<p>Advent Masses: For the weeks of Advent there will be an evening Mass in each of our churches.</p>
+<p>Each Mass will be based on a particular theme Tuesday Glenmore 7pm; Thursday Listerlin 7pm Week 2: A Call to reconcile (includes a short penitential) Christmas Mass Cards: Signed Christmas Mass Cards are available in all our sacristies in Rosbercon &amp; Glenmore Cost is €2 each and shared Masses will be offered after Christmas for the intentions requested.</p>
+<p>Make sure to leave the name of the person you wish to include in the Masses.</p>
+<p>St Joseph’s AC annual St Stephen’s Day 5K Family Fun Walk/Run Start (and finish) on the Glenmore Greenway at 12 noon.</p>
+<p>Everyone welcome. See club website for details Christmas Masses Christmas Eve: Glenmore 6pm; Listerlin, 8pm; Rosbercon 10pm. Christmas Day: Tullogher, 8.30am; Rosbercon 10am; Glenmore, 11.30am. Note: The Masses are spaced far enough apart so I can reach each church in a timely manner.</p>
+<p>Jamsie Murphy will launch his new book ‘By Nore &amp; Barrow’ in the Parish Pump, next</p>
+<p>Friday 11th at 8pm. All welcome Bambinelli Sunday.</p>
+<p>Bring along the infant from your crib to all Masses in Glenmore and &amp; Rosbercon next weekend for a special blessing Glenmore St. Vincent de Paul Need assistance?</p>
+<p>Call in confidence, <a href="tel:+353860620675" style="color:#1d4ed8;font-weight:600;">086 062 0675</a></p>
+<p>Confessions: Individual confession next Saturday. Rosbercon 1.30-2.30. In the Confession box Rosbercon (Glenmore) <a href="https://rosberconparish.ie" target="_blank" rel="noopener noreferrer">https://rosberconparish.ie</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-canice-s" data-parish-name="St Canice&#x27;s"><h2 class="ocr-parish-name">St Canice&#x27;s</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 10</p>
+<p>ST CANICE’S PARISH</p>
+<p>Sunday 6th December 2026</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Helen O’Brien, Assumption Place Margaret (Peggy) Kealy, Dunmore</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Sat 7pm</p>
+<p>Sun 10 am Christy Treacy Murphy (1st Anniv), Kay McEvoy</p>
+<p>Sun 11.30am First Communion and Confirmation Preparation Mass</p>
+<p>Mon 9.30am Liturgy of the Word with Communion Mon 7pm Vigil Mass for Feast of the Immaculate Conception</p>
+<p>Tues 9.30am Mass for Feast of the Immaculate Conception We also remember Kieran, Anastatia and Statia Fitzpatrick, Peggy Neary Next weekend Sat 7pm Margaret (Madge) Healy 1st Anniv, Catherine Oakes, Alan Cunniffe Sun 10am Ciara McGrath</p>
+<p>Sun 11.30am Jim Lowry, Pat and Betty Murphy, Anne Dooley (1st Anniv) Teresa Delaney (1st Anniv) and Deceased Past Pupils of St. Joseph’s, Feast of the Immaculate Conception Mon 7pm Vigil Mass</p>
+<p>Tues 9.30am Mass for Feast of the Immaculate Conception</p>
+<h3 class="b-head">Sunday Collection</h3>
+<p>Sunday 6th December the collection amounted to €1329 Thank you for your generosity.</p>
+<p>We also have the Donate button on the website for those of you who wish to contribute online and we now have a Tap to Donate machine in the Church.</p>
+<p>Eucharistic Adoration in St. Canice’s There will be Eucharistic Adoration in St. Canice’s Church on 9th December from 2pm – 4pm. Our Special Prayer Intention is for those who have died tragically and their families.</p>
+<p>All welcome. St. Vincent de Paul Annual Christmas Collection Thank you for your kind donations to our parish Conference.</p>
+<p>The collection for the month of November amounted to €1595. Your support allows us to help our fellow parishioners on your behalf.</p>
+<p>Our Annual Christmas collection will be taken after all Masses next weekend 12th and 13th December.</p>
+<p>We also have a Bank Card machine available outside the Church Door if you wish to use your card to tap Adult Faith Development Advent Reflections Venue: St. Kieran’s College at 7.30pm each evening</p>
+<p>Mon 7th Dec: Social Media and Our Children – Rev. Dr. Michael Shortall</p>
+<p>Wed 9th Dec: Teaching the Sacraments – Rev. Dr. Dermot Ryan</p>
+<p>Mon 14th Dec: Spirit - Shocking Wonder-Christmas in The Poetry of Patrick Kavanagh - Dr. James Heaney</p>
+<p>Wed 16th Dec: Exploring the Synodal Recommendations-A Conversation with Ossory and Ferns Delegates – Ms Gemma Mulligan, Mr. Sean O’Leary, Rev. Dr. Dermot Ryan Other Advent Resources available on <a href="https://www.ossory.ie" target="_blank" rel="noopener noreferrer">www.ossory.ie</a></p>
+<h3 class="b-head">Mass Times</h3>
+<p>Mon-Fri 9.30am, Sat: Vigil Mass 7pm, Sun: 10am and 11.30am All Masses are livestreamed on the Parish Webcam <a href="https://www.stcanicesparish.ie" target="_blank" rel="noopener noreferrer">www.stcanicesparish.ie</a> and broadcast on the Parish radio (108FM.).</p>
+<p>The 10am Mass on Sundays will also be broadcast live from St. Canice’s on Community Radio Kilkenny City (88.7) Praying with the Gospels – Advent Prayer and Reflection on the Sunday Readings for Advent. continues on Monday evenings at 7pm in the Parish Centre.</p>
+<p>All are welcome. Carols at the Black Abbey Christmas Service Carols &amp; Readings in the Black Abbey will take place on</p>
+<p>Fri 11th Dec at 7.30pm with sung by Sospiro MVC, Martina Burke, the Trilogy Singers and Saint Mary’s Choir.</p>
+<p>All are welcome to attend. Christmas Afternoon Tea Dance St. Canice’s Neighbourhood Hall invites you to our Christmas Afternoon Tea Dance on</p>
+<p>Wed 16th Dec from 2pm – 4pm / Music by Johnny Scully Rsvp please to Jenny on <a href="tel:+353879546368" style="color:#1d4ed8;font-weight:600;">087954 6368</a> . <a href="mailto:jenny.cooke@frmcgrathcentre.ie" target="_blank" rel="noopener noreferrer">jenny.cooke@frmcgrathcentre.ie</a> Afternoon Tea Dances in the Neighbourhood Hall are for the senior members of the Community.</p>
+<p>A raffle will be held at each event. Christmas at the Mayfair Library Unity Singers Christmas Carols</p>
+<p>Tues 15th 6.30pm to 7.30pm Celebrate the season with the Unity Singers.</p>
+<p>Join us in the library for a joyful Christmas Carol Service filled with festive music and cheer.</p>
+<p>All are welcome. The Kitchen Sessions</p>
+<p>Fri 18th Dec 10.30am. Celebrate the season with the warm sounds of traditional music!</p>
+<p>Join the Kitchen Sessions for a lively Christmas gathering Join the Vocations Society of St. Joseph!</p>
+<p>Are you looking for a meaningful way to support the Church and foster new vocations?</p>
+<p>Our parish branch of the Vocations Society of St. Joseph is currently seeking new members to join our community.</p>
+<p>What Is the Work of the Society? The primary mission of the St. Joseph’s Young Priests Society is to foster vocations to the priesthood and religious life and to assist in the education of student priests both at home and in missionary lands.</p>
+<p>Advent Parish Penitential Service</p>
+<p>As we continue our journey through Advent, preparing our hearts and homes for the celebration of Christmas, our Parish Advent Penitential Service will take place on Thursday, 10th December, at 7.30 pm. Visiting priests will be present to celebrate the Sacrament of Reconciliation,</p>
+<p>offering everyone an opportunity to reflect, seek forgiveness and experience</p>
+<p>the peace and healing of God&#x27;s mercy. We warmly encourage parishioners to come along and take some quiet time for prayer and reflection as we prepare spiritually for the coming of Christ at Christmas.</p>
+<p>All are very welcome. Fr. Willie Purcell - <a href="tel:+353876286858" style="color:#1d4ed8;font-weight:600;">087 6286858</a> . Parish Centre <a href="tel:+353567721533" style="color:#1d4ed8;font-weight:600;">056 7721533</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-john-s" data-parish-name="St John&#x27;s"><h2 class="ocr-parish-name">St John&#x27;s</h2><p class="ocr-parish-date">30/11/2026</p></header>
+<p class="page-label">Page 11</p>
+<p>Mass Intentions for Week Beginning 30th November 2026 Wednesday: 8.00am: Patrick Malone 10.30am: Mai Cleary &amp; Patricia Doherty Saturday: 10.30am: Mary Shelly 6.00pm: Ann Stapleton &amp; Deceased Members of the Stapleton Families Thomas Dowling / Johnny Lawlor / John Holmes Sunday: 11.00am Tom &amp; Bridie Sloyan John &amp; Mary Butler / Matthew &amp; Catherine Walsh 11.30am: Eileen Tynan / Joseph Bambrick / Kathleen &amp; Tom Cody Thomas Dowling 7.00pm: Ann &amp; Francie Murphy / BR Marcin Muza Attendance/Collections Last Weekend Envelope Collection: €1,110.00 Mass Attendance Baskets 6.00pm St John’s 149 187.00 8.00am St John’s 91 362.00 10.00am Johnswell 45 97.00 11.00am Dunmore 85 118.00 11.30am St John’s 156 280.00 7.00pm St John’s 110 246.00 636 €1,290.00 Thank you for your continued support.</p>
+<p>First Friday of December The sick and housebound will be visited at the usual times.</p>
+<p>Dunmore Cake Sale Join us for our Annual Christmas Bake Sale on next Sunday, 6th December after the 11.00am Mass in Dunmore.</p>
+<p>Please drop baked goods and raffle prizes into the Community Hall before Mass.</p>
+<p>Everyone is very welcome for a cuppa and refreshments after the Mass.</p>
+<p>Parish Penitential Service This year’s Parish Advent Penitential Service will be held in St John’s Church on Friday, 18th December at 7.30pm. Keep the date free.</p>
+<p>St. Vincent de Paul Society Christmas Collection The Society of St Vincent de Paul Christmas Collection will take place on weekend, 12th/13th December.</p>
+<p>Your donation will help families in our parish with basics such as food and fuel.</p>
+<p>You could save someone from impossible choices this winter.</p>
+<p>Contact: <a href="tel:+35351350725" style="color:#1d4ed8;font-weight:600;">051 350 725</a> . CUAN at Newpark Close Family Resource Centre CUAN offers free and strictly confidential support for men and children facing abuse and coercive control.</p>
+<p>We support men — and their children — affected by domestic abuse, coercive control and high-conflict separation.</p>
+<p>Immediate access. Parishioners can self-refer directly.</p>
+<p>Contact: Mobile/Whats App: <a href="tel:+353831517037" style="color:#1d4ed8;font-weight:600;">083 151 7037</a>; Phone: <a href="tel:+353567723309" style="color:#1d4ed8;font-weight:600;">056 772 3309</a>;</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:roger@newparkclosefrc.ie" target="_blank" rel="noopener noreferrer">roger@newparkclosefrc.ie</a>;</p>
+<h4 class="b-sub">Web</h4>
+<p>newparkclosefrc.ie. Carols in Castlewarren Church A Carol service will take place in Castlewarren Church (R95 NX37) on Thursday, 10th December at 7.00pm. Music and song by St Scuithin’s Children&#x27;s Choir; In Caelo Chamber Choir - Andreea Bouro’s Little Mozart Ensemble - Harvest Meabh Sabhaois - Uilleann Pipes Billy Carrigan - Friends of Kilkenny Community Orchestra.</p>
+<p>All donations on the night will help keep young voices singing, supporting the future of St Scuithin’s children’s choir.</p>
+<p>Making Room: The Season of Advent Each week between now and Christmas we will light another candle on the Advent wreath, a quiet reminder that the light of Christ outshines any darkness we carry.</p>
+<p>Why not make a small Advent promise this year?</p>
+<p>Pray for a few minutes each day, light a candle with your family at home, come to the Sacrament of Reconciliation, or reach out to someone who may be lonely this Christmas.</p>
+<p>However busy the coming weeks become, may we all make a little room for the One who comes to make his home among us.</p>
+<p>Concert In aid of Rise and Shine Trust and Kilkenny Helping the Homeless Join us for an afternoon of song, harmonies and surprises this Sunday afternoon, 29th November at 3.00pm in St Fiacre’s Church. €10 entry fee.</p>
+<p>Raffle on the day. Programme includes Cois Nore Choir with Tony Coy; Mount Juliet International Chamber Choir; Cairdeas Parkinson’s Choir; Martina Burke accompanied by James Rice; Cantabile LK Choir and more.</p>
+<p>Community Radio Kilkenny City Annual Remembrance Service Community Radio Kilkenny City warmly invites everyone to attend its Annual Remembrance Service, which will take place in St. Canice’s Catholic Church, Dean Street, on Wednesday, 2nd December at 7.30pm. This special service offers an opportunity to come together in prayer, remembrance and reflection as we remember deceased presenters, listeners and their families.</p>
+<p>All are most welcome to attend and join in this occasion of prayerful remembrance.</p>
+<p>Diocesan Advent Resources Advent Taizé Prayer “Wait for the Lord” St Mary’s Cathedral on Friday, 4th December at 7.30pm Diocesan Christmas Carol Service St Mary’s Cathedral on Sunday, 20th December at 7.30pm Daily Advent Tweet “Thoughts, reflections, prayer” Follow on Twitter @ossorydiocese Ministries for Weekend, 28th November &amp; 29th November Mass Readers Ministers of the Eucharist 6.00pm Mairin Bergin Fiona Lavelle &amp; Jane Feehan 8.00am Luca Larrazabal Jacinta O’Connell &amp; Rosarii Francis 10.00am Seán Colgan Siobhan McKieran 11.00am Martina Brennan &amp; Tom Keating Gavin Phelan 11.30am Rosemary McPhilips &amp; Frank Bradley Kathleen Ferguson &amp; Geraldine Ruessmann 7.00pm Joan Galwey Anna Morrison &amp; Susan Bofin Remembering Our Loved Ones Who Have Died</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Charlotte Bevan, England Colin Magahy, London Caroline Kellaghan, Lord Edward Street</p>
+<h3 class="b-head">Months Mind</h3>
+<p>Mary Lawlor (6.00pm).</p>
+<p>Anniversaries: Liam Leydon; Members of the Deceased Staff of Smithwick’s Brewery (6.00pm); The Sullivan Family (11.00am); Kathleen, Micko &amp; Stephen Slattery; Larry &amp; Dick O’Shea; Helen Purcell (11.30am); Helen Butler; Ollie Bergin (7.00pm); Michael Diggin; Patrick Malone; Mai Cleary; Patricia Doherty; Mary Shelly; Ellen Delaney; Anna &amp; Michael Beale; Thomas &amp; John O’Neill.</p>
+<p>Those we love don’t go away; they walk beside us every day.</p>
+<p>Unseen, unheard, forever near. So loved, so missed, so very dear.</p>
+<hr>
+<p class="page-label">Page 12</p>
+<p>Parish Of</p>
+<p>Saint John The Evangelist</p>
+<p>incorporating | St. John’s | Dunmore | Johnswell | church areas</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>St John’s – Saturday: 6.00pm (Vigil); Sunday: 8.00am, 11.30am &amp; 7.00pm. Holy Days: 6.00pm (Vigil); 8.00am, 10.30am &amp; 7.00pm. Weekdays: 8.00am, 10.30am. (Sat. 10.30am only).</p>
+<p>Adoration: Wednesdays at 11.00am. Johnswell -</p>
+<p>Sunday 10.00am Dunmore -</p>
+<p>Sunday 11.00am St. John’s Parish, St. Mary’s Parish, St. Patrick’s Parish, St. Canice’s Parish together form the Kilkenny City Pastoral Area First Sunday of Advent – 29th November 2026 The First Sunday of Advent A new liturgical year begins today.</p>
+<p>The Church not only marks the beginning of a new season but calls all Catholics to a renewed commitment to the life of faith in Christ the Lord.</p>
+<p>This Sunday traditionally focuses on the theme of hope, symbolised by the first purple candle on our Advent Wreath.</p>
+<p>That candle, small and flickering, is a defiant act of faith.</p>
+<p>We light it as a people of hope — a people whose faith is marked by an expectation that we should always be ready for the coming of the Master.</p>
+<p>The readings this week set the tone for everything that follows.</p>
+<p>The prophet Isaiah cries out from the depths of human longing: “Oh, that you would tear the heavens open and come down! … No ear has heard, no eye has seen any god but you act like this for those who trust him.” That ancient cry is still alive in every human heart.</p>
+<p>And the Gospel answers it with urgency — “Be on your guard, stay awake!” (Mark 13:33).</p>
+<p>This year we return to Cycle B, the Gospel of St. Mark, and on this First Sunday, Jesus invites us to recognise the signs of the last days.</p>
+<p>The liturgy of Advent focuses on remembering Christ’s first coming at Bethlehem, which then directs our minds to Christ’s Second Coming at the end of time.</p>
+<p>Both comings demand the same response: a heart wide open and a life actively oriented toward Him.</p>
+<p>This time of prayer and penance endeavours to give us a renewed impetus to truly welcome the message of the One who became man for us.</p>
+<p>So let this Advent be more than calendar and candles.</p>
+<p>Let it be a genuine turning of the heart.</p>
+<p>Advent Calendar Archbishop Eamon Martin has launched the theme for Ireland’s 2026 digital Advent Calendar as, ‘Making Room for Christ’. Advent begins this Sunday, 29th November and the digital doors of the calendar can be opened each day on the homepage of catholicbishops.ie The central theme for this year’s Advent calendar is ‘Making Room for Christ’ — preparing our hearts, our work, and our world for the coming of Jesus&#x27; has been specifically chosen to spiritually support the lived reality of many in our fast-paced world.</p>
+<p>Now in its thirteenth year, the calendar invites individuals, families, and faith communities to create meaningful space for God in their daily lives, and workplaces, by offering a daily moment for people of all ages to pray, reflect, and pause and thereby take stock of our faith journey during this special liturgical season of preparation for Christmas.</p>
+<p>Address: St John’s Presbytery, Dublin Road, Kilkenny.</p>
+<p>R95 ND2W</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stjohns@ossory.ie" target="_blank" rel="noopener noreferrer">stjohns@ossory.ie</a> Website: <a href="https://www.stjohnskilkenny.com" target="_blank" rel="noopener noreferrer">www.stjohnskilkenny.com</a> Office: <a href="tel:+353567721072" style="color:#1d4ed8;font-weight:600;">056 772 1072</a>; Secretary: Áine Butler; Office Hours; Mon-Fri 9.30am - 2.00pm Newsletter Deadline: Thursdays 12.00 noon SVP Help Line: <a href="tel:+35351350725" style="color:#1d4ed8;font-weight:600;">051 350 725</a></p>
+<p>Monsignor Dan Carroll: <a href="tel:+353879077769" style="color:#1d4ed8;font-weight:600;">087 907 7769</a></p>
+<p>Fr Tom O’Toole: <a href="tel:+353872240787" style="color:#1d4ed8;font-weight:600;">087 224 0787</a></p>
+<p>Fr. Paul Kasu <a href="tel:+353873905060" style="color:#1d4ed8;font-weight:600;">087 390 5060</a></p>
+<p>Monsignor Michael Ryan (Retired)</p>
+<p>PARISH PASTORAL COUNCIL</p>
+<p>Mary Brennan; Jo Browne; Alan Burke; Fr Dan Carroll; Claire Coogan; Fr. Paul Kasu; Luke Leydon; Paddy Manning; Iris O’Flynn; Fr Tom O’Toole; Karena Phelan IF YOU HAVE A SAFEGUARDING CONCERN, CONTACT The Diocesan Designated Liaison Person, Mr Fintan Fanning, <a href="tel:+353858021633" style="color:#1d4ed8;font-weight:600;">085 802 1633</a> - <a href="mailto:dlp@ossory.ie" target="_blank" rel="noopener noreferrer">dlp@ossory.ie</a></p>
+<p>OUR PARISH SAFEGUARDING REPRESENTATIVES</p>
+<p>Phil Curran; Marian Eardly; Brenda Whitely Counselling Services - Towards Healing Confidential Helpline 1800 313 316 - <a href="https://www.towardshealing.ie" target="_blank" rel="noopener noreferrer">www.towardshealing.ie</a> Roman Catholic Diocese and Parishes of Ossory - Registered Charity No. 20015831 Advent Reflections This Advent why not make some of these evening reflections be a part of your Advent journey in preparation for Christmas. (See <a href="https://www.stjohnskilkenny.com" target="_blank" rel="noopener noreferrer">www.stjohnskilkenny.com</a> for more information).</p>
+<p>Venue: St. Kieran’s College, Kilkenny, 7.30pm each evening.</p>
+<p>Monday, 7th December: “Social Media and Our Children — a Truly Moral Question”. Rev Dr Michael Shortall, President of St Patrick’s College, Maynooth and Lecturer in Moral Theology.</p>
+<p>Wednesday, 9th December: “Teaching the Sacraments”. The work that makes the celebration.</p>
+<p>Rev Dr Dermot Ryan, Lecturer in Systematic Theology at Carlow College and St Patrick’s Pontifical University, Maynooth and Administrator of St Mary’s Cathedral.</p>
+<p>Monday, 14th December: Spirit — Shocking Wonder — Christmas in the Poetry of Patrick Kavanagh.</p>
+<p>Dr James Heaney, Lecturer in English and Irish Studies at Carlow College.</p>
+<p>Wednesday, 16th December: Exploring the Synodal Recommendations — a Conversation with Ossory and Ferns Delegates.</p>
+<p>Ms Gemma Mulligan, Mr Sean O’Leary, Rev Dr Dermot Ryan.</p>
+<p>The Kilkenny Choir Choral Concert Join The Kilkenny Choir conducted by Philip Edmondson on Sunday, 13th December from 4.00pm to 5.00pm for an evening of choral music as they present Michael Haydn’s exquisite Missa Tempore Quadragesimae.</p>
+<p>Tickets €20 on Eventbrite or at <a href="https://www.thekilkennychoir.com" target="_blank" rel="noopener noreferrer">www.thekilkennychoir.com</a>.</p>
+<p>Family Carers Ireland Are you caring for a loved one at home with additional needs?</p>
+<p>A spouse, partner, child, close relative, or neighbour?</p>
+<p>Become a member of Family Carers Ireland, the national charity supporting 624,000+ family carers nationwide.</p>
+<p>Call <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> for information. Al Anon Worried about someone&#x27;s drinking?</p>
+<p>Al Anon Kilkenny hold meetings on Monday’s (excluding bank holidays) in St Fiacre’s Parish Centre, Loughboy at 7.45pm. Our confidential helpline 01 873 26 99.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-templeorum" data-parish-name="Templeorum"><h2 class="ocr-parish-name">Templeorum</h2></header>
+<p class="page-label">Page 13</p>
+<p>Sunday, 6th December, 2026 – 2nd Sunday of Advent</p>
+<p>22N</p>
+<p>CHRISTMAS MASS TIMES</p>
+<p>Christmas Eve: 6pm – Piltown Church Christmas Eve: 8pm – Owning Church Christmas Day: 10am – Piltown Church Christmas Day: 10am – Templeorum Church</p>
+<p>CHRISTMAS EVENTS AT</p>
+<p>FERRYBANK LIBRARY</p>
+<p>Family Bingo: Join us on Wednesday, 16th December at 6pm for festive family fun with Christmas Picture Bingo, where parents and little ones can team up to spot and mark off seasonal pictures!</p>
+<p>All are welcome, no booking is required, and it’s recommended for ages 5+. Storytime &amp; Craft: Saturday, 19th December at 12pm. Bring the kids for cosy picture book stories followed by a fun, hands-on craft.</p>
+<p>All are welcome!</p>
+<p>CBS</p>
+<p>&amp;</p>
+<p>LORETO</p>
+<p>KILKENNY</p>
+<p>HRISTMAS IN KILNASPIC</p>
+<p>CBC &amp; Loreto Kilkenny are delighted to invite you to our Christmas Concert on Wednesday, 16th December at 7pm in St. Canice’s Church, Kilkenny.</p>
+<p>Enjoy a magical and wonderful evening of festive music featuring our Choir, Traditional Band, Jazz Band and Orchestra, as two school communities come together to celebrate the joy of music and the magic of Christmas.</p>
+<p>We look forward to welcoming you for what promises to be a fantastic evening of music, celebration and Christmas spirit!</p>
+<p>ST. VINCENT DE PAUL</p>
+<p>ANNUAL CHRISTMAS APPEAL</p>
+<p>The Annual Christmas Appeal for St. Vincent De Paul is taking place in the Parish this weekend.</p>
+<p>Please support and give generously. Many of you regularly support our work, for which we are very grateful.</p>
+<p>Without this help, we simply would not be able to support those struggling in our Parish.</p>
+<p>If any parishioners are in need of additional support this Christmas, please do not hesitate to contact the conference helpline on <a href="tel:+353862096341" style="color:#1d4ed8;font-weight:600;">086-2096341</a> .</p>
+<p>FEAST OF THE IMMACULATE</p>
+<p>CONCEPTION</p>
+<p>next Tuesday, 8th December is the feastday of The Immaculate Conception, a Holy Day of Obligation.</p>
+<p>Vigil Mass on Monday evening in Piltown Church at 6pm. Mass on the Tuesday morning in Templeorum Church at 10am.</p>
+<p>CHRISTMAS CAROL SERVICE</p>
+<p>On behalf of Fr. Moore P.P. and the Piltown Choral Group, we would like to get everybody into the Christmas Spirit and ask you to come along to Piltown Church on Thursday, 10th December at 7:30pm. Join with us and fellow singers, choirs, soloists Caroline Reid O’Brien and Noel Slattery along with children from the three national schools led by Mr. Philip Kennedy, Principal of Piltown The Piltown Choral Group will be joined by singers from Mooncoin, Kilmacow and Carrigeen, conducted by Ursula Kenny, accompanied by musical director, Noel O’Regan on keyboard, Dr. Marian Ingolsby on Piano, Marie Duggan and special guests, the Ferrybank Folk Group.</p>
+<p>Narrator will be Seán Hickey. Come along and bring the children also for a night to remember in Piltown 2026. Happy Christmas everybody, at home and away.</p>
+<p>P.R.O. Pilot Conway</p>
+<p>CHRISTMAS IN KILNASPIC</p>
+<p>Join us for an evening of sing-along carols, poems, stories and festive cheer in our Carol Service in Kilnaspic Church on Wednesday, 23rd December at 7pm. Mulled wine and spiced apple juice served afterwards.</p>
+<p>All are welcome.</p>
+<p>OWNING HOUSE CELEBRATION</p>
+<p>To celebrate the 100th Anniversary of the Oratory in Owning House, Fr. Moore will celebrate Mass there on</p>
+<p>Monday 14th December. There will be Rosary &amp; prayers at 9:30am followed by Mass will commence at 10am. The Oratory was originally built on to the then convent for the sisters of St. John of God who resided in Owning at the time.</p>
+<p>WE REMEMBER IN OUR</p>
+<p>PRAYERS AT THIS TIME</p>
+<p>people of the parish, those who have passed away in our community, our beloved family members &amp; friends and all those who need our prayers at this time.</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>Barry Curran Jimmy Dunne Pat &amp; Maureen Dunne and all deceased members of the Dunne family Jimmy &amp; Mary Farrell Nora Johnston Ellen &amp; Laurence Hawe Ned Maher Micheal O’Toole, Hillcrest Margaret &amp; Edward Walsh, Ardclone</p>
+<p>OWNING &amp; TEMPLEORUM</p>
+<p>SUNDAY 10AM MASS ROSTER</p>
+<p>6th December – Owning Church 13th Dec. – Templeorum Church 20th December – Owning Church 27th Dec. – Templeorum Church</p>
+<p>WEEKLY EXPOSITION</p>
+<p>OF THE BLESSED SACRAMENT</p>
+<p>Owning: Tuesdays from 2-3pm For the winter months, Adoration will take place in Owning House Chapel on Tuesday afternoons from 2 to 3pm. The Rosary and Liturgy of the word takes place there every morning at 9:50am. Piltown: Thursdays at 10:30am</p>
+<p>TIME WITH JESUS</p>
+<p>Our ‘Time with Jesus&#x27; takes place each Wednesday night at 7:30pm in Piltown Community Centre. All are welcome.</p>
+<p>SAVE THE DATE</p>
+<p>Confirmation 2027 for all three schools will take place on Friday, 16th April 2027 in the Church of the Assumption, Piltown at 11am. “Advent is a time of waiting for our Lord, who will visit us all in our own hearts.</p>
+<hr>
+<p class="page-label">Page 14</p>
+<p>2ND SUNDAY IN ADVENT The Second Sunday of Advent focuses on preparation and peace, and is symbolised by lighting the second purple candle on the Advent Wreath alongside the first candle from last week.</p>
+<p>This Sunday emphasises preparing the way for Christ, often through readings about John the Baptist calling people to repentance.</p>
+<p>Many traditions associate the second candle with peace, reflecting on Isaiah’s prophecies and the angels’ proclamation of “peace on earth.” The second Sunday of Advent centres on preparing our hearts for Christ’s coming and reflecting on the peace He brings.</p>
+<p>NOTICES FROM FR. MOORE</p>
+<p>1. Volunteers are invited to assist in the schools&#x27; First Holy Communion and Confirmation programmes and should make contact with the relevant school. 2. Three weeks notice should be given when booking Anniversary Masses with the Sacristans or the Parish Office.</p>
+<p>CHRISTMAS MASS BOUQUETS</p>
+<p>Christmas Mass Bouquet Cards are now available in the Church Sacristy and the Parish Office.</p>
+<p>VOLUNTEERS NEEDED!</p>
+<p>Volunteers needed by Special Olympics Munster in Waterford in 2027 for the following sports events: Dates: Floorball - 6th and 7th February, 2027 Floorball - 24th and 25th April, 2027 Soccer/Football - 12th June, 2027 Basketball - 11th and 12th September, 2027 Contact Mairead on <a href="tel:+353858629145" style="color:#1d4ed8;font-weight:600;">085-8629145</a> for further information or email <a href="mailto:mairead.mccarthy@specialolympics.ie" target="_blank" rel="noopener noreferrer">mairead.mccarthy@specialolympics.ie</a></p>
+<p>OSSORY PILGRIMAGE TO LOURDES 2027</p>
+<p>The Ossory Annual Pilgrimage will take place from Friday, 14th May to</p>
+<p>Wednesday 19th May, 2027 inclusive. Book directly with Joe Walsh Tours (01) 2410800. Costs will be available shortly.</p>
+<p>ELF WORKSHOP!</p>
+<p>Become an official elf! A festive morning of crafts.</p>
+<p>Music and Christmas cheer takes place on Sunday, 6th December from 10am to 12.30pm in Piltown Community Centre.</p>
+<p>CAROL SINGING FOR UNICEF</p>
+<p>Our annual Carol singing event for UNICEF(Gaza) will take place in the newly refurbished and reopened Tholsel in Kilkenny on</p>
+<p>Saturday 12th December from 12-1 and 2-3. This is a lovely event every year and all are welcome to join us for some festive cheer for a very worthy cause.</p>
+<p>Refreshments will be provided, and practice to be decided.</p>
+<p>For further information contact Roisin at <a href="tel:+353851813814" style="color:#1d4ed8;font-weight:600;">085-1813814</a> or Marie at <a href="tel:+353864059662" style="color:#1d4ed8;font-weight:600;">086- 4059662</a> .</p>
+<p>CONTACT DETAILS FOR PRIESTS IN THE PASTORAL</p>
+<p>AREA OF MOONCOIN &amp; KILMACOW, TEMPLEORUM</p>
+<p>Fr. Martin Tobin (Mooncoin + Kilmacow) (086) 240 1278 or</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:martintobin@ossory.ie" target="_blank" rel="noopener noreferrer">martintobin@ossory.ie</a> Fr. Paschal Moore (Templeorum) (087) 240 8078</p>
+<p>Fr. Michael Kelly SJ, CC Kilmacow and associate in the Pastoral Area (087) 3792406</p>
+<p>WEB STREAMING OF MASS CAN BE FOUND AT</p>
+<p>ITEMS FOR NEWSLETTER</p>
+<p>E-mail to <a href="mailto:piltownparishnews@gmail.com" target="_blank" rel="noopener noreferrer">piltownparishnews@gmail.com</a> by 7pm Wednesday</p>
+<p>PILTOWN COMMUNITY CENTRE – ACTIVITIES TIMETABLE</p>
+<p>Monday- Knitting at 10am, Bowls at 10:30, Chloe 30m, Karate 6-6:45 for beginners and 6-7 for all grades.</p>
+<p>Tuesday - Irish Dancing @5pm, Inga&#x27;s keep fit class @7:00pm. Wednesday - Chairobics at 11am, Inga at 7:00pm and Fr Moore&#x27;s prayer group at 7:30pm in Room 1. Thursday - Bowls in main hall at 10:30am. Friday- Bowls at 10:30 in main hall.</p>
+<p>Library opens daily at 10am. Snooker Hall 6pm-10pm daily.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-thomastown" data-parish-name="Thomastown"><h2 class="ocr-parish-name">Thomastown</h2></header>
+<p class="page-label">Page 15</p>
+<p>SECOND SUNDAY OF ADVENT 06th DECEMBER 2026 Preparing the Way: As we light the second candle on our Advent wreath, we are reminded of our need for peace– peace in our hearts, in our homes, in our communities and throughout our troubled world.</p>
+<p>In today’s Gospel, John the Baptist invites us to prepare the way of the Lord.</p>
+<p>Amid the busyness of Christmas preparations, may we find time to prepare our hearts through prayer, kindness, forgiveness and generosity towards others.</p>
+<p>A simple act of friendship, a word of encouragement or a visit to someone who is lonely can make a real diƯerence.</p>
+<p>In welcoming others, we prepare a place for Christ himself.</p>
+<p>Next Tuesday, 8th December: Tuesday is the Feast of The Immaculate Conception - a Church Holy Day.</p>
+<p>Mass on the Feast Day will be at 10.00am in Thomastown parish.</p>
+<p>Mass on the Feast Day will be at 11.00am in Inistioge parish.</p>
+<p>There will be no vigil Masses. Penitential Services: Thomastown – at all Masses: w/e Dec 20th; Inistioge – at all Masses: w/e Dec 20th.</p>
+<p>Carol Services: Thomastown: Tuesday, 15th December at 7.00pm. Inistioge: Sunday, 20th December at 7.00pm. Cois Nore Christmas CoƯee Morning: Come and join us and support Kilkenny’s local cancer support service in the Thomastown Community Hall on Thursday the 10th of December from 10.30am to 12 noon.</p>
+<p>All are welcome. In house raƯle on the day.</p>
+<p>Ossory Priests Society: The Annual Church Door Collection for the Ossory Priests Society who care for sick, retired and invalided priests: Thank you for your generous contribution of € 655.00. It is much appreciated.</p>
+<p>GAA Club – Wednesday next 8.00pm: Thomastown GAA Club, in conjunction with Thomastown Camogie Club, Thomastown Ladies Gaelic Football Club and Thomastown Athletics Club will hold an information evening on a proposed New Community Sports Development at Dublin Road Thomastown.</p>
+<p>All welcome to come along, see the plans and ask questions.</p>
+<p>Wednesday 9th December at 8.00 pm in Thomastown Community Centre. First Communion Preparation Mass takes place next</p>
+<p>Sunday 13th. St. Vincent de Paul Christmas Appeal takes place next weekend: Please give generously;</p>
+<p>Contact number for the Society: <a href="tel:+353874830988" style="color:#1d4ed8;font-weight:600;">087-4830988</a> . Address: Chapel Lane, Thomastown, County Kilkenny R95 T6N7</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:thomastown@ossory.ie" target="_blank" rel="noopener noreferrer">thomastown@ossory.ie</a> Website: thomastownparish.ie Radio: fm108</p>
+<h4 class="b-sub">Parish Office</h4>
+<p><a href="tel:+353567793191" style="color:#1d4ed8;font-weight:600;">056 779 3191</a></p>
+<p>Open: Tues, Thur, Fri: 10.00 am – 1.00 pm Parish Priest: Fr Frank Purcell – <a href="tel:+353866010001" style="color:#1d4ed8;font-weight:600;">086 601 0001</a></p>
+<p>SAFEGUARDING:</p>
+<p>If you have a safeguarding concern contact: Fintan Fanning: <a href="tel:+353867742068" style="color:#1d4ed8;font-weight:600;">086-7742068</a> / <a href="tel:+353567752448" style="color:#1d4ed8;font-weight:600;">056 775 2448</a></p>
+<p>Parish Safeguarding Representative: Richard Moore.</p>
+<p>Full Safeguarding policies &amp; details: ossory.ie Roman Catholic Diocese and Parishes of Ossory – Reg.</p>
+<p>Charity No: 20015831 St Colmcille’s Pastoral Area – Thomastown &amp; Inistioge Parishes</p>
+<p>Thomastown Parish Mass Times Inistioge Parish Mass Times Vigil: 6.00pm Vigil: The Rower: 7.30pm Sunday: 10.00am Sunday: Clodiagh: 9.30am St Columba’s: 11.00am Inistioge: 11.00am Wednesday: 9.30am Tuesday: The Rower: 9.30am Friday: 9.30am Thursday: Inistioge: 9.30am webcam: thomastownparish.ie webcam: inistiogeparish.ie</p>
+<p>BEREAVEMENTS</p>
+<p>Anniversaries: Dick Forristal, Colmcille; Bernie Stapleton, Maudlin St; Johnny Cody, Station Road; Paddy Skehan, Newtown Tce; Billy McMahon, Newtown: (6.00pm).</p>
+<p>Eileen O’Mahony, Carrickmourne; Stephen Ryan, Stonyford &amp; his nephew Stephen Ryan, Kilcolgan, Co. Galway; Seán O’Sullivan, Station Road; John Whelan, Jerpoint Church; Maura Collins, Knocknabooly; Joe &amp; Alice Minogue, Newtown Tce: (10.00am).</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Limerick Diocese Bulletin Viewer — 06/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="../mega_pdf/limerick_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T1455" as="image">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #f4f6f6;
+      color: #1a1a2e;
+      line-height: 1.55;
+    }
+    a { color: #1a6b6b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .page { max-width: 960px; margin: 0 auto; padding: 20px 18px 48px; }
+    .back-link { display: inline-block; margin-bottom: 16px; font-weight: 600; color: #1a6b6b; font-size: 0.95rem; }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      background: #fff;
+      border: 1px solid #dde5e4;
+      padding: 28px 20px 22px;
+    }
+    .diocese-label {
+      margin: 0 0 8px;
+      color: #14524f;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 8px;
+      color: #14524f;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+    .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    .stale-note {
+      color: #7a3b00;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0.35rem 0 0.7rem;
+    }
+    .download-link-top {
+      display: inline-block;
+      margin-top: 4px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1a6b6b;
+    }
+
+    /* Mobile-only jump + download (hidden on desktop) */
+    .mobile-jump {
+      display: none;
+      text-align: center;
+      margin: 0 0 22px;
+    }
+    .mobile-jump-btn {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 12px;
+      padding: 12px 16px;
+      border: 1px solid #1a6b6b;
+      background: #fff;
+      color: #1a6b6b;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    .mobile-jump-btn:hover { background: #f0f7f7; text-decoration: none; }
+    .mobile-jump-download {
+      display: inline-block;
+      font-weight: 700;
+      color: #1a6b6b;
+      font-size: 1rem;
+    }
+
+    .section-heading {
+      margin: 34px 0 14px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #4a5560;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .viewer-block {
+      background: #fff;
+      border: 1px solid #dde5e4;
+      padding: 14px;
+      margin-bottom: 4px;
+    }
+
+    .ocr-open-text {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      margin-left: 8px;
+      padding: 8px 14px;
+      background: #14524f;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .pdf-wait-note {
+      display: none;
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      color: #5a6a68;
+      line-height: 1.45;
+    }
+
+    .pdf-frame-wrap {
+      position: relative;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: hidden;
+      border: 1px solid #c9d4d3;
+      background: #3a3f42;
+    }
+    .pdf-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .fullscreen-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #1a6b6b;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1a6b6b;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .fullscreen-btn:hover { background: #fff; }
+    .pdf-frame-wrap .fullscreen-btn { display: none !important; }
+    
+    .pdf-inpage-viewer,
+    .pdf-mobile-fallback {
+      display: flex !important;
+      flex-direction: column;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: hidden;
+      flex: 1 1 auto;
+      background: #3a3f42;
+      color: #e8eeed;
+      border: 1px solid #c9d4d3;
+      box-sizing: border-box;
+    }
+    .pdf-inpage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #14524f;
+      color: #fff;
+      flex: 0 0 auto;
+    }
+    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
+    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    .pdf-inpage-pages {
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      /* Reserve the scrollbar gutter from the first paint. Without it the
+         first page is sized to the full width, the vertical scrollbar then
+         appears, and the page is suddenly ~16px too wide — a horizontal
+         scrollbar under a strip of the bulletin. */
+      scrollbar-gutter: stable;
+      background: #525659;
+      padding: 8px 0 16px;
+    }
+    #ocr-panel {
+      box-sizing: border-box;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: auto;
+      overflow-y: auto;
+    }
+    .pdf-inpage-page-slot {
+      margin: 0 auto 10px;
+      background: #3a3f42;
+      min-height: 180px;
+      max-width: 100%;
+      position: relative;
+    }
+    .pdf-inpage-page-slot canvas { display: block; width: 100%; height: auto; background: #fff; }
+    .pdf-first-preview { display: block; width: 100%; height: auto; background: #fff; }
+    /* `overflow: hidden` clips a link annotation whose PDF rect lands off the
+       page — one of those used to stretch the box's scrollWidth to 2988px. */
+    .pdf-link-layer {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      overflow: hidden; pointer-events: none;
+    }
+    .pdf-annot-link {
+      position: absolute; z-index: 2; pointer-events: auto;
+      background: rgba(26, 107, 107, 0.08); border-radius: 2px;
+    }
+    .pdf-frame-wrap,
+    .pdf-standalone-shell {
+      display: flex;
+      flex-direction: column;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: hidden;
+      border: 1px solid #c9d4d3;
+      box-sizing: border-box;
+    }
+    .pdf-frame-wrap iframe,
+    .pdf-standalone-shell iframe.pdf-frame,
+    body.is-native-pdf iframe.pdf-frame {
+      display: none !important;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+    }
+    .pdf-frame-wrap.is-native-pdf,
+    .pdf-standalone-shell.is-native-pdf,
+    body.is-native-pdf .pdf-standalone-shell {
+      display: flex;
+      flex-direction: column;
+      height: 850px !important;
+      min-height: 850px !important;
+      max-height: 850px !important;
+      overflow: hidden !important;
+      background: #3a3f42;
+    }
+    @media (max-width: 1024px) {
+      .pdf-frame-wrap,
+      .pdf-standalone-shell,
+      .pdf-frame-wrap.is-native-pdf,
+      .pdf-standalone-shell.is-native-pdf,
+      body.is-native-pdf .pdf-standalone-shell {
+        height: 450px !important;
+        min-height: 450px !important;
+        max-height: 450px !important;
+        overflow: hidden !important;
+        display: flex;
+        flex-direction: column;
+        background: #3a3f42;
+      }
+      .pdf-inpage-viewer,
+      .pdf-mobile-fallback {
+        height: 450px !important;
+        min-height: 450px !important;
+        max-height: 450px !important;
+        overflow: hidden !important;
+      }
+      .pdf-inpage-pages,
+      #ocr-panel,
+      .pdf-frame-wrap iframe,
+      .pdf-standalone-shell iframe.pdf-frame {
+        height: 450px !important;
+        min-height: 450px !important;
+        max-height: 450px !important;
+        overflow: auto !important;
+        overflow-y: auto !important;
+      }
+      .pdf-inpage-pages { overflow-x: hidden !important; }
+      .pdf-inpage-page-slot { max-width: 100%; }
+      .pdf-frame-wrap iframe,
+      .pdf-standalone-shell iframe.pdf-frame {
+        display: none !important;
+      }
+    }
+
+    @media (min-width: 701px) and (min-height: 501px) {
+      .pdf-frame-wrap,
+      .pdf-standalone-shell,
+      .pdf-frame-wrap.is-native-pdf,
+      .pdf-standalone-shell.is-native-pdf,
+      body.is-native-pdf .pdf-standalone-shell,
+      .pdf-inpage-viewer,
+      .pdf-mobile-fallback {
+        height: 850px !important;
+        min-height: 850px !important;
+        max-height: 850px !important;
+        overflow: hidden !important;
+      }
+      .pdf-inpage-pages,
+      #ocr-panel,
+      .pdf-frame-wrap iframe,
+      .pdf-standalone-shell iframe.pdf-frame {
+        height: 850px !important;
+        min-height: 850px !important;
+        max-height: 850px !important;
+        overflow: auto !important;
+        overflow-y: auto !important;
+      }
+      /* `overflow: auto` above resets both axes, so re-hide the horizontal one:
+         a single stray PDF link annotation off the right edge of a page used to
+         give the whole box a horizontal scrollbar. */
+      .pdf-inpage-pages { overflow-x: hidden !important; }
+      /* Nothing to enlarge — the box is already the locked 850px. */
+      .az-expand { display: none; }
+    }
+
+
+    /* Search comes first in the OCR block and reads like the JUMP TO bar, so
+       a reader cannot scroll past it looking for "where is the search". */
+    .ocr-search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      padding: 8px 10px;
+      background: #f7fafa;
+      border: 1px solid #dde5e4;
+    }
+    .ocr-search-label {
+      flex: 0 0 auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #14524f;
+    }
+    .search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: auto;
+      border: 1px solid #1a6b6b;
+      border-radius: 4px;
+      padding: 11px 42px 11px 14px;
+      font-size: 1rem;
+      background: #fff;
+    }
+    .search-clear {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #6b7280;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 0;
+      border-radius: 4px;
+      background: #1a6b6b;
+      color: white;
+      font-weight: 600;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { background: #9bbfbd; cursor: not-allowed; }
+    .match-count { color: #6b7280; font-size: 0.9rem; font-weight: 600; }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #fff;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    
+    .az-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 10px;
+      padding: 8px 10px;
+      background: #f7fafa;
+      border: 1px solid #dde5e4;
+    }
+    .az-row-label {
+      margin-right: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #14524f;
+    }
+    .az-letter {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 6px;
+      background: #fff;
+      border: 1px solid #cfdedd;
+      border-radius: 4px;
+      color: #1a6b6b;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .az-letter:hover,
+    .az-letter:focus-visible {
+      background: #1a6b6b;
+      border-color: #1a6b6b;
+      color: #fff;
+    }
+    /* Enlarge control removed. Hide any leftover .az-expand in old HTML. */
+    .az-expand { display: none; }
+    /* A letter jump scrolls inside a locked box, so nothing moves on screen
+       except the text. Flag the parish the reader landed on. */
+    .az-landed {
+      background: #fff6da;
+      box-shadow: 0 0 0 3px #f0d089;
+      border-radius: 3px;
+      transition: background 400ms ease, box-shadow 400ms ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .az-landed { transition: none; }
+    }
+    .diocese-intro {
+      margin: 0 0 22px;
+      padding: 18px 18px 16px;
+      background: #fff;
+      border: 1px solid #dde5e4;
+    }
+    .diocese-intro p { margin: 0 0 10px; color: #1a1a2e; }
+    .diocese-intro .intro-welcome { font-size: 1.05rem; }
+    .diocese-intro .intro-wip {
+      font-size: 0.92rem;
+      color: #5a6a68;
+      font-style: italic;
+    }
+    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro h3 {
+      margin: 14px 0 8px;
+      font-size: 0.92rem;
+      color: #14524f;
+    }
+    .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
+    .diocese-intro .intro-names {
+      margin: 0;
+      padding-left: 1.15em;
+    }
+    .diocese-intro .intro-names li { margin: 0 0 4px; }
+    
+    /* Letters and text size share ONE bar, so neither hides the other and
+       neither pushes the search box off a short screen. The wrapper draws the
+       box; the letter row and zoom group go transparent inside it. */
+    .ocr-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      margin: 0 0 10px;
+      padding: 8px 10px;
+      background: #f7fafa;
+      border: 1px solid #dde5e4;
+    }
+    .ocr-controls-row .az-row,
+    .ocr-controls-row .ocr-zoom-bar {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+    }
+    .ocr-controls-row .az-row { flex: 1 1 auto; }
+    .ocr-controls-row .ocr-zoom-bar { flex: 0 0 auto; margin-left: auto; }
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 8px 10px;
+      background: #f7fafa;
+      border: 1px solid #dde5e4;
+    }
+    .ocr-zoom-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #14524f;
+    }
+    .ocr-zoom-bar button {
+      min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.05rem; line-height: 1; cursor: pointer;
+    }
+    .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
+    .ocr-zoom-pct {
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
+    
+    #ocr-panel {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    #ocr-panel h1, #ocr-panel h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    #ocr-panel h2.b-title, #ocr-panel .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    #ocr-panel h3.b-head, #ocr-panel .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    #ocr-panel h4.b-sub, #ocr-panel .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    #ocr-panel h3, #ocr-panel h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    #ocr-panel p {
+      margin: 0 0 0.95em;
+    }
+    #ocr-panel h3.ocr-page-heading,
+    #ocr-panel .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    #ocr-panel p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    #ocr-panel hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    #ocr-panel strong { color: #0f2b5b; }
+    #ocr-panel a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    #ocr-panel a:visited { color: #6535a5; }
+    #ocr-panel a:hover, #ocr-panel a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    #ocr-panel a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    #ocr-panel mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    #ocr-panel mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    #ocr-panel table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #ocr-panel table.b-table td, #ocr-panel table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    #ocr-panel table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    #ocr-panel table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    #ocr-panel img, #ocr-panel iframe, #ocr-panel video {
+      max-width: 100%;
+      height: auto;
+    }
+    #ocr-panel > :first-child {
+      margin-top: 0;
+    }
+    
+    #ocr-panel .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    #ocr-panel .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    #ocr-panel h2.ocr-parish-name,
+    #ocr-panel .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    #ocr-panel .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    #ocr-panel .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    #ocr-panel h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    #ocr-panel {
+      box-sizing: border-box;
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+      overflow: auto;
+      overflow-y: auto;
+      border: 1px solid #d4ddd9;
+      padding: 22px 24px 32px;
+    }
+    .pdf-frame-wrap iframe {
+      height: 850px;
+      min-height: 850px;
+      max-height: 850px;
+    }
+    .note-box {
+      margin-top: 12px;
+      color: #8a3b3b;
+      font-weight: 400;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 4px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .empty-state[hidden],
+    #parish-empty[hidden] { display: none !important; }
+    .parish-section {
+      margin-top: 36px;
+      padding: 8px 0 0;
+      background: transparent;
+      border: 0;
+    }
+    .parish-section h2.section-heading {
+      color: #14524f;
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+    }
+    .parish-filter {
+      width: 100%;
+      max-width: 420px;
+      display: block;
+      margin: 0 auto 18px;
+      border: 1px solid #d0d8d7;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    ul.parish-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 28px;
+      padding: 0;
+      margin: 0;
+    }
+    .parish-item {
+      margin: 0;
+      padding: 2px 0 2px 1.1em;
+      position: relative;
+    }
+    .parish-item::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      color: #1a6b6b;
+      font-weight: 700;
+    }
+    .parish-link {
+      color: #1a6b6b;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      min-height: 0;
+      display: inline;
+    }
+    .parish-link:hover { text-decoration: underline; }
+    .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
+
+    footer {
+      margin-top: 40px;
+      background: #114b4b;
+      color: white;
+      padding: 16px 20px;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+
+    @media (max-width: 1024px) {
+      /* Harvest + OCR both call this generator — keep both panels here.
+         Desktop: locked 850px visible boxes, inner scroll.
+         Tablet/phone (max-width 1024px): locked 450px. Never grow with the document. */
+      .pdf-frame-wrap,
+      .pdf-inpage-viewer {
+        height: 450px;
+        min-height: 450px;
+        max-height: 450px;
+        overflow: hidden;
+      }
+      .pdf-frame-wrap iframe,
+      .pdf-inpage-pages,
+      #ocr-panel {
+        height: 450px;
+        min-height: 450px;
+        max-height: 450px;
+        overflow: auto;
+        overflow-y: auto;
+      }
+      /* Enlarge control removed — never show a leftover button. */
+      .az-expand { display: none !important; }
+      /* Tap targets big enough for a thumb. */
+      .az-letter,
+      .ocr-zoom-bar button {
+        min-width: 40px;
+        height: 40px;
+        font-size: 0.95rem;
+      }
+      /* Only the panel the reader tapped grows — the other one stays 450px.
+         Scoped to that panel's id so a phone never ends up with two 850px
+         boxes stacked on one screen. */
+      #panel-pdf.az-expanded .pdf-frame-wrap,
+      #panel-pdf.az-expanded .pdf-inpage-viewer {
+        min-height: 850px !important;
+      }
+      #panel-pdf.az-expanded .pdf-frame-wrap iframe,
+      #panel-pdf.az-expanded .pdf-inpage-pages,
+      #panel-ocr.az-expanded #ocr-panel {
+        height: 850px !important;
+        min-height: 850px !important;
+        max-height: 850px !important;
+      }
+    }
+    @media (max-width: 900px) {
+      ul.parish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .page { padding: 14px 12px 36px; }
+      .mobile-jump { display: block; }
+      .pdf-wait-note { display: block; }
+      .download-link-top { display: none; }
+      .ocr-open-text { margin-left: 0; width: 100%; }
+      ul.parish-grid { grid-template-columns: 1fr; gap: 6px 0; max-width: 320px; margin: 0 auto; }
+      #ocr-panel {
+        padding: 16px 14px 28px;
+      }
+      .ocr-search-tools { flex-direction: column; }
+      .ocr-search-tools > div {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+      }
+      .ocr-search-tools button {
+        min-height: 44px;
+        width: 100%;
+      }
+      /* One column on a phone: letters, then text size. Neither covers the
+         search box above them. */
+      .ocr-controls-row { flex-direction: column; }
+      .ocr-controls-row .az-row,
+      .ocr-controls-row .ocr-zoom-bar { flex: 1 1 auto; }
+      .ocr-search-bar { flex-wrap: wrap; }
+      .ocr-search-bar .search-input { flex: 1 1 100%; }
+    }
+  </style>
+  <script src="/assets/pdf-inpage-viewer.js?v=20261130a" defer></script>
+</head>
+<body>
+  <div class="page">
+    <a class="back-link" href="index.html" target="_blank" rel="noopener noreferrer">← Back to bulletin archive</a>
+    <header class="header">
+      <p class="diocese-label">LIMERICK</p>
+      <h1>Limerick Collated Bulletin</h1>
+      
+      <p class="meta">Generated for 06/12/2026.</p>
+      <a class="download-link-top pdf-force-download" href="../mega_pdf/limerick_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1455" download="limerick_mega_bulletin.pdf">Download PDF</a>
+    </header>
+    
+
+    <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+    </div>
+
+    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <div id="panel-pdf" class="viewer-block">
+      <nav class="az-row" aria-label="Jump to a parish in the pdf viewer"><span class="az-row-label">Jump to</span><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Abbeyfeale|Adare|Ardagh - Carrickerry|Ardpatrick|Askeaton - Ballysteen|Athea" title="Abbeyfeale, Adare, Ardagh - Carrickerry, Ardpatrick, Askeaton - Ballysteen, Athea" aria-label="Jump to Abbeyfeale">A</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ballingarry - Granagh|Banogue|Bruff - Meanus - Grange|Bulgaden - Martinstown" title="Ballingarry - Granagh, Banogue, Bruff - Meanus - Grange, Bulgaden - Martinstown" aria-label="Jump to Ballingarry - Granagh">B</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Cappagh|Castletown - Ballyagran - Colmanswell|Christ the King|Corpus Christi|Cratloe - Sixmilebridge|Croagh - Kilfinny|Croom" title="Cappagh, Castletown - Ballyagran - Colmanswell, Christ the King, Corpus Christi, Cratloe - Sixmilebridge, Croagh - Kilfinny, Croom" aria-label="Jump to Cappagh">C</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Donaghmore - Knockea - Roxboro|Dromcollogher - Broadford|Dromin - Athlacca" title="Donaghmore - Knockea - Roxboro, Dromcollogher - Broadford, Dromin - Athlacca" aria-label="Jump to Donaghmore - Knockea - Roxboro">D</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Effin/ Garrienderk" title="Effin/ Garrienderk" aria-label="Jump to Effin/ Garrienderk">E</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Fedamore|Feenagh - Kilmeedy" title="Fedamore, Feenagh - Kilmeedy" aria-label="Jump to Fedamore">F</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Glenroe - Ballyorgan" title="Glenroe - Ballyorgan" aria-label="Jump to Glenroe - Ballyorgan">G</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Holy Family" title="Holy Family" aria-label="Jump to Holy Family">H</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Kilcornan|Kildimo - Pallaskenry|Kilfinane|Killeedy - Ashford|Kilmallock/ Ballingaddy|Knockaderry - Cloncagh" title="Kilcornan, Kildimo - Pallaskenry, Kilfinane, Killeedy - Ashford, Kilmallock/ Ballingaddy, Knockaderry - Cloncagh" aria-label="Jump to Kilcornan">K</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Mahoonagh - Feohanagh - Castlemahon|Manister|Monagea|Monaleen|Mungret - Crecora - Raheen" title="Mahoonagh - Feohanagh - Castlemahon, Manister, Monagea, Monaleen, Mungret - Crecora - Raheen" aria-label="Jump to Mahoonagh - Feohanagh - Castlemahon">M</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Newcastlewest" title="Newcastlewest" aria-label="Jump to Newcastlewest">N</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Our Lady Help of Christians (Associated Parish)|Our Lady of Lourdes|Our Lady of the Rosary|Our Lady Queen of Peace" title="Our Lady Help of Christians (Associated Parish), Our Lady of Lourdes, Our Lady of the Rosary, Our Lady Queen of Peace" aria-label="Jump to Our Lady Help of Christians (Associated Parish)">O</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Parteen - Meelick - Coonagh|Patrickswell - Ballybrown" title="Parteen - Meelick - Coonagh, Patrickswell - Ballybrown" aria-label="Jump to Parteen - Meelick - Coonagh">P</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Rathkeale|Rockhill - Bruree" title="Rathkeale, Rockhill - Bruree" aria-label="Jump to Rathkeale">R</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman|St John&#x27;s (Cathedral)|St Joseph&#x27;s|St Munchin&#x27;s / St Lelias|St Nicholas (St Mary&#x27;s)|St Patrick&#x27;s / St Brigid&#x27;s|St Paul&#x27;s (Butlerstown)|St. Michael&#x27;s|St. Saviour&#x27;s Dominican Church" title="Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman, St John&#x27;s (Cathedral), St Joseph&#x27;s, St Munchin&#x27;s / St Lelias, St Nicholas (St Mary&#x27;s), St Patrick&#x27;s / St Brigid&#x27;s, St Paul&#x27;s (Butlerstown), St. Michael&#x27;s, St. Saviour&#x27;s Dominican Church" aria-label="Jump to Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman">S</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Templeglantine|Tournafulla - Mountcollins" title="Templeglantine, Tournafulla - Mountcollins" aria-label="Jump to Templeglantine">T</button></nav>
+      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <div class="pdf-frame-wrap" id="pdf-frame-wrap">
+        <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
+        <iframe data-pdf-url="../mega_pdf/limerick_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1455" title="Limerick Diocese bulletin PDF"></iframe>
+        
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/limerick_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1455" data-pdf-preview="../mega_pdf/limerick_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T1455">
+          <div class="pdf-inpage-toolbar">
+            <div class="pdf-inpage-backup">
+              <a class="pdf-open-newtab" href="../mega_pdf/limerick_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1455" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="../mega_pdf/limerick_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1455" download="limerick_mega_bulletin.pdf">Download</a>
+            </div>
+          </div>
+          <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
+          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/limerick_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T1455" alt="" style="display:block;width:100%;height:auto"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <div id="panel-ocr" class="viewer-block">
+      <div class="ocr-sticky-chrome">
+      <div class="ocr-search-bar">
+        <label class="ocr-search-label" for="ocr-search">Search</label>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled aria-label="Previous search match">← Prev match</button>
+          <button id="ocr-next" type="button" disabled aria-label="Next search match">Next match →</button>
+        </div>
+      </div>
+      </div>
+      <div class="ocr-controls-row">
+        <nav class="az-row" aria-label="Jump to a parish in the ocr viewer"><span class="az-row-label">Jump to</span><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Abbeyfeale|Adare|Ardagh - Carrickerry|Ardpatrick|Askeaton - Ballysteen|Athea" title="Abbeyfeale, Adare, Ardagh - Carrickerry, Ardpatrick, Askeaton - Ballysteen, Athea" aria-label="Jump to Abbeyfeale">A</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Ballingarry - Granagh|Banogue|Bruff - Meanus - Grange|Bulgaden - Martinstown" title="Ballingarry - Granagh, Banogue, Bruff - Meanus - Grange, Bulgaden - Martinstown" aria-label="Jump to Ballingarry - Granagh">B</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Cappagh|Castletown - Ballyagran - Colmanswell|Christ the King|Corpus Christi|Cratloe - Sixmilebridge|Croagh - Kilfinny|Croom" title="Cappagh, Castletown - Ballyagran - Colmanswell, Christ the King, Corpus Christi, Cratloe - Sixmilebridge, Croagh - Kilfinny, Croom" aria-label="Jump to Cappagh">C</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Donaghmore - Knockea - Roxboro|Dromcollogher - Broadford|Dromin - Athlacca" title="Donaghmore - Knockea - Roxboro, Dromcollogher - Broadford, Dromin - Athlacca" aria-label="Jump to Donaghmore - Knockea - Roxboro">D</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Effin/ Garrienderk" title="Effin/ Garrienderk" aria-label="Jump to Effin/ Garrienderk">E</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Fedamore|Feenagh - Kilmeedy" title="Fedamore, Feenagh - Kilmeedy" aria-label="Jump to Fedamore">F</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Glenroe - Ballyorgan" title="Glenroe - Ballyorgan" aria-label="Jump to Glenroe - Ballyorgan">G</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Holy Family" title="Holy Family" aria-label="Jump to Holy Family">H</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Kilcornan|Kildimo - Pallaskenry|Kilfinane|Killeedy - Ashford|Kilmallock/ Ballingaddy|Knockaderry - Cloncagh" title="Kilcornan, Kildimo - Pallaskenry, Kilfinane, Killeedy - Ashford, Kilmallock/ Ballingaddy, Knockaderry - Cloncagh" aria-label="Jump to Kilcornan">K</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Mahoonagh - Feohanagh - Castlemahon|Manister|Monagea|Monaleen|Mungret - Crecora - Raheen" title="Mahoonagh - Feohanagh - Castlemahon, Manister, Monagea, Monaleen, Mungret - Crecora - Raheen" aria-label="Jump to Mahoonagh - Feohanagh - Castlemahon">M</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Newcastlewest" title="Newcastlewest" aria-label="Jump to Newcastlewest">N</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Our Lady Help of Christians (Associated Parish)|Our Lady of Lourdes|Our Lady of the Rosary|Our Lady Queen of Peace" title="Our Lady Help of Christians (Associated Parish), Our Lady of Lourdes, Our Lady of the Rosary, Our Lady Queen of Peace" aria-label="Jump to Our Lady Help of Christians (Associated Parish)">O</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Parteen - Meelick - Coonagh|Patrickswell - Ballybrown" title="Parteen - Meelick - Coonagh, Patrickswell - Ballybrown" aria-label="Jump to Parteen - Meelick - Coonagh">P</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Rathkeale|Rockhill - Bruree" title="Rathkeale, Rockhill - Bruree" aria-label="Jump to Rathkeale">R</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman|St John&#x27;s (Cathedral)|St Joseph&#x27;s|St Munchin&#x27;s / St Lelias|St Nicholas (St Mary&#x27;s)|St Patrick&#x27;s / St Brigid&#x27;s|St Paul&#x27;s (Butlerstown)|St. Michael&#x27;s|St. Saviour&#x27;s Dominican Church" title="Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman, St John&#x27;s (Cathedral), St Joseph&#x27;s, St Munchin&#x27;s / St Lelias, St Nicholas (St Mary&#x27;s), St Patrick&#x27;s / St Brigid&#x27;s, St Paul&#x27;s (Butlerstown), St. Michael&#x27;s, St. Saviour&#x27;s Dominican Church" aria-label="Jump to Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman">S</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Templeglantine|Tournafulla - Mountcollins" title="Templeglantine, Tournafulla - Mountcollins" aria-label="Jump to Templeglantine">T</button></nav>
+        <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+          <span class="ocr-zoom-label">Text size</span>
+          <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+          <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+          <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+          <span class="ocr-zoom-hint">or pinch to zoom</span>
+        </div>
+        <a class="ocr-open-text" href="limerick-2026-12-06-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
+      </div>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-adare" data-parish-name="Adare"><h2 class="ocr-parish-name">Adare</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>Masses this weekend:</p>
+<p>Saturday 5th December 6pm Mary Kehoe (Beabus, Adare) ‘14th Anniversary’ Margaret Peg Fitzgerald, Donoman, Croom ‘10th Anniversary’ Pat Shovlin RIP Jim Costello RIP</p>
+<p>Sunday 6th December 9.30am John Coyle (A) Pat Shovin RIP John Dolan RIP A get-well Intention for Mary A get-well Intention ‘Good health and happiness on your retirement’</p>
+<p>Sunday 6th December 11.30am Kieran Fitzgerald (A) Molly Jane Griffin (A) Canon John Browne (A) Eilish Quigley (Dublin) 4th Anniversary Bernie O’Brien RIP Jim Costello RIP Get-well wishes for Anna Maria</p>
+<p>Monday 7th December 10am Mary Varley RIP Kathleen Duggan RIP Kay O’Dowd RIP Exam prayers for Sophie Vigil Mass</p>
+<p>Monday 7th December 6pm James Roche RIPP. J. Farrell RIP Kevin McBride RIP</p>
+<p>Tuesday 8th December 10am ‘The Immaculate conception of the Blessed Virgin Mary’ Joe Scanlon ‘24th Anniversary’ Canon John Browne (A) Peter Fox RIPFr. Aidan Conroy RIP A special Intention</p>
+<p>Wednesday 9th December@ 10am ‘Adoration from 6pm to 9pm’ Fr. John O’Connor RIP Eileen Daffy RIP Bernadette McCarthy RIP</p>
+<p>Thursday 10th December 10am Jeremiah Falvey RIP Agnes Quaid RIP Mary Downes RIP</p>
+<p>Friday 11th December 10am Sean O’Grady RIP Nell McSweeney (Donoughmore, Co. Cork) RIP John Barry (Clonakilty) RIP Masses next weekend:</p>
+<p>Saturday 12th December 6pm Mae &amp; Seán Doyle (A) Peter Hurley (Wilton, Cork) ‘Month’s Mind Liam O’Shaughnessy (Castleroberts) ‘4th Anniversary’ John Hanna ‘2nd Anniversary’ Anthony ‘Bunny’ O’Keeffee ‘10th Anniversary’</p>
+<p>Sunday 13th December 9.30am ‘Second Sunday of Advent’ Nuala Costello (A) Pat Shovlin RIP Donie Looney RIP</p>
+<p>Sunday 13th December 11.30am ‘Second Sunday of Advent’ James (Mansy) Dillon ‘19th Anniversary’ Evanna Kennedy RIP Eileen Hartigan RIP Tomás Fahy RIP A Get-well intention for Brian Moore Wedding: Colm Cleary, son of Bartholomew and Marie, Corbally and Helen Creed, daughter of William and Anne, Mungret.</p>
+<p>Baptism’s: Christoper Mullane Duffy, son of James and Grace, Adare &amp; Dublin.</p>
+<p>Jack David Hanly, son of Niall &amp; Katie, Newbury, UK and Ballysimon, Limerick.</p>
+<p>Connie Hawkes, daughter of Paul and Maria, Knockanes, Adare &amp; York, UK. Christmas dues envelopes; are available at the back of the church.</p>
+<p>All donations are given directly to the priests.</p>
+<p>Thank you. Feast of the Immaculate conception: Vigil Mass</p>
+<p>Monday 7th December at 6pm and</p>
+<p>Tuesday 8th December at 10am. Christmas at Holy Trinity Abbey:</p>
+<p>Friday 11th December 2026 7:30pm. Carols, prayers, special guests and Christmas cheer.</p>
+<p>Tickets available at Eventbrite.ie Glas String Quartet-Candlelight Concert-‘Christmas at the Movies’-Holy Trinity Abbey Church Adare-Friday 18th December-7.30pm. Tickets available on Eventbrite.ie The Three Tenors concert:</p>
+<p>Sunday 20th December 7:30pm at Holy Trinity Abbey.</p>
+<p>Holy Trinity Abbey Church</p>
+<p>Founded 1230</p>
+<p>Sunday 6th December 2026</p>
+<p>Mass Readers:</p>
+<p>Saturday 12th December 6pm: Ann Noonan</p>
+<p>Sunday 13th December 9.30am: Michael Doyle</p>
+<p>Sunday 13th December 11.30am: Liz McEntee Eucharistic Ministers:</p>
+<p>Saturday 12th December 6pm: Carmel Scanlon/Ann Noonan</p>
+<p>Sunday 13th December 9.30am: Bobby Reidy/Carmel Bustin</p>
+<p>Sunday 13th December @11.30am: Mary C Ryan/Margaret Clifford The offertory collection amounted to €1.741…Thank you.</p>
+<p>Monsignor Daniel Neenan, P.P. The Coach House, Main Street, Adare.</p>
+<p>V94 N6CR <a href="tel:+35361395368" style="color:#1d4ed8;font-weight:600;">061-395368</a> / <a href="tel:+353872208547" style="color:#1d4ed8;font-weight:600;">087-2208547</a> .</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:danneenan@outlook.com" target="_blank" rel="noopener noreferrer">danneenan@outlook.com</a> Fr Paul Ikeluka SMMM, The Parochial House, Mainstreet, Adare, V94 YV9K. <a href="tel:+353874256316" style="color:#1d4ed8;font-weight:600;">087-4256316</a></p>
+<p>Canon Tony O’Keeffe, P.E. (Retired), The Presbytery, Main Street, Adare. <a href="tel:+353874163401" style="color:#1d4ed8;font-weight:600;">087-4163401</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>Monday to Wednesday – 9.30am to 4.30pm; Thursday – 9.30am to 1.15pm Friday – Office Closed; Parish</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:office@adareparish.ie" target="_blank" rel="noopener noreferrer">office@adareparish.ie</a> Parish Website: <a href="https://www.adareparish.ie" target="_blank" rel="noopener noreferrer">www.adareparish.ie</a> Office Administrator: Lynda O’Mahony – <a href="tel:+35361396172" style="color:#1d4ed8;font-weight:600;">061-396172</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-donaghmore-knockea-roxboro" data-parish-name="Donaghmore - Knockea - Roxboro"><h2 class="ocr-parish-name">Donaghmore - Knockea - Roxboro</h2></header>
+<p class="page-label">Page 2</p>
+<p>Parish of</p>
+<p>Donoughmore/</p>
+<p>Knockea/Roxboro</p>
+<p>Fr John Walsh PP <a href="tel:+353874493228" style="color:#1d4ed8;font-weight:600;">087 4493228</a> <a href="mailto:dkrparish@gmail.com" target="_blank" rel="noopener noreferrer">dkrparish@gmail.com</a> Website, dkrparish.ie<br>
+Facebook: DKR Parish Limerick The Eircode for St. Patrick’s Church, Donoughmore is V94 V6T3. Knockea is V94 D938. Pastoral Unit ‘Sli Padraig’ Patrick’s Way; Donoughmore /Knockea/ Rox- boro, Queen of Peace,</p>
+<header class="ocr-parish-masthead" id="ocr-parish-holy-family" data-parish-name="Holy Family"><h2 class="ocr-parish-name">Holy Family</h2></header>
+<p>The Season of Advent</p>
+<p>The word Advent comes from the Latin word “Adventus” which means a coming or an approach or an arrival.</p>
+<p>During the four weeks of Advent, we prepare for the coming of Jesus and Christmas.</p>
+<p>The Second Sunday of Advent: Peace</p>
+<p>The second week of Advent is the candle of peace.</p>
+<p>This candle reminds us that the angels declared &quot;peace on earth&quot; at the birth of Jesus.</p>
+<p>Jesus offers us inner peace and peace with others.</p>
+<p>The second purple candle, often called the Bethlehem Candle, reflects Christ’s peace and the Holy Fami- ly’s journey to Bethlehem.</p>
+<p>The lighting of the second candle invites believers to reflect on Christ’s calming presence and prepare their hearts through prayer, repentance, and peaceful living.</p>
+<p>Pastoral Unit Appointment</p>
+<p>We welcome Bishop Brendan’s decision to appoint Fr. Francis on a full-time basis to our Pastoral unit.</p>
+<p>Until now Fr. Francis was working part time in our Pastoral unit, sharing his time with his duties on the Diocesan Youth Programme.</p>
+<p>From this Advent, Fr. Francis will be working full time in our Parish unit, working in the three parishes of Donoughmore/Knockea/Roxboro, Queen of Peace and Holy Family.</p>
+<p>He will be more available to us for the Sacramentals such as funer- als, baptisms, weddings, school visitations and home visitations.</p>
+<p>We look forward to working more closely with him in the coming years.</p>
+<p>Let us wel- come and support him in his Pastoral duties.</p>
+<p>Welcome Fr. Francis! Fr. John Walsh PP</p>
+<p>Feast of the Immaculate Conception</p>
+<p>On December 8th, we celebrate the feast of the Immaculate Conception.</p>
+<p>On this day, we remember that Mary was conceived without sin, and so was chosen from the very first moment of her life to be the mother of Jesus.</p>
+<p>The Angel Gabriel told Mary, “God has blessed you more than any other woman.” &quot;Immaculate&quot; means unstained or pure.</p>
+<p>God filled Mary with grace from her first instant in view of Jesus&#x27;s future redemptive work, preparing her to become Jesus&#x27;s mother.</p>
+<p>Congratulations!</p>
+<p>Congratulations to Donal Fahy on winning the Community Hero Award, sponsored by RTÉ’s Today programme.</p>
+<p>RTÉ were in the Parish last week filming Donal and his family at various locations.</p>
+<p>Donal was also interviewed by RTÉ weather presenter Nuala Carey.</p>
+<p>The programme is due to air in the coming weeks, and we look forward to seeing Donal and his family featured.</p>
+<p>Well done, Donal, on this well-deserved recognition!</p>
+<p>Christmas Dates to Remember:</p>
+<p>DKR Christmas Concert (Donoughmore) On</p>
+<p>Tuesday 9th December at 7.30pm! Ballyneety Hub Christmas Market On</p>
+<p>Sunday 13th December, Ballyneety Golf Club Donations for Raffle Hampers</p>
+<p>Sun 13th, 3 to 4 pm Roxboro School Concert On</p>
+<p>Thursday 10th December in Donoughmore Church</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Our sympathy to the family of Spencer Hartigan, Fedamore who died on 25th November 2026. Our sympathy to the family of Billy Butler, Ballinagarde who died on 25th November 2026. Our sympathy to the family of Kennedy O’Brien, Rhebogue who died on 26th November 2026 Our sympathy to the family of Bridget (Breda) Sheehan, Ballysimon who died on 29th November 2026 “Ar dheis Dé go raibh a n-anamacha dílis”. Planned Giving and On-Line Donation system The church collection figure for last week came to €875.00 and the Diocesan Needs collection came to €275.00 for which we are very grateful.</p>
+<p>An alternative facility to allow parishioners make financial contributions to the church and clergy.</p>
+<p>Use the camera on your smartphone to scan this QR Code to bring you directly to our payments site or alternatively go to our parish website dkrparish.ie Weekly Lotto €6,600, No Winner.</p>
+<p>Winning numbers: 7, 9, 15, 19 Lucky Dips: 1. Josephine and Mary 2. Robert O’Donoghue 3. Finn &amp; Paidí Lyons 4. Liam Hayes 5. Colin O’Neill 6. Leo Walsh Next Jackpot €6,700. Date</p>
+<p>Tuesday 8th December 2026 Venue: The Four Elms</p>
+<p>Remembered In Mass</p>
+<p>Donoughmore</p>
+<p>Sat 5th Dec Second Sunday Of Advent 7pm Mass Thomas &amp; Mary Fleming (Anniversaries) Donoughmore School First Holy Communion Preparation Mass</p>
+<p>Mon 7th Dec St Ambrose 10 am 7 pm Mass Fr. John Ryan (Anniversary) Immaculate Conception of the Blessed Virgin Mary Vigil Mass Holy Day of Obligation</p>
+<p>Fri 11th Dec St. Damasus 1, Pope 10 am Mass Parish Intention Exposition of the Blessed Sacrament Holy Hour after Mass.</p>
+<p>Sat 12th Dec Our Lady of Guadalupe St. Finnian 7pm Mass Third Sunday of Advent Robert (Bob) Toomey (2nd Anniversary) Noreen Carey (Anniversary) Knockea</p>
+<p>Sun 6th Dec St. Nicholas Second Sunday Of Advent 11am Mass Ivan Harvey (7th Anniversary) Knockea School First Holy Communion Preparation Mass</p>
+<p>Tues 8th Dec 11 am Immaculate Conception of the Blessed Virgin Mary, Mass Holy Day of Obligation</p>
+<p>Wed 9th Dec St Juan Diego Cuauhtlatoatzin 10am Mass Stella O’Reilly (Anniversary)</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-our-lady-of-the-rosary" data-parish-name="Our Lady of the Rosary"><h2 class="ocr-parish-name">Our Lady of the Rosary</h2></header>
+<p class="page-label">Page 3</p>
+<p>Our Church from 1950 Our Parish from 1964</p>
+<p>PARISH NEWSLETTER</p>
+<p>6 December 2026 Second Sunday of Advent</p>
+<h3 class="b-head">MASS INTENTIONS</h3>
+<p>Sat 5th 18:00 Paddy Redmond Hilary &amp; Eileen Loughnan (A) Conor O’Sullivan (A) Pat &amp; Anne Foley (60th Wedding Anniversary) Liam O’Leary (A) Martin Phelan (A)</p>
+<p>Sun 6th 10:00 11:30 Leo Murphy Francis O’Callaghan (A) Gertrude Hayes (A) Anne &amp; Paddy O’Sullivan (A) Julia &amp; John Hayes (A)</p>
+<p>Mon 7th 10:00 18:00 Pro Popolo</p>
+<p>VIGIL MASS</p>
+<p>John &amp; Joan Cleary (A)</p>
+<p>Tues 8th 10:00 11:30 The Immaculate Conception of the Blessed Virgin Mary Jerry &amp; Nellie O’Sullivan Baker (A) Peggy Hampshire (A)</p>
+<p>Wed 9th 10:00 Anne Windrom (A) Thur 10th 10:00 Dermot Walsh (A) &amp; the deceased members of the Keane &amp; Walsh Families</p>
+<p>Fri 11th 10:00 Rita Fitzgibbon (A)</p>
+<p>Sat 12th 18:00 Jenny Collopy Michael Meaney (A) Paddy McCaul (A) Johanna Heffernan (A)</p>
+<p>Sun 13th 10:00 11:30 Padraigh O’Malley Anne Kavanagh (A) Karen Kavanagh and her son Hugh (A) Ocome, Ocome, Emmanuel To free your captive Israel That mourns in lonely exile here Until the Son of God appears Rejoice!</p>
+<p>Rejoice! O Israel, To you shall come, Emmanuel</p>
+<p>FUEL FOR THE POOR APPEAL 2026</p>
+<p>The annual Knights of St. Columbanus Fuel for the Poor Appeal will take place next Saturday and Sunday, 12 and 13 December.</p>
+<p>At a time when the rising cost of living continues to place considerable pressure on many families and individuals, this appeal provides an opportunity to offer a helping hand to those who may be struggling.</p>
+<p>Every donation, no matter how small, is greatly appreciated and will make a meaningful difference.</p>
+<p>The members of the Knights of St. Columbanus wish to express their sincere gratitude to everyone for their continued generosity, kindness and support throughout the year.</p>
+<p>Your goodwill and generosity are deeply appreciated and help bring warmth and comfort to those most in need within our community.</p>
+<p>ST VINCENT DE PAUL CHRISTMAS APPEAL 2026 This year’s St Vincent De Paul Annual Christmas appeal takes place this weekend.</p>
+<p>With the increasing cost of living, we continue to be extremely busy helping with requests for food, fuel, household bills and education.</p>
+<p>Each and every donation received is greatly appreciated as it helps us to meet the requests in the local community.</p>
+<p>Our Lady of the Rosary conference would like to thank you for the generous support and encouragement throughout the year.</p>
+<p>Wishing you and your family a very Merry Christmas and Prosperous New Year.</p>
+<p>VOICES OF LIMERICK</p>
+<p>present</p>
+<p>CAROLS AND SEASONAL READINGS</p>
+<p>MUSICAL DIRECTOR: COLETTE DAVIS</p>
+<p>SOPRANO: CATHERINE O’CARROLL</p>
+<p>ORGANIST: PAUL COLLINS</p>
+<p>OUR LADY OF THE ROSARY CHURCH</p>
+<p>SATURDAY, 19 DECEMBER 2026 at 6:45</p>
+<p>(after 6pm Vigil Mass) REMEMBRANCE TREE: The cards for the Remembrance Tree are in the basket at the foot of the tree.</p>
+<p>Please fill in a card with the names of those who will be away from home and whom you would like included in our Parish prayers during the Christmas Season and hang it on the Remembrance Tree.</p>
+<p>THE FEAST OF THE IMMACULATE CONCEPTION: The feast of the Immaculate Conception of the Blessed Virgin Mary is celebrated on Tuesday, 8 December and it is a Holy Day of obligation.</p>
+<p>The Vigil Mass is Monday at 6.00 pm and Masses on Tuesday are at 10.00am and 11:30am</p>
+<p>FAMILY MASS</p>
+<p>Our monthly Family Mass is next</p>
+<p>Sunday 13 December at 11:30. You are all invited to the Parish Centre afterwards for tea/coffee and chat.</p>
+<p>It is a lovely opportunity to meet up with your fellow parishioners.</p>
+<p>PARISH COUNCIL: The Parish Pastoral Council meets in the Parish Centre on Wednesday, 9 December at 7.30pm. HOSPITALITY ON WEDNESDAYS: We look forward to seeing you at our usual Wednesday morning tea/coffee and chat in the Parish Centre after the 10am Mass.</p>
+<p>Please come along to share with your neighbours.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-shannon-west-shanagolden-robertstown-foynes-glin-loughill-ballyhahill-coolcappa-kilcolman" data-parish-name="Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman"><h2 class="ocr-parish-name">Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman</h2></header>
+<p class="page-label">Page 4</p>
+<p>Shannon West Pastoral Unit comprising of the parishes of</p>
+<p>Coolcappa/Kilcolman, Shanagolden/Foynes/Robertstown, Loughill/Ballyhahill &amp;</p>
+<header class="ocr-parish-masthead" id="ocr-parish-glin" data-parish-name="Glin"><h2 class="ocr-parish-name">Glin</h2></header>
+<p>Shannon West, Foynes, Co. Limerick. V94 V8N6</p>
+<p>Contact Number: <a href="tel:+3536965561" style="color:#1d4ed8;font-weight:600;">069-65561</a></p>
+<p>Secretary:</p>
+<p>Ann Dore E-mail address: <a href="mailto:info@shannonwestchurches.ie" target="_blank" rel="noopener noreferrer">info@shannonwestchurches.ie</a> Pastoral Area Website: shannonwestchurches.ie Office Hours: Wednesday, Thursday,</p>
+<p>Friday 9-5pm (Lunch 1-2pm) FB: Shannon West Pastoral Area</p>
+<p>Clergy Details</p>
+<p>Fr. Francesco Okonkwo <a href="tel:+353877151260" style="color:#1d4ed8;font-weight:600;">087-715 1260</a> . Fr. Liam Enright <a href="tel:+353877415603" style="color:#1d4ed8;font-weight:600;">087-741 5603</a></p>
+<p>Baptisms: Baptism Booking to be done through the Pastoral Office only on <a href="tel:+3536965561" style="color:#1d4ed8;font-weight:600;">069-65561</a> for all churches.</p>
+<p>Booking to be done 2 months in advance Glin Church on Sunday’s only after the 11am Mass.</p>
+<p>Other Unit churches on Saturday’s only between 2 &amp; 4p 4pm Parents of children to be baptized are required to attend an information evening in Foynes Pastoral Centre.</p>
+<p>Weddings: Enquiries re weddings to be directed to the office in Foynes.</p>
+<p>Wednesday /Thursday / Friday. ( <a href="tel:+3536965561" style="color:#1d4ed8;font-weight:600;">069-65561</a> ).</p>
+<p>Funerals: Please contact Fr. Enright or Fr. Okonkwo.</p>
+<p>Funerals in Glin can be recorded on request.</p>
+<p>Contact Sacristan or one of our Priests to arrange a recording BEFORE the funeral day.</p>
+<p>Booking of Masses: If you wish to book a Mass please book it where the Mass is to be celebrated.</p>
+<p>If you have any notices, you would like included in the weekly newsletter, please email <a href="mailto:info@shannonwestchurches.ie" target="_blank" rel="noopener noreferrer">info@shannonwestchurches.ie</a> before 3pm on Thursdays’. Please limit notices to 3/4 lines as space is very tight and we try to fit as much info as we can of interest to our parishioners.</p>
+<p>Keeping everybody in the loop is very important.</p>
+<p>If you would like a copy of your donation history, please ring Ann in the office on <a href="tel:+3536965561" style="color:#1d4ed8;font-weight:600;">069-65561</a> . Adoration Times: Shanagolden</p>
+<p>Monday 10-11am. Foynes</p>
+<p>Tuesday 10-3pm. Kilcolman</p>
+<p>Friday 8-9pm Loughill</p>
+<p>Thursday 10-10.30am. Coolcappa</p>
+<p>Thursday 10-11am. Glin</p>
+<p>Friday 5-9pm. Coolcappa/Kilcolman Sacristans Kilcolman Coolcappa Kathleen Sheehy Mary O’Donnell <a href="tel:+353872360726" style="color:#1d4ed8;font-weight:600;">087-236 0726</a> <a href="tel:+353868634539" style="color:#1d4ed8;font-weight:600;">086-863 4539</a></p>
+<p>Loughill/Ballyhahill Sacristans Loughill Ballyhahill Gerard Reidy Mary O’Brien <a href="tel:+353872582963" style="color:#1d4ed8;font-weight:600;">087-258 2963</a> <a href="tel:+353871013871" style="color:#1d4ed8;font-weight:600;">087- 101 3871</a></p>
+<p>Glin Sacristan Church of the Immaculate Conception Michael Fennell <a href="tel:+353879828711" style="color:#1d4ed8;font-weight:600;">087-982 8711</a></p>
+<p>Sacristans: Shanagolden Foynes Robertstown Anne Moroney Geraldine Toomey Chriss Dundon <a href="tel:+353876826234" style="color:#1d4ed8;font-weight:600;">087-682 6234</a> <a href="tel:+353872033475" style="color:#1d4ed8;font-weight:600;">087-203 3475</a> <a href="tel:+353879908888" style="color:#1d4ed8;font-weight:600;">087-990 8888</a></p>
+<p>Ann Ryan <a href="tel:+353863369420" style="color:#1d4ed8;font-weight:600;">086-336 9420</a></p>
+<p>Catherine Fennessy <a href="tel:+353879079816" style="color:#1d4ed8;font-weight:600;">087-907 9816</a></p>
+<h3 class="b-head">Mass Schedule</h3>
+<p>Ballyhahill-Church of the Visitation.</p>
+<p>Sun 6th: Michael Regan, The Village. A/V. 9.30am Con Ambrose, Loughill A/V.</p>
+<p>Sun 8th: Feast of the Immaculate Conception 9.30am</p>
+<p>Sun 13th: Paddy Brosnahan, A/V. Michael Woulfe, A/V. Eileen &amp; Denis O’Farrell, Tenekilla, A/V. Michael Guiry, Finnoe, A/V. Gene Luka, A/V &amp; O’Connor &amp; Madigan families.</p>
+<p>Eileen Scanlon, The Village, &amp; remembering Margaret Stanley, Mohernagh.</p>
+<p>Ministries:</p>
+<p>Sun 13th Dec, 2026 (Ballyhahill Church).</p>
+<p>Liturgy: Lizzie Woulfe. Eucharistic: Bridget Reidy.</p>
+<p>Loughill-Church of Our Lady of the Assumption.</p>
+<p>Thur 10th: Morning Mass &amp; Adoration 9.30am Ballyhahill Development Association AGM</p>
+<p>Tues 8th Dec 2026 The Annual General Meeting of Ballyhahill Development Association will take place on</p>
+<p>Tues 8th Dec at 8 p.m. in the hall Ballyhahill.</p>
+<p>New members are very welcome. Milford Hospice will hold a collection on Dec 13th in Ballyhahill.</p>
+<p>Please support this worthy cause.</p>
+<h3 class="b-head">Mass Schedule</h3>
+<p>Church of the Immaculate Conception</p>
+<p>Sun 6th: Mary Normile, Glin Lodge &amp; deceased family 11am members.</p>
+<p>Margaret Finn &amp; deceased family members, Creagh St. Glin Michael Walsh, Creagh St. A/V. Jack &amp; Mary Connolly, Sally Egan Connolly &amp; Sr. Josephine Culhane, A/V. Michael &amp; Josie Fitzgerald, Halfway House, A/V</p>
+<p>Tues 8th Feast of the Immaculate Conception 11am</p>
+<p>Wed 9th Morning Mass &amp; Adoration 10am</p>
+<p>Fri 11th; Morning Mass &amp; Adoration (5-9PM) 10am</p>
+<p>Sun 13th: Annie McMahon, Month’s Mind Mass 11am Nell &amp; Tim Mulvihill, Killeaney &amp; deceased family members late of Moyvane &amp; Drumrisk.</p>
+<p>Peg Wallace, Kinard, 2nd A/V. Jimmy &amp; Mary Donovan, A/V. Ministries: Dec 13, 2026 Reader: N. Cunningham A. O’Shaughnessy/S. Flanagan.</p>
+<h3 class="b-head">Mass Schedule</h3>
+<p>Foynes-St. Senan’s Church</p>
+<p>Sat 5th: Willie &amp; Marie Carney &amp; remembering 6am their daughter Catherine Frawley.</p>
+<p>Tue 8th: Richie Buckley, A/V. 9.30am Mike Sheehy, A/V. Joe, Ellen &amp; John Scanlon, Old Abbey.</p>
+<p>Sat 12th: Callum Nash, 2nd A/V. 6pm Ministries: Dec 12th, 2026, at 6pm (Foynes) Reader: Marie Rohan A. Shanahan/P. Finucane Shanagolden: St. Senan’s Church</p>
+<p>Sun 6th: Mary O’Sullivan, A/V. 9.30am Molly &amp; Paddy Kelly, A/V. Catherine &amp; Patrick Neville, Briska, A/V. Margaret Ann Dillane, RIP in UK recently.</p>
+<p>Mon 7th: Joe, Ellen &amp; John Scanlon, Old Abbey. 9.30am Noel &amp; Rena O’Shaughnessy, A/V. Paddy Mangan, Dane St. A/V.</p>
+<p>Sun 13th: Bernie Hanlon, 3rd A/V. 9.30am David Moroney, 4th A/V. James O’Connor, 15th A/V. Mary &amp; Neilie Kelly, A/V. Ministries:</p>
+<p>Sun 13th Dec. 2026, at 9.30am Shanagolden Reader: Mary Keating Mary Bolger.</p>
+<p>St Joseph&#x27;s Monthly Men&#x27;s Prayer Group</p>
+<p>Franciscan Friars of the Renewal, 2nd Monday of every month 7.30pm. 1 hour, Corpus Christi Parish, Moyross V94 V2W0, Limerick, Adoration, rosary and talk.</p>
+<p>Optional tea &amp; chat. Christmas Carols &amp; Seasonal Melodies featuring Eve Stafford, Limerick Gospel Choir and Con Clifford at Foynes Museum Event Centre on</p>
+<p>Saturday 12th December 8 p.m. Door open 7 p.m. Tickets €25. available from the museum or on eventbrite.ie</p>
+<h3 class="b-head">Mass Schedule</h3>
+<p>Coolcappa– St. Kyran’s Church:</p>
+<p>Sat 5th: First Saturday Devotions 9am</p>
+<p>Sat 5th: Sonny Buston, 2nd A/V. 7.30pm Dan &amp; Maureen Egan, A/V. Mary Dunne, Dunmoylan, A/V. Lilly Power, Kilscannell, 14th A/V. Ger McMahon, Stoneville, Rathkeale A/V.</p>
+<p>Thurs 10th: Morning Mass &amp; Adoration 9.30am</p>
+<p>Sat 12th: Kieran Scanlan, 10th A/V, his sister Podge 7.30pm and brother Denis &amp; their parents.</p>
+<p>Ministries: Sat Dec 12th, 2026 (Coolcappa Church).</p>
+<p>Reader: Catriona O’Kelly Eucharistic Brenda Dowling Kilcolman-St. Colman’s Church:</p>
+<p>Fri 4th: First Friday Mass with Anointing of the Sick. 7.30pm</p>
+<p>Mon 7th: Feast of the Immaculate Conception 7.30pm</p>
+<p>Fri 11th: Dick &amp; Marie Purcell, Kilcolman, A/V 7.30pm 6th December 2026 Reconciliation/Confessions for Christmas:</p>
+<p>Mon 14th Dec Coolcappa Church 7.30pm</p>
+<p>Tues 15th Dec Ballyhahill Church 7.30pm</p>
+<p>Wed 16th Dec Foynes Church 7.30pm</p>
+<p>Thurs 17th Dec Glin Church 7.30pm CHRISTMAS CAROL SERVICE; St. Mary’s Church, Askeaton will host a Christmas Carol Service. An evening of classic carols on</p>
+<p>Sunday 6th December at 6.30pm. This is a fundraising event in aid of providing a Statue of St. Padre Pio for St. Mary’s Church.</p>
+<p>Grave Wreaths &amp; Door Hangers Available locally ring <a href="tel:+3536976256" style="color:#1d4ed8;font-weight:600;">069-76256</a> / <a href="tel:+353862123560" style="color:#1d4ed8;font-weight:600;">086-212 3560</a></p>
+<p>Moira O’Donovan, Kilcolman. All proceeds go to charities.</p>
+<p>Christmas Mass Times December 2026 Dec 24th Christmas Eve Mass – Kilcolman 5pm Christmas Eve Mass – Ballyhahill 5pm Christmas Eve Mass – Shanagolden 7.30pm Christmas Eve Mass – Glin 7.30pm Dec 25th Christmas Day Mass – Coolcappa 9.30am Christmas Day Mass – Loughill 9.30am Christmas Day Mass – Robertstown (If Priest Available) 9.30am Christmas Day – Foynes 11am Christmas Day – Glin 11am Dec 26th St. Stephens Day – Foynes 6pm Dec 26th St. Stephen’s Day – Coolcappa 7.30pm Dec 27th Feast of the Holy Family – Shanagolden 9.30am Dec 27th Feast of the Holy Family – Ballyhahill 9.30am Dec 27th Feast of the Holy Family – Glin 11am Dec 7th: NO Monday classes in Cloverfield.</p>
+<p>Back Mon Dec 14th Singing classes on Christmas break.</p>
+<p>The Mobility classes continue every Tues in Ceol Corbrai at 2.15 pm. Essential to book with Darragh <a href="tel:+353894080925" style="color:#1d4ed8;font-weight:600;">089 4080925</a> .</p>
+<p>Wed 10th Library All groups gathering with guest Karen Fitzgibbon Limerick Author of &quot;Tell the Truth&quot;</p>
+<p>CHRISTMAS FOOD APPEAL</p>
+<p>We are appealing for donations of non-perishable food, which will be donated to charities, providing families in need with hampers for Christmas.</p>
+<p>Suggestions: canned food, tea, sugar, biscuits, cereals, coffee, pasta, rice, dried fruit, sweets, dolmio sauce, ambrosia rice, quick rice, noodles, jam, marmalade Baskets will be placed at the base of our Christmas Trees to facilitate the collection, Deadline for giving to the baskets is</p>
+<p>Monday 21st Dec.</p>
+<p>GLIN LIBRARY NOTE:</p>
+<p>Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman <a href="https://shannonwestchurches.ie/wp-content/uploads/2026/12/NL-6th-December-2026.pdf" target="_blank" rel="noopener noreferrer">https://shannonwestchurches.ie/wp-content/uploads/2026/12/NL-6th-December-2026.pdf</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-joseph-s" data-parish-name="St Joseph&#x27;s"><h2 class="ocr-parish-name">St Joseph&#x27;s</h2></header>
+<p class="page-label">Page 5</p>
+<p>St Joseph’s Church</p>
+<p>O’Connell Avenue, Limerick</p>
+<p>Church Notices, Sunday 6th December 2026</p>
+<p>Second Week of Advent</p>
+<h3 class="b-head">Mass Times and Intentions</h3>
+<p>Day Time Name Sun.</p>
+<p>Dec 6th 10.30am Caroline Russell, Mary &amp; Paddy Russell, Ross Coney, Michael &amp; Liam Coughlan Phyllis O’Mahony (6th A) Victor &amp; Una Casserly (A) 12.30pm Deirdre Long &amp; Diarmuid Long (A) Hugh O’Brien (6th A) Frank &amp; Lena O’Brien (A) The late sacristan/ Parish Clerk Stephen Carey and his wife Christina &amp; all deceased members of Carey, Halvey, Metcalfe, Siegal &amp; Peckham families whose anniversaries occur around this time.</p>
+<p>John Giancarlo Sala (10th A) Tom Lane (26th A) Albert &amp; Mai Brian, Dermot Walsh Michael Lee (A) &amp; his daughter Madeline Clancy (A) Mon.</p>
+<p>Dec 7th 10.30am Intentions of Clergy Tue.</p>
+<p>Dec 8th 10.30am Phyllis O’Mahony Jim Mulcahy (31st Dec 9th 10:30am Intentions of Clergy Thur.</p>
+<p>Dec 10th 10.30am Intentions of Clergy Fri.</p>
+<p>Dec 11th 10:30am Paschal Costelloe (13th Dec 13th 10.30am Intentions of Clergy 12:30pm Margaret Conin (3rd A) &amp; her husband Dermot Cronin &amp; her daughter Una Blake Anne &amp; John Byrne Michael Doherty (7th A) &amp; his daughter Maura Fitzpatrick (8th A) Follow our Parish Facebook page at &quot;St Joseph&#x27;s Parish Limerick” Christmas Decorating at St Joseph’s Church We will be decorating St Joseph’s Church for Christmas and putting up the crib on Wednesday, 9th December at 7:30pm. Any parishioners who would like to come along and help are very welcome.</p>
+<p>Spanish Mass – St Joseph’s Church The Hispanic Community of Limerick invites everyone to a Spanish Mass on</p>
+<p>Sunday 13th December at 3pm in St. Joseph’s Church.</p>
+<p>If anyone would like to include a special intention in the Mass, please send a direct message with the details and a donation of 10€ which can be arranged with Miriam at <a href="tel:+35389965873" style="color:#1d4ed8;font-weight:600;">089 965873</a> . After the Mass, we will have a small celebration in honour of the Christmas Posadas, with tea and coffee and great moments.</p>
+<p>If anyone would like to bring something to share, you are more than welcome.</p>
+<p>The Posadas – St Joseph’s Church The posadas in now taking place at St. Joseph’s Church.</p>
+<p>During this special Christmas tradition, the crib travels from house to house, remembering Mary and Joseph’s journey to Bethlehem as they searched for a place to stay.</p>
+<p>Families come together to pray, share and prepare for Christmas.</p>
+<p>A lovely way to bring our community together during the Christmas season!</p>
+<p>Feast of the Immaculate Conception The Feast of the Immaculate Conception will be celebrated at St. Joseph’s Church on the 8th of December at 10:30am. We invite everyone to come together in prayer and celebrate this special feast day honouring Our Lady.</p>
+<p>All are very welcome! Christmas Magic – Irish Chamber Orchestra The Irish Champer Orchestra, together with the Irish Youth Choir and soprano Ava Dodd, will present Christmas Magic at St Joseph’s Church, Limerick, on Wednesday, 16th December at 7:30pm. Tickets available here: <a href="https://www.irishchamberorchestra.com" target="_blank" rel="noopener noreferrer">www.irishchamberorchestra.com</a> Christmas Tree Showcase-St Michael’s Church To celebrate the restoration of Saint Michael’s Church on Pery Square, a Christmas Tree Showcase will be officially launched on Sunday, 6th December, at 12 noon.</p>
+<p>The showcase will be open to the public on the following dates: Sunday, 6th December: 12- 5pm, Sunday, 13th December: 12- 5pm, Sunday, 20th December: 12- 5pm. The theme of the showcase is Community, with Christmas trees beautifully decorated by a variety of local community organisations and charities, celebrating the wonderful work and spirit of our local community.</p>
+<p>Admission is free, and everyone is welcome!</p>
+<p>St Vincent de Paul-Collection St Vincent de Paul will hold a collection at St. Joseph’s Church on</p>
+<p>Sunday 13th December, during the 10:30am and 12:30pm Masses.</p>
+<p>Your support is greatly appreciated. Simply scan with your camera phone and donate to St. Joseph’s Contact Details: Canon Derek Leonard <a href="tel:+353876261287" style="color:#1d4ed8;font-weight:600;">087-6261287</a></p>
+<p>St Joseph’s Church (V94 NR29) (061)313401</p>
+<p>St Joseph’s Charity number: 20203433 Office Hours: Monday to Friday, 9am to 2pm (Access via Sacristy)</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stjosephsparishlk@eircom.net" target="_blank" rel="noopener noreferrer">stjosephsparishlk@eircom.net</a> Website: stjosephsparish.ie</p>
+<h4 class="b-sub">Facebook</h4>
+<p>St Joseph&#x27;s Parish Limerick Collection:</p>
+<p>Sunday 29th November: €1469.55 Thank you for your generosity! Christmas</p>
+<h3 class="b-head">Mass Times</h3>
+<p>Christmas Eve, December 24th at 7:00pm Christmas Day, December 25th at 10:30am</p>
+<h3 class="b-head">Confessions</h3>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-nicholas" data-parish-name="St Nicholas"><h2 class="ocr-parish-name">St Nicholas</h2></header>
+<p class="page-label">Page 6</p>
+<p>NEWSLETTER FOR PASTORAL UNIT 1</p>
+<p>St Mary’s Parish</p>
+<p>Mass Time</p>
+<p>Sunday 10.00am Parish Live Streaming of Masses from St Nicholas Church; log onto <a href="https://www.churchservices.tv/limerickstnicholas" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/limerickstnicholas</a> or via the parish website; <a href="https://www.saintnicholasparish.ie" target="_blank" rel="noopener noreferrer">www.saintnicholasparish.ie</a></p>
+<h3 class="b-head">Mass Times</h3>
+<p>Saturday Vigil 5.00pm</p>
+<p>Sunday 11.30am Monday to Friday Morning Mass 10.00am Parish Live Streaming of Masses from St Mary’s Church; log onto <a href="https://www.churchservices.tv/limerickstmarys" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/limerickstmarys</a></p>
+<p>Saturday 5th &amp; Sunday 6th December 2026</p>
+<p>Clergy Contact Fr Richie Davern <a href="tel:+353872977500" style="color:#1d4ed8;font-weight:600;">0872977500</a></p>
+<p>Salesian Sisters <a href="tel:+35361348510" style="color:#1d4ed8;font-weight:600;">061-348510</a></p>
+<p>Baptisms are held at 4.00pm in both churches St Mary’s Church on the 1st &amp; 3rd Saturday in the month St Nicholas Church on the last Saturday in the month Contact the Parish Office for more information and an Enrolment form.</p>
+<p>St Nicholas Parish Office Open</p>
+<p>Monday 9.30am-2.00pm</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:saintnicholasparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">saintnicholasparishoffice@gmail.com</a> Phone: <a href="tel:+35361341300" style="color:#1d4ed8;font-weight:600;">061-341300</a></p>
+<p>St Mary’s Parish Office Open Thursday 9.30-2.00pm</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stmarysparishlk@outlook.com" target="_blank" rel="noopener noreferrer">stmarysparishlk@outlook.com</a> Phone: <a href="tel:+35361416300" style="color:#1d4ed8;font-weight:600;">061-416300</a></p>
+<p>You can contact the office in person, by telephone and by email if you wish to book a mass, order a cert or leave in your offerings to support your church.</p>
+<p>With Sympathy Mass cards &amp; Mass Bouquet cards are available from the Parish Office PARISH</p>
+<h4 class="b-sub">FACEBOOK</h4>
+<p><a href="https://www.facebook.com/Saintnicholasparish/" target="_blank" rel="noopener noreferrer">www.facebook.com/Saintnicholasparish/</a> <a href="https://www.facebook.com/p/St-Marys-Catholic-Parish-Limerick" target="_blank" rel="noopener noreferrer">www.facebook.com/p/St-Marys-Catholic-Parish-Limerick</a> We encourage local groups in the area to avail of the Weekly Newsletter to promote upcoming events To include your notice, please email details to <a href="mailto:stmarysparishlk@outlook.com" target="_blank" rel="noopener noreferrer">stmarysparishlk@outlook.com</a> with NEWSLETTER in the heading Our Newsletter is printed every Thursday at 12noon.</p>
+<p>Items received after this time cannot be included.</p>
+<p>Child Safeguarding If during Mass or any other services in the church, a child needs to use the bathroom, they must be accompanied by an adult member of their own family.</p>
+<p>This is in clear compliance with church policy.</p>
+<p>Information and Support for Birth Mothers whose babies were placed for adoption may be found at <a href="https://www.birthinfo.ie" target="_blank" rel="noopener noreferrer">www.birthinfo.ie</a> or by calling TUSLA at <a href="tel:+353818445500" style="color:#1d4ed8;font-weight:600;">+353818445500</a></p>
+<p>We extend our sympathy to their families, and pray for the repose of the souls of Joan Barrick R.I.P. Robert ‘Bob’ O’Donoghue R.I.P. Rita Walters R.I.P Frances Clancy R.I.P. Michael Sweeney R.I.P. May they rest in eternal peace, Amen Mass Intentions St Mary’s Church</p>
+<p>Saturday 5.00pm Noel McCaffrey Charlie Curran (21st Anniv) Myra Tyrrell (4th Anniv) John Liston (Anniv) Pat McGuire (Anniv) Teresa Keane (Anniv)</p>
+<p>Sunday 11.30am Tom O’Connor &amp; his daughter Mary (Anniv Nora Kinirons (1st Anniv) Mary O’Donnell (Birthday Remb) Tom Scanlon (3rd Anniv) Annie Moore &amp; Jack Moore (Birthday Remb) Anne Quinn (Birthday Remb) Elizabeth ‘Betty’ Sheehan (6th Anniv) We extend our sympathy to their families, and pray for the repose of the souls of Annmarie O’Connor R.I.P. May they rest in eternal peace, Amen Mass Intentions St Nicholas Church</p>
+<p>Saturday 6.30pm Pat Laffan (Anniv)</p>
+<p>Sunday 10.00am Nora Kinirons (1st Anniv) Prayer for the sick: Let us continue to pray for those who are ill at this time, those who are preparing for and awaiting results of tests and those in hospital.</p>
+<p>Lord Jesus, you are the true friend of all those who suffer anguish and pain in spirit, mind or body.</p>
+<p>Please share with them now the gift of your consoling love.</p>
+<p>St Nicholas (St Mary&#x27;s) <a href="http://www.saintnicholasparish.ie/" target="_blank" rel="noopener noreferrer">http://www.saintnicholasparish.ie/</a></p>
+<hr>
+<p class="page-label">Page 7</p>
+<p>Live Streaming of ceremonies from St Mary’s Church &amp; from St Nicholas Church.</p>
+<p>This means your image will be broadcast live during a Mass service when you are near the Sanctuary and in particular if you sit in the front rows.</p>
+<p>Parish Pastoral Council meet on a monthly basis.</p>
+<p>If you would like to raise any issues or suggestions at a meeting, please send by email to the relevant PC; St Nicholas Parish Pastoral Council</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:ppcstnicholas@gmail.com" target="_blank" rel="noopener noreferrer">ppcstnicholas@gmail.com</a> St Mary’s Parish Pastoral Council email; <a href="mailto:stmarysparishlk@outlook.com" target="_blank" rel="noopener noreferrer">stmarysparishlk@outlook.com</a> The collection for weekend 28th &amp; 29th November amounted to €1487.00 in St Mary’s Church and €725.00 in St Nicholas Church We are very thankful for your continued generosity, and grateful for your loyalty and support.</p>
+<p>Making a donation to the church by bank transfer St Mary’s Church Account IBAN: IE11 AIBK 9352 4794 4621 73 BIC: AIBKIE2D St Nicholas Church Account IBAN: IE84 BOFI 9045 9525 8744 17</p>
+<p>BIC: BOFIIE2D ST. NICHOLAS PARISH MEDITATION GROUP We invite you to join us every Tuesday for 20 minutes of silent meditation in St. Nicholas Prayer Chapel from 10;45am - 11;15am. “Be still and you will know……” ADVENT REFLECTION</p>
+<p>Tuesday 8th December 10.45am, (usual Meditation time) in St. Nicholas Prayer Chapel.</p>
+<p>There will be a reflection on the poem ‘Annunciation’ by Denise Levertov, as part of our Advent Journey in preparation for Christmas.</p>
+<p>All are welcome St Nicholas SVP Annual Christmas Appeal will be held this weekend after Mass, 5th &amp; 6th Dec.</p>
+<p>You can also donate by using our QR code Our parish Giving Tree has returned in St Nicholas Church.</p>
+<p>If you would like to donate, please take a tag from the tree and purchase a gift suitable for the age on the tag, up to the value of €15. We kindly ask that you return your gift, unwrapped, to the church by</p>
+<p>Sunday 13th Dec. Our SVP volunteers will distribute the gifts to those in need in our area in time for Christmas.</p>
+<p>Feast of the Immaculate Conception 8th Dec Vigil Mass 7th Dec - St Nicholas Church 6.30pm St. Morning Mass 8th Dec - St Mary’s Church 10.00am Join us on</p>
+<p>Tuesday 8th December at 7 p.m. for the turning on of our Christmas Tree lights with St. Mary’s Fife &amp; Drum Band.</p>
+<p>Followed by our Carol Service in the church with St. Mary’s Folk Choir, St. Mary’s Senior Choir, St. Mary’s Tin Whistle Group, and soloists Olive O Brien and Catherine O Carroll.</p>
+<p>All are welcome. What Bambinelli Sunday?</p>
+<p>Origin: Started by Saint Pope John Paul and continued in Rome, where families bring Baby Jesus figurines to St. Peter&#x27;s Square for a blessing during the Angelus.</p>
+<p>Home Practice: Families bring the Baby Jesus figure from their home Nativity scene to church for a blessing.</p>
+<p>Afterward, many wrap the figurine like a gift and place it under the Christmas tree until Christmas Eve or Christmas morning, when it is placed in the crib On</p>
+<p>Saturday 12th and</p>
+<p>Sunday 13th December: please bring your baby Jesus figure to Mass for a blessing.</p>
+<p>Advent Reconciliation (Sacrament of Confession) Isaiah 40:3–4: A voice calls out in the wilderness to clear a straight highway for God—lifting valleys, levelling mountains, and smoothing rugged ground.</p>
+<p>During Mass on the following dates, there will be a short examination of conscience at the time of the homily, and a few priests will be available at the back of the church to hear confession during Mass.</p>
+<p>Sat 12th Dec - St. Mary’s Church 5.00pm</p>
+<p>Sun 20th Dec - St. Nicholas Church 10.00am &amp; St. Mary’s Church 11.30am Trocaire Gifts of Chance will be on sale after 10am Mass in St Nicholas Church on Sunday the 13th of December.</p>
+<p>Trocaire Gifts of Change help some of the poorest people in the world to work their way out of poverty.</p>
+<p>There are 24 gifts to choose from starting at €5 for the Gift of Soap for families in war-torn South Sudan.</p>
+<p>All the gifts are real items, sourced in-country which go to families in need of our support - they are gifts which change lives.</p>
+<p>Gifts can also be bought through the Trocaire website, or over the phone.</p>
+<p>For further information go to <a href="https://www.trocaire.org/gifts.Thank" target="_blank" rel="noopener noreferrer">https://www.trocaire.org/gifts.Thank</a> you for your support St Mary&#x27;s Senior choir are seeking new members.</p>
+<p>They meet in St Mary’s church at 7.30pm most Monday nights and sing at the 11.30 Mass every Sunday.</p>
+<p>St Joseph&#x27;s Monthly Men&#x27;s Prayer Group Franciscan Friars of the Renewal 2nd Monday of every month 7.30pm. 1 hour Corpus Christi Parish, Moyross V94 V2W0, Limerick Adoration, rosary and talk.</p>
+<p>Optional tea &amp; chat</p></div>
+      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+    </div>
+
+    <section class="parish-section">
+      <h2 class="section-heading">LIMERICK Parishes with Working Bulletin Links</h2>
+      <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeyfeale"><a class="parish-link" href="https://www.abbeyfealeparish.ie/publications/newsletter/27092026[2026-9-27].pdf" target="_blank" rel="noopener noreferrer">Abbeyfeale</a></li><li class="parish-item" data-name="adare"><a class="parish-link" href="https://www.adareparish.ie/wp-content/uploads/2026/10/Newsletter-Sunday-3-4-October-2026.pdf" target="_blank" rel="noopener noreferrer">Adare</a></li><li class="parish-item" data-name="ardagh - carrickerry"><a class="parish-link" href="https://ardaghcarrigkerryparish.com/" target="_blank" rel="noopener noreferrer">Ardagh - Carrickerry</a></li><li class="parish-item" data-name="ardpatrick"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1565349-0EB1-FB87-4B969BF88B9C196D" target="_blank" rel="noopener noreferrer">Ardpatrick</a></li><li class="parish-item" data-name="askeaton - ballysteen"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E18CE1C8-B226-1419-FDE5F69F0DB2E957" target="_blank" rel="noopener noreferrer">Askeaton - Ballysteen</a></li><li class="parish-item" data-name="athea"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1BF6EDC-FE75-9C2C-D89DA2746E35F29D" target="_blank" rel="noopener noreferrer">Athea</a></li><li class="parish-item" data-name="ballingarry - granagh"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E16D4462-0D89-3804-87E980D54A23885D" target="_blank" rel="noopener noreferrer">Ballingarry - Granagh</a></li><li class="parish-item" data-name="banogue"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E12F4245-B84A-5951-019F18329A732B03" target="_blank" rel="noopener noreferrer">Banogue</a></li><li class="parish-item" data-name="bruff - meanus - grange"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E10FD057-F410-5B10-D7FECCBC3C3DBD51" target="_blank" rel="noopener noreferrer">Bruff - Meanus - Grange</a></li><li class="parish-item" data-name="bulgaden - martinstown"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1451E44-E204-5BB8-C246E1E12AC6606C" target="_blank" rel="noopener noreferrer">Bulgaden - Martinstown</a></li><li class="parish-item" data-name="cappagh"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E17AF2A4-C081-A6BE-4C78698E20BB1304" target="_blank" rel="noopener noreferrer">Cappagh</a></li><li class="parish-item" data-name="castletown - ballyagran - colmanswell"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=DA94643E-9E69-D3E8-CD979BAA0AB47AF8" target="_blank" rel="noopener noreferrer">Castletown - Ballyagran - Colmanswell</a></li><li class="parish-item" data-name="christ the king"><a class="parish-link" href="https://www.caherdavinparish.com/parish-information/newsletter/" target="_blank" rel="noopener noreferrer">Christ the King</a></li><li class="parish-item" data-name="corpus christi"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E0B28658-0951-C5D7-29178F5B77F42F7C" target="_blank" rel="noopener noreferrer">Corpus Christi</a></li><li class="parish-item" data-name="cratloe - sixmilebridge"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E0D96767-0601-79FB-AF46F5304352293C" target="_blank" rel="noopener noreferrer">Cratloe - Sixmilebridge</a></li><li class="parish-item" data-name="croagh - kilfinny"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E18357E5-CBD8-7E18-A6CC5091CA2402DD" target="_blank" rel="noopener noreferrer">Croagh - Kilfinny</a></li><li class="parish-item" data-name="croom"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E12B41C8-E7C1-BF94-03BC8FBD5828CBE5" target="_blank" rel="noopener noreferrer">Croom</a></li><li class="parish-item" data-name="donaghmore - knockea - roxboro"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E083CEF9-0ABF-7E27-E27FA497F2E6A22F" target="_blank" rel="noopener noreferrer">Donaghmore - Knockea - Roxboro</a></li><li class="parish-item" data-name="dromcollogher - broadford"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1F83577-C7CD-D5CE-B615514814BDF0CB" target="_blank" rel="noopener noreferrer">Dromcollogher - Broadford</a></li><li class="parish-item" data-name="dromin - athlacca"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E11EE7EF-9A3E-4A17-C533DF2CADCA444F" target="_blank" rel="noopener noreferrer">Dromin - Athlacca</a></li><li class="parish-item" data-name="effin/ garrienderk"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E13F6B75-EF23-EA2D-C0B862E499A5CA44" target="_blank" rel="noopener noreferrer">Effin/ Garrienderk</a></li><li class="parish-item" data-name="fedamore"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1165738-D74C-9B5D-5414F511417BD05D" target="_blank" rel="noopener noreferrer">Fedamore</a></li><li class="parish-item" data-name="feenagh - kilmeedy"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1EBBE18-BFA2-89FC-30F0049F108475E1" target="_blank" rel="noopener noreferrer">Feenagh - Kilmeedy</a></li><li class="parish-item" data-name="glenroe - ballyorgan"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E15080CB-A97E-2E06-2F2ACC5E2201AC4E" target="_blank" rel="noopener noreferrer">Glenroe - Ballyorgan</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E077D1D5-F0A5-D4C5-5311FE397E8FECBB" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="kilcornan"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1921170-AF12-4111-859566EC066D7924" target="_blank" rel="noopener noreferrer">Kilcornan</a></li><li class="parish-item" data-name="kildimo - pallaskenry"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1968CE8-F81E-4FA4-09F13E832247857D" target="_blank" rel="noopener noreferrer">Kildimo - Pallaskenry</a></li><li class="parish-item" data-name="kilfinane"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E14ABE49-BBB8-B53F-697F3F78EA5188F6" target="_blank" rel="noopener noreferrer">Kilfinane</a></li><li class="parish-item" data-name="killeedy - ashford"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1F21A17-CDE8-ADA3-D0D9DC22F3AB2555" target="_blank" rel="noopener noreferrer">Killeedy - Ashford</a></li><li class="parish-item" data-name="kilmallock/ ballingaddy"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1378687-EA37-6396-082D47C321C6E10D" target="_blank" rel="noopener noreferrer">Kilmallock/ Ballingaddy</a></li><li class="parish-item" data-name="knockaderry - cloncagh"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1681A73-E30B-3ACD-6DB6A614E86BBA09" target="_blank" rel="noopener noreferrer">Knockaderry - Cloncagh</a></li><li class="parish-item" data-name="mahoonagh - feohanagh - castlemahon"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1D81959-D77F-FD4B-B1B3CA41BB831A10" target="_blank" rel="noopener noreferrer">Mahoonagh - Feohanagh - Castlemahon</a></li><li class="parish-item" data-name="manister"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E11B0806-A59E-F1F5-24273797C0D3BE26" target="_blank" rel="noopener noreferrer">Manister</a></li><li class="parish-item" data-name="monagea"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1D2E845-C988-1C4B-5C1C9EC8B847E836" target="_blank" rel="noopener noreferrer">Monagea</a></li><li class="parish-item" data-name="monaleen"><a class="parish-link" href="https://monaleenparish.ie/wp-content/uploads/2026/09/Monaleen-Parish-Newsletter-27th-Sept-26.pdf" target="_blank" rel="noopener noreferrer">Monaleen</a></li><li class="parish-item" data-name="mungret - crecora - raheen"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E0FF4992-E48D-2CB3-495BB0C848910113" target="_blank" rel="noopener noreferrer">Mungret - Crecora - Raheen</a></li><li class="parish-item" data-name="newcastlewest"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1E50C09-A3A7-8119-3418E00083F24BB7" target="_blank" rel="noopener noreferrer">Newcastlewest</a></li><li class="parish-item" data-name="our lady help of christians (associated parish)"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=B5631106-A7DD-1430-DA9BC589BF9C65C5" target="_blank" rel="noopener noreferrer">Our Lady Help of Christians (Associated Parish)</a></li><li class="parish-item" data-name="our lady of lourdes"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E05F5E3B-D06A-A5D8-7502E930F74D4130" target="_blank" rel="noopener noreferrer">Our Lady of Lourdes</a></li><li class="parish-item" data-name="our lady of the rosary"><a class="parish-link" href="https://www.ourladyoftherosaryparishlimerick.ie/wp-content/uploads/newsletters/2026/10/OLR-News-2026-10-Oct-04.pdf" target="_blank" rel="noopener noreferrer">Our Lady of the Rosary</a></li><li class="parish-item" data-name="our lady queen of peace"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E07E8629-EBA9-21A5-89ED579785B21EFE" target="_blank" rel="noopener noreferrer">Our Lady Queen of Peace</a></li><li class="parish-item" data-name="parteen - meelick - coonagh"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E09F9956-0DD9-CEDB-A483D5FEC9E9006A" target="_blank" rel="noopener noreferrer">Parteen - Meelick - Coonagh</a></li><li class="parish-item" data-name="patrickswell - ballybrown"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E103B446-A52C-101B-5847114FE106AEA3" target="_blank" rel="noopener noreferrer">Patrickswell - Ballybrown</a></li><li class="parish-item" data-name="rathkeale"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E17493BD-95CA-EDAF-E45A63F63037F2B9" target="_blank" rel="noopener noreferrer">Rathkeale</a></li><li class="parish-item" data-name="rockhill - bruree"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=DAC70F75-EBDE-8E0B-9264DA555BC82AB9" target="_blank" rel="noopener noreferrer">Rockhill - Bruree</a></li><li class="parish-item" data-name="shannon west: shanagolden, robertstown, foynes, glin, loughill-ballyhahill, coolcappa-kilcolman"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E19F87DF-B3D7-4139-4184478869EEB258" target="_blank" rel="noopener noreferrer">Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman</a></li><li class="parish-item" data-name="st john&#x27;s (cathedral)"><a class="parish-link" href="https://www.limerickcathedral.com/" target="_blank" rel="noopener noreferrer">St John&#x27;s (Cathedral)</a></li><li class="parish-item" data-name="st joseph&#x27;s"><a class="parish-link" href="https://stjosephsparish.ie/wp-content/uploads/2026/10/4th-October.pdf" target="_blank" rel="noopener noreferrer">St Joseph&#x27;s</a></li><li class="parish-item" data-name="st munchin&#x27;s / st lelias"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E0C65DD9-DF6F-B2FF-FF241F1382D63C6B" target="_blank" rel="noopener noreferrer">St Munchin&#x27;s / St Lelias</a></li><li class="parish-item" data-name="st nicholas (st mary&#x27;s)"><a class="parish-link" href="http://www.saintnicholasparish.ie/publications/newsletter/4th_October_2026[2026-10-4].pdf" target="_blank" rel="noopener noreferrer">St Nicholas (St Mary&#x27;s)</a></li><li class="parish-item" data-name="st patrick&#x27;s / st brigid&#x27;s"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=B550D304-C4E6-7BA3-08EF0C9E3F12CF3E" target="_blank" rel="noopener noreferrer">St Patrick&#x27;s / St Brigid&#x27;s</a></li><li class="parish-item" data-name="st paul&#x27;s (butlerstown)"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E0F80BC3-D1DE-342D-7D02E9CB86E08ADC" target="_blank" rel="noopener noreferrer">St Paul&#x27;s (Butlerstown)</a></li><li class="parish-item" data-name="st. michael&#x27;s"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=B556AABF-F189-AF70-D8806F80B857662C" target="_blank" rel="noopener noreferrer">St. Michael&#x27;s</a></li><li class="parish-item" data-name="st. saviour&#x27;s dominican church"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E06616FD-A142-98F2-3028D9467EC50800" target="_blank" rel="noopener noreferrer">St. Saviour&#x27;s Dominican Church</a></li><li class="parish-item" data-name="templeglantine"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1BB5576-B56A-10FD-EFAD7C2B1CE2F29A" target="_blank" rel="noopener noreferrer">Templeglantine</a></li><li class="parish-item" data-name="tournafulla - mountcollins"><a class="parish-link" href="https://www.limerickdiocese.org/parish/?contentID=E1B6978B-B625-4486-FEF60BB4A819A277" target="_blank" rel="noopener noreferrer">Tournafulla - Mountcollins</a></li></ul>
+    </section>
+  </div>
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Parish Press</span>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // PDF fullscreen shortcut (the browser's own PDF viewer already
+    // supplies page number / zoom / print controls inside the iframe).
+    (function () {
+      var wrap = document.getElementById('pdf-frame-wrap');
+      var btn = document.getElementById('pdf-fullscreen-btn');
+      if (!wrap || !btn) return;
+      btn.addEventListener('click', function () {
+        try {
+          if (wrap.requestFullscreen) {
+            wrap.requestFullscreen();
+          } else if (wrap.webkitRequestFullscreen) {
+            wrap.webkitRequestFullscreen();
+          }
+        } catch (e) {}
+      });
+    })();
+
+    
+    (function () {
+      function activateWrap(wrap) {
+        if (!wrap) return;
+        wrap.classList.add('is-native-pdf');
+        var iframe = wrap.querySelector('iframe');
+        if (iframe) {
+          iframe.setAttribute('hidden', '');
+          try { iframe.removeAttribute('src'); } catch (e) {}
+        }
+      }
+
+      document.querySelectorAll('.pdf-frame-wrap').forEach(activateWrap);
+
+      var standalone = document.querySelector('iframe.pdf-frame');
+      if (standalone && !standalone.closest('.pdf-frame-wrap')) {
+        document.body.classList.add('is-native-pdf');
+        standalone.setAttribute('hidden', '');
+        try { standalone.removeAttribute('src'); } catch (e) {}
+      }
+
+      if (!document.querySelector('script[src="/assets/pdf-inpage-viewer.js?v=20261130a"]')) {
+        var s = document.createElement('script');
+        s.src = '/assets/pdf-inpage-viewer.js?v=20261130a';
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+    })();
+
+
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-panel');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+
+    (function () {
+      const ocrPanel = document.getElementById('ocr-panel');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      const parishFilter = document.getElementById('parish-filter');
+      const parishItems = Array.from(document.querySelectorAll('.parish-item'));
+      const parishEmpty = document.getElementById('parish-empty');
+      if (!ocrPanel || !ocrSearch) return;
+      const originalOcrHtml = ocrPanel.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+
+      function escapeRegExp(text) {
+        const specials = new Set(['\\', '^', '$', '.', '|', '?', '*', '+', '(', ')', '[', ']', '{', '}']);
+        return Array.from(text).map((ch) => specials.has(ch) ? `\\${ch}` : ch).join('');
+      }
+
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        const target = ocrMatches[idx];
+        target.classList.add('search-active');
+        const details = target.closest('details.parish-block');
+        if (details) details.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function updateMatchUi() {
+        if (!matchCount || !prevMatchBtn || !nextMatchBtn) return;
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} / ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+
+      function applyOcrSearch(query) {
+        ocrPanel.innerHTML = originalOcrHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrPanel, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) {
+            nodes.push(node);
+          }
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) {
+            return;
+          }
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match = null;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            }
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          }
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrPanel.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+
+      ocrSearch.addEventListener('input', function (event) {
+        applyOcrSearch(event.target.value.trim());
+      });
+      clearSearch.addEventListener('click', function () {
+        ocrSearch.value = '';
+        applyOcrSearch('');
+        ocrSearch.focus();
+      });
+      prevMatchBtn.addEventListener('click', function () {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', function () {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && ocrMatches.length) {
+          event.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+
+      if (parishFilter) {
+        parishFilter.addEventListener('input', function (event) {
+          const term = event.target.value.trim().toLowerCase();
+          let visibleCount = 0;
+          parishItems.forEach((item) => {
+            const name = (item.dataset.name || '').toLowerCase();
+            const matches = !term || name.includes(term);
+            item.hidden = !matches;
+            if (matches) {
+              visibleCount += 1;
+            }
+          });
+          if (parishEmpty) {
+            parishEmpty.hidden = visibleCount !== 0;
+          }
+        });
+      }
+      if (parishEmpty) {
+        parishEmpty.hidden = parishItems.length === 0 ? false : true;
+      }
+
+      updateMatchUi();
+    })();
+
+    // ── View Counter (localStorage) ──────────────────────────────────
+    (function() {
+      var key = 'ph_views_' + location.pathname;
+      var weekKey = 'ph_views_week';
+      var now = new Date();
+      var weekId = now.getFullYear() + '-W' + String(Math.ceil((now - new Date(now.getFullYear(),0,1)) / 86400000 / 7)).padStart(2,'0');
+      try {
+        var views = JSON.parse(localStorage.getItem(key) || '{}'  );
+        if (views.week !== weekId) { views = { week: weekId, count: 0 }; }
+        views.count += 1;
+        localStorage.setItem(key, JSON.stringify(views));
+        // Update total weekly views across all pages
+        var total = JSON.parse(localStorage.getItem(weekKey) || '{}'  );
+        if (total.week !== weekId) { total = { week: weekId, count: 0 }; }
+        total.count += 1;
+        localStorage.setItem(weekKey, JSON.stringify(total));
+        var el = document.getElementById('view-count');
+        if (el) el.textContent = total.count;
+      } catch(e) {}
+    })();
+
+    // ── Self-Check: Is this week's bulletin available? ───────────────
+    (function() {
+      var generated = document.querySelector('.meta');
+      if (!generated) return;
+      var text = generated.textContent || '';
+      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) {
+        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
+        if (match) match = [null, match[3], match[2], match[1]];
+      }
+      if (!match) return;
+      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
+      var now = new Date();
+      var daysSince = Math.floor((now - bulletinDate) / 86400000);
+      if (daysSince > 8) {
+        var banner = document.createElement('div');
+        banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
+        var page = document.querySelector('.page');
+        if (page) page.insertBefore(banner, page.firstChild);
+      }
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+    
+    (function () {
+      // Read the page index lazily: this script runs before the
+      // #parish-page-index JSON later in the body exists, so reading it now
+      // would leave every PDF jump with an empty index.
+      var index = null;
+      function pageIndex() {
+        if (index) return index;
+        index = {};
+        var node = document.getElementById('parish-page-index');
+        if (node) {
+          try { index = JSON.parse(node.textContent || '{}') || {}; } catch (e) {}
+        }
+        return index;
+      }
+      function reduceMotion() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+      function norm(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+      }
+      function coreName(s) {
+        return String(s || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+      }
+      function scrollBoxTo(box, el) {
+        if (!box || !el) return false;
+        var br = box.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        var top = box.scrollTop + (er.top - br.top) - 8;
+        if (box.scrollTo) {
+          box.scrollTo({ top: Math.max(0, top), behavior: reduceMotion() ? 'auto' : 'smooth' });
+        } else {
+          box.scrollTop = Math.max(0, top);
+        }
+        return true;
+      }
+      function slugOf(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      }
+      function findOcr(box, name) {
+        if (!box) return null;
+        var wanted = [norm(name), norm(coreName(name))];
+        var nodes = box.querySelectorAll('.ocr-parish-masthead, [id^="ocr-parish-"]');
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var label = el.getAttribute('data-parish-name') || ((el.querySelector('.ocr-parish-name') || el).textContent || '');
+          var got = norm(label);
+          if (wanted.indexOf(got) >= 0 || wanted.indexOf(norm(coreName(label))) >= 0) return el;
+        }
+        // The search box rebuilds #ocr-panel innerHTML, so fall back to the
+        // masthead id the layout writes (ocr-parish-<slug>).
+        var byId = box.querySelector('#ocr-parish-' + slugOf(name))
+          || box.querySelector('#ocr-parish-' + slugOf(coreName(name)));
+        return byId || null;
+      }
+      function flashLanding(el) {
+        if (!el || !el.classList) return;
+        el.classList.remove('az-landed');
+        void el.offsetWidth;
+        el.classList.add('az-landed');
+        window.setTimeout(function () { el.classList.remove('az-landed'); }, 1800);
+      }
+      function landInBox(box, el) {
+        // Move the box instantly (one smooth animation only — a second one on
+        // the same scroll chain used to be cancelled halfway, which left the
+        // reader in the middle of another parish), then bring the box itself
+        // on screen, then re-check because zoom/fonts can reflow the text.
+        var br = box.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        box.scrollTop = Math.max(0, box.scrollTop + (er.top - br.top) - 8);
+        showBox(box);
+        var tries = 0;
+        (function settle() {
+          if (tries++ > 6) return;
+          var b2 = box.getBoundingClientRect();
+          var e2 = el.getBoundingClientRect();
+          var off = Math.round(e2.top - b2.top - 8);
+          if (Math.abs(off) > 3) box.scrollTop = Math.max(0, box.scrollTop + off);
+          window.setTimeout(settle, 150);
+        })();
+        flashLanding(el);
+      }
+      function pageFor(name) {
+        var map = pageIndex();
+        if (map[name]) return map[name];
+        var n = norm(name);
+        var keys = Object.keys(map);
+        for (var i = 0; i < keys.length; i++) {
+          if (norm(keys[i]) === n || norm(coreName(keys[i])) === n || n === norm(coreName(keys[i]))) {
+            var val = map[keys[i]];
+            if (typeof val === 'number') return val;
+          }
+        }
+        return 0;
+      }
+      function showBox(box) {
+        // The jump happens inside the locked box, so make sure the box itself
+        // is on screen first or a phone reader sees nothing move. Leave room
+        // for the sticky search bar when a term is typed, otherwise it covers
+        // the parish header the reader just asked for.
+        if (!box || !box.getBoundingClientRect) return;
+        var r = box.getBoundingClientRect();
+        var h = window.innerHeight || document.documentElement.clientHeight || 0;
+        var sticky = document.querySelector('.ocr-sticky-chrome.is-searching');
+        var pad = sticky ? Math.round(sticky.getBoundingClientRect().height) + 8 : 0;
+        if (r.top < pad || r.top > h - 120) {
+          window.scrollTo({
+            top: Math.max(0, (window.scrollY || window.pageYOffset || 0) + r.top - pad),
+            behavior: reduceMotion() ? 'auto' : 'smooth',
+          });
+        }
+      }
+      function jumpPdf(names) {
+        var pages = document.querySelector('.pdf-inpage-pages');
+        if (!pages) return false;
+        for (var i = 0; i < names.length; i++) {
+          var page = pageFor(names[i]);
+          if (!page) continue;
+          showBox(pages);
+          /* Lazy mega: slots after page 1 do not exist yet. Still start the
+             jump — the viewer loads the mega and scrolls when the slot lands. */
+          if (window.parishPressScrollPdfToPage) {
+            window.parishPressScrollPdfToPage(page);
+            return true;
+          }
+          var slot = pages.querySelector('[data-page="' + page + '"]');
+          if (!slot) continue;
+          scrollBoxTo(pages, slot);
+          return true;
+        }
+        return false;
+      }
+      function jumpOcr(names) {
+        var ocr = document.getElementById('ocr-panel') || document.getElementById('ocr-text');
+        if (!ocr) return false;
+        for (var i = 0; i < names.length; i++) {
+          var hit = findOcr(ocr, names[i]);
+          if (!hit) continue;
+          landInBox(ocr, hit);
+          return true;
+        }
+        return false;
+      }
+      function jump(target, names, tries) {
+        var done = target === 'pdf' ? jumpPdf(names) : jumpOcr(names);
+        // PDF.js paints page slots as it streams, so the slot may not exist
+        // for a second or two after load; the OCR panel is rebuilt whenever a
+        // search is cleared. Retry briefly instead of failing silently.
+        if (!done && (tries || 0) < 12) {
+          window.setTimeout(function () { jump(target, names, (tries || 0) + 1); }, 400);
+        }
+      }
+      function namesOf(btn) {
+        var raw = btn.getAttribute('data-az-names') || btn.getAttribute('data-parish-name') || '';
+        var out = [];
+        raw.split('|').forEach(function (part) {
+          var name = String(part || '').trim();
+          if (name) out.push(name);
+        });
+        return out;
+      }
+      document.addEventListener('click', function (ev) {
+        if (!ev.target || !ev.target.closest) return;
+        var btn = ev.target.closest('.az-letter');
+        if (!btn) return;
+        ev.preventDefault();
+        jump(btn.getAttribute('data-az-target') || 'ocr', namesOf(btn), 0);
+      });
+    })();
+    
+  </script>
+  <script type="application/json" id="parish-page-index">{}</script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

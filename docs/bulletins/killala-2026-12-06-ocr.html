@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Killala Diocese Text Bulletin — 06/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #14524f; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #14524f;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #14524f;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #14524f;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #14524f;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="killala-2026-12-06.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">KILLALA Text Bulletin · 06/12/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-ballycroy" data-parish-name="Ballycroy"><h2 class="ocr-parish-name">Ballycroy</h2></header>
+<p class="page-label">Page 1</p>
+<p>Ballycroy - Church of the Holy Family Inishbiggle Island - Mass Centre Bangor - Church of the Sacred Heart Christopher J. Ginnelly (098) 49 134 (086) 89 33 278 <a href="mailto:ballycroyparish@gmail.com" target="_blank" rel="noopener noreferrer">ballycroyparish@gmail.com</a> James M Cribben, Geesala (087) 64 69 016 6th Dec 2026 Special Thanks to Shelly for the beautiful selection of music and hymns.</p>
+<p>Booking a Mass: If you wish to book a Mass, please ring Fr. Chris on his mobile <a href="tel:+353868933278" style="color:#1d4ed8;font-weight:600;">086-8933278</a> .</p>
+<p>Second Sunday of Advent</p>
+<p>Sat 1pm | Island Mass - Christmas Party Sat 5pm | Ballymunnelly Church Sat 8pm | Ballycroy Church - Youth Mass 1. Noel Masterson (B&#x27;day Rem) (Kildun) 2. Breege Cormack Anni), Jack, Baby (Knockmoyleen)</p>
+<p>Sun 11.30am | Bangor Church Sun 5pm - Ballycroy Social Services Christmas Party Mass in Community Centre</p>
+<p>Feast of the Immaculate Conception of our Lady</p>
+<p>Tue 7pm | Bangor Church Tue 8pm | Ballycroy Church - Holy Souls</p>
+<p>Weekly Mass Schedule</p>
+<table class="b-table">
+<tr><th>Date</th><th>Time</th><th>Intention</th></tr>
+<tr><td>Wed $9^{\text{th}}$ Dec</td><td>10am</td><td>Mass - All Welcome</td></tr>
+<tr><td>Wed $9^{\text{th}}$ Dec</td><td>11.30am</td><td>Sick Calls</td></tr>
+<tr><td>Thur $10^{\text{th}}$ Dec</td><td>7pm</td><td>William, Catherine Keane, Dec'd Family</td></tr>
+<tr><td>Fri $11^{\text{th}}$ Dec</td><td>10am</td><td>Fr Ben Corrigan Anni)</td></tr>
+<tr><td>Sat $12^{\text{th}}$ Dec</td><td>12noon</td><td>Matt Costello (Months Mind)</td></tr>
+<tr><td>Sat $12^{\text{th}}$ Dec</td><td>2pm</td><td>Baptism - Baby Tommy Fitzgibbon Parents Rachel and Donal.</td></tr>
+</table>
+<p>Third Sunday in Advent (Pink Candle) Gaudete (Rejoice) Sunday</p>
+<p>Sat 8.15pm | Bangor Church</p>
+<p>Sun 11.30am | Ballycroy Church 1. Michael, Bridgie, Martin Leneghan (Tarsaghaun) - Paddy, Annie, Petie Sweeney. 2. Michael (Neil) Cafferkey Anni), Dec&#x27;d Cafferkey Family 3. John, Rosemary Collins, John jn, Edward, Nora, Pat, Tom Campbell, Bridgie Conway.</p>
+<p>Sun 3pm | Bangor Christmas Party.</p>
+<p>Confessions - Mon Dec</p>
+<p>7pm | Bangor 8pm | Ballycroy Our Beloved Dead:</p>
+<p>Please pray for the Faithful Departed, Pat Gallagher (Shranamonragh).</p>
+<p>May he Rest In Peace. Priest&#x27;s Christmas Collection - will be taken up next weekend.</p>
+<p>Thank you for your generosity. Christmas Cards - Parish Christmas Cards will be available again this week please place your order with Fr Chris or Shelly.</p>
+<p>Limited numbers, so please get your cards on time to avoid disappointment.</p>
+<p>Ballycroy Group Water Scheme - Winter Water Reminder: Members are reminded to regularly check their properties for leaks and monitor water meters to avoid unnecessary year-end charges.</p>
+<p>Turn off unused field connections, drinkers and outhouses.</p>
+<p>Check live drinkers and exposed pipe work for frost damage.</p>
+<p>If you notice unusually high water usage, contact the Scheme Manager ( <a href="tel:+353873822537" style="color:#1d4ed8;font-weight:600;">087 382 2537</a> ) or Caretaker ( <a href="tel:+353861937176" style="color:#1d4ed8;font-weight:600;">086 193 7176</a> ) Ballycroy Social Services Senior Citizens Christmas Party will take place in the Community Centre this Sun December Mass at 5pm with Dinner at 6pm Naíonra Baile Chruaich - The staff and parents of Naíonra Baile Chruaich wish to thank everyone who attended our 25 Card Drive Fundraiser on Thur, November.</p>
+<p>A sincere thank you to all the businesses who kindly sponsored raffle prizes and to everyone who helped out in any way.</p>
+<p>Your support and generosity are very much appreciated.</p>
+<p>Drumgallagh NS - will be participating in a &quot;Christmas Jumper&quot; sponsored walk in December.</p>
+<p>There are tickets on sale with fantastic prizes to be won.</p>
+<p>Tickets can be purchased locally in AJ Keanes, Cafferkey&#x27;s Bar and from school parents.</p>
+<p>The raffle will take place on Wednesday the Of December.</p>
+<p>Your continued support is appreciated. Kiltane GAA bingo: Tue Dec 8pm the jackpot will be €900 in 51 calls Bangor Hall bingo: Thur Dec 8pm. Jackpot will be €1300 in 48 calls</p>
+<table class="b-table">
+<tr><th>Readers Schedule</th><th>Readers</th><th>Eucharistic Ministers</th></tr>
+<tr><td>$6^{\text{th}}$ Dec</td><td>Family</td><td>Marian Masterson</td></tr>
+<tr><td>$13^{\text{th}}$ Dec</td><td>Family</td><td>Noreen Grealis</td></tr>
+</table>
+<h4 class="b-sub">Altar Society</h4>
+<table class="b-table">
+<tr><th>Date</th><th>Names</th></tr>
+<tr><td>$6^{\text{th}}$ Dec</td><td>Kathleen R: A McManamon, J. Keane, G Grealis G3</td></tr>
+<tr><td>$13^{\text{th}}$ Dec</td><td>Christina Keane, M. Conway, K Campbell G4</td></tr>
+</table>
+<p>Keeping Children Safe: The Diocese of Killala is fully committed to keeping children safe.</p>
+<p>If you have any concerns around their safety in any circumstance, please contact; The Diocesan Liaison Person - Confidential No - <a href="tel:+353876473755" style="color:#1d4ed8;font-weight:600;">087 6473755</a> . (Please see more information on the notice board).</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-belmullet" data-parish-name="Belmullet"><h2 class="ocr-parish-name">Belmullet</h2></header>
+<p class="page-label">Page 2</p>
+<p>CHURCH OF THE SACRED HEART, BELMULLET</p>
+<p>Sunday 10.30am, Monday to</p>
+<p>Thursday 9.30 a.m,</p>
+<p>Friday 11.00am, Saturday Vigil 8.00pm CHURCH OF OUR LADY OF LOURDES, GLENCASTLE</p>
+<p>Sunday 12.00 noon, and</p>
+<p>Saturday 10.00am Fr. Eddie Rogan P.P. <a href="tel:+3539781426" style="color:#1d4ed8;font-weight:600;">097 81426</a> or <a href="tel:+353862329151" style="color:#1d4ed8;font-weight:600;">086 2329151</a></p>
+<p>Fr. Tommy Doherty C.C. <a href="tel:+353873488742" style="color:#1d4ed8;font-weight:600;">087 3488742</a></p>
+<p>Parish Office, Chapel Street, Belmullet, Co. Mayo <a href="tel:+3539720777" style="color:#1d4ed8;font-weight:600;">097-20777</a></p>
+<p><a href="mailto:E-mailbelmulletparish@gmail.com" target="_blank" rel="noopener noreferrer">E-mailbelmulletparish@gmail.com</a> A new CCTV system has been installed in the Sacred Heart Church, Belmullet and also covering the church grounds</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>BELMULLET</p>
+<p>Sat Dec 5th 8.00 p.m Sheila O’Donoghue - 1st Anniv --Deceased Neary &amp; Brogan Families -- Mai Gorham &amp; Deceased Lynch &amp; Gorham Families -- Kevin Gannon - 4th Anniv - Kevin Gorman Sun Dec 6th 10.30 a.m Joe, Kitty &amp; Patrick Leneghan -- Thomas &amp; Margaret Mills, Katie Mills, Mick &amp; Mary Monaghan, Carrowmore &amp; Michael Carolan Mon Dec 7th 8. 00 p.m.</p>
+<p>Padre Pio Novena &amp; Vigil - Feast of Immaculate Conception -- Sally Pake &amp; Joe Walker Tues Dec 8th 10.30 a.m Feast of Immaculate Conception - Mary Shevlin - Birthday Remembrance Wed Dec 9th 9.30 a.m Nora Cleary Thurs Dec 10th 9.30 a.m Intention Fri Dec 11th 11.00 a.m Sunday Mass for Senior Citizens -- Kathleen &amp; Bernie Scanlon Sat Dec 12th 8.00 p.m Michael Gaughan, Corclough East - Month’s Mind -- Kevin Walsh - 1st Anniv -- Ted, Mary, Seamus &amp; Joseph Deane Michael John, Áine, Sheila &amp; David O’Donoghue Sun Dec 13th 1 0.30 a.m Patricia Quinn- 24th Anniv &amp; son Diarmuid &amp; Deceased Duignan &amp; Quinn Families</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>GLENCASTLE</p>
+<p>Sun Dec 6th 12.00 p.m Denise Neary, Foxpoint - 1st Anniv --Eamon Monaghan - Anniv &amp; Deceased Monaghan &amp; Barrett Families &amp; grandson Julian McEvoy -- Mary Linnane Tues Dec 8th 12.00 p.m Feast of Immaculate Conception -- Willie, Maura &amp; Padraig Walshe Sat Dec 12th 10.00 a.m Intention Sun Dec 13th 12.00 p.m John M Barrett - Month’s Mind -- Pat &amp; Mary Joe Conway, Billy, Lena &amp; Tony O’Connor, Pat McAndrew, Nora &amp; Manus Conway &amp; Sean Gaughan</p>
+<p>MINISTRIES</p>
+<p>CHURCH</p>
+<p>MASSES</p>
+<hr>
+<p class="page-label">Page 3</p>
+<p>Readers</p>
+<p>Vigil</p>
+<p>8.00 p.m</p>
+<p>Máirín Uí Mhurchú</p>
+<p>10.30 a.m</p>
+<p>Keith McDonnell</p>
+<p>Eucharistic</p>
+<p>Vigil</p>
+<p>8.00 p.m</p>
+<p>Patricia Barrett</p>
+<p>Ministers</p>
+<p>10.30 a.m</p>
+<p>Margaret Healy</p>
+<p>Eucharistic</p>
+<p>Glencastle</p>
+<p>12.00 a.m</p>
+<p>Brid Henry</p>
+<p>Ministers</p>
+<p>St Padre Pio Novena</p>
+<p>Monday 7th Dec in The Church of the Sacred Heart, Belmullet at 8.00 p.m. Rosary 7.30 p.m by The Legion of Mary. ALTAR SERVERS for</p>
+<p>Sat 12th/Sun 13th BELMULLET</p>
+<p>Sat 8.00 p.m. Team B Freya Tyrrell and Jessica Scott</p>
+<p>Sun 10.30 a.m Team D Annie &amp; Seán McDonnell ALTAR SERVERS for</p>
+<p>Sun 13th Glencastle Church 12.00noon Group B Darragh Howard, Charlie Gaughan, Elizabeth Carolan, Orna McAndrew, Lorcan Barrett</p>
+<p>ALTAR SOCIETIES BELMULLET Group 6</p>
+<p>Catherine Barrett and Rose Conroy GLENCASTLE Bunnahowen Brid McDermott, Catherine Barrett, Marcella Stich &amp; Marian Gaughan The First Saturday Devotion in Our Lady of Lourdes Church Glencastle</p>
+<p>Saturday 5th December starting with the Rosary at 9.30am meditation and confessions.</p>
+<p>All are welcome to attend. The Christmas Carol Service in Belmullet Church on Sunday, 13th December at 7pm. All welcome.</p>
+<p>Our sincere thanks to all involved</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>Please pray for the soul of</p>
+<p>Oliver (Bobby) Burnside,</p>
+<p>Toorglass</p>
+<p>May he Rest in Peace</p>
+<p>Advent Prayer by Henri Nouwen Lord Jesus, Master of both the light and the darkness, send your Holy Spirit upon our preparations for Christmas.</p>
+<p>We who have so much to do seek quiet spaces to hear your voice each day.</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>We who are anxious over many things look forward to your coming among us.</p>
+<p>We who are blessed in so many ways long for the complete joy of your kingdom.</p>
+<p>We whose hearts are heavy seek the joy of your presence.</p>
+<p>We are your people, walking in darkness, yet seeking the light.</p>
+<p>To you we say, “Come Lord Jesus!” Date for Confirmation Belmullet N.S. 8th May 2027 @11.00 a.m in The Church of the Sacred Heart, Belmullet.</p>
+<p>Glencastle N.S. 8th May 2027 @2.00 p.m in Our Lady’s of Lourdes Church, Glencastle Date for First Communion - Belmullet Sat. 24th April 2027 12.00 p.m &amp; Glencastle Sat. 22nd May 12.00 p.m Eucharist Adorers needed to do one hour of Eucharist Adoration in Glencaslte Church every Wednesday between 7.00 a.m and 7.00 p.m.</p>
+<p>Please give your name to Breege McDermott in Bunnahowen Post office or the Belmullet Parish Office on 0967-20777</p>
+<p>Belmullet Glencastle Senior Citizens Annual Christmas Party in The Broadhaven Bay Hotel on</p>
+<p>Sunday 6th December2026. Fr. Eddie will celebrate Mass at 2.00 p.m followed by Dinner, Music and Entertainment.</p>
+<p>We would like to see some extra people come and join us on this lovely occasion.</p>
+<p>Please give names to Breege McDermott at P.O. Bunnahowen, Carmel Gaughan, Maeve McDonnell, Claire O’Donoghue and Breda Sheridan or call Parish Office on <a href="tel:+3539720777" style="color:#1d4ed8;font-weight:600;">097-20777</a></p>
+<p>Offertory Collection</p>
+<p>Belmullet € 1015.00 Glencastle €565.65 1st November €495.38 Many thanks for your continued support</p>
+<p>PIONEER ASSOCIATION</p>
+<p>If anyone is interested in restarting the Pioneer Association please contact Fr. Eddie Rogan on <a href="tel:+353862329151" style="color:#1d4ed8;font-weight:600;">086 2329151</a> or Parish Office on <a href="tel:+3539720777" style="color:#1d4ed8;font-weight:600;">097 20777</a></p>
+<p>Prayer to Our Lady Immaculate Conception.</p>
+<p>Tuesday 8th December 2026 Most holy Virgin, who wast pleasing to the Lord and became His Mother, immaculate in body and spirit, in faith and in love, look kindly on the wretched who implore thy powerful patronage.</p>
+<p>The wicked serpent, against whom was hurled the first curse, continues fiercely to attack and ensnare the unhappy children of Eve.</p>
+<p>Do thou, then, O Blessed Mother, our queen and advocate, who from the first instant of thy conception didst crush the head of the enemy, receive the prayers which, united with thee in our single heart, we implore thee to present at the throne of God, that we may never fall into the snares which are laid out for us, and may all arrive at the port of salvation; and, in so many dangers, may the Church and Christian society sing once again the hymn of deliverance and of victory and of peace.</p>
+<p>Amen. Volunteers wanted for Church Cleaning of Belmullet Church.</p>
+<p>If interested please ring <a href="tel:+3539720777" style="color:#1d4ed8;font-weight:600;">097-20777</a> or drop in to Parish Office.</p>
+<p>Morning Prayer</p>
+<hr>
+<p class="page-label">Page 5</p>
+<p>God of my life, I welcome this new day. It is your gift to me, a new creation, A promise of resurrection.</p>
+<p>I thank you for the grace of being alive this morning.</p>
+<p>I thank you for the sleep that has refreshed me.</p>
+<p>I thank you for this chance to make a new beginning.</p>
+<p>This day, Lord, is full of promise and opportunity: let me waste none of it.</p>
+<p>This day is full of mystery and the unknown: help me to face it without fear or anxiety.</p>
+<p>This day is blessed with beauty and adventure: make me fully alive to it all.</p>
+<p>During this day keep me thoughtful, prayerful and kind.</p>
+<p>May I be courteous and helpful to others, and not turned in on myself.</p>
+<p>Keep me from any word or deed that would hurt, or belittle, or destroy; and may the thoughts of my mind be pleasing in your sight.</p>
+<p>When night comes again, may I look back on this day with no grievance or bitterness in my heart; and may nobody be unhappy because of anything I have failed to do.</p>
+<p>Lord, bless this day for me and for everyone.</p>
+<p>Make it a day in which we grow to have the mind of Christ, your Son.</p>
+<p>Lord Jesus Christ, friend and brother; may we know you more clearly, love you more dearly, and follow you more nearly, day by day.</p>
+<p>Amen Prayer Loving God, We pray for the people of Ukraine, for all those suffering or afraid, that you will be close to them and protect them.</p>
+<p>We pray for world leaders, for compassion, strength and wisdom to guide their choices.</p>
+<p>We pray for the world that in this moment of crisis, we may reach out in solidarity to our brothers and sisters in need.</p>
+<p>May we walk in your ways so that peace and justice become a reality for the people of Ukraine, and for all the world.</p>
+<p>Amen The Memorare REMEMBER, Omost gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession was left unaided.</p>
+<p>Inspired with this confidence, I fly to thee, O Virgin of virgins, my Mother; to thee do I come; before thee I stand, sinful and sorrowful.</p>
+<p>O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer me.</p>
+<p>Amen. By appearing in the Grotto of Lourdes, you were pleased to make it a privileged sanctuary, whence you dispense your favours; and already many sufferers have obtained the cure of their infirmities, both spiritual and corporal.</p>
+<p>I come, therefore, with complete confidence</p>
+<hr>
+<p class="page-label">Page 6</p>
+<p>to implore your maternal intercession. Obtain, Oloving Mother, the grant of my requests. (mention your petition) Through gratitude for your favours, I will endeavour to imitate your virtues, that I may one day share your glory.</p>
+<p>Amen. Peace Prayer of Saint Francis Lord, make me an instrument of your peace: where there is hatred, let me sow love; where there is injury, pardon; where there is doubt, faith; where there is despair, hope; where there is darkness, light; where there is sadness, joy.</p>
+<p>Odivine Master, grant that I may not so much seek to be consoled as to console, to be understood as to understand, to be loved as to love.</p>
+<p>For it is in giving that we receive, it is in pardoning that we are pardoned, and it is in dying that we are born to eternal life.</p>
+<p>Amen. A PRAYER FOR EVERYDAY I need you Lord, But this day especially, I need some extra strength, To face whatever is to be.</p>
+<p>This day more than any day, I need to feel you near, To fortify my courage, And to overcome my fear.</p>
+<p>By myself, I cannot meet, The challenge of the hour, There are times when humans help, But we need a higher power.</p>
+<p>To assist us bear what must be borne, And so dear Lord, I pray, Hold on to my trembling hand, And be near me today.</p>
+<p>Amen Helplines Available: HSE 1850 24 1850 Alone 0818 222 024</p>
+<p>Samaritans 116 123 Childline 1800 66 Farm &amp; Rural Stress 1800 742 645</p>
+<p>Pieta House (24HR) 1800 247 Shine 1890 621 631 Alcoholics Anonymous helpline no. <a href="tel:+353892109824" style="color:#1d4ed8;font-weight:600;">089 2109824</a> 12noon-10pm daily</p>
+<hr>
+<p class="page-label">Page 7</p>
+<p>Other Services: Mayo University Hospital <a href="tel:+353949021733" style="color:#1d4ed8;font-weight:600;">094 9021733</a></p>
+<p>Community Response Team <a href="tel:+353949064660" style="color:#1d4ed8;font-weight:600;">094 9064660</a></p>
+<p>Mayo Mental Health Association <a href="tel:+353949038148" style="color:#1d4ed8;font-weight:600;">094 9038148</a></p>
+<p>Mindspace Mayo <a href="tel:+353949067001" style="color:#1d4ed8;font-weight:600;">094 9067001</a></p>
+<p>Mayo Recovery College <a href="tel:+353868255441" style="color:#1d4ed8;font-weight:600;">086 8255441</a></p>
+<p>CROÍ <a href="tel:+35391544310" style="color:#1d4ed8;font-weight:600;">091 544310</a></p>
+<p>First Prayer O Mary, You shine continuously on our journey as a sign of salvation and hope.</p>
+<p>We entrust ourselves to you, Health of the Sick, who, at the foot of the cross, were united with Jesus’ suffering, and persevered in your faith. “Protectress of the Roman people”, you know our needs, and we know that you will provide, so that, as at Cana in Galilee, joy and celebration may return after this time of trial.</p>
+<p>Help us, Mother of Divine Love, to conform ourselves to the will of the Father and to do what Jesus tells us.</p>
+<p>For he took upon himself our suffering, and burdened himself with our sorrows to bring us, through the cross, to the joy of the Resurrection.</p>
+<p>Amen. We fly to your protection, O Holy Mother of God; Do not despise our petitions in our necessities, but deliver us always from every danger, O Glorious and Blessed Virgin.</p>
+<p>Second Prayer “Wefly to your protection, O Holy Mother of God”. In the present tragic situation, when the whole world is prey to suffering and anxiety, we fly to you, Mother of God and our Mother, and seek refuge under your protection.</p>
+<p>Prayer to Saint Roch (St. Roch is patron saint of people suffering from infectious diseases) O Blessed Saint Roch, Patron of the sick, Have pity on those Who lie upon a bed of suffering.</p>
+<p>Your power was so great When you were in this world, That by the sign of the Cross, Many were healed of their diseases.</p>
+<p>Now that you are in heaven, Your power is not less.</p>
+<p>Offer, then, to God Our sighs and tears And obtain for us that health we seek</p>
+<hr>
+<p class="page-label">Page 8</p>
+<p>Through Christ our Lord. Amen. (Repeat the following 3 times) Saint Roch, Pray for us, That we may be preserved from all diseases of body and soul.</p>
+<p>Extract from Saint Patrick’s Breastplate Christ with me, Christ before me, Christ behind me, Christ in me, Christ beneath me, Christ above me, Christ on my right, Christ on my left, Christ when I lie down, Christ when I sit down, Christ when I arise, Christ in the heart of everyone who thinks of me, Christ in the mouth of everyone who speaks of me, Christ in every eye that sees me, Christ in every ear that hears me.</p>
+<p>Opening Prayer O Jesus Christ, my Lord, with what great love did you pass over the painful road which led you to death; and I, how often have I abandoned you!</p>
+<p>But now I love you with my whole soul, and because I love you I am sincerely sorry for having offended you.</p>
+<p>My Jesus, pardon me and permit me to accompany you in this journey.</p>
+<p>You are going to die for love of me, and it is my wish also, my dearest Redeemer, to die for love of you.</p>
+<p>My Jesus, in your love I wish to live. In your love I wish to die. 1st Station: Jesus is condemned to death 2nd Station: Jesus carries His cross 3rd Station: Jesus falls the first time 4th Station: Jesus meets His Mother 5th Station: Simon of Cyrene helps Jesus to carry his cross 6th Station: Veronica wipes the face of Jesus 7th Station: Jesus falls the second time 8th Station: Jesus meets the women of Jerusalem 9th Station: Jesus falls a third time 10th Station: Jesus clothes are taken away 11th Station: Jesus is nailed to the cross 12th Station: Jesus dies on the cross 13th Station: The body of Jesus is taken down from the cross 14th Station: Jesus is laid in the tomb KEEPING CHILDREN SAFE - The Diocese of Killala is fully committed to keeping children safe.</p>
+<p>If you have any concerns around their safety in any circumstance please contact D.L.P. Confidential line <a href="tel:+353871003554" style="color:#1d4ed8;font-weight:600;">087 1003554</a> . <a href="https://www.killaladioceseorgsafeguarding" target="_blank" rel="noopener noreferrer">www.killaladioceseorgsafeguarding</a>.</p>
+<p>NOTIFICATION OF SICKNESS Please inform the priest if a family member outside this parish is sick or has died.</p>
+<p>Thank you. Religious Bookshop in Belmullet beside the Church Monday-Friday 10.00 a.m.to 2.30 p.m.</p>
+<hr>
+<p class="page-label">Page 9</p>
+<p>All notices for the bulletin must be handed into the bookshop or by</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:belmulletparish@gmail.com" target="_blank" rel="noopener noreferrer">belmulletparish@gmail.com</a> before noon on Thursdays.</p>
+<p>A Prayer O God, who in your unfathomable providence are pleased to send your holy Angels to guard us, hear our supplication as we cry to you, that we may always be defended by their protection and rejoice eternally in their company.</p>
+<p>Through our Lord Jesus Christ, your Son, who lives and reigns with you in the unity of the Holy Spirit, God, for ever and ever.</p>
+<p>Amen.</p>
+<h3 class="b-head">PARISH NOTICE</h3>
+<p>Bangor Hall Bingo</p>
+<p>Thursday 10th December at 8pm. Jackpot €1,300 in 48 calls or less F26 AE80. QUIZ NIGHT in Teach John Joe&#x27;s at 8.30pm on</p>
+<p>Sat 19th Dec 2026 in aid of Faulmore Graveyard Fund.</p>
+<p>Raffle and Spot Prizes on the night. Family Carers Ireland Mayo’s Erris Carer Support Group next takes place from 10.30am-12pm at the Talbot hotel, Belmullet, F26 HY84, on Fri Dec 11th.</p>
+<p>The group meets on the second Friday of the month.</p>
+<p>This is a great opportunity to meet local supports manager Michelle Moriarty and have a chat with other carers.</p>
+<p>No need to register, just turn up on the day!</p>
+<p>Bereavement Support Meeting: in the Newman Institute, Ballina on</p>
+<p>Wed 9th Dec at 8pm. All who have lost loved ones at any age or in any circumstances are welcome to attend Guided Prayer Afternoon Join the Fr Peyton Centre for Guided Prayer Afternoon on Thursday, December 10th from 2pm to 4.30pm. The afternoon will include: rosary, meditation, silent time and Mass.</p>
+<p>For information contact: Fina <a href="tel:+3539645374" style="color:#1d4ed8;font-weight:600;">096 45374</a> / <a href="tel:+353876816821" style="color:#1d4ed8;font-weight:600;">087 681 6821</a></p>
+<p>One Day Advent Retreat Sat Dec 5th What Gift will you Give?</p>
+<p>Beginning at 11am, and concluding at 4.30pm, the day includes: spiritual talks, reflection, quiet time, rosary and Mass.</p>
+<p>The cost is €25, which includes tea, coffee on arrival &amp; light lunch.</p>
+<p>Booking is essential. For enquiries and booking contact Fiona <a href="tel:+3539645374" style="color:#1d4ed8;font-weight:600;">096 45374</a> / <a href="tel:+353876816821" style="color:#1d4ed8;font-weight:600;">087 681 6821</a></p>
+<p>The All Night Vigil for the Feast of the Immaculate Conception takes place in Knock Basilica on Monday, December 7th.</p>
+<p>Confessions available from 10pm to Midnight.</p>
+<p>Vigil begins at Midnight in Knock Basilica and includes Stations of the Cross, Rosary and Holy Hour.</p>
+<p>Concludes with Mass at 4am on December 8th.</p>
+<p>See <a href="https://www.knockshrine.ie" target="_blank" rel="noopener noreferrer">www.knockshrine.ie</a> for programme. Blessing of Expectant Mothers in Knock Basilica at 11am on Sat, Dec 5th.</p>
+<p>All mothers to be and their families are welcome to attend.</p>
+<p>Belmullet Sports Complex, Church Road AGM on</p>
+<p>Monday 14th December at 8.30pm. All are welcome.</p>
+<p>Are you caring for a loved one at home with additional needs?</p>
+<p>A spouse, partner, child, close relative, or neighbour?</p>
+<p>Then you are a family carer! Become a member of Family Carers Ireland, the national charity supporting Ireland’s 624,000+ family carers nationwide.</p>
+<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can support you or for more info visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a>.</p>
+<p>Christmas Food Appeal Erris Family &amp; Community Support Centre will be holding collections for their Christmas Food Appeal on 4th and 5th Dec, at Eurospar, Centra and Aldi supermarkets, Belmullet.</p>
+<p>If you would like to volunteer on the collection days, please contact Leanne on <a href="tel:+353870670989" style="color:#1d4ed8;font-weight:600;">0870670989</a> . Please support the collections if you can; even one item will help us in providing Christmas packs for local families.</p>
+<p>Thank you Erris Counselling Service Erris Family &amp; Community Support Centre provides an affordable, community-based counselling service.</p>
+<p>This service operates from the IWA Centre, Logmore, Belmullet.</p>
+<p>The service is delivered by a qualified, pre-accredited counsellor &amp;</p>
+<hr>
+<p class="page-label">Page 10</p>
+<p>psychotherpaist, Alan Feeney. This service is suitable for persons aged 16+ years.</p>
+<p>This is a non-judgmental and confidential space to help you through life&#x27;s challenges.</p>
+<p>For enquiries and to access support please contact Leanne on <a href="tel:+353870670989" style="color:#1d4ed8;font-weight:600;">0870670989</a> / <a href="mailto:coordinator@errisfcsc.ie" target="_blank" rel="noopener noreferrer">coordinator@errisfcsc.ie</a>.</p>
+<p>Employability Service Mayo – Belmullet Local Area Office.</p>
+<p>Are you aged between 16 – 65 Are you in receipt of a Disability Payment but wish to work?</p>
+<p>Well, you Can…. We support YOU to keep your payment, earn money and, the good news is we do all paperwork as well.</p>
+<p>Please ring Colette on <a href="tel:+353863418643" style="color:#1d4ed8;font-weight:600;">0863418643</a> for Free Advice on your CV, Job Seeking and Finding that Job that suits you.</p>
+<p>If you are an Employer and wish to discuss Grants, Aids or are seeking advice or help on the path to employing a person on a Disability Payment or have an existing member of staff that may need assistance, please feel free to call the above number or drop an email to <a href="mailto:colette@employabilitymayo.ie" target="_blank" rel="noopener noreferrer">colette@employabilitymayo.ie</a> This is a Free and Confidential Service Community Day hosted by Mayo Local community safety partnership in the Broadhaven Bay Hotel on</p>
+<p>Thurs 10th Dec from 11am-2pm. Every welcome.</p>
+<p>Free event. Drop in to meet local organisation &amp; learn more about projects, resources etc.</p>
+<p>Across your community &amp; in Mayo. Bus service available contact <a href="mailto:communitysafety@mayococo.ie" target="_blank" rel="noopener noreferrer">communitysafety@mayococo.ie</a> &quot;Youth 2000 Christmas Retreat 11th-13th December 2026 Calling all young people aged 16–35! Join us at the Youth 2000 Christmas Retreat in Newbridge College, Co. Kildare.</p>
+<p>This is a donation-only event, with free buses available across the country and all meals included.</p>
+<p>Expect inspiring talks and workshops, Mass, music, prayer, and plenty of opportunities to chill out and meet other young Catholics.</p>
+<p>Whether you are new to the faith or looking to be refreshed, all are welcome.</p>
+<p>To register or find out more, visit youth2000.ie or follow @Youth2000Ireland.</p>
+<p>A vacancy on the Community Employment Scheme has arisen at the Kilmore Community Sports Field, Drum, 19.5 hours per week.</p>
+<p>Contact <a href="tel:+353868310126" style="color:#1d4ed8;font-weight:600;">086 8310126</a></p>
+<p>Erris Family and Community Support Centre supported by Mayo, Sligo Leitrim ETB are delighted to introduce Cultúr agus Cairde (Culture and Friends) Community Education Programme, a relaxed and welcoming course sharing and celebrating culture and tradition.</p>
+<p>Come along to explore dance, food, language, and craft!</p>
+<p>Enjoy Irish traditions, learn about other cultures in our community and meet some new people.</p>
+<p>Over the five weeks, activities will include: Céilí / set dancing – get moving, share a dance, learn some steps together with Carmel McAndrew Irish language for complete beginners – discover some everyday words and phrases in Irish and in other languages with Darren Regan.</p>
+<p>Ceol na gCloigíní le Linda Ní Bhroin Join us le haghaidh imeacht speisialta ceoil le Linda Ní Bhroin san Óstán Broadhaven, Béal a&#x27; Mhuirthead!</p>
+<p>Families will learn how to play music using handbells over four Mondays: 16, 23 &amp; 30 Samhain: 4.30–6.007 Nollaig: 4.00–5.30 – ceiliúradh beagle ceol, cócó te &amp; mionra!</p>
+<p>Beidh Cúla4 linn freisin chun an ócáid a thaifeadadh.</p>
+<p>This event is aimed at families with children aged 8 and over.</p>
+<p>Other family members are very welcome to join us for the final celebration on 7 December.</p>
+<p>Tá líon na n-áiteanna teoranta, mar sin cláraígí le Siobhán ar <a href="tel:+353858339491" style="color:#1d4ed8;font-weight:600;">085 833 9491</a> chomh luath agus is féidir!</p>
+<p>Erris Workability – supports people with challenges to build confidence, develop skills and explore employment opportunities.</p>
+<p>We tailor the support to your needs and at a pace that suits you.</p>
+<p>Everyone’s journey is different, and we’re here to help you take the next step towards your goals.</p>
+<p>Is féidir linn tacú leat chun do spriocanna a bhaint amach – ar do luas féin.</p>
+<p>For more information, contact Siobhan on <a href="tel:+353874996605" style="color:#1d4ed8;font-weight:600;">087 499 6605</a> . Eligibility criteria applies.</p>
+<p>Calming the Mind, Opening the Heart Cultivating a Spirit of Wakefulness for Advent with Martina Lehane Sheehan.</p>
+<p>Saturday, 28 November from 10am to 3pm in Knock Prayer Centre.</p>
+<p>Booking Fee: €20 Take time to embrace stillness and prepare for Advent through a day of reflection, healing and contemplative spirituality.</p>
+<p>This retreat offers an opportunity to pause, reflect and enter more deeply into the spirit of the season.</p>
+<p>See <a href="https://www.knockshrine.ie" target="_blank" rel="noopener noreferrer">www.knockshrine.ie</a> for more information or email Nicola at <a href="mailto:faithrenewal@knockshrine.ie" target="_blank" rel="noopener noreferrer">faithrenewal@knockshrine.ie</a> New hearing services in Swanick Family practice every Friday.</p>
+<p>We offer wax removal services, Hearing aids repairs and free hearing tests.</p>
+<hr>
+<p class="page-label">Page 11</p>
+<p>Mayo Cancer Support - Annual Mass of Remembrance.</p>
+<p>Mayo Cancer Support will celebrate their annual mass of remembrance &amp; thanksgiving in Rock Rose House, P23 P659.</p>
+<p>Thursday 12th December @7.00pm. Light Refreshments Served afterwards All Welcome CALLING ALL THIRD LEVEL STUDENTS, APPRENTICES &amp; YOUNG FARMERS Erris Credit Union’s Community Educational Fund is NOW OPEN for applicants; Once again, 10 lucky students will win €1,000 towards education expenses.</p>
+<p>Providing equal opportunity to win, with 2 applicants selected from each of the five parishes.</p>
+<p>TO ENTER: Simply fill out an entry form online or in the office &amp; provide proof of course attendance, it couldn’t be easier!</p>
+<p>You must be a member of Erris CU to apply, but if you aren’t already, don’t worry joining Erris CU is easy.</p>
+<p>Terms &amp; Conditions apply, for more info call our office on <a href="tel:+3539782388" style="color:#1d4ed8;font-weight:600;">097 82388</a> . Erris Workability – Support at Your Own Pace Erris Workability supports people with challenges to build confidence, develop skills and explore employment opportunities.</p>
+<p>We tailor the support to your needs and at a pace that suits you.</p>
+<p>Everyone’s journey is different, and we’re here to help you take the next step towards your goals.</p>
+<p>Is féidir linn tacú leat chun do spriocanna a bhaint amach – ar do luas féin.</p>
+<p>For more information, contact Siobhan on <a href="tel:+353874996605" style="color:#1d4ed8;font-weight:600;">087 499 6605</a> . Eligibility criteria applies.</p>
+<p>Erris Family and Community Support Centre supported by Mayo, Sligo Leitrim ETB are delighted to introduce Erris Skills Share Community Education Programme, an exciting six-week programme bringing people together to share practical skills and learn from one another!</p>
+<p>Led by members of our own community, taster workshops will include: Sewing Skills and Pin Cushion Making Workshop with Atty Gaughan.</p>
+<p>Baking with Nessa from Butty’s Kitchen Woodturning with the Erris Men’s Shed.</p>
+<p>The Basics of Mending and Repairing clothes with John from JP Sewing Spring Bulb Planting Workshop with Baile Slachtmhar Bhéal an Mhuirthead/ Belmullet Tidy Towns.</p>
+<p>Come along to try something new, discover useful skills for everyday life, and get to know others in your community!</p>
+<p>Starting Monday, 2nd November and running every Monday until 7th December.</p>
+<p>Time: 6pm - 8.30pm. Light refreshments provided All materials will be provided.</p>
+<p>Venue varies week to week. Places are limited; booking is essential!</p>
+<p>To register or express an interest in sharing a skill, please contact Brandon: <a href="tel:+353874579658" style="color:#1d4ed8;font-weight:600;">087 457 9658</a></p>
+<p>Losing a loved one is one of life’s most challenging experiences.</p>
+<p>To help all who know this pain there will be a series of 4 Tuesday evening talks on ‘How best to cope after a Bereavement’ held in the Newman Centre, Ballina on November 17th and 24th from 8-10pm. The course will be presented by Monica Morley, Bereavement Counsellor at Knock Shrine.</p>
+<p>Places are limited and can be booked on <a href="tel:+3539672066" style="color:#1d4ed8;font-weight:600;">096-72066</a> . We have secured a date to hold our safe TALK training here in Erris.</p>
+<p>This is Suicide Alertness training that prepares participants to identify and engage with persons who may be having thoughts of suicide.</p>
+<p>We think it&#x27;s important to have as many people as possible from local organisations, GAA and sports clubs, and the wider local community involved and trained in safe TALK, so we encourage everyone to take part.</p>
+<p>The training date is setfor: Thursday – 26 November 2026 6pm-9.30pm (registration 5.45pm) Location: Irish Wheelchair Association, Logmore, Belmullet, Co. Mayo, F26 VY42. Make sure to register at the link below to book in for the session or you will not be confirmed to take part in this training.</p>
+<p>Please click on the link to register here: <a href="https://bookwhen.com/srotraininggmr/e/ev-sirk2-20261126180000Mindfulness" target="_blank" rel="noopener noreferrer">https://bookwhen.com/srotraininggmr/e/ev-sirk2-20261126180000Mindfulness</a> Café Erris Family &amp; Community Support Centre will be running a Mindfulness Café at Café Ceantar, Geesala (F26X4H5) for 4 Mondays in November.</p>
+<p>Café will run the 9th, 16th, 23rd, 30th from 6.30-8.00pm. Mindful Mondays will include a mix of guided meditation practices, calming activities, social connection and a cuppa.</p>
+<p>This is a space to pause, destress, and support your wellbeing.</p>
+<p>Facilitated by Dan Keegan, experienced Yoga &amp; Meditation Teacher, supported by Mental Health Ireland.</p>
+<p>Places are limited; to book contact Leanne on <a href="tel:+353870670989" style="color:#1d4ed8;font-weight:600;">0870670989</a> / <a href="mailto:coordinator@errisfcsc.ie" target="_blank" rel="noopener noreferrer">coordinator@errisfcsc.ie</a>.</p>
+<p>Studio to Stall with Erris Workability Studio to Stall is a wonderful initiative with Erris Workability, supporting people to develop their creativity, skills and confidence.</p>
+<p>Participants turn their ideas and creations from the studio into finished products, learning along the way about teamwork, communication, presentation and selling.</p>
+<p>The journey from studio to stall provides a valuable opportunity to share their talents with the wider community.</p>
+<p>The programme takes place in both Ballina and Belmullet, offering a welcoming space to get creative, learn new skills and connect with others.</p>
+<p>Eligibility criteria apply. If you would like to take part, contact Siobhan on <a href="tel:+353874996605" style="color:#1d4ed8;font-weight:600;">087 499 6605</a> to book your place.</p>
+<p>Come along and be part of the journey from studio to stall!</p>
+<p>Journeying Through Grief from Loss to Hope A place to find solace and support through sharing with others who are on the same journey.</p>
+<p>You are welcome to: Share your story, if you wish.</p>
+<p>Listen to others who understand. Find comfort and support.</p>
+<hr>
+<p class="page-label">Page 12</p>
+<p>Explore ways to carry your loss with hope and renewed strength.</p>
+<p>Every second Wednesday of each month at 8.00pm in The Newman Institute –9th Dec. 13th Jan. 10th Feb. 10th Mar. 14th April and 12th May.</p>
+<p>Money, Advice and Budgeting Service (MABS) will hold a free drop-in clinic at Belmullet Civic Offices (Áras Inis Gluaire) from 11am–1pm on: 16th December.</p>
+<p>Drop in for free, impartial advice and support with budgeting, bills or debt.</p>
+<p>For more information, contact 0818 07 2660 or <a href="mailto:ballina@mabs.ie" target="_blank" rel="noopener noreferrer">ballina@mabs.ie</a>.</p>
+<p>Erris Workability is offering a Weekly Work SPACE Initiative, providing participants with opportunities to try different roles, develop skills and confidence, meet new people and gain valuable community experience.</p>
+<p>New opportunities are available each week, with eligibility criteria applying.</p>
+<p>For further information, contact Siobhan on <a href="tel:+353874996605" style="color:#1d4ed8;font-weight:600;">087 499 6605</a> . Looking for a fresh start, new opportunities, or support on your journey towards work?</p>
+<p>Erris Workability offers a range of supports tailored to you, including Weekly Workspace, Life Lab, Studio to Stall and one-to-one support to help build confidence, develop skills, explore employment or self-employment, and achieve your goals.</p>
+<p>The programme is available to people who meet the eligibility criteria, and if you’re unsure whether you qualify, we’re happy to have a chat and talk you through it.</p>
+<p>Take the first step and find out what’s possible with Erris Workability.</p>
+<p>Contact Siobhan on <a href="tel:+353874996605" style="color:#1d4ed8;font-weight:600;">087 499 6605</a> . ‘Would you be willing to provide companionship to an older person locally?</p>
+<p>ALONE are seeking volunteers in your area.</p>
+<p>Full training and support provided. If interested, please apply via the ALONE website at <a href="https://www.alone.ie" target="_blank" rel="noopener noreferrer">www.alone.ie</a> or for further information please contact us on <a href="mailto:volunteer@alone.ie" target="_blank" rel="noopener noreferrer">volunteer@alone.ie</a> or call 0818 222 024. If you are over 60 and would like to know more about the services ALONE can offer you, please call 0818 222 024.’ Your support will be much appreciated.</p>
+<p>If you would like to chat things through a little more, please feel free to contact me, on <a href="tel:+353860135043" style="color:#1d4ed8;font-weight:600;">086 0135043</a> . Erris Rainbows Groups Erris Family &amp; Community Support Centre will be setting up Rainbows peer support groups this autumn/ winter.</p>
+<p>The groups are for children and young people 7 years and up who have experienced loss or separation.</p>
+<p>Groups are free, confidential, and provide a safe and compassionate space to help cope with difficult feelings and connect with others who have had similar experiences.</p>
+<p>Expressions of Interest are now open; groups will be formed based on demand.</p>
+<p>Registering your interest places you under no obligation.</p>
+<p>To request an Expression of Interest form or for more information please contact Leanne on <a href="tel:+353870670989" style="color:#1d4ed8;font-weight:600;">0870670989</a> or email <a href="mailto:coordinator@errisfcsc.ie" target="_blank" rel="noopener noreferrer">coordinator@errisfcsc.ie</a>.</p>
+<p>Western Alzheimers urgently need Volunteer Befrienders in your area.</p>
+<p>Do you have one to two hours per week to spare?</p>
+<p>Contact Lucy at <a href="tel:+353949364900" style="color:#1d4ed8;font-weight:600;">094-9364900</a> or <a href="tel:+353873694477" style="color:#1d4ed8;font-weight:600;">087-3694477</a> . Atlantic Care Is Hiring!</p>
+<p>Looking for a rewarding place to work? Atlantic Care is a fantastic company to work for!</p>
+<p>Consider joining a team that values people, compassion, and making a difference in our community.</p>
+<p>Check out their current job opportunities today! <a href="tel:+353949014028" style="color:#1d4ed8;font-weight:600;">0949014028</a> or email <a href="mailto:nollag.mchale@atlanticcare.ie" target="_blank" rel="noopener noreferrer">nollag.mchale@atlanticcare.ie</a> Sláintecare-Please find below link to our Q2 Sláintecare Healthy Communities Newsletter <a href="https://publuu.com/flip-book/708759/2529387Arts" target="_blank" rel="noopener noreferrer">https://publuu.com/flip-book/708759/2529387Arts</a> and Crafts Club.</p>
+<p>At Sports Complex on Wednesdays at 5 p.m – 6.30 p.m Aimed at children aged 6-10years.</p>
+<p>For bookings and info. to CREATORCLUB.IE The is intended as a guide, message Joon WhatsApp on <a href="tel:+353830295813" style="color:#1d4ed8;font-weight:600;">0830295813</a> if you would like more information about the activities and see if they might be enjoyed by your child.</p>
+<p>Free Training Wondering what to do next?</p>
+<p>Interested in expanding your skills? Looking to retrain or gain employment?</p>
+<p>Would you like to obtain QQI Training and Certification?</p>
+<p>Please contact us to talk about what choices we can offer you on <a href="tel:+353872909064" style="color:#1d4ed8;font-weight:600;">087 2909064</a> or <a href="tel:+353867701996" style="color:#1d4ed8;font-weight:600;">086 7701996</a> . Job opportunities available at TFI Local Link Mayo.</p>
+<p>All information about the available positions, including job descriptions, can be found here: <a href="https://locallinkmayo.ie/exciting-career-opportunities-with-local-link-mayo/" target="_blank" rel="noopener noreferrer">https://locallinkmayo.ie/exciting-career-opportunities-with-local-link-mayo/</a> (Sarah Togher, Manager Tel <a href="tel:+353949005150" style="color:#1d4ed8;font-weight:600;">094 9005150</a>, Mobile <a href="tel:+353857174471" style="color:#1d4ed8;font-weight:600;">085 7174471</a> ) <a href="https://www.locallinkmayo.ie" target="_blank" rel="noopener noreferrer">www.locallinkmayo.ie</a> Shine has recently started up two groups for the Ballina area; (1) A Relatives and Supporters group for those supporting a loved one living with mental health difficulties and (2) A Peer Support group for individuals with lived experience of mental</p>
+<hr>
+<p class="page-label">Page 13</p>
+<p>health difficulties. If you are interested in joining either of these groups, please contact Shine by phone at 01 860 1610 or <a href="tel:+353860407701" style="color:#1d4ed8;font-weight:600;">086 040 7701</a>, or by email at <a href="mailto:support@shine.ie" target="_blank" rel="noopener noreferrer">support@shine.ie</a>.</p>
+<p>Targeting areas such as Erris, the Sláintecare Healthy Communities Programme is delighted to announce the launch of the Once-Off Transport Grant Scheme for 2026, in partnership with TFI Local Link Mayo.</p>
+<p>This unique funding scheme of €25,000 is designed to break down transport barriers and improve access to vital health and wellbeing services for communities experiencing higher levels of deprivation and social isolation across Mayo.</p>
+<p>For Information and an application form: Sláintecare &amp; LLM once off grant scheme guidelines and Sláintecare &amp; LLM once off grant application form Le meas, Sarah Togher (Mobile <a href="tel:+353857174471" style="color:#1d4ed8;font-weight:600;">085 7174471</a> ).</p>
+<p>Erris Workability Create a more inclusive environment by attending a Disability Awareness Training workshop delivered by expert facilitators.</p>
+<p>This practical and engaging training is designed for anyone who wants to better understand disability, break down barriers, and create an accessible work or community environment.</p>
+<p>Whether you&#x27;re an employer, employee or community volunteer, this training offers valuable insights you can apply every day.</p>
+<p>Previous attendees have said the workshops “exceeded my expectations” and it was “an eye-opener”. Oiliúint fheabhas do gach duine is é! Erris Workability will be running a number of these workshops in various locations between May and November 2026. Please contact us NOW to register your interest. Email <a href="mailto:siobhanscanlon@mayonortheastldc.com" target="_blank" rel="noopener noreferrer">siobhanscanlon@mayonortheastldc.com</a> or text / call <a href="tel:+353874996605" style="color:#1d4ed8;font-weight:600;">087 499 6605</a> . Leaving Rubbish at Graveyards We have been requested to ask everyone to please do not leave any rubbish, either along the walls or anywhere else, in any of our graveyards.</p>
+<p>Everyone is kindly requested to please bring all rubbish home with them and dispose of it responsibly.</p>
+<p>Thank you. Would you like more confidence using Irish with your children?</p>
+<p>Join us every Tuesday at 5.30pm in Áras Inis Gluaire for Comhrá Teaghlaigh – a relaxed, welcoming space to practise conversational Irish for beginners and learners.</p>
+<p>The whole family is welcome – parents, grandparents, guardians and children.</p>
+<p>For further information and to register, contact Siobhán at Tuismitheoirí na Gaeltachta on <a href="tel:+353858339491" style="color:#1d4ed8;font-weight:600;">085 833 9491</a> . The North Mayo Heritage Centre has been helping people research their family history for over 40 years.</p>
+<p>The service has helped thousands of local people to learn more about their ancestors.</p>
+<p>You will be very welcome to contact us with your enquiries.</p>
+<p>Phone <a href="tel:+3539631809" style="color:#1d4ed8;font-weight:600;">096 31809</a> or email <a href="mailto:northmayo@gmail.com" target="_blank" rel="noopener noreferrer">northmayo@gmail.com</a>.</p>
+<p>HSE North West Office for Suicide Prevention and The Mayo Suicide Bereavement Liaison Service.</p>
+<p>This event is a space for the Erris community to gather together and support one another following a period of great loss in the area.</p>
+<p>This event may not be suitable for everyone, and we encourage people to protect themselves and their wellbeing.</p>
+<p>We hold all who are grieving in our thoughts and prayers.</p>
+<p>We encourage community groups, services, schools, clergy, sports clubs, health care professionals, frontline workers and community members to engage and ensure they are represented at this important briefing.</p>
+<p>This is an open event, everyone is welcome.</p>
+<p>We ask that you please arrive a few minutes early to sign-in, get a cuppa and be ready to begin at 6.30pm SHARP. We hope this meeting will be a first step in looking at a coordinated suicide intervention plan for the Erris community.</p>
+<p>The Year Ahead Do you have a medical condition, difficulty or disability?</p>
+<p>Are you looking for work, or wanting to improve your employment prospects?</p>
+<p>Do you want to make plans for the rest of 2026? Not sure where to start?</p>
+<p>Contact the Mayo North East Workability programme now to find out how we can assist you.</p>
+<p>Email <a href="mailto:rosemariemangan@mayonortheastldc.com" target="_blank" rel="noopener noreferrer">rosemariemangan@mayonortheastldc.com</a> or call Siobhán <a href="tel:+353874996605" style="color:#1d4ed8;font-weight:600;">087 499 6605</a> for more info.</p>
+<p>Labhair linn i módh ruin. All confidential.</p>
+<p>Details of the Cathaoirleach Awards, including the Information Booklet and Nomination Form, are available at <a href="https://www.mayo.ie/cathaoirleachsawards2025MonthlyBereavementSupportMeeting.EverysecondWednesday" target="_blank" rel="noopener noreferrer">https://www.mayo.ie/cathaoirleachsawards2025MonthlyBereavementSupportMeeting.EverysecondWednesday</a> of each month at 8.00 p.m in The Newman Institute, Ballina.</p>
+<p>Dates December 10th, January 14th, 2026, February 11th, 2026, March 11th 2026, April 8th 2026, May 13th 2026. A place to find solace and support through sharing with others who are on the same journey.</p>
+<p>Exciting role to become a Family support worker/PA for Children with a disability.</p>
+<p>Enable Ireland Mayo Services require Family support workers/PA in all areas of County Mayo to work with Children with a disability.</p>
+<p>Our staff usually work one-to-one with a child within their home but also within their community or at centres throughout Mayo.</p>
+<p>Hours required are usually afternoon/evenings and Saturdays.</p>
+<p>Training is also provided. If you are interested please email <a href="mailto:shehir@enableireland.ie" target="_blank" rel="noopener noreferrer">shehir@enableireland.ie</a> for further information.</p>
+<p>This is a very rewarding role and our Staff are very positive about their experience.</p>
+<hr>
+<p class="page-label">Page 14</p>
+<p>The Adoration Chapel at St. Muredach&#x27;s Cathedral, Ballina is open. Mon -</p>
+<p>Fri 2 - 8 pm. Sat -</p>
+<p>Sun 2 - 7pm All welcome. Come to me, all you who labour and are overburdened, and I will give you rest. Community Inclusion Spotlight - Welcoming New Communities Into Your Organisations Would your organisation like to be featured on the Mayo PPN website and across our social media platforms?</p>
+<p>Mayo PPN are running a new series called Community Inclusion Spotlight.</p>
+<p>It’s a weekly feature on a Community Group highlighting how the group is welcoming New Communities into their area.</p>
+<p>All we need is a short brief about your group and how you have welcomed ‘New Communities’ on board.</p>
+<p>Send us a short description of your group –150/250 words by email to: <a href="mailto:mayoppn@mayococo.ie" target="_blank" rel="noopener noreferrer">mayoppn@mayococo.ie</a>.</p>
+<p>Include 3-4 photographs. Advice and support for male victims of domestic abuse.</p>
+<p>If you or someone you know is experiencing any form of domestic abuse, confidential support is available.</p>
+<p>The Male Advice Line provides a safe space to talk about this difficult subject and receive guidance.</p>
+<p>Call the freephone number 1800 816 588 or visit mensnetwork.ie/mal.</p>
+<p>Narcotics Anonymous meeting in Irish Wheelchair Association, F26 VY42 every Friday night at 8pm. This is a closed meeting.</p>
+<p>Home Instead Mayo We are urgently looking for Care Assistants across all areas of Co. Mayo.</p>
+<p>Help us provide Care to someone in need, in a town near you today!</p>
+<p>Training and Support provided. Cal <a href="tel:+353949044785" style="color:#1d4ed8;font-weight:600;">094 9044785</a> <a href="mailto:siobhan.brennan@homeinstead.ie" target="_blank" rel="noopener noreferrer">siobhan.brennan@homeinstead.ie</a> Don’t know where to start?</p>
+<p>Are you over 16 years of age? Do you have physical, mental or emotional challenges?</p>
+<p>Would you like to further your education, or find work?</p>
+<p>Erris Workability is an innovative and inclusive pathways to employment programme.</p>
+<p>Our team can help you to get started! Má tá ceist ar bith agat, déan teagmháil linn go luath!</p>
+<p>To find out more, call Carolyn <a href="tel:+353873980575" style="color:#1d4ed8;font-weight:600;">087 398 0575</a> or Siobhán <a href="tel:+353874996605" style="color:#1d4ed8;font-weight:600;">087 499 6605</a> or email <a href="mailto:rosemariemangan@mayonortheastldc.com" target="_blank" rel="noopener noreferrer">rosemariemangan@mayonortheastldc.com</a> Clár I.C.H. Ballyhaunis Rd, Claremorris, Co Mayo delivers the Free Energy Scheme funded by The Sustainable Energy Authority of Ireland (SEAI) provides free home energy upgrades to homeowners who get certain social welfare payments.</p>
+<p>These upgrades help improve the energy efficiency and warmth of your home and are also known as the Warmer Homes Scheme.</p>
+<p>Contact us on <a href="tel:+353949371830" style="color:#1d4ed8;font-weight:600;">094-9371830</a> for more information or an application form.</p>
+<p>Defective Concrete Blocks Facilitator: Mayo North East Partnership hold clinics in North Mayo, Castlebar and Westport by appointment to assist homeowners with the DCB Grant scheme and application.</p>
+<p>All enquiries/appointment please contact: Caroline on <a href="tel:+353874828261" style="color:#1d4ed8;font-weight:600;">087 482 8261</a> /</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:carolinewilson@mayonortheast.com" target="_blank" rel="noopener noreferrer">carolinewilson@mayonortheast.com</a> My Mind Brings its Not-for-Profit Counselling Services to Ballina My Mind provide professional, affordable, and accessible therapy without waiting lists or need for referral, with free appointments for homeowners affected by Defective Concrete Blocks and €30 appointments for full-time third level students, the unemployed, retirees, and anyone earning under €25,000 per year.</p>
+<p>New location in Mayo North East Office, Kevin St, Ballina opening January 6th.</p>
+<p>Register and book at <a href="https://www.mymind.org" target="_blank" rel="noopener noreferrer">www.mymind.org</a> or call 0818 500 800. RHS Home Care are recruiting for care staff to provide Home Care in clients house in your area If you are interested or require more details, please email <a href="mailto:jobs@rhshomecare.ie" target="_blank" rel="noopener noreferrer">jobs@rhshomecare.ie</a> or phone our Head office on 090 6625988m Home Instead Mayo Change career.</p>
+<p>Change lives. Take the path to your new caring career with Home Instead Mayo.</p>
+<p>We are urgently looking for Care Assistants across all areas of Co. Mayo.</p>
+<p>Help Training and Support provided. Cal <a href="tel:+353949044785" style="color:#1d4ed8;font-weight:600;">094 9044785</a> . Email <a href="mailto:siobhan.brennan@homeinstead.ie" target="_blank" rel="noopener noreferrer">siobhan.brennan@homeinstead.ie</a> Interested in having the Spotlight on your Community Organisation?</p>
+<p>Mayo PPN are currently running a series called ‘Community Spotlight’. It involves a weekly feature highlighting PPN groups’ events and activities and is showcased on the PPN website and social media platforms for one week.</p>
+<p>Send us a short description of your group –150/250 words. 3-4 photographs.</p>
+<p>By email to: <a href="mailto:mayoppn@mayococo.ie" target="_blank" rel="noopener noreferrer">mayoppn@mayococo.ie</a> If you would like to find out more about this project have a look at some of the groups that have featured so far, go to: Community Spotlight - Mayo PPN Mindspace Outreach service in Belmullet Mindspace Mayo offers a support service to young people (12-25yrs) in Co. Mayo, presenting with anything from common concerns dealing with break-up, exam stress, bullying) to emerging mental health difficulties like mild depression and anxiety.</p>
+<p>Mindspace is located in Market Square, Castlebar and an outreach service</p>
+<hr>
+<p class="page-label">Page 15</p>
+<p>runs on Tuesdays in the Irish Wheelchair Association office in Belmullet.</p>
+<p>Anyone can make a referral. Visit <a href="https://www.mindspacemayo.ie" target="_blank" rel="noopener noreferrer">www.mindspacemayo.ie</a> or call <a href="tel:+353949067001" style="color:#1d4ed8;font-weight:600;">094-9067001</a> . Family Support Drop-in Erris Community Based Family Support Service will have an open door, drop-in every Wednesday morning 9.30am - 1pm. The Family Support Service is a project of Erris Family &amp; Community Support Centre funded by Tusla, and located at I.W.A centre, Logmore</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:l.owens@mayofamilysupport.ie" target="_blank" rel="noopener noreferrer">l.owens@mayofamilysupport.ie</a>.</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353877059705" style="color:#1d4ed8;font-weight:600;">0877059705</a> . Enable Ireland Mayo Services require Volunteers in all areas of County Mayo to work with Children with a disability.</p>
+<p>Our Volunteers usually work one-to-one with a child within their home but also within their community.</p>
+<p>No more than three hours are required per week.</p>
+<p>We work around your availability to make this exciting opportunity suit your lifestyle.</p>
+<p>Training is also provided. Separately there are also some paid roles available as Family support workers.</p>
+<p>If you are interested please email Fiona: <a href="mailto:fscully@enableireland.ie" target="_blank" rel="noopener noreferrer">fscully@enableireland.ie</a> for further information.</p>
+<p>This is a very rewarding role and our Volunteers are very positive about their experience.</p>
+<p>Information and Support for Birth Mothers - whose babies were placed for adoption may be found at <a href="https://www.birthinfo.ie" target="_blank" rel="noopener noreferrer">www.birthinfo.ie</a> or by calling the relevant section of TUSLA at +353 818 445 500</p>
+<p>TFI Local Link Mayo - 803 Ballyglass to Belmullet, operated by Malachy Gaughan (on behalf of Local Link Mayo) has extended its route taking in Shore Rd, Seaside Rd, and Church St. (Friday Weekly) 802 Blacksod to Belmullet, operated by Kevin Gaughan (on behalf of Local Link Mayo) has extended its route taking in Church St, Logmore, Toorglass, Attycunnane, and Barrack St. (Thursday Weekly) Check out our website <a href="https://www.locallinkmayo.ie" target="_blank" rel="noopener noreferrer">www.locallinkmayo.ie</a> call our main office <a href="tel:+353949005150" style="color:#1d4ed8;font-weight:600;">094 9005150</a> or drop in to our local office in Belmullet Civic Centre for more information.</p>
+<p>Citizens Information Opening Hours The Citizens Information Office on Main Street, Belmullet is open every Monday for general queries from 10am to 1pm and 2pm to 4.45pm an additional Information Officer from our Ballina office attends every Wednesday.</p>
+<p>On Friday the office provides a phone service from 10am to 1pm. The office is contactable on 0818 07 6030 while the National citizens Information Phone Service is available on <a href="tel:+353818074000" style="color:#1d4ed8;font-weight:600;">081807 4000</a> . Alternatively you can access Citizens Information online at <a href="https://www.citizensinformation.ie" target="_blank" rel="noopener noreferrer">www.citizensinformation.ie</a> Affordable Live-in Homecare provides live-in carers for the elderly in your area.</p>
+<p>If you are looking for a live-in carer for your relative, please call Eileen or Tom today on <a href="tel:+353879916791" style="color:#1d4ed8;font-weight:600;">087 991 6791</a> or <a href="tel:+353877440729" style="color:#1d4ed8;font-weight:600;">087 744 0729</a> . Our website is <a href="https://www.alhomecare.ie" target="_blank" rel="noopener noreferrer">www.alhomecare.ie</a> Mayo Cancer Support - Mayo Cancer Support provides FREE support services to those affected by cancer.</p>
+<p>Call (094) 9038407. Pieta House provides counselling, therapy and support to individuals, couples, families and children who have been bereaved by suicide or feeling suicidal.</p>
+<p>Pieta House operate an outreach service from the Ballina Family Resource Centre on Tuesdays from 1pm to 5pm &amp; on Wednesdays 9.00am to 1.00pm by apt only Contact: <a href="tel:+3539325586" style="color:#1d4ed8;font-weight:600;">09325586</a> to make an Appointment Employabilty Service (Belmullet Office) &amp; Local Employment Service (Belmullet Office) We wish to advise that whilst our doors remain closed to the public, we are working in the offices and continue to offer the same service via phone, text, zoom or messenger.</p>
+<p>If you need information on Employment or Courses, or need a CV done to apply for a position, please call :- Colette Corless: Employability Service: <a href="tel:+353863418643" style="color:#1d4ed8;font-weight:600;">0863418643</a></p>
+<p>Marie O’Donnell: Local Employment Service: <a href="tel:+3539781722" style="color:#1d4ed8;font-weight:600;">09781722</a> Ann Conroy: Local Employment Service: <a href="tel:+353872156660" style="color:#1d4ed8;font-weight:600;">0872156660</a></p>
+<p>Remember the service continues to be free and confidential.</p>
+<p>Instructions will be given over the phone re: collecting CV, etc.</p>
+<p>Supporting parents drop in service, offering one to one informal support, information and advice for any parenting concerns, free and confidential service for parents of children of all ages.</p>
+<p>Irish Wheelchair Association Belmullet, every Friday 9am-3pm, contact Elaine <a href="tel:+353877214511" style="color:#1d4ed8;font-weight:600;">087-7214511</a> .</p>
+<hr>
+<p class="page-label">Page 16</p>
+<p>Tune on your television to the ‘EWTN’ catholic station on (sky channel 588 or on Saorview free to air) where you will be able to view daily Masses, the rosary, the divine mercy chaplet; also news and interesting talks about the catholic faith.</p>
+<p>DO YOU REQUIRE FIRST AID COVER FOR AN EVENT? DO YOU WANT FIRST AID TRAINING?</p>
+<p>CONTACT THE ORDER OF MALTA ON (087) 7011 540. First aid saves lives.</p>
+<p>GETTING MARRIED? BOOK YOUR APPOINTMENT WITH THE LOCAL REGISTRAR online at <a href="https://www.crsappoint0" target="_blank" rel="noopener noreferrer">www.crsappoint0</a> PREGNANT? NEED TO TALK?If you are concerned about an unplanned pregnancy and would you like to talk to someone in confidence contact CURA Lo-Call 1850 622626. See <a href="https://www.cura.ie" target="_blank" rel="noopener noreferrer">www.cura.ie</a> for local Centre details.</p>
+<p>All Cura services are free and confidential.</p>
+<p>Our support service is available to women, men and all family members.</p>
+<p>ST. VINCENT DE PAUL Tel. Helpline St. Vincent de Paul Helpline <a href="tel:+3539672905" style="color:#1d4ed8;font-weight:600;">096 72905</a></p>
+<p>You are not alone in your need for help.</p>
+<p>Signed Mass cards. All Mass Cards Signed in our parish office are sent regularly to the missions, to Fr. Innocent Abonyi, Fr. Keveny, Brazil, Missionaries of Africa &amp; Aid to the Church in Need.</p>
+<p>All names are recorded by our staff and Masses individually celebrated according to the intention of the donor.</p>
+<p>This provides a major support and basic need to the priests working in the foreign missions.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-crossmolina" data-parish-name="Crossmolina"><h2 class="ocr-parish-name">Crossmolina</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 17</p>
+<p>6TH DECEMBER 2026 Welcome / Fáilte / Bienvenue / Benvenuto / Bienvenida / Wilkommen Matt, John, Frank &amp; Nan Gordon Pat &amp; Ann Walsh Patrick &amp; Pat Jnr Walsh John Naughton &amp; Dec’d Walsh &amp; Gilroy Families Mary Fergus John (Anniv) &amp; Margaret O’Hara &amp; Dec’d Family Jim Rowland &amp; Dec’d Rowland Family Christy Fergus Tommy &amp; Nell Murphy Christy &amp; Nuala Murphy</p>
+<p>Sunday 13 December | 09:00am th</p>
+<p>Friday 11th December | 12 noon Rev. Gabriel Rosbotham CC <a href="tel:+3539631344" style="color:#1d4ed8;font-weight:600;">096 31344</a></p>
+<p>Parish Newsletter</p>
+<p>ST TIERNAN’S CHURCH,</p>
+<p>HOLY SOULS, KEENAGH</p>
+<p>OUR LADY’S, KILMURRY</p>
+<p>OUR LADY OF MERCY,</p>
+<p>ESKERAGH</p>
+<p>Disclaimer: Crossmolina Parish Bulletin is happy to print notices which include names and telephone numbers/email address etc; however please ensure permission is given by person(s) prior to inclusion in bulletin.</p>
+<p>Thank you If you wish to make a donation, please scan the QR code.</p>
+<p>Thank You!</p>
+<h3 class="b-head">PARISH CONTACTS</h3>
+<p>Rev. Francis Judge PP <a href="tel:+3539631677" style="color:#1d4ed8;font-weight:600;">096 31677</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>Mon-Thu 2pm-4pm <a href="tel:+3539631677" style="color:#1d4ed8;font-weight:600;">096 31677</a> <a href="https://www.crossmolinaparish.com" target="_blank" rel="noopener noreferrer">www.crossmolinaparish.com</a> <a href="mailto:crossmolinabulletin@yahoo.ie" target="_blank" rel="noopener noreferrer">crossmolinabulletin@yahoo.ie</a> Crossmolina Parish crossmolinaparish</p>
+<p>NOTICE DEADLINE:</p>
+<p>12 Noon Thursdays Contact Parish Office on <a href="tel:+3539631677" style="color:#1d4ed8;font-weight:600;">096 31677</a> or email <a href="mailto:crossmolinabulletin@yahoo.ie" target="_blank" rel="noopener noreferrer">crossmolinabulletin@yahoo.ie</a> to include a notice, book a mass intention or general enquiries.</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Church Gate collection in aid of Crossmolina Christmas lights takes place at all churches on 12th/13 December. Please support. th Christmas Confessions</p>
+<p>Sunday 13 December: 9am Eskeragh; 10.15am Keenagh; 11.30am Crossmolina th</p>
+<p>Wednesday 9th December | 10am Intention</p>
+<p>Thursday 10th December | 10am Dec’d Naughton Family, Ballyloughan Frank Clarke (London, formerly Fotish Peter &amp; Mary Gilroy; Tom Roache; Patrick Carolan Snr &amp; Patrick Carolan Jnr; Special Intention Dec’d Judge Family (Knockbaun); Dec’d Judge Family (Rathmore); Jimmy Gilroy; Ann Gilroy; John Flynn</p>
+<p>Saturday 12th December | 8pm Michael Murphy (MM) Martin Loftus (MM) Tony Cullen</p>
+<p>Saturday 5 December | 8.00pm th Bridget Gallagher (MM) Eleanor Cawley Enda &amp; Seán Gallagher Niall King (2 Anniv) nd</p>
+<p>Sunday 6 December | 11.30am th Patrick &amp; Mary Browne, son - Paddy Joe; daughter - Rose (Ballina St) Paddy &amp; Mary O’Boyle; James McGrane Danny, Bid, Eamon &amp; Donal Hiney Tom Gaughan (Abbeytown) B’day Rem</p>
+<p>Sunday 6 December | 10:15am th</p>
+<p>Saturday 5 December | 07:00pm th</p>
+<p>Sunday 6 December | 09:00am th Mary Fergus (Anniv;); James Fergus &amp; Dec’d Family Christina Gallagher (2 Anniv) &amp; Michael John &amp; James Fergus nd Church Gate Collection in aid of Epilepsy Ireland takes place</p>
+<p>Sat 5 &amp;</p>
+<p>Sun 6 Dec 2026. Please support. thth</p>
+<p>Tuesday 8 December | 11.30am th Immaculate Conception of the Blessed Virgin Mary Reg Brown &amp; Dec’d Brown &amp; Brennan Families Dec’d Prior &amp; Rudden Families; Margaret &amp; Norman Kane Tommie Judge; Julia &amp; Jack Judge 7pm - Carols by Candlelight - St Tiernan’s</p>
+<p>Sunday 13 December | 11.30am th Margaret Hennigan (Anniv) Alice McGinley (3 Anniv) rd Dec’d Neary Family, Moneymore Michael, Ann &amp; Sean O’Hara &amp; Michael of Behy Margaret Gallagher (Fairfield) Ambrose Judge &amp; Dec’d Family Margaret &amp; Pat Mulligan; Catherine Gleeson 2nd Sunday of Advent 3rd Sunday of Advent View online at <a href="https://www.churchtv.ie/crossmolina" target="_blank" rel="noopener noreferrer">www.churchtv.ie/crossmolina</a> Priest on Duty this week for Funerals &amp; Calls Fr. Gabriel: 31677/ <a href="tel:+353872401899" style="color:#1d4ed8;font-weight:600;">087 2401899</a></p>
+<p>Tuesday 8 December | 10.15am th The Feast of Immaculate Conception of the Blessed Virgin Mary School Navity Play - after Mass.</p>
+<p>Sunday 13 December | 10.15am th John Hegarty (1 Anniv) st Baby Rowland (Deelbridge); PJ Leneghan; Dec’d Rowland, Lenehan &amp; Walsh Families View online at <a href="https://www.churchtv.ie/keenagh/" target="_blank" rel="noopener noreferrer">www.churchtv.ie/keenagh/</a></p>
+<hr>
+<p class="page-label">Page 18</p>
+<p>READERS</p>
+<p>EUCHARISTIC</p>
+<p>MINISTERS</p>
+<p>READERS</p>
+<p>EUCHARISTIC</p>
+<p>MINISTERS</p>
+<p>Enterprise Centre Civic Centre</p>
+<p>Mon 11:30am - Books &amp; Banter (3</p>
+<p>Mon 10:30am - Keep Fit Mon 7pm - Yoga</p>
+<p>Tue 11:00am - Knitting &amp; Crochet</p>
+<p>Tue 11:00am - Art Class</p>
+<p>Tue 7.00pm - Pilates</p>
+<p>Tue 8:00pm - Cards (25 Singles)</p>
+<p>Wed 10:00am - Baby &amp; Toddler</p>
+<p>Thu 8:00pm - Whist</p>
+<p>Wed 1:00pm - Bingo</p>
+<p>Wed 7:30pm - Yoga</p>
+<p>Thu 11:30am - Chair Yoga</p>
+<p>Fri 10:00am - Tai Chi</p>
+<p>Sat 9:00am - Dancercise</p>
+<p>IN SERVICE OF COMMUNITY</p>
+<p>CROSSMOLINA PARISH NEWS</p>
+<p>CROSSMOLINA PARISH NEWS</p>
+<p>CROSSMOLINA PARISH NEWS</p>
+<p>CROSSMOLINA PARISH NEWS</p>
+<p>6th December 2026</p>
+<h3 class="b-head">UPCOMING EVENTS</h3>
+<p>&amp; NOTICES</p>
+<h3 class="b-head">UPCOMING EVENTS</h3>
+<p>&amp; NOTICES</p>
+<p>KEEPING CHILDREN SAFE - The Diocese of Killala is fully committed to keeping children safe.</p>
+<p>If you have any concerns around their safety in any circumstance please contact Fr Francis Mitchell, Designated Liaison Person on <a href="tel:+353876473755" style="color:#1d4ed8;font-weight:600;">087 6473755</a> . Further information can be found at <a href="https://www.killaladiocese.org/safeguarding" target="_blank" rel="noopener noreferrer">www.killaladiocese.org/safeguarding</a></p>
+<p>ST TIERNAN’S CHURCH MINISTERS ROTA</p>
+<p>Saturday 12th December 8pm Sunday 13th December 11.30am</p>
+<p>CROSSMOLINA COMMUNITY COUNCIL CLG</p>
+<p>CROSSMOLINA COMMUNITY COUNCIL CLG</p>
+<p>(096) 30935 <a href="tel:+353874752055" style="color:#1d4ed8;font-weight:600;">087 4752055</a></p>
+<p>CROSSMOLINA TOWN HALL</p>
+<p>CROSSMOLINA TOWN HALL</p>
+<p>Dance Fitness - Every Wed 7pm. Assorted steps to variety of music, oldies but goodies!</p>
+<p>Incl. beginners Line Dancing. WhatsApp: Carmel <a href="tel:+353863158009" style="color:#1d4ed8;font-weight:600;">086 3158009</a> info/bookings Kids Club - 3.15-4.15pm Mondays Town Hall Tel. <a href="tel:+353896016529" style="color:#1d4ed8;font-weight:600;">089 6016529</a> for info.</p>
+<p>Thursday’s: Karate | Friday’s: Foroige Saturdays available for children’s parties To book, or to be part of our committee: Please contact Aileen on <a href="tel:+353834820473" style="color:#1d4ed8;font-weight:600;">083 4820473</a></p>
+<p>Our Town Hall is available for bookings - meetings, children’s parties, classes etc.</p>
+<p>Mary Jordan Tara Leonard John Syron John Hegarty Amy Padden Olivia Hegarty Tommy Reidy Padraic Cawley</p>
+<p>Local Card Games</p>
+<p>Kilmurry Card Games Thursday’s in Kilmurry Community Centre @9pm. All welcome. Lahardane Community Centre 9pm each Wed. Ardagh: no card game</p>
+<p>Sun 6; Enterprise Centre - 25 Singles, Tues @9pm; Whist Thurs @9pm th</p>
+<p>Upcoming date for your Dancing Diary</p>
+<p>Upcoming date for your Dancing Diary</p>
+<p>Upcoming date for your Dancing Diary</p>
+<p>Upcoming date for your Dancing Diary</p>
+<p>Social Dancing returns on</p>
+<p>Sunday 13th Dec. Music by Eamonn Jackson. Dancing: 7:00pm; Adm: 10euro Refreshments served. All welcome!</p>
+<p>Music Classes - Crossmolina</p>
+<p>Music Classes - Piano, Guitar - Bass Guitar - one-to-one tuition, family discount available; ages 6+.</p>
+<p>Contact Keif on <a href="tel:+353872909034" style="color:#1d4ed8;font-weight:600;">087 2909034</a></p>
+<p>Sponsorship cards available in Mulhern’s shop/petrol station. Please support!</p>
+<p>Family Carers Ireland - Support Group</p>
+<p>Support group takes place in the Green Room, Ballina Mannor Hotel on Thurday 20 Dec, 10-11.30am. All welcome. Just turn up on the day.th</p>
+<p>Drug &amp; Alcohol Family Support Worker</p>
+<p>‘Based in the Ballina Family Resource Centre on a Thursday.</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353873352831" style="color:#1d4ed8;font-weight:600;">087 3352831</a> for more info.</p>
+<p>Pints, Plots &amp; Proposals - going on tour!</p>
+<p>Crossmolina&#x27;s local musical drama &quot;Phil Clancy&#x27;s Pints Plots &amp; Proposals&quot; hits the road next year.</p>
+<p>The show will visit Aras Inis Gluaire, Belmullet on Jan. 22nd and the Ballina Arts Centre on Jan. 23rd, before crossing the Irish sea for performances in the Birmingham Irish Centre on Feb. 5th and the Irish World Heritage Centre in Manchester on Feb. 6th.</p>
+<p>Tickets are now available for all four shows: Fri.</p>
+<p>Jan. 22nd Belmullet at <a href="https://www.arasinisgluaire.ie" target="_blank" rel="noopener noreferrer">www.arasinisgluaire.ie</a> or call <a href="tel:+3539781079" style="color:#1d4ed8;font-weight:600;">097 81079</a></p>
+<p>Sat. Jan. 23rd Ballina at <a href="https://www.ballinaartscentre.com" target="_blank" rel="noopener noreferrer">www.ballinaartscentre.com</a> or call <a href="tel:+3539673593" style="color:#1d4ed8;font-weight:600;">096 73593</a></p>
+<p>Birmingham &amp; Manchester tickets available at <a href="https://www.tinyurl.com/PhilClancys2027" target="_blank" rel="noopener noreferrer">www.tinyurl.com/PhilClancys2027</a> or scan the QR code.</p>
+<p>Book Launch - Sisters of Jesus &amp; Mary</p>
+<p>The Sisters of Jesus &amp; Mary invite you to the launch of their book - ‘The Irish RJM’ - Mon, 7 Dec @7.30pm in Hiney’s Upper Dick.</p>
+<p>Book will be launched by Rev. Carmen Munoz rjm, Superior General of the Congregation of Jesus &amp; Mary who is visiting Ireland at this time.</p>
+<p>All are welcome. th Congratulations Fr Francis Judge (Hall of Fame - Mayo People of the Year Awards) Robert Padden (Mayo People of the Year Awards) Edel Cadden - Recognition Award for her work with Rehab Thomas Jordan - 2026 Lifetime Achievement Award winner at the Mayo Football Talk Club Stars</p>
+<p>PARISH ENVELOPES</p>
+<p>We do not have distributors for the following areas: Mullenmore Rd, Chapel View, St Jude’s Ave &amp; Chapel View.</p>
+<p>If anyone could help out in distributing these please contact the Parish Office.</p>
+<p>In the meantime, these envelopes will be left in the toppew of St Tiernan’s Church for collection.</p>
+<p>Mayo/Roscommon Hospice - Christmas Cards</p>
+<p>Cards are available in Hineys, Mulherns, O’Donnells &amp; Post Office.</p>
+<p>To remember a loved one living or dead, ‘Shine A Light’ on the Hospice Tree of Light.</p>
+<p>On sale at Pharmacies, Geraghtys, Quinns, Post Office &amp; Mulherns.</p>
+<p>Mayo North Old Engine &amp; Tractor Club - Monthly Meeting</p>
+<p>Tuesday 8 Dec @9pm at Enniscoe Heritage Centre, all welcome. th</p></div>
+    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>
