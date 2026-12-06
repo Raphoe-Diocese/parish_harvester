@@ -1,10 +1,10 @@
-# Run tests — run 47694336868
+# Run tests — run 47695510868
 
-- Title: Killorglin: note the 06/12 printed-date refusal
-- Event: push · branch main · commit b16ee000
-- Started: 2026-12-06T19:54:56Z · updated: 2026-12-06T19:57:40Z
+- Title: Melmount: page cap 12 → 20 (Advent news page is 17 pages)
+- Event: push · branch main · commit d1285f69
+- Started: 2026-12-06T20:06:17Z · updated: 2026-12-06T20:09:09Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47694336868
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47695510868
 
 ## Jobs
 
