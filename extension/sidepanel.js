@@ -1401,7 +1401,10 @@ function _problemsRowsFromStatus(status, retrainedMap) {
     const parishMeta = _pdAllParishes.find((p) => p.key === key);
     if (parishMeta?.disabled) continue;
     const retrainedPending = _problemsIsRetrainedPending(key, targetDate, retrainedMap);
-    const errorText = String(item.error || item.reason || "");
+    // Frank's list (06/12/2026): why Claude is stuck comes first.
+    const errorText = item.frank_reason
+      ? `Claude is stuck: ${item.frank_reason}` + (item.error ? ` — ${String(item.error)}` : "")
+      : String(item.error || item.reason || "");
     const diagnosis = item.diagnosis && typeof item.diagnosis === "object" ? item.diagnosis : null;
     rows.push({
       parish: key,

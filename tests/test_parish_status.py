@@ -12,6 +12,14 @@ from harvester.fetcher import FetchResult
 
 
 class ParishStatusTests(unittest.TestCase):
+    # These tests cover the built-in rule; Frank's curated list (parishes/needs_frank.json)
+    # is tested in tests/test_needs_frank_2026_12_06.py.
+    def setUp(self):
+        from unittest import mock
+        patcher = mock.patch("harvester.parish_status.load_needs_frank", return_value=None)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_builds_actionable_from_failed_and_stale(self) -> None:
         report = {
             "target_date": "2026-06-21",

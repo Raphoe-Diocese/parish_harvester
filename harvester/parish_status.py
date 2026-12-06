@@ -583,6 +583,7 @@ def build_parish_status(
             },
         )
 
+    _apply_needs_frank(parishes, parishes_dir)
     actionable_keys = sorted(
         key for key, row in parishes.items() if row.get("actionable") is True
     )
@@ -602,6 +603,36 @@ def build_parish_status(
         "parishes": parishes,
         "actionable_keys": actionable_keys,
     }
+
+
+def load_needs_frank(parishes_dir: Path) -> dict[str, str] | None:
+    """Frank's Problems list (06/12/2026): parishes Claude is genuinely stuck on.
+
+    Frank: "just put on the really hard to find ones ... the ones that you personally
+    are banging your head up against the wall" — not stale ones a volunteer will update.
+    `parishes/needs_frank.json` = {"parishes": {key: "why Claude is stuck"}}. When the
+    file exists, ONLY those parishes are actionable (and only while not ok this week).
+    When it is missing, the old rule applies.
+    """
+    data = _load_json(parishes_dir / "needs_frank.json", None)
+    if not isinstance(data, dict) or not isinstance(data.get("parishes"), dict):
+        return None
+    return {str(k): str(v.get("why") if isinstance(v, dict) else v) for k, v in data["parishes"].items()}
+
+
+def _apply_needs_frank(parishes: dict, parishes_dir: Path) -> None:
+    curated = load_needs_frank(parishes_dir)
+    if curated is None:
+        return
+    for key, row in parishes.items():
+        if not isinstance(row, dict):
+            continue
+        why = curated.get(key)
+        row["actionable"] = bool(why) and row.get("outcome") not in {"ok", "disabled"}
+        if why:
+            row["frank_reason"] = why
+        else:
+            row.pop("frank_reason", None)
 
 
 def merge_single_parish_status(base: dict, mine: dict, parish_key: str) -> dict:
