@@ -2590,15 +2590,25 @@ def _extract_matching_href_texts(
         blob = _href_match_blob(href)
         return any(pat in blob for pat in patterns)
 
+    index: dict[str, int] = {}
     for href, inner in _A_HREF_WITH_TEXT_RE.findall(html or ""):
         href = unescape(href or "")
         if not _want(href):
             continue
         absolute = urljoin(base_url, href)
+        text = _anchor_inner_text(inner)
         if absolute in seen:
+            # Dungannon 06/12/2026: picture link (no text) first, then the title
+            # link, then "Read more". Keep the title, not the first empty text.
+            i = index.get(absolute)
+            if i is not None and text and not re.fullmatch(r"(?i)\s*(read more|more|view|open|download)\W*", text):
+                old_text = out[i][1]
+                if not old_text or re.fullmatch(r"(?i)\s*(read more|more|view|open|download)\W*", old_text):
+                    out[i] = (absolute, text)
             continue
         seen.add(absolute)
-        out.append((absolute, _anchor_inner_text(inner)))
+        index[absolute] = len(out)
+        out.append((absolute, text))
     for href in re.findall(r"""href=["']([^"']+)["']""", html or "", re.IGNORECASE):
         href = unescape(href or "")
         if not _want(href):
