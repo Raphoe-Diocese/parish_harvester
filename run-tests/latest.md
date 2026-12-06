@@ -1,14 +1,17 @@
-# Run tests — run 47692379531
+# Run tests — run 47692867907
 
-- Title: GAMEPLAN: Frank's 06/12 decisions — parishpress.ie address; no parish…
-- Event: push · branch main · commit ccb7ec8d
-- Started: 2026-12-06T19:35:23Z · updated: 2026-12-06T19:37:55Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47692379531
+- Title: fetch-check: links for failing parishes [06/12]
+- Event: push · branch main · commit 6876195c
+- Started: 2026-12-06T19:40:20Z · updated: 2026-12-06T19:42:27Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47692867907
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/setup-python@v6': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
+- **failure**: The operation was canceled.
