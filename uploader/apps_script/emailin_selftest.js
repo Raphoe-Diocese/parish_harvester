@@ -118,4 +118,8 @@ assert.ok(hubs['ardaghdiocese.org'] && !hubs['ardara.ie']);
 assert.strictEqual(ctx.sharedCounts_(['a@x.ie', 'a@x.ie', 'b@x.ie', ''])['a@x.ie'], 2);
 const page = '<header>info@ardaghdiocese.org</header><main>Parish office: granardparish@gmail.com</main><footer>info@ardaghdiocese.org</footer>';
 assert.deepStrictEqual(Array.from(ctx.emailsInHtml_(ctx.stripChrome_(page))), ['granardparish@gmail.com']);
+assert.strictEqual(ctx.websiteNotes_('<meta name="viewport" content="x"><p>© 2025 St Marys</p>' + 'x'.repeat(600), 'https://a.ie/', true, 2026), '');
+const old = ctx.websiteNotes_('<meta name="generator" content="WordPress 4.9.8"><p>Copyright © 2012 - 2016 Parish</p>' + 'x'.repeat(600), 'http://a.ie/', false, 2026);
+assert.ok(old.includes('not secure (no https)') && old.includes('copyright 2016') && old.includes('old WordPress 4.9') && old.includes('not made for phones'), old);
+assert.ok(ctx.websiteNotes_('<meta name="GENERATOR" content="Microsoft FrontPage 4.0"><frameset>', 'http://a.ie/', true, 2026).includes('very old'));
 console.log('EmailIn self-test: all passed');

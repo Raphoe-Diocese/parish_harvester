@@ -30,9 +30,9 @@
 
 var OUTREACH_TAB = 'Mailing list';
 var OUTREACH_HEADERS = ['Parish key', 'Parish', 'Diocese', 'Email', 'Found on',
-  'Address check', 'Send? (type yes)', 'Status', 'Sent on', 'Follow-up on', 'Last news'];
+  'Address check', 'Send? (type yes)', 'Status', 'Sent on', 'Follow-up on', 'Last news', 'Website notes'];
 var COL = { key: 1, parish: 2, diocese: 3, email: 4, foundOn: 5, check: 6, send: 7,
-  status: 8, sent: 9, followUp: 10, news: 11 };
+  status: 8, sent: 9, followUp: 10, news: 11, siteNotes: 12 };
 var SEND_PER_RUN = 40;
 var FOLLOW_UP_DAYS = 14;
 var FIND_PER_RUN = 120;
@@ -130,7 +130,7 @@ function findParishEmailsLocked_() {
       var f = found[j];
       var check = f.email ? checkDomain_(domainOf_(f.email), domainCache) :
         (p.website ? 'no email found on website' : 'no website');
-      return [p.key, p.name, p.diocese_name, f.email, f.page, check, '', 'not sent', '', '', ''];
+      return [p.key, p.name, p.diocese_name, f.email, f.page, check, '', 'not sent', '', '', '', f.notes || ''];
     });
     tab.getRange(tab.getLastRow() + 1, 1, out.length, OUTREACH_HEADERS.length).setValues(out);
     SpreadsheetApp.flush();
@@ -260,7 +260,7 @@ function markSendingNewsletters_(book, keys, when) {
 
 function outreachTab_(book) {
   var tab = book.getSheetByName(OUTREACH_TAB) || book.insertSheet(OUTREACH_TAB);
-  if (tab.getLastRow() === 0) {
+  if (tab.getLastRow() === 0 || tab.getRange(1, OUTREACH_HEADERS.length).getValue() !== OUTREACH_HEADERS[OUTREACH_HEADERS.length - 1]) {
     tab.getRange(1, 1, 1, OUTREACH_HEADERS.length).setValues([OUTREACH_HEADERS]).setFontWeight('bold');
     tab.setFrozenRows(1);
     tab.getRange('I2:J').setNumberFormat('dd/mm/yyyy');
@@ -306,7 +306,7 @@ function sendOptions_() {
 
 function findEmailsFor_(parishes, hubs) {
   hubs = hubs || {};
-  var results = parishes.map(function () { return { email: '', page: '' }; });
+  var results = parishes.map(function () { return { email: '', page: '', notes: '' }; });
   var homeIdx = [];
   var homeReqs = [];
   parishes.forEach(function (p, i) {
@@ -317,6 +317,17 @@ function findEmailsFor_(parishes, hubs) {
     homeReqs.push(fetchRequest_(hubs[hostOf_(p.website)] ? p.website : siteRoot_(p.website)));
   });
   var homes = safeFetchAll_(homeReqs);
+  // Sites given as http://: does the secure https:// version work at all?
+  var httpIdx = [];
+  var httpsReqs = [];
+  homeIdx.forEach(function (i) {
+    var w = parishes[i].website;
+    if (/^http:\/\//i.test(w) && !hubs[hostOf_(w)]) {
+      httpIdx.push(i); httpsReqs.push(fetchRequest_(siteRoot_(w).replace(/^http:/i, 'https:')));
+    }
+  });
+  var httpsOk = {};
+  safeFetchAll_(httpsReqs).forEach(function (res, n) { httpsOk[httpIdx[n]] = !!(res && res.html); });
   var nextIdx = [];
   var nextReqs = [];
   var htmlSoFar = {};
@@ -328,6 +339,8 @@ function findEmailsFor_(parishes, hubs) {
       htmlSoFar[i] = [{ url: p.website, html: stripChrome_(html) }];
       return;
     }
+    results[i].notes = res ? websiteNotes_(html, p.website, i in httpsOk ? httpsOk[i] : true, new Date().getFullYear())
+      : 'website did not open';
     htmlSoFar[i] = [{ url: siteRoot_(p.website), html: html }];
     if (p.website !== siteRoot_(p.website)) {
       nextIdx.push(i); nextReqs.push(fetchRequest_(p.website));
@@ -348,7 +361,7 @@ function findEmailsFor_(parishes, hubs) {
         if (s > -50 && (!best || s > best.score)) best = { email: e, page: pg.url, score: s };
       });
     });
-    if (best) results[i] = { email: best.email, page: best.page };
+    if (best) { results[i].email = best.email; results[i].page = best.page; }
   });
   return results;
 }
@@ -413,6 +426,35 @@ function markSharedAddresses_(tab) {
 }
 
 // ── Pure helpers (tested by emailin_selftest.js) ───────────────────────
+
+/**
+ * Plain notes on a parish website's condition, for Frank's offer of help:
+ * not secure (http only), last updated long ago, out-of-date WordPress/Joomla,
+ * old site builders, not made for phones. Empty when nothing stands out.
+ */
+function websiteNotes_(html, url, httpsWorks, thisYear) {
+  html = String(html || '');
+  var notes = [];
+  if (/^http:\/\//i.test(url) && !httpsWorks) notes.push('not secure (no https)');
+  var years = [];
+  var re = /(?:©|&copy;|&#169;|copyright)[^<]{0,40}?((?:19|20)\d\d)(?:\s*[-–]\s*((?:19|20)\d\d))?/gi;
+  var m;
+  while ((m = re.exec(html))) years.push(parseInt(m[2] || m[1], 10));
+  if (years.length) {
+    var newest = Math.max.apply(null, years);
+    if (newest <= thisYear - 3) notes.push('copyright ' + newest + ' (not updated since?)');
+  }
+  var gen = (html.match(/<meta[^>]+name=["']generator["'][^>]+content=["']([^"']+)["']/i) ||
+             html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']generator["']/i) || [])[1] || '';
+  var wp = gen.match(/WordPress\s+(\d+)\.(\d+)/i);
+  if (wp && parseInt(wp[1], 10) < 6) notes.push('old WordPress ' + wp[1] + '.' + wp[2]);
+  var joomla = gen.match(/Joomla!?\s*(\d+(?:\.\d+)?)/i);
+  if (joomla && parseFloat(joomla[1]) < 4) notes.push('old Joomla ' + joomla[1]);
+  if (/FrontPage|Dreamweaver|iWeb|Microsoft Word|Publisher/i.test(gen)) notes.push('built with ' + gen.split(/\s/)[0] + ' (very old)');
+  if (html.length > 500 && !/<meta[^>]+name=["']viewport["']/i.test(html)) notes.push('not made for phones');
+  if (/<frameset|<marquee|<blink/i.test(html)) notes.push('1990s-style page');
+  return notes.join('; ');
+}
 
 function sharedCounts_(emails) {
   var count = {};
