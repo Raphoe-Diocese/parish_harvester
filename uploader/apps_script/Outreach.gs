@@ -42,13 +42,13 @@ var REQUEST_SUBJECT = 'Parish Press — your parish newsletter online, free';
 var REQUEST_BODY = [
   'Dear {parish} Parish Office,',
   '',
-  'My name is Frank, and I am the Digital Administrator for the Diocese of Raphoe. Alongside that role I run ' +
-  'Parish Press (www.parishpress.ie), a free, not-for-profit website that brings this week\'s parish newsletters ' +
+  'My name is Frank, and I run Parish Press (www.parishpress.ie), a free, not-for-profit website that brings ' +
+  'this week\'s parish newsletters ' +
   'from across Ireland together in one place, so parishioners, visitors and families abroad can easily find ' +
   'Mass times and parish news.',
   '',
   'We would love to include the {parish} parish newsletter. If you already email it out each week, simply add ' +
-  'bulletins@raphoepastoral.ie to your list. Your newsletter will then be published automatically each week on ' +
+  '{address} to your list. Your newsletter will then be published automatically each week on ' +
   'a dedicated page for your parish, free of charge, with a link to your own website if you have one.',
   '',
   "If your parish doesn't have a website, or you would like advice on keeping your current one secure and up " +
@@ -61,7 +61,6 @@ var REQUEST_BODY = [
   'With thanks for all you do for the parish,',
   '',
   'Frank',
-  'Digital Administrator, Diocese of Raphoe',
   'Parish Press · www.parishpress.ie'
 ].join('\n');
 var FOLLOW_UP_SUBJECT = 'Re: ' + REQUEST_SUBJECT;
@@ -69,7 +68,7 @@ var FOLLOW_UP_BODY = [
   'Hello again,',
   '',
   'Just a gentle follow-up in case my note about Parish Press got buried. If your parish emails a weekly ' +
-  'newsletter, adding bulletins@raphoepastoral.ie to the list is all that is needed.',
+  'newsletter, adding {address} to the list is all that is needed.',
   '',
   "If it's not for you, no need to reply — this is the last you'll hear from me.",
   '',
@@ -80,7 +79,8 @@ var FOLLOW_UP_BODY = [
 /** The email text with the parish's name in it. */
 function fillIn_(text, parish) {
   var name = String(parish || '').replace(/\s+parish$/i, '').trim();
-  return String(text).replace(/Dear \{parish\} Parish Office/g, name ? 'Dear ' + name + ' Parish Office' : 'Dear Parish Office')
+  text = String(text).replace(/\{address\}/g, EMAIL_ADDRESS);
+  return text.replace(/Dear \{parish\} Parish Office/g, name ? 'Dear ' + name + ' Parish Office' : 'Dear Parish Office')
     .replace(/the \{parish\} parish/g, name ? 'the ' + name + ' parish' : 'your parish')
     .replace(/\{parish\}/g, name || 'your parish');
 }
@@ -416,6 +416,16 @@ function resetMailingListLocked_() {
 /** Rows whose address turns up for 3+ parishes are an office address, not the parish's. */
 function markSharedAddresses_(tab) {
   var rows = readOutreach_(tab);
+  // Rows filled before a filter improved: drop addresses that are now judged junk (schools, templates).
+  var foundOn = tab.getLastRow() > 1 ? tab.getRange(2, COL.foundOn, tab.getLastRow() - 1, 1).getValues() : [];
+  rows.forEach(function (r) {
+    var e = emailAddress_(r.email);
+    if (e && !isDate_(r.sent) && scoreEmail_(e, hostOf_(String((foundOn[r.row - 2] || [''])[0]))) <= -50) {
+      tab.getRange(r.row, COL.email, 1, 3).setValues([['', '', 'no email found on website (dropped ' + e + ')']]);
+      r.email = '';
+      r.check = 'no email found on website';
+    }
+  });
   var count = sharedCounts_(rows.map(function (r) { return emailAddress_(r.email); }));
   rows.forEach(function (r) {
     var e = emailAddress_(r.email);
@@ -536,6 +546,9 @@ function scoreEmail_(email, siteHost) {
   var domain = domainOf_(email);
   if (/\.(png|jpe?g|gif|webp|svg|css|js)$/.test(email) || /@\d+x\./.test(email)) return -100;
   if (/(^|\.)(example\.(com|org)|domain\.com|email\.com|yourdomain|sentry|wixpress\.com|sentry\.io|godaddy|wordpress\.(com|org)|squarespace\.com|schema\.org|w3\.org)$/.test(domain)) return -100;
+  if (/(^|\.)(mysite|yoursite|yourwebsite|site|website|mydomain|company|test)\.(com|ie|org|net)$/.test(domain)) return -100;
+  // Schools listed on parish pages are not the parish office.
+  if (/\.sch\.uk$|school|scoil|(^|\.)ns\.ie$|nationalschool/.test(domain) || /^(principal|school|scoil|secretary\.school)/.test(local)) return -70;
   if (/^(no-?reply|donotreply|privacy|gdpr|abuse|postmaster|hostmaster|dpo|safeguarding|designated|childprotection)/.test(local)) return -60;
   var score = 0;
   var bareSite = siteHost.replace(/^www\./, '');

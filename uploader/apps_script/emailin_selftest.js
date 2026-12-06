@@ -122,4 +122,10 @@ assert.strictEqual(ctx.websiteNotes_('<meta name="viewport" content="x"><p>© 20
 const old = ctx.websiteNotes_('<meta name="generator" content="WordPress 4.9.8"><p>Copyright © 2012 - 2016 Parish</p>' + 'x'.repeat(600), 'http://a.ie/', false, 2026);
 assert.ok(old.includes('not secure (no https)') && old.includes('copyright 2016') && old.includes('old WordPress 4.9') && old.includes('not made for phones'), old);
 assert.ok(ctx.websiteNotes_('<meta name="GENERATOR" content="Microsoft FrontPage 4.0"><frameset>', 'http://a.ie/', true, 2026).includes('very old'));
+assert.ok(ctx.scoreEmail_('info@mysite.com', 'dundalkparish.ie') <= -50);
+assert.ok(ctx.scoreEmail_('info@stdavogsps.belleek.ni.sch.uk', 'belleekparish.com') <= -50);
+assert.ok(ctx.scoreEmail_('office@scoilmhuire.ie', 'parish.ie') <= -50);
+const letter = ctx.fillIn_(ctx.REQUEST_BODY, 'Ardara');
+assert.ok(letter.includes(ctx.EMAIL_ADDRESS + ' to your list') && !letter.includes('{address}'));
+assert.ok(!/Digital Administrator|Diocese of Raphoe/.test(letter), 'no diocesan role in the request');
 console.log('EmailIn self-test: all passed');
