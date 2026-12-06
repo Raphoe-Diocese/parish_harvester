@@ -2,21 +2,58 @@
   "generated_at": "2026-12-06",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 466,
+    "downloaded": 467,
     "html_links": 0,
     "skipped": 333,
-    "failed": 397,
+    "failed": 396,
     "stale_rejected": 137
   },
   "action_counts": {
-    "ok": 561,
-    "investigate": 36,
+    "ok": 562,
+    "investigate": 35,
     "skip": 704,
-    "mark_inactive": 14,
+    "mark_inactive": 13,
     "retrain_image": 1,
-    "retrain": 1
+    "retrain": 2
   },
   "parishes": [
+    {
+      "parish_key": "longtowerchurch",
+      "display_name": "Long Tower (St Columba's)",
+      "diocese": "derry",
+      "recipe_file": "parishes/recipes/derry/longtowerchurch.json",
+      "recipe": {
+        "start_url": "https://longtowerchurch.org/",
+        "site_type": "html_text_bulletin",
+        "playbook_type": "html_text_bulletin",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 3,
+        "click_count": 1,
+        "has_terminal": true,
+        "operator_notes": [
+          "20/11/2026: newly verified website homepage shows full article 'THIRTY THIRD SUNDAY IN ORDINARY TIME' (posted 13 Nov) containing full 15 Nov parish bulletin at /bulletin/thirty-third-sunday-in-ordinary-time-4/. This is HTML, not PDF. Follow newest bulletin ARTICLE from homepage and print article; archive /bulletin/ was cached at 4 Oct, so avoid that listing.",
+          "Prior research reported sporadic bot challenge HTTP 202 sg-captcha in automated harvest. This is an unverified browser-based recovery recipe, not proof of a successful harvest. Verify exact Sunday masthead before publishing."
+        ],
+        "do_not": [
+          "Do not print homepage or bulletin archive as the weekly bulletin.",
+          "Do not click /bulletin/ archive link instead of the individual article.",
+          "Do not force old 15 November URL on future runs.",
+          "Do not accept challenge/security HTML as a bulletin.",
+          "Do not treat past-week content as current."
+        ],
+        "recorded_date": "2026-11-20"
+      },
+      "bulletin_format": "html",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "failed",
+      "last_error": "Recipe for Long Tower is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Long Tower\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/bulletin/']:not([href$='/bulletin/']): Lo",
+      "suggested_action": "retrain",
+      "suggested_reason": "outdated selectors"
+    },
     {
       "parish_key": "millstreet",
       "display_name": "Millstreet",
@@ -11478,9 +11515,9 @@
       },
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: http://parishofclaudy.com/onewebmedia/financial statement for bulletin, our version.docx",
-      "suggested_action": "mark_inactive",
-      "suggested_reason": "non-automatable source"
+      "last_error": "Recipe replay failed: HTTP download failed for http://parishofclaudy.com/onewebmedia/NEWSLETTER 9-11-26.docx (browser was not opened)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: HTTP download failed for http://parishofclaudy.com/onewebmedia/NEWSLETTER 9-11-26.docx (browser was not opened)"
     },
     {
       "parish_key": "cleenish",
@@ -28168,43 +28205,6 @@
       "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
     },
     {
-      "parish_key": "longtowerchurch",
-      "display_name": "Long Tower (St Columba's)",
-      "diocese": "derry",
-      "recipe_file": "parishes/recipes/derry/longtowerchurch.json",
-      "recipe": {
-        "start_url": "https://longtowerchurch.org/",
-        "site_type": "html_text_bulletin",
-        "playbook_type": "html_text_bulletin",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 3,
-        "click_count": 1,
-        "has_terminal": true,
-        "operator_notes": [
-          "20/11/2026: newly verified website homepage shows full article 'THIRTY THIRD SUNDAY IN ORDINARY TIME' (posted 13 Nov) containing full 15 Nov parish bulletin at /bulletin/thirty-third-sunday-in-ordinary-time-4/. This is HTML, not PDF. Follow newest bulletin ARTICLE from homepage and print article; archive /bulletin/ was cached at 4 Oct, so avoid that listing.",
-          "Prior research reported sporadic bot challenge HTTP 202 sg-captcha in automated harvest. This is an unverified browser-based recovery recipe, not proof of a successful harvest. Verify exact Sunday masthead before publishing."
-        ],
-        "do_not": [
-          "Do not print homepage or bulletin archive as the weekly bulletin.",
-          "Do not click /bulletin/ archive link instead of the individual article.",
-          "Do not force old 15 November URL on future runs.",
-          "Do not accept challenge/security HTML as a bulletin.",
-          "Do not treat past-week content as current."
-        ],
-        "recorded_date": "2026-11-20"
-      },
-      "bulletin_format": "html",
-      "learned_pattern": "",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://longtowerchurch.org/\nCall log:\n  - navigating to \"https://longtowerchurch.org/\", waiting until \"domcontentloaded\"\n",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://longtowerchurch.org/\nCall log:\n  - navigating to \"https://longtowerchurch.org/\", waiti"
-    },
-    {
       "parish_key": "longford",
       "display_name": "Longford (Templemichael)",
       "diocese": "ardagh",
@@ -29557,10 +29557,10 @@
       "learned_pattern": "Parish Services / Parish Messenger widget",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: \u274c Too many pages: 17 pages (max 12)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: \u274c Too many pages: 17 pages (max 12)"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "menloughskehanakillascobe",
@@ -40142,9 +40142,9 @@
       },
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://threepatrons.org/\nCall log:\n  - navigating to \"https://threepatrons.org/\", waiting until \"domcontentloaded\"\n; headful fallback: Recipe replay failed: Page.goto: net::",
+      "last_error": "Recipe replay failed: APIRequestContext.get: socket hang up\nCall log:\n  - \u2192 GET https://www.threepatrons.org/files/10/Weekly-Bulletins/129/2nd-SUNDAY-OF-ADVENT\n  -     - user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML,",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://threepatrons.org/\nCall log:\n  - navigating to \"https://threepatrons.org/\", waiting unt"
+      "suggested_reason": "Recipe replay failed: APIRequestContext.get: socket hang up\nCall log:\n  - \u2192 GET https://www.threepatrons.org/files/10/Weekly-Bulletins/129/2nd-SUNDAY-OF-ADVENT\n"
     },
     {
       "parish_key": "thomastown",
