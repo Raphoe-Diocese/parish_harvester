@@ -553,8 +553,8 @@
       gh_repo,
       path: "parishes/parish_status.json",
     });
-    const ref = commit?.sha;
-    if (!ref) return null;
+    // No commit answer (no key, refused key, or API rate limit): read main directly — public repo.
+    const ref = commit?.sha || "main";
     if (pat) {
       try {
         const resp = await fetchGithub(

@@ -465,9 +465,30 @@ function _pdAuthHeader(pat) {
 
 let _pdPatLooksExpired = false;
 
+/**
+ * Reading never needs the PAT (06/12/2026, Frank: "is there even a reason I need a token?").
+ * The repo is public, so without a working key we read the raw file from main (no API rate
+ * limit). The key is only needed to SEND (push recipes, start test harvests).
+ */
+async function _pdRawFetch(path) {
+  let ghRepo = phResolveGhRepo("");
+  try {
+    const stored = await chrome.storage.local.get(["gh_repo"]);
+    ghRepo = phResolveGhRepo(stored?.gh_repo);
+  } catch (_e) {
+    // default repo
+  }
+  const resp = await fetch(`https://raw.githubusercontent.com/${ghRepo}/main/${path}?t=${Date.now()}`, {
+    cache: "no-store",
+  });
+  if (resp.status === 404) throw new Error(`File not found: ${path}`);
+  if (!resp.ok) throw new Error(`GitHub ${resp.status}: ${resp.statusText}`);
+  return { content: await resp.text(), sha: "" };
+}
+
 async function _pdGhFetch(path) {
   const cfg = await _pdGetGithubConfig();
-  if (!cfg) throw new Error("GitHub PAT or repo not configured.");
+  if (!cfg) return _pdRawFetch(path);
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 25000);
@@ -483,15 +504,11 @@ async function _pdGhFetch(path) {
         "Cache-Control": "no-cache",
       },
     });
-    let okResp = resp;
-    if (resp.status === 401) {
-      // Expired/revoked PAT: the repo is public, so read it without the token.
-      okResp = await fetch(apiUrl, {
-        cache: "no-store",
-        signal: controller.signal,
-        headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
-      });
-      _pdPatLooksExpired = true;
+    const okResp = resp;
+    if (resp.status === 401 || resp.status === 403) {
+      // Expired/revoked PAT (or rate limit): the repo is public, so read the raw file.
+      _pdPatLooksExpired = resp.status === 401;
+      return await _pdRawFetch(path);
     }
     if (okResp.status === 404) throw new Error(`File not found: ${path}`);
     if (!okResp.ok) throw new Error(`GitHub ${okResp.status}: ${okResp.statusText}`);
