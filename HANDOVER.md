@@ -301,6 +301,20 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 06/12/2026 23:20 — ChurchMedia + MCN website sweeps (Frank)
+
+- `churchmedia_sweep.py` and `mcn_sweep.py` now also record each channel/church's own website (`WEB` lines).
+  ChurchMedia: 124 channels, 89 with a website, 39 not on our records (several funeral homes / CoI / a university —
+  ignore). MCN: 1,500 profiles, 52 "websites" but nearly all donation links — useless for sites; its 71 newsletters
+  matter more.
+- Acted on: **Togher (Louth)** 8 Nov pin → /parish-bulletins/ listing; **Clonaslee** → own site
+  clonasleeparish.ie/newsletters-2026.html (kandle card stale); **Kimmage Manor** → MCN church 42. Louth already
+  covered by alias (Darver & Dromiskin ok). Butlerstown covered via St Paul's.
+- Leads not finished: Ballina (newsletter-66.pdf, no date in name), Ashbourne (liturgical names in a 2025/08
+  folder), Larne (larneparish.co.uk/parish-bulletins — nothing visible to GitHub), Dromod (dromodparish.ie
+  /churches/parish-newsletter/), Kilmacud site stops in Sept, Lucan/Rasharkin/Hannahstown/Ardrahan sites show no
+  newsletter. New parishes to add: Aclare (MCN 607), Kentstown (MCN 628) — GAMEPLAN.
+
 ### 06/12/2026 22:25 — Frank's finds: 4 more parishes fixed and test-harvested ok
 
 - **Monasterboice** (Frank: www.monasterboiceparish.com/bulletins) — JavaScript app, PDFs on public Supabase storage

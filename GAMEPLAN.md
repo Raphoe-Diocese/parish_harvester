@@ -18,6 +18,11 @@ been sent to any parish.** Frank's rule stands: nothing goes out without his say
 - Sample parish pages: not answered → built with plain photo placeholders and **no priests' names** until
   Frank says otherwise.
 
+### Parishes found on MCN but not on our list (06/12/2026)
+- Aclare (The Church of the Most Holy Rosary, MCN 607) and Kentstown (Church of the Assumption, MCN 628) upload
+  weekly newsletters (06/12 current). Add each to its diocese list + an MCN recipe (`mcn_live_parish_page`).
+- MCN church 503 has a current newsletter but no name in its profile — identify.
+
 ### January 2027 (week of 11/01) — outreach decisions
 - Pilot or full send (344 addresses found 06/12; refresh the list first — run findParishEmails again).
 - Follow-up interval (14 or 21 days) and "remind me" Friday reminders.
