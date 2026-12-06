@@ -1,10 +1,10 @@
-# Harvest waterford_and_lismore_diocese — run 47116285442
+# Harvest waterford_and_lismore_diocese — run 47714126472
 
 - Title: Harvest waterford_and_lismore_diocese
-- Event: workflow_dispatch · branch main · commit 46f54ee0
-- Started: 2026-12-03T13:29:47Z · updated: 2026-12-03T13:38:00Z
+- Event: workflow_dispatch · branch main · commit 29aa4549
+- Started: 2026-12-06T23:06:08Z · updated: 2026-12-06T23:13:49Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47116285442
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47714126472
 
 ## Jobs
 
