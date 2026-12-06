@@ -301,6 +301,21 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 06/12/2026 00:20 — mailing list finder running; wording; website safety draft
+
+- Frank approved the Apps Script (setupEmailIn logged "Ready"). Outreach.gs + updated EmailIn.gs are in the project.
+  **findParishEmails is running** (batches of 120 a minute, missing parishes first). First pass picked diocese-office
+  and school addresses: fixed (diocese-hosted parish pages read only the parish's own page; addresses shared by 3+
+  parishes flagged; school/.sch.uk and template "mysite.com" addresses dropped, also from rows already found);
+  one-finder-at-a-time lock; resetMailingList (refuses once anything was sent). New "Website notes" column: no https,
+  copyright years old, old WordPress/Joomla, not for phones.
+- Request wording: Frank's version, **without** his diocesan role (his call, 06/12). Address comes from EMAIL_ADDRESS
+  so moving off bulletins@raphoepastoral.ie is a one-line change. **Nothing sent to any parish.** Sending needs
+  "yes" in the sheet AND Frank running sendRequests by hand.
+- uploader/SECURITY_ADVICE_DRAFT.md: separate, calm website-safety note for parishes with real risk signs. Not sent.
+- Open question for Frank (two hats): run Parish Press outreach from its own address/account instead of the
+  diocesan Workspace — e.g. bulletins@parishpress.ie forwarded free to the script's mailbox.
+
 ### 05/12/2026 23:45 — email-in live test + mailing list (Outreach.gs)
 
 - **bulletins@raphoepastoral.ie works up to the script:** alias added to digitaladmin@, Gmail filter labels it
