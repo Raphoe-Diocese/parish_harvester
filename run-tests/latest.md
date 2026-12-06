@@ -1,10 +1,10 @@
-# Run tests — run 47711766526
+# Run tests — run 47713304391
 
-- Title: fetch-check: MCN sweep 1-1500 with church websites [06/12]
-- Event: push · branch main · commit e48b081a
-- Started: 2026-12-06T22:42:55Z · updated: 2026-12-06T22:45:30Z
+- Title: Kimmage Manor: MCN church 42 newsletter; GAMEPLAN: Aclare + Kentstown…
+- Event: push · branch main · commit 27634cd9
+- Started: 2026-12-06T22:58:22Z · updated: 2026-12-06T23:01:09Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47711766526
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47713304391
 
 ## Jobs
 
