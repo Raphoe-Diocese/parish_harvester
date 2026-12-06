@@ -1,16 +1,16 @@
-# Harvest ferns_diocese — run 47167571924
+# Harvest ferns_diocese — run 47708919434
 
 - Title: Harvest ferns_diocese
-- Event: workflow_dispatch · branch main · commit 0d0ff549
-- Started: 2026-12-03T17:53:38Z · updated: 2026-12-03T18:05:24Z
+- Event: workflow_dispatch · branch main · commit c1cabc98
+- Started: 2026-12-06T22:15:02Z · updated: 2026-12-06T22:29:37Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47167571924
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47708919434
 
 ## Jobs
 
 - harvest: success
-- diocese: skipped
 - stitch: skipped
+- diocese: skipped
 
 ## Warnings and errors (1)
 
