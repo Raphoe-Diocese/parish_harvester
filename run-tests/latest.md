@@ -1,17 +1,14 @@
-# Run tests — run 47711015009
+# Run tests — run 47711238727
 
-- Title: MCN sweep: also record church websites; fetch-check: probe 10 ChurchM…
-- Event: push · branch main · commit e6162b35
-- Started: 2026-12-06T22:35:20Z · updated: 2026-12-06T22:37:50Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47711015009
+- Title: fetch-check: scrape traces for 8 newly found / repinned listings [06/12]
+- Event: push · branch main · commit 057d7b35
+- Started: 2026-12-06T22:37:34Z · updated: 2026-12-06T22:41:37Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47711238727
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
