@@ -1,10 +1,10 @@
-# Run tests — run 47683096005
+# Run tests — run 47691887480
 
-- Title: Handover: Sunday 06/12 harvest report
-- Event: push · branch main · commit ed72cc1b
-- Started: 2026-12-06T18:05:41Z · updated: 2026-12-06T18:08:30Z
+- Title: GAMEPLAN: refreshed 06/12 after Sunday harvest
+- Event: push · branch main · commit 6e9af69c
+- Started: 2026-12-06T19:30:43Z · updated: 2026-12-06T19:33:25Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47683096005
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47691887480
 
 ## Jobs
 
