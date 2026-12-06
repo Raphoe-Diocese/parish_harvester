@@ -2,11 +2,11 @@
   "generated_at": "2026-12-06",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 471,
+    "downloaded": 472,
     "html_links": 0,
     "skipped": 333,
     "failed": 393,
-    "stale_rejected": 136
+    "stale_rejected": 135
   },
   "action_counts": {
     "ok": 565,
@@ -11934,8 +11934,8 @@
       "diocese": "kildare_and_leighlin",
       "recipe_file": "parishes/recipes/kildare_and_leighlin/clonaslee.json",
       "recipe": {
-        "start_url": "https://www.kandle.ie/parish/clonaslee/",
-        "site_type": "wp_json_newest_media",
+        "start_url": "https://clonasleeparish.ie/newsletters-2026.html",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "direct_download",
         "status": "active",
         "skip": false,
@@ -11944,13 +11944,14 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "18/10/2026 Recipe Brain hub scan: proved GET 200 pdf 256000 bytes dated 17/10/2026. Do not pin https://www.kandle.ie/wp-content/uploads/2026/09/Working-Document-of-the-National-Synodal-Assembly-on-17-October-2026.pdf."
+          "18/10/2026 Recipe Brain hub scan: proved GET 200 pdf 256000 bytes dated 17/10/2026. Do not pin https://www.kandle.ie/wp-content/uploads/2026/09/Working-Document-of-the-National-Synodal-Assembly-on-17-October-2026.pdf.",
+          "06/12/2026 (found via ChurchMedia): own site clonasleeparish.ie/newsletters-2026.html lists files/Newsletter_<d>_<Mon>_2026.pdf (newest 29 Nov on 06/12). kandle.ie card was stale. Change to newsletters-2027.html in January."
         ],
         "do_not": [
           "Do not pin a dated filename.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-10-18"
+        "recorded_date": "2026-12-06"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
@@ -40316,17 +40317,18 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/togher.json",
       "recipe": {
-        "start_url": "https://togherparish.com/wp-content/uploads/2026/11/bulletin-32nd-ord-a-8th-november-2026.pdf",
-        "site_type": "wordpress",
+        "start_url": "https://togherparish.com/parish-bulletins/",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "direct_download",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "13/11/2026 leftover FAILED: harvest saved the Armagh diocese card (parishID=66) and the old recipe pointed at Cork familyofparishes.ie/parishes/togher (notices, not this week's paper). Armagh Togher own-site listing /parish-bulletins/ link text 32nd Sunday in Ordinary Time (8th November). File https://togherparish.com/wp-content/uploads/2026/11/bulletin-32nd-ord-a-8th-november-2026.pdf GET 200 application/pdf 3148919 bytes magic %PDF-1.3. urllib Mozilla/5.0 HTTP/1.1 200 (harvest download UA). Full Chrome UA 403 on this host. One-page scan, no extractable PDF text. Freshness in_bulletin_week 08/11/2026. Pin wordpress + direct_download. Do not open the listing, familyofparishes.ie, or armagharchdiocese.org."
+          "13/11/2026 leftover FAILED: harvest saved the Armagh diocese card (parishID=66) and the old recipe pointed at Cork familyofparishes.ie/parishes/togher (notices, not this week's paper). Armagh Togher own-site listing /parish-bulletins/ link text 32nd Sunday in Ordinary Time (8th November). File https://togherparish.com/wp-content/uploads/2026/11/bulletin-32nd-ord-a-8th-november-2026.pdf GET 200 application/pdf 3148919 bytes magic %PDF-1.3. urllib Mozilla/5.0 HTTP/1.1 200 (harvest download UA). Full Chrome UA 403 on this host. One-page scan, no extractable PDF text. Freshness in_bulletin_week 08/11/2026. Pin wordpress + direct_download. Do not open the listing, familyofparishes.ie, or armagharchdiocese.org.",
+          "06/12/2026: was pinned to the 8 Nov PDF. /parish-bulletins/ lists bulletin-<liturgy>-<date>-2026.pdf newest first (fetch-check: newest 29 Nov on 06/12 \u2014 late, not broken). Scrape newest."
         ],
         "do_not": [
           "Do not pin bulletin-all-saints-a-1st-november-2026.pdf. 01/11 is not 08/11.",
@@ -40335,11 +40337,12 @@
           "Do not scrape https://www.armagharchdiocese.org/parishes/parish-details/.",
           "Do not use predicted_dated_pdf.",
           "Do not use http_scrape_newest_pdf \u2014 that can pick 1st November from the listing.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not pin a dated PDF as start_url."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-06"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "saved_wordpress",
       "host_profile": null,
       "has_extension_diagnosis": false,
