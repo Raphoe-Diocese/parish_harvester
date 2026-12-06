@@ -1,19 +1,41 @@
 {
+  "version": 2,
   "parish_key": "celbridge",
   "display_name": "Celbridge",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://celbridgeparish.ie",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "start_url": "https://celbridgeparish.ie/newsletter",
   "steps": [
     {
       "action": "goto",
-      "url": "https://celbridgeparish.ie"
+      "url": "https://celbridgeparish.ie/newsletter"
+    },
+    {
+      "action": "click",
+      "selector": "a[href*='/storage/v1/object/'][href*='.pdf']",
+      "pick_strategy": "newest_dated",
+      "fallback_selectors": [
+        "a:has-text('Download PDF')",
+        "a[href*='.pdf']"
+      ]
+    },
+    {
+      "action": "download",
+      "url_pattern": "*.pdf"
     }
   ],
-  "version": 1
+  "timeout_ms": 60000,
+  "total_timeout_s": 240,
+  "navigation_wait_until": "networkidle",
+  "recorded_date": "2026-12-06",
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "06/12/2026 (Frank found it by searching 'Celbridge bulletin'): celbridgeparish.ie/newsletter is a JavaScript app. In a browser it lists Supabase signed links named by date (december-6th-2026.pdf). The ?token= expires in ~7 days and changes per visit — never pin it; open the page in a browser each week."
+  ],
+  "do_not": [
+    "Do not pin a signed Supabase URL (token expires).",
+    "Do not query the site's Supabase API with its key."
+  ]
 }
