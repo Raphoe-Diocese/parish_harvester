@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47682716096
+# Deploy Parish Press to GitHub Pages — run 47702115631
 
-- Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_dispatch · branch main · commit 24e42668
-- Started: 2026-12-06T18:02:05Z · updated: 2026-12-06T18:04:15Z
+- Title: Problems tab: only parishes Claude is stuck on (parishes/needs_frank.…
+- Event: push · branch main · commit bf24be9d
+- Started: 2026-12-06T21:09:33Z · updated: 2026-12-06T21:11:36Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47682716096
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47702115631
 
 ## Jobs
 
