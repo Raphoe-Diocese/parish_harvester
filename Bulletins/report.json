@@ -8558,24 +8558,6 @@
       }
     },
     {
-      "parish": "dungannon",
-      "display_name": "Dungannon (Drumglass, Killyman & Tullyniskin)",
-      "url": "http://parishofdungannon.com",
-      "error": "Recipe replay failed: HTTP-scrape HTML listing http://parishofdungannon.com/ \u2014 no dated newsletter page matching ['parish-bulletin']",
-      "diagnosis": {
-        "total_timeout_s": 250,
-        "navigation_timeout_ms": 55000,
-        "observed_load_ms": null,
-        "recipe_timeout_ms": 45000,
-        "recipe_total_timeout_s": 120,
-        "step_count": 2,
-        "recipe_path": "parishes/recipes/armagh/dungannon.json",
-        "recipe_recorded_date": "2026-12-05",
-        "last_step_action": "print_to_pdf",
-        "failure_stage": "error"
-      }
-    },
-    {
       "parish": "magherafelt",
       "display_name": "Magherafelt",
       "url": "https://www.magherafeltparish.org",
@@ -14949,6 +14931,18 @@
       "bulletin_date": "2026-11-29",
       "bulletin_date_uk": "29/11/2026",
       "last_tested_at": "2026-12-06T20:11:23+00:00"
+    },
+    {
+      "parish": "dungannon",
+      "display_name": "Dungannon (Drumglass, Killyman & Tullyniskin)",
+      "url": "https://parishofdungannon.com/parish-bulletin--june---pentecost-sunday.html?a_id=860",
+      "reason": "date_behind_of_target",
+      "retry_strategy": "manual_review",
+      "error": "Stale bulletin rejected for mega PDF (bulletin date 2026-05-24, date_behind_of_target)",
+      "file": "dungannon.pdf",
+      "bulletin_date": "2026-05-24",
+      "bulletin_date_uk": "24/05/2026",
+      "last_tested_at": "2026-12-06T22:07:30+00:00"
     }
   ],
   "shared_bulletin_coverage": [
@@ -15224,10 +15218,10 @@
     "downloaded": 469,
     "html_links": 0,
     "skipped": 333,
-    "failed": 394,
-    "stale_rejected": 137
+    "failed": 393,
+    "stale_rejected": 138
   },
-  "last_patched_at": "2026-12-06T22:00:22+00:00",
+  "last_patched_at": "2026-12-06T22:07:30+00:00",
   "shared_download_aliases": [
     {
       "alias": "grangepark",
