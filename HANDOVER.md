@@ -301,6 +301,21 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 06/12/2026 20:30 — failing-parish fixes after the Sunday harvest
+
+- **Fixed and live-harvested 06/12:** Derriaghy (was pinned to a September image → `http_scrape_newest_images` on
+  ?page_id=262), Cong-Cross-the-Neale (wp-json found nothing new → scrape /elementor-23901/ for `.pdf`). Both
+  proved by fetch-check replay for 2026-12-06, then late pickup → ok. Count 463.
+- Melmount: cap 12 → 20 (Advent news page prints 17 pages); Derry late pickup dispatched 20:30.
+- Killorglin: Kerry page now lists `5th-December-2026.pdf`; `-2026.pdf` pattern added but the printed-date check
+  refuses it (not headed 06/12 — maybe not Killorglin's). Guard kept.
+- Dead ends: Woodford's own site (woodfordgalway.com/newsletter) last updated 30/08; Monasterboice now serves
+  GitHub a 1.7 KB challenge page; Dungannon's bulletin pages carry only a month ("parish-bulletin----december-").
+  Other Clonfert stale ones (Clontuskert, Fahy, Killimor, Lawrencetown, Lusmagh, Mullagh, Portumna) have no own site
+  found — diocese cards not updated.
+- Magherafelt: "Target crashed" twice (Sunday + Derry re-run) — not transient; page print too heavy. Next.
+- fetch-check `mode: replay` now targets this week's Sunday (or a `target: YYYY-MM-DD` line), not a fixed 29/11.
+
 ### 06/12/2026 18:10 — Sunday harvest report
 
 - Scheduled harvest 14:08 ✅, OCR 14:57 ✅. Deploy 15:37 failed with GitHub's "Deployment failed, try again later";
