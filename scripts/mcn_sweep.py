@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -60,6 +61,15 @@ def profile(church_id: int) -> dict | None:
         if any(h in k.lower() for h in _NAME_HINTS) and str(v).strip()
         and not k.lower().startswith("newsletter")
     }
+    # 06/12/2026 (Frank): the church's own website, for parishes we have no site for.
+    sites = []
+    for k, v in _flat_strings(payload):
+        u = str(v or "").strip()
+        if re.match(r"(?i)^(https?://|www\.)", u) and not re.search(
+            r"(?i)mcn\.live|mcnmedia|facebook|fb\.com|instagram|twitter|x\.com|youtube|youtu\.be|"
+            r"\.(png|jpe?g|gif|webp|svg|mp4|m3u8|pdf)(\?|$)|amazonaws|cloudfront|stripe|paypal|google\.com/maps", u
+        ) and u not in [x for _, x in sites]:
+            sites.append((k, u))
     url = mcn_newsletter_url_from_profile(payload)
     stated = mcn_newsletter_stated_date(payload)
     nl = payload.get("newsletter") if isinstance(payload.get("newsletter"), dict) else {}
@@ -67,6 +77,7 @@ def profile(church_id: int) -> dict | None:
         "id": church_id,
         "info": info,
         "newsletter_url": url,
+        "websites": sites[:6],
         "newsletter_title": str((nl or {}).get("newsLetterTitle") or (nl or {}).get("newsLetterName") or "")[:120],
         "stated_date": stated.isoformat() if stated else None,
     }
@@ -106,6 +117,12 @@ def main() -> int:
         name = r["info"].get("name") or r["info"].get("churchName") or next(iter(r["info"].values()), "")
         names = sorted({str(v) for k, v in r["info"].items() if k.split(".")[-1].lower() in ("churchname", "town", "countyname", "slug", "parishname", "dioceseName".lower()) and str(v).strip()})
         print(f"NL {r['id']} | {r.get('stated_date')} | {r.get('newsletter_title')} | {' / '.join(names)[:200]}")
+    with_web = [r for r in rows if r.get("websites")]
+    print(f"WEBSITES profiles_with_site={len(with_web)}")
+    for r in with_web:
+        names = sorted({str(v) for k, v in r["info"].items() if k.split(".")[-1].lower() in ("churchname", "town", "countyname", "parishname", "diocesename") and str(v).strip()})
+        sites = " ; ".join(f"{k}={u}" for k, u in r["websites"])
+        print(f"WEB {r['id']} | {' / '.join(names)[:160]} | {sites}")
     return 0
 
 
