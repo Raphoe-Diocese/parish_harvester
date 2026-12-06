@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-05",
-  "target_date": "2026-11-29",
+  "generated_at": "2026-12-06",
+  "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 477,
+    "downloaded": 76,
     "html_links": 0,
     "skipped": 334,
     "failed": 383,
-    "stale_rejected": 139
+    "stale_rejected": 540
   },
   "action_counts": {
     "ok": 565,
-    "investigate": 32,
-    "skip": 706,
+    "investigate": 33,
+    "skip": 705,
     "mark_inactive": 13,
     "retrain_image": 1
   },
@@ -10810,17 +10810,18 @@
       "diocese": "cloyne",
       "recipe_file": "parishes/recipes/cloyne/charleville.json",
       "recipe": {
-        "start_url": "https://charlevilleparish.ie/download/8th-november-2026/8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc?wpdmdl=6240",
-        "site_type": "wordpress",
+        "start_url": "https://charlevilleparish.ie/newsletters-2026/",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "direct_download",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "13/11/2026 leftover: harvest saved the Cloyne diocese card. Own-site WPDM pack 6240 is 8th November 2026. GET 200 application/msword 293888 bytes OLE magic D0 CF 11 E0. Content-Disposition filename 8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc. File text: THIRTY SECOND SUNDAY IN ORDINARY TIME 8TH NOVEMBER 2026 HOLY CROSS CHURCH, CHARLEVILLE. Freshness in_bulletin_week 08/11/2026. WPDM serves the same bytes for /download/8th-november-2026/?wpdmdl=6240; the .doc path is that filename so harvest treats it as a Word file. Pin wordpress + direct_download. Do not open /newsletters-2026/ or cloynediocese.ie."
+          "13/11/2026 leftover: harvest saved the Cloyne diocese card. Own-site WPDM pack 6240 is 8th November 2026. GET 200 application/msword 293888 bytes OLE magic D0 CF 11 E0. Content-Disposition filename 8th-November-2026-CHARLEVILLE-PARISH-NEWSLETTER.doc. File text: THIRTY SECOND SUNDAY IN ORDINARY TIME 8TH NOVEMBER 2026 HOLY CROSS CHURCH, CHARLEVILLE. Freshness in_bulletin_week 08/11/2026. WPDM serves the same bytes for /download/8th-november-2026/?wpdmdl=6240; the .doc path is that filename so harvest treats it as a Word file. Pin wordpress + direct_download. Do not open /newsletters-2026/ or cloynediocese.ie.",
+          "05/12/2026: was pinned to the 8th November WPDM pack (stuck). /newsletters-2026/ lists each week as a Download Manager card (title '29th November 2026', ?wpdmdl=<id> link in the button); the scraper now reads those cards and converts the Word .doc. JANUARY 2027: the page will be /newsletters-2027/ \u2014 update start_url."
         ],
         "do_not": [
           "Do not pin wpdmdl=6241 / 15th-november-2026 \u2014 that is 15/11/2026 (grace-fresh, not 08/11).",
@@ -10830,9 +10831,9 @@
           "Do not use predicted_dated_pdf.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-05"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -13102,18 +13103,21 @@
       "diocese": "tuam",
       "recipe_file": "parishes/recipes/tuam/congcrosstheneale.json",
       "recipe": {
-        "start_url": "https://www.tuamarchdiocese.org/parish-details/?page=ddb_parish_details&parishID=13",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://congcrossnealeparish.com/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "direct_download",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
+        "operator_notes": [
+          "05/12/2026: the parish site's newsletter page (linked as 'Download the latest parish newsletter') lists every weekly PDF back to 2023, newest first (6th-December-2026.pdf, 29th-Nov-Adv-1.pdf). Only newsletter PDFs on the page, so href '.pdf'. Scrape; do not pin.",
+          "05/12/2026 later: the newsletter page is huge (every PDF since 2023) and the harvester's plain GET timed out, so replay fell to a browser pick of 11th-October. The WordPress media library (/wp-json/wp/v2/media) lists only the weekly PDFs with upload dates (6th-December-2026.pdf uploaded 04/12). Read the media library."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-05"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -13121,8 +13125,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG."
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "conna",
@@ -15568,29 +15572,24 @@
       "diocese": "killaloe",
       "recipe_file": "parishes/recipes/killaloe/doonbeg.json",
       "recipe": {
-        "start_url": "https://irp.cdn-website.com/8e819f4b/files/uploaded/2026_11_08+Newsletter.pdf",
-        "site_type": "wordpress",
+        "start_url": "https://www.doonbegparish.com/churches",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "direct_download",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
           "13/11/2026: predicted_dated_pdf urllib miss on 2026_11_08+Newsletter.pdf for 08/11/2026. This cloud GET 200 application/pdf 256842 bytes magic %PDF-1.7. rewrite_date_url does not change 2026_11_01 into 2026_11_08. Do not use predicted. Browser goto/download of the pinned PDF.",
-          "08/11/2026: Listing /churches shows both files."
+          "08/11/2026: Listing /churches shows both files.",
+          "05/12/2026: was pinned to 2026_11_08+Newsletter.pdf so it could never move on. /churches lists each week's YYYY_MM_DD+Newsletter.pdf (06/12 up on 05/12). Scrape the listing; do not pin."
         ],
-        "do_not": [
-          "Do not use predicted_dated_pdf \u2014 urllib misses the CDN file and rewrite leaves 2026_11_01 unchanged.",
-          "Do not keep 2026_11_01+Newsletter.pdf.",
-          "Do not scrape killaloediocese.ie/parish/doonbeg-killard/.",
-          "Do not use wp-json media on the diocese card.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-11-13"
+        "do_not": [],
+        "recorded_date": "2026-12-05"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -17144,8 +17143,8 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/dungannon.json",
       "recipe": {
-        "start_url": "https://parishofdungannon.com/parish-bulletin----november-.html?a_id=903",
-        "site_type": "wordpress",
+        "start_url": "http://parishofdungannon.com/",
+        "site_type": "http_scrape_newest_html",
         "playbook_type": "html_text_bulletin",
         "status": "active",
         "skip": false,
@@ -17154,7 +17153,8 @@
         "click_count": 0,
         "has_terminal": true,
         "operator_notes": [
-          "13/11/2026 leftover: harvest saved the Armagh diocese card. Own-site post Parish Bulletin 8 & 15 November 2026, a_id=903, published 06/11/2026. GET 200 text/html. Page title Parish Bulletin 8 & 15 November 2026. Sheet images on the page: imagews id=1448 front page reads Sunday 8 November & Sunday 15 November 2026, Parish of Dungannon, Drumglass, Killyman & Tullyniskin. Further pages 1450-1452 are the rest of this fortnightly sheet (Mass times, November List of the Dead). Decorative imagews id=1443 is only a Parish Bulletin graphic, not the dated sheet. Pin wordpress + print_to_pdf skip_listing_nav of a_id=903 so the images print. Do not open Bulletin.html listing or armagharchdiocese.org."
+          "13/11/2026 leftover: harvest saved the Armagh diocese card. Own-site post Parish Bulletin 8 & 15 November 2026, a_id=903, published 06/11/2026. GET 200 text/html. Page title Parish Bulletin 8 & 15 November 2026. Sheet images on the page: imagews id=1448 front page reads Sunday 8 November & Sunday 15 November 2026, Parish of Dungannon, Drumglass, Killyman & Tullyniskin. Further pages 1450-1452 are the rest of this fortnightly sheet (Mass times, November List of the Dead). Decorative imagews id=1443 is only a Parish Bulletin graphic, not the dated sheet. Pin wordpress + print_to_pdf skip_listing_nav of a_id=903 so the images print. Do not open Bulletin.html listing or armagharchdiocese.org.",
+          "05/12/2026: was pinned to a_id=903 (8 & 15 November). The home page lists each post 'Parish Bulletin 22 & 29 November 2026' (URL has no date, a_id=904/905\u2026); the post picker now reads the link text, a two-Sunday paper counting from its first Sunday. Print the newest; do not pin."
         ],
         "do_not": [
           "Do not set start_url to http://parishofdungannon.com or Bulletin.html \u2014 that listing also has 23 October.",
@@ -17165,9 +17165,9 @@
           "Do not remove skip_listing_nav.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-05"
       },
-      "bulletin_format": "print_to_pdf",
+      "bulletin_format": "html",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -19858,9 +19858,9 @@
       "diocese": "down_and_connor",
       "recipe_file": "parishes/recipes/down_and_connor/glenariffeparish.json",
       "recipe": {
-        "start_url": "https://glenariffeparish.org/",
+        "start_url": "https://glenariffeparish.org/whats-on",
         "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "pdf_download_list",
+        "playbook_type": "direct_download",
         "status": "",
         "skip": false,
         "placeholder": false,
@@ -19868,14 +19868,15 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "10/11/2026: THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf in /2026/11/ GET 206 application/pdf 372416 bytes %PDF-1.7. Scrape the site. Do not pin the Sunday name. The October All Saints file is older."
+          "10/11/2026: THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf in /2026/11/ GET 206 application/pdf 372416 bytes %PDF-1.7. Scrape the site. Do not pin the Sunday name. The October All Saints file is older.",
+          "05/12/2026: the home page has no PDF links; the Bulletin menu item is /whats-on, listing each week's PDF named by the liturgical Sunday (THIRTY-THIRD-SUNDAY-OF-THE-YEAR.pdf = 15/11). 'Sunday of the Year' is now read as 'in Ordinary Time'."
         ],
         "do_not": [
           "Do not pin THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf or Feast-of-All-Saints.pdf.",
           "Do not pick GDPR, Gift Aid, or Novena-Prayers PDFs over the weekly bulletin.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-10"
+        "recorded_date": "2026-12-05"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
@@ -28982,8 +28983,8 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/magherafelt.json",
       "recipe": {
-        "start_url": "https://www.magherafeltparish.org/bulletin-8th-of-november-2026/",
-        "site_type": "wordpress",
+        "start_url": "https://www.magherafeltparish.org/category/bulletin/",
+        "site_type": "http_scrape_newest_html",
         "playbook_type": "html_text_bulletin",
         "status": "active",
         "skip": false,
@@ -28993,7 +28994,8 @@
         "has_terminal": true,
         "operator_notes": [
           "13/11/2026 leftover harvest: Page.goto net::ERR_HTTP2_PROTOCOL_ERROR on /bulletin-8th-of-november-2026/. This cloud GET 200 text/html 59910 bytes HTTP/1.1 Mozilla/5.0 and curl/8.5.0. Title Bulletin 8th of November 2026. Body: Masses Saturday Vigil 6.15pm Magherafelt; Sunday 9am Castledawson, 11.30am Magherafelt. Anniversaries Sat. 7 Nov. and Sun. 8 Nov. No PDF in the post. http_first: urllib short UA then print_to_pdf from fetched HTML. Do not Playwright goto (Chromium HTTP2).",
-          "13/11/2026 leftover: harvest saved the Armagh diocese card. wp-json/HTML post Bulletin 8th of November 2026. GET 200 text/html on /bulletin-8th-of-november-2026/. Title Bulletin 8th of November 2026. Body: Masses Saturday Vigil 6.15pm Magherafelt; Sunday 9am Castledawson, 11.30am Magherafelt. Anniversaries Sat. 7 Nov. and Sun. 8 Nov. No PDF in the post. Pin wordpress + print_to_pdf skip_listing_nav. Do not open the homepage or armagharchdiocese.org."
+          "13/11/2026 leftover: harvest saved the Armagh diocese card. wp-json/HTML post Bulletin 8th of November 2026. GET 200 text/html on /bulletin-8th-of-november-2026/. Title Bulletin 8th of November 2026. Body: Masses Saturday Vigil 6.15pm Magherafelt; Sunday 9am Castledawson, 11.30am Magherafelt. Anniversaries Sat. 7 Nov. and Sun. 8 Nov. No PDF in the post. Pin wordpress + print_to_pdf skip_listing_nav. Do not open the homepage or armagharchdiocese.org.",
+          "05/12/2026: was pinned to /bulletin-8th-of-november-2026/ (stuck). The home page and /category/bulletin/ list each week's post bulletin-<Nth>-of-<month>-<year>/ (29th up on 05/12). Print the newest post; do not pin."
         ],
         "do_not": [
           "Do not set start_url to https://www.magherafeltparish.org \u2014 that is the homepage, not this week's post.",
@@ -29005,9 +29007,9 @@
           "Do not pin a different week's post.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-05"
       },
-      "bulletin_format": "print_to_pdf",
+      "bulletin_format": "html",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -31024,17 +31026,18 @@
       "diocese": "dromore",
       "recipe_file": "parishes/recipes/dromore/moyraverty.json",
       "recipe": {
-        "start_url": "https://www.stanthonyscraigavon.org/_files/ugd/a352bf_d2b0e355c1804e3c911420345dd28207.pdf",
-        "site_type": "wordpress",
+        "start_url": "https://www.stanthonyscraigavon.org/moyravertyparish",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "direct_download",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "13/11/2026 leftover FAILED: harvest saved the Dromore diocese card. Live twin https://www.stanthonyscraigavon.org/moyravertyparish (moyravertyparish.com redirects here). Archive link text 8th November 2026 is https://www.stanthonyscraigavon.org/_files/ugd/a352bf_d2b0e355c1804e3c911420345dd28207.pdf Mozilla/5.0 GET 200 application/pdf 168264 bytes magic %PDF-1.4 Last-Modified Thu 12/11/2026 13:33:09 GMT. PDF text SUNDAY 8 NOVEMBER 2026 THIRTY-SECOND SUNDAY IN ORDINARY TIME. Collections named Moyraverty Parish and Seagoe Parish. Sunday 15th November 2026 in the notes is a Warrenpoint remembrance service, not next week's paper. Pin wordpress + direct_download. Seagoe is the same file \u2014 harvest once here. Do not pin the featured Bulletin 8th November 2026 button a352bf_ec73f0cc2f09497c9e8b00c82f78527a.pdf \u2014 that file Last-Modified 17/10/2026 and PDF text is October."
+          "13/11/2026 leftover FAILED: harvest saved the Dromore diocese card. Live twin https://www.stanthonyscraigavon.org/moyravertyparish (moyravertyparish.com redirects here). Archive link text 8th November 2026 is https://www.stanthonyscraigavon.org/_files/ugd/a352bf_d2b0e355c1804e3c911420345dd28207.pdf Mozilla/5.0 GET 200 application/pdf 168264 bytes magic %PDF-1.4 Last-Modified Thu 12/11/2026 13:33:09 GMT. PDF text SUNDAY 8 NOVEMBER 2026 THIRTY-SECOND SUNDAY IN ORDINARY TIME. Collections named Moyraverty Parish and Seagoe Parish. Sunday 15th November 2026 in the notes is a Warrenpoint remembrance service, not next week's paper. Pin wordpress + direct_download. Seagoe is the same file \u2014 harvest once here. Do not pin the featured Bulletin 8th November 2026 button a352bf_ec73f0cc2f09497c9e8b00c82f78527a.pdf \u2014 that file Last-Modified 17/10/2026 and PDF text is October.",
+          "05/12/2026: was pinned to one ugd PDF (8th November). The Moyraverty page on stanthonyscraigavon.org lists each week's ugd PDF with a dated label; the scraper reads the labels (dry run picked 22/11). Scrape; do not pin."
         ],
         "do_not": [
           "Do not pin a352bf_ec73f0cc2f09497c9e8b00c82f78527a.pdf \u2014 button label says 8th November 2026 but the PDF is October.",
@@ -31043,9 +31046,9 @@
           "Do not use predicted_dated_pdf.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-05"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
