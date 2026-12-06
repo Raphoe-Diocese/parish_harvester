@@ -1,10 +1,10 @@
-# Run tests — run 47693077616
+# Run tests — run 47693454018
 
-- Title: fetch-check: scrape traces for Cong, Killorglin, Dungannon, Monasterb…
-- Event: push · branch main · commit 80ed3c21
-- Started: 2026-12-06T19:42:23Z · updated: 2026-12-06T19:45:14Z
+- Title: Cong-Cross-the-Neale: scrape the newsletters page; Killorglin: accept…
+- Event: push · branch main · commit 5471b808
+- Started: 2026-12-06T19:46:08Z · updated: 2026-12-06T19:48:51Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47693077616
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47693454018
 
 ## Jobs
 
