@@ -1,17 +1,14 @@
-# Run tests — run 47692867907
+# Run tests — run 47693077616
 
-- Title: fetch-check: links for failing parishes [06/12]
-- Event: push · branch main · commit 6876195c
-- Started: 2026-12-06T19:40:20Z · updated: 2026-12-06T19:42:27Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47692867907
+- Title: fetch-check: scrape traces for Cong, Killorglin, Dungannon, Monasterb…
+- Event: push · branch main · commit 80ed3c21
+- Started: 2026-12-06T19:42:23Z · updated: 2026-12-06T19:45:14Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47693077616
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/setup-python@v6': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
