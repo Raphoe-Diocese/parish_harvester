@@ -301,6 +301,23 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 06/12/2026 18:10 — Sunday harvest report
+
+- Scheduled harvest 14:08 ✅, OCR 14:57 ✅. Deploy 15:37 failed with GitHub's "Deployment failed, try again later";
+  re-dispatched 18:02 ✅ (live checked).
+- **454 ok at the Sunday run** (last Sunday's same run ≈382; 475 was last week after Mon/Tue late pickups).
+  Stale 138 (many Sunday-afternoon posters), replay failed 26.
+- 05/12 fixes: doonbeg, moyraverty, charleville (.doc via WPDM), glenariffe, faughart, ardlea, confey, rathdrum ✅.
+  Still failing: congcrosstheneale (wp-json found no new PDF), dungannon (no "parish-bulletin" post found),
+  magherafelt (browser crash — transient), monasterboice (yearless "6-december" slug not dated), melmount (17 pages
+  > 12 cap — check whether a Christmas supplement before raising), killorglin (Kerry archive has no 06/12 PDF yet),
+  derriaghy (image + net error), stmarysbelfast (bad SSL cert), ederney (403 from GitHub).
+- Clonfert: only 4/24 ok — diocese-card PDFs still dated 29/11 at 14:00. Late pickup for clonfert_diocese +
+  derry_diocese dispatched 18:05 (run 47682949277). Portumna page says "Latest bulletin we have: 29/11/2026" (honest).
+- **Regression fixed:** the 06/12 05:44 parish scan switched the Achonry duplicate of Cloghan-Banagher back on
+  (no evidence row → "no_evidence"). `_unskip_recipe` now never re-enables `duplicate_of` recipes; copy re-skipped.
+- Live: archive links present (Raphoe, Clonfert, Dublin, Down & Connor, Ardara); home Christmas banner says 303 parishes.
+
 ### 06/12/2026 00:20 — mailing list finder running; wording; website safety draft
 
 - Frank approved the Apps Script (setupEmailIn logged "Ready"). Outreach.gs + updated EmailIn.gs are in the project.
