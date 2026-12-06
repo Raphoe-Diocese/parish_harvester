@@ -12,7 +12,7 @@
   "max_bulletin_pages": 8,
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-10-29",
+  "recorded_date": "2026-12-06",
   "steps": [
     {
       "action": "goto",
@@ -20,20 +20,24 @@
     }
   ],
   "operator_notes": [
-    "29/10/2026: listing newsletters-2026.html has DD.MM.YYYY.pdf at top — 25.10.2026.pdf proved on page. Scrape newest. Do not pin dated name.",
-    "Old recipe pinned 04.10.2026.pdf and wrongly used html_text_bulletin."
+    "29/10/2026: listing newsletters-2026.html has DD.MM.YYYY.pdf at top \u2014 25.10.2026.pdf proved on page. Scrape newest. Do not pin dated name.",
+    "Old recipe pinned 04.10.2026.pdf and wrongly used html_text_bulletin.",
+    "06/12/2026 Parish scan: proved pdf dated 06/12/2026. Do not pin https://www.cloghanbanagherparish.ie/06.12.2026.pdf."
   ],
   "do_not": [
     "Do not pin 25.10.2026.pdf or 04.10.2026.pdf.",
     "Do not harvest Accounts 2025 PDFs.",
-    "Do not print the listing page as the bulletin."
+    "Do not print the listing page as the bulletin.",
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook.",
+    "Do not rescrape the homepage when the permanent newsletter link is stale."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
   },
-  "status": "inactive",
-  "skip": true,
+  "status": "active",
+  "skip": false,
   "duplicate_of": "cloghanbanagher",
-  "reason": "Cloghan-Banagher (Gallen & Reynagh) is in Ardagh and Clonmacnoise, not Achonry. Harvested once under ardagh/cloghanbanagher (02/12/2026, GAMEPLAN E7)."
+  "playbook_type": "direct_download"
 }
