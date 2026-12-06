@@ -188,12 +188,17 @@ def main() -> int:
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
         from harvester.replay import replay_recipe
         from harvester.fetcher import _is_real_pdf
+        m_t = re.search(r"^target:\s*(\d{4}-\d{2}-\d{2})\s*$", text, re.M)
+        today = _d.today()
+        sunday = today - __import__("datetime").timedelta(days=(today.weekday() + 1) % 7)
+        target = _d.fromisoformat(m_t.group(1)) if m_t else sunday  # default: this week's Sunday
+        print(f"replay target {target}")
         for rel in [ln.strip() for ln in text.splitlines() if ln.strip().startswith("parishes/recipes/")]:
             with tempfile.TemporaryDirectory() as td:
                 dest = Path(td) / "out.pdf"
                 try:
                     got = asyncio.run(replay_recipe(recipe_path=Path(rel), dest=dest, browser=None,
-                                                    target_url=None, target_date=_d(2026, 11, 29)))
+                                                    target_url=None, target_date=target))
                     rp = Path(got[0])
                     size = rp.stat().st_size if rp.exists() else 0
                     print(f"### {rel}\n- replay -> {got[1]} {got[2]} {size:,} bytes (dest {dest.stat().st_size if dest.exists() else 0:,})")

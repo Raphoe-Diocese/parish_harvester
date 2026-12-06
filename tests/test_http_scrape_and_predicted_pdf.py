@@ -2417,7 +2417,7 @@ class HarvestMissRecipeTests(unittest.TestCase):
             # The 14/09 file Parish-Bulletin-30082026-3.pdf was the old misnamed row.
             "down_and_connor/st-colmcilles.json": "Parish-Bulletin-25th-October-2026.pdf",
             # 14/09 trainer push pinned the -724x1024 thumbnail of this file.
-            "down_and_connor/derriaghycatholicparish.json": "Bulletin_23rd_Sun_OT_A",
+            "down_and_connor/derriaghycatholicparish.json": "Derriaghy_Bulletin_6_Dec",
             "down_and_connor/holyrosaryparishbelfast.json": "a46a59_3a22af7b525a4c7bb2b1b2f0a3c706b2.pdf",
         }
         for rel, needle in cases.items():
