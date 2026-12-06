@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -67,9 +68,21 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             return {"name": ch.get("name"), "slug": slug, "error": type(exc).__name__}
         data = payload.get("data") if isinstance(payload.get("data"), dict) else {}
+        # 06/12/2026 (Frank): also the parish's own website — many parishes we have
+        # no website for stream on ChurchMedia, and the About lists their site.
+        sites = []
+        for k, v in data.items():
+            for u in ([v] if isinstance(v, str) else v if isinstance(v, list) else []):
+                u = str(u or "").strip()
+                if re.match(r"(?i)^(https?://|www\.)", u) and not re.search(
+                    r"(?i)churchmedia|facebook|fb\.com|instagram|twitter|x\.com|youtube|youtu\.be|"
+                    r"\.(png|jpe?g|gif|webp|svg|mp4|m3u8)(\?|$)|amazonaws|cloudfront|stripe|paypal", u
+                ):
+                    sites.append((k, u))
         return {
             "name": data.get("name") or ch.get("name"),
             "slug": slug,
+            "websites": sites[:6],
             "newsletter_url": churchmedia_newsletter_url_from_about(payload),
             "place": " / ".join(str(data.get(k)) for k in ("town", "city", "county", "address", "location") if data.get(k))[:120],
             "about_keys": sorted(data)[:40],
@@ -84,6 +97,11 @@ def main() -> int:
         print("ABOUT-FIELDS", rows[0].get("about_keys"))
     for r in sorted(with_nl, key=lambda r: str(r.get("name"))):
         print(f"NL {r['slug']} | {r.get('name')} | {r.get('place')} | {r['newsletter_url']}")
+    with_web = [r for r in rows if r.get("websites")]
+    print(f"WEBSITES channels_with_site={len(with_web)}")
+    for r in sorted(with_web, key=lambda r: str(r.get("name"))):
+        sites = " ; ".join(f"{k}={u}" for k, u in r["websites"])
+        print(f"WEB {r['slug']} | {r.get('name')} | {r.get('place')} | {sites}")
     return 0
 
 
