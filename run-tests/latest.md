@@ -1,10 +1,10 @@
-# Run tests — run 47938144576
+# Run tests — run 47938707099
 
-- Title: Track the Parish Trainer trusted-click regression test
-- Event: push · branch main · commit bcc8e1da
-- Started: 2026-12-07T22:49:37Z · updated: 2026-12-07T22:52:06Z
+- Title: Run the 6 December harvest after the source fixes
+- Event: push · branch main · commit 2fb107eb
+- Started: 2026-12-07T22:52:53Z · updated: 2026-12-07T22:55:22Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47938144576
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47938707099
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47938144576) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47938707099) for details.
