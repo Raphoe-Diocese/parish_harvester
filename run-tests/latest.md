@@ -1,15 +1,15 @@
-# Run tests — run 47732271240
+# Run tests — run 47732413367
 
-- Title: fetch-check: grep Ardara/Carrick/Newtown Killea for 06/12 [07/12 Raphoe]
-- Event: push · branch main · commit 861e002e
-- Started: 2026-12-07T01:56:44Z · updated: 2026-12-07T01:58:26Z
+- Title: HANDOVER section 0: full handover of 07/12/2026 for the colleague tak…
+- Event: push · branch main · commit b8c84dfb
+- Started: 2026-12-07T01:58:09Z · updated: 2026-12-07T02:01:00Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47732271240
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47732413367
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
