@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Christmas line on diocese pages (Frank 2026-12-07)
+
+- [ ] 2026-12-07 · The home page's dark-red Christmas line also at the top of each diocese page: "Christmas 2026 in <diocese>: Mass times & parish events from N parishes →" linking /christmas/<diocese>/ (`scripts/enrich_site._add_diocese_banners`, deploy). Check live on Raphoe.
+
 ## Hero v2 (Frank 2026-12-07 17:00)
 
 - [ ] 2026-12-07 · Photo full width; buttons on the photo: "Get the <diocese> newsletters by email every Sunday" (sign-up dioceses; parish pages link to their diocese box) and "Read the text version" (#panel-ocr); licence credit moved to the foot of the page; "Free." removed from the sign-up box. Check live on Raphoe + a parish page, phone and desktop.
