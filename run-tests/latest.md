@@ -1,10 +1,10 @@
-# Run tests — run 47859747098
+# Run tests — run 47861940866
 
-- Title: Handover log: Gmail filter, send-as and Apps Script updated for paris…
-- Event: push · branch main · commit b2012fa0
-- Started: 2026-12-07T15:54:14Z · updated: 2026-12-07T15:56:47Z
+- Title: GAMEPLAN: weekly reader email restart plan (Raphoe first, per-diocese…
+- Event: push · branch main · commit 76f381b4
+- Started: 2026-12-07T16:04:56Z · updated: 2026-12-07T16:07:31Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47859747098
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47861940866
 
 ## Jobs
 
