@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Christmas Mass timetables (2026-12-07)
+
+- [ ] 2026-12-07 · Recheck both public Christmas tables after deploy. The shared extractor has regression tests for the Milford/Rathmullan church-first schedule and the Tawnawilly day-first schedule that spans OCR paragraphs. Check Kerrykeel at 09:30 Christmas Day and Donegal Town at 21:00 Christmas Eve in the right columns.
+
 ## Archive links (Frank 2026-12-05)
 
 - [x] 2026-12-05 · **Live-proved 05/12/2026 14:55** (deploy: 'Archive links: 475 pages'; parishpress.ie/dioceses/raphoe/ and /parishes/raphoe/ardara.html show the top 'Past weeks/Past newsletters (archive)' button + box; the Ardara folder opens signed-out with its PDF and Download). Frank said yes; all 26 diocese folders shared view-only by the archive job. Each diocese page ("Past weeks — the archive") and each parish page ("Past newsletters") links its Google Drive archive folder. Built in `scripts/enrich_site.py` (`add_archive_links`) from `parishes/drive_archive_folders.json` (written by `archive-to-drive.yml`: 26 diocese + 447 parish folders). **Links show only for folders that open without signing in — 0 of 26 today.** Waits on Frank's sharing decision (diocese folders only; not "Technical data"). Then check a diocese and a parish page live. (This surfaces the Drive archive; the parked removal of the old `bulletins/` archive page in AGENTS.md is a different thing.)

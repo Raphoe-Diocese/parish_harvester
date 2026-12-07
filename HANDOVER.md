@@ -405,6 +405,11 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 — Christmas Mass timetable extraction
+
+The shared Christmas page builder keeps named venues with their printed day and time, including schedules split across OCR paragraphs. Regression tests cover Milford/Rathmullan and Tawnawilly in both generated tables. See the [website backlog](docs/WEBSITE_OCR_BACKLOG.md#christmas-mass-timetables-2026-12-07) for the live checks.
+
+
 ### 07/12/2026 — false 'missing' bulletins (Raphoe first)
 
 Frank: ~8 Raphoe parishes showed missing for 06/12 but 6 had this week's paper. Live page showed 7 missing

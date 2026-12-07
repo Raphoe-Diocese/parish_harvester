@@ -190,6 +190,76 @@ def _cut_after_last_time(segment: str) -> str:
     return (segment[:end] + tail_text).strip(" ,–—-:&")
 
 
+# A structured Mass schedule can be grouped by venue or by day. Parse its
+# labels and times together rather than inferring a venue from the tail of
+# a time span. Only take this path under an explicit Christmas Mass heading.
+_MASS_SCHEDULE = re.compile(
+    r"\bchristmas(?:\s+20\d{2})?\s+mass(?:es)?\s+(?:times|schedule)\b\s*[:–—-]?", re.I
+)
+_SCHEDULE_DAY = re.compile(r"christmas\s+(eve|day|morning)\s*:", re.I)
+_VENUE_WORD = r"(?:[A-ZÀ-Þ][^\W\d_]*(?:[’'’-][^\W\d_]+)*|of|the|and)"
+_VENUE = re.compile(rf"(?P<name>{_VENUE_WORD}\.?(?:(?:, ?| ){_VENUE_WORD}){{0,8}})\s*:")
+_TIME_JOIN = re.compile(r"\s*(?:&|and|,)\s*", re.I)
+_MASS_NOTE = re.compile(r"\s*[-–—]\s*(?:children[’']s|vigil|family)\s+mass\b", re.I)
+
+
+def _labelled_schedule(paras: list[str]) -> dict[str, list[str]] | None:
+    for i, para in enumerate(paras):
+        heading = _MASS_SCHEDULE.search(para)
+        if not heading:
+            continue
+        # OCR sometimes starts a new paragraph mid-schedule. Only consume
+        # consecutive timetable tokens; a notice or sentence ends the block.
+        rest = " ".join([para[heading.end():], *paras[i + 1:i + 9]]).lstrip()
+        venue_first = _SCHEDULE_DAY.match(rest) is None
+        out: dict[str, list[str]] = {"eve": [], "day": []}
+        venues: set[str] = set()
+        venue = day = None
+        while rest:
+            mark = _SCHEDULE_DAY.match(rest)
+            if mark:
+                day = "eve" if mark[1].lower() == "eve" else "day"
+                rest = rest[mark.end():].lstrip()
+                if not venue_first:
+                    venue = None
+            else:
+                label = _VENUE.match(rest)
+                if not label:
+                    break
+                name = label["name"]
+                if _NOT_TIMETABLE.search(name) or _DAY_MARK.search(name):
+                    break
+                venue = name
+                rest = rest[label.end():].lstrip()
+                if venue_first:
+                    day = None
+                    continue
+            if not (venue and day):
+                if mark and not venue_first:
+                    continue
+                break
+            first = _CLOCK.match(rest)
+            if not first:
+                break
+            end = first.end()
+            while (join := _TIME_JOIN.match(rest, end)) and (time := _CLOCK.match(rest, join.end())):
+                end = time.end()
+            clocks = rest[:end].rstrip(".")
+            rest = rest[end:]
+            if note := _MASS_NOTE.match(rest):
+                rest = rest[note.end():]
+            rest = rest.lstrip(" .;")
+            entry = f"{venue}: {clocks}"
+            if entry not in out[day]:
+                out[day].append(entry)
+            venues.add(venue)
+            if not venue_first:
+                venue = None
+        if len(venues) >= 2 and out["eve"] and out["day"]:
+            return out
+    return None
+
+
 def christmas_mass_times(page_html: str) -> dict[str, list[str]]:
     """{"eve": [...], "day": [...]}: the printed Christmas Eve and Christmas
     Day Mass time lines of one newsletter, as printed (churches kept).
@@ -201,6 +271,8 @@ def christmas_mass_times(page_html: str) -> dict[str, list[str]]:
     out: dict[str, list[str]] = {"eve": [], "day": []}
     seen: set[str] = set()
     paras = _paragraphs(page_html)
+    if labelled := _labelled_schedule(paras):
+        return labelled
     merged: list[str] = []
     i = 0
     while i < len(paras):

@@ -129,3 +129,70 @@ def test_mass_times_table_on_diocese_page(tmp_path):
     assert "<strong>6pm</strong> Enniskeane" in page
     assert 'data-label="Christmas Day"' in page
     assert "Christmas Eve and Christmas Day Masses" in page
+
+
+# Schedule structure from the 6 December Milford/Rathmullan and Tawnawilly
+# OCR pages. The two formats put the church label on opposite sides of the
+# day heading.
+MILFORD = """<p>Christmas 2026 Masses Times
+St Joseph’s Church, Rathmullan: Christmas Eve: 4:00pm &amp; 8:00pm. Christmas Day: 9:00am.
+St Peter’s Church, Milford: Christmas Eve: 4:00pm &amp; 8:00pm. Christmas Day: 11:00am.
+St Catherine's Church, Oughterlin: Christmas Day: 11:00am.
+Our Lady of Lourdes Church, Kerrykeel: Christmas Eve: 6:00pm. Christmas Day: 9:30am.
+Star of The Sea Church, Glenvar: Christmas Eve: 6:00pm. Please note: there is a collection at 2pm.</p>"""
+
+TAWNAWILLY = """<p>Christmas Mass Times Christmas Eve: Clar: 6:30pm - Children’s Mass.</p>
+<p>Donegal Town: 9:00pm - Vigil Mass Christmas Day: Clar: 10:00am Donegal Town: 11:30am
+SVPSt. Agatha's Conference will hold its appeal.</p><p>Christmas collection at 1pm.</p>"""
+
+MILFORD_TIMES = {
+    "eve": [
+        "St Joseph’s Church, Rathmullan: 4:00pm & 8:00pm",
+        "St Peter’s Church, Milford: 4:00pm & 8:00pm",
+        "Our Lady of Lourdes Church, Kerrykeel: 6:00pm",
+        "Star of The Sea Church, Glenvar: 6:00pm",
+    ],
+    "day": [
+        "St Joseph’s Church, Rathmullan: 9:00am",
+        "St Peter’s Church, Milford: 11:00am",
+        "St Catherine's Church, Oughterlin: 11:00am",
+        "Our Lady of Lourdes Church, Kerrykeel: 9:30am",
+    ],
+}
+TAWNAWILLY_TIMES = {
+    "eve": ["Clar: 6:30pm", "Donegal Town: 9:00pm"],
+    "day": ["Clar: 10:00am", "Donegal Town: 11:30am"],
+}
+
+
+def test_church_first_keeps_identical_times_at_different_venues():
+    assert mod.christmas_mass_times(MILFORD) == MILFORD_TIMES
+
+
+def test_day_first_keeps_venues_across_ocr_paragraphs_and_discards_notice():
+    assert mod.christmas_mass_times(TAWNAWILLY) == TAWNAWILLY_TIMES
+
+
+def test_both_published_tables_use_the_correct_church_and_day(tmp_path):
+    site, status = _site(tmp_path)
+    folder = site / "parishes" / "raphoe"
+    folder.mkdir()
+    for key, name, ocr in (
+        ("milfordrathmullanparishes", "Milford & Rathmullan", MILFORD),
+        ("tawnawillyparish", "Tawnawilly", TAWNAWILLY),
+    ):
+        (folder / f"{key}-ocr.html").write_text(ocr, encoding="utf-8")
+        status["parishes"][key] = {"outcome": "ok", "display_name": name, "diocese": "Raphoe Diocese"}
+    mod.build_christmas(site, status, date(2026, 12, 7))
+    for path in ("christmas/index.html", "christmas/raphoe/index.html"):
+        page = (site / path).read_text(encoding="utf-8")
+        table = page.split('<table class="times">', 1)[1].split('</table>', 1)[0]
+        milford = table.split('>Milford &amp; Rathmullan</a>', 1)[1].split('</tr>', 1)[0]
+        tawnawilly = table.split('>Tawnawilly</a>', 1)[1].split('</tr>', 1)[0]
+        _, milford_eve, milford_day = milford.split('<td data-label=')
+        _, tawnawilly_eve, tawnawilly_day = tawnawilly.split('<td data-label=')
+        assert "Kerrykeel: <strong>9:30am</strong>" in milford_day
+        assert "Kerrykeel: <strong>6:00pm</strong>" in milford_eve
+        assert "Donegal Town: <strong>9:00pm</strong>" in tawnawilly_eve
+        assert "Donegal Town: <strong>11:30am</strong>" in tawnawilly_day
+        assert "SVP" not in tawnawilly
