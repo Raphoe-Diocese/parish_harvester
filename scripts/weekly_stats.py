@@ -82,11 +82,29 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
         "start": f"{start.isoformat()}T00:00:00Z",
         "end": f"{(end + timedelta(days=1)).isoformat()}T00:00:00Z",
     })
-    total = get(f"{base}/stats/total?{span}", headers)
+    # Per-path visitors first: it also carries the week's visitor total.
     hits_payload = get(f"{base}/stats/hits?{span}&limit=100", headers)
     hits = hits_payload.get("hits", []) if isinstance(hits_payload, dict) else []
     pages = [h for h in hits if isinstance(h, dict) and not h.get("event")]
     events = [h for h in hits if isinstance(h, dict) and h.get("event")]
+
+    # Pageviews and referrers are extras: a failure there must not lose the rest.
+    pageviews = None
+    try:
+        total = get(f"{base}/stats/total?{span}", headers)
+        if isinstance(total, dict) and total.get("total") is not None:
+            pageviews = int(total.get("total") or 0)
+    except Exception:
+        pass
+    top_refs: list[tuple[str, int]] = []
+    try:
+        refs = get(f"{base}/stats/toprefs?{span}&limit=10", headers)
+        for r in (refs.get("stats", []) if isinstance(refs, dict) else []):
+            name = str(r.get("name") or "").strip() if isinstance(r, dict) else ""
+            if name:
+                top_refs.append((name, int(r.get("count") or 0)))
+    except Exception:
+        pass
 
     def count(item: dict) -> int:
         try:
@@ -106,8 +124,15 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
     )
     pdf_opens = sum(count(h) for h in events if str(h.get("path") or "").startswith("pdf/"))
     shares = sum(count(h) for h in events if str(h.get("path") or "").startswith("share/"))
+    top_pages = sorted(pages, key=count, reverse=True)
+    visitors = hits_payload.get("total") if isinstance(hits_payload, dict) else None
+    if visitors is None:  # older payloads: fall back to the sum over paths
+        visitors = sum(count(h) for h in pages)
     return {
-        "visitors": int((total or {}).get("total") or 0) if isinstance(total, dict) else 0,
+        "visitors": int(visitors or 0),
+        "pageviews": pageviews,
+        "top_pages": [(str(h.get("title") or h.get("path")), str(h.get("path")), count(h)) for h in top_pages[:15]],
+        "top_refs": top_refs[:10],
         "pdf_opens": pdf_opens,
         "shares": shares,
         "top_parishes": [(str(h.get("title") or h.get("path")), str(h.get("path")), count(h)) for h in parish_pages[:10]],
@@ -153,6 +178,13 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
             f"**Visitors: {gc_now['visitors']:,}** (last week {before:,}, {_pct(gc_now['visitors'], before)}) · "
             f"PDF opens {gc_now['pdf_opens']:,} · shares {gc_now['shares']:,}"
         )
+        if gc_now.get("pageviews") is not None:
+            lines.append(f"Pageviews: {gc_now['pageviews']:,}")
+        if gc_now.get("top_pages"):
+            lines += ["", "Top 15 pages (visitors):"]
+            lines += [f"{i}. {path} — {n:,}" for i, (_t, path, n) in enumerate(gc_now["top_pages"], 1)]
+        if gc_now.get("top_refs"):
+            lines += ["", "Top referrers: " + ", ".join(f"{name} ({n})" for name, n in gc_now["top_refs"])]
         if gc_now["top_parishes"]:
             lines += ["", "Top parish pages:"]
             lines += [f"{i}. {title} — {n:,}" for i, (title, _path, n) in enumerate(gc_now["top_parishes"], 1)]
@@ -188,6 +220,9 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
             reason = _why(exc)
             if "401" in reason or "403" in reason:
                 reason += " (token refused: make an API token with 'Read statistics' ticked)"
+            if "404" in reason:
+                reason += (f" (check repo variable GOATCOUNTER_CODE is just the site code, e.g. parishpress, "
+                           f"and the API token was made on {code}.goatcounter.com)")
             notes.append(f"GoatCounter not read: {reason}")
     else:
         notes.append("GoatCounter not read: GOATCOUNTER_API_TOKEN not set")
