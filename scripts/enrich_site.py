@@ -608,6 +608,337 @@ def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, i
     return added
 
 
+# ── What's on: community events (Frank, 07/12/2026) ─────────────────────
+# Dioceses (page slugs) that get a /events/<slug>/ page. Turning more on later
+# is one edit here.
+EVENT_DIOCESES = {"raphoe"}
+EVENT_WINDOW_DAYS = 42
+EVENT_MAX_CHARS = 200
+EVENTS_BANNER_COLOUR = "#1a6b6b"
+
+_WD = (r"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday"
+       r"|mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)")
+_MONTH = (r"(?:january|february|march|april|may|june|july|august|september|october|november|december"
+          r"|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)")
+_ORD = r"(?:st|nd|rd|th)?"
+_DATE_DM = re.compile(
+    rf"(?<![\w/])(?:(?P<wd>{_WD})\b\.?,?\s+)?(?:the\s+)?(?P<d>\d{{1,2}}){_ORD}"
+    rf"(?:\s*(?:,|and|&|-|–|to)\s*(?:{_WD}\.?\s+)?\d{{1,2}}{_ORD})?\s*(?:of\s+)?(?P<m>{_MONTH})\b\.?"
+    rf"(?:,?\s*(?P<y>20\d\d)\b)?",
+    re.I,
+)
+_DATE_MD = re.compile(
+    rf"(?<![\w/])(?:(?P<wd>{_WD})\b\.?,?\s+)?(?P<m>{_MONTH})\b\.?\s+(?P<d>\d{{1,2}}){_ORD}(?![\d:.]\d)\b"
+    rf"(?:,?\s*(?P<y>20\d\d)\b)?",
+    re.I,
+)
+_DATE_NUM = re.compile(
+    rf"(?<![\w/€£.])(?:(?P<wd>{_WD})\b\.?,?\s+)?(?P<d>\d{{1,2}})/(?P<m>\d{{1,2}})(?:/(?P<y>\d{{2}}|20\d\d))?(?![\w/])",
+    re.I,
+)
+_MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+_WDS = {w: i for i, w in enumerate(["mon", "tue", "wed", "thu", "fri", "sat", "sun"])}
+_WEEKDAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+_EV_KEEP = re.compile(
+    r"\bbingo\b|\bdances?\b|\bdancing\b|\bc[eé]il[ií]s?\b|\bfairs?\b|\bf[eê]te\b|\bmarkets?\b|\bsanta\b|\bclaus\b"
+    r"|\bconcerts?\b|coffee morning|\bquiz\b|\bcourses?\b|\bclasses\b|\bclass\b|\bclub\b|\bwalk\b"
+    r"|fundrais|\braffles?\b|\bdraw\b|\bsocial\b|\bparty\b|\bcarols?\b|sale of work|\bsale\b|\btalk\b"
+    r"|\bchristmas (?:lunch|dinner|party|tree|lights|craft|fair|market|concert|event)\b|\bdinner\b|\blunch\b"
+    r"|\bbake\b|\bpanto|\bpantomime\b|\bworkshop\b|\bexhibition\b|\bfilm\b|\bcraft\b|\bretreat\b"
+    r"|afternoon tea|guest tea|festive tea|tea dance|\bcards? night\b|\bsponsored\b|\bopen day\b|\bremembrance\b"
+    r"|\bnativity play\b|\bchristmas play\b|\bhooley\b|\bappreciation evening\b|\bevents?\b|\bpop[- ]up\b"
+    r"|\bcursillo\b|\bultreya\b|\bstall\b|\bhamper",
+    re.I,
+)
+_EV_STRONG = re.compile(
+    r"\bbingo\b|\bdances?\b|\bfairs?\b|\bf[eê]te\b|\bmarkets?\b|\bsanta\b|\bconcerts?\b|coffee morning|\bquiz\b"
+    r"|\bparty\b|\bsocial\b|fundrais|sale of work|\bcarol",
+    re.I,
+)
+_EV_MEETING = re.compile(r"\bmeeting\b|\bmeets\b", re.I)
+_EV_PUBLIC = re.compile(r"all (?:are )?welcome|everyone|open to|public|new members|fáilte", re.I)
+# Never an event: deaths, Mass intentions, devotions, collections / finance, safeguarding, adverts.
+_EV_HARD = re.compile(
+    r"\bfunerals?\b|\bdied\b|\bdeath|\bdeceased\b|\banniversar|month'?s mind|\bR\.?I\.?P\b"
+    r"|\bburial|\bcemetery|\bgrave|\bremembered\b|\bcollection|\benvelope|\boffertory|standing order|\bsafeguarding"
+    r"|\bconfessions?\b|\badoration\b|\brosary\b|\bnovena\b|\bbaptism|\bfor sale\b|\bto let\b|\bsolicitor"
+    r"|\bpilgrimage\b|\bplumb|\belectric|\bgift to god|\boffer(?:ings?|tory)\b|\bpriest'?s intention"
+    r"|\bintentions?\b|\bsympathy|\blast week|\bgenerosity\b|\bdonations?\b|\bexposition\b",
+    re.I,
+)
+_EV_MASS = re.compile(r"\bmass(?:es)?\b", re.I)
+_EV_MASS_TIMES = re.compile(r"\bmass(?:es)?\s+(?:at|on|is|will|times?|for)\b", re.I)
+_EV_PHONE = re.compile(r"(?<![\w€£])\+?\(?\d[\d ()\-./]{6,}\d(?![\w])")
+_EV_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", re.I)
+_EV_URL = re.compile(r"(?:https?://|www\.)\S+", re.I)
+_EV_CONTACT = re.compile(
+    r"(?:(?:for (?:more )?(?:info\w*|details|tickets|bookings?|enquiries)[ ,]*)?(?:please )?"
+    r"(?:contact|call|ring|phone|text|e-?mail|tel\.?|telephone|enquiries to|bookings? (?:to|with)|tickets? (?:from|available from))"
+    r"\b[^.]{0,60}?)$",
+    re.I,
+)
+
+
+def _is_phone(m: re.Match) -> bool:
+    digits = re.sub(r"\D", "", m.group(0))
+    if len(digits) < 7:
+        return False
+    # dates like 11/12/2026 or times / ranges are not phone numbers
+    return not re.fullmatch(r"\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}", m.group(0).strip())
+
+
+def _strip_contact(text: str) -> str:
+    """Remove phone numbers, emails and web addresses, and the 'contact …' words in front of them."""
+    text = _EV_EMAIL.sub("\0", text)
+    text = _EV_URL.sub("\0", text)
+    text = _EV_PHONE.sub(lambda m: "\0" if _is_phone(m) else m.group(0), text)
+    # cut "contact Mary on \0" (the lead-in words and the contact itself)
+    text = re.sub(
+        r"[,;(\- ]*(?:for (?:more )?(?:info\w*|details|tickets|bookings?|enquiries)[ ,]*)?(?:please )?"
+        r"(?:contact|call|ring|phone|text|e-?mail|tel\.?|telephone|enquiries to|bookings? (?:to|with)|"
+        r"tickets? (?:from|available from)|(?:more )?(?:info\w*|details) (?:from|at|on))\b[^.\0]{0,60}\0[\0 ,/&or and)]*",
+        " ", text, flags=re.I)
+    text = re.sub(r"[\0 ,/&]*\0[\0 ,/&]*", " ", text)
+    text = re.sub(r"\s*\(\s*\)", "", text)
+    text = re.sub(r"\s+([,.;:])", r"\1", text)
+    text = re.sub(r"\b(?:on|at|to|from|by|or|and|call|tel|ph|phone|text|contact)\s*(?=[.,;:]|$)", "", text.strip(), flags=re.I)
+    text = re.sub(r"[,;]?\s*(?:parish )?office$", "", text.strip(), flags=re.I)
+    return re.sub(r"\s+", " ", text).strip(" ,;:-–")
+
+
+def _parse_date(m: re.Match, today: date, base_year: int) -> date | None:
+    """A date from a regex match, inside [today, today + window]; None otherwise."""
+    g = m.groupdict()
+    try:
+        day = int(g["d"])
+        month = int(g["m"]) if g["m"].isdigit() else _MONTHS[g["m"][:3].lower()]
+        if not 1 <= month <= 12 or not 1 <= day <= 31:
+            return None
+        wd = _WDS[g["wd"][:3].lower()] if g.get("wd") else None
+        if g.get("y"):
+            y = int(g["y"])
+            years = [y + 2000 if y < 100 else y]
+        else:
+            years = [base_year, base_year + 1]
+        for y in years:
+            try:
+                d = date(y, month, day)
+            except ValueError:
+                continue
+            if wd is not None and d.weekday() != wd:
+                continue
+            if today <= d <= date.fromordinal(today.toordinal() + EVENT_WINDOW_DAYS):
+                return d
+    except (KeyError, ValueError):
+        return None
+    return None
+
+
+def _event_dates(text: str, today: date, base_year: int) -> list[tuple[date, int, int]]:
+    """[(date, start, end)] for every readable, in-window date in ``text``."""
+    found = []
+    for rx in (_DATE_DM, _DATE_MD, _DATE_NUM):
+        for m in rx.finditer(text):
+            if rx is _DATE_NUM and m.group("d") == "24" and m.group("m") == "7" and not m.group("wd"):
+                continue
+            d = _parse_date(m, today, base_year)
+            if d:
+                found.append((d, m.start(), m.end()))
+    return sorted(found, key=lambda x: x[1])
+
+
+def _trim(text: str, start: int, end: int, limit: int = EVENT_MAX_CHARS) -> str:
+    if len(text) <= limit:
+        return text
+    left = max(0, start - 60)
+    right = min(len(text), left + limit)
+    if right < end + 20:
+        right = min(len(text), end + 60)
+        left = max(0, right - limit)
+    if left > 0:
+        sp = text.find(" ", left)
+        left = sp + 1 if 0 <= sp < start else left
+    if right < len(text):
+        sp = text.rfind(" ", max(end, left), right)
+        right = sp if sp > max(end, left) else right
+    piece = text[left:right].strip(" ,;:-–")
+    return ("…" if left > 0 else "") + piece + ("…" if right < len(text) else "")
+
+
+def _event_ok(text: str) -> bool:
+    """True when ``text`` reads as a community event (not Mass times, deaths, money, adverts)."""
+    if not _EV_KEEP.search(text) or _EV_HARD.search(text):
+        return False
+    if _EV_MASS.search(text) and (not _EV_STRONG.search(text) or _EV_MASS_TIMES.search(text)):
+        return False
+    if _EV_MEETING.search(text) and not _EV_KEEP.search(_EV_MEETING.sub("", text)) and not _EV_PUBLIC.search(text):
+        return False
+    return True
+
+
+def event_items(page_html: str, today: date, base_year: int | None = None) -> list[tuple[date, str]]:
+    """[(date, short text)] community events with a readable in-window date, from OCR page HTML.
+
+    The date sentence is the anchor. When it is only a date line ("Sat 12th Dec, 12 - 5pm."),
+    the one or two sentences before it supply the event name.
+    """
+    base_year = base_year or today.year
+    out: list[tuple[date, str]] = []
+    seen: set[str] = set()
+    for para in _paragraphs(page_html):
+        sentences = _SENTENCE_SPLIT.split(para)
+        for i, sentence in enumerate(sentences):
+            dates = _event_dates(sentence, today, base_year)
+            if not dates:
+                continue
+            text = sentence
+            if not _EV_KEEP.search(text) or len(text) < 90:
+                for back in (1, 2):
+                    if i - back < 0:
+                        break
+                    prev = sentences[i - back]
+                    if len(prev) > 200 or _event_dates(prev, today, base_year):
+                        break
+                    if _EV_KEEP.search(prev):
+                        text = " ".join(sentences[i - back:i + 1])
+                        break
+            if not _event_ok(text):
+                continue
+            dates = _event_dates(text, today, base_year)
+            d, s, e = next((x for x in dates if x[0] == dates[-1][0]), dates[0]) if text != sentence else dates[0]
+            text = _strip_contact(_trim(text, s, e))
+            text = re.sub(r"(?<=[a-z])- (?=[a-z])", "", text)
+            text = re.sub(r"^(?:[\W_]+|(?:and|also|then|or|&)\s+)+", "", text)
+            if len(text) < 15:
+                continue
+            key = re.sub(r"\W+", " ", text.lower()).strip()
+            if any(key in old or old in key for old in seen):
+                continue
+            seen.add(key)
+            out.append((d, text))
+    return out
+
+
+def _tokens(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in {"the", "and", "will", "for", "this", "that", "with", "from", "all", "are"}}
+
+
+def _same_event(a: str, b: str) -> bool:
+    ta, tb = _tokens(a), _tokens(b)
+    if not ta or not tb:
+        return False
+    inter = len(ta & tb)
+    return inter / len(ta | tb) >= 0.5 or inter / min(len(ta), len(tb)) >= 0.75
+
+
+def _date_heading(d: date) -> str:
+    return f"{_WEEKDAY_NAMES[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}"
+
+
+def _events_body(name: str, slug: str, groups: dict[date, list[dict]]) -> str:
+    parts = []
+    for d in sorted(groups):
+        lis = "".join(
+            f"<li>{html.escape(ev['text'])} — "
+            + ", ".join(f'<a href="{html.escape(p["href"])}">{html.escape(p["name"])}</a>' for p in ev["parishes"])
+            + "</li>"
+            for ev in groups[d]
+        )
+        parts.append(f"<h2>{_date_heading(d)}</h2><div class=\"parish\"><ul>{lis}</ul></div>")
+    return (
+        f"<h1>What's on in {html.escape(name)} parishes</h1>"
+        "<p class=\"lede\">Community events gathered from this week's parish newsletters: fairs, Santa visits, "
+        "bingo, dances, coffee mornings, courses, concerts and more. Please check the parish newsletter "
+        'for the details. <a href="/events/">All dioceses</a></p>'
+        + "".join(parts)
+    )
+
+
+def build_events(site: Path, status: dict, today: date) -> int:
+    """/events/<diocese>/ pages of dated community events (EVENT_DIOCESES), plus /events/."""
+    parishes = status.get("parishes") or {}
+    pages = {p.stem[: -len("-ocr")]: p for p in site.glob("parishes/*/*-ocr.html")}
+    by_slug: dict[str, dict] = {}
+    for key, row in parishes.items():
+        if row.get("outcome") != "ok" or key not in pages:
+            continue
+        folder = pages[key].parent.name
+        slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
+        if slug not in EVENT_DIOCESES:
+            continue
+        week = str(row.get("last_pdf_week") or row.get("bulletin_date") or "")
+        base_year = int(week[:4]) if re.match(r"\d{4}-", week) else today.year
+        items = event_items(pages[key].read_text(encoding="utf-8", errors="replace"), today, base_year)
+        entry = by_slug.setdefault(slug, {"name": _diocese_short(row.get("diocese") or slug.title()), "events": []})
+        parish = {"name": row.get("display_name") or key, "href": f"/parishes/{folder}/{key}.html"}
+        for d, text in items:
+            for ev in entry["events"]:
+                if ev["date"] == d and _same_event(ev["text"], text):
+                    if parish not in ev["parishes"]:
+                        ev["parishes"].append(parish)
+                    break
+            else:
+                entry["events"].append({"date": d, "text": text, "parishes": [parish]})
+    made = {}
+    for slug, entry in by_slug.items():
+        if not entry["events"]:
+            continue
+        groups: dict[date, list[dict]] = {}
+        for ev in sorted(entry["events"], key=lambda e: (e["date"], e["parishes"][0]["name"].lower())):
+            groups.setdefault(ev["date"], []).append(ev)
+        name = entry["name"]
+        title = f"What's on in {name} parishes | Parish Press"
+        desc = (f"Community events in {name} parishes from this week's newsletters: fairs, Santa visits, bingo, "
+                "dances, coffee mornings, courses and concerts.")
+        out = site / "events" / slug / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(_add_share(_page_shell(title, desc, f"{BASE}/events/{slug}/", _events_body(name, slug, groups))),
+                       encoding="utf-8")
+        made[slug] = (name, len(entry["events"]))
+    if not made:
+        return 0
+    chips = "".join(f'<li><a href="/events/{s}/">{html.escape(n)}</a></li>' for s, (n, _) in sorted(made.items(), key=lambda kv: kv[1][0]))
+    body = ("<h1>What's on in Irish parishes</h1>"
+            "<p class=\"lede\">Community events gathered from this week's parish newsletters. Choose a diocese.</p>"
+            f'<ul class="dioceses">{chips}</ul>')
+    title = "What's on in Irish parishes | Parish Press"
+    desc = "Parish and community events from this week's newsletters, by diocese."
+    (site / "events").mkdir(parents=True, exist_ok=True)
+    (site / "events" / "index.html").write_text(_add_share(_page_shell(title, desc, f"{BASE}/events/", body)), encoding="utf-8")
+    _add_events_banners(site, made)
+    total = sum(c for _, c in made.values())
+    print(f"Events pages: {total} events in {len(made)} dioceses.")
+    return total
+
+
+def _add_events_banners(site: Path, made: dict[str, tuple[str, int]]) -> int:
+    """A small teal line on the diocese page, right under the Christmas line."""
+    added = 0
+    for slug, (name, count) in made.items():
+        page = site / "dioceses" / slug / "index.html"
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        if 'id="events-banner"' in text:
+            continue
+        banner = (
+            f'<div id="events-banner" style="background:{EVENTS_BANNER_COLOUR};color:#fff;padding:10px 18px;text-align:center;">'
+            f'<a href="/events/{slug}/" style="color:#fff;font-weight:700;">What\'s on in {html.escape(name)} parishes: '
+            f"{count} community events from this week's newsletters →</a></div>"
+        )
+        m = re.search(r'<div id="christmas-banner".*?</div>', text, re.S)
+        if m:
+            new = text[: m.end()] + "\n  " + banner + text[m.end():]
+        else:
+            new = re.sub(r"(<body[^>]*>)", lambda mm: mm.group(1) + "\n  " + banner, text, count=1)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+            added += 1
+    return added
+
+
 # ── Titles, descriptions, share previews, share button ─────────────────
 def _set_head(page_html: str, title: str, description: str, url: str) -> str:
     page_html = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", page_html, count=1, flags=re.S)
@@ -822,6 +1153,7 @@ def main(argv: list[str]) -> int:
         print(f"No parish status at {status_path}; skipping enrichment.")
         return 0
     build_christmas(site, status, today)
+    build_events(site, status, today)
     improve_pages(site, status)
     add_season_script(site)
     try:

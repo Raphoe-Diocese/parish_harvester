@@ -405,6 +405,11 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 21:00 — Claude (helper): "What's on" events page, Raphoe first
+- `build_events` in scripts/enrich_site.py (next to `build_christmas`) -> /events/raphoe/ and /events/; teal line on the
+  Raphoe diocese page under the Christmas line. `EVENT_DIOCESES = {"raphoe"}` is the one switch. Home page untouched.
+  Tests: tests/test_events_page_2026_12_07.py. Backlog row added (unticked) - check it live before ticking.
+
 ### 07/12/2026 20:15 — Claude: Ardboe picker; share button; photo credits page
 - **Ardboe**: site is now ardboeparish.com (Canva, own domain). Seen in the browser 07/12: the newsletter (Sunday 6th
   December 2026) is the biggest *portrait* image (1801×2399); a bigger landscape church photo and A4 notices sit on the same
