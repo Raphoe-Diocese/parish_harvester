@@ -1,10 +1,10 @@
-# Run tests — run 47909493210
+# Run tests — run 47910220194
 
-- Title: What's on: community events pages for Raphoe (/events/raphoe/, /events/)
-- Event: push · branch main · commit 002c3a43
-- Started: 2026-12-07T20:16:39Z · updated: 2026-12-07T20:18:58Z
+- Title: fetch-check: baseline replay of stale/failing Raphoe/Derry/D&C recipes
+- Event: push · branch main · commit 29f02548
+- Started: 2026-12-07T20:20:23Z · updated: 2026-12-07T20:22:59Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47909493210
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47910220194
 
 ## Jobs
 
