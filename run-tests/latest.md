@@ -1,15 +1,15 @@
-# Run tests — run 47837507875
+# Run tests — run 47837977838
 
-- Title: fetch-check: Lucan newsletter page + Portglenone downloads (Frank's n…
-- Event: push · branch main · commit 9a54faa9
-- Started: 2026-12-07T14:04:11Z · updated: 2026-12-07T14:06:51Z
+- Title: Clear Frank's Problems list; parishes needing an email go on the Janu…
+- Event: push · branch main · commit 310b1cb2
+- Started: 2026-12-07T14:06:39Z · updated: 2026-12-07T14:08:30Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47837507875
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47837977838
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run actions/setup-python@v6': cancelled
 
 ## Warnings and errors (2)
 
