@@ -5059,6 +5059,16 @@ async def _find_stacked_bulletin_image_urls(
         candidates.append((int(item.get("index") or 0), area, resolved))
 
     pick_prefer = str(prefer or "").strip().lower()
+    if pick_prefer == "largest_portrait":
+        # Ardboe (ardboeparish.com, Canva, 07/12/2026): the weekly sheet is a tall photo
+        # (1801×2399) beside wide church photos (4001×3429) — keep only portrait images.
+        dims = {}
+        for item in raw_images:
+            if isinstance(item, dict) and item.get("src"):
+                dims[urljoin(page.url, str(item["src"]).strip()).lower()] = (
+                    int(item.get("naturalWidth") or 0), int(item.get("naturalHeight") or 0))
+        candidates = [c for c in candidates if dims.get(c[2].lower(), (1, 0))[1] > dims.get(c[2].lower(), (1, 0))[0] * 1.15]
+        pick_prefer = "largest"
     if pick_prefer == "largest":
         candidates.sort(key=lambda item: (-item[1], item[0]))
         return [url for _idx, _area, url in candidates[:count]]
@@ -6756,8 +6766,16 @@ async def replay_recipe(
                     pass
                 if step.get("scroll_bottom"):
                     try:
+                        # Step down the page: Canva only loads images that come into view.
                         await page.evaluate(
-                            "() => window.scrollTo(0, document.body.scrollHeight)"
+                            """async () => {
+                                const h = document.body.scrollHeight;
+                                for (let y = 0; y < h; y += 600) {
+                                    window.scrollTo(0, y);
+                                    await new Promise(r => setTimeout(r, 150));
+                                }
+                                window.scrollTo(0, document.body.scrollHeight);
+                            }"""
                         )
                         await asyncio.sleep(1.5)
                     except Exception:
@@ -6771,9 +6789,9 @@ async def replay_recipe(
                         'Recipe image_stack position must be "first" or "last"'
                     )
                 prefer = str(step.get("prefer") or "").strip().lower()
-                if prefer and prefer not in {"largest"}:
+                if prefer and prefer not in {"largest", "largest_portrait"}:
                     raise RecipeReplayError(
-                        'Recipe image_stack prefer must be "largest" when set'
+                        'Recipe image_stack prefer must be "largest" or "largest_portrait" when set'
                     )
                 try:
                     min_long_side = int(step.get("min_long_side") or 550)

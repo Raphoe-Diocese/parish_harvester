@@ -91,7 +91,7 @@ Plan (all free, inside the raphoepastoral.ie Workspace, sent as Parish Press <bu
   plus a QR code to their own page. trackOutreach_ already sees replies/newsletters, so it can go automatically.
 - Christmas Mass times are the big search of the year: Google "Event" data on the Christmas pages, and offer the
   Christmas tables to local radio / papers (Highland Radio, Donegal News) early in the week before Christmas.
-- RSS feeds for all 26 dioceses (only Raphoe, Derry, Down & Connor have one) + the embed widget offered to diocese sites.
+- Embed widget offered to diocese sites. (RSS for every diocese: no — /feeds/ publishing was switched off on purpose, S3.)
 - Share button: blue with the share arrow (done 07/12/2026); WhatsApp is how parish news spreads.
 
 ### 3. Parked

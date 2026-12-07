@@ -405,6 +405,15 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 20:15 — Claude: Ardboe picker; share button; photo credits page
+- **Ardboe**: site is now ardboeparish.com (Canva, own domain). Seen in the browser 07/12: the newsletter (Sunday 6th
+  December 2026) is the biggest *portrait* image (1801×2399); a bigger landscape church photo and A4 notices sit on the same
+  page. New image_stack `prefer: "largest_portrait"` (+ step-by-step scroll so Canva loads every image). Unit-tested only:
+  **check Ardboe in Sunday's harvest (13/12)**.
+- Share button: Facebook blue + share arrow; share.js?v=<hash> so phones fetch the new one. Live.
+- Photo credits: one /credits/ page + small footer link; credit line removed from every page (Frank). Live.
+- RSS for every diocese: NOT doing — /feeds/ publishing was switched off on purpose (S3, manifest_builder.py).
+
 ### 07/12/2026 19:25 — Claude: a page for every parish; January trial list; first parish email 04/01/2027
 
 - Holding pages live (deploy step scripts/add_holding_pages.py): diocese-page names that linked to Facebook / old PDFs / diocese
