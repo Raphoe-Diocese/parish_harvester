@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47903157409
+# Deploy Parish Press to GitHub Pages — run 47903938630
 
-- Title: Share button: blue with share arrow and app icons; GAMEPLAN: getting …
-- Event: push · branch main · commit 3fc0bb42
-- Started: 2026-12-07T19:46:07Z · updated: 2026-12-07T19:48:39Z
+- Title: Photo credits: one /credits/ page linked small in the footer; no cred…
+- Event: push · branch main · commit 99c7b7a2
+- Started: 2026-12-07T19:49:45Z · updated: 2026-12-07T19:52:17Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47903157409
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47903938630
 
 ## Jobs
 
