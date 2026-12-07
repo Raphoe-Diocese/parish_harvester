@@ -5,13 +5,13 @@
     "downloaded": 505,
     "html_links": 0,
     "skipped": 332,
-    "failed": 381,
+    "failed": 382,
     "stale_rejected": 115
   },
   "action_counts": {
-    "ok": 576,
-    "investigate": 24,
-    "skip": 702,
+    "ok": 577,
+    "investigate": 26,
+    "skip": 699,
     "mark_inactive": 13,
     "retrain_image": 1,
     "retrain": 1
@@ -132,7 +132,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -161,8 +161,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "abbeylara",
@@ -15848,7 +15848,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15875,8 +15875,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "dromara",
@@ -22502,15 +22502,15 @@
     },
     {
       "parish_key": "keashparish",
-      "display_name": "Keash",
+      "display_name": "keash",
       "diocese": "achonry",
       "recipe_file": "parishes/recipes/achonry/keashparish.json",
       "recipe": {
         "start_url": "https://www.keashparish.ie/newsletters/",
         "site_type": "http_scrape_newest_pdf",
         "playbook_type": "",
-        "status": "inactive",
-        "skip": true,
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 0,
         "click_count": 0,
@@ -22522,16 +22522,16 @@
           "Do not harvest keashparish as a second parish.",
           "Do not pin dated Twenty-*-Sunday .doc names."
         ],
-        "recorded_date": "2026-10-29"
+        "recorded_date": "2026-12-07"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "News page with PDF links",
       "host_profile": null,
       "has_extension_diagnosis": true,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "Duplicate key of keash. Harvest once under keash (keashparish.ie newsletters)."
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: Recipe has no steps; APIRequestContext.get: Invalid URL",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: Recipe has no steps; APIRequestContext.get: Invalid URL"
     },
     {
       "parish_key": "keelogues",
