@@ -10,7 +10,7 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 ## Christmas table: spaced OCR times (Frank 2026-12-07)
 
-- [ ] 2026-12-07 · Cookstown showed "9 .3 0 am … 1 0 .0 0 a m" twice. `enrich_site._fix_spaced_times` joins spaced digits; repeats with different OCR spacing count as one. Check /christmas/armagh/ live.
+- [x] 2026-12-07 · **Live-proved 17:40** on /christmas/armagh/ (Cookstown now "Thursday 9.30am … 10.00am …", once). Cookstown showed "9 .3 0 am … 1 0 .0 0 a m" twice. `enrich_site._fix_spaced_times` joins spaced digits; repeats with different OCR spacing count as one. Check /christmas/armagh/ live.
 
 ## Christmas line on diocese pages (Frank 2026-12-07)
 
