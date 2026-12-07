@@ -1,5 +1,11 @@
 # Game plan
 
+## Handover 07/12/2026 — a colleague runs this from today
+
+**Current state, rules, daily tools and what's in flight: HANDOVER.md section 0.** Order of work there:
+(1) false "missing" bulletins (agent started 07/12), (2) auto-convert old Word .doc uploads/emails,
+(3) Ardboe picker, (4) six unclear stale parishes, (5) add Aclare + Kentstown. Outreach waits for January.
+
 ## Refreshed 06/12/2026 (Claude, after the Sunday harvest — Frank: "re-run the game plan")
 
 **Where we are:** 456 parishes published this week (Sunday run 454 vs ≈382 last Sunday; Clonfert 14/24 after the

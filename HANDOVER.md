@@ -1,6 +1,6 @@
 # Handover — Parish Press / parish_harvester
 
-Written 02/12/2026, updated 03/12/2026 by Claude (Frank's AI assistant) for a colleague joining
+Written 02/12/2026, updated 07/12/2026 by Claude (Frank's AI assistant) for a colleague joining
 the project. Owner: **Frank Mc Neill** (digitaladmin@raphoepastoral.ie).
 
 **Please read this file, `AGENTS.md` and `GAMEPLAN.md` before changing
@@ -10,7 +10,106 @@ both read it to know what you have done.
 
 ---
 
-## 0. START HERE — handover of 03/12/2026 (updated 19:45 Irish time)
+## 0. START HERE — handover of 07/12/2026 (02:15 Irish time)
+
+Frank is handing day-to-day running to a colleague from 07/12/2026. This section is the current state;
+the 03/12 section below it (0b) and sections 1–8 are background. The **dated log at the bottom** has the
+detail of every change — read the entries from 05/12 onwards.
+
+### Frank's rules (unchanged, plus new ones)
+- **Nothing that costs money.** Free tiers only, no card anywhere. GitHub Actions are free (public repo).
+- **No emails or messages to parishes, dioceses or anyone without Frank's yes.** New (06/12): **no parish
+  emails at all until the week of 11/01/2027** — the outreach decisions are on GAMEPLAN's January list.
+- **Verify before calling anything done:** a recipe fix = a single-parish test harvest says ok; a site
+  change = check https://www.parishpress.ie/ live. "Tests pass" is not done.
+- Push straight to `main`: `git pull --rebase` → `python -m pytest -q` (check it really passed) → push.
+  Bots push constantly. Add a dated entry to the log at the bottom every session.
+- Facebook-only parishes stay parked; never scrape Facebook. Never print secrets. Never enter passwords or
+  approve Google/GitHub permission screens for Frank — he does those. Dates for people: DD/MM/YYYY.
+- **Search first** (Frank, 06/12): before calling a parish stuck, web-search "<parish> bulletin" — that found
+  Monasterboice, Celbridge, Dungannon and Killorglin in minutes.
+- **Helper AI agents on smaller models** (Sonnet/Haiku) unless the job needs the big one (Frank, 07/12).
+
+### Where things stand (harvest week 06/12/2026, status 07/12 ~02:00)
+| | |
+|---|---|
+| Parishes tracked | 1,335 |
+| Found this week (`ok`) | **472** (454 at the Sunday 14:00 run; ≈382 the Sunday before) |
+| Late (recipe works, parish hasn't posted) | 132 |
+| Failing recipes | ~45 (replay failed 20, wrong file 14, timeouts/blocks 6) |
+| "other" (no source / Facebook / no website) | 675 |
+| Frank's Problems list (`parishes/needs_frank.json`) | 10 |
+
+### What runs by itself (don't start these by hand unless something failed)
+- **Sunday 14:00** full harvest → OCR → site deploy (`harvest.yml`, `deploy-pages.yml`).
+- **Late pickup** (`late-pickup.yml`): Sun 18:40 + 21:40, and **Mon–Fri 09:30 + 15:30** (Tue–Fri added
+  07/12). It re-harvests dioceses where the scanner (`batch-bulletin-discovery.yml`, 4x daily) found a
+  this-week file. Manual run: `gh api -X POST repos/Raphoe-Diocese/parish_harvester/actions/workflows/late-pickup.yml/dispatches -f ref=main -f 'inputs[dioceses]=derry_diocese tuam_diocese'`
+  (input = the evidence file stem: `parishes/<stem>_bulletin_urls.txt`).
+- **Email-in** (Google Apps Script in digitaladmin@raphoepastoral.ie, project "Parish Press Uploader"):
+  mail to **bulletins@raphoepastoral.ie** is labelled "Parish bulletins"; every 15 min the newsletter
+  (PDF / Word .docx / photos / link / text in the email) is saved to the Drive folder "Uploaded by parishes"
+  and harvested. New senders wait in the private sheet "Parish Press bulletin senders (private)" (Senders tab)
+  until someone types the parish key next to them. Tested end to end 06/12 (Inver). See uploader/EMAIL_SETUP.md.
+- **Parish uploads** (`parish-uploads.yml`, every 30 min) and the **Drive archive** (`archive-to-drive.yml`).
+- **Arrival days** (07/12): `parishes/arrival_log.json` records when each parish's newsletter first appears
+  each week; parish pages say "usually posts by <day>" for regular late posters (harvester/arrivals.py).
+
+### Tools you will use every day
+- **Can't reach parish websites from a dev box?** Use the `fetch-check` workflow: write
+  `.github/fetch-check.txt`, commit, push; read `gh run view <id> --log`. Modes (scripts/fetch_check.py):
+  `links` (URLs → links found), `scrape` (`LISTING | href,patterns | slug,patterns | YYYY-MM-DD` — runs the real
+  scraper), `replay` (recipe paths; targets this week's Sunday or a `target: YYYY-MM-DD` line), `grep <regex>`,
+  `wp-media`, `harvester-fetch`, `churchmedia-sweep`, `mcn-sweep <first> <last>`. Only fires when the file changes.
+- **Test one parish** (proof a fix works):
+  `gh api -X POST repos/Raphoe-Diocese/parish_harvester/actions/workflows/harvest.yml/dispatches -f ref=main -f 'inputs[diocese]=armagh_diocese' -f 'inputs[target_parish]=dungannon' -f 'inputs[run_tests]=false'`
+  then look for the parish's ✅/❌ line in the run log. A single-parish test doesn't rebuild the diocese page —
+  a late pickup does.
+- **Recipes** live in `parishes/recipes/<diocese>/<key>.json`; evidence rows in
+  `parishes/<diocese>_bulletin_urls.txt`. Types that work best: `http_scrape_newest_pdf` (listing page +
+  `href_patterns`), `http_scrape_newest_html` (newest post, printed), `http_scrape_newest_images`,
+  `mcn_live_parish_page`, browser `steps` with `click … pick_strategy: newest_dated` for JavaScript sites
+  (Monasterboice, Celbridge). **Never pin a dated file** as `start_url` — pinned recipes go stale silently.
+- **Frank's Chrome extension (Parish Trainer, v1.61.56)**: Problems tab shows only `parishes/needs_frank.json`
+  (parishes we're genuinely stuck on, each with a reason). Add a parish only after real tries fail; a listed
+  parish drops off when it comes back ok. Reading no longer needs Frank's GitHub key; sending does.
+- `parishes/parish_status.json` must stay **compact and under 1 MB** (over 1 MB the extension shows nothing —
+  06/12). All writers use `separators=(",", ":")`; a test guards it.
+
+### In flight at handover (pick these up)
+1. **False "missing" bulletins** — a background Claude agent started 07/12 ~01:45 on Raphoe (Frank: ~6 of 8
+   "missing" Raphoe parishes really have this week's; e.g. Kincasslagh dated 12/12 = likely a two-week 6 & 13 Dec
+   bulletin rejected as "next week"), then all dioceses. Its edits were uncommitted at 02:00 in
+   `harvester/bulletin_freshness.py`, `harvester/report.py`, `harvester/report_quality.py` + tests. If it didn't
+   finish: check `git log` for its commits and its HANDOVER entry; if absent, redo from the brief above.
+2. **Old Word .doc files must convert automatically** (Frank 07/12). Today: email-in sends `.doc` to "Check" and
+   `harvester/parish_uploads.py` accepts only pdf/jpg/jpeg/png/docx. The harvest's
+   `replay._convert_docx_to_pdf_bytes` already converts OLE .doc with LibreOffice (Charleville proves it). Do:
+   accept `.doc` in UPLOAD_NAME_RE + `_docx_to_pdf`, save `.doc` in EmailIn.gs (`newsletterFrom_`) and the
+   uploader (Code.gs TYPES/`looksLike_`: OLE magic D0 CF 11 E0), tests, then paste EmailIn.gs/Code.gs into the
+   Apps Script project (Frank's account).
+3. **Ardboe** moved to ardboeparish.com (Canva): bulletin = biggest portrait picture (hashed name, changes
+   weekly). Build a "largest portrait image + printed date" picker.
+4. **Six unclear stale parishes** (no files visible): Kinsale, Dromod, St Malachy's, Ballinlough, Tralee
+   (Kerry page), Limerick cathedral (pinned fileID). Search first.
+5. **New parishes to add** (on MCN with current newsletters, not on our list): Aclare (MCN 607), Kentstown (628).
+6. Leads: Ballina (newsletter-66.pdf — no date in name), Ashbourne (liturgical names), Larne, Dromod.
+
+### Waiting on Frank (don't build further until he answers)
+- **Email address switch to bulletins@parishpress.ie** in a separate free Parish Press Google account (decided
+  06/12, solves his two-roles problem). Needs from Frank: the new Gmail, and who registers parishpress.ie. Then
+  move EmailIn.gs + Outreach.gs there; `EMAIL_ADDRESS` is a one-line change. Do this before any outreach.
+- **Outreach** (week of 11/01/2027): pilot size, follow-up gap, "remind me" reminders, website-safety note
+  (uploader/EMAIL_REQUEST_DRAFT.md, SECURITY_ADVICE_DRAFT.md). Mailing list (344 checked addresses for missing
+  parishes) is in the private sheet's "Mailing list" tab — refresh with `findParishEmails` first. Nothing sent.
+- Sample parish pages (his parishpress.net Kilmacrenan / Pobal Chríost Rí / Iniskeel style) — placeholders, no
+  priests' names until he says.
+
+### January jobs (dated)
+- Year-in-URL recipes: Charleville → /newsletters-2027/, Clonaslee → newsletters-2027.html, Killorglin
+  `-2027.pdf` already added. Grep recipes for `2026` in `start_url`/`href_patterns` in the first week.
+
+## 0b. Previous handover of 03/12/2026 (superseded by section 0)
 
 Frank may run out of Claude credits soon. This section is for whoever picks
 up next (a person or another AI agent). Everything below it is background;
