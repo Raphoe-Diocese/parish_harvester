@@ -6,7 +6,7 @@
   <title>Dublin Archdiocese Bulletin Viewer — 06/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" href="../mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1042" as="image">
+  <link rel="preload" href="../mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1634" as="image">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -46,6 +46,36 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    .header.has-hero {
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: rgba(255, 255, 255, 0.72); font-size: 0.68rem; margin: 14px 0 0; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -956,8 +986,10 @@
       <p class="diocese-label">DUBLIN ARCHDIOCESE</p>
       <h1>Dublin Collated Bulletin</h1>
       
+      
       <p class="meta">Generated for 06/12/2026.</p>
-      <a class="download-link-top pdf-force-download" href="../mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1042" download="dublin_mega_bulletin.pdf">Download PDF</a>
+      <a class="download-link-top pdf-force-download" href="../mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1634" download="dublin_mega_bulletin.pdf">Download PDF</a>
+      
     </header>
     
 
@@ -971,17 +1003,17 @@
       <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="../mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1042" title="Dublin Archdiocese bulletin PDF"></iframe>
+        <iframe data-pdf-url="../mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1634" title="Dublin Archdiocese bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1042" data-pdf-preview="../mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1042">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1634" data-pdf-preview="../mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1634">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="../mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1042" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="../mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1042" download="dublin_mega_bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="../mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1634" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="../mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1634" download="dublin_mega_bulletin.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
-          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1042" alt="" style="display:block;width:100%;height:auto"></div></div>
+          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1634" alt="" style="display:block;width:100%;height:auto"></div></div>
         </div>
       </div>
     </div>
@@ -1361,8 +1393,82 @@
 <p>Jesus</p>
 <p>Our Greatest Gift</p>
 <hr>
-<header class="ocr-parish-masthead" id="ocr-parish-ballinteer" data-parish-name="Ballinteer"><h2 class="ocr-parish-name">Ballinteer</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<header class="ocr-parish-masthead" id="ocr-parish-baldoyle" data-parish-name="Baldoyle"><h2 class="ocr-parish-name">Baldoyle</h2></header>
 <p class="page-label">Page 18</p>
+<p>.</p>
+<p>2nd Sunday of Advent 6th. December 2026 Reflection: “There can be no place in our hearts for selfishness or pride as we await the Lord’s coming.</p>
+<p>We are called by John the Baptist to prepare ourselves and to straighten out our lives.” . - Intercom Please take the newsletter home with you Gospel Mk 1:1-8 Reflection: 6th December Points to Ponder Advent is a time of longing for the Lord.</p>
+<p>It is a time of waiting for His presence in our lives.</p>
+<p>If we lived in one of the parts of our world in which war is happening, we could easily understand the longing for God.</p>
+<p>As humans, we are so helpless to deal with the aggression of others and the only resource that we have is prayer and to ask God to spare us.</p>
+<p>So often the only power we have is the power of prayer.</p>
+<p>We live in a broken world; as did the prophet Isiah.</p>
+<p>He and his people were in exile, away from their own land, and persecuted by others.</p>
+<p>Our human world has not changed all that much.</p>
+<p>There are many exiles today, many refugees and many who have had to flee from their homes and countries.</p>
+<p>Yet the prophet Isiah hears a word from God telling him that all shall be well.</p>
+<p>It is clear that God wants to bring healing, peace and comfort to his people because this people has turned back to God.</p>
+<p>Advent is about our return to the Lord - but only after this intense experience of how we have abandoned God and turned away.</p>
+<p>Only after we experience our own emptiness and nothingness do we begin to look for that which might bring meaning and wholeness to us and to those we love.</p>
+<p>The Gospel of Mark invites once again to long for the Lord and to prepare His ways in our lives.</p>
+<p>Intercom - Intercom</p>
+<hr>
+<p>Pobalscoil Neasáin Carols By Candlelight On</p>
+<p>Tuesday 15th December 2026 7.00pm to 8.00pm In Pobalscoil Neasáin, School Lane, Baldoyle, D 13. Join us for a night of reflection, with Carols, followed by festive songs of the season.</p>
+<p>Admission is free and all are welcome!</p>
+<p>TUESDAY 8th December The Feast of the Immaculate Conception of the Blessed Virgin Mary Mass at 10.00am in St.s Peter and Paul&#x27;s Church</p>
+<hr>
+<p>TODAY</p>
+<p>CARÚIL na NOLLAG &amp; CEOL TRAD</p>
+<p>Christmas Carols &amp; Trad Music Beidh Cór Gaeilge Bhaile Dúill ag canadh i tSéipéal N. Peadar &amp; Pól, Baile Dúill, ar an Domhnach, 6ú Nollag ó 3.00pm go 4.00pm. Tá fáilte roimh cách.</p>
+<p>Bíann agus cann linn. The Baldoyle Irish Choir will be singing in the Church of St&#x27;s Peter &amp; Paul, Baldoyle, today, Sunday, 6th December, from 3.00pm to 4.00pm. All welcome.</p>
+<p>Please come and sing along. BALDOYLE COMMUNITY HALL. CRAFT MARKET from 12.00 noon, TREE LIGHTING SHOW from 5.00pm EVERYONE WELCOME</p>
+<hr>
+<p>Bible Study - With Fr. Dominik</p>
+<p>St. Sylvesters Church Malahide Parish Centre Session#3 DECEMBER 16th</p>
+<hr>
+<p class="page-label">Page 19</p>
+<p>Baldoyle Parish Lotto</p>
+<p>Sunday 29th November</p>
+<p>Jackpot €500</p>
+<p>Numbers Drawn: 8: 9:10</p>
+<p>No Winner</p>
+<p>Sunday 6th December</p>
+<p>JACKPOT</p>
+<p>€600 Return completed envelopes to the safe at rear of church Thank you for your support.</p>
+<hr>
+<p>Annual Diocesean Church Collection for</p>
+<p>THE SOCIETY OF ST VINCENT DE PAUL</p>
+<p>Takes place NEXT weekend 12/13th December This Collection will replace the SHARE Collection and is vital for the assistance of those in need throughout the Diocese at this time.</p>
+<p>Please give generously Thank you.</p>
+<hr>
+<p>Some events in Baldoyle Library Christmas Arts &amp; Crafts for Kids 15th December, from 3 to 3.45pm. Ages 4 to 8. Booking essential Sensory Play time 16th December, from 3 to 4pm Join us in a peaceful sensory-friendly play space designed for children and families with sensory sensitivities.</p>
+<p>Self led event. Suitable for ages 2-10yrs.</p>
+<p>All welcome Christmas Family Movies 17th December from 4pm, 22nd December from 2pm All Welcome Christmas Teddy Bear Storytime 18th December at 2.30 Bring your favourite Teddy Bear along for Library Story time.</p>
+<p>Suitable for 1-4 year olds. All welcome</p>
+<p>Mass Intentions for week commencing:</p>
+<p>6th December Church of SS Peter &amp; Paul Sunday: 10.00am (A) Helen Quinn, Nuala Murray (1st) (R/D) Mary Fitzsimons Tuesday: 10.00am (A) Judy Griffin (Rem) Bronagh &amp; Tom Donoghue Thursday: 10.00am Parish Intentions Church of St. Laurence O’Toole Sat.</p>
+<p>Vigil: 7.00pm (A) Geraldine Burke, Tom &amp; Rita Foran (R/D) Chrissie Eastwood, Sr. Nora T McCarthy Sunday: 11.30am (M/M) Noel Bennett. (A) Francis O’Neill, Mary Keville, Kevin Dycher (1st), Peter &amp; Mary Carr (Rem) William O’Neill, Edward McCarthy, Frank O’Neill, Deceased members of O’Neill &amp; McCarthy Families Monday:10.00am (A) Celine &amp; Christopher Barrins (R/D) Jim Twomey, Tom Houlihan, John Joe Gardiner Special Intention Wednesday: 10.00am Parish Intentions (A) Anniversary, (R/D) Recently Deceased, (M/M) Month’s Mind, (B/R) Birthday Remembrance, (Rem) Remembrance.</p>
+<hr>
+<p>A very big thank you to all who attended the “Christmas, morning tea party”. Thank you to Gerry and the Lounge Lizards for a great morning of song.</p>
+<p>This year we raised €871 for the Brita Waters Legacy Fund.</p>
+<p>Brita’s mother Tríona will have Mass offered for all who contributed.</p>
+<p>Thank you.</p>
+<hr>
+<p>Anam Cara, the organisation that supports bereaved parents,</p>
+<p>will hold its monthly Parent Support Evening on</p>
+<p>Wednesday 16th December at 7.30pm</p>
+<p>in the Hilton Hotel, Malahide Rd, Northern Cross.</p>
+<p>This event is free and open to all bereaved parents</p>
+<hr>
+<p>Parish Team Co. PPFr. Peter O’Connor - Tel. 832 2060 Chaplain: Fr. Vasyl - Tel 8324313 Child Protection Officer: Mary Whelan - Tel. 839 3093</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Tues-Fri 9.30 - 11.00am. Tel. 8324313 Parish Website: <a href="https://www.baldoyleparish.ie" target="_blank" rel="noopener noreferrer">www.baldoyleparish.ie</a></p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:info@baldoyleparish.ie" target="_blank" rel="noopener noreferrer">info@baldoyleparish.ie</a> Newsletter: <a href="mailto:baldoyleparishnews@gmail.com" target="_blank" rel="noopener noreferrer">baldoyleparishnews@gmail.com</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-ballinteer" data-parish-name="Ballinteer"><h2 class="ocr-parish-name">Ballinteer</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 20</p>
 <p>ark</p>
 <p>WELCOME TO ST. JOHN THE</p>
 <p>EVANGELIST CHURCH &amp; St. Attracta’s Oratory 30 - 34 Websites: ballinteerparish.ie Meadowbrookparish.ie</p>
@@ -1403,10 +1509,29 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <header data-issue-iso="2026-11-06" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-ballybrack" data-parish-name="Ballybrack"><h2 class="ocr-parish-name">Ballybrack</h2></header>
 <p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p><header data-issue-iso="2022-01-02" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-ballyfermot" data-parish-name="Ballyfermot"><h2 class="ocr-parish-name">Ballyfermot</h2></header>
 <p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p><header class="ocr-parish-masthead" id="ocr-parish-ballymun-st-pappin-s" data-parish-name="Ballymun St Pappin’s"><h2 class="ocr-parish-name">Ballymun St Pappin’s</h2></header>
-<p class="page-label">Page 22</p>
+<p class="page-label">Page 24</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-ballyroan" data-parish-name="Ballyroan"><h2 class="ocr-parish-name">Ballyroan</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 25</p>
+<p>Church of the Holy Spirit</p>
+<h3 class="b-head">SECOND SUNDAY OF ADVENT</h3>
+<p>Sunday 6th December 2026</p>
+<h4 class="b-sub">Gospel Reflection – Prepare the Way of the Lord (Mark 1:1-8)</h4>
+<p>John the Baptist calls us to prepare our hearts for Christ. In the midst of the busyness of life, Advent invites us to pause, to pray and to turn back to what really matters.</p>
+<p>John urges us to remove the obstacles that keep us from God — pride, selfishness, anger and the things that distract us from loving others.</p>
+<p>By choosing kindness, forgiveness and a more generous heart, we make a clear and welcoming path for the Lord.</p>
+<p>This is a time of hope and new beginnings, as we prepare to welcome Jesus, the Prince of Peace, into our lives, our homes and our world.</p>
+<h4 class="b-sub">The Immaculate Conception of the Blessed Virgin Mary</h4>
+<p>Tuesday 8th December – Holy Day of Obligation On this solemn feast we celebrate Mary, who by a unique grace from God, was preserved from original sin from the first moment of her conception.</p>
+<p>This special gift, in view of the merits of Jesus Christ, prepared her to be a pure and faithful Mother for our Saviour.</p>
+<p>Mary’s “yes” to God teaches us to trust in His plan, to live with a clean and generous heart, and to say“yes” to the Lord in our own daily lives.</p>
+<p>Special Prayer for the Immaculate Conception “O Mary, conceived without sin, pray for us who have recourse to thee.”</p>
+<h4 class="b-sub">The Second Advent Candle – Peace</h4>
+<p>This Sunday we light the second purple candle, the Bethlehem Candle, which reminds us of the peace that Christ brings.</p>
+<p>It calls us to be peacemakers in our homes, our parish and in our wider world.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-bayside" data-parish-name="Bayside"><h2 class="ocr-parish-name">Bayside</h2></header>
-<p class="page-label">Page 23</p>
+<p class="page-label">Page 26</p>
 <h3 class="b-head">Parish Contacts –</h3>
 <p>Fr. Peter Finnerty, PP, 01-8323150</p>
 <p>Fr Christopher Sheridan, CC, 01-8322964</p>
@@ -1446,7 +1571,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Church of the Resurrection, Bayside</p>
 <p>Parish Newsletter – Sunday 6th December, 2026</p>
 <hr>
-<p class="page-label">Page 24</p>
+<p class="page-label">Page 27</p>
 <p>CHURCH OF THE RESURRECTION</p>
 <p>CHRISTMAS ARRANGEMENTS 2026</p>
 <p>All Masses are available on the Parish Webcam mcn.live</p>
@@ -1503,7 +1628,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Parish Office is closed on Wednesdays</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-beaumont" data-parish-name="Beaumont"><h2 class="ocr-parish-name">Beaumont</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 25</p>
+<p class="page-label">Page 28</p>
 <p>DATES FOR YOUR DIARY</p>
 <p>&quot;John is the voice, but the Lord is the Word who was in the beginning.&quot; St Augustine</p>
 <p>THOUGHT FOR THE WEEK</p>
@@ -1563,7 +1688,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Let us clear the clutter from our hearts and welcome Christ with renewed joy. 21</p>
 <p>DEC</p>
 <hr>
-<p class="page-label">Page 26</p>
+<p class="page-label">Page 29</p>
 <p>HOLY CHILD NATIVITY PARISHES</p>
 <p>Second Sunday of Advent | 6th December 2026 Sat 7pm</p>
 <p>Sun 10.30am</p>
@@ -1594,7 +1719,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Congratulations and welcome into our parishes Willow Maggie Whelan Cora Jane Meaney Hazel Ciara Meaney Danny Rogan Pat Smyth Fintan Whyte Una Farrell Bernard Boyle Mary Mulligan Your prayers have been requested for those who have been called to God this week</p>
 <p>WE REMEMBER</p>
 <hr>
-<p class="page-label">Page 27</p>
+<p class="page-label">Page 30</p>
 <p>HOLY CHILD NATIVITY PARISHES</p>
 <p>Second Sunday of Advent | 6th December 2026 Pilgrimage to Knock Tuesday the 8th of December on the Feast of the Immaculate Conception to pray for our Lady’s intercession as we pray for peace in our hearts, in our homes, in our country and in the world.</p>
 <p>Coach from Whitehall Church at 8am. For more information contact Marie McAllister <a href="tel:+353863990998" style="color:#1d4ed8;font-weight:600;">086 3990998</a> . If you or your family need assistance, our Parish Conference of the Society of St Vincent de Paul is here to help.</p>
@@ -1612,7 +1737,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>ADVENT PENITENTIAL SERVICE</p>
 <p>Monday 21 December, 7pm - Church of the Holy Child st</p>
 <hr>
-<p class="page-label">Page 28</p>
+<p class="page-label">Page 31</p>
 <p>‘Console my people, console them’ says your God. ‘Speak to the heart of Jerusalem and call to her that her time of service is ended, that her sin is atoned for, that she has received from the hand of the Lord double punishment for all her crimes.</p>
 <p>A voice cries, ‘Prepare in the wilderness a way for the Lord.</p>
 <p>Make a straight highway for our God across the desert.</p>
@@ -1684,7 +1809,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Amen.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-beechwood-avenue" data-parish-name="Beechwood Avenue"><h2 class="ocr-parish-name">Beechwood Avenue</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 29</p>
+<p class="page-label">Page 32</p>
 <p>Fr. Paul Taylor PPV. F. 01 4976252</p>
 <p>Email parishoĸce@beechwoodparish.com Oĸce hours Monday to Friday 9am to 2pm Tel (01) 4967449</p>
 <p>Email parishoĸce@beechwoodparish.com The</p>
@@ -1717,7 +1842,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Families who are unable to attend on Saturday evening are very welcome to attend either of the Masses on Sunday.</p>
 <p>We ask for your prayers for the children, their parents and teach- ers as they take this important step in their Christian journey.</p>
 <hr>
-<p class="page-label">Page 30</p>
+<p class="page-label">Page 33</p>
 <p>Saturday 5th December 5.30pm Noreen McGreal (RD) Sean Vaughan (RD)</p>
 <p>Sunday 6th December 9.30am Jim Corr (RD); Nancy Murphy (RD) 11.00am Dominic King (A)</p>
 <p>Monday 7th 7.30pm Vigil mass for holy day</p>
@@ -1747,7 +1872,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Tuesday 8th December is at 10.00am.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-blackrock" data-parish-name="Blackrock"><h2 class="ocr-parish-name">Blackrock</h2></header>
-<p class="page-label">Page 31</p>
+<p class="page-label">Page 34</p>
 <p>Parish of St. John the Baptist, Blackrock. Parish Newsletter 5th/6th December, 2026. Website: <a href="https://www.sjb.ie" target="_blank" rel="noopener noreferrer">www.sjb.ie</a> Masses available on webcam</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:office@sjb.ie" target="_blank" rel="noopener noreferrer">office@sjb.ie</a> Priests Fr. Peter O’Connor P.P. 01 288 21 04</p>
@@ -1780,7 +1905,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>It will replace the second collection</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-blanchardstown" data-parish-name="Blanchardstown"><h2 class="ocr-parish-name">Blanchardstown</h2></header>
-<p class="page-label">Page 32</p>
+<p class="page-label">Page 35</p>
 <h3 class="b-head">Parish Contacts</h3>
 <p>Parish Priest: V Rev Fr. John Gilligan <a href="tel:+353874103239" style="color:#1d4ed8;font-weight:600;">087 410 3239</a></p>
 <p>Chaplain: Fr Peter Kwaleyela Deacon: Michael O’Connor <a href="tel:+353872941729" style="color:#1d4ed8;font-weight:600;">087 294 1729</a></p>
@@ -1836,7 +1961,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>If available to give an hour or so, please call in to Jean in the parish office during office hours.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-bohernabreena" data-parish-name="Bohernabreena"><h2 class="ocr-parish-name">Bohernabreena</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 33</p>
+<p class="page-label">Page 36</p>
 <p>St Anne’s &amp; Holy Rosary Churches</p>
 <p>Reg. Charity No. 20016166</p>
 <p>Parish Bulletin</p>
@@ -1881,7 +2006,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>We will have a sale of Christmas gifts and cards after mass in Holy Rosary Church today (6 December). Items may also be bought through the</p>
 <h3 class="b-head">Parish Office</h3>
 <hr>
-<p class="page-label">Page 34</p>
+<p class="page-label">Page 37</p>
 <p>CROSSCARE CHRISTMAS APPEAL</p>
 <p>This Christmas, no family should have to worry about puƫng food on the table.</p>
 <p>Crosscare’s Christmas Food Poverty Appeal 2026 comes as demand for its services grows.</p>
@@ -1936,7 +2061,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>If you would like to contribute by weekly envelope, or by monthly standing order, please contact our parish oĸces for more information.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-bonnybrook" data-parish-name="Bonnybrook"><h2 class="ocr-parish-name">Bonnybrook</h2></header>
-<p class="page-label">Page 35</p>
+<p class="page-label">Page 38</p>
 <p>Saturday Vigil 7pm May and Jim Griffin (A) and remembering their daughters Freda and Mary, Maureen O’Neill</p>
 <p>Sunday 9.30am John O’Brien (A).</p>
 <p>Sunday 11.30am Molly Fairbrother (A), Joe Miller (A), Sheila and Jimmy Curry (A), Kathleen and Noel Brohoon (A), Tom Gough (A) and John Brennan (A).</p>
@@ -1963,7 +2088,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>We thank you sincerely for your continued generosity and for supporting the valuable work of St Vincent de Paul.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-booterstown" data-parish-name="Booterstown"><h2 class="ocr-parish-name">Booterstown</h2></header>
-<p class="page-label">Page 36</p>
+<p class="page-label">Page 39</p>
 <h3 class="b-head">CONTACT</h3>
 <p>DETAILS:</p>
 <p>Parish Ofoce open Tuesday –</p>
@@ -2036,7 +2161,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>At 6pm Mass we remember Mary Daniels (Birthday Remembrance) Charles &amp; Sarah O’Farrell June St Ledger At 11am Mass we remember Seán Bagnall Geraldine Murphy Eve Murray Áine Rea Eithne Twomey At the weekday Masses we remember Patrick &amp; May Macken Eternal rest grant unto them, oh Lord, and let perpetual light shine upon them.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-bray-holy-redeemer" data-parish-name="Bray Holy Redeemer"><h2 class="ocr-parish-name">Bray Holy Redeemer</h2></header>
-<p class="page-label">Page 37</p>
+<p class="page-label">Page 40</p>
 <h3 class="b-head">Sunday Mass</h3>
 <p>Times 6pm Saturday Vigil Mass 10:30am Family Mass 12 Noon Mass</p>
 <h3 class="b-head">Weekday Mass</h3>
@@ -2115,7 +2240,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Thursday 24 December 5.00pm – Vigil Mass Christmas Day –</p>
 <p>Friday 25 December 9am – Christmas Day Mass (through the Irish Language) 11:30am – Christmas Day Mass Bray Holy Redeemer <a href="https://brayandenniskerry.com/holy-redeemer-parish" target="_blank" rel="noopener noreferrer">https://brayandenniskerry.com/holy-redeemer-parish</a></p>
 <hr>
-<p class="page-label">Page 38</p>
+<p class="page-label">Page 41</p>
 <p>DECEMBER NEWSLETTER</p>
 <p>Holy Redeemer Parish Draw The most recent draw for October took place on 15 November th Congratulations to all our winners: First Prize: Helen Mangan Second Prize: Rosanne Buckley Third Prize: Leone Khan The next draw takes place on 05th December 2026 Each monthly draw includes three prizes: €700, €200 and €100. Welcome to Our Parish.</p>
 <p class="page-label">Page 2</p>
@@ -2149,7 +2274,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>May we pray for this intention asking the Holy Spirit to give us the courage to recognise the challenges before us and the wisdom to see the opportunities they bring.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-bray-queen-of-peace" data-parish-name="Bray Queen of Peace"><h2 class="ocr-parish-name">Bray Queen of Peace</h2></header>
-<p class="page-label">Page 39</p>
+<p class="page-label">Page 42</p>
 <h3 class="b-head">Sunday Mass</h3>
 <p>Times 6pm Saturday Vigil Mass 10:30am Family Mass 12 Noon Mass</p>
 <h3 class="b-head">Weekday Mass</h3>
@@ -2228,7 +2353,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Thursday 24 December 5.00pm – Vigil Mass Christmas Day –</p>
 <p>Friday 25 December 9am – Christmas Day Mass (through the Irish Language) 11:30am – Christmas Day Mass Bray Queen of Peace <a href="https://brayandenniskerry.com/queen-of-peace-parish" target="_blank" rel="noopener noreferrer">https://brayandenniskerry.com/queen-of-peace-parish</a></p>
 <hr>
-<p class="page-label">Page 40</p>
+<p class="page-label">Page 43</p>
 <p>DECEMBER NEWSLETTER</p>
 <p>Holy Redeemer Parish Draw The most recent draw for October took place on 15 November th Congratulations to all our winners: First Prize: Helen Mangan Second Prize: Rosanne Buckley Third Prize: Leone Khan The next draw takes place on 05th December 2026 Each monthly draw includes three prizes: €700, €200 and €100. Welcome to Our Parish.</p>
 <p class="page-label">Page 2</p>
@@ -2262,7 +2387,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>May we pray for this intention asking the Holy Spirit to give us the courage to recognise the challenges before us and the wisdom to see the opportunities they bring.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-bray-st-fergal-8217-s-ballywaltrim" data-parish-name="Bray St Fergal&amp;#8217;s, Ballywaltrim"><h2 class="ocr-parish-name">Bray St Fergal&amp;#8217;s, Ballywaltrim</h2></header>
-<p class="page-label">Page 41</p>
+<p class="page-label">Page 44</p>
 <h3 class="b-head">Sunday Mass</h3>
 <p>Times 6pm Saturday Vigil Mass 10:30am Family Mass 12 Noon Mass</p>
 <h3 class="b-head">Weekday Mass</h3>
@@ -2341,7 +2466,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Thursday 24 December 5.00pm – Vigil Mass Christmas Day –</p>
 <p>Friday 25 December 9am – Christmas Day Mass (through the Irish Language) 11:30am – Christmas Day Mass Bray St Fergal&amp;#8217; s, Ballywaltrim <a href="https://brayandenniskerry.com/st-fergals-parish" target="_blank" rel="noopener noreferrer">https://brayandenniskerry.com/st-fergals-parish</a></p>
 <hr>
-<p class="page-label">Page 42</p>
+<p class="page-label">Page 45</p>
 <p>DECEMBER NEWSLETTER</p>
 <p>Holy Redeemer Parish Draw The most recent draw for October took place on 15 November th Congratulations to all our winners: First Prize: Helen Mangan Second Prize: Rosanne Buckley Third Prize: Leone Khan The next draw takes place on 05th December 2026 Each monthly draw includes three prizes: €700, €200 and €100. Welcome to Our Parish.</p>
 <p class="page-label">Page 2</p>
@@ -2375,7 +2500,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>May we pray for this intention asking the Holy Spirit to give us the courage to recognise the challenges before us and the wisdom to see the opportunities they bring.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-castledermot" data-parish-name="Castledermot"><h2 class="ocr-parish-name">Castledermot</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 43</p>
+<p class="page-label">Page 46</p>
 <h3 class="b-head">Contacts</h3>
 <p>Fr. Tom Kennedy Mobile <a href="tel:+353868864421" style="color:#1d4ed8;font-weight:600;">086-8864421</a></p>
 <p>Parish Oice <a href="tel:+353599144888" style="color:#1d4ed8;font-weight:600;">059-9144888</a></p>
@@ -2419,7 +2544,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Kilkea</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-castleknock" data-parish-name="Castleknock"><h2 class="ocr-parish-name">Castleknock</h2></header>
-<p class="page-label">Page 44</p>
+<p class="page-label">Page 47</p>
 <p>CHURCH SERVICES</p>
 <p>THE EUCHARIST: MASS SCHEDULE</p>
 <p>The Lord’s Day: 6pm Saturday and 10am and 12 noon Sunday Weekdays: Wednesday, Friday, Saturday 10am Tuesday,</p>
@@ -2465,7 +2590,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>May the Lord grant them eternal rest, and may the Holy Spirit comfort and sustain their families and all who mourn.</p>
 <p>CASTLEKNOCK PARISH CHRISTMAS CARDS are on sale from the sacristy after Mass and from the church shop.</p>
 <hr>
-<p class="page-label">Page 45</p>
+<p class="page-label">Page 48</p>
 <p>OUR CHURCH SHOP – Open after 10am Mass on Wednesday, Friday, Saturday, and on Sunday morning after both Masses.</p>
 <p>Card and cash payments available. CASTLEKNOCK TIDY TOWNS CALENDAR 2027 - €10. Available in Castleknock Village Shoemaker or from Mags Condon <a href="tel:+353868392518" style="color:#1d4ed8;font-weight:600;">086 839 2518</a> . ST VINCENT DE PAUL: The annual SVP Christmas collection takes place at our</p>
 <h3 class="b-head">Sunday Masses</h3>
@@ -2514,7 +2639,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>SUNDAY 6TH DECEMBER, 7PM For all bereaved parents and families. Includes candle lighting, prayers and music. St Nicholas of Myra Church, Francis St, Dublin 8.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-celbridge" data-parish-name="Celbridge"><h2 class="ocr-parish-name">Celbridge</h2></header>
-<p class="page-label">Page 46</p>
+<p class="page-label">Page 49</p>
 <p>The Feast of the Immaculate Conception is celebrated by the Catholic Church on 8 December each year.</p>
 <p>It is a special occasion honouring the Blessed Virgin Mary and recognising her unique role in God&#x27;s plan of salvation.</p>
 <p>The Immaculate Conception refers to the Catholic belief that Mary, from the first moment of her conception, was preserved from original</p>
@@ -2558,7 +2683,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>May our Christmas greetings bring comfort, peace and blessings to all who receive them, reminding everyone of God&#x27;s great love for us.</p>
 <p>A selection of cards as well as cards for inclusion in a Christmas Novena of Masses are available from the Parish Office.</p>
 <hr>
-<p class="page-label">Page 47</p>
+<p class="page-label">Page 50</p>
 <p>Faith Youth Group – Next Meeting! Our Faith Youth Group is meeting again on</p>
 <p>Sunday 13th December, from 4:00pm to 6:00pm at Salesian College, Maynooth Road (Celbridge).</p>
 <p>Join us for a great afternoon filled with games, fun, friends, and prayer.</p>
@@ -2588,13 +2713,13 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Full Christmas timetables are available at the back of the Church.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-city-quay" data-parish-name="City Quay"><h2 class="ocr-parish-name">City Quay</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 48</p>
+<p class="page-label">Page 51</p>
 <h3 class="b-head">Newsletter - 2nd Sunday of Advent</h3>
 <p>6th December 2026</p>
 <p>MARK 1:1-8</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-clondalkin" data-parish-name="Clondalkin"><h2 class="ocr-parish-name">Clondalkin</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 49</p>
+<p class="page-label">Page 52</p>
 <p>Clondalkin Village - Knockmitten - Clonburris</p>
 <p>Parish Newsletter - 6th December 2026</p>
 <p>(Working in Partnership with Bawnogue, Deansrath and Sruleen parishes) Weeks of Mercy There’s a family expectancy on the air about Christmas, people looking forward to the celebration just now.</p>
@@ -2623,7 +2748,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Friday 7.30am &amp; 10am Saturday 10am</p>
 <h3 class="b-head">Confessions</h3>
 <hr>
-<p class="page-label">Page 50</p>
+<p class="page-label">Page 53</p>
 <p>Sunday 13th December (continued) 9.00am Molly &amp; Christopher Hannon (An) Phyllis McGrath (An) 10.15am Lisa, Jim &amp; Ann Sexton (An) Chris Stapleton (Rem) Mary McConalogue Eugene Garrigan (9th An) Joan O&#x27;Sullivam (Rem) Leonard &amp; Nan Hanna (Rem) Oliver Ginty (An) Paddy &amp; Bridie Murray (Rem) and their daughter Joan 12 noon Eilish Hynes (An) Eilish Hynes (An) Aon Shiel (An) Padraig Faughnan (11th An) Michael McGreevy (5th An) Village Church Mass Intentions</p>
 <p>Sunday 6th December 6.30pm Vigil Owen Mansfield (3rd An) Martin Whelan (An) Rob &amp; Joan Crookes Austin Gunne Deceased members of the Fitzgerald family 9.00am Noel Boner (15th An) 10.15am Peg Lynch &amp; Daniel Lynch (An) James (Jnr) &amp; Alice Norton (An) Mary O&#x27;Neill (An) John O&#x27;Neill (An) Richard Mahony (An) Maura &amp; Joe Ledwidge (An) Francis Bulley (6th An) Scott Cocchia (3rd An) 12 noon Paul Carberry (2nd An) Nora &amp; Gay Keogh (An) Patricia Greenfield (1st An) Paddy Nugent (Birthday Rem) Ivan Litvan (Month&#x27;s Mind) Eugene McQuaid (6th An) Sean Ryan (Month&#x27;s Mind) Evelyn Jones (Birthday Rem) William &amp; Bridget Dee (An) Matthew Duffy (An) Eileen Duffy (Rem)</p>
 <p>Monday 7th December 7.30am Anthony Stewart (1st An) 7.30pm May Adams (An) Tom Adams (Rem)</p>
@@ -2637,7 +2762,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <h3 class="b-head">RECENTLY DECEASED</h3>
 <p>Melissa Jay Declan Ward Michael Loughnane May They Rest in Peace St. Vincent de Paul The annual Christmas collection will be taken up during all Masses next weekend, 12th/13th December.</p>
 <hr>
-<p class="page-label">Page 51</p>
+<p class="page-label">Page 54</p>
 <p>Christmas Carol Concert Clondalkin Youth Band will lead the Carol Concert on</p>
 <p>Monday 14th December at 7.30pm in the Village Church</p>
 <p>ALL WELCOME!</p>
@@ -2667,7 +2792,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Be the living expression of God&#x27;s kindness; kindness in your face, kindness in your eyes, kindness in your smile.</p>
 <p>St. Teresa of Calcutta</p>
 <hr>
-<p class="page-label">Page 52</p>
+<p class="page-label">Page 55</p>
 <p>SUNDAY 6th December 2026</p>
 <p>Second Sunday of Advent - Year B</p>
 <p>Today&#x27;s Readings</p>
@@ -2701,7 +2826,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>Each year Human Rights Day has a theme. Some of these themes have focused on people knowing their human rights or the importance of human rights education.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-clontarf-st-john-s" data-parish-name="Clontarf St John’s"><h2 class="ocr-parish-name">Clontarf St John’s</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 53</p>
+<p class="page-label">Page 56</p>
 <p>Sunday: 10.00 am Kay Murphy (RD) 12 noon George Murray (A) Nora Moran (A) Seamus &amp; Marita McMahon (A) Michael Murran (10th An)</p>
 <h3 class="b-head">Mass Intentions</h3>
 <p>ST JOHN THE BAPTIST, CLONTARF, PARISH NEWSLETTER 6th December 2026 <a href="https://www.stjohnsclontarf.ie" target="_blank" rel="noopener noreferrer">www.stjohnsclontarf.ie</a> The first collection for the priests last weekend came to €525 and the figure for SHARE came to €405 St John the Baptist Parish Contact details: Fr John O’Brien P.P. <a href="tel:+353830062411" style="color:#1d4ed8;font-weight:600;">083 006 2411</a></p>
@@ -2730,7 +2855,7 @@ Sunday 6th December 2026 Mark 1: 1 - 8 At the heart of</p>
 <p>The Feast of the Immaculate Conception, 8th December, Mass will be at 10.00 am, there is no vigil Mass.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-confey" data-parish-name="Confey"><h2 class="ocr-parish-name">Confey</h2></header>
-<p class="page-label">Page 54</p>
+<p class="page-label">Page 57</p>
 <h3 class="b-head">COMBINED PARISHES OF LEIXLIP &amp; CONFEY.</h3>
 <p>CHURCH OF OUR LADY&#x27;S NATIVITY &amp; CHURCH OF ST. CHARLES BORROMEO</p>
 <header class="ocr-parish-masthead" id="ocr-parish-leixlip" data-parish-name="Leixlip"><h2 class="ocr-parish-name">Leixlip</h2></header>
@@ -2765,7 +2890,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <hr>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-crumlin" data-parish-name="Crumlin"><h2 class="ocr-parish-name">Crumlin</h2></header>
-<p class="page-label">Page 55</p>
+<p class="page-label">Page 58</p>
 <p>St Agnes Parish Weekly Newsletter</p>
 <p>Team Ministry of Clogher Rd, Crumlin, Mourne Rd &amp;</p>
 <header class="ocr-parish-masthead" id="ocr-parish-walkinstown" data-parish-name="Walkinstown"><h2 class="ocr-parish-name">Walkinstown</h2></header>
@@ -2817,7 +2942,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>The Society has many extra demands on its resources at this 8me of year and we know the members of the Society are very apprecia8ve of our monthly support and this special indoor Christmas Collec8on.</p>
 <p>Our Parish Community supports the Society in its outreach to individuals and families in greatest need and our ?nancial support, par8cularly this Christmas Collec8on will enable them to help many people and families.</p>
 <hr>
-<p class="page-label">Page 56</p>
+<p class="page-label">Page 59</p>
 <p>The 9.00am Weekday Mass in St Agnes Church is recorded most days and can be viewed either live on the Webcam or later in the day on the Parish Website</p>
 <h3 class="b-head">MASS INTENTIONS</h3>
 <p>Saturday 5th December 5.30pm</p>
@@ -2870,7 +2995,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Coeliac Hosts. For coeliacs who would like to receive Holy Communion please inform the sacristan before Mass and let them know where you are sitting in the church Please remember to turn your phone to silent when entering the Church.</p>
 <p>Many thanks</p>
 <hr>
-<p class="page-label">Page 57</p>
+<p class="page-label">Page 60</p>
 <p>Feast Days This Week</p>
 <p>Tuesday 8th December – Feast of the Immaculate Conception (Holy Day of Obligation) Many people believe that the feast celebrates Jesus’ conception, but in fact it celebrates Mary’s Immaculate Conception; the fact that Mary was, from the very first moment of her existence (her conception), without sin, and chosen to be the Mother of Jesus.</p>
 <p>When Mary’s mother, Saint Anne, became pregnant with Mary, God intervened and made Mary exempt from original sin.</p>
@@ -2911,7 +3036,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>The poinsettias can be left at the oratory door or the sacristy door.</p>
 <p>They will be stored in a cool space and placed in our sanctuary on Christmas week.</p>
 <hr>
-<p class="page-label">Page 58</p>
+<p class="page-label">Page 61</p>
 <p>Sunday’s Liturgy of the Word</p>
 <p>ENTRANCE</p>
 <p>Ocomfort my people and calm all their fear, And tell them the me of salvaon draws near.</p>
@@ -2964,8 +3089,37 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Lorcan O’Toole Christmas Cards are on sale in the Repository and the Parish Office, €5 per pack of 12, all proceeds go to the Lorcan O’Toole Day Centre.</p>
 <p>Items to be included in the Newsletter should be left in the Parish O&amp;ice no later than noon on the Wednesday in the week of publication.</p>
 <hr>
+<header class="ocr-parish-masthead" id="ocr-parish-dalkey" data-parish-name="Dalkey"><h2 class="ocr-parish-name">Dalkey</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 62</p>
+<p>Parish of the Assumption of the Blessed Virgin Mary</p>
+<p>Parish Newsletter 6th December 2026 Second Sunday of Advent</p>
+<h3 class="b-head">GAUDETE</h3>
+<p>SUNDAY CONCERT</p>
+<p>Church of the Assumption Dalkey</p>
+<h3 class="b-head">&#x27;SONGS OF</h3>
+<h3 class="b-head">STILLNESS&#x27;</h3>
+<p>BEAUTIFUL CHRISTMAS CAROLS FOR SOPRANO &amp; HARP Catherine Redding – *Soprano* Aisling Ennis – *Harp* 13th December 2026 7pm ALL WELCOME FREE CONCERT</p>
+<hr>
+<p class="page-label">Page 63</p>
+<p>With Sympathy Sympathies are extended to the family and friends of Hubert Montag May he rest in peace.</p>
+<p>A stark reminder to us all to pray and work for an end to the cycle of violence in the West Bank.</p>
+<p>The words from Jerusalem&#x27;s Bishops are striking, &#x27;The West Bank has become a wilderness, a land without law, in which those who commit these crimes act in full conĮdence of the impunity they enjoy.</p>
+<p>When the competent local authorities are unwilling to ensure even this most basic protection, the time has come for the international community to step up and ensure it, and to hold accountable those who commit these crimes. &#x27; Annual Appeal for St Vincent de Paul The Annual Appeal for St Vincent de Paul will take place at the Masses next weekend, December 12th/13th.</p>
+<p>The collection will be instead of the usual Share (2nd collection).</p>
+<p>In addition there will be Sv Pdonation envelopes available in the church in the following weeks.</p>
+<p>Please give as generously as you can. Congratulations to Caelan Taylor Elodie Mae Brady Daisy O’Regan Sophia May Donohue who will be Baptised on</p>
+<p>Sunday 6th December We welcome them to our Parish Christian Community</p>
+<hr>
+<p class="page-label">Page 64</p>
+<p>Registered Charity Number: 20016166</p>
+<h3 class="b-head">Daily Mass</h3>
+<p>10:00am The rosary is said after 10:00am Mass on weekdays.</p>
+<p>Saturday Vigil: 6pm Sunday Mass: 9:00am and 11am Family Mass: 11:00am - Last Sunday of every month from September to June Confessions: Every Saturday morning after 10am Mass unless there is a funeral.</p>
+<p>PLEASE NOTE THE CHURCH CAR PARK WILL BE CLOSED AT 1PM ON</p>
+<p>SUNDAY 6TH DECEMBER TO FACILITATE SANTAS ARRIVAL IN DALKEY.</p>
+<hr>
 <header class="ocr-parish-masthead" id="ocr-parish-donaghmede" data-parish-name="Donaghmede"><h2 class="ocr-parish-name">Donaghmede</h2></header>
-<p class="page-label">Page 59</p>
+<p class="page-label">Page 65</p>
 <p>Holy Trinity Parish Weekly News</p>
 <p>6th December 2026 2nd Sunday of Advent /B Parish Mission Statement We, as members of Holy Trinity Parish, strive to be a community united in our Catholic Faith, and strengthened by prayer, worship and service.</p>
 <p>We accept our call to live out the Gospel of Jesus Christ, working to serve all with justice, peace and love, in the name of one God, Father, Son and Holy Spirit.</p>
@@ -2995,7 +3149,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Baptism Preparation 3rd Tues of the month prior to baptism.</p>
 <p>Marriages By Appointment with the Local Clergy.</p>
 <hr>
-<p class="page-label">Page 60</p>
+<p class="page-label">Page 66</p>
 <p>St Vincent De Paul – Annual Appeal The annual appeal for the Society of St. Vincent de Paul will replace the Share collection NEXT weekend, 12th &amp; 13th December.</p>
 <p>Your generosity is much appreciated on this major fundraiser.</p>
 <p>Our next Prayer &amp; Reflection Group meeting</p>
@@ -3021,7 +3175,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Family Offering If you would like to contribute to the Family Offering Collection, either by a weekly/monthly Family Offering Envelope or by a Standing Order, please contact the Parish Office on 847 9822 or download the Form from our website.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-donnybrook" data-parish-name="Donnybrook"><h2 class="ocr-parish-name">Donnybrook</h2></header>
-<p class="page-label">Page 61</p>
+<p class="page-label">Page 67</p>
 <h3 class="b-head">PARISH OFFICE</h3>
 <p>Mon - Fri, 9.30am - 1.00 pm Phone: 01 269 39 26 <a href="mailto:secretary@donnybrookparish.ie" target="_blank" rel="noopener noreferrer">secretary@donnybrookparish.ie</a>; <a href="mailto:admin@donnybrookparish.ie" target="_blank" rel="noopener noreferrer">admin@donnybrookparish.ie</a></p>
 <p>PARISH SECRETARY</p>
@@ -3081,7 +3235,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>CONCERT</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-donore-avenue" data-parish-name="Donore Avenue"><h2 class="ocr-parish-name">Donore Avenue</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 62</p>
+<p class="page-label">Page 68</p>
 <p>Vol. 19 No. 02 SECOND WEEK OF ADVENT 6th December 2026 THE PARISH TEAM: Fr. David Corrigan Sam Byrne Pastoral Director, Fr. John Hannan SM, Bro.</p>
 <p>John McAllister SM. St. Teresa’s Parish House, 78A Donore Avenue, Dublin 8. Phone: 01- 4542425</p>
 <p>RCN 20016166 WEBSITE ADDRESS: <a href="https://www.donoreavenueparish.ie" target="_blank" rel="noopener noreferrer">www.donoreavenueparish.ie</a></p>
@@ -3142,7 +3296,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>I just can’t remember who. Could you remind me sometime at your convenience. “senior moment”</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-dundrum" data-parish-name="Dundrum"><h2 class="ocr-parish-name">Dundrum</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 63</p>
+<p class="page-label">Page 69</p>
 <h3 class="b-head">6th December 2026</h3>
 <p>Second Sunday of Advent</p>
 <h4 class="b-sub">Saturday 6pm</h4>
@@ -3226,7 +3380,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Friday 9.30-1.30 pm <a href="https://www.dundrumparish.com" target="_blank" rel="noopener noreferrer">www.dundrumparish.com</a> <a href="mailto:parishoffice@dundrumparish.com" target="_blank" rel="noopener noreferrer">parishoffice@dundrumparish.com</a> Call: 01 2983494</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-edenmore" data-parish-name="Edenmore"><h2 class="ocr-parish-name">Edenmore</h2></header>
-<p class="page-label">Page 64</p>
+<p class="page-label">Page 70</p>
 <p>Parish Weekly News for</p>
 <p>St Benedict’s &amp; St Monica’s</p>
 <p>6th December 2026 Second Sunday of Advent /A Parish Mission Statement We, as members of St Benedict’s &amp; St Monica’s Parishes, strive to be a community united in our Catholic Faith, and strengthened by prayer, worship and service.</p>
@@ -3262,7 +3416,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>There’s a family expectancy on the air about Christmas, people looking forward to the celebration just now.</p>
 <p>Even if we dread bits of Christmas, and many do, we know that there is Edenmore (Grange Park) <a href="https://stbenedicts-stmonicas.ie" target="_blank" rel="noopener noreferrer">https://stbenedicts-stmonicas.ie</a></p>
 <hr>
-<p class="page-label">Page 65</p>
+<p class="page-label">Page 71</p>
 <p>Baptisms Every Third Saturday of the Month 11am St. Monica’s Jan, Mar, May, July, Sept, Nov.</p>
 <p>St. Benedict’s Feb, April, June, Aug, Oct, Dec.</p>
 <p>Marriages By appointment with the Local Clergy.</p>
@@ -3293,7 +3447,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Thursday 24th Dec 10am – 12pm</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-enniskerry" data-parish-name="Enniskerry"><h2 class="ocr-parish-name">Enniskerry</h2></header>
-<p class="page-label">Page 66</p>
+<p class="page-label">Page 72</p>
 <p>PARISH LINK December</p>
 <p>Reminders……… Saints we celebrate this month: 3rd St Francis Xavier 6th St Nicholas If you would like to give some of your time volunteering in our parish, please contact <a href="tel:+353868182241" style="color:#1d4ed8;font-weight:600;">0868182241</a></p>
 <p>We would love to build a larger singing group for St Mary’s. If you like to sing please contact <a href="tel:+353868182241" style="color:#1d4ed8;font-weight:600;">0868182241</a></p>
@@ -3312,7 +3466,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>We do not have monthly collections and are very dependent on parishioner’s support in this appeal.</p>
 <p>You can donate in any of the following ways: By bank transfer to our account: IBAN: IE17 BOFI 9010 3614 1342 53</p>
 <hr>
-<p class="page-label">Page 67</p>
+<p class="page-label">Page 73</p>
 <p>. . Thought for the Month “I will honour Christmas in my heart, and try to keep it all the year.” Charles Dickens Scripture quote of the month &quot;For with God nothing shall be impossible.</p>
 <p>Luke 1:37</p>
 <p>HISTORY!</p>
@@ -3363,7 +3517,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Refreshments afterwards. All are welcome.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-fairview" data-parish-name="Fairview"><h2 class="ocr-parish-name">Fairview</h2><p class="ocr-parish-date">05/12/2026</p></header>
-<p class="page-label">Page 68</p>
+<p class="page-label">Page 74</p>
 <p>COMMUNITY</p>
 <p>Fr John Anthony Delaney OFM Conv. Parish Priest Fr Colin Mary Edwards OFM Conv.</p>
 <p>Guardian Fr Rory Doyle OFM Conv. Fr Peter Flynn OFM Conv.</p>
@@ -3418,7 +3572,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Process to St Teresa’s Church, Clarendon Street, Benediction at 3pm. Blue Flags with traditional image of Our Lady, Only Blue Flags</p>
 <p>Our Lady’s Hall</p>
 <hr>
-<p class="page-label">Page 69</p>
+<p class="page-label">Page 75</p>
 <p>Mass Intentions 29th November – 5th December 2026</p>
 <p>Sunday 29th November Vigil 6:00pm (Shared Mass) Olive and Gay Grace, +Fr Aidan Walsh OFM Conv. , +Sheila O’Shaughnessy, +Lily Flynn, +Evelyn Edwards 9.30am Pro Popolo 11.30am FMA–Franciscan Mass Association, November List of the dead</p>
 <p>Monday 30th November Saint Andrew, apostle 8am November List of the dead, +Lilly Flatley 10am +Mark Keoghan</p>
@@ -3443,7 +3597,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Blessing with the relic of St Francis of Assisi, each Sunday</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-firhouse" data-parish-name="Firhouse"><h2 class="ocr-parish-name">Firhouse</h2></header>
-<p class="page-label">Page 70</p>
+<p class="page-label">Page 76</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:olmcfirhouseparish@gmail.com" target="_blank" rel="noopener noreferrer">olmcfirhouseparish@gmail.com</a> 6th December 2026 Second Sunday of Advent First Friday Visits to Housebound Parishioners Communion is brought to our ill or housebound parishioners normally on the First Friday of every month.</p>
 <p>If you know of someone, family member or neighbour, who would like a First Friday visit, please let us know by contacting the Parish Office.</p>
@@ -3495,7 +3649,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>WE EXTEND OUR SMYPATHIES TO</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-foxrock" data-parish-name="Foxrock"><h2 class="ocr-parish-name">Foxrock</h2></header>
-<p class="page-label">Page 71</p>
+<p class="page-label">Page 77</p>
 <p>Welcome to Our Lady of Perpetual Succour – Donnybrook Deanery –6th December 2026 – Second Sunday of Advent</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:secretary@foxrockparish.ie" target="_blank" rel="noopener noreferrer">secretary@foxrockparish.ie</a> Phone: <a href="tel:+35312893492" style="color:#1d4ed8;font-weight:600;">012893492</a> – Parish Office Hrs.: 10.30am to 12pm (Mon, Tue, Wed, Thurs, Fri.</p>
@@ -3546,7 +3700,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>FOR OCTOBER Roisín Seymour Kevin McGilligan David Gillett Mark Higginbotham Garrett Fitzgerald Dennis Dargan Anam Cara, the organisation that supports bereaved parents, will hold its monthly Parent Support Evening on</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-howth" data-parish-name="Howth"><h2 class="ocr-parish-name">Howth</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 72</p>
+<p class="page-label">Page 78</p>
 <p>Church of the Assumption</p>
 <p>Howth, Co. Dublin</p>
 <p>Sunday 6th December 2026</p>
@@ -3562,7 +3716,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <h3 class="b-head">CHURCH COLLECTIONS</h3>
 <p>Sunday 15th November First Collection €635 Share Collection €435</p>
 <hr>
-<p class="page-label">Page 73</p>
+<p class="page-label">Page 79</p>
 <h3 class="b-head">MASS TIMES</h3>
 <p>&amp; INTENTIONS 6th - 13th Dec 2026</p>
 <p>Sun 6th Second Sunday of Advent Vigil (5.30pm</p>
@@ -3597,7 +3751,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>praying and connecting are welcome to get involved. Wednesday evenings</p>
 <p>at 7.30pm. Contact Saso Kovic <a href="mailto:saso.kovic@gmail.com" target="_blank" rel="noopener noreferrer">saso.kovic@gmail.com</a> for more information.</p>
 <hr>
-<p class="page-label">Page 74</p>
+<p class="page-label">Page 80</p>
 <p>Howth Parish Dinner -</p>
 <p>Friday 11th December 2026 In the Abbey Tavern at 7.30pm Tickets still available for the Parish Christmas party in the Abbey Tavern with a three-course dinner followed by a night of music, song and great craic.</p>
 <p>Tickets at €40 are available in the parish office on weekdays, except Thursdays, from 10.30am - 12.30pm. Anyone with special dietary require- ments and /or requiring the vegetarian option should inform Barbara when making ticket purchase.</p>
@@ -3608,7 +3762,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>The play is on during the 5.30pm Family Mass on Christmas Eve.</p>
 <p>Any questions please contact Lisa at (087) 235 9254 or Noelle at (086) 271 0175.</p>
 <hr>
-<p class="page-label">Page 75</p>
+<p class="page-label">Page 81</p>
 <p>SANTA IN HOWTH TODAY -</p>
 <p>SUNDAY 6th DECEMBER Santa will be arriving into Howth today to turn on the Christmas lights at Main Street.</p>
 <p>Christmas music, fun and games from 4.30pm. CHRISTMAS TOY DRIVE &amp; COMMUNITY CHRISTMAS COFFEE</p>
@@ -3624,7 +3778,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>TUESDAY 22nd December from 10.30am to 11.30am</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-johnstown" data-parish-name="Johnstown"><h2 class="ocr-parish-name">Johnstown</h2></header>
-<p class="page-label">Page 76</p>
+<p class="page-label">Page 82</p>
 <p>Sallynoggin-Glenageary, Johnstown-Killiney, Cabinteely, Ballybrack-Killiney, Loughlinstown, Shankill 02 Dec. 2026 Charity Number: 20016166 Johnstown-Killiney Parish-We seek to be a place of welcome.</p>
 <p>At the heart of the Christian life and of our Mission, is an encounter with Jesus.</p>
 <p>We desire to be a Parish community who seek to know God and make Him known.</p>
@@ -3648,7 +3802,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Weekend 12th.-13th. Dec</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-kilbride-and-barndarrig" data-parish-name="Kilbride and Barndarrig"><h2 class="ocr-parish-name">Kilbride and Barndarrig</h2></header>
-<p class="page-label">Page 77</p>
+<p class="page-label">Page 83</p>
 <p>PARISH NEWSLETTER</p>
 <p>Wicklow &amp; Rathnew</p>
 <p>RCN 20016166 Second Sunday of Advent - Year B 6th December 2026</p>
@@ -3672,7 +3826,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Wicklow Town, Wicklow / Athlone, Westmeath</p>
 <p>/Goatstown, Dublin</p>
 <hr>
-<p class="page-label">Page 78</p>
+<p class="page-label">Page 84</p>
 <p>Mass Intention List</p>
 <p>This Weekend ~ 5th &amp; 6th December</p>
 <p>6.00pm Tom Byrne 1st Anniv. Patrick &amp; Elizabeth O’Brien (A) John O’Brien, Kathleen Bunn (A), Jim &amp; Nancy Doyle (A) Marie Kenny (A), Mary &amp; Gerry Reynolds (A) 9.ooam Brian Carthy in remb. 10.30am Mary Gallagher M.M. Liz Nolan M.M Jack Nolan (A) Henry &amp; Mai Smith, Tommy &amp; Bridie Cleary, Tom &amp; Molly Cummins, Helen, Jack, Jean &amp; Thomas Murphy Joseph Doran (A), Maureen Walsh 12.00pm Jim &amp; Gay Brennan (A), Helen Russell (A) Mike &amp; Beth Malone, Jenny Earls, Michael Bunn (A) Michael &amp; Betty Mooney (A), James &amp; Bridget O’Toole 7th to 11th December Monday Sarah Keane Special Intention 7:00pm Margaret Murphy in remb.</p>
@@ -3682,14 +3836,14 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>6.00pm Michael Doyle M.M Valarie Quinn, Paddy Kavanagh 40th Anniv.</p>
 <p>Margaret Byrne in remb. John Casey (A) 9.ooam Terry Corkish &amp; his son Carlos &amp; Deceased members of the Corkish family 10.30am Pat Kavanagh (A), John &amp; Eileen Nolan remb. &amp; Deceased Members of the Malone &amp; Nolan Families Eileen Fitzsimons R.D, Bernadette Waldron, Ned, Rose, John &amp; Eddie Hanlon, Bridie Moody, 12.00pm Michael Kenny M.M, Frank Duignan (A), Mary Heaney (A), Dick Kavanagh B.R</p>
 <hr>
-<p class="page-label">Page 79</p>
+<p class="page-label">Page 85</p>
 <p>FIRST READING: Isaiah 61:1-2. 10-11 PSALM: (Ps.</p>
 <p>Lk.1) SECOND READING: Thessalonians 5:16-24 GOSPEL: John 1:6-8. 19-28 Please note there are no baptism meetings anywhere in December.</p>
 <p>Feast of Immaculate Conception Masses Vigil Masses</p>
 <p>Monday 7th Wicklow 6pm Rathnew 7pm Glenealy 7:30pm ~~~~~~~~~~~~~ Holy Day Masses</p>
 <p>Tuesday 8th Wicklow 10am Ashford 10am Rathnew 7pm Barndarrig 10am</p>
 <hr>
-<p class="page-label">Page 80</p>
+<p class="page-label">Page 86</p>
 <p>WEEKLY COLLECTIONS FOR WICKLOW &amp; RATHNEW</p>
 <p>29th November 2026 Here is where your donations go to. Many thanks for your continued support.</p>
 <p>PARISH ENVELOPE &amp;</p>
@@ -3718,7 +3872,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Tuesday 5th January 2027. And wishing everyone a very Happy Christmas.</p>
 <p>Thanks very much</p>
 <hr>
-<p class="page-label">Page 81</p>
+<p class="page-label">Page 87</p>
 <p>WICKLOW CANCER</p>
 <p>SUPPORT</p>
 <p>Unit 2, First Floor, Rear of Boots Pharmacy, Abbey Street, Wicklow Have you, or a family member, been diagnosed with Cancer?</p>
@@ -3730,11 +3884,11 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Thank you for your ongoing support</p>
 <p>Registered Charity Number (RCN) 20200036</p>
 <hr>
-<p class="page-label">Page 82</p>
+<p class="page-label">Page 88</p>
 <p>St. Vincent de Paul Collection: The Annual Church collection will be held on the 12th &amp; 13th of December, this replaces the normal SHARE collection.</p>
 <p>The Society are very dependent on this collection, and your generous support, as normal, would be very much appreciated.</p>
 <hr>
-<p class="page-label">Page 83</p>
+<p class="page-label">Page 89</p>
 <p>Many thanks to the sponsor of our newsletter McCrea’s Funeral Home, Dublin Road, Phone 0404 69000, 24 hours <a href="https://www.mccrea.ie" target="_blank" rel="noopener noreferrer">www.mccrea.ie</a> - <a href="mailto:info@niallmccrea.com" target="_blank" rel="noopener noreferrer">info@niallmccrea.com</a> Please encourage friends and family to support this Parish Fundraiser from as little as €2 per line or €5 for three lines. (The price of a coffee) Its quick and easy to sign up.</p>
 <p>More information from the Parish Office or ourfundraiser.ie Your contribution to the Church is your appreciation for your parish.</p>
 <p>If you would like to become a regular supporter to the Parish, please fill in this slip and return to the Parish Office or Sacristy Name…………………………………………………… Contact Number.……………………………………… Address……………………………………………………</p>
@@ -3742,7 +3896,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <hr>
 <header data-issue-iso="2026-11-29" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-kill-o-8217-the-grange" data-parish-name="Kill o&amp;#8217; the Grange"><h2 class="ocr-parish-name">Kill o&amp;#8217; the Grange</h2></header>
 <p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p><header class="ocr-parish-masthead" id="ocr-parish-killinarden" data-parish-name="Killinarden"><h2 class="ocr-parish-name">Killinarden</h2></header>
-<p class="page-label">Page 87</p>
+<p class="page-label">Page 93</p>
 <p>6th December 2026 SECOND SUNDAY IN ADVENT Address: Killinarden Tallaght Dublin 24 D24YR89</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:sacredheartparishkillinarden@gmail.com" target="_blank" rel="noopener noreferrer">sacredheartparishkillinarden@gmail.com</a> Website: <a href="https://www.killinardenparish.ie" target="_blank" rel="noopener noreferrer">www.killinardenparish.ie</a></p>
@@ -3762,7 +3916,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Thursday 10th December in The Church of the Incarnation Fettercairn 11.00am—1.00pm Facilitated by Joy Powell</p>
 <p>PARISH LOTTO</p>
 <hr>
-<p class="page-label">Page 88</p>
+<p class="page-label">Page 94</p>
 <p>Day</p>
 <p>Time</p>
 <h3 class="b-head">Mass Intentions</h3>
@@ -3799,7 +3953,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>We pray for the intercession of Our Lady for Health and Healing</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-kilnamanagh" data-parish-name="Kilnamanagh"><h2 class="ocr-parish-name">Kilnamanagh</h2></header>
-<p class="page-label">Page 89</p>
+<p class="page-label">Page 95</p>
 <p>f Contact Information Parish Administrator: Fr. Frank Drescher (01) 4146786</p>
 <p>Parish Sister: Sr. Liz Byrne (01) 4515570</p>
 <p>Parish Secretary: Annette O Dwyer Parish Oce St. Kevin’s Church Tel. (01) 4515570</p>
@@ -3843,7 +3997,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>But for many families across Ireland, even the basics – heating, food and essentials – have become difficult to afford.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-kimmage-manor" data-parish-name="Kimmage Manor"><h2 class="ocr-parish-name">Kimmage Manor</h2></header>
-<p class="page-label">Page 90</p>
+<p class="page-label">Page 96</p>
 <p>Holy Spirit Parish</p>
 <p>In Partnership with Greenhills, Templeogue, Willington &amp; Terenure Parishes Parish Office Open: Mon, Wed, Thurs, &amp; Fri: 10am-2pm 01 4064377</p>
 <h4 class="b-sub">e-mail</h4>
@@ -3874,7 +4028,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>This will hopefully happen with the other four parishes of our Partnership (Templeogue, Willington, Terenure, &amp; Greenhills).</p>
 <p>The Padre Pio Mass will take place on Tuesday, December 1st 10am in the Memorial Chapel; all welcome.</p>
 <hr>
-<p class="page-label">Page 91</p>
+<p class="page-label">Page 97</p>
 <p>Nurture Your Faith</p>
 <p>Lectio Divina: Tuesday 2pm (Parish Hall) Legion of Mary: Thursday 11am (Parish Office) Adoration / Quiet Prayer: Friday 3pm (Memorial Chapel) Confessions are available before Saturday evening Mass from 5.10pm, or on request. Every last Sunday of the month 7.30pm there is a Taizé Mass in St. Jude’s Parish Church, Willington; all welcome.</p>
 <p>There will be an Advent Service 7.30pm on Tuesday, 8th December</p>
@@ -3909,7 +4063,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Sunday 6th December 11am 2nd Sunday of Advent Sheila Smith RIP – 2nd Anniversary Kathleen Murray RIP – Month’s Mind</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-larkhill-whitehall-and-santry" data-parish-name="Larkhill, Whitehall and Santry"><h2 class="ocr-parish-name">Larkhill, Whitehall and Santry</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 92</p>
+<p class="page-label">Page 98</p>
 <p>DATES FOR YOUR DIARY</p>
 <p>&quot;John is the voice, but the Lord is the Word who was in the beginning.&quot; St Augustine</p>
 <p>THOUGHT FOR THE WEEK</p>
@@ -3969,7 +4123,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Let us clear the clutter from our hearts and welcome Christ with renewed joy. 21</p>
 <p>DEC</p>
 <hr>
-<p class="page-label">Page 93</p>
+<p class="page-label">Page 99</p>
 <p>HOLY CHILD NATIVITY PARISHES</p>
 <p>Second Sunday of Advent | 6th December 2026 Sat 7pm</p>
 <p>Sun 10.30am</p>
@@ -4000,7 +4154,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Congratulations and welcome into our parishes Willow Maggie Whelan Cora Jane Meaney Hazel Ciara Meaney Danny Rogan Pat Smyth Fintan Whyte Una Farrell Bernard Boyle Mary Mulligan Your prayers have been requested for those who have been called to God this week</p>
 <p>WE REMEMBER</p>
 <hr>
-<p class="page-label">Page 94</p>
+<p class="page-label">Page 100</p>
 <p>HOLY CHILD NATIVITY PARISHES</p>
 <p>Second Sunday of Advent | 6th December 2026 Pilgrimage to Knock Tuesday the 8th of December on the Feast of the Immaculate Conception to pray for our Lady’s intercession as we pray for peace in our hearts, in our homes, in our country and in the world.</p>
 <p>Coach from Whitehall Church at 8am. For more information contact Marie McAllister <a href="tel:+353863990998" style="color:#1d4ed8;font-weight:600;">086 3990998</a> . If you or your family need assistance, our Parish Conference of the Society of St Vincent de Paul is here to help.</p>
@@ -4018,7 +4172,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>ADVENT PENITENTIAL SERVICE</p>
 <p>Monday 21 December, 7pm - Church of the Holy Child st</p>
 <hr>
-<p class="page-label">Page 95</p>
+<p class="page-label">Page 101</p>
 <p>‘Console my people, console them’ says your God. ‘Speak to the heart of Jerusalem and call to her that her time of service is ended, that her sin is atoned for, that she has received from the hand of the Lord double punishment for all her crimes.</p>
 <p>A voice cries, ‘Prepare in the wilderness a way for the Lord.</p>
 <p>Make a straight highway for our God across the desert.</p>
@@ -4090,7 +4244,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Amen.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-laurel-lodge" data-parish-name="Laurel Lodge"><h2 class="ocr-parish-name">Laurel Lodge</h2></header>
-<p class="page-label">Page 96</p>
+<p class="page-label">Page 102</p>
 <p>POPE’S INTENTIONS DECEMBER 2026 - For single-parent families Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church and help and strength in the Faith during difficult times.</p>
 <h3 class="b-head">MASS INTENTIONS</h3>
 <p>SATURDAY: 6.30pm Patrick &amp; Loretto McGrath &amp; John McGrath (anniv.</p>
@@ -4136,15 +4290,135 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Lord, help us to listen to these voices.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-loughlinstown" data-parish-name="Loughlinstown"><h2 class="ocr-parish-name">Loughlinstown</h2></header>
-<p class="page-label">Page 97</p>
-<p>Social Media Policy The St. Columbanus Parish, Loughlinstown, Co. Dublin Social Media Policy sets out our guidelines for the way in which we expect all users to interact and communicate on our social media channels.</p>
-<p>In order to help create a safe environment on our social media channels we have set out some guidelines which apply to any engagement with us or other members of the community on any of our social media channels.</p>
-<p>By engaging with our social media channels you agree to follow these guidelines.</p>
-<p>Comments must not: Include offensive, inappropriate or obscene language or content (including images, videos or links); Threatening, violent, abusive or insulting statements likely to stir up hatred; Personal attacks aimed at staff, partners, beneficiaries or other members of the public; Material which is defamatory of any person; Material breaching the data protection, privacy or confidentiality rights of any person; Material promoting discrimination based on race, sex, religion, nationality, disability, sexual orientation or age; Spam messages.</p>
-<p>St. Columbanus Parish reserves the right to hide or delete comments made on our channels, as well as block any user of our social media channels that breaches the above requirements.</p>
+<p class="page-label">Page 103</p>
+<p>Parish of Saint Columbanus, Loughlinstown, Co. Dublin</p>
+<p>2nd CANDLE – (purple) THE BETHLEHEM CANDLE or THE CANDLE OF PREPARATION – God kept his promise of a Savior who would be born in Bethlehem.</p>
+<p>Preparation means to “get ready”. Help us to be ready to welcome YOU, O GOD!“As is written in the book of the words of Isaiah the prophet: ‘A voice of one calling in the desert, ‘Prepare the way for the Lord, make straight paths for him.</p>
+<p>Every valley shall be filled in, every mountain and hill made low.</p>
+<p>The crooked roads shall become straight, the rough ways smooth.</p>
+<p>And all mankind will see God’s salvation.‘ (Luke 3:4-6)</p>
+<hr>
+<p>Mass For The Feast Of The Immaculate Conception-Tuesday 8th December at 11am O Most Holy Virgin, immaculate in body and spirit, look kindly on me as I implore your powerful intercession.</p>
+<p>Omost Holy Mother, receive my prayers as I present them to God.</p>
+<p>O Mary, Mother of Jesus and our Mother, you intercede for us with your Son.</p>
+<p>O Mary conceived without sin, pray for us who have recourse to thee.</p>
+<p>Our Lady of the Immaculate Conception, pray for us.</p>
+<p>Our Lady of Lourdes, pray for us.</p>
+<hr>
+<p>Child Safeguarding December Newsletter available to read on parish notice board</p>
+<hr>
+<p>Advent Journey of Faith Tuesdays during Advent You are invited to our next video presentation of people’s journey of faith</p>
+<p>Tuesday 8th and 15th December from 7pm to 8pm in the Cherith – All welcome</p>
+<hr>
+<p>Sing For Fun Christmas Concert in the Church The Sing for Fun concert will take place from 7pm to 8pm on</p>
+<p>Wednesday 16th September and not 7.30pm to 8.30pm as advertised in our Christmas Schedule</p>
+<hr>
+<p>Dublin Diocesan Annual St. Vincent de Paul Collection The Diocesan collection for the Dublin Council of the Society of St Vincent de Paul takes place next weekend.</p>
+<p>As Christmas approaches, we all look forward to moments of warmth and celebration.</p>
+<p>But for many families across Ireland, even the basics – heating, food and essentials – have become difficult to afford.</p>
+<p>Your support for SVP can help bring comfort, hope and the true Wonder of Christmas to homes that need it most. Let’s ensure no one is left behind this Christmas.</p>
+<p>This Collection replaces the Share Collection.</p>
+<p>Please support this worthy cause</p>
+<hr>
+<p>Divine Word Missionaries Christmas Cards Available during the week from the parish office Price: Pack of 6 €6 Christmas Mass Bouquets also available</p>
+<hr>
+<p>Meals on Wheels The local Meals on Wheels are currently looking for volunteers to distribute meals in the Loughlinstown/Ballybrack area for approximately one to two hours once a month.</p>
+<p>The meals are prepared for collection in Loughlinstown Hospital.</p>
+<p>You will be accompanied on your fist couple of times of distribution to show you which areas assigned to you.</p>
+<p>If you are interested in volunteering for this worthy cause please contact Martha on <a href="tel:+353857240398" style="color:#1d4ed8;font-weight:600;">0857240398</a></p>
+<hr>
+<p>Christmas in the Loughlinstown Community Rooms</p>
+<p>Saturday 12th December 9am to 4.30pm Free Sensory Santa Visit – for Neurodivergent Children of all ages.</p>
+<p>A calm, inclusive and supportive experience in a relaxing environment - Pre-book on 01-2720289</p>
+<hr>
+<p>Sunday 13th December 1pm to 5pm Indoor Christmas Market and Free Santa Visit All Welcome.</p>
+<hr>
+<p>New in 2027 – Community Recorder Ensemble A weekly recorder class for adults and older people, here in the parish, from January 2027. No experience, music reading or singing needed.</p>
+<p>Planned contribution €10 a session; no one is turned away To register (by</p>
+<p>Sunday 13th December) or ask a question, call, text or WhatsApp Andrew on <a href="tel:+353830780635" style="color:#1d4ed8;font-weight:600;">083 078 0635</a></p>
+<hr>
+<p>Anniversary Masses Next Weekend</p>
+<p>Saturday 12th December Vigil Mass: Kathleen Barnes 13th, Peadar Taite 3rd and Norma Dunne 5th Anniversaries</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-lucan" data-parish-name="Lucan"><h2 class="ocr-parish-name">Lucan</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 104</p>
+<p>the word Lucan in the masthead the word newsletter in the masthead 6 December 2026 About us | Contact us | Classifieds link to home page link to main Sport page link to GAA page link to Sports round-up link to Local news page link to Parish page link to Politics page link to Community link to Schools page link to Regulars page link to Birdie page link to Letters page link to Anniversaries link to Lost and found link to Features page link to Local interest link to Stories/poems link to History page link to Archive page link to Links page</p>
+<p>Parish notes</p>
+<p>picture of a family in a church</p>
+<p>St Mary&#x27;s, Lucan</p>
+<h3 class="b-head">Mass Times</h3>
+<p>Vigil: 6.30pm Sunday: 10.30am, 12 noon, 7pm The 10.30am Family Mass is aimed at younger parishioners and their families.</p>
+<h3 class="b-head">Weekday Masses</h3>
+<p>Monday to Saturday10am. All Masses are live-streamed on <a href="https://www.lucanparish.com" target="_blank" rel="noopener noreferrer">www.lucanparish.com</a> St. Mary&#x27;s Readers&#x27; Roster December 2026 The roster for readers at the Saturday vigil, 12 noon and 7pm Masses on Sundays in St. Mary&#x27;s for the month of December 2026 has been sent to all readers by email.</p>
+<p>If any reader has not received it a copy is available for inspection in the sacristy.</p>
+<p>Confessions: Saturday Evening 6.30pm Mass.</p>
+<p>Christian Meditation: We meet every Tuesday night at 8pm in the Parish Bungalow.</p>
+<p>Sr Geraldine Baptisms in St Mary&#x27;s: Procedure for baptisms in the parish.</p>
+<p>Parents who register their children for baptism are invited and must attend a preparatory meeting in the month before the ceremony.</p>
+<p>The ceremony of baptism will take place in two parts.</p>
+<p>The children will be welcomed at a short ceremony during 10.30am Mass the Family Mass, on the Sunday prior to their actual baptism date.</p>
+<p>Dates bookable on line. Visits to the housebound: If you are house-bound you can call Deirdre at the parish office (01 621 7041) we will be happy to call on a monthly basis.</p>
+<p>Legion of Mary: Meeting every</p>
+<p>Thursday 6.30pm in the Parish Bungalow for Rosary and Prayers.</p>
+<p>Bethany Bereavement Support: We meet by appointment on the 2nd Monday of each month at 10.45am, and the 4th Thursday of each month at 8pm. We are available to listen or just be there for anyone who is feeling lonely or lost following the death of a loved one, or a bereavement of any kind.</p>
+<p>If you would like to attend a meeting, please contact the Parish Office by phone: (01) 6217041 or</p>
+<hr>
+<p class="page-label">Page 105</p>
+<p>10am Mass until 11am (unless there is a funeral), the Chaplet to the Divine Mercy is prayed.</p>
+<p>With the Blessed Sacrament exposed on the altar, we ask God to atone for our sins and the sins of the whole world.</p>
+<p>We pray together for peace in the world and defeat of evil, for those who are unwell, worried, depressed, or grieving the loss of loved ones and for those who no longer believe or practice the faith, that they will find again God’s infinite love and mercy.</p>
+<p>Lectio Divina: Lectio Divina meet every Monday evening (except Bank Holidays) at 7.30pm in the Bungalow to reflect for an hour on the following Sunday’s gospel.</p>
+<p>All are welcome. Cuppa: Why not come into the Coffee Dock for a cuppa and a chat after the10am Weekday Mass and on Sundays after the morning Masses.</p>
+<h3 class="b-head">Recent Deaths</h3>
+<p>Deepest Sympathy to the family and friends of Oliver (Ollie) Kilduff, Chapel Hill, to the wife, family and friends of Tony Cusack, Westbrook Park and to the family and friends of Damien and Noreen Magoran, Cherbury Park May they rest in peace.</p>
+<p>Parish</p>
+<p>Medjugorje Mass</p>
+<p>St Mary&#x27;s Church, Lucan.</p>
+<p>Monday 14TH December Mass at 6.15pm. (Rosary and Prayers 5.45pm) All Welcome</p>
+<hr>
+<p class="page-label">Page 106</p>
+<p>Parish Some members of Pat Colgan&#x27;s Group in Medjugorje last month.</p>
+<p>St Patrick&#x27;s Esker/Dodsboro/Adamstown</p>
+<h3 class="b-head">Sunday Mass</h3>
+<p>Times: 9am, 10.30am, 12 noon. The 10.30am Family Mass is aimed at younger parishioners and their families.</p>
+<h3 class="b-head">Weekday Masses</h3>
+<p>Monday to Saturday 10am. Masses livestreamed at <a href="https://www.stpatrickslucan.ie" target="_blank" rel="noopener noreferrer">www.stpatrickslucan.ie</a> St Patrick&#x27;s Prayer Meeting for Advent: Every Monday night in the Pastoral Centre, (Side of St. Patrick&#x27;s Church) from 7.00pm to 7.45pm. All Welcome Adoration: Adoration is held every Saturday morning after the 10am Mass from 10.30am to 11.30am unless there is a funeral.</p>
+<p>Confessions: Confessions after Saturday 10am Mass and after Thursday 10am Mass.</p>
+<p>Baptisms: Procedure for baptisms in the parish.</p>
+<p>Parents who register their children for baptism are invited and must attend a preparatory meeting in the month before the ceremony.</p>
+<p>The ceremony of baptism will take place in two parts.</p>
+<p>The children will be welcomed at a short ceremony during 10.30am Mass, the Family Mass, on the Sunday prior to their actual baptism date.</p>
+<p>Dates bookable on line. Communion for the Homebound: If any member of your family is sick and housebound, and would like to receive Holy Communion, do please let us know.</p>
+<p>You can ring the Parish Office on 01 628 1018 and leave your name and address, or email us at: <a href="mailto:secretary@stpatrickslucan.ie" target="_blank" rel="noopener noreferrer">secretary@stpatrickslucan.ie</a> Tea/Coffee: After10am Mass will be held on Wednesdays.</p>
+<p>All welcome.</p>
+<hr>
+<p class="page-label">Page 107</p>
+<p>Parish</p>
+<p>Parish of Divine Mercy, Lucan South</p>
+<h4 class="b-sub">E-mail</h4>
+<p><a href="mailto:lucansouthparish@gmail.com" target="_blank" rel="noopener noreferrer">lucansouthparish@gmail.com</a></p>
+<h3 class="b-head">Sunday Mass</h3>
+<p>Times: Vigil: 6pm. Sunday Masses: 10.30am and 12.00 noon.</p>
+<h3 class="b-head">Weekday Masses</h3>
+<p>Mon.-Fri.9:15am. Sat.10am All Masses will be livestreamed on <a href="https://www.lucansouthparish.net" target="_blank" rel="noopener noreferrer">www.lucansouthparish.net</a></p>
+<hr>
+<p class="page-label">Page 108</p>
+<p>Parish Sacrament of Reconciliation: Confessions every</p>
+<p>Saturday 5.15pm and after the evening Mass.</p>
+<p>Prayers of the Church: Mon. to Fri.: 8.40am. The Church is open Monday to Friday from 10am to 1pm for private prayers.</p>
+<p>Adoration and Holy Hour Exposition of the Blessed Sacrament: Mon: 7.30pm: Divine Mercy Adoration.</p>
+<p>Fri: 1.15pm: Adoration MMPH Cenacle. Fri: 2-3pm: Divine Mercy Devotion/Adoration.</p>
+<p>Legion of Mary: The Legion of Mary meets every Sunday evening at 7pm in the Confessional Room in the church.</p>
+<p>Mass of Thanksgiving for the Fruits of Medjugorje: Every Thursday. 7.00pm: Rosary and Confessions. 7.30pm: Holy Mass.</p>
+<p>After Mass: Adoration, Divine Mercy Chaplet, Benediction. 8.15pm Adoration and Confessions 8.50m Benediction.</p>
+<p>Legion of Mary: The Legion of Mary meets every Tuesday evening at 7.30pm in the Confessional Room in the church.</p>
+<hr>
+<p class="page-label">Page 109</p>
+<p>Home Visits Holy Communion: If anyone who Communion at home from Fr. Aidan or a Minister of Holy Communion, please contact the Parish Office 01-4572900. Wednesday tea/coffee morning: There is a cup of tea/coffee and a slice of cake after 9.15am Mass in the St. John Paul Room.</p>
+<p>Lucan Newsletter 2003-2026 - Produced and published weekly - St. Marys Parish Centre, Lucan, Co. Dublin, Ireland</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-marino" data-parish-name="Marino"><h2 class="ocr-parish-name">Marino</h2></header>
-<p class="page-label">Page 98</p>
+<p class="page-label">Page 110</p>
 <p>CHURCH OF ST. VINCENT De Paul MARINO</p>
 <p>Thought for the Day</p>
 <p>Each Advent Candle has a name and special</p>
@@ -4187,7 +4461,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <h4 class="b-sub">E-mail</h4>
 <p><a href="mailto:info@marinoparish.ie" target="_blank" rel="noopener noreferrer">info@marinoparish.ie</a> Website: <a href="https://www.marinoparish.ie" target="_blank" rel="noopener noreferrer">www.marinoparish.ie</a> RCNNo: 20016166 Second Sunday of Advent 6th December ‘26 Please return Mass Leaet and yellow sheet (if not taking home) to the back of Church – Thank You.</p>
 <hr>
-<p class="page-label">Page 99</p>
+<p class="page-label">Page 111</p>
 <p>Eucharis*c Adora*on: Eucharis c Adora on takes place every Monday morning a1er the 10.00 a.m.</p>
 <p>Mass except on Bank Holiday Mondays. Feast of the Immaculate Concep*on: Tuesday the 8th of December is the Feast of the Immaculate Concep on and is a Holy Day of Obliga on.</p>
 <p>Mass will be celebrated on Monday evening at 7.00 p.m.(vigil) and Tuesday morning at the usual me of 10.00 a.m.</p>
@@ -4206,7 +4480,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Please pay us a visit. Anam Cara: Anam Cara, the organisa on that supports bereaved parents, will hold its monthly Parent Support Evening on</p>
 <p>Wednesday 16th December at 7.30pm in the Hilton Hotel, Malahide Rd, Northern Cross, Dublin, D17 Y924. See poster at back of Church.</p>
 <hr>
-<p class="page-label">Page 100</p>
+<p class="page-label">Page 112</p>
 <p>First Communion Families: Our next Mass in prepara on for First Communion will be celebrated on Sunday next December 13th at 12.30pm. As it is&#x27;Bambinelli&#x27; Sunday, we invite the children to bring the Jesus gures from their cribs, if possible or a Christmas candle for a blessing.</p>
 <p>This follows the custom in Rome begun by Pope St John Paul which sees thousands of Baby Jesus gures blessed a1er the Angelus on the 3rd Sunday of Advent!</p>
 <p>The gure is then taken home, wrapped and placed under the Christmas tree Christmas morning when it is the rst gi1 unwrapped!</p>
@@ -4220,7 +4494,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Mass Inten*ons: We include up to 5 Mass Inten ons in the announcements at week-end Masses (Saturday evening and Sunday morning).</p>
 <p>Mass inten ons should be no ed to the Sacristy for inclusion at least 3 months in advance ‘Koins for Kids’: All coins and notes old, new, damaged including non-Euro currency will be gratefully accepted and can be dropped into the sacristy.</p>
 <hr>
-<p class="page-label">Page 101</p>
+<p class="page-label">Page 113</p>
 <p>Prayer for the Sick:</p>
 <p>Please pray for all our deceased rela ves and friends listed at the back of the Church.</p>
 <h3 class="b-head">Recently Deceased</h3>
@@ -4229,7 +4503,7 @@ LEIXLIP PARISH: website: <a href="https://www.oln.ie" target="_blank" rel="noope
 <p>Dorothy Maher Fr. Michael Maher Mass Inten*ons: 5th Dec. (Sun) 5.30pm Mar n O’Hora – 1st Anniversary Noel Cusack – Anniversary John &amp; Alice Donohoe – Anniversary Annie &amp; Joe Cullen &amp; Deceased Family Members John &amp; Nellie Murphy &amp; Deceased Family Members Paddy &amp; Maura Cullen – Anniversary Kathleen O’Donnell - Anniversary 6th Dec. (Sun) 9.15am Rosaleen &amp; Michael Lawless – Anniversary Michael Ryan - Anniversary 11.00am Dorothy Maher – Months Mind Fr. Michael Maher – Months Mind John Scully – 1st Anniversary Gráinne McDonnell – 17th Anniversary Deceased members of Gillick Family Noeleen Dennehy – 21st Anniversary Noel McDermo P – Birthday Remembrance 7th Dec. (Mon) 10.00am Philip McHugh – 1st Anniversary 8th Dec. (Tues) 10.00am Anna &amp; Naoise – Special Inten on Be Py Shiels - Anniversary 9th Dec. (Wed) 10.00am 10th Dec. (Thurs) 10.00am 11th Dec. (Fri) 10.00am James Goldsmith – 1st Anniversary 12th Dec. (Sat) 10.00am</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-marley-grange" data-parish-name="Marley Grange"><h2 class="ocr-parish-name">Marley Grange</h2></header>
-<p class="page-label">Page 102</p>
+<p class="page-label">Page 114</p>
 <p>Second Sunday of Advent 6th December 2026 Priests of the Parish: Fr Liam Tracey OSMPP Fr. Jim Mulherin OSM</p>
 <h3 class="b-head">Parish Office</h3>
 <p>01- 4944295</p>
@@ -4266,7 +4540,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>PARISH SHOP</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-milltown" data-parish-name="Milltown"><h2 class="ocr-parish-name">Milltown</h2></header>
-<p class="page-label">Page 103</p>
+<p class="page-label">Page 115</p>
 <p>Church of St Columbanus &amp; St Gall</p>
 <p>&amp; the Assumption of the Blessed</p>
 <p>Virgin Mary</p>
@@ -4331,7 +4605,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>We wish to remind Parishioners that copies of our Child Safeguarding Policy Statement are on display in the Church porches and in the Parish Pastoral Centre.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-monkstown" data-parish-name="Monkstown"><h2 class="ocr-parish-name">Monkstown</h2></header>
-<p class="page-label">Page 104</p>
+<p class="page-label">Page 116</p>
 <p>MONKS TOWN PARISH NEWSLETTER</p>
 <h3 class="b-head">Mass Times</h3>
 <p>Weekdays (Mon – Fri) 10 AM Saturday. Vigil Mass 6 PM Sunday. 10:30AM</p>
@@ -4389,7 +4663,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>Giving someone a Mass Bouquet at Christmas is a very thoughtful gift.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-mourne-road" data-parish-name="Mourne Road"><h2 class="ocr-parish-name">Mourne Road</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 105</p>
+<p class="page-label">Page 117</p>
 <p>0 Drive - Our Lady of Good Counsel A</p>
 <p>WHAT’S ON</p>
 <p>Monday 7th December Choir rehearsal at 7.45pm. Lectio Divina in the Oratory from 7-8pm</p>
@@ -4422,7 +4696,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>Each piece does its work, but, it is the hand of the player that moves them, the mind of the player working His will on the board that is the all important element.</p>
 <p>Be active as a Christian. Never allow the struggle or discouragement to stop you or your prayers; in God’s hands you have impact.</p>
 <hr>
-<p class="page-label">Page 106</p>
+<p class="page-label">Page 118</p>
 <p>ENTRANCE HYMN</p>
 <p>Ocome, Ocome, Immanuel, To free Your captive Israel That mourns in lonely exile here Until the Son of God appear Rejoice!</p>
 <p>Rejoice! Immanuel To You shall come, Emmanuel Ocome great daystar radiance bright And heal us with Your glorious light Disperse the gloomy clouds of night And death’s dark shadows put to Ʋight Ocome, O Key of David’s city come And open wide our heavenly home.</p>
@@ -4432,7 +4706,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>They are the jerseys Troy wore against Kosovo and a Real Betis champions league shirt he wore against Lille, scoring in both games. 2nd prize - A Nintendo Switch 2 worth €550 3rd prize - A mega Christmas Hamper worth €400 Also dozens of prizes to be won on the wheel and it&#x27;s sure to be a great event for the community of Drimnagh.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-narraghmore" data-parish-name="Narraghmore"><h2 class="ocr-parish-name">Narraghmore</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 107</p>
+<p class="page-label">Page 119</p>
 <p>Intentions Saturday &amp; Sunday</p>
 <h3 class="b-head">Recently deceased</h3>
 <p>Bridie Brilly Crookstown 7pm Cecil O’Donoghue (A) Joseph Foley (A) Tony Bisse (A) and deceased members of the Bisse &amp; McCormack Families Joseph Dowling Jnr &amp; Bridget Dowling - Ballybarney Timmy Fennin (A) Patricia Brady (A) Liam McLoughlin - Birthday Rem.</p>
@@ -4473,7 +4747,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>WITH US - A WARM</p>
 <header class="ocr-parish-masthead" id="ocr-parish-moone" data-parish-name="Moone"><h2 class="ocr-parish-name">Moone</h2></header>
 <hr>
-<p class="page-label">Page 108</p>
+<p class="page-label">Page 120</p>
 <p>2nd Week of Advent - Prayer Dear Jesus, you entered our world on Christmas as the Prince of Peace.</p>
 <p>This Advent, as we strive to become the best version of ourselves, fill us with a deep and abiding peace.</p>
 <p>Help us share that peace with everyone we encounter, especially those who need it most. Amen.” Bambinelli Sunday Blessing of the Baby Jesus We are delighted to introduce the lovely tradi7on of Bambinelli Sunday to our three parishes this year.</p>
@@ -4521,7 +4795,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>Have a look at it and enjoy your advent journey: <a href="https://thesower.net/the-sowers-jesse-tree/" target="_blank" rel="noopener noreferrer">https://thesower.net/the-sowers-jesse-tree/</a></p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-navan-road" data-parish-name="Navan Road"><h2 class="ocr-parish-name">Navan Road</h2></header>
-<p class="page-label">Page 109</p>
+<p class="page-label">Page 121</p>
 <p>4. Our Parish Sunday November 29th 2026 Our Lady Help of Christians, Navan Road Parish, Dublin 7</p>
 <p>Our Parish</p>
 <p>THE SECOND SUNDAY OF ADVENT-6TH DECEMBER 2026</p>
@@ -4557,7 +4831,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>It might mean offering an apology or accepting one.</p>
 <p>As we live out in Christian hope, awaiting that joyful and wonderful day when Christ will return, we remember His promise and His love.</p>
 <hr>
-<p class="page-label">Page 110</p>
+<p class="page-label">Page 122</p>
 <p>2. Our Parish Sunday December 6th 2026 3. From: Navan Road Community Council Fingal Co. Council’s&#x27;Dunsink Dump Urban Area Plan&#x27; , which changed their Development Plan, have had to publish material changes, on display from 25th November to 23rd December.</p>
 <p>Submissions must be received no later than 5.00 p.m.</p>
 <p>Wednesday 23rd December. Online at <a href="https://consult.fingal.ie/en/browse" target="_blank" rel="noopener noreferrer">https://consult.fingal.ie/en/browse</a> or by post to Sen.</p>
@@ -4614,7 +4888,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>Monday 21st December at 7.30 p.m. in Our Lady Help of Christians Church.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-porterstown" data-parish-name="Porterstown"><h2 class="ocr-parish-name">Porterstown</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 111</p>
+<p class="page-label">Page 123</p>
 <p>THE PARISH OFFICE</p>
 <p>is open on Mondays, Tuesdays, Thursdays &amp; Fridays from 10.30am to 12.30pm.</p>
 <h4 class="b-sub">Email</h4>
@@ -4720,7 +4994,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>IBAN</p>
 <p>Code: IE8IPBS99061180000992. St. Mochta’s Conference appreciates your ongoing generosity and support.</p>
 <hr>
-<p class="page-label">Page 112</p>
+<p class="page-label">Page 124</p>
 <p>St. Mochta’s Church Restoration Work Update With the work for the latest phase of restoration work now completed at a cost of €72,500 (in addition to over €30,000 has been spent on repairs to our church building following deterioration of the roof and stonework in the bell tower last year), we would like to take this opportunity to sincerely thank everyone who has contributed to this Restoration Appeal, your continued support is greatly appreciated.</p>
 <p>Below you will see details of the works undertaken and the sources of funding to support this.</p>
 <p>We are now planning for the next phase of work which will include: - Stone work to Gable/Bell Tower - Plaster work/decorating of church interior - Drainage works around the church - Landscaping of boundary to the west of the church - Heating and energy upgrades to the church This will require additional fundraising and we will continue to pursue grant opportunities.</p>
@@ -4791,7 +5065,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>Please put the name of the person you want to remember on the pot.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-portmarnock" data-parish-name="Portmarnock"><h2 class="ocr-parish-name">Portmarnock</h2></header>
-<p class="page-label">Page 113</p>
+<p class="page-label">Page 125</p>
 <p>TIMES OF MASSE SAINT ANNE’S PARISH, STRAND ROAD, PORTMARNOCK CO. DUBLIN D13 WK33.</p>
 <h4 class="b-sub">Tel</h4>
 <p>01 8461561. <a href="https://www.portmarnockparish.ie" target="_blank" rel="noopener noreferrer">www.portmarnockparish.ie</a> <a href="mailto:stannes@portmarnockparish.ie" target="_blank" rel="noopener noreferrer">stannes@portmarnockparish.ie</a>.</p>
@@ -4831,7 +5105,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>Our Confirmation candidates will take charge of this project.</p>
 <p>COLLECTIONS Common Fund € 1,250 Share €995 Sincere thanks for your support Portmarnock (Kinsealy) <a href="https://www.portmarnockparish.ie" target="_blank" rel="noopener noreferrer">https://www.portmarnockparish.ie</a></p>
 <hr>
-<p class="page-label">Page 114</p>
+<p class="page-label">Page 126</p>
 <p>TIMES OF MASSE SAINT ANNE’S PARISH, STRAND ROAD, PORTMARNOCK CO. DUBLIN D13 WK33.</p>
 <h4 class="b-sub">Tel</h4>
 <p>01 8461561. <a href="https://www.portmarnockparish.ie" target="_blank" rel="noopener noreferrer">www.portmarnockparish.ie</a> <a href="mailto:stannes@portmarnockparish.ie" target="_blank" rel="noopener noreferrer">stannes@portmarnockparish.ie</a>.</p>
@@ -4860,7 +5134,7 @@ Instagram: marleygrangeparish St. Enda’s Partnership of Parishes Ballyboden, B
 <p>Sunday 27th December Feast of the Holy Family 10.30am Mass 12.00noon Mass Monday, 28th December - Holy Innocents Public Holiday 11.00am Partnership Mass in St. Anne’s Portmarnock.<br>
 Wednesday,30th &amp; Thursday, 31st December 11.00am Mass in St. Anne’s Friday, 1st January – Bank Holiday 11.00am Partnership Mass in</p>
 <header class="ocr-parish-masthead" id="ocr-parish-rathdrum" data-parish-name="Rathdrum"><h2 class="ocr-parish-name">Rathdrum</h2></header>
-<p class="page-label">Page 115</p>
+<p class="page-label">Page 127</p>
 <h3 class="b-head">Parish of St. Mary and St. Michael</h3>
 <p>Rathdrum, Clara Vale and Greenane, Co. Wicklow</p>
 <h4 class="b-sub">THIS WEEK</h4>
@@ -4940,7 +5214,7 @@ Wednesday,30th &amp; Thursday, 31st December 11.00am Mass in St. Anne’s Friday
 <p><a href="mailto:rpo2014frd@gmail.com" target="_blank" rel="noopener noreferrer">rpo2014frd@gmail.com</a> CRN: 20016166</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-rathmines" data-parish-name="Rathmines"><h2 class="ocr-parish-name">Rathmines</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 116</p>
+<p class="page-label">Page 128</p>
 <p>6 December 2026</p>
 <p>Second Sunday of Advent</p>
 <p>Please take a copy home today</p>
@@ -5020,7 +5294,7 @@ Wednesday,30th &amp; Thursday, 31st December 11.00am Mass in St. Anne’s Friday
 For further information and &quot; Join us for a Christmas Carols Sing-a-long” Parish Centre Church of the Three Patrons,</p>
 <header data-issue-iso="2026-11-29" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-rathgar" data-parish-name="Rathgar"><h2 class="ocr-parish-name">Rathgar</h2></header>
 <p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p><header class="ocr-parish-masthead" id="ocr-parish-saggart" data-parish-name="Saggart"><h2 class="ocr-parish-name">Saggart</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 117</p>
+<p class="page-label">Page 129</p>
 <p>Second Sunday of Advent 5th/6th Dec 2026 Parish website: <a href="https://www.srbnparishes.ie" target="_blank" rel="noopener noreferrer">www.srbnparishes.ie</a> for full newsletter details Services during the Week Saggart: Mass: Sunday 9am, Tue, Wed, Fri 11am &amp;. Adoration: Sat/Sun 4 - 6pm Rathcoole: Mass: Sat 6pm, Sun 12pm, Tue &amp; Thur 10am. Adoration:</p>
 <p>Sun 4 – 6pm,</p>
 <p>Tue 10.30 – 1 &amp; 3 – 5pm;</p>
@@ -5055,7 +5329,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>A way forward. Encounter Advent (Tue 8th Dec 7-9pm St Paul’s church, Arran Quay) Take some time for yourself in the busy-ness of life and spend an hour or 2 with us at ‘Encounter Advent’, with an evening for a guided holy hour, superb music, reflection on the scripture of the day, an opportunity to celebrate the Sacrament of Reconciliation and social time this Advent, especially suited to young adults.</p>
 <p>Please let us know if you can make it for catering purposes, we don&#x27;t have the ability of the loaves and fish! (For those reading online…Register here: Encounter Advent – Fill out form) Safeguarding Newsletter The December newsletter from the Child Safeguarding &amp; Protection Service is now available here. ( <a href="https://www.dublindiocese.ie/wp-content/uploads/2026/11/CSPS-Newsletter-December-2026.pdf" target="_blank" rel="noopener noreferrer">https://www.dublindiocese.ie/wp-content/uploads/2026/11/CSPS-Newsletter-December-2026.pdf</a> ) Saggart (Newcastle) <a href="https://www.srbnparishes.ie" target="_blank" rel="noopener noreferrer">https://www.srbnparishes.ie</a></p>
 <hr>
-<p class="page-label">Page 118</p>
+<p class="page-label">Page 130</p>
 <p>Parish Partnership name Our parish pastoral council met recently to discuss the proposal of a name for the grouping of parishes.</p>
 <p>We are blessed that there has always been a history of unity between the 4 districts of Brittas, Saggart, Rathcoole and Newcastle.</p>
 <p>Following from an appeal we were given a couple of suggestions for a name.</p>
@@ -5089,7 +5363,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a>.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-sallynoggin" data-parish-name="Sallynoggin"><h2 class="ocr-parish-name">Sallynoggin</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 119</p>
+<p class="page-label">Page 131</p>
 <p>Cabinteely Gospel Group invite you to a Christmas Carol Service on</p>
 <p>Sunday 13th December at 4:30pm. Start the Christmas spirit with a little joy from your favourite carols.</p>
 <p>The lyrics will be on the big screen encouraging you to sing along.</p>
@@ -5131,7 +5405,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>As the second candle is lit on the Advent wreath, may its growing light remind us that Christ is drawing near.</p>
 <p>May this week bring renewed hope, deeper faith and a greater willingness to share God&#x27;s love with those around us.</p>
 <hr>
-<p class="page-label">Page 120</p>
+<p class="page-label">Page 132</p>
 <h3 class="b-head">MASS TIMES</h3>
 <p>Sunday 9.00am, 11.00am, Monday - Thursday 9am Saturday - 9am only</p>
 <h3 class="b-head">CONFESSIONS</h3>
@@ -5192,7 +5466,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>13th. It replaces the usual SHARE collection. <a href="https://www.svp.ie/fundraiser/sallynoggin-glenageary-appeal-2026/" target="_blank" rel="noopener noreferrer">www.svp.ie/fundraiser/sallynoggin-glenageary-appeal-2026/</a></p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-sandyford" data-parish-name="Sandyford"><h2 class="ocr-parish-name">Sandyford</h2></header>
-<p class="page-label">Page 121</p>
+<p class="page-label">Page 133</p>
 <p>ST ANDREW’S ADVENT PRAYER – Hail and blessed be the hour and moment in which the Son of God was born of the most pure Virgin Mary, at midnight, in Bethlehem, in the piercing cold.</p>
 <p>In that hour vouchsafe, I beseech Thee, Omy God, to hear my prayer and grant my desires through the merits of Our Saviour Jesus Christ, and of His blessed Mother.</p>
 <p>Amen.</p>
@@ -5270,7 +5544,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Crosscare Collection €2,525 Thank you for your generous contribution to the Annual Collection of Crosscare.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-sandymount" data-parish-name="Sandymount"><h2 class="ocr-parish-name">Sandymount</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 122</p>
+<p class="page-label">Page 134</p>
 <p>WEEKLY BULLETIN</p>
 <p>St. Mary’s, Star of the Sea,</p>
 <p>SECOND SUNDAY OF ADVENT</p>
@@ -5316,7 +5590,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Every donation, large or small, matters.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-shankill" data-parish-name="Shankill"><h2 class="ocr-parish-name">Shankill</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 123</p>
+<p class="page-label">Page 135</p>
 <p>Newsletter | 6th December 2026, Second Sunday of Advent</p>
 <h3 class="b-head">ST. ANNE&#x27;S PARISH, SHANKILL</h3>
 <p>Society of the Catholic Apostolate (Pallottine Fathers &amp; Brothers) St. Vincent Pallotti 1795 - 1850</p>
@@ -5364,7 +5638,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Thursday 17th December Our Lady of Victories, Sallynoggin at 7.30pm</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-skerries" data-parish-name="Skerries"><h2 class="ocr-parish-name">Skerries</h2></header>
-<p class="page-label">Page 124</p>
+<p class="page-label">Page 136</p>
 <p>Parish Website: <a href="https://www.stpatricksskerries.ie" target="_blank" rel="noopener noreferrer">www.stpatricksskerries.ie</a></p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:info@stpatricksskerries.ie" target="_blank" rel="noopener noreferrer">info@stpatricksskerries.ie</a> Ph (01)8106771, RCN 20016166 Fr Melvyn 01 9629662; Parish Mobile No – for out of normal hours, emergencies only – <a href="tel:+353892053460" style="color:#1d4ed8;font-weight:600;">089 2053460</a></p>
@@ -5402,7 +5676,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Sun 13th 11am: Oonagh Beglan, Colm Dennis, Margaret &amp; Bert Horan, Mary Rochford, Bernie, Liz &amp; Fanchea Rice, Patsy &amp; Thomas Hand, Margaret Ryan, Pat Hynes</p>
 <p>OUR SYMPATHY</p>
 <hr>
-<p class="page-label">Page 125</p>
+<p class="page-label">Page 137</p>
 <p>Parish Website: <a href="https://www.stpatricksskerries.ie" target="_blank" rel="noopener noreferrer">www.stpatricksskerries.ie</a></p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:info@stpatricksskerries.ie" target="_blank" rel="noopener noreferrer">info@stpatricksskerries.ie</a> Ph (01)8106771, RCN 20016166 Fr Melvyn 01 9629662; Parish Mobile No – for out of normal hours, emergencies only – <a href="tel:+353892053460" style="color:#1d4ed8;font-weight:600;">089 2053460</a></p>
@@ -5458,7 +5732,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>POSTAGE STAMPS- TIMELY REMINDER. Used Postage Stamps can be left into Skerries Library.</p>
 <p>Please leave a margin of 1/4&quot;. The Guide Dogs Association is very grateful for them.</p>
 <hr>
-<p class="page-label">Page 126</p>
+<p class="page-label">Page 138</p>
 <p>Parish Website: <a href="https://www.stpatricksskerries.ie" target="_blank" rel="noopener noreferrer">www.stpatricksskerries.ie</a></p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:info@stpatricksskerries.ie" target="_blank" rel="noopener noreferrer">info@stpatricksskerries.ie</a> Ph (01) 8106771, RCN 20016166 Fr Melvyn 01 9629662; Parish Mobile No - for out of normal hours, emergencies only - <a href="tel:+353892053460" style="color:#1d4ed8;font-weight:600;">089 2053460</a></p>
@@ -5468,7 +5742,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p><a href="mailto:skerriesbulletin@gmail.com" target="_blank" rel="noopener noreferrer">skerriesbulletin@gmail.com</a></p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-sutton" data-parish-name="Sutton"><h2 class="ocr-parish-name">Sutton</h2></header>
-<p class="page-label">Page 127</p>
+<p class="page-label">Page 139</p>
 <p>St. Fintan’s Church, Sutton Christmas 2026</p>
 <hr>
 <h3 class="b-head">CONFESSIONS</h3>
@@ -5496,7 +5770,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Wednesday 23rd December and will re-open on</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-swords" data-parish-name="Swords"><h2 class="ocr-parish-name">Swords</h2></header>
-<p class="page-label">Page 128</p>
+<p class="page-label">Page 140</p>
 <p>Mass Intentions this Weekend</p>
 <p>Sat 6.30pm: Suzanna Labora (A), Patrick Smith Jnr (A), Cristeta Bingil (1A),</p>
 <p>Sun 11.30am: Breda Boileau (RD), Margaret Fitzpatrick (34A) Mass Intentions this Week</p>
@@ -5533,7 +5807,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>The feast of The Immaculate Conception</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-templeogue" data-parish-name="Templeogue"><h2 class="ocr-parish-name">Templeogue</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 129</p>
+<p class="page-label">Page 141</p>
 <p>NICENE CREED</p>
 <p>I believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible.</p>
 <p>I believe in one Lord Jesus Christ, the Only Begotten Son of God, born of the Father before all ages.</p>
@@ -5592,7 +5866,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Tuesday 8th December - morning Mass 10am St Judes</p>
 <p>Tuesday 8th December - morning Mass 10am Parish Carol Service Next</p>
 <hr>
-<p class="page-label">Page 130</p>
+<p class="page-label">Page 142</p>
 <p>Templeogue Parishes of St Pius X &amp; St Jude the Apostle</p>
 <h3 class="b-head">Mass Times</h3>
 <p>Day St Pius X St Judes Monday 10am Tuesday 10am</p>
@@ -5670,7 +5944,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>This collection will replace the Share (2nd) collection at all Masses next weekend.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-terenure" data-parish-name="Terenure"><h2 class="ocr-parish-name">Terenure</h2></header>
-<p class="page-label">Page 131</p>
+<p class="page-label">Page 143</p>
 <p>Welcome to St. Joseph’s Church Terenure - South Dublin Deanery – Second Sunday of Advent –</p>
 <p>Sun 6th Dec 2026</p>
 <h4 class="b-sub">Email</h4>
@@ -5702,7 +5976,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Come along for a Free Trial Session to see what it&#x27;s all about!</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-wicklow" data-parish-name="Wicklow"><h2 class="ocr-parish-name">Wicklow</h2></header>
-<p class="page-label">Page 132</p>
+<p class="page-label">Page 144</p>
 <p>PARISH NEWSLETTER</p>
 <p>Wicklow &amp; Rathnew</p>
 <p>RCN 20016166 Second Sunday of Advent - Year B 6th December 2026</p>
@@ -5726,7 +6000,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Wicklow Town, Wicklow / Athlone, Westmeath</p>
 <p>/Goatstown, Dublin</p>
 <hr>
-<p class="page-label">Page 133</p>
+<p class="page-label">Page 145</p>
 <p>Mass Intention List</p>
 <p>This Weekend ~ 5th &amp; 6th December</p>
 <p>6.00pm Tom Byrne 1st Anniv. Patrick &amp; Elizabeth O’Brien (A) John O’Brien, Kathleen Bunn (A), Jim &amp; Nancy Doyle (A) Marie Kenny (A), Mary &amp; Gerry Reynolds (A) 9.ooam Brian Carthy in remb. 10.30am Mary Gallagher M.M. Liz Nolan M.M Jack Nolan (A) Henry &amp; Mai Smith, Tommy &amp; Bridie Cleary, Tom &amp; Molly Cummins, Helen, Jack, Jean &amp; Thomas Murphy Joseph Doran (A), Maureen Walsh 12.00pm Jim &amp; Gay Brennan (A), Helen Russell (A) Mike &amp; Beth Malone, Jenny Earls, Michael Bunn (A) Michael &amp; Betty Mooney (A), James &amp; Bridget O’Toole 7th to 11th December Monday Sarah Keane Special Intention 7:00pm Margaret Murphy in remb.</p>
@@ -5736,14 +6010,14 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>6.00pm Michael Doyle M.M Valarie Quinn, Paddy Kavanagh 40th Anniv.</p>
 <p>Margaret Byrne in remb. John Casey (A) 9.ooam Terry Corkish &amp; his son Carlos &amp; Deceased members of the Corkish family 10.30am Pat Kavanagh (A), John &amp; Eileen Nolan remb. &amp; Deceased Members of the Malone &amp; Nolan Families Eileen Fitzsimons R.D, Bernadette Waldron, Ned, Rose, John &amp; Eddie Hanlon, Bridie Moody, 12.00pm Michael Kenny M.M, Frank Duignan (A), Mary Heaney (A), Dick Kavanagh B.R</p>
 <hr>
-<p class="page-label">Page 134</p>
+<p class="page-label">Page 146</p>
 <p>FIRST READING: Isaiah 61:1-2. 10-11 PSALM: (Ps.</p>
 <p>Lk.1) SECOND READING: Thessalonians 5:16-24 GOSPEL: John 1:6-8. 19-28 Please note there are no baptism meetings anywhere in December.</p>
 <p>Feast of Immaculate Conception Masses Vigil Masses</p>
 <p>Monday 7th Wicklow 6pm Rathnew 7pm Glenealy 7:30pm ~~~~~~~~~~~~~ Holy Day Masses</p>
 <p>Tuesday 8th Wicklow 10am Ashford 10am Rathnew 7pm Barndarrig 10am</p>
 <hr>
-<p class="page-label">Page 135</p>
+<p class="page-label">Page 147</p>
 <p>WEEKLY COLLECTIONS FOR WICKLOW &amp; RATHNEW</p>
 <p>29th November 2026 Here is where your donations go to. Many thanks for your continued support.</p>
 <p>PARISH ENVELOPE &amp;</p>
@@ -5772,7 +6046,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Tuesday 5th January 2027. And wishing everyone a very Happy Christmas.</p>
 <p>Thanks very much</p>
 <hr>
-<p class="page-label">Page 136</p>
+<p class="page-label">Page 148</p>
 <p>WICKLOW CANCER</p>
 <p>SUPPORT</p>
 <p>Unit 2, First Floor, Rear of Boots Pharmacy, Abbey Street, Wicklow Have you, or a family member, been diagnosed with Cancer?</p>
@@ -5784,11 +6058,11 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
 <p>Thank you for your ongoing support</p>
 <p>Registered Charity Number (RCN) 20200036</p>
 <hr>
-<p class="page-label">Page 137</p>
+<p class="page-label">Page 149</p>
 <p>St. Vincent de Paul Collection: The Annual Church collection will be held on the 12th &amp; 13th of December, this replaces the normal SHARE collection.</p>
 <p>The Society are very dependent on this collection, and your generous support, as normal, would be very much appreciated.</p>
 <hr>
-<p class="page-label">Page 138</p>
+<p class="page-label">Page 150</p>
 <p>Many thanks to the sponsor of our newsletter McCrea’s Funeral Home, Dublin Road, Phone 0404 69000, 24 hours <a href="https://www.mccrea.ie" target="_blank" rel="noopener noreferrer">www.mccrea.ie</a> - <a href="mailto:info@niallmccrea.com" target="_blank" rel="noopener noreferrer">info@niallmccrea.com</a> Please encourage friends and family to support this Parish Fundraiser from as little as €2 per line or €5 for three lines. (The price of a coffee) Its quick and easy to sign up.</p>
 <p>More information from the Parish Office or ourfundraiser.ie Your contribution to the Church is your appreciation for your parish.</p>
 <p>If you would like to become a regular supporter to the Parish, please fill in this slip and return to the Parish Office or Sacristy Name…………………………………………………… Contact Number.……………………………………… Address……………………………………………………</p>
@@ -5799,7 +6073,7 @@ For further information and &quot; Join us for a Christmas Carols Sing-a-long”
     <section class="parish-section">
       <h2 class="section-heading">DUBLIN ARCHDIOCESE Parishes with Working Bulletin Links</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardlea"><a class="parish-link" href="https://johnvianneydublin.com/newsletters.php" target="_blank" rel="noopener noreferrer">Ardlea</a></li><li class="parish-item" data-name="arklow"><a class="parish-link" href="https://www.arklowparish.ie/" target="_blank" rel="noopener noreferrer">Arklow</a></li><li class="parish-item" data-name="artane"><a class="parish-link" href="https://www.artaneparish.ie" target="_blank" rel="noopener noreferrer">Artane</a></li><li class="parish-item" data-name="ashford"><a class="parish-link" href="http://stmantan.ie/parish/ashford_glenealy" target="_blank" rel="noopener noreferrer">Ashford</a></li><li class="parish-item" data-name="athy"><a class="parish-link" href="https://www.parishofathy.ie/newsletter/" target="_blank" rel="noopener noreferrer">Athy</a></li><li class="parish-item" data-name="aughrim"><a class="parish-link" href="https://aughrimparish.com" target="_blank" rel="noopener noreferrer">Aughrim</a></li><li class="parish-item" data-name="aughrim street"><a class="parish-link" href="https://www.aughrimstreetparish.ie/" target="_blank" rel="noopener noreferrer">Aughrim Street</a></li><li class="parish-item" data-name="avoca"><a class="parish-link" href="https://www.avocaparish.com" target="_blank" rel="noopener noreferrer">Avoca</a></li><li class="parish-item" data-name="ayrfield"><a class="parish-link" href="https://ayrfieldparish.ie" target="_blank" rel="noopener noreferrer">Ayrfield</a></li><li class="parish-item" data-name="balally"><a class="parish-link" href="https://www.balallyparish.ie/category/parish-newsletters/" target="_blank" rel="noopener noreferrer">Balally</a></li><li class="parish-item" data-name="balbriggan"><a class="parish-link" href="https://www.dublindiocese.ie/parish/balbriggan/" target="_blank" rel="noopener noreferrer">Balbriggan</a></li><li class="parish-item" data-name="baldoyle"><a class="parish-link" href="https://www.baldoyleparish.ie" target="_blank" rel="noopener noreferrer">Baldoyle</a></li><li class="parish-item" data-name="ballinteer"><a class="parish-link" href="https://www.ballinteerparish.ie" target="_blank" rel="noopener noreferrer">Ballinteer</a></li><li class="parish-item" data-name="ballyboden"><a class="parish-link" href="https://www.ballybodenparish.ie" target="_blank" rel="noopener noreferrer">Ballyboden</a></li><li class="parish-item" data-name="ballybrack"><a class="parish-link" href="https://www.ballybrack-killiney-parish.org" target="_blank" rel="noopener noreferrer">Ballybrack</a></li><li class="parish-item" data-name="ballyfermot"><a class="parish-link" href="https://www.assumptionballyfermot.ie" target="_blank" rel="noopener noreferrer">Ballyfermot</a></li><li class="parish-item" data-name="ballyfermot upper"><a class="parish-link" href="https://www.stmatthewsballyfermot.com" target="_blank" rel="noopener noreferrer">Ballyfermot Upper</a></li><li class="parish-item" data-name="ballygall"><a class="parish-link" href="https://www.ballygallparish.ie" target="_blank" rel="noopener noreferrer">Ballygall</a></li><li class="parish-item" data-name="ballymore eustace"><a class="parish-link" href="https://ballymoreeustaceandhollywoodparish.com" target="_blank" rel="noopener noreferrer">Ballymore Eustace</a></li><li class="parish-item" data-name="ballymun road"><a class="parish-link" href="https://www.olv.ie" target="_blank" rel="noopener noreferrer">Ballymun Road</a></li><li class="parish-item" data-name="ballymun st pappin’s"><a class="parish-link" href="https://www.stpappinsparish.net" target="_blank" rel="noopener noreferrer">Ballymun St Pappin’s</a></li><li class="parish-item" data-name="ballyroan"><a class="parish-link" href="https://www.ballyroanparish.ie" target="_blank" rel="noopener noreferrer">Ballyroan</a></li><li class="parish-item" data-name="bawnogue"><a class="parish-link" href="https://www.dublindiocese.ie/parish/bawnogue/" target="_blank" rel="noopener noreferrer">Bawnogue</a></li><li class="parish-item" data-name="bayside"><a class="parish-link" href="https://www.baysideparish.ie/" target="_blank" rel="noopener noreferrer">Bayside</a></li><li class="parish-item" data-name="beaumont"><a class="parish-link" href="https://holychildnativity.ie/newsletters/" target="_blank" rel="noopener noreferrer">Beaumont</a></li><li class="parish-item" data-name="beechwood avenue"><a class="parish-link" href="https://beechwoodparish.com" target="_blank" rel="noopener noreferrer">Beechwood Avenue</a></li><li class="parish-item" data-name="berkeley road"><a class="parish-link" href="https://www.berkeleyroadparish.com" target="_blank" rel="noopener noreferrer">Berkeley Road</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="https://sjb.ie/current-newsletter/" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blakestown"><a class="parish-link" href="https://www.mountviewblakestownparish.ie" target="_blank" rel="noopener noreferrer">Blakestown</a></li><li class="parish-item" data-name="blanchardstown"><a class="parish-link" href="https://www.blanchardstownparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Blanchardstown</a></li><li class="parish-item" data-name="blessington"><a class="parish-link" href="https://www.blessingtonparish.ie" target="_blank" rel="noopener noreferrer">Blessington</a></li><li class="parish-item" data-name="bluebell"><a class="parish-link" href="https://www.bluebellparish.com" target="_blank" rel="noopener noreferrer">Bluebell</a></li><li class="parish-item" data-name="bohernabreena"><a class="parish-link" href="https://www.bohernabreenaparish.com" target="_blank" rel="noopener noreferrer">Bohernabreena</a></li><li class="parish-item" data-name="bonnybrook"><a class="parish-link" href="https://www.bonnybrookparish.ie" target="_blank" rel="noopener noreferrer">Bonnybrook</a></li><li class="parish-item" data-name="booterstown"><a class="parish-link" href="https://booterstownparish.ie/" target="_blank" rel="noopener noreferrer">Booterstown</a></li><li class="parish-item" data-name="brackenstown"><a class="parish-link" href="https://www.brackenstown-parish.com" target="_blank" rel="noopener noreferrer">Brackenstown</a></li><li class="parish-item" data-name="bray holy redeemer"><a class="parish-link" href="https://brayandenniskerry.com/holy-redeemer-parish" target="_blank" rel="noopener noreferrer">Bray Holy Redeemer</a></li><li class="parish-item" data-name="bray queen of peace"><a class="parish-link" href="https://brayandenniskerry.com/queen-of-peace-parish" target="_blank" rel="noopener noreferrer">Bray Queen of Peace</a></li><li class="parish-item" data-name="bray st fergal&amp;#8217;s, ballywaltrim"><a class="parish-link" href="https://brayandenniskerry.com/st-fergals-parish" target="_blank" rel="noopener noreferrer">Bray St Fergal&amp;#8217;s, Ballywaltrim</a></li><li class="parish-item" data-name="brookfield"><a class="parish-link" href="https://www.dublindiocese.ie/parish/brookfield/" target="_blank" rel="noopener noreferrer">Brookfield</a></li><li class="parish-item" data-name="cabinteely"><a class="parish-link" href="https://www.cabinteelyparish.ie" target="_blank" rel="noopener noreferrer">Cabinteely</a></li><li class="parish-item" data-name="cabra"><a class="parish-link" href="https://www.cabraparish.ie" target="_blank" rel="noopener noreferrer">Cabra</a></li><li class="parish-item" data-name="cabra west"><a class="parish-link" href="https://cabraparish.ie" target="_blank" rel="noopener noreferrer">Cabra West</a></li><li class="parish-item" data-name="castledermot"><a class="parish-link" href="https://www.castledermotparish.com/" target="_blank" rel="noopener noreferrer">Castledermot</a></li><li class="parish-item" data-name="castleknock"><a class="parish-link" href="https://www.castleknockparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Castleknock</a></li><li class="parish-item" data-name="castletown"><a class="parish-link" href="https://www.dublindiocese.ie/parish/castletown/" target="_blank" rel="noopener noreferrer">Castletown</a></li><li class="parish-item" data-name="celbridge"><a class="parish-link" href="https://celbridgeparish.ie/newsletter" target="_blank" rel="noopener noreferrer">Celbridge</a></li><li class="parish-item" data-name="chapelizod"><a class="parish-link" href="https://chapelizodparish.com" target="_blank" rel="noopener noreferrer">Chapelizod</a></li><li class="parish-item" data-name="cherry orchard"><a class="parish-link" href="https://www.dublindiocese.ie/parish/cherry-orchard/" target="_blank" rel="noopener noreferrer">Cherry Orchard</a></li><li class="parish-item" data-name="churchtown"><a class="parish-link" href="https://churchtownparish.com/newsletter/" target="_blank" rel="noopener noreferrer">Churchtown</a></li><li class="parish-item" data-name="city quay"><a class="parish-link" href="https://www.dublindiocese.ie/parish/city-quay/" target="_blank" rel="noopener noreferrer">City Quay</a></li><li class="parish-item" data-name="clogher road"><a class="parish-link" href="https://www.sbcc.ie" target="_blank" rel="noopener noreferrer">Clogher Road</a></li><li class="parish-item" data-name="clondalkin"><a class="parish-link" href="https://www.clondalkinparish.com" target="_blank" rel="noopener noreferrer">Clondalkin</a></li><li class="parish-item" data-name="clonskeagh"><a class="parish-link" href="https://www.clonskeaghparish.ie" target="_blank" rel="noopener noreferrer">Clonskeagh</a></li><li class="parish-item" data-name="clontarf st anthony’s"><a class="parish-link" href="https://www.stanthonysclontarf.ie" target="_blank" rel="noopener noreferrer">Clontarf St Anthony’s</a></li><li class="parish-item" data-name="clontarf st john’s"><a class="parish-link" href="https://www.stjohnsclontarf.ie/newsletter/" target="_blank" rel="noopener noreferrer">Clontarf St John’s</a></li><li class="parish-item" data-name="confey"><a class="parish-link" href="https://www.confeyparish.ie" target="_blank" rel="noopener noreferrer">Confey</a></li><li class="parish-item" data-name="coolock"><a class="parish-link" href="https://www.stbrendanscoolock.org" target="_blank" rel="noopener noreferrer">Coolock</a></li><li class="parish-item" data-name="corduff"><a class="parish-link" href="https://corduffparish.ie" target="_blank" rel="noopener noreferrer">Corduff</a></li><li class="parish-item" data-name="crumlin"><a class="parish-link" href="https://www.crumlinparish.ie/" target="_blank" rel="noopener noreferrer">Crumlin</a></li><li class="parish-item" data-name="dalkey"><a class="parish-link" href="https://www.dalkeyparish.ie" target="_blank" rel="noopener noreferrer">Dalkey</a></li><li class="parish-item" data-name="darndale"><a class="parish-link" href="https://www.darndalebelcamp.ie" target="_blank" rel="noopener noreferrer">Darndale</a></li><li class="parish-item" data-name="deansrath"><a class="parish-link" href="https://www.dublindiocese.ie/parish/deansrath/" target="_blank" rel="noopener noreferrer">Deansrath</a></li><li class="parish-item" data-name="dollymount"><a class="parish-link" href="https://www.stgabrielsparish.ie" target="_blank" rel="noopener noreferrer">Dollymount</a></li><li class="parish-item" data-name="dolphin&amp;#8217;s barn"><a class="parish-link" href="https://www.dolphinsbarnparish.ie" target="_blank" rel="noopener noreferrer">Dolphin&amp;#8217;s Barn</a></li><li class="parish-item" data-name="dominick street"><a class="parish-link" href="https://dominicans.ie/about/communities/st-saviours-dublin" target="_blank" rel="noopener noreferrer">Dominick Street</a></li><li class="parish-item" data-name="donabate"><a class="parish-link" href="https://www.donabateparish.ie" target="_blank" rel="noopener noreferrer">Donabate</a></li><li class="parish-item" data-name="donaghmede"><a class="parish-link" href="https://www.holytrinityparish.ie" target="_blank" rel="noopener noreferrer">Donaghmede</a></li><li class="parish-item" data-name="donnybrook"><a class="parish-link" href="https://www.donnybrookparish.ie" target="_blank" rel="noopener noreferrer">Donnybrook</a></li><li class="parish-item" data-name="donnycarney"><a class="parish-link" href="https://www.donnycarneyparish.ie/" target="_blank" rel="noopener noreferrer">Donnycarney</a></li><li class="parish-item" data-name="donore avenue"><a class="parish-link" href="https://www.donoreavenueparish.ie/" target="_blank" rel="noopener noreferrer">Donore Avenue</a></li><li class="parish-item" data-name="drumcondra"><a class="parish-link" href="https://www.corpuschristidrumcondra.ie" target="_blank" rel="noopener noreferrer">Drumcondra</a></li><li class="parish-item" data-name="dundrum"><a class="parish-link" href="https://www.dundrumparish.com" target="_blank" rel="noopener noreferrer">Dundrum</a></li><li class="parish-item" data-name="dunlavin"><a class="parish-link" href="https://www.dublindiocese.ie/parish/dunlavin/" target="_blank" rel="noopener noreferrer">Dunlavin</a></li><li class="parish-item" data-name="dún laoghaire"><a class="parish-link" href="https://www.dunlaoghaireparish.ie" target="_blank" rel="noopener noreferrer">Dún Laoghaire</a></li><li class="parish-item" data-name="eadestown"><a class="parish-link" href="https://eadestownparish.com" target="_blank" rel="noopener noreferrer">Eadestown</a></li><li class="parish-item" data-name="east wall"><a class="parish-link" href="https://www.stjosephschurcheastwall.ie" target="_blank" rel="noopener noreferrer">East Wall</a></li><li class="parish-item" data-name="edenmore (grange park)"><a class="parish-link" href="https://stbenedicts-stmonicas.ie/newsletter/" target="_blank" rel="noopener noreferrer">Edenmore (Grange Park)</a></li><li class="parish-item" data-name="enniskerry"><a class="parish-link" href="https://www.enniskerryparish.ie" target="_blank" rel="noopener noreferrer">Enniskerry</a></li><li class="parish-item" data-name="esker/dodsboro"><a class="parish-link" href="https://www.stpatrickslucan.ie" target="_blank" rel="noopener noreferrer">Esker/Dodsboro</a></li><li class="parish-item" data-name="fairview"><a class="parish-link" href="https://www.fairviewparish.ie" target="_blank" rel="noopener noreferrer">Fairview</a></li><li class="parish-item" data-name="finglas"><a class="parish-link" href="https://www.stcanicesfinglas.com" target="_blank" rel="noopener noreferrer">Finglas</a></li><li class="parish-item" data-name="finglas west"><a class="parish-link" href="https://www.dublindiocese.ie/parish/finglas-west/" target="_blank" rel="noopener noreferrer">Finglas West</a></li><li class="parish-item" data-name="firhouse"><a class="parish-link" href="https://firhouseparish.ie/announcements/weekly-notice/" target="_blank" rel="noopener noreferrer">Firhouse</a></li><li class="parish-item" data-name="foxrock"><a class="parish-link" href="https://www.foxrockparish.ie/" target="_blank" rel="noopener noreferrer">Foxrock</a></li><li class="parish-item" data-name="francis street"><a class="parish-link" href="https://www.francisstreetparish.ie" target="_blank" rel="noopener noreferrer">Francis Street</a></li><li class="parish-item" data-name="garristown"><a class="parish-link" href="https://pastoralareagnr.com" target="_blank" rel="noopener noreferrer">Garristown</a></li><li class="parish-item" data-name="glasnevin"><a class="parish-link" href="https://www.glasnevinparish.ie" target="_blank" rel="noopener noreferrer">Glasnevin</a></li><li class="parish-item" data-name="glasthule"><a class="parish-link" href="https://www.glasthuleparish.com" target="_blank" rel="noopener noreferrer">Glasthule</a></li><li class="parish-item" data-name="glendalough"><a class="parish-link" href="https://stkevinsparish.ie" target="_blank" rel="noopener noreferrer">Glendalough</a></li><li class="parish-item" data-name="greenhills"><a class="parish-link" href="https://www.holyspiritparishgreenhills.ie/newsletter/" target="_blank" rel="noopener noreferrer">Greenhills</a></li><li class="parish-item" data-name="greystones"><a class="parish-link" href="https://www.gkpastoralarea.ie" target="_blank" rel="noopener noreferrer">Greystones</a></li><li class="parish-item" data-name="haddington road"><a class="parish-link" href="https://www.stmaryshaddingtonroad.ie" target="_blank" rel="noopener noreferrer">Haddington Road</a></li><li class="parish-item" data-name="halston street"><a class="parish-link" href="https://www.halstonstreetparish.ie" target="_blank" rel="noopener noreferrer">Halston Street</a></li><li class="parish-item" data-name="harold’s cross"><a class="parish-link" href="https://www.hxparish.ie" target="_blank" rel="noopener noreferrer">Harold’s Cross</a></li><li class="parish-item" data-name="harrington street"><a class="parish-link" href="https://www.stkevinsdublin.ie" target="_blank" rel="noopener noreferrer">Harrington Street</a></li><li class="parish-item" data-name="hartstown"><a class="parish-link" href="https://www.hartstownparish.ie" target="_blank" rel="noopener noreferrer">Hartstown</a></li><li class="parish-item" data-name="howth"><a class="parish-link" href="https://www.howthparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Howth</a></li><li class="parish-item" data-name="huntstown"><a class="parish-link" href="https://www.huntstownparish.ie" target="_blank" rel="noopener noreferrer">Huntstown</a></li><li class="parish-item" data-name="inchicore mary immaculate"><a class="parish-link" href="https://www.oblateparishinchicore.ie" target="_blank" rel="noopener noreferrer">Inchicore Mary Immaculate</a></li><li class="parish-item" data-name="inchicore st michael"><a class="parish-link" href="https://www.dublindiocese.ie/parish/inchicore-st-michael/" target="_blank" rel="noopener noreferrer">Inchicore St Michael</a></li><li class="parish-item" data-name="iona road"><a class="parish-link" href="https://www.ionaroadparish.ie" target="_blank" rel="noopener noreferrer">Iona Road</a></li><li class="parish-item" data-name="james&amp;#8217;s street"><a class="parish-link" href="https://stjamesparish.ie" target="_blank" rel="noopener noreferrer">James&amp;#8217;s Street</a></li><li class="parish-item" data-name="jobstown"><a class="parish-link" href="https://www.stthomasjobstown.com" target="_blank" rel="noopener noreferrer">Jobstown</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="https://johnstownkillineyparish.ie" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kilbarrack"><a class="parish-link" href="https://www.kilbarrackfoxfieldparish.ie" target="_blank" rel="noopener noreferrer">Kilbarrack</a></li><li class="parish-item" data-name="kilbride and barndarrig"><a class="parish-link" href="https://www.stmantan.ie" target="_blank" rel="noopener noreferrer">Kilbride and Barndarrig</a></li><li class="parish-item" data-name="kilcullen"><a class="parish-link" href="https://www.dublindiocese.ie/parish/kilcullen/" target="_blank" rel="noopener noreferrer">Kilcullen</a></li><li class="parish-item" data-name="kill o&amp;#8217; the grange"><a class="parish-link" href="https://holyfamilyparish.ie" target="_blank" rel="noopener noreferrer">Kill o&amp;#8217; the Grange</a></li><li class="parish-item" data-name="killester"><a class="parish-link" href="https://www.killesterparish.ie" target="_blank" rel="noopener noreferrer">Killester</a></li><li class="parish-item" data-name="killinarden"><a class="parish-link" href="https://www.killinardenparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Killinarden</a></li><li class="parish-item" data-name="kilmacud"><a class="parish-link" href="https://www.kilmacudparish.com" target="_blank" rel="noopener noreferrer">Kilmacud</a></li><li class="parish-item" data-name="kilmore west"><a class="parish-link" href="https://www.kilmorewestparish.ie" target="_blank" rel="noopener noreferrer">Kilmore West</a></li><li class="parish-item" data-name="kilnamanagh"><a class="parish-link" href="https://www.kilnamanaghcastleview.com" target="_blank" rel="noopener noreferrer">Kilnamanagh</a></li><li class="parish-item" data-name="kilquade"><a class="parish-link" href="https://www.gkpastoralarea.ie" target="_blank" rel="noopener noreferrer">Kilquade</a></li><li class="parish-item" data-name="kimmage manor"><a class="parish-link" href="https://mcn.live/Camera/holy-spirit-parish-church-kimmage" target="_blank" rel="noopener noreferrer">Kimmage Manor</a></li><li class="parish-item" data-name="knocklyon"><a class="parish-link" href="https://www.dublindiocese.ie/parish/knocklyon/" target="_blank" rel="noopener noreferrer">Knocklyon</a></li><li class="parish-item" data-name="larkhill, whitehall and santry"><a class="parish-link" href="https://www.whitehall.dublindiocese.ie" target="_blank" rel="noopener noreferrer">Larkhill, Whitehall and Santry</a></li><li class="parish-item" data-name="laurel lodge"><a class="parish-link" href="https://www.laurellodgeparish.ie" target="_blank" rel="noopener noreferrer">Laurel Lodge</a></li><li class="parish-item" data-name="leixlip"><a class="parish-link" href="https://www.oln.ie" target="_blank" rel="noopener noreferrer">Leixlip</a></li><li class="parish-item" data-name="little bray (st peter&amp;#8217;s)"><a class="parish-link" href="https://www.dublindiocese.ie/parish/bray-st-peters-little-bray/" target="_blank" rel="noopener noreferrer">Little Bray (St Peter&amp;#8217;s)</a></li><li class="parish-item" data-name="loughlinstown"><a class="parish-link" href="https://loughlinstownparish.ie" target="_blank" rel="noopener noreferrer">Loughlinstown</a></li><li class="parish-item" data-name="lucan"><a class="parish-link" href="https://www.dublindiocese.ie/parish/lucan/" target="_blank" rel="noopener noreferrer">Lucan</a></li><li class="parish-item" data-name="lucan south"><a class="parish-link" href="https://www.lucansouthparish.net/" target="_blank" rel="noopener noreferrer">Lucan South</a></li><li class="parish-item" data-name="lusk"><a class="parish-link" href="https://luskparish.com" target="_blank" rel="noopener noreferrer">Lusk</a></li><li class="parish-item" data-name="malahide"><a class="parish-link" href="https://www.malahideparish.ie" target="_blank" rel="noopener noreferrer">Malahide</a></li><li class="parish-item" data-name="marino"><a class="parish-link" href="https://www.marinoparish.ie/" target="_blank" rel="noopener noreferrer">Marino</a></li><li class="parish-item" data-name="marley grange"><a class="parish-link" href="https://www.marleygrangeparish.ie" target="_blank" rel="noopener noreferrer">Marley Grange</a></li><li class="parish-item" data-name="maynooth"><a class="parish-link" href="https://www.maynoothparish.org" target="_blank" rel="noopener noreferrer">Maynooth</a></li><li class="parish-item" data-name="meadowbrook"><a class="parish-link" href="https://www.meadowbrookparish.ie" target="_blank" rel="noopener noreferrer">Meadowbrook</a></li><li class="parish-item" data-name="meath street"><a class="parish-link" href="https://www.meathstreetparish.ie" target="_blank" rel="noopener noreferrer">Meath Street</a></li><li class="parish-item" data-name="merrion road"><a class="parish-link" href="https://www.merrionroadchurch.ie" target="_blank" rel="noopener noreferrer">Merrion Road</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="https://milltownparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="monkstown"><a class="parish-link" href="https://www.monkstownparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Monkstown</a></li><li class="parish-item" data-name="mount argus"><a class="parish-link" href="https://www.mountargusparish.ie/" target="_blank" rel="noopener noreferrer">Mount Argus</a></li><li class="parish-item" data-name="mount merrion"><a class="parish-link" href="https://www.mountmerrionparish.ie" target="_blank" rel="noopener noreferrer">Mount Merrion</a></li><li class="parish-item" data-name="mountview"><a class="parish-link" href="https://www.dublindiocese.ie/parish/mountview/" target="_blank" rel="noopener noreferrer">Mountview</a></li><li class="parish-item" data-name="mourne road"><a class="parish-link" href="https://mourneroad.ie/newsletter-archive" target="_blank" rel="noopener noreferrer">Mourne Road</a></li><li class="parish-item" data-name="mulhuddart"><a class="parish-link" href="https://www.stlukesparishd15.com" target="_blank" rel="noopener noreferrer">Mulhuddart</a></li><li class="parish-item" data-name="narraghmore and moone"><a class="parish-link" href="https://narraghmoreandmoone.ie" target="_blank" rel="noopener noreferrer">Narraghmore and Moone</a></li><li class="parish-item" data-name="naul"><a class="parish-link" href="https://www.pastoralareagnr.com" target="_blank" rel="noopener noreferrer">Naul</a></li><li class="parish-item" data-name="navan road"><a class="parish-link" href="https://www.navanroadparish.com/newsletter/" target="_blank" rel="noopener noreferrer">Navan Road</a></li><li class="parish-item" data-name="neilstown"><a class="parish-link" href="https://neilstownandrowlaghparish.com" target="_blank" rel="noopener noreferrer">Neilstown</a></li><li class="parish-item" data-name="newtownpark"><a class="parish-link" href="https://www.newtownparkparish.com" target="_blank" rel="noopener noreferrer">Newtownpark</a></li><li class="parish-item" data-name="north wall"><a class="parish-link" href="https://www.northwallparish.ie" target="_blank" rel="noopener noreferrer">North Wall</a></li><li class="parish-item" data-name="north william street"><a class="parish-link" href="https://www.stagathas.ie" target="_blank" rel="noopener noreferrer">North William Street</a></li><li class="parish-item" data-name="palmerstown"><a class="parish-link" href="https://www.dublindiocese.ie/parish/palmerstown/" target="_blank" rel="noopener noreferrer">Palmerstown</a></li><li class="parish-item" data-name="phibsborough"><a class="parish-link" href="https://www.stpetersphibsboro.ie" target="_blank" rel="noopener noreferrer">Phibsborough</a></li><li class="parish-item" data-name="porterstown"><a class="parish-link" href="https://www.stmochtasparish.ie" target="_blank" rel="noopener noreferrer">Porterstown</a></li><li class="parish-item" data-name="portmarnock (kinsealy)"><a class="parish-link" href="https://www.portmarnockparish.ie/newsletters/" target="_blank" rel="noopener noreferrer">Portmarnock (Kinsealy)</a></li><li class="parish-item" data-name="priorswood"><a class="parish-link" href="https://www.priorswoodparish.ie" target="_blank" rel="noopener noreferrer">Priorswood</a></li><li class="parish-item" data-name="raheny"><a class="parish-link" href="https://www.rahenyparish.ie" target="_blank" rel="noopener noreferrer">Raheny</a></li><li class="parish-item" data-name="rathdrum"><a class="parish-link" href="https://www.rathdrumparish.ie/" target="_blank" rel="noopener noreferrer">Rathdrum</a></li><li class="parish-item" data-name="rathfarnham"><a class="parish-link" href="https://www.rathfarnhamparish.ie" target="_blank" rel="noopener noreferrer">Rathfarnham</a></li><li class="parish-item" data-name="rathgar"><a class="parish-link" href="https://www.rathgarparish.ie" target="_blank" rel="noopener noreferrer">Rathgar</a></li><li class="parish-item" data-name="rathmines"><a class="parish-link" href="https://www.rathminesparish.ie" target="_blank" rel="noopener noreferrer">Rathmines</a></li><li class="parish-item" data-name="rialto"><a class="parish-link" href="https://www.dublindiocese.ie/parish/rialto/" target="_blank" rel="noopener noreferrer">Rialto</a></li><li class="parish-item" data-name="ringsend"><a class="parish-link" href="https://www.stpatrickschurchringsend.com" target="_blank" rel="noopener noreferrer">Ringsend</a></li><li class="parish-item" data-name="river valley"><a class="parish-link" href="https://www.stfiniansparish.com" target="_blank" rel="noopener noreferrer">River Valley</a></li><li class="parish-item" data-name="rivermount"><a class="parish-link" href="https://greaterfinglasparish.ie" target="_blank" rel="noopener noreferrer">Rivermount</a></li><li class="parish-item" data-name="rolestown"><a class="parish-link" href="https://www.pastoralareagnr.com" target="_blank" rel="noopener noreferrer">Rolestown</a></li><li class="parish-item" data-name="roundwood"><a class="parish-link" href="https://www.dublindiocese.ie/parish/roundwood/" target="_blank" rel="noopener noreferrer">Roundwood</a></li><li class="parish-item" data-name="rowlagh"><a class="parish-link" href="https://neilstownandrowlaghparish.com" target="_blank" rel="noopener noreferrer">Rowlagh</a></li><li class="parish-item" data-name="rush"><a class="parish-link" href="https://rushparish.ie" target="_blank" rel="noopener noreferrer">Rush</a></li><li class="parish-item" data-name="saggart (newcastle)"><a class="parish-link" href="https://srbnparishes.ie/" target="_blank" rel="noopener noreferrer">Saggart (Newcastle)</a></li><li class="parish-item" data-name="sallynoggin"><a class="parish-link" href="https://www.sallynogginandglenagearyparish.com/" target="_blank" rel="noopener noreferrer">Sallynoggin</a></li><li class="parish-item" data-name="sandyford"><a class="parish-link" href="https://www.sandyfordparish.org" target="_blank" rel="noopener noreferrer">Sandyford</a></li><li class="parish-item" data-name="sandymount"><a class="parish-link" href="https://www.stmarysstaroftheseasandymount.com" target="_blank" rel="noopener noreferrer">Sandymount</a></li><li class="parish-item" data-name="sean mcdermott street"><a class="parish-link" href="https://www.dublindiocese.ie/parish/sean-mcdermott-street/" target="_blank" rel="noopener noreferrer">Sean McDermott Street</a></li><li class="parish-item" data-name="shankill"><a class="parish-link" href="https://www.stannesparishshankill.com" target="_blank" rel="noopener noreferrer">Shankill</a></li><li class="parish-item" data-name="skerries"><a class="parish-link" href="https://www.stpatricksskerries.ie/" target="_blank" rel="noopener noreferrer">Skerries</a></li><li class="parish-item" data-name="springfield"><a class="parish-link" href="https://stmarksspringfield.org" target="_blank" rel="noopener noreferrer">Springfield</a></li><li class="parish-item" data-name="sruleen"><a class="parish-link" href="https://sruleenparish.com" target="_blank" rel="noopener noreferrer">Sruleen</a></li><li class="parish-item" data-name="st mary’s cathedral"><a class="parish-link" href="https://www.dublindiocese.ie/parish/cathedral/" target="_blank" rel="noopener noreferrer">St Mary’s Cathedral</a></li><li class="parish-item" data-name="sutton"><a class="parish-link" href="https://www.stfintansparish.ie/" target="_blank" rel="noopener noreferrer">Sutton</a></li><li class="parish-item" data-name="swords"><a class="parish-link" href="https://www.swordsparish.ie/newsletters/" target="_blank" rel="noopener noreferrer">Swords</a></li><li class="parish-item" data-name="tallaght st aengus"><a class="parish-link" href="https://www.staengusparishtallaght.ie" target="_blank" rel="noopener noreferrer">Tallaght St Aengus</a></li><li class="parish-item" data-name="tallaght st dominic"><a class="parish-link" href="https://www.stdominicsparish.ie" target="_blank" rel="noopener noreferrer">Tallaght St Dominic</a></li><li class="parish-item" data-name="tallaght st martin"><a class="parish-link" href="https://www.dublindiocese.ie/parish/tallaght-st-martin/" target="_blank" rel="noopener noreferrer">Tallaght St Martin</a></li><li class="parish-item" data-name="tallaght st mary"><a class="parish-link" href="https://www.stmarys-tallaght.ie" target="_blank" rel="noopener noreferrer">Tallaght St Mary</a></li><li class="parish-item" data-name="templeogue"><a class="parish-link" href="https://stpiusx.ie/newsletters/" target="_blank" rel="noopener noreferrer">Templeogue</a></li><li class="parish-item" data-name="terenure"><a class="parish-link" href="https://www.stjosephsterenure.com/" target="_blank" rel="noopener noreferrer">Terenure</a></li><li class="parish-item" data-name="university church"><a class="parish-link" href="https://www.newman.nd.edu" target="_blank" rel="noopener noreferrer">University Church</a></li><li class="parish-item" data-name="valleymount"><a class="parish-link" href="https://blessingtonparish.ie" target="_blank" rel="noopener noreferrer">Valleymount</a></li><li class="parish-item" data-name="walkinstown"><a class="parish-link" href="https://www.walkinstownparish.ie" target="_blank" rel="noopener noreferrer">Walkinstown</a></li><li class="parish-item" data-name="westland row"><a class="parish-link" href="https://www.dublindiocese.ie/parish/westland-row/" target="_blank" rel="noopener noreferrer">Westland Row</a></li><li class="parish-item" data-name="whitefriar street"><a class="parish-link" href="https://www.whitefriarstreetchurch.ie" target="_blank" rel="noopener noreferrer">Whitefriar Street</a></li><li class="parish-item" data-name="wicklow"><a class="parish-link" href="https://www.stmantan.ie" target="_blank" rel="noopener noreferrer">Wicklow</a></li><li class="parish-item" data-name="willington"><a class="parish-link" href="https://stjudesparish.net" target="_blank" rel="noopener noreferrer">Willington</a></li><li class="parish-item" data-name="yellow walls"><a class="parish-link" href="https://www.yellowwallsparish.ie" target="_blank" rel="noopener noreferrer">Yellow Walls</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardlea"><a class="parish-link" href="https://johnvianneydublin.com/newsletters.php" target="_blank" rel="noopener noreferrer">Ardlea</a></li><li class="parish-item" data-name="arklow"><a class="parish-link" href="https://www.arklowparish.ie/" target="_blank" rel="noopener noreferrer">Arklow</a></li><li class="parish-item" data-name="artane"><a class="parish-link" href="https://www.artaneparish.ie" target="_blank" rel="noopener noreferrer">Artane</a></li><li class="parish-item" data-name="ashford"><a class="parish-link" href="http://stmantan.ie/parish/ashford_glenealy" target="_blank" rel="noopener noreferrer">Ashford</a></li><li class="parish-item" data-name="athy"><a class="parish-link" href="https://www.parishofathy.ie/newsletter/" target="_blank" rel="noopener noreferrer">Athy</a></li><li class="parish-item" data-name="aughrim"><a class="parish-link" href="https://aughrimparish.com" target="_blank" rel="noopener noreferrer">Aughrim</a></li><li class="parish-item" data-name="aughrim street"><a class="parish-link" href="https://www.aughrimstreetparish.ie/" target="_blank" rel="noopener noreferrer">Aughrim Street</a></li><li class="parish-item" data-name="avoca"><a class="parish-link" href="https://www.avocaparish.com" target="_blank" rel="noopener noreferrer">Avoca</a></li><li class="parish-item" data-name="ayrfield"><a class="parish-link" href="https://ayrfieldparish.ie" target="_blank" rel="noopener noreferrer">Ayrfield</a></li><li class="parish-item" data-name="balally"><a class="parish-link" href="https://www.balallyparish.ie/category/parish-newsletters/" target="_blank" rel="noopener noreferrer">Balally</a></li><li class="parish-item" data-name="balbriggan"><a class="parish-link" href="https://www.dublindiocese.ie/parish/balbriggan/" target="_blank" rel="noopener noreferrer">Balbriggan</a></li><li class="parish-item" data-name="baldoyle"><a class="parish-link" href="https://www.baldoyleparish.ie" target="_blank" rel="noopener noreferrer">Baldoyle</a></li><li class="parish-item" data-name="ballinteer"><a class="parish-link" href="https://www.ballinteerparish.ie" target="_blank" rel="noopener noreferrer">Ballinteer</a></li><li class="parish-item" data-name="ballyboden"><a class="parish-link" href="https://www.ballybodenparish.ie" target="_blank" rel="noopener noreferrer">Ballyboden</a></li><li class="parish-item" data-name="ballybrack"><a class="parish-link" href="https://www.ballybrack-killiney-parish.org" target="_blank" rel="noopener noreferrer">Ballybrack</a></li><li class="parish-item" data-name="ballyfermot"><a class="parish-link" href="https://www.assumptionballyfermot.ie" target="_blank" rel="noopener noreferrer">Ballyfermot</a></li><li class="parish-item" data-name="ballyfermot upper"><a class="parish-link" href="https://www.stmatthewsballyfermot.com" target="_blank" rel="noopener noreferrer">Ballyfermot Upper</a></li><li class="parish-item" data-name="ballygall"><a class="parish-link" href="https://www.ballygallparish.ie" target="_blank" rel="noopener noreferrer">Ballygall</a></li><li class="parish-item" data-name="ballymore eustace"><a class="parish-link" href="https://ballymoreeustaceandhollywoodparish.com" target="_blank" rel="noopener noreferrer">Ballymore Eustace</a></li><li class="parish-item" data-name="ballymun road"><a class="parish-link" href="https://www.olv.ie" target="_blank" rel="noopener noreferrer">Ballymun Road</a></li><li class="parish-item" data-name="ballymun st pappin’s"><a class="parish-link" href="https://www.stpappinsparish.net" target="_blank" rel="noopener noreferrer">Ballymun St Pappin’s</a></li><li class="parish-item" data-name="ballyroan"><a class="parish-link" href="https://www.ballyroanparish.ie" target="_blank" rel="noopener noreferrer">Ballyroan</a></li><li class="parish-item" data-name="bawnogue"><a class="parish-link" href="https://www.dublindiocese.ie/parish/bawnogue/" target="_blank" rel="noopener noreferrer">Bawnogue</a></li><li class="parish-item" data-name="bayside"><a class="parish-link" href="https://www.baysideparish.ie/" target="_blank" rel="noopener noreferrer">Bayside</a></li><li class="parish-item" data-name="beaumont"><a class="parish-link" href="https://holychildnativity.ie/newsletters/" target="_blank" rel="noopener noreferrer">Beaumont</a></li><li class="parish-item" data-name="beechwood avenue"><a class="parish-link" href="https://beechwoodparish.com" target="_blank" rel="noopener noreferrer">Beechwood Avenue</a></li><li class="parish-item" data-name="berkeley road"><a class="parish-link" href="https://www.berkeleyroadparish.com" target="_blank" rel="noopener noreferrer">Berkeley Road</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="https://sjb.ie/current-newsletter/" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blakestown"><a class="parish-link" href="https://www.mountviewblakestownparish.ie" target="_blank" rel="noopener noreferrer">Blakestown</a></li><li class="parish-item" data-name="blanchardstown"><a class="parish-link" href="https://www.blanchardstownparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Blanchardstown</a></li><li class="parish-item" data-name="blessington"><a class="parish-link" href="https://www.blessingtonparish.ie" target="_blank" rel="noopener noreferrer">Blessington</a></li><li class="parish-item" data-name="bluebell"><a class="parish-link" href="https://www.bluebellparish.com" target="_blank" rel="noopener noreferrer">Bluebell</a></li><li class="parish-item" data-name="bohernabreena"><a class="parish-link" href="https://www.bohernabreenaparish.com" target="_blank" rel="noopener noreferrer">Bohernabreena</a></li><li class="parish-item" data-name="bonnybrook"><a class="parish-link" href="https://www.bonnybrookparish.ie" target="_blank" rel="noopener noreferrer">Bonnybrook</a></li><li class="parish-item" data-name="booterstown"><a class="parish-link" href="https://booterstownparish.ie/" target="_blank" rel="noopener noreferrer">Booterstown</a></li><li class="parish-item" data-name="brackenstown"><a class="parish-link" href="https://www.brackenstown-parish.com" target="_blank" rel="noopener noreferrer">Brackenstown</a></li><li class="parish-item" data-name="bray holy redeemer"><a class="parish-link" href="https://brayandenniskerry.com/holy-redeemer-parish" target="_blank" rel="noopener noreferrer">Bray Holy Redeemer</a></li><li class="parish-item" data-name="bray queen of peace"><a class="parish-link" href="https://brayandenniskerry.com/queen-of-peace-parish" target="_blank" rel="noopener noreferrer">Bray Queen of Peace</a></li><li class="parish-item" data-name="bray st fergal&amp;#8217;s, ballywaltrim"><a class="parish-link" href="https://brayandenniskerry.com/st-fergals-parish" target="_blank" rel="noopener noreferrer">Bray St Fergal&amp;#8217;s, Ballywaltrim</a></li><li class="parish-item" data-name="brookfield"><a class="parish-link" href="https://www.dublindiocese.ie/parish/brookfield/" target="_blank" rel="noopener noreferrer">Brookfield</a></li><li class="parish-item" data-name="cabinteely"><a class="parish-link" href="https://www.cabinteelyparish.ie" target="_blank" rel="noopener noreferrer">Cabinteely</a></li><li class="parish-item" data-name="cabra"><a class="parish-link" href="https://www.cabraparish.ie" target="_blank" rel="noopener noreferrer">Cabra</a></li><li class="parish-item" data-name="cabra west"><a class="parish-link" href="https://cabraparish.ie" target="_blank" rel="noopener noreferrer">Cabra West</a></li><li class="parish-item" data-name="castledermot"><a class="parish-link" href="https://www.castledermotparish.com/" target="_blank" rel="noopener noreferrer">Castledermot</a></li><li class="parish-item" data-name="castleknock"><a class="parish-link" href="https://www.castleknockparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Castleknock</a></li><li class="parish-item" data-name="castletown"><a class="parish-link" href="https://www.dublindiocese.ie/parish/castletown/" target="_blank" rel="noopener noreferrer">Castletown</a></li><li class="parish-item" data-name="celbridge"><a class="parish-link" href="https://celbridgeparish.ie/newsletter" target="_blank" rel="noopener noreferrer">Celbridge</a></li><li class="parish-item" data-name="chapelizod"><a class="parish-link" href="https://chapelizodparish.com" target="_blank" rel="noopener noreferrer">Chapelizod</a></li><li class="parish-item" data-name="cherry orchard"><a class="parish-link" href="https://www.dublindiocese.ie/parish/cherry-orchard/" target="_blank" rel="noopener noreferrer">Cherry Orchard</a></li><li class="parish-item" data-name="churchtown"><a class="parish-link" href="https://churchtownparish.com/newsletter/" target="_blank" rel="noopener noreferrer">Churchtown</a></li><li class="parish-item" data-name="city quay"><a class="parish-link" href="https://www.dublindiocese.ie/parish/city-quay/" target="_blank" rel="noopener noreferrer">City Quay</a></li><li class="parish-item" data-name="clogher road"><a class="parish-link" href="https://www.sbcc.ie" target="_blank" rel="noopener noreferrer">Clogher Road</a></li><li class="parish-item" data-name="clondalkin"><a class="parish-link" href="https://www.clondalkinparish.com" target="_blank" rel="noopener noreferrer">Clondalkin</a></li><li class="parish-item" data-name="clonskeagh"><a class="parish-link" href="https://www.clonskeaghparish.ie" target="_blank" rel="noopener noreferrer">Clonskeagh</a></li><li class="parish-item" data-name="clontarf st anthony’s"><a class="parish-link" href="https://www.stanthonysclontarf.ie" target="_blank" rel="noopener noreferrer">Clontarf St Anthony’s</a></li><li class="parish-item" data-name="clontarf st john’s"><a class="parish-link" href="https://www.stjohnsclontarf.ie/newsletter/" target="_blank" rel="noopener noreferrer">Clontarf St John’s</a></li><li class="parish-item" data-name="confey"><a class="parish-link" href="https://www.confeyparish.ie" target="_blank" rel="noopener noreferrer">Confey</a></li><li class="parish-item" data-name="coolock"><a class="parish-link" href="https://www.stbrendanscoolock.org" target="_blank" rel="noopener noreferrer">Coolock</a></li><li class="parish-item" data-name="corduff"><a class="parish-link" href="https://corduffparish.ie" target="_blank" rel="noopener noreferrer">Corduff</a></li><li class="parish-item" data-name="crumlin"><a class="parish-link" href="https://www.crumlinparish.ie/" target="_blank" rel="noopener noreferrer">Crumlin</a></li><li class="parish-item" data-name="dalkey"><a class="parish-link" href="https://www.dalkeyparish.ie" target="_blank" rel="noopener noreferrer">Dalkey</a></li><li class="parish-item" data-name="darndale"><a class="parish-link" href="https://www.darndalebelcamp.ie" target="_blank" rel="noopener noreferrer">Darndale</a></li><li class="parish-item" data-name="deansrath"><a class="parish-link" href="https://www.dublindiocese.ie/parish/deansrath/" target="_blank" rel="noopener noreferrer">Deansrath</a></li><li class="parish-item" data-name="dollymount"><a class="parish-link" href="https://www.stgabrielsparish.ie" target="_blank" rel="noopener noreferrer">Dollymount</a></li><li class="parish-item" data-name="dolphin&amp;#8217;s barn"><a class="parish-link" href="https://www.dolphinsbarnparish.ie" target="_blank" rel="noopener noreferrer">Dolphin&amp;#8217;s Barn</a></li><li class="parish-item" data-name="dominick street"><a class="parish-link" href="https://dominicans.ie/about/communities/st-saviours-dublin" target="_blank" rel="noopener noreferrer">Dominick Street</a></li><li class="parish-item" data-name="donabate"><a class="parish-link" href="https://www.donabateparish.ie" target="_blank" rel="noopener noreferrer">Donabate</a></li><li class="parish-item" data-name="donaghmede"><a class="parish-link" href="https://www.holytrinityparish.ie" target="_blank" rel="noopener noreferrer">Donaghmede</a></li><li class="parish-item" data-name="donnybrook"><a class="parish-link" href="https://www.donnybrookparish.ie" target="_blank" rel="noopener noreferrer">Donnybrook</a></li><li class="parish-item" data-name="donnycarney"><a class="parish-link" href="https://www.donnycarneyparish.ie/" target="_blank" rel="noopener noreferrer">Donnycarney</a></li><li class="parish-item" data-name="donore avenue"><a class="parish-link" href="https://www.donoreavenueparish.ie/" target="_blank" rel="noopener noreferrer">Donore Avenue</a></li><li class="parish-item" data-name="drumcondra"><a class="parish-link" href="https://www.corpuschristidrumcondra.ie" target="_blank" rel="noopener noreferrer">Drumcondra</a></li><li class="parish-item" data-name="dundrum"><a class="parish-link" href="https://www.dundrumparish.com" target="_blank" rel="noopener noreferrer">Dundrum</a></li><li class="parish-item" data-name="dunlavin"><a class="parish-link" href="https://www.dublindiocese.ie/parish/dunlavin/" target="_blank" rel="noopener noreferrer">Dunlavin</a></li><li class="parish-item" data-name="dún laoghaire"><a class="parish-link" href="https://www.dunlaoghaireparish.ie" target="_blank" rel="noopener noreferrer">Dún Laoghaire</a></li><li class="parish-item" data-name="eadestown"><a class="parish-link" href="https://eadestownparish.com" target="_blank" rel="noopener noreferrer">Eadestown</a></li><li class="parish-item" data-name="east wall"><a class="parish-link" href="https://www.stjosephschurcheastwall.ie" target="_blank" rel="noopener noreferrer">East Wall</a></li><li class="parish-item" data-name="edenmore (grange park)"><a class="parish-link" href="https://stbenedicts-stmonicas.ie/newsletter/" target="_blank" rel="noopener noreferrer">Edenmore (Grange Park)</a></li><li class="parish-item" data-name="enniskerry"><a class="parish-link" href="https://www.enniskerryparish.ie" target="_blank" rel="noopener noreferrer">Enniskerry</a></li><li class="parish-item" data-name="esker/dodsboro"><a class="parish-link" href="https://www.stpatrickslucan.ie" target="_blank" rel="noopener noreferrer">Esker/Dodsboro</a></li><li class="parish-item" data-name="fairview"><a class="parish-link" href="https://www.fairviewparish.ie" target="_blank" rel="noopener noreferrer">Fairview</a></li><li class="parish-item" data-name="finglas"><a class="parish-link" href="https://www.stcanicesfinglas.com" target="_blank" rel="noopener noreferrer">Finglas</a></li><li class="parish-item" data-name="finglas west"><a class="parish-link" href="https://www.dublindiocese.ie/parish/finglas-west/" target="_blank" rel="noopener noreferrer">Finglas West</a></li><li class="parish-item" data-name="firhouse"><a class="parish-link" href="https://firhouseparish.ie/announcements/weekly-notice/" target="_blank" rel="noopener noreferrer">Firhouse</a></li><li class="parish-item" data-name="foxrock"><a class="parish-link" href="https://www.foxrockparish.ie/" target="_blank" rel="noopener noreferrer">Foxrock</a></li><li class="parish-item" data-name="francis street"><a class="parish-link" href="https://www.francisstreetparish.ie" target="_blank" rel="noopener noreferrer">Francis Street</a></li><li class="parish-item" data-name="garristown"><a class="parish-link" href="https://pastoralareagnr.com" target="_blank" rel="noopener noreferrer">Garristown</a></li><li class="parish-item" data-name="glasnevin"><a class="parish-link" href="https://www.glasnevinparish.ie" target="_blank" rel="noopener noreferrer">Glasnevin</a></li><li class="parish-item" data-name="glasthule"><a class="parish-link" href="https://www.glasthuleparish.com" target="_blank" rel="noopener noreferrer">Glasthule</a></li><li class="parish-item" data-name="glendalough"><a class="parish-link" href="https://stkevinsparish.ie" target="_blank" rel="noopener noreferrer">Glendalough</a></li><li class="parish-item" data-name="greenhills"><a class="parish-link" href="https://www.holyspiritparishgreenhills.ie/newsletter/" target="_blank" rel="noopener noreferrer">Greenhills</a></li><li class="parish-item" data-name="greystones"><a class="parish-link" href="https://www.gkpastoralarea.ie" target="_blank" rel="noopener noreferrer">Greystones</a></li><li class="parish-item" data-name="haddington road"><a class="parish-link" href="https://www.stmaryshaddingtonroad.ie" target="_blank" rel="noopener noreferrer">Haddington Road</a></li><li class="parish-item" data-name="halston street"><a class="parish-link" href="https://www.halstonstreetparish.ie" target="_blank" rel="noopener noreferrer">Halston Street</a></li><li class="parish-item" data-name="harold’s cross"><a class="parish-link" href="https://www.hxparish.ie" target="_blank" rel="noopener noreferrer">Harold’s Cross</a></li><li class="parish-item" data-name="harrington street"><a class="parish-link" href="https://www.stkevinsdublin.ie" target="_blank" rel="noopener noreferrer">Harrington Street</a></li><li class="parish-item" data-name="hartstown"><a class="parish-link" href="https://www.hartstownparish.ie" target="_blank" rel="noopener noreferrer">Hartstown</a></li><li class="parish-item" data-name="howth"><a class="parish-link" href="https://www.howthparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Howth</a></li><li class="parish-item" data-name="huntstown"><a class="parish-link" href="https://www.huntstownparish.ie" target="_blank" rel="noopener noreferrer">Huntstown</a></li><li class="parish-item" data-name="inchicore mary immaculate"><a class="parish-link" href="https://www.oblateparishinchicore.ie" target="_blank" rel="noopener noreferrer">Inchicore Mary Immaculate</a></li><li class="parish-item" data-name="inchicore st michael"><a class="parish-link" href="https://www.dublindiocese.ie/parish/inchicore-st-michael/" target="_blank" rel="noopener noreferrer">Inchicore St Michael</a></li><li class="parish-item" data-name="iona road"><a class="parish-link" href="https://www.ionaroadparish.ie" target="_blank" rel="noopener noreferrer">Iona Road</a></li><li class="parish-item" data-name="james&amp;#8217;s street"><a class="parish-link" href="https://stjamesparish.ie" target="_blank" rel="noopener noreferrer">James&amp;#8217;s Street</a></li><li class="parish-item" data-name="jobstown"><a class="parish-link" href="https://www.stthomasjobstown.com" target="_blank" rel="noopener noreferrer">Jobstown</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="https://johnstownkillineyparish.ie" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kilbarrack"><a class="parish-link" href="https://www.kilbarrackfoxfieldparish.ie" target="_blank" rel="noopener noreferrer">Kilbarrack</a></li><li class="parish-item" data-name="kilbride and barndarrig"><a class="parish-link" href="https://www.stmantan.ie" target="_blank" rel="noopener noreferrer">Kilbride and Barndarrig</a></li><li class="parish-item" data-name="kilcullen"><a class="parish-link" href="https://www.dublindiocese.ie/parish/kilcullen/" target="_blank" rel="noopener noreferrer">Kilcullen</a></li><li class="parish-item" data-name="kill o&amp;#8217; the grange"><a class="parish-link" href="https://holyfamilyparish.ie" target="_blank" rel="noopener noreferrer">Kill o&amp;#8217; the Grange</a></li><li class="parish-item" data-name="killester"><a class="parish-link" href="https://www.killesterparish.ie" target="_blank" rel="noopener noreferrer">Killester</a></li><li class="parish-item" data-name="killinarden"><a class="parish-link" href="https://www.killinardenparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Killinarden</a></li><li class="parish-item" data-name="kilmacud"><a class="parish-link" href="https://www.kilmacudparish.com" target="_blank" rel="noopener noreferrer">Kilmacud</a></li><li class="parish-item" data-name="kilmore west"><a class="parish-link" href="https://www.kilmorewestparish.ie" target="_blank" rel="noopener noreferrer">Kilmore West</a></li><li class="parish-item" data-name="kilnamanagh"><a class="parish-link" href="https://www.kilnamanaghcastleview.com" target="_blank" rel="noopener noreferrer">Kilnamanagh</a></li><li class="parish-item" data-name="kilquade"><a class="parish-link" href="https://www.gkpastoralarea.ie" target="_blank" rel="noopener noreferrer">Kilquade</a></li><li class="parish-item" data-name="kimmage manor"><a class="parish-link" href="https://mcn.live/Camera/holy-spirit-parish-church-kimmage" target="_blank" rel="noopener noreferrer">Kimmage Manor</a></li><li class="parish-item" data-name="knocklyon"><a class="parish-link" href="https://www.dublindiocese.ie/parish/knocklyon/" target="_blank" rel="noopener noreferrer">Knocklyon</a></li><li class="parish-item" data-name="larkhill, whitehall and santry"><a class="parish-link" href="https://www.whitehall.dublindiocese.ie" target="_blank" rel="noopener noreferrer">Larkhill, Whitehall and Santry</a></li><li class="parish-item" data-name="laurel lodge"><a class="parish-link" href="https://www.laurellodgeparish.ie" target="_blank" rel="noopener noreferrer">Laurel Lodge</a></li><li class="parish-item" data-name="leixlip"><a class="parish-link" href="https://www.oln.ie" target="_blank" rel="noopener noreferrer">Leixlip</a></li><li class="parish-item" data-name="little bray (st peter&amp;#8217;s)"><a class="parish-link" href="https://www.dublindiocese.ie/parish/bray-st-peters-little-bray/" target="_blank" rel="noopener noreferrer">Little Bray (St Peter&amp;#8217;s)</a></li><li class="parish-item" data-name="loughlinstown"><a class="parish-link" href="https://loughlinstownparish.ie" target="_blank" rel="noopener noreferrer">Loughlinstown</a></li><li class="parish-item" data-name="lucan"><a class="parish-link" href="http://www.lucannewsletter.ie/parish.html" target="_blank" rel="noopener noreferrer">Lucan</a></li><li class="parish-item" data-name="lucan south"><a class="parish-link" href="https://www.lucansouthparish.net/" target="_blank" rel="noopener noreferrer">Lucan South</a></li><li class="parish-item" data-name="lusk"><a class="parish-link" href="https://luskparish.com" target="_blank" rel="noopener noreferrer">Lusk</a></li><li class="parish-item" data-name="malahide"><a class="parish-link" href="https://www.malahideparish.ie" target="_blank" rel="noopener noreferrer">Malahide</a></li><li class="parish-item" data-name="marino"><a class="parish-link" href="https://www.marinoparish.ie/" target="_blank" rel="noopener noreferrer">Marino</a></li><li class="parish-item" data-name="marley grange"><a class="parish-link" href="https://www.marleygrangeparish.ie" target="_blank" rel="noopener noreferrer">Marley Grange</a></li><li class="parish-item" data-name="maynooth"><a class="parish-link" href="https://www.maynoothparish.org" target="_blank" rel="noopener noreferrer">Maynooth</a></li><li class="parish-item" data-name="meadowbrook"><a class="parish-link" href="https://www.meadowbrookparish.ie" target="_blank" rel="noopener noreferrer">Meadowbrook</a></li><li class="parish-item" data-name="meath street"><a class="parish-link" href="https://www.meathstreetparish.ie" target="_blank" rel="noopener noreferrer">Meath Street</a></li><li class="parish-item" data-name="merrion road"><a class="parish-link" href="https://www.merrionroadchurch.ie" target="_blank" rel="noopener noreferrer">Merrion Road</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="https://milltownparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="monkstown"><a class="parish-link" href="https://www.monkstownparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Monkstown</a></li><li class="parish-item" data-name="mount argus"><a class="parish-link" href="https://www.mountargusparish.ie/" target="_blank" rel="noopener noreferrer">Mount Argus</a></li><li class="parish-item" data-name="mount merrion"><a class="parish-link" href="https://www.mountmerrionparish.ie" target="_blank" rel="noopener noreferrer">Mount Merrion</a></li><li class="parish-item" data-name="mountview"><a class="parish-link" href="https://www.dublindiocese.ie/parish/mountview/" target="_blank" rel="noopener noreferrer">Mountview</a></li><li class="parish-item" data-name="mourne road"><a class="parish-link" href="https://mourneroad.ie/newsletter-archive" target="_blank" rel="noopener noreferrer">Mourne Road</a></li><li class="parish-item" data-name="mulhuddart"><a class="parish-link" href="https://www.stlukesparishd15.com" target="_blank" rel="noopener noreferrer">Mulhuddart</a></li><li class="parish-item" data-name="narraghmore and moone"><a class="parish-link" href="https://narraghmoreandmoone.ie" target="_blank" rel="noopener noreferrer">Narraghmore and Moone</a></li><li class="parish-item" data-name="naul"><a class="parish-link" href="https://www.pastoralareagnr.com" target="_blank" rel="noopener noreferrer">Naul</a></li><li class="parish-item" data-name="navan road"><a class="parish-link" href="https://www.navanroadparish.com/newsletter/" target="_blank" rel="noopener noreferrer">Navan Road</a></li><li class="parish-item" data-name="neilstown"><a class="parish-link" href="https://neilstownandrowlaghparish.com" target="_blank" rel="noopener noreferrer">Neilstown</a></li><li class="parish-item" data-name="newtownpark"><a class="parish-link" href="https://www.newtownparkparish.com" target="_blank" rel="noopener noreferrer">Newtownpark</a></li><li class="parish-item" data-name="north wall"><a class="parish-link" href="https://www.northwallparish.ie" target="_blank" rel="noopener noreferrer">North Wall</a></li><li class="parish-item" data-name="north william street"><a class="parish-link" href="https://www.stagathas.ie" target="_blank" rel="noopener noreferrer">North William Street</a></li><li class="parish-item" data-name="palmerstown"><a class="parish-link" href="https://www.dublindiocese.ie/parish/palmerstown/" target="_blank" rel="noopener noreferrer">Palmerstown</a></li><li class="parish-item" data-name="phibsborough"><a class="parish-link" href="https://www.stpetersphibsboro.ie" target="_blank" rel="noopener noreferrer">Phibsborough</a></li><li class="parish-item" data-name="porterstown"><a class="parish-link" href="https://www.stmochtasparish.ie" target="_blank" rel="noopener noreferrer">Porterstown</a></li><li class="parish-item" data-name="portmarnock (kinsealy)"><a class="parish-link" href="https://www.portmarnockparish.ie/newsletters/" target="_blank" rel="noopener noreferrer">Portmarnock (Kinsealy)</a></li><li class="parish-item" data-name="priorswood"><a class="parish-link" href="https://www.priorswoodparish.ie" target="_blank" rel="noopener noreferrer">Priorswood</a></li><li class="parish-item" data-name="raheny"><a class="parish-link" href="https://www.rahenyparish.ie" target="_blank" rel="noopener noreferrer">Raheny</a></li><li class="parish-item" data-name="rathdrum"><a class="parish-link" href="https://www.rathdrumparish.ie/" target="_blank" rel="noopener noreferrer">Rathdrum</a></li><li class="parish-item" data-name="rathfarnham"><a class="parish-link" href="https://www.rathfarnhamparish.ie" target="_blank" rel="noopener noreferrer">Rathfarnham</a></li><li class="parish-item" data-name="rathgar"><a class="parish-link" href="https://www.rathgarparish.ie" target="_blank" rel="noopener noreferrer">Rathgar</a></li><li class="parish-item" data-name="rathmines"><a class="parish-link" href="https://www.rathminesparish.ie" target="_blank" rel="noopener noreferrer">Rathmines</a></li><li class="parish-item" data-name="rialto"><a class="parish-link" href="https://www.dublindiocese.ie/parish/rialto/" target="_blank" rel="noopener noreferrer">Rialto</a></li><li class="parish-item" data-name="ringsend"><a class="parish-link" href="https://www.stpatrickschurchringsend.com" target="_blank" rel="noopener noreferrer">Ringsend</a></li><li class="parish-item" data-name="river valley"><a class="parish-link" href="https://www.stfiniansparish.com" target="_blank" rel="noopener noreferrer">River Valley</a></li><li class="parish-item" data-name="rivermount"><a class="parish-link" href="https://greaterfinglasparish.ie" target="_blank" rel="noopener noreferrer">Rivermount</a></li><li class="parish-item" data-name="rolestown"><a class="parish-link" href="https://www.pastoralareagnr.com" target="_blank" rel="noopener noreferrer">Rolestown</a></li><li class="parish-item" data-name="roundwood"><a class="parish-link" href="https://www.dublindiocese.ie/parish/roundwood/" target="_blank" rel="noopener noreferrer">Roundwood</a></li><li class="parish-item" data-name="rowlagh"><a class="parish-link" href="https://neilstownandrowlaghparish.com" target="_blank" rel="noopener noreferrer">Rowlagh</a></li><li class="parish-item" data-name="rush"><a class="parish-link" href="https://rushparish.ie" target="_blank" rel="noopener noreferrer">Rush</a></li><li class="parish-item" data-name="saggart (newcastle)"><a class="parish-link" href="https://srbnparishes.ie/" target="_blank" rel="noopener noreferrer">Saggart (Newcastle)</a></li><li class="parish-item" data-name="sallynoggin"><a class="parish-link" href="https://www.sallynogginandglenagearyparish.com/" target="_blank" rel="noopener noreferrer">Sallynoggin</a></li><li class="parish-item" data-name="sandyford"><a class="parish-link" href="https://www.sandyfordparish.org" target="_blank" rel="noopener noreferrer">Sandyford</a></li><li class="parish-item" data-name="sandymount"><a class="parish-link" href="https://www.stmarysstaroftheseasandymount.com" target="_blank" rel="noopener noreferrer">Sandymount</a></li><li class="parish-item" data-name="sean mcdermott street"><a class="parish-link" href="https://www.dublindiocese.ie/parish/sean-mcdermott-street/" target="_blank" rel="noopener noreferrer">Sean McDermott Street</a></li><li class="parish-item" data-name="shankill"><a class="parish-link" href="https://www.stannesparishshankill.com" target="_blank" rel="noopener noreferrer">Shankill</a></li><li class="parish-item" data-name="skerries"><a class="parish-link" href="https://www.stpatricksskerries.ie/" target="_blank" rel="noopener noreferrer">Skerries</a></li><li class="parish-item" data-name="springfield"><a class="parish-link" href="https://stmarksspringfield.org" target="_blank" rel="noopener noreferrer">Springfield</a></li><li class="parish-item" data-name="sruleen"><a class="parish-link" href="https://sruleenparish.com" target="_blank" rel="noopener noreferrer">Sruleen</a></li><li class="parish-item" data-name="st mary’s cathedral"><a class="parish-link" href="https://www.dublindiocese.ie/parish/cathedral/" target="_blank" rel="noopener noreferrer">St Mary’s Cathedral</a></li><li class="parish-item" data-name="sutton"><a class="parish-link" href="https://www.stfintansparish.ie/" target="_blank" rel="noopener noreferrer">Sutton</a></li><li class="parish-item" data-name="swords"><a class="parish-link" href="https://www.swordsparish.ie/newsletters/" target="_blank" rel="noopener noreferrer">Swords</a></li><li class="parish-item" data-name="tallaght st aengus"><a class="parish-link" href="https://www.staengusparishtallaght.ie" target="_blank" rel="noopener noreferrer">Tallaght St Aengus</a></li><li class="parish-item" data-name="tallaght st dominic"><a class="parish-link" href="https://www.stdominicsparish.ie" target="_blank" rel="noopener noreferrer">Tallaght St Dominic</a></li><li class="parish-item" data-name="tallaght st martin"><a class="parish-link" href="https://www.dublindiocese.ie/parish/tallaght-st-martin/" target="_blank" rel="noopener noreferrer">Tallaght St Martin</a></li><li class="parish-item" data-name="tallaght st mary"><a class="parish-link" href="https://www.stmarys-tallaght.ie" target="_blank" rel="noopener noreferrer">Tallaght St Mary</a></li><li class="parish-item" data-name="templeogue"><a class="parish-link" href="https://stpiusx.ie/newsletters/" target="_blank" rel="noopener noreferrer">Templeogue</a></li><li class="parish-item" data-name="terenure"><a class="parish-link" href="https://www.stjosephsterenure.com/" target="_blank" rel="noopener noreferrer">Terenure</a></li><li class="parish-item" data-name="university church"><a class="parish-link" href="https://www.newman.nd.edu" target="_blank" rel="noopener noreferrer">University Church</a></li><li class="parish-item" data-name="valleymount"><a class="parish-link" href="https://blessingtonparish.ie" target="_blank" rel="noopener noreferrer">Valleymount</a></li><li class="parish-item" data-name="walkinstown"><a class="parish-link" href="https://www.walkinstownparish.ie" target="_blank" rel="noopener noreferrer">Walkinstown</a></li><li class="parish-item" data-name="westland row"><a class="parish-link" href="https://www.dublindiocese.ie/parish/westland-row/" target="_blank" rel="noopener noreferrer">Westland Row</a></li><li class="parish-item" data-name="whitefriar street"><a class="parish-link" href="https://www.whitefriarstreetchurch.ie" target="_blank" rel="noopener noreferrer">Whitefriar Street</a></li><li class="parish-item" data-name="wicklow"><a class="parish-link" href="https://www.stmantan.ie" target="_blank" rel="noopener noreferrer">Wicklow</a></li><li class="parish-item" data-name="willington"><a class="parish-link" href="https://stjudesparish.net" target="_blank" rel="noopener noreferrer">Willington</a></li><li class="parish-item" data-name="yellow walls"><a class="parish-link" href="https://www.yellowwallsparish.ie" target="_blank" rel="noopener noreferrer">Yellow Walls</a></li></ul>
     </section>
   </div>
   <footer>
