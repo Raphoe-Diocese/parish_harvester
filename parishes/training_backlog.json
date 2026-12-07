@@ -9,9 +9,9 @@
     "stale_rejected": 118
   },
   "action_counts": {
-    "ok": 570,
-    "investigate": 28,
-    "skip": 703,
+    "ok": 571,
+    "investigate": 29,
+    "skip": 701,
     "mark_inactive": 13,
     "retrain_image": 2,
     "retrain": 1
@@ -132,7 +132,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -161,8 +161,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "abbeylara",
@@ -15851,7 +15851,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15878,8 +15878,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "dromara",
@@ -19924,14 +19924,16 @@
         "has_terminal": false,
         "operator_notes": [
           "10/11/2026: THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf in /2026/11/ GET 206 application/pdf 372416 bytes %PDF-1.7. Scrape the site. Do not pin the Sunday name. The October All Saints file is older.",
-          "05/12/2026: the home page has no PDF links; the Bulletin menu item is /whats-on, listing each week's PDF named by the liturgical Sunday (THIRTY-THIRD-SUNDAY-OF-THE-YEAR.pdf = 15/11). 'Sunday of the Year' is now read as 'in Ordinary Time'."
+          "05/12/2026: the home page has no PDF links; the Bulletin menu item is /whats-on, listing each week's PDF named by the liturgical Sunday (THIRTY-THIRD-SUNDAY-OF-THE-YEAR.pdf = 15/11). 'Sunday of the Year' is now read as 'in Ordinary Time'.",
+          "07/12/2026: 06/12 harvest stored Feast-of-All-Saints.pdf (1 November issue, Oct folder) as 06/12. Listing on 07/12 newest is THIRTY-THIRD-SUNDAY-OF-THE-YEAR.pdf (15/11/2026); replay picks it. Parish has not posted since, so stale is the honest result. disable_stale_rescrape_fallback stops the generic rescrape from grabbing an older file."
         ],
         "do_not": [
           "Do not pin THIRTY-SECOND-SUNDAY-OF-THE-YEAR.pdf or Feast-of-All-Saints.pdf.",
           "Do not pick GDPR, Gift Aid, or Novena-Prayers PDFs over the weekly bulletin.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not rescrape the page after a stale verdict - that picked the October All Saints file as this week's."
         ],
-        "recorded_date": "2026-12-05"
+        "recorded_date": "2026-12-07"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
@@ -31066,16 +31068,18 @@
         "has_terminal": false,
         "operator_notes": [
           "13/11/2026 leftover FAILED: harvest saved the Dromore diocese card. Live twin https://www.stanthonyscraigavon.org/moyravertyparish (moyravertyparish.com redirects here). Archive link text 8th November 2026 is https://www.stanthonyscraigavon.org/_files/ugd/a352bf_d2b0e355c1804e3c911420345dd28207.pdf Mozilla/5.0 GET 200 application/pdf 168264 bytes magic %PDF-1.4 Last-Modified Thu 12/11/2026 13:33:09 GMT. PDF text SUNDAY 8 NOVEMBER 2026 THIRTY-SECOND SUNDAY IN ORDINARY TIME. Collections named Moyraverty Parish and Seagoe Parish. Sunday 15th November 2026 in the notes is a Warrenpoint remembrance service, not next week's paper. Pin wordpress + direct_download. Seagoe is the same file \u2014 harvest once here. Do not pin the featured Bulletin 8th November 2026 button a352bf_ec73f0cc2f09497c9e8b00c82f78527a.pdf \u2014 that file Last-Modified 17/10/2026 and PDF text is October.",
-          "05/12/2026: was pinned to one ugd PDF (8th November). The Moyraverty page on stanthonyscraigavon.org lists each week's ugd PDF with a dated label; the scraper reads the labels (dry run picked 22/11). Scrape; do not pin."
+          "05/12/2026: was pinned to one ugd PDF (8th November). The Moyraverty page on stanthonyscraigavon.org lists each week's ugd PDF with a dated label; the scraper reads the labels (dry run picked 22/11). Scrape; do not pin.",
+          "07/12/2026: status held an old ugd file (4th January 2026 / June Mass schedule) as 06/12. Page newest on 07/12 is Bulletin 22nd November 2026 (a352bf_306588...); replay picks it. Parish has not posted since, so stale is the honest result. disable_stale_rescrape_fallback stops a generic rescrape from grabbing an older ugd file."
         ],
         "do_not": [
           "Do not pin a352bf_ec73f0cc2f09497c9e8b00c82f78527a.pdf \u2014 button label says 8th November 2026 but the PDF is October.",
           "Do not scrape https://www.dromorediocese.org/parishes/.",
           "Do not start on https://www.moyravertyparish.com \u2014 it redirects to the Wix hub.",
           "Do not use predicted_dated_pdf.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not rescrape the page after a stale verdict - that picked an old ugd file (January / June) as this week's."
         ],
-        "recorded_date": "2026-12-05"
+        "recorded_date": "2026-12-07"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -40132,19 +40136,22 @@
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
-        "click_count": 1,
+        "step_count": 1,
+        "click_count": 0,
         "has_terminal": true,
         "operator_notes": [
           "Joomla Dropfiles \u2014 cloud \u2193 icon (a.mod_downloadlink) serves Word .docx.",
-          "Click the cloud on this Sunday's row \u2014 harvester converts docx \u2192 PDF automatically.",
+          "Or homepage /Newsletters/NNN/ rows \u2014 newest is usually at the top (Banagher 25 Oct id 406).",
+          "Click newest_dated at the top. Do not pin a June id at the bottom.",
+          "If the pretty /files/\u2026 URL is hotlink-blocked, replay retries task=frontfile.download.",
           "Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host."
         ],
         "do_not": [
           "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
-          "Do not use Pick bulletin image \u2014 this is a file download site."
+          "Do not use Pick bulletin image \u2014 this is a file download site.",
+          "Do not set bulletin_position bottom when newest Newsletter is at the top."
         ],
-        "recorded_date": "2026-08-10"
+        "recorded_date": "2026-12-07"
       },
       "bulletin_format": "download",
       "learned_pattern": "Weekly bulletin list with auto-download",
