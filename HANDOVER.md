@@ -405,6 +405,30 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 14:30 — Claude (Opus supervising a Sonnet helper): .doc uploads, Glencolmcille, recipe fixes
+
+No GitHub key in this session, so **no single-parish test harvests could be started** — proofs below are fetch-check
+runs only. Anything marked *needs a real harvest* should be tested with the usual `harvest.yml` dispatch.
+- **Old Word .doc accepted everywhere** (2aead07): `parish_uploads.py` (OLE-signature check, converts via the
+  existing LibreOffice path — a real .doc converted to a readable PDF locally), `fetch_parish_uploads.sh`, upload page
+  (`docs/upload`, `docs/assets/uploader.js`), `Code.gs` (TYPES + `looksLike_`), `EmailIn.gs` (saves .doc instead of
+  "Check"). Tests: `tests/test_old_word_doc_2026_12_07.py`. **Frank: paste Code.gs + EmailIn.gs into the Apps Script
+  project** — until then email-in still sends .doc to "Check".
+- **Glencolmcille** (c80bcdd, `harvester/html_accordion.py`): the 5 / 6 December panel was pasted with unclosed divs,
+  so all older issues sat *inside* it; the archive guard rejected it and 28/29 Nov was used. Panel copy is now cut at
+  the first nested dated title, and harvest-Sunday titles are tried before last Sunday's. jsdom check: old script →
+  28/29 Nov, new → 5/6 Dec. *Needs a real harvest* (fetch-check replay has no browser; it fell to the MCN 29/11 file).
+  Status still shows a junk "ok" from 02:50 until Raphoe is re-harvested.
+- fetch-check has a new `mode: raw <regex>` (HTML with tags around matches) for reading page markup.
+- Helper (Sonnet) recipe work: **kilmovee** `href_patterns ["-20"]` for the new `29th-November-2026.pdf` names —
+  replay 47832831871 picks 29/11; 06/12 not posted yet (9914bb9). **parishofclaudy** unpinned from `NEWSLETTER 9-11-26.docx`
+  → weekly-bulletin page, newest .docx (`Newletter 6-12-26.docx` is there) — *needs a real harvest* (7dc97ee, 0404cef).
+  **glenariffeparish / moyraverty**: `disable_stale_rescrape_fallback` so the old file isn't passed off as this week;
+  both truly not posted since 15/11 and 22/11. **bellaghyparish**: not posted (newest 29/11; the 6-Dec URL was a scanner
+  guess). **malinparish**: site returns 403 to GitHub runners — needs a browser route. **clones**: 503 today, retry.
+  Not started: Aclare, Kentstown, the six unclear stale parishes, Ardboe picker.
+- Re-harvest to clear/prove: raphoe_diocese (Glencolmcille), derry_diocese (Claudy), down_and_connor + dromore (false ok).
+
 ### 07/12/2026 — Christmas Mass timetable extraction
 
 The shared Christmas page builder keeps named venues with their printed day and time, including schedules split across OCR paragraphs. Regression tests cover Milford/Rathmullan and Tawnawilly in both generated tables. See the [website backlog](docs/WEBSITE_OCR_BACKLOG.md#christmas-mass-timetables-2026-12-07) for the live checks.
