@@ -1,10 +1,10 @@
-# Run tests — run 47915962882
+# Run tests — run 47917587996
 
-- Title: fetch-check: hgrep D&C stale listings
-- Event: push · branch main · commit 97adced0
-- Started: 2026-12-07T20:50:13Z · updated: 2026-12-07T20:53:22Z
+- Title: Diocese hero: Christmas and What's on lines on the photo; What's on f…
+- Event: push · branch main · commit 35896213
+- Started: 2026-12-07T20:58:52Z · updated: 2026-12-07T21:01:22Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47915962882
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47917587996
 
 ## Jobs
 
