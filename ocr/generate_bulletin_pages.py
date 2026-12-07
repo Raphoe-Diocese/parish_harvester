@@ -2080,6 +2080,8 @@ def render_bulletin_viewer_shell(
     if hero_url and not str(hero_credit or "").strip():
         hero_url = ""  # licensed photos are only shown with their credit
     header_class = "header has-hero" if hero_url else "header"
+    # With a photo, "Back" sits on the photo in white and the white strip above goes (Frank 07/12/2026).
+    back_link_html = f'<a class="back-link" href="{html.escape(back_href, quote=True)}" {blank}>{html.escape(back_label)}</a>'
     header_style = ""
     if hero_url:
         safe_url = hero_url.replace("'", "%27").replace('"', "%22").replace(")", "%29").replace("(", "%28")
@@ -2150,6 +2152,11 @@ def render_bulletin_viewer_shell(
     .meta {{ color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }}
     /* Hero photo behind the page title (diocese cathedral or parish church). */
     html, body {{ overflow-x: hidden; }}
+    .page:has(> .header.has-hero) {{ padding-top: 0; }}
+    .header.has-hero > a.back-link {{
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }}
     .header.has-hero {{
       margin-left: calc(50% - 50vw);
       margin-right: calc(50% - 50vw);
@@ -2604,8 +2611,9 @@ def render_bulletin_viewer_shell(
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="{html.escape(back_href, quote=True)}" {blank}>{html.escape(back_label)}</a>
+    {"" if hero_url else back_link_html}
     <header class="{header_class}"{header_style}>
+      {back_link_html if hero_url else ""}
       <p class="diocese-label">{html.escape(diocese_label)}</p>
       <h1>{html.escape(headline)}</h1>
       {hero_text_html}

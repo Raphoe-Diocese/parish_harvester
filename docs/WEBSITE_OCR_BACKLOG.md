@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Back link on the photo (Frank 2026-12-07 18:10)
+
+- [ ] 2026-12-07 · "← Back to home" / "← Back to <diocese> bulletin" moved onto the photo (white, top left); white strip above the photo removed. All diocese and parish pages (generator + deploy step). Check Raphoe + another diocese live.
+
 ## Sign-up box on every diocese page (Frank 2026-12-07 17:45)
 
 - [x] 2026-12-07 · **Live-proved 17:55** (Achonry + Cashel & Emly show the box, no yellow button; web app Version 4; test sign-up on Achonry sent the confirm email). Box on all 26 diocese pages (was Raphoe only); yellow button on the photo removed (Frank: "horrible"). Readers.gs READER_DIOCESES has all 26 (web app must be redeployed). Check Achonry + Cashel & Emly live.

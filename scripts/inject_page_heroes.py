@@ -21,6 +21,8 @@ from harvester.hero_images import HeroImage, diocese_hero, parish_hero  # noqa: 
 
 CSS = """<style id="pp-hero-css">
 html,body{overflow-x:hidden}
+.page:has(> .header.has-hero){padding-top:0}
+.header.has-hero>a.back-link{position:absolute;top:14px;left:18px;z-index:1;margin:0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .header.has-hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;overflow:hidden;border:0;background-color:#14524f;background-size:cover;background-repeat:no-repeat;padding:clamp(70px,14vw,150px) 20px 22px;color:#fff}
 .header.has-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,38,36,.30) 0%,rgba(8,38,36,.62) 45%,rgba(8,38,36,.86) 100%)}
 .header.has-hero>*{position:relative}
@@ -64,6 +66,21 @@ TEXT_BUTTON = (
 )
 
 
+_BACK_LINK_RE = re.compile(r'\s*(<a class="back-link"[^>]*>.*?</a>)\s*(?=<header class="header has-hero")', re.DOTALL)
+
+
+def move_back_link(page: str) -> str:
+    """'← Back' goes onto the photo (white, top left); no white strip above it (Frank 07/12/2026)."""
+    m = _BACK_LINK_RE.search(page)
+    if not m:
+        return page
+    link = m.group(1)
+    page = page[: m.start()] + "\n    " + page[m.end():]
+    start = page.find('<header class="header has-hero"')
+    gt = page.find(">", start) + 1
+    return page[:gt] + "\n      " + link + page[gt:]
+
+
 def add_text_button(page: str) -> str:
     """'Read the text version' on the photo, jumping to the plain-text bulletin (Frank 07/12/2026)."""
     if 'class="hero-text-link"' in page or 'id="panel-ocr"' not in page:
@@ -77,7 +94,7 @@ def add_text_button(page: str) -> str:
 
 def add_hero(page: str, hero: HeroImage | None, text: str) -> str:
     if 'class="header has-hero"' in page:
-        return add_text_button(tidy_existing_hero(page))
+        return move_back_link(add_text_button(tidy_existing_hero(page)))
     if hero is None or not hero.credit:
         return page
     match = _HEADER_RE.search(page)
@@ -93,7 +110,7 @@ def add_hero(page: str, hero: HeroImage | None, text: str) -> str:
         f'<header class="header has-hero" style="background-image:url(\'{html.escape(url, quote=True)}\');'
         f'background-position:{pos};">{inner}</header>'
     )
-    page = add_text_button(page[: match.start()] + header + page[match.end():])
+    page = move_back_link(add_text_button(page[: match.start()] + header + page[match.end():]))
     # The photo licence asks for a credit; it goes at the foot of the page, not on the photo.
     foot = f'<p class="hero-credit">{html.escape(credit)}</p>\n'
     page = page[::-1].replace("</body>"[::-1], (foot + "</body>")[::-1], 1)[::-1]
