@@ -158,3 +158,12 @@ def test_body_heading_ignores_event_months_ahead(tmp_path):
     doc.save(pdf)
     verdict = bf.pdf_body_heading_verdict(pdf, TARGET)
     assert verdict is None or verdict.extracted_date != date(2027, 2, 13)
+
+
+def test_accordion_recipe_is_flagged_for_no_generic_rescrape():
+    import json
+    from harvester.fetcher import recipe_isolates_one_accordion_issue
+    root = Path(__file__).resolve().parent.parent
+    meta = json.loads((root / "parishes/recipes/raphoe/glencolmcille.json").read_text())
+    assert recipe_isolates_one_accordion_issue(meta)
+    assert not recipe_isolates_one_accordion_issue({"steps": [{"action": "html"}]})

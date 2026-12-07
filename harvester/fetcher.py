@@ -899,6 +899,19 @@ def _recipe_start_url(entry: ParishEntry, recipe_meta: dict, fallback_url: str) 
     ).strip()
 
 
+def recipe_isolates_one_accordion_issue(recipe_meta: dict | None) -> bool:
+    """An archive page whose recipe prints one isolated issue only.
+
+    07/12/2026 Glencolmcille: the generic stale rescrape printed
+    carrickonline's whole accordion (panel titles only) and called it this
+    week's bulletin. Such pages may only be captured by their isolating step.
+    """
+    for step in (recipe_meta or {}).get("steps") or []:
+        if isinstance(step, dict) and step.get("only_current_accordion"):
+            return True
+    return False
+
+
 def _is_recipe_fallback_enabled(recipe_meta: dict, flag_name: str) -> bool:
     return not bool(recipe_meta.get(flag_name))
 
@@ -2296,7 +2309,7 @@ async def _recover_stale_bulletin(
 
     if strategy == "rescrape_bulletin_page" and _is_recipe_fallback_enabled(
         recipe_meta, "disable_stale_rescrape_fallback"
-    ):
+    ) and not recipe_isolates_one_accordion_issue(recipe_meta):
         for scrape_url, is_generic in _scrape_seed_urls(
             entry, result.url, with_generic_flag=True
         ):
