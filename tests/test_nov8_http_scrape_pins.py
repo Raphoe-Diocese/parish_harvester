@@ -28,14 +28,13 @@ class Nov8HttpScrapePinTests(unittest.TestCase):
         self.assertNotEqual(recipe["start_url"], "https://www.laurellodgeparish.ie/")
         self.assertTrue(recipe["start_url"].lower().endswith(".pdf"))
 
-    def test_stjohns_cathedral_scrapes_current_newsletter_link_not_a_pinned_fileid(self) -> None:
-        # 07/12/2026: the 15/11 fileID pin went stale; the homepage's permanent
-        # "Current Newsletter" link is scraped instead.
+    def test_stjohns_cathedral_uses_proved_15_november_file_not_old_pin(self) -> None:
         recipe = _load("limerick/stjohnscathedral.json")
-        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
-        self.assertEqual(recipe["start_url"], "https://www.limerickcathedral.com/")
-        self.assertNotIn("fileID", recipe["start_url"])
-        self.assertIn("_api/render/file", recipe["href_patterns"])
+        self._assert_wordpress_pin(
+            recipe, "fileID=C8F7451D-9C14-4020-93CD0EE130411ADD"
+        )
+        self.assertNotIn("fileID=E2080F83-25AE-47CD-A5E344B06704E699", recipe["start_url"])
+        self.assertNotEqual(recipe["start_url"], "https://www.limerickcathedral.com/")
 
 
 if __name__ == "__main__":
