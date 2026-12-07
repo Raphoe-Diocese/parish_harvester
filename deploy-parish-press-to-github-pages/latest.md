@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47911693026
+# Deploy Parish Press to GitHub Pages — run 47912453546
 
-- Title: Diocese pages: Christmas and What's on lines below the photo, above t…
-- Event: push · branch main · commit 515f6875
-- Started: 2026-12-07T20:27:55Z · updated: 2026-12-07T20:30:09Z
+- Title: Back links on Christmas and What's on pages
+- Event: push · branch main · commit 544ae374
+- Started: 2026-12-07T20:31:52Z · updated: 2026-12-07T20:34:03Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47911693026
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47912453546
 
 ## Jobs
 
