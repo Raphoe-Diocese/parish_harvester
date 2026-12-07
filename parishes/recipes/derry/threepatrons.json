@@ -7,36 +7,32 @@
   "start_url": "https://threepatrons.org/",
   "steps": [
     {
-      "action": "click",
-      "selector": "a.mod_downloadlink[href]",
-      "href": "https://www.threepatrons.org/files/10/Weekly-Bulletins/112/Sunday-9th-August-2026",
-      "pick_strategy": "newest_dated",
-      "bulletin_position": "top"
-    },
-    {
       "action": "download",
-      "use_captured_url": true
+      "url": "https://threepatrons.org/files/10/Weekly-Bulletins/129/Sunday-29th--November-2026"
     }
   ],
-  "observed_load_ms": 4042.5,
+  "observed_load_ms": 11065,
   "timeout_ms": 55000,
-  "total_timeout_s": 250,
+  "total_timeout_s": 190,
   "playbook_type": "weekly_bulletin_download",
   "site_type": "joomla_dropfiles",
   "operator_notes": [
     "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx.",
-    "Click the cloud on this Sunday's row — harvester converts docx → PDF automatically.",
+    "Or homepage /Newsletters/NNN/ rows — newest is usually at the top (Banagher 25 Oct id 406).",
+    "Click newest_dated at the top. Do not pin a June id at the bottom.",
+    "If the pretty /files/… URL is hotlink-blocked, replay retries task=frontfile.download.",
     "Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host."
   ],
   "do_not": [
     "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
-    "Do not use Pick bulletin image — this is a file download site."
+    "Do not use Pick bulletin image — this is a file download site.",
+    "Do not set bulletin_position bottom when newest Newsletter is at the top."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
   },
-  "recorded_date": "2026-08-10",
+  "recorded_date": "2026-12-07",
   "operator_notes_2026_08_10": [
     "NOT a genuine dead-end — the earlier 'bot-blocked, no unprotected path' verdict",
     "was WRONG and is superseded. threepatrons.org fronts its whole origin (listing",
