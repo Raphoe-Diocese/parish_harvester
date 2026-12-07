@@ -46,6 +46,39 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -952,9 +985,10 @@
 <body>
   <div class="page">
     <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe Diocese bulletin</a>
-    <header class="header">
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg');background-position:center;">
       <p class="diocese-label">RAPHOE</p>
       <h1>Glencolmcille (Carrick &amp; Meenaneary) Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Glencolmcille (Carrick &amp; Meenaneary).</p>
       
       <p class="meta">Bulletin for Glencolmcille (Carrick &amp; Meenaneary). Part of the Raphoe Diocese collated bulletin.</p>
       <a class="download-link-top pdf-force-download" href="glencolmcille.pdf" download="glencolmcille.pdf">Download PDF</a>
@@ -1017,7 +1051,7 @@
 <p class="page-label">Page 1</p>
 <p>St Columba&#x27;s Church Newsletter 2026</p>
 <p>5 / 6 December 2026 28 / 29 November 2026 21 / 22 November 2026 14 / 15 November 2026 6 / 7 November 2026 31 Oct / 1 Nov 2026 24 / 25 October 2026 17 / 18 October 2026 10 / 11 October 2026 3 /4 October 2026 26 / 27 September 2026 19 / 20 September 2026 12 / 13 September 2026 We use cookies to ensure that we give you the best experience on our website.</p>
-<p>I accept Glencolmcille (Carrick &amp; Meenaneary) <a href="https://carrickonline.net/links/st-columbas-church-newsletterGlencolmcille" target="_blank" rel="noopener noreferrer">https://carrickonline.net/links/st-columbas-church-newsletterGlencolmcille</a> (Carrick &amp; Meenaneary) <a href="https://carrickonline.net/links/st-columbas-church-newsletter" target="_blank" rel="noopener noreferrer">https://carrickonline.net/links/st-columbas-church-newsletter</a></p>
+<p>I accept Glencolmcille (Carrick &amp; Meenaneary) <a href="https://carrickonline.net/links/st-columbas-church-newsletterGlencolmcille" target="_blank" rel="noopener noreferrer">https://carrickonline.net/links/st-columbas-church-newsletterGlencolmcille</a> (Carrick &amp; Meenaneary) <a href="https://carrickonline.net/links/st-columbas-church-newsletterGlencolmcille" target="_blank" rel="noopener noreferrer">https://carrickonline.net/links/st-columbas-church-newsletterGlencolmcille</a> (Carrick &amp; Meenaneary) <a href="https://carrickonline.net/links/st-columbas-church-newsletter" target="_blank" rel="noopener noreferrer">https://carrickonline.net/links/st-columbas-church-newsletter</a></p>
 <hr>
 <p class="page-label">Page 2</p>
 <p>Search Carrick.ie 5 / 6 September 2026 29 / 30 August 2026 22 / 23 August 2026 15 / 16 August 2026 Search … All content is 2026 Carrick.ie.</p>
@@ -1591,6 +1625,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St. Eunan and St. Columba, Letterkenny — Photo: Dieglop / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

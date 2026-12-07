@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Gartan/Termon (Kilmacrenan) Bulletin</title>
+  <title>Gartan/Termon (Kilmacrenan) Bulletin — 06/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -46,6 +46,39 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -952,12 +985,13 @@
 <body>
   <div class="page">
     <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe Diocese bulletin</a>
-    <header class="header">
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg');background-position:center;">
       <p class="diocese-label">RAPHOE</p>
       <h1>Gartan/Termon (Kilmacrenan) Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Gartan/Termon (Kilmacrenan).</p>
       
-      <p class="meta">There is no bulletin for this Sunday.</p>
-      
+      <p class="meta">This week&#x27;s bulletin for Gartan/Termon (Kilmacrenan) — 06/12/2026. Part of the Raphoe Diocese collated bulletin.</p>
+      <a class="download-link-top pdf-force-download" href="drive-1kna8f6t54.pdf" download="drive-1kna8f6t54.pdf">Download PDF</a>
     </header>
     
 
@@ -971,16 +1005,16 @@
       <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="" title="Gartan/Termon (Kilmacrenan) bulletin PDF"></iframe>
+        <iframe data-pdf-url="drive-1kna8f6t54.pdf" title="Gartan/Termon (Kilmacrenan) bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="drive-1kna8f6t54.pdf">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              
-              
+              <a class="pdf-open-newtab" href="drive-1kna8f6t54.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="drive-1kna8f6t54.pdf" download="drive-1kna8f6t54.pdf">Download</a>
             </div>
           </div>
-          <div class="pdf-inpage-status">There is no bulletin for this Sunday.</div>
+          <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
           <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"></div>
         </div>
       </div>
@@ -1013,8 +1047,69 @@
         </div>
         <a class="ocr-open-text" href="drive-1kna8f6t54-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header data-issue-iso="2026-11-29" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-gartan-termon-kilmacrenan" data-parish-name="Gartan/Termon (Kilmacrenan)"><h2 class="ocr-parish-name">Gartan/Termon (Kilmacrenan)</h2></header>
-<p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p></div>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-gartan-termon-kilmacrenan" data-parish-name="Gartan/Termon (Kilmacrenan)"><h2 class="ocr-parish-name">Gartan/Termon (Kilmacrenan)</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>NEWSLETTER</p>
+<h3 class="b-head">Mass Times in St Columba’s Church, Kilmacrenan</h3>
+<h4 class="b-sub">Date Time Intention</h4>
+<p>Saturday 5th December 6:00pm Vigil Mass - Priest’s Intention</p>
+<p>Sunday 6th December 11:00am Bridie Boyce Anniversary Mass</p>
+<p>Monday 7th December 9:30am Priest’s Intention</p>
+<p>Tuesday 8th December 9:30am Feast of The Immaculate Conception of The Blessed Virgin Mary</p>
+<p>Wednesday 9th December 9:30am Priest’s Intention</p>
+<p>Thursday 10th December 9:30am Priest’s Intention</p>
+<p>Friday 11th December 7:00pm Jane McGarvey, 1st Anniversary Mass</p>
+<p>Saturday 12th December 6:00pm Vigil Mass - Priest’s Intention</p>
+<p>Sunday 13th December 11:00am Sean Shaughnessy Anniversary Mass</p>
+<h3 class="b-head">Mass Times in The Church of The Immaculate Conception, Coole</h3>
+<p>Sunday 6th December 9:30am John Sweeney &amp; Mary McBride &amp; Deceased Members of the Sweeney &amp; McBride Family Anniversary Mass</p>
+<p>Sunday 13th December 9:30am Mary Munnelly Months Mind Mass Susan &amp; Brian Flood Anniversary Mass</p>
+<h3 class="b-head">Mass Times in St Columba’s Church, Termon</h3>
+<p>Saturday 5th December 6:30pm Donald Kelly Months Mind Mass</p>
+<p>Sunday 6th December 9:00am Pro Populo</p>
+<p>Monday 7th December 9:30am Priest’s Intention</p>
+<p>Tuesday 8th December 7:00pm Feast of The Immaculate Conception of The Blessed Virgin Mary John Boyce, 1st Anniversary Mass</p>
+<p>Wednesday 9th December 9:30am Priest’s Intention</p>
+<p>Saturday 12th December 6:30pm Joseph Gallagher Anniversary Mass Donal Kelly RIP</p>
+<p>Sunday 13th December 9:00am Pro Populo</p>
+<h3 class="b-head">Mass Times in St Colmcille’s Church, Glendowan</h3>
+<p>Saturday 5th December 8:00pm Dan Friel, Kilmore, Anniversary Mass</p>
+<p>Sunday 6th December 10:30am Patrick &amp; Bridget Gallagher, The Lodge, Anniversary Mass</p>
+<p>Tuesday 8th December 7:00pm Feast of The Immaculate Conception of The Blessed Virgin Mary Special Intention</p>
+<p>Thursday 10th December 7:00pm Priest’s Intention</p>
+<p>Friday 11th December 7:00pm John Harley, Glendowan, Anniversary Mass</p>
+<p>Saturday 12th December 8:00pm Vigil Mass - Priest’s Intention</p>
+<p>Sunday 13th December 10:30am Jamesie Doherty, Keelogs, Anniversary Mass St Columba’s Church, Kilmacrenan St Columba’s Church, Termon St Colmcille’s Church, Glendowan The Church of The Immaculate Conception, Coole St Brigid’s Church, Golan Fr. Michael McKeever, PP Parochial House, Church Hill <a href="tel:+353749137057" style="color:#1d4ed8;font-weight:600;">074 91 37057</a> / <a href="tel:+353872962886" style="color:#1d4ed8;font-weight:600;">087 2962886</a></p>
+<p>Fr Martin Chambers, CC, Parochial House, Termon <a href="tel:+353749139016" style="color:#1d4ed8;font-weight:600;">074 91 39016</a></p>
+<p>Email Addresses: <a href="mailto:gartantermon@raphoediocese.ie" target="_blank" rel="noopener noreferrer">gartantermon@raphoediocese.ie</a> <a href="mailto:kilmacrenan@raphoediocese.ie" target="_blank" rel="noopener noreferrer">kilmacrenan@raphoediocese.ie</a> Parish Website: <a href="https://www.gartantermonparish.ie" target="_blank" rel="noopener noreferrer">www.gartantermonparish.ie</a> <a href="https://www.kilmacrenanparish.ie" target="_blank" rel="noopener noreferrer">www.kilmacrenanparish.ie</a></p>
+<p>Sunday 6th December 2026 Second Sunday of Advent Parish Oĸce in Termon Opened Monday &amp; Friday 10am – 1pm <a href="tel:+353749139016" style="color:#1d4ed8;font-weight:600;">074 9139016</a></p>
+<p>Parish Oĸce in Kilmacrenan - <a href="tel:+353851987333" style="color:#1d4ed8;font-weight:600;">085 1987333</a></p>
+<p>Email any notices to <a href="mailto:Kilmacrenan@raphoediocese.ie" target="_blank" rel="noopener noreferrer">Kilmacrenan@raphoediocese.ie</a> Weekly Collections: St Colmcille’s Church, Glendowan: €865 Tax Reclaim Scheme 2025: €4,596.14St Columba’s Church Termon: €800 St Columba’s Church Kilmacrenan: €1,090 Golan &amp; Coole: €170 Thank you for your generosity and support Please remember in your prayers: Michael Herrity, whose Funeral Mass took place in St Columba’s Church, Kilmacrenan on Thursday.</p>
+<p>Mary Lafferty, Termon/Derry, who died recently.</p>
+<p>Young at Heart Kilmacrenan The Young at Heart Group are going to The Waters Edge, Rathmullan on</p>
+<p>Tuesday 8th for lunch at 1pm. Anyone interested in joining us for lunch, please let us know.</p>
+<p>St Colmcille’s Church Glendowan Annual Christmas Draw Please Scan the QR Code First Friday Calls Fr Martin will visit the Kilmacrenan area on</p>
+<p>Monday 7th December &amp; the Golan &amp; Coole area on</p>
+<p>Tuesday 8th December. Fr Michael will visit the Termon Area on</p>
+<p>Monday 7th December, beginning at 10:30am. Parish Christmas Mass Cards A selection of Parish Christmas Mass Cards are on sale.</p>
+<p>They are available in the Sacristies of all 3 Churches for the next few weeks.</p>
+<p>The cards are in a pack of 6 and the cost is €5 per pack.</p>
+<p>Intentions included in Masses during the Christmas Season.</p>
+<p>Knock Night Vigil A bus will leave for the Knock Night Vigil on</p>
+<p>Monday 7th December at 6.30 pm from the Cathedral Car Park, Letterkenny.</p>
+<p>Please bring a packed lunch. To book, please phone Michael on <a href="tel:+353872922499" style="color:#1d4ed8;font-weight:600;">087-2922499</a> . St Columba’s Church, Termon Christmas Eve: 9:00pm Christmas Day: 9:00am St Colmcille’s Church, Glendowan Christmas Eve: 9:00pm Christmas Day: 10:30am St Columba’s Church, Kilmacrenan Christmas Eve: 6:30pm &amp; 10:00pm Christmas Day: 11:00am Church of The Immaculate Conception, Coole Christmas Eve: 4:00pm St Brigid’s Church, Golan Christmas Day: 9:30am Advent ReŇection Would you like some time out to pray and reŇect on the true meaning of Christmas?</p>
+<p>Please join us at the Parish Centre, Stranorlar at 3.00pm on Sunday the 13th of December for a 30 min Adoration.</p>
+<p>Facilitated by Fr Kieran McAteer followed by a talk and music.</p>
+<p>The Cursillo Community will host a cuppa!</p>
+<p>All welcome. 2027 Totus Tuus Pilgrimage to Fatima, Pontevedra, Balasar &amp; Bom Jesus do Monte Shrine.</p>
+<p>The pilgrimage will include 5 days in Fatima, PLUS a special visit to Pontevedra where the First Saturday apparitions took place 100 years ago.</p>
+<p>We will also visit Blessed Alexandrina da Costa&#x27;s tomb in Balasar.</p>
+<p>You can Ňywith us from Dublin or Cork airport.</p>
+<p>Dates: 26th August to 2nd September (8 days).</p>
+<p>Spiritual Directors: Fr. Marius O&#x27;Reilly &amp; Fr Philip Kemmy.</p>
+<p>Places are limited to 50 places per airport.</p>
+<p>Call Damien on <a href="tel:+353872049048" style="color:#1d4ed8;font-weight:600;">087 204 9048</a></p>
+<p>ASAP to book a place. Gartan/Termon (Kilmacrenan) <a href="https://drive.google.com/file/d/1KnA8F6t54NmbyeitUGgtfWxN2IqFMDOa/view" target="_blank" rel="noopener noreferrer">https://drive.google.com/file/d/1KnA8F6t54NmbyeitUGgtfWxN2IqFMDOa/view</a></p></div>
       <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
     </div>
 
@@ -1583,6 +1678,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St. Eunan and St. Columba, Letterkenny — Photo: Dieglop / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>
