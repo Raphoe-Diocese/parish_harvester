@@ -1,10 +1,10 @@
-# Run tests — run 47912547381
+# Run tests — run 47913190004
 
-- Title: fetch-check: raw carrick info
-- Event: push · branch main · commit 1bd2d9c9
-- Started: 2026-12-07T20:32:21Z · updated: 2026-12-07T20:34:49Z
+- Title: fetch-check: grep smoth/holyrosary
+- Event: push · branch main · commit f82fa83a
+- Started: 2026-12-07T20:35:39Z · updated: 2026-12-07T20:37:57Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47912547381
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47913190004
 
 ## Jobs
 
