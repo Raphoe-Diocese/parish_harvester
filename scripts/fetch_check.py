@@ -113,6 +113,76 @@ def scrape_trace(line: str) -> str:
     return "\n".join(out) + "\n"
 
 
+def _describe_saved_file(path: Path, target, url: str) -> list[str]:
+    """Front-page text + the harvester's own date readings for one saved file."""
+    import hashlib
+    from harvester.bulletin_freshness import (
+        _issue_schedule_covers_target_sunday, extract_bulletin_date,
+        read_pdf_page_texts, saved_bulletin_issue_date)
+    raw = path.read_bytes() if path.exists() else b""
+    out = [f"- {len(raw):,} bytes sha256 {hashlib.sha256(raw).hexdigest()[:16]} starts {raw[:8]!r}"]
+    if not raw.startswith(b"%PDF"):
+        return out
+    pages = read_pdf_page_texts(path, max_pages=4)
+    out.append(f"- pages read {len(pages)}; url date {extract_bulletin_date(url)}")
+    printed, way = saved_bulletin_issue_date(path, target=target, url=url)
+    out.append(f"- printed issue date {printed} ({way or 'none'}); covers target Sunday: "
+               f"{_issue_schedule_covers_target_sunday(path, target, printed or target)}")
+    for i, page in enumerate(pages[:2]):
+        out.append(f"- p{i + 1}: {' '.join(page.split())[:900]}")
+    return out
+
+
+def pdftext_mode(text: str) -> int:
+    """'mode: pdftext' — what is in this week's file (07/12/2026).
+
+    Lines: a document URL, a recipe path (replayed over plain HTTP, no
+    browser), or ``mcn:<church id>``. Prints size, hash, Last-Modified, the
+    printed issue date the harvester reads and the first page's text.
+    """
+    import asyncio, tempfile
+    from datetime import date as _d, timedelta as _td
+    from harvester import replay as _rp
+    m_t = re.search(r"^target:\s*(\d{4}-\d{2}-\d{2})\s*$", text, re.M)
+    today = _d.today()
+    target = _d.fromisoformat(m_t.group(1)) if m_t else today - _td(days=(today.weekday() + 1) % 7)
+    print(f"pdftext target {target}")
+    for line in [ln.strip() for ln in text.splitlines()]:
+        if not (line.startswith(("http", "parishes/recipes/", "mcn:"))):
+            continue
+        print(f"### {line}")
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                dest = Path(td) / "out.pdf"
+                url = line
+                if line.startswith("mcn:"):
+                    got = _rp._mcn_fetch_newsletter_url("https://mcn.live/Camera/x", int(line[4:]))
+                    print(f"- MCN newsletter: {got}")
+                    if not got:
+                        continue
+                    url = got[0]
+                if line.startswith("parishes/recipes/"):
+                    res = asyncio.run(_rp.replay_recipe(recipe_path=Path(line), dest=dest, browser=None,
+                                                        target_url=None, target_date=target))
+                    print(f"- replay -> {res[1]} {res[2]}")
+                    url = str(res[1])
+                    path = Path(res[0])
+                else:
+                    hit = _rp._fetch_bytes_with_retries(url, max_attempts=3, per_attempt_timeout_s=25.0,
+                                                        total_budget_s=60.0)
+                    if not hit:
+                        print("- fetch failed")
+                        continue
+                    body, headers = hit
+                    print(f"- type {headers.get('content-type')} last-modified {headers.get('last-modified')}")
+                    dest.write_bytes(body)
+                    path = dest
+                print("\n".join(_describe_saved_file(path, target, url)))
+        except Exception as exc:
+            print(f"- EXC {type(exc).__name__}: {str(exc)[:300]}")
+    return 0
+
+
 def main() -> int:
     text = Path(sys.argv[1]).read_text()
     m_grep = re.search(r"^mode:\s*grep\s+(.+)$", text, re.M)
@@ -182,6 +252,8 @@ def main() -> int:
         import mcn_sweep
         sys.argv = ["mcn_sweep", "--first", m.group(1), "--last", m.group(2), "--out", "mcn-sweep.json"]
         return mcn_sweep.main()
+    if re.search(r"^mode:\s*pdftext\s*$", text, re.M):
+        return pdftext_mode(text)
     if re.search(r"^mode:\s*replay\s*$", text, re.M):
         import asyncio, tempfile
         from datetime import date as _d
