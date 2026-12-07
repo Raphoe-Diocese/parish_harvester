@@ -613,14 +613,14 @@
         "Weekly-Bulletins path"
       ],
       "bulletin_layout": {
-        "strategy": "newest_dated",
+        "strategy": "first_match",
         "position": "top"
       },
       "example_parishes": [
         "threepatrons",
         "stmarysportglenone"
       ],
-      "success_count": 4
+      "success_count": 5
     },
     "iframe_viewer+direct_download": {
       "page_type": "iframe_viewer",
@@ -3402,17 +3402,20 @@
       "combined_key": "weekly_bulletin_download+click_then_download",
       "display_name": "Port Glenone (St Mary's Portglenone)",
       "start_url_host": "stmarysportglenone.org",
-      "updated": "2026-06-25",
-      "step_count": 4,
+      "updated": "2026-12-07",
+      "step_count": 1,
       "playbook_type": "weekly_bulletin_download",
       "operator_notes": [
         "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx.",
-        "Click the cloud on this Sunday's row — harvester converts docx → PDF automatically.",
+        "Or homepage /Newsletters/NNN/ rows — newest is usually at the top (Banagher 25 Oct id 406).",
+        "Click newest_dated at the top. Do not pin a June id at the bottom.",
+        "If the pretty /files/… URL is hotlink-blocked, replay retries task=frontfile.download.",
         "Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host."
       ],
       "do_not": [
         "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
-        "Do not use Pick bulletin image — this is a file download site."
+        "Do not use Pick bulletin image — this is a file download site.",
+        "Do not set bulletin_position bottom when newest Newsletter is at the top."
       ],
       "html_fingerprint": "joomla_dropfiles_weekly",
       "html_markers": [
@@ -3420,7 +3423,11 @@
         "com_dropfiles plugin",
         "cloud download link",
         "Weekly-Bulletins path"
-      ]
+      ],
+      "bulletin_layout": {
+        "strategy": "first_match",
+        "position": "top"
+      }
     },
     "limavadyparish": {
       "page_type": "direct_pdf",
