@@ -434,6 +434,15 @@ def _bulletin_date_fields(
         from .bulletin_freshness import heading_date_in_pdf
 
         extracted = heading_date_in_pdf(pdf_file, target=target, url=url or None)
+        if (
+            extracted is not None
+            and target is not None
+            and extracted > target + timedelta(days=14)
+        ):
+            # 07/12/2026 Dunboyne: a "13 February 2027" notice became the
+            # issue date of the 06/12 paper and it was refused as next
+            # year's. A date weeks ahead of the harvest is not an issue date.
+            extracted = None
         if extracted is not None:
             iso = extracted.isoformat()
         elif target is not None:

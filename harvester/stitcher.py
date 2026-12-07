@@ -10,7 +10,7 @@ from __future__ import annotations
 import io
 import json
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -163,6 +163,32 @@ def _build_parish_header_pdf(
     return buf
 
 
+def _link_dates_this_week_over_old_notice(url: str | None, too_old: date, target: date) -> bool:
+    """The harvest's own rule: a this-week date in the file's link path beats
+    an old date read from the paper when that date is older than last Sunday
+    (a typo "5th & 6th November", a 2022 children's sheet inside the 06/12
+    paper). Query strings are ignored (an added ``bulletin_date=`` is not
+    the parish's own link). 07/12/2026: Ballybrack, Ballyfermot, Louisburgh
+    were ok in status but left out of the book.
+    """
+    from urllib.parse import unquote, urlparse
+
+    from .bulletin_freshness import (
+        extract_bulletin_date,
+        range_covering_target,
+        week_window,
+    )
+
+    if not url or too_old >= target - timedelta(days=7):
+        return False
+    path = unquote(urlparse(url).path)
+    if range_covering_target(path, target):
+        return True
+    found = extract_bulletin_date(path)
+    start, end = week_window(target)
+    return found is not None and start <= found <= end
+
+
 def stitch_mega_pdf(
     results: list["FetchResult"],
     current_dir: Path,
@@ -282,8 +308,9 @@ def stitch_mega_pdf(
                 # Nov - Sun 6 Dec), and the status said ok, but the book left
                 # it out and the diocese page called it missing. Same rule
                 # in both places.
-                if too_old is not None and _issue_schedule_covers_target_sunday(
-                    pdf_path, target, too_old
+                if too_old is not None and (
+                    _issue_schedule_covers_target_sunday(pdf_path, target, too_old)
+                    or _link_dates_this_week_over_old_notice(parish_url, too_old, target)
                 ):
                     too_old = None
                 if too_old is not None:

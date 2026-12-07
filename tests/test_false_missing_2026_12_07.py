@@ -110,3 +110,39 @@ def test_file_first_seen_friday_of_last_week_is_not_unchanged_leftover(tmp_path,
     assert bf.freshness_verdict_for_ok_result(result, TARGET).status != "stale"
     row["last_pdf_first_seen"] = "2026-11-30"  # Monday: last week's late post
     assert bf.freshness_verdict_for_ok_result(result, TARGET).status == "stale"
+
+
+def test_shared_dated_newsletter_page_is_not_a_duplicate_site_page():
+    from harvester.report_quality import reject_duplicate_page_renders
+    url = "https://www.stcarloacutisparish.ie/newsletter-5th-6th-december-2026/"
+    report = {"target_date": TARGET.isoformat(), "failed": [], "summary": {}, "downloaded": [
+        {"parish": p, "url": url, "file_type": "html_render", "last_pdf_text_sha256": "same"}
+        for p in ("ardfinnan", "newcastlefourmilewater", "touraneena")] + [
+        {"parish": p, "url": "https://www.dioceseofmeath.ie/", "file_type": "html_render",
+         "last_pdf_text_sha256": "home"} for p in ("a", "b")]}
+    assert reject_duplicate_page_renders(report) == 2
+    assert {r["parish"] for r in report["downloaded"]} == {"ardfinnan", "newcastlefourmilewater", "touraneena"}
+
+
+def test_book_link_date_beats_old_notice_but_not_added_query_date():
+    from harvester.stitcher import _link_dates_this_week_over_old_notice as rule
+    assert rule("https://www.ballybrack-killiney-parish.org/news/download/newsletter-5th-6th-december-2026.html",
+                date(2026, 11, 6), TARGET)
+    assert rule("https://assumptionballyfermot.ie/wp-content/uploads/2026/12/LOOK-6-Dec-2026-2nd-Sunday-of-Advent.pdf",
+                date(2022, 1, 2), TARGET)
+    # Glenariffe: an October file with an added ?bulletin_date= stays out.
+    assert not rule("https://glenariffeparish.org/wp-content/uploads/2026/10/Feast-of-All-Saints.pdf?bulletin_date=2026-12-06",
+                    date(2026, 11, 1), TARGET)
+    # Last Sunday's own date is not overridden by the link.
+    assert not rule("https://x.ie/2026/12/newsletter-6-december-2026.pdf", date(2026, 11, 29), TARGET)
+
+
+def test_far_future_heading_is_not_an_issue_date(tmp_path):
+    import fitz
+    from harvester.report import _bulletin_date_fields
+    pdf = tmp_path / "dunboyne.pdf"
+    doc = fitz.open()
+    doc.new_page().insert_text((72, 72), "Parish Newsletter 13 February 2027", fontsize=14)
+    doc.save(pdf)
+    fields = _bulletin_date_fields("https://x.ie/_files/ugd/01788d_4a19.pdf", pdf_path=pdf, target=TARGET)
+    assert fields.get("bulletin_date") != "2027-02-13"

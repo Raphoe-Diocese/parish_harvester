@@ -221,6 +221,35 @@ def reject_known_diocesan_admin_downloads(report: dict) -> int:
 _RENDERED_FILE_TYPES = {"html_render", "html", "html_print", "print_to_pdf", "screenshot"}
 
 
+_NEWSLETTER_PATH = re.compile(r"newsletter|bulletin|nuacht", re.IGNORECASE)
+
+
+def _dated_shared_newsletter_page(rows: list[dict], target: date | None) -> bool:
+    """One dated newsletter article printed for a group of parishes.
+
+    07/12/2026: Ardfinnan, Newcastle and Touraneena share St Carlo Acutis
+    parish's "newsletter-5th-6th-december-2026" page; all three were failed
+    as "same web page". A site homepage (Meath, 29/11) has no dated
+    newsletter path and is still rejected.
+    """
+    if target is None:
+        return False
+    from .bulletin_freshness import extract_bulletin_date, range_covering_target, week_window
+
+    urls = {str(row.get("url") or "").split("#")[0].rstrip("/") for row in rows}
+    if len(urls) != 1:
+        return False
+    url = next(iter(urls))
+    path = urlparse(url).path
+    if not _NEWSLETTER_PATH.search(path):
+        return False
+    if range_covering_target(path, target):
+        return True
+    found = extract_bulletin_date(path)
+    start, end = week_window(target)
+    return found is not None and start <= found <= end
+
+
 def reject_duplicate_page_renders(report: dict) -> int:
     """Move identical web-page prints shared by several parishes to failed.
 
@@ -237,8 +266,16 @@ def reject_duplicate_page_renders(report: dict) -> int:
         digest = str(row.get("last_pdf_text_sha256") or "").strip()
         if digest and file_type in _RENDERED_FILE_TYPES:
             by_text.setdefault(digest, []).append(row)
+    target = None
+    try:
+        target = date.fromisoformat(str(report.get("target_date") or ""))
+    except ValueError:
+        pass
     duplicate_ids = {
-        id(row) for rows in by_text.values() if len(rows) >= 2 for row in rows
+        id(row)
+        for rows in by_text.values()
+        if len(rows) >= 2 and not _dated_shared_newsletter_page(rows, target)
+        for row in rows
     }
     if not duplicate_ids:
         return 0
