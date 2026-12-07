@@ -405,6 +405,18 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 15:45 — Claude: bulletins@parishpress.ie set up (DKIM waits)
+
+- parishpress.ie added to the raphoepastoral.ie Google Workspace as a **secondary domain** and verified; Gmail on.
+- **bulletins@parishpress.ie** = alias on digitaladmin@raphoepastoral.ie (same mailbox as bulletins@raphoepastoral.ie).
+- Blacknight DNS for parishpress.ie (website A/CNAME untouched): verification TXT, MX `1 smtp.google.com`,
+  SPF `v=spf1 include:_spf.google.com ~all`, DMARC `_dmarc` `v=DMARC1; p=none; rua=mailto:digitaladmin@raphoepastoral.ie`
+  — all checked live from outside.
+- **DKIM not yet:** Google says wait 24–72 h after enabling Gmail for a new domain. From **Wed 09/12**: Admin → Apps →
+  Google Workspace → Gmail → Authenticate email → parishpress.ie → Generate (2048) → add TXT `google._domainkey` at
+  Blacknight → Start authentication. Then switch `EMAIL_ADDRESS` in EmailIn.gs to bulletins@parishpress.ie and test.
+- Noticed: raphoepastoral.ie itself has DKIM off and no DMARC (Admin shows "Action needed") — worth fixing separately.
+
 ### 07/12/2026 14:45 — Claude: Frank's notes (Lucan, Portglenone, Culmaine) + Problems list cleared
 
 - **Problems tab cleared** (Frank: "only websites you can't get should be there"; he updated some recipes himself and
