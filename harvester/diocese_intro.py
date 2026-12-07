@@ -535,12 +535,30 @@ def lookup_internal_href(name: str, internal_hrefs: dict[str, str] | None) -> st
             return href
     return None
 
+_OLD_INTRO_WORDING = ("stitch", "Parishes that share news", "collated", "mega")
+
+
+def _index_week(docs_dir: Path, diocese_key: str) -> str:
+    payload = _load_json(
+        Path(docs_dir) / "mega_pdf" / f"{recipe_folder_name(diocese_key)}_mega_bulletin.pages.json"
+    )
+    if isinstance(payload, dict):
+        return str(payload.get("date") or "")[:10]
+    return ""
+
+
 def refresh_published_diocese_intros(docs_dir: Path) -> None:
-    """Align the deployed introduction with the PDFs selected by Pages."""
+    """Give EVERY diocese page the honest parish groups at deploy time.
+
+    A diocese whose newest published PDF is from an earlier week (its pages.json
+    is dated before the manifest week) used to be skipped, so it kept the old
+    "Parishes that share news ... to stitch" wording. Now each page is judged by
+    its own newest published week, and a page still carrying the old wording is
+    always rebuilt (from the recipes and parish status if there is no index).
+    """
     manifest = _load_json(docs_dir / "manifest.json")
-    if not isinstance(manifest, dict) or not manifest.get("target_date"):
-        return
-    week = str(manifest["target_date"])
+    manifest = manifest if isinstance(manifest, dict) else {}
+    manifest_week = str(manifest.get("target_date") or "")[:10]
     regions = manifest.get("dioceses") or {}
     display_names = {
         key.removesuffix("_diocese"): row.get("display_name", "")
@@ -549,20 +567,22 @@ def refresh_published_diocese_intros(docs_dir: Path) -> None:
     }
     for page in sorted((docs_dir / "dioceses").glob("*/index.html")):
         diocese = page.parent.name
-        published_parishes = load_mega_page_index(docs_dir, diocese, expected_week=week)
-        if not published_parishes:
+        html = page.read_text(encoding="utf-8")
+        if 'class="diocese-intro"' not in html:
+            continue
+        section = re.search(r'<section class="diocese-intro"[^>]*>.*?</section>', html, flags=re.DOTALL)
+        old_wording = bool(section) and any(w in section.group(0) for w in _OLD_INTRO_WORDING)
+        week = _index_week(docs_dir, diocese) or manifest_week
+        published = load_mega_page_index(docs_dir, diocese, expected_week=week or None) if week else {}
+        if not old_wording and (not published or f"d={week}" not in html):
             continue
         summary = build_diocese_week_summary(
             diocese,
             diocese_display_name=display_names.get(recipe_folder_name(diocese), ""),
-            published_parishes=published_parishes,
+            published_parishes=published or None,
             target_date=week,
         )
         if not summary.total:
-            continue
-        html = page.read_text(encoding="utf-8")
-        # An older page may still be the only published version for a diocese.
-        if f"d={week}" not in html:
             continue
         refreshed = re.sub(
             r'<section class="diocese-intro"[^>]*>.*?</section>',

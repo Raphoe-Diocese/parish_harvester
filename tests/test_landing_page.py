@@ -212,7 +212,8 @@ class LandingPageTests(unittest.TestCase):
             self.assertIn("Back to top", index_html)
 
             self.assertIn('upload.wikimedia.org', index_html)
-            self.assertIn('Wikimedia Commons', index_html)
+            self.assertNotIn('Cathedral photos', index_html)
+            self.assertIn('href="/credits/"', index_html)
             self.assertIn('photo-credit', index_html)
             self.assertIn('font-size: 0.65rem', index_html)
             self.assertNotIn('hero-slide-credit', index_html)

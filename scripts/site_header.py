@@ -61,7 +61,7 @@ CSS = """
 #pp-site-header{position:relative;z-index:1000;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.3;text-align:left}
 #pp-site-header *{box-sizing:border-box}
 #pp-site-header .pp-bar{background:#166678;color:#fbf6e9;height:56px}
-#pp-site-header .pp-in{max-width:1180px;margin:0 auto;height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#pp-site-header .pp-in{max-width:1100px;margin:0 auto;height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #pp-site-header .pp-brand{display:flex;align-items:center;gap:10px;color:#fbf6e9;text-decoration:none;min-width:0}
 #pp-site-header .pp-brand img{width:29px;height:34px;display:block;flex:none}
 #pp-site-header .pp-word{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;font-size:1.55rem;letter-spacing:.035em;white-space:nowrap}
@@ -74,7 +74,7 @@ CSS = """
 #pp-site-header .pp-burger{display:none;font:inherit;font-size:1.5rem;line-height:1;color:#fbf6e9;background:none;border:1px solid rgba(255,255,255,.3);border-radius:6px;width:42px;height:38px;cursor:pointer}
 #pp-site-header .pp-dio{display:none;position:absolute;left:0;right:0;top:56px;background:#fff;color:#16202a;border-bottom:3px solid #14524f;box-shadow:0 14px 30px rgba(0,0,0,.18)}
 #pp-site-header .pp-dio.pp-open{display:block}
-#pp-site-header .pp-dio-in{max-width:1180px;margin:0 auto;padding:18px 18px 22px}
+#pp-site-header .pp-dio-in{max-width:1100px;margin:0 auto;padding:18px 18px 22px}
 #pp-site-header .pp-find{position:relative;max-width:520px;margin:0 0 16px}
 #pp-site-header .pp-find label{display:block;font-weight:700;font-size:.85rem;color:#14524f;margin:0 0 5px}
 #pp-site-header .pp-find input{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:1px solid #b9cfcc;border-radius:8px;background:#f7faf9;color:#16202a}

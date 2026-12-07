@@ -26,7 +26,7 @@ from harvester.events_extractor import (
 from harvester.weekly_diff import diff_bulletins
 from harvester.diocese_intro import lookup_internal_href
 from harvester.parish_aliases import collapse_named_links
-from harvester.site_chrome import favicon_link_tags, scroll_top_css, scroll_top_html, scroll_top_js, sticky_search_css, sticky_search_js
+from harvester.site_chrome import FOOTER_CSS, site_footer_html, favicon_link_tags, scroll_top_css, scroll_top_html, scroll_top_js, sticky_search_css, sticky_search_js
 from ocr.bulletin_layout import ocr_masthead_css, structure_ocr_html
 from ocr.parish_splitter import split_ocr_by_parish
 
@@ -2522,22 +2522,7 @@ def render_bulletin_viewer_shell(
     .parish-link:hover {{ text-decoration: underline; }}
     .empty-state {{ margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }}
 
-    footer {{
-      margin-top: 40px;
-      background: {FOOTER};
-      color: white;
-      padding: 16px 20px;
-    }}
-    .footer-inner {{
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }}
-    .footer-inner a {{ color: #d8f0ee; font-weight: 600; }}
+    {FOOTER_CSS}
 
     @media (max-width: 1024px) {{
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -2684,15 +2669,7 @@ def render_bulletin_viewer_shell(
       {parish_links_html}
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" {blank}>GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" {blank}>Donate</a>
-      </div>
-    </div>
-  </footer>
+  {site_footer_html(blank=blank)}
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already

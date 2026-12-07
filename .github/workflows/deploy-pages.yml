@@ -407,12 +407,18 @@ jobs:
       - name: Refresh the uploader's parish list
         run: python3 scripts/build_upload_parish_list.py _site /tmp/parishpress-public-status.json
 
+      - name: One footer on every page (no GitHub or Donate link)
+        run: python3 scripts/tidy_footer.py _site || echo "::warning::Footer step failed"
+
       # One slim header bar (logo, wordmark, Dioceses / What's on / Christmas /
       # Weekly email) on every page, replacing the old thin top strips
       # (Frank 07/12/2026). Must run after enrich_site, which builds the
       # Christmas and What's on pages.
       - name: Add the site header bar
         run: python3 scripts/site_header.py _site || echo "::warning::Site header step failed; pages published without the new header"
+
+      - name: Advent wreath on the Christmas bars, one-line bar and Pause button on phones
+        run: python3 scripts/advent_candles.py _site || echo "::warning::Advent wreath step failed"
 
       # Search engines (GAMEPLAN A3): sitemap.xml + robots.txt, and the Google
       # Search Console tag on the home page when repo variable

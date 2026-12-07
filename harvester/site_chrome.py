@@ -194,3 +194,26 @@ def scroll_top_js() -> str:
       }
     })();
     """
+
+
+# Footer shared by every page (Frank 07/12/2026): no GitHub link; the Donate link is
+# hidden until DONATE_URL is set (his earlier address did not work).
+# TODO(Frank): put the working donate address here; empty hides the link.
+DONATE_URL = ""
+
+FOOTER_CSS = """
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+"""
+
+
+def site_footer_html(*, blank: str = "") -> str:
+    """The one footer: (c) line, optional Donate, a very small Photo credits link."""
+    donate = f'<a href="{DONATE_URL}" {blank}>Donate</a>' if DONATE_URL else ""
+    return (
+        '<footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span>'
+        f'{donate}<a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>'
+    )

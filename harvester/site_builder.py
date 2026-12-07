@@ -24,7 +24,7 @@ from harvester.parish_aliases import (
     is_alias_key,
     name_lookup_keys,
 )
-from harvester.site_chrome import favicon_link_tags, scroll_top_css, scroll_top_html, scroll_top_js
+from harvester.site_chrome import FOOTER_CSS, site_footer_html, favicon_link_tags, scroll_top_css, scroll_top_html, scroll_top_js
 from ocr.generate_bulletin_pages import with_mega_pdf_week
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -917,7 +917,7 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     .hero-next {{ right: 12px; }}
     .hero-rotation {{
       top: auto; right: 12px; bottom: 12px; transform: none;
-      width: auto; height: auto; padding: 8px 12px; font-size: 0.8rem;
+      width: auto; height: auto; padding: 7px 12px; font-size: 0.78rem; line-height: 1.2; white-space: nowrap;
       background: #193434;
     }}
     .hero-rotation[hidden] {{ display: none; }}
@@ -977,6 +977,7 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     .more-dioceses-grid li.is-very-long {{ font-size: 0.7rem; }}
     .more-dioceses-grid a {{ color: #375569; text-decoration: none; }}
     .more-dioceses-grid a:hover {{ text-decoration: underline; color: #1a6b6b; }}
+    {FOOTER_CSS}
     .footer {{ border-top: 1px solid #d6ecea; margin-top: 28px; padding: 16px 16px 28px; color: #16202a; font-size: 0.92rem; line-height: 1.6; }}
     .footer .photo-credit {{ margin: 0 0 6px; color: #222; font-size: 0.65rem; font-weight: 400; line-height: 1.3; }}
     .footer a {{ color: #14524f; text-decoration: none; }}
@@ -984,6 +985,7 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     @media (max-width: 640px) {{
       .live-btn {{ flex: 1 1 auto; justify-content: center; }}
       .hero-nav {{ width: 32px; height: 32px; font-size: 1.2rem; }}
+      .hero-nav.hero-rotation {{ width: auto; height: auto; padding: 6px 10px; font-size: 0.72rem; }}
     }}
     {scroll_top_css()}
   </style>
@@ -1009,10 +1011,7 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     <section class=\"live-grid\">{live_cards_html}</section>
 {more_dioceses_html}
   </main>
-  <footer class=\"footer\">
-    <p class=\"photo-credit\">{html.escape(_photo_credit_line())}</p>
-    <p>© 2026 Parish Press</p>
-  </footer>
+  {site_footer_html()}
   <script>
   (function () {{
     var slider = document.querySelector('[data-hero-slider]');
