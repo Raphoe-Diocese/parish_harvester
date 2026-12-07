@@ -1,10 +1,10 @@
-# Run tests — run 47903157434
+# Run tests — run 47903938512
 
-- Title: Share button: blue with share arrow and app icons; GAMEPLAN: getting …
-- Event: push · branch main · commit 3fc0bb42
-- Started: 2026-12-07T19:46:07Z · updated: 2026-12-07T19:48:36Z
+- Title: Photo credits: one /credits/ page linked small in the footer; no cred…
+- Event: push · branch main · commit 99c7b7a2
+- Started: 2026-12-07T19:49:45Z · updated: 2026-12-07T19:52:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47903157434
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47903938512
 
 ## Jobs
 
