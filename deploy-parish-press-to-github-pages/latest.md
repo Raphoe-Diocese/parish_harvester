@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47937775756
+# Deploy Parish Press to GitHub Pages — run 47940230074
 
-- Title: Verify bulletin provenance and trainer updates; restore correct paris…
-- Event: push · branch main · commit 0aafb21d
-- Started: 2026-12-07T22:47:29Z · updated: 2026-12-07T22:49:36Z
+- Title: Highlight the quoted words and times in Parish Press OCR links
+- Event: push · branch main · commit 7d8f2616
+- Started: 2026-12-07T23:01:54Z · updated: 2026-12-07T23:04:15Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47937775756
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47940230074
 
 ## Jobs
 
@@ -14,4 +14,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47937775756) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47940230074) for details.
