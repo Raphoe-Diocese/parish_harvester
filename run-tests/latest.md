@@ -1,15 +1,15 @@
-# Run tests — run 47832323477
+# Run tests — run 47832831965
 
-- Title: fetch-check: raw mode; look at Glencolmcille accordion markup (superv…
-- Event: push · branch main · commit 444d6b63
-- Started: 2026-12-07T13:36:00Z · updated: 2026-12-07T13:38:55Z
+- Title: tests: claudy recipe no longer pins a dated docx
+- Event: push · branch main · commit 0404cef7
+- Started: 2026-12-07T13:38:51Z · updated: 2026-12-07T13:40:17Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47832323477
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47832831965
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
