@@ -1,19 +1,17 @@
-# Deploy Parish Press to GitHub Pages — run 47945060657
+# Deploy Parish Press to GitHub Pages — run 47948285042
 
-- Title: Fix Blaris empty boxes; tidy parish PDFs (blank/filler pages, advert …
-- Event: push · branch main · commit f0bec035
-- Started: 2026-12-07T23:30:44Z · updated: 2026-12-07T23:33:01Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47945060657
+- Title: Docs: deploy nudge for Blaris fix
+- Event: push · branch main · commit 1c158c48
+- Started: 2026-12-07T23:51:01Z · updated: 2026-12-07T23:53:26Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47948285042
 
 ## Jobs
 
-- deploy: failure
-    - step 'Deploy to GitHub Pages': failure
+- deploy: success
 
-## Warnings and errors (4)
+## Warnings and errors (1)
 
-- failure: 3
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47945060657) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47948285042) for details.
