@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Learned site layout patterns \u2014 updated when recipes are pushed from the Parish Trainer extension. No AI keys required.",
+  "description": "Learned site layout patterns — updated when recipes are pushed from the Parish Trainer extension. No AI keys required.",
   "patterns": {
     "mcn_live+direct_download": {
       "page_type": "mcn_live_parish_page",
@@ -30,7 +30,7 @@
       "page_type": "churchmedia_newsletter",
       "recipe_flow": "direct_download",
       "label": "churchmedia.tv latest newsletter",
-      "advice": "Use getChannelAbout. Do not pin /newsletter/<token>.\u2026.pdf.",
+      "advice": "Use getChannelAbout. Do not pin /newsletter/<token>.….pdf.",
       "operator_notes": [
         "Portaferry proved this. Token dies on the next upload.",
         "05/10/2026 Galway leftover: Castlegar / Coolough churchmedia slug st-columba. GET 200 application/pdf 633410 bytes; PDF text 4th Oct 2026. Do not pin the token."
@@ -57,7 +57,7 @@
       "operator_notes": [
         "Belmullet proved GET 200 application/pdf on 04/10/2026.",
         "05/10/2026 Tuam leftovers: Burrishoole, Kilvine, Ballyhaunis, Balla-Belcarra, Islandeady-Glenisland, Partry-Tourmakeady (27/09) on mayo.ie. Same listing index as Killala.",
-        "29/10/2026 Frank hub https://www.mayo.ie/parish-newsletter: many cards already 25-10-2026 (Attymass, Belmullet, Bonniconlon, Charlestown, Kilmovee, Knock, Westport, \u2026). Check hub before inventing."
+        "29/10/2026 Frank hub https://www.mayo.ie/parish-newsletter: many cards already 25-10-2026 (Attymass, Belmullet, Bonniconlon, Charlestown, Kilmovee, Knock, Westport, …). Check hub before inventing."
       ],
       "do_not": [
         "Do not pin the getmedia GUID.",
@@ -132,7 +132,7 @@
     "churchservices_tv+pointer": {
       "page_type": "webcam_pointer",
       "recipe_flow": "html_capture",
-      "label": "churchservices.tv webcam \u2014 pointer only",
+      "label": "churchservices.tv webcam — pointer only",
       "advice": "Look for a newsletter on the same page. Else keep the real parish site. Do not invent a PDF.",
       "operator_notes": [
         "Webcam first. Not a bulletin file by itself."
@@ -156,12 +156,12 @@
       "operator_notes": [
         "Cork family listing (OneFaith, West Cork, The Parishioner, OurParish, Bantry, Cathedral, Parishes Together, Kilbrittain).",
         "Point at this week's PDF on this page. Harvest the list once.",
-        "Official /parishes/Name may 404 \u2014 stay on /newsletter, /newsletters or /notices."
+        "Official /parishes/Name may 404 — stay on /newsletter, /newsletters or /notices."
       ],
       "do_not": [
         "Do not pin a dated PDF filename.",
         "Do not make a second recipe for each parish name on the same list.",
-        "Do not treat familyofparishes.ie/news as a weekly newsletter \u2014 notices only."
+        "Do not treat familyofparishes.ie/news as a weekly newsletter — notices only."
       ],
       "html_fingerprint": "faithful_ie_family_newsletters",
       "html_markers": [
@@ -179,14 +179,14 @@
       "page_type": "pdf_link_list",
       "recipe_flow": "click_then_pdf",
       "label": "News page with PDF links",
-      "advice": "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom. Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday. 29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed \u2014 prefer http_scrape_newest_pdf; never pin the download URL. 01/11/2026: keep last Sunday's file for the whole target week. The Sunday-only clock check still dropped 42 Dublin and Tuam files dated 25/10/2026. Two weeks behind stays stale. When both Sundays are listed, this Sunday still wins. A distance of 0 days was treated as missing, so last Sunday was picked instead. 02/11/2026 Knocklyon: /news/weekly-newsletters/ lists Sunday rows. The PDF is /download/media/NNNN/ with no date in the path. Newest is at the top. Content-Disposition carries Sunday 1st November.pdf. Do not pin the media id. 02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired \u2014 ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file. 02/11/2026 Balally: open /category/parish-newsletters/ then the top balally-parish-newsletter post. PDF name is Newsletter-31st-October-1st-November.pdf under recycled /uploads/2020/06/. Later day wins. Folder year is junk. 02/11/2026 Killarney: killarneyparish.com/parish-newsletter/ has Newsletter-November-2nd-2026.pdf. Do not pin. Prefer the parish site over the Kerry diocese card. 10/11/2026: a bulletin dated this Sunday is kept however many pages it has. A long file with no date is not this week. A stale date is not this week.",
+      "advice": "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom. Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday. 29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed — prefer http_scrape_newest_pdf; never pin the download URL. 01/11/2026: keep last Sunday's file for the whole target week. The Sunday-only clock check still dropped 42 Dublin and Tuam files dated 25/10/2026. Two weeks behind stays stale. When both Sundays are listed, this Sunday still wins. A distance of 0 days was treated as missing, so last Sunday was picked instead. 02/11/2026 Knocklyon: /news/weekly-newsletters/ lists Sunday rows. The PDF is /download/media/NNNN/ with no date in the path. Newest is at the top. Content-Disposition carries Sunday 1st November.pdf. Do not pin the media id. 02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired — ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file. 02/11/2026 Balally: open /category/parish-newsletters/ then the top balally-parish-newsletter post. PDF name is Newsletter-31st-October-1st-November.pdf under recycled /uploads/2020/06/. Later day wins. Folder year is junk. 02/11/2026 Killarney: killarneyparish.com/parish-newsletter/ has Newsletter-November-2nd-2026.pdf. Do not pin. Prefer the parish site over the Kerry diocese card. 10/11/2026: a bulletin dated this Sunday is kept however many pages it has. A long file with no date is not this week. A stale date is not this week.",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
-        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed \u2014 prefer http_scrape_newest_pdf; never pin the download URL.",
+        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed — prefer http_scrape_newest_pdf; never pin the download URL.",
         "01/11/2026: keep last Sunday's file for the whole target week. The Sunday-only clock check still dropped 42 Dublin and Tuam files dated 25/10/2026. Two weeks behind stays stale. When both Sundays are listed, this Sunday still wins. A distance of 0 days was treated as missing, so last Sunday was picked instead.",
         "02/11/2026 Knocklyon: /news/weekly-newsletters/ lists Sunday rows. The PDF is /download/media/NNNN/ with no date in the path. Newest is at the top. Content-Disposition carries Sunday 1st November.pdf. Do not pin the media id.",
-        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired \u2014 ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
+        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired — ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
         "02/11/2026 Balally: open /category/parish-newsletters/ then the top balally-parish-newsletter post. PDF name is Newsletter-31st-October-1st-November.pdf under recycled /uploads/2020/06/. Later day wins. Folder year is junk.",
         "02/11/2026 Killarney: killarneyparish.com/parish-newsletter/ has Newsletter-November-2nd-2026.pdf. Do not pin. Prefer the parish site over the Kerry diocese card.",
         "10/11/2026: a bulletin dated this Sunday is kept however many pages it has. A long file with no date is not this week. A stale date is not this week.",
@@ -207,14 +207,14 @@
         "06/12/2026 Parish scan: proved pdf dated 29/11/2026. Do not pin https://www.athboyparish.ie/wp-content/uploads/2026/12/Sunday-29th-November-2026-Bulletin-Website.pdf."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) — it breaks next week.",
         "Do not drop this Sunday's dated bulletin because it has many pages.",
         "Do not keep a long file with no date as this week.",
         "Do not keep a stale date as this week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs.",
         "Do not pin /download/media/NNNN/ on Knocklyon.",
         "Do not leave Dromod on the Kerry diocese card while dromodparish.ie has a newer newsletter.",
-        "Do not scrape only Balally homepage \u2014 PDFs are on the dated posts.",
+        "Do not scrape only Balally homepage — PDFs are on the dated posts.",
         "Do not leave Killarney on a pinned Kerry diocese October file."
       ],
       "html_fingerprint": "faithful_ie_family_newsletters",
@@ -275,22 +275,22 @@
       "page_type": "wix_html",
       "recipe_flow": "html_capture",
       "label": "Wix HTML bulletin",
-      "advice": "Bulletin text is on the web page \u2014 not a downloadable PDF file. Use Save page as PDF on the newsletter article page. 29/10/2026 Clonleigh: start on the homepage, not /category/newsletter/ (that listing lagged a week). Click top Strabane Pastoral Area Newsletter, then print_to_pdf. Publish day can be Sunday, not only Saturday. 29/10/2026 Ballybrack-Killiney: start on news.html, click top Newsletter title (24th & 25th October), print_to_pdf. Do not pin last week's article URL. 29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list \u2192 click top Parish Newsletter (ArticleDetail) \u2192 print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file). 02/11/2026 City Quay: cityquayparish.com/newsletter (Squarespace). Click the top title that starts with Newsletter (All Saints 01/11/2026 proved). Skip Remembering and Reflection. print_to_pdf + skip_listing_nav. Do not pin the random post slug. 02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 \u2014 set max_bulletin_pages 12 on Squarespace print_to_pdf.",
+      "advice": "Bulletin text is on the web page — not a downloadable PDF file. Use Save page as PDF on the newsletter article page. 29/10/2026 Clonleigh: start on the homepage, not /category/newsletter/ (that listing lagged a week). Click top Strabane Pastoral Area Newsletter, then print_to_pdf. Publish day can be Sunday, not only Saturday. 29/10/2026 Ballybrack-Killiney: start on news.html, click top Newsletter title (24th & 25th October), print_to_pdf. Do not pin last week's article URL. 29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list → click top Parish Newsletter (ArticleDetail) → print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file). 02/11/2026 City Quay: cityquayparish.com/newsletter (Squarespace). Click the top title that starts with Newsletter (All Saints 01/11/2026 proved). Skip Remembering and Reflection. print_to_pdf + skip_listing_nav. Do not pin the random post slug. 02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 — set max_bulletin_pages 12 on Squarespace print_to_pdf.",
       "operator_notes": [
-        "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+        "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
         "29/10/2026 Clonleigh: start on the homepage, not /category/newsletter/ (that listing lagged a week). Click top Strabane Pastoral Area Newsletter, then print_to_pdf. Publish day can be Sunday, not only Saturday.",
         "29/10/2026 Ballybrack-Killiney: start on news.html, click top Newsletter title (24th & 25th October), print_to_pdf. Do not pin last week's article URL.",
-        "29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list \u2192 click top Parish Newsletter (ArticleDetail) \u2192 print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file).",
+        "29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list → click top Parish Newsletter (ArticleDetail) → print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file).",
         "02/11/2026 City Quay: cityquayparish.com/newsletter (Squarespace). Click the top title that starts with Newsletter (All Saints 01/11/2026 proved). Skip Remembering and Reflection. print_to_pdf + skip_listing_nav. Do not pin the random post slug.",
-        "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 \u2014 set max_bulletin_pages 12 on Squarespace print_to_pdf."
+        "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 — set max_bulletin_pages 12 on Squarespace print_to_pdf."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only \u2014 need print_to_pdf as the final step.",
+        "Do not stop at click-only — need print_to_pdf as the final step.",
         "Do not train only on /category/newsletter/ when the homepage already shows a newer post.",
-        "Do not pin a dated /news/newsletter-\u2026 URL.",
-        "Do not pin ArticleDetail.aspx?articleid=\u2026 on ASP.NET parish news lists.",
+        "Do not pin a dated /news/newsletter-… URL.",
+        "Do not pin ArticleDetail.aspx?articleid=… on ASP.NET parish news lists.",
         "Do not print City Quay Remembering or Reflection posts as the weekly newsletter.",
         "Do not leave City Quay max_bulletin_pages at 4."
       ],
@@ -330,17 +330,17 @@
       "page_type": "oneweb_docx",
       "recipe_flow": "http_scrape_newest_pdf",
       "label": "One.com Word bulletin (Google preview iframes)",
-      "advice": "HTTP GET the listing HTML only \u2014 do not open it in Playwright. Unwrap docs.google.com/viewer iframe src / url= to the real onewebmedia NEWSLETTER D-M-YY.docx. Skip GDPR, Privacy, financial statement, Gift Aid, DataEntry, Income & Expenditure. If the listing has no newsletter iframe, rewrite the dated onewebmedia file (weeks_back 8). Long timeout is only the file GET + docx\u2192PDF.",
+      "advice": "HTTP GET the listing HTML only — do not open it in Playwright. Unwrap docs.google.com/viewer iframe src / url= to the real onewebmedia NEWSLETTER D-M-YY.docx. Skip GDPR, Privacy, financial statement, Gift Aid, DataEntry, Income & Expenditure. If the listing has no newsletter iframe, rewrite the dated onewebmedia file (weeks_back 8). Long timeout is only the file GET + docx→PDF.",
       "operator_notes": [
-        "HTTP GET the listing HTML only \u2014 do not open weekly-bulletin.html in Playwright.",
-        "Google Docs viewer iframes take 2\u20134 min; the file URL is in iframe src / url= immediately.",
-        "Bulletin is a Word file at onewebmedia/NEWSLETTER D-M-YY.docx \u2014 download directly (IPv4 + harvest UA).",
+        "HTTP GET the listing HTML only — do not open weekly-bulletin.html in Playwright.",
+        "Google Docs viewer iframes take 2–4 min; the file URL is in iframe src / url= immediately.",
+        "Bulletin is a Word file at onewebmedia/NEWSLETTER D-M-YY.docx — download directly (IPv4 + harvest UA).",
         "Skip GDPR, Privacy, financial statement, Gift Aid, DataEntry, Income & Expenditure.",
         "If the listing HTML has no newsletter, fall back to predicted D-M-YY rewrite (weeks_back 8)."
       ],
       "do_not": [
         "Do not wait for Google viewer iframes to load in Playwright.",
-        "Do not pick the first iframe PDF \u2014 often a GDPR or Privacy notice.",
+        "Do not pick the first iframe PDF — often a GDPR or Privacy notice.",
         "Do not train on financial-statement or admin docx files."
       ],
       "html_fingerprint": "oneweb_newsletter_docx",
@@ -391,9 +391,9 @@
       "page_type": "direct_pdf",
       "recipe_flow": "click_then_pdf",
       "label": "direct_pdf",
-      "advice": "onewebmedia/*.pdf \u2014 newest row is usually a DDMMYYYY name or hashed S25C with dated link text. If the HTTPS certificate is expired, harvest must ignore TLS errors (Playwright). Do not pin a dated or hashed filename.",
+      "advice": "onewebmedia/*.pdf — newest row is usually a DDMMYYYY name or hashed S25C with dated link text. If the HTTPS certificate is expired, harvest must ignore TLS errors (Playwright). Do not pin a dated or hashed filename.",
       "operator_notes": [
-        "onewebmedia/*.pdf \u2014 newest row is usually a DDMMYYYY name or hashed S25C with dated link text.",
+        "onewebmedia/*.pdf — newest row is usually a DDMMYYYY name or hashed S25C with dated link text.",
         "If the HTTPS certificate is expired, harvest must ignore TLS errors (Playwright).",
         "Do not pin a dated or hashed filename."
       ],
@@ -425,17 +425,17 @@
       "page_type": "image_bulletin",
       "recipe_flow": "html_capture",
       "label": "image_bulletin",
-      "advice": "27/09/2026: official card links https://ballymoteparish.org/. Newsletter at /newsletter/ shows stacked page images Page-01-3.jpg \u2026 page-04-3.jpg under /uploads/2026/09/ (HTTP 200). site_type:http_scrape_newest_images count=4. Filenames have no day \u2014 freshness uses upload month. Site returns 406 without a normal browser User-Agent. 27/09/2026 harvest: page-04-3.jpg was misdated as 04/09 via slug_day \u2014 fixed in bulletin_freshness (page-scan same-month rule).",
+      "advice": "27/09/2026: official card links https://ballymoteparish.org/. Newsletter at /newsletter/ shows stacked page images Page-01-3.jpg … page-04-3.jpg under /uploads/2026/09/ (HTTP 200). site_type:http_scrape_newest_images count=4. Filenames have no day — freshness uses upload month. Site returns 406 without a normal browser User-Agent. 27/09/2026 harvest: page-04-3.jpg was misdated as 04/09 via slug_day — fixed in bulletin_freshness (page-scan same-month rule).",
       "operator_notes": [
-        "27/09/2026: official card links https://ballymoteparish.org/. Newsletter at /newsletter/ shows stacked page images Page-01-3.jpg \u2026 page-04-3.jpg under /uploads/2026/09/ (HTTP 200).",
-        "site_type:http_scrape_newest_images count=4. Filenames have no day \u2014 freshness uses upload month.",
+        "27/09/2026: official card links https://ballymoteparish.org/. Newsletter at /newsletter/ shows stacked page images Page-01-3.jpg … page-04-3.jpg under /uploads/2026/09/ (HTTP 200).",
+        "site_type:http_scrape_newest_images count=4. Filenames have no day — freshness uses upload month.",
         "Site returns 406 without a normal browser User-Agent.",
-        "27/09/2026 harvest: page-04-3.jpg was misdated as 04/09 via slug_day \u2014 fixed in bulletin_freshness (page-scan same-month rule)."
+        "27/09/2026 harvest: page-04-3.jpg was misdated as 04/09 via slug_day — fixed in bulletin_freshness (page-scan same-month rule)."
       ],
       "do_not": [
-        "Do not pin Page-01-3.jpg \u2014 the -3 suffix changes each week.",
+        "Do not pin Page-01-3.jpg — the -3 suffix changes each week.",
         "Do not harvest telehealth/livestream decorative images from the homepage.",
-        "Do not use ballymoteparish.com or .ie \u2014 those hosts do not resolve."
+        "Do not use ballymoteparish.com or .ie — those hosts do not resolve."
       ],
       "html_fingerprint": "image_bulletin_wp",
       "html_markers": [
@@ -484,18 +484,18 @@
       "page_type": "direct_pdf",
       "recipe_flow": "direct_download",
       "label": "direct_pdf",
-      "advice": "Bulletin is a real PDF (often made in Microsoft Word \u2192 Print to PDF). Tab title may say .docx or .jpg \u2014 ignore that; check the address bar ends in .pdf. On the PDF page: tap Save this PDF \u2014 saves the full https://\u2026 address for Sunday harvest. Or start on parishnews.html \u2192 point at this week's link \u2192 Yes \u2192 Save this PDF. Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 \u2192 210626).",
+      "advice": "Bulletin is a real PDF (often made in Microsoft Word → Print to PDF). Tab title may say .docx or .jpg — ignore that; check the address bar ends in .pdf. On the PDF page: tap Save this PDF — saves the full https://… address for Sunday harvest. Or start on parishnews.html → point at this week's link → Yes → Save this PDF. Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 → 210626).",
       "operator_notes": [
-        "Bulletin is a real PDF (often made in Microsoft Word \u2192 Print to PDF).",
-        "Tab title may say .docx or .jpg \u2014 ignore that; check the address bar ends in .pdf.",
-        "On the PDF page: tap Save this PDF \u2014 saves the full https://\u2026 address for Sunday harvest.",
-        "Or start on parishnews.html \u2192 point at this week's link \u2192 Yes \u2192 Save this PDF.",
-        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 \u2192 210626)."
+        "Bulletin is a real PDF (often made in Microsoft Word → Print to PDF).",
+        "Tab title may say .docx or .jpg — ignore that; check the address bar ends in .pdf.",
+        "On the PDF page: tap Save this PDF — saves the full https://… address for Sunday harvest.",
+        "Or start on parishnews.html → point at this week's link → Yes → Save this PDF.",
+        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 → 210626)."
       ],
       "do_not": [
-        "Do not use use_page_url only \u2014 GitHub cannot read Chrome's internal PDF viewer address.",
+        "Do not use use_page_url only — GitHub cannot read Chrome's internal PDF viewer address.",
         "Do not worry if Document Properties title mentions Microsoft Word.",
-        "Do not skip a news.html page because view-source is empty \u2014 the /pdf/DDMMYY.pdf links are often JavaScript."
+        "Do not skip a news.html page because view-source is empty — the /pdf/DDMMYY.pdf links are often JavaScript."
       ],
       "html_fingerprint": "parish_messenger_widget",
       "html_markers": [
@@ -519,16 +519,16 @@
       "page_type": "weekly_bulletin_download",
       "recipe_flow": "direct_download",
       "label": "Weekly bulletin list with auto-download",
-      "advice": "Homepage shows dated rows \u2014 click the cloud download on this Sunday's bulletin. PDF downloads automatically; trainer records the download URL. Harvester advances /Weekly-Bulletins/NNN/ by weeks since the example date. Joomla Dropfiles widget: cloud icon is a.mod_downloadlink \u2014 clicking the icon inside still counts.",
+      "advice": "Homepage shows dated rows — click the cloud download on this Sunday's bulletin. PDF downloads automatically; trainer records the download URL. Harvester advances /Weekly-Bulletins/NNN/ by weeks since the example date. Joomla Dropfiles widget: cloud icon is a.mod_downloadlink — clicking the icon inside still counts.",
       "operator_notes": [
-        "Homepage shows dated rows \u2014 click the cloud download on this Sunday's bulletin.",
+        "Homepage shows dated rows — click the cloud download on this Sunday's bulletin.",
         "PDF downloads automatically; trainer records the download URL.",
         "Harvester advances /Weekly-Bulletins/NNN/ by weeks since the example date.",
-        "Joomla Dropfiles widget: cloud icon is a.mod_downloadlink \u2014 clicking the icon inside still counts."
+        "Joomla Dropfiles widget: cloud icon is a.mod_downloadlink — clicking the icon inside still counts."
       ],
       "do_not": [
-        "Do not use Pick bulletin image \u2014 this is a PDF download site.",
-        "Do not stop at click-only \u2014 need a download capture step."
+        "Do not use Pick bulletin image — this is a PDF download site.",
+        "Do not stop at click-only — need a download capture step."
       ],
       "html_fingerprint": "joomla_dropfiles_weekly",
       "html_markers": [
@@ -558,13 +558,13 @@
       "page_type": "wp_block_file_bulletin",
       "recipe_flow": "direct_download",
       "label": "WordPress permanent bulletin page (wp-block-file)",
-      "advice": "02/12/2026: tried wp_json_newest_media (test harvest 46945410120): took an undated October Bulletin-website.pdf, not proof of this week. Kept the old recipe. Do not open https://www.antrimparish.com/bulletinpage/ \u2014 GitHub Page.goto ERR_CONNECTION_TIMED_OUT (proved 28/08/2026). Predict dated files on www-static. Live newest 28/08/2026: https://www-static.antrimparish.com/wp-content/uploads/2026/08/30th-August-August-2026-1-1.pdf HTTP 200, 345797 bytes, %PDF. Visual masthead 30/08/2026, 22nd Sunday in Ordinary Time. https://www-static.antrimparish.com/wp-content/uploads/2026/08/30th-August-2026.pdf is HTTP 404. 23rd-August-2026.pdf is HTTP 200. weeks_ahead 1 so a harvest before Sunday still tries 30/08/2026 first. Page-1 text layer still says 2nd APRIL 2017 leftover \u2014 visual + page 3 are 30/08/2026. Skip Volunteer-EOI-form.pdf.",
+      "advice": "02/12/2026: tried wp_json_newest_media (test harvest 46945410120): took an undated October Bulletin-website.pdf, not proof of this week. Kept the old recipe. Do not open https://www.antrimparish.com/bulletinpage/ — GitHub Page.goto ERR_CONNECTION_TIMED_OUT (proved 28/08/2026). Predict dated files on www-static. Live newest 28/08/2026: https://www-static.antrimparish.com/wp-content/uploads/2026/08/30th-August-August-2026-1-1.pdf HTTP 200, 345797 bytes, %PDF. Visual masthead 30/08/2026, 22nd Sunday in Ordinary Time. https://www-static.antrimparish.com/wp-content/uploads/2026/08/30th-August-2026.pdf is HTTP 404. 23rd-August-2026.pdf is HTTP 200. weeks_ahead 1 so a harvest before Sunday still tries 30/08/2026 first. Page-1 text layer still says 2nd APRIL 2017 leftover — visual + page 3 are 30/08/2026. Skip Volunteer-EOI-form.pdf.",
       "operator_notes": [
         "02/12/2026: tried wp_json_newest_media (test harvest 46945410120): took an undated October Bulletin-website.pdf, not proof of this week. Kept the old recipe.",
-        "Do not open https://www.antrimparish.com/bulletinpage/ \u2014 GitHub Page.goto ERR_CONNECTION_TIMED_OUT (proved 28/08/2026).",
+        "Do not open https://www.antrimparish.com/bulletinpage/ — GitHub Page.goto ERR_CONNECTION_TIMED_OUT (proved 28/08/2026).",
         "Predict dated files on www-static. Live newest 28/08/2026: https://www-static.antrimparish.com/wp-content/uploads/2026/08/30th-August-August-2026-1-1.pdf HTTP 200, 345797 bytes, %PDF. Visual masthead 30/08/2026, 22nd Sunday in Ordinary Time.",
         "https://www-static.antrimparish.com/wp-content/uploads/2026/08/30th-August-2026.pdf is HTTP 404. 23rd-August-2026.pdf is HTTP 200.",
-        "weeks_ahead 1 so a harvest before Sunday still tries 30/08/2026 first. Page-1 text layer still says 2nd APRIL 2017 leftover \u2014 visual + page 3 are 30/08/2026.",
+        "weeks_ahead 1 so a harvest before Sunday still tries 30/08/2026 first. Page-1 text layer still says 2nd APRIL 2017 leftover — visual + page 3 are 30/08/2026.",
         "Skip Volunteer-EOI-form.pdf."
       ],
       "do_not": [
@@ -591,16 +591,19 @@
     "weekly_bulletin_download+click_then_download": {
       "page_type": "weekly_bulletin_download",
       "recipe_flow": "click_then_download",
-      "label": "Joomla Dropfiles cloud download (.docx \u2192 PDF)",
-      "advice": "Joomla Dropfiles \u2014 cloud \u2193 icon (a.mod_downloadlink) serves Word .docx. Click the cloud on this Sunday's row \u2014 harvester converts docx \u2192 PDF automatically. Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host.",
+      "label": "Joomla Dropfiles cloud download (.docx → PDF)",
+      "advice": "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx. Or homepage /Newsletters/NNN/ rows — newest is usually at the top (Banagher 25 Oct id 406). Click newest_dated at the top. Do not pin a June id at the bottom. If the pretty /files/… URL is hotlink-blocked, replay retries task=frontfile.download. Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host.",
       "operator_notes": [
-        "Joomla Dropfiles \u2014 cloud \u2193 icon (a.mod_downloadlink) serves Word .docx.",
-        "Click the cloud on this Sunday's row \u2014 harvester converts docx \u2192 PDF automatically.",
-        "Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host."
+        "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx.",
+        "Or homepage /Newsletters/NNN/ rows — newest is usually at the top (Banagher 25 Oct id 406).",
+        "Click newest_dated at the top. Do not pin a June id at the bottom.",
+        "If the pretty /files/… URL is hotlink-blocked, replay retries task=frontfile.download.",
+        "Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host."
       ],
       "do_not": [
         "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
-        "Do not use Pick bulletin image \u2014 this is a file download site."
+        "Do not use Pick bulletin image — this is a file download site.",
+        "Do not set bulletin_position bottom when newest Newsletter is at the top."
       ],
       "html_fingerprint": "joomla_dropfiles_weekly",
       "html_markers": [
@@ -609,11 +612,15 @@
         "cloud download link",
         "Weekly-Bulletins path"
       ],
+      "bulletin_layout": {
+        "strategy": "newest_dated",
+        "position": "top"
+      },
       "example_parishes": [
         "threepatrons",
         "stmarysportglenone"
       ],
-      "success_count": 3
+      "success_count": 4
     },
     "iframe_viewer+direct_download": {
       "page_type": "iframe_viewer",
@@ -634,15 +641,15 @@
       "page_type": "stacked_image_bulletin",
       "recipe_flow": "image_stack",
       "label": "Stacked JPEG bulletin images (top N each week)",
-      "advice": "Bulletins are full-page images stacked on one page \u2014 newest week at the top. Pick the first two images, or use Pick another image too after the first. Harvester grabs the top N large images automatically each Sunday \u2014 no dated URLs.",
+      "advice": "Bulletins are full-page images stacked on one page — newest week at the top. Pick the first two images, or use Pick another image too after the first. Harvester grabs the top N large images automatically each Sunday — no dated URLs.",
       "operator_notes": [
-        "Bulletins are full-page images stacked on one page \u2014 newest week at the top.",
+        "Bulletins are full-page images stacked on one page — newest week at the top.",
         "Pick the first two images, or use Pick another image too after the first.",
-        "Harvester grabs the top N large images automatically each Sunday \u2014 no dated URLs."
+        "Harvester grabs the top N large images automatically each Sunday — no dated URLs."
       ],
       "do_not": [
-        "Do not hardcode one image URL \u2014 it goes stale every week.",
-        "Do not Save page as PDF \u2014 that captures every old bulletin on the page."
+        "Do not hardcode one image URL — it goes stale every week.",
+        "Do not Save page as PDF — that captures every old bulletin on the page."
       ],
       "html_fingerprint": "image_bulletin_wp",
       "html_markers": [
@@ -657,12 +664,12 @@
     "canva_bulletin_image+image_stack": {
       "page_type": "canva_bulletin_image",
       "recipe_flow": "image_stack",
-      "label": "Canva parish site \u2014 photo of printed bulletin",
+      "label": "Canva parish site — photo of printed bulletin",
       "advice": "Weekly bulletin is a photo on a canva.site page, not a PDF. image_stack prefer=largest on img[src*=\"_assets/media\"]. Never pin the media hash. Skip blob: currentSrc.",
       "operator_notes": [
         "29/10/2026 Ardboe: canva.site hosts the printed sheet as a photo. ardboeparish.com redirects there.",
         "Use prefer=largest + _assets/media selector so next week's swapped photo still wins.",
-        "Skip blob: currentSrc \u2014 not re-fetchable."
+        "Skip blob: currentSrc — not re-fetchable."
       ],
       "do_not": [
         "Do not pin /_assets/media/<hash>.png.",
@@ -709,15 +716,15 @@
       "page_type": "wp_pdfemb_list",
       "recipe_flow": "image_capture",
       "label": "wp_pdfemb_list",
-      "advice": "Click Follow a link \u2192 pick the newest dated bulletin \u2192 then Get a PDF.",
+      "advice": "Click Follow a link → pick the newest dated bulletin → then Get a PDF.",
       "do_not": [
         "Do not hardcode the post URL or prefix ('sunday-message-' vs",
-        "'parish-bulletin-' vs 'sunday-bulletin-') \u2014 it changes week to week; always",
+        "'parish-bulletin-' vs 'sunday-bulletin-') — it changes week to week; always",
         "scrape /parish-news-events/ for the newest real dated post.",
-        "Do not start from the homepage \u2014 that listing is incomplete.",
-        "Do not switch this back to a Playwright goto/click recipe \u2014 a full browser",
+        "Do not start from the homepage — that listing is incomplete.",
+        "Do not switch this back to a Playwright goto/click recipe — a full browser",
         "was measurably less reliable than plain HTTP retries against this WAF.",
-        "Do not train a new-tab image click or Save-this-PDF on the scan \u2014 harvest",
+        "Do not train a new-tab image click or Save-this-PDF on the scan — harvest",
         "already converts the post PNG."
       ],
       "html_fingerprint": "wordpress_pdfemb",
@@ -765,13 +772,13 @@
       "page_type": "permanent_redirect_document",
       "recipe_flow": "direct_download",
       "label": "Kandle /current-newsletter/ permanent redirect",
-      "advice": "GET /current-newsletter/. If it 200s as %PDF, use site_type permanent_redirect_document. Set disable_stale_rescrape_fallback. Do not pin the dated uploads path. When the file is last week, leave it stale \u2014 never homepage-rescrape.",
+      "advice": "GET /current-newsletter/. If it 200s as %PDF, use site_type permanent_redirect_document. Set disable_stale_rescrape_fallback. Do not pin the dated uploads path. When the file is last week, leave it stale — never homepage-rescrape.",
       "operator_notes": [
         "03/10/2026 cloud hunt leftover: Bagenalstown, Borris, Mountmellick /current-newsletter/ redirected to 27/09/2026 PDFs (accepted weekend files).",
         "Prove GET 200 application/pdf and %PDF. Point the recipe at /current-newsletter/ only.",
-        "05/10/2026 Kildare leftover: Kilcock /current-newsletter/ \u2192 27th-Sunday-in-Ordinary-Time-.pdf 2818821 bytes (04/10 liturgical). Monasterevin /current-newsletter/ \u2192 3341_001.pdf 644493 bytes (listing text 4th October). Abbeyleix still June 2020 \u2014 leave skip.",
-        "05/10/2026 Limerick leftover: stjosephsparish.ie /current-newsletter/ \u2192 4th-October.pdf 372227 bytes (Sunday 4th October 2026). Diocese card had no twin \u2014 kitchen-sink host.",
-        "05/10/2026 Armagh continuous: dunleerparish.ie /current-newsletter/ \u2192 Twenty_Seventh_Sunday\u2026[2026-10-4].pdf 429671 bytes.",
+        "05/10/2026 Kildare leftover: Kilcock /current-newsletter/ → 27th-Sunday-in-Ordinary-Time-.pdf 2818821 bytes (04/10 liturgical). Monasterevin /current-newsletter/ → 3341_001.pdf 644493 bytes (listing text 4th October). Abbeyleix still June 2020 — leave skip.",
+        "05/10/2026 Limerick leftover: stjosephsparish.ie /current-newsletter/ → 4th-October.pdf 372227 bytes (Sunday 4th October 2026). Diocese card had no twin — kitchen-sink host.",
+        "05/10/2026 Armagh continuous: dunleerparish.ie /current-newsletter/ → Twenty_Seventh_Sunday…[2026-10-4].pdf 429671 bytes.",
         "28/10/2026 Derry Bellaghy: /current-newsletter/ was 11-October PDF (honest stale). Homepage rescrape downloaded pope-francis jpeg and marked failed. disable_stale_rescrape_fallback + referee manual_review. Harvest 40778631994 stale 11/10/2026."
       ],
       "do_not": [
@@ -1086,7 +1093,7 @@
       "page_type": "pdf_link_list",
       "recipe_flow": "http_scrape_newest_pdf",
       "label": "WP old upload folder with DD.MM.YYYY filename",
-      "advice": "Listing has \u2026/uploads/YYYY/MM/DD.MM.YYYY.pdf where folder year is stale. Score the filename date. Do not date-rewrite the folder.",
+      "advice": "Listing has …/uploads/YYYY/MM/DD.MM.YYYY.pdf where folder year is stale. Score the filename date. Do not date-rewrite the folder.",
       "operator_notes": [
         "05/10/2026: Moycullen /newsletter/ lists 04.10.2026.pdf under /2016/02/. Same lesson as Killala ChurchTV /2021/02/ and Balally /2020/06/."
       ],
@@ -1114,7 +1121,7 @@
       "label": "Galway Bearna / Furbo Weekly Duilleog listing",
       "advice": "Official clonfertgalway card has no file. Live barnafurboparish.ie Weekly Duilleog lists dated PDFs. Keep Irish. Score filename.",
       "operator_notes": [
-        "05/10/2026 leftover skip hunt: 4thOct2026.pdf GET 200 application/pdf 614061 bytes. PDF text Sun. 4th October / An Domhnach 4\u00fa Deireadh F\u00f3mhair."
+        "05/10/2026 leftover skip hunt: 4thOct2026.pdf GET 200 application/pdf 614061 bytes. PDF text Sun. 4th October / An Domhnach 4ú Deireadh Fómhair."
       ],
       "do_not": [
         "Do not pin the dated PDF.",
@@ -1139,7 +1146,7 @@
       "page_type": "pdf_link_list",
       "recipe_flow": "http_scrape_newest_pdf",
       "label": "Ossory leftover {parish}parish.ie / .com this-week PDF",
-      "advice": "ossory.ie cards 403/captcha. Kitchen-sink the live parish host. Scrape the newsletter listing. Shared Ferrybank+Slieverue and Rosbercon+Glenmore \u2014 harvest once. Kilmacow HTML 403: wp-json media. Durrow is JPEG. Castlecomer Newsletter-2-2.pdf stays skip until the filename is dated.",
+      "advice": "ossory.ie cards 403/captcha. Kitchen-sink the live parish host. Scrape the newsletter listing. Shared Ferrybank+Slieverue and Rosbercon+Glenmore — harvest once. Kilmacow HTML 403: wp-json media. Durrow is JPEG. Castlecomer Newsletter-2-2.pdf stays skip until the filename is dated.",
       "operator_notes": [
         "05/10/2026 leftover hunt: mooncoin Grapevine 420918 bytes 04/10; templeorum 644060; ferrybank 957745; rosbercon 2026.10.04.pdf 296307; ballyhale 27th Sunday 2026 92999; kilmacow wp-json 428974; durrow JPEG 98364."
       ],
@@ -1220,7 +1227,7 @@
       "page_type": "pdf_link_list",
       "recipe_flow": "http_scrape_newest_pdf",
       "label": "Curraha /bulletin/ dated Sunday PDFs",
-      "advice": "Scrape /bulletin/ hrefs. Homepage has no .pdf. PDF title can name a second parish \u2014 alias that key.",
+      "advice": "Scrape /bulletin/ hrefs. Homepage has no .pdf. PDF title can name a second parish — alias that key.",
       "operator_notes": [
         "05/10/2026: Sunday-4th-October-2026.pdf GET 200 667553 bytes %PDF-1.5. Title Parishes of Ardcath/Clonalvy and Curraha. Alias ardcath."
       ],
@@ -1241,7 +1248,7 @@
       "page_type": "wp_json",
       "recipe_flow": "direct_download",
       "label": "WP media bulletin inside a post iframe",
-      "advice": "If the listing has no PDF href but wp-json media has Bulletin-\u2026-4th-October-2026.pdf, use wp_json_newest_media. Do not pin phooriss.",
+      "advice": "If the listing has no PDF href but wp-json media has Bulletin-…-4th-October-2026.pdf, use wp_json_newest_media. Do not pin phooriss.",
       "operator_notes": [
         "05/10/2026 Kingscourt: GET 200 302517 bytes %PDF-1.7. Skip Gyproc PDFs in the same library."
       ],
@@ -2919,9 +2926,9 @@
       "playbook_type": "wix_dated_slug",
       "operator_notes": [
         "One HTML bulletin page per week for both Ballinascreen and Desertmartin.",
-        "URL pattern: ballinascreen-desertmartin-parishes-D_month_YYYY \u2014 changes every Sunday.",
+        "URL pattern: ballinascreen-desertmartin-parishes-D_month_YYYY — changes every Sunday.",
         "Recipe uses use_target_url so harvest rewrites the date automatically.",
-        "Train on the bulletin page, then print_to_pdf \u2014 no PDF download on this site."
+        "Train on the bulletin page, then print_to_pdf — no PDF download on this site."
       ]
     },
     "buncranaparish": {
@@ -2935,7 +2942,7 @@
       "playbook_type": "weekly_bulletin_download",
       "operator_notes": [
         "News page has a stable link: CLICK HERE to load Current Newsletter.",
-        "The PDF path changes weekly (/pdf/DDMMYY.pdf) \u2014 harvest by link text, not by fixed URL.",
+        "The PDF path changes weekly (/pdf/DDMMYY.pdf) — harvest by link text, not by fixed URL.",
         "Do not start the recipe on the PDF URL."
       ]
     },
@@ -3050,25 +3057,25 @@
       "step_count": 3,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
-        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed \u2014 prefer http_scrape_newest_pdf; never pin the download URL.",
+        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed — prefer http_scrape_newest_pdf; never pin the download URL.",
         "01/11/2026: keep last Sunday's file for the whole target week. The Sunday-only clock check still dropped 42 Dublin and Tuam files dated 25/10/2026. Two weeks behind stays stale. When both Sundays are listed, this Sunday still wins. A distance of 0 days was treated as missing, so last Sunday was picked instead.",
         "02/11/2026 Knocklyon: /news/weekly-newsletters/ lists Sunday rows. The PDF is /download/media/NNNN/ with no date in the path. Newest is at the top. Content-Disposition carries Sunday 1st November.pdf. Do not pin the media id.",
-        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired \u2014 ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
+        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired — ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
         "02/11/2026 Balally: open /category/parish-newsletters/ then the top balally-parish-newsletter post. PDF name is Newsletter-31st-October-1st-November.pdf under recycled /uploads/2020/06/. Later day wins. Folder year is junk.",
         "02/11/2026 Killarney: killarneyparish.com/parish-newsletter/ has Newsletter-November-2nd-2026.pdf. Do not pin. Prefer the parish site over the Kerry diocese card.",
         "10/11/2026: a bulletin dated this Sunday is kept however many pages it has. A long file with no date is not this week. A stale date is not this week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) — it breaks next week.",
         "Do not drop this Sunday's dated bulletin because it has many pages.",
         "Do not keep a long file with no date as this week.",
         "Do not keep a stale date as this week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs.",
         "Do not pin /download/media/NNNN/ on Knocklyon.",
         "Do not leave Dromod on the Kerry diocese card while dromodparish.ie has a newer newsletter.",
-        "Do not scrape only Balally homepage \u2014 PDFs are on the dated posts.",
+        "Do not scrape only Balally homepage — PDFs are on the dated posts.",
         "Do not leave Killarney on a pinned Kerry diocese October file."
       ],
       "bulletin_layout": {
@@ -3095,14 +3102,14 @@
       "step_count": 3,
       "playbook_type": "dated_pdf_bulletin",
       "operator_notes": [
-        "Bulletin is a real PDF (often made in Microsoft Word \u2192 Print to PDF).",
-        "Tab title may say .docx or .jpg \u2014 ignore that; check the address bar ends in .pdf.",
-        "On the PDF page: tap Save this PDF \u2014 saves the full https://\u2026 address for Sunday harvest.",
-        "Or start on parishnews.html \u2192 point at this week's link \u2192 Yes \u2192 Save this PDF.",
-        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 \u2192 210626)."
+        "Bulletin is a real PDF (often made in Microsoft Word → Print to PDF).",
+        "Tab title may say .docx or .jpg — ignore that; check the address bar ends in .pdf.",
+        "On the PDF page: tap Save this PDF — saves the full https://… address for Sunday harvest.",
+        "Or start on parishnews.html → point at this week's link → Yes → Save this PDF.",
+        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 → 210626)."
       ],
       "do_not": [
-        "Do not use use_page_url only \u2014 GitHub cannot read Chrome's internal PDF viewer address.",
+        "Do not use use_page_url only — GitHub cannot read Chrome's internal PDF viewer address.",
         "Do not worry if Document Properties title mentions Microsoft Word."
       ]
     },
@@ -3125,14 +3132,14 @@
       "step_count": 4,
       "playbook_type": "dated_pdf_bulletin",
       "operator_notes": [
-        "Bulletin is a real PDF (often made in Microsoft Word \u2192 Print to PDF).",
-        "Tab title may say .docx or .jpg \u2014 ignore that; check the address bar ends in .pdf.",
-        "On the PDF page: tap Save this PDF \u2014 saves the full https://\u2026 address for Sunday harvest.",
-        "Or start on parishnews.html \u2192 point at this week's link \u2192 Yes \u2192 Save this PDF.",
-        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 \u2192 210626)."
+        "Bulletin is a real PDF (often made in Microsoft Word → Print to PDF).",
+        "Tab title may say .docx or .jpg — ignore that; check the address bar ends in .pdf.",
+        "On the PDF page: tap Save this PDF — saves the full https://… address for Sunday harvest.",
+        "Or start on parishnews.html → point at this week's link → Yes → Save this PDF.",
+        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 → 210626)."
       ],
       "do_not": [
-        "Do not use use_page_url only \u2014 GitHub cannot read Chrome's internal PDF viewer address.",
+        "Do not use use_page_url only — GitHub cannot read Chrome's internal PDF viewer address.",
         "Do not worry if Document Properties title mentions Microsoft Word."
       ],
       "bulletin_layout": {
@@ -3191,14 +3198,14 @@
       "step_count": 3,
       "playbook_type": "dated_pdf_bulletin",
       "operator_notes": [
-        "Bulletin is a real PDF (often made in Microsoft Word \u2192 Print to PDF).",
-        "Tab title may say .docx or .jpg \u2014 ignore that; check the address bar ends in .pdf.",
-        "On the PDF page: tap Save this PDF \u2014 saves the full https://\u2026 address for Sunday harvest.",
-        "Or start on parishnews.html \u2192 point at this week's link \u2192 Yes \u2192 Save this PDF.",
-        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 \u2192 210626)."
+        "Bulletin is a real PDF (often made in Microsoft Word → Print to PDF).",
+        "Tab title may say .docx or .jpg — ignore that; check the address bar ends in .pdf.",
+        "On the PDF page: tap Save this PDF — saves the full https://… address for Sunday harvest.",
+        "Or start on parishnews.html → point at this week's link → Yes → Save this PDF.",
+        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 → 210626)."
       ],
       "do_not": [
-        "Do not use use_page_url only \u2014 GitHub cannot read Chrome's internal PDF viewer address.",
+        "Do not use use_page_url only — GitHub cannot read Chrome's internal PDF viewer address.",
         "Do not worry if Document Properties title mentions Microsoft Word."
       ]
     },
@@ -3230,17 +3237,20 @@
       "combined_key": "weekly_bulletin_download+click_then_download",
       "display_name": "The Three Patrons Parish (Pennyburn / Carnhill / Galliagh)",
       "start_url_host": "threepatrons.org",
-      "updated": "2026-06-24",
-      "step_count": 3,
+      "updated": "2026-12-07",
+      "step_count": 1,
       "playbook_type": "weekly_bulletin_download",
       "operator_notes": [
-        "Joomla Dropfiles \u2014 cloud \u2193 icon (a.mod_downloadlink) serves Word .docx.",
-        "Click the cloud on this Sunday's row \u2014 harvester converts docx \u2192 PDF automatically.",
-        "Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host."
+        "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx.",
+        "Or homepage /Newsletters/NNN/ rows — newest is usually at the top (Banagher 25 Oct id 406).",
+        "Click newest_dated at the top. Do not pin a June id at the bottom.",
+        "If the pretty /files/… URL is hotlink-blocked, replay retries task=frontfile.download.",
+        "Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host."
       ],
       "do_not": [
         "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
-        "Do not use Pick bulletin image \u2014 this is a file download site."
+        "Do not use Pick bulletin image — this is a file download site.",
+        "Do not set bulletin_position bottom when newest Newsletter is at the top."
       ],
       "html_fingerprint": "joomla_dropfiles_weekly",
       "html_markers": [
@@ -3248,7 +3258,11 @@
         "com_dropfiles plugin",
         "cloud download link",
         "Weekly-Bulletins path"
-      ]
+      ],
+      "bulletin_layout": {
+        "strategy": "newest_dated",
+        "position": "top"
+      }
     },
     "2026-06-07-pdf": {
       "page_type": "direct_pdf",
@@ -3295,16 +3309,16 @@
       "step_count": 2,
       "playbook_type": "dated_pdf_bulletin",
       "operator_notes": [
-        "Bulletin is a real PDF (often made in Microsoft Word \u2192 Print to PDF).",
-        "Tab title may say .docx or .jpg \u2014 ignore that; check the address bar ends in .pdf.",
-        "On the PDF page: tap Save this PDF \u2014 saves the full https://\u2026 address for Sunday harvest.",
-        "Or start on parishnews.html \u2192 point at this week's link \u2192 Yes \u2192 Save this PDF.",
-        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 \u2192 210626)."
+        "Bulletin is a real PDF (often made in Microsoft Word → Print to PDF).",
+        "Tab title may say .docx or .jpg — ignore that; check the address bar ends in .pdf.",
+        "On the PDF page: tap Save this PDF — saves the full https://… address for Sunday harvest.",
+        "Or start on parishnews.html → point at this week's link → Yes → Save this PDF.",
+        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 → 210626)."
       ],
       "do_not": [
-        "Do not use use_page_url only \u2014 GitHub cannot read Chrome's internal PDF viewer address.",
+        "Do not use use_page_url only — GitHub cannot read Chrome's internal PDF viewer address.",
         "Do not worry if Document Properties title mentions Microsoft Word.",
-        "Do not skip a news.html page because view-source is empty \u2014 the /pdf/DDMMYY.pdf links are often JavaScript."
+        "Do not skip a news.html page because view-source is empty — the /pdf/DDMMYY.pdf links are often JavaScript."
       ],
       "html_fingerprint": "parish_messenger_widget",
       "html_markers": [
@@ -3357,8 +3371,8 @@
       "step_count": 2,
       "playbook_type": "permanent_bulletin_page",
       "operator_notes": [
-        "New site saintanthonys.uk \u2014 permanent /parish-bulletin/ page (not saintanthony.co.uk).",
-        "PDF in wp-block-file embed (object[data=\u2026bulletin\u2026.pdf]) \u2014 page URL never changes.",
+        "New site saintanthonys.uk — permanent /parish-bulletin/ page (not saintanthony.co.uk).",
+        "PDF in wp-block-file embed (object[data=…bulletin….pdf]) — page URL never changes.",
         "Harvest: goto /parish-bulletin/ then download *bulletin*.pdf from embed."
       ]
     },
@@ -3372,13 +3386,13 @@
       "step_count": 3,
       "playbook_type": "mdocs_download_list",
       "operator_notes": [
-        "Real PDF files \u2014 mDocs Download column. Never Save page as PDF.",
-        "Use HTTP \u2014 HTTPS cert is expired.",
-        "mDocs table on /bulletins/ \u2014 first row is this week's PDF (Download link in column 3).",
-        "Page can take 3\u20135 minutes to load \u2014 harvest budget up to 10 minutes."
+        "Real PDF files — mDocs Download column. Never Save page as PDF.",
+        "Use HTTP — HTTPS cert is expired.",
+        "mDocs table on /bulletins/ — first row is this week's PDF (Download link in column 3).",
+        "Page can take 3–5 minutes to load — harvest budget up to 10 minutes."
       ],
       "do_not": [
-        "Do not use Save page as PDF \u2014 bulletins are downloadable PDFs in the mDocs table.",
+        "Do not use Save page as PDF — bulletins are downloadable PDFs in the mDocs table.",
         "Do not use https://portstewartparish.website."
       ]
     },
@@ -3392,13 +3406,13 @@
       "step_count": 4,
       "playbook_type": "weekly_bulletin_download",
       "operator_notes": [
-        "Joomla Dropfiles \u2014 cloud \u2193 icon (a.mod_downloadlink) serves Word .docx.",
-        "Click the cloud on this Sunday's row \u2014 harvester converts docx \u2192 PDF automatically.",
-        "Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host."
+        "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx.",
+        "Click the cloud on this Sunday's row — harvester converts docx → PDF automatically.",
+        "Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host."
       ],
       "do_not": [
         "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
-        "Do not use Pick bulletin image \u2014 this is a file download site."
+        "Do not use Pick bulletin image — this is a file download site."
       ],
       "html_fingerprint": "joomla_dropfiles_weekly",
       "html_markers": [
@@ -3431,13 +3445,13 @@
       "step_count": 4,
       "playbook_type": "wix_html",
       "operator_notes": [
-        "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+        "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
         "Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs)."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only \u2014 need print_to_pdf as the final step."
+        "Do not stop at click-only — need print_to_pdf as the final step."
       ],
       "html_fingerprint": "wordpress_html_post",
       "html_markers": [
@@ -3497,7 +3511,7 @@
       "operator_notes": [
         "29/10/2026: parishnews.html is the weekly HTML (Fr Sean; Melmount + Sion collections). print_to_pdf + skip_listing_nav.",
         "Parish Messenger Current Newsletter click is obsolete on this URL.",
-        "Sion Mills aliases this parish \u2014 same bulletin."
+        "Sion Mills aliases this parish — same bulletin."
       ],
       "do_not": [
         "Do not click Gift Aid or Standing Order Form.",
@@ -3544,7 +3558,7 @@
         "05/10/2026 leftover skip hunt: St John's Cathedral Current Newsletter GET 200 application/pdf 2134463 bytes, PDF text 4th October 2026. Christ the King Caherdavin listing Newsletter 270926 GET 200 application/pdf 860033 bytes, Masses 26/27 September 2026."
       ],
       "do_not": [
-        "Do not pin index.cfm/_api/render/file/?method=inline&fileID=\u2026",
+        "Do not pin index.cfm/_api/render/file/?method=inline&fileID=…",
         "Do not harvest Facebook."
       ],
       "html_fingerprint": "mura_hashed_newsletter",
@@ -3575,7 +3589,7 @@
       "page_type": "pdf_link_list",
       "recipe_flow": "direct_download",
       "label": "Weekly RTF newsletter",
-      "advice": "Newest dated .rtf \u2014 harvester converts with LibreOffice.",
+      "advice": "Newest dated .rtf — harvester converts with LibreOffice.",
       "html_fingerprint": "office_rtf_newsletter",
       "example_parishes": [
         "magheracloone"
@@ -3615,12 +3629,12 @@
       "step_count": 1,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "html_fingerprint": "wp_uploads_pdf_list",
@@ -3639,7 +3653,7 @@
       "step_count": 2,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "onewebmedia/*.pdf \u2014 newest row is usually a DDMMYYYY name or hashed S25C with dated link text.",
+        "onewebmedia/*.pdf — newest row is usually a DDMMYYYY name or hashed S25C with dated link text.",
         "If the HTTPS certificate is expired, harvest must ignore TLS errors (Playwright).",
         "Do not pin a dated or hashed filename."
       ],
@@ -3667,12 +3681,12 @@
       "step_count": 1,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "html_fingerprint": "wp_uploads_pdf_list",
@@ -3691,12 +3705,12 @@
       "step_count": 4,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "html_fingerprint": "wp_uploads_pdf_list",
@@ -3719,12 +3733,12 @@
       "step_count": 4,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "html_fingerprint": "wp_uploads_pdf_list",
@@ -3747,13 +3761,13 @@
       "step_count": 1,
       "playbook_type": "stacked_image_bulletin",
       "operator_notes": [
-        "Bulletins are full-page images stacked on one page \u2014 newest week at the top.",
+        "Bulletins are full-page images stacked on one page — newest week at the top.",
         "Pick the first two images, or use Pick another image too after the first.",
-        "Harvester grabs the top N large images automatically each Sunday \u2014 no dated URLs."
+        "Harvester grabs the top N large images automatically each Sunday — no dated URLs."
       ],
       "do_not": [
-        "Do not hardcode one image URL \u2014 it goes stale every week.",
-        "Do not Save page as PDF \u2014 that captures every old bulletin on the page."
+        "Do not hardcode one image URL — it goes stale every week.",
+        "Do not Save page as PDF — that captures every old bulletin on the page."
       ],
       "html_fingerprint": "image_bulletin_wp",
       "html_markers": [
@@ -3793,12 +3807,12 @@
       "step_count": 2,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "bulletin_layout": {
@@ -3816,12 +3830,12 @@
       "step_count": 1,
       "playbook_type": "permanent_bulletin_page",
       "operator_notes": [
-        "Permanent /parish-bulletin/ URL \u2014 PDF filename changes weekly under /wp-content/uploads/YYYY/MM/.",
+        "Permanent /parish-bulletin/ URL — PDF filename changes weekly under /wp-content/uploads/YYYY/MM/.",
         "On the bulletin page: tap the green Save bulletin PDF (from embed) button.",
-        "Use url_pattern *bulletin*.pdf \u2014 never pin a dated filename."
+        "Use url_pattern *bulletin*.pdf — never pin a dated filename."
       ],
       "do_not": [
-        "Do not train on the homepage \u2014 use the dedicated bulletin page only.",
+        "Do not train on the homepage — use the dedicated bulletin page only.",
         "Do not pin saintanthony.co.uk if the parish moved to saintanthonys.uk."
       ],
       "html_fingerprint": "wp_block_file_bulletin",
@@ -3841,12 +3855,12 @@
       "step_count": 1,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "html_fingerprint": "wp_uploads_pdf_list",
@@ -3879,13 +3893,13 @@
       "step_count": 2,
       "playbook_type": "wix_html",
       "operator_notes": [
-        "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+        "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
         "Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs)."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only \u2014 need print_to_pdf as the final step."
+        "Do not stop at click-only — need print_to_pdf as the final step."
       ],
       "html_fingerprint": "wordpress_html_post",
       "html_markers": [
@@ -3913,12 +3927,12 @@
       "step_count": 2,
       "do_not": [
         "Do not hardcode the post URL or prefix ('sunday-message-' vs",
-        "'parish-bulletin-' vs 'sunday-bulletin-') \u2014 it changes week to week; always",
+        "'parish-bulletin-' vs 'sunday-bulletin-') — it changes week to week; always",
         "scrape /parish-news-events/ for the newest real dated post.",
-        "Do not start from the homepage \u2014 that listing is incomplete.",
-        "Do not switch this back to a Playwright goto/click recipe \u2014 a full browser",
+        "Do not start from the homepage — that listing is incomplete.",
+        "Do not switch this back to a Playwright goto/click recipe — a full browser",
         "was measurably less reliable than plain HTTP retries against this WAF.",
-        "Do not train a new-tab image click or Save-this-PDF on the scan \u2014 harvest",
+        "Do not train a new-tab image click or Save-this-PDF on the scan — harvest",
         "already converts the post PNG."
       ],
       "html_fingerprint": "wordpress_pdfemb",
@@ -3931,19 +3945,19 @@
       "page_type": "wix_html",
       "recipe_flow": "html_capture",
       "combined_key": "wix_html+html_capture",
-      "display_name": "Ederney (C\u00fal M\u00e1ine)",
+      "display_name": "Ederney (Cúl Máine)",
       "start_url_host": "culmaine.co.uk",
       "updated": "2026-09-18",
       "step_count": 1,
       "playbook_type": "wix_html",
       "operator_notes": [
-        "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+        "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
         "Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs)."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only \u2014 need print_to_pdf as the final step."
+        "Do not stop at click-only — need print_to_pdf as the final step."
       ]
     },
     "ballaghaderreenparish": {
@@ -3956,13 +3970,13 @@
       "step_count": 2,
       "playbook_type": "wix_html",
       "operator_notes": [
-        "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+        "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
         "Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs)."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only \u2014 need print_to_pdf as the final step."
+        "Do not stop at click-only — need print_to_pdf as the final step."
       ],
       "html_fingerprint": "wix_html_bulletin",
       "html_markers": [
@@ -3974,17 +3988,17 @@
       "page_type": "pdf_link_list",
       "recipe_flow": "direct_download",
       "label": "Waterford & Lismore leftover parish listings",
-      "advice": "Kitchen-sink the parish host. Clonmel St Mary\u2019s dated /images/ PDFs. Clonmel SS Peter & Paul DDMMYY Web JPEGs under /resources/ (skip .opt thumbs). Dungarvan monthly St Mary\u2019s Parish Newsletter PDF \u2014 never Faith-at-Home. Alias Butlerstown to St Paul\u2019s.",
+      "advice": "Kitchen-sink the parish host. Clonmel St Mary’s dated /images/ PDFs. Clonmel SS Peter & Paul DDMMYY Web JPEGs under /resources/ (skip .opt thumbs). Dungarvan monthly St Mary’s Parish Newsletter PDF — never Faith-at-Home. Alias Butlerstown to St Paul’s.",
       "operator_notes": [
         "05/10/2026 leftover hunt: clonmelstmarys 3rd october 2026.pdf 1429984 bytes; clonmelsspeterpaul 04102026 Web (1).jpg 1041758 bytes; dungarvan St.-Marys-Parish-Newsletter-October-2026.pdf 486708 bytes.",
         "Faith-at-Home is not the parish bulletin.",
-        "MCN st-paul-s / buttlerstown same bytes as stpaulsandbutlerstown.ie \u2014 harvest once."
+        "MCN st-paul-s / buttlerstown same bytes as stpaulsandbutlerstown.ie — harvest once."
       ],
       "do_not": [
         "Do not pin dated filenames.",
         "Do not harvest Faith-at-Home.",
         "Do not harvest Facebook.",
-        "Do not duplicate St Paul\u2019s for Butlerstown."
+        "Do not duplicate St Paul’s for Butlerstown."
       ],
       "html_fingerprint": "http_scrape_newest_pdf",
       "html_markers": [
@@ -4010,12 +4024,12 @@
       "step_count": 2,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ]
     },
@@ -4029,13 +4043,13 @@
       "step_count": 1,
       "playbook_type": "wix_html",
       "operator_notes": [
-        "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+        "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
         "Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs)."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only \u2014 need print_to_pdf as the final step."
+        "Do not stop at click-only — need print_to_pdf as the final step."
       ],
       "html_fingerprint": "wordpress_html_post",
       "html_markers": [
@@ -4053,15 +4067,15 @@
       "updated": "2026-10-09",
       "step_count": 1,
       "operator_notes": [
-        "27/09/2026: official card links https://ballymoteparish.org/. Newsletter at /newsletter/ shows stacked page images Page-01-3.jpg \u2026 page-04-3.jpg under /uploads/2026/09/ (HTTP 200).",
-        "site_type:http_scrape_newest_images count=4. Filenames have no day \u2014 freshness uses upload month.",
+        "27/09/2026: official card links https://ballymoteparish.org/. Newsletter at /newsletter/ shows stacked page images Page-01-3.jpg … page-04-3.jpg under /uploads/2026/09/ (HTTP 200).",
+        "site_type:http_scrape_newest_images count=4. Filenames have no day — freshness uses upload month.",
         "Site returns 406 without a normal browser User-Agent.",
-        "27/09/2026 harvest: page-04-3.jpg was misdated as 04/09 via slug_day \u2014 fixed in bulletin_freshness (page-scan same-month rule)."
+        "27/09/2026 harvest: page-04-3.jpg was misdated as 04/09 via slug_day — fixed in bulletin_freshness (page-scan same-month rule)."
       ],
       "do_not": [
-        "Do not pin Page-01-3.jpg \u2014 the -3 suffix changes each week.",
+        "Do not pin Page-01-3.jpg — the -3 suffix changes each week.",
         "Do not harvest telehealth/livestream decorative images from the homepage.",
-        "Do not use ballymoteparish.com or .ie \u2014 those hosts do not resolve."
+        "Do not use ballymoteparish.com or .ie — those hosts do not resolve."
       ],
       "html_fingerprint": "image_bulletin_wp",
       "html_markers": [
@@ -4079,12 +4093,12 @@
       "step_count": 1,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "html_fingerprint": "wp_uploads_pdf_list",
@@ -4107,12 +4121,12 @@
       "step_count": 2,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ]
     },
@@ -4126,13 +4140,13 @@
       "step_count": 1,
       "playbook_type": "wix_html",
       "operator_notes": [
-        "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+        "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
         "Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs)."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only \u2014 need print_to_pdf as the final step."
+        "Do not stop at click-only — need print_to_pdf as the final step."
       ]
     },
     "schull": {
@@ -4147,12 +4161,12 @@
       "operator_notes": [
         "Cork family listing (OneFaith, West Cork, The Parishioner, OurParish, Bantry, Cathedral, Parishes Together, Kilbrittain).",
         "Point at this week's PDF on this page. Harvest the list once.",
-        "Official /parishes/Name may 404 \u2014 stay on /newsletter, /newsletters or /notices."
+        "Official /parishes/Name may 404 — stay on /newsletter, /newsletters or /notices."
       ],
       "do_not": [
         "Do not pin a dated PDF filename.",
         "Do not make a second recipe for each parish name on the same list.",
-        "Do not treat familyofparishes.ie/news as a weekly newsletter \u2014 notices only."
+        "Do not treat familyofparishes.ie/news as a weekly newsletter — notices only."
       ],
       "html_fingerprint": "faithful_ie_family_newsletters",
       "html_markers": [
@@ -4173,12 +4187,12 @@
       "step_count": 2,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "bulletin_layout": {
@@ -4196,12 +4210,12 @@
       "step_count": 2,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "bulletin_layout": {
@@ -4219,12 +4233,12 @@
       "step_count": 2,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "bulletin_layout": {
@@ -4242,13 +4256,13 @@
       "step_count": 2,
       "playbook_type": "wix_html",
       "operator_notes": [
-        "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+        "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
         "Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs)."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only \u2014 need print_to_pdf as the final step."
+        "Do not stop at click-only — need print_to_pdf as the final step."
       ]
     },
     "ballygallparish": {
@@ -4261,12 +4275,12 @@
       "step_count": 1,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "html_fingerprint": "wp_uploads_pdf_list",
@@ -4285,12 +4299,12 @@
       "step_count": 1,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
         "Do not worry if the filename or date in the link text changes every week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector (e.g. 14th_june_2026.pdf) — it breaks next week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs."
       ],
       "html_fingerprint": "wp_uploads_pdf_list",
@@ -4333,25 +4347,25 @@
       "step_count": 2,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
-        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed \u2014 prefer http_scrape_newest_pdf; never pin the download URL.",
+        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed — prefer http_scrape_newest_pdf; never pin the download URL.",
         "01/11/2026: keep last Sunday's file for the whole target week. The Sunday-only clock check still dropped 42 Dublin and Tuam files dated 25/10/2026. Two weeks behind stays stale. When both Sundays are listed, this Sunday still wins. A distance of 0 days was treated as missing, so last Sunday was picked instead.",
         "02/11/2026 Knocklyon: /news/weekly-newsletters/ lists Sunday rows. The PDF is /download/media/NNNN/ with no date in the path. Newest is at the top. Content-Disposition carries Sunday 1st November.pdf. Do not pin the media id.",
-        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired \u2014 ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
+        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired — ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
         "02/11/2026 Balally: open /category/parish-newsletters/ then the top balally-parish-newsletter post. PDF name is Newsletter-31st-October-1st-November.pdf under recycled /uploads/2020/06/. Later day wins. Folder year is junk.",
         "02/11/2026 Killarney: killarneyparish.com/parish-newsletter/ has Newsletter-November-2nd-2026.pdf. Do not pin. Prefer the parish site over the Kerry diocese card.",
         "10/11/2026: a bulletin dated this Sunday is kept however many pages it has. A long file with no date is not this week. A stale date is not this week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) — it breaks next week.",
         "Do not drop this Sunday's dated bulletin because it has many pages.",
         "Do not keep a long file with no date as this week.",
         "Do not keep a stale date as this week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs.",
         "Do not pin /download/media/NNNN/ on Knocklyon.",
         "Do not leave Dromod on the Kerry diocese card while dromodparish.ie has a newer newsletter.",
-        "Do not scrape only Balally homepage \u2014 PDFs are on the dated posts.",
+        "Do not scrape only Balally homepage — PDFs are on the dated posts.",
         "Do not leave Killarney on a pinned Kerry diocese October file."
       ],
       "bulletin_layout": {
@@ -4371,12 +4385,12 @@
       "operator_notes": [
         "Cork family listing (OneFaith, West Cork, The Parishioner, OurParish, Bantry, Cathedral, Parishes Together, Kilbrittain).",
         "Point at this week's PDF on this page. Harvest the list once.",
-        "Official /parishes/Name may 404 \u2014 stay on /newsletter, /newsletters or /notices."
+        "Official /parishes/Name may 404 — stay on /newsletter, /newsletters or /notices."
       ],
       "do_not": [
         "Do not pin a dated PDF filename.",
         "Do not make a second recipe for each parish name on the same list.",
-        "Do not treat familyofparishes.ie/news as a weekly newsletter \u2014 notices only."
+        "Do not treat familyofparishes.ie/news as a weekly newsletter — notices only."
       ],
       "html_fingerprint": "faithful_ie_family_newsletters",
       "html_markers": [
@@ -4401,25 +4415,25 @@
       "step_count": 1,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
-        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed \u2014 prefer http_scrape_newest_pdf; never pin the download URL.",
+        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed — prefer http_scrape_newest_pdf; never pin the download URL.",
         "01/11/2026: keep last Sunday's file for the whole target week. The Sunday-only clock check still dropped 42 Dublin and Tuam files dated 25/10/2026. Two weeks behind stays stale. When both Sundays are listed, this Sunday still wins. A distance of 0 days was treated as missing, so last Sunday was picked instead.",
         "02/11/2026 Knocklyon: /news/weekly-newsletters/ lists Sunday rows. The PDF is /download/media/NNNN/ with no date in the path. Newest is at the top. Content-Disposition carries Sunday 1st November.pdf. Do not pin the media id.",
-        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired \u2014 ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
+        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired — ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
         "02/11/2026 Balally: open /category/parish-newsletters/ then the top balally-parish-newsletter post. PDF name is Newsletter-31st-October-1st-November.pdf under recycled /uploads/2020/06/. Later day wins. Folder year is junk.",
         "02/11/2026 Killarney: killarneyparish.com/parish-newsletter/ has Newsletter-November-2nd-2026.pdf. Do not pin. Prefer the parish site over the Kerry diocese card.",
         "10/11/2026: a bulletin dated this Sunday is kept however many pages it has. A long file with no date is not this week. A stale date is not this week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) — it breaks next week.",
         "Do not drop this Sunday's dated bulletin because it has many pages.",
         "Do not keep a long file with no date as this week.",
         "Do not keep a stale date as this week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs.",
         "Do not pin /download/media/NNNN/ on Knocklyon.",
         "Do not leave Dromod on the Kerry diocese card while dromodparish.ie has a newer newsletter.",
-        "Do not scrape only Balally homepage \u2014 PDFs are on the dated posts.",
+        "Do not scrape only Balally homepage — PDFs are on the dated posts.",
         "Do not leave Killarney on a pinned Kerry diocese October file."
       ]
     },
@@ -4434,10 +4448,10 @@
       "playbook_type": "dated_pdf_bulletin",
       "operator_notes": [
         "02/12/2026: tried wp_json_newest_media (test harvest 46945410120): took an undated October Bulletin-website.pdf, not proof of this week. Kept the old recipe.",
-        "Do not open https://www.antrimparish.com/bulletinpage/ \u2014 GitHub Page.goto ERR_CONNECTION_TIMED_OUT (proved 28/08/2026).",
+        "Do not open https://www.antrimparish.com/bulletinpage/ — GitHub Page.goto ERR_CONNECTION_TIMED_OUT (proved 28/08/2026).",
         "Predict dated files on www-static. Live newest 28/08/2026: https://www-static.antrimparish.com/wp-content/uploads/2026/08/30th-August-August-2026-1-1.pdf HTTP 200, 345797 bytes, %PDF. Visual masthead 30/08/2026, 22nd Sunday in Ordinary Time.",
         "https://www-static.antrimparish.com/wp-content/uploads/2026/08/30th-August-2026.pdf is HTTP 404. 23rd-August-2026.pdf is HTTP 200.",
-        "weeks_ahead 1 so a harvest before Sunday still tries 30/08/2026 first. Page-1 text layer still says 2nd APRIL 2017 leftover \u2014 visual + page 3 are 30/08/2026.",
+        "weeks_ahead 1 so a harvest before Sunday still tries 30/08/2026 first. Page-1 text layer still says 2nd APRIL 2017 leftover — visual + page 3 are 30/08/2026.",
         "Skip Volunteer-EOI-form.pdf."
       ],
       "do_not": [
@@ -4463,25 +4477,25 @@
       "step_count": 2,
       "playbook_type": "pdf_download_list",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
-        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed \u2014 prefer http_scrape_newest_pdf; never pin the download URL.",
+        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed — prefer http_scrape_newest_pdf; never pin the download URL.",
         "01/11/2026: keep last Sunday's file for the whole target week. The Sunday-only clock check still dropped 42 Dublin and Tuam files dated 25/10/2026. Two weeks behind stays stale. When both Sundays are listed, this Sunday still wins. A distance of 0 days was treated as missing, so last Sunday was picked instead.",
         "02/11/2026 Knocklyon: /news/weekly-newsletters/ lists Sunday rows. The PDF is /download/media/NNNN/ with no date in the path. Newest is at the top. Content-Disposition carries Sunday 1st November.pdf. Do not pin the media id.",
-        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired \u2014 ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
+        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired — ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
         "02/11/2026 Balally: open /category/parish-newsletters/ then the top balally-parish-newsletter post. PDF name is Newsletter-31st-October-1st-November.pdf under recycled /uploads/2020/06/. Later day wins. Folder year is junk.",
         "02/11/2026 Killarney: killarneyparish.com/parish-newsletter/ has Newsletter-November-2nd-2026.pdf. Do not pin. Prefer the parish site over the Kerry diocese card.",
         "10/11/2026: a bulletin dated this Sunday is kept however many pages it has. A long file with no date is not this week. A stale date is not this week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) — it breaks next week.",
         "Do not drop this Sunday's dated bulletin because it has many pages.",
         "Do not keep a long file with no date as this week.",
         "Do not keep a stale date as this week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs.",
         "Do not pin /download/media/NNNN/ on Knocklyon.",
         "Do not leave Dromod on the Kerry diocese card while dromodparish.ie has a newer newsletter.",
-        "Do not scrape only Balally homepage \u2014 PDFs are on the dated posts.",
+        "Do not scrape only Balally homepage — PDFs are on the dated posts.",
         "Do not leave Killarney on a pinned Kerry diocese October file."
       ],
       "bulletin_layout": {
@@ -4525,20 +4539,20 @@
       "step_count": 2,
       "playbook_type": "wix_html",
       "operator_notes": [
-        "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+        "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
         "29/10/2026 Clonleigh: start on the homepage, not /category/newsletter/ (that listing lagged a week). Click top Strabane Pastoral Area Newsletter, then print_to_pdf. Publish day can be Sunday, not only Saturday.",
         "29/10/2026 Ballybrack-Killiney: start on news.html, click top Newsletter title (24th & 25th October), print_to_pdf. Do not pin last week's article URL.",
-        "29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list \u2192 click top Parish Newsletter (ArticleDetail) \u2192 print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file).",
+        "29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list → click top Parish Newsletter (ArticleDetail) → print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file).",
         "02/11/2026 City Quay: cityquayparish.com/newsletter (Squarespace). Click the top title that starts with Newsletter (All Saints 01/11/2026 proved). Skip Remembering and Reflection. print_to_pdf + skip_listing_nav. Do not pin the random post slug.",
-        "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 \u2014 set max_bulletin_pages 12 on Squarespace print_to_pdf."
+        "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 — set max_bulletin_pages 12 on Squarespace print_to_pdf."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only \u2014 need print_to_pdf as the final step.",
+        "Do not stop at click-only — need print_to_pdf as the final step.",
         "Do not train only on /category/newsletter/ when the homepage already shows a newer post.",
-        "Do not pin a dated /news/newsletter-\u2026 URL.",
-        "Do not pin ArticleDetail.aspx?articleid=\u2026 on ASP.NET parish news lists.",
+        "Do not pin a dated /news/newsletter-… URL.",
+        "Do not pin ArticleDetail.aspx?articleid=… on ASP.NET parish news lists.",
         "Do not print City Quay Remembering or Reflection posts as the weekly newsletter.",
         "Do not leave City Quay max_bulletin_pages at 4."
       ]
@@ -4555,15 +4569,15 @@
       "skip_goto_on_push": true,
       "max_bulletin_pages": 8,
       "operator_notes": [
-        "Many docs.google.com/viewer iframes load slowly (2\u20134 min) \u2014 ignore previews.",
-        "Bulletin is a Word file at onewebmedia/NEWSLETTER D-M-YY.docx \u2014 download directly.",
+        "Many docs.google.com/viewer iframes load slowly (2–4 min) — ignore previews.",
+        "Bulletin is a Word file at onewebmedia/NEWSLETTER D-M-YY.docx — download directly.",
         "Iframe src URLs are in the HTML immediately; no need to wait for previews.",
         "Harvester rewrites the date each Sunday and tries filename variants (spaces before .docx).",
         "28/10/2026 Claudy: NEWSLETTER 25-10-26.docx is 5 pages. Set max_bulletin_pages 8 (default 4 rejects real Word weeklies).",
-        "29/10/2026 Carrickmacross PDF also hit Too many pages: 5 \u2014 same fix max_bulletin_pages 8 on the recipe."
+        "29/10/2026 Carrickmacross PDF also hit Too many pages: 5 — same fix max_bulletin_pages 8 on the recipe."
       ],
       "do_not": [
-        "Do not pick the first iframe PDF \u2014 often a GDPR or Privacy notice.",
+        "Do not pick the first iframe PDF — often a GDPR or Privacy notice.",
         "Do not use goto-only recipes on this page.",
         "Do not train on financial-statement or admin docx files.",
         "Do not keep the default 4-page cap for a multi-page Word or PDF newsletter."
@@ -4582,7 +4596,7 @@
         "Same URL every week. It redirects to this Sunday's PDF (Naas / Kildare / Meath / Bellaghy).",
         "Point the recipe at /current-newsletter/ only. Do not pin the dated upload name.",
         "28/10/2026 Bellaghy: when the redirect is last week, leave it stale. Homepage rescrape pulled a pope-francis jpeg.",
-        "29/10/2026 Bellaghy: /current-newsletter/ now resolves to 25-Oct-2026.pdf \u2014 reharvest; keep disable_stale_rescrape_fallback.",
+        "29/10/2026 Bellaghy: /current-newsletter/ now resolves to 25-Oct-2026.pdf — reharvest; keep disable_stale_rescrape_fallback.",
         "29/10/2026 Blanchardstown: same pattern at blanchardstownparish.ie/current-newsletter/ (archive is /newsletters/ plural).",
         "Always set disable_stale_rescrape_fallback so the referee does not scrape the homepage."
       ],
@@ -4599,14 +4613,14 @@
       "recipe_flow": "click_then_pdf",
       "label": "Google Drive / OneDrive dated folder",
       "operator_notes": [
-        "Pin the parent Parish Newsletters folder only \u2014 year folder Drive ids change every January (2026 \u2192 2027 \u2192 2028).",
-        "Open parent \u2192 click the folder named this year \u2192 pick YY.MM.DD.pdf (26.10.25.pdf = 25/10/2026, not 26 October).",
-        "Bruckless parent 1jPOi4GRU22vAxeKNe5Y_doBJ3riPh7ZK. Do not pin year folder 1z9goh6\u2026 (2026) or 1RjeEY_AYy\u2026 (2025).",
+        "Pin the parent Parish Newsletters folder only — year folder Drive ids change every January (2026 → 2027 → 2028).",
+        "Open parent → click the folder named this year → pick YY.MM.DD.pdf (26.10.25.pdf = 25/10/2026, not 26 October).",
+        "Bruckless parent 1jPOi4GRU22vAxeKNe5Y_doBJ3riPh7ZK. Do not pin year folder 1z9goh6… (2026) or 1RjeEY_AYy… (2025).",
         "Harvester replays the year click + dated row each week."
       ],
       "do_not": [
-        "Do not pin a year-folder id \u2014 it dies next January.",
-        "Do not pin a /file/d/ id \u2014 it dies when they upload next week.",
+        "Do not pin a year-folder id — it dies next January.",
+        "Do not pin a /file/d/ id — it dies when they upload next week.",
         "Do not read YY.MM.DD as DD.MM.YY."
       ]
     },
@@ -4615,10 +4629,10 @@
       "site_type": "link_only",
       "page_type": "diocese_parish_card",
       "recipe_flow": "skip",
-      "label": "Achonry diocese parish card \u2014 not a bulletin",
+      "label": "Achonry diocese parish card — not a bulletin",
       "operator_notes": [
-        "06/11/2026: achonrydiocese.org/parishes/\u2026 pages are admin/mass-times cards. Harvest marked them wrong-file.",
-        "Ballaghaderreen / Ballisodare / Bunninadden / Carracastle / Swinford: no weekly PDF found \u2014 skip until a real host posts.",
+        "06/11/2026: achonrydiocese.org/parishes/… pages are admin/mass-times cards. Harvest marked them wrong-file.",
+        "Ballaghaderreen / Ballisodare / Bunninadden / Carracastle / Swinford: no weekly PDF found — skip until a real host posts.",
         "Killasser: use mayo.ie parish-newsletters listing instead of the diocese card."
       ],
       "do_not": [
@@ -4631,13 +4645,13 @@
       "site_type": "canva_site_bulletin_image",
       "page_type": "canva_bulletin_image",
       "recipe_flow": "image_stack",
-      "label": "Canva parish site \u2014 photo of printed bulletin",
+      "label": "Canva parish site — photo of printed bulletin",
       "operator_notes": [
         "29/10/2026 Ardboe: canva.site hosts the weekly sheet as a photo (no PDF). ardboeparish.com redirects there.",
-        "Take durable img[src*=\"_assets/media\"] \u2014 skip blob: currentSrc (not re-fetchable).",
-        "Media path hash changes when they swap the photo \u2014 never pin it.",
-        "Other large photos sit beside the sheet \u2014 image_stack prefer=largest so next week still wins.",
-        "Accessibility tree may miss the image \u2014 look at the page / media assets.",
+        "Take durable img[src*=\"_assets/media\"] — skip blob: currentSrc (not re-fetchable).",
+        "Media path hash changes when they swap the photo — never pin it.",
+        "Other large photos sit beside the sheet — image_stack prefer=largest so next week still wins.",
+        "Accessibility tree may miss the image — look at the page / media assets.",
         "Will work next week only if prefer=largest still picks the sheet (not a bigger church photo)."
       ],
       "do_not": [
@@ -4654,8 +4668,8 @@
       "recipe_flow": "http_scrape",
       "label": "Irish month names in PDF filenames",
       "operator_notes": [
-        "Keep Irish as Irish. Deireadh F\u00f3mhair = October. Samhain = November.",
-        "06/11/2026 An Spid\u00e9al: L\u00e1 na Naomh Uile 1 Samhain 2026.pdf is 01/11/2026.",
+        "Keep Irish as Irish. Deireadh Fómhair = October. Samhain = November.",
+        "06/11/2026 An Spidéal: Lá na Naomh Uile 1 Samhain 2026.pdf is 01/11/2026.",
         "Put Samhain and Deireadh in href_patterns so scrape does not miss the new month."
       ],
       "do_not": [
@@ -4672,16 +4686,16 @@
       "operator_notes": [
         "Wait for widget to load, then click CLICK HERE to load Current Newsletter.",
         "Then capture the PDF download (use_captured_url). Same as Buncrana / Carndonagh.",
-        "29/10/2026 Melmount parishnews.html: Messenger click gone \u2014 page IS this week's HTML. Use html_text_bulletin print_to_pdf + skip_listing_nav. Sion Mills aliases Melmount (shared collections).",
+        "29/10/2026 Melmount parishnews.html: Messenger click gone — page IS this week's HTML. Use html_text_bulletin print_to_pdf + skip_listing_nav. Sion Mills aliases Melmount (shared collections).",
         "29/10/2026 Sion: a[href$=.pdf] fallback grabbed dead /pdf/090820.pdf (404). Text selectors only when widget is present.",
         "Ignore Gift Aid and Data Entry PDFs in the menu."
       ],
       "do_not": [
         "Do not pick admin PDFs from the widget list.",
         "Do not force Messenger click when parishnews already shows this week's HTML body.",
-        "Do not fall back to a[href$=.pdf] on the listing \u2014 dead homepage PDFs win the click.",
+        "Do not fall back to a[href$=.pdf] on the listing — dead homepage PDFs win the click.",
         "Do not click CatholicIreland Daily Readings links.",
-        "Do not harvest Melmount and Sion twice \u2014 same bulletin."
+        "Do not harvest Melmount and Sion twice — same bulletin."
       ]
     },
     "weekly_bulletin_download": {
@@ -4693,14 +4707,14 @@
       "auto_direct": true,
       "skip_goto_on_push": true,
       "operator_notes": [
-        "Homepage shows dated rows \u2014 click the cloud download on this Sunday's bulletin.",
+        "Homepage shows dated rows — click the cloud download on this Sunday's bulletin.",
         "PDF downloads automatically; trainer records the download URL.",
         "Harvester advances /Weekly-Bulletins/NNN/ by weeks since the example date.",
-        "Joomla Dropfiles widget: cloud icon is a.mod_downloadlink \u2014 clicking the icon inside still counts."
+        "Joomla Dropfiles widget: cloud icon is a.mod_downloadlink — clicking the icon inside still counts."
       ],
       "do_not": [
-        "Do not use Pick bulletin image \u2014 this is a PDF download site.",
-        "Do not stop at click-only \u2014 need a download capture step."
+        "Do not use Pick bulletin image — this is a PDF download site.",
+        "Do not stop at click-only — need a download capture step."
       ]
     },
     "wix_html": {
@@ -4710,20 +4724,20 @@
       "recipe_flow": "html_capture",
       "label": "HTML text bulletin (WordPress, Wix, or similar)",
       "operator_notes": [
-        "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
+        "Bulletin text is on the web page — not a downloadable PDF file.",
         "Use Save page as PDF on the newsletter article page.",
         "29/10/2026 Clonleigh: start on the homepage, not /category/newsletter/ (that listing lagged a week). Click top Strabane Pastoral Area Newsletter, then print_to_pdf. Publish day can be Sunday, not only Saturday.",
         "29/10/2026 Ballybrack-Killiney: start on news.html, click top Newsletter title (24th & 25th October), print_to_pdf. Do not pin last week's article URL.",
-        "29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list \u2192 click top Parish Newsletter (ArticleDetail) \u2192 print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file).",
+        "29/10/2026 Achonry-Mullinabreena: NEWS.aspx ASP.NET list → click top Parish Newsletter (ArticleDetail) → print_to_pdf. Do not pin articleid. Do not scrape achonrydiocese.org parish card (admin/wrong file).",
         "02/11/2026 City Quay: cityquayparish.com/newsletter (Squarespace). Click the top title that starts with Newsletter (All Saints 01/11/2026 proved). Skip Remembering and Reflection. print_to_pdf + skip_listing_nav. Do not pin the random post slug.",
-        "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 \u2014 set max_bulletin_pages 12 on Squarespace print_to_pdf."
+        "02/11/2026 City Quay harvest 41455376833 printed 8 pages and failed max 4 — set max_bulletin_pages 12 on Squarespace print_to_pdf."
       ],
       "do_not": [
         "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-        "Do not stop at click-only \u2014 need print_to_pdf as the final step.",
+        "Do not stop at click-only — need print_to_pdf as the final step.",
         "Do not train only on /category/newsletter/ when the homepage already shows a newer post.",
-        "Do not pin a dated /news/newsletter-\u2026 URL.",
-        "Do not pin ArticleDetail.aspx?articleid=\u2026 on ASP.NET parish news lists.",
+        "Do not pin a dated /news/newsletter-… URL.",
+        "Do not pin ArticleDetail.aspx?articleid=… on ASP.NET parish news lists.",
         "Do not print City Quay Remembering or Reflection posts as the weekly newsletter.",
         "Do not leave City Quay max_bulletin_pages at 4."
       ]
@@ -4733,18 +4747,18 @@
       "site_type": "dated_pdf_path",
       "page_type": "direct_pdf",
       "recipe_flow": "direct_download",
-      "label": "Word \u2192 PDF bulletin at /pdf/DDMMYY.pdf",
+      "label": "Word → PDF bulletin at /pdf/DDMMYY.pdf",
       "operator_notes": [
-        "Bulletin is a real PDF (often made in Microsoft Word \u2192 Print to PDF).",
-        "Tab title may say .docx or .jpg \u2014 ignore that; check the address bar ends in .pdf.",
-        "On the PDF page: tap Save this PDF \u2014 saves the full https://\u2026 address for Sunday harvest.",
-        "Or start on parishnews.html \u2192 point at this week's link \u2192 Yes \u2192 Save this PDF.",
-        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 \u2192 210626)."
+        "Bulletin is a real PDF (often made in Microsoft Word → Print to PDF).",
+        "Tab title may say .docx or .jpg — ignore that; check the address bar ends in .pdf.",
+        "On the PDF page: tap Save this PDF — saves the full https://… address for Sunday harvest.",
+        "Or start on parishnews.html → point at this week's link → Yes → Save this PDF.",
+        "Harvester rewrites DDMMYY in the URL each Sunday (e.g. 140626 → 210626)."
       ],
       "do_not": [
-        "Do not use use_page_url only \u2014 GitHub cannot read Chrome's internal PDF viewer address.",
+        "Do not use use_page_url only — GitHub cannot read Chrome's internal PDF viewer address.",
         "Do not worry if Document Properties title mentions Microsoft Word.",
-        "Do not skip a news.html page because view-source is empty \u2014 the /pdf/DDMMYY.pdf links are often JavaScript."
+        "Do not skip a news.html page because view-source is empty — the /pdf/DDMMYY.pdf links are often JavaScript."
       ]
     },
     "js_dated_pdf_list": {
@@ -4754,11 +4768,11 @@
       "recipe_flow": "direct_download",
       "label": "JS-rendered /pdf/DDMMYY.pdf list",
       "operator_notes": [
-        "Listing HTML scrape looks empty. Live DOM has Sunday, Dth Month YYYY \u2192 /pdf/DDMMYY.pdf.",
+        "Listing HTML scrape looks empty. Live DOM has Sunday, Dth Month YYYY → /pdf/DDMMYY.pdf.",
         "Save this PDF. Harvester rewrites DDMMYY each Sunday (predicted_dated_pdf).",
         "Prefer HTTP if HTTPS TLS fails (Tempo / Pobal).",
         "02/11/2026 Tubbercurry: 1st-November-2026.pdf was uploaded into /2026/10/, not /2026/11/. Keep example_url on the real upload folder or predicted_dated_pdf invents a 404 month folder.",
-        "02/11/2026 Mohill: /newsletter/ HTML archive lagged a week. wp-json/wp/v2/pages?search=newsletter already had newsletter-1st-november-2026 \u2014 use that as start_url for http_scrape_newest_html."
+        "02/11/2026 Mohill: /newsletter/ HTML archive lagged a week. wp-json/wp/v2/pages?search=newsletter already had newsletter-1st-november-2026 — use that as start_url for http_scrape_newest_html."
       ],
       "do_not": [
         "Do not skip because news.html looks empty.",
@@ -4776,8 +4790,8 @@
       "operator_notes": [
         "parishnews.htm view-source is blank. After JS, this week's newsletter is on the page.",
         "Save page as PDF with skip_listing_nav. Wait for the embed to load.",
-        "29/10/2026 Ardstraw East: Latest Parish Newsletter on parishnews.html already has this week's body; Past Newsletters list can lag. Print the page \u2014 do not click Past newest when Latest is filled.",
-        "109.228.27.39/templates/?a= is a print view \u2014 do not pin that article id."
+        "29/10/2026 Ardstraw East: Latest Parish Newsletter on parishnews.html already has this week's body; Past Newsletters list can lag. Print the page — do not click Past newest when Latest is filled.",
+        "109.228.27.39/templates/?a= is a print view — do not pin that article id."
       ],
       "do_not": [
         "Do not skip because HTTP scrape is blank.",
@@ -4792,14 +4806,14 @@
       "recipe_flow": "click_then_pdf",
       "label": "mDocs PDF bulletin table",
       "operator_notes": [
-        "mDocs WordPress plugin lists dated PDFs \u2014 newest row is usually at the top.",
+        "mDocs WordPress plugin lists dated PDFs — newest row is usually at the top.",
         "Click Download on this week's row, then capture PDF download (not Save page as PDF).",
         "Slow sites: use http:// if HTTPS certificate is expired (portstewartparish.website).",
         "Harvester waits up to 7 minutes for the table on very slow hosts."
       ],
       "do_not": [
-        "Do not use Save page as PDF \u2014 bulletins are real PDF files in the mDocs table.",
-        "Do not use https://portstewartparish.website \u2014 certificate expired; use http://."
+        "Do not use Save page as PDF — bulletins are real PDF files in the mDocs table.",
+        "Do not use https://portstewartparish.website — certificate expired; use http://."
       ]
     },
     "wp_block_file_bulletin": {
@@ -4809,12 +4823,12 @@
       "recipe_flow": "direct_download",
       "label": "WordPress permanent bulletin page (wp-block-file)",
       "operator_notes": [
-        "Permanent /parish-bulletin/ URL \u2014 PDF filename changes weekly under /wp-content/uploads/YYYY/MM/.",
+        "Permanent /parish-bulletin/ URL — PDF filename changes weekly under /wp-content/uploads/YYYY/MM/.",
         "On the bulletin page: tap the green Save bulletin PDF (from embed) button.",
-        "Use url_pattern *bulletin*.pdf \u2014 never pin a dated filename."
+        "Use url_pattern *bulletin*.pdf — never pin a dated filename."
       ],
       "do_not": [
-        "Do not train on the homepage \u2014 use the dedicated bulletin page only.",
+        "Do not train on the homepage — use the dedicated bulletin page only.",
         "Do not pin saintanthony.co.uk if the parish moved to saintanthonys.uk."
       ]
     },
@@ -4827,12 +4841,12 @@
       "auto_direct": true,
       "skip_goto_on_push": true,
       "operator_notes": [
-        "Permanent Google Drive file \u2014 parish replaces the PDF in the same link each week.",
-        "Train on drive.google.com/file/d/\u2026/view (preview page), not the instant-download URL.",
-        "Harvester downloads via drive.usercontent.google.com/download?id=\u2026 automatically."
+        "Permanent Google Drive file — parish replaces the PDF in the same link each week.",
+        "Train on drive.google.com/file/d/…/view (preview page), not the instant-download URL.",
+        "Harvester downloads via drive.usercontent.google.com/download?id=… automatically."
       ],
       "do_not": [
-        "Do not open the usercontent download link to train \u2014 the tab closes instantly.",
+        "Do not open the usercontent download link to train — the tab closes instantly.",
         "Do not add a goto step to the download URL."
       ]
     },
@@ -4841,17 +4855,17 @@
       "site_type": "joomla_dropfiles",
       "page_type": "weekly_bulletin_download",
       "recipe_flow": "click_then_download",
-      "label": "Joomla Dropfiles cloud download (.docx \u2192 PDF)",
+      "label": "Joomla Dropfiles cloud download (.docx → PDF)",
       "operator_notes": [
-        "Joomla Dropfiles \u2014 cloud \u2193 icon (a.mod_downloadlink) serves Word .docx.",
-        "Or homepage /Newsletters/NNN/ rows \u2014 newest is usually at the top (Banagher 25 Oct id 406).",
+        "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx.",
+        "Or homepage /Newsletters/NNN/ rows — newest is usually at the top (Banagher 25 Oct id 406).",
         "Click newest_dated at the top. Do not pin a June id at the bottom.",
-        "If the pretty /files/\u2026 URL is hotlink-blocked, replay retries task=frontfile.download.",
-        "Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host."
+        "If the pretty /files/… URL is hotlink-blocked, replay retries task=frontfile.download.",
+        "Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host."
       ],
       "do_not": [
         "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
-        "Do not use Pick bulletin image \u2014 this is a file download site.",
+        "Do not use Pick bulletin image — this is a file download site.",
         "Do not set bulletin_position bottom when newest Newsletter is at the top."
       ]
     },
@@ -4862,13 +4876,13 @@
       "recipe_flow": "image_stack",
       "label": "Stacked JPEG bulletin images (top N each week)",
       "operator_notes": [
-        "Bulletins are full-page images stacked on one page \u2014 newest week at the top.",
+        "Bulletins are full-page images stacked on one page — newest week at the top.",
         "Pick the first two images, or use Pick another image too after the first.",
-        "Harvester grabs the top N large images automatically each Sunday \u2014 no dated URLs."
+        "Harvester grabs the top N large images automatically each Sunday — no dated URLs."
       ],
       "do_not": [
-        "Do not hardcode one image URL \u2014 it goes stale every week.",
-        "Do not Save page as PDF \u2014 that captures every old bulletin on the page."
+        "Do not hardcode one image URL — it goes stale every week.",
+        "Do not Save page as PDF — that captures every old bulletin on the page."
       ]
     },
     "onewebmedia_pdf_list": {
@@ -4878,7 +4892,7 @@
       "recipe_flow": "click_then_pdf",
       "label": "One.com weekly PDF list (onewebmedia)",
       "operator_notes": [
-        "onewebmedia/*.pdf \u2014 newest row is usually a DDMMYYYY name or hashed S25C with dated link text.",
+        "onewebmedia/*.pdf — newest row is usually a DDMMYYYY name or hashed S25C with dated link text.",
         "If the HTTPS certificate is expired, harvest must ignore TLS errors (Playwright).",
         "Do not pin a dated or hashed filename."
       ],
@@ -4894,7 +4908,7 @@
       "recipe_flow": "click_then_pdf",
       "label": "Wix hashed PDF with dated link text",
       "operator_notes": [
-        "Wix /_files/ugd/ hashes have no date \u2014 the date is in the link text.",
+        "Wix /_files/ugd/ hashes have no date — the date is in the link text.",
         "Click newest_dated, then download. Never pin the hash.",
         "02/11/2026 Balbriggan: /bulletin lists dated posts. Open the newest Parish Newsletter post, then click the file-upload Download PDF button ([data-hook=file-upload-viewer] button). The hash is not in an <a href> on the post. Do not pin it."
       ],
@@ -4913,7 +4927,7 @@
       "label": "Weekly RTF newsletter",
       "operator_notes": [
         "Weekly file is .rtf (Word). Harvester converts it with LibreOffice.",
-        "Pick the newest dated .rtf \u2014 do not invent a PDF name."
+        "Pick the newest dated .rtf — do not invent a PDF name."
       ],
       "do_not": [
         "Do not pin a dated .rtf.",
@@ -4927,7 +4941,7 @@
       "recipe_flow": "direct_download",
       "label": "MCN camera page newsletter (not the webcam)",
       "operator_notes": [
-        "Frank 29/10/2026: MCN is a prime dig for unknown bulletins \u2014 search mcn.live Cameras by county, then open the parish Camera page.",
+        "Frank 29/10/2026: MCN is a prime dig for unknown bulletins — search mcn.live Cameras by county, then open the parish Camera page.",
         "Frank trained this: the weekly PDF sits on the mcn.live /Camera/ page (not the video stream).",
         "Harvest reads the church profile JSON, then downloads the newsletter URL. Recipe already knows where on the page.",
         "Start at the camera URL. Do not pin a dated PDF or CloudFront UUID."
@@ -4949,7 +4963,7 @@
         "Harvest uses getChannelAbout. Portaferry proved this."
       ],
       "do_not": [
-        "Do not pin /newsletter/<token>.\u2026.pdf \u2014 the token dies next week."
+        "Do not pin /newsletter/<token>.….pdf — the token dies next week."
       ]
     },
     "joomla_images_newsletter": {
@@ -4963,8 +4977,8 @@
         "31/10/2026 theparishioner proved 26-10-25.pdf and 26-11-01.pdf. Scrape the listing.",
         "The HTML article link is not the PDF.",
         "31/10/2026 onefaith newest proved file was 26-10-12.pdf. That is behind the 25/10 target.",
-        "06/11/2026: View the Newsletter still /images/newsletter/26-10-12.pdf (12/10/2026). Title October/November 2026 can lag the file \u2014 date the PDF, not the title.",
-        "Harvest once under barryroe; alias the other five OneFaith keys. http_scrape_newest_pdf \u2014 never print_to_pdf the HTML listing."
+        "06/11/2026: View the Newsletter still /images/newsletter/26-10-12.pdf (12/10/2026). Title October/November 2026 can lag the file — date the PDF, not the title.",
+        "Harvest once under barryroe; alias the other five OneFaith keys. http_scrape_newest_pdf — never print_to_pdf the HTML listing."
       ],
       "do_not": [
         "Do not pin YY-MM-DD.pdf.",
@@ -5077,13 +5091,13 @@
       "label": "Newsletter JPG on the category page",
       "operator_notes": [
         "31/10/2026 Durrow category has newsletter-25-oct-2026.jpg. Skip the resized copy.",
-        "02/11/2026 Gorey: /images/Newsletter_DDMMYY-ParishOffice.jpg is not wp-content/uploads. http_scrape_newest_images misses it \u2014 use site_type image_stack + Playwright selector img[src*='Newsletter_'].",
-        "02/11/2026 Rathdrum: flat /wp-content/uploads/Newsletter-Sunday-\u2026jpg (no /YYYY/MM/). Harvester now scores flat dated uploads and skips -726x1024-1 thumbs; keep -scaled."
+        "02/11/2026 Gorey: /images/Newsletter_DDMMYY-ParishOffice.jpg is not wp-content/uploads. http_scrape_newest_images misses it — use site_type image_stack + Playwright selector img[src*='Newsletter_'].",
+        "02/11/2026 Rathdrum: flat /wp-content/uploads/Newsletter-Sunday-…jpg (no /YYYY/MM/). Harvester now scores flat dated uploads and skips -726x1024-1 thumbs; keep -scaled."
       ],
       "do_not": [
         "Do not pin the dated filename.",
         "Do not take the 300px resized copy.",
-        "Do not leave Gorey on http_scrape_newest_images \u2014 that path never opens the browser for /images/ hosts.",
+        "Do not leave Gorey on http_scrape_newest_images — that path never opens the browser for /images/ hosts.",
         "Do not assume every WordPress bulletin image sits under /uploads/YYYY/MM/."
       ]
     },
@@ -5122,8 +5136,8 @@
       "recipe_flow": "direct_download",
       "label": "Bantry family weekly PDF, harvest once",
       "operator_notes": [
-        "One PDF covers Bantry, Caheragh, Goleen, Muintir Bh\u00e1ire, and Schull. Harvest once under bantry.",
-        "06/11/2026: caheragh/goleen/muintirbhaire were failing HTML print on /notices \u2014 set alias_of bantry + skip like schull."
+        "One PDF covers Bantry, Caheragh, Goleen, Muintir Bháire, and Schull. Harvest once under bantry.",
+        "06/11/2026: caheragh/goleen/muintirbhaire were failing HTML print on /notices — set alias_of bantry + skip like schull."
       ],
       "do_not": [
         "Do not pin the dated filename.",
@@ -5169,9 +5183,9 @@
       "recipe_flow": "direct_download",
       "label": "Mayo County Council parish-newsletters",
       "operator_notes": [
-        "Hub: https://www.mayo.ie/parish-newsletter shows many Mayo parishes with DD-MM-YYYY on each card (Frank 29/10/2026 \u2014 lots already 25-10-2026).",
+        "Hub: https://www.mayo.ie/parish-newsletter shows many Mayo parishes with DD-MM-YYYY on each card (Frank 29/10/2026 — lots already 25-10-2026).",
         "mayo.ie hosts parish PDFs (Belmullet proved 04/10/2026). Also covers Killala/Tuam/Achonry leftovers when the parish or diocese site is dead.",
-        "Date is in the link text and filename. Scrape the parish listing under /en-ie/parish-newsletters/\u2026"
+        "Date is in the link text and filename. Scrape the parish listing under /en-ie/parish-newsletters/…"
       ],
       "do_not": [
         "Do not pin the getmedia GUID.",
@@ -5186,10 +5200,10 @@
       "recipe_flow": "html_capture",
       "label": "Search AIs + dig for parish site / Drive / MCN",
       "operator_notes": [
-        "Frank 29/10/2026: use every search AI / website-finder available (Cursor WebSearch/Google and any other search agent in the chat) \u2014 not memory.",
+        "Frank 29/10/2026: use every search AI / website-finder available (Cursor WebSearch/Google and any other search agent in the chat) — not memory.",
         "Also dig mcn.live and churchmedia.tv. Read old bulletin text for printed website, Google Drive, OneDrive, Outlook/SharePoint, Dropbox links.",
         "Query: \"{parish} parish newsletter\", \"bulletin\", \"facebook\", \"mcn.live\", \"churchmedia\", \"google drive newsletter\".",
-        "Open every promising href. Facebook stays clickable only \u2014 do not scrape posts."
+        "Open every promising href. Facebook stays clickable only — do not scrape posts."
       ],
       "do_not": [
         "Do not invent a URL from memory when search can find the live host.",
@@ -5203,7 +5217,7 @@
       "site_type": "link_only",
       "page_type": "webcam_pointer",
       "recipe_flow": "html_capture",
-      "label": "churchservices.tv webcam \u2014 pointer only",
+      "label": "churchservices.tv webcam — pointer only",
       "operator_notes": [
         "Webcam first. Look on the same page for a real newsletter file.",
         "Else keep the parish website. Do not invent a PDF."
@@ -5222,12 +5236,12 @@
       "operator_notes": [
         "Cork family listing (OneFaith, West Cork, The Parishioner, OurParish, Bantry, Cathedral, Parishes Together, Kilbrittain).",
         "Point at this week's PDF on this page. Harvest the list once.",
-        "Official /parishes/Name may 404 \u2014 stay on /newsletter, /newsletters or /notices."
+        "Official /parishes/Name may 404 — stay on /newsletter, /newsletters or /notices."
       ],
       "do_not": [
         "Do not pin a dated PDF filename.",
         "Do not make a second recipe for each parish name on the same list.",
-        "Do not treat familyofparishes.ie/news as a weekly newsletter \u2014 notices only."
+        "Do not treat familyofparishes.ie/news as a weekly newsletter — notices only."
       ]
     },
     "stmantan_parish_lists": {
@@ -5235,7 +5249,7 @@
       "site_type": "http_scrape_newest_pdf",
       "page_type": "pdf_link_list",
       "recipe_flow": "direct_download",
-      "label": "stmantan.ie \u2014 one newsletter list per parish",
+      "label": "stmantan.ie — one newsletter list per parish",
       "operator_notes": [
         "10/11/2026: a shared site can have a different newsletter list per parish. Do not give one parish another parish's file.",
         "Wicklow uses /newsletters/parish/wicklow_rathnew/ and ww-news. Ashford uses /newsletters/parish/ashford_glenealy/ and af-news. Kilbride and Barndarrig uses /newsletters/parish/kbb/ and kbb-news.",
@@ -5257,25 +5271,25 @@
       "recipe_flow": "click_then_pdf",
       "label": "PDF download list (newest dated row each week)",
       "operator_notes": [
-        "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom.",
+        "This page lists bulletin PDFs — the newest is usually at the top, but some parishes put it at the bottom.",
         "Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday.",
-        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed \u2014 prefer http_scrape_newest_pdf; never pin the download URL.",
+        "29/10/2026 Baldoyle/Ballinteer: pinned 18 Oct downloads went stale while 25 Oct files were already listed — prefer http_scrape_newest_pdf; never pin the download URL.",
         "01/11/2026: keep last Sunday's file for the whole target week. The Sunday-only clock check still dropped 42 Dublin and Tuam files dated 25/10/2026. Two weeks behind stays stale. When both Sundays are listed, this Sunday still wins. A distance of 0 days was treated as missing, so last Sunday was picked instead.",
         "02/11/2026 Knocklyon: /news/weekly-newsletters/ lists Sunday rows. The PDF is /download/media/NNNN/ with no date in the path. Newest is at the top. Content-Disposition carries Sunday 1st November.pdf. Do not pin the media id.",
-        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired \u2014 ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
+        "02/11/2026 Dromod: dromodparish.ie/churches/parish-newsletter/ has Dromod-1st-November-Newsletter.pdf. Certificate expired — ignore_https_errors. Do not pin the dated name or the old Kerry diocese 4 October file.",
         "02/11/2026 Balally: open /category/parish-newsletters/ then the top balally-parish-newsletter post. PDF name is Newsletter-31st-October-1st-November.pdf under recycled /uploads/2020/06/. Later day wins. Folder year is junk.",
         "02/11/2026 Killarney: killarneyparish.com/parish-newsletter/ has Newsletter-November-2nd-2026.pdf. Do not pin. Prefer the parish site over the Kerry diocese card.",
         "10/11/2026: a bulletin dated this Sunday is kept however many pages it has. A long file with no date is not this week. A stale date is not this week."
       ],
       "do_not": [
-        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) \u2014 it breaks next week.",
+        "Do not pin a dated filename in the selector or download step (e.g. Newsletter-18th-October.pdf) — it breaks next week.",
         "Do not drop this Sunday's dated bulletin because it has many pages.",
         "Do not keep a long file with no date as this week.",
         "Do not keep a stale date as this week.",
         "Do not pick GDPR, Gift Aid, or financial statement PDFs.",
         "Do not pin /download/media/NNNN/ on Knocklyon.",
         "Do not leave Dromod on the Kerry diocese card while dromodparish.ie has a newer newsletter.",
-        "Do not scrape only Balally homepage \u2014 PDFs are on the dated posts.",
+        "Do not scrape only Balally homepage — PDFs are on the dated posts.",
         "Do not leave Killarney on a pinned Kerry diocese October file."
       ]
     }
