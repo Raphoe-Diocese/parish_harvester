@@ -1,10 +1,10 @@
-# Run tests — run 47919622092
+# Run tests — run 47921739216
 
-- Title: Diocese hero pills: one-line Christmas pill, spacing, What's on at ph…
-- Event: push · branch main · commit b3120540
-- Started: 2026-12-07T21:09:25Z · updated: 2026-12-07T21:11:45Z
+- Title: Site header bar, new logo and wordmark, Find your parish box; remove …
+- Event: push · branch main · commit 3785c9ac
+- Started: 2026-12-07T21:20:21Z · updated: 2026-12-07T21:23:13Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47919622092
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47921739216
 
 ## Jobs
 
