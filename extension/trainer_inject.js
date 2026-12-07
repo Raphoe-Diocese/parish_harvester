@@ -7,6 +7,5 @@ globalThis.PH_TRAINER_HEAVY_FILES = [
   "copilot.js",
   "toolbar_playbook.js",
   "click-chain.js",
-  "isolated.js",
   "content.js",
 ];

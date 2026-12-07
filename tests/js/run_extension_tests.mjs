@@ -10,6 +10,7 @@ import path from "path";
 import vm from "vm";
 import assert from "assert";
 import { fileURLToPath } from "url";
+import "./send_and_test_security.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -194,6 +195,33 @@ function extractHandlerTypes(src) {
   return types;
 }
 
+function testNoPageToRuntimeRelay() {
+  const read = (file) => fs.readFileSync(path.join(ROOT, "extension", file), "utf8");
+  const manifest = JSON.parse(read("manifest.json"));
+  assert.ok(manifest.content_scripts.every(({ world }) => world === "ISOLATED"));
+  for (const file of ["manifest.json", "background.js", "popup.js", "trainer_inject.js"]) {
+    assert.ok(!read(file).includes('"isolated.js"'));
+  }
+  assert.ok(!fs.existsSync(path.join(ROOT, "extension", "isolated.js")));
+  const content = read("content.js");
+  assert.ok(!content.includes("window.postMessage"));
+  assert.ok(content.includes('_safeSendMessage({ type: "crop_done"'));
+  const start = content.indexOf("  const _safeSendMessage = ");
+  const end = content.indexOf("\n  };", start) + "\n  };".length;
+  assert.ok(start >= 0 && end > start);
+  const script = "(() => { " + content.slice(start, end) + "\n_safeSendMessage(message, reply); })();";
+  const sent = [];
+  let reply;
+  const sandbox = { message: { type: "crop_done" }, reply: (value, error) => { reply = [value, error]; } };
+  vm.runInNewContext(script, sandbox);
+  assert.match(reply[1], /Refresh this tab/);
+  sandbox.chrome = { runtime: { sendMessage: (msg, cb) => { sent.push(msg.type); cb({ ok: true }); } } };
+  vm.runInNewContext(script, sandbox);
+  assert.deepStrictEqual(sent, ["crop_done"]);
+  assert.strictEqual(reply[0].ok, true);
+  assert.strictEqual(reply[1], null);
+}
+
 function testMessageHandlers() {
   const content = fs.readFileSync(path.join(ROOT, "extension", "content.js"), "utf8");
   const sidepanel = fs.readFileSync(path.join(ROOT, "extension", "sidepanel.js"), "utf8");
@@ -358,6 +386,7 @@ async function testPushKeepsListingStartUrl() {
 
 async function main() {
   testMessageHandlers();
+  testNoPageToRuntimeRelay();
   await testPollHarvestUntilDone();
   await testPushKeepsEngineRecipe();
   await testPushKeepsListingStartUrl();

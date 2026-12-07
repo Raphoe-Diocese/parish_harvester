@@ -171,6 +171,13 @@
     return Boolean(a && b && a === b);
   };
   let _refreshParishPushForm = null;
+  const _sendAndTestByToolbar = new WeakMap();
+
+  const _invokeSendAndTest = (action) => {
+    if (!action?.button.isConnected || action.button.disabled) return false;
+    void action.run();
+    return true;
+  };
   const _storageGet = (keys) =>
     new Promise((resolve) => {
       if (typeof chrome === "undefined" || !chrome.storage) {
@@ -789,12 +796,8 @@
     };
   };
 
-  // ── Safe message bridge ───────────────────────────────────────────────────
-  // content.js now runs in the ISOLATED world so chrome.runtime is always
-  // available.  _safeSendMessage uses the direct API and falls back to the
-  // window.postMessage ↔ isolated.js bridge only if chrome.runtime becomes
-  // unavailable (e.g. after an extension reload mid-session).
-  // callback(response, errorString) — errorString is non-null on failure.
+  // Use only the isolated extension runtime. A reloaded extension must
+  // never turn the page window into a relay for privileged messages.
   const _safeSendMessage = (message, callback) => {
     const pushRecipe = message?.type === "push_recipe";
     const TIMEOUT_MS = pushRecipe ? 45000 : 15000;
@@ -827,36 +830,11 @@
         });
         return;
       } catch (_directErr) {
-        // Fall through to bridge
+        // The extension context was invalidated; ask the user to reload.
       }
     }
 
-    // ── Bridge path via isolated.js ──────────────────────────────────────
-    const reqId = `ph-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    let settled = false;
-    let timer = null;
-
-    const onResponse = (event) => {
-      if (event.source !== window) return;
-      if (event.data?.direction !== "from-isolated-response") return;
-      if (event.data?.reqId !== reqId) return;
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      window.removeEventListener("message", onResponse);
-      callback(event.data.response || null, event.data.error || null);
-    };
-
-    window.addEventListener("message", onResponse);
-
-    timer = setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      window.removeEventListener("message", onResponse);
-      callback(null, "Extension bridge timed out. Reload the page and try again. If the problem persists, check that your GitHub PAT is saved in Settings.");
-    }, TIMEOUT_MS);
-
-    window.postMessage({ direction: "from-main", reqId, message }, "*");
+    callback(null, "Parish Trainer was reloaded. Refresh this tab and try again.");
   };
 
   // ── Parish key / name inference from URL ─────────────────────────────────
@@ -3530,10 +3508,9 @@
       }
       addSessionStep("crop", "✂️ Crop recorded");
     }
-    window.postMessage(
-      { direction: "from-main", message: { type: "crop_done", ...payload } },
-      "*"
-    );
+    _safeSendMessage({ type: "crop_done", ...payload }, (_response, error) => {
+      if (error) console.warn("Parish Trainer: could not notify the crop result:", error);
+    });
   };
 
   const removeCropOverlay = () => {
@@ -8429,7 +8406,7 @@
         }
       };
 
-      pushBtn.addEventListener("click", async () => {
+      const _runSendAndTest = async () => {
         const pageUrl = _pageUrlForParishDetection();
 
         let storageData = {};
@@ -9021,6 +8998,11 @@
           }
         };
         void _runFastPush();
+      };
+      const sendAndTest = { button: pushBtn, run: _runSendAndTest };
+      _sendAndTestByToolbar.set(bar, sendAndTest);
+      pushBtn.addEventListener("click", (event) => {
+        if (event.isTrusted) _invokeSendAndTest(sendAndTest);
       });
       const longBulletinRow = document.createElement("label");
       longBulletinRow.style.cssText =
@@ -9294,15 +9276,16 @@
     }
     if (message.type === "ph_send_and_test") {
       try {
-        _ensureToolbar(true);
-        const btn = document.getElementById("ph-send-and-test-btn");
-        if (!btn) {
+        const bar = _ensureToolbar(true);
+        // Chrome runtime requests use the extension-owned callback, not a
+        // synthetic click on a DOM node supplied by the page.
+        const action = bar && _sendAndTestByToolbar.get(bar);
+        if (!_invokeSendAndTest(action)) {
           return {
             ok: false,
             reason: "Send & test is on the parish page toolbar. Open the site, record the bulletin, then tap Send & test.",
           };
         }
-        btn.click();
         return { ok: true, reason: "Send & test started on this page." };
       } catch (err) {
         return { ok: false, reason: String(err) };
@@ -9749,13 +9732,11 @@
     return { ok: false, reason: "Unknown copilot action." };
   };
 
+  // The local Playwright trainer only needs to make the toolbar visible.
+  // Never send page-world messages through the extension's action dispatcher.
   window.addEventListener("message", (event) => {
-    if (event.source !== window) return;
-    if (!event.data || event.data.direction !== "from-isolated") return;
-    // Ignore chrome runtime messages mirrored through postMessage — bridge_boot handles those.
-    const mirroredType = event.data.message?.type;
-    if (mirroredType && mirroredType !== "mark_element") return;
-    _handleIncomingMessage(event.data.message);
+    if (event.source !== window || event.data?.direction !== "from-isolated") return;
+    if (event.data?.message?.type === "toggle_toolbar") _ensureToolbar(true);
   });
 
   const _phBridgeDispatch = (message, sendResponse) => {
