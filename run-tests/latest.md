@@ -1,15 +1,15 @@
-# Run tests — run 47889290289
+# Run tests — run 47889663577
 
-- Title: fetch-check: pdftext St Malachy bulletin.pdf
-- Event: push · branch main · commit cef42f1a
-- Started: 2026-12-07T18:19:37Z · updated: 2026-12-07T18:22:02Z
+- Title: fetch-check: limerick cathedral homepage grep
+- Event: push · branch main · commit 11bb49f8
+- Started: 2026-12-07T18:21:30Z · updated: 2026-12-07T18:23:29Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47889290289
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47889663577
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
