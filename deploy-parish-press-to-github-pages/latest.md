@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47815827947
+# Deploy Parish Press to GitHub Pages — run 47829197867
 
-- Title: Keep church names and dates attached in Christmas Mass tables
-- Event: push · branch main · commit eab0f2bf
-- Started: 2026-12-07T12:01:32Z · updated: 2026-12-07T12:03:23Z
+- Title: Accept old Word .doc newsletters in uploads, email-in and the upload …
+- Event: push · branch main · commit 2aead076
+- Started: 2026-12-07T13:18:51Z · updated: 2026-12-07T13:21:13Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47815827947
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47829197867
 
 ## Jobs
 
