@@ -1,10 +1,10 @@
-# Run tests — run 47868288271
+# Run tests — run 47869078000
 
-- Title: Weekly reader email: Readers.gs, unsubscribe/confirm page, sign-up bo…
-- Event: push · branch main · commit 383f8ac7
-- Started: 2026-12-07T16:35:15Z · updated: 2026-12-07T16:37:44Z
+- Title: Handover log: hero photos live; reader email built, waiting for Frank…
+- Event: push · branch main · commit 034ab69e
+- Started: 2026-12-07T16:39:03Z · updated: 2026-12-07T16:41:32Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47868288271
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47869078000
 
 ## Jobs
 
