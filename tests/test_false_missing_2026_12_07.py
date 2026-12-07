@@ -146,3 +146,15 @@ def test_far_future_heading_is_not_an_issue_date(tmp_path):
     doc.save(pdf)
     fields = _bulletin_date_fields("https://x.ie/_files/ugd/01788d_4a19.pdf", pdf_path=pdf, target=TARGET)
     assert fields.get("bulletin_date") != "2027-02-13"
+
+
+def test_body_heading_ignores_event_months_ahead(tmp_path):
+    import fitz
+    pdf = tmp_path / "d.pdf"
+    doc = fitz.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), "Sunday 6th December 2026", fontsize=14)
+    page.insert_text((72, 120), "Saturday 13th February 2027", fontsize=14)
+    doc.save(pdf)
+    verdict = bf.pdf_body_heading_verdict(pdf, TARGET)
+    assert verdict is None or verdict.extracted_date != date(2027, 2, 13)

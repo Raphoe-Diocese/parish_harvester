@@ -1310,7 +1310,10 @@ def pdf_body_heading_verdict(
     text = read_pdf_text_head(path)
     if not text.strip():
         return None
-    dates = heading_dates_in_text(text)
+    # 07/12/2026 Dunboyne: a "13 February 2027" event heading was the newest
+    # date, so the 06/12 paper was refused as next year's. A heading weeks
+    # after the harvest Sunday is a notice, not the issue date.
+    dates = [d for d in heading_dates_in_text(text) if d <= target + timedelta(days=14)]
     if dates:
         newest = max(dates)
         corrected = printed_year_typo_date(newest, target, url=url, text=text)
