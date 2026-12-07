@@ -1,18 +1,16 @@
-# Run tests — run 47941234332
+# Run tests — run 47941631509
 
-- Title: Honest parish groups on all diocese pages, Advent wreath, phone fixes…
-- Event: push · branch main · commit cb4ef459
-- Started: 2026-12-07T23:07:45Z · updated: 2026-12-07T23:10:25Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47941234332
+- Title: Cite matching OCR on parish pages with a temporary highlight and orig…
+- Event: push · branch main · commit 32875f38
+- Started: 2026-12-07T23:10:08Z · updated: 2026-12-07T23:12:53Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47941631509
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47941234332) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47941631509) for details.
