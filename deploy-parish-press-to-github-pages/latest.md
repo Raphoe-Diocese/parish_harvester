@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47888309945
+# Deploy Parish Press to GitHub Pages — run 47898628052
 
-- Title: Handover: weekly email ON from 13/12 17:00; back link on photo live
-- Event: push · branch main · commit 9188e04e
-- Started: 2026-12-07T18:14:42Z · updated: 2026-12-07T18:16:56Z
+- Title: January 2027 outreach trial list (Raphoe, Derry, Down and Connor): li…
+- Event: push · branch main · commit 202b1b34
+- Started: 2026-12-07T19:07:19Z · updated: 2026-12-07T19:09:05Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47888309945
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47898628052
 
 ## Jobs
 
