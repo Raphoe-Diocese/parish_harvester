@@ -2149,7 +2149,10 @@ def render_bulletin_viewer_shell(
     }}
     .meta {{ color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }}
     /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body {{ overflow-x: hidden; }}
     .header.has-hero {{
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
       position: relative;
       overflow: hidden;
       border: 0;
@@ -2177,7 +2180,7 @@ def render_bulletin_viewer_shell(
       border-radius: 4px;
     }}
     .hero-text {{ color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }}
-    .hero-credit {{ color: rgba(255, 255, 255, 0.72); font-size: 0.68rem; margin: 14px 0 0; }}
+    .hero-credit {{ color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }}
     .stale-note {{
       color: #7a3b00;
       font-size: 1rem;
@@ -2609,7 +2612,6 @@ def render_bulletin_viewer_shell(
       {f'<p class="stale-note">{html.escape(stale_note)}</p>' if stale_note else ""}
       <p class="meta">{html.escape(meta_line)}</p>
       <a class="download-link-top pdf-force-download" href="{html.escape(pdf_download_href, quote=True)}" download="{html.escape(pdf_download_filename(pdf_download_href), quote=True)}">Download PDF</a>
-      {hero_credit_html}
     </header>
     {intro_html}
 
@@ -2932,6 +2934,7 @@ def render_bulletin_viewer_shell(
     {az_jump_js()}
   </script>
   <script type="application/json" id="parish-page-index">{page_index_json}</script>
+  {hero_credit_html}
   {scroll_top_html()}
 </body>
 </html>

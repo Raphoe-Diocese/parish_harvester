@@ -50,7 +50,7 @@ assert.ok(!/hard feelings/i.test(relaunch.text + relaunch.html));
 const weekly = ctx.weeklyEmail_(reader, '13/12/2026');
 assert.ok(weekly.subject.includes('13/12/2026'));
 assert.ok(weekly.html.includes('utm_campaign=raphoe-2026-12-13'));
-assert.ok(!weekly.html.includes('upload.wikimedia.org'), 'weekly email stays light (no photo)');
+assert.ok(weekly.html.includes('upload.wikimedia.org') && weekly.html.includes('CC BY-SA 4.0'), 'weekly email shows the cathedral with its credit');
 const confirm = ctx.confirmEmail_(reader);
 assert.ok(confirm.transactional && confirm.html.includes('/email/#confirm=tok_'));
 assert.ok(!confirm.html.includes('#unsub='));

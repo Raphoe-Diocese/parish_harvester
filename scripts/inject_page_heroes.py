@@ -20,7 +20,8 @@ sys.path.insert(0, str(ROOT))
 from harvester.hero_images import HeroImage, diocese_hero, parish_hero  # noqa: E402
 
 CSS = """<style id="pp-hero-css">
-.header.has-hero{position:relative;overflow:hidden;border:0;background-color:#14524f;background-size:cover;background-repeat:no-repeat;padding:clamp(70px,14vw,150px) 20px 22px;color:#fff}
+html,body{overflow-x:hidden}
+.header.has-hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;overflow:hidden;border:0;background-color:#14524f;background-size:cover;background-repeat:no-repeat;padding:clamp(70px,14vw,150px) 20px 22px;color:#fff}
 .header.has-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,38,36,.30) 0%,rgba(8,38,36,.62) 45%,rgba(8,38,36,.86) 100%)}
 .header.has-hero>*{position:relative}
 .header.has-hero .diocese-label{color:#cfe8e6}
@@ -29,15 +30,37 @@ CSS = """<style id="pp-hero-css">
 .header.has-hero .stale-note{color:#ffd89a}
 .header.has-hero .download-link-top{background:#fff;color:#14524f;padding:8px 18px;border-radius:4px}
 .hero-text{color:#eef8f7;font-size:1.05rem;margin:0 auto 10px;max-width:40rem}
-.hero-credit{color:rgba(255,255,255,.72);font-size:.68rem;margin:14px 0 0}
+.hero-credit{color:#6b7686;font-size:.72rem;text-align:center;max-width:960px;margin:8px auto 22px;padding:0 18px}
 </style>"""
 
 _HEADER_RE = re.compile(r'<header class="header">(.*?)</header>', re.DOTALL)
 _H1_RE = re.compile(r"<h1>(.*?)</h1>", re.DOTALL)
 
 
+_CREDIT_IN_HEADER_RE = re.compile(r'\s*<p class="hero-credit">.*?</p>', re.DOTALL)
+
+
+def tidy_existing_hero(page: str) -> str:
+    """Pages built with the first hero layout: photo credit off the photo, full-width CSS."""
+    start = page.find('<header class="header has-hero"')
+    if start < 0:
+        return page
+    end = page.find("</header>", start)
+    header = page[start:end]
+    credit = _CREDIT_IN_HEADER_RE.search(header)
+    if credit:
+        foot = credit.group(0).strip() + "\n"
+        page = page[:start] + header.replace(credit.group(0), "", 1) + page[end:]
+        page = page[::-1].replace("</body>"[::-1], (foot + "</body>")[::-1], 1)[::-1]
+    if 'id="pp-hero-css"' not in page:
+        page = page.replace("</head>", CSS + "\n</head>", 1)
+    return page
+
+
 def add_hero(page: str, hero: HeroImage | None, text: str) -> str:
-    if hero is None or not hero.credit or 'class="header has-hero"' in page:
+    if 'class="header has-hero"' in page:
+        return tidy_existing_hero(page)
+    if hero is None or not hero.credit:
         return page
     match = _HEADER_RE.search(page)
     if not match:
@@ -47,12 +70,15 @@ def add_hero(page: str, hero: HeroImage | None, text: str) -> str:
     inner = match.group(1)
     inner = _H1_RE.sub(lambda m: m.group(0) + f'\n      <p class="hero-text">{html.escape(text)}</p>', inner, count=1)
     credit = " — ".join(b for b in (hero.place, hero.credit) if b)
-    inner = inner.rstrip() + f'\n      <p class="hero-credit">{html.escape(credit)}</p>\n    '
+    inner = inner.rstrip() + "\n    "
     header = (
         f'<header class="header has-hero" style="background-image:url(\'{html.escape(url, quote=True)}\');'
         f'background-position:{pos};">{inner}</header>'
     )
     page = page[: match.start()] + header + page[match.end():]
+    # The photo licence asks for a credit; it goes at the foot of the page, not on the photo.
+    foot = f'<p class="hero-credit">{html.escape(credit)}</p>\n'
+    page = page[::-1].replace("</body>"[::-1], (foot + "</body>")[::-1], 1)[::-1]
     return page.replace("</head>", CSS + "\n</head>", 1)
 
 

@@ -27,7 +27,12 @@ var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwXlNQQiaey6t9q6Auppb
 var UNSUB_MAILTO = 'bulletins+unsubscribe@parishpress.ie';
 var READER_HEADERS = ['Email', 'Diocese', 'Status', 'Token', 'Added', 'Confirmed', 'Unsubscribed', 'Source', 'Last sent'];
 var READER_DIOCESES = {  // dioceses whose readers get the weekly email; add one at a time
-  raphoe: { name: 'Raphoe', page: 'dioceses/raphoe/' }
+  raphoe: {
+    name: 'Raphoe', page: 'dioceses/raphoe/',
+    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg',
+    place: 'Cathedral of St Eunan and St Columba, Letterkenny',
+    credit: 'Dieglop / Wikimedia Commons / CC BY-SA 4.0'
+  }
 };
 var SEND_HOURS = [17, 18, 19, 20, 21];   // Sunday, Irish time: send at the first hour the page is ready
 var MAX_SENDS_PER_DAY = 1400;             // Workspace allows 2,000 a day for the whole account
@@ -247,7 +252,8 @@ function readerLinks_(reader, campaign) {
     page: SITE + '/' + d.page + '?' + utm,
     home: SITE + '/?' + utm,
     unsub: READER_PAGE + '#unsub=' + encodeURIComponent(reader.token),
-    dioceseName: d.name
+    dioceseName: d.name,
+    diocese: d
   };
 }
 
@@ -292,7 +298,7 @@ function weeklyEmail_(reader, sunday) {
       button: { text: 'Read this week\'s newsletters', href: L.page },
       afterHtml: '',
       links: L,
-      photo: false
+      photo: true
     })
   };
 }
@@ -323,8 +329,10 @@ function footerText_() {
 }
 
 function emailHtml_(o) {
-  var photo = o.photo ? '<tr><td style="padding:0;"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg" width="600" alt="Cathedral of St Eunan and St Columba, Letterkenny" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>' : '';
-  var credit = o.photo ? '<br><span style="color:#8a9796;">Photo: Cathedral of St Eunan and St Columba, Letterkenny — Dieglop / Wikimedia Commons / CC BY-SA 4.0</span>' : '';
+  var d = o.links.diocese || {};
+  var showPhoto = o.photo && d.photo;
+  var photo = showPhoto ? '<tr><td style="padding:0;"><img src="' + esc_(d.photo) + '" width="600" alt="' + esc_(d.place) + '" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>' : '';
+  var credit = showPhoto ? '<br><span style="color:#8a9796;">Photo: ' + esc_(d.place) + ' — ' + esc_(d.credit) + '</span>' : '';
   var unsub = o.noUnsub ? '' : '<a href="' + esc_(o.links.unsub) + '" style="color:#1a6b6b;">Unsubscribe</a> · ';
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>' +
     '<body style="margin:0;padding:0;background:#eef4f3;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef4f3;"><tr><td align="center" style="padding:24px 12px;">' +
