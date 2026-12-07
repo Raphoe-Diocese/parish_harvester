@@ -1,15 +1,15 @@
-# Run tests — run 47914016732
+# Run tests — run 47914309265
 
-- Title: Plain wording: parish newsletters instead of mega/collated bulletin; …
-- Event: push · branch main · commit 3d938a45
-- Started: 2026-12-07T20:40:01Z · updated: 2026-12-07T20:41:43Z
+- Title: fetch-check: raw smoth
+- Event: push · branch main · commit 657b4465
+- Started: 2026-12-07T20:41:31Z · updated: 2026-12-07T20:44:10Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47914016732
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47914309265
 
 ## Jobs
 
 - test: cancelled
-    - step 'Install dependencies': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
