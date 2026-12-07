@@ -1,10 +1,10 @@
-# Run tests — run 47945060646
+# Run tests — run 47945771357
 
-- Title: Fix Blaris empty boxes; tidy parish PDFs (blank/filler pages, advert …
-- Event: push · branch main · commit f0bec035
-- Started: 2026-12-07T23:30:44Z · updated: 2026-12-07T23:32:27Z
+- Title: Docs: redeploy nudge
+- Event: push · branch main · commit fb506bc4
+- Started: 2026-12-07T23:35:05Z · updated: 2026-12-07T23:37:06Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47945060646
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47945771357
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47945060646) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47945771357) for details.
