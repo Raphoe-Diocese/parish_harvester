@@ -1,14 +1,20 @@
+/* Source links give a six-second reading cue without changing the bulletin. */
 [id^="pp-source-"] { scroll-margin-block: 4rem; }
-[id^="pp-source-"]:target {
-  outline: 2px solid #97743c;
+[id^="pp-source-"]:target:not(:has(mark.pp-source-quote)) {
+  outline: 2px solid transparent;
   outline-offset: 3px;
   border-radius: .2rem;
-  background: #fff7dc;
-  color: #281c08;
+  animation: pp-source-paragraph-cue 6s steps(1, end);
 }
 mark.pp-source-quote {
-  background: #ffdc72;
-  color: #281c08;
+  background: transparent;
+  color: inherit;
   border-radius: .13em;
-  font-weight: 650;
+  animation: pp-source-quote-cue 6s steps(1, end);
+}
+@keyframes pp-source-paragraph-cue {
+  from { outline-color: #97743c; background: #fff7dc; color: #281c08; }
+}
+@keyframes pp-source-quote-cue {
+  from { background: #ffdc72; color: #281c08; }
 }
