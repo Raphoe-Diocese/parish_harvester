@@ -1,10 +1,10 @@
-# Run tests — run 47898901039
+# Run tests — run 47903157434
 
-- Title: Every parish gets a page: holding pages for parishes without a newsle…
-- Event: push · branch main · commit 92fd602c
-- Started: 2026-12-07T19:08:40Z · updated: 2026-12-07T19:11:15Z
+- Title: Share button: blue with share arrow and app icons; GAMEPLAN: getting …
+- Event: push · branch main · commit 3fc0bb42
+- Started: 2026-12-07T19:46:07Z · updated: 2026-12-07T19:48:36Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47898901039
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47903157434
 
 ## Jobs
 
