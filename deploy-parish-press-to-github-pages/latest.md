@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47739642815
+# Deploy Parish Press to GitHub Pages — run 47815827947
 
-- Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_run · branch main · commit b8a92e30
-- Started: 2026-12-07T03:02:51Z · updated: 2026-12-07T03:06:03Z
+- Title: Keep church names and dates attached in Christmas Mass tables
+- Event: push · branch main · commit eab0f2bf
+- Started: 2026-12-07T12:01:32Z · updated: 2026-12-07T12:03:23Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47739642815
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47815827947
 
 ## Jobs
 
@@ -12,4 +12,4 @@
 
 ## Warnings and errors (1)
 
-- **warning**: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/deploy-pages@v4, actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+- **warning**: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/deploy-pages@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
