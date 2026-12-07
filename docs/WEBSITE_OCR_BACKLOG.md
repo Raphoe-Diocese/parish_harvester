@@ -10,7 +10,7 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 ## Hero photos on diocese and parish pages (Frank 2026-12-07)
 
-- [ ] 2026-12-07 · Cathedral photo + short text behind the title on every diocese page; parish pages show their own church when listed in `parishes/parish_hero_images.json`, else the diocese cathedral. Credit line on the photo (CC licences). Generator: `render_bulletin_viewer_shell(hero_*)` via `harvester/hero_images.py`; existing pages via deploy step `scripts/inject_page_heroes.py`. **Not live yet** — check https://www.parishpress.ie/dioceses/raphoe/ and a parish page after Pages deploys, on phone width too.
+- [ ] 2026-12-07 · Cathedral photo + short text behind the title on every diocese page; parish pages show their own church when listed in `parishes/parish_hero_images.json`, else the diocese cathedral. Credit line on the photo (CC licences). Generator: `render_bulletin_viewer_shell(hero_*)` via `harvester/hero_images.py`; existing pages via deploy step `scripts/inject_page_heroes.py` (run 47865240495: 26 diocese + 640 parish pages; Pages upload then failed on GitHub's side, redeployed). **Not live yet** — check https://www.parishpress.ie/dioceses/raphoe/ and a parish page after Pages deploys, on phone width too.
 
 ## Christmas Mass timetables (2026-12-07)
 
