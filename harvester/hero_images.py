@@ -1,7 +1,7 @@
 """Hero photos for diocese and parish pages (Frank, 07/12/2026).
 
 Diocese pages use that diocese's cathedral photo, the same licensed
-Wikimedia Commons image as its homepage slide (``site_builder.HERO_SLIDES``).
+Wikimedia Commons image as its homepage slide (``hero_slides.HERO_SLIDES``).
 A parish page uses its own church photo when one is listed in
 ``parishes/parish_hero_images.json``; otherwise its diocese's cathedral.
 
@@ -44,7 +44,7 @@ def _slug(diocese_key: str) -> str:
 
 def diocese_hero(diocese_key: str) -> HeroImage | None:
     """The diocese's cathedral photo, or None when it has none."""
-    from harvester.site_builder import HERO_SLIDES  # late import: site_builder imports ocr pages
+    from harvester.hero_slides import HERO_SLIDES
 
     slug = _slug(diocese_key)
     for slide in HERO_SLIDES:
