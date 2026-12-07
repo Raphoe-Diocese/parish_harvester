@@ -10,7 +10,7 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 ## Weekly-email sign-up box + /email/ page (Frank 2026-12-07)
 
-- [ ] 2026-12-07 · Raphoe page gets the sign-up box (deploy step `scripts/inject_signup_box.py`); `/email/` handles confirm/unsubscribe links. Check live: box under the photo on parishpress.ie/dioceses/raphoe/, phone width; /email/ shows the plain message without a link.
+- [x] 2026-12-07 · **Live-proved 07/12/2026 17:00** (deploy 47872104487): box under the photo on parishpress.ie/dioceses/raphoe/ at phone width; test with an existing reader answered "already on the list" (no email). Raphoe page gets the sign-up box (deploy step `scripts/inject_signup_box.py`); `/email/` handles confirm/unsubscribe links. Was: box under the photo on parishpress.ie/dioceses/raphoe/, phone width; /email/ shows the plain message without a link.
 
 ## Hero photos on diocese and parish pages (Frank 2026-12-07)
 
