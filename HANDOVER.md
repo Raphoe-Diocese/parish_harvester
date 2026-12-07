@@ -301,6 +301,24 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 02:00 — arrival days, mid-week pickups, 2–3-week-stale audit (Frank)
+
+- **Late pickup now runs Tue–Fri 09:30 + 15:30** (was Sun evening + Mon only). The scanner already ran 4x daily;
+  parishes posting Tue–Fri were published only the next Sunday, by then "last week's".
+- **Arrival days:** `harvester/arrivals.py` + `parishes/arrival_log.json` (first sighting per parish per Sunday,
+  recorded by `write_parish_status`; clash-merge keeps the earliest in `mega_pdf_git.merge_arrival_logs`; added to
+  harvest.yml git add). Stale parish pages add "This parish usually posts its newsletter by <day>." when late in
+  2+ recent weeks. Seeded from git history 22/11–06/12: Randalstown (Tue), Armagh, Clonegal (Wed), Portstewart (Thu).
+  History before 21/11 isn't in git; the log will sharpen weekly (esp. now pickups run Tue–Fri).
+- **2–3-week-stale audit (17):** genuinely late on their own sites — Abbeyfeale, Ardagh-Carrigkerry (22/11),
+  Cloyne (29/11), Laragh (22/11), Cabinteely, St Oliver Plunkett (15/11), Gorey (Newsletter_221126.jpg),
+  Greenhills (22/11), Clontuskert (diocese card). Iona Road = monthly "Parish Link" (not weekly). Unresolved (no
+  files visible, WP media API off): Kinsale, Dromod, St Malachy's, Ballinlough, Tralee (Kerry page), Limerick
+  cathedral (pinned fileID).
+- A background agent is fixing **false "missing"** (Raphoe first: e.g. Kincasslagh dated 12/12 = likely a two-week
+  6 & 13 Dec bulletin), then all dioceses — see its own entry.
+- Frank: use smaller models (Sonnet/Haiku) for helper agents unless the job needs the big one.
+
 ### 06/12/2026 23:20 — ChurchMedia + MCN website sweeps (Frank)
 
 - `churchmedia_sweep.py` and `mcn_sweep.py` now also record each channel/church's own website (`WEB` lines).
