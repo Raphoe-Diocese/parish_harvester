@@ -201,6 +201,24 @@ def main() -> int:
             for h in hits[:400]:
                 print(f"- {h}")
         return 0
+    m_hgrep = re.search(r"^mode:\s*hgrep\s+(.+)$", text, re.M)
+    if m_hgrep:
+        # Like 'grep' but fetched with the harvester's own tolerant GET
+        # (replay._fetch_bytes_with_retries) -- for sites probe.fetch gets 403 from.
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from harvester import replay as _rp
+        pat = re.compile(m_hgrep.group(1).strip(), re.I)
+        for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
+            got = _rp._fetch_bytes_with_retries(url, max_attempts=3, per_attempt_timeout_s=25.0, total_budget_s=60.0)
+            raw = (got[0] if got else b"").decode("utf-8", "replace").replace("\\/", "/")
+            hits = []
+            for m in pat.finditer(raw):
+                frag = re.sub(r"<[^>]+>", " ", raw[max(0, m.start() - 160): m.end() + 160])
+                hits.append(re.sub(r"\s+", " ", frag).strip())
+            print(f"### {url} - {len(raw)} chars, {len(hits)} matches")
+            for h in hits[:300]:
+                print(f"- {h}")
+        return 0
     m_raw = re.search(r"^mode:\s*raw\s+(.+)$", text, re.M)
     if m_raw:
         # Raw HTML (tags kept) around each match — for working out a page's
