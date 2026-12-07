@@ -6,12 +6,12 @@
   "start_url": "https://kilmoveeparish.org/newsletter/",
   "site_type": "wp_json_newest_media",
   "href_patterns": [
-    "Parish-Newsletter.pdf"
+    "-20"
   ],
   "max_bulletin_pages": 16,
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-11-20",
+  "recorded_date": "2026-12-07",
   "steps": [
     {
       "action": "goto",
@@ -20,12 +20,14 @@
   ],
   "operator_notes": [
     "20/11/2026: failed harvest report exposes expected real bulletin https://kilmoveeparish.org/wp-content/uploads/2026/11/15-November-2026-Parish-Newsletter.pdf, but harvester selected unrelated 2019 Consent-Form-GDPR PDF from old mayo.ie scrape. Switch to Kilmovee's own WordPress media API and match only 'Parish-Newsletter.pdf', excluding admin PDFs. Live run not yet verified.",
-    "Do not pin 15 November URL; media discovery should select newest date-matched parish PDF."
+    "Do not pin 15 November URL; media discovery should select newest date-matched parish PDF.",
+    "07/12/2026: media library (wp-json) newest files are 29th-November-2026.pdf, Newsletter-22nd-November-2026-1.pdf, 15th-November-2026.pdf ... Since October the parish names files 'Nth-Month-2026.pdf' (no 'Parish-Newsletter'), so the old pattern 'Parish-Newsletter.pdf' only matched September and the replay returned 20-September. Pattern is now '-20' (any dated filename); admin PDFs stay excluded by href_skip_patterns. The 6-December-2026-Parish-Newsletter.pdf URL in status was a prediction; it was not fetchable on 07/12."
   ],
   "do_not": [
     "Do not use mayo.ie archive when it returns unrelated or older attachments.",
     "Do not accept GDPR consent, standing order, donation or other admin PDF.",
-    "Do not claim success without confirming selected PDF masthead date."
+    "Do not claim success without confirming selected PDF masthead date.",
+    "Do not narrow href_patterns back to Parish-Newsletter.pdf - the parish dropped that suffix in October."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
