@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -222,9 +223,9 @@ def test_each_displayed_time_links_straight_to_its_ocr_paragraph(tmp_path):
     assert '<p id="pp-source-4">Advent reconciliation service at 5pm.' in source
     for target in ("christmas/index.html", "christmas/achonry/index.html"):
         table = (site / target).read_text()
-        assert 'ballyroan-ocr.html#pp-source-2">Source text' in table
-        assert 'ballyroan-ocr.html#pp-source-3">Source text' in table
-        assert 'ballyroan-ocr.html#pp-source-4">Check source text' in table
+        assert re.search(r'ballyroan-ocr\.html\?find=[^"]+#pp-source-2">Source text', table)
+        assert re.search(r'ballyroan-ocr\.html\?find=[^"]+#pp-source-3">Source text', table)
+        assert re.search(r'ballyroan-ocr\.html\?find=[^"]+#pp-source-4">Check source text', table)
     mod.build_christmas(site, status, date(2026, 12, 7))
     assert ocr.read_text() == source
 
@@ -262,3 +263,25 @@ def test_day_first_churches_continue_across_paragraphs():
 def test_school_belongs_to_following_carol_notice_not_mass_venue():
     schedule = "<p>Christmas Day – 25th December Dunboe – 9.30am St Johns 11.00am St John’s Primary School – Carol Service.</p>"
     assert mod.christmas_mass_times(schedule)["day"] == ["Dunboe – 9.30am St Johns 11.00am"]
+
+def test_derriaghy_source_highlight_includes_both_printed_vigil_clocks(tmp_path):
+    from urllib.parse import parse_qs, urlsplit
+
+    listing = "Vigil Mass St. Anne's 5:00pm, St. Colman's 7:30pm"
+    source = "<html><head></head><body><p>Christmas Mass times, " + listing + ", Christmas Day Mass 9:30pm.</p></body></html>"
+    path = tmp_path / "derriaghy-ocr.html"
+    path.write_text(source)
+    records = mod._source_records(path, source)
+    url = urlsplit(mod._source_link("/parishes/example/derriaghy-ocr.html", records, listing, "eve"))
+    assert url.fragment == "pp-source-1"
+    assert parse_qs(url.query)["find"] == [listing]
+    assert "parish-source-highlight.js" in path.read_text()
+    assert "parish-source-highlight.css" in path.read_text()
+
+
+def test_noncontiguous_listing_cites_original_venue_and_time_not_reconstructed_text():
+    source = "St Joseph's Church, Rathmullan: Christmas Eve: 4:00pm & 8:00pm. St Peter's Church, Milford: Christmas Eve: 4:00pm & 8:00pm."
+    listed = "St Peter’s Church, Milford: 4:00pm & 8:00pm"
+    assert mod._printed_excerpt(source, listed, "St Peter's Church") == (
+        "St Peter's Church, Milford: Christmas Eve: 4:00pm & 8:00pm"
+    )

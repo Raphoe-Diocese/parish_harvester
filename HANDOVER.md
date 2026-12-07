@@ -405,6 +405,11 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 — highlight quoted OCR evidence
+
+Source links carry an excerpt copied from the original paragraph. The standalone reader highlights the exact occurrence inside that paragraph, without changing its text or guessing where ambiguous wording came from. Plain anchor links still outline the paragraph with CSS. Regression: Derriaghy's St Anne's 17:00 and St Colman's 19:30 are highlighted together, not the following Christmas Day time.
+
+
 ### 07/12/2026 — PDF parser security upgrade
 
 The main harvester and weekday scanner use pypdf 7.3.0. Two words in the actual 6 December Raphoe book decoded with a stray Ø in the new parser. The reader keeps the original word order and restores a fada only where MuPDF independently reads the exact corrected word. It doesn't guess new spellings or touch real Ø characters. The Falcarragh and Kilgarvan issue dates matched the old parser with their official source URLs, and the Annagry image scan still falls back to OCR. The full harvest already launched earlier that evening continued on its original checkout.

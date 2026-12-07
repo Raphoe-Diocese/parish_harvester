@@ -101,7 +101,7 @@ def test_build_events_pages_banner_and_dedupe(tmp_path):
     page = (site / "events" / "raphoe" / "index.html").read_text()
     assert "Saturday 12/12/2026" in page
     for key in ("ardara", "glenties"):
-        assert f"/parishes/raphoe/{key}-ocr.html#pp-source-1" in page
+        assert f"/parishes/raphoe/{key}-ocr.html?find=" in page and "#pp-source-1" in page
         assert 'id="pp-source-1"' in (site / "parishes" / "raphoe" / f"{key}-ocr.html").read_text()
     assert page.count("Christmas Craft Fair") == 1  # near-identical items merged
     assert 'rel="canonical" href="https://www.parishpress.ie/events/raphoe/"' in page and "share.js" in page

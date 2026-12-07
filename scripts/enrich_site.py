@@ -689,9 +689,57 @@ def _source_records(page: Path, page_html: str) -> list[tuple[str, str]]:
         return f'<p id="{anchor}">{m[2]}</p>'
 
     updated = _SOURCE_P.sub(annotate, page_html)
+    if records and "</head>" in updated and 'id="pp-source-assets"' not in updated:
+        updated = updated.replace(
+            "</head>",
+            '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=1">\n'
+            '<script defer src="/assets/parish-source-highlight.js?v=1"></script>\n</head>',
+            1,
+        )
     if updated != page_html:
         page.write_text(updated, encoding="utf-8")
     return records
+
+
+def _matching_span(source: str, phrase: str) -> tuple[int, int] | None:
+    """Locate a unique printed phrase, allowing punctuation/spacing differences."""
+    hay = list(_WORD.finditer(source))
+    stored = [m.group().casefold() for m in hay]
+    needle = [m.group().casefold() for m in _WORD.finditer(phrase)]
+    if not needle:
+        return None
+    matches = [
+        i for i in range(len(hay) - len(needle) + 1)
+        if stored[i:i + len(needle)] == needle
+    ]
+    if len(matches) != 1:
+        return None
+    i = matches[0]
+    return hay[i].start(), hay[i + len(needle) - 1].end()
+
+
+def _printed_excerpt(source: str, listing: str, snippet: str) -> str:
+    """Return real OCR words and clocks, never a reconstructed quote."""
+    if span := _matching_span(source, listing):
+        return source[span[0]:span[1]]
+    want = list(_CLOCK.finditer(listing))
+    have = list(_CLOCK.finditer(source))
+    if want:
+        keys = [_clock_key(m.group()) for m in want]
+        clocks = [_clock_key(m.group()) for m in have]
+        near = _matching_span(source, listing[:want[0].start()])
+        candidates = [
+            i for i in range(len(have) - len(want) + 1)
+            if clocks[i:i + len(want)] == keys
+            and (near is None or near[1] <= have[i].start() <= near[1] + 85)
+        ]
+        if len(candidates) == 1:
+            i = candidates[0]
+            start = near[0] if near else have[i].start()
+            return source[start:have[i + len(want) - 1].end()].rstrip('.')
+        # A partial phrase would visually confirm the wrong duplicate time.
+        return ""
+    return snippet if _matching_span(source, snippet) else ""
 
 
 def _source_link(href: str, records: list[tuple[str, str]], line: str = "", day: str = "") -> str:
@@ -715,11 +763,16 @@ def _source_link(href: str, records: list[tuple[str, str]], line: str = "", day:
             continue
         context = " ".join(text for _, text in records[max(0, pos - 1):pos + 1])
         same_day = bool(day and any(m.lastgroup == day for m in _DAY_MARK.finditer(context)))
-        candidates.append(((exact, same_day, len(words(snippet))), anchor))
+        candidates.append(((exact, same_day, len(words(snippet))), anchor, _printed_excerpt(para, line, snippet)))
     if candidates:
         candidates.sort(reverse=True)
         if len(candidates) == 1 or candidates[0][0] > candidates[1][0]:
-            return f"{href}#{candidates[0][1]}"
+            _, anchor, excerpt = candidates[0]
+            if excerpt and len(excerpt) <= 700:
+                from urllib.parse import quote
+
+                return f"{href}?find={quote(excerpt, safe='')}#{anchor}"
+            return f"{href}#{anchor}"
     # Don't link to a guessed passage. The exact OCR file is still the source.
     return href
 

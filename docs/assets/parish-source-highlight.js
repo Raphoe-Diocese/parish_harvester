@@ -1,0 +1,59 @@
+/* Highlight only a source phrase that actually occurs in its cited OCR block. */
+(() => {
+  const pattern = /[\p{L}\p{M}\p{N}]+/gu;
+  const tokens = (s) => Array.from(s.matchAll(pattern));
+  const key = (word) => word.normalize("NFC").toLowerCase();
+  const prior = new Set();
+
+  function highlight() {
+    for (const mark of prior) {
+      const parent = mark.parentNode;
+      if (parent) {
+        mark.replaceWith(document.createTextNode(mark.textContent));
+        parent.normalize();
+      }
+    }
+    prior.clear();
+    const id = /^#(pp-source-\d+)$/.exec(location.hash)?.[1];
+    const query = new URLSearchParams(location.search).get("find") || "";
+    if (!id || !query || query.length > 700) return;
+    const block = document.getElementById(id);
+    if (!block) return;
+    const want = tokens(query).map((w) => key(w[0]));
+    if (!want.length) return;
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    const all = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      for (const word of tokens(node.data)) {
+        all.push({ node, start: word.index, end: word.index + word[0].length, key: key(word[0]) });
+      }
+    }
+    const matches = [];
+    for (let i = 0; i + want.length <= all.length; i++) {
+      if (want.every((w, j) => w === all[i + j].key)) matches.push(i);
+    }
+    // A repeated quote is ambiguous. Leave the visible paragraph outline only.
+    if (matches.length !== 1) return;
+    const spans = [];
+    for (const hit of all.slice(matches[0], matches[0] + want.length)) {
+      const previous = spans[spans.length - 1];
+      if (previous?.node === hit.node) previous.end = hit.end;
+      else spans.push({ node: hit.node, start: hit.start, end: hit.end });
+    }
+    let first;
+    for (const span of spans.reverse()) {
+      const range = document.createRange();
+      range.setStart(span.node, span.start);
+      range.setEnd(span.node, span.end);
+      const mark = document.createElement("mark");
+      mark.className = "pp-source-quote";
+      range.surroundContents(mark);
+      prior.add(mark);
+      first = mark;
+    }
+    if (first) first.scrollIntoView({ block: "center" });
+  }
+  window.addEventListener("hashchange", highlight);
+  highlight();
+})();
