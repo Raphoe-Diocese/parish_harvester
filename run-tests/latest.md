@@ -1,15 +1,15 @@
-# Run tests — run 47887362911
+# Run tests — run 47887630035
 
-- Title: fetch-check: ballinlough slug list
-- Event: push · branch main · commit ba4af8fa
-- Started: 2026-12-07T18:09:53Z · updated: 2026-12-07T18:11:18Z
+- Title: Back link on the photo in white; no white strip above the hero (all d…
+- Event: push · branch main · commit d440fc83
+- Started: 2026-12-07T18:11:14Z · updated: 2026-12-07T18:14:00Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47887362911
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47887630035
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
