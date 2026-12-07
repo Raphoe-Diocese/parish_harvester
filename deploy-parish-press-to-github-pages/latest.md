@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47872104487
+# Deploy Parish Press to GitHub Pages — run 47872736571
 
-- Title: Backlog: sign-up box row (redeploy)
-- Event: push · branch main · commit a4739555
-- Started: 2026-12-07T16:54:02Z · updated: 2026-12-07T16:56:24Z
+- Title: Backlog: sign-up box live-proved
+- Event: push · branch main · commit 4de082c5
+- Started: 2026-12-07T16:57:06Z · updated: 2026-12-07T16:58:57Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47872104487
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47872736571
 
 ## Jobs
 
