@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING, Literal
 from urllib.parse import parse_qsl, unquote, urlencode, urlparse, urlunparse
 
 from .config import PARISH_STATUS_JSON as PARISH_STATUS_PATH
+from .pdf_text_repair import restore_verified_fadas
 from .utils import (
     _is_within_opaque_hash,
     _opaque_hash_spans,
@@ -823,6 +824,8 @@ _NUMERIC_MONTHS = (
     "August", "September", "October", "November", "December",
 )
 _HEADING_DATE_TIDY = (
+    # Some PDF generators place a separate space before superscript ordinals.
+    (re.compile(rf"\b(\d{{1,2}})[ \t]+(st|nd|rd|th)(?=\s+({_MONTH_WORDS})\b)", re.I), r"\1\2"),
     # "29th. November 2026" / "29Nov 2026" -> "29th November 2026"
     (re.compile(rf"\b(\d{{1,2}}(?:st|nd|rd|th)?)\.?\s*({_MONTH_WORDS})\b\.?", re.I), r"\1 \2"),
     # "29th November, 2026" -> "29th November 2026"
@@ -1105,14 +1108,23 @@ def _pdf_page_texts(reader: object, max_pages: int | None, source: Path | bytes 
         except Exception:
             failed.append(index)
             chunks.append("")
-    if failed and source is not None:
-        # Some valid Unicode font maps cannot be decoded by pypdf.
-        import fitz
+    retry = set(failed) | {i for i, text in enumerate(chunks) if "Ø" in text}
+    if retry and source is not None:
+        # Keep the original reading order and corroborate the affected words.
         try:
-            with (fitz.open(stream=source, filetype="pdf") if isinstance(source, bytes) else fitz.open(source)) as doc:
-                for index in failed:
-                    chunks[index] = doc[index].get_text()
-        except (RuntimeError, ValueError, IndexError):
+            import pymupdf
+
+            with (pymupdf.open(stream=source, filetype="pdf") if isinstance(source, bytes) else pymupdf.open(source)) as doc:
+                for index in sorted(retry):
+                    try:
+                        independent = doc[index].get_text()
+                    except (RuntimeError, ValueError, IndexError):
+                        continue
+                    if index in failed:
+                        chunks[index] = independent
+                    else:
+                        chunks[index] = restore_verified_fadas(chunks[index], independent)
+        except (ImportError, OSError, RuntimeError, ValueError):
             pass
     return chunks
 

@@ -11,6 +11,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from harvester.pdf_text_repair import restore_verified_fadas
+
 _URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
 
 # Heuristic thresholds — tuned for parish newsletter PDFs (Word/InDesign exports).
@@ -218,6 +220,9 @@ def prefer_pymupdf_page_lines(
     for i in range(n):
         a = pymu[i] if i < len(pymu) else []
         b = pypdf[i] if i < len(pypdf) else []
+        if a and any("Ø" in line for line in b):
+            independent = "\n".join(a)
+            b = [restore_verified_fadas(line, independent) for line in b]
         a_chars = page_text_char_count(a)
         b_chars = page_text_char_count(b)
         a_usable = bool(a) and not page_text_is_garbage(a)

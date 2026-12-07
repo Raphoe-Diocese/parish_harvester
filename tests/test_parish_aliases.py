@@ -197,7 +197,9 @@ class ParishAliasTests(unittest.TestCase):
         self.assertEqual(ballintoy.get("alias_of"), "ballycastleparish")
         self.assertTrue(armoy.get("skip"))
         self.assertTrue(ballintoy.get("skip"))
-        self.assertEqual(host.get("display_name"), "Ballycastle (Armoy & Ballintoy)")
+        self.assertEqual(host.get("display_name"), "Ballycastle (Ramoan & Ballintoy)")
+        self.assertEqual(host.get("start_url"), "https://www.ballycastleparish.com/bulletins")
+        self.assertTrue(host.get("parish_scoped_only"))
         self.assertNotEqual(host.get("skip"), True)
 
     def test_proved_clogher_and_derry_shared_bulletins(self) -> None:

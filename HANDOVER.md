@@ -405,6 +405,11 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 — PDF parser security upgrade
+
+The main harvester and weekday scanner use pypdf 7.3.0. Two words in the actual 6 December Raphoe book decoded with a stray Ø in the new parser. The reader keeps the original word order and restores a fada only where MuPDF independently reads the exact corrected word. It doesn't guess new spellings or touch real Ø characters. The Falcarragh and Kilgarvan issue dates matched the old parser with their official source URLs, and the Annagry image scan still falls back to OCR. The full harvest already launched earlier that evening continued on its original checkout.
+
+
 ### 07/12/2026 — verified source repairs and publication checks
 
 Ahascragh (shared Caltra bulletin), Dromahair, Ballycastle and Kilgarvan now have verified parish-scoped source recipes. Pages withholds the proved wrong copies from the 6 December edition without removing the genuine combined/parish copies. OCR produces a file-hash receipt for a verified input pair; publishing checks the exact staged pair and the two diocesan text outputs before changing their presentation. Older receipt-free output is not treated as an error. The Windows Trainer updater now checks release metadata, ZIP hash and extension identity before copying. Existing machines need a one-time installer refresh to get this check.

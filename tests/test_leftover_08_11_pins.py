@@ -229,25 +229,15 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertNotIn("8th%20NOV%202026.pdf", str(recipe["steps"]))
         self.assertNotIn("armagharchdiocese.org", recipe["start_url"])
 
-    def test_dromahair_pins_08_11_churchtv_pdf_not_diocese_card(self) -> None:
+    def test_dromahair_uses_its_own_dated_churchtv_archive(self) -> None:
         recipe = _recipe("parishes/recipes/kilmore/dromahair.json")
-        self._assert_wordpress_direct(
-            recipe, "Dromahair-Newsletter-08-11-2026.pdf"
-        )
-        self.assertIn("/2021/02/", recipe["start_url"])
+        self.assertEqual(recipe["start_url"], "https://www.churchtv.ie/dromahair/")
+        self.assertEqual(recipe["site_type"], "archive_pdf_with_printed_date")
+        self.assertTrue(recipe["parish_scoped_only"])
+        self.assertEqual(recipe["href_patterns"], ["Dromahair-Newsletter"])
         self.assertFalse(recipe.get("skip"))
-        self.assertNotIn("01-11-2026", recipe["start_url"])
-        self.assertNotIn("09-11-2026", recipe["start_url"])
-        self.assertNotIn("16-11-2026", recipe["start_url"])
-        self.assertNotIn("drumlease-killargue.com", recipe["start_url"])
-        self.assertNotIn("kilmorediocese.ie", recipe["start_url"])
-        self.assertNotEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertNotEqual(recipe["site_type"], "http_scrape_newest_pdf")
-        verdict = check_bulletin_freshness(
-            recipe["start_url"], date(2026, 11, 8)
-        )
-        self.assertEqual(verdict.status, "fresh")
-        self.assertEqual(verdict.extracted_date, date(2026, 11, 8))
+        self.assertFalse(recipe["start_url"].endswith(".pdf"))
+        self.assertNotIn("Partry", recipe["example_url"])
 
     def test_dromara_pins_8_nov_nebula_not_15th(self) -> None:
         recipe = _recipe("parishes/recipes/dromore/dromara.json")
