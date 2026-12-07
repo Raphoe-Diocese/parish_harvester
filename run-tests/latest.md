@@ -1,17 +1,14 @@
-# Run tests — run 47838325040
+# Run tests — run 47838653075
 
-- Title: Lucan: weekly Lucan Newsletter parish page; Portglenone: newest downl…
-- Event: push · branch main · commit 45590cbf
-- Started: 2026-12-07T14:08:26Z · updated: 2026-12-07T14:10:18Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47838325040
+- Title: Handover log: Frank's notes, Problems list cleared
+- Event: push · branch main · commit 98a06244
+- Started: 2026-12-07T14:10:08Z · updated: 2026-12-07T14:12:52Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47838653075
 
 ## Jobs
 
-- test: cancelled
-    - step 'Install dependencies': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
