@@ -10,7 +10,7 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 ## Christmas line on diocese pages (Frank 2026-12-07)
 
-- [ ] 2026-12-07 · The home page's dark-red Christmas line also at the top of each diocese page: "Christmas 2026 in <diocese>: Mass times & parish events from N parishes →" linking /christmas/<diocese>/ (`scripts/enrich_site._add_diocese_banners`, deploy). Check live on Raphoe.
+- [ ] 2026-12-07 · The home page's dark-red Christmas line also at the top of each diocese page: "Christmas 2026 in <diocese>: Mass times & parish events from N parishes →" linking /christmas/<diocese>/ (`scripts/enrich_site._add_diocese_banners`, deploy; first Pages upload failed on GitHub's side, redeployed). Check live on Raphoe.
 
 ## Hero v2 (Frank 2026-12-07 17:00)
 
