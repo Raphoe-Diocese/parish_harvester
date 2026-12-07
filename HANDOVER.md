@@ -101,9 +101,9 @@ detail of every change — read the entries from 05/12 onwards.
 6. Leads: Ballina (newsletter-66.pdf — no date in name), Ashbourne (liturgical names), Larne, Dromod.
 
 ### Waiting on Frank (don't build further until he answers)
-- **Email address switch to bulletins@parishpress.ie** in a separate free Parish Press Google account (decided
-  06/12, solves his two-roles problem). Needs from Frank: the new Gmail, and who registers parishpress.ie. Then
-  move EmailIn.gs + Outreach.gs there; `EMAIL_ADDRESS` is a one-line change. Do this before any outreach.
+- **Email address switch to bulletins@parishpress.ie** — decided 07/12: attach parishpress.ie to the existing
+  raphoepastoral.ie Workspace; mail arrives in the bulletins inbox, goes out as bulletins@parishpress.ie. Frank's
+  admin/DNS steps are in GAMEPLAN D1; then `EMAIL_ADDRESS` is a one-line change. Do this before any outreach.
 - **Outreach** (week of 11/01/2027): pilot size, follow-up gap, "remind me" reminders, website-safety note
   (uploader/EMAIL_REQUEST_DRAFT.md, SECURITY_ADVICE_DRAFT.md). Mailing list (344 checked addresses for missing
   parishes) is in the private sheet's "Mailing list" tab — refresh with `findParishEmails` first. Nothing sent.

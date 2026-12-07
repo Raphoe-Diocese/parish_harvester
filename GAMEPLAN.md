@@ -41,7 +41,7 @@ been sent to any parish.** Frank's rule stands: nothing goes out without his say
 
 | # | Decision | Recommendation |
 |---|---|---|
-| D1 | Which address parishes add | Parish Press's own: bulletins@parishpress.ie in a separate free Parish Press Google account (solves "two hats"; diocesan Workspace no longer involved). Decide **before** the first send — changing later means asking parishes twice. |
+| D1 | Which address parishes add | **Decided 07/12/2026 (Frank): bulletins@parishpress.ie, attached to the existing raphoepastoral.ie Google Workspace (nonprofit) — mail arrives in the bulletins@raphoepastoral.ie inbox but every email goes OUT as bulletins@parishpress.ie.** Replaces the 06/12 separate-account plan. Frank's steps (Admin console + DNS, no cost): add parishpress.ie as a secondary domain (or alias domain) and verify it; add Google MX records for parishpress.ie (keep the GitHub Pages A/CNAME records); add bulletins@parishpress.ie as an alias of the bulletins mailbox; turn on DKIM for parishpress.ie; SPF `v=spf1 include:_spf.google.com ~all`; DMARC `p=none` to start. Then Claude changes `EMAIL_ADDRESS` in EmailIn.gs (scripts already send with `from: EMAIL_ADDRESS`). Alias sends share the same daily limit (Workspace 2,000/day; Apps Script 1,500 recipients/day). Do before any outreach. |
 | D2 | First send | **Deferred to week of 11/01/2027 (Frank).** |
 | D3 | Follow-up | **Deferred to week of 11/01/2027 (Frank).** |
 | D4 | Website safety note | 27 missing parishes (59 overall) show real risk signs. Separate email, different week (uploader/SECURITY_ADVICE_DRAFT.md). |
