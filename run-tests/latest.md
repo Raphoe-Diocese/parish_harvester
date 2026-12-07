@@ -1,10 +1,10 @@
-# Run tests — run 47886192596
+# Run tests — run 47886673729
 
-- Title: fetch-check: replay stale batch (kinsale, dromod, ballinlough, tralee…
-- Event: push · branch main · commit 585c4420
-- Started: 2026-12-07T18:03:56Z · updated: 2026-12-07T18:06:26Z
+- Title: fetch-check: links for stale six
+- Event: push · branch main · commit 290d732a
+- Started: 2026-12-07T18:06:21Z · updated: 2026-12-07T18:08:40Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47886192596
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47886673729
 
 ## Jobs
 
