@@ -1,17 +1,14 @@
-# Run tests — run 47730559776
+# Run tests — run 47730599210
 
-- Title: Arrival days: log first sighting per parish per week; stale parish pa…
-- Event: push · branch main · commit 44d68262
-- Started: 2026-12-07T01:40:38Z · updated: 2026-12-07T01:41:03Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47730559776
+- Title: fetch-check: scrape 14 parishes 2-3 weeks stale [07/12]
+- Event: push · branch main · commit 55808653
+- Started: 2026-12-07T01:41:00Z · updated: 2026-12-07T01:44:00Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47730599210
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
