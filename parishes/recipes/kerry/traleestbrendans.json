@@ -3,17 +3,11 @@
   "parish_key": "traleestbrendans",
   "display_name": "Our Lady and St Brendan's",
   "diocese": "kerry",
-  "start_url": "https://www.dioceseofkerry.ie/parish/our-lady-and-st-brendan/",
+  "start_url": "https://stbrendansparishtralee.net/newsletter/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
     ".pdf",
-    "Newsletter",
-    "October",
-    "November",
-    "Sunday",
-    "uploads",
-    "Publication",
-    "Oct"
+    "wp-content/uploads"
   ],
   "href_skip_patterns": [
     "statement",
@@ -22,16 +16,17 @@
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-10-29",
+  "recorded_date": "2026-12-07",
   "example_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/October-25th-2026-2.pdf",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.dioceseofkerry.ie/parish/our-lady-and-st-brendan/"
+      "url": "https://stbrendansparishtralee.net/newsletter/"
     }
   ],
   "operator_notes": [
-    "29/10/2026: diocese card lists Download Newsletter October-25th-2026-2 (HEAD 200 application/pdf). Was stale on 18/10. Also new parish website https://www.stbrendansparishtralee.net/ — harvest diocese card PDF once. Do not pin the dated filename."
+    "29/10/2026: diocese card lists Download Newsletter October-25th-2026-2 (HEAD 200 application/pdf). Was stale on 18/10. Also new parish website https://www.stbrendansparishtralee.net/ — harvest diocese card PDF once. Do not pin the dated filename.",
+    "07/12/2026: switched start_url to the parish's own newsletter page https://stbrendansparishtralee.net/newsletter/ (lists November-29th.pdf; the Kerry diocese card still stopped at November-22nd.pdf). Dated filename is never pinned; the page is scraped each week. Proof: fetch-check replay run recorded in git log."
   ],
   "do_not": [
     "Do not pin the dated PDF.",

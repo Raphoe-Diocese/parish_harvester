@@ -3,9 +3,9 @@
   "parish_key": "dromod",
   "display_name": "Dromod/Waterville",
   "diocese": "kerry",
-  "recorded_date": "2026-12-02",
-  "start_url": "https://dromodparish.ie/",
-  "site_type": "wp_json_newest_media",
+  "recorded_date": "2026-12-07",
+  "start_url": "https://www.dioceseofkerry.ie/parish/dromod-waterville/",
+  "site_type": "http_scrape_newest_pdf",
   "ignore_https_errors": true,
   "href_patterns": [
     "Dromod-"
@@ -16,12 +16,13 @@
   "steps": [
     {
       "action": "goto",
-      "url": "https://dromodparish.ie/"
+      "url": "https://www.dioceseofkerry.ie/parish/dromod-waterville/"
     }
   ],
   "operator_notes": [
     "02/12/2026: was pinned to https://dromodparish.ie/wp-content/uploads/2026/11/Dromod-8th-November-Newsletter.pdf (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['Dromod-']; proved by single-parish test harvest or reverted.",
-    "08/11/2026: listing still had Dromod-1st-November-Newsletter.pdf. Proved Dromod-8th-November-Newsletter.pdf in /2026/11/ GET 206 application/pdf magic %PDF, full size 687003 bytes. Text is Parish of Dromod, 7-15 November 2026. ignore_https_errors stays on while the certificate is expired."
+    "08/11/2026: listing still had Dromod-1st-November-Newsletter.pdf. Proved Dromod-8th-November-Newsletter.pdf in /2026/11/ GET 206 application/pdf magic %PDF, full size 687003 bytes. Text is Parish of Dromod, 7-15 November 2026. ignore_https_errors stays on while the certificate is expired.",
+    "07/12/2026: switched start_url to the Kerry diocese card for Dromod-Waterville, which lists Dromod-29th-November-Newsletter-1.pdf while the parish's own WordPress media library (dromodparish.ie) only had Dromod-22nd-November-Newsletter.pdf. Token 'Dromod-' stays; no dated file pinned. Own-site ignore_https_errors kept in case of fallback. Proof: fetch-check replay run recorded in git log."
   ],
   "do_not": [
     "Do not keep Dromod-1st-November-Newsletter.pdf.",
@@ -33,7 +34,7 @@
     "strategy": "newest_dated",
     "position": "top"
   },
-  "playbook_type": "wp_json_newest_media",
+  "playbook_type": "http_scrape_newest_pdf",
   "href_skip_patterns": [
     "funeral",
     "gdpr",
