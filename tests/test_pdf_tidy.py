@@ -8,7 +8,6 @@ from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 
-import pikepdf
 import pymupdf
 
 from harvester import pdf_tidy
@@ -106,21 +105,36 @@ class AdvertTests(unittest.TestCase):
 
 class FlattenDetectionTests(unittest.TestCase):
     def _pdf_with_font(self, tmp: str, ordering: str, to_unicode: bool) -> Path:
-        pdf = pikepdf.new()
-        pdf.add_blank_page(page_size=(200, 200))
-        cid = pikepdf.Dictionary(
-            Subtype=pikepdf.Name.CIDFontType0,
-            CIDSystemInfo=pikepdf.Dictionary(Registry="Adobe", Ordering=ordering, Supplement=4),
-        )
-        font = pikepdf.Dictionary(
-            Type=pikepdf.Name.Font, Subtype=pikepdf.Name.Type0, Encoding=pikepdf.Name("/Identity-H"),
-            DescendantFonts=pikepdf.Array([pdf.make_indirect(cid)]),
-        )
+        from pypdf import PdfWriter
+        from pypdf.generic import ArrayObject, DictionaryObject, NameObject, StreamObject, TextStringObject, NumberObject
+
+        w = PdfWriter()
+        page = w.add_blank_page(width=200, height=200)
+        info = DictionaryObject({
+            NameObject("/Registry"): TextStringObject("Adobe"),
+            NameObject("/Ordering"): TextStringObject(ordering),
+            NameObject("/Supplement"): NumberObject(4),
+        })
+        cid = w._add_object(DictionaryObject({
+            NameObject("/Subtype"): NameObject("/CIDFontType0"),
+            NameObject("/CIDSystemInfo"): info,
+        }))
+        font = DictionaryObject({
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type0"),
+            NameObject("/Encoding"): NameObject("/Identity-H"),
+            NameObject("/DescendantFonts"): ArrayObject([cid]),
+        })
         if to_unicode:
-            font["/ToUnicode"] = pdf.make_stream(b"")
-        pdf.pages[0].Resources = pikepdf.Dictionary(Font=pikepdf.Dictionary(F1=pdf.make_indirect(font)))
+            stream = StreamObject()
+            stream.set_data(b"")
+            font[NameObject("/ToUnicode")] = w._add_object(stream)
+        page[NameObject("/Resources")] = DictionaryObject({
+            NameObject("/Font"): DictionaryObject({NameObject("/F1"): w._add_object(font)})
+        })
         path = Path(tmp) / "f.pdf"
-        pdf.save(path)
+        with path.open("wb") as fh:
+            w.write(fh)
         return path
 
     def test_japan1_without_tounicode_flagged(self) -> None:

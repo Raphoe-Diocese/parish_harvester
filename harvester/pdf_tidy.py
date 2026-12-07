@@ -169,27 +169,32 @@ def is_advert_page(text: str, n_images: int = 0) -> bool:
 
 def needs_flatten_fonts(doc_path: Path) -> set[int]:
     """0-based pages that use CJK-collection CID fonts without ToUnicode (PDF.js cannot load them)."""
-    import pikepdf
+    import pypdf
 
     bad: set[int] = set()
-    with pikepdf.open(str(doc_path)) as pdf:
-        for idx, page in enumerate(pdf.pages):
-            try:
-                fonts = page.Resources.get("/Font", None)
-                if fonts is None:
-                    continue
-                for _, font in fonts.items():
-                    if font.get("/Subtype") != "/Type0" or "/ToUnicode" in font:
-                        continue
-                    desc = font.get("/DescendantFonts")
-                    if not desc:
-                        continue
-                    info = desc[0].get("/CIDSystemInfo")
-                    if info is not None and str(info.get("/Ordering", "")) in _CJK_ORDERINGS:
-                        bad.add(idx)
-                        break
-            except Exception:
+    reader = pypdf.PdfReader(str(doc_path))
+    for idx, page in enumerate(reader.pages):
+        try:
+            res = page.get("/Resources")
+            res = res.get_object() if res is not None else None
+            fonts = res.get("/Font") if res else None
+            fonts = fonts.get_object() if fonts is not None else None
+            if not fonts:
                 continue
+            for ref in fonts.values():
+                font = ref.get_object()
+                if font.get("/Subtype") != "/Type0" or "/ToUnicode" in font:
+                    continue
+                desc = font.get("/DescendantFonts")
+                desc = desc.get_object() if desc is not None else None
+                if not desc:
+                    continue
+                info = desc[0].get_object().get("/CIDSystemInfo")
+                if info is not None and str(info.get_object().get("/Ordering", "")) in _CJK_ORDERINGS:
+                    bad.add(idx)
+                    break
+        except Exception:
+            continue
     return bad
 
 
