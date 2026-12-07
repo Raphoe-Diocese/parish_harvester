@@ -410,6 +410,13 @@ jobs:
       - name: Refresh the uploader's parish list
         run: python3 scripts/build_upload_parish_list.py _site parishes/parish_status.json
 
+      # One slim header bar (logo, wordmark, Dioceses / What's on / Christmas /
+      # Weekly email) on every page, replacing the old thin top strips
+      # (Frank 07/12/2026). Must run after enrich_site, which builds the
+      # Christmas and What's on pages.
+      - name: Add the site header bar
+        run: python3 scripts/site_header.py _site || echo "::warning::Site header step failed; pages published without the new header"
+
       # Search engines (GAMEPLAN A3): sitemap.xml + robots.txt, and the Google
       # Search Console tag on the home page when repo variable
       # GOOGLE_SITE_VERIFICATION holds the content="…" value Google gives.

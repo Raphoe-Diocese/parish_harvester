@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""One slim site header (logo, wordmark, menu) on every public page.
+
+Usage: site_header.py <site dir>
+
+Deploy step (runs after the other page steps, before enrich_site, which
+builds its own pages with a matching top strip that this script also
+removes).  Idempotent: its block carries id="pp-site-header" and is replaced
+when present.  Also removes the older thin top strips ("Parish newsletters
+from across Ireland", "Parish Press · Irish Catholic Bulletins", the bare
+brand-link <header> on /email/ and /upload/) so only one bar is left, and
+writes assets/parish-find.json for the "Find your parish" box.
+Standard library only.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+
+# (region, province line, [(slug, name)])
+GROUPS = [
+    ("North", "Province of Armagh", [
+        ("armagh", "Armagh"), ("ardagh-and-clonmacnoise", "Ardagh & Clonmacnoise"),
+        ("clogher", "Clogher"), ("derry", "Derry"), ("down-and-connor", "Down & Connor"),
+        ("dromore", "Dromore"), ("kilmore", "Kilmore"), ("meath", "Meath"), ("raphoe", "Raphoe")]),
+    ("East", "Province of Dublin", [
+        ("dublin", "Dublin"), ("ferns", "Ferns"), ("kildare-and-leighlin", "Kildare & Leighlin"),
+        ("ossory", "Ossory")]),
+    ("South", "Province of Cashel", [
+        ("cashel-and-emly", "Cashel & Emly"), ("cloyne", "Cloyne"), ("cork-and-ross", "Cork & Ross"),
+        ("kerry", "Kerry"), ("killaloe", "Killaloe"), ("limerick", "Limerick"),
+        ("waterford-and-lismore", "Waterford & Lismore")]),
+    ("West", "Province of Tuam", [
+        ("tuam", "Tuam"), ("achonry", "Achonry"), ("clonfert", "Clonfert"), ("elphin", "Elphin"),
+        ("galway-kilmacduagh-and-kilfenora", "Galway, Kilmacduagh & Kilfenora"),
+        ("killala", "Killala")]),
+]
+SLUGS = {s for _, _, items in GROUPS for s, _ in items}
+
+ID = "pp-site-header"
+FONT_ID = "pp-site-header-font"
+FONT_HREF = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600"
+             "&display=swap")
+
+BLOCK_RE = re.compile(r'<div id="pp-site-header".*?<!-- /pp-site-header -->\n?', re.S)
+FONT_RE = re.compile(r'<link id="pp-site-header-font"[^>]*>\n?')
+# Older top strips to remove.
+STRIP_RES = [
+    re.compile(r'<div class="topbar">\s*<div class="topbar-inner">.*?</p>\s*</div>\s*</div>\s*', re.S),
+    re.compile(r'<div class="topbar"><a href="/">Parish Press</a>[^<]*</div>\s*'),
+    re.compile(r'<header>\s*<div class="(?:em|up)-wrap"[^>]*>\s*<a href="/"[^>]*>Parish Press</a>\s*</div>\s*</header>\s*'),
+]
+
+CSS = """
+#pp-site-header{position:relative;z-index:1000;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.3;text-align:left}
+#pp-site-header *{box-sizing:border-box}
+#pp-site-header .pp-bar{background:#0f3b39;color:#fbf6e9;height:56px;border-bottom:1px solid rgba(217,164,65,.35)}
+#pp-site-header .pp-in{max-width:1180px;margin:0 auto;height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#pp-site-header .pp-brand{display:flex;align-items:center;gap:10px;color:#fbf6e9;text-decoration:none;min-width:0}
+#pp-site-header .pp-brand img{width:32px;height:32px;display:block;border-radius:7px;flex:none}
+#pp-site-header .pp-word{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;font-size:1.55rem;letter-spacing:.035em;white-space:nowrap}
+#pp-site-header ul{list-style:none;margin:0;padding:0}
+#pp-site-header .pp-menu{display:flex;align-items:center;gap:4px}
+#pp-site-header .pp-menu>li>a,#pp-site-header .pp-menu>li>button{font:inherit;font-size:.92rem;color:#e7f1ef;background:none;border:0;border-radius:6px;padding:8px 12px;text-decoration:none;cursor:pointer;display:inline-block}
+#pp-site-header .pp-menu>li>a:hover,#pp-site-header .pp-menu>li>button:hover,#pp-site-header [aria-expanded=true].pp-top{color:#fff;background:rgba(255,255,255,.1)}
+#pp-site-header a:focus-visible,#pp-site-header button:focus-visible,#pp-site-header input:focus-visible{outline:2px solid #d9a441;outline-offset:2px}
+#pp-site-header .pp-caret{font-size:.7em;margin-left:4px}
+#pp-site-header .pp-burger{display:none;font:inherit;font-size:1.5rem;line-height:1;color:#fbf6e9;background:none;border:1px solid rgba(255,255,255,.3);border-radius:6px;width:42px;height:38px;cursor:pointer}
+#pp-site-header .pp-dio{display:none;position:absolute;left:0;right:0;top:56px;background:#fff;color:#16202a;border-bottom:3px solid #14524f;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+#pp-site-header .pp-dio.pp-open{display:block}
+#pp-site-header .pp-dio-in{max-width:1180px;margin:0 auto;padding:18px 18px 22px}
+#pp-site-header .pp-find{position:relative;max-width:520px;margin:0 0 16px}
+#pp-site-header .pp-find label{display:block;font-weight:700;font-size:.85rem;color:#14524f;margin:0 0 5px}
+#pp-site-header .pp-find input{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:1px solid #b9cfcc;border-radius:8px;background:#f7faf9;color:#16202a}
+#pp-site-header .pp-res{margin:6px 0 0;background:#fff;border:1px solid #d6e3e1;border-radius:8px;overflow:hidden}
+#pp-site-header .pp-res[hidden]{display:none}
+#pp-site-header .pp-res a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;color:#14524f;text-decoration:none;font-size:.95rem;border-top:1px solid #eef3f2}
+#pp-site-header .pp-res li:first-child a{border-top:0}
+#pp-site-header .pp-res a:hover,#pp-site-header .pp-res a:focus{background:#eef8f7}
+#pp-site-header .pp-res small{color:#6b7a78;white-space:nowrap}
+#pp-site-header .pp-none{padding:9px 12px;color:#6b7a78;font-size:.92rem}
+#pp-site-header .pp-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 28px}
+#pp-site-header .pp-gh{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;padding:0 0 8px;cursor:default;pointer-events:none;color:#16202a}
+#pp-site-header .pp-gh b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;letter-spacing:.03em;color:#14524f}
+#pp-site-header .pp-gh small{display:block;color:#7a8785;font-size:.78rem}
+#pp-site-header .pp-gh i{display:none}
+#pp-site-header .pp-list a{display:block;padding:4px 0;color:#16202a;text-decoration:none;font-size:.93rem}
+#pp-site-header .pp-list a:hover{color:#1a6b6b;text-decoration:underline}
+#pp-site-header .pp-hint{display:none;margin:0 0 12px;color:#5a6a68;font-size:.88rem}
+@media (max-width:759px){
+ #pp-site-header .pp-in{padding:0 14px}
+ #pp-site-header .pp-word{font-size:1.45rem}
+ #pp-site-header .pp-burger{display:block}
+ #pp-site-header .pp-menu{display:none;position:absolute;left:0;right:0;top:56px;flex-direction:column;align-items:stretch;gap:0;background:#0f3b39;padding:6px 10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.25);max-height:calc(100vh - 56px);overflow-y:auto}
+ #pp-site-header .pp-menu.pp-open{display:flex}
+ #pp-site-header .pp-menu>li>a,#pp-site-header .pp-menu>li>button{display:block;width:100%;text-align:left;padding:13px 10px;font-size:1rem;border-radius:0;border-bottom:1px solid rgba(255,255,255,.1)}
+ #pp-site-header .pp-dio{position:static;box-shadow:none;border-bottom:0;border-radius:8px;margin:6px 0}
+ #pp-site-header .pp-dio-in{padding:14px 14px 10px}
+ #pp-site-header .pp-groups{display:block}
+ #pp-site-header .pp-grp{border-top:1px solid #e3ecea}
+ #pp-site-header .pp-gh{padding:12px 0;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:space-between}
+ #pp-site-header .pp-gh i{display:inline;font-style:normal;color:#14524f;font-size:1.1rem}
+ #pp-site-header .pp-list{display:none;padding:0 0 10px}
+ #pp-site-header .pp-grp.pp-open .pp-list{display:block}
+ #pp-site-header .pp-list a{padding:9px 0}
+ #pp-site-header .pp-hint{display:block}
+}
+@media print{#pp-site-header{display:none}}
+"""
+
+JS = r"""
+(function(){
+ var root=document.getElementById('pp-site-header'); if(!root) return;
+ var burger=root.querySelector('.pp-burger'), menu=root.querySelector('.pp-menu');
+ var dioBtn=root.querySelector('.pp-top'), dio=root.querySelector('.pp-dio');
+ var mailBtn=root.querySelector('.pp-mail-btn');
+ var mq=window.matchMedia('(max-width:759px)');
+ function setDio(open){dio.classList.toggle('pp-open',open);dioBtn.setAttribute('aria-expanded',open?'true':'false');}
+ function setMenu(open){menu.classList.toggle('pp-open',open);burger.setAttribute('aria-expanded',open?'true':'false');
+  burger.setAttribute('aria-label',open?'Close menu':'Open menu'); if(open&&mq.matches)setDio(true); if(!open&&mq.matches)setDio(false);}
+ burger.addEventListener('click',function(){setMenu(!menu.classList.contains('pp-open'));});
+ dioBtn.addEventListener('click',function(){setDio(!dio.classList.contains('pp-open'));});
+ if(mailBtn)mailBtn.addEventListener('click',function(e){e.preventDefault();if(mq.matches)setMenu(true);setDio(true);var i=root.querySelector('.pp-find input');if(i)i.focus();});
+ root.querySelectorAll('.pp-gh').forEach(function(h){h.addEventListener('click',function(){
+  var g=h.parentNode,o=!g.classList.contains('pp-open');g.classList.toggle('pp-open',o);h.setAttribute('aria-expanded',o?'true':'false');});});
+ function closeAll(){setDio(false);if(mq.matches)setMenu(false);}
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var was=dio.classList.contains('pp-open')||menu.classList.contains('pp-open');closeAll();if(was)(mq.matches?burger:dioBtn).focus();}});
+ document.addEventListener('click',function(e){if(!root.contains(e.target)&&!mq.matches)setDio(false);});
+ var fn=function(){if(!mq.matches){menu.classList.remove('pp-open');burger.setAttribute('aria-expanded','false');setDio(false);}};
+ if(mq.addEventListener)mq.addEventListener('change',fn);
+ // Find your parish
+ var inp=root.querySelector('.pp-find input'), res=root.querySelector('.pp-res'), list=null, loading=false, waiting=[];
+ function norm(s){s=String(s).toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(x){}return s.replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
+ function load(cb){if(list)return cb();waiting.push(cb);if(loading)return;loading=true;
+  fetch('/assets/parish-find.json').then(function(r){return r.json();}).then(function(j){list=j.map(function(r){return{n:r[0],d:r[1],u:r[2],k:norm(r[0])};});waiting.forEach(function(f){f();});waiting=[];}).catch(function(){loading=false;waiting=[];});}
+ function show(){var q=norm(inp.value);res.textContent='';if(q.length<2){res.hidden=true;return;}
+  var a=[],b=[];list.forEach(function(p){var i=p.k.indexOf(q);if(i===0)a.push(p);else if(i>0)b.push(p);});
+  var hits=a.concat(b).slice(0,8);res.hidden=false;
+  if(!hits.length){var li=document.createElement('li');li.className='pp-none';li.textContent='No parish found. Try the first few letters.';res.appendChild(li);return;}
+  hits.forEach(function(p){var li=document.createElement('li'),x=document.createElement('a'),s=document.createElement('small');
+   x.href=p.u;x.textContent=p.n;s.textContent=p.d;x.appendChild(s);li.appendChild(x);res.appendChild(li);});}
+ inp.addEventListener('input',function(){load(show);});
+ inp.addEventListener('focus',function(){load(function(){});});
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=res.querySelector('a');if(a){e.preventDefault();location.href=a.href;}}
+  if(e.key==='ArrowDown'){var f=res.querySelector('a');if(f){e.preventDefault();f.focus();}}});
+ res.addEventListener('keydown',function(e){var t=e.target;if(e.key==='ArrowDown'&&t.parentNode.nextSibling){e.preventDefault();t.parentNode.nextSibling.querySelector('a').focus();}
+  if(e.key==='ArrowUp'){e.preventDefault();var p=t.parentNode.previousSibling;(p?p.querySelector('a'):inp).focus();}});
+})();
+"""
+
+
+def diocese_for(rel: str, text: str) -> str:
+    parts = rel.split("/")
+    if len(parts) >= 2 and parts[0] in ("dioceses", "events", "christmas") and parts[1] in SLUGS:
+        return parts[1]
+    if parts[0] in ("parishes", "bulletins"):
+        m = re.search(r'href="(?:\.\./)*(?:/)?dioceses/([a-z0-9-]+)/', text)
+        if m and m.group(1) in SLUGS:
+            return m.group(1)
+    return ""
+
+
+def header_html(slug: str) -> str:
+    esc = html.escape
+    groups = []
+    for region, province, items in GROUPS:
+        links = "".join(f'<li><a href="/dioceses/{s}/">{esc(n, quote=False)}</a></li>' for s, n in items)
+        groups.append(
+            f'<div class="pp-grp"><button type="button" class="pp-gh" aria-expanded="false">'
+            f'<span><b>{region}</b><small>{province}</small></span><i aria-hidden="true">+</i></button>'
+            f'<ul class="pp-list">{links}</ul></div>')
+    if slug:
+        mail = f'<a href="/dioceses/{slug}/#pp-signup">Weekly email</a>'
+    else:
+        mail = '<a class="pp-mail-btn" href="/sitemap.html">Weekly email</a>'
+    return (
+        f'<div id="{ID}" role="banner">\n<style>{CSS}</style>\n'
+        '<div class="pp-bar"><div class="pp-in">'
+        '<a class="pp-brand" href="/"><img src="/assets/logo.svg" width="32" height="32" alt="">'
+        '<span class="pp-word">Parish Press</span></a>'
+        '<button type="button" class="pp-burger" aria-expanded="false" aria-controls="pp-menu" aria-label="Open menu">&#9776;</button>'
+        '<nav aria-label="Main"><ul class="pp-menu" id="pp-menu">'
+        '<li><button type="button" class="pp-top" aria-expanded="false" aria-controls="pp-dio">Dioceses<span class="pp-caret" aria-hidden="true">&#9662;</span></button>'
+        '<div class="pp-dio" id="pp-dio"><div class="pp-dio-in">'
+        '<div class="pp-find"><label for="pp-find-in">Find your parish</label>'
+        '<input id="pp-find-in" type="search" autocomplete="off" placeholder="Start typing a parish name" aria-controls="pp-res">'
+        '<ul class="pp-res" id="pp-res" aria-live="polite" hidden></ul></div>'
+        f'<div class="pp-groups">{"".join(groups)}</div></div></div></li>'
+        '<li><a href="/events/">What&#8217;s on</a></li>'
+        '<li><a href="/christmas/">Christmas</a></li>'
+        f'<li>{mail}</li>'
+        '</ul></nav></div></div>\n'
+        f'<script>{JS}</script>\n</div><!-- /pp-site-header -->\n')
+
+
+def wanted(rel: str) -> bool:
+    if not rel.endswith(".html"):
+        return False
+    if rel in ("sitemap.html", "embed-examples.html") or rel.startswith(("badges/", "googlec")):
+        return False
+    if rel.endswith("-pdf.html"):
+        return False
+    return True
+
+
+def apply(text: str, rel: str) -> str:
+    if "<body" not in text or 'http-equiv="refresh"' in text:
+        return text
+    text = BLOCK_RE.sub("", text)
+    text = FONT_RE.sub("", text)
+    for rx in STRIP_RES:
+        text = rx.sub("", text, count=1)
+    block = header_html(diocese_for(rel, text))
+    text, n = re.subn(r"(<body[^>]*>\s*)", lambda m: m.group(1) + block, text, count=1)
+    if n and "</head>" in text:
+        font = (f'<link id="{FONT_ID}" rel="stylesheet" href="{FONT_HREF}">\n')
+        text = text.replace("</head>", font + "</head>", 1)
+    return text
+
+
+def write_find_list(site: Path) -> int:
+    from build_upload_parish_list import build  # type: ignore
+
+    payload = build(site, REPO / "parishes" / "parish_status.json", REPO / "parishes" / "dioceses.json")
+    rows = [[r["name"], re.sub(r" Diocese$", "", r["diocese_name"]), r["page"]]
+            for r in payload["parishes"] if r["page"]]
+    out = site / "assets" / "parish-find.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return len(rows)
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 2:
+        print(__doc__, file=sys.stderr)
+        return 2
+    site = Path(argv[1])
+    changed = 0
+    for path in sorted(site.rglob("*.html")):
+        rel = path.relative_to(site).as_posix()
+        if not wanted(rel):
+            continue
+        old = path.read_text(encoding="utf-8")
+        new = apply(old, rel)
+        if new != old:
+            path.write_text(new, encoding="utf-8")
+            changed += 1
+    try:
+        n = write_find_list(site)
+    except Exception as exc:  # the header still works; only the parish box stays empty
+        print(f"::warning::parish-find.json not written: {exc}")
+        n = 0
+    print(f"Site header on {changed} pages; {n} parishes in the find box.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
