@@ -98,7 +98,7 @@
     ribbon.className = "pp-season-ribbon";
     ribbon.setAttribute("role", "note");
     ribbon.innerHTML = (advent ? wreath(s.week) : STAR) + "<span>" + s.label + "</span>";
-    var topbar = doc.querySelector(".topbar");
+    var topbar = doc.getElementById("pp-site-header") || doc.querySelector(".topbar");
     if (topbar && topbar.parentNode) topbar.parentNode.insertBefore(ribbon, topbar.nextSibling);
     else doc.body.insertBefore(ribbon, doc.body.firstChild);
     return s;

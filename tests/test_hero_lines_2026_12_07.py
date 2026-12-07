@@ -47,8 +47,8 @@ def test_css_replaced_not_skipped_and_christmas_pill_one_line():
     assert t.count('id="pp-hero-lines-css"') == 1 and ".old{}" not in t
     assert es._add_hero_css(t) == t
     css = es.HERO_LINES_CSS
-    assert "white-space:nowrap" in css and "text-overflow:ellipsis" in css and "calc(100% - 36px)" in css
-    assert "padding-bottom:14px" in css and "margin:0 0 22px" in css and "margin:18px auto 0" in css
+    assert "white-space:nowrap" in css and "text-overflow:ellipsis" in css and "#5b2a86" in css
+    assert "padding-bottom:14px" in css and "margin:0 0 22px" in css and "bottom:0;left:0;right:0" in css
 
 
 def test_christmas_text_in_the_diocese(tmp_path):

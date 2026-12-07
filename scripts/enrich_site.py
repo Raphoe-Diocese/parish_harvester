@@ -788,18 +788,19 @@ _BELOW_HERO_STYLE = "color:#fff;padding:11px 18px;text-align:center;border-radiu
 # Diocese pages: the Christmas line sits on the photo at the top (near "Back to home") and the
 # What's on line on the photo under the buttons (Frank, 07/12/2026). One style block, added once.
 HERO_LINES_CSS = """<style id="pp-hero-lines-css">
-.header.has-hero{padding-top:clamp(150px,17vw,190px);padding-bottom:14px}
+.header.has-hero{padding-top:clamp(100px,12vw,140px);padding-bottom:14px}
 .header.has-hero h1{margin-bottom:12px}
 .header.has-hero>.hero-text{margin:0 auto 12px}
 .header.has-hero>.meta{margin:0 0 22px}
 .header.has-hero>.hero-line{position:relative;z-index:1;box-sizing:border-box;color:#fff;border-radius:10px;font-size:.85rem;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .header.has-hero>.hero-line a{color:#fff;font-weight:700;text-decoration:none}
-.header.has-hero>#christmas-banner{position:absolute;top:12px;right:18px;left:auto;margin:0;width:fit-content;max-width:calc(100% - 36px);padding:7px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;background:#7a1f1f}
-.header.has-hero>#events-banner{display:block;width:fit-content;max-width:100%;margin:18px auto 0;padding:9px 16px;text-align:center;background:#1a6b6b}
+.header.has-hero>#christmas-banner{position:absolute;top:0;left:0;right:0;margin:0;width:auto;max-width:none;padding:9px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;background:#5b2a86;border-radius:0;box-shadow:none}
+.header.has-hero>#events-banner{display:block;position:absolute;bottom:0;left:0;right:0;width:auto;margin:0;padding:11px 16px;text-align:center;background:#1a6b6b;border-radius:0;box-shadow:none}
+.header.has-hero:has(>#events-banner){padding-bottom:70px}
 .header.has-hero .pp-short{display:none}
 @media (max-width:700px){
-.header.has-hero{padding-top:150px;padding-bottom:14px}
-.header.has-hero>#christmas-banner{top:50px;left:12px;right:12px;max-width:calc(100% - 24px);margin:0 auto;font-size:.7rem;padding:6px 9px}
+.header.has-hero{padding-top:100px;padding-bottom:14px}
+.header.has-hero>#christmas-banner{font-size:.7rem;padding:8px 6px}
 .header.has-hero .pp-long{display:none}
 .header.has-hero .pp-short{display:inline}
 }

@@ -925,9 +925,11 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
       .hero-slide {{ transition: none; }}
     }}
 
-    .intro {{ padding: 18px 16px 2px; text-align: center; }}
-    .intro h1 {{ margin: 0 auto 6px; max-width: 40rem; font-size: clamp(1.25rem, 3vw, 1.7rem); color: #114b4b; }}
-    .intro p {{ margin: 0 auto; max-width: 38rem; color: #45565f; font-size: 1rem; line-height: 1.45; }}
+.intro {{ padding: 22px 20px 4px; text-align: left; }}
+    .intro h1 {{ margin: 0 0 10px; max-width: none; font-size: clamp(1.35rem, 3vw, 1.8rem); color: #114b4b; }}
+    .intro p {{ margin: 0 0 12px; max-width: none; color: #34464f; font-size: 1.02rem; line-height: 1.55; }}
+    .intro .pp-welcome-note {{ font-size: .93rem; color: #5a6a68; }}
+    @media (min-width: 760px) {{ .intro {{ padding: 28px 32px 6px; }} }}
 
     .content {{ padding: 16px 16px 10px; }}
     .section-title {{ margin: 8px 0 12px; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #4b5563; }}
@@ -995,9 +997,13 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
   </div>
   {_hero_slider_html()}
   <main class=\"content\">
-    <div class=\"intro\">
+    <div class=\"intro pp-welcome\">
       <h1>Welcome to Parish Press</h1>
-      <p>Parish Press is an ongoing project in experimental mode. Coverage may vary as we improve the service; some parishes do not put their newsletter online. Each diocese page lists the parishes we don't have yet and why. The text version is made automatically from the PDF and may have mistakes, so please check Mass times and names in the PDF.</p>
+      <p>Every Sunday, Parish Press gathers the parish newsletters from across Ireland&#39;s 26 dioceses and puts them in one place, free to read.</p>
+      <p><a href=\"#\" data-pp-find><strong>Find your parish</strong></a> to see this week&#39;s newsletter: Mass times, notices, baptisms, anniversaries and parish news. Every newsletter also has a <strong>text version</strong> you can search and read easily on a phone.</p>
+      <p>Each diocese page shows <strong>all its parishes together</strong>, with <a href=\"/events/\"><strong>What&#39;s on</strong></a> (fairs, concerts, coffee mornings and more) and, in season, <strong>Christmas and Easter times</strong>. You can also get a <a href=\"#\" data-pp-find><strong>reminder email every Sunday evening</strong></a> when your diocese&#39;s newsletters are ready.</p>
+      <p>Ideal for parishioners, visitors, and family at home or abroad who want to keep in touch with home.</p>
+      <p class=\"pp-welcome-note\"><em>Parish office? Email your weekly newsletter to <a href=\"mailto:bulletins@parishpress.ie\">bulletins@parishpress.ie</a> and it will appear automatically every Sunday.</em></p>
     </div>
     <p class=\"section-title\">Dioceses on Parish Press</p>
     <section class=\"live-grid\">{live_cards_html}</section>

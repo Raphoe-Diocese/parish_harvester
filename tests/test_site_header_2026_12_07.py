@@ -51,3 +51,20 @@ def test_weekly_email_target():
 def test_redirect_and_pdf_pages_skipped():
     assert not sh.wanted("parishes/raphoe/x-pdf.html")
     assert sh.apply('<html><head><meta http-equiv="refresh" content="0"></head><body>r</body></html>', "a.html").count("pp-site-header") == 0
+
+
+def test_home_first_and_banner_moved():
+    home = ('<html><head></head><body><div id="christmas-banner" style="background:#7a1f1f;">'
+            '<a href="/christmas/">Christmas</a></div><section class="hero-slider" data-hero-slider>x</section>'
+            '<main>m</main></body></html>')
+    out = sh.apply(home, "index.html")
+    assert out.index('href="/">Home<') < out.index("Dioceses")
+    assert out.index("</section>") < out.index('id="christmas-banner"')
+    assert out.count('id="christmas-banner"') == 1
+    assert sh.apply(out, "index.html") == out
+
+
+def test_back_home_removed_on_diocese_hero():
+    page = ('<html><head></head><body><header class="header has-hero">'
+            '<a class="back-link" href="../../index.html">← Back to home</a><h1>x</h1></header></body></html>')
+    assert "Back to home" not in sh.apply(page, "dioceses/raphoe/index.html")

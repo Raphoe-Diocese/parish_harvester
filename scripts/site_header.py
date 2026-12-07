@@ -60,10 +60,10 @@ STRIP_RES = [
 CSS = """
 #pp-site-header{position:relative;z-index:1000;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.3;text-align:left}
 #pp-site-header *{box-sizing:border-box}
-#pp-site-header .pp-bar{background:#0f3b39;color:#fbf6e9;height:56px;border-bottom:1px solid rgba(217,164,65,.35)}
+#pp-site-header .pp-bar{background:#166678;color:#fbf6e9;height:56px}
 #pp-site-header .pp-in{max-width:1180px;margin:0 auto;height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #pp-site-header .pp-brand{display:flex;align-items:center;gap:10px;color:#fbf6e9;text-decoration:none;min-width:0}
-#pp-site-header .pp-brand img{width:32px;height:32px;display:block;border-radius:7px;flex:none}
+#pp-site-header .pp-brand img{width:29px;height:34px;display:block;flex:none}
 #pp-site-header .pp-word{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;font-size:1.55rem;letter-spacing:.035em;white-space:nowrap}
 #pp-site-header ul{list-style:none;margin:0;padding:0}
 #pp-site-header .pp-menu{display:flex;align-items:center;gap:4px}
@@ -92,12 +92,13 @@ CSS = """
 #pp-site-header .pp-gh i{display:none}
 #pp-site-header .pp-list a{display:block;padding:4px 0;color:#16202a;text-decoration:none;font-size:.93rem}
 #pp-site-header .pp-list a:hover{color:#1a6b6b;text-decoration:underline}
-#pp-site-header .pp-hint{display:none;margin:0 0 12px;color:#5a6a68;font-size:.88rem}
+#pp-site-header .pp-hint{margin:0 0 12px;color:#14524f;font-weight:600;font-size:.9rem}
+#pp-site-header .pp-hint[hidden]{display:none}
 @media (max-width:759px){
  #pp-site-header .pp-in{padding:0 14px}
  #pp-site-header .pp-word{font-size:1.45rem}
  #pp-site-header .pp-burger{display:block}
- #pp-site-header .pp-menu{display:none;position:absolute;left:0;right:0;top:56px;flex-direction:column;align-items:stretch;gap:0;background:#0f3b39;padding:6px 10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.25);max-height:calc(100vh - 56px);overflow-y:auto}
+ #pp-site-header .pp-menu{display:none;position:absolute;left:0;right:0;top:56px;flex-direction:column;align-items:stretch;gap:0;background:#166678;padding:6px 10px 12px;box-shadow:0 14px 30px rgba(0,0,0,.25);max-height:calc(100vh - 56px);overflow-y:auto}
  #pp-site-header .pp-menu.pp-open{display:flex}
  #pp-site-header .pp-menu>li>a,#pp-site-header .pp-menu>li>button{display:block;width:100%;text-align:left;padding:13px 10px;font-size:1rem;border-radius:0;border-bottom:1px solid rgba(255,255,255,.1)}
  #pp-site-header .pp-dio{position:static;box-shadow:none;border-bottom:0;border-radius:8px;margin:6px 0}
@@ -109,7 +110,6 @@ CSS = """
  #pp-site-header .pp-list{display:none;padding:0 0 10px}
  #pp-site-header .pp-grp.pp-open .pp-list{display:block}
  #pp-site-header .pp-list a{padding:9px 0}
- #pp-site-header .pp-hint{display:block}
 }
 @media print{#pp-site-header{display:none}}
 """
@@ -126,12 +126,13 @@ JS = r"""
   burger.setAttribute('aria-label',open?'Close menu':'Open menu'); if(open&&mq.matches)setDio(true); if(!open&&mq.matches)setDio(false);}
  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('pp-open'));});
  dioBtn.addEventListener('click',function(){setDio(!dio.classList.contains('pp-open'));});
- if(mailBtn)mailBtn.addEventListener('click',function(e){e.preventDefault();if(mq.matches)setMenu(true);setDio(true);var i=root.querySelector('.pp-find input');if(i)i.focus();});
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-pp-find]');if(!a)return;e.preventDefault();if(mq.matches)setMenu(true);setDio(true);var h=root.querySelector('.pp-hint');if(h)h.hidden=false;window.scrollTo(0,0);var i=root.querySelector('.pp-find input');if(i)i.focus();});
+ if(mailBtn)mailBtn.addEventListener('click',function(e){e.preventDefault();if(mq.matches)setMenu(true);setDio(true);var h=root.querySelector('.pp-hint');if(h)h.hidden=false;var i=root.querySelector('.pp-find input');if(i)i.focus();});
  root.querySelectorAll('.pp-gh').forEach(function(h){h.addEventListener('click',function(){
   var g=h.parentNode,o=!g.classList.contains('pp-open');g.classList.toggle('pp-open',o);h.setAttribute('aria-expanded',o?'true':'false');});});
  function closeAll(){setDio(false);if(mq.matches)setMenu(false);}
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var was=dio.classList.contains('pp-open')||menu.classList.contains('pp-open');closeAll();if(was)(mq.matches?burger:dioBtn).focus();}});
- document.addEventListener('click',function(e){if(!root.contains(e.target)&&!mq.matches)setDio(false);});
+ document.addEventListener('click',function(e){if(!root.contains(e.target)&&!mq.matches&&!(e.target.closest&&e.target.closest('[data-pp-find]')))setDio(false);});
  var fn=function(){if(!mq.matches){menu.classList.remove('pp-open');burger.setAttribute('aria-expanded','false');setDio(false);}};
  if(mq.addEventListener)mq.addEventListener('change',fn);
  // Find your parish
@@ -178,16 +179,18 @@ def header_html(slug: str) -> str:
     if slug:
         mail = f'<a href="/dioceses/{slug}/#pp-signup">Weekly email</a>'
     else:
-        mail = '<a class="pp-mail-btn" href="/sitemap.html">Weekly email</a>'
+        mail = '<a class="pp-mail-btn" href="/">Weekly email</a>'
     return (
         f'<div id="{ID}" role="banner">\n<style>{CSS}</style>\n'
         '<div class="pp-bar"><div class="pp-in">'
-        '<a class="pp-brand" href="/"><img src="/assets/logo.svg" width="32" height="32" alt="">'
+        '<a class="pp-brand" href="/"><img src="/assets/logo-mark.png" width="29" height="34" alt="">'
         '<span class="pp-word">Parish Press</span></a>'
         '<button type="button" class="pp-burger" aria-expanded="false" aria-controls="pp-menu" aria-label="Open menu">&#9776;</button>'
         '<nav aria-label="Main"><ul class="pp-menu" id="pp-menu">'
+        '<li><a href="/">Home</a></li>'
         '<li><button type="button" class="pp-top" aria-expanded="false" aria-controls="pp-dio">Dioceses<span class="pp-caret" aria-hidden="true">&#9662;</span></button>'
         '<div class="pp-dio" id="pp-dio"><div class="pp-dio-in">'
+        + ('' if slug else '<p class="pp-hint" id="pp-hint" hidden>Pick your diocese to sign up for its weekly email.</p>') +
         '<div class="pp-find"><label for="pp-find-in">Find your parish</label>'
         '<input id="pp-find-in" type="search" autocomplete="off" placeholder="Start typing a parish name" aria-controls="pp-res">'
         '<ul class="pp-res" id="pp-res" aria-live="polite" hidden></ul></div>'
@@ -209,6 +212,30 @@ def wanted(rel: str) -> bool:
     return True
 
 
+BACK_HOME_RE = re.compile(r'\s*<a class="back-link"[^>]*>\s*&larr; Back to home\s*</a>|\s*<a class="back-link"[^>]*>\s*\u2190 Back to home\s*</a>')
+HOME_BANNER_RE = re.compile(r'<div id="christmas-banner" style="[^"]*">(.*?)</div>\s*', re.S)
+PURPLE = "#5b2a86"
+WELCOME = '<div class="intro pp-welcome">\n      <h1>Welcome to Parish Press</h1>\n      <p>Every Sunday, Parish Press gathers the parish newsletters from across Ireland&#39;s 26 dioceses and puts them in one place, free to read.</p>\n      <p><a href="#" data-pp-find><strong>Find your parish</strong></a> to see this week&#39;s newsletter: Mass times, notices, baptisms, anniversaries and parish news. Every newsletter also has a <strong>text version</strong> you can search and read easily on a phone.</p>\n      <p>Each diocese page shows <strong>all its parishes together</strong>, with <a href="/events/"><strong>What&#39;s on</strong></a> (fairs, concerts, coffee mornings and more) and, in season, <strong>Christmas and Easter times</strong>. You can also get a <a href="#" data-pp-find><strong>reminder email every Sunday evening</strong></a> when your diocese&#39;s newsletters are ready.</p>\n      <p>Ideal for parishioners, visitors, and family at home or abroad who want to keep in touch with home.</p>\n      <p class="pp-welcome-note"><em>Parish office? Email your weekly newsletter to <a href="mailto:bulletins@parishpress.ie">bulletins@parishpress.ie</a> and it will appear automatically every Sunday.</em></p>\n    </div>'
+WELCOME_CSS = '<style id="pp-welcome-css">\n    .intro { padding: 22px 20px 4px; text-align: left; }\n    .intro h1 { margin: 0 0 10px; max-width: none; font-size: clamp(1.35rem, 3vw, 1.8rem); color: #114b4b; }\n    .intro p { margin: 0 0 12px; max-width: none; color: #34464f; font-size: 1.02rem; line-height: 1.55; }\n    .intro .pp-welcome-note { font-size: .93rem; color: #5a6a68; }\n    @media (min-width: 760px) { .intro { padding: 28px 32px 6px; } }\n  </style>\n'
+INTRO_RE = re.compile(r'<div class="intro">.*?</div>\s*', re.S)
+
+
+
+def move_home_banner(text: str) -> str:
+    """Home page: the purple Christmas line goes to the foot of the hero slideshow, full width."""
+    if "pp-home-xmas" in text:
+        return text
+    m = HOME_BANNER_RE.search(text)
+    end = text.find("</section>", text.find('data-hero-slider'))
+    if not m or end < 0 or m.start() > end:
+        return text
+    bar = (f'<div id="christmas-banner" class="pp-home-xmas" style="background:{PURPLE};color:#fff;'
+           f'padding:11px 14px;text-align:center;font-size:.95rem;">{m.group(1)}</div>\n')
+    text = text[:m.start()] + text[m.end():]
+    end = text.find("</section>", text.find('data-hero-slider')) + len("</section>")
+    return text[:end] + "\n" + bar + text[end:]
+
+
 def apply(text: str, rel: str) -> str:
     if "<body" not in text or 'http-equiv="refresh"' in text:
         return text
@@ -216,6 +243,13 @@ def apply(text: str, rel: str) -> str:
     text = FONT_RE.sub("", text)
     for rx in STRIP_RES:
         text = rx.sub("", text, count=1)
+    if rel.startswith("dioceses/") and "has-hero" in text:
+        text = BACK_HOME_RE.sub("", text)  # Home is in the menu now
+    if rel == "index.html":
+        text = move_home_banner(text)
+        if "ongoing project" in text:  # pages built before the new welcome text
+            text = INTRO_RE.sub(lambda m: WELCOME + "\n    ", text, count=1)
+            text = text.replace("</head>", WELCOME_CSS + "</head>", 1)
     block = header_html(diocese_for(rel, text))
     text, n = re.subn(r"(<body[^>]*>\s*)", lambda m: m.group(1) + block, text, count=1)
     if n and "</head>" in text:
