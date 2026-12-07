@@ -1,17 +1,16 @@
-# Run tests — run 47939760099
+# Run tests — run 47940230549
 
-- Title: Upgrade PDF security dependency and preserve verified Irish text
-- Event: push · branch main · commit d5b03d2f
-- Started: 2026-12-07T22:59:09Z · updated: 2026-12-07T23:01:58Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47939760099
+- Title: Highlight the quoted words and times in Parish Press OCR links
+- Event: push · branch main · commit 7d8f2616
+- Started: 2026-12-07T23:01:54Z · updated: 2026-12-07T23:04:25Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47940230549
 
 ## Jobs
 
-- test: cancelled
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47939760099) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47940230549) for details.
