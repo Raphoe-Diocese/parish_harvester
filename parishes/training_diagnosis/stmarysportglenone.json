@@ -1,0 +1,74 @@
+{
+  "parish_key": "stmarysportglenone",
+  "collected_at": "2026-12-07T14:27:06.830Z",
+  "extension_version": "1.61.56",
+  "source": "push_recipe",
+  "page_url": "https://stmarysportglenone.org/",
+  "page_type": "weekly_bulletin_download",
+  "page_archetype": "",
+  "html_fingerprint": {
+    "id": "joomla_dropfiles_weekly",
+    "label": "Joomla Dropfiles — weekly bulletin list",
+    "score": 65,
+    "pageType": "weekly_bulletin_download",
+    "captureMethod": "direct_download",
+    "bestDownloadUrl": "",
+    "advice": "Joomla Dropfiles — click the cloud ↓ on this Sunday's row on the page, then tap 📥 2. Click cloud download in the toolbar to save that URL to the recipe.",
+    "doNot": [
+      "Do not use Pick bulletin image — PDF downloads from mod_downloadlink."
+    ],
+    "downloadUrlCount": 1
+  },
+  "recipe_steps_local": 0,
+  "session_ui_steps": 0,
+  "issues": [
+    {
+      "id": "click_only",
+      "severity": "error",
+      "title": "Recipe stops at click — missing save/download step",
+      "detail": "1 click step(s) but no download, print_to_pdf, or image capture.",
+      "fix": "Open the bulletin, then tap Save this PDF / download capture before Send & test."
+    },
+    {
+      "id": "weekly_needs_download",
+      "severity": "warn",
+      "title": "Weekly bulletin list site — usually needs a download step",
+      "detail": "Page looks like Joomla Dropfiles / sequential weekly bulletins.",
+      "fix": "Click the cloud ↓ on this Sunday's row, then capture the file download."
+    },
+    {
+      "id": "harvest_fail_streak",
+      "severity": "error",
+      "title": "61 consecutive harvest failures on GitHub",
+      "detail": "Parish: stmarysportglenone",
+      "fix": "Retrain recipe on the live site, then Send & test."
+    },
+    {
+      "id": "start_url_drift",
+      "severity": "warn",
+      "title": "GitHub recipe start_url differs from this page",
+      "detail": "Recipe: https://stmarysportglenone.org/?page_id=98\nNow: https://stmarysportglenone.org/",
+      "fix": "Update start_url if the bulletin moved, or train on the recipe start page."
+    }
+  ],
+  "counts": {
+    "error": 2,
+    "warn": 2,
+    "info": 0,
+    "ok": 0
+  },
+  "pattern_hints": [],
+  "site_intake": {
+    "bulletin_format": "unknown",
+    "suggested_terminal_step": "direct_download",
+    "page_type": "weekly_bulletin_download",
+    "fingerprint_id": "joomla_dropfiles_weekly",
+    "best_download_url": "",
+    "operator_confirm": {
+      "bulletin_format": null,
+      "notes": ""
+    }
+  },
+  "github": null,
+  "history": []
+}
