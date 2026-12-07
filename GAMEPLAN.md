@@ -94,6 +94,21 @@ Plan (all free, inside the raphoepastoral.ie Workspace, sent as Parish Press <bu
 - Embed widget offered to diocese sites. (RSS for every diocese: no — /feeds/ publishing was switched off on purpose, S3.)
 - Share button: blue with the share arrow (done 07/12/2026); WhatsApp is how parish news spreads.
 
+### Church year pages (Frank 07/12/2026 — build after Christmas, ready early February)
+Turn the Christmas engine (scripts/enrich_site.py build_christmas + banner) into a general "season" engine: one line
+on the home page and each diocese page in season, linking to /<season>/ and /<season>/<diocese>/ with times and notices
+taken from this week's newsletters. Helper builds, Claude reviews. Seasons in order:
+St Brigid's Day (1 Feb) · Ash Wednesday (10/02/2027) & Lent (Stations, penitential services) · St Patrick's Day ·
+Holy Week & Easter (28/03/2027) · First Communions & Confirmations (May–June) · Cemetery Sundays / blessing of graves
+(summer — likely the biggest draw after Christmas) · Pilgrimages incl. buses (Knock Novena 14–22 Aug, Reek Sunday,
+Lough Derg) · Assumption, All Saints, Immaculate Conception (check the Irish bishops' list of holy days first) ·
+November Holy Souls · Advent & Christmas again.
+
+### Community events page (Frank 07/12/2026)
+One page per diocese (and all Ireland) of upcoming events from the newsletters: bingo, dances, courses, coffee mornings,
+fundraisers, clubs. Same engine as the seasons: dated items only, future dates only, each linked to its parish page
+as the source; keep the newsletter's own wording short; no personal phone numbers pulled out on their own.
+
 ### 3. Parked
 Media, diaspora, QR posters, podcast — until the pilot shows what parishes say.
 
