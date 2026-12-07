@@ -1,10 +1,10 @@
-# Run tests — run 47880122109
+# Run tests — run 47880475019
 
-- Title: Keash: real recipe takes the newest Word .doc on /newsletters/ (was p…
-- Event: push · branch main · commit b8a3a794
-- Started: 2026-12-07T17:33:05Z · updated: 2026-12-07T17:35:08Z
+- Title: fetch-check: Keash replay retry
+- Event: push · branch main · commit b1196ae0
+- Started: 2026-12-07T17:34:52Z · updated: 2026-12-07T17:36:55Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47880122109
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47880475019
 
 ## Jobs
 
