@@ -1,14 +1,17 @@
-# Run tests — run 47896915125
+# Run tests — run 47898628011
 
-- Title: Plan: first parish email Monday 04/01/2027, trial in Raphoe, Derry, D…
-- Event: push · branch main · commit 1e0fa37c
-- Started: 2026-12-07T18:58:33Z · updated: 2026-12-07T19:01:48Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47896915125
+- Title: January 2027 outreach trial list (Raphoe, Derry, Down and Connor): li…
+- Event: push · branch main · commit 202b1b34
+- Started: 2026-12-07T19:07:19Z · updated: 2026-12-07T19:08:49Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47898628011
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
+- **failure**: The operation was canceled.
