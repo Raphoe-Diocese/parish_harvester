@@ -13,7 +13,11 @@ import html
 import sys
 from pathlib import Path
 
-SIGNUP_DIOCESES = {"raphoe": "Raphoe"}
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from harvester.hero_slides import HERO_SLIDES  # noqa: E402
+
+# Every diocese with a page (Frank 07/12/2026); must match READER_DIOCESES in Readers.gs.
+SIGNUP_DIOCESES = {s.diocese_key: s.eyebrow.removesuffix(" Diocese") for s in HERO_SLIDES}
 MARK = 'id="pp-signup"'
 
 BOX = """<section id="pp-signup" style="background:#eef8f7;border:1px solid #cfe8e6;border-radius:10px;padding:18px 18px 14px;margin:0 0 26px;text-align:center">
@@ -90,17 +94,10 @@ def run(site: Path) -> int:
         if not index.is_file():
             continue
         page = index.read_text(encoding="utf-8")
-        new = add_box(add_hero_button(page, "#pp-signup", name), key, name)
+        new = add_box(page, key, name)   # no button on the photo (Frank: the box below is enough)
         if new != page:
             index.write_text(new, encoding="utf-8")
             done += 1
-        for path in sorted((site / "parishes" / key).glob("*.html")):
-            if path.stem.endswith(("-ocr", "-pdf")):
-                continue
-            ppage = path.read_text(encoding="utf-8")
-            pnew = add_hero_button(ppage, f"/dioceses/{key}/#pp-signup", name)
-            if pnew != ppage:
-                path.write_text(pnew, encoding="utf-8")
     return done
 
 

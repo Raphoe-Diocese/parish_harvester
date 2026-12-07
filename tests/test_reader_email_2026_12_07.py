@@ -46,7 +46,7 @@ def test_signup_box_matches_the_sending_list(tmp_path):
     spec.loader.exec_module(box)
     for key in box.SIGNUP_DIOCESES:
         import re
-        assert re.search(rf"\n  {key}: {{\s*\n?\s*name:", GS), key
+        assert re.search(rf'\n  "?{re.escape(key)}"?: {{\s*\n?\s*"?name"?:', GS), key
     page = tmp_path / "dioceses" / "raphoe" / "index.html"
     page.parent.mkdir(parents=True)
     page.write_text("<html><body><header class=\"header\">x</header><main></main></body></html>")
@@ -74,3 +74,21 @@ def test_christmas_times_join_spaced_ocr_digits_and_drop_repeats():
     assert times["eve"] == ["Thursday 9.30am St. Lúarán’s 10.00am Holy Trinity Church 5.00pm Sacred Heart Church, Rock"]
     assert times["day"] == ["10.30am"]
     assert e._fix_spaced_times("phone 074 9739008, Mass 10.30am") == "phone 074 9739008, Mass 10.30am"
+
+
+def test_every_diocese_page_gets_the_signup_box_and_no_yellow_button(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("box2", REPO / "scripts" / "inject_signup_box.py")
+    box = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(box)
+    pages = [d.name for d in (REPO / "docs" / "dioceses").iterdir() if (d / "index.html").is_file()]
+    missing = [p for p in pages if p not in box.SIGNUP_DIOCESES and p != "kilfenora-and-kilmacduagh"]
+    assert missing == []
+    for key in ("achonry", "cashel-and-emly"):
+        page = tmp_path / "dioceses" / key / "index.html"
+        page.parent.mkdir(parents=True)
+        page.write_text('<html><body><header class="header has-hero">x</header></body></html>')
+    box.run(tmp_path)
+    text = (tmp_path / "dioceses" / "achonry" / "index.html").read_text()
+    assert 'diocese: "achonry"' in text and "Get the Achonry newsletters by email" in text
+    assert 'class="hero-signup"' not in text

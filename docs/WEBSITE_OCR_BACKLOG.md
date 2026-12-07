@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Sign-up box on every diocese page (Frank 2026-12-07 17:45)
+
+- [ ] 2026-12-07 · Box on all 26 diocese pages (was Raphoe only); yellow button on the photo removed (Frank: "horrible"). Readers.gs READER_DIOCESES has all 26 (web app must be redeployed). Check Achonry + Cashel & Emly live.
+
 ## Christmas table: spaced OCR times (Frank 2026-12-07)
 
 - [x] 2026-12-07 · **Live-proved 17:40** on /christmas/armagh/ (Cookstown now "Thursday 9.30am … 10.00am …", once). Cookstown showed "9 .3 0 am … 1 0 .0 0 a m" twice. `enrich_site._fix_spaced_times` joins spaced digits; repeats with different OCR spacing count as one. Check /christmas/armagh/ live.
