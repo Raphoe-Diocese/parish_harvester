@@ -322,7 +322,7 @@ jobs:
                   continue
               source = source.replace("</head>", '<link rel="stylesheet" href="/assets/ocr-reader.css">\n</head>', 1)
               source = re.sub(
-                  r'<pre[^>]*>We(?:&#x27;|\')re still collecting OCR text for this diocese\. Check back next Sunday\.</pre>',
+                  r'<pre[^>]*>We(?:&#x27;|\')re still collecting (?:OCR text|the text version) for this diocese\. Check back next Sunday\.</pre>',
                   '<p class="ocr-pending">Searchable text is unavailable for this issue. The original PDF is available above.</p>',
                   source,
               )
@@ -375,6 +375,11 @@ jobs:
       # the generator added it (07/12/2026). Skips pages that already have one.
       # A page for every parish, even without a newsletter yet (07/12/2026):
       # diocese-page names that linked off-site now open a parishpress.ie page.
+      # Plain wording (Frank 07/12/2026): no "mega bulletin" / "collated bulletin" / OCR
+      # on pages that were generated before the wording changed. Words only.
+      - name: Plain wording on published pages
+        run: python3 scripts/reword_pages.py _site || echo "::warning::Plain wording step failed"
+
       - name: Add pages for parishes without a newsletter
         run: python3 scripts/add_holding_pages.py _site || echo "::warning::Holding pages step failed"
 

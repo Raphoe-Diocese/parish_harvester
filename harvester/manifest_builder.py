@@ -315,7 +315,7 @@ def _write_rss_feeds(
         ET.SubElement(item, "link").text = mega_pdf
         ET.SubElement(item, "guid").text = f"{mega_pdf}#{item_date}"
         ET.SubElement(item, "pubDate").text = pub_date
-        ET.SubElement(item, "description").text = f"Latest Collated Bulletin PDF ({success_rate} success rate)"
+        ET.SubElement(item, "description").text = f"Latest parish newsletters PDF ({success_rate} success rate)"
 
         feed_path = feeds_dir / f"{diocese}.xml"
         ET.ElementTree(rss).write(feed_path, encoding="utf-8", xml_declaration=True)

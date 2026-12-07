@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Plain wording, honest parish groups (Frank 2026-12-07)
+
+- [ ] **todo (not live yet)** · 2026-12-07 · No "mega bulletin" / "collated bulletin" / OCR / "stitch" in text readers see: headline "<Diocese> parish newsletters", title "<Diocese> parish newsletters – DD/MM/YYYY | Parish Press", button "Download all (PDF)", "Text version". Diocese page groups replace "Parishes that share news on Facebook or their website": "Newsletter on Facebook only", "No newsletter online", "Not posted yet this week" (with "usually online by Tuesday"), "Older newsletters only" (last newsletter we have is from DD/MM/YYYY), plus the parish-office email line. Generators changed; deploy step `scripts/reword_pages.py` and `refresh_published_diocese_intros` apply it to already-built pages now. Other wording advice: `docs/WORDING_REVIEW.md`. Needs the live check on /dioceses/raphoe/ before ticking.
+
 ## Back link on the photo (Frank 2026-12-07 18:10)
 
 - [x] 2026-12-07 · **Live-proved 18:12** (Kerry: back link white on the photo, photo starts right under the Christmas line). "← Back to home" / "← Back to <diocese> bulletin" moved onto the photo (white, top left); white strip above the photo removed. All diocese and parish pages (generator + deploy step). Check Raphoe + another diocese live.

@@ -608,7 +608,7 @@ def _placeholder_page(diocese: DioceseCard, out_path: Path) -> None:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{html.escape(diocese.name)} Collated Bulletin — Parish Press</title>
+  <title>{html.escape(short)} parish newsletters | Parish Press</title>
   {favicon_link_tags()}
   <style>
     * {{ box-sizing: border-box; }}
@@ -644,8 +644,8 @@ def _placeholder_page(diocese: DioceseCard, out_path: Path) -> None:
 </head>
 <body>
   <main class="wrap">
-    <h1>{html.escape(short)} Collated Bulletin</h1>
-    <p class="note">We're still collecting bulletins for this diocese. Check back next Sunday.</p>
+    <h1>{html.escape(short)} parish newsletters</h1>
+    <p class="note">We're still collecting newsletters for this diocese. Check back next Sunday.</p>
 {parish_markup}
   </main>
 </body>
@@ -796,8 +796,8 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     """Homepage: live dioceses prominent up top, the rest collapsed.
 
     Raphoe, Derry, Down & Connor, Clogher and Cork & Ross are in ``LIVE_DIOCESES``, so they
-    get full cards with one-click links to their collated (mega) bulletin and
-    text bulletin. Every other diocese — still "coming soon" — collapses into
+    get full cards with one-click links to their parish newsletters and
+    text version. Every other diocese — still "coming soon" — collapses into
     one small expandable list instead of near-empty placeholder cards,
     entirely driven by the same per-diocese rows (dot/status/updated)
     computed in :func:`run`.
@@ -835,8 +835,8 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
             f"{_live_card_heading_html(row['name'])}"
             f"<p class=\"live-card-updated\">Updated {html.escape(row['updated'])}</p>"
             "<div class=\"live-card-actions\">"
-            f"<a class=\"live-btn primary\" href=\"dioceses/{row['key']}/\">Open bulletin</a>"
-            f"<a class=\"live-btn secondary\" href=\"{html.escape(_mega_pdf_url(row['key'], same_origin=True, week=row.get('week') or '', harvested_at=row.get('harvested_at') or ''), quote=True)}\">Mega PDF</a>"
+            f"<a class=\"live-btn primary\" href=\"dioceses/{row['key']}/\">Open newsletters</a>"
+            f"<a class=\"live-btn secondary\" href=\"{html.escape(_mega_pdf_url(row['key'], same_origin=True, week=row.get('week') or '', harvested_at=row.get('harvested_at') or ''), quote=True)}\">Download all (PDF)</a>"
             f"<a class=\"live-btn secondary\" href=\"{html.escape(_ocr_standalone_url(row['key'], row.get('week', '')), quote=True)}\" target=\"_blank\" rel=\"noopener noreferrer\">Text</a>"
             "</div>"
             "</div>"
@@ -1208,7 +1208,7 @@ def run(report_path: Path = REPORT_PATH, docs_dir: Path = DOCS_DIR) -> None:
                 ocr_is_html=ocr_is_html,
                 week_label=week_label if target_date else "",
                 diocese_display_name=diocese.name,
-                headline=f"{display_short} Collated Bulletin",
+                headline=f"{display_short} parish newsletters",
                 internal_parish_hrefs=_internal_parish_hrefs(diocese.key, docs_dir),
                 intro_html=intro_html,
                 parish_page_index=parish_page_index,

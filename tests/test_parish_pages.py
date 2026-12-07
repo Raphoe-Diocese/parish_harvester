@@ -272,7 +272,7 @@ class WriteParishPagesForDioceseTests(unittest.TestCase):
             )
             self.assertEqual(written, ["unmatched-parish"])
             html_out = (out_dir / "unmatched-parish.html").read_text(encoding="utf-8")
-            self.assertIn("could not be cut from the collated bulletin", html_out)
+            self.assertIn("could not be separated from the diocese PDF", html_out)
             self.assertIn("Totally Unmatched Parish Name", html_out)
             self.assertIn('class="stale-note"', html_out)
             self.assertNotIn(

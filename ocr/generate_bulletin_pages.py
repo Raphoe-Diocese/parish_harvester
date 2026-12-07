@@ -564,7 +564,7 @@ def build_az_parish_ocr_html(
     if ocr_failed_whole_diocese:
         sections.append(
             '<div class="ocr-failed-banner" role="alert">'
-            "⚠️ OCR failed this week — use the original PDF above for the full text."
+            "⚠️ The text version is not available this week — please use the original PDF above."
             "</div>"
         )
     for idx, (parish_key, display_name) in enumerate(ordered):
@@ -704,7 +704,7 @@ def prepare_ocr_fragment(
         return structured
     banner = (
         '<div class="ocr-failed-banner" role="alert">'
-        "⚠️ OCR failed this week — use the original PDF above for the full text."
+        "⚠️ The text version is not available this week — please use the original PDF above."
         "</div>"
     )
     if "ocr-failed-banner" in structured:
@@ -880,7 +880,7 @@ def render_parish_link_grid(
     Every parish name opens in a new tab.
     """
     if not parish_links:
-        return '<p class="empty-state">No parish bulletin links were found for this diocese yet.</p>'
+        return '<p class="empty-state">No parish newsletter links yet.</p>'
     sorted_links = collapse_named_links(list(parish_links))
     internal_hrefs = internal_hrefs or {}
     items = []
@@ -903,6 +903,12 @@ def render_parish_link_grid(
         '<div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div>'
         f'<ul id="parish-grid" class="parish-grid">{"".join(items)}</ul>'
     )
+
+
+def _short_name(display_name: str) -> str:
+    """'Raphoe Diocese' -> 'Raphoe'; 'Down and Connor' -> 'Down & Connor'."""
+    short = (display_name or "").replace(" Diocese", "").strip() or (display_name or "")
+    return "Down & Connor" if short == "Down and Connor" else short
 
 
 def _diocese_label(display_name: str) -> str:
@@ -932,7 +938,7 @@ def render_ocr_standalone_page(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>{html.escape(config.display_name)} Text Bulletin{title_date}</title>
+  <title>{html.escape(config.display_name)} text version{title_date}</title>
   {favicon_link_tags()}
   <style>
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -1046,7 +1052,7 @@ def render_ocr_standalone_page(
     <div class="top" id="ocr-top">
       <div class="top-left">
         <a class="back-link" href="{html.escape(viewer_href, quote=True)}" target="_blank" rel="noopener noreferrer">← Viewer</a>
-        <span class="title-line">{html.escape(diocese_label)} Text Bulletin{line_date}</span>
+        <span class="title-line">{html.escape(diocese_label)} text version{line_date}</span>
       </div>
     </div>
     <div class="ocr-sticky-chrome">
@@ -1071,7 +1077,7 @@ def render_ocr_standalone_page(
     </div>
     </div>
     <div class="ocr-body" id="ocr-text">{ocr_fragment}</div>
-    <p class="note-box">Auto-generated from the bulletin PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+    <p class="note-box">Made automatically from the newsletter PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
   </div>
   <script>
     (function () {{
@@ -1631,10 +1637,10 @@ def render_viewer_page(config: DioceseConfig, bulletin_date: str, page_count: in
     diocese_label = _diocese_label(config.display_name)
     uk_bulletin_date = format_uk_date(bulletin_date)
     return render_bulletin_viewer_shell(
-        page_title=f"{config.display_name} Bulletin Viewer — {uk_bulletin_date}",
+        page_title=f"{_short_name(config.display_name)} parish newsletters – {uk_bulletin_date} | Parish Press",
         diocese_label=diocese_label,
         display_name=config.display_name,
-        headline=config.headline.replace("DIOCESE ", "").replace("BIG BULLETIN", "COLLATED BULLETIN"),
+        headline=f"{_short_name(config.display_name)} parish newsletters",
         meta_line=f"Generated for {uk_bulletin_date}.",
         back_href="index.html",
         back_label="← Back to bulletin archive",
@@ -1643,7 +1649,7 @@ def render_viewer_page(config: DioceseConfig, bulletin_date: str, page_count: in
         pdf_standalone_href=_pdf_standalone_href(config, bulletin_date),
         ocr_standalone_href=_ocr_standalone_href(config, bulletin_date),
         ocr_fragment=ocr_fragment,
-        parish_section_heading=f"{diocese_label} Parishes with Working Bulletin Links",
+        parish_section_heading=f"{diocese_label} parishes: newsletter links",
         parish_links_html=render_parish_link_grid(parish_links),
         az_names=[name for name, _url in collapse_named_links(list(parish_links))],
     )
@@ -2055,8 +2061,9 @@ def render_bulletin_viewer_shell(
     hero_credit: str = "",
     hero_place: str = "",
     hero_position: str = "center",
+    download_label: str = "Download all (PDF)",
 ) -> str:
-    """The single canonical PDF + Text Bulletin viewer design for this project.
+    """The single canonical PDF + text version viewer design for this project.
 
     Used for both the dated bulletin-archive pages
     (``docs/bulletins/{diocese}-{date}.html``, via :func:`render_viewer_page`)
@@ -2619,18 +2626,18 @@ def render_bulletin_viewer_shell(
       {hero_text_html}
       {f'<p class="stale-note">{html.escape(stale_note)}</p>' if stale_note else ""}
       <p class="meta">{html.escape(meta_line)}</p>
-      <a class="download-link-top pdf-force-download" href="{html.escape(pdf_download_href, quote=True)}" download="{html.escape(pdf_download_filename(pdf_download_href), quote=True)}">Download PDF</a>
+      <a class="download-link-top pdf-force-download" href="{html.escape(pdf_download_href, quote=True)}" download="{html.escape(pdf_download_filename(pdf_download_href), quote=True)}">{html.escape(download_label)}</a>
     </header>
     {intro_html}
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       {az_pdf_html}
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         {pdf_iframe_tag(pdf_href, title=display_name)}
@@ -2638,13 +2645,13 @@ def render_bulletin_viewer_shell(
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -2666,7 +2673,7 @@ def render_bulletin_viewer_shell(
         <a class="ocr-open-text" href="{html.escape(ocr_standalone_href, quote=True)}" {blank}>Open text in new tab</a>
       </div>
       <div id="ocr-panel">{ocr_fragment}</div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -3187,7 +3194,7 @@ def write_bulletins_index(entries: list[ViewerEntry]) -> None:
             f"<li><a href=\"{entry.path.name}\" target=\"_blank\" rel=\"noopener noreferrer\">{html.escape(config.display_name)} — {html.escape(format_uk_date(entry.date))}</a></li>"
         )
     if not items:
-        items.append("<li>No OCR bulletin viewer pages have been generated yet.</li>")
+        items.append("<li>No newsletter pages yet.</li>")
     BULLETINS_DIR.mkdir(parents=True, exist_ok=True)
     (BULLETINS_DIR / "index.html").write_text(
         f"""<!DOCTYPE html>
@@ -3195,7 +3202,7 @@ def write_bulletins_index(entries: list[ViewerEntry]) -> None:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OCR Bulletin Archive</title>
+  <title>Newsletter archive | Parish Press</title>
   <style>
     body {{ margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f7faf9; color: {TEXT}; }}
     .page {{ max-width: 960px; margin: 0 auto; padding: 28px 20px 40px; }}
@@ -3211,8 +3218,8 @@ def write_bulletins_index(entries: list[ViewerEntry]) -> None:
 <body>
   <div class="page">
     <a href="../index.html" target="_blank" rel="noopener noreferrer">← Back to dashboard</a>
-    <h1>OCR Bulletin Archive</h1>
-    <p>Newest generated bulletin viewer pages appear first.</p>
+    <h1>Newsletter archive</h1>
+    <p>Newest newsletters appear first.</p>
     <div class="archive">
       <ul>{''.join(items)}</ul>
     </div>

@@ -207,16 +207,16 @@ class OcrBulletinPageTests(unittest.TestCase):
                 parish_links=[("Parish One", "https://example.com/one")],
             )
 
-            self.assertIn("TEST COLLATED BULLETIN", html_output)
+            self.assertIn("Test parish newsletters", html_output)
             self.assertIn("../mega_pdf/test_mega_bulletin.pdf?d=2026-05-19", html_output)
-            self.assertIn("PARISHES WITH WORKING BULLETIN LINKS", html_output.upper())
+            self.assertIn("PARISHES: NEWSLETTER LINKS", html_output.upper())
             self.assertIn("https://example.com/one", html_output)
             self.assertIn("Generated for 19/05/2026.", html_output)
             self.assertIn("id=\"ocr-match-count\"", html_output)
             self.assertIn("id=\"ocr-prev\"", html_output)
             self.assertIn("id=\"ocr-next\"", html_output)
             self.assertNotIn("Jump to OCR Text", html_output)
-            self.assertIn("Tap to go to plain text bulletin", html_output)
+            self.assertIn("Tap to read the text version", html_output)
             self.assertIn("mobile-jump", html_output)
             self.assertIn("pdf-wait-note", html_output)
             self.assertIn("can take a few moments to open", html_output)
@@ -251,8 +251,8 @@ class OcrBulletinPageTests(unittest.TestCase):
             self.assertNotIn("switchTab", html_output)
             self.assertNotIn("tab-btn", html_output)
             self.assertNotIn('role="tablist"', html_output)
-            self.assertIn("Bulletin — Original PDF Version", html_output)
-            self.assertIn("Bulletin — OCR Extracted Plain Text", html_output)
+            self.assertIn("Original PDF", html_output)
+            self.assertIn("Text version", html_output)
             self.assertNotIn("PRO TIP", html_output.upper())
             self.assertNotIn("callout-tip", html_output)
             self.assertNotIn("🔗 Site", html_output)
@@ -314,7 +314,7 @@ class OcrBulletinPageTests(unittest.TestCase):
             self.assertIn("height: 450px", html_output)
             self.assertIn("max-height: 450px", html_output)
             self.assertIn("Georgia", html_output)
-            self.assertIn("Download PDF", html_output)
+            self.assertIn("Download all (PDF)", html_output)
             self.assertIn("pdf-fullscreen-btn", html_output)
             self.assertIn(".pdf-frame-wrap .fullscreen-btn { display: none !important; }", html_output)
             # Desktop + mobile: hide the raw-PDF iframe and show stacked PDF.js pages.
@@ -342,8 +342,8 @@ class OcrBulletinPageTests(unittest.TestCase):
             self.assertNotIn('id="pdf-inpage-viewer" hidden', html_output)
             # PDF section must appear before the OCR section in document order.
             self.assertLess(
-                html_output.index("Bulletin — Original PDF Version"),
-                html_output.index("Bulletin — OCR Extracted Plain Text"),
+                html_output.index("Original PDF"),
+                html_output.index("Text version"),
             )
 
     def test_render_pdf_standalone_page(self) -> None:
@@ -567,7 +567,7 @@ class OcrBulletinPageTests(unittest.TestCase):
         self.assertIn("max-height: 450px", html_output)
         self.assertNotIn("parish-site-link", html_output)
         self.assertIn("mobile-jump", html_output)
-        self.assertIn("Tap to go to plain text bulletin", html_output)
+        self.assertIn("Tap to read the text version", html_output)
         self.assertIn('id="ocr-search"', html_output)
         self.assertIn("ocr-sticky-chrome", html_output)
         self.assertIn(".ocr-sticky-chrome.is-searching", html_output)
@@ -866,7 +866,7 @@ class OcrBulletinPageTests(unittest.TestCase):
                 raise
             generated = ""
         if generated:
-            self.assertIn("Open bulletin", generated)
+            self.assertIn("Open newsletters", generated)
             self.assertNotRegex(generated, r'class="live-btn primary"[^>]*target="_blank"')
             self.assertNotRegex(generated, r"_mega_bulletin\.pdf\" target=\"_blank\"")
         open_idx = text.find("function fetchWholePdf")
@@ -1030,7 +1030,8 @@ class OcrBulletinPageTests(unittest.TestCase):
             self.assertIn("data-pdf-src", html_live, rel)
             self.assertIn("data-pdf-preview", html_live, rel)
             self.assertIn("slots after page 1 do not exist yet", html_live, rel)
-            self.assertIn("Download PDF", html_live, rel)
+            # Pages built before the wording change say "Download PDF"; the deploy step rewords them.
+            self.assertRegex(html_live, r"Download (all )?\(?PDF\)?", rel)
             self.assertNotIn('class="mobile-jump-download"', html_live, rel)
             self.assertNotIn("#panel-pdf .az-row { display: none !important; }", html_live, rel)
             self.assertNotIn("Distraction-free view", html_live, rel)
@@ -1108,7 +1109,7 @@ class OcrBulletinPageTests(unittest.TestCase):
             ocr_fragment="<p>Ar dheis Dé go raibh a anam</p>",
             viewer_href="test-2026-05-19.html",
         )
-        self.assertIn("Text Bulletin", html_output)
+        self.assertIn("text version", html_output)
         self.assertIn("Ar dheis Dé go raibh a anam", html_output)
         self.assertIn("Gaeilge", html_output)
         self.assertIn("19/05/2026", html_output)
@@ -1229,7 +1230,7 @@ class OcrBulletinPageTests(unittest.TestCase):
         html_output = build_az_parish_ocr_html("test", "asd asd asd 12345 !!!", parish_links)
 
         self.assertIn("ocr-failed-banner", html_output)
-        self.assertIn("OCR failed this week", html_output)
+        self.assertIn("The text version is not available this week", html_output)
         # Existing per-parish empty-row behaviour must still be present.
         self.assertIn("No searchable text available this week.", html_output)
         self.assertIn("Ardara Parish", html_output)
@@ -1301,7 +1302,7 @@ class OcrBulletinPageTests(unittest.TestCase):
         ]
         result = prepare_ocr_fragment("test", "<p>asd asd asd 12345 !!!</p>", parish_links)
         self.assertIn("ocr-failed-banner", result)
-        self.assertIn("OCR failed this week", result)
+        self.assertIn("The text version is not available this week", result)
         # Still no accordion — even the failure case is a continuous document.
         self.assertNotIn("<details", result)
 

@@ -26,6 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 class NamedLink:
     name: str
     url: str = ""
+    note: str = ""
 
 
 @dataclass
@@ -36,6 +37,11 @@ class DioceseWeekSummary:
     never_publish: list[NamedLink] = field(default_factory=list)
     stale: list[NamedLink] = field(default_factory=list)
     missing: list[NamedLink] = field(default_factory=list)
+    # Reader-facing groups (each parish appears in at most one):
+    facebook_only: list[NamedLink] = field(default_factory=list)
+    no_online: list[NamedLink] = field(default_factory=list)
+    not_posted: list[NamedLink] = field(default_factory=list)  # note = "usually online by Tuesday"
+    last_known: list[NamedLink] = field(default_factory=list)  # note = "DD/MM/YYYY"
 
 
 # Site keys that do not map to their recipe/evidence stem by a plain
@@ -127,17 +133,38 @@ def _is_diocese_facebook(url: str) -> bool:
     text = (url or "").lower().split("?", 1)[0].rstrip("/")
     return any(text.endswith(page) or page in text for page in _DIOCESE_FACEBOOK)
 
-NEVER_PUBLISH_HEADING = (
-    "Parishes that share news on Facebook or their website"
+# Kept so older imports keep working; the page now uses the group headings below.
+NEVER_PUBLISH_HEADING = "Newsletter on Facebook only"
+NEVER_PUBLISH_NOTE = "We can't collect these. Please see their Facebook page."
+FACEBOOK_ONLY_HEADING = NEVER_PUBLISH_HEADING
+FACEBOOK_ONLY_NOTE = NEVER_PUBLISH_NOTE
+NO_ONLINE_HEADING = "No newsletter online"
+NO_ONLINE_NOTE = "These parishes do not publish a newsletter online."
+NOT_POSTED_HEADING = "Not posted yet this week"
+NOT_POSTED_NOTE = "These parishes put their newsletter online, but this Sunday's is not there yet."
+LAST_KNOWN_HEADING = "Older newsletters only"
+OFFICE_NOTE = (
+    "Parish office? Email your newsletter to bulletins@parishpress.ie "
+    "and it will appear here every week."
 )
-NEVER_PUBLISH_NOTE = (
-    "We just have no downloadable PDF to stitch this week."
-)
-STALE_HEADING = "Parishes whose bulletin is from last week or older"
-STALE_NOTE = (
-    "They share news on Facebook or their website — we just have no "
-    "downloadable PDF to stitch this week."
-)
+STALE_HEADING = LAST_KNOWN_HEADING
+STALE_NOTE = ""
+
+
+# Frank 07/12/2026: these parishes do not publish a newsletter anywhere online,
+# even though a Facebook page exists. Keyed by recipe key.
+_NO_NEWSLETTER_ONLINE = {"gaoth-dobhair"}
+
+
+def _uk_date(iso: str) -> str:
+    text = (iso or "").strip()[:10]
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return f"{text[8:10]}/{text[5:7]}/{text[0:4]}"
+    return ""
+
+
+def _is_facebook(href: str) -> bool:
+    return "facebook.com" in _host(href) and not _is_diocese_facebook(href)
 
 
 def _host(url: str) -> str:
@@ -237,6 +264,8 @@ def build_diocese_week_summary(
     parish_status: dict | None = None,
     parish_status_path: Path | None = None,
     published_parishes: Collection[str] | None = None,
+    target_date: str = "",
+    arrival_log: dict | None = None,
 ) -> DioceseWeekSummary:
     """Count this week's bulletins from recipes + parish_status.
 
@@ -259,6 +288,15 @@ def build_diocese_week_summary(
         _load_json(parish_status_path or (REPO_ROOT / "parishes" / "parish_status.json"))
     )
     contacts = _contacts_for_diocese(diocese_key) if using_repo_recipes else {}
+    if not target_date and parish_status is None:
+        status_payload = _load_json(parish_status_path or (REPO_ROOT / "parishes" / "parish_status.json"))
+        if isinstance(status_payload, dict):
+            target_date = str(status_payload.get("target_date") or "")
+    target_date = (target_date or "").strip()[:10]
+    if arrival_log is None:
+        from harvester.arrivals import load_log
+
+        arrival_log = load_log() if using_repo_recipes else {}
 
     for key, recipe in _iter_recipes(recipe_dir):
         if is_alias_key(key):
@@ -276,41 +314,70 @@ def build_diocese_week_summary(
             continue
         if skipped:
             contact = contacts.get(key) if isinstance(contacts.get(key), dict) else {}
-            summary.never_publish.append(
-                NamedLink(
-                    name=name,
-                    url=share_url(
-                        row or {},
-                        recipe,
-                        contact_facebook=str((contact or {}).get("facebook") or ""),
-                        contact_website=str((contact or {}).get("website") or ""),
-                    ),
-                )
+            link = share_url(
+                row or {},
+                recipe,
+                contact_facebook=str((contact or {}).get("facebook") or ""),
+                contact_website=str((contact or {}).get("website") or ""),
             )
+            summary.never_publish.append(NamedLink(name=name, url=link))
+            if key in _NO_NEWSLETTER_ONLINE:
+                summary.no_online.append(NamedLink(name=name))
+            elif str(recipe.get("site_type") or "") == "facebook_page" or _is_facebook(link):
+                summary.facebook_only.append(NamedLink(name=name, url=link))
+            else:
+                summary.no_online.append(NamedLink(name=name))
             continue
         if published_parishes is None and outcome == "ok":
             summary.found += 1
             continue
-        if published_parishes is not None or outcome == "stale":
-            contact = contacts.get(key) if isinstance(contacts.get(key), dict) else {}
-            unavailable = summary.missing if published_parishes is not None else summary.stale
-            unavailable.append(
-                NamedLink(
-                    name=name,
-                    url=share_url(
-                        row or {},
-                        recipe,
-                        contact_facebook=str((contact or {}).get("facebook") or ""),
-                        contact_website=str((contact or {}).get("website") or ""),
-                    )
-                    or url,
-                )
+        contact = contacts.get(key) if isinstance(contacts.get(key), dict) else {}
+        link = (
+            share_url(
+                row or {},
+                recipe,
+                contact_facebook=str((contact or {}).get("facebook") or ""),
+                contact_website=str((contact or {}).get("website") or ""),
             )
+            or url
+        )
+        if published_parishes is not None or outcome == "stale":
+            unavailable = summary.missing if published_parishes is not None else summary.stale
+            unavailable.append(NamedLink(name=name, url=link))
+        if published_parishes is not None or outcome != "ok":
+            # Honest group for readers: nothing for this Sunday yet, or only an older one.
+            has_page = bool(link) and not _is_facebook(link)
+            last = str((row or {}).get("bulletin_date") or "")[:10]
+            week_ago = ""
+            if target_date:
+                try:
+                    from datetime import date, timedelta
+
+                    week_ago = (date.fromisoformat(target_date) - timedelta(days=7)).isoformat()
+                except ValueError:
+                    week_ago = ""
+            if last and week_ago and last < week_ago and _uk_date(last):
+                summary.last_known.append(
+                    NamedLink(name=name, url=link if has_page else "", note=_uk_date(last))
+                )
+            else:
+                from harvester.arrivals import usual_day
+
+                day = usual_day(key, arrival_log)
+                summary.not_posted.append(
+                    NamedLink(
+                        name=name,
+                        url=link if has_page else "",
+                        note=f"usually online by {day}" if day else "",
+                    )
+                )
             continue
 
     summary.never_publish.sort(key=lambda item: item.name.lower())
     summary.stale.sort(key=lambda item: item.name.lower())
     summary.missing.sort(key=lambda item: item.name.lower())
+    for group in (summary.facebook_only, summary.no_online, summary.not_posted, summary.last_known):
+        group.sort(key=lambda item: item.name.lower())
     return summary
 
 
@@ -324,24 +391,50 @@ def _esc(text: str) -> str:
     )
 
 
-def _name_list_html(items: list[NamedLink], *, with_late_link: bool) -> str:
+def _name_list_html(
+    items: list[NamedLink],
+    *,
+    with_late_link: bool = False,
+    link_text: str = "",
+) -> str:
     bits: list[str] = []
     for item in items:
         name = _esc(item.name)
         href = _http_url(item.url)
-        if with_late_link and href:
+        note = f" — {_esc(item.note)}" if item.note else ""
+        if link_text and href:
+            # Name links to the parish's own page on this site (the deploy step
+            # swaps this link); the second link goes to where the news is.
             bits.append(
-                f"<li>{name} — <a href=\"{_esc(href)}\" target=\"_blank\" "
+                f"<li><a href=\"{_esc(href)}\" target=\"_blank\" "
+                f'rel="noopener noreferrer">{name}</a>{note} — '
+                f"<a href=\"{_esc(href)}\" target=\"_blank\" "
+                f'rel="noopener noreferrer">{_esc(link_text)}</a></li>'
+            )
+        elif with_late_link and href:
+            bits.append(
+                f"<li>{name}{note} — <a href=\"{_esc(href)}\" target=\"_blank\" "
                 f'rel="noopener noreferrer">last known link</a></li>'
             )
         elif href:
             bits.append(
                 f"<li><a href=\"{_esc(href)}\" target=\"_blank\" "
-                f'rel="noopener noreferrer">{name}</a></li>'
+                f'rel="noopener noreferrer">{name}</a>{note}</li>'
             )
         else:
-            bits.append(f"<li>{name}</li>")
+            bits.append(f"<li>{name}{note}</li>")
     return f'<ul class="intro-names">{"".join(bits)}</ul>'
+
+
+def _group_html(css: str, heading: str, note: str, items: list[NamedLink], **kw) -> str:
+    note_html = f'<p class="{css}-note">{_esc(note)}</p>' if note else ""
+    return (
+        f'<div class="{css}">'
+        f"<h3>{_esc(heading)}</h3>"
+        f"{note_html}"
+        f"{_name_list_html(items, **kw)}"
+        "</div>"
+    )
 
 
 def render_diocese_intro_html(summary: DioceseWeekSummary) -> str:
@@ -349,41 +442,46 @@ def render_diocese_intro_html(summary: DioceseWeekSummary) -> str:
     welcome = _esc(welcome_line(summary.diocese_display_name))
     if summary.total > 0:
         count = (
-            f"This week's collated bulletin: {summary.found} of {summary.total} "
-            "parish bulletins were found."
+            f"This week's newsletters: {summary.found} of {summary.total} "
+            "parish newsletters were found."
         )
     else:
-        count = "This week's collated bulletin will show how many parish files were found once this week's harvest is in."
+        count = "This week's newsletters will show how many parish newsletters were found once they are in."
     parts = [
-        '<section class="diocese-intro" aria-label="This week\'s bulletin">',
+        '<section class="diocese-intro" aria-label="This week\'s newsletters">',
         f"<p class=\"intro-welcome\">{welcome}</p>",
         '<p class="intro-wip">This page is unfinished. We will make small improvements over the weeks and months.</p>',
         f"<p class=\"intro-count\">{_esc(count)}</p>",
     ]
-    if summary.never_publish:
+    groups = False
+    if summary.facebook_only:
+        groups = True
         parts.append(
-            "<div class=\"intro-never\">"
-            f"<h3>{_esc(NEVER_PUBLISH_HEADING)}</h3>"
-            f"<p class=\"intro-never-note\">{_esc(NEVER_PUBLISH_NOTE)}</p>"
-            f"{_name_list_html(summary.never_publish, with_late_link=False)}"
-            "</div>"
+            _group_html(
+                "intro-never", FACEBOOK_ONLY_HEADING, FACEBOOK_ONLY_NOTE,
+                summary.facebook_only, link_text="their Facebook page",
+            )
         )
-    if summary.stale:
+    if summary.no_online:
+        groups = True
+        parts.append(_group_html("intro-never", NO_ONLINE_HEADING, NO_ONLINE_NOTE, summary.no_online))
+    if summary.not_posted:
+        groups = True
         parts.append(
-            "<div class=\"intro-stale\">"
-            f"<h3>{_esc(STALE_HEADING)}</h3>"
-            f"<p class=\"intro-stale-note\">{_esc(STALE_NOTE)}</p>"
-            f"{_name_list_html(summary.stale, with_late_link=False)}"
-            "</div>"
+            _group_html("intro-stale", NOT_POSTED_HEADING, NOT_POSTED_NOTE, summary.not_posted)
         )
-    if summary.missing:
-        parts.append(
-            '<div class="intro-stale">'
-            '<h3>Parishes missing from this week’s PDF</h3>'
-            '<p class="intro-stale-note">Check the parish links for their latest newsletters.</p>'
-            f'{_name_list_html(summary.missing, with_late_link=False)}'
-            '</div>'
-        )
+    if summary.last_known:
+        groups = True
+        items = [
+            NamedLink(
+                name=i.name, url=i.url,
+                note=f"last newsletter we have is from {i.note}" if i.note else "",
+            )
+            for i in summary.last_known
+        ]
+        parts.append(_group_html("intro-stale", LAST_KNOWN_HEADING, "", items))
+    if groups or summary.total > 0:
+        parts.append(f'<p class="intro-office">{_esc(OFFICE_NOTE)}</p>')
     parts.append("</section>")
     return "\n".join(parts)
 
@@ -453,6 +551,7 @@ def refresh_published_diocese_intros(docs_dir: Path) -> None:
             diocese,
             diocese_display_name=display_names.get(recipe_folder_name(diocese), ""),
             published_parishes=published_parishes,
+            target_date=week,
         )
         if not summary.total:
             continue

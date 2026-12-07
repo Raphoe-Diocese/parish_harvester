@@ -35,7 +35,7 @@ MARK = 'name="pp-holding-page"'
 
 _LINK_RE = re.compile(r'(<a class="parish-link" href=")([^"]*)("[^>]*>)(.*?)(</a>)', re.DOTALL)
 _ANY_LINK_RE = re.compile(r'(<a href=")([^"]*)("[^>]*>)(.*?)(</a>)', re.DOTALL)
-# "Parishes that share news on Facebook or their website" list on diocese pages.
+# "Newsletter on Facebook only" / "Not posted yet" etc. lists on diocese pages.
 _INTRO_NAMES_RE = re.compile(r'<ul class="intro-names">.*?</ul>', re.DOTALL)
 _INTERNAL_DIR_RE = re.compile(r'class="parish-link" href="\.\./\.\./parishes/([^/"]+)/')
 
@@ -112,7 +112,10 @@ def _where_they_post(url: str) -> str:
     safe = html.escape(url, quote=True)
     blank = 'target="_blank" rel="noopener noreferrer"'
     if "facebook.com" in host:
-        return f'<p>The parish posts its news on <a href="{safe}" {blank}>its Facebook page</a>.</p>'
+        return (
+            "<p>This parish shares its news on Facebook only, so we can't collect its newsletter. "
+            f'See <a href="{safe}" {blank}>their Facebook page</a>.</p>'
+        )
     if path.endswith((".pdf", ".doc", ".docx")) or "bulletin" in path or "newsletter" in path:
         return f'<p>The last newsletter we could find is <a href="{safe}" {blank}>here</a>; it may be out of date.</p>'
     return f'<p>Visit <a href="{safe}" {blank}>the parish website</a>.</p>'
@@ -126,8 +129,8 @@ def _holding_body(n: str, d: str, back: str, external_url: str, in_collated: boo
             f"{_where_they_post(external_url)}"
         )
     return (
-        "<h2>This week's newsletter isn't online yet</h2>\n"
-        f"<p>We don't receive the {n} parish newsletter yet, so there is nothing to show here this week.</p>\n"
+        "<h2>No newsletter here this week</h2>\n"
+        f"<p>We don't have a {n} newsletter for this Sunday. If the parish puts one online, it will appear here once we find it.</p>\n"
         f"{_where_they_post(external_url)}"
     )
 
@@ -193,8 +196,8 @@ def process_diocese(site: Path, diocese_dir: str, names: dict[str, list[str]] | 
         if href.startswith("../../parishes/") or href.startswith("/parishes/"):
             return match.group(0)
         name = html.unescape(re.sub(r"<[^>]+>", "", match.group(4))).strip()
-        if not name:
-            return match.group(0)
+        if not name or name.lower().startswith("their facebook"):
+            return match.group(0)  # "their Facebook page" stays a link to Facebook
         # The parish does have a real page (Dunfanaghy = holy-cross-church, 07/12/2026):
         # the diocese page missed it, so link there instead of a holding page.
         for key in (names or {}).get(_norm(name), []):

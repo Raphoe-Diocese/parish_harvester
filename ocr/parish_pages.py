@@ -46,7 +46,7 @@ PARISHES_OUT_DIR = DOCS_DIR / "parishes"
 PARISH_STATUS_PATH = REPO_ROOT / "parishes" / "parish_status.json"
 
 SLICE_MISSING_LINE = (
-    "This week's PDF page for {name} could not be cut from the collated bulletin"
+    "This week's PDF page for {name} could not be separated from the diocese PDF"
 )
 
 # parish_status.json's `diocese` field uses the full display name; map the
@@ -312,7 +312,7 @@ def write_missing_slice_pdf(parish_name: str, reason: str) -> bytes:
         if y < 80:
             break
     c.setFont("Helvetica", 10)
-    c.drawString(50, y - 12, "This is not the diocese collated bulletin. The parish pages could not be extracted.")
+    c.drawString(50, y - 12, "This is not the whole diocese PDF. This parish's pages could not be separated out.")
     c.save()
     return buf.getvalue()
 
@@ -350,7 +350,7 @@ def parish_page_date_bits(
         meta = (
             f"Latest bulletin we have for {name}: {parish_uk} "
             f"(not this Sunday {harvest_uk}). "
-            f"Part of the {diocese} collated bulletin."
+            f"Also in the {diocese} newsletters."
         )
         return parish_uk, meta, parish
     if parish and (not harvest or parish == harvest):
@@ -358,10 +358,10 @@ def parish_page_date_bits(
         when = "This week's bulletin" if harvest and parish == harvest else "Bulletin"
         meta = (
             f"{when} for {name} — {shown}. "
-            f"Part of the {diocese} collated bulletin."
+            f"Also in the {diocese} newsletters."
         )
         return shown, meta, parish
-    meta = f"Bulletin for {name}. Part of the {diocese} collated bulletin."
+    meta = f"Bulletin for {name}. Also in the {diocese} newsletters."
     return "", meta, ""
 
 
@@ -591,7 +591,7 @@ def write_parish_pages_for_diocese(
                     )
                 else:
                     why = fail_reason or (
-                        "No searchable text was found for this parish in this week's mega OCR."
+                        "No searchable text was found for this parish in this week's text version."
                     )
                     ocr_fragment = (
                         '<div class="ocr-failed-banner" role="status">'
@@ -664,7 +664,8 @@ def write_parish_pages_for_diocese(
                 headline=f"{parish.display_name} Parish Bulletin",
                 meta_line=meta_line,
                 back_href=f"../../dioceses/{diocese_key}/index.html",
-                back_label=f"← Back to {config.display_name} bulletin",
+                back_label=f"← Back to {config.display_name.removesuffix(' Diocese').strip()} newsletters",
+                download_label="Download (PDF)",
                 pdf_href=pdf_href,
                 pdf_download_href=pdf_href,
                 pdf_standalone_href=pdf_standalone_href,

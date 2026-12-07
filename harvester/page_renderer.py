@@ -8,7 +8,7 @@ from string import Template
 
 CURRENT_TEMPLATE_PATH = Path(__file__).resolve().parent / "templates" / "diocese_page_current.html"
 ISSUES_URL = "https://github.com/Raphoe-Diocese/parish_harvester/issues/new"
-EMPTY_OCR_TEXT = "We're still collecting OCR text for this diocese. Check back next Sunday."
+EMPTY_OCR_TEXT = "We're still collecting the text version for this diocese. Check back next Sunday."
 GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Raphoe-Diocese/parish_harvester/main/Bulletins/current"
 
 
@@ -169,7 +169,7 @@ def render_diocese_raphoe_page(
     ocr_is_html: bool = False,
     week_label: str = "",
     diocese_display_name: str = "Raphoe Diocese",
-    headline: str = "Raphoe Collated Bulletin",
+    headline: str = "Raphoe parish newsletters",
     ocr_standalone_url: str = "../../bulletins/index.html",
     pdf_standalone_url: str = "",
     internal_parish_hrefs: dict[str, str] | None = None,
@@ -179,7 +179,7 @@ def render_diocese_raphoe_page(
     """Render a diocese's "current" landing page.
 
     Uses :func:`ocr.generate_bulletin_pages.render_bulletin_viewer_shell` — the
-    same canonical PDF + Text Bulletin viewer design used for the dated
+    same canonical PDF + text version viewer design used for the dated
     bulletin-archive pages — so Raphoe, Derry and Down & Connor always look
     and behave identically. Despite the historical function name this now
     renders every live diocese's page, not just Raphoe's.
@@ -198,7 +198,7 @@ def render_diocese_raphoe_page(
     if short == "Down and Connor":
         short = "Down & Connor"
     diocese_label = short.upper()
-    meta_line = f"This week's bulletin — {week_label}." if week_label else "Updated automatically every Sunday."
+    meta_line = f"This week's newsletters — {week_label}." if week_label else "Updated automatically every Sunday."
     pdf_url = str(mega_pdf_url or "").strip()
 
     tuple_links = collapse_named_links(
@@ -212,7 +212,11 @@ def render_diocese_raphoe_page(
 
     hero = diocese_hero(Path(out_path).parent.name)
     html_doc = render_bulletin_viewer_shell(
-        page_title=f"{display} Collated Bulletin{week_suffix}",
+        page_title=(
+            f"{short} parish newsletters – {week_label} | Parish Press"
+            if week_label
+            else f"{short} parish newsletters | Parish Press"
+        ),
         diocese_label=diocese_label,
         display_name=display,
         headline=headline,
@@ -229,7 +233,7 @@ def render_diocese_raphoe_page(
             parish_links=parish_links,
             bulletin_date=week_label,
         ),
-        parish_section_heading=f"{diocese_label} Parishes with Working Bulletin Links",
+        parish_section_heading=f"{diocese_label} parishes: newsletter links",
         parish_links_html=render_parish_link_grid(tuple_links, internal_hrefs=internal_parish_hrefs),
         intro_html=intro_html,
         az_names=_az_names_for_mega(tuple_links, parish_page_index),

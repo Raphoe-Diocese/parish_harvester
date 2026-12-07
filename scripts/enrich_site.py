@@ -1034,7 +1034,7 @@ def improve_pages(site: Path, status: dict) -> int:
             changed += 1
     for page in site.glob("dioceses/*/index.html"):
         text = page.read_text(encoding="utf-8", errors="replace")
-        m = re.search(r"<title>\s*(.*?)\s+Collated Bulletin\s*(?:—\s*([\d/]+))?\s*</title>", text, re.S)
+        m = re.search(r"<title>\s*(.*?)\s+(?:Collated Bulletin|parish newsletters)\s*(?:[—–-]\s*([\d/]+))?[^<]*</title>", text, re.S)
         if not m:
             continue
         diocese, when = html.unescape(m.group(1)), m.group(2)

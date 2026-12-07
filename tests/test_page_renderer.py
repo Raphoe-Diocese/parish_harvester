@@ -37,7 +37,7 @@ class PageRendererTests(unittest.TestCase):
             self.assertIn("Open PDF", html)
             self.assertIn("Open text in new tab", html)
             self.assertIn('id="ocr-search"', html)
-            self.assertIn("Tap to go to plain text bulletin", html)
+            self.assertIn("Tap to read the text version", html)
             self.assertIn("mobile-jump", html)
             self.assertIn("raphoe-2026-06-29-ocr.html", html)
             self.assertNotIn("Distraction-free view", html)
@@ -57,8 +57,8 @@ class PageRendererTests(unittest.TestCase):
             # (Frank round-2 feedback: match his reference page layout).
             self.assertNotIn("switchTab", html)
             self.assertNotIn("tab-btn", html)
-            self.assertIn("Bulletin — Original PDF Version", html)
-            self.assertIn("Bulletin — OCR Extracted Plain Text", html)
+            self.assertIn("Original PDF", html)
+            self.assertIn("Text version", html)
             self.assertNotIn("PRO TIP", html.upper())
             self.assertNotIn("callout-tip", html)
             self.assertIn("min-height: 850px", html)
@@ -98,7 +98,7 @@ class PageRendererTests(unittest.TestCase):
                 headline="Raphoe Collated Bulletin",
             )
             html = out_path.read_text(encoding="utf-8")
-            self.assertIn("We&#x27;re still collecting OCR text for this diocese. Check back next Sunday.", html)
+            self.assertIn("We&#x27;re still collecting the text version for this diocese. Check back next Sunday.", html)
 
     def test_render_diocese_raphoe_page_links_to_internal_parish_pages(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

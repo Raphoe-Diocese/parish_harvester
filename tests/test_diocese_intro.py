@@ -12,8 +12,11 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas as rl_canvas
 
 from harvester.diocese_intro import (
-    NEVER_PUBLISH_HEADING,
-    NEVER_PUBLISH_NOTE,
+    FACEBOOK_ONLY_HEADING,
+    FACEBOOK_ONLY_NOTE,
+    NO_ONLINE_HEADING,
+    NOT_POSTED_HEADING,
+    OFFICE_NOTE,
     REPO_ROOT,
     build_diocese_week_summary,
     render_diocese_intro_html,
@@ -115,14 +118,18 @@ class DioceseIntroTests(unittest.TestCase):
             self.assertEqual([item.name for item in summary.never_publish], ["Mevagh"])
             self.assertEqual([item.name for item in summary.stale], ["Stranolar"])
             html = render_diocese_intro_html(summary)
-            self.assertIn("1 of 3 parish bulletins were found", html)
+            self.assertIn("1 of 3 parish newsletters were found", html)
             self.assertIn("This page is unfinished", html)
             self.assertIn("intro-wip", html)
             self.assertIn("Mevagh", html)
             self.assertIn("Stranolar", html)
-            self.assertIn(NEVER_PUBLISH_HEADING, html)
-            self.assertIn(NEVER_PUBLISH_NOTE, html)
-            self.assertNotIn("do not publish a downloadable bulletin online", html)
+            self.assertIn(FACEBOOK_ONLY_HEADING, html)
+            self.assertIn(FACEBOOK_ONLY_NOTE, html)
+            self.assertIn("their Facebook page", html)
+            self.assertIn(NOT_POSTED_HEADING, html)
+            self.assertIn(OFFICE_NOTE, html)
+            for banned in ("stitch", "collated", "mega", "share news on Facebook", "no downloadable PDF"):
+                self.assertNotIn(banned, html.lower())
             self.assertNotIn("last known link", html)
             self.assertIn("https://www.facebook.com/example", html)
             self.assertIn("https://www.stranorlarparish.ie/newsletter/", html)
@@ -151,7 +158,7 @@ class DioceseIntroTests(unittest.TestCase):
         )
         self.assertIn("diocese-intro", html)
         self.assertIn("1 of 2 parish bulletins were found", html)
-        self.assertLess(html.index("diocese-intro"), html.index("Bulletin — Original PDF Version"))
+        self.assertLess(html.index("diocese-intro"), html.index("Original PDF"))
         self.assertIn('class="az-row"', html)
         self.assertIn("Jump to a parish", html)
         self.assertIn('data-az-target="pdf"', html)
@@ -200,16 +207,16 @@ class DioceseIntroTests(unittest.TestCase):
             recipes_root=REPO_ROOT / "parishes" / "recipes",
         )
         html = render_diocese_intro_html(summary)
-        self.assertIn(NEVER_PUBLISH_HEADING, html)
-        self.assertIn(NEVER_PUBLISH_NOTE, html)
-        self.assertNotIn("do not publish a downloadable bulletin online", html)
+        self.assertIn(NO_ONLINE_HEADING, html)
+        # Frank 07/12/2026: Gaoth Dobhair publishes no newsletter online.
+        self.assertEqual([i.name for i in summary.no_online if "Gaoth Dobhair" in i.name], ["Gaoth Dobhair (Gweedore)"])
+        self.assertFalse([i for i in summary.facebook_only if "Gaoth Dobhair" in i.name])
         gweedore = [item for item in summary.never_publish if "Gaoth Dobhair" in item.name]
         self.assertEqual(len(gweedore), 1)
         self.assertEqual(
             gweedore[0].url,
             "https://www.facebook.com/paroisteghaothdobhair",
         )
-        self.assertIn("https://www.facebook.com/paroisteghaothdobhair", html)
         # Kilbarron unlocked 02/10/2026 (permanent link). Until harvest lands a
         # this-week PDF it may still sit in never_publish — but never Facebook.
         kilbarron_never = [item for item in summary.never_publish if item.name == "Kilbarron"]
@@ -318,4 +325,44 @@ def test_current_pdf_index_overrides_harvest_status(tmp_path):
     assert (summary.found, summary.total) == (1, 2)
     assert not summary.stale
     assert [item.name for item in summary.missing] == ["Omitted"]
-    assert "Parishes missing from this week’s PDF" in render_diocese_intro_html(summary)
+    assert [item.name for item in summary.not_posted] == ["Omitted"]
+    html = render_diocese_intro_html(summary)
+    assert "Not posted yet this week" in html
+    assert "missing from" not in html
+
+
+def test_groups_each_parish_once_with_usual_day_and_last_date(tmp_path):
+    recipe_dir = tmp_path / "recipes" / "raphoe"
+    recipe_dir.mkdir(parents=True)
+    recipes = {
+        "fbonly": {"display_name": "Fb Only", "skip": True, "site_type": "facebook_page",
+                   "start_url": "https://www.facebook.com/fbonly"},
+        "nothing": {"display_name": "Nothing Online", "skip": True, "site_type": "link_only",
+                    "start_url": "https://example.org/parish"},
+        "late": {"display_name": "Late Parish", "start_url": "https://late.example/news"},
+        "old": {"display_name": "Old Parish", "start_url": "https://old.example/news"},
+        "fine": {"display_name": "Fine Parish", "start_url": "https://fine.example/news"},
+    }
+    for key, rec in recipes.items():
+        (recipe_dir / f"{key}.json").write_text(json.dumps(rec))
+    status = {
+        "late": {"outcome": "stale", "bulletin_date": "2026-11-29"},
+        "old": {"outcome": "stale", "bulletin_date": "2026-10-04"},
+        "fine": {"outcome": "ok", "bulletin_date": "2026-12-06"},
+    }
+    # Late twice in recent weeks -> "usually online by Tuesday".
+    log = {"late": {"2026-11-22": "2026-11-24T10:00:00+00:00", "2026-11-29": "2026-12-01T10:00:00+00:00"}}
+    summary = build_diocese_week_summary(
+        "raphoe", recipes_root=recipe_dir.parent, parish_status=status,
+        target_date="2026-12-06", arrival_log=log,
+    )
+    assert [i.name for i in summary.facebook_only] == ["Fb Only"]
+    assert [i.name for i in summary.no_online] == ["Nothing Online"]
+    assert [(i.name, i.note) for i in summary.not_posted] == [("Late Parish", "usually online by Tuesday")]
+    assert [(i.name, i.note) for i in summary.last_known] == [("Old Parish", "04/10/2026")]
+    html = render_diocese_intro_html(summary)
+    assert NO_ONLINE_HEADING in html and NOT_POSTED_HEADING in html
+    assert "usually online by Tuesday" in html
+    assert "last newsletter we have is from 04/10/2026" in html
+    assert OFFICE_NOTE in html
+    assert html.count("Late Parish") == 1 and html.count("Old Parish") == 1
