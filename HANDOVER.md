@@ -438,7 +438,11 @@ panel titles only (rescrape fallback, now blocked); accordion isolation still fa
 Other dioceses, still failing with a this-week file seen: kilmovee (recipe picks a 2019 GDPR form), clones
 (timeout), malinparish, parishofclaudy (.docx), bellaghyparish (permanent page 29/11, dated 6-Dec PDF exists) —
 recipe-level. False *ok* spotted: glenariffeparish (Oct file), moyraverty (June Mass schedule) — the book keeps them
-out but status says ok. Book rebuilds dispatched 02:30 for 11 dioceses — check the live pages.
+out but status says ok. Book rebuilds dispatched 02:30 for 11 dioceses: status ok 472 → 485.
+Live 02:50: parishpress.ie/dioceses/raphoe/ says 22 of 26, missing Gortahork + Newtown Killea. That book still has
+Glencolmcille's junk panel-title pages; a Raphoe re-harvest was dispatched ~02:55 with the guard (Glencolmcille
+should then show as missing, honestly) — check it. Still status-ok but out of a book at 02:50: bekan, durrow,
+roscrea (Ossory/Tuam/Killaloe re-runs), plus Dublin/Armagh ones whose re-runs were still going.
 
 ### 07/12/2026 02:00 — arrival days, mid-week pickups, 2–3-week-stale audit (Frank)
 
