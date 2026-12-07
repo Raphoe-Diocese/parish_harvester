@@ -1,10 +1,10 @@
-# Run tests — run 47865762343
+# Run tests — run 47866433201
 
-- Title: Backlog: hero photos deploy retry
-- Event: push · branch main · commit 78948f87
-- Started: 2026-12-07T16:23:07Z · updated: 2026-12-07T16:25:34Z
+- Title: Backlog: hero photos live-proved
+- Event: push · branch main · commit 7cc4a308
+- Started: 2026-12-07T16:26:20Z · updated: 2026-12-07T16:29:04Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47865762343
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47866433201
 
 ## Jobs
 
