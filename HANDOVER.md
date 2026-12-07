@@ -412,9 +412,7 @@ workflows, leaving sign-ins and approvals to Frank.
 - Blacknight DNS for parishpress.ie (website A/CNAME untouched): verification TXT, MX `1 smtp.google.com`,
   SPF `v=spf1 include:_spf.google.com ~all`, DMARC `_dmarc` `v=DMARC1; p=none; rua=mailto:digitaladmin@raphoepastoral.ie`
   — all checked live from outside.
-- **DKIM not yet:** Google says wait 24–72 h after enabling Gmail for a new domain. From **Wed 09/12**: Admin → Apps →
-  Google Workspace → Gmail → Authenticate email → parishpress.ie → Generate (2048) → add TXT `google._domainkey` at
-  Blacknight → Start authentication. Then switch `EMAIL_ADDRESS` in EmailIn.gs to bulletins@parishpress.ie and test.
+- **DKIM on** (15:45, Frank generated it despite the 24–72 h warning; TXT `google._domainkey` checked live, 410 chars; Admin shows Stop authentication). Code switched (524bb9a): `EMAIL_ADDRESS = bulletins@parishpress.ie`, old address still accepted. **Frank to do:** Gmail filter To: `bulletins@parishpress.ie OR bulletins@raphoepastoral.ie` → label "Parish bulletins"; Gmail Send mail as → add bulletins@parishpress.ie; paste EmailIn.gs + Code.gs into Apps Script; send a test PDF.
 - Noticed: raphoepastoral.ie itself has DKIM off and no DMARC (Admin shows "Action needed") — worth fixing separately.
 
 ### 07/12/2026 14:45 — Claude: Frank's notes (Lucan, Portglenone, Culmaine) + Problems list cleared
