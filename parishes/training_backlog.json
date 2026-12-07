@@ -10,8 +10,8 @@
   },
   "action_counts": {
     "ok": 572,
-    "investigate": 29,
-    "skip": 701,
+    "investigate": 30,
+    "skip": 700,
     "mark_inactive": 13,
     "retrain_image": 1,
     "retrain": 1
@@ -28724,27 +28724,29 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/lucan.json",
       "recipe": {
-        "start_url": "https://www.dublindiocese.ie/parish/lucan/",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "http://www.lucannewsletter.ie/parish.html",
+        "site_type": "html_text_bulletin",
+        "playbook_type": "html_text_bulletin",
+        "status": "",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
+        "has_terminal": true,
+        "operator_notes": [
+          "07/12/2026 (Frank's find, checked by Claude from GitHub): the Lucan Newsletter's parish page, same URL every week, rewritten weekly. Masthead prints the issue date (\"6 December 2026\"). Covers St Mary's Lucan (lucanparish.com)."
+        ],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-07"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "html",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG."
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "lucansouth",
@@ -33596,14 +33598,17 @@
         "has_terminal": false,
         "operator_notes": [
           "Joomla Dropfiles \u2014 cloud \u2193 icon (a.mod_downloadlink) serves Word .docx.",
-          "Click the cloud on this Sunday's row \u2014 harvester converts docx \u2192 PDF automatically.",
+          "Or homepage /Newsletters/NNN/ rows \u2014 newest is usually at the top (Banagher 25 Oct id 406).",
+          "Click newest_dated at the top. Do not pin a June id at the bottom.",
+          "If the pretty /files/\u2026 URL is hotlink-blocked, replay retries task=frontfile.download.",
           "Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host."
         ],
         "do_not": [
           "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
-          "Do not use Pick bulletin image \u2014 this is a file download site."
+          "Do not use Pick bulletin image \u2014 this is a file download site.",
+          "Do not set bulletin_position bottom when newest Newsletter is at the top."
         ],
-        "recorded_date": "2026-08-20"
+        "recorded_date": "2026-12-07"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "Joomla Dropfiles cloud download (.docx \u2192 PDF)",
