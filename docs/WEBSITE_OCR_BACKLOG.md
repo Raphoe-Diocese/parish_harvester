@@ -39,6 +39,7 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 ## Christmas Mass timetables (2026-12-07)
 
 - [ ] 2026-12-07 · Recheck both public Christmas tables after deploy. The shared extractor has regression tests for the Milford/Rathmullan church-first schedule and the Tawnawilly day-first schedule that spans OCR paragraphs. Check Kerrykeel at 09:30 Christmas Day and Donegal Town at 21:00 Christmas Eve in the right columns.
+- [ ] 2026-12-07 · Every parish gets a page (Frank): names on diocese pages that linked off-site (Facebook, old PDF, diocese site) now open a parishpress.ie holding page — cathedral photo, parish name, hero text, "newsletter isn't online yet" (or "it's in this week's diocese newsletters" when collected but no own page), link to where the parish posts, and "Parish office? Email your newsletter to bulletins@parishpress.ie". Indexed by Google. Deploy step `scripts/add_holding_pages.py`; names that match a real page now link to it (Dunfanaghy). ~673 pages.
 
 ## Archive links (Frank 2026-12-05)
 

@@ -1,0 +1,237 @@
+"""A page on parishpress.ie for every parish, even without a newsletter yet (Frank, 07/12/2026).
+
+Parishes whose newsletter we collect have their own page (ocr/parish_pages.py).
+The rest were plain links on the diocese page to Facebook, an old PDF or the
+diocese site — a dead end. This deploy step gives each of those a "holding"
+page in the same design (cathedral photo, parish name, hero text) that says
+the newsletter isn't online yet, links to where the parish does post, and tells
+the parish office to email bulletins@parishpress.ie. The diocese page then
+links to that page instead.
+
+Holding pages are indexed (Frank 07/12/2026: people already find these parishes on Google,
+so the search lands on our page with the parish's own link and the email address). When the parish's
+newsletter starts arriving, the harvest builds the real page and the diocese
+page links there; this step only touches names that still link off the site.
+
+Usage: python scripts/add_holding_pages.py _site
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from harvester.hero_images import diocese_hero  # noqa: E402
+from harvester.hero_slides import HERO_SLIDES  # noqa: E402
+
+EMAIL = "bulletins@parishpress.ie"
+MARK = 'name="pp-holding-page"'
+
+_LINK_RE = re.compile(r'(<a class="parish-link" href=")([^"]*)("[^>]*>)(.*?)(</a>)', re.DOTALL)
+_ANY_LINK_RE = re.compile(r'(<a href=")([^"]*)("[^>]*>)(.*?)(</a>)', re.DOTALL)
+# "Parishes that share news on Facebook or their website" list on diocese pages.
+_INTRO_NAMES_RE = re.compile(r'<ul class="intro-names">.*?</ul>', re.DOTALL)
+_INTERNAL_DIR_RE = re.compile(r'class="parish-link" href="\.\./\.\./parishes/([^/"]+)/')
+
+# Diocese page folder -> parish page folder when no page on it shows one yet.
+_PARISH_DIR = {
+    "ardagh-and-clonmacnoise": "ardagh",
+    "galway-kilmacduagh-and-kilfenora": "galway",
+    "kilfenora-and-kilmacduagh": "galway",
+}
+
+STYLE = """<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1a1a2e;background:#f7faf9;line-height:1.6}
+.page{max-width:960px;margin:0 auto;padding:0 18px}
+.header.has-hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;overflow:hidden;background-color:#14524f;background-size:cover;background-repeat:no-repeat;padding:clamp(70px,14vw,150px) 20px 26px;color:#fff;text-align:center}
+.header.has-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,38,36,.30) 0%,rgba(8,38,36,.62) 45%,rgba(8,38,36,.86) 100%)}
+.header.has-hero>*{position:relative}
+.header.has-hero>a.back-link{position:absolute;top:14px;left:18px;z-index:1;color:#fff;text-decoration:none;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.diocese-label{color:#cfe8e6;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:clamp(1.9rem,5vw,2.8rem);margin:.2em 0 .3em;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.hero-text{color:#eef8f7;font-size:1.05rem;margin:0 auto;max-width:40rem}
+.holding{background:#fff;border:1px solid #d6e3e1;border-radius:8px;padding:26px 24px;margin:28px 0}
+.holding h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#14524f;margin:0 0 10px;font-size:1.5rem}
+.holding p{margin:0 0 14px}
+.holding a{color:#1a6b6b}
+.office{background:#eef4f3;border-left:4px solid #1a6b6b;padding:14px 16px;border-radius:4px;margin:18px 0 0}
+.hero-credit{color:#6b7686;font-size:.72rem;text-align:center;margin:8px auto 22px}
+</style>"""
+
+
+def _norm(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", html.unescape(name or "").lower())
+
+
+OK_KEYS: set[str] = set()
+
+
+def status_names(status_path: Path) -> dict[str, list[str]]:
+    """Normalised display name -> parish keys, from parishes/parish_status.json."""
+    try:
+        rows = json.loads(status_path.read_text(encoding="utf-8")).get("parishes", {})
+    except (OSError, ValueError):
+        return {}
+    out: dict[str, list[str]] = {}
+    for key, row in rows.items():
+        name = _norm((row or {}).get("display_name") or "")
+        if (row or {}).get("outcome") == "ok":
+            OK_KEYS.add(key)
+        if name:
+            out.setdefault(name, []).append(key)
+    return out
+
+
+def _slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "parish"
+
+
+def _diocese_name(diocese_dir: str) -> str:
+    key = _PARISH_DIR.get(diocese_dir, diocese_dir)
+    for slide in HERO_SLIDES:
+        if slide.diocese_key in (diocese_dir, key):
+            return slide.eyebrow.removesuffix(" Diocese")
+    return diocese_dir.replace("-", " ").title()
+
+
+def _where_they_post(url: str) -> str:
+    """One line pointing to where the parish does post, or ''."""
+    url = html.unescape(url or "").strip()
+    if not url.lower().startswith(("http://", "https://")):
+        return ""
+    host = urlparse(url).netloc.lower()
+    path = urlparse(url).path.lower()
+    safe = html.escape(url, quote=True)
+    blank = 'target="_blank" rel="noopener noreferrer"'
+    if "facebook.com" in host:
+        return f'<p>The parish posts its news on <a href="{safe}" {blank}>its Facebook page</a>.</p>'
+    if path.endswith((".pdf", ".doc", ".docx")) or "bulletin" in path or "newsletter" in path:
+        return f'<p>The last newsletter we could find is <a href="{safe}" {blank}>here</a>; it may be out of date.</p>'
+    return f'<p>Visit <a href="{safe}" {blank}>the parish website</a>.</p>'
+
+
+def _holding_body(n: str, d: str, back: str, external_url: str, in_collated: bool) -> str:
+    if in_collated:
+        return (
+            "<h2>This week's newsletter</h2>\n"
+            f'<p>This week\'s {n} newsletter is in <a href="{back}">the {d} newsletters for this Sunday</a>.</p>\n'
+            f"{_where_they_post(external_url)}"
+        )
+    return (
+        "<h2>This week's newsletter isn't online yet</h2>\n"
+        f"<p>We don't receive the {n} parish newsletter yet, so there is nothing to show here this week.</p>\n"
+        f"{_where_they_post(external_url)}"
+    )
+
+
+def holding_page(name: str, diocese_dir: str, external_url: str, in_collated: bool = False) -> str:
+    diocese = _diocese_name(diocese_dir)
+    hero = diocese_hero(diocese_dir)
+    n = html.escape(name)
+    d = html.escape(diocese)
+    back = f"../../dioceses/{diocese_dir}/index.html"
+    style = ""
+    credit = ""
+    if hero:
+        style = (
+            f' style="background-image:url(&quot;{html.escape(hero.image, quote=True)}&quot;);'
+            f'background-position:{html.escape(hero.position, quote=True)}"'
+        )
+        if hero.credit:
+            credit = f'<p class="hero-credit">Photo: {html.escape(hero.place)} — {html.escape(hero.credit)}</p>'
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta {MARK} content="1">
+<title>{n} — {d} — Parish Press</title>
+{STYLE}
+</head>
+<body>
+<div class="page">
+<header class="header has-hero"{style}>
+<a class="back-link" href="{back}">← Back to {d}</a>
+<div class="diocese-label">{html.escape(diocese.upper())}</div>
+<h1>{n}</h1>
+<p class="hero-text">Mass times, notices and parish news from {n}.</p>
+</header>
+<main class="holding">
+{_holding_body(n, d, back, external_url, in_collated)}
+<p><a href="{back}">See this week's newsletters from the other parishes in {d}</a></p>
+<div class="office"><strong>Parish office?</strong> Email your weekly newsletter to
+<a href="mailto:{EMAIL}">{EMAIL}</a> and it will appear on this page every Sunday, free of charge.</div>
+</main>
+{credit}
+</div>
+</body>
+</html>
+"""
+
+
+def process_diocese(site: Path, diocese_dir: str, names: dict[str, list[str]] | None = None) -> int:
+    page_path = site / "dioceses" / diocese_dir / "index.html"
+    if not page_path.exists():
+        return 0
+    page = page_path.read_text(encoding="utf-8")
+    m = _INTERNAL_DIR_RE.search(page)
+    parish_dir = m.group(1) if m else _PARISH_DIR.get(diocese_dir, diocese_dir.replace("-", "_"))
+    out_dir = site / "parishes" / parish_dir
+    made = 0
+
+    def swap(match: re.Match) -> str:
+        nonlocal made
+        href = match.group(2)
+        if href.startswith("../../parishes/") or href.startswith("/parishes/"):
+            return match.group(0)
+        name = html.unescape(re.sub(r"<[^>]+>", "", match.group(4))).strip()
+        if not name:
+            return match.group(0)
+        # The parish does have a real page (Dunfanaghy = holy-cross-church, 07/12/2026):
+        # the diocese page missed it, so link there instead of a holding page.
+        for key in (names or {}).get(_norm(name), []):
+            real = out_dir / f"{key}.html"
+            if real.exists() and MARK not in real.read_text(encoding="utf-8", errors="ignore"):
+                tail = match.group(3).replace(' target="_blank" rel="noopener noreferrer"', "")
+                return match.group(1) + f"../../parishes/{parish_dir}/{real.name}" + tail + match.group(4) + match.group(5)
+        in_collated = any(k in OK_KEYS for k in (names or {}).get(_norm(name), []))
+        slug = _slug(name)
+        target = out_dir / f"{slug}.html"
+        if target.exists() and MARK not in target.read_text(encoding="utf-8", errors="ignore"):
+            target = out_dir / f"{slug}-parish.html"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        target.write_text(holding_page(name, diocese_dir, href, in_collated), encoding="utf-8")
+        made += 1
+        new_href = f"../../parishes/{parish_dir}/{target.name}"
+        # Same tab, like a normal page on the site.
+        tail = match.group(3).replace(' target="_blank" rel="noopener noreferrer"', "")
+        return match.group(1) + new_href + tail + match.group(4) + match.group(5)
+
+    new_page = _LINK_RE.sub(swap, page)
+    new_page = _INTRO_NAMES_RE.sub(lambda m: _ANY_LINK_RE.sub(swap, m.group(0)), new_page)
+    if new_page != page:
+        page_path.write_text(new_page, encoding="utf-8")
+    return made
+
+
+def main(site_dir: str, status_path: str = str(ROOT / "parishes" / "parish_status.json")) -> int:
+    site = Path(site_dir)
+    names = status_names(Path(status_path))
+    total = 0
+    for d in sorted((site / "dioceses").iterdir()) if (site / "dioceses").exists() else []:
+        if d.is_dir():
+            total += process_diocese(site, d.name, names)
+    print(f"Holding pages: {total}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "_site"))
