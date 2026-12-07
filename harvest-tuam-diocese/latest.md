@@ -1,10 +1,10 @@
-# Harvest tuam_diocese — run 47695668192
+# Harvest tuam_diocese — run 47735634164
 
 - Title: Harvest tuam_diocese
-- Event: workflow_dispatch · branch main · commit dc99593b
-- Started: 2026-12-06T20:07:45Z · updated: 2026-12-06T20:15:06Z
+- Event: workflow_dispatch · branch main · commit b9e06df9
+- Started: 2026-12-07T02:26:36Z · updated: 2026-12-07T02:33:37Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47695668192
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47735634164
 
 ## Jobs
 
