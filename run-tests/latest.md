@@ -1,17 +1,14 @@
-# Run tests — run 47733127722
+# Run tests — run 47734030005
 
-- Title: False "missing" fixes (Raphoe 06/12): range dates, re-judging without…
-- Event: push · branch main · commit 3fa10a18
-- Started: 2026-12-07T02:04:40Z · updated: 2026-12-07T02:06:56Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47733127722
+- Title: False "missing" (all dioceses): book uses the harvest's link-date rul…
+- Event: push · branch main · commit fd874f36
+- Started: 2026-12-07T02:12:36Z · updated: 2026-12-07T02:15:30Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47734030005
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
