@@ -405,6 +405,18 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 19:25 — Claude: a page for every parish; January trial list; first parish email 04/01/2027
+
+- Holding pages live (deploy step scripts/add_holding_pages.py): diocese-page names that linked to Facebook / old PDFs / diocese
+  sites now open a parishpress.ie page with the photo, "newsletter isn't online yet", the parish's own link and
+  "Parish office? Email your newsletter to bulletins@parishpress.ie". Indexed (Frank: people find these parishes on Google).
+- First parish email moved to **Monday 04/01/2027** (Frank). Trial list (helper, checked): parishes/outreach_trial_2027.json +
+  docs/OUTREACH_TRIAL_2027.md — 75 parishes (Raphoe 12, Derry 17, Down & Connor 46). Emails are NOT in the repo: they come
+  from findParishEmails into the private "Mailing list" sheet. Spotty counts include our own 15/11 and 22/11 failures — prune before sending.
+- Email wording agreed: plain text, signed Frank Mc Neill; website line is a P.S. ("Separately, Parish Press also designs and looks
+  after websites…" / https / slow variants), only where true; no prices; "free" only about the newsletter listing.
+- Weekly reader email: one diocese per reader (Frank decided against a home-page multi-diocese sign-up).
+
 ### 07/12/2026 18:50 — Claude: stale parishes (helper #3 checked) + Limerick Cathedral engine fix
 
 - Fixed and replay-proved for 06/12: Ballinlough (slug patterns), Tralee St Brendan's (parish's own page), Dromod (Kerry diocese card; 6/12 not posted yet).
