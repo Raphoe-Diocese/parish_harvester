@@ -538,6 +538,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
             f"from this week's newsletters of {len(entries)} parishes."
         )
         body = (
+            f'<p class="pp-back" style="margin:0 0 12px"><a href="/dioceses/{slug_for[d]}/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to {html.escape(d)}</a></p>'
             f"<h1>Christmas {year} in {html.escape(d)} parishes</h1>"
             f'<p class="lede">Christmas Masses, services and parish events from this week\'s newsletters. '
             f'<a href="/christmas/">All dioceses</a></p>{note}'
@@ -553,6 +554,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         f"newsletters of {total} parishes across Ireland, by diocese."
     )
     body = (
+        '<p class="pp-back" style="margin:0 0 12px"><a href="/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to home</a></p>'
         f"<h1>Christmas {year} in Irish parishes</h1>"
         '<p class="lede">Christmas Masses, carol services, penitential services and parish events, '
         "from this week's parish newsletters.</p>"
@@ -865,6 +867,7 @@ def _events_body(name: str, slug: str, groups: dict[date, list[dict]]) -> str:
         )
         parts.append(f"<h2>{_date_heading(d)}</h2><div class=\"parish\"><ul>{lis}</ul></div>")
     return (
+        f'<p class="pp-back" style="margin:0 0 12px"><a href="/dioceses/{slug}/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to {html.escape(name)}</a></p>'
         f"<h1>What's on in {html.escape(name)} parishes</h1>"
         "<p class=\"lede\">Community events gathered from this week's parish newsletters: fairs, Santa visits, "
         "bingo, dances, coffee mornings, courses, concerts and more. Please check the parish newsletter "
@@ -917,7 +920,8 @@ def build_events(site: Path, status: dict, today: date) -> int:
     if not made:
         return 0
     chips = "".join(f'<li><a href="/events/{s}/">{html.escape(n)}</a></li>' for s, (n, _) in sorted(made.items(), key=lambda kv: kv[1][0]))
-    body = ("<h1>What's on in Irish parishes</h1>"
+    body = ('<p class="pp-back" style="margin:0 0 12px"><a href="/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to home</a></p>'
+            "<h1>What's on in Irish parishes</h1>"
             "<p class=\"lede\">Community events gathered from this week's parish newsletters. Choose a diocese.</p>"
             f'<ul class="dioceses">{chips}</ul>')
     title = "What's on in Irish parishes | Parish Press"
