@@ -1,10 +1,10 @@
-# Run tests — run 47888309797
+# Run tests — run 47888744673
 
-- Title: Handover: weekly email ON from 13/12 17:00; back link on photo live
-- Event: push · branch main · commit 9188e04e
-- Started: 2026-12-07T18:14:42Z · updated: 2026-12-07T18:17:07Z
+- Title: dromod, tralee: switch to sources that list the 29/11 issue; fetch-ch…
+- Event: push · branch main · commit 0769edc0
+- Started: 2026-12-07T18:16:50Z · updated: 2026-12-07T18:19:48Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47888309797
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47888744673
 
 ## Jobs
 
