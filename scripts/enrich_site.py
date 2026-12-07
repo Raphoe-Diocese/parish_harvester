@@ -67,11 +67,21 @@ def season_is_on(today: date) -> bool:
     return today >= date(today.year, 11, 22) or today <= _baptism_of_the_lord(today.year)
 
 
+# OCR sometimes spaces out the digits of a time: "9 .3 0 am", "1 0 .0 0 a m" (Cookstown, 07/12/2026).
+_SPACED_TIME = re.compile(r"(?<![\d.:])(\d)(?: ?(\d))? ?([.:]) ?([0-5]) ?(\d) ?([ap]) ?\.? ?m\b", re.I)
+
+
+def _fix_spaced_times(text: str) -> str:
+    return _SPACED_TIME.sub(
+        lambda m: f"{m.group(1)}{m.group(2) or ''}{m.group(3)}{m.group(4)}{m.group(5)}{m.group(6).lower()}m", text
+    )
+
+
 def _paragraphs(page_html: str) -> list[str]:
     out = []
     for raw in re.findall(r"<p>(.*?)</p>", page_html, re.S):
         text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
-        text = re.sub(r"\s+", " ", text).strip()
+        text = _fix_spaced_times(re.sub(r"\s+", " ", text).strip())
         if text and not re.fullmatch(r"Page \d+", text):
             out.append(text)
     return out
@@ -329,7 +339,8 @@ def christmas_mass_times(page_html: str) -> dict[str, list[str]]:
                 continue
             if not text or len(text) > MAX_TIMES_CELL:
                 continue
-            key = re.sub(r"\W+", " ", text.lower()).strip()
+            # Same notice printed twice (or OCR'd with different spacing): keep one.
+            key = re.sub(r"\W+", "", text.lower())
             if key in seen:
                 continue
             seen.add(key)

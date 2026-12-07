@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Christmas table: spaced OCR times (Frank 2026-12-07)
+
+- [ ] 2026-12-07 · Cookstown showed "9 .3 0 am … 1 0 .0 0 a m" twice. `enrich_site._fix_spaced_times` joins spaced digits; repeats with different OCR spacing count as one. Check /christmas/armagh/ live.
+
 ## Christmas line on diocese pages (Frank 2026-12-07)
 
 - [x] 2026-12-07 · **Live-proved 07/12/2026 17:20** on Raphoe ("…from 16 parishes →" → /christmas/raphoe/). The home page's dark-red Christmas line also at the top of each diocese page: "Christmas 2026 in <diocese>: Mass times & parish events from N parishes →" linking /christmas/<diocese>/ (`scripts/enrich_site._add_diocese_banners`, deploy; first Pages upload failed on GitHub's side, redeployed). Check live on Raphoe.

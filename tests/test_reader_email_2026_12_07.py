@@ -63,3 +63,14 @@ def test_christmas_line_on_diocese_pages_links_to_its_own_page(tmp_path):
     assert e._add_diocese_banners(tmp_path, 2026, {"raphoe": ("Raphoe", 16)}) == 0
     text = page.read_text()
     assert 'href="/christmas/raphoe/"' in text and "from 16 parishes" in text
+
+
+def test_christmas_times_join_spaced_ocr_digits_and_drop_repeats():
+    import scripts.enrich_site as e
+    page = ("<p>Christmas Eve Thursday 9 .3 0 am St. Lúarán’s 1 0 .0 0 a m Holy Trinity Church 5 .0 0 pm Sacred Heart Church, Rock</p>"
+            "<p>Christmas Eve Thursday 9 .3 0 am St. Lú ar án’s 1 0 .0 0 a m Holy Trinity Church 5 .0 0 pm Sacred Heart Church, Rock</p>"
+            "<p>Christmas Day 1 0 .3 0 am</p>")
+    times = e.christmas_mass_times(page)
+    assert times["eve"] == ["Thursday 9.30am St. Lúarán’s 10.00am Holy Trinity Church 5.00pm Sacred Heart Church, Rock"]
+    assert times["day"] == ["10.30am"]
+    assert e._fix_spaced_times("phone 074 9739008, Mass 10.30am") == "phone 074 9739008, Mass 10.30am"
