@@ -1,15 +1,15 @@
-# Run tests — run 47887630035
+# Run tests — run 47888119176
 
-- Title: Back link on the photo in white; no white strip above the hero (all d…
-- Event: push · branch main · commit d440fc83
-- Started: 2026-12-07T18:11:14Z · updated: 2026-12-07T18:14:00Z
+- Title: ballinlough: widen post_slug_patterns (Advent / Christ the King posts…
+- Event: push · branch main · commit debab8ab
+- Started: 2026-12-07T18:13:43Z · updated: 2026-12-07T18:14:46Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47887630035
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47888119176
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
