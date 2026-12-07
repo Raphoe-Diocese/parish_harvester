@@ -1,16 +1,18 @@
-# Run tests — run 47940230549
+# Run tests — run 47941187838
 
-- Title: Highlight the quoted words and times in Parish Press OCR links
-- Event: push · branch main · commit 7d8f2616
-- Started: 2026-12-07T23:01:54Z · updated: 2026-12-07T23:04:25Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47940230549
+- Title: Clear Parish Press OCR source highlights after six seconds
+- Event: push · branch main · commit 23f64a5b
+- Started: 2026-12-07T23:07:29Z · updated: 2026-12-07T23:07:48Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47941187838
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47940230549) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47941187838) for details.
