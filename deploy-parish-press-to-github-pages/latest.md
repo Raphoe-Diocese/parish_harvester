@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47883026538
+# Deploy Parish Press to GitHub Pages — run 47886097273
 
-- Title: Sign-up box on every diocese page; yellow button on the photo removed
-- Event: push · branch main · commit faf7bd58
-- Started: 2026-12-07T17:47:44Z · updated: 2026-12-07T17:50:59Z
+- Title: Backlog: sign-up box on all dioceses live-proved
+- Event: push · branch main · commit 8f76e648
+- Started: 2026-12-07T18:03:28Z · updated: 2026-12-07T18:06:11Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47883026538
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47886097273
 
 ## Jobs
 
