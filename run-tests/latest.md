@@ -1,15 +1,15 @@
-# Run tests — run 47911990520
+# Run tests — run 47912453598
 
-- Title: fetch-check: pdftext on carrick/stmarysonthehill/threepatrons candidates
-- Event: push · branch main · commit 4694d112
-- Started: 2026-12-07T20:29:30Z · updated: 2026-12-07T20:32:09Z
+- Title: Back links on Christmas and What's on pages
+- Event: push · branch main · commit 544ae374
+- Started: 2026-12-07T20:31:52Z · updated: 2026-12-07T20:32:25Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47911990520
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47912453598
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
