@@ -57,9 +57,27 @@ def tidy_existing_hero(page: str) -> str:
     return page
 
 
+TEXT_BUTTON = (
+    '<a class="hero-text-link" href="#panel-ocr" style="display:inline-block;margin:12px 6px 0;padding:10px 20px;'
+    'border-radius:6px;border:2px solid #fff;color:#fff;font-weight:700;text-decoration:none">'
+    'Read the text version</a>'
+)
+
+
+def add_text_button(page: str) -> str:
+    """'Read the text version' on the photo, jumping to the plain-text bulletin (Frank 07/12/2026)."""
+    if 'class="hero-text-link"' in page or 'id="panel-ocr"' not in page:
+        return page
+    start = page.find('<header class="header has-hero"')
+    if start < 0:
+        return page
+    end = page.find("</header>", start)
+    return page[:end] + "  " + TEXT_BUTTON + "\n    " + page[end:]
+
+
 def add_hero(page: str, hero: HeroImage | None, text: str) -> str:
     if 'class="header has-hero"' in page:
-        return tidy_existing_hero(page)
+        return add_text_button(tidy_existing_hero(page))
     if hero is None or not hero.credit:
         return page
     match = _HEADER_RE.search(page)
@@ -75,7 +93,7 @@ def add_hero(page: str, hero: HeroImage | None, text: str) -> str:
         f'<header class="header has-hero" style="background-image:url(\'{html.escape(url, quote=True)}\');'
         f'background-position:{pos};">{inner}</header>'
     )
-    page = page[: match.start()] + header + page[match.end():]
+    page = add_text_button(page[: match.start()] + header + page[match.end():])
     # The photo licence asks for a credit; it goes at the foot of the page, not on the photo.
     foot = f'<p class="hero-credit">{html.escape(credit)}</p>\n'
     page = page[::-1].replace("</body>"[::-1], (foot + "</body>")[::-1], 1)[::-1]

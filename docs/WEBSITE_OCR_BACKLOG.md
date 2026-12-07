@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Hero v2 (Frank 2026-12-07 17:00)
+
+- [ ] 2026-12-07 · Photo full width; buttons on the photo: "Get the <diocese> newsletters by email every Sunday" (sign-up dioceses; parish pages link to their diocese box) and "Read the text version" (#panel-ocr); licence credit moved to the foot of the page; "Free." removed from the sign-up box. Check live on Raphoe + a parish page, phone and desktop.
+
 ## Weekly-email sign-up box + /email/ page (Frank 2026-12-07)
 
 - [x] 2026-12-07 · **Live-proved 07/12/2026 17:00** (deploy 47872104487): box under the photo on parishpress.ie/dioceses/raphoe/ at phone width; test with an existing reader answered "already on the list" (no email). Raphoe page gets the sign-up box (deploy step `scripts/inject_signup_box.py`); `/email/` handles confirm/unsubscribe links. Was: box under the photo on parishpress.ie/dioceses/raphoe/, phone width; /email/ shows the plain message without a link.
