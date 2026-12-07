@@ -1,18 +1,16 @@
-# Run tests — run 47945771357
+# Run tests — run 47947757586
 
-- Title: Docs: redeploy nudge
-- Event: push · branch main · commit fb506bc4
-- Started: 2026-12-07T23:35:05Z · updated: 2026-12-07T23:37:06Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47945771357
+- Title: pdf_tidy: use pypdf (no pikepdf dependency) so CI tests import
+- Event: push · branch main · commit 1c8552c8
+- Started: 2026-12-07T23:47:37Z · updated: 2026-12-07T23:50:11Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47947757586
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47945771357) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47947757586) for details.
