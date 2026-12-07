@@ -192,8 +192,8 @@ _DAY_MARK = re.compile(
 )
 # A clock time in a timetable; bare "7.30" counts here (not after £/€).
 _CLOCK = re.compile(
-    r"(?<![£€\d.,:])\b(?:\d{1,2}(?:[.:]\d{2})?\s?(?:a\.?m\.?|p\.?m\.?)(?![a-z])"
-    r"|(?:1[0-2]|[1-9])[.:][0-5]\d(?![\d%])|(?:12\s+)?midnight\b(?!\s+mass)|12\s?noon\b|\bnoon\b)",
+    r"(?<![£€\d.,:])\b(?:12(?:[.:]00)?\s?noon\b|\d{1,2}(?:[.:]\d{2})?\s?(?:a\.?m\.?|p\.?m\.?)(?![a-z])"
+    r"|(?:1[0-2]|[1-9])[.:][0-5]\d(?![\d%])|(?:12\s+)?midnight\b(?!\s+mass)|\bnoon\b)",
     re.I,
 )
 # Words that show a mention is not the Mass timetable itself.

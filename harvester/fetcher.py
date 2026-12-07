@@ -77,6 +77,7 @@ from .cloud_folders import (
 from .html_capture import capture_html_page_as_pdf
 from .replay import (
     RecipeReplayError,
+    UnverifiedParishMediaError,
     _drive_folder_rows,
     _fetch_bytes_with_retries,
     _find_iframe_pdf_url,
@@ -2736,6 +2737,16 @@ async def _fetch_entry(
                 if classified is not None:
                     return classified
         except RecipeReplayError as exc:
+            if isinstance(exc, UnverifiedParishMediaError):
+                return FetchResult(
+                    key=key, display_name=entry.display_name, status="error",
+                    url=_failure_report_url(entry, recipe_meta, target), error=str(exc),
+                    diagnosis=_harvest_diagnosis(
+                        recipe_path, recipe_meta, host_profile,
+                        failure_stage="unverified_parish_media",
+                        legacy_fallbacks_blocked=True,
+                    ),
+                )
             msg = str(exc)
             if "Recipe outdated" in msg:
                 recipe_error = (

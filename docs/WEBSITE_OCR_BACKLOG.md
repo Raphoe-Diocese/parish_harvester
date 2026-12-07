@@ -21,6 +21,10 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 - [x] 2026-12-07 · **Live-proved 17:55** (Achonry + Cashel & Emly show the box, no yellow button; web app Version 4; test sign-up on Achonry sent the confirm email). Box on all 26 diocese pages (was Raphoe only); yellow button on the photo removed (Frank: "horrible"). Readers.gs READER_DIOCESES has all 26 (web app must be redeployed). Check Achonry + Cashel & Emly live.
 
+## Wrong-parish bulletin attribution
+
+- [ ] 2026-12-07 · Recheck the Kerry quarantine live after Pages and Cloudflare publish. Nine entries had the same byte hash as the legitimate Milltown/Listry file. Keep Milltown; follow parish-linked copies, not the shared diocesan media feed. Listowel's verified source is its own WordPress DOCX feed. Check the national and Kerry Christmas listings, events, parish viewers, and diocesan PDF/text.
+
 ## Christmas table: spaced OCR times (Frank 2026-12-07)
 
 - [x] 2026-12-07 · **Live-proved 17:40** on /christmas/armagh/ (Cookstown now "Thursday 9.30am … 10.00am …", once). Cookstown showed "9 .3 0 am … 1 0 .0 0 a m" twice. `enrich_site._fix_spaced_times` joins spaced digits; repeats with different OCR spacing count as one. Check /christmas/armagh/ live.

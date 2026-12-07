@@ -109,6 +109,10 @@ class RecipeReplayError(RuntimeError):
     """Raised when replaying a trained parish recipe fails."""
 
 
+class UnverifiedParishMediaError(RecipeReplayError):
+    """The shared host provided no attachment belonging to this parish."""
+
+
 DOCX_CONVERSION_TIMEOUT_S = 60
 RECIPE_STEP_TIMEOUT_MS = PAGE_LOAD_TIMEOUT_MS
 POST_CLICK_WAIT_TIMEOUT_MS = 3_000
@@ -3609,6 +3613,23 @@ def _href_matches_patterns(url: str, patterns: list[str]) -> bool:
     return any(pat.lower().replace(" ", "-") in blob for pat in patterns)
 
 
+# Parish IDs from the Kerry diocese's public WordPress parish records.
+# A parish page is on a shared CMS; its media library is not a parish feed.
+_KERRY_PARISH_MEDIA_PARENTS = {
+    "adrigole": 259, "ballylongford": 811, "ballymacelligott": 275,
+    "brosna": 271, "eyeries": 265, "glengarriff": 309, "knocknagoshel": 273,
+    "listowel": 795, "sneem": 311,
+}
+
+
+def _kerry_shared_parish_page(url: str) -> bool:
+    parsed = urlparse(url)
+    return (
+        (parsed.hostname or "").lower() in {"dioceseofkerry.ie", "www.dioceseofkerry.ie"}
+        and parsed.path.lower().startswith("/parish/")
+    )
+
+
 async def _try_wp_json_newest_media(
     start_url: str,
     dest: Path,
@@ -3617,6 +3638,7 @@ async def _try_wp_json_newest_media(
     target_date: date,
     href_skip_patterns: list[str] | None = None,
     weeks_ahead: int = 1,
+    media_parent: int | None = None,
 ) -> tuple[str, str] | None:
     """Download the newest dated media PDF from /wp-json/wp/v2/media.
 
@@ -3627,9 +3649,10 @@ async def _try_wp_json_newest_media(
     parsed = urlparse(start_url)
     if not parsed.scheme or not parsed.netloc:
         return None
+    scope = f"&parent={media_parent}" if media_parent is not None else ""
     api = (
         f"{parsed.scheme}://{parsed.netloc}/wp-json/wp/v2/media"
-        "?per_page=100&media_type=application&orderby=date&order=desc"
+        f"?per_page=100&media_type=application&orderby=date&order=desc{scope}"
     )
     result = await asyncio.to_thread(
         _fetch_bytes_with_retries,
@@ -3652,7 +3675,7 @@ async def _try_wp_json_newest_media(
         return None
     image_api = (
         f"{parsed.scheme}://{parsed.netloc}/wp-json/wp/v2/media"
-        "?per_page=10&media_type=image&orderby=date&order=desc"
+        f"?per_page=10&media_type=image&orderby=date&order=desc{scope}"
     )
     image_result = await asyncio.to_thread(
         _fetch_bytes_with_retries,
@@ -3677,6 +3700,8 @@ async def _try_wp_json_newest_media(
     ahead = target_date + timedelta(weeks=weeks_ahead)
     for item in items:
         if not isinstance(item, dict):
+            continue
+        if media_parent is not None and item.get("post") != media_parent:
             continue
         src = str(item.get("source_url") or "").strip()
         slug = str(item.get("slug") or "")
@@ -6259,6 +6284,23 @@ async def replay_recipe(
         )
 
     if site_type == "wp_json_newest_media" and target_date is not None:
+        if _kerry_shared_parish_page(start_url):
+            slug = urlparse(start_url).path.rstrip("/").rsplit("/", 1)[-1].lower()
+            parent = _KERRY_PARISH_MEDIA_PARENTS.get(slug)
+            if parent:
+                scoped = await _try_wp_json_newest_media(
+                    start_url, dest,
+                    href_patterns=_normalized_href_patterns(recipe.get("href_patterns")),
+                    target_date=target_date,
+                    href_skip_patterns=_normalized_href_patterns(recipe.get("href_skip_patterns")),
+                    weeks_ahead=0,
+                    media_parent=parent,
+                )
+                if scoped:
+                    return dest, scoped[1], scoped[0]
+            # Do not try a host-wide scan, predicted generic filename or
+            # newsletter-brain fallback when the parish attachment is absent.
+            raise UnverifiedParishMediaError("No parish-scoped newsletter in the Kerry diocese media library")
         sunday_pdf = await _try_sunday_upload_pdf(
             start_url, dest, target_date, browser
         )

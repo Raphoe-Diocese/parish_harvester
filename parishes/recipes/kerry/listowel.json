@@ -2,8 +2,8 @@
   "parish_key": "listowel",
   "display_name": "Listowel",
   "diocese": "kerry",
-  "recorded_date": "2026-10-10",
-  "start_url": "https://www.dioceseofkerry.ie/parish/listowel/",
+  "recorded_date": "2026-12-07",
+  "start_url": "https://listowelparish.com/",
   "site_type": "wp_json_newest_media",
   "playbook_type": "direct_download",
   "status": "active",
@@ -11,15 +11,19 @@
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.dioceseofkerry.ie/parish/listowel/"
+      "url": "https://listowelparish.com/"
     }
   ],
-  "version": 1,
+  "version": 2,
   "operator_notes": [
-    "10/10/2026 Recipe Brain hub scan: proved GET 200 pdf 213275 bytes dated 27/09/2026. Do not pin https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/TWENTY-EIGHT-SUNDAY-IN-ORDINARY-TIME-27TH-SEPTEMBER-2026-.pdf."
+    "07/12/2026: official parish-owned WordPress media, not the shared Kerry feed. The 6 December article links a 368225-byte DOCX (HTTP 200); its document explicitly says LISTOWEL PARISH NEWSLETTER 6th December 2026. Fetch this via its current weekly media index and the normal DOCX converter; do not pin the date."
   ],
   "do_not": [
     "Do not pin a dated filename.",
     "Do not harvest Facebook."
-  ]
+  ],
+  "href_patterns": [
+    ".docx"
+  ],
+  "weeks_ahead": 0
 }

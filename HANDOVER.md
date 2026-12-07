@@ -405,6 +405,11 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 — Kerry wrong-parish bulletin quarantine
+
+The 06/12 Milltown/Listry issue had the same source hash under nine unrelated names. The publish-time guard removes only verified copies, preserving the true Milltown issue and recalculating the PDF page indexes. Kerry diocesan media replay now requires the actual parish attachment parent and stops instead of guessing across the library. Listowel's own media feed has the genuine DOCX. Also rejected the Boherbue noon-to-1pm confessions interval as a Christmas Eve Mass. See the website backlog for live checks.
+
+
 ### 07/12/2026 21:40 — Claude: IN PROGRESS if this session stops (quota)
 Helpers working (Sonnet; resume them or redo from this list):
 - **ph_helper4** — header round 2: old "PP" favicon back (revert 3785c9acc icons) as header logo, header colour = icon colour,

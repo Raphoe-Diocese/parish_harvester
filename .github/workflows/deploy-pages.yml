@@ -377,6 +377,13 @@ jobs:
       # diocese-page names that linked off-site now open a parishpress.ie page.
       # Plain wording (Frank 07/12/2026): no "mega bulletin" / "collated bulletin" / OCR
       # on pages that were generated before the wording changed. Words only.
+      - name: Withhold verified wrong-parish Kerry copies
+        run: |
+          if grep -Eq '"date": *"2026-12-06"' _site/mega_pdf/kerry_mega_bulletin.pages.json; then
+            python3 -m pip install --quiet --target /tmp/parishpress-pdf pypdf==4.3.1
+          fi
+          PYTHONPATH=/tmp/parishpress-pdf python3 scripts/withhold_misfiled_kerry.py _site parishes/parish_status.json /tmp/parishpress-public-status.json
+
       - name: Plain wording on published pages
         run: python3 scripts/reword_pages.py _site || echo "::warning::Plain wording step failed"
 
@@ -403,12 +410,12 @@ jobs:
       # Growth (GAMEPLAN B): Christmas pages from this week's newsletter text,
       # search-friendly titles/descriptions/share previews, Share button.
       - name: Add Christmas pages, page titles and share button
-        run: python3 scripts/enrich_site.py _site parishes/parish_status.json
+        run: python3 scripts/enrich_site.py _site /tmp/parishpress-public-status.json
 
       # Parish uploader page (GAMEPLAN G1): this week's parish list, so the
       # page can greet the parish by name and link its newsletter page.
       - name: Refresh the uploader's parish list
-        run: python3 scripts/build_upload_parish_list.py _site parishes/parish_status.json
+        run: python3 scripts/build_upload_parish_list.py _site /tmp/parishpress-public-status.json
 
       # One slim header bar (logo, wordmark, Dioceses / What's on / Christmas /
       # Weekly email) on every page, replacing the old thin top strips
