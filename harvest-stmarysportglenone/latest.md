@@ -1,10 +1,10 @@
-# Harvest stmarysportglenone — run 47833920052
+# Harvest stmarysportglenone — run 47842056130
 
 - Title: Harvest stmarysportglenone
-- Event: workflow_dispatch · branch main · commit 0dc708b6
-- Started: 2026-12-07T13:44:53Z · updated: 2026-12-07T13:50:21Z
+- Event: workflow_dispatch · branch main · commit 2e38388c
+- Started: 2026-12-07T14:27:12Z · updated: 2026-12-07T14:31:28Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47833920052
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47842056130
 
 ## Jobs
 
