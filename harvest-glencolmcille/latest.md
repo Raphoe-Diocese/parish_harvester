@@ -1,10 +1,10 @@
-# Harvest glencolmcille — run 47734081635
+# Harvest glencolmcille — run 47735584175
 
 - Title: Harvest glencolmcille
-- Event: workflow_dispatch · branch main · commit fd874f36
-- Started: 2026-12-07T02:13:03Z · updated: 2026-12-07T02:17:05Z
+- Event: workflow_dispatch · branch main · commit b9e06df9
+- Started: 2026-12-07T02:26:09Z · updated: 2026-12-07T02:29:45Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47734081635
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47735584175
 
 ## Jobs
 
