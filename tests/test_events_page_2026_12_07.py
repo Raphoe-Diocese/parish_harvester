@@ -84,9 +84,13 @@ def test_build_events_pages_banner_and_dedupe(tmp_path):
     for key, name in (("ardara", "Ardara"), ("glenties", "Glenties"), ("derrykey", "Derrykey")):
         folder = "raphoe" if key != "derrykey" else "derry"
         (site / "parishes" / folder).mkdir(parents=True, exist_ok=True)
-        (site / "parishes" / folder / f"{key}-ocr.html").write_text(
-            _page("Christmas Craft Fair on Saturday 12th December, 2pm-5pm in the hall. All welcome.")
-        )
+        notice = _page("Christmas Craft Fair on Saturday 12th December, 2pm-5pm in the hall. All welcome.")
+        (site / "parishes" / folder / f"{key}-ocr.html").write_text(notice)
+        if key == "ardara":
+            (site / "parishes" / folder / f"{key}.html").write_text(
+                '<div id="panel-pdf"></div><div id="ocr-panel">' +
+                notice + '</div><div class="note-box"></div>'
+            )
     (site / "dioceses" / "raphoe").mkdir(parents=True)
     (site / "dioceses" / "raphoe" / "index.html").write_text(
         '<html><head><title>x</title></head><body>'
@@ -100,9 +104,9 @@ def test_build_events_pages_banner_and_dedupe(tmp_path):
     assert es.build_events(site, status, TODAY) == 2
     page = (site / "events" / "raphoe" / "index.html").read_text()
     assert "Saturday 12/12/2026" in page
-    for key in ("ardara", "glenties"):
-        assert f"/parishes/raphoe/{key}-ocr.html?find=" in page and "#pp-source-1" in page
-        assert 'id="pp-source-1"' in (site / "parishes" / "raphoe" / f"{key}-ocr.html").read_text()
+    for key, suffix in (("ardara", ""), ("glenties", "-ocr")):
+        assert f"/parishes/raphoe/{key}{suffix}.html?find=" in page and "#pp-source-1" in page
+        assert 'id="pp-source-1"' in (site / "parishes" / "raphoe" / f"{key}{suffix}.html").read_text()
     assert page.count("Christmas Craft Fair") == 1  # near-identical items merged
     assert 'rel="canonical" href="https://www.parishpress.ie/events/raphoe/"' in page and "share.js" in page
     assert (site / "events" / "derry").exists()  # every diocese now

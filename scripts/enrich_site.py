@@ -22,6 +22,7 @@ import re
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import parse_qs, quote, urlsplit
 
 BASE = "https://www.parishpress.ie"
 
@@ -625,7 +626,7 @@ def jump_url(href: str, snippet: str, iso_date: str = "") -> str:
 FIND_SCRIPT_ID = "pp-find-highlight"
 FIND_SCRIPT = (
     '<script id="pp-find-highlight">(function(){try{'
-    r"var q=new URLSearchParams(location.search),f=q.get('find')||'',d=q.get('d')||'';if(!f&&!d)return;"
+    r"var q=new URLSearchParams(location.search),f=q.get('find')||'',d=q.get('d')||'';if(/^#pp-source-\d+$/.test(location.hash)||(!f&&!d))return;"
     r"var A=/[0-9a-z\u00c0-\u024f]/;"
     r"function norm(s){var o='',sp=true;s=s.toLowerCase();for(var i=0;i<s.length;i++){if(A.test(s[i])){o+=s[i];sp=false}else if(!sp){o+=' ';sp=true}}return o.replace(/ $/,'')}"
     r"function run(){var root=document.getElementById('ocr-panel')||document.getElementById('ocr-text');"
@@ -676,8 +677,17 @@ def add_find_script(site: Path) -> int:
     return n
 
 
-def _source_records(page: Path, page_html: str) -> list[tuple[str, str]]:
-    """Stable, native anchors on the exact standalone OCR source paragraphs."""
+_SOURCE_PANEL = re.compile(
+    r'(<div id="ocr-panel">)(.*?)(</div>\s*<div class="note-box">)', re.S
+)
+_SOURCE_ASSETS = (
+    '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=2">\n'
+    '<script defer src="/assets/parish-source-highlight.js?v=2"></script>\n'
+)
+
+
+def _source_records(page: Path, page_html: str, *, embedded: bool = False) -> list[tuple[str, str]]:
+    """Number only the citation text, excluding parish-page headers and controls."""
     records: list[tuple[str, str]] = []
 
     def annotate(m: re.Match) -> str:
@@ -688,13 +698,23 @@ def _source_records(page: Path, page_html: str) -> list[tuple[str, str]]:
         records.append((anchor, paras[0]))
         return f'<p id="{anchor}">{m[2]}</p>'
 
-    updated = _SOURCE_P.sub(annotate, page_html)
-    if records and "</head>" in updated and 'id="pp-source-assets"' not in updated:
+    if embedded:
+        updated = _SOURCE_PANEL.sub(lambda m: m[1] + _SOURCE_P.sub(annotate, m[2]) + m[3],
+                                   page_html, count=1)
+    else:
+        updated = _SOURCE_P.sub(annotate, page_html)
+    if records and "</head>" in updated:
+        updated = re.sub(
+            r'<link id="pp-source-assets"[^>]+>\s*'
+            r'<script defer src="/assets/parish-source-highlight\.js[^"]*"></script>\s*',
+            "", updated, count=1,
+        )
+        updated = updated.replace("</head>", _SOURCE_ASSETS + "</head>", 1)
+    if embedded and records and 'id="pp-original-pdf-link"' not in updated:
         updated = updated.replace(
-            "</head>",
-            '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=1">\n'
-            '<script defer src="/assets/parish-source-highlight.js?v=1"></script>\n</head>',
-            1,
+            '<div id="ocr-panel">',
+            '<p id="pp-original-pdf-link"><a href="#panel-pdf">Check the original PDF ↑</a></p>\n'
+            '<div id="ocr-panel">', 1,
         )
     if updated != page_html:
         page.write_text(updated, encoding="utf-8")
@@ -769,12 +789,48 @@ def _source_link(href: str, records: list[tuple[str, str]], line: str = "", day:
         if len(candidates) == 1 or candidates[0][0] > candidates[1][0]:
             _, anchor, excerpt = candidates[0]
             if excerpt and len(excerpt) <= 700:
-                from urllib.parse import quote
-
                 return f"{href}?find={quote(excerpt, safe='')}#{anchor}"
             return f"{href}#{anchor}"
     # Don't link to a guessed passage. The exact OCR file is still the source.
     return href
+
+
+def _citation_source(page: Path, page_html: str):
+    """Prefer the parish page only when the cited wording exists in its OCR."""
+    standalone = _source_records(page, page_html)
+    key = page.stem.removesuffix("-ocr")
+    base = f"/parishes/{page.parent.name}/{key}"
+    main = page.with_name(f"{key}.html")
+    embedded = []
+    if main.is_file():
+        main_html = main.read_text(encoding="utf-8", errors="replace")
+        if 'id="panel-pdf"' in main_html:
+            embedded = _source_records(main, main_html, embedded=True)
+    main_url = f"{base}.html"
+    ocr_url = f"{base}-ocr.html"
+    entry_url = f"{main_url}#panel-ocr" if embedded else ocr_url
+    standalone_texts = dict(standalone)
+
+    def cite(line: str, day: str = "") -> str:
+        link = _source_link(ocr_url, standalone, line, day)
+        if not embedded:
+            return link
+        parsed = urlsplit(link)
+        if not parsed.fragment:
+            return entry_url
+        excerpt = parse_qs(parsed.query).get("find", [""])[0]
+        paragraph = standalone_texts[parsed.fragment]
+        if excerpt:
+            matches = [anchor for anchor, text in embedded if _matching_span(text, excerpt)]
+        else:
+            matches = [anchor for anchor, text in embedded if text == paragraph]
+        if len(matches) == 1:
+            query = f"?{parsed.query}" if parsed.query else ""
+            return f"{main_url}{query}#{matches[0]}"
+        # Don't point at a different edition, a repeated quote, or the wrong clock.
+        return link
+
+    return entry_url, cite
 
 
 def _clock_key(time: str) -> str:
@@ -865,9 +921,8 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         page_html = ocr_page.read_text(encoding="utf-8", errors="replace")
         items = christmas_items(page_html, today)
         times = christmas_mass_times(page_html)
-        records = _source_records(ocr_page, page_html)
+        ocr_href, cite = _citation_source(ocr_page, page_html)
         folder = ocr_page.parent.name
-        ocr_href = f"/parishes/{folder}/{key}-ocr.html"
         diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
         current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
         if times["eve"] or times["day"]:  # the table already says it
@@ -885,7 +940,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         for day, lines in times.items():
             kept = []
             for line in lines:
-                link = _source_link(ocr_href, records, line, day)
+                link = cite(line, day)
                 clocks = list(_CLOCK.finditer(line))
                 if not clocks or not all(_printed_clock_is_clear(m) for m in clocks):
                     unclear_times.setdefault(day, link)
@@ -900,7 +955,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
             "date_uk": _date_uk(row),
             "items": items,
             "times": times,
-            "item_urls": [_source_link(ocr_href, records, text) for _, text in items],
+            "item_urls": [cite(text) for _, text in items],
             "time_urls": time_urls,
             "unclear_times": unclear_times,
         })
@@ -1424,11 +1479,11 @@ def build_events(site: Path, status: dict, today: date) -> int:
         base_year = int(week[:4]) if re.match(r"\d{4}-", week) else today.year
         page_html = pages[key].read_text(encoding="utf-8", errors="replace")
         items = event_items(page_html, today, base_year)
-        records = _source_records(pages[key], page_html)
+        _, cite = _citation_source(pages[key], page_html)
         entry = by_slug.setdefault(slug, {"name": _diocese_short(row.get("diocese") or slug.title()), "events": []})
         parish = {"name": row.get("display_name") or key, "href": f"/parishes/{folder}/{key}.html"}
         for d, text in items:
-            link = dict(parish, url=_source_link(f"/parishes/{folder}/{key}-ocr.html", records, text))
+            link = dict(parish, url=cite(text))
             for ev in entry["events"]:
                 if ev["date"] == d and _same_event(ev["text"], text):
                     if not any(x["href"] == parish["href"] for x in ev["parishes"]):

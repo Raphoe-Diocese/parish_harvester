@@ -16,9 +16,16 @@
     prior.clear();
     const id = /^#(pp-source-\d+)$/.exec(location.hash)?.[1];
     const query = new URLSearchParams(location.search).get("find") || "";
-    if (!id || !query || query.length > 700) return;
+    if (!id) return;
     const block = document.getElementById(id);
     if (!block) return;
+    for (let parent = block.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === "DETAILS") parent.open = true;
+    }
+    if (!query || query.length > 700) {
+      block.scrollIntoView({ block: "center" });
+      return;
+    }
     const want = tokens(query).map((w) => key(w[0]));
     if (!want.length) return;
     const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);

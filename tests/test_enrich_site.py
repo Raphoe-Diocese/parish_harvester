@@ -285,3 +285,51 @@ def test_noncontiguous_listing_cites_original_venue_and_time_not_reconstructed_t
     assert mod._printed_excerpt(source, listed, "St Peter's Church") == (
         "St Peter's Church, Milford: Christmas Eve: 4:00pm & 8:00pm"
     )
+
+
+def test_parish_page_cites_only_its_matching_embedded_ocr(tmp_path):
+    site, status = _site(tmp_path)
+    folder = site / "parishes" / "achonry"
+    main = folder / "ballyroan.html"
+    ocr = folder / "ballyroan-ocr.html"
+    chunks = (
+        "<p>Christmas Eve: Parish Church at 9pm.</p>"
+        "<p>Christmas Day: Chapel at 10:30am.</p>"
+        "<p>Advent reconciliation service at 5pm.</p>"
+    )
+    ocr.write_text("<html><head></head><body>" + chunks + "</body></html>")
+    main.write_text(
+        '<html><head></head><body><p>Unrelated parish intro.</p>'
+        '<div id="panel-pdf">Original PDF</div><div id="panel-ocr">'
+        '<div id="ocr-panel"><div><p>Embedded heading only.</p></div>'
+        + chunks.replace('Chapel at 10:30am', 'Chapel at 11:30am')
+        + '</div><div class="note-box">Read the PDF</div></div></body></html>'
+    )
+    day = date(2026, 12, 7)
+    mod.build_christmas(site, status, day)
+    mod.add_find_script(site)
+    before = main.read_text()
+    assert '<p>Unrelated parish intro.</p>' in before
+    assert '<p id="pp-source-2">Christmas Eve: Parish Church at 9pm.</p>' in before
+    assert '<a href="#panel-pdf">Check the original PDF ↑</a>' in before
+    assert 'parish-source-highlight.css?v=2' in before
+    for target in ("christmas/index.html", "christmas/achonry/index.html"):
+        table = (site / target).read_text()
+        assert re.search(r'ballyroan\.html\?find=[^"]+#pp-source-2">Source text', table)
+        assert re.search(r'ballyroan\.html\?find=[^"]+#pp-source-4">Check source text', table)
+        assert re.search(r'ballyroan-ocr\.html\?find=[^"]+#pp-source-2">Source text', table)
+    mod.build_christmas(site, status, day)
+    mod.add_find_script(site)
+    assert main.read_text() == before
+
+
+def test_repeated_quote_in_parish_page_does_not_guess_at_source(tmp_path):
+    ocr = tmp_path / "example-ocr.html"
+    main = tmp_path / "example.html"
+    quote = "<p>Vigil Mass at 7:30pm.</p>"
+    ocr.write_text(quote)
+    main.write_text('<div id="panel-pdf"></div><div id="ocr-panel">' +
+                    quote * 2 + '</div><div class="note-box"></div>')
+    entry, cite = mod._citation_source(ocr, quote)
+    assert entry.endswith("example.html#panel-ocr")
+    assert "-ocr.html?find=" in cite("Vigil Mass at 7:30pm")
