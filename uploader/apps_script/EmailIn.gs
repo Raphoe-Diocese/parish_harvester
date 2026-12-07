@@ -18,7 +18,10 @@
  * pingGitHub_(), MAX_BYTES.
  */
 
-var EMAIL_ADDRESS = 'bulletins@raphoepastoral.ie';
+// Public address since 07/12/2026: an alias on the raphoepastoral.ie Workspace, so mail lands in the same inbox.
+var EMAIL_ADDRESS = 'bulletins@parishpress.ie';
+// Addresses parishes may still use (all deliver here); never treated as a parish sender.
+var OUR_ADDRESSES = ['bulletins@parishpress.ie', 'bulletins@raphoepastoral.ie'];
 var LABEL_IN = 'Parish bulletins';
 var LABEL_DONE = 'Parish bulletins/Done';
 var LABEL_CHECK = 'Parish bulletins/Check';
@@ -156,7 +159,7 @@ function handleMessage_(msg, senders, me, book) {
   var from = emailAddress_(msg.getFrom());
   var subject = msg.getSubject() || '';
   var thread = msg.getThread();
-  if (!from || from === me || from === EMAIL_ADDRESS) return { final: true, result: 'skipped (our own email)' };
+  if (!from || from === me || OUR_ADDRESSES.indexOf(from) >= 0) return { final: true, result: 'skipped (our own email)' };
   if (isAutoReply_(subject)) return { final: true, result: 'skipped (automatic reply)' };
   if (isConfirmSubject_(subject)) {
     thread.addLabel(label_(LABEL_CONFIRM));

@@ -16,7 +16,7 @@ Ireland together in one place, so parishioners, visitors and families abroad
 can easily find Mass times and parish news.
 
 We would love to include the {parish} parish newsletter. If you already email
-it out each week, simply add bulletins@raphoepastoral.ie to your list. Your
+it out each week, simply add bulletins@parishpress.ie to your list. Your
 newsletter will then be published automatically each week on a dedicated page
 for your parish, free of charge, with a link to your own website if you have one.
 
@@ -44,7 +44,7 @@ Parish Press · www.parishpress.ie
 Hello again,
 
 Just a gentle follow-up in case my note about Parish Press got buried. If
-your parish emails a weekly newsletter, adding bulletins@raphoepastoral.ie
+your parish emails a weekly newsletter, adding bulletins@parishpress.ie
 to the list is all that is needed.
 
 If it's not for you, no need to reply — this is the last you'll hear from me.

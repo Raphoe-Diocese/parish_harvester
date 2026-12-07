@@ -1,10 +1,10 @@
-# Email-in — parishes email their newsletter to bulletins@raphoepastoral.ie
+# Email-in — parishes email their newsletter to bulletins@parishpress.ie
 
 Free. No new account, no card. Runs on the same nonprofit Google account as
 the uploader (digitaladmin@), in the same Apps Script project.
 
 ```
-Parish office adds bulletins@raphoepastoral.ie to the list it already emails
+Parish office adds bulletins@parishpress.ie to the list it already emails
   → Gmail filter labels the email "Parish bulletins"
   → every 15 minutes checkBulletinEmails() (uploader/apps_script/EmailIn.gs):
        PDF attachment  → saved as it is
@@ -30,7 +30,7 @@ archive" shared drive):
    (email aliases)** → add `bulletins` @raphoepastoral.ie → Save. (Free. It
    can take up to an hour to start receiving.)
 2. **Make the Gmail filter.** In Gmail as digitaladmin@: search box → show
-   search options → **To:** `bulletins@raphoepastoral.ie` → **Create filter**
+   search options → **To:** `bulletins@parishpress.ie OR bulletins@raphoepastoral.ie` → **Create filter** (both addresses deliver to this inbox)
    → tick **Skip the Inbox**, **Apply the label: New label… "Parish
    bulletins"**, **Never send it to Spam** → Create filter.
 3. **Add the script.** Open the "Parish Press uploader" project at
@@ -42,7 +42,7 @@ archive" shared drive):
    for permission (Gmail, Drive, Sheets, triggers): allow it. The log says
    "Ready" and gives the link to a new private sheet **"Parish Press
    bulletin senders (private)"** in your My Drive.
-5. **Test.** From your own email, send a PDF to bulletins@raphoepastoral.ie.
+5. **Test.** From your own email, send a PDF to bulletins@parishpress.ie.
    Within 15 minutes your address appears in the sheet's **Senders** tab and
    the email gets the label "Parish bulletins/Check". Type a parish key in
    column B (there is a drop-down; the **Parishes** tab lists every key).
