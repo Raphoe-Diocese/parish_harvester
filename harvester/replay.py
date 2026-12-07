@@ -2795,6 +2795,17 @@ def _date_in_explicit_bulletin_range(label: str, target_date: date) -> bool:
     return 0 <= (end - start).days <= 8 and start <= target_date <= end
 
 
+_CURRENT_ISSUE_LABEL_RE = re.compile(
+    r"^\s*(?:this\s+week'?s|current|latest)\s+(?:parish\s+)?(?:newsletter|bulletin)\s*$",
+    re.IGNORECASE,
+)
+
+
+def _is_current_issue_label(text: str) -> bool:
+    """Link text that names the live issue, e.g. 'Current Newsletter'."""
+    return bool(_CURRENT_ISSUE_LABEL_RE.match(str(text or "")))
+
+
 def _score_http_scrape_pdf_hrefs(
     hrefs: list[str],
     target_date: date,
@@ -2850,6 +2861,10 @@ def _score_http_scrape_pdf_hrefs(
         # the upload filename: an archive may title a 14–21 November issue
         # while storing the PDF under an opaque or misleading name.
         if labels and _date_in_explicit_bulletin_range(labels.get(href, ""), target_date):
+            found = target_date
+        elif labels and _is_current_issue_label(labels.get(href, "")):
+            # Limerick Cathedral header link "Current Newsletter" (07/12/2026):
+            # the site itself says this undated file is the live issue.
             found = target_date
         else:
             found = _http_scrape_item_date(href, target_date)
@@ -3238,6 +3253,8 @@ async def _try_http_scrape_newest_pdf(
         return None
     changed = [item for item in same_day if bulletin_url_changed(previous_url, item)]
     pool = changed or same_day
+    current = [item for item in pool if _is_current_issue_label(labels.get(item, ""))]
+    pool = current or pool
     pdf_url = pick_same_day_file(pool, href_patterns) or pool[0]
     scored_date = {u: d for d, u in scored}.get(pdf_url)
     # Joomla route-download links are an HTML thank-you landing page. The
