@@ -381,6 +381,10 @@ jobs:
       - name: Add hero photos to diocese and parish pages
         run: python3 scripts/inject_page_heroes.py _site || echo "::warning::Hero photos step failed; pages published without new photos"
 
+      # Photo credits on one /credits/ page, linked small in the footer (Frank 07/12/2026).
+      - name: Photo credits page
+        run: python3 scripts/photo_credits.py _site || echo "::warning::Photo credits step failed"
+
       # Weekly-email sign-up box (Raphoe first; list in scripts/inject_signup_box.py,
       # must match READER_DIOCESES in uploader/apps_script/Readers.gs).
       - name: Add weekly-email sign-up box to diocese pages
