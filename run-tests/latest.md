@@ -1,15 +1,15 @@
-# Run tests — run 47915163549
+# Run tests — run 47915593820
 
-- Title: fetch-check: hgrep Derry parish pages and missing D&C sites
-- Event: push · branch main · commit 231e0bbf
-- Started: 2026-12-07T20:45:57Z · updated: 2026-12-07T20:48:30Z
+- Title: fetch-check: wp-media on missing D&C/Derry sites
+- Event: push · branch main · commit e1c377a9
+- Started: 2026-12-07T20:48:14Z · updated: 2026-12-07T20:50:29Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47915163549
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47915593820
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
