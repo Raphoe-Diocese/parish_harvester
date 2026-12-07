@@ -1,16 +1,16 @@
-# Harvest killaloe_diocese — run 47691578770
+# Harvest killaloe_diocese — run 47735625518
 
 - Title: Harvest killaloe_diocese
-- Event: workflow_dispatch · branch main · commit 159bc56b
-- Started: 2026-12-06T19:27:42Z · updated: 2026-12-06T19:36:24Z
+- Event: workflow_dispatch · branch main · commit b9e06df9
+- Started: 2026-12-07T02:26:31Z · updated: 2026-12-07T02:36:03Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47691578770
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47735625518
 
 ## Jobs
 
 - harvest: success
-- stitch: skipped
 - diocese: skipped
+- stitch: skipped
 
 ## Warnings and errors (1)
 
