@@ -19,7 +19,11 @@
   var css = document.createElement("style");
   css.textContent =
     "#pp-share{position:fixed;left:14px;bottom:14px;z-index:9999;font:600 14px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif}" +
-    "#pp-share>button{background:#1a6b6b;color:#fff;border:0;border-radius:999px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}" +
+    // Facebook-style blue with the usual share arrow, so it reads as "Share" at a glance (Frank 07/12/2026).
+    "#pp-share>button{display:inline-flex;align-items:center;gap:7px;background:#1877f2;color:#fff;border:0;border-radius:999px;padding:10px 16px 10px 13px;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;font:inherit}" +
+    "#pp-share>button:hover{background:#166fe5}" +
+    "#pp-share svg{width:17px;height:17px;flex:none}" +
+    "#pp-share-menu .ic{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:10px;vertical-align:middle;color:#fff;font:700 12px/22px Arial,sans-serif;text-align:center}" +
     "#pp-share-menu{display:none;position:absolute;bottom:46px;left:0;background:#fff;border:1px solid #d5e6e3;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.18);min-width:190px;overflow:hidden}" +
     "#pp-share.open #pp-share-menu{display:block}" +
     "#pp-share-menu a,#pp-share-menu button{display:block;width:100%;text-align:left;padding:11px 14px;color:#16202a;text-decoration:none;background:none;border:0;font:inherit;font-weight:500;cursor:pointer}" +
@@ -31,12 +35,15 @@
   box.id = "pp-share";
   var enc = encodeURIComponent;
   box.innerHTML =
-    '<button type="button" aria-haspopup="true" aria-expanded="false">Share</button>' +
+    '<button type="button" aria-haspopup="true" aria-expanded="false">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>' +
+    '<line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Share</button>' +
     '<div id="pp-share-menu" role="menu">' +
-    '<a role="menuitem" data-how="whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=' + enc(title + " " + url) + '">WhatsApp</a>' +
-    '<a role="menuitem" data-how="facebook" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + enc(url) + '">Facebook</a>' +
-    '<a role="menuitem" data-how="email" href="mailto:?subject=' + enc(title) + "&body=" + enc(url) + '">Email</a>' +
-    '<button type="button" role="menuitem" data-how="copy">Copy link</button>' +
+    '<a role="menuitem" data-how="whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=' + enc(title + " " + url) + '"><span class="ic" style="background:#25d366">W</span>WhatsApp</a>' +
+    '<a role="menuitem" data-how="facebook" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + enc(url) + '"><span class="ic" style="background:#1877f2">f</span>Facebook</a>' +
+    '<a role="menuitem" data-how="email" href="mailto:?subject=' + enc(title) + "&body=" + enc(url) + '"><span class="ic" style="background:#5f6b7a">@</span>Email</a>' +
+    '<button type="button" role="menuitem" data-how="copy"><span class="ic" style="background:#1a6b6b">⧉</span>Copy link</button>' +
     "</div>";
   document.body.appendChild(box);
 
@@ -55,7 +62,7 @@
     var how = item.getAttribute("data-how");
     count(how);
     if (how === "copy") {
-      var done = function () { item.textContent = "Link copied ✓"; };
+      var done = function () { item.lastChild.textContent = "Link copied ✓"; };
       if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, done); } else { done(); }
     }
   });

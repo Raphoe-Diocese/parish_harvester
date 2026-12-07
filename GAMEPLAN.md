@@ -85,6 +85,15 @@ Plan (all free, inside the raphoepastoral.ie Workspace, sent as Parish Press <bu
 6. Small dated jobs: Charleville recipe → /newsletters-2027/ in January; weekly stats meaningful from 14/12;
    Search Console still needs the service account added as a user (Frank, 2 minutes).
 
+### Getting the word out (Frank 07/12/2026 — ideas, not started)
+- **Thank-you email with a newsletter notice** (later, not in the first email): when a parish says yes or its newsletter
+  starts arriving, a thank-you asks them to print a short notice ("Find this newsletter online at www.parishpress.ie …")
+  plus a QR code to their own page. trackOutreach_ already sees replies/newsletters, so it can go automatically.
+- Christmas Mass times are the big search of the year: Google "Event" data on the Christmas pages, and offer the
+  Christmas tables to local radio / papers (Highland Radio, Donegal News) early in the week before Christmas.
+- RSS feeds for all 26 dioceses (only Raphoe, Derry, Down & Connor have one) + the embed widget offered to diocese sites.
+- Share button: blue with the share arrow (done 07/12/2026); WhatsApp is how parish news spreads.
+
 ### 3. Parked
 Media, diaspora, QR posters, podcast — until the pilot shows what parishes say.
 
