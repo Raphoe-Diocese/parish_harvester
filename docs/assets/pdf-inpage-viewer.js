@@ -840,6 +840,18 @@
       return megaPromise;
     }
     startMegaNow = beginMega;
+    // Parish-only citation hook; reuse the already loaded PDF and its page canvas.
+    if (host.closest("#panel-pdf") && document.getElementById("pp-original-pdf-link")) {
+      window.parishPressLocatePdfSource = async function (locate) {
+        await beginMega();
+        if (!pdfDoc) return false;
+        return locate(pdfDoc, async function (number) {
+          await paint(number);
+          var slot = ensureSlot(number);
+          return slot.querySelector("canvas") ? slot : null;
+        });
+      };
+    }
     function waitPreview() {
       /* Page 1 is a tiny JPEG. Keep the Loading line up until the whole
          PDF is in — Frank 12/09: people need to know it is still coming. */

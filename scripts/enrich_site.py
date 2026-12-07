@@ -681,9 +681,11 @@ _SOURCE_PANEL = re.compile(
     r'(<div id="ocr-panel">)(.*?)(</div>\s*<div class="note-box">)', re.S
 )
 _SOURCE_ASSETS = (
-    '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=2">\n'
-    '<script defer src="/assets/parish-source-highlight.js?v=2"></script>\n'
+    '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=3">\n'
+    '<script defer src="/assets/parish-source-highlight.js?v=3"></script>\n'
 )
+_PDF_SOURCE_ASSET = '<script id="pp-pdf-source-script" defer src="/assets/parish-pdf-source.js?v=1"></script>\n'
+
 
 
 def _source_records(page: Path, page_html: str, *, embedded: bool = False) -> list[tuple[str, str]]:
@@ -706,16 +708,21 @@ def _source_records(page: Path, page_html: str, *, embedded: bool = False) -> li
     if records and "</head>" in updated:
         updated = re.sub(
             r'<link id="pp-source-assets"[^>]+>\s*'
-            r'<script defer src="/assets/parish-source-highlight\.js[^"]*"></script>\s*',
+            r'<script defer src="/assets/parish-source-highlight\.js[^"]*"></script>\s*'
+            r'(?:<script id="pp-pdf-source-script"[^>]+></script>\s*)?',
             "", updated, count=1,
         )
-        updated = updated.replace("</head>", _SOURCE_ASSETS + "</head>", 1)
+        updated = updated.replace("</head>", _SOURCE_ASSETS + (_PDF_SOURCE_ASSET if embedded else "") + "</head>", 1)
     if embedded and records and 'id="pp-original-pdf-link"' not in updated:
         updated = updated.replace(
             '<div id="ocr-panel">',
             '<p id="pp-original-pdf-link"><a href="#panel-pdf">Check the original PDF ↑</a></p>\n'
             '<div id="ocr-panel">', 1,
         )
+    if embedded and records:
+        # Keep the viewer's own dynamic fallback and its duplicate check in sync.
+        updated = re.sub(r"pdf-inpage-viewer\.js\?v=[\w-]+",
+                         "pdf-inpage-viewer.js?v=20261207-source", updated)
     if updated != page_html:
         page.write_text(updated, encoding="utf-8")
     return records

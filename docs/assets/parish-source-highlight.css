@@ -20,3 +20,27 @@ mark.pp-source-quote, #ocr-panel mark.pp-source-quote {
   from { background: #ffdc72; color: #281c08; }
 }
 
+.pp-pdf-source-text {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  line-height: 1;
+  text-size-adjust: none;
+}
+.pp-pdf-source-text span, .pp-pdf-source-text br {
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0 0;
+}
+.pp-pdf-source-box {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px #8f4820;
+  border-radius: 2px;
+  background: rgba(255, 166, 52, .33);
+}
+.pp-pdf-source-jump { margin: .25rem 0 .75rem; }
+.pp-pdf-source-status { margin-block: .4rem; }

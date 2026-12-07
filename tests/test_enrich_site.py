@@ -312,7 +312,9 @@ def test_parish_page_cites_only_its_matching_embedded_ocr(tmp_path):
     assert '<p>Unrelated parish intro.</p>' in before
     assert '<p id="pp-source-2">Christmas Eve: Parish Church at 9pm.</p>' in before
     assert '<a href="#panel-pdf">Check the original PDF ↑</a>' in before
-    assert 'parish-source-highlight.css?v=2' in before
+    assert 'parish-source-highlight.css?v=3' in before
+    assert 'parish-pdf-source.js' in before
+    assert 'parish-pdf-source.js' not in ocr.read_text()
     for target in ("christmas/index.html", "christmas/achonry/index.html"):
         table = (site / target).read_text()
         assert re.search(r'ballyroan\.html\?find=[^"]+#pp-source-2">Source text', table)
