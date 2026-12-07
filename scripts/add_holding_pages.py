@@ -202,8 +202,10 @@ def process_diocese(site: Path, diocese_dir: str, names: dict[str, list[str]] | 
             if real.exists() and MARK not in real.read_text(encoding="utf-8", errors="ignore"):
                 tail = match.group(3).replace(' target="_blank" rel="noopener noreferrer"', "")
                 return match.group(1) + f"../../parishes/{parish_dir}/{real.name}" + tail + match.group(4) + match.group(5)
-        in_collated = any(k in OK_KEYS for k in (names or {}).get(_norm(name), []))
-        slug = _slug(name)
+        keys = (names or {}).get(_norm(name), [])
+        in_collated = any(k in OK_KEYS for k in keys)
+        # Name the page after the parish key when we know it, so outreach emails can link to it.
+        slug = keys[0] if len(keys) == 1 else _slug(name)
         target = out_dir / f"{slug}.html"
         if target.exists() and MARK not in target.read_text(encoding="utf-8", errors="ignore"):
             target = out_dir / f"{slug}-parish.html"
@@ -222,6 +224,79 @@ def process_diocese(site: Path, diocese_dir: str, names: dict[str, list[str]] | 
     return made
 
 
+MISSING_PATH = ROOT / "parishes" / "missing_parishes.json"
+_GRID_RE = re.compile(r'(<ul id="parish-grid" class="parish-grid">)(.*?)(</ul>)', re.DOTALL)
+_ITEM_RE = re.compile(r'<li class="parish-item" data-name="([^"]*)">.*?</li>', re.DOTALL)
+
+
+def add_missing_parishes(site: Path, missing_path: Path = MISSING_PATH) -> int:
+    """Parishes on no list yet (parishes/missing_parishes.json): a holding page each, named in the diocese A–Z."""
+    try:
+        rows = json.loads(missing_path.read_text(encoding="utf-8")).get("parishes", [])
+    except (OSError, ValueError):
+        return 0
+    made = 0
+    for row in rows:
+        key, name, diocese_dir = row.get("key"), row.get("name"), str(row.get("diocese") or "").replace("_", "-")
+        page_path = site / "dioceses" / diocese_dir / "index.html"
+        if not (key and name and page_path.exists()):
+            continue
+        page = page_path.read_text(encoding="utf-8")
+        # Already named on the page another way ("Gaoth Dobhair (Gweedore)" vs "Gweedore (Derrybeg)").
+        base = _norm(name.split("(")[0])
+        shown = [_norm(re.sub(r"<[^>]+>", "", t)) for t in re.findall(r"<a [^>]*>(.*?)</a>", page, re.DOTALL)]
+        if base and any(base in t for t in shown):
+            continue
+        m = _INTERNAL_DIR_RE.search(page)
+        parish_dir = m.group(1) if m else _PARISH_DIR.get(diocese_dir, diocese_dir.replace("-", "_"))
+        target = site / "parishes" / parish_dir / f"{key}.html"
+        if target.exists() and MARK not in target.read_text(encoding="utf-8", errors="ignore"):
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(holding_page(name, diocese_dir, ""), encoding="utf-8")
+        made += 1
+        href = f"../../parishes/{parish_dir}/{key}.html"
+        if href in page:
+            continue
+        grid = _GRID_RE.search(page)
+        if not grid:
+            continue
+        item = (f'<li class="parish-item" data-name="{html.escape(name.lower(), quote=True)}">'
+                f'<a class="parish-link" href="{href}">{html.escape(name)}</a></li>')
+        items = [mm.group(0) for mm in _ITEM_RE.finditer(grid.group(2))] + [item]
+        items.sort(key=lambda it: _ITEM_RE.match(it).group(1))
+        page = page[: grid.start(2)] + "".join(items) + page[grid.end(2):]
+        page_path.write_text(page, encoding="utf-8")
+    return made
+
+
+ENDPOINT = "https://script.google.com/macros/s/AKfycbwXlNQQiaey6t9q6AuppbUVilWBMBSJsb5DX4LjFeSQYgrHKF7XYeKQTAPp4NoE_EtEFQ/exec"
+# The January parish email links to the parish's own page with ?from=parish-email&p=<key>.
+# This tells the outreach sheet that someone at the parish opened the link (no cookies, nothing
+# about the visitor is sent), then tidies the address bar so a reload or a shared link isn't counted.
+BEACON = (
+    '<script id="pp-outreach-click">(function(){try{var q=new URLSearchParams(location.search);'
+    "if(q.get('from')!=='parish-email')return;var p=q.get('p')||'';"
+    "if(!/^[a-z0-9_-]{2,80}$/.test(p))return;"
+    "fetch('" + ENDPOINT + "',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},"
+    "body:JSON.stringify({action:'outreach_click',key:p})});"
+    "history.replaceState(null,'',location.pathname+location.hash);}catch(e){}})();</script>"
+)
+
+
+def add_click_beacon(site: Path) -> int:
+    n = 0
+    for f in (site / "parishes").rglob("*.html"):
+        if f.name.endswith(("-ocr.html", "-pdf.html")):
+            continue
+        page = f.read_text(encoding="utf-8", errors="ignore")
+        if 'id="pp-outreach-click"' in page or "</body>" not in page:
+            continue
+        f.write_text(page.replace("</body>", BEACON + "\n</body>", 1), encoding="utf-8")
+        n += 1
+    return n
+
+
 def main(site_dir: str, status_path: str = str(ROOT / "parishes" / "parish_status.json")) -> int:
     site = Path(site_dir)
     names = status_names(Path(status_path))
@@ -229,7 +304,9 @@ def main(site_dir: str, status_path: str = str(ROOT / "parishes" / "parish_statu
     for d in sorted((site / "dioceses").iterdir()) if (site / "dioceses").exists() else []:
         if d.is_dir():
             total += process_diocese(site, d.name, names)
-    print(f"Holding pages: {total}")
+    missing = add_missing_parishes(site)
+    beacons = add_click_beacon(site) if (site / "parishes").exists() else 0
+    print(f"Holding pages: {total}; parishes on no list yet: {missing}; click counters: {beacons}")
     return 0
 
 

@@ -106,6 +106,7 @@ function doPost(e) {
   try {
     var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (body.action === 'signup') return readerSignup_(body);   // Readers.gs
+    if (body.action === 'outreach_click') return outreachClick_(body);   // Outreach.gs
     reference = /^PPU-[0-9A-F]{16}$/.test(body.reference) ? body.reference : '';
     if (!validLink_(body.p, body.k)) {
       return json_(fail_('key', 'This upload link is not valid. Ask Parish Press for a new link.', reference));

@@ -5,7 +5,8 @@
  *
  * Everything lives in the "Mailing list" tab of the private senders sheet —
  * never in the public GitHub repo. No tracking pictures: an address is judged
- * by what really happens to the email.
+ * by what really happens to the email, and by whether the parish opens the link
+ * to its own page (the page tells outreachClick_; Frank 07/12/2026).
  *
  *   findParishEmails()  reads each parish's own website (homepage + contact
  *                       page) for its email address and checks the address's
@@ -30,9 +31,13 @@
 
 var OUTREACH_TAB = 'Mailing list';
 var OUTREACH_HEADERS = ['Parish key', 'Parish', 'Diocese', 'Email', 'Found on',
-  'Address check', 'Send? (type yes)', 'Status', 'Sent on', 'Follow-up on', 'Last news', 'Website notes'];
+  'Address check', 'Send? (type yes)', 'Status', 'Sent on', 'Follow-up on', 'Last news', 'Website notes',
+  'Page link', 'P.S.', 'Clicked'];
 var COL = { key: 1, parish: 2, diocese: 3, email: 4, foundOn: 5, check: 6, send: 7,
-  status: 8, sent: 9, followUp: 10, news: 11, siteNotes: 12 };
+  status: 8, sent: 9, followUp: 10, news: 11, siteNotes: 12, page: 13, ps: 14, clicked: 15 };
+// First parish email (Frank 07/12/2026): nothing goes to parishes before this day.
+var FIRST_SEND = new Date('2027-01-04T00:00:00Z');
+var TRIAL_LIST_URL = 'https://raw.githubusercontent.com/Raphoe-Diocese/parish_harvester/main/parishes/outreach_trial_2027.json';
 var SEND_PER_RUN = 40;
 var FOLLOW_UP_DAYS = 14;
 var FIND_PER_RUN = 120;
@@ -42,26 +47,22 @@ var REQUEST_SUBJECT = 'Parish Press — your parish newsletter online, free';
 var REQUEST_BODY = [
   'Dear {parish} Parish Office,',
   '',
-  'My name is Frank, and I run Parish Press (www.parishpress.ie), a free, not-for-profit website that brings ' +
-  'this week\'s parish newsletters ' +
-  'from across Ireland together in one place, so parishioners, visitors and families abroad can easily find ' +
-  'Mass times and parish news.',
+  'My name is Frank Mc Neill, and I run Parish Press (www.parishpress.ie), a free, not-for-profit website that ' +
+  'brings this week\'s parish newsletters from across Ireland together in one place, so parishioners, visitors ' +
+  'and families abroad can easily find Mass times and parish news.',
+  '',
+  '{page_line}',
   '',
   'We would love to include the {parish} parish newsletter. If you already email it out each week, simply add ' +
-  '{address} to your list. Your newsletter will then be published automatically each week on ' +
-  'a dedicated page for your parish, free of charge, with a link to your own website if you have one.',
-  '',
-  "If your parish doesn't have a website, or you would like advice on keeping your current one secure and up " +
-  "to date, I'd be glad to help. Just mention it in your reply.",
+  '{address} to your list. Your newsletter will then appear automatically every week, free of charge.',
   '',
   'Could you reply with a quick "yes" or "no thanks", so I know this has reached the right person? ' +
-  'If you\'d like a gentle reminder on a Friday when your newsletter hasn\'t arrived, just add "remind me". ' +
-  "And if you'd prefer not to take part, that's absolutely fine and I won't contact you again.",
+  'If you\'d prefer not to take part, that\'s absolutely fine and I won\'t contact you again.',
   '',
   'With thanks for all you do for the parish,',
   '',
-  'Frank',
-  'Parish Press · www.parishpress.ie'
+  'Frank Mc Neill',
+  'Parish Press · www.parishpress.ie{ps}'
 ].join('\n');
 var FOLLOW_UP_SUBJECT = 'Re: ' + REQUEST_SUBJECT;
 var FOLLOW_UP_BODY = [
@@ -70,16 +71,44 @@ var FOLLOW_UP_BODY = [
   'Just a gentle follow-up in case my note about Parish Press got buried. If your parish emails a weekly ' +
   'newsletter, adding {address} to the list is all that is needed.',
   '',
+  '{page_line}',
+  '',
   "If it's not for you, no need to reply — this is the last you'll hear from me.",
   '',
   'Many thanks,',
-  'Frank'
+  'Frank Mc Neill'
 ].join('\n');
 
-/** The email text with the parish's name in it. */
-function fillIn_(text, parish) {
+// One line at most, only where it is true (Frank 07/12/2026). No prices; "free" is only the newsletter listing.
+var PS_LINES = {
+  website: 'Separately, Parish Press also designs and looks after websites for parishes. ' +
+    'If that would be of interest, just reply and I\'ll send you the details.',
+  https: 'I noticed your website doesn\'t yet open with a secure (https://) connection, so some browsers show ' +
+    'visitors a "Not secure" warning. Separately, Parish Press also offers website support for parishes, ' +
+    'including security. If you\'d like the details, just reply.',
+  slow: 'I noticed your website can be slow to load, especially on phones. Separately, Parish Press also offers ' +
+    'website support for parishes, including speeding sites up. If you\'d like the details, just reply.'
+};
+
+/** The parish's page with the click counter: the page tells this sheet when it is opened from the email. */
+function pageLink_(r) {
+  var page = String(r && r.page || '');
+  if (!/^https:\/\/www\.parishpress\.ie\//.test(page)) return '';
+  return page + (page.indexOf('?') >= 0 ? '&' : '?') + 'from=parish-email&p=' + encodeURIComponent(r.key);
+}
+
+/** The email text with the parish's name, page link and P.S. in it. */
+function fillIn_(text, parish, r) {
   var name = String(parish || '').replace(/\s+parish$/i, '').trim();
-  text = String(text).replace(/\{address\}/g, EMAIL_ADDRESS);
+  var link = pageLink_(r);
+  var pageLine = !link ? '' : (/\/dioceses\//.test(link)
+    ? 'You can see this week\'s newsletters from your diocese here:\n' + link
+    : (name || 'Your parish') + ' already has its own page on Parish Press:\n' + link);
+  var ps = r && PS_LINES[String(r.ps || '').toLowerCase()];
+  text = String(text).replace(/\{address\}/g, EMAIL_ADDRESS)
+    .replace(/\{page_line\}\n\n/g, pageLine ? pageLine + '\n\n' : '')
+    .replace(/\n\n\{page_line\}/g, pageLine ? '\n\n' + pageLine : '')
+    .replace(/\{ps\}/g, ps ? '\n\nP.S. ' + ps : '');
   return text.replace(/Dear \{parish\} Parish Office/g, name ? 'Dear ' + name + ' Parish Office' : 'Dear Parish Office')
     .replace(/the \{parish\} parish/g, name ? 'the ' + name + ' parish' : 'your parish')
     .replace(/\{parish\}/g, name || 'your parish');
@@ -87,7 +116,8 @@ function fillIn_(text, parish) {
 
 // Higher number wins: a later, stronger sign never gets overwritten by a weaker one.
 var STATUS_RANK = { '': 0, 'not sent': 0, 'sent': 1, 'no reply yet': 2, 'follow-up sent': 3,
-  'auto-reply (address works)': 4, 'bounced (dead address)': 5, 'replied': 6, 'sending newsletters': 7 };
+  'auto-reply (address works)': 4, 'clicked (someone read it)': 4.5, 'bounced (dead address)': 5, 'replied': 6,
+  'sending newsletters': 7 };
 
 // ── Run these from the editor ───────────────────────────────────────────
 
@@ -163,6 +193,7 @@ function checkAddresses() {
 
 /** Sends the request to rows marked "yes" that have not had it. Frank runs this. */
 function sendRequests() {
+  if (new Date() < FIRST_SEND) throw new Error('Parish emails start on ' + dmy_(FIRST_SEND) + '. Nothing was sent.');
   var tab = outreachTab_(sendersBook_());
   var sent = 0;
   readOutreach_(tab).some(function (r) {
@@ -170,7 +201,7 @@ function sendRequests() {
     if (!isYes_(r.send) || (r.status && r.status !== 'not sent') || r.check !== 'ok') return false;
     var email = emailAddress_(r.email);
     if (!email) return false;
-    GmailApp.sendEmail(email, REQUEST_SUBJECT, fillIn_(REQUEST_BODY, r.parish), sendOptions_());
+    GmailApp.sendEmail(email, REQUEST_SUBJECT, fillIn_(REQUEST_BODY, r.parish, r), sendOptions_());
     var now = new Date();
     tab.getRange(r.row, COL.status, 1, 2).setValues([['sent', now]]);
     tab.getRange(r.row, COL.news).setValue('request sent ' + dmy_(now));
@@ -187,7 +218,7 @@ function sendFollowUps() {
   readOutreach_(tab).some(function (r) {
     if (sent >= SEND_PER_RUN) return true;
     if (!needsFollowUp_(r, new Date())) return false;
-    GmailApp.sendEmail(emailAddress_(r.email), FOLLOW_UP_SUBJECT, fillIn_(FOLLOW_UP_BODY, r.parish), sendOptions_());
+    GmailApp.sendEmail(emailAddress_(r.email), FOLLOW_UP_SUBJECT, fillIn_(FOLLOW_UP_BODY, r.parish, r), sendOptions_());
     var now = new Date();
     tab.getRange(r.row, COL.status).setValue('follow-up sent');
     tab.getRange(r.row, COL.followUp).setValue(now);
@@ -256,6 +287,83 @@ function markSendingNewsletters_(book, keys, when) {
   });
 }
 
+// ── January 2027 trial (Raphoe, Derry, Down & Connor) ──────────────────
+
+/** Marks the trial parishes "yes" and fills in their page link and P.S. Sends nothing. Safe to run again. */
+function loadTrialList() {
+  var trial = JSON.parse(UrlFetchApp.fetch(TRIAL_LIST_URL).getContentText()).parishes;
+  var tab = outreachTab_(sendersBook_());
+  var rows = readOutreach_(tab);
+  var byKey = {};
+  rows.forEach(function (r) { byKey[r.key] = r; });
+  var marked = 0, added = 0;
+  trial.forEach(function (t) {
+    var keys = [t.parish_key].concat(t.merged_keys || []);
+    var r = null;
+    for (var i = 0; i < keys.length && !r; i++) r = byKey[keys[i]] || null;
+    if (!r) {
+      tab.appendRow([t.parish_key, t.parish_name, t.diocese, '', '', 'no email found yet', '', 'not sent', '', '', '', t.detail || '']);
+      r = { row: tab.getLastRow(), key: t.parish_key, status: 'not sent' };
+      added++;
+    }
+    if (!r.status || r.status === 'not sent') tab.getRange(r.row, COL.send).setValue('yes');
+    tab.getRange(r.row, COL.page, 1, 2).setValues([[t.page_url || '', r.ps || t.ps || '']]);
+    marked++;
+  });
+  Logger.log('Trial list: ' + marked + ' parishes marked yes (' + added + ' new rows with no email yet). ' +
+    'Nothing is sent before ' + dmy_(FIRST_SEND) + '. ' + summary_(tab));
+}
+
+/** For trial parishes with a website and no P.S. yet: "https" when it has no secure address, "slow" when slow 3 times. */
+function checkTrialWebsites() {
+  var trial = JSON.parse(UrlFetchApp.fetch(TRIAL_LIST_URL).getContentText()).parishes;
+  var site = {};
+  trial.forEach(function (t) { if (/^https?:\/\//.test(t.website || '') && !/facebook\.com/.test(t.website)) site[t.parish_key] = t.website; });
+  var tab = outreachTab_(sendersBook_());
+  var done = 0;
+  readOutreach_(tab).forEach(function (r) {
+    var url = site[r.key];
+    if (!url || r.ps) return;
+    var host = url.replace(/^https?:\/\//, '').split('/')[0];
+    var verdict = '';
+    try {
+      var res = UrlFetchApp.fetch('https://' + host + '/', { muteHttpExceptions: true, followRedirects: true });
+      if (res.getResponseCode() >= 400) verdict = 'https';
+    } catch (e) {
+      verdict = 'https';
+    }
+    if (!verdict) {
+      var slow = 0;
+      for (var i = 0; i < 3; i++) {
+        var t0 = Date.now();
+        try { UrlFetchApp.fetch('https://' + host + '/', { muteHttpExceptions: true }); } catch (e) { /* counted below */ }
+        if (Date.now() - t0 > 5000) slow++;
+      }
+      if (slow === 3) verdict = 'slow';
+    }
+    if (verdict) tab.getRange(r.row, COL.ps).setValue(verdict);
+    done++;
+  });
+  Logger.log('Checked ' + done + ' trial websites.');
+}
+
+/** POST {"action":"outreach_click","key":...} from the parish's page when opened from our email. */
+function outreachClick_(body) {
+  var key = String(body && body.key || '');
+  if (!/^[a-z0-9_-]{2,80}$/.test(key)) return json_({ status: 'ok' });
+  var tab = sendersBook_().getSheetByName(OUTREACH_TAB);
+  if (!tab) return json_({ status: 'ok' });
+  readOutreach_(tab).some(function (r) {
+    if (r.key !== key || !isDate_(r.sent)) return false;
+    var m = String(r.clicked).match(/\((\d+)\)$/);
+    var first = r.clicked ? String(r.clicked).replace(/\s*\(\d+\)$/, '') : dmy_(new Date());
+    tab.getRange(r.row, COL.clicked).setValue(first + ' (' + ((m ? Number(m[1]) : (r.clicked ? 1 : 0)) + 1) + ')');
+    update_(tab, r, 'clicked (someone read it)', 'opened their page ' + dmy_(new Date()));
+    return true;
+  });
+  return json_({ status: 'ok' });
+}
+
 // ── Sheet helpers ───────────────────────────────────────────────────────
 
 function outreachTab_(book) {
@@ -272,7 +380,8 @@ function readOutreach_(tab) {
   if (tab.getLastRow() < 2) return [];
   return tab.getRange(2, 1, tab.getLastRow() - 1, OUTREACH_HEADERS.length).getValues().map(function (v, i) {
     return { row: i + 2, key: String(v[0]), parish: v[1], email: String(v[3] || ''), check: String(v[5] || ''),
-      send: v[6], status: String(v[7] || ''), sent: v[8], followUp: v[9] };
+      send: v[6], status: String(v[7] || ''), sent: v[8], followUp: v[9],
+      page: String(v[12] || ''), ps: String(v[13] || ''), clicked: String(v[14] || '') };
   }).filter(function (r) { return r.key; });
 }
 
