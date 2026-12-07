@@ -1,15 +1,15 @@
-# Run tests — run 47886097284
+# Run tests — run 47886192596
 
-- Title: Backlog: sign-up box on all dioceses live-proved
-- Event: push · branch main · commit 8f76e648
-- Started: 2026-12-07T18:03:28Z · updated: 2026-12-07T18:04:00Z
+- Title: fetch-check: replay stale batch (kinsale, dromod, ballinlough, tralee…
+- Event: push · branch main · commit 585c4420
+- Started: 2026-12-07T18:03:56Z · updated: 2026-12-07T18:06:26Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47886097284
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47886192596
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
