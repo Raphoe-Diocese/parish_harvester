@@ -1,0 +1,79 @@
+"""Weekly-email sign-up box on diocese pages (07/12/2026, Raphoe first).
+
+Only dioceses in SIGNUP_DIOCESES get the box; it must match READER_DIOCESES in
+uploader/apps_script/Readers.gs. The box posts to the Parish Press web app,
+which sends a confirmation email (double opt-in); nothing is added to the
+list until the reader clicks it. Safe to run again.
+
+Usage: python scripts/inject_signup_box.py _site
+"""
+from __future__ import annotations
+
+import html
+import sys
+from pathlib import Path
+
+SIGNUP_DIOCESES = {"raphoe": "Raphoe"}
+MARK = 'id="pp-signup"'
+
+BOX = """<section id="pp-signup" style="background:#eef8f7;border:1px solid #cfe8e6;border-radius:10px;padding:18px 18px 14px;margin:0 0 26px;text-align:center">
+  <h2 style="margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;color:#14524f;font-size:1.3rem">Get the {name} newsletters by email</h2>
+  <p style="margin:0 0 12px;color:#3a4a48">One short email every Sunday evening with a link to all this week's parish newsletters. Free. Unsubscribe with one tap at any time.</p>
+  <form id="pp-signup-form" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px;margin:0 auto">
+    <label for="pp-signup-email" style="position:absolute;left:-9999px">Email address</label>
+    <input id="pp-signup-email" type="email" required autocomplete="email" placeholder="Your email address" style="flex:1 1 240px;min-height:44px;padding:8px 12px;border:1px solid #b9dfd9;border-radius:6px;font-size:1rem">
+    <input id="pp-signup-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button type="submit" style="min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:#1a6b6b;color:#fff;font-weight:700;font-size:1rem;cursor:pointer">Sign up</button>
+  </form>
+  <p id="pp-signup-msg" role="status" style="margin:10px 0 0;color:#14524f;font-weight:600"></p>
+  <p style="margin:8px 0 0;color:#5a6a68;font-size:.8rem">We use your email address only to send this weekly email. We will send you a link to confirm first.</p>
+</section>
+<script src="/upload/config.js"></script>
+<script>
+(function () {{
+  var f = document.getElementById("pp-signup-form"), m = document.getElementById("pp-signup-msg");
+  if (!f) return;
+  f.addEventListener("submit", function (ev) {{
+    ev.preventDefault();
+    var email = document.getElementById("pp-signup-email").value.trim();
+    var url = window.PP_UPLOAD_ENDPOINT;
+    if (!url) {{ m.textContent = "Sign-up is not available just now. Please try again later."; return; }}
+    m.textContent = "Sending…";
+    fetch(url, {{ method: "POST", headers: {{ "Content-Type": "text/plain;charset=utf-8" }},
+      body: JSON.stringify({{ action: "signup", diocese: "{key}", email: email, hp: document.getElementById("pp-signup-hp").value }}) }})
+      .then(function (r) {{ return r.json(); }})
+      .then(function (res) {{
+        if (res.status !== "success") m.textContent = res.message || "Please check the email address.";
+        else if (res.result === "already") m.textContent = "You are already on the list. Thank you.";
+        else m.textContent = "Thank you. Please check your email and tap the link to confirm.";
+      }})
+      .catch(function () {{ m.textContent = "Sign-up is not available just now. Please try again later."; }});
+  }});
+}})();
+</script>
+"""
+
+
+def add_box(page: str, key: str, name: str) -> str:
+    if MARK in page or "</header>" not in page:
+        return page
+    box = BOX.format(name=html.escape(name), key=key)
+    return page.replace("</header>", "</header>\n" + box, 1)
+
+
+def run(site: Path) -> int:
+    done = 0
+    for key, name in SIGNUP_DIOCESES.items():
+        index = site / "dioceses" / key / "index.html"
+        if not index.is_file():
+            continue
+        page = index.read_text(encoding="utf-8")
+        new = add_box(page, key, name)
+        if new != page:
+            index.write_text(new, encoding="utf-8")
+            done += 1
+    return done
+
+
+if __name__ == "__main__":
+    print(f"Sign-up box added to {run(Path(sys.argv[1] if len(sys.argv) > 1 else '_site'))} diocese page(s)")

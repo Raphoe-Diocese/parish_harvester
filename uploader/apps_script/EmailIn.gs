@@ -161,6 +161,9 @@ function handleMessage_(msg, senders, me, book) {
   var thread = msg.getThread();
   if (!from || from === me || OUR_ADDRESSES.indexOf(from) >= 0) return { final: true, result: 'skipped (our own email)' };
   if (isAutoReply_(subject)) return { final: true, result: 'skipped (automatic reply)' };
+  if (/^\s*unsubscribe\b/i.test(subject) || /\+unsubscribe@/i.test(msg.getTo() || '')) {
+    return { final: true, result: 'skipped (reader unsubscribe — Readers.gs handles it)' };
+  }
   if (isConfirmSubject_(subject)) {
     thread.addLabel(label_(LABEL_CONFIRM));
     return { final: true, result: 'waiting for Frank: subscription confirmation' };

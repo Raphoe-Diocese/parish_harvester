@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<title>Weekly email | Parish Press</title>
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="/assets/site.css" />
+<style>
+  .em-wrap { max-width: 620px; margin: 0 auto; padding: 20px 16px 60px; }
+  .em-card { background: #fff; border: 1px solid #d6e3e1; border-radius: 12px; padding: 26px 22px; margin-top: 12px; }
+  .em-card h1 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: #14524f; font-size: 1.7rem; margin: 0 0 12px; }
+  .em-card p { margin: 0 0 14px; color: #1a1a2e; }
+  .em-btn { display: inline-block; background: #1a6b6b; color: #fff !important; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 6px; }
+  .em-muted { color: #5a6a68; font-size: .92rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="em-wrap" style="padding-top:10px;padding-bottom:10px">
+    <a href="/" style="font-weight:700;text-decoration:none;color:#14524f">Parish Press</a>
+  </div>
+</header>
+<main class="em-wrap">
+  <div class="em-card">
+    <h1 id="em-title">One moment…</h1>
+    <p id="em-text">Checking your link.</p>
+    <p id="em-next"></p>
+  </div>
+  <p class="em-muted">Parish Press · Falcarragh, County Donegal, F92 A4Y6</p>
+</main>
+<script src="/upload/config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var NAMES = { raphoe: "Raphoe" };
+  var title = document.getElementById("em-title");
+  var text = document.getElementById("em-text");
+  var next = document.getElementById("em-next");
+  function show(t, p, nextHtml) { title.textContent = t; text.textContent = p; next.innerHTML = nextHtml || ""; }
+  var hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+  var action = hash.get("unsub") ? "unsub" : hash.get("confirm") ? "confirm" : "";
+  var token = hash.get("unsub") || hash.get("confirm") || "";
+  var endpoint = window.PP_UPLOAD_ENDPOINT || "";
+  if (!action || !/^[A-Za-z0-9_-]{20,40}$/.test(token) || !endpoint) {
+    show("Parish Press weekly email", "This page is opened from the links in our emails. You can sign up on your diocese's page.", '<a class="em-btn" href="/">Go to Parish Press</a>');
+    return;
+  }
+  history.replaceState(null, "", location.pathname);   // keep the private token out of the address bar
+  fetch(endpoint + "?action=" + action + "&t=" + encodeURIComponent(token))
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      var d = NAMES[res.diocese] || "your diocese";
+      var page = res.diocese ? "/dioceses/" + res.diocese + "/" : "/";
+      if (res.status !== "success") {
+        show("This link has expired", res.message || "This link is not valid or has already been used.", '<a class="em-btn" href="/">Go to Parish Press</a>');
+      } else if (res.result === "unsubscribed") {
+        show("You have been unsubscribed", "You will not receive any more weekly emails from Parish Press. The newsletters remain available on our website at any time.",
+          '<a class="em-btn" href="' + page + '">This week’s ' + d + ' newsletters</a>');
+      } else {
+        show("Thank you — your email is confirmed", "From next Sunday you will receive one short email each week with a link to all the parish newsletters from the Diocese of " + d + ".",
+          '<a class="em-btn" href="' + page + '">This week’s ' + d + ' newsletters</a>');
+      }
+    })
+    .catch(function () {
+      show("Please try again", "We could not reach Parish Press just now. Please open the link from your email again in a few minutes.");
+    });
+})();
+</script>
+</body>
+</html>

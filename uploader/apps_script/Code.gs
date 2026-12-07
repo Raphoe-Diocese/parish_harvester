@@ -89,6 +89,7 @@ function replaceLinkForParish() {
 /** GET ?action=check&p=<key>&k=<token> → is the link good, last upload. */
 function doGet(e) {
   var q = (e && e.parameter) || {};
+  if (q.action === 'unsub' || q.action === 'confirm') return readerGet_(q);   // Readers.gs
   if (q.action !== 'check') return json_({ status: 'ok', service: 'Parish Press uploader' });
   if (!validLink_(q.p, q.k)) return json_(fail_('key', 'This upload link is not valid. Ask Parish Press for a new link.'));
   return json_({ status: 'success', parish: q.p, last_upload: lastUpload_(q.p) });
@@ -101,8 +102,10 @@ function doGet(e) {
  */
 function doPost(e) {
   var reference = '';
+  if (e && e.parameter && e.parameter.action === 'unsub') return readerOneClick_(e);   // Gmail/Outlook unsubscribe button
   try {
     var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (body.action === 'signup') return readerSignup_(body);   // Readers.gs
     reference = /^PPU-[0-9A-F]{16}$/.test(body.reference) ? body.reference : '';
     if (!validLink_(body.p, body.k)) {
       return json_(fail_('key', 'This upload link is not valid. Ask Parish Press for a new link.', reference));

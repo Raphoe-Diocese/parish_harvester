@@ -1,0 +1,53 @@
+"""Weekly reader email (Readers.gs) and the Raphoe sign-up box (07/12/2026)."""
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parent.parent
+GS = (REPO / "uploader" / "apps_script" / "Readers.gs").read_text(encoding="utf-8")
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_readers_selftest_passes():
+    out = subprocess.run(["node", str(REPO / "uploader" / "apps_script" / "readers_selftest.js")],
+                         capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr
+    assert "all passed" in out.stdout
+
+
+def test_nothing_reaches_readers_unless_frank_switches_it_on():
+    assert "if (!sendingOn_()) return;" in GS                      # Sunday job
+    assert "if (!sendingOn_()) throw" in GS                        # relaunch
+    assert "newTrigger('sendRelaunch')" not in GS
+    setup = GS.split("function setupReaders()")[1].split("\n}\n")[0]
+    assert "sendOne_" not in setup and "sendToDiocese_" not in setup
+
+
+def test_every_reader_email_has_one_tap_unsubscribe():
+    assert "List-Unsubscribe-Post: List-Unsubscribe=One-Click" in GS
+    assert "'<mailto:' + UNSUB_MAILTO" in GS
+
+
+def test_no_reader_addresses_in_the_repo():
+    files = [REPO / "uploader" / "apps_script" / "Readers.gs", REPO / "uploader" / "apps_script" / "readers_selftest.js",
+             REPO / "docs" / "email" / "index.html", REPO / "scripts" / "inject_signup_box.py"]
+    assert not list(REPO.rglob("*subscribers*.csv"))
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        assert "@gmail.com" not in text and "@hotmail" not in text, path
+
+
+def test_signup_box_matches_the_sending_list(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("box", REPO / "scripts" / "inject_signup_box.py")
+    box = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(box)
+    for key in box.SIGNUP_DIOCESES:
+        assert f"  {key}: {{ name:" in GS, key
+    page = tmp_path / "dioceses" / "raphoe" / "index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text("<html><body><header class=\"header\">x</header><main></main></body></html>")
+    assert box.run(tmp_path) == 1 and box.run(tmp_path) == 0
+    assert '"signup"' in page.read_text() and 'diocese: "raphoe"' in page.read_text()

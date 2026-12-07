@@ -1,0 +1,537 @@
+/**
+ * Parish Press reader email (Google Apps Script, same project as Code.gs).
+ *
+ * One weekly email per diocese, sent as "Parish Press <bulletins@parishpress.ie>"
+ * on Sunday evening once that diocese's page shows this Sunday's date.
+ * Every email is sent to one reader at a time, so it carries that reader's own
+ * one-tap unsubscribe link and the List-Unsubscribe headers that make Gmail and
+ * Outlook show their own "Unsubscribe" button (people leave instead of
+ * reporting spam). Unsubscribes take effect at once; bounces stop at once.
+ *
+ * The list lives only in the private sheet "Parish Press readers (private)" —
+ * never in the public repository. Sign-ups need a confirm click (double opt-in).
+ * Nothing is ever sent to readers by setup or tests: sendRelaunch() and the
+ * weekly trigger are the only senders, and both need READER_SENDING = on.
+ *
+ * Uses from Code.gs: json_(), fail_(). From EmailIn.gs: EMAIL_ADDRESS.
+ * Needs the Gmail advanced service (Services → Gmail API).
+ * Setup: uploader/READER_EMAIL_SETUP.md.
+ */
+
+var READERS_SHEET_NAME = 'Parish Press readers (private)';
+var READER_FROM_NAME = 'Parish Press';
+var SITE = 'https://www.parishpress.ie';
+var READER_PAGE = SITE + '/email/';
+// The uploader web app (same deployment as the upload page; docs/upload/config.js).
+var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwXlNQQiaey6t9q6AuppbUVilWBMBSJsb5DX4LjFeSQYgrHKF7XYeKQTAPp4NoE_EtEFQ/exec';
+var UNSUB_MAILTO = 'bulletins+unsubscribe@parishpress.ie';
+var READER_HEADERS = ['Email', 'Diocese', 'Status', 'Token', 'Added', 'Confirmed', 'Unsubscribed', 'Source', 'Last sent'];
+var READER_DIOCESES = {  // dioceses whose readers get the weekly email; add one at a time
+  raphoe: { name: 'Raphoe', page: 'dioceses/raphoe/' }
+};
+var SEND_HOURS = [17, 18, 19, 20, 21];   // Sunday, Irish time: send at the first hour the page is ready
+var MAX_SENDS_PER_DAY = 1400;             // Workspace allows 2,000 a day for the whole account
+var SIGNUPS_PER_HOUR = 60;
+
+// ── Run these from the editor ───────────────────────────────────────────
+
+/** Run once (safe to run again): the private sheet and the hourly/Sunday jobs. Sends nothing. */
+function setupReaders() {
+  var book = readersBook_();
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    var f = t.getHandlerFunction();
+    if (f === 'readerMailJob' || f === 'sundaySendJob') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('readerMailJob').timeBased().everyMinutes(15).create();
+  ScriptApp.newTrigger('sundaySendJob').timeBased().everyHours(1).create();
+  Logger.log('Ready. Reader list: ' + book.getUrl() + '\nSending is ' +
+    (sendingOn_() ? 'ON' : 'OFF (run turnSendingOn when you are ready)') + '.');
+}
+
+var IMPORT_FILE_NAME = 'Raphoe subscribers - keep.csv';
+
+/**
+ * Adds the old MailerLite readers as active Raphoe readers: from the file
+ * "Raphoe subscribers - keep.csv" in your Google Drive (email in column A,
+ * diocese in B), or from rows pasted into the Import tab. Sends nothing.
+ */
+function importReaders() {
+  var book = readersBook_();
+  var imp = book.getSheetByName('Import');
+  var rows = imp.getDataRange().getValues();
+  var files = DriveApp.getFilesByName(IMPORT_FILE_NAME);
+  if (files.hasNext()) rows = Utilities.parseCsv(files.next().getBlob().getDataAsString('UTF-8'));
+  var existing = readerIndex_(book);
+  var tab = book.getSheetByName('Readers');
+  var now = stamp_();
+  var added = 0, skipped = 0;
+  rows.forEach(function (r) {
+    var email = cleanEmail_(r[0]);
+    if (!email) return;                       // header line or blank
+    var diocese = String(r[1] || 'raphoe').trim().toLowerCase();
+    if (!READER_DIOCESES[diocese]) diocese = 'raphoe';
+    if (existing[email + '|' + diocese]) { skipped++; return; }
+    tab.appendRow([email, diocese, 'active', newToken_(), now, now, '', 'MailerLite list (2026)', '']);
+    existing[email + '|' + diocese] = true;
+    added++;
+  });
+  Logger.log(added + ' readers added, ' + skipped + ' already on the list. You can now clear the Import tab.');
+}
+
+/** Sends the relaunch email and one weekly email to YOU only, to check how they look. */
+function sendTestToMe() {
+  var me = Session.getEffectiveUser().getEmail();
+  var fake = { email: me, diocese: 'raphoe', token: 'TEST-ONLY' };
+  sendOne_(fake, relaunchEmail_(fake, '[date]'));
+  sendOne_(fake, weeklyEmail_(fake, lastSunday_()));
+  Logger.log('Two test emails sent to ' + me + '.');
+}
+
+/** Frank's switch. Until this is run, nothing is ever sent to readers. */
+function turnSendingOn() {
+  PropertiesService.getScriptProperties().setProperty('READER_SENDING', 'on');
+  Logger.log('Reader sending is ON.');
+}
+
+function turnSendingOff() {
+  PropertiesService.getScriptProperties().deleteProperty('READER_SENDING');
+  Logger.log('Reader sending is OFF.');
+}
+
+/** One-off: the "we're back" email to every active Raphoe reader. Put the first weekly date below. */
+function sendRelaunch() {
+  var firstSunday = 'PUT THE DATE HERE, e.g. 13/12/2026';
+  if (!/^\d{2}\/\d{2}\/\d{4}$/.test(firstSunday)) throw new Error('Put the first Sunday (DD/MM/YYYY) in sendRelaunch first.');
+  if (!sendingOn_()) throw new Error('Sending is OFF. Run turnSendingOn first.');
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('RELAUNCH_SENT|raphoe')) throw new Error('The relaunch email was already sent on ' + props.getProperty('RELAUNCH_SENT|raphoe') + '.');
+  var result = sendToDiocese_('raphoe', function (r) { return relaunchEmail_(r, firstSunday); }, 'relaunch');
+  if (result.done) props.setProperty('RELAUNCH_SENT|raphoe', stamp_());
+  Logger.log('Relaunch: ' + result.sent + ' sent' + (result.done ? '.' : ' so far; run sendRelaunch again to finish.'));
+}
+
+// ── Jobs (triggers) ─────────────────────────────────────────────────────
+
+/** Every 15 minutes: unsubscribe emails and bounces. */
+function readerMailJob() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    var book = readersBook_();
+    handleUnsubscribeEmails_(book);
+    handleBounces_(book);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Hourly: on Sunday evening, send each diocese's weekly email once its page shows this Sunday. */
+function sundaySendJob() {
+  if (!sendingOn_()) return;
+  var now = new Date();
+  if (Utilities.formatDate(now, 'Europe/Dublin', 'u') !== '7') return;     // Sunday only
+  var hour = Number(Utilities.formatDate(now, 'Europe/Dublin', 'H'));
+  if (SEND_HOURS.indexOf(hour) < 0) return;
+  var sunday = Utilities.formatDate(now, 'Europe/Dublin', 'dd/MM/yyyy');
+  var props = PropertiesService.getScriptProperties();
+  Object.keys(READER_DIOCESES).forEach(function (key) {
+    var flag = 'WEEKLY_SENT|' + key + '|' + sunday;
+    if (props.getProperty(flag)) return;
+    if (!pageShowsDate_(READER_DIOCESES[key].page, sunday)) {
+      if (hour === SEND_HOURS[SEND_HOURS.length - 1]) log_('weekly', key, 'not sent: page never showed ' + sunday);
+      return;
+    }
+    var result = sendToDiocese_(key, function (r) { return weeklyEmail_(r, sunday); }, 'weekly ' + sunday);
+    if (result.done) props.setProperty(flag, stamp_());
+  });
+}
+
+// ── Web app (called from Code.gs doGet / doPost) ────────────────────────
+
+/** GET ?action=unsub|confirm&t=<token> → JSON for parishpress.ie/email/. */
+function readerGet_(q) {
+  var token = String(q.t || '');
+  if (!/^[A-Za-z0-9_-]{20,40}$/.test(token)) return json_(fail_('token', 'This link is not valid.'));
+  var book = readersBook_();
+  var row = findByToken_(book, token);
+  if (!row) return json_(fail_('token', 'This link is not valid or has already been used.'));
+  if (q.action === 'unsub') {
+    setStatus_(book, row, 'unsubscribed');
+    return json_({ status: 'success', result: 'unsubscribed', diocese: row.diocese });
+  }
+  if (q.action === 'confirm') {
+    if (row.status === 'pending' || row.status === 'unsubscribed') setStatus_(book, row, 'active');
+    return json_({ status: 'success', result: 'confirmed', diocese: row.diocese });
+  }
+  return json_(fail_('action', 'Unknown request.'));
+}
+
+/** POST one-click unsubscribe (Gmail/Outlook button): ?action=unsub&t=<token>. */
+function readerOneClick_(e) {
+  readerGet_({ action: 'unsub', t: (e.parameter || {}).t });
+  return ContentService.createTextOutput('Unsubscribed');
+}
+
+/** POST {"action":"signup","email":..,"diocese":..,"hp":""} from a diocese page. */
+function readerSignup_(body) {
+  if (body.hp) return json_({ status: 'success', result: 'check_email' });     // bot: pretend
+  var email = cleanEmail_(body.email);
+  var diocese = String(body.diocese || '').toLowerCase();
+  if (!email) return json_(fail_('email', 'Please check the email address.'));
+  if (!READER_DIOCESES[diocese]) return json_(fail_('diocese', 'Email updates are not available for this diocese yet.'));
+  if (!signupAllowed_(email)) return json_(fail_('rate_limit', 'Please try again later.'));
+  var book = readersBook_();
+  var row = findReader_(book, email, diocese);
+  if (row && row.status === 'active') return json_({ status: 'success', result: 'already' });
+  if (!row) {
+    book.getSheetByName('Readers').appendRow([email, diocese, 'pending', newToken_(), stamp_(), '', '', 'website sign-up', '']);
+    row = findReader_(book, email, diocese);
+  }
+  sendOne_(row, confirmEmail_(row));
+  return json_({ status: 'success', result: 'check_email' });
+}
+
+// ── Sending ─────────────────────────────────────────────────────────────
+
+function sendToDiocese_(key, build, what) {
+  var book = readersBook_();
+  var readers = readAll_(book).filter(function (r) { return r.diocese === key && r.status === 'active'; });
+  var props = PropertiesService.getScriptProperties();
+  var doneKey = 'SENDING|' + key + '|' + what;
+  var done = JSON.parse(props.getProperty(doneKey) || '{}');   // resume after the 6-minute limit
+  var started = Date.now();
+  var sent = 0;
+  for (var i = 0; i < readers.length; i++) {
+    var r = readers[i];
+    if (done[r.email]) continue;
+    if (Date.now() - started > 4.5 * 60 * 1000 || sentToday_() >= MAX_SENDS_PER_DAY) {
+      props.setProperty(doneKey, JSON.stringify(done));
+      log_(what, key, sent + ' sent; paused, will continue');
+      return { sent: sent, done: false };
+    }
+    try {
+      sendOne_(r, build(r));
+      book.getSheetByName('Readers').getRange(r.row, 9).setValue(stamp_());
+      sent++;
+    } catch (err) {
+      log_(what, key, 'failed for ' + r.email + ': ' + (err && err.message || err));
+    }
+    done[r.email] = 1;
+  }
+  props.deleteProperty(doneKey);
+  log_(what, key, sent + ' sent');
+  return { sent: sent, done: true };
+}
+
+function sendOne_(reader, msg) {
+  var unsubUrl = WEB_APP_URL + '?action=unsub&t=' + encodeURIComponent(reader.token);
+  var mime = buildMime_({
+    from: READER_FROM_NAME + ' <' + EMAIL_ADDRESS + '>',
+    to: reader.email,
+    subject: msg.subject,
+    text: msg.text,
+    html: msg.html,
+    listUnsubscribe: msg.transactional ? '' :
+      '<mailto:' + UNSUB_MAILTO + '?subject=unsubscribe%20' + reader.token + '>, <' + unsubUrl + '>'
+  });
+  Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(mime, Utilities.Charset.UTF_8) }, 'me');
+  countSend_();
+}
+
+// ── Emails ──────────────────────────────────────────────────────────────
+
+function readerLinks_(reader, campaign) {
+  var utm = 'utm_source=email&utm_campaign=' + encodeURIComponent(campaign);
+  var d = READER_DIOCESES[reader.diocese] || READER_DIOCESES.raphoe;
+  return {
+    page: SITE + '/' + d.page + '?' + utm,
+    home: SITE + '/?' + utm,
+    unsub: READER_PAGE + '#unsub=' + encodeURIComponent(reader.token),
+    dioceseName: d.name
+  };
+}
+
+function relaunchEmail_(reader, firstSunday) {
+  var L = readerLinks_(reader, reader.diocese + '-relaunch');
+  var paras = [
+    'In June we regretfully had to suspend our weekly email. We are pleased to let you know that it will resume, free of charge, every Sunday.',
+    'Parish Press has also grown. We now gather parish newsletters from all 26 dioceses in Ireland, so the service will be available beyond ' + L.dioceseName + '. This wider service is in its pilot phase, and we welcome your feedback as we develop it.',
+    'From Sunday ' + firstSunday + ', you will receive one short email each week with a link to all of this week\'s parish newsletters from the Diocese of ' + L.dioceseName + '. The email will come from our new address, ' + EMAIL_ADDRESS + '. Please add it to your contacts so that it reaches your inbox.'
+  ];
+  return {
+    subject: 'Your weekly parish newsletter email is returning',
+    text: 'Dear Reader,\n\n' + paras.join('\n\n') + '\n\nRead this week\'s ' + L.dioceseName + ' newsletters: ' + L.page +
+      '\n\nIf you would prefer not to receive these emails, unsubscribe here and you will be removed from the list immediately: ' + L.unsub +
+      '\n\nThank you for your continued support of Parish Press.\n\nYours sincerely,\nFrank Mc Neill\nParish Press\n\n' + footerText_(),
+    html: emailHtml_({
+      eyebrow: 'Diocese of ' + L.dioceseName,
+      title: 'Your weekly parish newsletter email is returning',
+      bodyHtml: '<p style="margin:0 0 16px;">Dear Reader,</p>' + paras.map(function (p) {
+        return '<p style="margin:0 0 16px;">' + esc_(p) + '</p>';
+      }).join(''),
+      button: { text: 'Read this week\'s ' + L.dioceseName + ' newsletters', href: L.page },
+      afterHtml: '<p style="margin:0 0 16px;">If you would prefer not to receive these emails, please select <a href="' + esc_(L.unsub) + '" style="color:#1a6b6b;">Unsubscribe</a> and you will be removed from the list immediately.</p>' +
+        '<p style="margin:0 0 4px;">Thank you for your continued support of Parish Press.</p>' +
+        '<p style="margin:16px 0 0;">Yours sincerely,<br><br>Frank Mc Neill<br>Parish Press</p>',
+      links: L,
+      photo: true
+    })
+  };
+}
+
+function weeklyEmail_(reader, sunday) {
+  var L = readerLinks_(reader, reader.diocese + '-' + sunday.split('/').reverse().join('-'));
+  var line = 'This week\'s parish newsletters from the Diocese of ' + L.dioceseName + ' are now available.';
+  return {
+    subject: 'This week\'s ' + L.dioceseName + ' parish newsletters – ' + sunday,
+    text: line + '\n\nRead them here: ' + L.page + '\n\nUnsubscribe: ' + L.unsub + '\n\n' + footerText_(),
+    html: emailHtml_({
+      eyebrow: 'Diocese of ' + L.dioceseName + ' · ' + sunday,
+      title: 'This week\'s parish newsletters',
+      bodyHtml: '<p style="margin:0 0 16px;">' + esc_(line) + '</p>',
+      button: { text: 'Read this week\'s newsletters', href: L.page },
+      afterHtml: '',
+      links: L,
+      photo: false
+    })
+  };
+}
+
+function confirmEmail_(reader) {
+  var L = readerLinks_(reader, reader.diocese + '-signup');
+  var confirm = READER_PAGE + '#confirm=' + encodeURIComponent(reader.token);
+  return {
+    transactional: true,
+    subject: 'Please confirm your Parish Press weekly email',
+    text: 'Please confirm that you would like a weekly email with the parish newsletters from the Diocese of ' + L.dioceseName +
+      ':\n\n' + confirm + '\n\nIf you did not ask for this, you can ignore this email and nothing more will be sent.\n\n' + footerText_(),
+    html: emailHtml_({
+      eyebrow: 'Diocese of ' + L.dioceseName,
+      title: 'Please confirm your email',
+      bodyHtml: '<p style="margin:0 0 16px;">Please confirm that you would like a weekly email with the parish newsletters from the Diocese of ' + esc_(L.dioceseName) + '.</p>',
+      button: { text: 'Confirm my email', href: confirm },
+      afterHtml: '<p style="margin:0;">If you did not ask for this, you can ignore this email and nothing more will be sent.</p>',
+      links: L,
+      photo: false,
+      noUnsub: true
+    })
+  };
+}
+
+function footerText_() {
+  return 'Parish Press · Falcarragh, County Donegal, F92 A4Y6 · ' + SITE;
+}
+
+function emailHtml_(o) {
+  var photo = o.photo ? '<tr><td style="padding:0;"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg" width="600" alt="Cathedral of St Eunan and St Columba, Letterkenny" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>' : '';
+  var credit = o.photo ? '<br><span style="color:#8a9796;">Photo: Cathedral of St Eunan and St Columba, Letterkenny — Dieglop / Wikimedia Commons / CC BY-SA 4.0</span>' : '';
+  var unsub = o.noUnsub ? '' : '<a href="' + esc_(o.links.unsub) + '" style="color:#1a6b6b;">Unsubscribe</a> · ';
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#eef4f3;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef4f3;"><tr><td align="center" style="padding:24px 12px;">' +
+    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #d6e3e1;">' +
+    '<tr><td style="background:#14524f;padding:22px 28px;"><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:26px;color:#ffffff;">Parish Press</div>' +
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#cfe8e6;letter-spacing:2px;text-transform:uppercase;margin-top:4px;">Parish newsletters for Ireland</div></td></tr>' +
+    photo +
+    '<tr><td style="padding:30px 28px 8px;font-family:Arial,Helvetica,sans-serif;color:#1a1a2e;font-size:16px;line-height:1.6;">' +
+    '<div style="font-size:12px;color:#1a6b6b;letter-spacing:2px;text-transform:uppercase;font-weight:bold;">' + esc_(o.eyebrow) + '</div>' +
+    '<h1 style="font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:26px;line-height:1.3;color:#14524f;margin:8px 0 18px;">' + esc_(o.title) + '</h1>' +
+    o.bodyHtml + '</td></tr>' +
+    '<tr><td align="center" style="padding:10px 28px 30px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#1a6b6b;border-radius:4px;">' +
+    '<a href="' + esc_(o.button.href) + '" style="display:inline-block;padding:14px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;">' + esc_(o.button.text) + '</a></td></tr></table></td></tr>' +
+    (o.afterHtml ? '<tr><td style="padding:0 28px 28px;font-family:Arial,Helvetica,sans-serif;color:#1a1a2e;font-size:16px;line-height:1.6;">' + o.afterHtml + '</td></tr>' : '') +
+    '<tr><td style="background:#f5f8f8;border-top:1px solid #d6e3e1;padding:20px 28px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#5a6a68;">' +
+    '<strong style="color:#14524f;">Parish Press</strong> · Falcarragh, County Donegal, F92 A4Y6<br>' +
+    'You are receiving this email because you signed up on the Parish Press website.<br>' +
+    unsub + '<a href="' + esc_(o.links.home) + '" style="color:#1a6b6b;">parishpress.ie</a>' + credit +
+    '</td></tr></table></td></tr></table></body></html>';
+}
+
+// ── Pure helpers (tested by uploader/apps_script/readers_selftest.js) ───
+
+function esc_(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function cleanEmail_(value) {
+  var e = String(value || '').trim().toLowerCase();
+  return /^[^@\s<>"',;]+@[^@\s<>"',;]+\.[a-z]{2,}$/.test(e) && e.length <= 254 ? e : '';
+}
+
+function encodeHeader_(text) {
+  return /^[\x20-\x7e]*$/.test(text) ? text :
+    '=?UTF-8?B?' + Utilities.base64Encode(text, Utilities.Charset.UTF_8) + '?=';
+}
+
+function wrap76_(b64) {
+  return b64.replace(/(.{76})/g, '$1\r\n');
+}
+
+/** RFC 5322 message with a plain and an HTML part, and List-Unsubscribe (RFC 2369 / 8058). */
+function buildMime_(m) {
+  var boundary = 'pp-' + Utilities.getUuid().replace(/-/g, '');
+  var head = [
+    'MIME-Version: 1.0',
+    'From: ' + m.from,
+    'To: ' + m.to,
+    'Subject: ' + encodeHeader_(m.subject)
+  ];
+  if (m.listUnsubscribe) {
+    head.push('List-Unsubscribe: ' + m.listUnsubscribe);
+    head.push('List-Unsubscribe-Post: List-Unsubscribe=One-Click');
+  }
+  head.push('Content-Type: multipart/alternative; boundary="' + boundary + '"');
+  var part = function (type, body) {
+    return '--' + boundary + '\r\nContent-Type: ' + type + '; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' +
+      wrap76_(Utilities.base64Encode(body, Utilities.Charset.UTF_8)) + '\r\n';
+  };
+  return head.join('\r\n') + '\r\n\r\n' + part('text/plain', m.text) + part('text/html', m.html) + '--' + boundary + '--\r\n';
+}
+
+function tokenFromUnsubSubject_(subject) {
+  var m = String(subject || '').match(/unsubscribe\s+([A-Za-z0-9_-]{20,40})/i);
+  return m ? m[1] : '';
+}
+
+// ── Sheet and state ─────────────────────────────────────────────────────
+
+function readersBook_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('READERS_SHEET_ID');
+  if (id) {
+    try { return SpreadsheetApp.openById(id); } catch (err) { /* deleted: make again */ }
+  }
+  var book = SpreadsheetApp.create(READERS_SHEET_NAME);
+  var tab = book.getSheets()[0];
+  tab.setName('Readers');
+  tab.getRange(1, 1, 1, READER_HEADERS.length).setValues([READER_HEADERS]).setFontWeight('bold');
+  tab.setFrozenRows(1);
+  book.insertSheet('Import').getRange(1, 1, 1, 2).setValues([['Paste emails in column A (and diocese key in B, e.g. raphoe), then run importReaders', '']]);
+  book.insertSheet('Log').getRange(1, 1, 1, 4).setValues([['When', 'What', 'Diocese', 'Result']]).setFontWeight('bold');
+  props.setProperty('READERS_SHEET_ID', book.getId());
+  return book;
+}
+
+function readAll_(book) {
+  var values = book.getSheetByName('Readers').getDataRange().getValues();
+  var out = [];
+  for (var i = 1; i < values.length; i++) {
+    var v = values[i];
+    if (!v[0]) continue;
+    out.push({ row: i + 1, email: String(v[0]).toLowerCase(), diocese: String(v[1]), status: String(v[2]), token: String(v[3]) });
+  }
+  return out;
+}
+
+function readerIndex_(book) {
+  var idx = {};
+  readAll_(book).forEach(function (r) { idx[r.email + '|' + r.diocese] = true; });
+  return idx;
+}
+
+function findReader_(book, email, diocese) {
+  return readAll_(book).filter(function (r) { return r.email === email && r.diocese === diocese; })[0] || null;
+}
+
+function findByToken_(book, token) {
+  return readAll_(book).filter(function (r) { return r.token === token; })[0] || null;
+}
+
+function setStatus_(book, row, status) {
+  var tab = book.getSheetByName('Readers');
+  tab.getRange(row.row, 3).setValue(status);
+  if (status === 'active') tab.getRange(row.row, 6).setValue(stamp_());
+  if (status === 'unsubscribed' || status === 'bounced') tab.getRange(row.row, 7).setValue(stamp_());
+}
+
+function setStatusByEmail_(book, email, status) {
+  readAll_(book).forEach(function (r) {
+    if (r.email === email && r.status !== status) setStatus_(book, r, status);
+  });
+}
+
+function newToken_() {
+  return Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+}
+
+function stamp_() {
+  return Utilities.formatDate(new Date(), 'Europe/Dublin', 'dd/MM/yyyy HH:mm');
+}
+
+function lastSunday_() {
+  var d = new Date();
+  while (Utilities.formatDate(d, 'Europe/Dublin', 'u') !== '7') d = new Date(d.getTime() - 86400000);
+  return Utilities.formatDate(d, 'Europe/Dublin', 'dd/MM/yyyy');
+}
+
+function sendingOn_() {
+  return PropertiesService.getScriptProperties().getProperty('READER_SENDING') === 'on';
+}
+
+function log_(what, diocese, result) {
+  readersBook_().getSheetByName('Log').appendRow([stamp_(), what, diocese, result]);
+}
+
+function sentToday_() {
+  var key = 'SENT_COUNT|' + Utilities.formatDate(new Date(), 'Europe/Dublin', 'yyyy-MM-dd');
+  return Number(PropertiesService.getScriptProperties().getProperty(key) || 0);
+}
+
+function countSend_() {
+  var props = PropertiesService.getScriptProperties();
+  var key = 'SENT_COUNT|' + Utilities.formatDate(new Date(), 'Europe/Dublin', 'yyyy-MM-dd');
+  props.setProperty(key, String(Number(props.getProperty(key) || 0) + 1));
+}
+
+function signupAllowed_(email) {
+  var cache = CacheService.getScriptCache();
+  var hour = Utilities.formatDate(new Date(), 'Etc/UTC', 'yyyyMMddHH');
+  var all = Number(cache.get('su|' + hour) || 0);
+  if (all >= SIGNUPS_PER_HOUR || cache.get('su|' + email)) return false;
+  cache.put('su|' + hour, String(all + 1), 3600);
+  cache.put('su|' + email, '1', 600);   // one confirmation email per address per 10 minutes
+  return true;
+}
+
+function pageShowsDate_(page, ddmmyyyy) {
+  try {
+    var res = UrlFetchApp.fetch(SITE + '/' + page + '?t=' + Date.now(), { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) return false;
+    var head = res.getContentText().slice(0, 4000);
+    return head.indexOf(ddmmyyyy) !== -1;
+  } catch (err) {
+    return false;
+  }
+}
+
+// ── Mail the script reads: unsubscribe emails and bounces ───────────────
+
+function handleUnsubscribeEmails_(book) {
+  var label = GmailApp.getUserLabelByName('Reader mail/Done') || GmailApp.createLabel('Reader mail/Done');
+  var threads = GmailApp.search('to:' + UNSUB_MAILTO + ' -label:"Reader mail/Done" newer_than:30d', 0, 50);
+  threads.forEach(function (thread) {
+    thread.getMessages().forEach(function (msg) {
+      var token = tokenFromUnsubSubject_(msg.getSubject());
+      var row = token ? findByToken_(book, token) : null;
+      if (row) setStatus_(book, row, 'unsubscribed');
+      else {
+        var from = cleanEmail_((String(msg.getFrom()).match(/<([^>]+)>/) || [])[1] || msg.getFrom());
+        if (from) setStatusByEmail_(book, from, 'unsubscribed');
+      }
+    });
+    thread.addLabel(label).moveToArchive();
+  });
+}
+
+function handleBounces_(book) {
+  var label = GmailApp.getUserLabelByName('Reader mail/Done') || GmailApp.createLabel('Reader mail/Done');
+  var threads = GmailApp.search('from:mailer-daemon -label:"Reader mail/Done" newer_than:7d', 0, 50);
+  threads.forEach(function (thread) {
+    thread.getMessages().forEach(function (msg) {
+      var failed = String(msg.getHeader('X-Failed-Recipients') || '').split(',');
+      failed.map(cleanEmail_).filter(String).forEach(function (email) {
+        setStatusByEmail_(book, email, 'bounced');
+      });
+    });
+    thread.addLabel(label);
+  });
+}
