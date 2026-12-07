@@ -1,15 +1,15 @@
-# Run tests — run 47832831965
+# Run tests — run 47833046606
 
-- Title: tests: claudy recipe no longer pins a dated docx
-- Event: push · branch main · commit 0404cef7
-- Started: 2026-12-07T13:38:51Z · updated: 2026-12-07T13:40:17Z
+- Title: fetch-check: replay Glencolmcille after accordion fix (supervisor)
+- Event: push · branch main · commit 8ce5ff16
+- Started: 2026-12-07T13:40:04Z · updated: 2026-12-07T13:42:13Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47832831965
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47833046606
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
