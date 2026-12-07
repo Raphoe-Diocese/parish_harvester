@@ -28,7 +28,7 @@ if ! rclone lsf "uploads:" --dirs-only 2>/dev/null | grep -qx 'Uploaded by paris
   exit 0
 fi
 if rclone copy "uploads:Uploaded by parishes" "${DEST}" --max-age 15d --max-size 25M \
-     --include '*.{pdf,jpg,jpeg,png,docx}' --transfers 8; then
+     --include '*.{pdf,jpg,jpeg,png,docx,doc}' --transfers 8; then
   echo "Parish uploads: $(find "${DEST}" -type f | wc -l) file(s) from the last 15 days."
 else
   echo "::warning::Parish uploads: copy from Drive failed; harvesting without uploads."

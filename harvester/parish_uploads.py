@@ -37,7 +37,7 @@ UPLOAD_SOURCE_URL = "https://www.parishpress.ie/upload/"
 
 UPLOAD_NAME_RE = re.compile(
     r"^(?P<day>\d{4}-\d{2}-\d{2}) (?P<h>\d{2})-(?P<m>\d{2})-(?P<s>\d{2}) "
-    r"(?P<key>[a-z0-9_-]{1,80})\.(?P<ext>pdf|jpg|jpeg|png|docx)$"
+    r"(?P<key>[a-z0-9_-]{1,80})\.(?P<ext>pdf|jpg|jpeg|png|docx|doc)$"
 )
 
 # Uploads from the Monday before the harvest Sunday to the Saturday after it
@@ -122,6 +122,7 @@ def _image_to_pdf(src: Path, dest: Path) -> None:
 
 
 def _docx_to_pdf(src: Path, dest: Path) -> None:
+    """Word .docx or old Word .doc (OLE) → PDF; the converter tells them apart by their bytes."""
     import asyncio
 
     from harvester.replay import _convert_docx_to_pdf_bytes
@@ -132,6 +133,14 @@ def _docx_to_pdf(src: Path, dest: Path) -> None:
 def _looks_like_pdf(path: Path) -> bool:
     with path.open("rb") as fh:
         return b"%PDF-" in fh.read(1024)
+
+
+OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+
+
+def _looks_like_old_word(path: Path) -> bool:
+    with path.open("rb") as fh:
+        return fh.read(8) == OLE_MAGIC
 
 
 def copy_upload_as_pdf(upload: ParishUpload, raw_dir: Path) -> tuple[Path, str]:
@@ -148,6 +157,8 @@ def copy_upload_as_pdf(upload: ParishUpload, raw_dir: Path) -> tuple[Path, str]:
     if upload.ext in ("jpg", "jpeg", "png"):
         _image_to_pdf(upload.path, dest)
         return dest, "image_to_pdf"
+    if upload.ext == "doc" and not _looks_like_old_word(upload.path):
+        raise ValueError("uploaded .doc file is not an old Word document")
     _docx_to_pdf(upload.path, dest)
     return dest, "docx_to_pdf"
 

@@ -224,7 +224,11 @@ function newsletterFrom_(msg) {
   if (kinds.images.length > 1) {
     return { blob: imagesToPdf_(kinds.images), ext: 'pdf', how: kinds.images.length + ' photos joined' };
   }
-  if (kinds.oldWord.length) return { reason: 'old Word .doc attachment (ask for PDF or .docx)' };
+  if (kinds.oldWord.length) {
+    var old = kinds.oldWord[0];
+    if (looksLike_('doc', old.blob.getBytes())) return { blob: old.blob, ext: 'doc', how: 'old Word attachment ' + old.name };
+    return { reason: 'old Word .doc attachment that could not be read' };
+  }
   var html = msg.getBody() || '';
   var links = newsletterLinks_(html);
   for (var i = 0; i < links.length; i++) {

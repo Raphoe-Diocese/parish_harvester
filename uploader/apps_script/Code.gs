@@ -35,7 +35,8 @@ var TYPES = {
   pdf: 'application/pdf',
   jpg: 'image/jpeg',
   png: 'image/png',
-  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  doc: 'application/msword'
 };
 
 // ── Run these from the editor ───────────────────────────────────────────
@@ -109,7 +110,7 @@ function doPost(e) {
     var ext = String(body.ext || '').toLowerCase();
     if (ext === 'jpeg') ext = 'jpg';
     if (!TYPES[ext]) {
-      return json_(fail_('type', 'Choose a PDF, a Word document (.docx) or photos (JPG or PNG).', reference));
+      return json_(fail_('type', 'Choose a PDF, a Word document (.docx or .doc) or photos (JPG or PNG).', reference));
     }
     if (typeof body.data !== 'string' || body.data.length > Math.ceil(MAX_BYTES / 3) * 4 + 8) {
       return json_(fail_('size', 'The file is too big. Choose a file under 20 MB.', reference));
@@ -201,6 +202,8 @@ function looksLike_(ext, bytes) {
   if (ext === 'jpg') return startsWith_(bytes, [0xff, 0xd8, 0xff]);
   if (ext === 'png') return startsWith_(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   if (ext === 'docx') return startsWith_(bytes, [0x50, 0x4b, 0x03, 0x04]);
+  // Old Word .doc (Word 97–2003): an OLE compound file. Converted to PDF by the harvest.
+  if (ext === 'doc') return startsWith_(bytes, [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
   return false;
 }
 

@@ -100,6 +100,7 @@
     var n = file.name.toLowerCase();
     if (file.type === "application/pdf" || /\.pdf$/.test(n)) return "pdf";
     if (/\.docx$/.test(n)) return "docx";
+    if (file.type === "application/msword" || /\.doc$/.test(n)) return "doc";
     if (file.type === "image/jpeg" || /\.jpe?g$/.test(n)) return "jpg";
     if (file.type === "image/png" || /\.png$/.test(n)) return "png";
     return "";
@@ -200,10 +201,10 @@
   }
 
   async function buildUpload() {
-    var docx = files.filter(function (f) { return f.kind === "docx"; });
+    var docx = files.filter(function (f) { return f.kind === "docx" || f.kind === "doc"; });
     if (docx.length) {
       if (files.length > 1) throw new Error("Send a Word document on its own. Remove the other files and try again.");
-      return { blob: files[0].file, ext: "docx", name: files[0].file.name };
+      return { blob: files[0].file, ext: files[0].kind, name: files[0].file.name };
     }
     if (files.length === 1 && files[0].kind === "pdf") {
       // One PDF goes exactly as it is, so its text can be read without OCR.
