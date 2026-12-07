@@ -19,7 +19,7 @@ detail of every change — read the entries from 05/12 onwards.
 ### Frank's rules (unchanged, plus new ones)
 - **Nothing that costs money.** Free tiers only, no card anywhere. GitHub Actions are free (public repo).
 - **No emails or messages to parishes, dioceses or anyone without Frank's yes.** New (06/12): **no parish
-  emails at all until the week of 11/01/2027** — the outreach decisions are on GAMEPLAN's January list.
+  emails at all before Monday 04/01/2027** (Frank brought it forward 07/12/2026) — the outreach decisions are on GAMEPLAN's January list.
 - **Verify before calling anything done:** a recipe fix = a single-parish test harvest says ok; a site
   change = check https://www.parishpress.ie/ live. "Tests pass" is not done.
 - Push straight to `main`: `git pull --rebase` → `python -m pytest -q` (check it really passed) → push.
@@ -104,7 +104,7 @@ detail of every change — read the entries from 05/12 onwards.
 - **Email address switch to bulletins@parishpress.ie** — decided 07/12: attach parishpress.ie to the existing
   raphoepastoral.ie Workspace; mail arrives in the bulletins inbox, goes out as bulletins@parishpress.ie. Frank's
   admin/DNS steps are in GAMEPLAN D1; then `EMAIL_ADDRESS` is a one-line change. Do this before any outreach.
-- **Outreach** (week of 11/01/2027): pilot size, follow-up gap, "remind me" reminders, website-safety note
+- **Outreach** (first send Monday 04/01/2027, trial: Raphoe, Derry, Down & Connor): pilot size, follow-up gap, "remind me" reminders, website-safety note
   (uploader/EMAIL_REQUEST_DRAFT.md, SECURITY_ADVICE_DRAFT.md). Mailing list (344 checked addresses for missing
   parishes) is in the private sheet's "Mailing list" tab — refresh with `findParishEmails` first. Nothing sent.
 - Sample parish pages (his parishpress.net Kilmacrenan / Pobal Chríost Rí / Iniskeel style) — placeholders, no

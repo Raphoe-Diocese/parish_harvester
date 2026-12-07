@@ -19,8 +19,8 @@ been sent to any parish.** Frank's rule stands: nothing goes out without his say
 - D1 → **bulletins@parishpress.ie**, in its own Parish Press account. Frank: create a free Gmail for Parish Press
   and say who the parishpress.ie registrar is; Claude then moves the email-in and outreach scripts there and sets
   up forwarding + the sending record (SPF). EMAIL_ADDRESS in EmailIn.gs is the one-line switch.
-- **No emails to parishes until the second week of January 2027** — sending, pilot size and reminder pattern
-  are all decided then. Put on the January list below. The mailing list stays private and unsent.
+- **No emails to parishes before Monday 04/01/2027** (Frank 07/12/2026, brought forward from 11/01). Trial first:
+  Raphoe, Derry, Down & Connor — parishes missing, 3+ weeks stale, or spotty (list: parishes/outreach_trial_2027.json). Put on the January list below. The mailing list stays private and unsent.
 - Sample parish pages: not answered → built with plain photo placeholders and **no priests' names** until
   Frank says otherwise.
 
@@ -52,7 +52,7 @@ Plan (all free, inside the raphoepastoral.ie Workspace, sent as Parish Press <bu
    service if the total passes ~1,500 (check free tiers then). Stay under 5,000/day to Gmail (bulk-sender rules).
 6. Then roll out diocese by diocese.
 
-### January 2027 (week of 11/01) — outreach decisions
+### January 2027 (first send Monday 04/01) — outreach decisions
 - Pilot or full send (344 addresses found 06/12; refresh the list first — run findParishEmails again).
 - Follow-up interval (14 or 21 days) and "remind me" Friday reminders.
 - Website safety note (D4) — separate week from the request.
@@ -65,8 +65,8 @@ Plan (all free, inside the raphoepastoral.ie Workspace, sent as Parish Press <bu
 | # | Decision | Recommendation |
 |---|---|---|
 | D1 | Which address parishes add | **Decided 07/12/2026 (Frank): bulletins@parishpress.ie, attached to the existing raphoepastoral.ie Google Workspace (nonprofit) — mail arrives in the bulletins@raphoepastoral.ie inbox but every email goes OUT as bulletins@parishpress.ie.** Replaces the 06/12 separate-account plan. Frank's steps (Admin console + DNS, no cost): add parishpress.ie as a secondary domain (or alias domain) and verify it; add Google MX records for parishpress.ie (keep the GitHub Pages A/CNAME records); add bulletins@parishpress.ie as an alias of the bulletins mailbox; turn on DKIM for parishpress.ie; SPF `v=spf1 include:_spf.google.com ~all`; DMARC `p=none` to start. Then Claude changes `EMAIL_ADDRESS` in EmailIn.gs (scripts already send with `from: EMAIL_ADDRESS`). Alias sends share the same daily limit (Workspace 2,000/day; Apps Script 1,500 recipients/day). Do before any outreach. |
-| D2 | First send | **Deferred to week of 11/01/2027 (Frank).** |
-| D3 | Follow-up | **Deferred to week of 11/01/2027 (Frank).** |
+| D2 | First send | **Monday 04/01/2027 (Frank 07/12/2026). Rolling trial: Raphoe, Derry, Down & Connor only — missing (incl. Facebook-only Gweedore, Mevagh), 3+ weeks stale, or spotty. Ask: add bulletins@parishpress.ie to their weekly newsletter list. One-line P.S. offering a simple website ("reply to this email"), no prices, only to parishes with no / Facebook-only / broken site. Tell Derry and Down & Connor diocesan offices first (D5), or keep the P.S. to Raphoe.** |
+| D3 | Follow-up | **Decide after the 04/01/2027 trial.** |
 | D4 | Website safety note | 27 missing parishes (59 overall) show real risk signs. Separate email, different week (uploader/SECURITY_ADVICE_DRAFT.md). |
 | D5 | Paid parish-website service | Tell the diocese before launch; run it under its own name; parish owns its .ie. Pricing never in the first email. |
 
