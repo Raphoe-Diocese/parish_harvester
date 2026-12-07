@@ -1,10 +1,10 @@
-# Run tests — run 47935720455
+# Run tests — run 47937775743
 
-- Title: Remove legacy browser relay from Parish Trainer
-- Event: push · branch main · commit aa78f0ef
-- Started: 2026-12-07T22:35:40Z · updated: 2026-12-07T22:36:28Z
+- Title: Verify bulletin provenance and trainer updates; restore correct paris…
+- Event: push · branch main · commit 0aafb21d
+- Started: 2026-12-07T22:47:29Z · updated: 2026-12-07T22:48:25Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47935720455
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47937775743
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47935720455) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47937775743) for details.
