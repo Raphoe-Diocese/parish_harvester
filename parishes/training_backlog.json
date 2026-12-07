@@ -2,16 +2,17 @@
   "generated_at": "2026-12-07",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 497,
+    "downloaded": 501,
     "html_links": 0,
     "skipped": 333,
-    "failed": 385,
-    "stale_rejected": 118
+    "failed": 383,
+    "stale_rejected": 116,
+    "duplicate_page_rejected": 3
   },
   "action_counts": {
-    "ok": 572,
-    "investigate": 30,
-    "skip": 700,
+    "ok": 574,
+    "investigate": 26,
+    "skip": 702,
     "mark_inactive": 13,
     "retrain_image": 1,
     "retrain": 1
@@ -132,7 +133,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -161,8 +162,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "investigate",
-      "suggested_reason": ""
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "abbeylara",
@@ -9313,10 +9314,10 @@
       "learned_pattern": "Parishes Together prefix-DD-MM-YY.pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Predicted dated PDF URL(s) from https://parishestogether.ie/images/newsletters/Carraig-8-11-26.pdf for 2026-12-06 did not resolve to a real file (listing page was not opened)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Predicted dated PDF URL(s) from https://parishestogether.ie/images/newsletters/Carraig-8-11-26.pdf for 2026-12-06 did not resolve to a rea"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "carrickonshannon",
@@ -15848,7 +15849,7 @@
         "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
-        "status": "active",
+        "status": "inactive",
         "skip": false,
         "placeholder": false,
         "step_count": 2,
@@ -15875,8 +15876,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "marked skip"
     },
     {
       "parish_key": "dromara",
@@ -19755,10 +19756,10 @@
       "learned_pattern": "Parishes Together prefix-DD-MM-YY.pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Predicted dated PDF URL(s) from https://parishestogether.ie/images/newsletters/Glanmire-8-11-26.pdf for 2026-12-06 did not resolve to a real file (listing page was not opened)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Predicted dated PDF URL(s) from https://parishestogether.ie/images/newsletters/Glanmire-8-11-26.pdf for 2026-12-06 did not resolve to a re"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "glantane",
@@ -20425,10 +20426,10 @@
       "learned_pattern": "Parishes Together prefix-DD-MM-YY.pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Predicted dated PDF URL(s) from https://parishestogether.ie/images/newsletters/Glounthaune-8-11-26.pdf for 2026-12-06 did not resolve to a real file (listing page was not opened)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Predicted dated PDF URL(s) from https://parishestogether.ie/images/newsletters/Glounthaune-8-11-26.pdf for 2026-12-06 did not resolve to a"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "glynn",
@@ -21119,10 +21120,10 @@
       "learned_pattern": "saved_http_scrape_newest_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Total timeout exceeded",
+      "suggested_action": "investigate",
+      "suggested_reason": "Total timeout exceeded"
     },
     {
       "parish_key": "gurteen",
@@ -33613,14 +33614,14 @@
       "bulletin_format": "pdf_download",
       "learned_pattern": "Joomla Dropfiles cloud download (.docx \u2192 PDF)",
       "host_profile": {
-        "navigation_timeout_ms": 45000,
+        "navigation_timeout_ms": 55000,
         "wait_after_load_ms": 5000,
-        "total_timeout_s": 189,
+        "total_timeout_s": 190,
         "max_retries": 3,
         "prefer_headful": true,
         "notes": "Joomla Dropfiles \u2014 click a.mod_downloadlink; harvest converts .docx to PDF."
       },
-      "has_extension_diagnosis": false,
+      "has_extension_diagnosis": true,
       "harvest_status": "failed",
       "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/?page_id=98\nCall log:\n  - navigating to \"https://stmarysportglenone.org/?page_id=98\", waiting until \"domcontentloaded\"\n; headful fallback: Reci",
       "suggested_action": "investigate",
@@ -41411,10 +41412,10 @@
       "learned_pattern": "Parishes Together prefix-DD-MM-YY.pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Predicted dated PDF URL(s) from https://parishestogether.ie/images/newsletters/Wgh-8-11-26.pdf for 2026-12-06 did not resolve to a real file (listing page was not opened)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Predicted dated PDF URL(s) from https://parishestogether.ie/images/newsletters/Wgh-8-11-26.pdf for 2026-12-06 did not resolve to a real fi"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "watersideparish",
