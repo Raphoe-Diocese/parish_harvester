@@ -1,10 +1,10 @@
-# Run tests — run 47876127384
+# Run tests — run 47876712603
 
-- Title: Backlog: Christmas line redeploy
-- Event: push · branch main · commit 89b16a86
-- Started: 2026-12-07T17:13:29Z · updated: 2026-12-07T17:15:46Z
+- Title: Backlog + handover: hero v2 and Christmas line live; deploy gotcha
+- Event: push · branch main · commit 37471971
+- Started: 2026-12-07T17:16:20Z · updated: 2026-12-07T17:19:03Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47876127384
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47876712603
 
 ## Jobs
 
