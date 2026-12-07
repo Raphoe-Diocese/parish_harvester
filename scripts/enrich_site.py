@@ -77,9 +77,11 @@ def _fix_spaced_times(text: str) -> str:
     )
 
 
+_SOURCE_P = re.compile(r'<p(?: id="pp-source-(\d+)")?>(.*?)</p>', re.S)
+
 def _paragraphs(page_html: str) -> list[str]:
     out = []
-    for raw in re.findall(r"<p>(.*?)</p>", page_html, re.S):
+    for _, raw in _SOURCE_P.findall(page_html):
         text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
         text = _fix_spaced_times(re.sub(r"\s+", " ", text).strip())
         if text and not re.fullmatch(r"Page \d+", text):
@@ -186,7 +188,7 @@ _DAY_MARK = re.compile(
     r"|(?:fri(?:day)?,?\s+)?25(?:th)?\s+dec(?:ember|\.)?\b|(?:fri(?:day)?,?\s+)?dec(?:ember|\.)?\s+25(?:th)?\b"
     r"|fri(?:day)?,?\s+25(?:th)?\b)"
     r"|(?P<stop>st\.?\s+stephen|stephen'?s\s+day|new\s+year|weekend\s+(?:of|mass)|masses\s+as\s+usual"
-    r"|holy\s+family|epiphany|\b(?:26|27|31)(?:st|th)?\s+dec|\bjanuary\b|\bconfessions?\b|\bpenitential\b"
+    r"|holy\s+family|epiphany|\b(?:26|27|31)(?:st|th)?\s+dec|\bdec(?:ember|\.)?\s+(?:26|27|31)(?:st|th)?\b|\bjanuary\b|\bconfessions?\b|\bpenitential\b"
     r"|\bchoir\s+practi[cs]e|\breaders?\b|\bministers?\b|\brota\b|\bcarols?\b|\bconcert\b|\breconciliation\b)",
     re.I,
 )
@@ -342,6 +344,63 @@ def _venue_first_schedule(paras: list[str]) -> dict[str, list[str]] | None:
     return None
 
 
+_PLAIN_DAY = re.compile(r"christmas\s+(eve|day)\b\s*[:–—-]?\s*", re.I)
+
+
+def _churches_after_day_heading(paras: list[str]) -> dict[str, list[str]] | None:
+    """One clock per full church name; paragraph boundaries may fall between churches."""
+    for i, para in enumerate(paras):
+        heading = _MASS_SCHEDULE.search(para)
+        if not heading:
+            continue
+        rest = " ".join((para[heading.end():], *paras[i + 1:i + 5])).strip()
+        rest = re.sub(r"^20\d{2}\s*", "", rest).lstrip(" :–—-")
+        out: dict[str, list[str]] = {"eve": [], "day": []}
+        churches = set()
+        day = None
+        while rest:
+            if mark := _PLAIN_DAY.match(rest):
+                day = mark[1].lower()
+                rest = rest[mark.end():]
+            clock = _CLOCK.search(rest)
+            if day is None or clock is None or clock.start() > 75:
+                break
+            name = rest[:clock.start()].strip(" :–—-.")
+            if (
+                not re.fullmatch(r"[A-ZÀ-Þ][\w .,'’&-]{2,72}", name)
+                or not re.search(r"\b(church|cathedral|chapel)\b", name, re.I)
+                or _NOT_TIMETABLE.search(name) or _DAY_MARK.search(name)
+            ):
+                break
+            churches.add(name)
+            out[day].append(f"{name}: {clock.group().rstrip('.')}")
+            rest = rest[clock.end():].lstrip(" .;")
+        if len(churches) > 1 and all(out.values()):
+            return out
+    return None
+
+
+def _times_before_printed_day(paras: list[str]) -> dict[str, list[str]] | None:
+    """Parse 'at 6pm & 9pm on Christmas Eve ... at 10.30 on Christmas Day'."""
+    for para in paras:
+        if not re.search(r"\bchristmas\b.{0,30}\bmass(?:es)?\b", para, re.I):
+            continue
+        out: dict[str, list[str]] = {"eve": [], "day": []}
+        for at in re.finditer(r"\bat\s+", para, re.I):
+            first = _CLOCK.match(para, at.end())
+            if not first:
+                continue
+            end = first.end()
+            while (join := _TIME_JOIN.match(para, end)) and (time := _CLOCK.match(para, join.end())):
+                end = time.end()
+            anchor = re.match(r"\s+on\s+christmas\s+(eve|day)\b", para[end:], re.I)
+            if anchor:
+                out[anchor[1].lower()].append(para[at.end():end].rstrip("."))
+        if all(out.values()):
+            return out
+    return None
+
+
 def christmas_mass_times(page_html: str) -> dict[str, list[str]]:
     """{"eve": [...], "day": [...]}: the printed Christmas Eve and Christmas
     Day Mass time lines of one newsletter, as printed (churches kept).
@@ -357,6 +416,10 @@ def christmas_mass_times(page_html: str) -> dict[str, list[str]]:
         return labelled
     if venue_first := _venue_first_schedule(paras):
         return venue_first
+    if church_list := _churches_after_day_heading(paras):
+        return church_list
+    if clock_first := _times_before_printed_day(paras):
+        return clock_first
     merged: list[str] = []
     i = 0
     while i < len(paras):
@@ -388,6 +451,10 @@ def christmas_mass_times(page_html: str) -> dict[str, list[str]]:
             covered = end
             m = marks[first_mark]
             segment = para[start:end]
+            # "11am St John’s Primary School – Carol Service": the school
+            # belongs to the following labelled notice, not the Mass venue.
+            if nxt < len(marks) and marks[nxt].group().lower().startswith("carol"):
+                segment = re.sub(r"\s+(?:St\.?\s+)?(?:[A-Z][\w’'-]*\s+){1,5}Primary School\s*[-–—:]\s*$", "", segment)
             first = _CLOCK.search(segment)
             if not first or first.start() > 70:
                 continue
@@ -609,12 +676,80 @@ def add_find_script(site: Path) -> int:
     return n
 
 
+def _source_records(page: Path, page_html: str) -> list[tuple[str, str]]:
+    """Stable, native anchors on the exact standalone OCR source paragraphs."""
+    records: list[tuple[str, str]] = []
+
+    def annotate(m: re.Match) -> str:
+        paras = _paragraphs(m[0])
+        if not paras:
+            return m[0]
+        anchor = f"pp-source-{len(records) + 1}"
+        records.append((anchor, paras[0]))
+        return f'<p id="{anchor}">{m[2]}</p>'
+
+    updated = _SOURCE_P.sub(annotate, page_html)
+    if updated != page_html:
+        page.write_text(updated, encoding="utf-8")
+    return records
+
+
+def _source_link(href: str, records: list[tuple[str, str]], line: str = "", day: str = "") -> str:
+    """Link to the actual paragraph only when the printed line can be located."""
+    def words(text):
+        return " ".join(x.group().lower() for x in _WORD.finditer(text))
+
+    expected = {_clock_key(m.group()) for m in _CLOCK.finditer(line)}
+    needle = words(line)
+    candidates = []
+    for pos, (anchor, para) in enumerate(records):
+        if not needle:
+            continue
+        printed = words(para)
+        clocks = {_clock_key(m.group()) for m in _CLOCK.finditer(para)}
+        if not expected <= clocks:
+            continue
+        exact = f" {needle} " in f" {printed} "
+        snippet = find_snippet(para, line) if not exact else line
+        if not snippet:
+            continue
+        context = " ".join(text for _, text in records[max(0, pos - 1):pos + 1])
+        same_day = bool(day and any(m.lastgroup == day for m in _DAY_MARK.finditer(context)))
+        candidates.append(((exact, same_day, len(words(snippet))), anchor))
+    if candidates:
+        candidates.sort(reverse=True)
+        if len(candidates) == 1 or candidates[0][0] > candidates[1][0]:
+            return f"{href}#{candidates[0][1]}"
+    # Don't link to a guessed passage. The exact OCR file is still the source.
+    return href
+
+
+def _clock_key(time: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", time.lower())
+
+
+def _printed_clock_is_clear(m: re.Match) -> bool:
+    time = _clock_key(m.group())
+    if time.endswith(("noon", "midnight")):
+        return True
+    # Do not infer morning/evening from a bare "7.30".
+    return bool(re.fullmatch(r"(?:[1-9]|0[1-9]|1[0-2])(?:[0-5]\d)?[ap]m", time))
+
+
+def _event_source_text(kind: str, text: str) -> str:
+    # Services with an unclear clock still expose their exact source, not a
+    # potentially guessed time. Community notices keep their original wording.
+    if kind == "service" and any(not _printed_clock_is_clear(m) for m in _CLOCK.finditer(text)):
+        return "Service time unclear in the text. Check the original newsletter."
+    return text
+
+
 def _parish_block(entry: dict) -> str:
     urls = entry.get("item_urls") or []
     items = "".join(
         f'<li><span class="tag {kind}">{"Mass / service" if kind == "service" else "Event"}</span>'
-        f"{_highlight_times(text)}"
-        + (f' <a class="jump" href="{html.escape(urls[i])}">see it in the newsletter</a>' if i < len(urls) else "")
+        f"{_highlight_times(_event_source_text(kind, text))}"
+        + (f' <a class="jump" href="{html.escape(urls[i])}">Check source text</a>' if i < len(urls) else "")
         + "</li>"
         for i, (kind, text) in enumerate(entry["items"])
     )
@@ -624,10 +759,14 @@ def _parish_block(entry: dict) -> str:
     )
 
 
-def _times_cell(lines: list[str]) -> str:
-    if not lines:
-        return '<span class="none">not printed yet</span>'
-    return "<br>".join(_highlight_clock(line) for line in lines)
+def _times_cell(lines: list[str], urls: list[str], unclear: str = "") -> str:
+    items = [
+        f'{_highlight_clock(line)} <a class="jump" href="{html.escape(url)}">Source text</a>'
+        for line, url in zip(lines, urls, strict=True)
+    ]
+    if unclear:
+        items.append(f'<a class="jump" href="{html.escape(unclear)}">Time unclear: check source text</a>')
+    return "<br>".join(items) or '<span class="none">not printed yet</span>'
 
 
 def _highlight_clock(text: str) -> str:
@@ -636,13 +775,13 @@ def _highlight_clock(text: str) -> str:
 
 
 def _times_table(entries: list[dict], waiting: int) -> str:
-    rows = [e for e in entries if e["times"]["eve"] or e["times"]["day"]]
+    rows = [e for e in entries if any(e["times"].values()) or e["unclear_times"]]
     if not rows:
         return ""
     body = "".join(
-        f'<tr><td><a href="{html.escape(e.get("times_url", e["href"]))}">{html.escape(e["name"])}</a></td>'
-        f'<td data-label="Christmas Eve">{_times_cell(e["times"]["eve"])}</td>'
-        f'<td data-label="Christmas Day">{_times_cell(e["times"]["day"])}</td></tr>'
+        f'<tr><td><a href="{html.escape(e["ocr_href"])}">{html.escape(e["name"])}</a></td>'
+        f'<td data-label="Christmas Eve">{_times_cell(e["times"]["eve"], e["time_urls"]["eve"], e["unclear_times"].get("eve", ""))}</td>'
+        f'<td data-label="Christmas Day">{_times_cell(e["times"]["day"], e["time_urls"]["day"], e["unclear_times"].get("day", ""))}</td></tr>'
         for e in rows
     )
     later = (
@@ -653,7 +792,7 @@ def _times_table(entries: list[dict], waiting: int) -> str:
     return (
         '<table class="times"><thead><tr><th>Parish</th><th>Christmas Eve</th><th>Christmas Day</th></tr></thead>'
         f"<tbody>{body}</tbody></table>"
-        '<p class="times-note">As printed in each parish\'s newsletter (click the parish to check it). '
+        '<p class="times-note">Times are extracted from newsletter text and can contain errors. Open Source text and check the original PDF before travelling. '
         f"Times can change.{later}</p>"
     )
 
@@ -672,27 +811,45 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         ocr_page = pages[key]
         page_html = ocr_page.read_text(encoding="utf-8", errors="replace")
         items = christmas_items(page_html, today)
-        plain = _page_plain(page_html)
         times = christmas_mass_times(page_html)
+        records = _source_records(ocr_page, page_html)
         folder = ocr_page.parent.name
+        ocr_href = f"/parishes/{folder}/{key}-ocr.html"
         diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
         current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
         if times["eve"] or times["day"]:  # the table already says it
-            items = [it for it in items if not (_DAY_MARK.search(it[1]) and _CLOCK.search(it[1]))]
+            # A stop marker like Confessions is not a Mass table entry.
+            items = [
+                it for it in items
+                if re.search(r"\b(confessions?|reconciliation|penitential)\b", it[1], re.I)
+                or not (_CLOCK.search(it[1]) and any(m.lastgroup in {"eve", "day"} for m in _DAY_MARK.finditer(it[1])))
+            ]
         if not items and not (times["eve"] or times["day"]):
             continue
         slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
+        time_urls = {"eve": [], "day": []}
+        unclear_times = {}
+        for day, lines in times.items():
+            kept = []
+            for line in lines:
+                link = _source_link(ocr_href, records, line, day)
+                clocks = list(_CLOCK.finditer(line))
+                if not clocks or not all(_printed_clock_is_clear(m) for m in clocks):
+                    unclear_times.setdefault(day, link)
+                    continue
+                kept.append(line)
+                time_urls[day].append(link)
+            times[day] = kept
         by_diocese.setdefault(diocese, []).append({
             "name": row.get("display_name") or key,
             "href": f"/parishes/{folder}/{key}.html",
+            "ocr_href": ocr_href,
             "date_uk": _date_uk(row),
             "items": items,
             "times": times,
-            "item_urls": [jump_url(f"/parishes/{folder}/{key}.html", find_snippet(plain, text)) for _, text in items],
-            "times_url": jump_url(
-                f"/parishes/{folder}/{key}.html",
-                find_snippet(plain, next(iter(times["eve"] + times["day"]), ""), prefer="christmas") or find_snippet(plain, "Christmas Eve Christmas Day"),
-            ),
+            "item_urls": [_source_link(ocr_href, records, text) for _, text in items],
+            "time_urls": time_urls,
+            "unclear_times": unclear_times,
         })
     if not by_diocese:
         return 0
@@ -709,7 +866,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
     for d in order:
         entries = sorted(by_diocese[d], key=lambda e: e["name"].lower())
         blocks = "".join(_parish_block(e) for e in entries if e["items"])
-        with_times = sum(1 for e in entries if e["times"]["eve"] or e["times"]["day"])
+        with_times = sum(1 for e in entries if any(e["times"].values()) or e["unclear_times"])
         timed += with_times
         table = _times_table(entries, current_by_diocese.get(d, 0) - with_times)
         sections.append(
@@ -1214,11 +1371,11 @@ def build_events(site: Path, status: dict, today: date) -> int:
         base_year = int(week[:4]) if re.match(r"\d{4}-", week) else today.year
         page_html = pages[key].read_text(encoding="utf-8", errors="replace")
         items = event_items(page_html, today, base_year)
-        plain = _page_plain(page_html)
+        records = _source_records(pages[key], page_html)
         entry = by_slug.setdefault(slug, {"name": _diocese_short(row.get("diocese") or slug.title()), "events": []})
         parish = {"name": row.get("display_name") or key, "href": f"/parishes/{folder}/{key}.html"}
         for d, text in items:
-            link = dict(parish, url=jump_url(parish["href"], find_snippet(plain, text), d.isoformat()))
+            link = dict(parish, url=_source_link(f"/parishes/{folder}/{key}-ocr.html", records, text))
             for ev in entry["events"]:
                 if ev["date"] == d and _same_event(ev["text"], text):
                     if not any(x["href"] == parish["href"] for x in ev["parishes"]):

@@ -21,6 +21,10 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 - [x] 2026-12-07 · **Live-proved 17:55** (Achonry + Cashel & Emly show the box, no yellow button; web app Version 4; test sign-up on Achonry sent the confirm email). Box on all 26 diocese pages (was Raphoe only); yellow button on the photo removed (Frank: "horrible"). Readers.gs READER_DIOCESES has all 26 (web app must be redeployed). Check Achonry + Cashel & Emly live.
 
+## Source links and service-time checks
+
+- [ ] 2026-12-07 · Recheck both Christmas tables and parish notices after Pages. Every displayed item links directly to the OCR source. Verified paragraphs get native anchors, ambiguous clocks are not guessed, and regression tests cover inline day labels, continuation across OCR paragraphs, and unrelated following notices.
+
 ## Wrong-parish bulletin attribution
 
 - [ ] 2026-12-07 · Recheck the Kerry quarantine live after Pages and Cloudflare publish. Nine entries had the same byte hash as the legitimate Milltown/Listry file. Keep Milltown; follow parish-linked copies, not the shared diocesan media feed. Listowel's verified source is its own WordPress DOCX feed. Check the national and Kerry Christmas listings, events, parish viewers, and diocesan PDF/text.

@@ -206,3 +206,59 @@ def test_noon_range_in_confessions_is_not_a_christmas_eve_mass():
         "eve": ["Kiskeam at 7.00pm. Boherbue at 8.30pm"],
         "day": ["Kiskeam at 10.00am. Boherbue at 11.30am"],
     }
+
+
+def test_each_displayed_time_links_straight_to_its_ocr_paragraph(tmp_path):
+    site, status = _site(tmp_path)
+    ocr = site / "parishes" / "achonry" / "ballyroan-ocr.html"
+    ocr.write_text("""<p>Some unrelated text before the timetable.</p>
+    <p>Christmas Eve: Parish Church at 9pm.</p>
+    <p>Christmas Day: Chapel at 10:30am.</p>
+    <p>Advent reconciliation service at 5pm.</p>""")
+    mod.build_christmas(site, status, date(2026, 12, 7))
+    source = ocr.read_text()
+    assert '<p id="pp-source-2">Christmas Eve: Parish Church at 9pm.' in source
+    assert '<p id="pp-source-3">Christmas Day: Chapel at 10:30am.' in source
+    assert '<p id="pp-source-4">Advent reconciliation service at 5pm.' in source
+    for target in ("christmas/index.html", "christmas/achonry/index.html"):
+        table = (site / target).read_text()
+        assert 'ballyroan-ocr.html#pp-source-2">Source text' in table
+        assert 'ballyroan-ocr.html#pp-source-3">Source text' in table
+        assert 'ballyroan-ocr.html#pp-source-4">Check source text' in table
+    mod.build_christmas(site, status, date(2026, 12, 7))
+    assert ocr.read_text() == source
+
+
+def test_inline_trailing_day_does_not_reverse_times_or_guess_am(tmp_path):
+    site, status = _site(tmp_path)
+    ocr = site / "parishes" / "achonry" / "ballyroan-ocr.html"
+    ocr.write_text("<p>Christmas Masses this year will be at 6pm &amp; 9pm on Christmas Eve "
+                   "and at 10.30 on Christmas Day.</p>")
+    assert mod.christmas_mass_times(ocr.read_text()) == {
+        "eve": ["6pm & 9pm"], "day": ["10.30"],
+    }
+    mod.build_christmas(site, status, date(2026, 12, 7))
+    page = (site / "christmas" / "achonry" / "index.html").read_text()
+    assert '<td data-label="Christmas Eve"><strong>6pm</strong> &amp; <strong>9pm</strong>' in page
+    assert 'Time unclear: check source text' in page
+    assert '<strong>10.30</strong>' not in page
+
+
+def test_december_26_label_cannot_trail_christmas_day_mass():
+    schedule = "<p>Christmas Day Glin at 11am Dec 26th St. Stephens Day – Foynes 6pm.</p>"
+    assert mod.christmas_mass_times(schedule)["day"] == ["Glin at 11am"]
+
+
+def test_day_first_churches_continue_across_paragraphs():
+    schedule = """<p>Christmas Mass Schedule 2026 Christmas Eve The Immaculate Conception Church, Listry 5:30pm.</p>
+    <p>Sacred Heart Church Milltown 10:00pm. Christmas Day: The Immaculate Conception Church, Listry 8:00am.</p>
+    <p>Sacred Heart Church Milltown 11:15am. Priest on Duty this Weekend.</p>"""
+    assert mod.christmas_mass_times(schedule) == {
+        "eve": ["The Immaculate Conception Church, Listry: 5:30pm", "Sacred Heart Church Milltown: 10:00pm"],
+        "day": ["The Immaculate Conception Church, Listry: 8:00am", "Sacred Heart Church Milltown: 11:15am"],
+    }
+
+
+def test_school_belongs_to_following_carol_notice_not_mass_venue():
+    schedule = "<p>Christmas Day – 25th December Dunboe – 9.30am St Johns 11.00am St John’s Primary School – Carol Service.</p>"
+    assert mod.christmas_mass_times(schedule)["day"] == ["Dunboe – 9.30am St Johns 11.00am"]

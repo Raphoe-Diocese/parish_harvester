@@ -38,7 +38,8 @@ def milltown_copy(text: str) -> bool:
     )
 
 
-def strip_ocr(text: str, names: set[str], page_map: dict[int, int]) -> tuple[str, set[str]]:
+def strip_ocr(text: str, names: set[str], page_map: dict[int, int],
+              without_pdf: set[str] = frozenset()) -> tuple[str, set[str]]:
     """Remove only proven copy bodies, never a later genuine parish issue."""
     marks = list(MASTHEAD.finditer(text))
     parts: list[tuple[int, int, str]] = []
@@ -52,7 +53,7 @@ def strip_ocr(text: str, names: set[str], page_map: dict[int, int]) -> tuple[str
         else:
             # Final parish text ends at its panel boundary, not the document.
             end = text.index("</div>", head.end())
-        if milltown_copy(text[head.end():end]):
+        if name in without_pdf or milltown_copy(text[head.end():end]):
             parts.append((head.start(), end, ""))
             removed.add(name)
     for start, end, replacement in reversed(parts):
@@ -138,12 +139,16 @@ def apply(site: Path, status: dict) -> set[str]:
         if row:
             row.update(outcome="failed", url=url, last_error="Wrong parish bulletin withheld")
     names = set(NAMES.values())
+    without_pdf = {NAMES[k] for k in dropped}
+    if dropped:
+        clean_index = site / "mega_pdf" / "kerry_mega_bulletin.pages.json"
+        published_count = len(json.loads(clean_index.read_text(encoding="utf-8"))["parishes"])
     for path in (site / "bulletins" / f"kerry-{ISSUE}-ocr.html",
                  site / "dioceses" / "kerry" / "index.html"):
         if not path.is_file():
             continue
         original = path.read_text(encoding="utf-8")
-        cleaned, removed = strip_ocr(original, names, page_map)
+        cleaned, removed = strip_ocr(original, names, page_map, without_pdf)
         if page_map:
             def map_index(m: re.Match) -> str:
                 indexes = {k: page_map[v] for k, v in json.loads(m[2]).items() if v in page_map}
@@ -158,8 +163,8 @@ def apply(site: Path, status: dict) -> set[str]:
             cleaned = re.sub(r'(data-az-names=")([^"]*)(")', prune, cleaned)
         if dropped and path.parent.name == "kerry":
             cleaned = re.sub(
-                r'(<p class="intro-count">[^<]*?: )(\d+)( of \d+ parish bulletins)',
-                lambda m: f"{m[1]}{int(m[2]) - len(dropped)}{m[3]}",
+                r'(<p class="intro-count">(?:[^<]*?: )?)(\d+)( of \d+ parish[^<]*</p>)',
+                lambda m: f"{m[1]}{published_count}{m[3]}",
                 cleaned, count=1,
             )
         if dropped:
