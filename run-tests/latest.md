@@ -1,15 +1,15 @@
-# Run tests — run 47913891569
+# Run tests — run 47914016732
 
-- Title: Holy Rosary Belfast (Wix flipbook fileUrl) and Carrickfergus ('Curren…
-- Event: push · branch main · commit d6eee8f0
-- Started: 2026-12-07T20:39:20Z · updated: 2026-12-07T20:40:06Z
+- Title: Plain wording: parish newsletters instead of mega/collated bulletin; …
+- Event: push · branch main · commit 3d938a45
+- Started: 2026-12-07T20:40:01Z · updated: 2026-12-07T20:41:43Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47913891569
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47914016732
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
