@@ -1,10 +1,10 @@
-# Run tests — run 47829197818
+# Run tests — run 47830050399
 
-- Title: Accept old Word .doc newsletters in uploads, email-in and the upload …
-- Event: push · branch main · commit 2aead076
-- Started: 2026-12-07T13:18:51Z · updated: 2026-12-07T13:21:53Z
+- Title: fetch-check: scrape trace for 5 recipes
+- Event: push · branch main · commit 6c17ce80
+- Started: 2026-12-07T13:23:35Z · updated: 2026-12-07T13:26:05Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47829197818
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47830050399
 
 ## Jobs
 
