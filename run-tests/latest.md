@@ -1,10 +1,10 @@
-# Run tests — run 47917587996
+# Run tests — run 47919622092
 
-- Title: Diocese hero: Christmas and What's on lines on the photo; What's on f…
-- Event: push · branch main · commit 35896213
-- Started: 2026-12-07T20:58:52Z · updated: 2026-12-07T21:01:22Z
+- Title: Diocese hero pills: one-line Christmas pill, spacing, What's on at ph…
+- Event: push · branch main · commit b3120540
+- Started: 2026-12-07T21:09:25Z · updated: 2026-12-07T21:11:45Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47917587996
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47919622092
 
 ## Jobs
 
