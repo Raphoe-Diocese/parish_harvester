@@ -39,3 +39,23 @@ def test_reword_home_card_and_unfinished():
             '<p class="intro-wip">This page is unfinished. We will make small improvements.</p>')
     out = rw.reword(card, True, False)
     assert "12 of 24 parishes" in out and "unfinished" not in out and "🟡" not in out
+
+
+def test_css_replaced_not_skipped_and_christmas_pill_one_line():
+    old = PAGE.replace("</head>", '<style id="pp-hero-lines-css">.old{}</style></head>')
+    t = es._add_hero_css(old)
+    assert t.count('id="pp-hero-lines-css"') == 1 and ".old{}" not in t
+    assert es._add_hero_css(t) == t
+    css = es.HERO_LINES_CSS
+    assert "white-space:nowrap" in css and "text-overflow:ellipsis" in css and "calc(100% - 36px)" in css
+    assert "padding-bottom:14px" in css and "margin:0 0 22px" in css and "margin:18px auto 0" in css
+
+
+def test_christmas_text_in_the_diocese(tmp_path):
+    d = tmp_path / "dioceses" / "raphoe"
+    d.mkdir(parents=True)
+    (d / "index.html").write_text(PAGE, encoding="utf-8")
+    assert es._add_diocese_banners(tmp_path, 2026, {"raphoe": ("Raphoe", 17)}) == 1
+    t = (d / "index.html").read_text(encoding="utf-8")
+    assert "Christmas 2026 in the diocese: Mass times &amp; events from 17 parishes" in t
+    assert "Raphoe:" not in t

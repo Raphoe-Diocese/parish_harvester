@@ -580,7 +580,7 @@ def _add_home_banner(site: Path, year: int, total: int) -> None:
     banner = (
         '<div id="christmas-banner" style="background:#7a1f1f;color:#fff;padding:10px 18px;text-align:center;">'
         f'<a href="/christmas/" style="color:#fff;font-weight:700;">Christmas {year}: Mass times &amp; '
-        f"parish events from {total} parishes →</a></div>"
+        f"events from {total} parishes →</a></div>"
     )
     text = re.sub(r'(<div class="topbar">.*?</div>\s*</div>)', lambda m: m.group(1) + "\n  " + banner, text, count=1, flags=re.S)
     home.write_text(text, encoding="utf-8")
@@ -605,15 +605,20 @@ _BELOW_HERO_STYLE = "color:#fff;padding:11px 18px;text-align:center;border-radiu
 # Diocese pages: the Christmas line sits on the photo at the top (near "Back to home") and the
 # What's on line on the photo under the buttons (Frank, 07/12/2026). One style block, added once.
 HERO_LINES_CSS = """<style id="pp-hero-lines-css">
-.header.has-hero{padding-top:clamp(150px,17vw,190px);padding-bottom:44px}
-.header.has-hero>.hero-line{position:relative;z-index:1;box-sizing:border-box;color:#fff;border-radius:10px;font-size:.95rem;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.header.has-hero{padding-top:clamp(150px,17vw,190px);padding-bottom:14px}
+.header.has-hero h1{margin-bottom:12px}
+.header.has-hero>.hero-text{margin:0 auto 12px}
+.header.has-hero>.meta{margin:0 0 22px}
+.header.has-hero>.hero-line{position:relative;z-index:1;box-sizing:border-box;color:#fff;border-radius:10px;font-size:.85rem;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .header.has-hero>.hero-line a{color:#fff;font-weight:700;text-decoration:none}
-.header.has-hero>#christmas-banner{position:absolute;top:12px;right:18px;left:auto;max-width:min(480px,calc(100% - 220px));padding:8px 14px;text-align:left;background:#7a1f1f;margin:0}
-.header.has-hero>#events-banner{display:block;width:fit-content;max-width:100%;margin:26px auto 0;padding:10px 16px;text-align:center;background:#1a6b6b}
+.header.has-hero>#christmas-banner{position:absolute;top:12px;right:18px;left:auto;margin:0;width:fit-content;max-width:calc(100% - 36px);padding:7px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;background:#7a1f1f}
+.header.has-hero>#events-banner{display:block;width:fit-content;max-width:100%;margin:18px auto 0;padding:9px 16px;text-align:center;background:#1a6b6b}
+.header.has-hero .pp-short{display:none}
 @media (max-width:700px){
-.header.has-hero{padding-top:150px;padding-bottom:36px}
-.header.has-hero>#christmas-banner{top:46px;left:18px;right:18px;max-width:none;width:auto}
-.header.has-hero>#events-banner{margin-top:24px}
+.header.has-hero{padding-top:150px;padding-bottom:14px}
+.header.has-hero>#christmas-banner{top:50px;left:12px;right:12px;max-width:calc(100% - 24px);margin:0 auto;font-size:.7rem;padding:6px 9px}
+.header.has-hero .pp-long{display:none}
+.header.has-hero .pp-short{display:inline}
 }
 </style>"""
 
@@ -623,7 +628,9 @@ def _has_hero(text: str) -> bool:
 
 
 def _add_hero_css(text: str) -> str:
-    if 'id="pp-hero-lines-css"' in text:
+    # Replace an older copy so CSS changes reach pages that already have it.
+    text, n = re.subn(r'<style id="pp-hero-lines-css">.*?</style>', lambda m: HERO_LINES_CSS, text, count=1, flags=re.S)
+    if n:
         return text
     return text.replace("</head>", HERO_LINES_CSS + "\n</head>", 1)
 
@@ -659,8 +666,10 @@ def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, i
             continue
         parishes = "parish" if count == 1 else "parishes"
         link = (
-            f'<a href="/christmas/{slug}/" style="color:#fff;font-weight:700;">Christmas {year} in {html.escape(name)}: '
-            f"Mass times &amp; parish events from {count} {parishes} →</a></div>"
+            f'<a href="/christmas/{slug}/" style="color:#fff;font-weight:700;">'
+            f'<span class="pp-long">Christmas {year} in the diocese: Mass times &amp; events from {count} {parishes} →</span>'
+            f'<span class="pp-short">Christmas {year}: Mass times &amp; events from {count} {parishes} →</span></a></div>'
+
         )
         new = _put_in_hero(text, f'<div id="christmas-banner" class="hero-line">{link}', top=True)
         if new is None:
@@ -992,8 +1001,9 @@ def _add_events_banners(site: Path, made: dict[str, tuple[str, int]]) -> int:
         if 'id="events-banner"' in text:
             continue
         link = (
-            f'<a href="/events/{slug}/" style="color:#fff;font-weight:700;">What\'s on in {html.escape(name)} parishes: '
-            f"{count} community events from this week's newsletters →</a></div>"
+            f'<a href="/events/{slug}/" style="color:#fff;font-weight:700;">'
+            f'<span class="pp-long">What\'s on in {html.escape(name)} parishes: {count} community {'event' if count == 1 else 'events'} from this week\'s newsletters →</span>'
+            f'<span class="pp-short">What\'s on in {html.escape(name)}: {count} {'event' if count == 1 else 'events'} →</span></a></div>'
         )
         new = _put_in_hero(text, f'<div id="events-banner" class="hero-line">{link}', top=False)
         if new is None:
