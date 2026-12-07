@@ -405,6 +405,20 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 16:45 — Claude: hero photos live; weekly reader email built (not switched on)
+
+- **Hero photos live** (5632b69, 16edffe): diocese pages show their cathedral (licensed homepage slide photos, now in
+  `harvester/hero_slides.py`), parish pages the same until a church photo is listed in `parishes/parish_hero_images.json`.
+  Deploy step `scripts/inject_page_heroes.py`. Live-proved Raphoe + Annagry. Parish church photos: helper could not open
+  Wikimedia Commons pages (WebFetch) — still to do, e.g. by browser.
+- **Reader email** (383f8ac): `uploader/apps_script/Readers.gs` + `docs/email/` (confirm/unsubscribe page) +
+  `scripts/inject_signup_box.py` (NOT in the deploy yet — add after Frank authorises). Setup: `uploader/READER_EMAIL_SETUP.md`.
+  In Frank's Apps Script project (by Claude in his browser): Readers.gs added, Code.gs (+2 hooks, kept drive ID) and
+  EmailIn.gs updated, Gmail API service added, web app Version 3 (same URL; unsub endpoint answers). Sending is OFF.
+  Cleaned Raphoe list: 326 of 332 (files sent to Frank privately — never commit them).
+  **Frank to do:** run setupReaders in the editor (approve Google's permission screen); put "Raphoe subscribers - keep.csv"
+  in Drive and run importReaders; run sendTestToMe; then pick the first Sunday. Weekly send: Sundays 17:00–21:00.
+
 ### 07/12/2026 15:45 — Claude: bulletins@parishpress.ie set up (DKIM waits)
 
 - parishpress.ie added to the raphoepastoral.ie Google Workspace as a **secondary domain** and verified; Gmail on.
