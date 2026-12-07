@@ -1,15 +1,15 @@
-# Run tests — run 47731787642
+# Run tests — run 47732271240
 
-- Title: Handover: arrival days, Tue–Fri pickups, 2–3-week-stale audit
-- Event: push · branch main · commit 7021d841
-- Started: 2026-12-07T01:52:09Z · updated: 2026-12-07T01:57:00Z
+- Title: fetch-check: grep Ardara/Carrick/Newtown Killea for 06/12 [07/12 Raphoe]
+- Event: push · branch main · commit 861e002e
+- Started: 2026-12-07T01:56:44Z · updated: 2026-12-07T01:58:26Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47731787642
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47732271240
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
