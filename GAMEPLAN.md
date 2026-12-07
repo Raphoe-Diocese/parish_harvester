@@ -29,6 +29,29 @@ been sent to any parish.** Frank's rule stands: nothing goes out without his say
   weekly newsletters (06/12 current). Add each to its diocese list + an MCN recipe (`mcn_live_parish_page`).
 - MCN church 503 has a current newsletter but no name in its profile — identify.
 
+### Weekly reader email — restart, Raphoe first (Frank 07/12/2026)
+
+Old MailerLite list (Raphoe readers, stopped 28/06/2026): 332 active; cleaned 07/12 to **326** (removed 6: 3 with 0 opens
+from 10+ emails, 2 with ≤2 opens from 14 and no clicks, 1 misspelt duplicate). Healthy list: 267 open half or more.
+**The list itself is private — never commit addresses to this public repo.** It goes into a private Google Sheet.
+
+Plan (all free, inside the raphoepastoral.ie Workspace, sent as Parish Press <bulletins@parishpress.ie>):
+1. **One list per diocese** — private sheet "Parish Press readers (private)": email, diocese, token, status
+   (active / unsubscribed / bounced), dates. A sign-up box on each diocese page (Raphoe first), double opt-in
+   (confirm link) so nobody is signed up by someone else.
+2. **Easy way out, no blocking**: every email has (a) a one-click *Unsubscribe* link at the top and bottom → Apps Script
+   web app marks the row unsubscribed at once, no login; (b) a `List-Unsubscribe` mailto header
+   (bulletins+unsubscribe@parishpress.ie) so Gmail/Outlook show their own Unsubscribe button — the script processes those
+   too. Honour within minutes (Google asks 2 days). Bounces mark the row bounced and stop.
+3. **Re-introduction email first** to the 326: short, says the weekly email is back, from a new address, one tap to
+   stop. Anyone who unsubscribes or bounces drops out before week 1.
+4. **Clicks**: every link carries `?utm_source=email&utm_campaign=<diocese>-<date>`; GoatCounter (already on
+   parishpress.ie) counts them per diocese and week. No per-person tracking, no open pixels.
+5. **Limits**: Apps Script sends to 1,500 recipients/day, Workspace 2,000/day; sends from an alias count against the
+   same limit. Raphoe (326) is fine weekly. Rolling out to all dioceses: stagger by day, or move to a free newsletter
+   service if the total passes ~1,500 (check free tiers then). Stay under 5,000/day to Gmail (bulk-sender rules).
+6. Then roll out diocese by diocese.
+
 ### January 2027 (week of 11/01) — outreach decisions
 - Pilot or full send (344 addresses found 06/12; refresh the list first — run findParishEmails again).
 - Follow-up interval (14 or 21 days) and "remind me" Friday reminders.
