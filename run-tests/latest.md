@@ -1,10 +1,10 @@
-# Run tests — run 47894339510
+# Run tests — run 47896915125
 
-- Title: replay: current-issue label only for undated links; handover
-- Event: push · branch main · commit 2d57dbc3
-- Started: 2026-12-07T18:45:14Z · updated: 2026-12-07T18:48:42Z
+- Title: Plan: first parish email Monday 04/01/2027, trial in Raphoe, Derry, D…
+- Event: push · branch main · commit 1e0fa37c
+- Started: 2026-12-07T18:58:33Z · updated: 2026-12-07T19:01:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47894339510
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47896915125
 
 ## Jobs
 
