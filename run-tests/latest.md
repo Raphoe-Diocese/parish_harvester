@@ -1,10 +1,10 @@
-# Run tests — run 47875551606
+# Run tests — run 47876127384
 
-- Title: Christmas line on each diocese page, linking to that diocese's Christ…
-- Event: push · branch main · commit 787fed2d
-- Started: 2026-12-07T17:10:40Z · updated: 2026-12-07T17:13:13Z
+- Title: Backlog: Christmas line redeploy
+- Event: push · branch main · commit 89b16a86
+- Started: 2026-12-07T17:13:29Z · updated: 2026-12-07T17:15:46Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47875551606
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47876127384
 
 ## Jobs
 
