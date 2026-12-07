@@ -1,10 +1,10 @@
-# Harvest raphoe_diocese — run 47362218861
+# Harvest raphoe_diocese — run 47734043350
 
 - Title: Harvest raphoe_diocese
-- Event: workflow_dispatch · branch main · commit c3afa390
-- Started: 2026-12-04T15:12:23Z · updated: 2026-12-04T15:23:27Z
+- Event: workflow_dispatch · branch main · commit fd874f36
+- Started: 2026-12-07T02:12:43Z · updated: 2026-12-07T02:21:30Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47362218861
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47734043350
 
 ## Jobs
 
