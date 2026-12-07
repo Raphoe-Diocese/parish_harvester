@@ -400,6 +400,46 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 — false 'missing' bulletins (Raphoe first)
+
+Frank: ~8 Raphoe parishes showed missing for 06/12 but 6 had this week's paper. Live page showed 7 missing
+(Ardara, Gartan/Termon, Glencolmcille, Gortahork, Inver, Kilbarron, Newtown Killea); status also wrongly had
+Glenfin + Kincasslagh as stale. Probed with fetch-check (new `mode: pdftext`: URL / recipe / `mcn:<id>` → size,
+Last-Modified, the harvester's own date readings, page-1 text).
+
+Causes found and fixed (engine, all dioceses; tests in `tests/test_false_missing_2026_12_07.py` + 4 others):
+1. **Later runs re-judged other dioceses' rows without their PDFs.** The 18:12 Clonfert/Derry late pickup flipped
+   Glenfin + Kincasslagh ok → stale on the date alone. Rows proved by this week's harvest
+   (`last_pdf_week == target`) are kept when the file is not on disk (`accepted_this_week_elsewhere`).
+2. **Range dates.** "Nesletter-4th-12th-Dec" read as 12/12 ("next week"); "6 & 13 December" reads as 13/12.
+   `range_covering_target` dates them by the Sunday they cover (report date fields + future-date referee).
+3. **Book vs status disagreed.** Stitcher skipped papers the harvest had accepted: Mass list reaching this Sunday
+   (Kilmacrenan Sat 28/11–Sun 6/12, Culmore/Steelstown 061226, Irvinestown, Kilrush) and a this-week link date
+   over an old misread (Ballybrack "5th & 6th November" typo, Ballyfermot 2022 kids' sheet, Louisburgh). Now the
+   same rules; added `?bulletin_date=` queries are ignored. 18 status-ok parishes were out of the books.
+4. **Old parish upload beat the recipe** (Inver: Saturday upload printed 29/11; MCN had 06/12). Uploads printed
+   before the week fall back to the recipe.
+5. **Early next issue refused as "unchanged since last week"** (Kilbarron posted 06/12 on Fri 04/12; a 29/11 late
+   pickup stored it as last week's). New status field `last_pdf_first_seen` (backfilled from history); a file
+   first seen Friday+ of last week is not an unchanged leftover.
+6. Shared dated newsletter page (St Carlo Acutis 5th–6th Dec: Ardfinnan, Newcastle, Touraneena) no longer failed
+   as "same web page". 7. Heading dates >14 days ahead ignored (Dunboyne read as 13/02/2027).
+8. Generic stale rescrape no longer prints an accordion archive for `only_current_accordion` recipes.
+
+Test harvests ✅: kincasslagh, kilbarron, glenfin-parish, inverparish (log: "Upload … older issue; using the
+recipe"), drive-1kna8f6t54, ardfinnan, newcastlefourmilewater, touraneena, dunboyne. Raphoe diocese re-harvest
+47734043350: book 22 of 26 (was 17); missing only Gortahork + Newtown Killea.
+
+Truly not posted (checked 07/12 ~02:00): Gortahork (parishpress.net file from 05/11), Newtown Killea (permanent
+link file 13/11, 14–22 Nov). Ardara's newest post is 29/11 ("Week beginning 29th") — it now enters the book under
+the existing "Mass list reaches this Sunday" rule; Frank to say if last-Sunday papers should count.
+**Glencolmcille**: carrickonline has a "5 / 6 December 2026" panel (real), but capture is broken — the book got
+panel titles only (rescrape fallback, now blocked); accordion isolation still fails on that panel. Needs a look.
+Other dioceses, still failing with a this-week file seen: kilmovee (recipe picks a 2019 GDPR form), clones
+(timeout), malinparish, parishofclaudy (.docx), bellaghyparish (permanent page 29/11, dated 6-Dec PDF exists) —
+recipe-level. False *ok* spotted: glenariffeparish (Oct file), moyraverty (June Mass schedule) — the book keeps them
+out but status says ok. Book rebuilds dispatched 02:30 for 11 dioceses — check the live pages.
+
 ### 07/12/2026 02:00 — arrival days, mid-week pickups, 2–3-week-stale audit (Frank)
 
 - **Late pickup now runs Tue–Fri 09:30 + 15:30** (was Sun evening + Mon only). The scanner already ran 4x daily;
