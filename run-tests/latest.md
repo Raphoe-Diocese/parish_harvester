@@ -1,10 +1,10 @@
-# Run tests — run 47858408161
+# Run tests — run 47859747098
 
-- Title: Handover log: DKIM on for parishpress.ie; Frank's Gmail steps
-- Event: push · branch main · commit b7083921
-- Started: 2026-12-07T15:47:38Z · updated: 2026-12-07T15:50:16Z
+- Title: Handover log: Gmail filter, send-as and Apps Script updated for paris…
+- Event: push · branch main · commit b2012fa0
+- Started: 2026-12-07T15:54:14Z · updated: 2026-12-07T15:56:47Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47858408161
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47859747098
 
 ## Jobs
 
