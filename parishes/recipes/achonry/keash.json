@@ -12,7 +12,16 @@
   "total_timeout_s": 180,
   "recorded_date": "2026-12-07",
   "example_url": "https://www.keashparish.ie/wp-content/uploads/2026/09/Twenty-Sixth-Sunday-in-Ordinary-time-Year-A.doc",
-  "steps": [],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://www.keashparish.ie/newsletters/"
+    },
+    {
+      "action": "download",
+      "url_pattern": "*.doc"
+    }
+  ],
   "operator_notes": [
     "07/12/2026 (Frank's note, Claude): newsletters page lists each week's Word .doc newest first (2026/12/Second-Sunday-of-Advent-Year-B-1.doc). Unpinned from the September 'Twenty-Sixth Sunday' .doc; the harvest converts .doc to PDF and reads the printed date.",
     "27/09/2026: https://www.keashparish.ie/2026/09/26/newsletter-27th-september-2026/ has Word file Twenty-Sixth-Sunday-in-Ordinary-time-Year-A.doc (HTTP 200, application/msword). LibreOffice converts .doc.",
