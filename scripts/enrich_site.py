@@ -626,12 +626,24 @@ def _set_head(page_html: str, title: str, description: str, url: str) -> str:
     return page_html
 
 
+def _share_version() -> str:
+    import hashlib
+    try:
+        return hashlib.sha1((Path(__file__).resolve().parent.parent / "docs" / "assets" / "share.js").read_bytes()).hexdigest()[:8]
+    except OSError:
+        return "1"
+
+
+_SHARE_VERSION = _share_version()
+
+
 def _add_share(page_html: str) -> str:
     if "/assets/share.js" in page_html:
         return page_html
     return re.sub(
         r"</body\s*>",
-        lambda m: '<script src="/assets/share.js" defer></script>\n' + m.group(0),
+        # ?v= changes with share.js so phones fetch the new button, not a cached old one.
+        lambda m: f'<script src="/assets/share.js?v={_SHARE_VERSION}" defer></script>\n' + m.group(0),
         page_html,
         count=1,
         flags=re.I,
