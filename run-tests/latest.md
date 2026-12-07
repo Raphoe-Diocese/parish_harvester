@@ -1,15 +1,15 @@
-# Run tests — run 47732686972
+# Run tests — run 47732999005
 
-- Title: fetch-check: links for Carrick, Newtown Killea, Kilbarron [07/12 Raphoe]
-- Event: push · branch main · commit bab66b41
-- Started: 2026-12-07T02:00:43Z · updated: 2026-12-07T02:03:39Z
+- Title: fetch-check: grep Carrick newsletter page dates [07/12 Raphoe]
+- Event: push · branch main · commit b0103711
+- Started: 2026-12-07T02:03:29Z · updated: 2026-12-07T02:04:44Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47732686972
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47732999005
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
