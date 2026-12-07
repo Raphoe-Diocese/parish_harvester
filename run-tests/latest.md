@@ -1,10 +1,10 @@
-# Run tests — run 47889663577
+# Run tests — run 47889989965
 
-- Title: fetch-check: limerick cathedral homepage grep
-- Event: push · branch main · commit 11bb49f8
-- Started: 2026-12-07T18:21:30Z · updated: 2026-12-07T18:23:29Z
+- Title: fetch-check: limerick cathedral newsletter hrefs
+- Event: push · branch main · commit 440fa0a8
+- Started: 2026-12-07T18:23:10Z · updated: 2026-12-07T18:25:00Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47889663577
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47889989965
 
 ## Jobs
 
