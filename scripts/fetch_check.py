@@ -201,6 +201,19 @@ def main() -> int:
             for h in hits[:400]:
                 print(f"- {h}")
         return 0
+    m_raw = re.search(r"^mode:\s*raw\s+(.+)$", text, re.M)
+    if m_raw:
+        # Raw HTML (tags kept) around each match — for working out a page's
+        # markup, e.g. which element holds an accordion panel (07/12/2026).
+        pat = re.compile(m_raw.group(1).strip(), re.I)
+        for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
+            body, _k, _f = probe.fetch(url, probe.MAX_HTML * 40)
+            raw = (body or b"").decode("utf-8", "replace")
+            hits = list(pat.finditer(raw))
+            print(f"### {url} — {len(raw)} chars, {len(hits)} matches")
+            for m in hits[:12]:
+                print("----\n" + raw[max(0, m.start() - 700): m.end() + 900])
+        return 0
     if re.search(r"^mode:\s*json\s*$", text, re.M):
         for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
             body, kind, _f = probe.fetch(url, probe.MAX_HTML * 10)
