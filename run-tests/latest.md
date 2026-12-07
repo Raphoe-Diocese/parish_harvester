@@ -1,15 +1,15 @@
-# Run tests — run 47911197960
+# Run tests — run 47911692949
 
-- Title: fetch-check: links on stale/missing parish sites
-- Event: push · branch main · commit 6928249f
-- Started: 2026-12-07T20:25:22Z · updated: 2026-12-07T20:28:00Z
+- Title: Diocese pages: Christmas and What's on lines below the photo, above t…
+- Event: push · branch main · commit 515f6875
+- Started: 2026-12-07T20:27:55Z · updated: 2026-12-07T20:29:39Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47911197960
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47911692949
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
