@@ -1,10 +1,10 @@
-# Run tests — run 47947757586
+# Run tests — run 47948285135
 
-- Title: pdf_tidy: use pypdf (no pikepdf dependency) so CI tests import
-- Event: push · branch main · commit 1c8552c8
-- Started: 2026-12-07T23:47:37Z · updated: 2026-12-07T23:50:11Z
+- Title: Docs: deploy nudge for Blaris fix
+- Event: push · branch main · commit 1c158c48
+- Started: 2026-12-07T23:51:01Z · updated: 2026-12-07T23:53:30Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47947757586
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47948285135
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47947757586) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47948285135) for details.
