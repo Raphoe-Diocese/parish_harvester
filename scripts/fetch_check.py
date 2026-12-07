@@ -125,6 +125,8 @@ def _describe_saved_file(path: Path, target, url: str) -> list[str]:
         return out
     pages = read_pdf_page_texts(path, max_pages=4)
     out.append(f"- pages read {len(pages)}; url date {extract_bulletin_date(url)}")
+    from harvester.bulletin_freshness import pdf_date_before_harvest_week
+    out.append(f"- book check (pdf_date_before_harvest_week): {pdf_date_before_harvest_week(path, target)}")
     printed, way = saved_bulletin_issue_date(path, target=target, url=url)
     out.append(f"- printed issue date {printed} ({way or 'none'}); covers target Sunday: "
                f"{_issue_schedule_covers_target_sunday(path, target, printed or target)}")
