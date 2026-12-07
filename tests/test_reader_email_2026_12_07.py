@@ -45,7 +45,8 @@ def test_signup_box_matches_the_sending_list(tmp_path):
     box = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(box)
     for key in box.SIGNUP_DIOCESES:
-        assert f"  {key}: {{ name:" in GS, key
+        import re
+        assert re.search(rf"\n  {key}: {{\s*\n?\s*name:", GS), key
     page = tmp_path / "dioceses" / "raphoe" / "index.html"
     page.parent.mkdir(parents=True)
     page.write_text("<html><body><header class=\"header\">x</header><main></main></body></html>")
