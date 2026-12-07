@@ -2833,6 +2833,10 @@ def _score_http_scrape_pdf_hrefs(
             # Joomla /news/routedownload/*.html is a redirect/thank-you page
             # whose matching /news/download/*.html serves real PDF bytes.
             or ("/routedownload/" in path and path.endswith(".html"))
+            # Limerick Cathedral (Murasaki CMS) "Current Newsletter" link:
+            # /index.cfm/_api/render/file/?fileID=... serves the PDF and the
+            # fileID changes weekly (found 07/12/2026).
+            or "/_api/render/file" in path
         )
         # Mayo.ie sometimes posts this Sunday as .jpg while older weeks stay .pdf
         # (Balla-Belcarra 25-10-2026.jpg vs 18-10-2026.pdf — proved 29/10/2026).
