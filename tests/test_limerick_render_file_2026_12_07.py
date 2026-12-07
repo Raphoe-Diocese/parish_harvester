@@ -24,3 +24,18 @@ def test_current_issue_label_is_strict():
     from harvester.replay import _is_current_issue_label as f
     assert f("Current Newsletter") and f("This week's bulletin") and f("Latest Parish Newsletter")
     assert not f("Newsletter") and not f("Current Newsletter archive 2019")
+
+
+def test_current_weekly_bulletin_label_carrick():
+    from harvester.replay import _is_current_issue_label as f
+    assert f("Current Weekly Bulletin") and not f("Mass Times")
+
+
+def test_wix_flipbook_file_title_dates_hashed_pdf():
+    from harvester.replay import _extract_matching_href_texts
+    html = ('<pdf-flipbook widget-data="{&quot;fileUrl&quot;:&quot;https://x.usrfiles.com/ugd/a46a59_2ba8.pdf&quot;,'
+            '&quot;fileTitle&quot;:&quot;PDF Bulletin Sunday 6th December 2026.pdf&quot;,&quot;displayTemplate&quot;:1}">')
+    pairs = _extract_matching_href_texts(html, "https://www.holyrosaryparishbelfast.net/weekly-bulletin", ["ugd", "usrfiles"])
+    assert pairs and pairs[0][0].endswith("a46a59_2ba8.pdf") and "6th December 2026" in pairs[0][1]
+    scored = _score_http_scrape_pdf_hrefs([pairs[0][0]], date(2026, 12, 6), labels=dict(pairs))
+    assert scored and scored[0][0] == date(2026, 12, 6)

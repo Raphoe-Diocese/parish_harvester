@@ -2414,7 +2414,7 @@ class HarvestMissRecipeTests(unittest.TestCase):
             "down_and_connor/st-colmcilles.json": "Parish-Bulletin-25th-October-2026.pdf",
             # 14/09 trainer push pinned the -724x1024 thumbnail of this file.
             "down_and_connor/derriaghycatholicparish.json": "Derriaghy_Bulletin_6_Dec",
-            "down_and_connor/holyrosaryparishbelfast.json": "a46a59_3a22af7b525a4c7bb2b1b2f0a3c706b2.pdf",
+            # Holy Rosary 07/12/2026: pinned 6 Sept hash removed; the Wix flipbook fileUrl is scraped weekly.
         }
         for rel, needle in cases.items():
             recipe = json.loads((Path("parishes/recipes") / rel).read_text())

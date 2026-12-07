@@ -2569,6 +2569,14 @@ _DFLIP_SOURCE_ATTR_RE = re.compile(
 _DFLIP_SOURCE_JSON_RE = re.compile(
     r'"source"\s*:\s*"([^"]+?\.pdf(?:\?[^"]*)?)"', re.IGNORECASE
 )
+# Wix "pdf-flipbook" widget (Holy Rosary Belfast, 07/12/2026): the PDF is in a
+# widget-data JSON attribute as "fileUrl":"...pdf","fileTitle":"PDF Bulletin
+# Sunday 6th December 2026.pdf" -- the hashed file name carries no date, the
+# title does, so keep the title as the link text.
+_WIX_FLIPBOOK_RE = re.compile(
+    r'"fileUrl"\s*:\s*"([^"]+?\.pdf(?:\?[^"]*)?)"\s*,\s*"fileTitle"\s*:\s*"([^"]*)"',
+    re.IGNORECASE,
+)
 
 
 def _extract_matching_href_texts(
@@ -2642,6 +2650,14 @@ def _extract_matching_href_texts(
             continue
         seen.add(file_url)
         out.append((file_url, ""))
+    for raw, title in _WIX_FLIPBOOK_RE.findall(plain):
+        file_url = _listing_src_to_file_url(raw.replace("\\/", "/"), base_url)
+        if not file_url or not (_want(file_url) or _want(raw)):
+            continue
+        if file_url in seen:
+            continue
+        seen.add(file_url)
+        out.append((file_url, title))
     # WordPress Download Manager (Charleville, 05/12/2026): each newsletter is
     # a package card — title "6th December 2026", then a button whose
     # ?wpdmdl=<id> link sits in a data/onclick attribute, never an <a href>.
@@ -2796,7 +2812,7 @@ def _date_in_explicit_bulletin_range(label: str, target_date: date) -> bool:
 
 
 _CURRENT_ISSUE_LABEL_RE = re.compile(
-    r"^\s*(?:this\s+week'?s|current|latest)\s+(?:parish\s+)?(?:newsletter|bulletin)\s*$",
+    r"^\s*(?:this\s+week'?s|current|latest)\s+(?:parish\s+|weekly\s+)?(?:newsletter|bulletin)\s*$",
     re.IGNORECASE,
 )
 

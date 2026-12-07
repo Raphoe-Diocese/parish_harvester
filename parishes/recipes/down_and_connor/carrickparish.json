@@ -1,46 +1,28 @@
 {
-  "version": 1,
+  "version": 2,
   "parish_key": "carrickparish",
   "display_name": "Carrickfergus",
   "diocese": "down_and_connor",
   "start_url": "https://www.carrickparish.org/info",
+  "site_type": "http_scrape_newest_pdf",
+  "href_patterns": [
+    "_files/ugd"
+  ],
+  "playbook_type": "pdf_download_list",
+  "recorded_date": "2026-12-07",
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
   "steps": [
     {
-      "action": "click",
-      "selector": "a[href*=\"18d125_e29380ad624948a7b3dfdebf8a26fb4f.pdf\"]",
-      "href": "https://www.carrickparish.org/_files/ugd/18d125_e29380ad624948a7b3dfdebf8a26fb4f.pdf",
-      "text": "Mass Times from 17th August 2026 onwards",
-      "pick_strategy": "newest_dated",
-      "bulletin_position": "middle",
-      "fallback_selectors": [
-        "a[href$='.pdf']",
-        "a[href*='.pdf']",
-        "div#comp-msiw8hip > a"
-      ]
-    },
-    {
-      "action": "download",
-      "url": "https://www.carrickparish.org/_files/ugd/18d125_e29380ad624948a7b3dfdebf8a26fb4f.pdf"
+      "action": "goto",
+      "url": "https://www.carrickparish.org/info"
     }
   ],
-  "observed_load_ms": 20937375,
-  "timeout_ms": 300000,
-  "total_timeout_s": 900,
-  "navigation_wait_until": "commit",
-  "playbook_type": "wix_html",
-  "site_type": "html_text_bulletin",
   "operator_notes": [
-    "Bulletin text is on the web page — not a downloadable PDF file.",
-    "Use Save page as PDF on the newsletter article page.",
-    "Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs)."
+    "07/12/2026: /info has a 'Weekly bulletin' block with two Wix buttons: 'Mass Times' (a timetable PDF) and 'Current Weekly Bulletin' (the real issue, hashed _files/ugd name that changes weekly; 6 Dec issue = 18d125_5806c925...pdf, printed 6th Dec 2026). Also a monthly 'The Connection' magazine link. Old recipe clicked newest_dated and pinned the 'Mass Times from 17th August' PDF, so it was stuck on a timetable. The scraper now prefers the link labelled 'Current Weekly Bulletin' (replay._is_current_issue_label accepts 'weekly')."
   ],
   "do_not": [
-    "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-    "Do not stop at click-only — need print_to_pdf as the final step."
-  ],
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "middle"
-  },
-  "recorded_date": "2026-08-22"
+    "Do not pin a _files/ugd hash as start_url.",
+    "Do not harvest the 'Mass Times' or 'The Connection' PDFs as the weekly bulletin."
+  ]
 }
