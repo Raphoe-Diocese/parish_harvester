@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47919622045
+# Deploy Parish Press to GitHub Pages — run 47921738759
 
-- Title: Diocese hero pills: one-line Christmas pill, spacing, What's on at ph…
-- Event: push · branch main · commit b3120540
-- Started: 2026-12-07T21:09:25Z · updated: 2026-12-07T21:11:19Z
+- Title: Site header bar, new logo and wordmark, Find your parish box; remove …
+- Event: push · branch main · commit 3785c9ac
+- Started: 2026-12-07T21:20:21Z · updated: 2026-12-07T21:22:20Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47919622045
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47921738759
 
 ## Jobs
 
