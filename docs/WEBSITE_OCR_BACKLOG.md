@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Weekly-email sign-up box + /email/ page (Frank 2026-12-07)
+
+- [ ] 2026-12-07 · Raphoe page gets the sign-up box (deploy step `scripts/inject_signup_box.py`); `/email/` handles confirm/unsubscribe links. Check live: box under the photo on parishpress.ie/dioceses/raphoe/, phone width; /email/ shows the plain message without a link.
+
 ## Hero photos on diocese and parish pages (Frank 2026-12-07)
 
 - [x] 2026-12-07 · Cathedral photo + short text behind the title on every diocese page; parish pages show their own church when listed in `parishes/parish_hero_images.json`, else the diocese cathedral. Credit line on the photo (CC licences). Generator: `render_bulletin_viewer_shell(hero_*)` via `harvester/hero_images.py`; existing pages via deploy step `scripts/inject_page_heroes.py` (run 47865240495: 26 diocese + 640 parish pages; Pages upload then failed on GitHub's side, redeployed as run 47865762347). **Live-proved 07/12/2026 16:30** on parishpress.ie/dioceses/raphoe/ and /parishes/raphoe/annagryparish.html (phone width): photo, text and credit show. Next: parish church photos in parishes/parish_hero_images.json (helper, Raphoe first).
