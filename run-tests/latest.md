@@ -1,15 +1,15 @@
-# Run tests — run 47873553663
+# Run tests — run 47873789805
 
-- Title: Hero full width with sign-up button; photo credit moved to the page f…
-- Event: push · branch main · commit c89937c8
-- Started: 2026-12-07T17:01:07Z · updated: 2026-12-07T17:02:25Z
+- Title: Hero: 'Read the text version' button on the photo
+- Event: push · branch main · commit 04c80281
+- Started: 2026-12-07T17:02:15Z · updated: 2026-12-07T17:03:32Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47873553663
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47873789805
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
