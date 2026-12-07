@@ -405,6 +405,15 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 18:50 — Claude: stale parishes (helper #3 checked) + Limerick Cathedral engine fix
+
+- Fixed and replay-proved for 06/12: Ballinlough (slug patterns), Tralee St Brendan's (parish's own page), Dromod (Kerry diocese card; 6/12 not posted yet).
+- Limerick Cathedral: recipe now scrapes the homepage. Engine: `/_api/render/file` links count as documents, and an undated link
+  whose text is "Current Newsletter"/"Latest Bulletin"/"This week's bulletin" counts as this Sunday (dated filenames still win).
+  Replay proved: picked fileID F47CF16E…, 1,670,345 bytes.
+- Aclare (MCN 607) and Kentstown (MCN 628) NOT added: same file as Tourlestrane and Beauparc. Not separate parishes.
+- Kinsale: truly not posted since 15/11. St Malachy's Belfast: evergreen bulletin.pdf, last updated 21/11, 7 pages vs cap 4 — left alone.
+
 ### 07/12/2026 18:15 — Claude: weekly email switched ON; sign-up on all dioceses; back link on the photo
 
 - **Reader sending is ON** (turnSendingOn, Frank's yes 18:09). First weekly email **Sunday 13/12/2026, 17:00 Irish time**

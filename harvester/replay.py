@@ -2862,14 +2862,15 @@ def _score_http_scrape_pdf_hrefs(
         # while storing the PDF under an opaque or misleading name.
         if labels and _date_in_explicit_bulletin_range(labels.get(href, ""), target_date):
             found = target_date
-        elif labels and _is_current_issue_label(labels.get(href, "")):
-            # Limerick Cathedral header link "Current Newsletter" (07/12/2026):
-            # the site itself says this undated file is the live issue.
-            found = target_date
         else:
             found = _http_scrape_item_date(href, target_date)
             if not found and labels:
                 found = _http_scrape_item_date(labels.get(href, ""), target_date)
+            # Limerick Cathedral header link "Current Newsletter" (07/12/2026):
+            # the site itself says this undated file is the live issue. Only
+            # for undated hrefs: a dated filename still wins (Kilbroney).
+            if not found and labels and _is_current_issue_label(labels.get(href, "")):
+                found = target_date
         # A changed *undated* address only stands in for this Sunday when it is
         # a document. Templeogue / Mullagh (04/12/2026): favicon.webp and
         # favicon.jpg differed from last week's diocese-page URL, scored as
