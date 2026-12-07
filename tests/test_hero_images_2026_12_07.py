@@ -41,7 +41,9 @@ def test_photo_shows_with_text_and_credit():
     assert 'class="header has-hero"' in head
     assert "background-image:url(" in head
     assert "This week&#x27;s newsletter" in head
-    assert "St Eunan&#x27;s — Photo: A / Wikimedia Commons / CC BY-SA 4.0" in head
+    credit = "St Eunan&#x27;s — Photo: A / Wikimedia Commons / CC BY-SA 4.0"
+    assert credit not in head, "credit is not on the photo"
+    assert credit in page.split("</main>")[-1] or credit in page[page.index("</header>"):], "credit at the foot"
 
 
 def test_photo_without_credit_or_odd_url_is_never_shown():
