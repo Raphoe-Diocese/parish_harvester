@@ -10,6 +10,8 @@ from __future__ import annotations
 import io
 import json
 import re
+import shutil
+import tempfile
 from datetime import date, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -342,6 +344,33 @@ def stitch_mega_pdf(
                         f"{fresh_heading.isoformat()} is this week's bulletin"
                     )
                 start_page = len(merger.pages) + 1
+                # Tidy the file: re-draw pages the in-browser viewer cannot
+                # show, drop blank/filler pages, flag advert pages (kept in
+                # the PDF, left out of the text version). See pdf_tidy.py.
+                tidy_report = None
+                advert_flags: list[bool] = []
+                tidy_tmp = None
+                try:
+                    from harvester import pdf_tidy
+
+                    tidy_tmp = Path(tempfile.mkstemp(suffix=".pdf", prefix=f"tidy_{parish_key}_")[1])
+                    tidy_report = pdf_tidy.tidy_pdf(pdf_path, tidy_tmp)
+                    if tidy_report is None:
+                        tidy_report = pdf_tidy.analyse(pdf_path)[0]
+                        tidy_report.changed = False
+                    for line in tidy_report.log_lines(parish_key):
+                        print(line)
+                    advert_set = set(tidy_report.advert)
+                    if tidy_report.changed:
+                        reader = pypdf.PdfReader(str(tidy_tmp))
+                        advert_flags = [i in advert_set for i in tidy_report.kept]
+                    else:
+                        advert_flags = [i in advert_set for i in range(len(reader.pages))]
+                except Exception as exc:
+                    print(f"    ⚠️  {parish_key}: tidy skipped ({type(exc).__name__}: {exc})")
+                    tidy_report = None
+                    advert_flags = []
+                advert_global: list[int] = []
                 # Salthill's own 29/11/2026 file was 1,680 pages: the same
                 # four pages repeated ~400 times. Every copy went into the
                 # mega PDF, the site download and OCR (≈14 min a run). A
@@ -401,6 +430,8 @@ def stitch_mega_pdf(
                     except Exception:
                         pass  # If we can't extract text, include the page to be safe
                     merger.add_page(page)
+                    if idx < len(advert_flags) and advert_flags[idx]:
+                        advert_global.append(len(merger.pages))
                 if repeated_pages:
                     print(f"    ✂️  {parish_key}: left out {repeated_pages} repeated page(s) (same text as an earlier page)")
                 end_page = len(merger.pages)
@@ -410,6 +441,28 @@ def stitch_mega_pdf(
                         "start_page": start_page,
                         "end_page": end_page,
                     }
+                    if advert_global:
+                        page_ranges[parish_key]["advert_pages"] = advert_global
+                    if tidy_report is not None and tidy_report.dropped:
+                        from harvester import pdf_tidy as _pt
+
+                        page_ranges[parish_key]["shortened_from"] = tidy_report.original_pages
+                        page_ranges[parish_key]["left_out"] = _pt.shortened_phrase(tidy_report.dropped_kinds)
+                        page_ranges[parish_key]["dropped_pages"] = [
+                            {"page": i + 1, "kind": k, "why": w} for i, k, w in tidy_report.dropped
+                        ]
+                        try:
+                            full_dir = output_path.with_name(output_path.stem + ".full")
+                            full_dir.mkdir(parents=True, exist_ok=True)
+                            shutil.copyfile(pdf_path, full_dir / f"{parish_key}.pdf")
+                            page_ranges[parish_key]["full_pdf"] = f"{full_dir.name}/{parish_key}.pdf"
+                        except OSError as exc:
+                            print(f"    ⚠️  Could not keep the full original for {parish_key}: {exc}")
+                if tidy_tmp is not None:
+                    try:
+                        tidy_tmp.unlink()
+                    except OSError:
+                        pass
                 real_count += 1
             except Exception as exc:
                 print(f"    ⚠️  Could not merge {parish_key}: {exc}")

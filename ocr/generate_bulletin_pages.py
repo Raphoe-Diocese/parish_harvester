@@ -3135,6 +3135,18 @@ def write_viewer_page(diocese: str, bulletin_date: str, pdf_path: Path, ocr_html
         from ocr.sparse_page_ocr import polish_ocr_html_from_pdf
 
         raw_ocr_fragment = polish_ocr_html_from_pdf(raw_ocr_fragment, pdf_path)
+        # Sponsor/advert pages stay in the PDF but are left out of the text
+        # version (and so out of search, What's on and the Christmas pages).
+        try:
+            from ocr.parish_pages import advert_pages_from_meta, load_mega_page_meta
+            from ocr.parish_splitter import drop_pages_from_fragment
+
+            advert_pages = advert_pages_from_meta(load_mega_page_meta(pdf_path))
+            if advert_pages:
+                raw_ocr_fragment = drop_pages_from_fragment(raw_ocr_fragment, advert_pages)
+                print(f"  📢 Text version: left out {len(advert_pages)} advert page(s): {sorted(advert_pages)}")
+        except Exception as exc:
+            print(f"  ⚠️  Advert-page filter skipped: {exc}")
     parish_links = parse_parish_links(config.evidence_path)
     ocr_plain_text = _fragment_to_plain_text(tighten_ocr_paragraphs(raw_ocr_fragment))
     ocr_fragment = prepare_ocr_fragment(diocese, raw_ocr_fragment, parish_links, bulletin_date=bulletin_date)

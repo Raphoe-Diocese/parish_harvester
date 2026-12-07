@@ -1,0 +1,306 @@
+"""Tidy one parish's newsletter PDF before it goes into the diocese mega PDF.
+
+Four jobs (Frank, 07/12/2026), all conservative, all logged:
+
+1. **Broken-in-browser pages.**  Blaris (Lisburn) uses Adobe-Japan1 CID fonts
+   (Kozuka) with no ToUnicode map.  The site's PDF.js is not given a CMap
+   folder, so it cannot load those fonts and draws the coloured boxes with no
+   text in them.  Pages that use such fonts are re-drawn as a 150 dpi image
+   with an invisible text layer on top, so they read the same everywhere.
+2. **Chaff.**  Blank or near-blank pages (>= 97% white AND < 30 characters)
+   are dropped.  Never page 1; never a page with a date, Mass times or more
+   than ~30 words.
+3. **Filler in long newsletters.**  Over 6 pages, pages that are clearly only
+   printed Mass texts/readings, colouring/puzzle sheets or copied reflections
+   are dropped.  Page 1 and every page with anything useful stay.  Adverts
+   stay in the PDF (parishes depend on sponsors).
+4. **Advert pages are flagged** so the text version (OCR) can leave them out.
+
+Nothing here ever raises into the harvest: callers get ``None`` back on any
+problem and use the original file.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+MAX_PAGES_BEFORE_FILLER_TRIM = 6
+BLANK_WHITE_FRACTION = 0.97
+BLANK_MAX_CHARS = 30
+BLANK_MAX_WORDS = 30
+FLATTEN_DPI = 150
+
+_MONTHS = (
+    r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|"
+    r"sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
+)
+_DATE_RE = re.compile(
+    rf"\b\d{{1,2}}\s*(?:st|nd|rd|th)?\s+(?:of\s+)?(?:{_MONTHS})\b|"
+    rf"\b(?:{_MONTHS})\s+\d{{1,2}}\b|\b\d{{1,2}}[/.]\d{{1,2}}[/.](?:\d{{2}}|\d{{4}})\b",
+    re.I,
+)
+_TIME_RE = re.compile(
+    r"\b\d{1,2}(?:[.:]\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)(?![a-z])|\b\d{1,2}\.\d{2}\b|\bnoon\b|o'clock",
+    re.I,
+)
+_USEFUL_RE = re.compile(
+    r"baptisms\b|baptism of|anniversar|deceased|recently died|funeral|rosary|confession|reconciliation|"
+    r"adoration|novena|parish office|parish priest|notices?\b|second collection|"
+    r"mass intentions|mass times|masses\b|christmas|\blent\b|raffle|lotto|"
+    r"meeting|pilgrimage|retreat|first communion",
+    re.I,
+)
+_LITURGY_MARKERS = (
+    "a reading from", "the word of the lord", "responsorial psalm", "gospel acclamation",
+    "the gospel of the lord", "prayer over the offerings", "eucharistic prayer", "lamb of god",
+    "i confess to almighty", "lord, have mercy", "glory to god", "holy, holy", "the lord be with you",
+    "let us pray", "introductory rites", "concluding rites", "communion antiphon", "entrance antiphon",
+    "prayer of the faithful", "the creed", "first reading", "second reading", "gospel reading",
+)
+_PUZZLE_MARKERS = (
+    "colour in", "colouring", "coloring", "word search", "wordsearch", "crossword", "puzzle",
+    "spot the difference", "join the dots", "kids' corner", "kids corner", "children's page",
+    "children’s page", "activity sheet", "maze",
+)
+_REFLECTION_MARKERS = (
+    "sunday reflection", "gospel reflection", "thought for the week", "weekly reflection",
+    "daily reflections", "a reflection on the gospel", "homily for", "reflection on the readings",
+)
+_ADVERT_MARKERS = (
+    "to advertise", "please support our advertisers", "support our advertisers", "sponsored by",
+    "our sponsors", "advertise with us", "advertising enquiries", "advertisers",
+)
+_BUSINESS_WORDS = re.compile(
+    r"\bltd\b|\blimited\b|funeral director|solicitor|insurance|plumb|electri|garage|"
+    r"pharmacy|opticians?|estate agent|builders?|auctioneer|taxi|hotel|restaurant|"
+    r"supermarket|bakery|butcher|accountant|dental|hair|www\.|\.com\b|\.ie\b|\.co\.uk",
+    re.I,
+)
+_PHONE_RE = re.compile(r"\b0\d{2,4}[\s-]?\d{3}[\s-]?\d{3,4}\b|\b0\d{3}[\s-]?\d{6,7}\b")
+
+# Adobe character collections whose CID fonts need a CMap resource in PDF.js.
+_CJK_ORDERINGS = {"Japan1", "GB1", "CNS1", "Korea1", "KR"}
+
+
+@dataclass
+class TidyReport:
+    original_pages: int
+    kept: list[int] = field(default_factory=list)  # original 0-based indexes, in order
+    dropped: list[tuple[int, str, str]] = field(default_factory=list)  # (idx, kind, why)
+    flattened: list[int] = field(default_factory=list)
+    advert: list[int] = field(default_factory=list)  # original 0-based indexes (kept pages)
+    changed: bool = False
+
+    @property
+    def dropped_kinds(self) -> set[str]:
+        return {k for _, k, _ in self.dropped}
+
+    def log_lines(self, parish: str) -> list[str]:
+        out = []
+        for idx, kind, why in self.dropped:
+            out.append(f"    ✂️  {parish}: dropped page {idx + 1} of {self.original_pages} ({kind}: {why})")
+        if self.flattened:
+            pages = ", ".join(str(i + 1) for i in self.flattened)
+            out.append(
+                f"    🖼️  {parish}: re-drew page(s) {pages} as images (fonts the in-browser viewer cannot show)"
+            )
+        if self.advert:
+            pages = ", ".join(str(i + 1) for i in self.advert)
+            out.append(f"    📢 {parish}: advert page(s) {pages} kept in PDF, left out of the text version")
+        return out
+
+
+def _words(text: str) -> int:
+    return len(re.findall(r"[^\W\d_]{2,}", text or ""))
+
+
+def has_useful_signal(text: str) -> bool:
+    """A date, a time, or a parish-notice word: such a page is never dropped."""
+    return bool(_DATE_RE.search(text) or _TIME_RE.search(text) or _USEFUL_RE.search(text))
+
+
+def is_liturgy_filler(text: str) -> bool:
+    """Printed Mass texts / readings, puzzles or copied reflections - nothing local."""
+    low = (text or "").lower()
+    if has_useful_signal(_strip_liturgy_noise(text)):
+        return False
+    liturgy = sum(1 for m in _LITURGY_MARKERS if m in low)
+    if liturgy >= 2:
+        return True
+    if any(m in low for m in _PUZZLE_MARKERS) and _words(text) < 250:
+        return True
+    return any(m in low for m in _REFLECTION_MARKERS) and liturgy >= 1
+
+
+def _strip_liturgy_noise(text: str) -> str:
+    """Remove words that are normal inside printed liturgy so they do not look like notices."""
+    t = re.sub(r"(?i)\bmass(?:es)?\b|\bchristmas\b|\bnotices?\b|\bbaptism\b|\bbaptist\b|\bconfession\b|\bconfess\b|\badoration\b", " ", text or "")
+    # Scripture references like 3:8-14 or 40:1-5 are not times; the time rule needs am/pm
+    # or a dotted time, so nothing else to strip.
+    return t
+
+
+def is_advert_page(text: str, n_images: int = 0) -> bool:
+    """Conservative: sponsor/advert pages only, never a page with Mass times, dates or notices."""
+    low = (text or "").lower()
+    if has_useful_signal(text):
+        # An ad page can carry a phone number "0.." but never a Mass time or date; the helper
+        # above treats a dotted time like 028.9267 loosely, so re-check on text w/o phones.
+        stripped = _PHONE_RE.sub(" ", text)
+        if _DATE_RE.search(stripped) or re.search(r"\b\d{1,2}(?:[.:]\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)\b", stripped, re.I):
+            return False
+        if re.search(r"(?i)baptis|anniversar|deceased|rosary|confession|adoration|parish office|"
+                     r"mass intentions|mass times|\bmasses\b|second collection|notices", stripped):
+            return False
+    words = _words(text)
+    marker = any(m in low for m in _ADVERT_MARKERS)
+    phones = len(_PHONE_RE.findall(text))
+    biz = len(_BUSINESS_WORDS.findall(text))
+    if marker and words < 150:
+        return True
+    if phones >= 4 and biz >= 3 and words < 400:
+        return True
+    if n_images >= 8 and words < 40 and (phones >= 1 or biz >= 1 or marker):
+        return True
+    return False
+
+
+def needs_flatten_fonts(doc_path: Path) -> set[int]:
+    """0-based pages that use CJK-collection CID fonts without ToUnicode (PDF.js cannot load them)."""
+    import pikepdf
+
+    bad: set[int] = set()
+    with pikepdf.open(str(doc_path)) as pdf:
+        for idx, page in enumerate(pdf.pages):
+            try:
+                fonts = page.Resources.get("/Font", None)
+                if fonts is None:
+                    continue
+                for _, font in fonts.items():
+                    if font.get("/Subtype") != "/Type0" or "/ToUnicode" in font:
+                        continue
+                    desc = font.get("/DescendantFonts")
+                    if not desc:
+                        continue
+                    info = desc[0].get("/CIDSystemInfo")
+                    if info is not None and str(info.get("/Ordering", "")) in _CJK_ORDERINGS:
+                        bad.add(idx)
+                        break
+            except Exception:
+                continue
+    return bad
+
+
+def _white_fraction(page) -> float:
+    import pymupdf
+
+    pix = page.get_pixmap(dpi=36, colorspace=pymupdf.csGRAY)
+    samples = pix.samples
+    if not samples:
+        return 1.0
+    white = sum(1 for b in samples if b >= 245)
+    return white / len(samples)
+
+
+def _flatten_page(out, src_page) -> None:
+    import pymupdf
+
+    rect = src_page.rect
+    words = src_page.get_text("words")
+    pix = src_page.get_pixmap(dpi=FLATTEN_DPI, alpha=False)
+    new = out.new_page(width=rect.width, height=rect.height)
+    new.insert_image(new.rect, stream=pix.tobytes("jpg", jpg_quality=82))
+    for x0, y0, x1, y1, word, *_ in words:
+        try:
+            size = max(4.0, (y1 - y0) * 0.8)
+            new.insert_text((x0, y1 - (y1 - y0) * 0.2), word, fontsize=size, render_mode=3)
+        except Exception:
+            continue
+
+
+def analyse(src: Path) -> tuple[TidyReport, set[int]]:
+    """Decide what to drop / flatten / flag. Returns (report, flatten_set)."""
+    import pymupdf
+
+    doc = pymupdf.open(str(src))
+    try:
+        n = len(doc)
+        rep = TidyReport(original_pages=n)
+        texts = [doc[i].get_text() for i in range(n)]
+        images = [len(doc[i].get_images()) for i in range(n)]
+        long_issue = n > MAX_PAGES_BEFORE_FILLER_TRIM
+        seen: set[str] = set()
+        for i in range(n):
+            text = texts[i]
+            meaningful = re.sub(r"[\s\W_]+", "", text)
+            if i > 0:
+                if (
+                    len(meaningful) < BLANK_MAX_CHARS
+                    and _words(text) <= BLANK_MAX_WORDS
+                    and not has_useful_signal(text)
+                    and _white_fraction(doc[i]) >= BLANK_WHITE_FRACTION
+                ):
+                    rep.dropped.append((i, "blank", f"{_white_fraction(doc[i]):.0%} white, {len(meaningful)} characters"))
+                    continue
+                norm = re.sub(r"\s+", " ", text).strip().lower()
+                if len(norm) >= 400 and norm in seen:
+                    rep.dropped.append((i, "duplicate", "same text as an earlier page"))
+                    continue
+                seen.add(norm)
+                if long_issue and is_liturgy_filler(text) and not is_advert_page(text, images[i]):
+                    rep.dropped.append((i, "filler", "printed readings/prayers, puzzle or copied reflection"))
+                    continue
+            rep.kept.append(i)
+            if i > 0 and is_advert_page(text, images[i]):
+                rep.advert.append(i)
+        flat = needs_flatten_fonts(src) & set(rep.kept)
+        rep.flattened = sorted(flat)
+        rep.changed = bool(rep.dropped or flat)
+        return rep, flat
+    finally:
+        doc.close()
+
+
+def tidy_pdf(src: Path, dst: Path) -> TidyReport | None:
+    """Write the tidied copy of *src* to *dst*.
+
+    Returns the report (``changed`` False means *dst* was not written and the
+    original should be used as-is), or None if anything went wrong.
+    """
+    import pymupdf
+
+    try:
+        rep, flat = analyse(Path(src))
+        if not rep.changed or not rep.kept:
+            rep.changed = False
+            return rep
+        doc = pymupdf.open(str(src))
+        out = pymupdf.open()
+        try:
+            for i in rep.kept:
+                if i in flat:
+                    _flatten_page(out, doc[i])
+                else:
+                    out.insert_pdf(doc, from_page=i, to_page=i)
+            out.save(str(dst), garbage=3, deflate=True)
+        finally:
+            out.close()
+            doc.close()
+        return rep
+    except Exception as exc:  # never break a harvest over tidying
+        print(f"    ⚠️  PDF tidy skipped ({type(exc).__name__}: {exc})")
+        return None
+
+
+def shortened_phrase(kinds: set[str]) -> str:
+    """Reader-facing words for what was left out."""
+    parts = []
+    if "filler" in kinds:
+        parts.append("readings and articles")
+    if "blank" in kinds:
+        parts.append("blank pages")
+    if "duplicate" in kinds:
+        parts.append("repeated pages")
+    return " and ".join(parts) if parts else "extra pages"

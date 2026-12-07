@@ -84,6 +84,7 @@ HARVEST_INPUT_ALIASES: dict[str, str] = {
 
 # One A–Z name for the canonical parish (includes the alias in brackets).
 COMBINED_DISPLAY_NAMES: dict[str, str] = {
+    "parishoflisburn": "Blaris (Lisburn)",
     "drumholm-parish": "Drumholm (Ballintra)",
     "drive-1kna8f6t54": "Gartan/Termon (Kilmacrenan)",
     "ballycastleparish": "Ballycastle (Armoy & Ballintoy)",

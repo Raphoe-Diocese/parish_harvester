@@ -33,6 +33,7 @@ _SLUG_OVERRIDES: dict[str, str] = {
     "kincasslagh": "Kincasslagh",
     "ardara": "Ardara",
     "carrigart": "Mevagh",
+    "parishoflisburn": "Blaris (Lisburn)",
     "drive-1kna8f6t54": "Gartan/Termon (Kilmacrenan)",
     "drive-14alaxt4mv": "Glenties",
     "drive-1m6sogz3de": "Irish Martyrs",

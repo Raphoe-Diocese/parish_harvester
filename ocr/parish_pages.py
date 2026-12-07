@@ -286,6 +286,49 @@ def load_mega_page_index(pdf_path: Path | None) -> dict[str, tuple[int, int]]:
     return out
 
 
+def load_mega_page_meta(pdf_path: Path | None) -> dict[str, dict]:
+    """Raw per-parish rows of the stitcher ``*.pages.json`` (advert pages, shortened info)."""
+    if not pdf_path:
+        return {}
+    for candidate in _page_index_candidates(Path(pdf_path)):
+        if candidate.exists():
+            try:
+                data = json.loads(candidate.read_text(encoding="utf-8"))
+            except Exception:
+                return {}
+            rows = data.get("parishes")
+            return {str(k): v for k, v in rows.items() if isinstance(v, dict)} if isinstance(rows, dict) else {}
+    return {}
+
+
+def advert_pages_from_meta(meta: dict[str, dict]) -> set[int]:
+    """All mega-PDF page numbers (1-indexed) the stitcher flagged as sponsor/advert pages."""
+    out: set[int] = set()
+    for row in meta.values():
+        for n in row.get("advert_pages") or []:
+            try:
+                out.add(int(n))
+            except (TypeError, ValueError):
+                continue
+    return out
+
+
+def add_shortened_note(page_html: str, shortened_from: int, left_out: str, full_href: str) -> str:
+    """One visible line under the meta line: nothing is hidden from readers."""
+    if not shortened_from or not full_href or "shortened-note" in page_html:
+        return page_html
+    note = (
+        '<p class="shortened-note">Shortened from '
+        f"{int(shortened_from)} pages: {html.escape(left_out or 'extra pages')} left out \u2014 "
+        f'full newsletter: <a href="{html.escape(full_href)}" target="_blank" rel="noopener">'
+        "original PDF</a></p>"
+    )
+    match = re.search(r'<p class="meta">.*?</p>', page_html, re.DOTALL)
+    if not match:
+        return page_html
+    return page_html[: match.end()] + "\n      " + note + page_html[match.end():]
+
+
 def write_missing_slice_pdf(parish_name: str, reason: str) -> bytes:
     """A real one-page PDF explaining why this parish could not be sliced."""
     buf = io.BytesIO()
@@ -507,6 +550,7 @@ def write_parish_pages_for_diocese(
 
     entries = [(p.key, p.display_name) for p in parishes]
     page_index = load_mega_page_index(pdf_path)
+    page_meta = load_mega_page_meta(pdf_path)
     if page_index:
         html_chunks = split_ocr_html_by_page_ranges(raw_ocr_fragment, page_index)
         for key, (start, end) in page_index.items():
@@ -576,6 +620,13 @@ def write_parish_pages_for_diocese(
                 embedded_html = ocr_html_from_embedded_pdf(slice_pdf)
 
             if embedded_html:
+                # Sponsor/advert pages stay in the PDF but not in the text.
+                meta_row = page_meta.get(parish.key) or {}
+                if start_page and meta_row.get("advert_pages"):
+                    from ocr.parish_splitter import drop_pages_from_fragment
+
+                    local = {int(n) - int(start_page) + 1 for n in meta_row["advert_pages"]}
+                    embedded_html = drop_pages_from_fragment(embedded_html, local)
                 ocr_fragment = embedded_html
             elif chunk and chunk.html.strip():
                 ocr_fragment = chunk.html
@@ -682,6 +733,19 @@ def write_parish_pages_for_diocese(
             )
             if stale_issue:
                 page_html = detach_parish_pdf(page_html)
+            else:
+                meta_row = page_meta.get(parish.key) or {}
+                full_rel = str(meta_row.get("full_pdf") or "")
+                full_src = (Path(pdf_path).parent / full_rel) if full_rel else None
+                if meta_row.get("shortened_from") and full_src and full_src.exists() and pdf_href:
+                    full_out = out_root / f"{parish.key}-full.pdf"
+                    full_out.write_bytes(full_src.read_bytes())
+                    page_html = add_shortened_note(
+                        page_html,
+                        int(meta_row["shortened_from"]),
+                        str(meta_row.get("left_out") or ""),
+                        full_out.name,
+                    )
             _write_text(out_root / viewer_filename, page_html)
             pdf_page = render_pdf_standalone_page(
                 parish_config,

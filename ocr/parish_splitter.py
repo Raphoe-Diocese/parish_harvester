@@ -233,6 +233,27 @@ _PAGE_LABEL_RE = re.compile(
     re.IGNORECASE,
 )
 _PAGE_PLAIN_RE = re.compile(r"^Page\s+(\d+)\s*$", re.IGNORECASE)
+
+
+def drop_pages_from_fragment(fragment: str, pages: set[int] | frozenset[int]) -> str:
+    """Remove the OCR text of the given 1-indexed pages from a raw OCR fragment.
+
+    Used to keep sponsor/advert pages out of the text version (they stay in the
+    PDF).  A page runs from its "Page N" label to the next label.  Text before
+    the first label is never touched, and an unchanged fragment is returned
+    as-is when no page matches.
+    """
+    if not fragment or not pages:
+        return fragment
+    labels = [(m.start(), int(m.group(1))) for m in _PAGE_LABEL_RE.finditer(fragment)]
+    if not labels:
+        return fragment
+    out: list[str] = [fragment[: labels[0][0]]]
+    for i, (start, num) in enumerate(labels):
+        end = labels[i + 1][0] if i + 1 < len(labels) else len(fragment)
+        if num not in pages:
+            out.append(fragment[start:end])
+    return "".join(out)
 _HTML_BLOCK_RE = re.compile(
     r'(?P<heading><h[1-6]\b[^>]*>.*?</h[1-6]>)'
     r'|(?P<hr><hr\s*/?>)'
