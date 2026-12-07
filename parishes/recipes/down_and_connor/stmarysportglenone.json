@@ -6,35 +6,35 @@
   "start_url": "https://stmarysportglenone.org/?page_id=98",
   "steps": [
     {
-      "action": "goto",
-      "url": "https://stmarysportglenone.org/?page_id=98"
-    },
-    {
       "action": "click",
       "selector": "a.mod_downloadlink[href*='/download/9/Bulletins/']",
       "pick_strategy": "first_match",
       "bulletin_position": "top"
     }
   ],
-  "observed_load_ms": 12324.39990234375,
+  "observed_load_ms": 7584.60009765625,
   "timeout_ms": 55000,
   "total_timeout_s": 190,
   "playbook_type": "weekly_bulletin_download",
   "site_type": "joomla_dropfiles",
   "operator_notes": [
-    "07/12/2026 (Claude, Frank's note): GitHub reaches the page again (no 403). Newest bulletin is listed FIRST (ids 125, 124, 123…); names are liturgical (no date), files are Word .docx — the harvester converts them and the freshness check reads the printed date. Unpinned from item 112 (20th Sunday, August).",
-    "Newest on 07/12/2026: 125 Solemnity of Christ the King (22/11). Nothing posted for 29/11 or 06/12.",
     "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx.",
-    "Click the cloud on this Sunday's row — harvester converts docx → PDF automatically.",
+    "Or homepage /Newsletters/NNN/ rows — newest is usually at the top (Banagher 25 Oct id 406).",
+    "Click newest_dated at the top. Do not pin a June id at the bottom.",
+    "If the pretty /files/… URL is hotlink-blocked, replay retries task=frontfile.download.",
     "Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host."
   ],
   "do_not": [
     "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
     "Do not use Pick bulletin image — this is a file download site.",
-    "Never pin one download id/href — the list's first row is this week's."
+    "Do not set bulletin_position bottom when newest Newsletter is at the top."
   ],
   "recorded_date": "2026-12-07",
   "href_patterns": [
     "/download/9/Bulletins/"
-  ]
+  ],
+  "bulletin_layout": {
+    "strategy": "first_match",
+    "position": "top"
+  }
 }
