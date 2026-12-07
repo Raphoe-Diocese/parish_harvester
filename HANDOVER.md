@@ -405,6 +405,16 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 17:20 — Claude: hero v2, Christmas line per diocese, email tweaks
+
+- Hero photo full width with "Read the text version" and (Raphoe) "Get the Raphoe newsletters by email every Sunday"
+  buttons; licence credit moved to the page foot (Frank didn't want it on the photo). Weekly email now shows the cathedral.
+- Each diocese page has the home page's Christmas line linking to /christmas/<diocese>/ (`enrich_site._add_diocese_banners`).
+- Reader email: Frank set the **first weekly send for Sunday 13/12/2026, 17:00**, every Sunday after. The relaunch email
+  should go before the 13th — waiting for Frank's "send it" (then: date in sendRelaunch, turnSendingOn, sendRelaunch).
+- **Deploy gotcha:** "Deploy to GitHub Pages" sometimes fails with "No artifacts named github-pages" when two deploys run
+  close together — not our code. A fresh push to docs/ (e.g. a backlog line) redeploys fine.
+
 ### 07/12/2026 16:45 — Claude: hero photos live; weekly reader email built (not switched on)
 
 - **Hero photos live** (5632b69, 16edffe): diocese pages show their cathedral (licensed homepage slide photos, now in
