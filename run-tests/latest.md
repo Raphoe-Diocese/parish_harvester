@@ -1,15 +1,15 @@
-# Run tests — run 47732999005
+# Run tests — run 47733127722
 
-- Title: fetch-check: grep Carrick newsletter page dates [07/12 Raphoe]
-- Event: push · branch main · commit b0103711
-- Started: 2026-12-07T02:03:29Z · updated: 2026-12-07T02:04:44Z
+- Title: False "missing" fixes (Raphoe 06/12): range dates, re-judging without…
+- Event: push · branch main · commit 3fa10a18
+- Started: 2026-12-07T02:04:40Z · updated: 2026-12-07T02:06:56Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47732999005
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47733127722
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
