@@ -10,7 +10,7 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 ## Sign-up box on every diocese page (Frank 2026-12-07 17:45)
 
-- [ ] 2026-12-07 · Box on all 26 diocese pages (was Raphoe only); yellow button on the photo removed (Frank: "horrible"). Readers.gs READER_DIOCESES has all 26 (web app must be redeployed). Check Achonry + Cashel & Emly live.
+- [x] 2026-12-07 · **Live-proved 17:55** (Achonry + Cashel & Emly show the box, no yellow button; web app Version 4; test sign-up on Achonry sent the confirm email). Box on all 26 diocese pages (was Raphoe only); yellow button on the photo removed (Frank: "horrible"). Readers.gs READER_DIOCESES has all 26 (web app must be redeployed). Check Achonry + Cashel & Emly live.
 
 ## Christmas table: spaced OCR times (Frank 2026-12-07)
 
