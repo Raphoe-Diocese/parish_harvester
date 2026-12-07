@@ -1,10 +1,10 @@
-# Run tests — run 47910789234
+# Run tests — run 47911197960
 
-- Title: fetch-check: pdftext on replay-ok stale recipes
-- Event: push · branch main · commit bbe56a9c
-- Started: 2026-12-07T20:23:18Z · updated: 2026-12-07T20:25:38Z
+- Title: fetch-check: links on stale/missing parish sites
+- Event: push · branch main · commit 6928249f
+- Started: 2026-12-07T20:25:22Z · updated: 2026-12-07T20:28:00Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47910789234
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47911197960
 
 ## Jobs
 
