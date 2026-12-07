@@ -1,15 +1,15 @@
-# Run tests — run 47731493130
+# Run tests — run 47731681358
 
-- Title: fetch-check: wp-media for Kinsale, Dromod, St Malachy's, Ballinlough …
-- Event: push · branch main · commit f3497d03
-- Started: 2026-12-07T01:49:23Z · updated: 2026-12-07T01:51:17Z
+- Title: fetch-check: pdftext mode; Raphoe false-missing probe [07/12]
+- Event: push · branch main · commit 7dc7915a
+- Started: 2026-12-07T01:51:07Z · updated: 2026-12-07T01:52:12Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47731493130
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47731681358
 
 ## Jobs
 
 - test: cancelled
-    - step 'Install dependencies': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
