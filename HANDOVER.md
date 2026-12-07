@@ -405,6 +405,17 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 17:45 — Claude: Keash, Kilmovee, Christmas OCR times (Frank's notes)
+
+- **Keash**: Frank's extension update went to the alias `keashparish` (never harvested) and dropped its skip flag
+  (repo test caught it; restored skip/inactive). The real `keash` recipe was pinned to a September .doc — now takes the
+  newest `.doc` on keashparish.ie/newsletters/ (this week: Second-Sunday-of-Advent-Year-B-1.doc). fetch-check replay found
+  and downloaded it; conversion needs LibreOffice (harvest runner has it, fetch-check doesn't). Prove at next harvest.
+- **Kilmovee**: /newsletter/ shows the PDF through the PDF Embedder plugin (`a.pdfemb-viewer`); today it embeds
+  29th-November-2026.pdf — the parish hasn't posted 6 December. Recipe (WP media newest "-20") already picks 29/11; fine.
+- **Christmas tables**: OCR-spaced times ("9 .3 0 am") joined; repeats dropped (Cookstown). Live.
+- Lesson: when Frank "updates a recipe" in the extension, check which key it saved to — aliases are easy to hit.
+
 ### 07/12/2026 17:20 — Claude: hero v2, Christmas line per diocese, email tweaks
 
 - Hero photo full width with "Read the text version" and (Raphoe) "Get the Raphoe newsletters by email every Sunday"
