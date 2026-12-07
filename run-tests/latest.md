@@ -1,10 +1,10 @@
-# Run tests — run 47732413367
+# Run tests — run 47732686972
 
-- Title: HANDOVER section 0: full handover of 07/12/2026 for the colleague tak…
-- Event: push · branch main · commit b8c84dfb
-- Started: 2026-12-07T01:58:09Z · updated: 2026-12-07T02:01:00Z
+- Title: fetch-check: links for Carrick, Newtown Killea, Kilbarron [07/12 Raphoe]
+- Event: push · branch main · commit bab66b41
+- Started: 2026-12-07T02:00:43Z · updated: 2026-12-07T02:03:39Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47732413367
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47732686972
 
 ## Jobs
 
