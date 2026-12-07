@@ -58,6 +58,10 @@ class Leftover0811PinTests(unittest.TestCase):
 
     def test_claudy_pins_9_november_docx_not_listing(self) -> None:
         recipe = _recipe("parishes/recipes/derry/parishofclaudy.json")
+        if recipe["start_url"].endswith("/welcome/weekly-bulletin.html"):  # unpinned 07/12
+            self.assertGreaterEqual(int(recipe["max_bulletin_pages"]), 8)
+            self.assertEqual(recipe["steps"][1].get("url_pattern"), "*.docx")
+            return
         self._assert_wordpress_direct(recipe, "NEWSLETTER 9-11-26.docx")
         self.assertGreaterEqual(int(recipe["max_bulletin_pages"]), 8)
         self.assertTrue(recipe["steps"][1].get("use_captured_url"))

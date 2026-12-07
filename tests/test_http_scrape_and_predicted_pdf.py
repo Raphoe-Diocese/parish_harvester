@@ -2312,15 +2312,11 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertNotEqual(recipe["site_type"], "oneweb_docx")
         self.assertNotEqual(recipe["site_type"], "predicted_dated_pdf")
         self.assertGreaterEqual(int(recipe["max_bulletin_pages"]), 8)
-        self.assertIn("9-11-26", recipe["start_url"])
-        self.assertTrue(recipe["start_url"].lower().endswith(".docx"))
-        self.assertNotIn("8-11-26", recipe["start_url"])
-        self.assertNotIn("15-11-26", recipe["start_url"])
-        self.assertNotIn("25-10-26", recipe["start_url"])
-        self.assertNotIn("13-9-26", recipe["start_url"])
-        self.assertNotIn("weekly-bulletin.html", recipe["start_url"])
+        # 07/12/2026: never pin a dated docx; read the weekly page and take the newest.
+        self.assertTrue(recipe["start_url"].endswith("/welcome/weekly-bulletin.html"))
+        self.assertFalse(recipe["start_url"].lower().endswith(".docx"))
         self.assertEqual(recipe["steps"][1]["action"], "download")
-        self.assertTrue(recipe["steps"][1].get("use_captured_url"))
+        self.assertEqual(recipe["steps"][1].get("url_pattern"), "*.docx")
 
     def test_bellaghy_uses_current_newsletter_not_homepage(self) -> None:
         recipe = json.loads(
