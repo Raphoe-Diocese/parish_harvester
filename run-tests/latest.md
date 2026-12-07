@@ -1,10 +1,10 @@
-# Run tests — run 47887078549
+# Run tests — run 47887362911
 
-- Title: fetch-check: ballinlough post slugs
-- Event: push · branch main · commit 13c9dc6f
-- Started: 2026-12-07T18:08:25Z · updated: 2026-12-07T18:09:57Z
+- Title: fetch-check: ballinlough slug list
+- Event: push · branch main · commit ba4af8fa
+- Started: 2026-12-07T18:09:53Z · updated: 2026-12-07T18:11:18Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47887078549
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47887362911
 
 ## Jobs
 
