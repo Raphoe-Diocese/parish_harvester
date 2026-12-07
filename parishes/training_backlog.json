@@ -11446,7 +11446,7 @@
       "diocese": "derry",
       "recipe_file": "parishes/recipes/derry/parishofclaudy.json",
       "recipe": {
-        "start_url": "http://parishofclaudy.com/onewebmedia/NEWSLETTER 9-11-26.docx",
+        "start_url": "https://parishofclaudy.com/welcome/weekly-bulletin.html",
         "site_type": "wordpress",
         "playbook_type": "direct_download",
         "status": "",
@@ -11456,23 +11456,20 @@
         "click_count": 0,
         "has_terminal": true,
         "operator_notes": [
-          "13/11/2026: weekly page embeds NEWSLETTER 9-11-26.docx (heading NEWSLETTER 9/11/26). GET 200 application/vnd.openxmlformats-officedocument.wordprocessingml.document 33775 bytes PK zip. Last-Modified Fri 06/11/2026. Uploaded before Sunday 08/11. 9 Nov is +1 day, freshness within_grace_days.",
-          "NEWSLETTER 8-11-26.docx is 404. Harvest rewrote 25-10-26 to 8-11-26 then use_captured_url on the listing grabbed financial statement for bulletin, our version.docx. Pin the 9-11 file. Do not open the weekly HTML page.",
-          "Newsletter 15-11-26.docx is next Sunday (heading NEWSLETTER 15/11/26, Last-Modified 13/11). Do not pin it for 08/11.",
-          "max_bulletin_pages=8 allows the weekly Word newsletter."
+          "07/12/2026: start_url was pinned to NEWSLETTER 9-11-26.docx (stale). The weekly page https://parishofclaudy.com/welcome/weekly-bulletin.html embeds every issue through docs.google.com/viewer?url=...docx, newest 'Newletter 6-12-26.docx' (typo in the parish's file name), then 'Newsletter 29-11-26.docx' etc. File names vary (NEWSLETTER/Newsletter/Newletter), so nothing is pinned: browser steps goto the page and download the docx with the newest date in its name (viewer links are unwrapped, financial statement and GDPR files lose on date). Not provable by fetch-check replay (no browser); plain http_scrape cannot unwrap the viewer links (engine change would be needed in _extract_matching_href_texts)."
         ],
         "do_not": [
           "Do not pin NEWSLETTER 8-11-26.docx \u2014 that name 404s.",
           "Do not pin Newsletter 15-11-26.docx \u2014 that is 15/11/2026.",
           "Do not pin NEWSLETTER 1-11-26.docx or NEWSLETTER 25-10-26.docx.",
           "Do not download GDPR, Privacy Notice, financial statement, or mcn seats files.",
-          "Do not use predicted_dated_pdf or oneweb rewrite of 9-11-26 into 8-11-26.",
-          "Do not set start_url to the weekly-bulletin HTML listing.",
-          "Do not open the Google Docs viewer as the download.",
           "Do not keep the default 4-page cap for this parish.",
+          "Do not harvest Facebook.",
+          "Do not pin any NEWSLETTER D-M-YY.docx as start_url.",
+          "Do not download GDPR, Privacy Notice, financial statement, safeguarding or mcn seats files.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-07"
       },
       "bulletin_format": "download",
       "learned_pattern": "One.com Word bulletin (Google preview iframes)",
@@ -25626,14 +25623,16 @@
         "has_terminal": false,
         "operator_notes": [
           "20/11/2026: failed harvest report exposes expected real bulletin https://kilmoveeparish.org/wp-content/uploads/2026/11/15-November-2026-Parish-Newsletter.pdf, but harvester selected unrelated 2019 Consent-Form-GDPR PDF from old mayo.ie scrape. Switch to Kilmovee's own WordPress media API and match only 'Parish-Newsletter.pdf', excluding admin PDFs. Live run not yet verified.",
-          "Do not pin 15 November URL; media discovery should select newest date-matched parish PDF."
+          "Do not pin 15 November URL; media discovery should select newest date-matched parish PDF.",
+          "07/12/2026: media library (wp-json) newest files are 29th-November-2026.pdf, Newsletter-22nd-November-2026-1.pdf, 15th-November-2026.pdf ... Since October the parish names files 'Nth-Month-2026.pdf' (no 'Parish-Newsletter'), so the old pattern 'Parish-Newsletter.pdf' only matched September and the replay returned 20-September. Pattern is now '-20' (any dated filename); admin PDFs stay excluded by href_skip_patterns. The 6-December-2026-Parish-Newsletter.pdf URL in status was a prediction; it was not fetchable on 07/12."
         ],
         "do_not": [
           "Do not use mayo.ie archive when it returns unrelated or older attachments.",
           "Do not accept GDPR consent, standing order, donation or other admin PDF.",
-          "Do not claim success without confirming selected PDF masthead date."
+          "Do not claim success without confirming selected PDF masthead date.",
+          "Do not narrow href_patterns back to Parish-Newsletter.pdf - the parish dropped that suffix in October."
         ],
-        "recorded_date": "2026-11-20"
+        "recorded_date": "2026-12-07"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "Mayo County Council parish-newsletters",
@@ -40156,9 +40155,9 @@
       "bulletin_format": "download",
       "learned_pattern": "Weekly bulletin list with auto-download",
       "host_profile": {
-        "navigation_timeout_ms": 45000,
+        "navigation_timeout_ms": 55000,
         "wait_after_load_ms": 3000,
-        "total_timeout_s": 90,
+        "total_timeout_s": 190,
         "prefer_headful": true,
         "max_retries": 3,
         "notes": "Joomla Dropfiles \u2014 cloud \u2193 icon (a.mod_downloadlink) serves Word .docx. Click the cloud on this Sunday's row \u2014 harvester converts docx \u2192 PDF automatically. Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host."
