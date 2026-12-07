@@ -1,5 +1,3 @@
-mode: json
-# Claude 07/12: Portglenone Dropfiles folders (2026 = cat 29) — Advent bulletins?
-https://stmarysportglenone.org/index.php?option=com_dropfiles&view=frontcategories&format=json&id=29&top=40
-https://stmarysportglenone.org/index.php?option=com_dropfiles&view=frontfiles&format=json&id=29
-https://stmarysportglenone.org/index.php?option=com_dropfiles&view=frontcategories&format=json&id=40&top=40
+mode: grep "(title|created_time|modified_time|ext|link)":"[^"]{0,120}"
+# Claude 07/12: Portglenone Advent & Christmas folder (cat 37) — file dates
+https://stmarysportglenone.org/index.php?option=com_dropfiles&view=frontfiles&format=json&id=37
