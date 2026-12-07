@@ -1,15 +1,15 @@
-# Run tests — run 47888119176
+# Run tests — run 47888309797
 
-- Title: ballinlough: widen post_slug_patterns (Advent / Christ the King posts…
-- Event: push · branch main · commit debab8ab
-- Started: 2026-12-07T18:13:43Z · updated: 2026-12-07T18:14:46Z
+- Title: Handover: weekly email ON from 13/12 17:00; back link on photo live
+- Event: push · branch main · commit 9188e04e
+- Started: 2026-12-07T18:14:42Z · updated: 2026-12-07T18:17:07Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47888119176
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47888309797
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
