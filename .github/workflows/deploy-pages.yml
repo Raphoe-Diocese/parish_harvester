@@ -143,6 +143,8 @@ jobs:
                 fi
                 if [ -n "${dest_date}" ] && [ -n "${src_date}" ] && [ "${src_date}" \> "${dest_date}" ]; then
                   echo "Take newer OCR snapshot ${pdf} (date ${src_date}) over committed ${dest_date}"
+                elif python3 scripts/verify_ocr_sources.py --candidate "${pdf}" _ocr_docs/docs/bulletins; then
+                  echo "Use the OCR snapshot's verified PDF/map/text set for ${dest}"
                 elif [ "${src_sz}" -gt "${dest_sz}" ]; then
                   echo "Keep smaller committed ${dest} (${dest_sz}) — skip larger OCR snapshot ${src_sz} (same or unknown date)"
                   continue
@@ -297,6 +299,7 @@ jobs:
           fi
 
           PYTHONPATH=/tmp/parishpress-pdf python3 -c "from pathlib import Path; from scripts.stage_mega_pdf_pair import drop_invalid_maps; drop_invalid_maps(Path('_site/mega_pdf'))"
+          python3 scripts/verify_ocr_sources.py _site
           python3 -c "from pathlib import Path; from harvester.diocese_intro import refresh_published_diocese_intros; refresh_published_diocese_intros(Path('_site'))"
 
           python3 - <<'PY'
@@ -367,7 +370,7 @@ jobs:
       # diocese-page names that linked off-site now open a parishpress.ie page.
       # Plain wording (Frank 07/12/2026): no "mega bulletin" / "collated bulletin" / OCR
       # on pages that were generated before the wording changed. Words only.
-      - name: Withhold verified wrong-parish Kerry copies
+      - name: Withhold verified wrong-parish copies
         run: |
           PYTHONPATH=/tmp/parishpress-pdf python3 scripts/withhold_misfiled_kerry.py _site parishes/parish_status.json /tmp/parishpress-public-status.json
 

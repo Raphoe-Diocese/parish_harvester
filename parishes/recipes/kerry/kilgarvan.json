@@ -1,36 +1,30 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "kilgarvan",
   "display_name": "Kilgarvan",
   "diocese": "kerry",
-  "start_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/Newsletter-1st-November-2026-1.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://www.dioceseofkerry.ie/parish/kilgarvan/",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "wp_json_newest_media",
+  "status": "active",
+  "skip": false,
   "href_patterns": [
-    "Newsletter",
-    ".pdf"
+    "Newsletter-"
   ],
-  "timeout_ms": 30000,
-  "total_timeout_s": 90,
-  "weeks_ahead": 1,
-  "recorded_date": "2026-11-07",
-  "example_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/Newsletter-1st-November-2026-1.pdf",
+  "example_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/12/Newsletter-5th-December-2026.pdf",
+  "weeks_ahead": 0,
+  "max_bulletin_pages": 8,
+  "timeout_ms": 45000,
+  "total_timeout_s": 120,
+  "recorded_date": "2026-12-07",
   "steps": [
     {
-      "action": "download",
-      "url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/Newsletter-1st-November-2026-1.pdf"
+      "action": "goto",
+      "url": "https://www.dioceseofkerry.ie/parish/kilgarvan/"
     }
   ],
   "operator_notes": [
-    "07/11/2026: href_patterns required October/September/Oct so November was skipped. Row stayed 24/10. Proved Newsletter-1st-November-2026-1.pdf GET 200 application/pdf 123343 bytes magic %PDF-1.7 (same -1 suffix as the October file). start_url is the PDF."
-  ],
-  "do_not": [
-    "Do not require October or September in href_patterns — that misses November.",
-    "Do not pin Newsletter-1st-November-2026-1.pdf forever — predicted rewrites the date.",
-    "Do not scrape the Kerry diocese Facebook page.",
-    "Do not harvest Facebook."
-  ],
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "top"
-  }
+    "07/12/2026: Official Saturday 5 December issue covering the 5–6 December weekend, headed Kilgarvan Parish, Church of St. Patrick. Verified `fresh, in_bulletin_week` for 6 December using WordPress media parent 307 with weeks_ahead zero. Do not use another parish's PDF or predict a generic diocesan-host filename.",
+    "Official page links the supplied example; HTTP 200 application/pdf, 259032 bytes, SHA-256 f86643cf9138f5acafd00670c78211d6a3acdf22af17384787f5144a6a939a78. The dated URL is evidence only, not a permanent pin."
+  ]
 }

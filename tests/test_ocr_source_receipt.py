@@ -1,0 +1,101 @@
+import hashlib
+import json
+
+from ocr import generate_bulletin_pages as gen
+
+
+def test_receipt_records_exact_pdf_map_and_standalone(tmp_path, monkeypatch):
+    monkeypatch.setattr(gen, "BULLETINS_DIR", tmp_path)
+    monkeypatch.setenv("GITHUB_RUN_ID", "123")
+    edition = "2026-12-06"
+    pdf = tmp_path / "achonry_mega_bulletin.pdf"
+    index = pdf.with_suffix(".pages.json")
+    ocr = tmp_path / "raw.html"
+    viewer = tmp_path / f"achonry-{edition}.html"
+    text = tmp_path / f"achonry-{edition}-ocr.html"
+    pdf.write_bytes(b"test PDF bytes")
+    index.write_text(json.dumps({"date": edition, "pdf": pdf.name, "parishes": {"curry": {"start_page": 1, "end_page": 1}}}), encoding="utf-8")
+    for path in (ocr, viewer, text):
+        path.write_text(path.name, encoding="utf-8")
+    gen._write_source_receipt("achonry", edition, pdf, ocr, viewer, text)
+    receipt = json.loads(gen._receipt_path("achonry", edition).read_text(encoding="utf-8"))
+    digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+    assert receipt["schema_version"] == 1
+    assert receipt["diocese"] == "achonry" and receipt["edition"] == edition
+    assert receipt["pdf"] == {"name": pdf.name, "sha256": digest(pdf)}
+    assert receipt["page_map"] == {"name": index.name, "sha256": digest(index)}
+    assert receipt["ocr"] == {
+        "input_sha256": digest(ocr), "run_id": "123",
+        "viewer": {"name": viewer.name, "sha256": digest(viewer)},
+        "text": {"name": text.name, "sha256": digest(text)},
+    }
+
+
+def test_wrong_or_missing_sibling_map_does_not_make_receipt(tmp_path, monkeypatch):
+    monkeypatch.setattr(gen, "BULLETINS_DIR", tmp_path)
+    edition = "2026-12-06"
+    pdf = tmp_path / "achonry_mega_bulletin.pdf"
+    index = pdf.with_suffix(".pages.json")
+    gen._write_source_receipt("achonry", edition, pdf, pdf, pdf, pdf)
+    assert not gen._receipt_path("achonry", edition).exists()
+    index.write_text(json.dumps({"date": "2026-11-29", "pdf": pdf.name, "parishes": {"curry": {}}}), encoding="utf-8")
+    gen._write_source_receipt("achonry", edition, pdf, pdf, pdf, pdf)
+    assert not gen._receipt_path("achonry", edition).exists()
+
+
+def _publication(tmp_path, monkeypatch):
+    bulletins = tmp_path / "bulletins"
+    mega = tmp_path / "mega_pdf"
+    bulletins.mkdir()
+    mega.mkdir()
+    monkeypatch.setattr(gen, "BULLETINS_DIR", bulletins)
+    edition = "2026-12-06"
+    pdf = mega / "achonry_mega_bulletin.pdf"
+    index = pdf.with_suffix(".pages.json")
+    text = bulletins / f"achonry-{edition}-ocr.html"
+    viewer = bulletins / f"achonry-{edition}.html"
+    pdf.write_bytes(b"right PDF")
+    index.write_text(json.dumps({"date": edition, "pdf": pdf.name, "parishes": {"curry": {"start_page": 1, "end_page": 1}}}))
+    text.write_text("right OCR")
+    viewer.write_text("right viewer")
+    gen._write_source_receipt("achonry", edition, pdf, viewer, viewer, text)
+    return bulletins, pdf, index, text, viewer
+
+
+def test_publish_accepts_complete_coherent_set(tmp_path, monkeypatch):
+    from scripts.verify_ocr_sources import apply, candidate_is_bound
+    folder, pdf, index, text, viewer = _publication(tmp_path, monkeypatch)
+    assert candidate_is_bound(pdf, folder)
+    assert apply(tmp_path) == (1, 0, 0)
+    assert text.read_text() == "right OCR"
+
+
+def test_publish_hides_known_conflicting_ocr_not_pdf(tmp_path, monkeypatch):
+    from scripts.verify_ocr_sources import apply, candidate_is_bound
+    folder, pdf, index, text, viewer = _publication(tmp_path, monkeypatch)
+    pdf.write_bytes(b"other same week PDF")
+    assert not candidate_is_bound(pdf, folder)
+    assert apply(tmp_path) == (0, 1, 0)
+    assert "being checked" in text.read_text() and "being checked" in viewer.read_text()
+    assert pdf.read_bytes() == b"other same week PDF"
+
+
+def test_legacy_or_obsolete_receipt_does_not_remove_text(tmp_path, monkeypatch):
+    from scripts.verify_ocr_sources import apply
+    folder, pdf, index, text, viewer = _publication(tmp_path, monkeypatch)
+    text.write_text("legacy OCR")
+    viewer.write_text("legacy viewer")
+    assert apply(tmp_path) == (0, 0, 1)
+    assert text.read_text() == "legacy OCR"
+    next(folder.glob("*.receipt.json")).unlink()
+    assert apply(tmp_path) == (0, 0, 1)
+    assert viewer.read_text() == "legacy viewer"
+
+
+def test_preserve_verified_text_when_only_other_variant_changes(tmp_path, monkeypatch):
+    from scripts.verify_ocr_sources import apply
+    folder, pdf, index, text, viewer = _publication(tmp_path, monkeypatch)
+    viewer.write_text("unverified replacement viewer")
+    assert apply(tmp_path) == (0, 1, 0)
+    assert text.read_text() == "right OCR"
+    assert "being checked" in viewer.read_text()

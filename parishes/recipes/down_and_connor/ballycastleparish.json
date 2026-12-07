@@ -1,35 +1,31 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "ballycastleparish",
-  "display_name": "Ballycastle (Armoy & Ballintoy)",
+  "display_name": "Ballycastle (Ramoan & Ballintoy)",
   "diocese": "down_and_connor",
-  "start_url": "https://mcn.live/Camera/st-macnissis-church-armoy",
-  "site_type": "mcn_live_parish_page",
-  "playbook_type": "mcn_pdf_near_camera",
-  "mcn_church_id": 660,
-  "timeout_ms": 90000,
-  "total_timeout_s": 180,
-  "navigation_wait_until": "commit",
-  "recorded_date": "2026-10-29",
+  "start_url": "https://www.ballycastleparish.com/bulletins",
+  "site_type": "archive_pdf_with_printed_date",
+  "playbook_type": "pdf_download_list",
+  "status": "active",
+  "skip": false,
+  "href_patterns": [
+    "/s/"
+  ],
+  "example_url": "https://www.ballycastleparish.com/s/6th-December-2026.pdf",
+  "weeks_ahead": 0,
+  "max_bulletin_pages": 8,
+  "timeout_ms": 45000,
+  "total_timeout_s": 120,
+  "recorded_date": "2026-12-07",
   "steps": [
     {
       "action": "goto",
-      "url": "https://mcn.live/Camera/st-macnissis-church-armoy"
-    },
-    {
-      "action": "download",
-      "url_pattern": "*.pdf"
+      "url": "https://www.ballycastleparish.com/bulletins"
     }
   ],
   "operator_notes": [
-    "29/10/2026 Ireland MCN dig: st-macnissis-church-armoy (Magherahoney) church_id 660 Latest Bulletin stated 2026-11-01. Armoy is alias_of this parish — harvest once here. ballycastleparish.com /bulletins listing lagged (Sept).",
-    "Do not pin CloudFront UUID."
+    "07/12/2026: Printed 6 December 2026, headed Ramoan and Ballintoy Parishes and Mass & Confession Schedule for Ballycastle. Official /s/ link redirects to Squarespace; archive reader verified the date. Do not retain MCN channel 660, which is not the Ramoan/Ballintoy bulletin.",
+    "Official page links the supplied example; HTTP 200 application/pdf, 1121544 bytes, SHA-256 d0214f59e6fad028b7fa5dfafbc324a434871db7e07c70628e0f8ddf5b30319f. The dated URL is evidence only, not a permanent pin."
   ],
-  "do_not": [
-    "Do not pin the CloudFront UUID PDF.",
-    "Do not pin dated /s/*.pdf on ballycastleparish.com.",
-    "Do not invent a separate Armoy harvest.",
-    "Do not screenshot the camera feed.",
-    "Do not harvest Facebook."
-  ]
+  "parish_scoped_only": true
 }

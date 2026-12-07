@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import html
+import hashlib
 import os
 import re
 import tempfile
@@ -3019,6 +3020,60 @@ def restamp_published_viewer_panels() -> list[Path]:
     return changed
 
 
+def _receipt_sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _receipt_path(diocese: str, edition: str) -> Path:
+    return BULLETINS_DIR / f"{diocese}-{edition}.receipt.json"
+
+
+def _write_source_receipt(
+    diocese: str,
+    edition: str,
+    pdf: Path,
+    source_ocr: Path,
+    viewer: Path,
+    text_viewer: Path,
+) -> None:
+    """Record which exact input produced these diocesan text outputs."""
+    page_map = pdf.with_suffix(".pages.json")
+    path = _receipt_path(diocese, edition)
+    try:
+        index = json.loads(page_map.read_text(encoding="utf-8"))
+        if (
+            not isinstance(index, dict)
+            or index.get("date") != edition
+            or index.get("pdf") != pdf.name
+            or not isinstance(index.get("parishes"), dict)
+            or not index["parishes"]
+        ):
+            raise ValueError("the page map does not identify this edition and PDF")
+
+        def artifact(file: Path) -> dict[str, str]:
+            return {"name": file.name, "sha256": _receipt_sha256(file)}
+
+        receipt = {
+            "schema_version": 1,
+            "diocese": diocese,
+            "edition": edition,
+            "pdf": artifact(pdf),
+            "page_map": artifact(page_map),
+            "ocr": {
+                "input_sha256": _receipt_sha256(source_ocr),
+                "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+                "viewer": artifact(viewer),
+                "text": artifact(text_viewer),
+            },
+        }
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps(receipt, sort_keys=True) + "\n", encoding="utf-8")
+        temp.replace(path)
+    except (OSError, ValueError):
+        print(f"::warning::No OCR source receipt for {diocese} {edition}; input identity was not proved.")
+
+
 def regenerate_viewer_from_existing(existing_path: Path) -> Path:
     """Rebuild a viewer page (and OCR-only page) from an older on-disk HTML file."""
     match = VIEWER_FILE_PATTERN.match(existing_path.name)
@@ -3060,6 +3115,9 @@ def regenerate_viewer_from_existing(existing_path: Path) -> Path:
     parish_links = parse_parish_links(config.evidence_path)
     ocr_fragment = prepare_ocr_fragment(diocese, raw_ocr_fragment, parish_links, bulletin_date=bulletin_date)
     output_path = BULLETINS_DIR / existing_path.name
+    # This fallback can rebuild from old HTML, not from original OCR input.
+    # Withdraw its old attestation rather than claim this is the same text.
+    _receipt_path(diocese, bulletin_date).unlink(missing_ok=True)
     output_path.write_text(
         render_viewer_page(config, bulletin_date, page_count, ocr_fragment, parish_links),
         encoding="utf-8",
@@ -3104,6 +3162,7 @@ def write_viewer_page(diocese: str, bulletin_date: str, pdf_path: Path, ocr_html
     ocr_plain_text = _fragment_to_plain_text(tighten_ocr_paragraphs(raw_ocr_fragment))
     ocr_fragment = prepare_ocr_fragment(diocese, raw_ocr_fragment, parish_links, bulletin_date=bulletin_date)
     output_path = BULLETINS_DIR / f"{diocese}-{bulletin_date}.html"
+    _receipt_path(diocese, bulletin_date).unlink(missing_ok=True)
     output_path.write_text(
         render_viewer_page(config, bulletin_date, page_count, ocr_fragment, parish_links),
         encoding="utf-8",
@@ -3125,6 +3184,7 @@ def write_viewer_page(diocese: str, bulletin_date: str, pdf_path: Path, ocr_html
     )
     _write_parish_reader_outputs(diocese, bulletin_date, ocr_plain_text, parish_links)
     _write_parish_bulletin_pages(diocese, bulletin_date, pdf_path, raw_ocr_fragment)
+    _write_source_receipt(diocese, bulletin_date, pdf_path, ocr_html_path, output_path, ocr_only_path)
     return output_path
 
 

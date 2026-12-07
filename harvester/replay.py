@@ -3618,7 +3618,7 @@ def _href_matches_patterns(url: str, patterns: list[str]) -> bool:
 _KERRY_PARISH_MEDIA_PARENTS = {
     "adrigole": 259, "ballylongford": 811, "ballymacelligott": 275,
     "brosna": 271, "eyeries": 265, "glengarriff": 309, "knocknagoshel": 273,
-    "listowel": 795, "sneem": 311,
+    "listowel": 795, "sneem": 311, "kilgarvan": 307,
 }
 
 
@@ -6136,6 +6136,8 @@ async def replay_recipe(
         )
         if found:
             return dest, found[1], found[0]
+        if recipe.get("parish_scoped_only") is True:
+            raise UnverifiedParishMediaError("No current bulletin from the verified parish archive")
         raise RecipeReplayError(
             f"Archive at {start_url} has no verified PDF headed {target_date}"
         )
@@ -6160,6 +6162,8 @@ async def replay_recipe(
         )
         if found:
             return dest, found[1], found[0]
+        if recipe.get("parish_scoped_only") is True:
+            raise UnverifiedParishMediaError("No current bulletin from the verified parish listing")
         fallback = await _try_http_recipe_document_fallbacks(recipe, dest, target_date)
         if fallback:
             return dest, fallback[1], fallback[0]

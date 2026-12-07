@@ -1,47 +1,31 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "dromahair",
   "display_name": "Dromahair",
   "diocese": "kilmore",
-  "start_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
+  "start_url": "https://www.churchtv.ie/dromahair/",
+  "site_type": "archive_pdf_with_printed_date",
+  "playbook_type": "pdf_download_list",
   "status": "active",
   "skip": false,
+  "href_patterns": [
+    "Dromahair-Newsletter"
+  ],
+  "example_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-06-12-2026.pdf",
+  "weeks_ahead": 0,
+  "max_bulletin_pages": 8,
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "max_bulletin_pages": 8,
-  "recorded_date": "2026-11-13",
-  "example_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf",
-  "href_patterns": [
-    "Dromahair-Newsletter-08-11-2026.pdf",
-    ".pdf"
-  ],
+  "recorded_date": "2026-12-07",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf"
-    },
-    {
-      "action": "download",
-      "url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-08-11-2026.pdf"
+      "url": "https://www.churchtv.ie/dromahair/"
     }
   ],
   "operator_notes": [
-    "13/11/2026 leftover FAILED: harvest HTML-captured drumlease-killargue.com. Own-site newsletters.htm stops March 2025. Kitchen-sink: ChurchTV /dromahair/ links Dromahair-Newsletter-08-11-2026.pdf under /wp-content/uploads/2021/02/. GET 200 application/pdf 453342 bytes magic %PDF-1.7. Two pages. Title Dromahair ~ Killargue ~ Newtownmanor. Text: Sunday 8th November 2026 – 32nd Sunday in Ordinary Time. CreationDate 2026-11-07. Freshness in_bulletin_week 08/11/2026. The 2021/02 folder is ChurchTV's store, not the Sunday. Pin wordpress + direct_download. Do not open kilmorediocese.ie or drumlease-killargue.com."
+    "07/12/2026: Printed 6 December 2026; masthead Dromahair–Killargue–Newtownmanor; scoped archive reader verified the date. ChurchTV storage folder 2021/02 does not date the issue.",
+    "Official page links the supplied example; HTTP 200 application/pdf, 458433 bytes, SHA-256 893f0a1044eed9dd8888c48b6028ab354bc4792e6c2bfde6350d231d527d9505. The dated URL is evidence only, not a permanent pin."
   ],
-  "do_not": [
-    "Do not pin Dromahair-Newsletter-01-11-2026.pdf — that is 01/11/2026.",
-    "Do not pin Dromahair-Newsletter-09-11-2026.pdf — GET 200 is text/html, not a PDF.",
-    "Do not pin Dromahair-Newsletter-16-11-2026.pdf. The 15th November Rosary in this week's notes is not next week's paper.",
-    "Do not set start_url to http://drumlease-killargue.com/index.htm or /newsletters.htm — listing stops 23/03/2025.",
-    "Do not scrape https://www.kilmorediocese.ie/dromahair/.",
-    "Do not date-rewrite the 2021/02 folder.",
-    "Do not use predicted_dated_pdf.",
-    "Do not harvest Facebook."
-  ],
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "top"
-  }
+  "parish_scoped_only": true
 }

@@ -1,19 +1,31 @@
 {
+  "version": 2,
   "parish_key": "ahascragh",
   "display_name": "Ahascragh",
   "diocese": "elphin",
-  "recorded_date": "2026-10-02",
-  "start_url": "https://achonryelphin.ie/parish/ahascragh/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 joint card / kitchen-sink still open. Do not invent Facebook PDFs.",
+  "start_url": "https://www.churchtv.ie/caltra/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "http_scrape_newest_pdf",
+  "status": "active",
+  "skip": false,
+  "href_patterns": [
+    "Caltra-Parish-Newsletter"
+  ],
+  "example_url": "https://www.churchtv.ie/wp-content/uploads/2024/12/20261206-Caltra-Parish-Newsletter-for-5th-and-6th-Dec-2026.pdf",
+  "weeks_ahead": 0,
+  "max_bulletin_pages": 8,
+  "timeout_ms": 45000,
+  "total_timeout_s": 120,
+  "recorded_date": "2026-12-07",
   "steps": [
     {
       "action": "goto",
-      "url": "https://achonryelphin.ie/parish/ahascragh/"
+      "url": "https://www.churchtv.ie/caltra/"
     }
   ],
-  "version": 1
+  "operator_notes": [
+    "07/12/2026: Combined Ahascragh/Caltra issue for 5–6 December. The PDF lists Ahascragh Masses on 6, 7, 11 and 13 December and the shared parish notices address. Exact target-date URL filtering worked; the printed heading parser returned no date in this format. ChurchTV /ahascragh/ redirects to its homepage and must not be used.",
+    "Official page links the supplied example; HTTP 200 application/pdf, 232238 bytes, SHA-256 307c08d6283081b6e278e0fe4c7d7a4116a0efc30ba4a196c54ed8f3346212af. The dated URL is evidence only, not a permanent pin."
+  ],
+  "parish_scoped_only": true
 }

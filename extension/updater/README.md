@@ -1,45 +1,52 @@
 # Parish Trainer auto-updater (Windows)
 
-Keeps the Parish Trainer extension up to date in Brave/Chrome with no
-downloading, unzipping or reload button. Set up once per Windows account.
+Updates the unpacked extension in the folder your browser already uses. No administrator
+rights are needed. The task runs at log-on and every 15 minutes.
 
-## How it works
+## Install or refresh an existing Windows task
 
-1. Every push that changes `extension/` runs `.github/workflows/extension-latest.yml`,
-   which publishes `parish_trainer.zip` + `version.txt` to the release
-   **trainer-latest** (fixed address, rolling).
-2. A scheduled task on the PC runs `update-parish-trainer.ps1` at log-on and
-   every 15 minutes. If GitHub's version is newer, it copies the new files into
-   **the same folder Brave already loads the extension from** (manifest.json last).
-3. The extension compares the manifest.json on disk with the running version
-   every 5 minutes and on browser start, and reloads itself when they differ.
-   Settings stay: the manifest `key` fixes the extension ID.
+Install from the official repository only, once the [rolling release][release] has
+`update.json`. Updating the extension does not replace the scheduled script on your PC.
+Existing tasks can still use `version.txt`; re-run this installer once to get checksum
+verification and clearer logs.
 
-So to ship a change: bump `version` in `extension/manifest.json`, push to
-`main`. It reaches the PC within about 20 minutes.
-
-## One-time setup (Frank)
-
-Open **PowerShell** (Start → type PowerShell → Enter; no admin) and paste:
+Open PowerShell and download the installer as a file:
 
 ```powershell
-irm https://raw.githubusercontent.com/Raphoe-Diocese/parish_harvester/main/extension/updater/install-updater.ps1 | iex
+$installer = Join-Path $env:TEMP 'install-parish-trainer-updater.ps1'
+Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Raphoe-Diocese/parish_harvester/main/extension/updater/install-updater.ps1' -OutFile $installer
 ```
 
-It finds the folder(s) every Brave/Chrome profile on this Windows account loads
-Parish Trainer from, installs the updater in `%LOCALAPPDATA%\ParishTrainerUpdater`
-and adds the task **Parish Trainer updater**. Then, **once only**, press the
-reload button on Parish Trainer in `brave://extensions` (the copy running now
-is older than the self-reload code). After that you never need to.
+You can inspect the downloaded file first. Then run it in a separate PowerShell process
+without changing the machine’s execution policy:
 
-- Log: `%LOCALAPPDATA%\ParishTrainerUpdater\update.log` (dates DD/MM/YYYY).
-- Folders it updates: `%LOCALAPPDATA%\ParishTrainerUpdater\config.json`.
-- Remove: `Unregister-ScheduledTask -TaskName 'Parish Trainer updater' -Confirm:$false`
-- If you later load the extension from a different folder, run the setup line again.
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installer
+```
 
-## Notes
+If it finds the wrong folder, get the actual **Loaded from** path in `brave://extensions`
+(Developer mode), or use the folder you chose under **Load unpacked**. Run the same command
+with `-ExtensionFolder "C:\path\to\that\folder"` appended. That folder must contain
+Parish Trainer’s `manifest.json`.
 
-- Free: GitHub releases and Windows Task Scheduler only.
-- Anyone who can push to `main` can change code that runs in the browser —
-  as before, keep write access to the repo to trusted people.
-- A brief PowerShell window may flash every 15 minutes on some PCs.
+## If Brave still looks old
+
+1. Request an immediate scheduled check with `Start-ScheduledTask -TaskName 'Parish Trainer updater'`.
+2. Read the result: `Get-Content "$env:LOCALAPPDATA\ParishTrainerUpdater\update.log" -Tail 12`.
+   Compare the logged folder with the one Brave loads. If the task is missing, rerun setup.
+3. If the log shows the current version but the browser does not, use **Reload** in
+   `brave://extensions` or `chrome://extensions`, then refresh open parish pages.
+   New extension builds check for file changes within about five minutes while the browser is running.
+
+## What is verified
+
+GitHub publishes `parish_trainer.zip`, then the legacy `version.txt`, then `update.json`
+with the version, source commit, and SHA-256 checksum. The current updater checks the ZIP
+before extraction and checks the manifest version and Parish Trainer identity before
+copying. The checksum catches corruption and mismatched releases. It is not an independent
+signature against someone with GitHub release access.
+
+To publish extension changes, bump `extension/manifest.json` and push to the default branch.
+To remove the task: `Unregister-ScheduledTask -TaskName 'Parish Trainer updater' -Confirm:$false`.
+
+[release]: https://github.com/Raphoe-Diocese/parish_harvester/releases/tag/trainer-latest

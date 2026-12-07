@@ -405,6 +405,11 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 — verified source repairs and publication checks
+
+Ahascragh (shared Caltra bulletin), Dromahair, Ballycastle and Kilgarvan now have verified parish-scoped source recipes. Pages withholds the proved wrong copies from the 6 December edition without removing the genuine combined/parish copies. OCR produces a file-hash receipt for a verified input pair; publishing checks the exact staged pair and the two diocesan text outputs before changing their presentation. Older receipt-free output is not treated as an error. The Windows Trainer updater now checks release metadata, ZIP hash and extension identity before copying. Existing machines need a one-time installer refresh to get this check.
+
+
 ### 07/12/2026 — Kerry wrong-parish bulletin quarantine
 
 The 06/12 Milltown/Listry issue had the same source hash under nine unrelated names. The publish-time guard removes only verified copies, preserving the true Milltown issue and recalculating the PDF page indexes. Kerry diocesan media replay now requires the actual parish attachment parent and stops instead of guessing across the library. Listowel's own media feed has the genuine DOCX. Also rejected the Boherbue noon-to-1pm confessions interval as a Christmas Eve Mass. See the website backlog for live checks.
