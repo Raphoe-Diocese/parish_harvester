@@ -1,0 +1,84 @@
+"""Put the hero photo on already-generated diocese and parish pages (07/12/2026).
+
+New pages get their photo from ``render_bulletin_viewer_shell`` when the
+harvest rebuilds them. This deploy step adds the same photo, text and credit
+to pages built before that change, so they show it without waiting for a
+rebuild. Safe to run again: pages that already have a photo are left alone.
+
+Usage: python scripts/inject_page_heroes.py _site
+"""
+from __future__ import annotations
+
+import html
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from harvester.hero_images import HeroImage, diocese_hero, parish_hero  # noqa: E402
+
+CSS = """<style id="pp-hero-css">
+.header.has-hero{position:relative;overflow:hidden;border:0;background-color:#14524f;background-size:cover;background-repeat:no-repeat;padding:clamp(70px,14vw,150px) 20px 22px;color:#fff}
+.header.has-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,38,36,.30) 0%,rgba(8,38,36,.62) 45%,rgba(8,38,36,.86) 100%)}
+.header.has-hero>*{position:relative}
+.header.has-hero .diocese-label{color:#cfe8e6}
+.header.has-hero h1{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.header.has-hero .meta{color:#dcecea}
+.header.has-hero .stale-note{color:#ffd89a}
+.header.has-hero .download-link-top{background:#fff;color:#14524f;padding:8px 18px;border-radius:4px}
+.hero-text{color:#eef8f7;font-size:1.05rem;margin:0 auto 10px;max-width:40rem}
+.hero-credit{color:rgba(255,255,255,.72);font-size:.68rem;margin:14px 0 0}
+</style>"""
+
+_HEADER_RE = re.compile(r'<header class="header">(.*?)</header>', re.DOTALL)
+_H1_RE = re.compile(r"<h1>(.*?)</h1>", re.DOTALL)
+
+
+def add_hero(page: str, hero: HeroImage | None, text: str) -> str:
+    if hero is None or not hero.credit or 'class="header has-hero"' in page:
+        return page
+    match = _HEADER_RE.search(page)
+    if not match:
+        return page
+    url = hero.image.replace("'", "%27").replace('"', "%22").replace("(", "%28").replace(")", "%29")
+    pos = re.sub(r"[^a-z0-9% .-]", "", hero.position.lower()) or "center"
+    inner = match.group(1)
+    inner = _H1_RE.sub(lambda m: m.group(0) + f'\n      <p class="hero-text">{html.escape(text)}</p>', inner, count=1)
+    credit = " — ".join(b for b in (hero.place, hero.credit) if b)
+    inner = inner.rstrip() + f'\n      <p class="hero-credit">{html.escape(credit)}</p>\n    '
+    header = (
+        f'<header class="header has-hero" style="background-image:url(\'{html.escape(url, quote=True)}\');'
+        f'background-position:{pos};">{inner}</header>'
+    )
+    page = page[: match.start()] + header + page[match.end():]
+    return page.replace("</head>", CSS + "\n</head>", 1)
+
+
+def run(site: Path) -> tuple[int, int]:
+    dioceses = parishes = 0
+    for index in sorted((site / "dioceses").glob("*/index.html")):
+        page = index.read_text(encoding="utf-8")
+        new = add_hero(page, diocese_hero(index.parent.name),
+                       "Every parish newsletter in the diocese, gathered each Sunday in one place.")
+        if new != page:
+            index.write_text(new, encoding="utf-8")
+            dioceses += 1
+    for path in sorted((site / "parishes").glob("*/*.html")):
+        if path.stem.endswith(("-ocr", "-pdf")) or path.name == "index.html":
+            continue
+        page = path.read_text(encoding="utf-8")
+        h1 = _H1_RE.search(page)
+        name = html.unescape(h1.group(1)).replace(" Parish Bulletin", "").strip() if h1 else path.stem
+        new = add_hero(page, parish_hero(path.stem, path.parent.name),
+                       f"Mass times, notices and parish news from {name}.")
+        if new != page:
+            path.write_text(new, encoding="utf-8")
+            parishes += 1
+    return dioceses, parishes
+
+
+if __name__ == "__main__":
+    d, p = run(Path(sys.argv[1] if len(sys.argv) > 1 else "_site"))
+    print(f"Hero photos added: {d} diocese pages, {p} parish pages")

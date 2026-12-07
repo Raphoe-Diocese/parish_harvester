@@ -208,6 +208,9 @@ def render_diocese_raphoe_page(
         ]
     )
 
+    from harvester.hero_images import diocese_hero
+
+    hero = diocese_hero(Path(out_path).parent.name)
     html_doc = render_bulletin_viewer_shell(
         page_title=f"{display} Collated Bulletin{week_suffix}",
         diocese_label=diocese_label,
@@ -231,6 +234,11 @@ def render_diocese_raphoe_page(
         intro_html=intro_html,
         az_names=_az_names_for_mega(tuple_links, parish_page_index),
         parish_page_index=parish_page_index,
+        hero_image=hero.image if hero else "",
+        hero_text="Every parish newsletter in the diocese, gathered each Sunday in one place.",
+        hero_credit=hero.credit if hero else "",
+        hero_place=hero.place if hero else "",
+        hero_position=hero.position if hero else "center",
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html_doc, encoding="utf-8")

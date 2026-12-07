@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Hero photos on diocese and parish pages (Frank 2026-12-07)
+
+- [ ] 2026-12-07 · Cathedral photo + short text behind the title on every diocese page; parish pages show their own church when listed in `parishes/parish_hero_images.json`, else the diocese cathedral. Credit line on the photo (CC licences). Generator: `render_bulletin_viewer_shell(hero_*)` via `harvester/hero_images.py`; existing pages via deploy step `scripts/inject_page_heroes.py`. **Not live yet** — check https://www.parishpress.ie/dioceses/raphoe/ and a parish page after Pages deploys, on phone width too.
+
 ## Christmas Mass timetables (2026-12-07)
 
 - [ ] 2026-12-07 · Recheck both public Christmas tables after deploy. The shared extractor has regression tests for the Milford/Rathmullan church-first schedule and the Tawnawilly day-first schedule that spans OCR paragraphs. Check Kerrykeel at 09:30 Christmas Day and Donegal Town at 21:00 Christmas Eve in the right columns.

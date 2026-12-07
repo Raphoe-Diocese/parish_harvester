@@ -371,6 +371,11 @@ jobs:
       # Visitor stats (GAMEPLAN A): cookie-free GoatCounter on every page.
       # Set repo variable GOATCOUNTER_CODE (Settings → Variables) to the
       # site code chosen at goatcounter.com; empty = no counter.
+      # Hero photo (diocese cathedral / parish church) on pages built before
+      # the generator added it (07/12/2026). Skips pages that already have one.
+      - name: Add hero photos to diocese and parish pages
+        run: python3 scripts/inject_page_heroes.py _site
+
       - name: Add visitor counter to every page
         env:
           GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}

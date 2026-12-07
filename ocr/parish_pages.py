@@ -492,6 +492,8 @@ def write_parish_pages_for_diocese(
         tighten_ocr_paragraphs,
     )
 
+    from harvester.hero_images import parish_hero
+
     config = DIOCESES[diocese_key]
     parishes = load_ok_parishes(diocese_key, parish_status_path)
     out_root = out_dir or (PARISHES_OUT_DIR / diocese_key)
@@ -654,6 +656,7 @@ def write_parish_pages_for_diocese(
             page_title = f"{parish.display_name} Bulletin"
             if uk_date:
                 page_title = f"{page_title} — {uk_date}"
+            hero = parish_hero(parish.key, diocese_key)
             page_html = render_bulletin_viewer_shell(
                 page_title=page_title,
                 diocese_label=diocese_label,
@@ -670,6 +673,11 @@ def write_parish_pages_for_diocese(
                 parish_section_heading=f"Other {diocese_label} Parishes",
                 parish_links_html=_render_other_parishes_grid(parishes, parish.key),
                 stale_note="" if stale_issue else fail_reason,
+                hero_image=hero.image if hero else "",
+                hero_text=f"Mass times, notices and parish news from {parish.display_name}.",
+                hero_credit=hero.credit if hero else "",
+                hero_place=hero.place if hero else "",
+                hero_position=hero.position if hero else "center",
             )
             if stale_issue:
                 page_html = detach_parish_pdf(page_html)

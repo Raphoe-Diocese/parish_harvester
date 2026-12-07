@@ -2050,6 +2050,11 @@ def render_bulletin_viewer_shell(
     az_names: list[str] | None = None,
     parish_page_index: dict[str, int] | None = None,
     stale_note: str = "",
+    hero_image: str = "",
+    hero_text: str = "",
+    hero_credit: str = "",
+    hero_place: str = "",
+    hero_position: str = "center",
 ) -> str:
     """The single canonical PDF + Text Bulletin viewer design for this project.
 
@@ -2069,6 +2074,27 @@ def render_bulletin_viewer_shell(
     """
     blank = 'target="_blank" rel="noopener noreferrer"'
     names = list(az_names or [])
+    hero_url = str(hero_image or "").strip()
+    if hero_url and not hero_url.startswith(("https://", "/", "assets/")):
+        hero_url = ""
+    if hero_url and not str(hero_credit or "").strip():
+        hero_url = ""  # licensed photos are only shown with their credit
+    header_class = "header has-hero" if hero_url else "header"
+    header_style = ""
+    if hero_url:
+        safe_url = hero_url.replace("'", "%27").replace('"', "%22").replace(")", "%29").replace("(", "%28")
+        safe_pos = re.sub(r"[^a-z0-9% .-]", "", str(hero_position or "center").lower()) or "center"
+        header_style = (
+            f' style="background-image:url(\'{html.escape(safe_url, quote=True)}\');'
+            f'background-position:{safe_pos};"'
+        )
+    hero_text_html = (
+        f'<p class="hero-text">{html.escape(hero_text)}</p>' if hero_url and hero_text else ""
+    )
+    credit_bits = [b for b in (str(hero_place or "").strip(), str(hero_credit or "").strip()) if b]
+    hero_credit_html = (
+        f'<p class="hero-credit">{html.escape(" — ".join(credit_bits))}</p>' if hero_url else ""
+    )
     az_pdf_html = render_az_jump_html(names, target="pdf")
     az_ocr_html = render_az_jump_html(names, target="ocr")
     page_index_json = html.escape(
@@ -2122,6 +2148,36 @@ def render_bulletin_viewer_shell(
       line-height: 1.25;
     }}
     .meta {{ color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }}
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    .header.has-hero {{
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: {DEEP_TEAL};
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }}
+    .header.has-hero::before {{
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }}
+    .header.has-hero > * {{ position: relative; }}
+    .header.has-hero .diocese-label {{ color: #cfe8e6; }}
+    .header.has-hero h1 {{ color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }}
+    .header.has-hero .meta {{ color: #dcecea; }}
+    .header.has-hero .stale-note {{ color: #ffd89a; }}
+    .header.has-hero .download-link-top {{
+      background: #fff;
+      color: {DEEP_TEAL};
+      padding: 8px 18px;
+      border-radius: 4px;
+    }}
+    .hero-text {{ color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }}
+    .hero-credit {{ color: rgba(255, 255, 255, 0.72); font-size: 0.68rem; margin: 14px 0 0; }}
     .stale-note {{
       color: #7a3b00;
       font-size: 1rem;
@@ -2546,12 +2602,14 @@ def render_bulletin_viewer_shell(
 <body>
   <div class="page">
     <a class="back-link" href="{html.escape(back_href, quote=True)}" {blank}>{html.escape(back_label)}</a>
-    <header class="header">
+    <header class="{header_class}"{header_style}>
       <p class="diocese-label">{html.escape(diocese_label)}</p>
       <h1>{html.escape(headline)}</h1>
+      {hero_text_html}
       {f'<p class="stale-note">{html.escape(stale_note)}</p>' if stale_note else ""}
       <p class="meta">{html.escape(meta_line)}</p>
       <a class="download-link-top pdf-force-download" href="{html.escape(pdf_download_href, quote=True)}" download="{html.escape(pdf_download_filename(pdf_download_href), quote=True)}">Download PDF</a>
+      {hero_credit_html}
     </header>
     {intro_html}
 
