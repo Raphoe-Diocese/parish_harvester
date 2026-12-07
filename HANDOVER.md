@@ -405,6 +405,19 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 14:45 — Claude: Frank's notes (Lucan, Portglenone, Culmaine) + Problems list cleared
+
+- **Problems tab cleared** (Frank: "only websites you can't get should be there"; he updated some recipes himself and
+  the rest need emailing the parish next year). `needs_frank.json` is empty and `actionable_keys` is `[]` on main.
+  The parishes to email are on GAMEPLAN's January 2027 list (Ederney/culmaine.co.uk, St Mary's Belfast, Three Patrons,
+  Iskaheen, Lucan South, Bandon, Kiltulla, Fohenagh & Killure). Ardboe stays Claude's job (picker).
+- **Lucan** (45590cb): new html recipe for http://www.lucannewsletter.ie/parish.html — same URL, rewritten weekly,
+  masthead "6 December 2026" seen from GitHub; St Mary's Lucan. Was skipped (diocese card only).
+- **Portglenone** (45590cb): GitHub reaches the site again. Recipe was still pinned to item 112 (August) in the repo —
+  now clicks the first `mod_downloadlink` (newest first: 125 Christ the King 22/11; nothing for 29/11 or 06/12 yet).
+  Word .docx is converted by the harvest.
+- Both *need a real harvest* — fetch-check replay has no browser (`'NoneType' … new_context`, run 47838325276).
+
 ### 07/12/2026 14:30 — Claude (Opus supervising a Sonnet helper): .doc uploads, Glencolmcille, recipe fixes
 
 No GitHub key in this session, so **no single-parish test harvests could be started** — proofs below are fetch-check
