@@ -1,15 +1,15 @@
-# Run tests — run 47831123760
+# Run tests — run 47831610545
 
-- Title: fetch-check: wp-media newest files
-- Event: push · branch main · commit 7f273044
-- Started: 2026-12-07T13:29:32Z · updated: 2026-12-07T13:32:24Z
+- Title: fetch-check: links claudy weekly pages
+- Event: push · branch main · commit c59334b1
+- Started: 2026-12-07T13:32:08Z · updated: 2026-12-07T13:34:31Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47831123760
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47831610545
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
