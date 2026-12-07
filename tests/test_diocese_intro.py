@@ -118,9 +118,9 @@ class DioceseIntroTests(unittest.TestCase):
             self.assertEqual([item.name for item in summary.never_publish], ["Mevagh"])
             self.assertEqual([item.name for item in summary.stale], ["Stranolar"])
             html = render_diocese_intro_html(summary)
-            self.assertIn("1 of 3 parish newsletters were found", html)
-            self.assertIn("This page is unfinished", html)
-            self.assertIn("intro-wip", html)
+            self.assertIn("1 of 3 parishes have a newsletter here this week", html)
+            self.assertNotIn("This page is unfinished", html)
+            self.assertNotIn("intro-wip", html)
             self.assertIn("Mevagh", html)
             self.assertIn("Stranolar", html)
             self.assertIn(FACEBOOK_ONLY_HEADING, html)
@@ -363,6 +363,28 @@ def test_groups_each_parish_once_with_usual_day_and_last_date(tmp_path):
     html = render_diocese_intro_html(summary)
     assert NO_ONLINE_HEADING in html and NOT_POSTED_HEADING in html
     assert "usually online by Tuesday" in html
-    assert "last newsletter we have is from 04/10/2026" in html
+    assert "no newsletter online since 04/10/2026" in html
     assert OFFICE_NOTE in html
     assert html.count("Late Parish") == 1 and html.count("Old Parish") == 1
+
+
+def test_stale_parish_never_says_not_posted_yet(tmp_path):
+    """Gortahork-style: newest newsletter is older than last week -> 'no newsletter online since', not 'not posted yet'."""
+    recipe_dir = tmp_path / "raphoe"
+    recipe_dir.mkdir()
+    import json as _json
+    for key, name in (("gort-a-choirce", "Gortahork"), ("long-fail", "Longfail"), ("late-one", "Lateone")):
+        (recipe_dir / f"{key}.json").write_text(_json.dumps({"display_name": name, "start_url": "https://x.ie/"}))
+    status = {
+        "gort-a-choirce": {"outcome": "stale", "bulletin_date": None, "last_pdf_week": "2026-11-15", "consecutive_failures": 38},
+        "long-fail": {"outcome": "failed", "consecutive_failures": 6},
+        "late-one": {"outcome": "stale", "last_pdf_week": "2026-11-29", "consecutive_failures": 1},
+    }
+    summary = build_diocese_week_summary(
+        "raphoe", recipes_root=tmp_path, parish_status=status, target_date="2026-12-06", arrival_log={},
+    )
+    assert [(i.name, i.note) for i in summary.last_known] == [("Gortahork", "15/11/2026"), ("Longfail", "")]
+    assert [i.name for i in summary.not_posted] == ["Lateone"]
+    html = render_diocese_intro_html(summary)
+    assert "no newsletter online since 15/11/2026" in html
+    assert "No newsletter online for some weeks" in html

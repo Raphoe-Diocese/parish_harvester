@@ -90,20 +90,21 @@ def test_build_events_pages_banner_and_dedupe(tmp_path):
     (site / "dioceses" / "raphoe").mkdir(parents=True)
     (site / "dioceses" / "raphoe" / "index.html").write_text(
         '<html><head><title>x</title></head><body>'
-        '<div id="christmas-banner" style="x"><a href="/christmas/raphoe/">c</a></div><main>m</main></body></html>'
+        '<header class="header has-hero"><a class="back-link" href="/">back</a>'
+        '<div id="christmas-banner" class="hero-line"><a href="/christmas/raphoe/">c</a></div></header><main>m</main></body></html>'
     )
     status = {"parishes": {k: {"outcome": "ok", "display_name": k.title(), "diocese": d, "last_pdf_week": "2026-12-06"}
                            for k, d in (("ardara", "Raphoe Diocese"), ("glenties", "Raphoe Diocese"),
                                         ("derrykey", "Derry Diocese"))}}
-    assert es.EVENT_DIOCESES == {"raphoe"}
-    assert es.build_events(site, status, TODAY) == 1
+    assert es.EVENT_DIOCESES is None
+    assert es.build_events(site, status, TODAY) == 2
     page = (site / "events" / "raphoe" / "index.html").read_text()
     assert "Saturday 12/12/2026" in page
     assert "/parishes/raphoe/ardara.html" in page and "/parishes/raphoe/glenties.html" in page
     assert page.count("Christmas Craft Fair") == 1  # near-identical items merged
     assert 'rel="canonical" href="https://www.parishpress.ie/events/raphoe/"' in page and "share.js" in page
-    assert not (site / "events" / "derry").exists()
+    assert (site / "events" / "derry").exists()  # every diocese now
     assert "/events/raphoe/" in (site / "events" / "index.html").read_text()
     home = (site / "dioceses" / "raphoe" / "index.html").read_text()
-    assert home.index("christmas-banner") < home.index("events-banner") < home.index("<main>")
+    assert home.index("christmas-banner") < home.index("events-banner") < home.index("</header>") < home.index("<main>")
     assert "#1a6b6b" in home

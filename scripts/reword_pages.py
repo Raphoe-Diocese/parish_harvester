@@ -37,6 +37,65 @@ PHRASES: list[tuple[str, str]] = [
     ("We&#x27;re still collecting bulletins for this diocese.", "We&#x27;re still collecting newsletters for this diocese."),
 ]
 
+PHRASES += [
+    ("Parish Press — Irish Catholic Bulletins", "Parish Press — parish newsletters from across Ireland"),
+    ("· Irish Catholic Bulletins", "· parish newsletters from across Ireland"),
+    ("Weekly parish bulletins, free to read.", "Weekly parish newsletters, free to read."),
+    ("OCR Bulletin Archive", "Newsletter archive"),
+    ("Newest generated bulletin viewer pages appear first", "Newest newsletters appear first"),
+    ("Live dioceses", "Dioceses on Parish Press"),
+    ("More dioceses — coming soon (", "More dioceses soon ("),
+    ("Open bulletin</a>", "Open newsletters</a>"),
+    ("Back to dashboard", "Back to home"),
+    ("missing bulletins are linked at the bottom of each diocesan page.",
+     "some parishes do not put their newsletter online. Each diocese page lists the parishes we don't have yet and why."),
+    ("Searchable text is automatic and may be incomplete, so please check details against the original PDF.",
+     "The text version is made automatically from the PDF and may have mistakes, so please check Mass times and names in the PDF."),
+    ("Older newsletters only", "No newsletter online for some weeks"),
+]
+
+_LIVE_CARD = re.compile(
+    r'<span class="live-card-ready">[^<]*</span><span class="live-card-count">(\d+)/(\d+) available</span>')
+_INTRO_WIP = re.compile(r'\s*<p class="intro-wip">This page is unfinished\.[^<]*</p>')
+_INTRO_COUNT = re.compile(r'(<p class="intro-count">)This week(?:&#x27;|\')s newsletters: (\d+) of (\d+) parish newsletters were found\.')
+_LAST_KNOWN = re.compile(r"last newsletter we have is from (\d\d/\d\d/\d{4})")
+_TOKENS = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)", re.S | re.I)
+_WORD = re.compile(r"(?<![\w/@.\-_])([Bb])ulletin(s?)(?![\w@/_]|\.\w)")
+_ATTR = re.compile(r'((?:title|alt|aria-label|placeholder)=")([^"]*)(")|(<meta [^>]*content=")([^"]*)(")')
+
+
+def _newsletter(match: re.Match) -> str:
+    return ("N" if match.group(1) == "B" else "n") + "ewsletter" + match.group(2)
+
+
+def _fix_words(text: str) -> str:
+    out = []
+    for tok in _TOKENS.split(text):
+        low = tok[:7].lower()
+        if low.startswith(("<script", "<style")):
+            out.append(tok)
+        elif tok.startswith("<"):
+            def attr(m: re.Match) -> str:
+                a, v, z = (m.group(1), m.group(2), m.group(3)) if m.group(1) else (m.group(4), m.group(5), m.group(6))
+                if v.startswith(("http", "/")):
+                    return m.group(0)
+                return a + _WORD.sub(_newsletter, v) + z
+            out.append(_ATTR.sub(attr, tok))
+        else:
+            out.append(_WORD.sub(_newsletter, tok))
+    return "".join(out)
+
+
+def _home_and_diocese_wording(text: str) -> str:
+    text = _LIVE_CARD.sub(
+        lambda m: '<span class="live-card-ready">This week\'s newsletters</span>'
+                  f'<span class="live-card-count">{m.group(1)} of {m.group(2)} parishes</span>', text)
+    text = _INTRO_WIP.sub("", text)
+    text = _INTRO_COUNT.sub(lambda m: f"{m.group(1)}{m.group(2)} of {m.group(3)} parishes have a newsletter here this week.", text)
+    text = _LAST_KNOWN.sub(r"no newsletter online since \1", text)
+    return text
+
+
 _DOWNLOAD_TOP = re.compile(r'(<a class="download-link-top[^"]*"[^>]*>)\s*Download PDF\s*(</a>)')
 _H1_COLLATED = re.compile(r"<h1>([^<]*?)\s+Collated Bulletin</h1>")
 _TITLE_COLLATED = re.compile(r"<title>\s*(.*?)\s+Collated Bulletin\s*(?:—\s*([\d/]+))?\s*(?:—\s*Parish Press)?\s*</title>", re.S)
@@ -72,7 +131,8 @@ def reword(text: str, is_diocese_page: bool, is_parish_page: bool) -> str:
         text = _PARISH_PART.sub(lambda m: f"Also in the {m.group(1)} newsletters.", text)
         text = _BACK_PARISH.sub(lambda m: f"← Back to {_short(m.group(1))} newsletters{m.group(2)}", text)
     text = text.replace("collated bulletin", "diocese newsletters").replace("Collated Bulletin", "parish newsletters")
-    return text
+    text = _home_and_diocese_wording(text)
+    return _fix_words(text)
 
 
 def main(site: Path) -> int:

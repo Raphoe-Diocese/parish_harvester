@@ -142,7 +142,9 @@ NO_ONLINE_HEADING = "No newsletter online"
 NO_ONLINE_NOTE = "These parishes do not publish a newsletter online."
 NOT_POSTED_HEADING = "Not posted yet this week"
 NOT_POSTED_NOTE = "These parishes put their newsletter online, but this Sunday's is not there yet."
-LAST_KNOWN_HEADING = "Older newsletters only"
+LAST_KNOWN_HEADING = "No newsletter online for some weeks"
+LAST_KNOWN_NOTE = "These parishes have not put a newsletter online since the date shown."
+LONG_FAILING_WEEKS = 4
 OFFICE_NOTE = (
     "Parish office? Email your newsletter to bulletins@parishpress.ie "
     "and it will appear here every week."
@@ -347,7 +349,11 @@ def build_diocese_week_summary(
         if published_parishes is not None or outcome != "ok":
             # Honest group for readers: nothing for this Sunday yet, or only an older one.
             has_page = bool(link) and not _is_facebook(link)
-            last = str((row or {}).get("bulletin_date") or "")[:10]
+            last = str((row or {}).get("bulletin_date") or (row or {}).get("last_pdf_week") or "")[:10]
+            try:
+                failures = int((row or {}).get("consecutive_failures") or 0)
+            except (TypeError, ValueError):
+                failures = 0
             week_ago = ""
             if target_date:
                 try:
@@ -357,9 +363,12 @@ def build_diocese_week_summary(
                 except ValueError:
                     week_ago = ""
             if last and week_ago and last < week_ago and _uk_date(last):
+                # Newest newsletter we have is older than last Sunday's: not just "late this week".
                 summary.last_known.append(
                     NamedLink(name=name, url=link if has_page else "", note=_uk_date(last))
                 )
+            elif not last and failures >= LONG_FAILING_WEEKS:
+                summary.last_known.append(NamedLink(name=name, url=link if has_page else ""))
             else:
                 from harvester.arrivals import usual_day
 
@@ -441,16 +450,12 @@ def render_diocese_intro_html(summary: DioceseWeekSummary) -> str:
     """Short professional intro. No bishop, phone, or email unless already supplied."""
     welcome = _esc(welcome_line(summary.diocese_display_name))
     if summary.total > 0:
-        count = (
-            f"This week's newsletters: {summary.found} of {summary.total} "
-            "parish newsletters were found."
-        )
+        count = f"{summary.found} of {summary.total} parishes have a newsletter here this week."
     else:
-        count = "This week's newsletters will show how many parish newsletters were found once they are in."
+        count = "This page will show how many parishes have a newsletter here once this week's are in."
     parts = [
         '<section class="diocese-intro" aria-label="This week\'s newsletters">',
         f"<p class=\"intro-welcome\">{welcome}</p>",
-        '<p class="intro-wip">This page is unfinished. We will make small improvements over the weeks and months.</p>',
         f"<p class=\"intro-count\">{_esc(count)}</p>",
     ]
     groups = False
@@ -475,11 +480,11 @@ def render_diocese_intro_html(summary: DioceseWeekSummary) -> str:
         items = [
             NamedLink(
                 name=i.name, url=i.url,
-                note=f"last newsletter we have is from {i.note}" if i.note else "",
+                note=f"no newsletter online since {i.note}" if i.note else "",
             )
             for i in summary.last_known
         ]
-        parts.append(_group_html("intro-stale", LAST_KNOWN_HEADING, "", items))
+        parts.append(_group_html("intro-stale", LAST_KNOWN_HEADING, LAST_KNOWN_NOTE, items))
     if groups or summary.total > 0:
         parts.append(f'<p class="intro-office">{_esc(OFFICE_NOTE)}</p>')
     parts.append("</section>")

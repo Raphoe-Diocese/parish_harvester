@@ -735,18 +735,17 @@ def _live_card_ready_html(row: dict) -> str:
     raw_total = row.get("total_count")
     ready = raw_ready if isinstance(raw_ready, int) else None
     total = raw_total if isinstance(raw_total, int) else None
-    count = _ready_count_text(ready, total)
-    dot = _count_dot(ready, total)
     if ready is None or total is None:
-        status = "Availability unknown"
+        count = "Not counted yet"
     elif ready == 0:
-        status = "No bulletins available yet"
+        count = f"None of {total} parishes yet"
     else:
-        status = "Bulletins available"
+        count = f"{ready} of {total} parishes"
+    # No coloured dot: with no key to explain it, readers took it as a score (Frank 07/12/2026).
     return (
         "<p class=\"live-card-eyebrow\">"
-        f"<span class=\"live-card-ready\">{dot} {html.escape(status)}</span>"
-        f"<span class=\"live-card-count\">{html.escape(count)} available</span>"
+        "<span class=\"live-card-ready\">This week's newsletters</span>"
+        f"<span class=\"live-card-count\">{html.escape(count)}</span>"
         "</p>"
     )
 
@@ -851,8 +850,8 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     more_dioceses_html = ""
     if other_rows:
         more_dioceses_html = f"""    <details class=\"more-dioceses\">
-      <summary>More dioceses — coming soon ({len(other_rows)})</summary>
-      <p class=\"more-dioceses-note\">These dioceses don't have reliability data yet. Tap a name to see what's available so far.</p>
+      <summary>More dioceses soon ({len(other_rows)})</summary>
+      <p class=\"more-dioceses-note\">These dioceses are not fully set up yet. Tap a name to see what we have so far.</p>
       <ul class=\"more-dioceses-grid\">{other_rows_html}</ul>
     </details>"""
 
@@ -861,7 +860,7 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
 <head>
   <meta charset=\"utf-8\" />
   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
-  <title>Parish Press — Irish Catholic Bulletins</title>
+  <title>Parish Press — parish newsletters from across Ireland</title>
   {favicon_link_tags()}
   <link rel=\"stylesheet\" href=\"assets/site.css\" />
   <style>
@@ -990,17 +989,17 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
 <body>
   <div class=\"topbar\">
     <div class=\"topbar-inner\">
-      <div class=\"brand\">Parish Press <span>· Irish Catholic Bulletins</span></div>
-      <p class=\"topbar-tagline\">Weekly parish bulletins, free to read.</p>
+      <div class=\"brand\">Parish Press <span>· parish newsletters from across Ireland</span></div>
+      <p class=\"topbar-tagline\">Weekly parish newsletters, free to read.</p>
     </div>
   </div>
   {_hero_slider_html()}
   <main class=\"content\">
     <div class=\"intro\">
       <h1>Welcome to Parish Press</h1>
-      <p>Parish Press is an ongoing project in experimental mode. Coverage may vary as we improve the service; missing bulletins are linked at the bottom of each diocesan page. Searchable text is automatic and may be incomplete, so please check details against the original PDF.</p>
+      <p>Parish Press is an ongoing project in experimental mode. Coverage may vary as we improve the service; some parishes do not put their newsletter online. Each diocese page lists the parishes we don't have yet and why. The text version is made automatically from the PDF and may have mistakes, so please check Mass times and names in the PDF.</p>
     </div>
-    <p class=\"section-title\">Live dioceses</p>
+    <p class=\"section-title\">Dioceses on Parish Press</p>
     <section class=\"live-grid\">{live_cards_html}</section>
 {more_dioceses_html}
   </main>

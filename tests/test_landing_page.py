@@ -100,7 +100,7 @@ class LandingPageTests(unittest.TestCase):
             # The live dioceses are prominent, near the top, each with a
             # one-click link to its collated (mega) bulletin and its text
             # bulletin — not a full-size "coming soon" card.
-            self.assertIn("Live dioceses", index_html)
+            self.assertIn("Dioceses on Parish Press", index_html)
             self.assertEqual(index_html.count("live-card\""), 26)  # Clonfert added 05/12/2026
             self.assertIn("Clogher Diocese", index_html)
             self.assertIn("Derry Diocese", index_html)
@@ -140,16 +140,15 @@ class LandingPageTests(unittest.TestCase):
             self.assertIn('class="is-long"', index_html)
             self.assertIn("white-space: nowrap", index_html)
             self.assertNotIn("16:00", index_html)
-            self.assertIn("🟢 Bulletins available", index_html)
-            self.assertIn("⚪ Availability unknown", index_html)
+            self.assertIn("This week's newsletters", index_html)
+            self.assertIn("Not counted yet", index_html)
             # Derry + Down & Connor have recipes and parish_status ok → 1/1.
             # Raphoe (evidence only) and Clogher (no recipes) stay —/—.
             # Cork fixture may also land as —/— or a count depending on recipes.
-            self.assertEqual(index_html.count("1/1 available"), 2)
-            self.assertGreaterEqual(index_html.count("—/— available"), 2)
-            self.assertEqual(index_html.count("🟢 Bulletins available"), 2)
-            self.assertGreaterEqual(index_html.count("⚪ Availability unknown"), 2)
+            self.assertEqual(index_html.count("1 of 1 parishes"), 2)
+            self.assertGreaterEqual(index_html.count("Not counted yet"), 2)
             self.assertNotIn("30/57", index_html)
+            self.assertNotIn("🟢", index_html)
             self.assertIn("font-weight: 600", index_html)
             self.assertNotIn("Reliability available", index_html)
             self.assertNotIn("No data yet", index_html)
@@ -168,8 +167,8 @@ class LandingPageTests(unittest.TestCase):
             self.assertIn("St Macartan", index_html)
             self.assertIn("Welcome to Parish Press", index_html)
             self.assertIn("ongoing project", index_html)
-            self.assertIn("may be incomplete", index_html)
-            self.assertIn("original PDF", index_html)
+            self.assertIn("may have mistakes", index_html)
+            self.assertIn("names in the PDF", index_html)
             self.assertNotIn("auto-collected", index_html.lower())
             self.assertNotIn("hero-slide-credit", index_html)
             self.assertNotIn("COST_DASHBOARD", index_html)
@@ -275,16 +274,12 @@ class LiveCardHeadingTests(unittest.TestCase):
                  "ready_count": 0, "total_count": 22},
             ]
         )
-        self.assertIn("⚪ Availability unknown", html)
-        self.assertIn("🟡 Bulletins available", html)
-        self.assertIn("🟢 Bulletins available", html)
-        self.assertIn("🔴 Bulletins available", html)
-        self.assertIn("🔴 No bulletins available yet", html)
-        self.assertIn("0/22 available", html)
-        self.assertIn("—/— available", html)
-        self.assertIn("30/57 available", html)
-        self.assertIn("50/57 available", html)
-        self.assertIn("10/57 available", html)
+        self.assertIn("Not counted yet", html)
+        self.assertIn("None of 22 parishes yet", html)
+        self.assertIn("30 of 57 parishes", html)
+        self.assertIn("50 of 57 parishes", html)
+        self.assertIn("10 of 57 parishes", html)
+        self.assertNotIn("🟢", html)
         self.assertNotIn("Reliability available", html)
         self.assertNotIn("No data yet", html)
         self.assertIn("font-weight: 600", html)

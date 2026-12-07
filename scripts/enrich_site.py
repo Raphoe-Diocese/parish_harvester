@@ -602,6 +602,49 @@ def _insert_below_hero(text: str, block: str) -> str:
 
 _BELOW_HERO_STYLE = "color:#fff;padding:11px 18px;text-align:center;border-radius:8px;margin:18px 0 10px;"
 
+# Diocese pages: the Christmas line sits on the photo at the top (near "Back to home") and the
+# What's on line on the photo under the buttons (Frank, 07/12/2026). One style block, added once.
+HERO_LINES_CSS = """<style id="pp-hero-lines-css">
+.header.has-hero{padding-top:clamp(150px,17vw,190px);padding-bottom:44px}
+.header.has-hero>.hero-line{position:relative;z-index:1;box-sizing:border-box;color:#fff;border-radius:10px;font-size:.95rem;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.header.has-hero>.hero-line a{color:#fff;font-weight:700;text-decoration:none}
+.header.has-hero>#christmas-banner{position:absolute;top:12px;right:18px;left:auto;max-width:min(480px,calc(100% - 220px));padding:8px 14px;text-align:left;background:#7a1f1f;margin:0}
+.header.has-hero>#events-banner{display:block;width:fit-content;max-width:100%;margin:26px auto 0;padding:10px 16px;text-align:center;background:#1a6b6b}
+@media (max-width:700px){
+.header.has-hero{padding-top:150px;padding-bottom:36px}
+.header.has-hero>#christmas-banner{top:46px;left:18px;right:18px;max-width:none;width:auto}
+.header.has-hero>#events-banner{margin-top:24px}
+}
+</style>"""
+
+
+def _has_hero(text: str) -> bool:
+    return '<header class="header has-hero"' in text
+
+
+def _add_hero_css(text: str) -> str:
+    if 'id="pp-hero-lines-css"' in text:
+        return text
+    return text.replace("</head>", HERO_LINES_CSS + "\n</head>", 1)
+
+
+def _put_in_hero(text: str, block: str, *, top: bool) -> str | None:
+    """Place a line inside the hero header: right after the back link (top) or at the end (bottom).
+    None when the page has no hero photo."""
+    h = text.find('<header class="header has-hero"')
+    if h < 0:
+        return None
+    end = text.find("</header>", h)
+    if end < 0:
+        return None
+    if top:
+        m = re.compile(r'<a class="back-link"[^>]*>.*?</a>', re.S).search(text, h, end)
+        at = m.end() if m else text.find(">", h) + 1
+        text = text[:at] + "\n      " + block + text[at:]
+    else:
+        text = text[:end].rstrip() + "\n      " + block + "\n    " + text[end:]
+    return _add_hero_css(text)
+
 
 def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, int]]) -> int:
     """The home page's Christmas line on each diocese page, linking to that diocese's
@@ -615,12 +658,13 @@ def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, i
         if 'id="christmas-banner"' in text:
             continue
         parishes = "parish" if count == 1 else "parishes"
-        banner = (
-            f'<div id="christmas-banner" style="background:#7a1f1f;{_BELOW_HERO_STYLE}">'
+        link = (
             f'<a href="/christmas/{slug}/" style="color:#fff;font-weight:700;">Christmas {year} in {html.escape(name)}: '
             f"Mass times &amp; parish events from {count} {parishes} →</a></div>"
         )
-        new = _insert_below_hero(text, banner)
+        new = _put_in_hero(text, f'<div id="christmas-banner" class="hero-line">{link}', top=True)
+        if new is None:
+            new = _insert_below_hero(text, f'<div id="christmas-banner" style="background:#7a1f1f;{_BELOW_HERO_STYLE}">{link}')
         if new != text:
             page.write_text(new, encoding="utf-8")
             added += 1
@@ -630,7 +674,7 @@ def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, i
 # ── What's on: community events (Frank, 07/12/2026) ─────────────────────
 # Dioceses (page slugs) that get a /events/<slug>/ page. Turning more on later
 # is one edit here.
-EVENT_DIOCESES = {"raphoe"}
+EVENT_DIOCESES: set[str] | None = None  # None = every diocese with parish text pages; a set limits it (Frank 07/12/2026: all)
 EVENT_WINDOW_DAYS = 42
 EVENT_MAX_CHARS = 200
 EVENTS_BANNER_COLOUR = "#1a6b6b"
@@ -666,7 +710,7 @@ _EV_KEEP = re.compile(
     r"|fundrais|\braffles?\b|\bdraw\b|\bsocial\b|\bparty\b|\bcarols?\b|sale of work|\bsale\b|\btalk\b"
     r"|\bchristmas (?:lunch|dinner|party|tree|lights|craft|fair|market|concert|event)\b|\bdinner\b|\blunch\b"
     r"|\bbake\b|\bpanto|\bpantomime\b|\bworkshop\b|\bexhibition\b|\bfilm\b|\bcraft\b|\bretreat\b"
-    r"|afternoon tea|guest tea|festive tea|tea dance|\bcards? night\b|\bsponsored\b|\bopen day\b|\bremembrance\b"
+    r"|afternoon tea|guest tea|festive tea|tea dance|\bcards? night\b|\bsponsored\b|\bopen day\b|\bremembrance tree"
     r"|\bnativity play\b|\bchristmas play\b|\bhooley\b|\bappreciation evening\b|\bevents?\b|\bpop[- ]up\b"
     r"|\bcursillo\b|\bultreya\b|\bstall\b|\bhamper",
     re.I,
@@ -684,7 +728,10 @@ _EV_HARD = re.compile(
     r"|\bburial|\bcemetery|\bgrave|\bremembered\b|\bcollection|\benvelope|\boffertory|standing order|\bsafeguarding"
     r"|\bconfessions?\b|\badoration\b|\brosary\b|\bnovena\b|\bbaptism|\bfor sale\b|\bto let\b|\bsolicitor"
     r"|\bpilgrimage\b|\bplumb|\belectric|\bgift to god|\boffer(?:ings?|tory)\b|\bpriest'?s intention"
-    r"|\bintentions?\b|\bsympathy|\blast week|\bgenerosity\b|\bdonations?\b|\bexposition\b",
+    r"|\bintentions?\b|\bsympathy|\blast week|\bgenerosity\b|\bdonations?\b|\bexposition\b"
+    r"|birthday remembrance|faithful departed|\bremembering\b|\bjackpot\b|\brota\b|cleaning team|\bteam [a-d]\b"
+    r"|eucharistic ministers?|\breaders?\b|\b\d{1,2}(?:[.:]\d\d)?\s*[ap]m\s+(?:children.s\s+)?mass\b|\bmorning mass\b"
+    r"|christmas day|closing date|\bmasses\b",
     re.I,
 )
 _EV_MASS = re.compile(r"\bmass(?:es)?\b", re.I)
@@ -886,7 +933,7 @@ def build_events(site: Path, status: dict, today: date) -> int:
             continue
         folder = pages[key].parent.name
         slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
-        if slug not in EVENT_DIOCESES:
+        if EVENT_DIOCESES is not None and slug not in EVENT_DIOCESES:
             continue
         week = str(row.get("last_pdf_week") or row.get("bulletin_date") or "")
         base_year = int(week[:4]) if re.match(r"\d{4}-", week) else today.year
@@ -935,7 +982,7 @@ def build_events(site: Path, status: dict, today: date) -> int:
 
 
 def _add_events_banners(site: Path, made: dict[str, tuple[str, int]]) -> int:
-    """A small teal line on the diocese page, right under the Christmas line."""
+    """A teal line on the diocese page, inside the hero photo under the buttons."""
     added = 0
     for slug, (name, count) in made.items():
         page = site / "dioceses" / slug / "index.html"
@@ -944,16 +991,13 @@ def _add_events_banners(site: Path, made: dict[str, tuple[str, int]]) -> int:
         text = page.read_text(encoding="utf-8")
         if 'id="events-banner"' in text:
             continue
-        banner = (
-            f'<div id="events-banner" style="background:{EVENTS_BANNER_COLOUR};{_BELOW_HERO_STYLE}">'
+        link = (
             f'<a href="/events/{slug}/" style="color:#fff;font-weight:700;">What\'s on in {html.escape(name)} parishes: '
             f"{count} community events from this week's newsletters →</a></div>"
         )
-        m = re.search(r'<div id="christmas-banner".*?</div>', text, re.S)
-        if m:
-            new = text[: m.end()] + "\n  " + banner + text[m.end():]
-        else:
-            new = _insert_below_hero(text, banner)
+        new = _put_in_hero(text, f'<div id="events-banner" class="hero-line">{link}', top=False)
+        if new is None:
+            new = _insert_below_hero(text, f'<div id="events-banner" style="background:{EVENTS_BANNER_COLOUR};{_BELOW_HERO_STYLE}">{link}')
         if new != text:
             page.write_text(new, encoding="utf-8")
             added += 1

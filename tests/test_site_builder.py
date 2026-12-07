@@ -103,7 +103,7 @@ class SiteBuilderTests(unittest.TestCase):
             self.assertIn("DERRY", derry_page)
             self.assertIn("Derry parish newsletters", derry_page)
             self.assertIn("Welcome to the Diocese of Derry.", derry_page)
-            self.assertIn("1 of 1 parish newsletters were found", derry_page)
+            self.assertIn("1 of 1 parishes have a newsletter here this week", derry_page)
             self.assertNotIn("Bishop", derry_page)
             self.assertIn("Parish of Raphoe", raphoe_page)
             self.assertIn("We're still collecting newsletters for this diocese", armagh_page)
