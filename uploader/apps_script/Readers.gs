@@ -123,10 +123,12 @@ function turnSendingOff() {
   Logger.log('Reader sending is OFF.');
 }
 
-/** One-off: the "we're back" email to every active Raphoe reader. Put the first weekly date below. */
+/** One-off "we're back" email, sent INSTEAD of that diocese's first weekly email, on this Sunday (DD/MM/YYYY). */
+var RELAUNCH_DATES = { raphoe: '13/12/2026' };
+
+/** Manual fallback only: sends the relaunch email now. Normally sundaySendJob sends it at 17:00 on the date above. */
 function sendRelaunch() {
-  var firstSunday = 'PUT THE DATE HERE, e.g. 13/12/2026';
-  if (!/^\d{2}\/\d{2}\/\d{4}$/.test(firstSunday)) throw new Error('Put the first Sunday (DD/MM/YYYY) in sendRelaunch first.');
+  var firstSunday = RELAUNCH_DATES.raphoe;
   if (!sendingOn_()) throw new Error('Sending is OFF. Run turnSendingOn first.');
   var props = PropertiesService.getScriptProperties();
   if (props.getProperty('RELAUNCH_SENT|raphoe')) throw new Error('The relaunch email was already sent on ' + props.getProperty('RELAUNCH_SENT|raphoe') + '.');
@@ -166,8 +168,14 @@ function sundaySendJob() {
       if (hour === SEND_HOURS[SEND_HOURS.length - 1]) log_('weekly', key, 'not sent: page never showed ' + sunday);
       return;
     }
-    var result = sendToDiocese_(key, function (r) { return weeklyEmail_(r, sunday); }, 'weekly ' + sunday);
-    if (result.done) props.setProperty(flag, stamp_());
+    var relaunch = RELAUNCH_DATES[key] === sunday && !props.getProperty('RELAUNCH_SENT|' + key);
+    var result = relaunch
+      ? sendToDiocese_(key, function (r) { return relaunchEmail_(r, sunday); }, 'relaunch')
+      : sendToDiocese_(key, function (r) { return weeklyEmail_(r, sunday); }, 'weekly ' + sunday);
+    if (result.done) {
+      props.setProperty(flag, stamp_());
+      if (relaunch) props.setProperty('RELAUNCH_SENT|' + key, stamp_());
+    }
   });
 }
 
@@ -282,7 +290,7 @@ function relaunchEmail_(reader, firstSunday) {
   var paras = [
     'In June we regretfully had to suspend our weekly email. We are pleased to let you know that it will resume, free of charge, every Sunday.',
     'Parish Press has also grown. We now gather parish newsletters from all 26 dioceses in Ireland, so the service will be available beyond ' + L.dioceseName + '. This wider service is in its pilot phase, and we welcome your feedback as we develop it.',
-    'From Sunday ' + firstSunday + ', you will receive one short email each week with a link to all of this week\'s parish newsletters from the Diocese of ' + L.dioceseName + '. The email will come from our new address, ' + EMAIL_ADDRESS + '. Please add it to your contacts so that it reaches your inbox.'
+    'From today, Sunday ' + firstSunday + ', you will receive one short email every Sunday evening with a link to all of this week\'s parish newsletters from the Diocese of ' + L.dioceseName + '. The email will come from our new address, ' + EMAIL_ADDRESS + '. Please add it to your contacts so that it reaches your inbox.'
   ];
   return {
     subject: 'Your weekly parish newsletter email is returning',
