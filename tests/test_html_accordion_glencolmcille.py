@@ -98,3 +98,15 @@ def test_wrong_day_cannot_get_printed_as_current():
     with pytest.raises(ValueError, match="Sunday"):
         asyncio.run(isolate_current_accordion_bulletin(page, date(2026, 11, 16)))
     page.evaluate.assert_not_awaited()
+
+
+def test_nested_older_issues_are_trimmed_not_rejected_2026_12_07():
+    """CarrickOnline 5 / 6 December 2026: pasted HTML left divs open, so the
+    older issues sat inside the newest panel. The panel is cut at the first
+    nested dated title; this week's issue wins over last Sunday's."""
+    script = _ISOLATE_CURRENT_ACCORDION_JS
+    assert "trimAtNestedIssue(copy, label)" in script
+    assert "Exact harvest-Sunday titles first" in script
+    trim = script.index("trimAtNestedIssue(copy, label)")
+    masthead = script.index("mastheads.length > 1")
+    assert trim < masthead, "trim before the archive (masthead) check"

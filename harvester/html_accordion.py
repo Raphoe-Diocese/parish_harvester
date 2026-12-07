@@ -27,7 +27,33 @@ _ISOLATE_CURRENT_ACCORDION_JS = r"""
         text, previousSunday, previousMonth, previousMonthAbbr, previousYear
       ));
   };
-  for (const title of candidates) {
+  const isTarget = (value) => {
+    const text = String(value || '').replace(/\s+/g, ' ').toLowerCase().trim();
+    return !!text && text.length <= 180 && matchesDate(text, sunday, month, monthAbbr, year);
+  };
+  // Cut a cloned panel at the first nested, differently dated issue title.
+  // Pasted Word/Google HTML can leave divs open so every older issue ends up
+  // inside the newest panel (CarrickOnline 5 / 6 December 2026). Everything
+  // from that title on belongs to older issues and is dropped.
+  const trimAtNestedIssue = (copy, label) => {
+    const nested = Array.from(copy.querySelectorAll(selectors)).find(node => {
+      const other = String(node.textContent || '').replace(/\s+/g, ' ').trim();
+      return other !== label && /\b20\d{2}\b/.test(other);
+    });
+    if (!nested) return;
+    let cut = nested.closest('.accordion-item, .accordion-group, .rlta-panel, .panel, details, .card') || nested;
+    if (!copy.contains(cut) || cut === copy) cut = nested;
+    let node = cut;
+    while (node && node !== copy) {
+      while (node.nextSibling) node.nextSibling.remove();
+      node = node.parentNode;
+    }
+    cut.remove();
+  };
+  // Exact harvest-Sunday titles first, then (if allowed) last Sunday's.
+  const ordered = candidates.filter(t => isTarget(t.innerText || t.textContent))
+    .concat(candidates.filter(t => !isTarget(t.innerText || t.textContent)));
+  for (const title of ordered) {
     const label = String(title.innerText || title.textContent || '').replace(/\s+/g, ' ').trim();
     if (!current(label)) continue;
     const container = title.closest(
@@ -46,14 +72,16 @@ _ISOLATE_CURRENT_ACCORDION_JS = r"""
     if (!panel) panel = title.nextElementSibling ||
       (title.parentElement && title.parentElement.nextElementSibling);
     if (!panel || panel === document.body || panel === container) continue;
-    const text = String(panel.innerText || panel.textContent || '').replace(/\s+/g, ' ').trim();
+    const copy = panel.cloneNode(true);
+    trimAtNestedIssue(copy, label);
+    const text = String(copy.textContent || '').replace(/\s+/g, ' ').trim();
     if (text.length < 230 || !/(mass|aifrinn|weekly|parish|intention|sunday)/i.test(text)) continue;
     // CarrickOnline repeats this distinctive masthead once per weekly
     // accordion entry. More than one means the panel contains an archive,
     // not the single selected issue; never publish a stitched fake week.
     const mastheads = text.match(/nuachtlitir na carraige agus mhin an aoire/gi) || [];
     if (mastheads.length > 1) continue;
-    const nested = Array.from(panel.querySelectorAll(selectors));
+    const nested = Array.from(copy.querySelectorAll(selectors));
     if (nested.some(node => {
       const other = String(node.innerText || node.textContent || '');
       return other !== label && /\b20\d{2}\b/.test(other);
@@ -64,7 +92,6 @@ _ISOLATE_CURRENT_ACCORDION_JS = r"""
     const heading = document.createElement('h1');
     heading.textContent = label;
     body.appendChild(heading);
-    const copy = panel.cloneNode(true);
     copy.removeAttribute('hidden');
     copy.removeAttribute('aria-hidden');
     copy.style.display = 'block';
