@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47914016778
+# Deploy Parish Press to GitHub Pages — run 47917587959
 
-- Title: Plain wording: parish newsletters instead of mega/collated bulletin; …
-- Event: push · branch main · commit 3d938a45
-- Started: 2026-12-07T20:40:01Z · updated: 2026-12-07T20:41:46Z
+- Title: Diocese hero: Christmas and What's on lines on the photo; What's on f…
+- Event: push · branch main · commit 35896213
+- Started: 2026-12-07T20:58:52Z · updated: 2026-12-07T21:00:56Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47914016778
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47917587959
 
 ## Jobs
 
