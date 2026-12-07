@@ -6,7 +6,7 @@
   <title>Dublin Collated Bulletin — 06/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" href="/mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1614" as="image">
+  <link rel="preload" href="/mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1624" as="image">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -46,6 +46,36 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    .header.has-hero {
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: rgba(255, 255, 255, 0.72); font-size: 0.68rem; margin: 14px 0 0; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -952,12 +982,14 @@
 <body>
   <div class="page">
     <a class="back-link" href="../../index.html" target="_blank" rel="noopener noreferrer">← Back to home</a>
-    <header class="header">
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/St_Mary%27s_Pro-Cathedral_Interior%2C_Dublin%2C_Ireland_-_Diliff.jpg/1280px-St_Mary%27s_Pro-Cathedral_Interior%2C_Dublin%2C_Ireland_-_Diliff.jpg');background-position:center 35%;">
       <p class="diocese-label">DUBLIN</p>
       <h1>Dublin Collated Bulletin</h1>
+      <p class="hero-text">Every parish newsletter in the diocese, gathered each Sunday in one place.</p>
       
       <p class="meta">This week&#x27;s bulletin — 06/12/2026.</p>
-      <a class="download-link-top pdf-force-download" href="/mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1614" download="dublin_mega_bulletin.pdf">Download PDF</a>
+      <a class="download-link-top pdf-force-download" href="/mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1624" download="dublin_mega_bulletin.pdf">Download PDF</a>
+      <p class="hero-credit">St Mary&#x27;s Pro-Cathedral, Dublin — Photo: Diliff / Wikimedia Commons / CC BY-SA 3.0</p>
     </header>
     <section class="diocese-intro" aria-label="This week's bulletin">
 <p class="intro-welcome">Welcome to the Diocese of Dublin.</p>
@@ -977,17 +1009,17 @@
       <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="/mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1614" title="Dublin bulletin PDF"></iframe>
+        <iframe data-pdf-url="/mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1624" title="Dublin bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="/mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1614" data-pdf-preview="/mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1614">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="/mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1624" data-pdf-preview="/mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1624">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="/mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1614" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="/mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1614" download="dublin_mega_bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="/mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1624" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="/mega_pdf/dublin_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1624" download="dublin_mega_bulletin.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
-          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="/mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1614" alt="" style="display:block;width:100%;height:auto"></div></div>
+          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="/mega_pdf/dublin_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1624" alt="" style="display:block;width:100%;height:auto"></div></div>
         </div>
       </div>
     </div>
