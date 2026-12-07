@@ -34,6 +34,10 @@ been sent to any parish.** Frank's rule stands: nothing goes out without his say
 - Follow-up interval (14 or 21 days) and "remind me" Friday reminders.
 - Website safety note (D4) — separate week from the request.
 - Charleville recipe → /newsletters-2027/.
+- **Email these parishes for their bulletin** (Frank 07/12 — websites broken, blocked or a mess; taken off the
+  Problems tab): Ederney (culmaine.co.uk — "all over the shop"), St Mary's Belfast (bad certificate), Three Patrons
+  and Iskaheen (block GitHub), Lucan South (blocks GitHub), Bandon (bulletin page empty), Kiltulla and
+  Fohenagh & Killure (no website found). Frank updated the rest himself (Portglenone). Ardboe = Claude's picker job.
 
 | # | Decision | Recommendation |
 |---|---|---|

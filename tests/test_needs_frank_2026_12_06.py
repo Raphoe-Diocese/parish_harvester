@@ -32,7 +32,7 @@ def test_repo_list_is_short_and_real():
     root = Path(__file__).resolve().parent.parent
     data = json.loads((root / "parishes/needs_frank.json").read_text(encoding="utf-8"))
     keys = set(data["parishes"])
-    assert 0 < len(keys) <= 40
+    assert len(keys) <= 40  # may be empty (cleared by Frank 07/12/2026)
     status = json.loads((root / "parishes/parish_status.json").read_text(encoding="utf-8"))["parishes"]
     assert keys <= set(status), keys - set(status)
 
