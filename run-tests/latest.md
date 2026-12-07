@@ -1,10 +1,10 @@
-# Run tests — run 47846598029
+# Run tests — run 47857111856
 
-- Title: Email decision: bulletins@parishpress.ie on the raphoepastoral Worksp…
-- Event: push · branch main · commit d5ee43de
-- Started: 2026-12-07T14:50:02Z · updated: 2026-12-07T14:54:05Z
+- Title: Handover log: bulletins@parishpress.ie set up, DKIM waits 24-72h
+- Event: push · branch main · commit 387d9fe0
+- Started: 2026-12-07T15:41:16Z · updated: 2026-12-07T15:44:00Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47846598029
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47857111856
 
 ## Jobs
 
