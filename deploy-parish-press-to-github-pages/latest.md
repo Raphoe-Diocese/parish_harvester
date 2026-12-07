@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47933666371
+# Deploy Parish Press to GitHub Pages — run 47934466746
 
-- Title: Withhold Milltown copies filed under unrelated Kerry parishes
-- Event: push · branch main · commit d7a0945e
-- Started: 2026-12-07T22:24:13Z · updated: 2026-12-07T22:26:02Z
+- Title: Link every listed service and event to its exact parish OCR source
+- Event: push · branch main · commit 5c38f091
+- Started: 2026-12-07T22:28:42Z · updated: 2026-12-07T22:30:43Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47933666371
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47934466746
 
 ## Jobs
 
