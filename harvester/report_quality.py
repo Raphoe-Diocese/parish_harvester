@@ -66,6 +66,13 @@ def reject_directory_downloads(report: dict) -> int:
     return len(rejected)
 
 
+def _redate_to_target(row: dict, target: date, printed: str) -> None:
+    """A proved range bulletin is this Sunday's: keep the printed end date aside."""
+    row["issue_range_end"] = printed
+    row["bulletin_date"] = target.isoformat()
+    row["bulletin_date_uk"] = target.strftime("%d/%m/%Y")
+
+
 def reject_future_dated_downloads(
     report: dict, *, current_dir: Path | None = None
 ) -> int:
@@ -99,6 +106,19 @@ def reject_future_dated_downloads(
             good.append(row)
             continue
 
+        # 07/12/2026 Kincasslagh: "Nesletter-4th-12th-Dec.pdf" is this week's
+        # paper. A later run (another diocese's late pickup) has no PDF on
+        # disk to re-prove it, so the link's own range is the proof, and the
+        # row is re-dated to the Sunday it covers so it never flips again.
+        from .bulletin_freshness import range_covering_target
+
+        if issue <= target + timedelta(days=14) and range_covering_target(
+            str(row.get("url") or ""), target
+        ):
+            _redate_to_target(row, target, raw_date)
+            good.append(row)
+            continue
+
         pdf_path = None
         if current_dir is not None:
             key = str(row.get("parish") or "").strip()
@@ -112,6 +132,14 @@ def reject_future_dated_downloads(
                     pdf_path = candidate
                     break
 
+        if pdf_path is None and issue <= target + timedelta(days=7):
+            from .bulletin_freshness import accepted_this_week_elsewhere
+
+            if accepted_this_week_elsewhere(row, target):
+                # Proved by the run that saved the PDF (07/12/2026).
+                good.append(row)
+                continue
+
         if (
             issue <= target + timedelta(days=7)
             and pdf_path is not None
@@ -119,6 +147,7 @@ def reject_future_dated_downloads(
             from .bulletin_freshness import _issue_schedule_covers_target_sunday
 
             if _issue_schedule_covers_target_sunday(pdf_path, target, issue):
+                _redate_to_target(row, target, raw_date)
                 good.append(row)
                 continue
 

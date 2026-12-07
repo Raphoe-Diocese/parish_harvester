@@ -334,6 +334,26 @@ def _build_parish_index(parishes_dir: Path) -> dict[str, dict[str, str]]:
     return index
 
 
+def _first_seen_field(evidence: dict, previous: dict) -> dict:
+    """``last_pdf_first_seen``: the day we first saw this exact file (07/12/2026).
+
+    Kilbarron posted its 06/12 paper on Friday 04/12; a late pickup for the
+    29/11 week saved it as that week's file, and Sunday's harvest then refused
+    it as "unchanged from last week". Knowing when the file first appeared
+    lets the freshness check tell an early next issue from a stale leftover.
+    """
+    digest = str(evidence.get("last_pdf_sha256") or "")
+    if not digest:
+        return {}
+    if digest == str(previous.get("last_pdf_sha256") or ""):
+        seen = str(previous.get("last_pdf_first_seen") or "")
+    else:
+        seen = str(evidence.get("last_pdf_first_seen") or "") or (
+            datetime.now(timezone.utc).date().isoformat()
+        )
+    return {"last_pdf_first_seen": seen[:10]} if seen else {}
+
+
 def build_parish_status(
     report: dict,
     *,
@@ -497,6 +517,7 @@ def build_parish_status(
                         for field in ("last_pdf_sha256", "last_pdf_text_sha256", "last_pdf_week")
                         if pdf_evidence.get(field)
                     },
+                    **_first_seen_field(pdf_evidence, previous_pdf),
                 },
             )
 

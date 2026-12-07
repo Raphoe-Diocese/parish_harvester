@@ -1375,3 +1375,34 @@ class ChangedUrlAndSizeFreshnessTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RangeCoveringTargetTests(unittest.TestCase):
+    """07/12/2026: range bulletins dated by their last day are this week's."""
+
+    def test_ranges(self):
+        from harvester.bulletin_freshness import range_covering_target
+        target = date(2026, 12, 6)
+        yes = [
+            "https://kincasslagh.ie/app/uploads/2026/12/Nesletter-4th-12th-Dec.pdf",
+            "Kincasslagh Parish Newsletter, 4th – 12th Dec",
+            "Parish Bulletin 6 &amp; 13 December 2026",
+            "newsletter-5th-6th-december-2026",
+            "30th November to 7th December",
+        ]
+        no = [
+            "Newsletter-6-December-2026-1.pdf",
+            "29 Nov - 5 Dec 2026",
+            "7th-13th December",
+            "1st - 28th December 2026",
+            "https://x.ie/wp-content/uploads/2026/12/Bulletin-2026-12-12.pdf",
+        ]
+        for text in yes:
+            self.assertTrue(range_covering_target(text, target), text)
+        for text in no:
+            self.assertFalse(range_covering_target(text, target), text)
+
+    def test_year_turn(self):
+        from harvester.bulletin_freshness import range_covering_target
+        self.assertTrue(range_covering_target("27th Dec - 3rd Jan", date(2026, 12, 27)))
+        self.assertTrue(range_covering_target("27th Dec - 3rd Jan", date(2027, 1, 3)))

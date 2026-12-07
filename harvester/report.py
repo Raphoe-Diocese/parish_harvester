@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -464,6 +464,21 @@ def _bulletin_date_fields(
             iso = extracted.isoformat()
     if not iso:
         return {}
+    if target is not None and url:
+        # A range bulletin ("4th-12th Dec", "6 & 13 December") is dated by
+        # the Sunday it covers, not its last day (07/12/2026, Kincasslagh).
+        from .bulletin_freshness import range_covering_target
+
+        try:
+            parsed_iso = date.fromisoformat(iso)
+        except ValueError:
+            parsed_iso = None
+        if (
+            parsed_iso is not None
+            and target < parsed_iso <= target + timedelta(days=14)
+            and range_covering_target(url, target)
+        ):
+            iso = target.isoformat()
     from .utils import format_uk_date
 
     return {"bulletin_date": iso, "bulletin_date_uk": format_uk_date(iso)}

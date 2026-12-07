@@ -162,3 +162,20 @@ def test_upload_page_is_private_and_not_in_search():
 
     assert "/upload/" in DISALLOW
     assert not any(rx.match("upload/index.html") for rx in INCLUDE)
+
+
+def test_upload_printed_last_sunday_falls_back_to_recipe(tmp_path):
+    """07/12/2026 Inver: an old issue uploaded on Saturday must not replace the recipe."""
+    import fitz
+
+    inbox = tmp_path / "inbox"
+    inbox.mkdir()
+    for name, text in (("2026-12-05 23-30-57 inverparish.pdf", "Inver Parish Newsletter Sunday 29th November 2026"),
+                       ("2026-12-05 10-00-00 ardara.pdf", "Ardara Parish Newsletter Sunday 6th December 2026")):
+        doc = fitz.open()
+        doc.new_page().insert_text((72, 72), text, fontsize=14)
+        doc.save(inbox / name)
+    remaining, results = take_uploaded_entries(
+        [_entry("inverparish"), _entry("ardara")], date(2026, 12, 6), tmp_path / "raw", folder=inbox)
+    assert [e.key for e in remaining] == ["inverparish"]
+    assert [r.key for r in results] == ["ardara"]

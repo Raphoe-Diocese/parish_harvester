@@ -608,6 +608,46 @@ def verdict_for_extracted_date(
     )
 
 
+_RANGE_MONTHS = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
+_COVER_RANGE_RE = re.compile(
+    rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?(?:[\s_.-]*({_RANGE_MONTHS}))?"
+    rf"[\s_.-]*?(?:-|–|—|&|&amp;|\band\b|\bto\b|\+)[\s_.-]*"
+    rf"(\d{{1,2}})(?:st|nd|rd|th)?[\s_.-]*({_RANGE_MONTHS})(?![a-z])"
+    rf"(?:[\s_.,-]*((?:19|20)\d{{2}}))?",
+    re.IGNORECASE,
+)
+
+
+def range_covering_target(url_or_text: str, target: date) -> bool:
+    """True when a dated range in a link or heading includes the harvest Sunday.
+
+    07/12/2026: Kincasslagh's "Nesletter-4th-12th-Dec.pdf" was read as
+    12/12 and refused as next week's; a two-week paper "6 & 13 December"
+    reads as 13/12. Both are this week's bulletin. The range must be at most
+    14 days long and contain ``target`` itself; no date is invented.
+    """
+    raw = unquote(url_or_text or "").replace("&amp;", "&")
+    for m in _COVER_RANGE_RE.finditer(raw):
+        end_month = _MONTH_NUMBER_BY_ABBR.get(m.group(4)[:3].lower())
+        start_month = _MONTH_NUMBER_BY_ABBR.get((m.group(2) or m.group(4))[:3].lower())
+        if not start_month or not end_month:
+            continue
+        end_year = int(m.group(5)) if m.group(5) else target.year
+        if not m.group(5) and end_month == 1 and target.month == 12:
+            end_year += 1
+        if not m.group(5) and end_month == 12 and target.month == 1:
+            end_year -= 1
+        start_year = end_year - 1 if start_month > end_month else end_year
+        try:
+            start = date(start_year, start_month, int(m.group(1)))
+            end = date(end_year, end_month, int(m.group(3)))
+        except ValueError:
+            continue
+        if 0 < (end - start).days <= 14 and start <= target <= end:
+            return True
+    return False
+
+
 def check_bulletin_freshness(url: str, target: date) -> FreshnessVerdict:
     """
     Decide whether *url* points at the current harvest week's bulletin.
@@ -1676,6 +1716,23 @@ def _issue_schedule_covers_target_sunday(
     )
 
 
+def _first_seen_late_in_prior_week(
+    previous: dict, previous_week: date | None, target: date
+) -> bool:
+    """The "last week's" file first appeared on Friday or later of that week.
+
+    Then it is this Sunday's paper posted early (Kilbarron, Friday 04/12),
+    not a leftover: an "unchanged since last week" refusal would be wrong.
+    """
+    seen = _parse_iso_date(previous.get("last_pdf_first_seen"))
+    return (
+        seen is not None
+        and previous_week is not None
+        and previous_week == target - timedelta(days=7)
+        and previous_week + timedelta(days=5) <= seen <= target
+    )
+
+
 def freshness_verdict_for_ok_result(
     result: FetchResult,
     target: date,
@@ -1729,8 +1786,10 @@ def freshness_verdict_for_ok_result(
     previous_week = _parse_iso_date(previous.get("last_pdf_week"))
     previous_digest = previous.get("last_pdf_sha256")
     saved_pdf = next((path for path in candidates if path.is_file()), None)
+    early_next_issue = _first_seen_late_in_prior_week(previous, previous_week, target)
     if (
         verdict.status == "unknown"
+        and not early_next_issue
         and previous_week is not None
         and previous_week < target
         and previous_digest
@@ -1840,6 +1899,7 @@ def freshness_verdict_for_ok_result(
         if (
             verdict.status == "unknown"
             and heading_undated
+            and not early_next_issue
             and previous_week is not None
             and previous_week < target
             and previous_text_digest
@@ -1865,6 +1925,18 @@ def freshness_verdict_for_ok_result(
     if (not url_changed) and size_changed:
         return _this_week_url_or_unknown(verdict, target)
     return verdict
+
+
+def accepted_this_week_elsewhere(item: dict, target: date) -> bool:
+    """A downloaded row proved by this week's harvest that saved its file.
+
+    ``last_pdf_week`` is written only by the run that downloaded the file
+    for ``target``. A later run without that file cannot judge it again.
+    """
+    return (
+        str(item.get("last_pdf_week") or "") == target.isoformat()
+        and bool(item.get("last_pdf_sha256"))
+    )
 
 
 def reclassify_stale_downloaded_in_report(
@@ -1916,6 +1988,13 @@ def reclassify_stale_downloaded_in_report(
                 if proof.exists() and row_digest and pdf_sha256(proof) == row_digest:
                     pdf_path = proof
 
+        if pdf_path is None and accepted_this_week_elsewhere(item, target):
+            # 07/12/2026: a late pickup for Clonfert/Derry re-judged Raphoe's
+            # rows without Raphoe's PDFs on disk; Glenfin and Kincasslagh
+            # flipped from ok to "too old"/"next week" on the date alone.
+            # The run that had the file already proved it this week.
+            kept.append(item)
+            continue
 
         from .fetcher import FetchResult
 

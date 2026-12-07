@@ -64,7 +64,7 @@ class ReportQualityTests(unittest.TestCase):
                 "downloaded": [{
                     "parish": "kincasslagh",
                     "file": "kincasslagh.pdf",
-                    "url": "https://kincasslagh.ie/app/uploads/2026/11/Nesletter-21-28-Nov-1.pdf",
+                    "url": "https://kincasslagh.ie/app/uploads/2026/11/Newsletter-latest.pdf",
                     "bulletin_date": issue,
                 }],
                 "stale_rejected": [],
@@ -81,6 +81,30 @@ class ReportQualityTests(unittest.TestCase):
             self.assertEqual(len(report["downloaded"]), 1)
             self.assertEqual(report["summary"]["downloaded"], 1)
             self.assertEqual(report["stale_rejected"], [])
+
+    def test_range_link_keeps_this_week_without_saved_pdf(self):
+        """07/12/2026 Kincasslagh: a later run of another diocese has no PDF."""
+        report = {
+            "target_date": "2026-12-06",
+            "downloaded": [
+                {"parish": "kincasslagh", "bulletin_date": "2026-12-12",
+                 "url": "https://kincasslagh.ie/app/uploads/2026/12/Nesletter-4th-12th-Dec.pdf"},
+                {"parish": "dungannon", "bulletin_date": "2026-12-13",
+                 "url": "https://example.ie/parish-bulletin-6-&-13-december-2026/"},
+                {"parish": "next_week", "bulletin_date": "2026-12-13",
+                 "url": "https://example.ie/newsletter-13th-december-2026.pdf"},
+            ],
+            "stale_rejected": [],
+            "summary": {},
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            self.assertEqual(reject_future_dated_downloads(report, current_dir=Path(temp)), 1)
+        kept = {row["parish"]: row for row in report["downloaded"]}
+        self.assertEqual(set(kept), {"kincasslagh", "dungannon"})
+        self.assertEqual(kept["kincasslagh"]["bulletin_date"], "2026-12-06")
+        self.assertEqual(kept["kincasslagh"]["bulletin_date_uk"], "06/12/2026")
+        self.assertEqual(kept["kincasslagh"]["issue_range_end"], "2026-12-12")
+        self.assertEqual(report["stale_rejected"][0]["parish"], "next_week")
 
     def test_repeated_diocesan_safeguarding_pdf_rejected(self):
         admin = "https://www.kandle.ie/wp-content/uploads/2026/02/Safeguarding-Sunday-Newsletter-2026.pdf"

@@ -431,3 +431,17 @@ def test_script_fills_report_downloaded_rows(tmp_path: Path) -> None:
     assert report["downloaded"][0]["bulletin_date"] == "2026-11-08"
     assert report["downloaded"][0]["bulletin_date_uk"] == "08/11/2026"
     assert report["downloaded"][1]["bulletin_date"] is None
+
+
+def test_range_link_dated_by_covered_sunday():
+    """07/12/2026 Kincasslagh: '4th-12th Dec' is the 06/12 paper, not 12/12."""
+    from datetime import date as _date
+    fields = _bulletin_date_fields(
+        "https://kincasslagh.ie/app/uploads/2026/12/Nesletter-4th-12th-Dec.pdf",
+        target=_date(2026, 12, 6),
+    )
+    assert fields["bulletin_date"] == "2026-12-06"
+    plain = _bulletin_date_fields(
+        "https://x.ie/newsletter-13th-december-2026.pdf", target=_date(2026, 12, 6)
+    )
+    assert plain["bulletin_date"] == "2026-12-13"

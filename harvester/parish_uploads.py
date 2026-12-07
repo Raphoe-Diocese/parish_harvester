@@ -152,6 +152,16 @@ def copy_upload_as_pdf(upload: ParishUpload, raw_dir: Path) -> tuple[Path, str]:
     return dest, "docx_to_pdf"
 
 
+def _upload_printed_before_week(path: Path, target: date) -> bool:
+    """True when the upload's own printed date is before this harvest week."""
+    try:
+        from harvester.bulletin_freshness import pdf_date_before_harvest_week
+
+        return pdf_date_before_harvest_week(path, target) is not None
+    except Exception:
+        return False
+
+
 def take_uploaded_entries(entries: Iterable, target: date, raw_dir: Path,
                           folder: Path | None = None) -> tuple[list, list]:
     """Split *entries* into (entries still to fetch, FetchResults from uploads).
@@ -176,6 +186,17 @@ def take_uploaded_entries(entries: Iterable, target: date, raw_dir: Path,
             dest, file_type = copy_upload_as_pdf(upload, raw_dir)
         except Exception as exc:  # unreadable upload → scrape as usual
             print(f"  ⚠️  Upload for {entry.display_name} could not be read ({exc}); using the recipe.")
+            remaining.append(entry)
+            continue
+        if _upload_printed_before_week(dest, target):
+            # 07/12/2026 Inver: a Saturday upload printed 29/11 replaced the
+            # recipe, was then left out of the book, and the recipe's own
+            # source (MCN) already had 06/12. An old upload must not win.
+            print(f"  ⚠️  Upload for {entry.display_name} is an older issue; using the recipe.")
+            try:
+                dest.unlink()
+            except OSError:
+                pass
             remaining.append(entry)
             continue
         stamp = upload.uploaded_at.strftime("%Y-%m-%dT%H:%M:%SZ")

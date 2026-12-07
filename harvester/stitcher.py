@@ -257,7 +257,10 @@ def stitch_mega_pdf(
 
     # Collect parishes without a PDF (logged only — listed on the diocese page)
     missing_entries: list[tuple[str, str, str | None]] = []
-    from .bulletin_freshness import pdf_date_before_harvest_week
+    from .bulletin_freshness import (
+        _issue_schedule_covers_target_sunday,
+        pdf_date_before_harvest_week,
+    )
 
     for parish_key, (pdf_path, parish_url, display_name) in sorted_entries:
         info = contacts.get(parish_key, {})
@@ -274,6 +277,15 @@ def stitch_mega_pdf(
                 # printed date is not filled in as the harvest Sunday. The
                 # page cap below is unchanged.
                 too_old = pdf_date_before_harvest_week(pdf_path, target)
+                # 07/12/2026: the harvest keeps a paper dated last Sunday when
+                # its own Mass list runs to this Sunday (Kilmacrenan: Sat 28
+                # Nov - Sun 6 Dec), and the status said ok, but the book left
+                # it out and the diocese page called it missing. Same rule
+                # in both places.
+                if too_old is not None and _issue_schedule_covers_target_sunday(
+                    pdf_path, target, too_old
+                ):
+                    too_old = None
                 if too_old is not None:
                     print(
                         f"    ⏭️  Skipping {parish_key}: bulletin date "
