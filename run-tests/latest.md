@@ -1,17 +1,14 @@
-# Run tests — run 47890973459
+# Run tests — run 47891086010
 
-- Title: tests: limerick cathedral no longer a pinned fileID
-- Event: push · branch main · commit 901c4b3b
-- Started: 2026-12-07T18:28:10Z · updated: 2026-12-07T18:28:48Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47890973459
+- Title: Reader email: we're-back email sends itself Sunday 13/12 17:00 in pla…
+- Event: push · branch main · commit e09d6afb
+- Started: 2026-12-07T18:28:44Z · updated: 2026-12-07T18:31:28Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47891086010
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
-- **failure**: The operation was canceled.
