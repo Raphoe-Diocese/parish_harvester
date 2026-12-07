@@ -526,7 +526,7 @@ jobs:
           # Teach the Brain: how site discovery found any bulletin this week.
           python scripts/remember_discoveries.py --report Bulletins/report.json || true
           git add -f parishes/discovery_memory.json 2>/dev/null || true
-          git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json 2>/dev/null || true
+          git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json parishes/arrival_log.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ℹ️  No staged changes — skipping commit."
             exit 0
@@ -858,7 +858,7 @@ jobs:
           # Teach the Brain: how site discovery found any bulletin this week.
           python scripts/remember_discoveries.py --report Bulletins/report.json || true
           git add -f parishes/discovery_memory.json 2>/dev/null || true
-          git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json 2>/dev/null || true
+          git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json parishes/arrival_log.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ℹ️  No staged changes — skipping commit."
             exit 0

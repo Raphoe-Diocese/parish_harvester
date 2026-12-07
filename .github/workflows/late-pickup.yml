@@ -20,6 +20,13 @@ on:
       timezone: 'Europe/Dublin'
     - cron: '30 15 * * 1'
       timezone: 'Europe/Dublin'
+    # Tuesday-Friday too (07/12/2026, Frank: "bang on time every time"). Before this,
+    # a parish that posted on Tuesday-Friday was not published until the next Sunday,
+    # when its newsletter already counted as last week's. The scanner runs 4x daily.
+    - cron: '30 9 * * 2-5'
+      timezone: 'Europe/Dublin'
+    - cron: '30 15 * * 2-5'
+      timezone: 'Europe/Dublin'
   push:
     branches: [main]
     paths:

@@ -89,8 +89,12 @@ _H1_RE = re.compile(r"(<h1>[^<]*</h1>)", re.IGNORECASE)
 _META_CSS_RE = re.compile(r"(\.meta \{[^}]*\}\s*)")
 
 
-def stale_parish_caption(bulletin_date: str = "") -> tuple[str, str]:
-    """Honest leftover caption. Never uses the harvest Sunday as the date."""
+def stale_parish_caption(bulletin_date: str = "", usual_day: str = "") -> tuple[str, str]:
+    """Honest leftover caption. Never uses the harvest Sunday as the date.
+
+    ``usual_day`` (harvester/arrivals.py): parishes that regularly post after the
+    weekend get "This parish usually posts its newsletter by Tuesday." (Frank 07/12/2026).
+    """
     from harvester.utils import format_uk_date
 
     raw = (bulletin_date or "").strip()
@@ -99,6 +103,10 @@ def stale_parish_caption(bulletin_date: str = "") -> tuple[str, str]:
         note = f"Latest bulletin we have: {uk} (not this week)"
     else:
         note = "Latest bulletin we have is not from this week"
+    if usual_day:
+        return f"{note}. This parish usually posts its newsletter by {usual_day}.", (
+            f"{note} — this parish usually posts by {usual_day}; we check again then"
+        )
     return f"{note}.", note
 
 
@@ -141,6 +149,9 @@ def relabel_leftover_parish_pages(
         rows = {}
     if not out_root.exists():
         return []
+    from harvester.arrivals import load_log
+
+    arrival_log = load_log()
     relabelled: list[str] = []
     for html_path in sorted(out_root.glob("*.html")):
         name = html_path.name
@@ -153,7 +164,9 @@ def relabel_leftover_parish_pages(
         iso = ""
         if isinstance(row, dict):
             iso = str(row.get("bulletin_date") or "").strip()
-        meta_line, note = stale_parish_caption(iso)
+        from harvester.arrivals import usual_day as _usual_day
+
+        meta_line, note = stale_parish_caption(iso, _usual_day(key, arrival_log))
         original = html_path.read_text(encoding="utf-8")
         updated = apply_stale_caption_to_html(original, meta_line, note)
         if updated != original:

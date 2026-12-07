@@ -750,4 +750,12 @@ def write_parish_status(
     # Compact (06/12/2026): with indent=2 the file passed 1 MB and GitHub's contents API
     # then returns no content, so the extension (≤1.61.54) showed no parishes.
     output_path.write_text(json.dumps(status, separators=(",", ":")), encoding="utf-8")
+    # When each parish's newsletter first appeared this week (harvester/arrivals.py).
+    if output_path.resolve() == PARISH_STATUS_PATH.resolve():
+        try:
+            from harvester.arrivals import record_arrivals
+
+            record_arrivals(status)
+        except Exception as exc:  # never block the status write
+            print(f"arrival log not updated: {exc}")
     return status

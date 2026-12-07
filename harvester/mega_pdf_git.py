@@ -64,6 +64,9 @@ GENERATED_HARVEST_FILES = frozenset(
         # batch scanner. The scanner re-adds its finds from its week ledger on
         # every run, so a harvest keeping its own copy on a clash loses nothing.
         "parishes/discovery_memory.json",
+        # First sighting of each parish's newsletter per week (harvester/arrivals.py).
+        # Clashes merge both sides, keeping the earliest time (07/12/2026).
+        "parishes/arrival_log.json",
     }
 )
 
@@ -201,6 +204,20 @@ def merge_parish_rows_file(rel_path: str, upstream: dict, mine: dict, parish_key
             out[key] = mine[key]
         else:
             out.pop(key, None)
+    return out
+
+
+def merge_arrival_logs(upstream: dict, mine: dict) -> dict:
+    """Union of two arrival logs; for the same parish and week the earliest sighting wins."""
+    out: dict = {}
+    for side in (upstream or {}, mine or {}):
+        for key, weeks in side.items():
+            if not isinstance(weeks, dict):
+                continue
+            dest = out.setdefault(key, {})
+            for week, seen in weeks.items():
+                if week not in dest or str(seen) < str(dest[week]):
+                    dest[week] = seen
     return out
 
 
@@ -372,7 +389,13 @@ def _resolve_conflicts_for(
     for path in matched:
         dest = repo / path
         snap_file = (snapshot / path) if snapshot is not None else None
-        if row_keys and _normalize_repo_path(path) in SINGLE_PARISH_ROW_FILES:
+        if _normalize_repo_path(path) == "parishes/arrival_log.json":
+            _run_git(repo, ["checkout", upstream_side_flag(repo), "--", path])
+            upstream = _load_json_file(dest)
+            mine = _load_json_file(snap_file) if (snap_file is not None and snap_file.is_file()) else {}
+            dest.write_text(json.dumps(merge_arrival_logs(upstream, mine), sort_keys=True, separators=(",", ":")),
+                            encoding="utf-8")
+        elif row_keys and _normalize_repo_path(path) in SINGLE_PARISH_ROW_FILES:
             # Single-parish test or one-diocese run: keep everything already
             # on main and move only the rows this run harvested. Whole-file
             # copies erased other tests (14/09) and other dioceses (28/09).
