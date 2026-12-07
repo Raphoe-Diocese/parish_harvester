@@ -5,16 +5,31 @@
   "diocese": "cork_and_ross",
   "start_url": "https://ballinloughparishcork.ie/parish-newsletters/",
   "site_type": "http_scrape_newest_pdf",
-  "href_patterns": ["/wp-content/uploads/"],
+  "href_patterns": [
+    "/wp-content/uploads/"
+  ],
   "post_slug_patterns": [
-    "sunday-in-ordinary-time",
-    "corpus-christi",
+    "sunday",
+    "advent",
+    "christmas",
+    "epiphany",
+    "lent",
+    "easter",
+    "ascension",
     "pentecost",
-    "trinity"
+    "trinity",
+    "corpus-christi",
+    "king-of-the-universe",
+    "all-saints",
+    "all-souls",
+    "holy-family",
+    "baptism-of-the-lord",
+    "holy-week",
+    "palm-sunday"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-09-20",
+  "recorded_date": "2026-12-07",
   "example_url": "https://ballinloughparishcork.ie/wp-content/uploads/2026/09/TWENTY-FIFTH-SUNDAY-IN-ORDINARY-TIME-2.pdf",
   "example_post_url": "https://ballinloughparishcork.ie/twenty-fifth-sunday-in-ordinary-time/",
   "steps": [
@@ -25,7 +40,8 @@
   ],
   "operator_notes": [
     "23/09/2026: listing has posts, not PDF hrefs. Follow newest post then PDF. Proved TWENTY-FIFTH-SUNDAY-IN-ORDINARY-TIME-2.pdf on the 25th Sunday post (dated 18/09/2026).",
-    "site_type:http_scrape_newest_pdf with post_slug_patterns."
+    "site_type:http_scrape_newest_pdf with post_slug_patterns.",
+    "07/12/2026: post_slug_patterns widened. Listing's newest posts are 'second-sunday-of-advent' and 'our-lord-jesus-christ-king-of-the-universe', which the old patterns (ordinary-time/corpus-christi/pentecost/trinity) never matched, so the scraper stuck on the 33rd Sunday post (15/11). Still a post-then-PDF recipe; do not pin a dated file. Proof: fetch-check replay run recorded in git log."
   ],
   "do_not": [
     "Do not pin TWENTY-FIFTH-SUNDAY-IN-ORDINARY-TIME-2.pdf."
