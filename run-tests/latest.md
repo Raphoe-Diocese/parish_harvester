@@ -1,14 +1,17 @@
-# Run tests — run 47815827958
+# Run tests — run 47828692246
 
-- Title: Keep church names and dates attached in Christmas Mass tables
-- Event: push · branch main · commit eab0f2bf
-- Started: 2026-12-07T12:01:32Z · updated: 2026-12-07T12:04:38Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47815827958
+- Title: fetch-check: baseline replay of 7 failing recipes
+- Event: push · branch main · commit a002cf79
+- Started: 2026-12-07T13:16:04Z · updated: 2026-12-07T13:19:01Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47828692246
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- **failure**: Canceling since a higher priority waiting request for ci-tests-refs/heads/main exists
+- **failure**: The operation was canceled.
