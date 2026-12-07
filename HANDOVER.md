@@ -416,8 +416,10 @@ workflows, leaving sign-ins and approvals to Frank.
   In Frank's Apps Script project (by Claude in his browser): Readers.gs added, Code.gs (+2 hooks, kept drive ID) and
   EmailIn.gs updated, Gmail API service added, web app Version 3 (same URL; unsub endpoint answers). Sending is OFF.
   Cleaned Raphoe list: 326 of 332 (files sent to Frank privately — never commit them).
-  **Frank to do:** run setupReaders in the editor (approve Google's permission screen); put "Raphoe subscribers - keep.csv"
-  in Drive and run importReaders; run sendTestToMe; then pick the first Sunday. Weekly send: Sundays 17:00–21:00.
+  **Done 16:50 (Claude in Frank's browser):** setupReaders ran (no new permission needed; private sheet + 15-min and hourly
+  jobs); 326 readers imported (temporary ImportOnce.gs used, then deleted); sendTestToMe → both emails arrived from
+  Parish Press <bulletins@parishpress.ie> with List-Unsubscribe + One-Click headers. Sign-up box deploy step added.
+  **Still OFF.** Next: Frank picks the first Sunday → date in sendRelaunch → turnSendingOn → sendRelaunch.
 
 ### 07/12/2026 15:45 — Claude: bulletins@parishpress.ie set up (DKIM waits)
 
