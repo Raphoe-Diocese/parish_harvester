@@ -11,7 +11,8 @@
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-12-05",
+  "recorded_date": "2026-12-07",
+  "disable_stale_rescrape_fallback": true,
   "example_url": "https://www.stanthonyscraigavon.org/_files/ugd/a352bf_d2b0e355c1804e3c911420345dd28207.pdf",
   "href_patterns": [
     "/_files/ugd/"
@@ -24,14 +25,16 @@
   ],
   "operator_notes": [
     "13/11/2026 leftover FAILED: harvest saved the Dromore diocese card. Live twin https://www.stanthonyscraigavon.org/moyravertyparish (moyravertyparish.com redirects here). Archive link text 8th November 2026 is https://www.stanthonyscraigavon.org/_files/ugd/a352bf_d2b0e355c1804e3c911420345dd28207.pdf Mozilla/5.0 GET 200 application/pdf 168264 bytes magic %PDF-1.4 Last-Modified Thu 12/11/2026 13:33:09 GMT. PDF text SUNDAY 8 NOVEMBER 2026 THIRTY-SECOND SUNDAY IN ORDINARY TIME. Collections named Moyraverty Parish and Seagoe Parish. Sunday 15th November 2026 in the notes is a Warrenpoint remembrance service, not next week's paper. Pin wordpress + direct_download. Seagoe is the same file — harvest once here. Do not pin the featured Bulletin 8th November 2026 button a352bf_ec73f0cc2f09497c9e8b00c82f78527a.pdf — that file Last-Modified 17/10/2026 and PDF text is October.",
-    "05/12/2026: was pinned to one ugd PDF (8th November). The Moyraverty page on stanthonyscraigavon.org lists each week's ugd PDF with a dated label; the scraper reads the labels (dry run picked 22/11). Scrape; do not pin."
+    "05/12/2026: was pinned to one ugd PDF (8th November). The Moyraverty page on stanthonyscraigavon.org lists each week's ugd PDF with a dated label; the scraper reads the labels (dry run picked 22/11). Scrape; do not pin.",
+    "07/12/2026: status held an old ugd file (4th January 2026 / June Mass schedule) as 06/12. Page newest on 07/12 is Bulletin 22nd November 2026 (a352bf_306588...); replay picks it. Parish has not posted since, so stale is the honest result. disable_stale_rescrape_fallback stops a generic rescrape from grabbing an older ugd file."
   ],
   "do_not": [
     "Do not pin a352bf_ec73f0cc2f09497c9e8b00c82f78527a.pdf — button label says 8th November 2026 but the PDF is October.",
     "Do not scrape https://www.dromorediocese.org/parishes/.",
     "Do not start on https://www.moyravertyparish.com — it redirects to the Wix hub.",
     "Do not use predicted_dated_pdf.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not rescrape the page after a stale verdict - that picked an old ugd file (January / June) as this week's."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
