@@ -1,15 +1,15 @@
-# Run tests — run 47873789805
+# Run tests — run 47874031637
 
-- Title: Hero: 'Read the text version' button on the photo
-- Event: push · branch main · commit 04c80281
-- Started: 2026-12-07T17:02:15Z · updated: 2026-12-07T17:03:32Z
+- Title: tests: hero credit now at the foot of the page
+- Event: push · branch main · commit 7000c564
+- Started: 2026-12-07T17:03:26Z · updated: 2026-12-07T17:05:46Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47873789805
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47874031637
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
