@@ -1,10 +1,10 @@
-# Run tests — run 47903938512
+# Run tests — run 47904896562
 
-- Title: Photo credits: one /credits/ page linked small in the footer; no cred…
-- Event: push · branch main · commit 99c7b7a2
-- Started: 2026-12-07T19:49:45Z · updated: 2026-12-07T19:52:19Z
+- Title: Share script cache-busted; backlog: credits + click counter live
+- Event: push · branch main · commit b2122e32
+- Started: 2026-12-07T19:53:53Z · updated: 2026-12-07T19:56:23Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47903938512
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47904896562
 
 ## Jobs
 
