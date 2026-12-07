@@ -1,15 +1,15 @@
-# Run tests — run 47911692949
+# Run tests — run 47911990520
 
-- Title: Diocese pages: Christmas and What's on lines below the photo, above t…
-- Event: push · branch main · commit 515f6875
-- Started: 2026-12-07T20:27:55Z · updated: 2026-12-07T20:29:39Z
+- Title: fetch-check: pdftext on carrick/stmarysonthehill/threepatrons candidates
+- Event: push · branch main · commit 4694d112
+- Started: 2026-12-07T20:29:30Z · updated: 2026-12-07T20:32:09Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47911692949
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47911990520
 
 ## Jobs
 
 - test: cancelled
-    - step 'Install dependencies': cancelled
+    - step 'Run tests': cancelled
 
 ## Warnings and errors (2)
 
