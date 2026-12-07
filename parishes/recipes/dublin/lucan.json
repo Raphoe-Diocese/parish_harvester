@@ -1,19 +1,28 @@
 {
+  "version": 2,
   "parish_key": "lucan",
   "display_name": "Lucan",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.dublindiocese.ie/parish/lucan/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG.",
+  "recorded_date": "2026-12-07",
+  "start_url": "http://www.lucannewsletter.ie/parish.html",
+  "example_url": "http://www.lucannewsletter.ie/parish.html",
+  "site_type": "html_text_bulletin",
+  "playbook_type": "html_text_bulletin",
+  "timeout_ms": 60000,
+  "total_timeout_s": 180,
+  "max_bulletin_pages": 8,
+  "http_first": true,
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.dublindiocese.ie/parish/lucan/"
+      "url": "http://www.lucannewsletter.ie/parish.html"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "operator_notes": [
+    "07/12/2026 (Frank's find, checked by Claude from GitHub): the Lucan Newsletter's parish page, same URL every week, rewritten weekly. Masthead prints the issue date (\"6 December 2026\"). Covers St Mary's Lucan (lucanparish.com)."
+  ]
 }

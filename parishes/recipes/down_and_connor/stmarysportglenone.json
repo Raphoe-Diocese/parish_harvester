@@ -1,16 +1,19 @@
 {
   "version": 1,
   "parish_key": "stmarysportglenone",
-  "harvest_note": "Blocked from GitHub runners (WAF/403). Needs a different network. Do not re-hunt weekly.",
   "display_name": "Port Glenone (St Mary's Portglenone)",
   "diocese": "down_and_connor",
   "start_url": "https://stmarysportglenone.org/?page_id=98",
   "steps": [
     {
+      "action": "goto",
+      "url": "https://stmarysportglenone.org/?page_id=98"
+    },
+    {
       "action": "click",
-      "selector": "a.mod_downloadlink[href]",
-      "href": "https://stmarysportglenone.org/download/9/Bulletins/112/20th-SUNDAY-IN-ORDINARY-TIME",
-      "text": "20th SUNDAY IN ORDINARY TIME"
+      "selector": "a.mod_downloadlink[href*='/download/9/Bulletins/']",
+      "pick_strategy": "first_match",
+      "bulletin_position": "top"
     }
   ],
   "observed_load_ms": 12324.39990234375,
@@ -19,13 +22,19 @@
   "playbook_type": "weekly_bulletin_download",
   "site_type": "joomla_dropfiles",
   "operator_notes": [
+    "07/12/2026 (Claude, Frank's note): GitHub reaches the page again (no 403). Newest bulletin is listed FIRST (ids 125, 124, 123…); names are liturgical (no date), files are Word .docx — the harvester converts them and the freshness check reads the printed date. Unpinned from item 112 (20th Sunday, August).",
+    "Newest on 07/12/2026: 125 Solemnity of Christ the King (22/11). Nothing posted for 29/11 or 06/12.",
     "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx.",
     "Click the cloud on this Sunday's row — harvester converts docx → PDF automatically.",
     "Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host."
   ],
   "do_not": [
     "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
-    "Do not use Pick bulletin image — this is a file download site."
+    "Do not use Pick bulletin image — this is a file download site.",
+    "Never pin one download id/href — the list's first row is this week's."
   ],
-  "recorded_date": "2026-08-20"
+  "recorded_date": "2026-12-07",
+  "href_patterns": [
+    "/download/9/Bulletins/"
+  ]
 }
