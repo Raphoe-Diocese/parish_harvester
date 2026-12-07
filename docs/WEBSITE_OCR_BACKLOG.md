@@ -10,7 +10,7 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 ## Back link on the photo (Frank 2026-12-07 18:10)
 
-- [ ] 2026-12-07 · "← Back to home" / "← Back to <diocese> bulletin" moved onto the photo (white, top left); white strip above the photo removed. All diocese and parish pages (generator + deploy step). Check Raphoe + another diocese live.
+- [x] 2026-12-07 · **Live-proved 18:12** (Kerry: back link white on the photo, photo starts right under the Christmas line). "← Back to home" / "← Back to <diocese> bulletin" moved onto the photo (white, top left); white strip above the photo removed. All diocese and parish pages (generator + deploy step). Check Raphoe + another diocese live.
 
 ## Sign-up box on every diocese page (Frank 2026-12-07 17:45)
 

@@ -405,6 +405,15 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 18:15 — Claude: weekly email switched ON; sign-up on all dioceses; back link on the photo
+
+- **Reader sending is ON** (turnSendingOn, Frank's yes 18:09). First weekly email **Sunday 13/12/2026, 17:00 Irish time**
+  (sundaySendJob, hourly 17–21 until the diocese page shows that Sunday), then every Sunday. Dates DD/MM/YYYY.
+  The one-off relaunch email (sendRelaunch) is NOT sent yet — waiting for Frank to pick the day; put 13/12/2026 in it.
+- Sign-up box on all 26 diocese pages; READER_DIOCESES has all 26 with their cathedral photos (web app Version 4).
+- Back link sits on the photo in white; no white strip above the photo (all dioceses). Yellow photo button removed.
+- Frank's standing preference: easy work to cheaper helper agents (Sonnet/Haiku); the main model oversees and does the hard work.
+
 ### 07/12/2026 17:45 — Claude: Keash, Kilmovee, Christmas OCR times (Frank's notes)
 
 - **Keash**: Frank's extension update went to the alias `keashparish` (never harvested) and dropped its skip flag
