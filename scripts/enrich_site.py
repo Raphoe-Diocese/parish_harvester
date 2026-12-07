@@ -584,6 +584,23 @@ def _add_home_banner(site: Path, year: int, total: int) -> None:
     home.write_text(text, encoding="utf-8")
 
 
+def _insert_below_hero(text: str, block: str) -> str:
+    """Put a line just below the hero photo, above the email sign-up box (Frank 07/12/2026:
+    two lines above the photo was too much at the top)."""
+    i = text.find('<section id="pp-signup"')
+    if i >= 0:
+        return text[:i] + block + "\n" + text[i:]
+    h = text.find('<header class="header has-hero"')
+    end = text.find("</header>", h) if h >= 0 else -1
+    if end >= 0:
+        end += len("</header>")
+        return text[:end] + "\n" + block + text[end:]
+    return re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n  " + block, text, count=1)
+
+
+_BELOW_HERO_STYLE = "color:#fff;padding:11px 18px;text-align:center;border-radius:8px;margin:18px 0 10px;"
+
+
 def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, int]]) -> int:
     """The home page's Christmas line on each diocese page, linking to that diocese's
     Christmas page (Frank, 07/12/2026). Only dioceses with Christmas notices this week."""
@@ -597,11 +614,11 @@ def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, i
             continue
         parishes = "parish" if count == 1 else "parishes"
         banner = (
-            '<div id="christmas-banner" style="background:#7a1f1f;color:#fff;padding:10px 18px;text-align:center;">'
+            f'<div id="christmas-banner" style="background:#7a1f1f;{_BELOW_HERO_STYLE}">'
             f'<a href="/christmas/{slug}/" style="color:#fff;font-weight:700;">Christmas {year} in {html.escape(name)}: '
             f"Mass times &amp; parish events from {count} {parishes} →</a></div>"
         )
-        new = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n  " + banner, text, count=1)
+        new = _insert_below_hero(text, banner)
         if new != text:
             page.write_text(new, encoding="utf-8")
             added += 1
@@ -924,7 +941,7 @@ def _add_events_banners(site: Path, made: dict[str, tuple[str, int]]) -> int:
         if 'id="events-banner"' in text:
             continue
         banner = (
-            f'<div id="events-banner" style="background:{EVENTS_BANNER_COLOUR};color:#fff;padding:10px 18px;text-align:center;">'
+            f'<div id="events-banner" style="background:{EVENTS_BANNER_COLOUR};{_BELOW_HERO_STYLE}">'
             f'<a href="/events/{slug}/" style="color:#fff;font-weight:700;">What\'s on in {html.escape(name)} parishes: '
             f"{count} community events from this week's newsletters →</a></div>"
         )
@@ -932,7 +949,7 @@ def _add_events_banners(site: Path, made: dict[str, tuple[str, int]]) -> int:
         if m:
             new = text[: m.end()] + "\n  " + banner + text[m.end():]
         else:
-            new = re.sub(r"(<body[^>]*>)", lambda mm: mm.group(1) + "\n  " + banner, text, count=1)
+            new = _insert_below_hero(text, banner)
         if new != text:
             page.write_text(new, encoding="utf-8")
             added += 1
