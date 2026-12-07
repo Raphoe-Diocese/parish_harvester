@@ -41,13 +41,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Write report
+        id: write_report
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.event.workflow_run.id || github.event.inputs.run_id }}
         run: |
           set -euo pipefail
-          if [ -z "${RUN_ID}" ]; then echo "No run id"; exit 0; fi
+          if [[ -z "$RUN_ID" ]]; then echo "No run id"; exit 0; fi
+          if [[ ! "$RUN_ID" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Run ID must be a positive integer."
+            exit 1
+          fi
           mkdir -p out
           gh api "repos/${REPO}/actions/runs/${RUN_ID}" > out/run.json
           gh api --paginate "repos/${REPO}/actions/runs/${RUN_ID}/jobs?per_page=100" \
@@ -57,15 +62,13 @@ jobs:
             gh api --paginate "repos/${REPO}/check-runs/${check_id}/annotations?per_page=100" \
               --jq '.[]' >> out/annotations.jsonl 2>/dev/null || true
           done
-          gh run view "${RUN_ID}" --repo "${REPO}" --log-failed 2>/dev/null \
-            | tail -n 600 > out/failed.log || true
           python3 - <<'PY'
+          from collections import Counter
           import json, pathlib, re
           out = pathlib.Path("out")
           run = json.loads((out / "run.json").read_text())
           jobs = [json.loads(l) for l in (out / "jobs.jsonl").read_text().splitlines() if l.strip()]
           notes = [json.loads(l) for l in (out / "annotations.jsonl").read_text().splitlines() if l.strip()]
-          failed_log = (out / "failed.log").read_text(errors="ignore")
           slug = re.sub(r"[^a-z0-9]+", "-", run["name"].lower()).strip("-")
           lines = [
               f"# {run['name']} — run {run['id']}",
@@ -85,15 +88,15 @@ jobs:
                   if step.get("conclusion") not in ("success", "skipped", None):
                       lines.append(f"    - step '{step['name']}': {step.get('conclusion')}")
           lines += ["", f"## Warnings and errors ({len(notes)})", ""]
-          seen = {}
-          for note in notes:
-              key = (note.get("annotation_level"), (note.get("message") or "").strip())
-              seen[key] = seen.get(key, 0) + 1
-          for (level, message), count in seen.items():
-              times = f" (×{count})" if count > 1 else ""
-              lines.append(f"- **{level}**{times}: {message[:1500]}")
-          if failed_log.strip():
-              lines += ["", "## Failed step log (last 600 lines)", "", "```", failed_log.strip(), "```"]
+          # Preserve the diagnostic counts and Actions URL, not raw logs
+          # or annotation bodies in the public Git branch's permanent history.
+          allowed_levels = {"notice", "warning", "failure"}
+          counts = Counter(
+              n.get("annotation_level") if n.get("annotation_level") in allowed_levels else "other"
+              for n in notes
+          )
+          lines.extend(f"- {level}: {count}" for level, count in sorted(counts.items()))
+          lines.extend(["", f"See the [GitHub Actions run]({run['html_url']}) for details."])
           report = "\n".join(lines) + "\n"
           folder = pathlib.Path("report") / slug
           folder.mkdir(parents=True, exist_ok=True)
@@ -102,9 +105,12 @@ jobs:
           pathlib.Path("report/slug").write_text(slug)
           print(report[:4000])
           PY
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
 
       - name: Save to ops-reports branch
+        if: steps.write_report.outputs.ready == 'true'
         env:
+          RUN_ID: ${{ github.event.workflow_run.id || github.event.inputs.run_id }}
           REPO: ${{ github.repository }}
           TOKEN: ${{ github.token }}
         run: |
@@ -127,7 +133,7 @@ jobs:
             # Keep the newest 40 reports per workflow.
             ls -1t "branch/${SLUG}"/[0-9]*.md 2>/dev/null | tail -n +41 | xargs -r rm -f
             git -C branch add -A
-            git -C branch commit --quiet -m "report: ${SLUG} run ${{ github.event.workflow_run.id || github.event.inputs.run_id }}" || exit 0
+            git -C branch commit --quiet -m "report: ${SLUG} run ${RUN_ID}" || exit 0
             if git -C branch push --quiet "${URL}" HEAD:ops-reports; then exit 0; fi
             sleep $((attempt * 5))
           done

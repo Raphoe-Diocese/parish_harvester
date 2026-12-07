@@ -32,7 +32,9 @@ jobs:
   deploy:
     if: >-
       ${{ github.event_name != 'workflow_run' ||
-       github.event.workflow_run.conclusion == 'success' }}
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == github.event.repository.default_branch &&
+        github.event.workflow_run.head_repository.full_name == github.repository) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -165,6 +167,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
           mkdir -p _harvest_artifacts
@@ -207,7 +210,7 @@ jobs:
               keep_only_harvested_diocese "${run_id}"
               break
             fi
-          done < <(gh run list --repo "${GITHUB_REPOSITORY}" --workflow harvest.yml --limit 80 --json databaseId,conclusion --jq '.[] | select(.conclusion == "success" or .conclusion == "failure") | .databaseId')
+          done < <(gh run list --repo "${GITHUB_REPOSITORY}" --workflow harvest.yml --branch "${DEFAULT_BRANCH}" --limit 80 --json databaseId,conclusion --jq '.[] | select(.conclusion == "success") | .databaseId')
           if [ -z "${FOUND}" ]; then
             echo "::warning::No harvest run with mega PDF artifacts found — Pages deploy may omit mega PDFs."
           fi
@@ -221,26 +224,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p mega_pdf
-          HAD_NEW_ARTIFACTS=false
-
-          if [ -d docs/mega_pdf ]; then
-            while IFS= read -r -d '' pdf; do
-              dest="mega_pdf/$(basename "${pdf}")"
-              cp "${pdf}" "${dest}"
-            done < <(find docs/mega_pdf -maxdepth 1 -type f -name '*_mega_bulletin.pdf' -print0 2>/dev/null || true)
+          args=()
+          if [ "${EVENT_NAME}" = "workflow_run" ] && [ "${TRIGGERING_WORKFLOW}" = ".github/workflows/harvest.yml" ]; then
+            args+=(--direct-harvest)
           fi
-
-          if [ -d _harvest_artifacts ]; then
-            while IFS= read -r -d '' pdf; do
-              dest="mega_pdf/$(basename "${pdf}")"
-              cp "${pdf}" "${dest}"
-              index="${pdf%.pdf}.pages.json"
-              if [ -s "$index" ]; then
-                cp "$index" "${dest%.pdf}.pages.json"
-              fi
-              HAD_NEW_ARTIFACTS=true
-            done < <(find _harvest_artifacts -type f -name '*_mega_bulletin.pdf' -print0)
-          fi
+          python3 -m pip install --quiet --target /tmp/parishpress-pdf pypdf==7.3.0
+          PYTHONPATH=/tmp/parishpress-pdf python3 scripts/stage_mega_pdf_pair.py mega_pdf docs/mega_pdf _harvest_artifacts "${args[@]}" | tee /tmp/stage-mega.log
+          grep '^HAD_NEW_ARTIFACTS=' /tmp/stage-mega.log >> "$GITHUB_ENV"
 
           shopt -s nullglob
           pdfs=(mega_pdf/*_mega_bulletin.pdf)
@@ -261,7 +251,6 @@ jobs:
             done
           fi
 
-          echo "HAD_NEW_ARTIFACTS=${HAD_NEW_ARTIFACTS}" >> "$GITHUB_ENV"
 
       # GAMEPLAN C1 step a: parish PDFs also live in the week's Release
       # (parish-pdfs-<diocese>.zip). Fill any that are missing from the
@@ -307,6 +296,7 @@ jobs:
             cp -a mega_pdf/. _site/mega_pdf/
           fi
 
+          PYTHONPATH=/tmp/parishpress-pdf python3 -c "from pathlib import Path; from scripts.stage_mega_pdf_pair import drop_invalid_maps; drop_invalid_maps(Path('_site/mega_pdf'))"
           python3 -c "from pathlib import Path; from harvester.diocese_intro import refresh_published_diocese_intros; refresh_published_diocese_intros(Path('_site'))"
 
           python3 - <<'PY'
@@ -379,9 +369,6 @@ jobs:
       # on pages that were generated before the wording changed. Words only.
       - name: Withhold verified wrong-parish Kerry copies
         run: |
-          if grep -Eq '"date": *"2026-12-06"' _site/mega_pdf/kerry_mega_bulletin.pages.json; then
-            python3 -m pip install --quiet --target /tmp/parishpress-pdf pypdf==4.3.1
-          fi
           PYTHONPATH=/tmp/parishpress-pdf python3 scripts/withhold_misfiled_kerry.py _site parishes/parish_status.json /tmp/parishpress-public-status.json
 
       - name: Plain wording on published pages

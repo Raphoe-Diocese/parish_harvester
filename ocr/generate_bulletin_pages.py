@@ -477,6 +477,7 @@ _SCRAPED_JUNK_LINE = re.compile(
     r"privacy\s*terms|"
     r"403\s*-?\s*forbidden|"
     r"access to this page is forbidden|"
+    r"^forbidden$|"
     r"404\.?\s*that['’]?s an error|"
     r"requested url was not found|"
     r"^not found\.?$|"

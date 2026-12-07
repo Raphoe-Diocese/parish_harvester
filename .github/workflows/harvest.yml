@@ -185,12 +185,22 @@ jobs:
         id: harvest_run
         run: |
           set -euo pipefail
-          ARGS="--diocese ${{ github.event.inputs.diocese || 'all' }}"
-          if [ -n "${{ github.event.inputs.target_parish }}" ]; then
-            ARGS="$ARGS --target-parish ${{ github.event.inputs.target_parish }}"
+          if [[ ! "$DIOCESE" =~ ^[a-z][a-z0-9_]*$ ]]; then
+            echo "::error::Invalid diocese."
+            exit 1
           fi
-          xvfb-run -a python main.py $ARGS
+          args=(--diocese "$DIOCESE")
+          if [[ -n "$TARGET_PARISH" ]]; then
+            if [[ ! "$TARGET_PARISH" =~ ^[a-z0-9][a-z0-9_-]*$ ]]; then
+              echo "::error::Invalid parish key."
+              exit 1
+            fi
+            args+=(--target-parish "$TARGET_PARISH")
+          fi
+          xvfb-run -a python main.py "${args[@]}"
         env:
+          DIOCESE: ${{ github.event.inputs.diocese || 'all' }}
+          TARGET_PARISH: ${{ github.event.inputs.target_parish || '' }}
           HARVEST_MEGA_PDF: "1"
           HARVEST_EMAIL_TO: ${{ secrets.HARVEST_EMAIL_TO }}
           HARVEST_EMAIL_FROM: ${{ secrets.HARVEST_EMAIL_FROM }}
@@ -397,10 +407,10 @@ jobs:
         if: steps.harvest_run.outcome == 'success' && github.event.inputs.target_parish == ''
         env:
           GH_TOKEN: ${{ github.token }}
+          DIOCESE: ${{ github.event.inputs.diocese || 'all' }}
         run: |
           set -euo pipefail
           if [ -f Bulletins/report.json ]; then
-            DIOCESE="${{ github.event.inputs.diocese || 'all' }}"
             REPORT_DATE=$(python -c "import json; d=json.load(open('Bulletins/report.json')); print(d.get('target_date','unknown'))")
             REPORT_DATE_UK=$(python -c "import json; d=json.load(open('Bulletins/report.json')); v=d.get('target_date','unknown'); parts=v.split('-'); print('/'.join([parts[2],parts[1],parts[0]]) if len(parts)==3 else v)")
             DOWNLOADED=$(python -c "import json; d=json.load(open('Bulletins/report.json')); print(d['summary']['downloaded'])")

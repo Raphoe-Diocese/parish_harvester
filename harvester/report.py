@@ -45,7 +45,9 @@ def _pdf_error_page_reason(path: Path) -> str | None:
         reader = PdfReader(str(path))
         for page in reader.pages:
             text = page.extract_text() or ""
-            if len(text) <= _ERROR_PAGE_MAX_CHARS and _ERROR_PAGE_PATTERN.search(text):
+            if len(text) <= _ERROR_PAGE_MAX_CHARS and (
+                text.strip().casefold() == "forbidden" or _ERROR_PAGE_PATTERN.search(text)
+            ):
                 return "Downloaded file looks like a website error/security page, not a bulletin PDF"
     except Exception:
         return None  # unreadable — leave it to other checks, don't guess

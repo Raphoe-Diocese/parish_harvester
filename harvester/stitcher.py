@@ -350,6 +350,14 @@ def stitch_mega_pdf(
                 seen_page_texts: set[str] = set()
                 repeated_pages = 0
                 for idx, page in enumerate(reader.pages):
+                    # An HTTP error can contain just "Forbidden". Check the
+                    # original page, before our header makes it look populated.
+                    try:
+                        if (page.extract_text() or "").strip().casefold() == "forbidden":
+                            print(f"    Skipping an access error page for {parish_key}")
+                            continue
+                    except Exception:
+                        pass  # Leave image-only/unreadable content to the normal checks.
                     if idx == 0:
                         page_w = float(page.mediabox.width)
                         page_h = float(page.mediabox.height)

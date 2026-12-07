@@ -84,6 +84,8 @@ jobs:
         id: harvest_run
         env:
           GH_TOKEN: ${{ github.token }}
+          REQUESTED_RUN_ID: ${{ github.event.inputs.harvest_run_id || '' }}
+          TRIGGER_RUN_ID: ${{ github.event.workflow_run.id || '' }}
         run: |
           set -euo pipefail
           has_mega_artifact() {
@@ -104,8 +106,12 @@ jobs:
             echo "${run_id}"
           }
 
-          if [ -n "${{ github.event.inputs.harvest_run_id || '' }}" ]; then
-            RUN_ID="${{ github.event.inputs.harvest_run_id }}"
+          if [[ -n "$REQUESTED_RUN_ID" ]]; then
+            if [[ ! "$REQUESTED_RUN_ID" =~ ^[1-9][0-9]*$ ]]; then
+              echo "::error::Harvest run ID must be a positive integer."
+              exit 1
+            fi
+            RUN_ID="$REQUESTED_RUN_ID"
             if has_mega_artifact "${RUN_ID}"; then
               echo "run_id=${RUN_ID}" >> "$GITHUB_OUTPUT"
               echo "Using requested harvest run ${RUN_ID}"
@@ -114,8 +120,8 @@ jobs:
               echo "skip=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-          elif [ "${{ github.event_name }}" = "workflow_run" ]; then
-            RUN_ID="${{ github.event.workflow_run.id }}"
+          elif [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            RUN_ID="$TRIGGER_RUN_ID"
             if has_mega_artifact "${RUN_ID}"; then
               echo "run_id=${RUN_ID}" >> "$GITHUB_OUTPUT"
               echo "Using harvest workflow run ${RUN_ID} (has mega PDF artifact)"

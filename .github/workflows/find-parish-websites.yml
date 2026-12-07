@@ -39,7 +39,15 @@ jobs:
           python-version: '3.12'
 
       - name: Find parish websites
-        run: python -u scripts/find_parish_websites.py --limit 700 --search-minutes "${{ inputs.search_minutes || '0' }}" 2>&1 | tee find-websites.log
+        env:
+          SEARCH_MINUTES: ${{ inputs.search_minutes || '0' }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$SEARCH_MINUTES" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+            echo "::error::Search minutes must be a non-negative number."
+            exit 1
+          fi
+          python -u scripts/find_parish_websites.py --limit 700 --search-minutes "$SEARCH_MINUTES" 2>&1 | tee find-websites.log
 
       - name: Commit found websites
         run: |
