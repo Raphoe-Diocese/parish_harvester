@@ -1,15 +1,15 @@
-# Run tests — run 47842467553
+# Run tests — run 47842835275
 
-- Title: fetch-check: Portglenone documents page (Advent folder)
-- Event: push · branch main · commit 105f355b
-- Started: 2026-12-07T14:29:16Z · updated: 2026-12-07T14:31:21Z
+- Title: fetch-check: Portglenone Dropfiles JSON
+- Event: push · branch main · commit b407aaf0
+- Started: 2026-12-07T14:31:03Z · updated: 2026-12-07T14:32:58Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47842467553
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47842835275
 
 ## Jobs
 
 - test: cancelled
-    - step 'Install dependencies': cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
 ## Warnings and errors (2)
 
