@@ -77,11 +77,16 @@ detail of every change — read the entries from 05/12 onwards.
   06/12). All writers use `separators=(",", ":")`; a test guards it.
 
 ### In flight at handover (pick these up)
-1. **False "missing" bulletins** — a background Claude agent started 07/12 ~01:45 on Raphoe (Frank: ~6 of 8
-   "missing" Raphoe parishes really have this week's; e.g. Kincasslagh dated 12/12 = likely a two-week 6 & 13 Dec
-   bulletin rejected as "next week"), then all dioceses. Its edits were uncommitted at 02:00 in
-   `harvester/bulletin_freshness.py`, `harvester/report.py`, `harvester/report_quality.py` + tests. If it didn't
-   finish: check `git log` for its commits and its HANDOVER entry; if absent, redo from the brief above.
+1. **False "missing" bulletins — done for Raphoe 07/12 (live: "22 of 26 found", was 17).** Fixed in the shared
+   engine with tests: date-range bulletins ("4th–12th", "6 & 13") dated by the Sunday they cover; one-diocese runs
+   no longer flip other dioceses' rows; the collated-PDF builder uses the harvest's date rules; Friday-posted files
+   aren't refused as "unchanged" (`last_pdf_first_seen`); pre-week uploads fall back to the recipe; dates >14 days
+   ahead ignored. Status ok 472 → 485. See the agent's 07/12 log entry. **Left:** Glencolmcille (its 5/6 Dec panel
+   can't be captured yet — shows missing, honestly); Bekan, Durrow, Roscrea + some Dublin/Armagh ok-but-not-in-PDF
+   (rebuilds were running — check); one-site failures kilmovee, clones, malinparish, parishofclaudy, bellaghyparish;
+   wrongly "ok": glenariffeparish (October file), moyraverty (June Mass schedule) — fix these first.
+   **Frank to decide:** Ardara's newest is "Sun 29th November" but its Mass list runs to 06/12 — it's now included
+   (same rule as the harvest). Does last Sunday's paper count?
 2. **Old Word .doc files must convert automatically** (Frank 07/12). Today: email-in sends `.doc` to "Check" and
    `harvester/parish_uploads.py` accepts only pdf/jpg/jpeg/png/docx. The harvest's
    `replay._convert_docx_to_pdf_bytes` already converts OLE .doc with LibreOffice (Charleville proves it). Do:
