@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 47940230074
+# Deploy Parish Press to GitHub Pages — run 47941187664
 
-- Title: Highlight the quoted words and times in Parish Press OCR links
-- Event: push · branch main · commit 7d8f2616
-- Started: 2026-12-07T23:01:54Z · updated: 2026-12-07T23:04:15Z
+- Title: Clear Parish Press OCR source highlights after six seconds
+- Event: push · branch main · commit 23f64a5b
+- Started: 2026-12-07T23:07:29Z · updated: 2026-12-07T23:09:50Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47940230074
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47941187664
 
 ## Jobs
 
@@ -14,4 +14,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47940230074) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47941187664) for details.
