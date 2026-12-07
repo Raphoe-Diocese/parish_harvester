@@ -46,6 +46,36 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    .header.has-hero {
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: rgba(255, 255, 255, 0.72); font-size: 0.68rem; margin: 14px 0 0; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -952,13 +982,14 @@
 <body>
   <div class="page">
     <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross Diocese bulletin</a>
-    <header class="header">
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Watergrasshill &amp; Glenville Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
+      <p class="hero-text">Mass times, notices and parish news from Watergrasshill &amp; Glenville.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
+      <p class="meta">Bulletin for Watergrasshill &amp; Glenville. Part of the Cork and Ross Diocese collated bulletin.</p>
       <a class="download-link-top pdf-force-download" href="watergrasshillglenville.pdf" download="watergrasshillglenville.pdf">Download PDF</a>
+      <p class="hero-credit">Cathedral of St Mary and St Anne, Cork — Photo: William Murphy / Wikimedia Commons / CC BY-SA 2.0</p>
     </header>
     
 
@@ -1016,41 +1047,56 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-watergrasshill-glenville" data-parish-name="Watergrasshill &amp; Glenville"><h2 class="ocr-parish-name">Watergrasshill &amp; Glenville</h2></header>
 <p class="page-label">Page 1</p>
-<p>WATERGRASSHILL/GLENVILLE PARISH <a href="https://www.parishestogether.ie" target="_blank" rel="noopener noreferrer">www.parishestogether.ie</a> FIRST SUNDAY OF ADVENT – 29th NOVEMBER, 2026 YEAR B Christy Fitzgerald <a href="tel:+353214889103" style="color:#1d4ed8;font-weight:600;">021-4889103</a></p>
+<p>WATERGRASSHILL/GLENVILLE PARISH <a href="https://www.parishestogether.ie" target="_blank" rel="noopener noreferrer">www.parishestogether.ie</a> SECOND SUNDAY OF ADVENT – 6th DECEMBER, 2026 YEAR B Christy Fitzgerald <a href="tel:+353214889103" style="color:#1d4ed8;font-weight:600;">021-4889103</a></p>
 <p>Parish mobile <a href="tel:+353858755098" style="color:#1d4ed8;font-weight:600;">085-875 5098</a></p>
 <p>Email <a href="mailto:christyfitzgerald60@gmail.com" target="_blank" rel="noopener noreferrer">christyfitzgerald60@gmail.com</a> To arrange a baptism contact the parish office <a href="tel:+353214513671" style="color:#1d4ed8;font-weight:600;">021-4513671</a></p>
-<p>Sat. 28th 7pm. Glenville Jerry O’Sullivan, Killeagh (A) Mary O’Leary, Bridestown (A) Joan O’Sullivan, Mallow (RIP) Special Intention (Get Well) Special Intention</p>
+<p>Sat. 5th 7pm. Glenville</p>
+<h3 class="b-head">MASS INTENTIONS</h3>
+<p>Sheila Cronin Forde, Bishopstown &amp; Formerly of Graigue (Month’s Mind) Willie Forde, Graigue (A) Jerry &amp; Maureen Buckley, Burnfort (A) Joseph Dunlea, Ballybrack (A) Vincent &amp; Julia Murphy, Bridestown (A) Denis, Peggy &amp; Denny John Flanagan, Bushy Park (A)</p>
 <h3 class="b-head">Parish Office</h3>
 <p>Mon-Thurs 9.30-12.30 Email <a href="mailto:wghparish@gmail.com" target="_blank" rel="noopener noreferrer">wghparish@gmail.com</a> Tel. (021) 4513671</p>
-<p>Died Recently: Hannah Mai Linehan (Née Horgan), New York &amp; Formerly Busy Park, Kildinan Offertory 22nd Nov.: €960 Shrines: €25</p>
+<p>Died Recently: Nora O’Flaherty, Watergrasshill</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Marjorie Smith, Glenville (1st Anniv.) Kitty O’Riordan, Church Road We Welcome Into Our Christian Community: Abby Kate Kirwan, Rathfilode Macauley Frankie Jack Madden, Scartbarry Warrick Orlando River Madden, Scartbarry Wyatt Eli Wylder Madden, Scartbarry Offertory 29th Nov.: €1205 Shrines: €195</p>
 <p>St. Vincent De Paul</p>
 <p>Church Door Collection</p>
-<p>Next Weekend 5th/6th Dec. PARISH ENVELOPES: If you use the weekly envelope system and haven’t yet collected your box for next year, it is available at the back of the church for collection.</p>
-<p>Thank You.</p>
-<p>CHRISTMAS MASS BOUQUET</p>
-<p>CARDS for the living are available in the</p>
-<h3 class="b-head">Parish Office</h3>
-<p>€5 (Card &amp; Donation). Masses will be offered for these intentions during Christmas week.</p>
+<p>This Weekend</p>
+<p>PARISH ENVELOPES: If you use the weekly envelope system and haven’t yet collected your box for next year, it is available at the back of the church for collection.</p>
+<p>Thank You. Booking of Masses:</p>
+<p>Anniversary Mass Intentions for the period up to the end of March 2027 can now be booked through the Parish.</p>
+<p>Christmas Mass Bouquet Cards for the living are available in the Parish Office €5 (Card &amp; Donation).</p>
+<p>Masses will be offered for these intentions during Christmas week.</p>
 <p>The list of these intentions will remain on the altar over that period.</p>
-<p>Divine Mercy Prayers in Glenville</p>
-<p>Church every Friday at 3pm. Rosary in advance at 2.45pm. All are welcome.</p>
-<p>Booking of Masses: Anniversary</p>
-<p>Mass Intentions for the period up to the end of March 2027 can be booked through the Parish Office from this Tuesday December 1st. Community Christmas Fayre This</p>
-<p>Sunday 29th November - Glenville National School are having a Christmas Fayre in the school hall from 10am. to 12 noon.</p>
-<p>We would like to extend an invitation to everyone in the Community.</p>
-<p>All welcome. Come Join us for a magical Christmas Celebration in Watergrasshill Satruday 5th December Food and Craft Market 3-8pm in Community Hall Light show at Church 5-8pm with Hill Harmonics at 6pm Tree Lighting at 7pm with DJ and Hot Drinks Glenville Senior Citizens Christmas Party Church Gate Collection This</p>
-<p>Saturday 28th November Glenville Senior Citizens Christmas Party is</p>
-<p>Friday 4th December. Mass in Glenville Church at 6.30pm. followed by dinner in Holy Family Centre.</p>
-<p>Sun. 29th 12 Noon Watergrasshill John O’Regan, Mount Catherine (A) Pauline O’Sullivan, Barnetstown (RIP) Ann Marie Griffin, Ballymacoda (RIP) Special Intention For The People Mon. 30th 10am. Pauline O’Sullivan, Barnetstown (RIP) Dr. John Thompson, Midleton (RIP) Peggy Hennessy, Ballygiblin (RIP) Special Intention Tues. 1st 10am. Liturgy Wed. 2nd 10.30-12</p>
+<p>Parish Christmas Pack Thank you very much to all those who have kindly agreed to help with distribution of the Parish Christmas Packs to the homes in their areas.</p>
+<p>Your help is greatly appreciated. Divine Mercy Prayers in Glenville Church every Friday at 3pm. Rosary in advance at 2.45pm. All are welcome.</p>
+<h3 class="b-head">Fundraising</h3>
+<p>Progressive 45 Drive In aid of Rebels Mixed Ability Rugby in Watergrasshill Community Hall,</p>
+<p>Friday 1st January 4pm. Spotprizes &amp; Refreshments. €20 per person. All welcome.</p>
+<p>GAUDETE SUNDAY</p>
+<p>Sunday next, the third Sunday of Advent is Gaudete Sunday and is also known as Bambinelli Sunday.</p>
+<p>Bring the figure of Jesus from your Crib and have it blest at Mass.</p>
+<p>Take it home and wrap it up until He is placed in the Crib on Christmas eve.</p>
+<p>Jesus is the first gift we unwrap at Christmas.</p>
+<p>Sun. 6th 12Noon Watergrasshill Nellie O’Farrell, Coolequane (A) Tom &amp; Bridget Sheehan, Carraig na bhFear (A) Pauline O’Sullivan, Barnetstown (RIP) Special Intention (Get Well) Special Intention For The People Mon. 7th 10am. Michael O’Neill, Formerly of Carraig na bhFear (A) Mary Lehane, Rathfilode (RIP) Pauline O’Sullivan, Barnetstown (RIP) Special Intention (Birthday) Special Intention Tues. 8th 10am. Glenville 7pm. Watergrasshill Dan &amp; Rita Cronin, Killuntin (A) Dick McCarthy, Leamlara (RIP) Darragh King, Carrigaline (RIP) Michael Neary, Co. Meath (RIP) Special Intention Billy Driscoll, Tinegeragh (40th Anniv.</p>
+<p>Eileen &amp; Jim Walsh, The Cathedral (A) Michael &amp; Nan Fitzgerald, Nuns Walk, Ballyphehane(A) Pauline O’Sullivan, Barnetstown (RIP) Kevin Corbett, Grenagh (RIP) Wed. 9th 10.30-12</p>
 <h3 class="b-head">Eucharistic Adoration</h3>
-<p>Thurs. 3rd 10am. 10.30-12 Pauline O’Sullivan, Barnetstown (RIP) Ann Marie Griffin, Ballymacoda (RIP) Dr. John Thompson, Midleton (RIP) Special Intention (Get Well) Special Intention Fri. 4th 6.30pm. Glenville Tom Sexton, Killuntin (RIP) Pauline O’Sullivan, Barnetstown (RIP) Sean Heffernan, Carraig na bhFear (RIP) Catherine Mullins, Mitchelstown (RIP) Special Intention Sat. 5th 7pm. Glenville Sheila Cronin Forde, Bishopstown &amp; Formerly of Graigue (Month’s Mind) Willie Forde, Graigue (A) Jerry &amp; Maureen Buckley, Burnfort (A) Joseph Dunlea, Ballybrack (A) Vincent &amp; Julia Murphy, Bridestown (A) Denis, Peggy &amp; Denny John Flanagan, Bushy Park (A) Sun. 6th 12Noon Watergrasshill Nellie O’Farrell, Coolequane (A) Tom &amp; Bridget Sheehan, Carraig na bhFear (A) Pauline O’Sullivan, Barnetstown (RIP) Special Intention (Get Well) Special Intention For The People Watergrasshill &amp; Glenville <a href="https://parishestogether.ie/parishes/watergrasshill-glenville" target="_blank" rel="noopener noreferrer">https://parishestogether.ie/parishes/watergrasshill-glenville</a></p></div>
+<p>Thurs. 10th 10am. 10.30-12 Julia &amp; Patsy Forde, Late of Mullinabouree (A) Denis Lynch, Late of Coome (RIP) Phil Kennedy, UK (RIP) Special Intention</p>
+<h3 class="b-head">Eucharistic Adoration</h3>
+<p>Watergrasshill &amp; Glenville <a href="https://parishestogether.ie/parishes/watergrasshill-glenville" target="_blank" rel="noopener noreferrer">https://parishestogether.ie/parishes/watergrasshill-glenville</a></p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>WATERGRASSHILL/GLENVILLE PARISH <a href="https://www.parishestogether.ie" target="_blank" rel="noopener noreferrer">www.parishestogether.ie</a> SECOND SUNDAY OF ADVENT – 6th DECEMBER, 2026 YEAR B Christy Fitzgerald <a href="tel:+353214889103" style="color:#1d4ed8;font-weight:600;">021-4889103</a></p>
+<p>Parish mobile <a href="tel:+353858755098" style="color:#1d4ed8;font-weight:600;">085-875 5098</a></p>
+<p>Email <a href="mailto:christyfitzgerald60@gmail.com" target="_blank" rel="noopener noreferrer">christyfitzgerald60@gmail.com</a> To arrange a baptism contact the parish office <a href="tel:+353214513671" style="color:#1d4ed8;font-weight:600;">021-4513671</a></p>
+<p>Sat 12, 7pm Glenville Bernie Smith (Nee Murphy), Manchester &amp; Lackendaragh (RIP) Denis Lynch, Late of Coome (RIP) Carmel McCarthy Lucey, Late of Scartbarry (RIP) Derek Cronin, Ballinaglough (A) Special Intention For The People</p>
+<p>Sun 13, 12 noon Watergrasshill John O’Connell, Ballylegan (A) Flor &amp; Peg O’Leary, St. Stephen’s Terrace (A) Finbarr &amp; Mary Lenihan, Coome (A) Donal, Eileen &amp; Jerome O’Callaghan, Scartbarry (A) Deceased Members of Watergrasshill GAA (RIP)</p></div>
       <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="clogheen-kerry pike"><a class="parish-link" href="clogheenkerrypike.html" target="_blank" rel="noopener noreferrer">Clogheen-Kerry Pike</a></li><li class="parish-item" data-name="clontead"><a class="parish-link" href="clontead.html" target="_blank" rel="noopener noreferrer">Clontead</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="douglas &amp; rochestown"><a class="parish-link" href="douglasrochestown.html" target="_blank" rel="noopener noreferrer">Douglas &amp; Rochestown</a></li><li class="parish-item" data-name="drimoleague"><a class="parish-link" href="drimoleague.html" target="_blank" rel="noopener noreferrer">Drimoleague</a></li><li class="parish-item" data-name="dunmanway"><a class="parish-link" href="dunmanway.html" target="_blank" rel="noopener noreferrer">Dunmanway</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="farranree"><a class="parish-link" href="farranree.html" target="_blank" rel="noopener noreferrer">Farranree</a></li><li class="parish-item" data-name="frankfield &amp; grange"><a class="parish-link" href="frankfieldgrange.html" target="_blank" rel="noopener noreferrer">Frankfield &amp; Grange</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="knocknaheeny-hollyhill"><a class="parish-link" href="knocknaheenyhollyhill.html" target="_blank" rel="noopener noreferrer">Knocknaheeny-Hollyhill</a></li><li class="parish-item" data-name="mahon"><a class="parish-link" href="mahon.html" target="_blank" rel="noopener noreferrer">Mahon</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="ss. peter &amp; paul&#x27;s"><a class="parish-link" href="sspeterpauls.html" target="_blank" rel="noopener noreferrer">Ss. Peter &amp; Paul&#x27;s</a></li><li class="parish-item" data-name="the cathedral"><a class="parish-link" href="thecathedral.html" target="_blank" rel="noopener noreferrer">The Cathedral</a></li><li class="parish-item" data-name="togher"><a class="parish-link" href="togher.html" target="_blank" rel="noopener noreferrer">Togher</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="uibh laoire"><a class="parish-link" href="uibhlaoire.html" target="_blank" rel="noopener noreferrer">Uibh Laoire</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="murragh &amp; templemartin"><a class="parish-link" href="murraghtemplemartin.html" target="_blank" rel="noopener noreferrer">Murragh &amp; Templemartin</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="the cathedral"><a class="parish-link" href="thecathedral.html" target="_blank" rel="noopener noreferrer">The Cathedral</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li></ul>
     </section>
   </div>
   <footer>
