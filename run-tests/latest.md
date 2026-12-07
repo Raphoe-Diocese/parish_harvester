@@ -1,15 +1,15 @@
-# Run tests — run 47886673729
+# Run tests — run 47887078549
 
-- Title: fetch-check: links for stale six
-- Event: push · branch main · commit 290d732a
-- Started: 2026-12-07T18:06:21Z · updated: 2026-12-07T18:08:40Z
+- Title: fetch-check: ballinlough post slugs
+- Event: push · branch main · commit 13c9dc6f
+- Started: 2026-12-07T18:08:25Z · updated: 2026-12-07T18:09:57Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47886673729
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47887078549
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
