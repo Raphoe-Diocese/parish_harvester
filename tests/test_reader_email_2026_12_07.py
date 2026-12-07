@@ -52,3 +52,14 @@ def test_signup_box_matches_the_sending_list(tmp_path):
     page.write_text("<html><body><header class=\"header\">x</header><main></main></body></html>")
     assert box.run(tmp_path) == 1 and box.run(tmp_path) == 0
     assert '"signup"' in page.read_text() and 'diocese: "raphoe"' in page.read_text()
+
+
+def test_christmas_line_on_diocese_pages_links_to_its_own_page(tmp_path):
+    import scripts.enrich_site as e
+    page = tmp_path / "dioceses" / "raphoe" / "index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text("<html><body class='x'><main></main></body></html>")
+    assert e._add_diocese_banners(tmp_path, 2026, {"raphoe": ("Raphoe", 16), "derry": ("Derry", 3)}) == 1
+    assert e._add_diocese_banners(tmp_path, 2026, {"raphoe": ("Raphoe", 16)}) == 0
+    text = page.read_text()
+    assert 'href="/christmas/raphoe/"' in text and "from 16 parishes" in text

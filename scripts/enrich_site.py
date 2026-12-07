@@ -552,6 +552,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         _page_shell(title, desc, f"{BASE}/christmas/", body), encoding="utf-8"
     )
     _add_home_banner(site, year, total)
+    _add_diocese_banners(site, year, {slug_for[d]: (d, len(by_diocese[d])) for d in order})
     print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times table: {timed} parishes.")
     return total
 
@@ -570,6 +571,30 @@ def _add_home_banner(site: Path, year: int, total: int) -> None:
     )
     text = re.sub(r'(<div class="topbar">.*?</div>\s*</div>)', lambda m: m.group(1) + "\n  " + banner, text, count=1, flags=re.S)
     home.write_text(text, encoding="utf-8")
+
+
+def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, int]]) -> int:
+    """The home page's Christmas line on each diocese page, linking to that diocese's
+    Christmas page (Frank, 07/12/2026). Only dioceses with Christmas notices this week."""
+    added = 0
+    for slug, (name, count) in dioceses.items():
+        page = site / "dioceses" / slug / "index.html"
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        if 'id="christmas-banner"' in text:
+            continue
+        parishes = "parish" if count == 1 else "parishes"
+        banner = (
+            '<div id="christmas-banner" style="background:#7a1f1f;color:#fff;padding:10px 18px;text-align:center;">'
+            f'<a href="/christmas/{slug}/" style="color:#fff;font-weight:700;">Christmas {year} in {html.escape(name)}: '
+            f"Mass times &amp; parish events from {count} {parishes} →</a></div>"
+        )
+        new = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n  " + banner, text, count=1)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+            added += 1
+    return added
 
 
 # ── Titles, descriptions, share previews, share button ─────────────────
