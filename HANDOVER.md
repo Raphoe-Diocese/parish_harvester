@@ -405,6 +405,18 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 07/12/2026 21:40 — Claude: IN PROGRESS if this session stops (quota)
+Helpers working (Sonnet; resume them or redo from this list):
+- **ph_helper4** — header round 2: old "PP" favicon back (revert 3785c9acc icons) as header logo, header colour = icon colour,
+  "Home" first in menu; diocese hero: no "Back to home", Christmas = full-width purple bar at top of hero, What's on =
+  full-width teal bar flush with hero bottom; home: Advent strip under the menu, Christmas bar full width at bottom of the
+  slideshow under the pause control; "Weekly email" on non-diocese pages opens the Dioceses panel with a hint.
+  Then the new home "Welcome to Parish Press" text (agreed with Frank, "reminder email" wording) at full width.
+- **ph_helper3** — answer key of Raphoe Christmas times + events (tests/fixtures/raphoe_truth_2026_12_06.json), recall
+  before/after, extractor fixes (target ≥80%, no junk), then event/Christmas links open the parish TEXT version with the
+  item highlighted (?find=).
+Next after those: Sunday 13/12 — reader email 17:00 (relaunch to Raphoe), harvest proves Ardboe/Keash/Glencolmcille/Lucan.
+
 ### 07/12/2026 21:00 — Claude (helper): "What's on" events page, Raphoe first
 - `build_events` in scripts/enrich_site.py (next to `build_christmas`) -> /events/raphoe/ and /events/; teal line on the
   Raphoe diocese page under the Christmas line. `EVENT_DIOCESES = {"raphoe"}` is the one switch. Home page untouched.
