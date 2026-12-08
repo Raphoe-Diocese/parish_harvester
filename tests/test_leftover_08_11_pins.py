@@ -206,19 +206,15 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertNotIn("Sunday-1st-November", recipe.get("example_url") or "")
         self.assertNotIn("Sunday-15th-November", recipe.get("example_url") or "")
 
-    def test_dromoreparish_pins_8_nov_archive_id_not_latest(self) -> None:
+    def test_dromoreparish_discovers_each_issue_from_its_official_archive(self) -> None:
         recipe = _recipe("parishes/recipes/dromore/dromoreparish.json")
-        self._assert_wordpress_direct(recipe, "id=1277")
-        self.assertIn("get_pdf.php", recipe["start_url"])
-        self.assertIn("do=archive", recipe["start_url"])
-        self.assertTrue(recipe["start_url"].startswith("http://"))
         self.assertFalse(recipe.get("skip"))
-        self.assertNotIn("do=latest", recipe["start_url"])
-        self.assertNotIn("id=1275", recipe["start_url"])
-        self.assertNotIn("dromorediocese.org", recipe["start_url"])
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"), "http://www.stcolmans.org"
-        )
+        self.assertTrue(recipe["parish_scoped_only"])
+        self.assertEqual(recipe["site_type"], "archive_pdf_with_printed_date")
+        self.assertEqual(recipe["steps"], [{"action": "goto", "url": recipe["start_url"]}])
+        self.assertEqual(recipe["start_url"], "http://www.stcolmans.org/bulletins.php")
+        self.assertEqual(recipe["href_patterns"], ["get_pdf.php?do=latest", "get_pdf.php?do=archive"])
+        self.assertNotIn("archive_pdf_hosts", recipe)
 
     def test_crossmaglen_follows_current_sunday_archive_not_eighth_nov_pin(self) -> None:
         recipe = _recipe("parishes/recipes/armagh/crossmaglen.json")
@@ -239,19 +235,16 @@ class Leftover0811PinTests(unittest.TestCase):
         self.assertFalse(recipe["start_url"].endswith(".pdf"))
         self.assertNotIn("Partry", recipe["example_url"])
 
-    def test_dromara_pins_8_nov_nebula_not_15th(self) -> None:
+    def test_dromara_discovers_each_issue_from_its_official_archive(self) -> None:
         recipe = _recipe("parishes/recipes/dromore/dromara.json")
-        self._assert_wordpress_direct(recipe, "345cac9267121d452bf093c40184c0ca")
         self.assertFalse(recipe.get("skip"))
-        self.assertNotIn("366f88e3f30e7d6de57c562a15ce3910", recipe["start_url"])
-        self.assertNotIn("9baacf34b2c04679a933099d5093fd93", recipe["start_url"])
-        self.assertNotIn("6eed6dbb6454a17ae5ab6399b3d59c2d", recipe["start_url"])
-        self.assertNotIn("bulletins-1.html", recipe["start_url"])
-        self.assertNotIn("dromorediocese.org", recipe["start_url"])
-        self.assertNotEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertNotEqual(
-            recipe["start_url"].rstrip("/"), "http://www.dromaradgooland.org"
-        )
+        self.assertTrue(recipe["parish_scoped_only"])
+        self.assertEqual(recipe["site_type"], "archive_pdf_with_printed_date")
+        self.assertEqual(recipe["steps"], [{"action": "goto", "url": recipe["start_url"]}])
+        self.assertEqual(recipe["start_url"], "http://www.dromaradgooland.org/bulletins-1.html")
+        self.assertEqual(recipe["href_patterns"], ["nebula.wsimg.com/"])
+        self.assertEqual(recipe["archive_pdf_hosts"], ["nebula.wsimg.com"])
+        self.assertEqual(recipe["shared_bulletin_with"], ["drumgooland"])
 
     def test_drumgooland_aliases_dromara_same_08_11_file(self) -> None:
         recipe = _recipe("parishes/recipes/dromore/drumgooland.json")
