@@ -322,6 +322,14 @@ jobs:
           fi
 
           PYTHONPATH=/tmp/parishpress-pdf python3 -c "from pathlib import Path; from scripts.stage_mega_pdf_pair import drop_invalid_maps; drop_invalid_maps(Path('_site/mega_pdf'))"
+          # A narrowly proved 6 December Kilmore exception: pair the OCR receipt
+          # with the exact sanitized PDF/map, without replacing a newer pair.
+          verified_kilmore="$(mktemp -d)/verified"
+          if PYTHONPATH=/tmp/parishpress-pdf python3 -m scripts.stage_verified_kilmore_ocr \
+            _site/mega_pdf/kilmore_mega_bulletin.pdf _site/bulletins "$verified_kilmore"; then
+            cp "$verified_kilmore/kilmore_mega_bulletin.pdf" _site/mega_pdf/
+            cp "$verified_kilmore/kilmore_mega_bulletin.pages.json" _site/mega_pdf/
+          fi
           python3 -m scripts.canonical_mega_links _site
           # Verify the untouched pair first. The targeted quarantine below
           # intentionally removes the same offending pages from each view.
@@ -406,6 +414,9 @@ jobs:
 
       - name: Add pages for parishes without a newsletter
         run: python3 scripts/add_holding_pages.py _site || echo "::warning::Holding pages step failed"
+
+      - name: Correct old Coleraine labels in the published Derry pages
+        run: python3 scripts/normalize_derry_coleraine.py _site /tmp/parishpress-public-status.json
 
       - name: Add hero photos to diocese and parish pages
         run: python3 scripts/inject_page_heroes.py _site || echo "::warning::Hero photos step failed; pages published without new photos"

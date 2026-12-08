@@ -226,10 +226,42 @@ def process_diocese(site: Path, diocese_dir: str, names: dict[str, list[str]] | 
         new_page = _repair_dromore_links(new_page, out_dir, diocese_dir)
     if diocese_dir == "kildare-and-leighlin" and parish_dir == "kildare_and_leighlin":
         _repair_ballon_rathoe_source(out_dir)
+    if diocese_dir == "kilmore":
+        _add_verified_original(
+            site / "parishes" / "kilmore" / "dromahair.html",
+            "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-06-12-2026.pdf",
+        )
+    if diocese_dir == "kildare-and-leighlin":
+        _add_verified_original(
+            site / "parishes" / "kildare_and_leighlin" / "ballonrathoe.html",
+            "https://www.ballonvillage.com/wp-content/uploads/2026/12/December-6th-2026.pdf",
+        )
     new_page = _link_plain_status_names(new_page, out_dir, parish_dir)
     if new_page != page:
         page_path.write_text(new_page, encoding="utf-8")
     return made
+
+
+def _add_verified_original(parish: Path, url: str) -> None:
+    """Offer the dated official PDF without certifying a missing searchable copy."""
+    if not parish.is_file():
+        return
+    raw = parish.read_text(encoding="utf-8")
+    if MARK not in raw:
+        return
+    # Both links below are immutable verified 6 December issues; the date is
+    # explicit so these do not imply they are still the latest on later weeks.
+    replacement = (
+        "<h2>Original parish newsletter</h2>\n"
+        f'<p><a href="{html.escape(url, quote=True)}">Open the 6 December 2026 parish PDF</a>. '
+        "The searchable version is not available here yet.</p>"
+    )
+    updated = re.sub(
+        r"<h2>No newsletter here this week</h2>\s*<p>We don't have a [^<]+</p>",
+        lambda _: replacement, raw, count=1,
+    )
+    if updated != raw:
+        parish.write_text(updated, encoding="utf-8")
 
 
 def _repair_dromore_links(page: str, out_dir: Path, diocese_dir: str) -> str:

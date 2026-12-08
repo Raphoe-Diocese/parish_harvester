@@ -1429,7 +1429,8 @@ _CUR_DAYS = (("Christmas Eve", "eve"), ("Christmas Day", "day"))
 # Keep the already-harvested status label from reintroducing the unrelated
 # Kilkeel name before the next harvest refreshes the parish metadata.
 _CHRISTMAS_PARISH_NAMES = {
-    ("raphoe", "milfordrathmullanparishes", "Milford Kilkeel"): "Milford, Rathmullan & Kerrykeel"
+    ("raphoe", "milfordrathmullanparishes", "Milford Kilkeel"): "Milford, Rathmullan & Kerrykeel",
+    ("down_and_connor", "carryduffsaintfield", "Carryduff and Saintfield"): "Saintfield and Carrickmannon"
 }
 
 
