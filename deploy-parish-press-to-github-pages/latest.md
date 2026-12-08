@@ -1,17 +1,19 @@
-# Deploy Parish Press to GitHub Pages — run 48034084804
+# Deploy Parish Press to GitHub Pages — run 48036933820
 
-- Title: Short links parishpress.ie/<county> (counted by GoatCounter, noindex,…
-- Event: push · branch main · commit 28bd0307
-- Started: 2026-12-08T09:53:50Z · updated: 2026-12-08T09:57:50Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48034084804
+- Title: Christmas and events: accuracy rules, audit tool, broadcast pages for…
+- Event: push · branch main · commit 8a3b78fa
+- Started: 2026-12-08T10:10:26Z · updated: 2026-12-08T10:14:03Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48036933820
 
 ## Jobs
 
-- deploy: success
+- deploy: failure
+    - step 'Deploy to GitHub Pages': failure
 
-## Warnings and errors (6)
+## Warnings and errors (10)
 
-- warning: 6
+- failure: 3
+- warning: 7
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48034084804) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48036933820) for details.
