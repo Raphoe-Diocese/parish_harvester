@@ -70,6 +70,12 @@ INCIDENTS = (
     Incident("kilmore", {"dromahair": "Dromahair"}, BALLYOVEY_DIGEST,
              _signature("ballyovey parish", "partry", "tuar mhic"),
              {"dromahair": "https://www.churchtv.ie/dromahair/"}),
+    # Caltra is genuine for Ahascragh. In Kilmore, the same bulletin was
+    # incorrectly saved and stamped as Dromahair during the 6 December harvest.
+    Incident("kilmore", {"dromahair": "Dromahair"},
+             "307c08d6283081b6e278e0fe4c7d7a4116a0efc30ba4a196c54ed8f3346212af",
+             _signature("our lady of lourdes church caltra", "ahascraghcaltraparish gmail com"),
+             {"dromahair": "https://www.churchtv.ie/dromahair/"}),
     Incident("down_and_connor", {"ballycastleparish": "Ballycastle"},
              "1f89681e9e1fd6c5e2f33c455873e498852d61ee1556c569b91bc8887a203911",
              _signature("loughguile downandconnor org", "st macnissi"),

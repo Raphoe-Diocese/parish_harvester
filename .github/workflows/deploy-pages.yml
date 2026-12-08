@@ -371,6 +371,7 @@ jobs:
       # diocese-page names that linked off-site now open a parishpress.ie page.
       # Plain wording (Frank 07/12/2026): no "mega bulletin" / "collated bulletin" / OCR
       # on pages that were generated before the wording changed. Words only.
+      # Covers verified cross-diocese copies too; keep the canonical parish untouched.
       - name: Withhold verified wrong-parish copies
         run: |
           PYTHONPATH=/tmp/parishpress-pdf python3 scripts/withhold_misfiled_kerry.py _site parishes/parish_status.json /tmp/parishpress-public-status.json
