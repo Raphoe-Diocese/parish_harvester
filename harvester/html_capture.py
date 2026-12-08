@@ -334,6 +334,31 @@ async def hide_non_content_chrome(page: Page) -> str | None:
     return None
 
 
+def repair_printed_pdf(dest: Path) -> None:
+    """Chromium copies each site image's colour profile into the PDF; a broken one stops
+    PDF.js drawing the page. Rewrite such images as plain DeviceRGB/Gray in place (never fatal)."""
+    try:
+        import pymupdf
+
+        from harvester import pdf_tidy
+
+        doc = pymupdf.open(str(dest))
+        try:
+            done = pdf_tidy.repair_doc(doc)
+            if done:
+                data = doc.tobytes(garbage=3, deflate=True)
+                for i, what in done:
+                    print(f"    \U0001fa79 web capture page {i + 1} repaired ({what})")
+            else:
+                data = None
+        finally:
+            doc.close()
+        if data:
+            Path(dest).write_bytes(data)
+    except Exception as exc:
+        print(f"    web capture colour-profile check skipped ({type(exc).__name__}: {exc})")
+
+
 async def capture_html_page_as_pdf(
     page: Page,
     dest: Path,
@@ -369,6 +394,7 @@ async def capture_html_page_as_pdf(
     if selector:
         try:
             await print_pdf(page, dest)
+            repair_printed_pdf(dest)
             if verify_pdf:
                 verify_pdf(dest)
             return True, mode
@@ -382,6 +408,7 @@ async def capture_html_page_as_pdf(
 
     try:
         await print_pdf(page, dest)
+        repair_printed_pdf(dest)
         if verify_pdf:
             verify_pdf(dest)
         return True, "full_print"

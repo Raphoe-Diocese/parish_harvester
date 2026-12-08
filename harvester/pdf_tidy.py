@@ -102,6 +102,7 @@ class TidyReport:
     cropped: dict[int, tuple[float, float]] = field(default_factory=dict)  # idx -> (content w, h) as page fractions
     lowres: list[tuple[int, int]] = field(default_factory=list)  # (idx, dpi) full-page images below LOWRES_DPI
     stale_web_date: date | None = None  # web-page capture whose newest date is before the target week
+    repaired: list[tuple[int, str]] = field(default_factory=list)  # (idx, what) broken colour profile / render error fixed
 
     @property
     def dropped_kinds(self) -> set[str]:
@@ -116,6 +117,8 @@ class TidyReport:
             out.append(
                 f"    🖼️  {parish}: re-drew page(s) {pages} as images (fonts the in-browser viewer cannot show)"
             )
+        for idx, what in self.repaired:
+            out.append(f"    \U0001fa79 {parish}: page {idx + 1} repaired ({what}) so the in-browser viewer can draw it")
         if self.cropped:
             pages = ", ".join(str(i + 1) for i in sorted(self.cropped))
             out.append(f"    \u2702\ufe0f  {parish}: cropped empty margins on page(s) {pages} so the content reads bigger")
@@ -378,10 +381,132 @@ def _flatten_page(out, src_page) -> None:
     new.insert_image(new.rect, stream=pix.tobytes("jpg", jpg_quality=82))
     for x0, y0, x1, y1, word, *_ in words:
         try:
-            size = max(4.0, (y1 - y0) * 0.8)
+            size = max(4.0, (y1 - y0) * 0.5)  # smaller keeps MuPDF from merging overlapping words
             new.insert_text((x0, y1 - (y1 - y0) * 0.2), word, fontsize=size, render_mode=3)
         except Exception:
             continue
+
+
+_RENDER_ERR_RE = re.compile(r"cmsOpenProfile|lcms|icc|error", re.I)
+
+
+def render_error(page, dpi: int = 20) -> str | None:
+    """Render *page* small; return MuPDF's error/warning text if it complains, else None."""
+    import pymupdf
+
+    pymupdf.TOOLS.mupdf_warnings()  # clear
+    try:
+        page.get_pixmap(dpi=dpi, alpha=False)
+    except Exception as exc:
+        return f"{type(exc).__name__}: {exc}"[:120]
+    warn = pymupdf.TOOLS.mupdf_warnings()
+    if warn and _RENDER_ERR_RE.search(warn):
+        return " | ".join(warn.strip().splitlines())[:120]
+    return None
+
+
+def _icc_stream_broken(doc, cs_obj: str) -> tuple[bool, int]:
+    """For an ICCBased colour-space object string, (broken?, component count)."""
+    m = re.search(r"/ICCBased\s+(\d+)\s+0\s+R", cs_obj)
+    if not m:
+        return False, 3
+    xref = int(m.group(1))
+    try:
+        n = int(doc.xref_get_key(xref, "N")[1])
+    except Exception:
+        n = 3
+    try:
+        data = doc.xref_stream(xref)
+    except Exception:
+        data = None
+    broken = not data or len(data) < 128 or data[36:40] != b"acsp"
+    return broken, n if n in (1, 3, 4) else 3
+
+
+def fix_broken_icc_images(doc) -> list[int]:
+    """Replace every colour-space object `[/ICCBased N 0 R]` whose profile is empty/unreadable
+    with plain DeviceRGB/Gray/CMYK (page resources, groups and images all point at these
+    objects). Pixel data is untouched, so the look is unchanged. Returns the xrefs rewritten.
+    Images that carry an inline broken ICC array are rewritten too."""
+    fixed: list[int] = []
+    names = {1: "/DeviceGray", 3: "/DeviceRGB", 4: "/DeviceCMYK"}
+    for xref in range(1, doc.xref_length()):
+        try:
+            if doc.xref_is_stream(xref):
+                continue
+            obj = doc.xref_object(xref, compressed=True).strip()
+        except Exception:
+            continue
+        if "/ICCBased" not in obj or not re.fullmatch(r"\[\s*/ICCBased\s+\d+\s+0\s+R\s*\]", obj):
+            continue
+        broken, n = _icc_stream_broken(doc, obj)
+        if broken:
+            try:
+                doc.update_object(xref, names[n])
+                fixed.append(xref)
+            except Exception:
+                continue
+    # images whose ColorSpace is an inline array (not a shared object)
+    seen: set[int] = set()
+    for i in range(len(doc)):
+        try:
+            imgs = doc[i].get_images(full=True)
+        except Exception:
+            continue
+        for img in imgs:
+            xref = img[0]
+            if xref in seen:
+                continue
+            seen.add(xref)
+            try:
+                kind, val = doc.xref_get_key(xref, "ColorSpace")
+                if kind == "array" and "ICCBased" in val:
+                    broken, n = _icc_stream_broken(doc, val)
+                    if broken:
+                        doc.xref_set_key(xref, "ColorSpace", names[n])
+                        fixed.append(xref)
+            except Exception:
+                continue
+    return fixed
+
+
+def _flatten_in_place(doc, idx: int) -> None:
+    import pymupdf
+
+    tmp = pymupdf.open()
+    try:
+        _flatten_page(tmp, doc[idx])
+        doc.insert_pdf(tmp, start_at=idx)
+        doc.delete_page(idx + 1)
+    finally:
+        tmp.close()
+
+
+def repair_doc(doc, log=None) -> list[tuple[int, str]]:
+    """Make every page drawable by PDF.js, keeping the page count: broken ICC images become
+    DeviceRGB/Gray; any page MuPDF still errors on is re-drawn as an image with a hidden
+    text layer. Returns [(page index, what was done)]."""
+    done: list[tuple[int, str]] = []
+    errs = {i: render_error(doc[i]) for i in range(len(doc))}  # before: which pages MuPDF complains about
+    fixed = fix_broken_icc_images(doc)
+    if fixed:
+        for i, e in errs.items():
+            if e:
+                done.append((i, "broken colour profile"))
+        if not done:
+            done.append((0, "broken colour profile"))
+    for i in range(len(doc)):
+        err = render_error(doc[i])
+        if err:
+            try:
+                _flatten_in_place(doc, i)
+                done.append((i, f"render error, re-drawn as image: {err[:60]}"))
+            except Exception as exc:
+                done.append((i, f"render error, could not repair ({exc})"))
+    if log:
+        for i, what in done:
+            log(f"page {i + 1}: {what}")
+    return sorted(done)
 
 
 def analyse(src: Path, target: date | None = None) -> tuple[TidyReport, set[int]]:
@@ -482,9 +607,31 @@ def tidy_pdf(src: Path, dst: Path, target: date | None = None) -> TidyReport | N
     original should be used as-is), or None if anything went wrong.
     """
     import pymupdf
+    import shutil
 
+    work = None
+    repaired: list[tuple[int, str]] = []
     try:
+        src = Path(src)
+        probe = pymupdf.open(str(src))
+        try:
+            repaired = repair_doc(probe)
+            if repaired:
+                work = Path(dst).with_suffix(".fixed.pdf")
+                probe.save(str(work), garbage=3, deflate=True)
+        finally:
+            probe.close()
+        if work is not None:
+            src = work
         rep, flat = analyse(Path(src), target)
+        rep.repaired = repaired
+        if repaired and (not rep.changed or not rep.kept):
+            shutil.move(str(work), str(dst))
+            work = None
+            rep.changed = True
+            if not rep.kept:
+                rep.kept = list(range(rep.original_pages))
+            return rep
         if not rep.changed or not rep.kept:
             rep.changed = False
             return rep
@@ -507,6 +654,9 @@ def tidy_pdf(src: Path, dst: Path, target: date | None = None) -> TidyReport | N
     except Exception as exc:  # never break a harvest over tidying
         print(f"    ⚠️  PDF tidy skipped ({type(exc).__name__}: {exc})")
         return None
+    finally:
+        if work is not None:
+            Path(work).unlink(missing_ok=True)
 
 
 def shortened_phrase(kinds: set[str]) -> str:

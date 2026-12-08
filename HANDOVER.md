@@ -892,6 +892,11 @@ Format:
 - Proved: Cloudflare PDF offload ran in deploy 47117124344 (440 PDFs to parishpress-files.pages.dev); live-pdf-check 47117834495 passed.
 - Next: see section 0.
 
+### 08/12/2026 — Claude (PDF.js "Could not draw page 2" thread)
+- Did: Ardara's logo image (Raphoe mega page 2) had an empty ICC colour profile; MuPDF shrugs, PDF.js cannot draw the page. `harvester/pdf_tidy.py` now rewrites such colour spaces as DeviceRGB/Gray/CMYK (`repair_doc`), re-draws any page MuPDF still errors on (image + hidden text), and logs it; `html_capture.py` runs the same repair on freshly printed web pages. `scripts/fix_published_pdfs.py` repaired the committed files in place (page counts unchanged) and cropped empty margins (CropBox) on pages whose content fills <=80% of the page, e.g. Drumholm (Raphoe p9).
+- Proved: no MuPDF warnings on any of 558 PDFs after the fix; tests in `tests/test_pdf_broken_icc.py`. Live: check after deploy.
+- Unsure: `docs/mega_pdf/*` was already clean at HEAD (the OCR run of 08/12 re-saved it); only the harvest copies in `mega_pdf/` still carried the bad profiles.
+
 ### 03/12/2026 (afternoon) — Claude (survey + newsletter hunt thread)
 - Did: forensic survey (report doc for Frank). Web-searched all 448 parishes with no own website (6 agents in parallel hit the shared search limit; pace 1 agent, ~170 searches/hour, no fetches). 94 hand-found pages/leads in `parishes/found_websites.json` (`how: "hand: …"`; the weekly finder never replaces them, 1ca4288, a28a81f). Galway's cards moved to clonfertgalway.ie (6 parish sites added). Recipes: Rush, Holy Family Killothegrange (weekly HTML posts), Bonnybrook (own PDF only). Fixed: vision-cache tests read the real cache on runners, so EVERY single-parish test harvest failed today (conftest autouse fixture). Fixed: midweek one-diocese re-harvests demoted 12 of Sunday's ok parishes (next issue up, timeouts) — `keep_this_weeks_downloads` in harvester/report.py (f7f7ec1).
 - Proved: test harvests ok 29/11 for Rush, Killothegrange, Bonnybrook; scanner proved 14 hand-found parishes for 29/11 (Athlone, Donore, Duleek, Johnstown, Kilcloon, Kilsherdany, Knockninny, Shrule, Templeglantine …). Late pickups queued (serial; slow).
