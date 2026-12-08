@@ -1,17 +1,18 @@
-# Run tests — run 48182315075
+# Run tests — run 48182551185
 
-- Title: Read Millstreet newsletters from the current dated article archive
-- Event: push · branch main · commit 5a6683b9
-- Started: 2026-12-08T23:00:33Z · updated: 2026-12-08T23:05:50Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182315075
+- Title: Publish the verified Dromahair original link on its holding page
+- Event: push · branch main · commit 5afc435d
+- Started: 2026-12-08T23:01:52Z · updated: 2026-12-08T23:09:10Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182551185
 
 ## Jobs
 
-- test: cancelled
+- test: failure
+    - step 'Run tests': failure
 
 ## Warnings and errors (1)
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182315075) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182551185) for details.
