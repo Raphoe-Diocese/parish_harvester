@@ -354,9 +354,9 @@ def stitch_mega_pdf(
                     from harvester import pdf_tidy
 
                     tidy_tmp = Path(tempfile.mkstemp(suffix=".pdf", prefix=f"tidy_{parish_key}_")[1])
-                    tidy_report = pdf_tidy.tidy_pdf(pdf_path, tidy_tmp)
+                    tidy_report = pdf_tidy.tidy_pdf(pdf_path, tidy_tmp, target)
                     if tidy_report is None:
-                        tidy_report = pdf_tidy.analyse(pdf_path)[0]
+                        tidy_report = pdf_tidy.analyse(pdf_path, target)[0]
                         tidy_report.changed = False
                     for line in tidy_report.log_lines(parish_key):
                         print(line)

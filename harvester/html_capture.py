@@ -276,6 +276,32 @@ _HIDE_BEST_MATCH_JS = """
 """
 
 
+# Share-button / related-post widgets that live *inside* the article body. Their
+# unsized SVG icons printed as a huge black block (ardara.ie, Heateor Social Share,
+# 08/12/2026). Hidden after the page chrome so only the article text is printed.
+_IN_CONTENT_WIDGET_SELECTORS = (
+    '[class*="heateor_sss"]', ".sharedaddy", ".sd-sharing-enabled", ".addtoany_share_save_container",
+    ".a2a_kit", ".ssba", ".jp-relatedposts", '[class*="social-share"]', '[class*="share-buttons"]',
+    ".wp-block-latest-posts", ".post-navigation", ".comments-area",
+)
+_HIDE_WIDGETS_JS = """
+(selectors) => {
+  let n = 0;
+  for (const sel of selectors) {
+    for (const el of document.querySelectorAll(sel)) { el.style.setProperty('display', 'none', 'important'); n++; }
+  }
+  return n;
+}
+"""
+
+
+async def hide_in_content_widgets(page: Page) -> int:
+    try:
+        return int(await page.evaluate(_HIDE_WIDGETS_JS, list(_IN_CONTENT_WIDGET_SELECTORS)) or 0)
+    except Exception:
+        return 0
+
+
 async def hide_non_content_chrome(page: Page) -> str | None:
     try:
         messenger_sel = await page.evaluate(_MARK_MESSENGER_ROOT_JS)
@@ -337,6 +363,8 @@ async def capture_html_page_as_pdf(
 
     navigated = page.url
     selector = await hide_non_content_chrome(page)
+    if selector:
+        await hide_in_content_widgets(page)
     mode = "archive_nav_print" if navigated else "content_print"
     if selector:
         try:

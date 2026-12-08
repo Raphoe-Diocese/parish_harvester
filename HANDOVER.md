@@ -1117,3 +1117,9 @@ Format:
 
 - 07/12/2026 (Claude, helper): Blaris (Lisburn) page fixed. Empty purple boxes = Adobe-Japan1 CID fonts the site PDF.js cannot load (no CMap folder). New `harvester/pdf_tidy.py` (called from `stitch_mega_pdf`) re-draws such pages as images with a hidden text layer, drops blank pages and, on newsletters over 6 pages, clear filler only; advert pages stay in the PDF but are left out of the text version; "Shortened from N pages" line + `<key>-full.pdf` on the parish page. Display name "Blaris (Lisburn)". Published Blaris PDF fixed now; mega PDF / text version follow on the next harvest. Every dropped page is in the harvest log.
 - 07/12/2026: redeploy nudge after a Pages artifact error (Blaris/tidy push).
+
+- **08/12/2026 (helper5)** pdf_tidy: drops flat/dark-block pages (>=90% one colour, <30 chars, no date/time), crops
+  small-content pages to content+4% (vector text kept, banner strip added), logs low-res images and web captures whose
+  newest date is before the week; html_capture hides in-article share widgets (Ardara's black block was Heateor share
+  icons). Hero: "Full newsletter (N pages)" button, duplicate "Tap to read the text version" box removed.
+  `scripts/pdf_quality_sweep.py` -> `docs/PDF_QUALITY_SWEEP.md`.
