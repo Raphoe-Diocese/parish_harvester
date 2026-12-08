@@ -1,17 +1,18 @@
-# Run tests — run 48119029389
+# Run tests — run 48119050800
 
-- Title: Christmas 2026 curated: drop standalone carol rows, add missing parishes
-- Event: push · branch main · commit 2ffb14a9
-- Started: 2026-12-08T17:30:11Z · updated: 2026-12-08T17:30:19Z
+- Title: Christmas 2026 curated: add 4/5 Dec parishes (Castlegregory, Kilgarva…
+- Event: push · branch main · commit ccc2e293
+- Started: 2026-12-08T17:30:17Z · updated: 2026-12-08T17:31:12Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119029389
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119050800
 
 ## Jobs
 
 - test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119029389) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119050800) for details.
