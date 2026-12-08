@@ -1,0 +1,226 @@
+"""Validate curated Christmas data: parishes/christmas_2026/<diocese_folder>.json.
+
+Each service/confession `source` must be a quote found in that parish's published newsletter text
+(docs/parishes/<folder>/<key>-ocr.html, else <key>.html); its `time` (and `church`, if given) must
+appear in the quote or within +-400 characters around it.
+
+Usage:
+    python scripts/check_christmas_curated.py [diocese_folder ...] [--dir parishes/christmas_2026]
+                                              [--site docs] [--today YYYY-MM-DD]
+Exit status 1 on any error.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import importlib.util
+import json
+import re
+import sys
+import unicodedata
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+_spec = importlib.util.spec_from_file_location("enrich_site", HERE / "enrich_site.py")
+es = importlib.util.module_from_spec(_spec)
+sys.modules.setdefault("enrich_site", es)
+_spec.loader.exec_module(es)
+
+STATUSES = {"complete", "partial", "none-printed"}
+DAYS = {"Christmas Eve": "2026-12-24", "Christmas Day": "2026-12-25", "St Stephen's Day": "2026-12-26"}
+DAY_VALUES = set(DAYS) | {"other"}
+KINDS = {"Mass", "Vigil Mass", "Midnight Mass", "Family Mass", "Children's Mass", "Carol service", "Service"}
+CONF_KINDS = {"Confession", "Penitential service"}
+WINDOW = 400
+_ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def fold(text: str) -> str:
+    """Case-, fada-, whitespace- and punctuation-insensitive form (letters and digits only)."""
+    text = html.unescape(text or "").replace("’", "'")
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def _time_in(time: str, window: str) -> bool:
+    """`window` is raw text (lowercased, whitespace collapsed)."""
+    t = time.lower().strip()
+    if t in ("noon", "midnight") or re.fullmatch(r"(?:12\s*)?(?:noon|midnight)", t):
+        return bool(re.search(t.split()[-1], window))
+    m = re.match(r"(\d{1,2})(?:\s*[.:]?\s*(\d{2}))?", t)
+    if not m:
+        return fold(time) in fold(window)
+    h, mi = int(m.group(1)), m.group(2)
+    if mi and mi != "00":
+        pat = rf"(?<![\d.:])0?{h}\s*[.:]?\s*{mi}(?!\d)"
+    else:
+        pat = rf"(?<![\d.:])0?{h}(?:\s*[.:]\s*00)?(?![\d]|\s*[.:]\s*[1-9]\d?)"
+    return bool(re.search(pat, window))
+
+
+def newsletter_text(site: Path, folder: str, key: str) -> str | None:
+    for name in (f"{key}-ocr.html", f"{key}.html"):
+        p = site / "parishes" / folder / name
+        if p.is_file():
+            raw = p.read_text(encoding="utf-8", errors="replace")
+            text = " ".join(es._paragraphs(raw, fix=False)) if name.endswith("-ocr.html") else raw
+            text = re.sub(r"<[^>]+>", " ", text)
+            return html.unescape(text)
+    return None
+
+
+def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen: set) -> None:
+    if not isinstance(svc, dict):
+        errs.append(f"{where}: not an object")
+        return
+    for f in ("day", "date", "time", "time_24", "church", "kind", "source"):
+        if not isinstance(svc.get(f), str):
+            errs.append(f"{where}: missing/non-string '{f}'")
+            return
+    if svc.get("note") is not None and not isinstance(svc["note"], str):
+        errs.append(f"{where}: 'note' must be a string")
+    if svc["day"] not in DAY_VALUES:
+        errs.append(f"{where}: bad day {svc['day']!r}")
+    if not _ISO.fullmatch(svc["date"]):
+        errs.append(f"{where}: bad date {svc['date']!r}")
+    elif svc["day"] in DAYS and svc["date"] != DAYS[svc["day"]]:
+        errs.append(f"{where}: day {svc['day']!r} does not match date {svc['date']}")
+    if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", svc["time_24"]):
+        errs.append(f"{where}: bad time_24 {svc['time_24']!r}")
+    if not re.search(r"\d|noon|midnight", svc["time"], re.I):
+        errs.append(f"{where}: time {svc['time']!r} has no digits")
+    if svc["kind"] not in (CONF_KINDS if conf else KINDS):
+        errs.append(f"{where}: bad kind {svc['kind']!r}")
+    src = svc["source"]
+    if not src.strip():
+        errs.append(f"{where}: empty source")
+        return
+    if len(src) > 300:
+        errs.append(f"{where}: source longer than 300 chars")
+    ident = (svc["date"], svc["time_24"], fold(svc["church"]), svc["kind"], conf)
+    if ident in seen:
+        errs.append(f"{where}: duplicate of an identical service")
+    seen.add(ident)
+    if text is None:
+        return
+    fsrc, ftext = fold(src), fold(text)
+    at = ftext.find(fsrc) if fsrc else -1
+    if at < 0:
+        errs.append(f"{where}: source quote not found in the newsletter text: {src[:80]!r}")
+        return
+    if not _time_in(svc["time"], src.lower()):
+        # search around the quote, in compact space then raw text
+        start, end = max(0, at - WINDOW), at + len(fsrc) + WINDOW
+        near = ftext[start:end]
+        digits = re.sub(r"\D", "", svc["time"])
+        if not (fold(svc["time"]) in near or (digits and digits in re.sub(r"[^0-9]", "", near))):
+            errs.append(f"{where}: time {svc['time']!r} not in or near the source quote")
+    if svc["church"].strip() and fold(svc["church"]) not in ftext[max(0, at - WINDOW): at + len(fsrc) + WINDOW]:
+        errs.append(f"{where}: church {svc['church']!r} not in or near the source quote")
+
+
+def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None = None) -> tuple[list[str], dict]:
+    errs: list[str] = []
+    stats = {"parishes": 0, "services": 0, "confessions": 0, "held": 0}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"{path.name}: cannot read JSON: {exc}"], stats
+    folder = path.stem
+    if not isinstance(data, dict) or not isinstance(data.get("parishes"), dict):
+        return [f"{path.name}: needs an object with a 'parishes' object"], stats
+    if data.get("diocese") != folder:
+        errs.append(f"{path.name}: 'diocese' must be {folder!r}, got {data.get('diocese')!r}")
+    if not isinstance(data.get("edition"), str) or not _ISO.fullmatch(data["edition"]):
+        errs.append(f"{path.name}: 'edition' must be YYYY-MM-DD")
+    cutoff = es.recent_cutoff(today)
+    for key, p in data["parishes"].items():
+        w = f"{folder}/{key}"
+        stats["parishes"] += 1
+        if not isinstance(p, dict):
+            errs.append(f"{w}: not an object")
+            continue
+        text = newsletter_text(site, folder, key)
+        if text is None:
+            errs.append(f"{w}: no published newsletter text (docs/parishes/{folder}/{key}-ocr.html) - unknown parish key?")
+        nd = p.get("newsletter_date")
+        if not isinstance(nd, str) or not _ISO.fullmatch(nd):
+            errs.append(f"{w}: newsletter_date must be YYYY-MM-DD")
+        else:
+            try:
+                d = date.fromisoformat(nd)
+                if d < cutoff:
+                    errs.append(f"{w}: newsletter_date {nd} is older than the last 2 Sundays (cutoff {cutoff})")
+                elif d > today:
+                    errs.append(f"{w}: newsletter_date {nd} is in the future")
+            except ValueError:
+                errs.append(f"{w}: invalid newsletter_date {nd!r}")
+        st = p.get("status")
+        if st not in STATUSES:
+            errs.append(f"{w}: status must be one of {sorted(STATUSES)}")
+        services, confs, held = (p.get(k) or [] for k in ("services", "confessions", "held"))
+        for name, v in (("services", services), ("confessions", confs), ("held", held)):
+            if not isinstance(v, list):
+                errs.append(f"{w}: '{name}' must be a list")
+                services = confs = held = []
+        if st == "none-printed" and (services or confs):
+            errs.append(f"{w}: status none-printed but services/confessions listed")
+        if st == "complete" and not services:
+            errs.append(f"{w}: status complete but no services")
+        seen: set = set()
+        for i, svc in enumerate(services):
+            _check_service(svc, f"{w} services[{i}]", False, text, errs, seen)
+        for i, svc in enumerate(confs):
+            _check_service(svc, f"{w} confessions[{i}]", True, text, errs, seen)
+        for i, h in enumerate(held):
+            if not (isinstance(h, dict) and isinstance(h.get("reason"), str) and isinstance(h.get("source"), str)):
+                errs.append(f"{w} held[{i}]: needs string 'reason' and 'source'")
+            elif text is not None and h["source"].strip() and fold(h["source"]) not in fold(text):
+                errs.append(f"{w} held[{i}]: source quote not found in the newsletter text")
+        stats["services"] += len(services)
+        stats["confessions"] += len(confs)
+        stats["held"] += len(held)
+    return errs, stats
+
+
+def check_all(curated: Path, site: Path, today: date, only: list[str] | None = None) -> tuple[dict[str, list[str]], dict[str, dict]]:
+    errors: dict[str, list[str]] = {}
+    stats: dict[str, dict] = {}
+    for f in sorted(Path(curated).glob("*.json")):
+        if only and f.stem not in only:
+            continue
+        errors[f.stem], stats[f.stem] = check_file(f, site, today)
+    return errors, stats
+
+
+def report(errors: dict[str, list[str]], stats: dict[str, dict]) -> str:
+    lines = ["Curated Christmas data check"]
+    for folder in sorted(errors):
+        s, e = stats[folder], errors[folder]
+        lines.append(f"  {folder:32} parishes {s['parishes']:3} services {s['services']:3} confessions "
+                     f"{s['confessions']:3} held {s['held']:3} | {'OK' if not e else f'{len(e)} ERROR(S)'}")
+        lines += [f"      ERROR {m}" for m in e]
+    if not errors:
+        lines.append("  (no curated files found)")
+    n = sum(len(e) for e in errors.values())
+    lines.append(f"TOTAL curated errors: {n}")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("dioceses", nargs="*", help="diocese folder names (default: all curated files)")
+    ap.add_argument("--dir", default=str(ROOT / "parishes" / "christmas_2026"))
+    ap.add_argument("--site", default=str(ROOT / "docs"))
+    ap.add_argument("--today", default=date.today().isoformat())
+    a = ap.parse_args(argv)
+    errors, stats = check_all(Path(a.dir), Path(a.site), date.fromisoformat(a.today), a.dioceses or None)
+    print(report(errors, stats))
+    return 1 if any(errors.values()) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

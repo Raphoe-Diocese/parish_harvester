@@ -1,0 +1,141 @@
+"""Curated Christmas data: validator, pipeline preference over regex, and a repo-wide check."""
+import importlib.util
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+es = _load("enrich_site")
+cc = _load("check_christmas_curated")
+TODAY = date(2026, 12, 8)
+OCR = ("<p>Parish news</p><p>Christmas Eve: St Mary's Church 6pm Vigil Mass, Cill Chartha 9pm</p>"
+       "<p>Christmas Day: Saint Brigid's Church 10.30am Mass</p><p>Confessions Saturday 19 Dec in Éirí Church 11am</p>")
+
+
+def _svc(**kw):
+    base = {"day": "Christmas Eve", "date": "2026-12-24", "time": "6pm", "time_24": "18:00", "church": "St Mary's Church",
+            "kind": "Vigil Mass", "note": "", "source": "Christmas Eve: St Mary's Church 6pm Vigil Mass"}
+    return {**base, **kw}
+
+
+def _setup(tmp_path, parish, ocr=OCR, folder="achonry", key="ballyroan"):
+    site = tmp_path / "docs"
+    d = site / "parishes" / folder
+    d.mkdir(parents=True)
+    (d / f"{key}-ocr.html").write_text(ocr)
+    (d / f"{key}.html").write_text("<html><head></head><body></body></html>")
+    (site / "index.html").write_text("<html><head></head><body></body></html>")
+    cur = tmp_path / "cur"
+    cur.mkdir()
+    (cur / f"{folder}.json").write_text(json.dumps(
+        {"diocese": folder, "edition": "2026-12-06", "parishes": {key: parish}}))
+    return site, cur
+
+
+def _good():
+    return {"newsletter_date": "2026-12-06", "status": "partial",
+            "services": [_svc(), _svc(time="9pm", time_24="21:00", church="Cill Chartha", kind="Mass",
+                                      source="Cill Chartha 9pm"),
+                         _svc(day="Christmas Day", date="2026-12-25", time="10.30am", time_24="10:30",
+                              church="Saint Brigid's Church", kind="Mass",
+                              source="Christmas Day: Saint Brigid's Church 10.30am Mass")],
+            "confessions": [_svc(day="other", date="2026-12-19", time="11am", time_24="11:00", church="Éirí Church",
+                                 kind="Confession", source="Confessions Saturday 19 Dec in Eiri Church 11am")],
+            "held": []}
+
+
+def _run(tmp_path, parish, **kw):
+    site, cur = _setup(tmp_path, parish, **kw)
+    return cc.check_all(cur, site, TODAY)[0]["achonry"], site, cur
+
+
+def test_good_file_passes(tmp_path):
+    errs, _, _ = _run(tmp_path, _good())
+    assert errs == []
+
+
+@pytest.mark.parametrize("mut,frag", [
+    (lambda p: p["services"][0].update(source="Christmas Eve: St Mary's Church 7pm Vigil Mass"), "not found"),
+    (lambda p: p["services"][0].update(time="8pm"), "time '8pm'"),
+    (lambda p: p["services"][0].update(church="St Peter's Church"), "church"),
+    (lambda p: p.update(newsletter_date="2026-11-01"), "older than"),
+    (lambda p: p["services"].append(_svc()), "duplicate"),
+    (lambda p: p["services"][0].update(kind="Party"), "bad kind"),
+    (lambda p: p["services"][0].update(date="2026-12-25"), "does not match"),
+    (lambda p: p.update(status="maybe"), "status"),
+    (lambda p: p["services"][0].pop("source"), "source"),
+])
+def test_validator_errors(tmp_path, mut, frag):
+    p = _good()
+    mut(p)
+    errs, _, _ = _run(tmp_path, p)
+    assert any(frag in e for e in errs), errs
+
+
+def test_unknown_parish_key_is_an_error(tmp_path):
+    site, cur = _setup(tmp_path, _good())
+    data = json.loads((cur / "achonry.json").read_text())
+    data["parishes"]["nowhere"] = data["parishes"].pop("ballyroan")
+    (cur / "achonry.json").write_text(json.dumps(data))
+    assert any("no published newsletter text" in e for e in cc.check_all(cur, site, TODAY)[0]["achonry"])
+
+
+def test_cli_exit_codes(tmp_path):
+    site, cur = _setup(tmp_path, _good())
+    args = ["--dir", str(cur), "--site", str(site), "--today", "2026-12-08"]
+    assert cc.main(args) == 0
+    p = _good(); p["services"][0]["time"] = "8pm"
+    (cur / "achonry.json").write_text(json.dumps({"diocese": "achonry", "edition": "2026-12-06", "parishes": {"ballyroan": p}}))
+    assert cc.main(args) == 1
+
+
+def _status():
+    return {"parishes": {"ballyroan": {"outcome": "ok", "display_name": "Ballyroan", "diocese": "Achonry Diocese",
+                                       "bulletin_date_uk": "06/12/2026"}}}
+
+
+def test_curated_replaces_regex_and_is_sorted(tmp_path):
+    site, cur = _setup(tmp_path, _good())
+    es.build_christmas(site, _status(), TODAY) if False else None
+    data = es.christmas_entries(site, _status(), TODAY, link=False, curated_dir=cur)
+    e = data["by_diocese"]["Achonry"][0]
+    assert e["curated"] and e["times"]["eve"] == ["St Mary's Church: Vigil Mass, 6pm", "Cill Chartha: Mass, 9pm"]
+    assert e["times"]["day"] == ["Saint Brigid's Church: Mass, 10.30am"]
+    assert any(k == "cconf" for k, _ in e["items"])
+
+
+def test_none_printed_shows_nothing_and_fallback_works(tmp_path):
+    p = _good(); p.update(status="none-printed", services=[], confessions=[])
+    site, cur = _setup(tmp_path, p)
+    assert not es.christmas_entries(site, _status(), TODAY, link=False, curated_dir=cur)["by_diocese"]
+    empty = tmp_path / "empty"; empty.mkdir()   # not curated: regex fallback finds the Eve/Day lines
+    assert es.christmas_entries(site, _status(), TODAY, link=False, curated_dir=empty)["by_diocese"]
+
+
+def test_pages_render_curated(tmp_path, monkeypatch):
+    site, cur = _setup(tmp_path, _good())
+    monkeypatch.setattr(es, "CURATED_DIR", cur)
+    es.build_christmas(site, _status(), TODAY)
+    for f in ("index.html", "achonry/index.html", "achonry/broadcast/index.html"):
+        page = (site / "christmas" / f).read_text()
+        assert "Vigil Mass" in page and "Cill Chartha" in page, f
+    assert "Confessions" in (site / "christmas" / "achonry" / "broadcast" / "index.html").read_text()
+    assert "?find=" in (site / "christmas" / "achonry" / "index.html").read_text()
+
+
+def test_all_curated_files_in_repo_validate():
+    errors, stats = cc.check_all(ROOT / "parishes" / "christmas_2026", ROOT / "docs", date.today())
+    assert not any(errors.values()), cc.report(errors, stats)

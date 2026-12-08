@@ -399,3 +399,4 @@ Spot-check generated CSS for:
 
 
 - 08/12/2026 Christmas/events accuracy rules, audit tool (`scripts/audit_christmas_events.py`) and broadcast pages (`/christmas/<diocese>/broadcast/`, `/events/<diocese>/broadcast/`) added in `scripts/enrich_site.py`. Not live-checked yet.
+- 2026-12-08: Christmas curated data pipeline (parishes/christmas_2026/*.json, scripts/check_christmas_curated.py) feeds /christmas/ pages; regex is fallback only.

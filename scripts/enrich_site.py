@@ -1263,8 +1263,9 @@ def _from_line(entry: dict) -> str:
 def _parish_block(entry: dict) -> str:
     urls = entry.get("item_urls") or []
     items = "".join(
-        f'<li><span class="tag {kind}">{"Mass / service" if kind == "service" else "Event"}</span>'
-        f"{_highlight_times(_event_source_text(kind, text))}"
+        f'<li><span class="tag {"service" if kind.startswith("c") else kind}">'
+        f'{"Confessions" if kind == "cconf" else "Mass / service" if kind in ("service", "cservice") else "Event"}</span>'
+        f"{_highlight_times(text if kind.startswith('c') else _event_source_text(kind, text))}"
         + (f' <a class="jump" href="{html.escape(urls[i])}">Check source text</a>' if i < len(urls) else "")
         + "</li>"
         for i, (kind, text) in enumerate(entry["items"])
@@ -1378,17 +1379,19 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
     for e in entries:
         out.append(e["name"])
         for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
-            if not e["times"][day]:
+            if not e["times"][day] and not e.get("curated"):
                 out.append(f"{label}: not shown here; check with the parish")
             for line, url in zip(e["times"][day], e["time_urls"][day], strict=True):
                 out.extend((f"{label}: {line}", f"Source: {BASE}{url}"))
+        for heading, line, url in e.get("extra", []):
+            out.extend((line if heading == "Confessions" else f"{heading}: {line}", f"Source: {BASE}{url}"))
         out.append(f"From the {e['name']} newsletter dated {e['date_uk']}")
         out.append("")
     return "\n".join(out).strip() + "\n"
 
 
 def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, entries: list[dict]) -> None:
-    rows = [e for e in entries if any(e["times"].values())]
+    rows = [e for e in entries if any(e["times"].values()) or e.get("extra")]
     heading = f"Christmas Mass times — {diocese} — for broadcast and print"
     blocks = []
     for e in rows:
@@ -1398,6 +1401,11 @@ def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, e
                else '<span class="none">not shown here; check with the parish</span>')
             + "</p>"
             for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day"))
+            if e["times"][day] or not e.get("curated")
+        ) + "".join(
+            f'<p>{"" if h == "Confessions" else "<strong>" + html.escape(h) + ":</strong> "}'
+            f'{_highlight_clock(ln)} <a class="jump" href="{html.escape(u)}">Source text</a></p>'
+            for h, ln, u in e.get("extra", [])
         )
         blocks.append(f'<div class="bp"><h2>{html.escape(e["name"])}</h2>{lines}<p class="src">{_from_line(e)}</p></div>')
     intro = (f'<p class="lede">{len(rows)} parishes, A to Z. Each line is copied as printed; '
@@ -1410,11 +1418,81 @@ def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, e
     out.write_text(page, encoding="utf-8")
 
 
+CURATED_DIR = Path(__file__).resolve().parent.parent / "parishes" / "christmas_2026"
+_CUR_DAYS = (("Christmas Eve", "eve"), ("Christmas Day", "day"))
+
+
+def load_curated(curated_dir: Path | None = None) -> dict[str, dict]:
+    """{diocese_folder: {parish_key: curated parish dict}} from parishes/christmas_2026/*.json."""
+    out: dict[str, dict] = {}
+    d = CURATED_DIR if curated_dir is None else Path(curated_dir)
+    if not d.is_dir():
+        return out
+    for f in sorted(d.glob("*.json")):
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict) and isinstance(data.get("parishes"), dict):
+            out[str(data.get("diocese") or f.stem)] = data["parishes"]
+    return out
+
+
+def _cur_line(svc: dict) -> str:
+    church, kind, time = (svc.get("church") or "").strip(), svc.get("kind") or "Service", svc.get("time") or ""
+    line = f"{church}: {kind}, {time}" if church else f"{kind}, {time}"
+    if svc.get("note"):
+        line += f" ({svc['note'].strip()})"
+    return line
+
+
+def _cur_date(svc: dict) -> str:
+    try:
+        return date.fromisoformat(svc.get("date") or "").strftime("%a %-d %b")
+    except ValueError:
+        return svc.get("date") or ""
+
+
+def _cur_sort(svc: dict) -> tuple:
+    return (svc.get("time_24") or "99:99", (svc.get("church") or "").lower())
+
+
+def curated_entry_parts(cur: dict, cite) -> dict:
+    """times/time_urls/time_sources/items/extra for one curated parish (curated data only)."""
+    times: dict[str, list[str]] = {"eve": [], "day": []}
+    urls: dict[str, list[str]] = {"eve": [], "day": []}
+    sources: dict[str, list[str]] = {"eve": [], "day": []}
+    items: list[tuple[str, str]] = []
+    item_urls: list[str] = []
+    extra: list[tuple[str, str, str]] = []  # (heading, line, url)
+    for svc in sorted(cur.get("services") or [], key=lambda s: (s.get("date") or "", *_cur_sort(s))):
+        line, url = _cur_line(svc), cite(svc.get("source") or "", "")
+        key = next((k for lbl, k in _CUR_DAYS if svc.get("day") == lbl), None)
+        if key:
+            times[key].append(line)
+            urls[key].append(url)
+            sources[key].append(svc.get("source") or "")
+        else:
+            label = svc.get("day") if svc.get("day") != "other" else _cur_date(svc)
+            items.append(("cservice", f"{label}: {line}"))
+            item_urls.append(url)
+            extra.append((str(label), line, url))
+    conf = sorted(cur.get("confessions") or [], key=lambda s: (s.get("date") or "", *_cur_sort(s)))
+    for svc in conf:
+        line = f"Confessions, {_cur_date(svc)}: {_cur_line(svc)}"
+        items.append(("cconf", line))
+        item_urls.append(cite(svc.get("source") or "", ""))
+        extra.append(("Confessions", line, item_urls[-1]))
+    return {"times": times, "time_urls": urls, "time_sources": sources, "items": items,
+            "item_urls": item_urls, "extra": extra}
+
+
 def christmas_year(today: date) -> int:
     return today.year if today.month >= 11 else today.year - 1
 
 
-def christmas_entries(site: Path, status: dict, today: date, *, link: bool = True) -> dict:
+def christmas_entries(site: Path, status: dict, today: date, *, link: bool = True,
+                      curated_dir: Path | None = None) -> dict:
     """Everything the Christmas pages and the audit need, applying the accuracy rules.
 
     {"by_diocese": {name: [entry]}, "slug_for": {...}, "current": {name: n}, "review": [dict]}
@@ -1429,6 +1507,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
     slug_for: dict[str, str] = {}
     current_by_diocese: dict[str, int] = {}
     review: list[dict] = []
+    curated = load_curated(curated_dir)
     for key, row in parishes.items():
         if row.get("outcome") != "ok" or key not in pages:
             continue
@@ -1439,6 +1518,23 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
         name = html.unescape(row.get("display_name") or key)
         current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
         slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
+        cur = curated.get(folder, {}).get(key)
+        if cur is not None:  # curated data replaces the regex output for this parish
+            if cur.get("status") == "none-printed":
+                continue
+            ocr_href, cite = (f"/parishes/{folder}/{key}-ocr.html", lambda line, day="": f"/parishes/{folder}/{key}-ocr.html")
+            if link:
+                ocr_href, cite = _citation_source(ocr_page, page_html)
+            parts = curated_entry_parts(cur, cite)
+            if not (any(parts["times"].values()) or parts["items"]):
+                continue
+            slug_for[diocese] = slug
+            d = cur.get("newsletter_date") or ""
+            date_uk = f"{d[8:10]}/{d[5:7]}/{d[:4]}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else _date_uk(row)
+            by_diocese.setdefault(diocese, []).append({
+                "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
+                "ocr_href": ocr_href, "date_uk": date_uk, "curated": True, **parts})
+            continue
         raw_times = christmas_mass_times(page_html, limit=RAW_LINE_LIMIT)
         items = christmas_items(page_html, today)
         has_candidates = bool(raw_times["eve"] or raw_times["day"] or items)
@@ -1534,7 +1630,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
     for d in order:
         entries = sorted(by_diocese[d], key=lambda e: e["name"].lower())
         blocks = "".join(_parish_block(e) for e in entries if e["items"])
-        with_times = sum(1 for e in entries if any(e["times"].values()))
+        with_times = sum(1 for e in entries if any(e["times"].values()) or e.get("extra"))
         timed += with_times
         table = _times_table(entries, max(current_by_diocese.get(d, 0) - with_times, 0))
         sections.append(

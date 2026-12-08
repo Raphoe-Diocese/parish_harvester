@@ -9,6 +9,7 @@ came from, and flags anything that could put a wrong time on air:
 * an event dated in the past,
 * a newsletter older than the last two Sundays.
 
+Curated data (parishes/christmas_2026/*.json) is validated too (scripts/check_christmas_curated.py).
 It also lists what was held back for review, and why. Output is outside the repo:
 /tmp/audit_<diocese>.md for each diocese, plus /tmp/audit_summary.md.
 
@@ -32,6 +33,10 @@ _spec = importlib.util.spec_from_file_location("enrich_site", HERE / "enrich_sit
 es = importlib.util.module_from_spec(_spec)
 sys.modules.setdefault("enrich_site", es)
 _spec.loader.exec_module(es)
+_cspec = importlib.util.spec_from_file_location("check_christmas_curated", HERE / "check_christmas_curated.py")
+cc = importlib.util.module_from_spec(_cspec)
+sys.modules.setdefault("check_christmas_curated", cc)
+_cspec.loader.exec_module(cc)
 
 
 def _norm_name(name: str) -> str:
@@ -173,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--status", default="parishes/parish_status.json")
     ap.add_argument("--today", default=date.today().isoformat())
     ap.add_argument("--out", default="/tmp")
+    ap.add_argument("--curated", default=str(HERE.parent / "parishes" / "christmas_2026"))
     args = ap.parse_args(argv)
     status = json.loads(Path(args.status).read_text(encoding="utf-8"))
     summary = write_reports(Path(args.site), status, date.fromisoformat(args.today), Path(args.out), args.diocese)
@@ -184,7 +190,12 @@ def main(argv: list[str] | None = None) -> int:
     t = summary["__total__"]
     print(f"TOTAL xmas shown {t['christmas_shown']} held {t['christmas_held']} | events shown {t['events_shown']} "
           f"held {t['events_held']} | MISMATCHES {t['mismatches']}")
-    return 1 if t["mismatches"] else 0
+    cerrors, cstats = cc.check_all(Path(args.curated), Path(args.site), date.fromisoformat(args.today))
+    creport = cc.report(cerrors, cstats)
+    print(creport)
+    Path(args.out).mkdir(parents=True, exist_ok=True)
+    (Path(args.out) / "audit_curated.md").write_text(creport + "\n", encoding="utf-8")
+    return 1 if t["mismatches"] or any(cerrors.values()) else 0
 
 
 if __name__ == "__main__":
