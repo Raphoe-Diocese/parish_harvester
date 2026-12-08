@@ -152,10 +152,12 @@ INCIDENTS = (
              {"kilgarvan": "https://www.dioceseofkerry.ie/parish/kilgarvan/"}),
     # Cork's Togher has no recipe, so recipe_path_for("togher") finds Armagh's Togher (Co. Louth,
     # togherparish.com) and the Louth bulletin was published under Cork's Togher (08/12/2026).
-    Incident("cork_and_ross", {"togher": "Togher"},
+    # 08/12/2026: Cork's key is now "togher-cork"; "togher" stays here to scrub the pre-rename page.
+    Incident("cork_and_ross", {"togher": "Togher", "togher-cork": "Togher"},
              "29f9659a374b89e3bebf8f3be86d8012233844245387b774a9fe24c4842a0bc1",
              _signature("monasterboiceparish com", "termonfechinparish"),
-             {"togher": "https://familyofparishes.ie/parishes/togher"}),
+             {"togher": "https://familyofparishes.ie/parishes/togher",
+              "togher-cork": "https://familyofparishes.ie/parishes/togher"}),
 )
 
 

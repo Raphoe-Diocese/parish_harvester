@@ -447,3 +447,19 @@ def collapse_named_links(links: list[tuple[str, str]]) -> list[tuple[str, str]]:
         out.append((name, url))
     out.sort(key=lambda pair: pair[0].lower())
     return out
+
+
+# Old (diocese folder, page stem) -> new key, for keys that were split because two dioceses
+# shared one (08/12/2026). Old page URLs under docs/parishes/<diocese>/ are redirect stubs;
+# status/recipe lookups of the old key by that diocese should use the new one.
+LEGACY_KEY_REDIRECTS: dict[tuple[str, str], str] = {
+    ("cork_and_ross", "togher"): "togher-cork",
+    ("cork_and_ross", "monkstown"): "monkstown-cork",
+    ("cork_and_ross", "sacredheart"): "sacredheart-cork",
+    ("armagh", "donaghmore"): "donaghmorearmagh",
+}
+
+
+def resolve_legacy_key(diocese: str, parish_key: str) -> str:
+    """Return the current key for a pre-split (diocese, key) pair; unchanged otherwise."""
+    return LEGACY_KEY_REDIRECTS.get(((diocese or "").strip(), (parish_key or "").strip()), parish_key)
