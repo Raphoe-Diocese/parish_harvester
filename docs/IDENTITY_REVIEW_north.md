@@ -1,0 +1,93 @@
+# Identity review: north dioceses (armagh, derry, down_and_connor, dromore, clogher, kilmore, raphoe, meath, ardagh)
+
+Target Sunday 06/12/2026. One line per parish: diocese · parish · verdict · action · proof run id (fetch-check / harvest).
+
+- armagh · armaghparish · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- armagh · clogherhead · SHARED genuine joint · already declared: declared with monasterboice, termonfechin (St Colmcille's Pastoral Area, 06/12) · render
+- armagh · coalisland · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- armagh · cookstown · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- armagh · cooley · fixed+proved: WRONG (IHBC pastoral letter pinned) · recipe: start /weekly-bulletins, no pinned hash, printed-date reader; replay returns 'Cooley Parish Bulletin 6th December 2026' · 48049238467
+- armagh · cullyhanna · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- armagh · dunleer · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- armagh · haggardstownandblackrock · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- armagh · killeeshil · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- armagh · middlekilleavy · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- armagh · monasterboice · SHARED genuine joint · already declared: declared with clogherhead, termonfechin · render
+- armagh · termonfechin · SHARED genuine joint · already declared: declared with clogherhead, monasterboice · render
+- armagh · termonmaguirc · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- armagh · whitecross · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- derry · cappaghparish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- derry · culmoreparish · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. shared_bulletin_with added. · 48046103412 / 48046779149
+- derry · dmaparish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- derry · iskaheenparish · STILL UNSURE · image file bulletin-22nov-1-.webp (modified 08/12), content not viewable here · -
+- derry · magheraparishderry · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- derry · parishofardstraweast · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- derry · parishofclaudy · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- derry · staroftheseacatholic · no current newsletter online: WRONG (captured 404) · no current newsletter online: site has no bulletin link; 404 withheld · 48046779149
+- derry · steelstownparish · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. shared_bulletin_with added. · 48046103412 / 48046779149
+- derry · steugenescathedral · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- derry · stmarysparishcreggan · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- down_and_connor · antrimparish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · carrickparish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · carryduffsaintfield · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · derriaghycatholicparish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · dundrum-and-tyrella-parish-dundrum · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · glenariffeparish · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- down_and_connor · holy-familyparish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · holyrosaryparishbelfast · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · ourladyqueenofpeacekilwee · STILL UNSURE · image-only PDF modified 04/12, content not viewable here · -
+- down_and_connor · parishofardkeen · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · parishofhannahstown · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- down_and_connor · parishofmaghera · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · portstewartparish · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. shared_bulletin_with added. · 48046103412 / 48046779149
+- down_and_connor · sacredheartparishbelfast · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · saintannesparish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · saintmalachysparish · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- down_and_connor · st-colmcilles · no current newsletter online: WRONG (Holy Week flyer, March) · no current newsletter online: listing newest 15/11; withheld · 48046779149
+- down_and_connor · stbrigidsparishbelfast · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · stgerardsparish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · stmacnissirandalstown · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- down_and_connor · stmarysonthehill · STILL UNSURE · this week's file exists (e92d66_c140100f, 04/12, Sat 5th/Sun 6th) but recipe still pins the 15/11 hash; Wix tile selector failed in harvest 48049297919, reverted · -
+- down_and_connor · stoliverplunkettparish · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- down_and_connor · stteresasparish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · 48046103412
+- dromore · clonduff · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- dromore · drumgath · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- dromore · kilbroney · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- dromore · moyraverty · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- dromore · newry · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. shared_bulletin_with added. · 48046103412 / 48046779149
+- dromore · seapatrick · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- dromore · tullylish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- clogher · derrygonnelly · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- clogher · dromore · no current newsletter online: WRONG (Diamond Jubilee invitation, June) · no current newsletter online: gallery newest 14/06; flyer withheld (holding page) · 48048031856 / harvest 48049275668
+- clogher · enniskillen · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- clogher · fintona · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- clogher · lisnaskeamaguiresbridge · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- clogher · magheracloone · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- clogher · newtownbutler · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- kilmore · dromahair · fixed+proved: WRONG (Caltra copy) · recipe already correct; replay returns Dromahair-Newsletter-06-12-2026.pdf printed 06/12; harvest published it (status row ok) · 48051044911
+- kilmore · laraghkilmore · no current newsletter online: WRONG (undated Lenten programme) · no current newsletter online: listing newest 22/11; withheld · 48046779149
+- kilmore · mullaghkilmore · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- raphoe · annagryparish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- raphoe · ardara · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- raphoe · drive-1jmslbrliw · no current newsletter online: WRONG (website test page / 'no posts found') · no current newsletter online: Drive file is 27/09, site fallback 08/11; page withheld · 48047270170 / harvest 48049270970
+- raphoe · drive-1m6sogz3de · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- raphoe · drumholm-parish · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- raphoe · gort-a-choirce · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- raphoe · holy-cross-church · no current newsletter online: OCR WRONG (Falcarragh text; own PDF is a separate MCN file) · parish OCR withheld (holding page); cause: name-only page match took Falcarragh's pages, real text is diocesan p.10; splitter left to other helper · 48047270170
+- raphoe · kilbarron · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- raphoe · naomhfionan · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- meath · ashbourne · fixed+proved: OLD (pinned 32nd Sunday = 08/11) · recipe scrapes /newsletters/ page; liturgical file-name dating fixed (year from name); replay returns 2nd-sunday-advent-b-2026.pdf · 48116712059
+- meath · athboy · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- meath · castlepollard · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- meath · drumconrath · no current newsletter online (newest is OLD) · kept out of combined PDF / stale banner path; newest on site is older than 06/12. · 48046103412 / 48046779149
+- meath · kilcloon · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- meath · trim · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- ardagh · aughavas · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- ardagh · carrickonshannon · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- ardagh · edgeworthstown · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- ardagh · kilenummerykillery · no current newsletter online: WRONG (Novena flyer) · no current newsletter online: newest real issue 21/22 Nov; flyer withheld · 48046779149
+- ardagh · longford · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- ardagh · newtowncashel · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- ardagh · rathowen · verified OK · none (own parish, 06/12 seen on page 1 or in text) · render+text
+- dromore · magheralin · OCR section was Lurgan (Shankill) tail · section stripped at deploy; cause: no pages of its own in combined PDF · unit test
+- down_and_connor · ballycastleparish, st-patricks-loughguile · skipped (ph_helper7) · - · -
