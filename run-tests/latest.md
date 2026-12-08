@@ -1,10 +1,10 @@
-# Run tests — run 48153973612
+# Run tests — run 48154921237
 
-- Title: Fix Parish Press source attribution and publication reliability
-- Event: push · branch main · commit f842e1f4
-- Started: 2026-12-08T20:27:27Z · updated: 2026-12-08T20:30:24Z
+- Title: Group repeated What's On notices by source evidence
+- Event: push · branch main · commit f09dee4f
+- Started: 2026-12-08T20:32:26Z · updated: 2026-12-08T20:35:24Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48153973612
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48154921237
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48153973612) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48154921237) for details.
