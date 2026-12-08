@@ -87,4 +87,104 @@ def test_404_note_explains_code_and_token(tmp_path, monkeypatch) -> None:
     monkeypatch.delenv("GSC_SERVICE_ACCOUNT_JSON", raising=False)
     out = tmp_path / "s.md"
     ws.main(["--end", END.isoformat(), "--out", str(out)], get=get)
-    assert "GOATCOUNTER_CODE is just the site code" in out.read_text()
+    text = out.read_text()
+    assert "GoatCounter not read" in text
+    assert "GET parishpress.goatcounter.com/api/v0/stats/hits?" in text  # exact host and path, no token
+    assert "Bearer" not in text and "token refused" not in text.lower()
+
+
+def test_empty_code_defaults_to_parishpress(tmp_path, monkeypatch) -> None:
+    seen: list[str] = []
+
+    def get(url: str, headers: dict) -> object:
+        seen.append(url)
+        return fake_get(url, headers)
+
+    monkeypatch.setenv("GOATCOUNTER_CODE", "")
+    monkeypatch.setenv("GOATCOUNTER_API_TOKEN", "t")
+    monkeypatch.delenv("GSC_SERVICE_ACCOUNT_JSON", raising=False)
+    ws.main(["--end", END.isoformat(), "--out", str(tmp_path / "s.md")], get=get)
+    assert seen and all(u.startswith("https://parishpress.goatcounter.com/api/v0/") for u in seen)
+
+
+def rich_get(url: str, headers: dict) -> object:
+    if "/stats/hits" in url:
+        return {"total": 200, "hits": [
+            {"path": "/", "count": 100, "event": False},
+            {"path": "/dioceses/raphoe/", "count": 60, "event": False},
+            {"path": "/parishes/raphoe/ardara.html", "count": 20, "event": False},
+            {"path": "/christmas/derry/", "count": 10, "event": False},
+            {"path": "/events/derry/", "count": 5, "event": False},
+            {"path": "pdf-open/ardara", "count": 7, "event": True},
+            {"path": "pdf-download/raphoe", "count": 2, "event": True},
+            {"path": "text-version/ardara", "count": 4, "event": True},
+            {"path": "signup-submit/raphoe", "count": 3, "event": True},
+            {"path": "engaged-30s", "count": 80, "event": True},
+            {"path": "engaged-2min", "count": 40, "event": True},
+            {"path": "engaged-5min", "count": 10, "event": True},
+            {"path": "scroll-50", "count": 100, "event": True},
+            {"path": "scroll-90", "count": 20, "event": True},
+        ]}
+    if "/stats/total" in url:
+        return {"total": 350}
+    if "/stats/sizes" in url:
+        return {"stats": [{"name": "Phones", "count": 120}, {"name": "Large phones", "count": 30}, {"name": "Desktop", "count": 50}]}
+    if "/stats/campaigns" in url:
+        return {"stats": [{"name": "raphoe-2026-12-06", "count": 25}]}
+    if "/stats/locations" in url:
+        return {"stats": [{"name": "Ireland", "count": 150}, {"name": "United Kingdom", "count": 30}]}
+    if "/stats/" in url:
+        return {"stats": [{"name": "Chrome", "count": 90}]}
+    return {}
+
+
+def test_rich_report_and_json(tmp_path, monkeypatch) -> None:
+    import json
+
+    monkeypatch.setenv("GOATCOUNTER_API_TOKEN", "t")
+    monkeypatch.delenv("GOATCOUNTER_CODE", raising=False)
+    monkeypatch.delenv("GSC_SERVICE_ACCOUNT_JSON", raising=False)
+    out = tmp_path / "2026-12-13.md"
+    ws.main(["--end", END.isoformat(), "--out", str(out)], get=rich_get)
+    text = out.read_text()
+    assert text.index("## Advertising numbers") < text.index("**Visitors: 200**")
+    assert "Phone share of visits: **75%**" in text
+    assert "Visits staying 30 seconds or more: **40%**" in text
+    assert "| raphoe | 60 |" in text.replace("  ", " ") or "| raphoe | 80 |" in text
+    assert "Top 5 dioceses by visitors: raphoe (80), derry (15)" in text
+    assert "25 visits: raphoe-2026-12-06 (25)" in text
+    assert "Scrolled to 90% of page | 20 | 10%" in text
+    assert "PDF opens 7" in text and "PDF downloads 2" in text and "text-version opens 4" in text and "sign-ups 3" in text
+    data = json.loads((tmp_path / "2026-12-13.json").read_text())
+    g = data["goatcounter"]
+    assert g["visitors"] == 200 and g["email_visits"] == 25 and g["phone_share"] == 75.0
+    assert g["engaged_share"]["engaged-5min"] == 5.0 and dict(map(tuple, g["dioceses"]))["derry"] == 15
+
+
+def test_monthly_report_uses_calendar_month(tmp_path, monkeypatch) -> None:
+    urls: list[str] = []
+
+    def get(url: str, headers: dict) -> object:
+        urls.append(url)
+        return rich_get(url, headers)
+
+    monkeypatch.setenv("GOATCOUNTER_API_TOKEN", "t")
+    monkeypatch.delenv("GSC_SERVICE_ACCOUNT_JSON", raising=False)
+    out = tmp_path / "m.md"
+    ws.main(["--end", "2026-11-30", "--period", "month", "--out", str(out)], get=get)
+    assert any("start=2026-11-01T00%3A00%3A00Z&end=2026-12-01" in u for u in urls)
+    assert any("start=2026-10-01T00%3A00%3A00Z&end=2026-11-01" in u for u in urls)
+    assert "# Parish Press — month November 2026" in out.read_text()
+    assert (tmp_path / "m.json").exists()
+
+
+def test_hits_retries_with_plain_dates() -> None:
+    from urllib.error import HTTPError
+
+    def get(url: str, headers: dict) -> object:
+        if "/stats/hits" in url and "T00" in url:
+            raise HTTPError(url, 404, "not found", {}, None)
+        return rich_get(url, headers)
+
+    week = ws.goatcounter_week("parishpress", "t", date(2026, 12, 7), END, get)
+    assert week["visitors"] == 200

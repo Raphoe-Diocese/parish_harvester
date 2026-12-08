@@ -280,7 +280,7 @@ ENDPOINT = "https://script.google.com/macros/s/AKfycbwXlNQQiaey6t9q6AuppbUVilWBM
 BEACON = (
     '<script id="pp-outreach-click">(function(){try{var q=new URLSearchParams(location.search);'
     "if(q.get('from')!=='parish-email')return;var p=q.get('p')||'';"
-    "if(!/^[a-z0-9_-]{2,80}$/.test(p))return;"
+    "if(!/^[a-z0-9_-]{2,80}$/.test(p))return;window.__ppOutreach=p;"
     "fetch('" + ENDPOINT + "',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},"
     "body:JSON.stringify({action:'outreach_click',key:p})});"
     "history.replaceState(null,'',location.pathname+location.hash);}catch(e){}})();</script>"

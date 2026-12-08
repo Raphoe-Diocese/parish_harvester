@@ -1,14 +1,20 @@
 name: Weekly visitor stats
 
-# GAMEPLAN A4: one stats line a week (visitors vs last week, top parish
+# GAMEPLAN A4: one stats report a week (and a monthly one on the 1st) (visitors vs last week, top parish
 # pages, top searches, PDF opens, Google clicks) saved to the ops-reports
 # branch as weekly-stats/<YYYY-MM-DD>.md and weekly-stats/latest.md.
 # Free: GoatCounter API + Search Console API. Parts whose secret is missing
 # are left out with a note; the job stays green.
 on:
   schedule:
-    - cron: '15 8 * * 1'
+    # Daily; the job makes the weekly report on Mondays and the monthly one on the 1st.
+    - cron: '15 8 * * *'
       timezone: 'Europe/Dublin'
+  # Pushing .github/stats-now.txt runs it now (optional lines: "end: YYYY-MM-DD", "period: month").
+  push:
+    branches: [main]
+    paths:
+      - '.github/stats-now.txt'
   workflow_dispatch:
     inputs:
       end:
@@ -40,13 +46,41 @@ jobs:
           # (restricted) user in Search Console.
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
           END: ${{ github.event.inputs.end }}
+          EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          end="${END:-$(date -u -d yesterday +%F)}"
+          end="${END:-}"
+          period=""
+          if [ "${EVENT}" = "push" ] && [ -f .github/stats-now.txt ]; then
+            e=$(sed -n 's/^end:[[:space:]]*\([0-9-]\{10\}\).*/\1/p' .github/stats-now.txt | head -1)
+            [ -n "${e}" ] && end="${e}"
+            period=$(sed -n 's/^period:[[:space:]]*\(month\|week\).*/\1/p' .github/stats-now.txt | head -1)
+          fi
+          end="${end:-$(date -u -d yesterday +%F)}"
           mkdir -p report
-          PYTHONPATH=. python scripts/weekly_stats.py --end "${end}" --out "report/${end}.md"
-          cp "report/${end}.md" report/latest.md
-          cat "report/${end}.md" >> "$GITHUB_STEP_SUMMARY"
+          run_one() {  # $1 = week|month, $2 = end day
+            if [ "$1" = month ]; then
+              out="report/monthly-$2"
+              PYTHONPATH=. python scripts/weekly_stats.py --period month --end "$2" --out "${out}.md"
+              cp "${out}.md" report/monthly-latest.md
+              cp "${out}.json" report/monthly-latest.json
+            else
+              out="report/$2"
+              PYTHONPATH=. python scripts/weekly_stats.py --end "$2" --out "${out}.md"
+              cp "${out}.md" report/latest.md
+              cp "${out}.json" report/latest.json
+            fi
+            cat "${out}.md" >> "$GITHUB_STEP_SUMMARY"
+          }
+          if [ "${EVENT}" = "schedule" ]; then
+            [ "$(date -u +%u)" = 1 ] && run_one week "${end}"
+            [ "$(date -u +%d)" = 01 ] && run_one month "$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%F)"
+            true
+          elif [ "${period}" = month ]; then
+            run_one month "${end}"
+          else
+            run_one week "${end}"
+          fi
       - name: Save to ops-reports branch
         env:
           REPO: ${{ github.repository }}
@@ -60,7 +94,7 @@ jobs:
             rm -rf branch
             git clone --quiet --depth 1 --branch ops-reports "${URL}" branch
             mkdir -p branch/weekly-stats
-            cp report/*.md branch/weekly-stats/
+            cp report/* branch/weekly-stats/ 2>/dev/null || true
             git -C branch add -A
             git -C branch commit --quiet -m "report: weekly stats" || exit 0
             if git -C branch push --quiet "${URL}" HEAD:ops-reports; then exit 0; fi

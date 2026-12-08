@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weekly visitor stats line for the Sunday report (GAMEPLAN A4).
+"""Weekly and monthly visitor stats report (GAMEPLAN A4).
 
 Reads GoatCounter (visits, top parish pages, top search terms, PDF opens)
 and, when a service account is set up for it, Google Search Console (clicks,
@@ -9,7 +9,7 @@ impressions, top queries). Writes one short Markdown report.
       python scripts/weekly_stats.py --end 2026-12-13 --out stats.md
 
 Environment (all optional; a missing one just leaves its part out):
-  GOATCOUNTER_CODE           site code (repo variable, "parishpress")
+  GOATCOUNTER_CODE           site code (repo variable); defaults to "parishpress"
   GOATCOUNTER_API_TOKEN      GoatCounter API token with "read statistics"
   GSC_SERVICE_ACCOUNT_JSON   service account key added as a user in Search Console
   GSC_SITE                   Search Console property, default https://www.parishpress.ie/
@@ -22,6 +22,8 @@ import argparse
 import json
 import os
 import sys
+import re
+import time
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
@@ -36,6 +38,7 @@ GetJson = Callable[[str, dict], object]
 
 
 def http_get_json(url: str, headers: dict) -> object:
+    time.sleep(0.3)  # GoatCounter allows 4 requests a second
     request = Request(url, headers={"User-Agent": "ParishPress-WeeklyStats/1.0", **headers})
     try:
         with urlopen(request, timeout=30) as response:
@@ -61,6 +64,17 @@ def _why(exc: Exception) -> str:
     return f"{type(exc).__name__} {status}{detail}" if status else type(exc).__name__
 
 
+def month_bounds(end: date) -> tuple[date, date]:
+    """The whole calendar month containing *end*."""
+    first = end.replace(day=1)
+    nxt = (first + timedelta(days=32)).replace(day=1)
+    return first, nxt - timedelta(days=1)
+
+
+def previous_month_end(any_day_in_month: date) -> date:
+    return any_day_in_month.replace(day=1) - timedelta(days=1)
+
+
 def week_bounds(end: date) -> tuple[date, date]:
     """The 7 days ending on *end* (inclusive)."""
     return end - timedelta(days=6), end
@@ -73,71 +87,172 @@ def _pct(now: int, before: int) -> str:
     return f"{change:+.0f}%"
 
 
-def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson) -> dict:
-    base = f"https://{code}.goatcounter.com/api/v0"
-    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-    # The API wants full date-times rounded to the hour; end is exclusive
-    # midnight after the last day.
-    span = urlencode({
+DIOCESE_PREFIXES = ("dioceses", "parishes", "christmas", "events")
+ENGAGE = (("engaged-30s", "30 seconds"), ("engaged-2min", "2 minutes"), ("engaged-5min", "5 minutes"))
+SCROLL = (("scroll-50", "50% of page"), ("scroll-90", "90% of page"))
+EVENT_NAMES = [n for n, _ in ENGAGE + SCROLL] + ["find-parish", "outreach-click", "share/native"]
+
+
+def _count(item: object) -> int:
+    try:
+        return int(item.get("count") or 0)  # type: ignore[union-attr]
+    except (TypeError, ValueError, AttributeError):
+        return 0
+
+
+def diocese_of(path: str) -> str:
+    parts = [p for p in str(path).split("/") if p]
+    if len(parts) >= 2 and parts[0] in DIOCESE_PREFIXES:
+        return parts[1]
+    return ""
+
+
+def _span(start: date, end: date, fmt: str = "full") -> str:
+    if fmt == "date":
+        return urlencode({"start": start.isoformat(), "end": (end + timedelta(days=1)).isoformat()})
+    # The API wants date-times; end is the exclusive midnight after the last day.
+    return urlencode({
         "start": f"{start.isoformat()}T00:00:00Z",
         "end": f"{(end + timedelta(days=1)).isoformat()}T00:00:00Z",
     })
-    # Per-path visitors first: it also carries the week's visitor total.
-    hits_payload = get(f"{base}/stats/hits?{span}&limit=100", headers)
-    hits = hits_payload.get("hits", []) if isinstance(hits_payload, dict) else []
+
+
+class Reader:
+    """Calls the GoatCounter API; every failure is recorded (host, path, query, reason; never the token)."""
+
+    def __init__(self, code: str, token: str, get: GetJson, notes: list[str]):
+        self.host = f"{code}.goatcounter.com"
+        self.base = f"https://{self.host}/api/v0"
+        self.headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+        self.get = get
+        self.notes = notes
+
+    def call(self, path: str, query: str, required: bool = False) -> object | None:
+        url = f"{self.base}/{path}?{query}"
+        try:
+            return self.get(url, self.headers)
+        except Exception as exc:
+            note = f"GET {self.host}/api/v0/{path}?{query} failed: {_why(exc)}"
+            if note not in self.notes:
+                self.notes.append(note)
+            if required:
+                raise
+            return None
+
+
+def _named(payload: object) -> list[tuple[str, int]]:
+    out: list[tuple[str, int]] = []
+    for r in (payload.get("stats", []) if isinstance(payload, dict) else []):
+        name = str(r.get("name") or "").strip() if isinstance(r, dict) else ""
+        if name:
+            out.append((name, _count(r)))
+    return out
+
+
+def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson, notes: list[str] | None = None) -> dict:
+    """All GoatCounter numbers for start..end (any length of period)."""
+    notes = notes if notes is not None else []
+    rd = Reader(code, token, get, notes)
+    span = _span(start, end)
+
+    # Per-path visitors first: it also carries the period's visitor total. A 404 here
+    # is retried with plain dates and no limit, then surfaced with the exact URL.
+    hits_payload = None
+    tries = [f"{span}&limit=100", f"{_span(start, end, 'date')}&limit=100", span]
+    first_error = len(notes)
+    for q in tries:
+        hits_payload = rd.call("stats/hits", q)
+        if isinstance(hits_payload, dict):
+            del notes[first_error:]  # a later form worked; the earlier failures are not news
+            break
+    if not isinstance(hits_payload, dict):
+        raise RuntimeError("the visitor list (stats/hits) could not be read")
+    hits = hits_payload.get("hits", [])
     pages = [h for h in hits if isinstance(h, dict) and not h.get("event")]
     events = [h for h in hits if isinstance(h, dict) and h.get("event")]
 
-    # Pageviews and referrers are extras: a failure there must not lose the rest.
+    # Exact totals for the fixed-name events (the top-100 list can cut off small ones).
+    fixed = {}
+    for h in events:
+        fixed[str(h.get("path"))] = _count(h)
+    extra = rd.call("stats/hits", f"{span}&limit=100&path_by_name=true&" + "&".join(f"include_paths={n}" for n in EVENT_NAMES))
+    for h in (extra.get("hits", []) if isinstance(extra, dict) else []):
+        if isinstance(h, dict) and str(h.get("path")) in EVENT_NAMES:
+            fixed[str(h.get("path"))] = max(fixed.get(str(h.get("path")), 0), _count(h))
+
     pageviews = None
-    try:
-        total = get(f"{base}/stats/total?{span}", headers)
-        if isinstance(total, dict) and total.get("total") is not None:
-            pageviews = int(total.get("total") or 0)
-    except Exception:
-        pass
-    top_refs: list[tuple[str, int]] = []
-    try:
-        refs = get(f"{base}/stats/toprefs?{span}&limit=10", headers)
-        for r in (refs.get("stats", []) if isinstance(refs, dict) else []):
-            name = str(r.get("name") or "").strip() if isinstance(r, dict) else ""
-            if name:
-                top_refs.append((name, int(r.get("count") or 0)))
-    except Exception:
-        pass
+    total = rd.call("stats/total", span)
+    if isinstance(total, dict) and total.get("total") is not None:
+        pageviews = int(total.get("total") or 0)
 
-    def count(item: dict) -> int:
-        try:
-            return int(item.get("count") or 0)
-        except (TypeError, ValueError):
-            return 0
+    top_refs = _named(rd.call("stats/toprefs", f"{span}&limit=20"))
+    browsers = _named(rd.call("stats/browsers", f"{span}&limit=10"))
+    systems = _named(rd.call("stats/systems", f"{span}&limit=10"))
+    sizes = _named(rd.call("stats/sizes", f"{span}&limit=10"))
+    countries = _named(rd.call("stats/locations", f"{span}&limit=10"))
+    campaigns = _named(rd.call("stats/campaigns", f"{span}&limit=20"))
 
-    parish_pages = sorted(
-        (h for h in pages if str(h.get("path") or "").startswith("/parishes/")),
-        key=count,
-        reverse=True,
-    )
-    searches = sorted(
-        (h for h in events if str(h.get("path") or "").startswith("search/")),
-        key=count,
-        reverse=True,
-    )
-    pdf_opens = sum(count(h) for h in events if str(h.get("path") or "").startswith("pdf/"))
-    shares = sum(count(h) for h in events if str(h.get("path") or "").startswith("share/"))
-    top_pages = sorted(pages, key=count, reverse=True)
+    def ranked(prefix: str) -> list[dict]:
+        return sorted((h for h in pages if str(h.get("path") or "").startswith(prefix)), key=_count, reverse=True)
+
+    def ev_sum(prefix: str) -> int:
+        return sum(_count(h) for h in events if str(h.get("path") or "").startswith(prefix))
+
+    top_pages = sorted(pages, key=_count, reverse=True)
     visitors = hits_payload.get("total") if isinstance(hits_payload, dict) else None
     if visitors is None:  # older payloads: fall back to the sum over paths
-        visitors = sum(count(h) for h in pages)
+        visitors = sum(_count(h) for h in pages)
+    visitors = int(visitors or 0)
+
+    dioceses: dict[str, int] = {}
+    for h in pages:
+        d = diocese_of(str(h.get("path") or ""))
+        if d:
+            dioceses[d] = dioceses.get(d, 0) + _count(h)
+
+    phone = sum(n for name, n in sizes if "phone" in name.lower())
+    sized = sum(n for name, n in sizes if "unknown" not in name.lower())
+    email_visits = sum(n for _name, n in campaigns)
+    engaged = {name: fixed.get(name, 0) for name, _ in ENGAGE}
+    scroll = {name: fixed.get(name, 0) for name, _ in SCROLL}
+
+    def share_of(n: int) -> float | None:
+        return round(min(n, visitors) / visitors * 100, 1) if visitors else None
+
+    def title_pairs(items: list[dict], n: int) -> list[tuple[str, str, int]]:
+        return [(str(h.get("title") or h.get("path")), str(h.get("path")), _count(h)) for h in items[:n]]
+
     return {
-        "visitors": int(visitors or 0),
+        "visitors": visitors,
         "pageviews": pageviews,
-        "top_pages": [(str(h.get("title") or h.get("path")), str(h.get("path")), count(h)) for h in top_pages[:15]],
-        "top_refs": top_refs[:10],
-        "pdf_opens": pdf_opens,
-        "shares": shares,
-        "top_parishes": [(str(h.get("title") or h.get("path")), str(h.get("path")), count(h)) for h in parish_pages[:10]],
-        "top_searches": [(str(h.get("path"))[len("search/"):], count(h)) for h in searches[:10]],
+        "top_pages": title_pairs(top_pages, 20),
+        "top_refs": top_refs[:15],
+        "pdf_opens": ev_sum("pdf/") + ev_sum("pdf-open/"),
+        "pdf_downloads": ev_sum("pdf-download/"),
+        "text_versions": ev_sum("text-version/"),
+        "shares": ev_sum("share/"),
+        "signups": ev_sum("signup-submit/"),
+        "find_parish": fixed.get("find-parish", 0),
+        "outreach_clicks": fixed.get("outreach-click", 0),
+        "top_parishes": title_pairs(ranked("/parishes/"), 10),
+        "top_searches": [(str(h.get("path"))[len("search/"):], _count(h)) for h in ranked_events(events, "search/")[:10]],
+        "dioceses": sorted(dioceses.items(), key=lambda kv: kv[1], reverse=True),
+        "browsers": browsers,
+        "systems": systems,
+        "sizes": sizes,
+        "countries": countries,
+        "phone_share": round(phone / sized * 100, 1) if sized else None,
+        "email_campaigns": campaigns,
+        "email_visits": email_visits,
+        "engaged": engaged,
+        "engaged_share": {k: share_of(v) for k, v in engaged.items()},
+        "scroll": scroll,
+        "scroll_share": {k: share_of(v) for k, v in scroll.items()},
     }
+
+
+def ranked_events(events: list[dict], prefix: str) -> list[dict]:
+    return sorted((h for h in events if str(h.get("path") or "").startswith(prefix)), key=_count, reverse=True)
 
 
 def search_console_week(credentials_json: str, site: str, start: date, end: date) -> dict:
@@ -154,7 +269,7 @@ def search_console_week(credentials_json: str, site: str, start: date, end: date
         "https://www.googleapis.com/webmasters/v3/sites/"
         f"{quote(site, safe='')}/searchAnalytics/query"
     )
-    body = {"startDate": start.isoformat(), "endDate": end.isoformat(), "dimensions": ["query"], "rowLimit": 10}
+    body = {"startDate": start.isoformat(), "endDate": end.isoformat(), "dimensions": ["query"], "rowLimit": 15}
     response = session.post(url, json=body, timeout=30)
     response.raise_for_status()
     rows = response.json().get("rows", [])
@@ -169,25 +284,85 @@ def search_console_week(credentials_json: str, site: str, start: date, end: date
     }
 
 
-def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | None, notes: list[str]) -> str:
-    start, _ = week_bounds(end)
-    lines = [f"# Parish Press — week {start.strftime('%d/%m/%Y')} to {end.strftime('%d/%m/%Y')}", ""]
+def _table(headers: list[str], rows: list[list[object]]) -> list[str]:
+    out = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
+    out += ["| " + " | ".join(f"{c:,}" if isinstance(c, int) else str(c) for c in row) + " |" for row in rows]
+    return out
+
+
+def _share(v: float | None) -> str:
+    return "n/a" if v is None else f"{v:g}%"
+
+
+def advertising_section(ads: dict | None, label: str) -> list[str]:
+    if not ads:
+        return []
+    eng = ads.get("engaged_share", {}).get("engaged-30s")
+    lines = ["## Advertising numbers", f"_{label}_", "",
+             f"- Unique visitors: **{ads['visitors']:,}**",
+             f"- Pageviews: **{ads['pageviews']:,}**" if ads.get("pageviews") is not None else "- Pageviews: not available",
+             f"- Visits staying 30 seconds or more: **{_share(eng)}**",
+             f"- Phone share of visits: **{_share(ads.get('phone_share'))}**"]
+    if ads.get("dioceses"):
+        lines.append("- Top 5 dioceses by visitors: " + ", ".join(f"{d} ({n:,})" for d, n in ads["dioceses"][:5]))
+    if ads.get("email_visits"):
+        lines.append(f"- Visits from the Sunday email: {ads['email_visits']:,}")
+    return lines + [""]
+
+
+def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | None, notes: list[str],
+           period: str = "week", ads: dict | None = None) -> str:
+    if period == "month":
+        start, _ = month_bounds(end)
+        title, prev = f"month {start.strftime('%B %Y')}", "last month"
+        ads_label = f"{start.strftime('%B %Y')} (calendar month)"
+    else:
+        start, _ = week_bounds(end)
+        title, prev = f"week {start.strftime('%d/%m/%Y')} to {end.strftime('%d/%m/%Y')}", "last week"
+        ads_label = "Last 30 days"
+    lines = [f"# Parish Press — {title}", ""]
     if gc_now is not None:
+        lines += advertising_section(ads if ads is not None else gc_now, ads_label)
         before = (gc_before or {}).get("visitors", 0)
         lines.append(
-            f"**Visitors: {gc_now['visitors']:,}** (last week {before:,}, {_pct(gc_now['visitors'], before)}) · "
+            f"**Visitors: {gc_now['visitors']:,}** ({prev} {before:,}, {_pct(gc_now['visitors'], before)}) · "
             f"PDF opens {gc_now['pdf_opens']:,} · shares {gc_now['shares']:,}"
         )
         if gc_now.get("pageviews") is not None:
-            lines.append(f"Pageviews: {gc_now['pageviews']:,}")
+            pb = (gc_before or {}).get("pageviews")
+            lines.append(f"Pageviews: {gc_now['pageviews']:,}" + (f" ({prev} {pb:,}, {_pct(gc_now['pageviews'], pb)})" if pb is not None else ""))
+        lines.append(
+            f"Actions: PDF downloads {gc_now.get('pdf_downloads', 0):,} · text-version opens {gc_now.get('text_versions', 0):,} · "
+            f"sign-ups {gc_now.get('signups', 0):,} · Find-your-parish uses {gc_now.get('find_parish', 0):,} · "
+            f"parish outreach clicks {gc_now.get('outreach_clicks', 0):,}")
         if gc_now.get("top_pages"):
-            lines += ["", "Top 15 pages (visitors):"]
+            lines += ["", "Top 20 pages (visitors):"]
             lines += [f"{i}. {path} — {n:,}" for i, (_t, path, n) in enumerate(gc_now["top_pages"], 1)]
-        if gc_now.get("top_refs"):
-            lines += ["", "Top referrers: " + ", ".join(f"{name} ({n})" for name, n in gc_now["top_refs"])]
+        if gc_now.get("dioceses"):
+            lines += ["", "## By diocese (visitors to its pages)", ""]
+            lines += _table(["Diocese", "Visitors"], [[d, n] for d, n in gc_now["dioceses"][:15]])
         if gc_now["top_parishes"]:
             lines += ["", "Top parish pages:"]
-            lines += [f"{i}. {title} — {n:,}" for i, (title, _path, n) in enumerate(gc_now["top_parishes"], 1)]
+            lines += [f"{i}. {title_} — {n:,}" for i, (title_, _path, n) in enumerate(gc_now["top_parishes"], 1)]
+        if gc_now.get("top_refs"):
+            lines += ["", "Top referrers: " + ", ".join(f"{name} ({n})" for name, n in gc_now["top_refs"])]
+        if gc_now.get("countries"):
+            lines += ["", "Countries: " + ", ".join(f"{name} ({n})" for name, n in gc_now["countries"])]
+        if gc_now.get("sizes"):
+            lines += ["", f"Devices (phone share {_share(gc_now.get('phone_share'))}): " + ", ".join(f"{name} ({n})" for name, n in gc_now["sizes"])]
+        if gc_now.get("browsers"):
+            lines.append("Browsers: " + ", ".join(f"{name} ({n})" for name, n in gc_now["browsers"][:8]))
+        if gc_now.get("systems"):
+            lines.append("Systems: " + ", ".join(f"{name} ({n})" for name, n in gc_now["systems"][:8]))
+        lines += ["", "## Visits from the Sunday email", ""]
+        if gc_now.get("email_campaigns"):
+            lines.append(f"{gc_now['email_visits']:,} visits: " + ", ".join(f"{n} ({c})" for n, c in gc_now["email_campaigns"][:10]))
+        else:
+            lines.append("None recorded in this period.")
+        lines += ["", "## Engagement (share of visitors; GoatCounter gives buckets, not exact time on page)", ""]
+        rows = [[lbl, gc_now["engaged"][k], _share(gc_now["engaged_share"][k])] for k, lbl in ENGAGE]
+        rows += [[f"Scrolled to {lbl}", gc_now["scroll"][k], _share(gc_now["scroll_share"][k])] for k, lbl in SCROLL]
+        lines += _table(["Stayed / scrolled", "Visitors", "Share"], rows)
         if gc_now["top_searches"]:
             lines += ["", "Top searches: " + ", ".join(f"{term} ({n})" for term, n in gc_now["top_searches"])]
     if gsc is not None:
@@ -199,31 +374,50 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
     return "\n".join(lines) + "\n"
 
 
+def _read_goatcounter(code, token, start, end, get, notes):
+    """None (with a note) if even the main call failed; else the numbers."""
+    local: list[str] = []
+    try:
+        data = goatcounter_week(code, token, start, end, get, local)
+    except Exception as exc:  # pragma: no cover - defensive
+        local.insert(0, "GoatCounter not read: " + str(exc))
+        data = None
+    for n in local:
+        if n not in notes:
+            notes.append(n)
+    return data
+
+
 def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--end", default="", help="Last day of the week (default: yesterday)")
-    parser.add_argument("--out", default="")
+    parser.add_argument("--end", default="", help="Last day of the period (default: yesterday)")
+    parser.add_argument("--out", default="", help="Markdown file; the JSON goes next to it")
+    parser.add_argument("--period", choices=["week", "month"], default="week")
     args = parser.parse_args(argv)
     end = date.fromisoformat(args.end) if args.end else date.today() - timedelta(days=1)
-    start, _ = week_bounds(end)
-    prev_start, prev_end = week_bounds(start - timedelta(days=1))
+    if args.period == "month":
+        start, end = month_bounds(end)
+        prev_end = previous_month_end(start)
+        prev_start, _ = month_bounds(prev_end)
+    else:
+        start, _ = week_bounds(end)
+        prev_start, prev_end = week_bounds(start - timedelta(days=1))
     notes: list[str] = []
 
-    gc_now = gc_before = None
-    code = os.environ.get("GOATCOUNTER_CODE", "").strip()
+    gc_now = gc_before = ads = None
+    code = os.environ.get("GOATCOUNTER_CODE", "").strip() or "parishpress"
     token = os.environ.get("GOATCOUNTER_API_TOKEN", "").strip()
-    if code and token:
-        try:
-            gc_now = goatcounter_week(code, token, start, end, get)
-            gc_before = goatcounter_week(code, token, prev_start, prev_end, get)
-        except Exception as exc:  # one source failing must not hide the other
-            reason = _why(exc)
-            if "401" in reason or "403" in reason:
-                reason += " (token refused: make an API token with 'Read statistics' ticked)"
-            if "404" in reason:
-                reason += (f" (check repo variable GOATCOUNTER_CODE is just the site code, e.g. parishpress, "
-                           f"and the API token was made on {code}.goatcounter.com)")
-            notes.append(f"GoatCounter not read: {reason}")
+    if token:
+        gc_now = _read_goatcounter(code, token, start, end, get, notes)
+        if gc_now is not None:
+            gc_before = _read_goatcounter(code, token, prev_start, prev_end, get, notes)
+            if args.period == "week":  # advertisers ask for monthly figures
+                ads = _read_goatcounter(code, token, end - timedelta(days=29), end, get, notes)
+        if gc_now is None and any(" 404" in n for n in notes):
+            notes.append(f"A 404 means GoatCounter found no such site or path: check the site code '{code}' "
+                         f"and that the API token was made on {code}.goatcounter.com")
+        if any(" 401" in n or " 403" in n for n in notes):
+            notes.append("Token refused: make an API token with 'Read statistics' ticked")
     else:
         notes.append("GoatCounter not read: GOATCOUNTER_API_TOKEN not set")
 
@@ -244,9 +438,15 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
     else:
         notes.append("Search Console not read: no service account set")
 
-    report = render(end, gc_now, gc_before, gsc, notes)
+    report = render(end, gc_now, gc_before, gsc, notes, args.period, ads)
     if args.out:
-        Path(args.out).write_text(report, encoding="utf-8")
+        out = Path(args.out)
+        out.write_text(report, encoding="utf-8")
+        out.with_suffix(".json").write_text(json.dumps({
+            "period": args.period, "start": start.isoformat(), "end": end.isoformat(),
+            "goatcounter": gc_now, "previous": gc_before, "last_30_days": ads,
+            "search_console": gsc, "notes": notes,
+        }, indent=2, ensure_ascii=False, default=list), encoding="utf-8")
     sys.stdout.write(report)
     return 0
 
