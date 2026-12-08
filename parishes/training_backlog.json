@@ -9,10 +9,10 @@
     "stale_rejected": 99
   },
   "action_counts": {
-    "ok": 580,
-    "skip": 701,
+    "ok": 581,
+    "skip": 699,
     "mark_inactive": 12,
-    "investigate": 22,
+    "investigate": 23,
     "retrain_image": 1,
     "retrain": 1
   },
@@ -132,7 +132,7 @@
         "start_url": "https://abbeyknockmoykillererinparishes.ie/current-newsletter/",
         "site_type": "permanent_redirect_document",
         "playbook_type": "direct_download",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -161,8 +161,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "skipped",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "abbeylara",
@@ -2060,27 +2060,26 @@
       "diocese": "meath",
       "recipe_file": "parishes/recipes/meath/ashbourne.json",
       "recipe": {
-        "start_url": "https://ashbourneparish.ie/wp-content/uploads/2025/08/32nd-sunday-a-2026.pdf",
-        "site_type": "predicted_dated_pdf",
+        "start_url": "https://ashbourneparish.ie/2025/08/11/newsletters/",
+        "site_type": "archive_pdf_with_printed_date",
         "playbook_type": "",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "13/11/2026: /newsletters/ scrape failed on GitHub. Browser listing shows 32nd Sunday A 2026. File lives under /uploads/2025/08/32nd-sunday-a-2026.pdf GET 200 application/pdf 386599. Pin the PDF. Folder year 2025 is not the bulletin date.",
-          "06/11/2026: wp-json media search 404s. 31st Sunday was All Saints 01/11."
+          "08/12/2026 identity review: the pinned 32nd-sunday-a-2026.pdf kept Ashbourne on 08/11. The /2025/08/11/newsletters/ page (probe fetch OK) lists 33rd-sunday-a, christ-the-king-a, 1st-sunday-advent-b and 2nd-sunday-advent-b-2026.pdf; the scraper dates liturgical names. Folder year 2025 is not the bulletin date. Dates are not in the file names, so site_type is archive_pdf_with_printed_date (reads the printed issue date from each PDF)."
         ],
         "do_not": [
-          "Do not start on /newsletters/ \u2014 scrape fails.",
+          "Do not pin a dated file.",
           "Do not treat /2025/08/ as the bulletin date.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-08"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "urllib_403_listing+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -13406,24 +13405,25 @@
       "diocese": "armagh",
       "recipe_file": "parishes/recipes/armagh/cooley.json",
       "recipe": {
-        "start_url": "https://www.cooleyparish.ie/",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.cooleyparish.ie/weekly-bulletins",
+        "site_type": "archive_pdf_with_printed_date",
         "playbook_type": "",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "29/09/2026: kitchen-sink found cooleyparish.ie (not on official card). Wix hashed PDFs \u2014 date in link text; do not pin hash."
+          "29/09/2026: kitchen-sink found cooleyparish.ie (not on official card). Wix hashed PDFs \u2014 date in link text; do not pin hash.",
+          "08/12/2026 identity review: the pinned example PDF was the IHBC pastoral letter 'A Hundred Thousand Welcomes' (not a newsletter). The weekly bulletins live on /weekly-bulletins (Wix hashed PDFs). Do not pin a hash. Dates are not in the file names, so site_type is archive_pdf_with_printed_date (reads the printed issue date from each PDF)."
         ],
         "do_not": [
           "Do not pin a Wix hash URL."
         ],
-        "recorded_date": "2026-09-29"
+        "recorded_date": "2026-12-08"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -15875,7 +15875,7 @@
         "start_url": "https://www.churchtv.ie/dromahair/",
         "site_type": "archive_pdf_with_printed_date",
         "playbook_type": "pdf_download_list",
-        "status": "inactive",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -15894,8 +15894,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "skip",
-      "suggested_reason": "marked skip"
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "dromara",
@@ -37694,26 +37694,25 @@
       "recipe_file": "parishes/recipes/down_and_connor/stmarysonthehill.json",
       "recipe": {
         "start_url": "https://www.stmarysonthehill.online/",
-        "site_type": "html_text_bulletin",
+        "site_type": "",
         "playbook_type": "wix_html",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 3,
         "click_count": 1,
         "has_terminal": true,
         "operator_notes": [
-          "Bulletin text is on the web page \u2014 not a downloadable PDF file.",
-          "Use Save page as PDF on the newsletter article page.",
-          "Harvester prints the page to PDF each Sunday (Pattern clonleigh uses predicted WP post URLs)."
+          "08/12/2026 identity review: the old recipe pinned the 15/11 file e92d66_5b0b9ca\u2026 (hash changes when the parish re-uploads). The home page tile titled 'Bulletin Website.jpg' links this week's PDF (e92d66_c140100f\u2026, modified 04/12, Sat 5th/Sun 6th intentions). Tiles 'Mass times', 'Recently Deceased', 'Shroud of Turin' link other PDFs \u2014 do not take those.",
+          "Do not pin the hash."
         ],
         "do_not": [
-          "Do not use Pick bulletin image when the page is mostly text paragraphs.",
-          "Do not stop at click-only \u2014 need print_to_pdf as the final step."
+          "Do not pin a Wix hash URL.",
+          "Do not take the Mass times / Recently Deceased / Shroud PDFs."
         ],
-        "recorded_date": "2026-08-19"
+        "recorded_date": "2026-12-08"
       },
-      "bulletin_format": "html",
+      "bulletin_format": "download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
