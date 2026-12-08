@@ -1,10 +1,10 @@
-# Run tests — run 48118609466
+# Run tests — run 48118646160
 
-- Title: Christmas 2026 curated: ferns
-- Event: push · branch main · commit a0d4ad9d
-- Started: 2026-12-08T17:28:02Z · updated: 2026-12-08T17:28:18Z
+- Title: Christmas 2026 curated data: derry (reader-north)
+- Event: push · branch main · commit 7e1287f1
+- Started: 2026-12-08T17:28:14Z · updated: 2026-12-08T17:28:39Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118609466
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118646160
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118609466) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118646160) for details.
