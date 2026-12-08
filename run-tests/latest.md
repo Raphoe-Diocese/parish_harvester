@@ -1,10 +1,10 @@
-# Run tests — run 48117490659
+# Run tests — run 48117615456
 
-- Title: Christmas 2026 curated: killala
-- Event: push · branch main · commit d1b87c0a
-- Started: 2026-12-08T17:22:29Z · updated: 2026-12-08T17:23:09Z
+- Title: Identity review north: IDENTITY_REVIEW_north.md, tick REVIEW_FINDINGS…
+- Event: push · branch main · commit 350ebdae
+- Started: 2026-12-08T17:23:05Z · updated: 2026-12-08T17:23:16Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117490659
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117615456
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117490659) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117615456) for details.
