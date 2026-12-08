@@ -1,10 +1,10 @@
-# Run tests — run 48124202309
+# Run tests — run 48124611531
 
-- Title: Christmas 2026 dublin: Arklow schedule from 29/11 issue (from_issue)
-- Event: push · branch main · commit f6b05a68
-- Started: 2026-12-08T17:56:14Z · updated: 2026-12-08T17:58:38Z
+- Title: Masthead issue date beats body notices (Cherry Orchard); Cloyne patte…
+- Event: push · branch main · commit 4604837a
+- Started: 2026-12-08T17:58:22Z · updated: 2026-12-08T18:01:33Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48124202309
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48124611531
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48124202309) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48124611531) for details.
