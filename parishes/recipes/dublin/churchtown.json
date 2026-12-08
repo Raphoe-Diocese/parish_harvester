@@ -3,9 +3,9 @@
   "parish_key": "churchtown",
   "display_name": "Churchtown",
   "diocese": "dublin",
-  "start_url": "https://churchtownparish.com/",
-  "site_type": "wp_json_newest_media",
-  "playbook_type": "wp_json_newest_media",
+  "start_url": "https://churchtownparish.com/wp-content/uploads/2026/11/churchtown-auto-8c9056d343f7583cb7ff273d592cecd688e25151b674411fa05efb7d75b30aff.pdf",
+  "site_type": "wordpress",
+  "playbook_type": "direct_download",
   "status": "active",
   "skip": false,
   "timeout_ms": 30000,
@@ -14,14 +14,14 @@
   "example_url": "https://churchtownparish.com/wp-content/uploads/2026/11/churchtown-auto-8c9056d343f7583cb7ff273d592cecd688e25151b674411fa05efb7d75b30aff.pdf",
   "steps": [
     {
-      "action": "goto",
-      "url": "https://churchtownparish.com/"
+      "action": "download",
+      "url": "https://churchtownparish.com/wp-content/uploads/2026/11/churchtown-auto-8c9056d343f7583cb7ff273d592cecd688e25151b674411fa05efb7d75b30aff.pdf",
+      "skip_listing_nav": true
     }
   ],
   "operator_notes": [
     "13/11/2026 later: stays active. GitHub WAF 403 is a failed harvest, same class as Termon/Milltown. Harvest 43414067315 HTTP 403 then Playwright chrome-error. This cloud IP urllib GET Apache 403; curl_cffi nginx 401. PR 594 residential GET 200 application/pdf 1381831 bytes magic %PDF-1.7 heading 8th November 2026. urllib only. Do not Playwright.",
-    "13/11/2026: source page https://churchtownparish.com/newsletter/ returned 401. File churchtown-auto-8c9056d343f7583cb7ff273d592cecd688e25151b674411fa05efb7d75b30aff.pdf GET 200 application/pdf 1381831 bytes magic %PDF-1.7 (long Chrome token, residential). Page heading 8th November 2026. PDF CreationDate 06/11/2026. Two pages.",
-    "08/12/2026 identity review (east/west): recipe was pinned to the 8 Nov auto-named PDF (never pin). Media library lists churchtown-auto-*.pdf per week (newest 27/11, the 29 Nov paper); no 6 Dec paper online as of 08/12. Fetch needs urllib only (cloud IP gets 403)."
+    "13/11/2026: source page https://churchtownparish.com/newsletter/ returned 401. File churchtown-auto-8c9056d343f7583cb7ff273d592cecd688e25151b674411fa05efb7d75b30aff.pdf GET 200 application/pdf 1381831 bytes magic %PDF-1.7 (long Chrome token, residential). Page heading 8th November 2026. PDF CreationDate 06/11/2026. Two pages."
   ],
   "do_not": [
     "Do not set skip true. Keep-weekly: this parish stays on Sunday.",
@@ -31,11 +31,13 @@
     "Do not harvest Facebook."
   ],
   "href_patterns": [
-    "churchtown-auto",
     ".pdf"
   ],
   "href_skip_patterns": [
-    ".png"
+    "jpg",
+    "jpeg",
+    "png",
+    "-300x"
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",

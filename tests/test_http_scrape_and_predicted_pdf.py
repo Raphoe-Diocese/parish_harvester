@@ -2553,9 +2553,10 @@ class HarvestMissRecipeTests(unittest.TestCase):
         recipe = json.loads(
             Path("parishes/recipes/dublin/donnycarney.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertIn("Newsletter-online-8.11.2026pub.pdf", recipe["start_url"])
-        self.assertNotIn("-cc-", recipe["start_url"])
+        # 08/12/2026: no pin; newest media, cc copies skipped.
+        self.assertEqual(recipe["site_type"], "wp_json_newest_media")
+        self.assertNotIn("8.11.2026pub.pdf", recipe["start_url"])
+        self.assertIn("-cc-", recipe["href_skip_patterns"])
 
     def test_killenaule_uses_8_november_newsletter_image(self) -> None:
         recipe = json.loads(

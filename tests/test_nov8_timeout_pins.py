@@ -20,8 +20,9 @@ class Nov8TimeoutPinTests(unittest.TestCase):
     def test_ballyfermot_discovers_sunday_message_media_each_week(self) -> None:
         recipe = _recipe("parishes/recipes/dublin/ballyfermotassumption.json")
         self.assertEqual(recipe["start_url"], "https://assumptionballyfermot.ie/")
-        self.assertEqual(recipe["site_type"], "wp_json_newest_media")
-        self.assertEqual(recipe["playbook_type"], "wp_json_newest_media")
+        # 08/12/2026: wp-json media returns nothing; scrape the homepage links instead.
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
+        self.assertEqual(recipe["playbook_type"], "http_scrape_newest_pdf")
         self.assertIn("Sunday-Mess", recipe["href_patterns"])
         self.assertNotIn("Sunday-Messge-32nd-Sunday", recipe["start_url"])
         self.assertEqual(recipe["steps"][0]["action"], "goto")
