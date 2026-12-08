@@ -1,10 +1,10 @@
-# Run tests — run 47961677015
+# Run tests — run 47962000008
 
-- Title: fetch-check glencolmcille hgrep
-- Event: push · branch main · commit 272ec381
-- Started: 2026-12-08T01:20:13Z · updated: 2026-12-08T01:22:34Z
+- Title: fetch-check: hraw mode
+- Event: push · branch main · commit 3150021a
+- Started: 2026-12-08T01:22:29Z · updated: 2026-12-08T01:25:03Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47961677015
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47962000008
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47961677015) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47962000008) for details.
