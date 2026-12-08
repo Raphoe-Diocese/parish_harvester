@@ -410,6 +410,10 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 08/12/2026 evening — Raphoe press-copy recheck
+- Rechecked 41 published Christmas Eve/Day entries against eight originals. Keep Glenvar out until the conflicting church names are resolved. Killybegs' venue isn't printed and Templecrone is provisional, so neither goes in the separately verified outlet copy.
+- Inver and Donegal Town/Clar citations now target short OCR passages on the main parish page. St Eunan's historical issue cites page 4 of the original PDF, labeled accordingly. Reviewed event corrections remove the duplicate Meenacross carol and false entry fee on the Kilclooney carol listing.
+
 ### 08/12/2026 evening — repeated community events
 - What's On now groups same-day copies of verified notices that independently pass source checks. Every parish citation keeps its own excerpt. Known different times, date ranges and distinct named notices stay separate; weekly print and clipboard use the same groups. Verify the public pages after deploy.
 

@@ -1252,11 +1252,17 @@ def _text_version_url(entry: dict) -> str:
     return entry.get("ocr_href") or entry.get("href", "")
 
 
+def _christmas_source_label(url: str, *, check: bool = False) -> str:
+    if urlsplit(url).path.endswith(".pdf"):
+        return "Original bulletin PDF"
+    return "Check source text" if check else "Source text"
+
+
 def _from_line(entry: dict) -> str:
     """'From the <Parish> newsletter dated DD/MM/YYYY' linked to that newsletter's text version."""
     return (
         f'<span class="from">From the {html.escape(entry["name"])} newsletter dated {html.escape(entry["date_uk"])} · '
-        f'<a href="{html.escape(_text_version_url(entry))}">Source text</a></span>'
+        f'<a href="{html.escape(_text_version_url(entry))}">{_christmas_source_label(_text_version_url(entry))}</a></span>'
     )
 
 
@@ -1266,7 +1272,7 @@ def _parish_block(entry: dict) -> str:
         f'<li><span class="tag {"service" if kind.startswith("c") else kind}">'
         f'{"Confessions" if kind == "cconf" else "Mass / service" if kind in ("service", "cservice") else "Event"}</span>'
         f"{_highlight_times(text if kind.startswith('c') else _event_source_text(kind, text))}"
-        + (f' <a class="jump" href="{html.escape(urls[i])}">Check source text</a>' if i < len(urls) else "")
+        + (f' <a class="jump" href="{html.escape(urls[i])}">{_christmas_source_label(urls[i], check=True)}</a>' if i < len(urls) else "")
         + "</li>"
         for i, (kind, text) in enumerate(entry["items"])
     )
@@ -1278,7 +1284,7 @@ def _parish_block(entry: dict) -> str:
 
 def _times_cell(lines: list[str], urls: list[str]) -> str:
     items = [
-        f'{_highlight_clock(line)} <a class="jump" href="{html.escape(url)}">Source text</a>'
+        f'{_highlight_clock(line)} <a class="jump" href="{html.escape(url)}">{_christmas_source_label(url)}</a>'
         for line, url in zip(lines, urls, strict=True)
     ]
     return "<br>".join(items) or '<span class="none">not shown</span>'
@@ -1404,7 +1410,7 @@ def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, e
             if e["times"][day] or not e.get("curated")
         ) + "".join(
             f'<p>{"" if h == "Confessions" else "<strong>" + html.escape(h) + ":</strong> "}'
-            f'{_highlight_clock(ln)} <a class="jump" href="{html.escape(u)}">Source text</a></p>'
+            f'{_highlight_clock(ln)} <a class="jump" href="{html.escape(u)}">{_christmas_source_label(u)}</a></p>'
             for h, ln, u in e.get("extra", [])
         )
         blocks.append(f'<div class="bp"><h2>{html.escape(e["name"])}</h2>{lines}<p class="src">{_from_line(e)}</p></div>')

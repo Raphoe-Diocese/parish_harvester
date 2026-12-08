@@ -23,6 +23,8 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 ## Source links and service-time checks
 
+- [ ] 2026-12-08 · Recheck Inver and Tawnawilly's temporary exact passage highlights and Cathedral's correctly labeled 29 November PDF page link after deploy. Confirm the disputed Glenvar venue is withheld and the two Raphoe carol corrections are live.
+
 - [ ] 2026-12-08 · After deployment, confirm syndicated notices show once with their source links in What's On, the print page and copied text. Recheck Raphoe's Donegal Town Ultreya and Derry's Youth 2000 retreat.
 
 - [ ] 2026-12-08 · After deployment, verify both Raphoe Christmas editions, Ardagh/Galway PDF links, mapped diocesan OCR and reviewed What's On items. Curated schedules are limited to the reviewed issue; do not mark findings closed until the live evidence agrees.
