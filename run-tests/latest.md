@@ -1,18 +1,18 @@
-# Run tests — run 48176947018
+# Run tests — run 48177177167
 
-- Title: Publish the Dromore bookmark and link the original newsletter while i…
-- Event: push · branch main · commit 64a4ff50
-- Started: 2026-12-08T22:29:41Z · updated: 2026-12-08T22:30:59Z
+- Title: Keep a Mass heading with its clock time when it forms a schedule sent…
+- Event: push · branch main · commit 41abbf23
+- Started: 2026-12-08T22:30:55Z · updated: 2026-12-08T22:33:01Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48176947018
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48177177167
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Install dependencies': cancelled
 
 ## Warnings and errors (2)
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48176947018) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48177177167) for details.
