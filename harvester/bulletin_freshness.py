@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import re
 import unicodedata
@@ -2162,6 +2163,19 @@ def build_mega_stitch_results(
             )
         )
     apply_freshness_safety_net(results, target)
+    # Last gate (08/12/2026): an OLD newsletter never goes into the collated PDF, whatever
+    # the earlier "its schedule covers the target Sunday" guesses said.
+    for result in results:
+        if result.status != "ok" or result.is_stale or not result.file_path or not Path(result.file_path).exists():
+            continue
+        item = by_key.get(result.key) or {}
+        old = old_issue_for_mega(Path(result.file_path), target, _parse_iso_date(item.get("bulletin_date")))
+        if old is not None:
+            mark_result_stale(result, FreshnessVerdict(
+                status="stale", extracted_date=old, reason="date_behind_of_target",
+                days_from_target=(old - target).days))
+            result.error = f"Old newsletter dated {old.strftime('%d/%m/%Y')} kept out of the collated PDF"
+            log.warning("OLD newsletter kept out of the collated PDF: %s printed %s (target %s)", result.key, old.isoformat(), target.isoformat())
 
     ok: list[FetchResult] = []
     for result in results:
@@ -2285,3 +2299,80 @@ def apply_freshness_safety_net(
         encoding="utf-8",
     )
     return payload
+
+
+log = logging.getLogger(__name__)
+_MONTHS_RE = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
+
+
+def despaced_header_date(text: str) -> date | None:
+    """Issue date from a front page whose text is letter-spaced ("Nov e mbe r 2026"):
+    the first 900 characters with all spaces removed, ``29thNovember2026``. Only a full
+    day + month + year counts. ``None`` when there is none."""
+    flat = re.sub(r"\s+", "", (text or "")[:900]).lower()
+    found = []
+    for m in re.finditer(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?{_MONTHS_RE}(20\d\d)", flat):
+        parsed = _safe_date(int(m.group(3)), _MONTH_NUMBER_BY_ABBR[m.group(2)], int(m.group(1)))
+        if parsed is not None:
+            found.append(parsed)
+    return max(found) if found else None
+
+
+def header_names_target(text: str, target: date, chars: int = 500) -> bool:
+    """True when the top of the front page names the harvest Sunday itself
+    (a range that includes it, "6th December", "06/12/2026")."""
+    head = re.sub(r"\s+", " ", (text or "")[:chars])
+    if range_covering_target(head, target):
+        return True
+    day = target.day
+    month = target.strftime("%B")
+    word = rf"(?<!\d){day}(?:st|nd|rd|th)?\s*(?:of\s+)?(?:{month}|{month[:3]})\b"
+    word_rev = rf"\b(?:{month}|{month[:3]})\.?\s*{day}(?:st|nd|rd|th)?(?!\d)"
+    numeric = rf"(?<!\d)0?{day}[/.-]0?{target.month}(?:[/.-](?:{target.year}|{target.year % 100:02d}))?(?!\d)"
+    if any(re.search(p, head, re.I) for p in (word, word_rev, numeric)):
+        return True
+    flat = re.sub(r"\s+", "", head).lower()
+    return bool(re.search(rf"(?<!\d){day}(?:st|nd|rd|th)?(?:{month.lower()}|{month[:3].lower()})", flat))
+
+
+def old_issue_for_mega(path: Path, target: date, report_date: date | None = None) -> date | None:
+    """Printed issue date when this paper is an OLD newsletter that must stay out of the
+    collated PDF (Frank 08/12/2026: Ardara's 29/11 paper sat in the Raphoe book on 06/12).
+
+    Old = its own printed issue date (front page; letter-spaced text read too), or, when
+    nothing is printed, the date recorded for the harvest, is before this harvest week --
+    unless the top of the front page names the harvest Sunday itself (a "4th-12th Dec"
+    range, "6th December"). A later "Sunday 6th December" notice in the body does not
+    make a 29/11 paper this week's. Returns None for current, undated or implausible
+    (more than a year back) dates, so nothing is excluded without a printed reason.
+    """
+    try:
+        pages = read_pdf_page_texts(Path(path), max_pages=4)
+    except OSError:
+        pages = []
+    return old_issue_from_pages(pages, target, report_date)
+
+
+def old_issue_from_pages(pages: list[str], target: date, report_date: date | None = None) -> date | None:
+    """``old_issue_for_mega`` on already-extracted page texts."""
+    start, _end = week_window(target)
+    front = pages[0] if pages else ""
+    printed = text_date_before_harvest_week(front, target) if front.strip() else None
+    if printed is None and front.strip() and not _printed_issue_stamp_dates(front):
+        hd = despaced_header_date(front)
+        if hd is not None and hd < start:
+            printed = hd
+        elif hd is not None:
+            return None
+    if printed is None and front.strip() and not _printed_issue_stamp_dates(front):
+        # "20 September, 2026" style front-page dates, all of them before this week.
+        dates = _front_page_issue_dates(front)
+        if dates and max(dates) < start:
+            printed = max(dates)
+    if printed is None and report_date is not None and report_date < start and not _printed_issue_stamp_dates(front):
+        printed = report_date
+    if printed is None or (target - printed).days > 400 or printed >= start:
+        return None
+    if header_names_target(front, target):
+        return None
+    return printed

@@ -33,7 +33,7 @@ def test_on_time_parish_gets_no_notice():
 def test_caption_mentions_usual_day():
     meta, note = stale_parish_caption("2026-11-29", "Wednesday")
     assert "usually posts its newsletter by Wednesday" in meta
-    assert stale_parish_caption("2026-11-29")[0] == "Latest bulletin we have: 29/11/2026 (not this week)."
+    assert stale_parish_caption("2026-11-29")[0] == "This is the newsletter from 29/11/2026 \u2014 this week's isn't online yet."
 
 
 def test_concurrent_runs_merge_arrival_logs_earliest_wins():

@@ -579,8 +579,8 @@ class StaleParishCaptionTests(unittest.TestCase):
 
     def test_caption_uses_real_date_not_harvest_sunday(self) -> None:
         meta, note = parish_pages.stale_parish_caption("2026-08-30")
-        self.assertEqual(note, "Latest bulletin we have: 30/08/2026 (not this week)")
-        self.assertEqual(meta, "Latest bulletin we have: 30/08/2026 (not this week).")
+        self.assertEqual(note, "This is the newsletter from 30/08/2026 \u2014 this week's isn't online yet")
+        self.assertEqual(meta, "This is the newsletter from 30/08/2026 \u2014 this week's isn't online yet.")
         self.assertNotIn("06/09/2026", meta)
         self.assertNotIn("This week's bulletin", meta)
 
@@ -635,7 +635,7 @@ class StaleParishCaptionTests(unittest.TestCase):
             )
             self.assertEqual(relabelled, ["ardara"])
             ardara = (out_dir / "ardara.html").read_text(encoding="utf-8")
-            self.assertIn("Latest bulletin we have: 30/08/2026 (not this week)", ardara)
+            self.assertIn("This is the newsletter from 30/08/2026", ardara)
             self.assertIn('class="stale-note"', ardara)
             self.assertNotIn("This week's bulletin", ardara)
             self.assertNotIn("This week&#x27;s bulletin", ardara)

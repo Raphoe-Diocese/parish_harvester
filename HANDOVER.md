@@ -416,6 +416,10 @@ workflows, leaving sign-ins and approvals to Frank.
   problem: parish/page, what's wrong, evidence link) — no code, no pushes to other files. This session reads that
   file and fixes what's in it, then marks each line FIXED with the commit.
 
+### 08/12/2026 — identity + date check (scripts/verify_parish_identity.py)
+
+`python scripts/verify_parish_identity.py` classifies every published newsletter (OK / LIKELY_OK / SHARED / SUSPECT / NO_TEXT / LINK_ONLY) and its printed date (THIS_WEEK / OLD / AHEAD / UNDATED) -> `docs/IDENTITY_CHECK.md`. Harvest now refuses a file whose masthead is another parish of the diocese and never names its own (`harvester/parish_identity.py`, same quarantine as wrong copies, logged), warns when the own name is missing (`identity_warnings` in report.json), and `build_mega_stitch_results` keeps OLD papers (printed date before the week, front page not naming the Sunday) out of the collated PDF. The deploy-time step (`withhold_misfiled_kerry.OLD_INCIDENTS`) removes the 14 old papers already in the 06/12 books and keeps them on parish pages under "This is the newsletter from DD/MM/YYYY — this week's isn't online yet."
+
 ### 08/12/2026 — Glencolmcille showed the website landing page
 
 Cause: a daytime 07/12 run accepted a printed carrickonline landing page; tonight MCN (Uploads/661, still the 29 Nov file) was taken as "current" because its schedule ran to 6 Dec, went stale, the HTML step re-run failed, and `keep_this_weeks_good` re-kept the bad published PDF. Fixes: previous-Sunday MCN no longer beats the website panel; kept PDFs that list 3+ dated issue titles are refused. The 5 / 6 Dec issue is pasted HTML in panel `article781-sliders1`, not a file.

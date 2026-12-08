@@ -6,6 +6,7 @@ harvester: GitHub Pages can rebuild from a previously generated artifact.
 from __future__ import annotations
 
 import html
+from datetime import date
 import json
 import re
 import sys
@@ -47,6 +48,9 @@ class Incident:
     digest: str
     identifies: Callable[[str], bool]
     sources: dict[str, str]
+    # "old": a genuine newsletter of the parish that is not this week's. It leaves the combined PDF
+    # and text book, but the parish page keeps it under a dated banner (Frank 08/12/2026).
+    kind: str = "wrong"
 
 
 def _signature(*markers: str) -> Callable[[str], bool]:
@@ -62,6 +66,34 @@ KERRY_MILLTOWN = Incident(
      for k in KEYS},
 )
 BALLYOVEY_DIGEST = "4ec13372ad00241f95d773cf8501fc94d7a6811c82dc900e62fb3f1b9d36902f"
+TARGET = date.fromisoformat(ISSUE)
+OLD_DATES: dict[tuple[str, str], date | None] = {}
+
+
+def _old_issue(text: str) -> bool:
+    """Printed issue date before this harvest week and the front page does not name the Sunday."""
+    from harvester.bulletin_freshness import old_issue_from_pages
+
+    return old_issue_from_pages([text], TARGET, None) is not None
+
+
+def _old(diocese: str, names: dict[str, str]) -> Incident:
+    return Incident(diocese, names, "", _old_issue, {k: "" for k in names}, kind="old")
+
+
+# Verified OLD newsletters inside the 06/12/2026 combined PDFs (scripts/verify_parish_identity.py).
+OLD_INCIDENTS = (
+    _old("raphoe", {"ardara": "Ardara"}),
+    _old("armagh", {"whitecross": "Whitecross"}),
+    _old("cork_and_ross", {"turnerscross": "Turner's Cross"}),
+    _old("derry", {"culmoreparish": "Culmore", "steelstownparish": "Steelstown",
+                   "parishofardstraweast": "Ardstraw East"}),
+    _old("dublin", {"ballybrackkilliney": "Ballybrack Killiney", "bonnybrook": "Bonnybrook",
+                    "kimmagemanor": "Kimmage Manor"}),
+    _old("kerry", {"ardfert": "Ardfert", "stjohnskerry": "St John's Tralee"}),
+    _old("kildare_and_leighlin", {"clonaslee": "Clonaslee", "kildareparish": "Kildare",
+                                  "mountrath": "Mountrath"}),
+)
 INCIDENTS = (
     KERRY_MILLTOWN,
     Incident("elphin", {"ahascragh": "Ahascragh"}, BALLYOVEY_DIGEST,
@@ -115,7 +147,7 @@ def strip_ocr(text: str, names: set[str], page_map: dict[int, int],
     return text, removed
 
 
-def clean_pdf(folder: Path, incident: Incident = KERRY_MILLTOWN) -> tuple[dict[int, int], dict]:
+def clean_pdf(folder: Path, incident: Incident = KERRY_MILLTOWN, rows: dict | None = None) -> tuple[dict[int, int], dict]:
     index = folder / f"{incident.diocese}_mega_bulletin.pages.json"
     pdf = folder / f"{incident.diocese}_mega_bulletin.pdf"
     if not (index.is_file() and pdf.is_file()):
@@ -131,7 +163,17 @@ def clean_pdf(folder: Path, incident: Incident = KERRY_MILLTOWN) -> tuple[dict[i
     for key in incident.names.keys() & ranges.keys():
         row = ranges[key]
         pages = range(row["start_page"], row["end_page"] + 1)
-        if incident.identifies(" ".join(reader.pages[i - 1].extract_text() or "" for i in pages)):
+        first = reader.pages[row["start_page"] - 1].extract_text() or ""
+        # An old newsletter is judged on its own front page (as at harvest time).
+        if incident.kind == "old":
+            from harvester.bulletin_freshness import _parse_iso_date, old_issue_from_pages
+
+            # Judged on its own front page, as at harvest time; the recorded date is the fallback.
+            printed = old_issue_from_pages([first], TARGET, _parse_iso_date((rows or {}).get(key, {}).get("bulletin_date")))
+            if printed is not None:
+                candidates[key] = set(pages)
+                OLD_DATES[(incident.diocese, key)] = printed
+        elif incident.identifies(" ".join(reader.pages[i - 1].extract_text() or "" for i in pages)):
             candidates[key] = set(pages)
     if not candidates:
         return {}, {}
@@ -163,12 +205,16 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
     rows = status.get("parishes", {})
     map_path = site / "mega_pdf" / f"{incident.diocese}_mega_bulletin.pages.json"
     old_layout = json.loads(map_path.read_text(encoding="utf-8"))["parishes"] if map_path.is_file() else {}
-    page_map, dropped = clean_pdf(site / "mega_pdf", incident)
+    page_map, dropped = clean_pdf(site / "mega_pdf", incident, rows)
     slug = incident.diocese.replace("_", "-")
     folder = site / "parishes" / incident.diocese
     held = set()
     for key in incident.names:
         row = rows.get(key, {})
+        if incident.kind == "old":
+            if key in dropped:
+                _keep_with_banner(folder, key, row, OLD_DATES.get((incident.diocese, key)))
+            continue
         ocr = folder / f"{key}-ocr.html"
         viewer = folder / f"{key}.html"
         pdf = folder / f"{key}.pdf"
@@ -240,9 +286,24 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
     return held
 
 
+def _keep_with_banner(folder: Path, key: str, row: dict, printed: date | None = None) -> None:
+    """Parish page keeps its (old) newsletter under 'This is the newsletter from DD/MM/YYYY'."""
+    from ocr.parish_pages import apply_stale_caption_to_html, stale_parish_caption
+
+    iso = printed.isoformat() if printed else ""
+    meta, note = stale_parish_caption(iso)
+    for name in (f"{key}.html", f"{key}-pdf.html"):
+        page = folder / name
+        if page.is_file():
+            page.write_text(apply_stale_caption_to_html(page.read_text(encoding="utf-8"), meta, note), encoding="utf-8")
+    if row:
+        row.update(outcome="stale", last_error="Old newsletter kept out of the combined PDF")
+    print(f"{folder.name}/{key}: old newsletter ({iso or 'date unknown'}) kept on the parish page with a dated banner.")
+
+
 def apply(site: Path, status: dict) -> set[str]:
     held = set()
-    for incident in INCIDENTS:
+    for incident in INCIDENTS + OLD_INCIDENTS:
         held |= apply_incident(site, status, incident)
     return held
 

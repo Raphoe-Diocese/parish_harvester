@@ -100,7 +100,7 @@ def stale_parish_caption(bulletin_date: str = "", usual_day: str = "") -> tuple[
     raw = (bulletin_date or "").strip()
     uk = format_uk_date(raw) if raw else ""
     if uk and re.match(r"^\d{2}/\d{2}/\d{4}$", uk):
-        note = f"Latest bulletin we have: {uk} (not this week)"
+        note = f"This is the newsletter from {uk} \u2014 this week's isn't online yet"
     else:
         note = "Latest bulletin we have is not from this week"
     if usual_day:

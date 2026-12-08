@@ -543,6 +543,18 @@ def generate_report(
         wrong_copies = reject_wrong_copies(results, target, other_rows)
     except Exception:  # the guard must never stop a harvest
         wrong_copies = {}
+    # Identity guard (08/12/2026): refuse a file whose masthead is ANOTHER parish of the
+    # diocese and that never names this one; warn when the own name is missing. Refusals
+    # go through the same "failed" quarantine as wrong copies and are logged.
+    identity_warnings: dict[str, str] = {}
+    try:
+        from .parish_identity import guard_results
+
+        identity_refusals, identity_warnings = guard_results(results, target)
+        for key, reason in identity_refusals.items():
+            wrong_copies.setdefault(key, reason)
+    except Exception:  # the guard must never stop a harvest
+        identity_warnings = {}
 
     for r in results:
         if r.key in wrong_copies:
@@ -630,6 +642,8 @@ def generate_report(
         "skipped": skipped,
         "failed": failed,
         "stale_rejected": stale_rejected,
+        **({"identity_warnings": [{"parish": k, "warning": v} for k, v in sorted(identity_warnings.items())]}
+           if identity_warnings else {}),
     }
 
     reconcile_report_with_recipes(report)
