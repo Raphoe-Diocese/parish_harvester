@@ -6,12 +6,13 @@ _Last 30 days (08/11/2026 to 07/12/2026)_
 - Unique visitors: **1,414**
 - Pageviews: **3,588**
 - Visits staying 30 seconds or more: **0%**
-- Phone share of visits: **81.4%** (from operating systems (Android, iOS))
+- Phone share of visits: **81.5%** (from operating systems (Android, iOS))
 - Top 5 dioceses by visitors: Clogher Diocese (184), Raphoe Diocese (112), Kerry Diocese (109), Dublin Diocese (103), Down & Connor Diocese (93)
 
 ## This week, 7 days (01/12/2026 to 07/12/2026)
 
-**Visitors: 1,414** (last week 0, new) · PDF opens 31 · shares 0
+**Visitors: 1,414** (last week: GoatCounter recorded no pageviews in any of the 6 weeks before this one) · PDF opens 31 · shares 0
+Pageviews in the weeks before (oldest first): 20/10 0, 27/10 0, 03/11 0, 10/11 0, 17/11 0, 24/11 0
 Pageviews: 3,588 (last week 0, new)
 Actions: PDF downloads 0 · text-version opens 0 · sign-ups 0 · Find-your-parish uses 0 · parish outreach clicks 0
 
@@ -71,9 +72,9 @@ Top parish pages:
 
 Top referrers (pageviews, not visitors): Google (2739), www.bing.com (99), chatgpt.com (82), duckduckgo.com (28), Yahoo (21), www.parishpress.net (20), newtownkilleaparish.ie (10), parishofraphoe.ie (6), annagryparish.ie (5), parishpress-files.pages.dev (4), www.qwant.com (2), perplexity (2), Slack Chat (1), www.ecosia.org (1), www4.bing.com (1)
 
-Countries (hits): Ireland (2764), United Kingdom (947), United States (44), Australia (9), Spain (8), Canada (5), India (5), Brazil (4), Germany (4), France (4)
-Browsers (hits): Chrome (2283), Safari (1489), Firefox (39)
-Systems (hits): Android (1841), iOS (1261), Windows (394), macOS (245), Chrome OS (36), Linux (33), KaiOS (1)
+Countries (hits): Ireland (2773), United Kingdom (956), United States (44), Australia (9), Spain (8), Canada (5), India (5), Brazil (4), Germany (4), France (4)
+Browsers (hits): Chrome (2293), Safari (1497), Firefox (39)
+Systems (hits): Android (1847), iOS (1269), Windows (398), macOS (245), Chrome OS (36), Linux (33), KaiOS (1)
 
 ## Visits from the Sunday email
 
