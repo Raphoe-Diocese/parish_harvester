@@ -34,6 +34,7 @@ class ParishAliasTests(unittest.TestCase):
                 "clontibret": "castleblayney",
                 "tyholland": "monaghanrackwallace",
                 "desertmartinparish": "parishofballinascreen",
+                "parishofstjohncoleraine": "dmaparish",
                 "galloonparish": "newtownbutler",
                 "lisnaskeamaguiresbridgeparish": "lisnaskeamaguiresbridge",
                 "rathmullan": "milfordrathmullanparishes",
@@ -92,6 +93,24 @@ class ParishAliasTests(unittest.TestCase):
                 "duniryabbey": "tynagh",
             },
         )
+
+    def test_coleraine_grid_merges_retired_row_without_touching_claudy(self) -> None:
+        self.assertEqual(canonical_key("parishofstjohncoleraine"), "dmaparish")
+        label = "Coleraine (Dunboe, Macosquin, Aghadowey)"
+        sources = [
+            ("Coleraine (St John)", "https://derrydiocese.org/parishes/coleraine"),
+            ("DMA Parish (Claudy area)", "https://dmaparish.com/pdf/061226.pdf"),
+            ("Claudy", "https://parishofclaudy.com/"),
+        ]
+        self.assertEqual(collapse_named_links(sources), [
+            sources[2], (label, sources[1][1]),
+        ])
+        grid = render_parish_link_grid(sources, {
+            "colerainedunboemacosquinaghadowey": "../../parishes/derry/dmaparish.html",
+        })
+        self.assertIn('href="../../parishes/derry/dmaparish.html"', grid)
+        self.assertNotIn("Claudy area", grid)
+        self.assertIn(">Claudy</a>", grid)
 
     def test_ballintra_is_drumholm(self) -> None:
         self.assertTrue(is_alias_key("ballintra"))

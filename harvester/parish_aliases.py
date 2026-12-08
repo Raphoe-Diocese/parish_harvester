@@ -18,6 +18,7 @@ ALIAS_TO_CANONICAL: dict[str, str] = {
     "clontibret": "castleblayney",
     "tyholland": "monaghanrackwallace",
     "desertmartinparish": "parishofballinascreen",
+    "parishofstjohncoleraine": "dmaparish",
     "galloonparish": "newtownbutler",
     "lisnaskeamaguiresbridgeparish": "lisnaskeamaguiresbridge",
     "rathmullan": "milfordrathmullanparishes",
@@ -84,6 +85,7 @@ HARVEST_INPUT_ALIASES: dict[str, str] = {
 
 # One A–Z name for the canonical parish (includes the alias in brackets).
 COMBINED_DISPLAY_NAMES: dict[str, str] = {
+    "dmaparish": "Coleraine (Dunboe, Macosquin, Aghadowey)",
     "parishoflisburn": "Blaris (Lisburn)",
     "drumholm-parish": "Drumholm (Ballintra)",
     "drive-1kna8f6t54": "Gartan/Termon (Kilmacrenan)",
@@ -131,6 +133,11 @@ COMBINED_DISPLAY_NAMES: dict[str, str] = {
 
 # Display-name spellings that must collapse to the same grid / jump row.
 _NAME_TO_CANONICAL: dict[str, str] = {
+    # The diocesan Coleraine entry and the parish PDF identify the same parish.
+    "coleraine (st john)": "dmaparish",
+    "parish of st john coleraine": "dmaparish",
+    "dma parish (claudy area)": "dmaparish",  # historical mislabel, not bare Claudy
+    "coleraine (dunboe, macosquin, aghadowey)": "dmaparish",
     "ballintra": "drumholm-parish",
     "ballintra parish": "drumholm-parish",
     "drumholm": "drumholm-parish",
