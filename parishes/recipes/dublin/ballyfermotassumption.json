@@ -4,8 +4,8 @@
   "display_name": "Ballyfermot",
   "diocese": "dublin",
   "start_url": "https://assumptionballyfermot.ie/",
-  "site_type": "wp_json_newest_media",
-  "playbook_type": "wp_json_newest_media",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "http_scrape_newest_pdf",
   "timeout_ms": 30000,
   "total_timeout_s": 90,
   "recorded_date": "2026-11-21",
@@ -18,7 +18,8 @@
   ],
   "operator_notes": [
     "13/11/2026: source https://assumptionballyfermot.ie/wp-json/wp/v2/media listed this file (media date 06/11/2026). URL Sunday-Messge-32nd-Sunday-in-Ordinary-time-8-Nov-2026-A4-Double.pdf GET 200 application/pdf 891119 bytes magic %PDF. Page text: 8 November 2026, Thirty-second Sunday in Ordinary Time. The filename spelling is Messge. Long Chrome token often gets 202 sgcaptcha; short Mozilla/5.0 returned the PDF.",
-    "21/11/2026: batch discovery produced genuine 15 Nov weekly document with target-date masthead. current 15 November filename changes spelling and liturgical number; old direct URL stale. Changed to dynamic source to avoid weekly stale pins. Requires targeted live harvest before counting as recovered."
+    "21/11/2026: batch discovery produced genuine 15 Nov weekly document with target-date masthead. current 15 November filename changes spelling and liturgical number; old direct URL stale. Changed to dynamic source to avoid weekly stale pins. Requires targeted live harvest before counting as recovered.",
+    "08/12/2026 identity review (east/west): wp-json media now returns nothing, so the recipe fell back to the 8 Nov file and an earlier harvest published the LOOK children's sheet as the newsletter. Homepage links this week's Sunday-Message-6-Dec-2026-2nd-Sunday-of-Advent-A4ML.pdf (post /newsletter/2nd-sunday-of-advent-6th-december-2026/). Scrape the homepage with href Sunday-Mess."
   ],
   "do_not": [
     "Do not set start_url to the homepage.",
@@ -26,7 +27,9 @@
     "Do not take SHARE-2026-Newsletter, Safeguarding-Sunday-Letter, LOOK, or the 32nd-Sunday-OT split PDFs.",
     "Do not pin the 1 November Sunday Message.",
     "Do not harvest Facebook.",
-    "Do not publish an older or wrong-parish issue as a current bulletin; check date and identity before mega PDF."
+    "Do not publish an older or wrong-parish issue as a current bulletin; check date and identity before mega PDF.",
+    "Do not take LOOK-*.pdf (Redemptorist children's gospel sheet, not the newsletter).",
+    "Do not take CSPS-Newsletter-December (diocesan safeguarding), Finance leaflet or 2nd-Sunday-Advent-2026-1/-2 (liturgy booklet)."
   ],
   "href_patterns": [
     "Sunday-Mess"

@@ -3,8 +3,8 @@
   "parish_key": "monkstown",
   "display_name": "Monkstown",
   "diocese": "dublin",
-  "start_url": "https://monkstownparish.ie/",
-  "site_type": "wp_json_newest_media",
+  "start_url": "https://monkstownparish.ie/newsletter/",
+  "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
     "Monkstown-Newsletter"
   ],
@@ -15,13 +15,14 @@
   "steps": [
     {
       "action": "goto",
-      "url": "https://monkstownparish.ie/"
+      "url": "https://monkstownparish.ie/newsletter/"
     }
   ],
   "operator_notes": [
     "20/11/2026: verified weekly WordPress post https://monkstownparish.ie/newsletter-22nd-november-2026/ with linked Monkstown-Newsletter-2026-11-22-Wk34-OT-V1 PDF. 15 November previous week at /newsletter-15th-november-2026/ linked dated PDF. Old /newsletter/ archive was observed showing August issues, therefore do not rely on that archive page. Use newest WordPress media ranked by dated PDF filename and target Sunday.",
     "Require target-week PDF validation: do not select an old media attachment or future dated issue for an earlier harvest.",
-    "20/11/2026: narrowed href_patterns to the unique parish file token. Replay uses OR matching across patterns; a generic '.pdf' or 'sunday-newsletter' would admit unrelated parish PDFs from the same WordPress media library."
+    "20/11/2026: narrowed href_patterns to the unique parish file token. Replay uses OR matching across patterns; a generic '.pdf' or 'sunday-newsletter' would admit unrelated parish PDFs from the same WordPress media library.",
+    "08/12/2026 identity review (east/west): the WordPress media list holds only photos (PDFs sit in the post), so replay chose the 25 Oct file. /newsletter/ lists Monkstown-Newsletter-2026-12-06-AD02-Second-Sunday-of-Advent_.pdf and older issues; scrape that list, newest dated."
   ],
   "do_not": [
     "Do not pin a dated November PDF URL.",
@@ -32,7 +33,7 @@
     "strategy": "newest_dated",
     "position": "top"
   },
-  "playbook_type": "wp_json_newest_media",
+  "playbook_type": "http_scrape_newest_pdf",
   "href_skip_patterns": [
     "funeral",
     "screenshot",

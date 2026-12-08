@@ -17,7 +17,8 @@
   "version": 2,
   "operator_notes": [
     "09/11/2026 Parish scan: proved pdf dated 08/11/2026. Do not pin https://www.stmantan.ie/wp-content/uploads/Share2026Newsletter.pdf.",
-    "10/11/2026: /newsletters/parish/wicklow_rathnew/ lists ww-news-08.11.26.pdf (filename date 08/11/2026). Scrape that list. Do not pin the dated filename. Do not take Share2026Newsletter.pdf."
+    "10/11/2026: /newsletters/parish/wicklow_rathnew/ lists ww-news-08.11.26.pdf (filename date 08/11/2026). Scrape that list. Do not pin the dated filename. Do not take Share2026Newsletter.pdf.",
+    "08/12/2026: the 06/12 issue is named ww-06.12.26.pdf (no 'news'); pattern widened to ww-0 / ww-1 (date-led names) so it is found. Not shared with Ashford or Kilbride: each has its own listing and issue (af-news / kbb-news). shared_bulletin_with removed 08/12."
   ],
   "do_not": [
     "Do not pin a dated filename.",
@@ -26,16 +27,14 @@
     "Do not take Share2026Newsletter.pdf."
   ],
   "href_patterns": [
-    "ww-news"
+    "ww-news",
+    "ww-0",
+    "ww-1"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  },
-  "shared_bulletin_with": [
-    "ashford",
-    "kilbrideandbarndarrig"
-  ]
+  }
 }

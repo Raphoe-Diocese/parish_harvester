@@ -3,32 +3,30 @@
   "parish_key": "donnycarney",
   "display_name": "Donnycarney",
   "diocese": "dublin",
-  "start_url": "https://donnycarneyparish.ie/wp-content/uploads/2026/11/Newsletter-online-8.11.2026pub.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://donnycarneyparish.ie/",
+  "site_type": "wp_json_newest_media",
   "href_patterns": [
     "Newsletter-online",
-    ".pdf"
+    "Newsletter-1-online"
   ],
   "href_skip_patterns": [
-    "jpg",
-    "jpeg",
-    "png",
-    "-cc-"
+    "-cc-",
+    "-CC-"
   ],
   "timeout_ms": 30000,
   "total_timeout_s": 90,
   "weeks_ahead": 1,
   "max_bulletin_pages": 16,
   "recorded_date": "2026-11-08",
-  "example_url": "https://donnycarneyparish.ie/wp-content/uploads/2026/11/Newsletter-online-8.11.2026pub.pdf",
   "steps": [
     {
-      "action": "download",
-      "url": "https://donnycarneyparish.ie/wp-content/uploads/2026/11/Newsletter-online-8.11.2026pub.pdf"
+      "action": "goto",
+      "url": "https://donnycarneyparish.ie/"
     }
   ],
   "operator_notes": [
-    "08/11/2026: media still had Newsletter-ONLINE-1.11.2026pub.pdf as the harvested file. Newest parish file is Newsletter-online-8.11.2026pub.pdf. Proved GET 200 application/pdf 1090371 bytes magic %PDF-1.5. The cc copy is the same paper. start_url is the parish file."
+    "08/11/2026: media still had Newsletter-ONLINE-1.11.2026pub.pdf as the harvested file. Newest parish file is Newsletter-online-8.11.2026pub.pdf. Proved GET 200 application/pdf 1090371 bytes magic %PDF-1.5. The cc copy is the same paper. start_url is the parish file.",
+    "08/12/2026 identity review (east/west): recipe pinned the 8 Nov file. Media library lists Newsletter-1-online-6.9.2026pub.pdf (uploaded 04/12; '6.9' is a typo for 6.12) and the post /newsletter-6-12-2026/. Use newest media instead of a pin; the 'cc' copies are the Clongriffin duplicate."
   ],
   "do_not": [
     "Do not harvest Newsletter-online-cc-8.11.2026pub.pdf as a second copy.",
@@ -39,5 +37,6 @@
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "playbook_type": "wp_json_newest_media"
 }
