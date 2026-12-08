@@ -1,10 +1,10 @@
-# Run tests — run 48039609356
+# Run tests — run 48040028601
 
-- Title: Withhold the verified Caltra copy misfiled under Dromahair
-- Event: push · branch main · commit 3e89999c
-- Started: 2026-12-08T10:25:51Z · updated: 2026-12-08T10:28:35Z
+- Title: Keep parish-scoped archives active after old-host DNS failures
+- Event: push · branch main · commit 4f8be4aa
+- Started: 2026-12-08T10:28:19Z · updated: 2026-12-08T10:31:14Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48039609356
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48040028601
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48039609356) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48040028601) for details.
