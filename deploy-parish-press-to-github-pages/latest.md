@@ -1,15 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 48121443902
+# Deploy Parish Press to GitHub Pages — run 48120662162
 
-- Title: Test isolation from curated data; backlog note
-- Event: push · branch main · commit fdab07af
-- Started: 2026-12-08T17:42:11Z · updated: 2026-12-08T17:42:38Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48121443902
+- Title: Tick curated Christmas findings (reader-north)
+- Event: push · branch main · commit a09c8b11
+- Started: 2026-12-08T17:38:14Z · updated: 2026-12-08T17:44:43Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48120662162
 
 ## Jobs
 
+- gate: success
+- deploy: success
 
-## Warnings and errors (0)
+## Warnings and errors (9)
 
+- warning: 9
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48121443902) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48120662162) for details.
