@@ -188,3 +188,55 @@ def test_explicit_new_heading_and_date_only_continuation_are_kept():
     town = next(t for d, t in got if d == date(2026, 12, 12))
     assert town.startswith("LETTERKENNY CATHEDRAL QUARTER") and "cuppa" not in town
     assert all(any(d == date(2026, 12, day) and "Advent Exposition" in text for d, text in got) for day in (11, 18))
+
+
+def test_variant_notices_merge_with_each_sources_own_excerpt(tmp_path):
+    site = tmp_path / "site"
+    folder = site / "parishes" / "raphoe"
+    folder.mkdir(parents=True)
+    notices = {
+        "first": "There will be an Ultreya in Donegal Town on Wednesday the 9th Dec - 7:30pm in the Church of Ireland hall (opposite castle).",
+        "second": "Cursillo: An Ultreya in Donegal Town on Wed 9th December at 7.30pm in the Church of Ireland Hall.",
+    }
+    for key, notice in notices.items():
+        (folder / f"{key}-ocr.html").write_text(_page(notice))
+    status = {"parishes": {key: {"outcome": "ok", "display_name": key.title(),
+                                 "diocese": "Raphoe Diocese", "last_pdf_week": "2026-12-06"}
+                            for key in notices}}
+    result = es.event_entries(site, status, TODAY)
+    events = result["by_slug"]["raphoe"]["events"]
+    assert len(events) == 1
+    assert {p["key"] for p in events[0]["parishes"]} == set(notices)
+    assert all(p["notice"] in p["source"] and "#pp-source-" in p["url"] for p in events[0]["parishes"])
+    es.build_events(site, status, TODAY)
+    for sub in ("index.html", "broadcast/index.html"):
+        generated = (site / "events" / "raphoe" / sub).read_text()
+        assert "First" in generated and "Second" in generated
+        assert generated.count("Ultreya in Donegal Town") == (2 if sub.startswith("broadcast") else 1)
+
+
+def test_distinct_sessions_and_venues_are_not_merged():
+    def event(text, day=13, key="test"):
+        return {"date": date(2026, 12, day), "text": text,
+                "parishes": [{"key": key, "href": key}]}
+
+    assert not es._same_published_notice(
+        event("Christmas Carol Service on 13 December at 7pm in St Mary's Church, Rathdrum."),
+        event("Christmas Carol Service on 13 December at 7pm in St Mary's Church, Saggart."),
+    )
+    assert not es._same_published_notice(
+        event("Youth 2000 Christmas Retreat in Newbridge on 13 December at 7pm."),
+        event("Youth 2000 Christmas Retreat in Newbridge on 13 December at 9pm."),
+    )
+    assert not es._same_published_notice(
+        event("Youth 2000 Christmas Retreat in Newbridge at 7pm."),
+        event("Youth 2000 Christmas Retreat in Newbridge at 7pm.", day=14),
+    )
+    assert not es._same_published_notice(
+        event("Youth 2000 Christmas Retreat at 7pm in Newbridge."),
+        event("Youth 2000 Christmas Retreat at 7pm in Galway."),
+    )
+    assert not es._same_published_notice(
+        event("Youth 2000 Christmas Retreat in Newbridge 13th–14th December."),
+        event("Youth 2000 Christmas Retreat in Newbridge 13th–15th December."),
+    )

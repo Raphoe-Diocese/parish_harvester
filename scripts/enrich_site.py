@@ -2180,6 +2180,96 @@ def _same_event(a: str, b: str) -> bool:
     return inter / len(ta | tb) >= 0.5 or inter / min(len(ta), len(tb)) >= 0.75
 
 
+_EVENT_COMMON_WORDS = frozenset("""
+a an all also and are at be by everyone for from in is it join on of our
+please take takes place taking the their there this to us welcome will with
+would you your can had held come along some each more til until
+advent annual charity christian christmas church chapel community concert
+carol carols craft day evening event fair festive free hall local mass
+morning music parish party service special st sunday talk
+""".split())
+
+
+def _duplicate_event_clocks(text: str) -> tuple[str, ...]:
+    clocks = []
+    for m in _CLOCK.finditer(text):
+        clock = _clock_key(m.group())
+        if clock.endswith("noon"):
+            clock = "1200pm"
+        elif clock.endswith("midnight"):
+            clock = "1200am"
+        else:
+            parts = re.fullmatch(r"(\d{1,2})(\d{2})?([ap]m)", clock)
+            if parts:
+                clock = f"{int(parts[1]):02d}{parts[2] or '00'}{parts[3]}"
+        clocks.append(clock)
+    return tuple(dict.fromkeys(clocks))
+
+
+def _duplicate_event_words(text: str) -> tuple[str, ...]:
+    text = _CLOCK.sub(" ", text)
+    # Optional directions and an audience call-out may be present only in
+    # the longer copy. Keep the actual venue/title text for matching.
+    text = re.sub(r"\((?:opposite|beside|near|across from)\s+[^()]+\)", " ", text, flags=re.I)
+    text = re.split(r"\bcalling all\b", text, maxsplit=1, flags=re.I)[0]
+    for rx in (_DATE_DM, _DATE_MD, _DATE_NUM, _DATE_ORD):
+        text = rx.sub(" ", text)
+    return tuple(w for w in _words(text).split()
+                 if w not in _EVENT_COMMON_WORDS and (len(w) >= 3 or w.isalpha()))
+
+
+def _same_published_notice(a: dict, b: dict) -> bool:
+    if a["date"] != b["date"]:
+        return False
+    ta, tb = (x["text"] for x in (a, b))
+    ca, cb = (_duplicate_event_clocks(t) for t in (ta, tb))
+    if ca and cb and ca != cb:
+        return False  # never merge sessions with different explicit times
+    range_re = rf"\b(\d{{1,2}}){_ORD}\s*[-–—]\s*(\d{{1,2}}){_ORD}\s+{_MONTH}\b"
+    days_a, days_b = (re.findall(range_re, text, flags=re.I) for text in (ta, tb))
+    if days_a and days_b and days_a != days_b:
+        return False
+    if _words(ta) == _words(tb):
+        return True   # an identical notice may be syndicated unchanged
+    aw, bw = (_duplicate_event_words(t) for t in (ta, tb))
+    ax, bx = set(aw), set(bw)
+    common = ax & bx
+    if len(common) < 2:
+        return False  # generic titles such as "Christmas Carol Service" don't identify the event
+    if not set(zip(aw, aw[1:])) & set(zip(bw, bw[1:])):
+        return False
+    if ax <= bx or bx <= ax:
+        return (len(common) >= 3 or ca == cb) and len(common) / max(len(ax), len(bx)) >= 0.45
+    return len(common) >= 3 and len(common) / len(ax | bx) >= 0.72
+
+
+def _merge_published_notices(events: list[dict]) -> list[dict]:
+    """Group independently sourced, same-session copies and retain each citation."""
+    def preference(ev):
+        p = ev["parishes"][0]
+        return (-bool(p.get("reviewed")), -bool(urlsplit(p.get("url", "")).fragment),
+                -bool(_duplicate_event_clocks(ev["text"])), -len(_duplicate_event_words(ev["text"])),
+                p["key"], ev["text"].casefold())
+
+    per_day = {}
+    for ev in sorted(events, key=preference):
+        groups = per_day.setdefault(ev["date"], [])
+        groups_that_match = [g for g in groups if all(_same_published_notice(ev, copy) for copy in g)]
+        if len(groups_that_match) == 1:
+            groups_that_match[0].append(ev)
+        else:
+            groups.append([ev])  # not enough evidence to pick among conflicting sessions
+    merged = []
+    for groups in per_day.values():
+        for copies in groups:
+            sources = {}
+            for copy in copies:
+                for parish in copy["parishes"]:
+                    sources.setdefault(parish["href"], dict(parish, notice=copy["text"]))
+            merged.append(dict(copies[0], parishes=list(sources.values())))
+    return merged
+
+
 def _date_heading(d: date) -> str:
     return f"{_WEEKDAY_NAMES[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}"
 
@@ -2332,16 +2422,12 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
                 held.append({"date": d, "text": text, "reason": why})
                 continue
             link_ = dict(parish, url=cite(text) if cite else parish["href"], source=event_source(plain, text))
-            for ev in entry["events"]:
-                if ev["date"] == d and _same_event(ev["text"], text) and not _event_problem(ev["text"], plain):
-                    if not any(x["href"] == parish["href"] for x in ev["parishes"]):
-                        ev["parishes"].append(link_)
-                    break
-            else:
-                entry["events"].append({"date": d, "text": text, "parishes": [link_]})
+            entry["events"].append({"date": d, "text": text, "parishes": [link_]})
         if held:
             review.append({"key": key, "name": name, "diocese": diocese, "slug": slug, "date_uk": _date_uk(row),
                            "whole": "", "held": held})
+    for entry in by_slug.values():
+        entry["events"] = _merge_published_notices(entry["events"])
     return {"by_slug": by_slug, "review": review}
 
 

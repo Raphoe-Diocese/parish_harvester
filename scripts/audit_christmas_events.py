@@ -106,18 +106,19 @@ def audit_events(entries: dict, today: date) -> dict[str, list[dict]]:
     for slug, entry in entries["by_slug"].items():
         for ev in entry["events"]:
             for p in ev["parishes"]:
+                notice = p.get("notice", ev["text"])
                 if p.get("reviewed"):
                     # These are human-reviewed transcriptions, not exact OCR
                     # quotes. Their source may be a scanned bulletin page.
                     flags = [] if p.get("source") and p.get("url") else ["no reviewed bulletin source"]
                 else:
-                    flags = _clock_flags(ev["text"], p.get("source", ""))
+                    flags = _clock_flags(notice, p.get("source", ""))
                     if not p.get("source"):
                         flags.append("no source snippet")
                 if ev["date"] < today:
                     flags.append(f"event dated in the past ({ev['date']:%d/%m/%Y})")
                 row = {"parish": p["name"], "key": p["key"], "date_uk": p["date_uk"], "event_date": ev["date"],
-                       "text": ev["text"], "source": p.get("source", ""), "flags": flags}
+                       "text": notice, "source": p.get("source", ""), "flags": flags}
                 rows.setdefault(slug, []).append(row)
     return rows
 

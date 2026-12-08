@@ -410,6 +410,9 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 08/12/2026 evening — repeated community events
+- What's On now groups same-day copies of verified notices that independently pass source checks. Every parish citation keeps its own excerpt. Known different times, date ranges and distinct named notices stay separate; weekly print and clipboard use the same groups. Verify the public pages after deploy.
+
 ### 08/12/2026 evening — reliability fixes authorised by Frank
 - Christmas reviews now apply to the issue the reviewer actually read; later issues go through normal vetting and stale reviews are flagged. Archived citations show the cited issue date. Milford/Rathmullan/Kerrykeel no longer inherits the Kilkeel label from old status metadata.
 - The Down & Connor image filed under Carryduff/Saintfield is not a source for that parish's Christmas times. Do not re-add it there. A confirmed genuine Drumbo source is still needed before a full restoration there.
