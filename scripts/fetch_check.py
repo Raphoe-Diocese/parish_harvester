@@ -131,7 +131,7 @@ def _describe_saved_file(path: Path, target, url: str) -> list[str]:
     out.append(f"- printed issue date {printed} ({way or 'none'}); covers target Sunday: "
                f"{_issue_schedule_covers_target_sunday(path, target, printed or target)}")
     for i, page in enumerate(pages[:2]):
-        out.append(f"- p{i + 1}: {' '.join(page.split())[:900]}")
+        out.append(f"- p{i + 1}: {' '.join(page.split())[:3000]}")
     return out
 
 

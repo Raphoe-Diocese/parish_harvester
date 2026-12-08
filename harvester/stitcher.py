@@ -74,6 +74,23 @@ def _max_bulletin_pages_for_parish(parish_key: str) -> int:
         return _MAX_BULLETIN_PAGES
 
 
+def _page_has_image(page) -> bool:
+    """True when the PDF page carries at least one image (a scan or photo)."""
+    try:
+        if len(page.images) > 0:
+            return True
+    except Exception:
+        pass
+    try:
+        xobjects = (page.get("/Resources") or {}).get("/XObject") or {}
+        return any(
+            str((xobjects[name].get_object() or {}).get("/Subtype")) == "/Image"
+            for name in xobjects
+        )
+    except Exception:
+        return False
+
+
 _HEADER_BANNER_HEIGHT = 18
 _HEADER_TOP_MARGIN = 8
 _HEADER_SIDE_MARGIN = 20
@@ -412,7 +429,12 @@ def stitch_mega_pdf(
                         text = page.extract_text() or ""
                         meaningful = _FILLER_PATTERN.sub('', text)
                         if len(meaningful) < _MIN_MEANINGFUL_CHARS:
-                            continue
+                            # A scanned/photographed page has no text layer but is the
+                            # bulletin (Mooncoin's 4-page Grapevine, Wexford's 4 photos:
+                            # only page 1 survived, via our header text). Truly blank
+                            # pages were already dropped by pdf_tidy (renders them).
+                            if not _page_has_image(page):
+                                continue
                         if (
                             len(meaningful) < _ERROR_PAGE_MAX_CHARS
                             and _ERROR_PAGE_PATTERN.search(text)
