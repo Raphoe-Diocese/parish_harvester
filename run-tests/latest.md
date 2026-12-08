@@ -1,10 +1,10 @@
-# Run tests — run 48118178374
+# Run tests — run 48118251976
 
-- Title: Christmas 2026 curated list: Limerick (reader-south)
-- Event: push · branch main · commit 0a665845
-- Started: 2026-12-08T17:25:50Z · updated: 2026-12-08T17:26:17Z
+- Title: Christmas 2026 curated data: armagh (reader-north)
+- Event: push · branch main · commit bbaba7a4
+- Started: 2026-12-08T17:26:12Z · updated: 2026-12-08T17:26:24Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118178374
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118251976
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118178374) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118251976) for details.
