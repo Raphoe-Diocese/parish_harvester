@@ -1,18 +1,18 @@
-# Run tests — run 48125699865
+# Run tests — run 48126303711
 
-- Title: Cherry Orchard: masthead liturgical Sunday decides the body-heading v…
-- Event: push · branch main · commit 13d082d0
-- Started: 2026-12-08T18:03:50Z · updated: 2026-12-08T18:07:10Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48125699865
+- Title: probes: mooncoin Grapevine direct, St Mary's on the Hill homepage markup
+- Event: push · branch main · commit c0f8b994
+- Started: 2026-12-08T18:06:51Z · updated: 2026-12-08T18:10:14Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48126303711
 
 ## Jobs
 
-- test: cancelled
+- test: failure
     - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48125699865) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48126303711) for details.
