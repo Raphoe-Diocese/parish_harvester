@@ -1,17 +1,17 @@
-# Deploy Parish Press to GitHub Pages — run 47958964282
+# Deploy Parish Press to GitHub Pages — run 47962536624
 
-- Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_run · branch main · commit 0d3c0873
-- Started: 2026-12-08T01:01:28Z · updated: 2026-12-08T01:05:26Z
+- Title: Fix PDF.js 'Could not draw page': repair broken ICC profiles, crop sp…
+- Event: push · branch main · commit 1c1621e6
+- Started: 2026-12-08T01:26:16Z · updated: 2026-12-08T01:29:36Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47958964282
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47962536624
 
 ## Jobs
 
 - deploy: success
 
-## Warnings and errors (1)
+## Warnings and errors (11)
 
-- warning: 1
+- warning: 11
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47958964282) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47962536624) for details.
