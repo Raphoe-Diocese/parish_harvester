@@ -131,3 +131,13 @@ def test_ballon_rathoe_uses_diocesan_parish_profile_not_school(tmp_path):
     page.write_text('<p>Current bulletin references <a href="https://rathoens.wordpress.com/" target="_blank">the parish website</a>.</p>')
     hp.process_diocese(tmp_path, "kildare-and-leighlin", names)
     assert "rathoens.wordpress.com" in page.read_text()  # never alter original bulletin content
+
+def test_missing_dromore_bookmark_gets_redirect_without_overwriting_valid_page(tmp_path):
+    directory = '<a class="parish-link" href="../../parishes/dromore/dromoreparish.html">Dromore</a>'
+    out = tmp_path / "parishes" / "dromore"
+    hp._repair_dromore_links(directory, out, "dromore")
+    legacy = out / "dromore.html"
+    assert "url=dromoreparish.html" in legacy.read_text()
+    legacy.write_text("<title>Dromore Parish Newsletter | Dromore | Parish Press</title>")
+    hp._repair_dromore_links(directory, out, "dromore")
+    assert legacy.read_text() == "<title>Dromore Parish Newsletter | Dromore | Parish Press</title>"

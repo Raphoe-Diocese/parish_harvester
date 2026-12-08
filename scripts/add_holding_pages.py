@@ -247,9 +247,13 @@ def _repair_dromore_links(page: str, out_dir: Path, diocese_dir: str) -> str:
             canonical.write_text(holding_page("Dromore", diocese_dir, "http://www.stcolmans.org/"),
                                  encoding="utf-8")
         page = page.replace(f'href="{legacy_href}"', f'href="{canonical_href}"')
-        if legacy.is_file() and re.search(r"<title>[^<]*\bClogher\b[^<]*</title>",
-                                         legacy.read_text(encoding="utf-8"), re.I):
-            # Do not alter the genuine Clogher route or any correctly owned page.
+        wrong_county = legacy.is_file() and re.search(
+            r"<title>[^<]*\bClogher\b[^<]*</title>",
+            legacy.read_text(encoding="utf-8"), re.I,
+        )
+        if not legacy.exists() or wrong_county:
+            # Publish the redirect even if the staging snapshot omitted the old URL;
+            # keep the genuine Clogher route and any correctly owned page intact.
             legacy.write_text(
                 '<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<meta http-equiv="refresh" content="0; url=dromoreparish.html">'
