@@ -174,7 +174,8 @@ def test_day_first_keeps_venues_across_ocr_paragraphs_and_discards_notice():
     assert mod.christmas_mass_times(TAWNAWILLY) == TAWNAWILLY_TIMES
 
 
-def test_both_published_tables_use_the_correct_church_and_day(tmp_path):
+def test_both_published_tables_use_the_correct_church_and_day(tmp_path, monkeypatch):
+    monkeypatch.setattr(mod, "CURATED_DIR", tmp_path / "no_curated")  # exercise the regex fallback
     site, status = _site(tmp_path)
     folder = site / "parishes" / "raphoe"
     folder.mkdir()
