@@ -1,18 +1,18 @@
-# Run tests — run 48171447677
+# Run tests — run 48171583806
 
-- Title: Always preserve the old County Down Dromore link as a local redirect …
-- Event: push · branch main · commit f057c5a9
-- Started: 2026-12-08T22:00:05Z · updated: 2026-12-08T22:00:49Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171447677
+- Title: Publish the old Dromore bookmark redirect
+- Event: push · branch main · commit 3ae76515
+- Started: 2026-12-08T22:00:46Z · updated: 2026-12-08T22:03:47Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171583806
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171447677) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171583806) for details.
