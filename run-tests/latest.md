@@ -1,15 +1,18 @@
-# Run tests — run 48172749698
+# Run tests — run 48176947018
 
-- Title: chore: cleanup
-- Event: pull_request · branch build/deps-5e7f86821 · commit 8eab182c
-- Started: 2026-12-08T22:06:50Z · updated: 2026-12-08T22:17:01Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48172749698
+- Title: Publish the Dromore bookmark and link the original newsletter while i…
+- Event: push · branch main · commit 64a4ff50
+- Started: 2026-12-08T22:29:41Z · updated: 2026-12-08T22:30:59Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48176947018
 
 ## Jobs
 
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48172749698) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48176947018) for details.
