@@ -7,8 +7,7 @@
   "site_type": "http_scrape_newest_pdf",
   "playbook_type": "pdf_download_list",
   "href_patterns": [
-    "Newsletter-Sunday",
-    ".pdf"
+    "-2026.pdf"
   ],
   "href_skip_patterns": [
     "jpg",
@@ -27,7 +26,8 @@
   "operator_notes": [
     "13/11/2026: predicted_dated_pdf urllib miss on Newsletter-Sunday-8th-November-2026.pdf for 08/11/2026. This cloud IP SiteGround sgcaptcha 202 HTML. Do not use predicted. Browser goto/download of the pinned PDF.",
     "09/11/2026: file is in /2026/10/. wp-json mime application/pdf.",
-    "08/12/2026 identity review (south): start_url was pinned to the 8 Nov PDF. /newsletter-archive/ lists every Newsletter-Sunday-<d>-<month>-2026.pdf newest first (newest 29 Nov on 08/12). Scrape the archive; do not pin. (wp_json media replay failed on CI.)"
+    "08/12/2026 identity review (south): start_url was pinned to the 8 Nov PDF. /newsletter-archive/ lists every Newsletter-Sunday-<d>-<month>-2026.pdf newest first (newest 29 Nov on 08/12). Scrape the archive; do not pin. (wp_json media replay failed on CI.)",
+    "08/12/2026: archive also lists 2024/2025 files without a year (Newsletter-Sunday-8th-December.pdf, Dec 2024) which the scrape dated to 2026; pattern is '-2026.pdf' so only this year's files match."
   ],
   "do_not": [
     "Do not use predicted_dated_pdf — urllib misses the pinned file.",

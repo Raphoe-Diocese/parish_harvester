@@ -2712,7 +2712,7 @@ class HarvestMissRecipeTests(unittest.TestCase):
         )
         # 08/12/2026: no longer pinned to the 8 November file; the media library gives each week's issue.
         self.assertEqual(newmarket["site_type"], "http_scrape_newest_pdf")
-        self.assertIn("Newsletter-Sunday", newmarket["href_patterns"])
+        self.assertIn("-2026.pdf", newmarket["href_patterns"])
         self.assertIn("newsletter-archive", newmarket["start_url"])
 
     def test_parishes_together_use_8_november_pdfs(self) -> None:
