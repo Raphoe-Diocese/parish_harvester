@@ -1,10 +1,10 @@
-# Late pickup of scanner-found bulletins — run 48139780967
+# Late pickup of scanner-found bulletins — run 48161792499
 
-- Title: Late pickup of scanner-found bulletins
-- Event: schedule · branch main · commit 80a2c11e
-- Started: 2026-12-08T19:14:51Z · updated: 2026-12-08T20:25:29Z
+- Title: Rebuild three matching OCR editions and request verified parish pickups
+- Event: push · branch main · commit ea60c8a8
+- Started: 2026-12-08T21:08:36Z · updated: 2026-12-08T23:16:29Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48139780967
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161792499
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48139780967) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161792499) for details.
