@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48032092801
+# Deploy Parish Press to GitHub Pages — run 48033931960
 
-- Title: Touch backlog so deploy publishes the new counter script
-- Event: push · branch main · commit 3f8f26d2
-- Started: 2026-12-08T09:42:08Z · updated: 2026-12-08T09:45:11Z
+- Title: Run-now push triggers for on-demand jobs, docs/RUN_NOW.md, Mon-Wed 19…
+- Event: push · branch main · commit f1d0ccac
+- Started: 2026-12-08T09:52:57Z · updated: 2026-12-08T09:55:40Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48032092801
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48033931960
 
 ## Jobs
 
@@ -14,4 +14,4 @@
 
 - warning: 6
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48032092801) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48033931960) for details.
