@@ -1,18 +1,20 @@
-# Deploy Parish Press to GitHub Pages — run 48041954975
+# Deploy Parish Press to GitHub Pages — run 48043453406
 
-- Title: Handover: one coding agent; reviewer writes findings to docs/REVIEW_F…
-- Event: push · branch main · commit fd95b0e2
-- Started: 2026-12-08T10:39:31Z · updated: 2026-12-08T10:45:38Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48041954975
+- Title: Ballycastle: publish its own 06/12 newsletter (was Loughguile's MCN 6…
+- Event: push · branch main · commit df9b14eb
+- Started: 2026-12-08T10:48:25Z · updated: 2026-12-08T10:52:37Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48043453406
 
 ## Jobs
 
 - gate: success
-- deploy: success
+- deploy: failure
+    - step 'Deploy to GitHub Pages': failure
 
-## Warnings and errors (8)
+## Warnings and errors (10)
 
-- warning: 8
+- failure: 3
+- warning: 7
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48041954975) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48043453406) for details.
