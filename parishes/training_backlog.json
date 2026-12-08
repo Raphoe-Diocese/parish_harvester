@@ -5,16 +5,16 @@
     "downloaded": 524,
     "html_links": 0,
     "skipped": 332,
-    "failed": 378,
-    "stale_rejected": 99
+    "failed": 379,
+    "stale_rejected": 98
   },
   "action_counts": {
-    "ok": 581,
+    "ok": 580,
     "skip": 699,
     "mark_inactive": 12,
     "investigate": 23,
     "retrain_image": 1,
-    "retrain": 1
+    "retrain": 2
   },
   "parishes": [
     {
@@ -51,6 +51,40 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Recipe for Millstreet is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Millstreet\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/blog/archives/']:has-text('Millstreet Par",
+      "suggested_action": "retrain",
+      "suggested_reason": "outdated selectors"
+    },
+    {
+      "parish_key": "stmarysonthehill",
+      "display_name": "St Mary's on the Hill",
+      "diocese": "down_and_connor",
+      "recipe_file": "parishes/recipes/down_and_connor/stmarysonthehill.json",
+      "recipe": {
+        "start_url": "https://www.stmarysonthehill.online/",
+        "site_type": "",
+        "playbook_type": "wix_html",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 3,
+        "click_count": 1,
+        "has_terminal": true,
+        "operator_notes": [
+          "08/12/2026 identity review: the old recipe pinned the 15/11 file e92d66_5b0b9ca\u2026 (hash changes when the parish re-uploads). The home page tile titled 'Bulletin Website.jpg' links this week's PDF (e92d66_c140100f\u2026, modified 04/12, Sat 5th/Sun 6th intentions). Tiles 'Mass times', 'Recently Deceased', 'Shroud of Turin' link other PDFs \u2014 do not take those.",
+          "Do not pin the hash."
+        ],
+        "do_not": [
+          "Do not pin a Wix hash URL.",
+          "Do not take the Mass times / Recently Deceased / Shroud PDFs."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "failed",
+      "last_error": "Recipe for St Mary's on the Hill is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"St Mary's on the Hill\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*=\"/_files/ugd/e92d66_\"",
       "suggested_action": "retrain",
       "suggested_reason": "outdated selectors"
     },
@@ -37686,40 +37720,6 @@
       "last_error": "Parish website checked this Sunday: no file dated this week found",
       "suggested_action": "skip",
       "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
-    },
-    {
-      "parish_key": "stmarysonthehill",
-      "display_name": "St Mary's on the Hill",
-      "diocese": "down_and_connor",
-      "recipe_file": "parishes/recipes/down_and_connor/stmarysonthehill.json",
-      "recipe": {
-        "start_url": "https://www.stmarysonthehill.online/",
-        "site_type": "",
-        "playbook_type": "wix_html",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 3,
-        "click_count": 1,
-        "has_terminal": true,
-        "operator_notes": [
-          "08/12/2026 identity review: the old recipe pinned the 15/11 file e92d66_5b0b9ca\u2026 (hash changes when the parish re-uploads). The home page tile titled 'Bulletin Website.jpg' links this week's PDF (e92d66_c140100f\u2026, modified 04/12, Sat 5th/Sun 6th intentions). Tiles 'Mass times', 'Recently Deceased', 'Shroud of Turin' link other PDFs \u2014 do not take those.",
-          "Do not pin the hash."
-        ],
-        "do_not": [
-          "Do not pin a Wix hash URL.",
-          "Do not take the Mass times / Recently Deceased / Shroud PDFs."
-        ],
-        "recorded_date": "2026-12-08"
-      },
-      "bulletin_format": "download",
-      "learned_pattern": "",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "stmarycladdagh",
