@@ -1,10 +1,10 @@
-# Late pickup of scanner-found bulletins — run 47963816618
+# Late pickup of scanner-found bulletins — run 48030602352
 
 - Title: Late pickup of scanner-found bulletins
-- Event: workflow_dispatch · branch main · commit cace3083
-- Started: 2026-12-08T01:35:21Z · updated: 2026-12-08T01:44:25Z
+- Event: schedule · branch main · commit a63145b8
+- Started: 2026-12-08T09:33:19Z · updated: 2026-12-08T10:32:45Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47963816618
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48030602352
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47963816618) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48030602352) for details.
