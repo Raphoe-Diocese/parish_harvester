@@ -1,18 +1,16 @@
-# Run tests — run 48051044844
+# Run tests — run 48051319486
 
-- Title: Identity review (north): withhold non-newsletter documents (Dromore, …
-- Event: push · branch main · commit f22a83fa
-- Started: 2026-12-08T11:34:18Z · updated: 2026-12-08T11:35:59Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48051044844
+- Title: fetch-check: eastwest proof pdftext for fixed Dublin recipes (2)
+- Event: push · branch main · commit b37d5afc
+- Started: 2026-12-08T11:36:00Z · updated: 2026-12-08T11:38:58Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48051319486
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48051044844) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48051319486) for details.
