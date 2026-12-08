@@ -1,10 +1,10 @@
-# Run tests — run 48117671488
+# Run tests — run 48117862566
 
-- Title: fetch-check: south reviewer docxtext Listowel
-- Event: push · branch main · commit a422abc5
-- Started: 2026-12-08T17:23:22Z · updated: 2026-12-08T17:24:21Z
+- Title: Christmas 2026 curated: achonry
+- Event: push · branch main · commit 32515187
+- Started: 2026-12-08T17:24:18Z · updated: 2026-12-08T17:24:56Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117671488
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117862566
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117671488) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117862566) for details.
