@@ -1,10 +1,10 @@
-# Run tests — run 48118030117
+# Run tests — run 48118061286
 
-- Title: Christmas 2026 curated: clonfert
-- Event: push · branch main · commit d7b30a5e
-- Started: 2026-12-08T17:25:07Z · updated: 2026-12-08T17:25:21Z
+- Title: Christmas 2026 curated list: Cloyne (reader-south)
+- Event: push · branch main · commit 9f31c8fa
+- Started: 2026-12-08T17:25:16Z · updated: 2026-12-08T17:25:28Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118030117
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118061286
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118030117) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118061286) for details.
