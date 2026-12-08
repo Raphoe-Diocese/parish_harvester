@@ -205,6 +205,26 @@ _CLOCK = re.compile(
     r"|(?:1[0-2]|[1-9])[.:][0-5]\d(?![\d%])|(?:12\s+)?midnight\b(?!\s+mass)|\bnoon\b)",
     re.I,
 )
+# An explicit venue-led sentence, sometimes split by OCR just before the date.
+_NEXT_MASS = re.compile(
+    r"(?P<venue>[A-ZÀ-Þ][\w’'-]*(?:\s+[A-ZÀ-Þ][\w’'-]*){0,4})"
+    r":\s*(?i:next mass will take place on)\s+"
+    r"(?:(?i:Thursday|Friday)\s+)?(?P<date>24|25)(?i:th)?\s+(?i:December)\s+"
+    r"(?i:at)\s+(?P<time>" + _CLOCK.pattern + r")"
+)
+
+
+def _with_printed_venue(paras: list[str], day: str, line: str) -> str:
+    if not re.match(r"^at\s+", line, re.I) or not _CLOCK.fullmatch(line.split(maxsplit=1)[-1]):
+        return line
+    date_number = "24" if day == "eve" else "25"
+    expected = line.split(maxsplit=1)[1]
+    matches = [
+        m.group() for m in _NEXT_MASS.finditer(" ".join(paras))
+        if m["date"] == date_number and m["time"] == expected
+    ]
+    return matches[0] if len(matches) == 1 else line
+
 # Words that show a mention is not the Mass timetable itself.
 _NOT_TIMETABLE = re.compile(
     r"practi[cs]e|rehears|collection|envelope|bouquet|office|closed|deadline|book(?:ing)?"
@@ -493,7 +513,7 @@ def christmas_mass_times(page_html: str, limit: int = 2) -> dict[str, list[str]]
                 continue
             seen.add(key)
             if len(out[kind]) < limit:
-                out[kind].append(text)
+                out[kind].append(_with_printed_venue(paras, kind, text))
     return out
 
 
@@ -690,6 +710,10 @@ def vet_christmas_line(day: str, line: str, before: str, year: int, cue_before: 
     wds = {w.lower()[:3] for w in re.findall(rf"\b{_WD_ANY}\b", line, re.I)}
     if wds - ({"thu"} if day == "eve" else {"fri"}):
         return "a weekday that is not Christmas Eve/Day"
+    if explicit := _NEXT_MASS.fullmatch(line):
+        return "" if explicit["date"] == ("24" if day == "eve" else "25") else "venue-led Mass is on the other day"
+    if re.match(r"^at\s+", line, re.I) and not _has_venue(line):
+        return "bare time without a verified venue"
     return _grammar_problem(day, line)
 
 
@@ -1014,7 +1038,7 @@ _SOURCE_PANEL = re.compile(
 )
 _SOURCE_ASSETS = (
     '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=3">\n'
-    '<script defer src="/assets/parish-source-highlight.js?v=3"></script>\n'
+    '<script defer src="/assets/parish-source-highlight.js?v=4"></script>\n'
 )
 _PDF_SOURCE_ASSET = '<script id="pp-pdf-source-script" defer src="/assets/parish-pdf-source.js?v=1"></script>\n'
 
@@ -1101,6 +1125,18 @@ def _printed_excerpt(source: str, listing: str, snippet: str) -> str:
     return snippet if _matching_span(source, snippet) else ""
 
 
+def _split_mass_anchors(records: list[tuple[str, str]], line: str) -> list[str]:
+    """The unique Mass clause must cross two adjacent OCR paragraphs."""
+    if not _NEXT_MASS.fullmatch(line):
+        return []
+    return [
+        anchor for (_, previous), (anchor, current) in zip(records, records[1:])
+        if not _matching_span(previous, line)
+        and not _matching_span(current, line)
+        and _matching_span(previous + " " + current, line)
+    ]
+
+
 def _source_link(href: str, records: list[tuple[str, str]], line: str = "", day: str = "") -> str:
     """Link to the actual paragraph only when the printed line can be located."""
     def words(text):
@@ -1130,6 +1166,8 @@ def _source_link(href: str, records: list[tuple[str, str]], line: str = "", day:
             if excerpt and len(excerpt) <= 700:
                 return f"{href}?find={quote(excerpt, safe='')}#{anchor}"
             return f"{href}#{anchor}"
+    if len(anchors := _split_mass_anchors(records, line)) == 1:
+        return f"{href}?find={quote(line, safe='')}#{anchors[0]}"
     # Don't link to a guessed passage. The exact OCR file is still the source.
     return href
 
@@ -1161,6 +1199,8 @@ def _citation_source(page: Path, page_html: str):
         paragraph = standalone_texts[parsed.fragment]
         if excerpt:
             matches = [anchor for anchor, text in embedded if _matching_span(text, excerpt)]
+            if not matches:
+                matches = _split_mass_anchors(embedded, excerpt)
         else:
             matches = [anchor for anchor, text in embedded if text == paragraph]
         if len(matches) == 1:
@@ -1325,7 +1365,10 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
     for e in entries:
         out.append(e["name"])
         for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
-            out.append(f"{label}: " + (" / ".join(e["times"][day]) or "not shown here; check with the parish"))
+            if not e["times"][day]:
+                out.append(f"{label}: not shown here; check with the parish")
+            for line, url in zip(e["times"][day], e["time_urls"][day], strict=True):
+                out.extend((f"{label}: {line}", f"Source: {BASE}{url}"))
         out.append(f"From the {e['name']} newsletter dated {e['date_uk']}")
         out.append("")
     return "\n".join(out).strip() + "\n"
@@ -1338,7 +1381,8 @@ def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, e
     for e in rows:
         lines = "".join(
             f'<p><strong>{label}:</strong> '
-            + (" / ".join(html.escape(x) for x in e["times"][day]) or '<span class="none">not shown here; check with the parish</span>')
+            + (_times_cell(e["times"][day], e["time_urls"][day]) if e["times"][day]
+               else '<span class="none">not shown here; check with the parish</span>')
             + "</p>"
             for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day"))
         )

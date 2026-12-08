@@ -28,17 +28,32 @@
     }
     const want = tokens(query).map((w) => key(w[0]));
     if (!want.length) return;
-    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-    const all = [];
-    let node;
-    while ((node = walker.nextNode())) {
-      for (const word of tokens(node.data)) {
-        all.push({ node, start: word.index, end: word.index + word[0].length, key: key(word[0]) });
+    function words(container) {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      const all = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        for (const word of tokens(node.data)) {
+          all.push({ node, start: word.index, end: word.index + word[0].length, key: key(word[0]) });
+        }
       }
+      return all;
     }
-    const matches = [];
-    for (let i = 0; i + want.length <= all.length; i++) {
-      if (want.every((w, j) => w === all[i + j].key)) matches.push(i);
+    function occurrences(all) {
+      const result = [];
+      for (let i = 0; i + want.length <= all.length; i++) {
+        if (want.every((w, j) => w === all[i + j].key)) result.push(i);
+      }
+      return result;
+    }
+    let all = words(block);
+    let matches = occurrences(all);
+    const prev = block.previousElementSibling;
+    if (!matches.length && prev && /^pp-source-\d+$/.test(prev.id) &&
+        /:\s*next mass will take place on\s/i.test(query)) {
+      const left = words(prev);
+      all = left.concat(all);
+      matches = occurrences(all).filter((i) => i < left.length && i + want.length > left.length);
     }
     // A repeated quote is ambiguous. Leave the visible paragraph outline only.
     if (matches.length !== 1) return;

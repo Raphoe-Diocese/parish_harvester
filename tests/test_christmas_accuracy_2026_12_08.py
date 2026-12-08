@@ -124,3 +124,35 @@ def test_audit_of_committed_ocr_pages_has_no_mismatches(tmp_path):
     summary = audit.write_reports(ROOT / "docs", status, TODAY, tmp_path)
     assert summary["__total__"]["mismatches"] == 0, (tmp_path / "audit_summary.md").read_text()
     assert summary["__total__"]["christmas_shown"] > 0
+
+
+def test_kenmare_christmas_eve_cites_direendarragh_in_every_output(tmp_path):
+    body = (
+        "<p>The amount collected at the two weekend masses was €1075.50. "
+        "Templenoe: Next Mass will take place on</p>"
+        "<p>Tuesday 15th December at 7pm Direendarragh: Next Mass will take place on</p>"
+        "<p>Thursday 24th December at 6pm Mass Intentions: Holy Cross Church, Kenmare.</p>"
+        "<p>Christmas Eve Vigil Mass at Holy Cross, Kenmare.</p>"
+    )
+    site, status = _site(tmp_path, body, {"display_name": "Kenmare"}, key="kenmare")
+    parish = site / "parishes/achonry/kenmare.html"
+    parish.write_text('<html><head></head><body><div id="panel-pdf"></div><div id="ocr-panel">' +
+                      body + '</div><div class="note-box"></div></body></html>')
+    es.build_christmas(site, status, TODAY)
+    full = "Direendarragh: Next Mass will take place on Thursday 24th December at 6pm"
+    link = "/parishes/achonry/kenmare.html?find=" + es.quote(full, safe="") + "#pp-source-3"
+    for path in ("index.html", "achonry/index.html", "achonry/broadcast/index.html"):
+        page = (site / "christmas" / path).read_text()
+        assert 'December at <strong>6pm</strong>' in page
+        assert html.escape(link) + '">Source text</a>' in page
+    page = (site / "christmas/achonry/broadcast/index.html").read_text()
+    assert "Source: " + es.BASE + link in html.unescape(page)
+    assert 'id="pp-source-3">Thursday 24th December at 6pm Mass Intentions:' in parish.read_text()
+
+
+def test_bare_time_is_held_without_venue_and_wrong_year_not_reassigned():
+    ocr = ("<p>Christmas Masses Christmas Eve at 6pm</p>"
+           "<p>Direendarragh: Next Mass will take place on Wednesday 24th December at 6pm.</p>")
+    times = es.christmas_mass_times(ocr)
+    shown, held, _ = es.vet_times(ocr, times, 2026)
+    assert not shown["eve"] and held
