@@ -1,18 +1,18 @@
-# Run tests — run 48119050800
+# Run tests — run 48119233277
 
-- Title: Christmas 2026 curated: add 4/5 Dec parishes (Castlegregory, Kilgarva…
-- Event: push · branch main · commit ccc2e293
-- Started: 2026-12-08T17:30:17Z · updated: 2026-12-08T17:31:12Z
+- Title: fetch-check: south reviewer proof 3 Newmarket
+- Event: push · branch main · commit eb7586bc
+- Started: 2026-12-08T17:31:08Z · updated: 2026-12-08T17:31:17Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119050800
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119233277
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+    - step 'Set up job': cancelled
 
 ## Warnings and errors (2)
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119050800) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119233277) for details.
