@@ -1,18 +1,17 @@
-# Run tests — run 48122579201
+# Run tests — run 48122757639
 
-- Title: Late pickup: parishes/late_pickup_force.txt so fixed-recipe parishes …
-- Event: push · branch main · commit 6d68ad12
-- Started: 2026-12-08T17:47:57Z · updated: 2026-12-08T17:48:55Z
+- Title: wp_json_newest_media: trust upload date over a typo'd file-name date …
+- Event: push · branch main · commit b8e5f86f
+- Started: 2026-12-08T17:48:51Z · updated: 2026-12-08T17:48:56Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48122579201
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48122757639
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48122579201) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48122757639) for details.
