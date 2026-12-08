@@ -1,17 +1,19 @@
-# Deploy Parish Press to GitHub Pages — run 47953393425
+# Deploy Parish Press to GitHub Pages — run 47955491382
 
-- Title: pdf_tidy: drop dark/flat pages, crop small content, log low-res and s…
-- Event: push · branch main · commit de0cb793
-- Started: 2026-12-08T00:24:12Z · updated: 2026-12-08T00:26:25Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47953393425
+- Title: Deploy Parish Press to GitHub Pages
+- Event: workflow_run · branch main · commit 581488d5
+- Started: 2026-12-08T00:38:04Z · updated: 2026-12-08T00:40:08Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47955491382
 
 ## Jobs
 
-- deploy: success
+- deploy: failure
+    - step 'Deploy to GitHub Pages': failure
 
-## Warnings and errors (1)
+## Warnings and errors (4)
 
+- failure: 3
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47953393425) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47955491382) for details.
