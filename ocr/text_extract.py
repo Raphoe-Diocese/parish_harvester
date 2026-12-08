@@ -121,6 +121,66 @@ def _join_line_spans(spans: list[dict]) -> str:
     return re.sub(r"[ \t]+", " ", "".join(parts)).strip()
 
 
+_ORDINAL_DAY_RE = re.compile(r"(?<![\w./:-])(?:[1-9]|[12]\d|3[01])(?![\w./:-])")
+_ORDINAL_SUFFIXES = {1: "st", 2: "nd", 3: "rd"}
+
+
+def _reattach_raised_ordinals(data: dict) -> None:
+    """Reinsert isolated, raised ordinal glyphs using their printed position.
+
+    Word PDFs sometimes return the suffix as its own line, after the rest of
+    the sentence. Never infer it from nearby words or move a same-size "St".
+    """
+    digits: list[tuple[dict, int, str, float, float]] = []
+    suffixes: list[tuple[dict, dict, str]] = []
+    for block in data.get("blocks", []):
+        for line in block.get("lines", []):
+            spans = line.get("spans", [])
+            for span in spans:
+                span["text"] = "".join(c["c"] for c in span["chars"])
+            if line.get("dir") != (1.0, 0.0):
+                continue
+            visible = [span for span in spans if span["text"].strip()]
+            if len(visible) == 1 and visible[0]["text"].strip() in ("st", "nd", "rd", "th"):
+                span = visible[0]
+                suffixes.append((line, span, span["text"].strip()))
+                continue
+            for span in visible:
+                for match in _ORDINAL_DAY_RE.finditer(span["text"]):
+                    day = int(match[0])
+                    expected = "th" if 11 <= day <= 13 else _ORDINAL_SUFFIXES.get(day % 10, "th")
+                    glyph = span["chars"][match.end() - 1]
+                    digits.append((span, match.end(), expected, glyph["bbox"][2], glyph["origin"][1]))
+
+    edits: dict[int, list[tuple[int, str, dict]]] = {}
+    for line, suffix, token in suffixes:
+        glyph = next(c for c in suffix["chars"] if not c["c"].isspace())
+        x, y = glyph["origin"]
+        matches = []
+        for span, offset, expected, end_x, baseline in digits:
+            size = span["size"]
+            if (
+                token == expected
+                and 0.35 * size <= suffix["size"] <= 0.8 * size
+                and 0.15 * size <= baseline - y <= 0.65 * size
+                and abs(x - end_x) <= 0.13 * size
+            ):
+                matches.append((span, offset))
+        if len(matches) == 1:
+            span, offset = matches[0]
+            edits.setdefault(id(span), []).append((offset, token, line))
+
+    for span, *_ in digits:
+        pending = edits.pop(id(span), None)
+        if not pending:
+            continue
+        offsets = [edit[0] for edit in pending]
+        for offset, token, line in sorted(pending, key=lambda edit: edit[0], reverse=True):
+            if offsets.count(offset) == 1:
+                span["text"] = span["text"][:offset] + token + span["text"][offset:]
+                line["spans"] = []
+
+
 def _page_lines_with_headings(page) -> list[str]:
     """Lines of one born-digital page; printed headings get a ``## `` prefix.
 
@@ -131,7 +191,8 @@ def _page_lines_with_headings(page) -> list[str]:
     """
     import statistics
 
-    data = page.get_text("dict")
+    data = page.get_text("rawdict")
+    _reattach_raised_ordinals(data)
     sizes: list[float] = []
     for block in data.get("blocks", []):
         for line in block.get("lines", []) or []:

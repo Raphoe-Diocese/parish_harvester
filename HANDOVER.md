@@ -1171,3 +1171,7 @@ Format:
   newest date is before the week; html_capture hides in-article share widgets (Ardara's black block was Heateor share
   icons). Hero: "Full newsletter (N pages)" button, duplicate "Tap to read the text version" box removed.
   `scripts/pdf_quality_sweep.py` -> `docs/PDF_QUALITY_SWEEP.md`.
+
+### 08/12/2026 — Ballycastle calendar OCR
+
+08/12/2026: Shared PDF extraction rejoins detached, geometrically verified ordinal suffixes and the viewer preserves printed schedule row breaks. Ballycastle's 16th, 17th and 20th December services match its original PDF in the rendered local output; 34 focused tests passed. Verify regenerated parish and diocesan pages before closing.

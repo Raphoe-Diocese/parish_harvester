@@ -406,9 +406,12 @@ def tighten_ocr_paragraphs(fragment: str) -> str:
                 flush()
                 out.append(gap)
         if match.group(1) is not None:
-            cleaned = _clean_inner(match.group(2) or "")
-            if cleaned:
-                buf.append(cleaned)
+            # A printed row boundary already rendered as <br> is meaningful
+            # (e.g. one church and time per line). Clean each row separately.
+            for line in re.split(r"<br\s*/?>", match.group(2) or "", flags=re.I):
+                cleaned = _clean_inner(line)
+                if cleaned:
+                    buf.append(cleaned)
         else:
             flush()
             out.append(match.group(3))
