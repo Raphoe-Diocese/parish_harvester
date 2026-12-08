@@ -1,18 +1,20 @@
-# Deploy Parish Press to GitHub Pages — run 48171583750
+# Deploy Parish Press to GitHub Pages — run 48172050234
 
-- Title: Publish the old Dromore bookmark redirect
-- Event: push · branch main · commit 3ae76515
-- Started: 2026-12-08T22:00:45Z · updated: 2026-12-08T22:06:49Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171583750
+- Title: Deploy Parish Press to GitHub Pages
+- Event: workflow_run · branch main · commit 867f1bab
+- Started: 2026-12-08T22:03:09Z · updated: 2026-12-08T22:08:55Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48172050234
 
 ## Jobs
 
 - gate: success
-- deploy: success
+- deploy: failure
+    - step 'Validate the Christmas sources selected for publication': failure
 
-## Warnings and errors (4)
+## Warnings and errors (3)
 
-- warning: 4
+- failure: 1
+- warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171583750) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48172050234) for details.
