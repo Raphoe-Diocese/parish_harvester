@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48172050234
+# Deploy Parish Press to GitHub Pages — run 48176947116
 
-- Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_run · branch main · commit 867f1bab
-- Started: 2026-12-08T22:03:09Z · updated: 2026-12-08T22:08:55Z
+- Title: Publish the Dromore bookmark and link the original newsletter while i…
+- Event: push · branch main · commit 64a4ff50
+- Started: 2026-12-08T22:29:42Z · updated: 2026-12-08T22:31:34Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48172050234
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48176947116
 
 ## Jobs
 
@@ -12,9 +12,9 @@
 - deploy: failure
     - step 'Validate the Christmas sources selected for publication': failure
 
-## Warnings and errors (3)
+## Warnings and errors (2)
 
 - failure: 1
-- warning: 2
+- warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48172050234) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48176947116) for details.
