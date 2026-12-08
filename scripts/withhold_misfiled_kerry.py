@@ -15,6 +15,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from harvester.diocese_intro import public_diocese_slug
 from scripts.add_holding_pages import holding_page
 
 KEYS = frozenset(
@@ -104,8 +105,21 @@ OLD_INCIDENTS = (
     _old("kildare_and_leighlin", {"clonaslee": "Clonaslee", "kildareparish": "Kildare",
                                   "mountrath": "Mountrath"}),
 )
+def _curry_photo_header(text: str) -> bool:
+    """The known photo has only the synthetic Curry header, not bulletin text."""
+    # The combined PDF may contain several overlaid stamps, extracted
+    # back-to-back by pypdf even though the rendered page shows one header.
+    normalized = " ".join(text.casefold().split())
+    return re.fullmatch(
+        r"(?:curry https://achonrydiocese\.org/parishes/sligo/curry/ *)+", normalized
+    ) is not None
+
+
 INCIDENTS = (
     KERRY_MILLTOWN,
+    Incident("achonry", {"curry": "Curry"},
+             "009deb202761a7068ef8612ad8460703a8466720a9eae3a553389bc572d025ff",
+             _curry_photo_header, {"curry": "https://achonrydiocese.org/parishes/sligo/curry/"}, kind="junk"),
     Incident("elphin", {"ahascragh": "Ahascragh"}, BALLYOVEY_DIGEST,
              _signature("ballyovey parish", "partry", "tuar mhic"),
              {"ahascragh": "https://www.churchtv.ie/caltra/"}),
@@ -215,8 +229,11 @@ def clean_pdf(folder: Path, incident: Incident = KERRY_MILLTOWN, rows: dict | No
             if printed is not None:
                 candidates[key] = set(pages)
                 OLD_DATES[(incident.diocese, key)] = printed
-        elif incident.identifies(" ".join(reader.pages[i - 1].extract_text() or "" for i in pages)):
-            candidates[key] = set(pages)
+        elif incident.kind != "junk" or (
+            len(pages) == 1 and (rows or {}).get(key, {}).get("last_pdf_sha256") == incident.digest
+        ):
+            if incident.identifies(" ".join(reader.pages[i - 1].extract_text() or "" for i in pages)):
+                candidates[key] = set(pages)
     if not candidates:
         return {}, {}
     dropped = set().union(*candidates.values())
@@ -248,7 +265,7 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
     map_path = site / "mega_pdf" / f"{incident.diocese}_mega_bulletin.pages.json"
     old_layout = json.loads(map_path.read_text(encoding="utf-8"))["parishes"] if map_path.is_file() else {}
     page_map, dropped = clean_pdf(site / "mega_pdf", incident, rows)
-    slug = incident.diocese.replace("_", "-")
+    slug = public_diocese_slug(incident.diocese)
     folder = site / "parishes" / incident.diocese
     held = set()
     for key in incident.names:
@@ -263,6 +280,8 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
         readers = [p for p in (ocr, viewer) if p.is_file()]
         old_status = row.get("last_pdf_sha256") == incident.digest
         stale_body = any(incident.identifies(p.read_text(encoding="utf-8")) for p in readers)
+        if incident.kind == "junk" and not old_status:
+            continue  # known source bytes only; an unrelated genuine scan may also be textless
         if not (old_status or stale_body or key in dropped):
             continue
         # A newer genuine OCR and different source must not be hidden just
@@ -280,7 +299,8 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
             path.unlink(missing_ok=True)
         held.add(key)
         if row:
-            row.update(outcome="failed", url=url, last_error="Wrong parish bulletin withheld")
+            row.update(outcome="failed", url=url,
+                       last_error="Non-newsletter image withheld" if incident.kind == "junk" else "Wrong parish bulletin withheld")
     aliases = {
         key: {name, str(rows.get(key, {}).get("display_name") or name),
               str(old_layout.get(key, {}).get("display_name") or name)}
@@ -291,7 +311,10 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
     if dropped:
         clean_index = site / "mega_pdf" / f"{incident.diocese}_mega_bulletin.pages.json"
         published_count = len(json.loads(clean_index.read_text(encoding="utf-8"))["parishes"])
-    for path in (site / "bulletins" / f"{incident.diocese}-{ISSUE}-ocr.html",
+    stem = f"{incident.diocese}-{ISSUE}"
+    for path in (site / "bulletins" / f"{stem}.html",
+                 site / "bulletins" / f"{stem}-ocr.html",
+                 site / "bulletins" / f"{stem}-pdf.html",
                  site / "dioceses" / slug / "index.html"):
         if not path.is_file():
             continue

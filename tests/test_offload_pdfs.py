@@ -71,3 +71,37 @@ def test_stage_then_apply_moves_small_pdfs_and_links(tmp_path, monkeypatch):
 def test_files_address_must_be_https(tmp_path):
     with pytest.raises(SystemExit):
         mod.stage(_site(tmp_path), tmp_path / "_files", "http://files.parishpress.ie")
+
+
+def test_clipboard_keeps_public_links_working_after_pdf_offload(tmp_path, monkeypatch):
+    monkeypatch.setattr(mod, "MAX_BYTES", 40)
+    site, files = _site(tmp_path), tmp_path / "_files"
+    broadcast = site / "christmas/raphoe/broadcast/index.html"
+    broadcast.parent.mkdir(parents=True)
+    broadcast.write_text(
+        '<a class="jump" href="/parishes/raphoe/ardara.pdf?d=2026-12-06&amp;h=2#page=4">PDF</a>'
+        '<textarea id="pp-plain">Source: https://www.parishpress.ie/parishes/raphoe/ardara.pdf?d=2026-12-06&amp;h=2#page=4\n'
+        'Source: https://www.parishpress.ie/mega_pdf/dublin_mega_bulletin.pdf\n'
+        'Source: https://example.ie/parishes/raphoe/ardara.pdf\n</textarea>'
+        '<p>https://www.parishpress.ie/parishes/raphoe/ardara.pdf</p>'
+    )
+    mod.stage(site, files, BASE)
+    mod.apply(site, files, BASE)
+    text = broadcast.read_text()
+    assert text.count(BASE + '/parishes/raphoe/ardara.pdf?d=2026-12-06&amp;h=2#page=4') == 2
+    assert 'https://www.parishpress.ie/mega_pdf/dublin_mega_bulletin.pdf' in text
+    assert 'https://example.ie/parishes/raphoe/ardara.pdf' in text
+    assert '<p>https://www.parishpress.ie/parishes/raphoe/ardara.pdf</p>' in text
+
+
+def test_broadcast_gate_rejects_stale_clipboard_pdf_origin(tmp_path):
+    site = _site(tmp_path)
+    path = site / "christmas/raphoe/broadcast/index.html"
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        '<a class="jump" href="https://files.parishpress.ie/parishes/raphoe/ardara.pdf#page=1">PDF</a>'
+        '<textarea id="pp-plain">Source: https://www.parishpress.ie/parishes/raphoe/ardara.pdf#page=1</textarea>'
+    )
+    assert mod.verify_christmas_clipboards(site)
+    path.write_text(path.read_text().replace("www.parishpress.ie", "files.parishpress.ie"))
+    assert not mod.verify_christmas_clipboards(site)

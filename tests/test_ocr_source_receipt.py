@@ -140,3 +140,76 @@ def test_different_embedded_ocr_is_not_withheld_without_proof(tmp_path, monkeypa
 
     assert apply(tmp_path) == (0, 1, 0)
     assert embedded.read_text() == other
+
+
+def _current_page(tmp_path, body, edition="2026-12-06"):
+    page = tmp_path / "dioceses" / "achonry" / "index.html"
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text(
+        f'<iframe data-pdf-url="/mega_pdf/achonry_mega_bulletin.pdf?d={edition}&amp;h=20261208T2023"></iframe>'
+        f'<div id="ocr-panel">{body}</div><div class="note-box">Original PDF above</div>',
+        encoding="utf-8",
+    )
+    return page
+
+
+def test_holds_reformatted_current_text_when_current_pdf_or_map_changed(tmp_path, monkeypatch):
+    from scripts.verify_ocr_sources import apply
+
+    _, pdf, index, text, viewer = _publication(tmp_path, monkeypatch)
+    viewer.write_text('<div id="ocr-panel"><p>Old wrong parish</p></div><div class="note-box">Check PDF</div>')
+    gen._write_source_receipt("achonry", "2026-12-06", pdf, viewer, viewer, text)
+    current = _current_page(tmp_path, "<header>New template</header><p>Old wrong parish</p>")
+    parish = tmp_path / "parishes" / "achonry" / "valid.html"
+    parish.parent.mkdir(parents=True)
+    parish.write_text("Current independent parish reader")
+    # Model the final deploy selection or post-staging quarantine changing the
+    # page map without regenerating its diocesan OCR.
+    index.write_text(index.read_text() + "\n")
+
+    assert apply(tmp_path) == (0, 1, 0)
+    assert "Old wrong parish" not in current.read_text()
+    assert "Searchable text is being checked" in current.read_text()
+    assert 'data-pdf-url="/mega_pdf/achonry_mega_bulletin.pdf' in current.read_text()
+    assert parish.read_text() == "Current independent parish reader"
+
+
+def test_proved_conflict_does_not_overwrite_explicitly_other_edition(tmp_path, monkeypatch):
+    from scripts.verify_ocr_sources import apply
+
+    _, pdf, _, text, viewer = _publication(tmp_path, monkeypatch)
+    old = "<p>This is another edition</p>"
+    viewer.write_text(f'<div id="ocr-panel">{old}</div><div class="note-box">Check PDF</div>')
+    gen._write_source_receipt("achonry", "2026-12-06", pdf, viewer, viewer, text)
+    current = _current_page(tmp_path, old, edition="2026-12-13")
+    pdf.write_bytes(b"Other PDF")
+
+    assert apply(tmp_path) == (0, 1, 0)
+    assert old in current.read_text()
+
+
+def test_coherent_rebuild_restores_embedded_text_from_verified_dated_viewer(tmp_path, monkeypatch):
+    from scripts.verify_ocr_sources import apply
+
+    _, pdf, _, text, viewer = _publication(tmp_path, monkeypatch)
+    right = '<h2 id="ocr-parish-curry">Correct parish from final PDF</h2>'
+    viewer.write_text(f'<div id="ocr-panel">{right}</div><div class="note-box">Check PDF</div>')
+    gen._write_source_receipt("achonry", "2026-12-06", pdf, viewer, viewer, text)
+    current = _current_page(tmp_path, "<p>Searchable text is being checked, or an older copy</p>")
+
+    assert apply(tmp_path) == (1, 0, 0)
+    assert right in current.read_text()
+    assert "being checked" not in current.read_text()
+
+
+def test_previously_held_dated_artifacts_cannot_allow_stale_current_text(tmp_path, monkeypatch):
+    from scripts.verify_ocr_sources import apply
+
+    _, pdf, _, _, _ = _publication(tmp_path, monkeypatch)
+    pdf.write_bytes(b"Different PDF now deployed")
+    assert apply(tmp_path) == (0, 1, 0)
+    current = _current_page(tmp_path, "<p>Stale panel restored by a snapshot</p>")
+
+    assert apply(tmp_path) == (0, 1, 0)
+    assert "Stale panel" not in current.read_text()
+    assert "Searchable text is being checked" in current.read_text()

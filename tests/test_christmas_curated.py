@@ -292,3 +292,17 @@ def test_review_can_pin_the_exact_pdf_when_printed_and_metadata_dates_differ(tmp
     meta["last_pdf_sha256"] = "b" * 64
     row = es.christmas_entries(site, status, TODAY, link=False, curated_dir=cur)["by_diocese"]["Achonry"][0]
     assert not row.get("curated")
+
+
+def test_public_gate_checks_active_services_not_held_notes(tmp_path):
+    parish = _good()
+    parish["services"][0]["source"] = "Wrong source passage at 6pm"
+    parish["held"] = [{"reason": "withheld", "source": "prior notice, not in this issue"}]
+    site, cur = _setup(tmp_path, parish)
+    rows = _status()["parishes"]
+    path = cur / "achonry.json"
+    errors, _ = cc.check_file(path, site, TODAY, public_status=rows)
+    assert any("services[0]: source quote not found" in e for e in errors)
+    assert not any("held" in e for e in errors)
+    rows["ballyroan"]["outcome"] = "failed"
+    assert cc.check_file(path, site, TODAY, public_status=rows)[0] == []

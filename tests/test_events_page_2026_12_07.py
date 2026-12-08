@@ -240,3 +240,42 @@ def test_distinct_sessions_and_venues_are_not_merged():
         event("Youth 2000 Christmas Retreat in Newbridge 13th–14th December."),
         event("Youth 2000 Christmas Retreat in Newbridge 13th–15th December."),
     )
+
+
+def test_reviewed_letterkenny_pop_up_groups_both_bulletins_and_cites_its_own_clock(tmp_path):
+    reviewed = json.loads(es.REVIEWED_EVENTS_PATH.read_text())["parishes"]
+    keys = ("drive-1m6sogz3de", "steunanscathedral")
+    parents = tmp_path / "parishes" / "raphoe"
+    parents.mkdir(parents=True)
+    raw = [
+        _page(
+            "Concludes at 5pm with a cuppa! (Sponsored by the Cursillo Community who warmly welcome everyone) "
+            "LETTERKENNY CATHEDRAL QUARTER CHRISTMAS EVENT, Church Lane,",
+            "Sat 12th Dec, 12 – 5pm. Music, craft stalls, raffle, Christmas gift wrapping service.",
+        ),
+        _page(
+            "Saturday 12th December LETTERKENNY CATHEDRAL QUARTER, Church Lane are having a "
+            "POP UP CHRISTMAS EVENT from 12 noon - 5pm."
+        ),
+    ]
+    for key, body in zip(keys, raw):
+        (parents / f"{key}-ocr.html").write_text(body, encoding="utf-8")
+        (parents / f"{key}.html").write_text(
+            '<div id="panel-pdf"></div><div id="ocr-panel">' + body + '</div><div class="note-box"></div>',
+            encoding="utf-8",
+        )
+    status = {"parishes": {key: {
+        "outcome": "ok", "diocese": "Raphoe Diocese", "display_name": key,
+        "last_pdf_week": reviewed[key]["issue"], "last_pdf_sha256": reviewed[key]["pdf_sha256"],
+    } for key in keys}}
+    assert es.build_events(tmp_path, status, date(2026, 12, 8)) == 1
+    caption = "Letterkenny Cathedral Quarter pop-up Christmas event, Church Lane, noon to 5pm."
+    normal = (tmp_path / "events" / "raphoe" / "index.html").read_text()
+    printable = (tmp_path / "events" / "raphoe" / "broadcast" / "index.html").read_text()
+    assert normal.count(caption) == 1
+    assert printable.count(caption) == 2  # rendered row plus copy-to-clipboard
+    for page in (normal, printable):
+        assert "drive-1m6sogz3de.html?find=Sat%2012th%20Dec" in page
+        assert "#pp-source-2" in page
+        assert "steunanscathedral.html?find=Saturday%2012th%20December" in page
+        assert "?find=5pm#" not in page and "cuppa" not in page

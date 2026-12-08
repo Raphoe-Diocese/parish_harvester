@@ -22,6 +22,7 @@ unchanged.
 """
 from __future__ import annotations
 
+import html
 import json
 import posixpath
 import re
@@ -51,6 +52,11 @@ INDEX = (
 _ATTR = re.compile(r"""(?P<lead>\b(?:href|src|data-[a-z-]+)\s*=\s*)(?P<q>["'])(?P<url>[^"'<>]+?\.pdf)(?P<query>[?#][^"'<>]*)?(?P=q)""", re.I)
 # "/parishes/x/y.pdf" inside JSON / JS strings (root-relative only).
 _JSON = re.compile(r'"(?P<url>/[^"\s]+?\.pdf)(?P<query>[?#][^"\s]*)?"', re.I)
+
+# Plain-text copies are stored HTML-escaped in a dedicated textarea, not in
+# link attributes. They must follow the same PDF move as the reader's links.
+_COPY = re.compile(r'(<textarea\b[^>]*\bid=["\']pp-plain["\'][^>]*>)(.*?)(</textarea\s*>)', re.I | re.S)
+_COPY_PDF = re.compile(r'(?<![\w/])https://(?:www\.)?parishpress\.ie(?P<path>/[^\s<>"\'#?]+?\.pdf)(?=$|[\s#?;])', re.I)
 
 
 def _base(url: str) -> str:
@@ -106,7 +112,19 @@ def _rewrite_html(text: str, page_url: str, moved: set[str], base: str) -> tuple
         q = match.group("q")
         return f"{match.group('lead')}{q}{base}{path}{match.group('query') or ''}{q}"
 
-    return _ATTR.sub(swap, text), count
+    def swap_clipboard(block: re.Match) -> str:
+        def move(match: re.Match) -> str:
+            nonlocal count
+            path = match["path"]
+            if path not in moved:
+                return match[0]
+            count += 1
+            return base + path
+        return block[1] + _COPY_PDF.sub(move, block[2]) + block[3]
+
+    rewritten = _ATTR.sub(swap, text)
+    rewritten = _COPY.sub(swap_clipboard, rewritten)
+    return rewritten, count
 
 
 def _rewrite_json(text: str, moved: set[str], base: str) -> tuple[str, int]:
@@ -155,7 +173,38 @@ def apply(site: Path, files: Path, base: str) -> int:
     return links
 
 
+def verify_christmas_clipboards(site: Path) -> list[str]:
+    """PDF captions and copy payload must resolve to the same public URLs."""
+    origin = "https://www.parishpress.ie"
+    pdf_url = re.compile(r"https?://[^\s<>]+?\.pdf(?:[?#][^\s<>;]*)?(?=$|[\s;])", re.I | re.M)
+    errors = []
+    for page in sorted(site.glob("christmas/*/broadcast/index.html")):
+        text = page.read_text(encoding="utf-8")
+        copy = _COPY.search(text)
+        if not copy:
+            errors.append(f"{page}: missing broadcast copy")
+            continue
+        actual = set(pdf_url.findall(html.unescape(copy[2])))
+        expected = {
+            urljoin(origin, html.unescape(m["url"] + (m["query"] or "")))
+            for m in _ATTR.finditer(text) if m["lead"].strip().lower().startswith("href")
+        }
+        for url in sorted(expected ^ actual):
+            errors.append(f"{page}: PDF address differs between displayed and copied sources: {url}")
+        for url in sorted(actual):
+            parsed = urlsplit(url)
+            if (parsed.netloc == "www.parishpress.ie"
+                    and not (site / parsed.path.lstrip("/")).is_file()):
+                errors.append(f"{page}: copied PDF not present in the site being published: {url}")
+    return errors
+
+
 def main(argv: list[str]) -> int:
+    if len(argv) == 2 and argv[0] == "verify-broadcast":
+        errors = verify_christmas_clipboards(Path(argv[1]))
+        for error in errors:
+            print(error)
+        return bool(errors)
     if len(argv) != 4 or argv[0] not in {"stage", "apply"}:
         print(__doc__)
         return 2

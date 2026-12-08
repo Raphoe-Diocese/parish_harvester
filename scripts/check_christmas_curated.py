@@ -226,7 +226,7 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
         errs.append(f"{where}: church {svc['church']!r} not in or near the source quote")
 
 
-def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None = None) -> tuple[list[str], dict]:
+def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None = None, *, public_status: dict | None = None) -> tuple[list[str], dict]:
     errs: list[str] = []
     warns: list[str] = []
     stats = {"parishes": 0, "services": 0, "confessions": 0, "held": 0, "warnings": warns}
@@ -248,6 +248,12 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
         if not isinstance(p, dict):
             errs.append(f"{w}: not an object")
             continue
+        if public_status is not None:
+            row = public_status.get(key, {})
+            if (row.get("outcome") != "ok" or p.get("status") == "none-printed"
+                    or not (site / "parishes" / folder / f"{key}-ocr.html").is_file()
+                    or es._curated_issue_problem(p, row, today, es.christmas_year(today))):
+                continue  # not selected by the production Christmas renderer
         text = newsletter_text(site, folder, key)
         if text is None:
             errs.append(f"{w}: no published newsletter text (docs/parishes/{folder}/{key}-ocr.html) - unknown parish key?")
@@ -321,7 +327,7 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                     errs.append(f"{w} services[{i}]: back-dated item ({x.get('time')}) conflicts with current-issue "
                                 f"{c.get('day')} {c.get('time')} for the same church; the current issue wins")
                     break
-        for i, h in enumerate(held):
+        for i, h in enumerate(held if public_status is None else []):
             if not (isinstance(h, dict) and isinstance(h.get("reason"), str) and isinstance(h.get("source"), str)):
                 errs.append(f"{w} held[{i}]: needs string 'reason' and 'source'")
             elif text is not None and h["source"].strip() and fold(h["source"]) not in fold(text):
@@ -332,13 +338,13 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
     return errs, stats
 
 
-def check_all(curated: Path, site: Path, today: date, only: list[str] | None = None) -> tuple[dict[str, list[str]], dict[str, dict]]:
+def check_all(curated: Path, site: Path, today: date, only: list[str] | None = None, *, public_status: dict | None = None) -> tuple[dict[str, list[str]], dict[str, dict]]:
     errors: dict[str, list[str]] = {}
     stats: dict[str, dict] = {}
     for f in sorted(Path(curated).glob("*.json")):
         if only and f.stem not in only:
             continue
-        errors[f.stem], stats[f.stem] = check_file(f, site, today)
+        errors[f.stem], stats[f.stem] = check_file(f, site, today, public_status=public_status)
     return errors, stats
 
 
@@ -363,8 +369,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dir", default=str(ROOT / "parishes" / "christmas_2026"))
     ap.add_argument("--site", default=str(ROOT / "docs"))
     ap.add_argument("--today", default=date.today().isoformat())
+    ap.add_argument("--public-status", type=Path, help="Verify only the reviewed rows eligible for the staged site")
     a = ap.parse_args(argv)
-    errors, stats = check_all(Path(a.dir), Path(a.site), date.fromisoformat(a.today), a.dioceses or None)
+    today = date.fromisoformat(a.today)
+    if a.public_status and not es.season_is_on(today):
+        return 0
+    public_status = None
+    if a.public_status:
+        public_status = json.loads(a.public_status.read_text(encoding="utf-8"))["parishes"]
+        if not isinstance(public_status, dict) or not public_status:
+            raise ValueError("Staged public parish status is not a nonempty object")
+    errors, stats = check_all(Path(a.dir), Path(a.site), today, a.dioceses or None, public_status=public_status)
     print(report(errors, stats))
     return 1 if any(errors.values()) else 0
 

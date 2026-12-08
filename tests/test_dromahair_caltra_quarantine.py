@@ -30,6 +30,10 @@ def test_wrong_caltra_copy_is_removed_only_from_kilmore(tmp_path):
         + '</p><header class="ocr-parish-masthead" data-parish-name="Another"></header>'
         '<p class="page-label">Page 3</p><p>Another parish</p></div>'
     )
+    cached_pdf = '<a href="/mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06">Open PDF</a>'
+    dated_viewer = _write(tmp_path, "bulletins/kilmore-2026-12-06.html", cached_pdf + combined_ocr.read_text())
+    pdf_only = _write(tmp_path, "bulletins/kilmore-2026-12-06-pdf.html", cached_pdf)
+    current_viewer = _write(tmp_path, "dioceses/kilmore/index.html", cached_pdf + combined_ocr.read_text())
     index = _write(tmp_path, "mega_pdf/kilmore_mega_bulletin.pages.json", json.dumps({
         "date": "2026-12-06", "parishes": {KEY: {"start_page": 1, "end_page": 2},
                                           "another": {"start_page": 3, "end_page": 3}},
@@ -45,7 +49,12 @@ def test_wrong_caltra_copy_is_removed_only_from_kilmore(tmp_path):
     assert apply(tmp_path, status) == {KEY}
     assert not wrong.exists() and "churchtv.ie/dromahair/" in viewer.read_text()
     assert authentic_caltra.is_file() and status["parishes"]["ahascragh"]["outcome"] == "ok"
-    assert WRONG not in combined_ocr.read_text() and "Page 1" in combined_ocr.read_text()
+    for copy in (combined_ocr, dated_viewer, current_viewer):
+        rendered = copy.read_text()
+        assert WRONG not in rendered
+        assert "Page 1" in rendered and "Page 3" not in rendered
+    for copy in (dated_viewer, pdf_only, current_viewer):
+        assert "source-check=2" in copy.read_text()
     assert json.loads(index.read_text())["parishes"] == {"another": {"start_page": 1, "end_page": 1}}
     assert len(PdfReader(pdf).pages) == 1
 
@@ -55,3 +64,13 @@ def test_verified_dromahair_copy_is_not_withheld(tmp_path):
     status = {"parishes": {KEY: {"outcome": "ok", "last_pdf_sha256": "different"}}}
     assert apply(tmp_path, status) == set()
     assert p.is_file()
+
+
+def test_curry_photo_header_accepts_overlay_repetitions_only():
+    from scripts.withhold_misfiled_kerry import _curry_photo_header
+
+    stamp = "Curry https://achonrydiocese.org/parishes/sligo/curry/"
+    assert _curry_photo_header(stamp)
+    assert _curry_photo_header(stamp * 3)
+    assert _curry_photo_header("\n".join([stamp] * 3))
+    assert not _curry_photo_header(stamp * 3 + "Mass on Sunday 10am")
