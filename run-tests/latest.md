@@ -1,18 +1,16 @@
-# Run tests — run 47960840290
+# Run tests — run 47961137731
 
-- Title: fetch-check glencolmcille pdftext
-- Event: push · branch main · commit 83ce0ac3
-- Started: 2026-12-08T01:14:21Z · updated: 2026-12-08T01:16:33Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47960840290
+- Title: fetch-check glencolmcille dropdown raw
+- Event: push · branch main · commit 2b85279e
+- Started: 2026-12-08T01:16:23Z · updated: 2026-12-08T01:19:36Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47961137731
 
 ## Jobs
 
-- test: cancelled
-    - step 'Install dependencies': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47960840290) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47961137731) for details.
