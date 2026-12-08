@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48169415137
+# Deploy Parish Press to GitHub Pages — run 48170716398
 
-- Title: Keep printed date ordinals and schedule rows together in searchable b…
-- Event: push · branch main · commit fa7b75f0
-- Started: 2026-12-08T21:48:55Z · updated: 2026-12-08T21:52:07Z
+- Title: Tell readers Parish Press is a work in progress
+- Event: push · branch main · commit 2b9323ae
+- Started: 2026-12-08T21:55:59Z · updated: 2026-12-08T21:58:32Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48169415137
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48170716398
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48169415137) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48170716398) for details.
