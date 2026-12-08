@@ -231,8 +231,8 @@ def main() -> int:
             raw = (got[0] if got else b"").decode("utf-8", "replace")
             hits = list(pat.finditer(raw))
             print(f"### {url} - {len(raw)} chars, {len(hits)} matches")
-            for m in hits[:12]:
-                print("----\n" + m.group(0)[:30000])
+            for m in hits[:400]:
+                print(f"---- @{m.start()}\n" + m.group(0)[:30000])
         return 0
     m_raw = re.search(r"^mode:\s*raw\s+(.+)$", text, re.M)
     if m_raw:
