@@ -1,18 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 48177509422
+# Deploy Parish Press to GitHub Pages — run 48181924090
 
-- Title: Deploy Dromore and rebuilt OCR after validating Christmas sources
-- Event: push · branch main · commit b83a809f
-- Started: 2026-12-08T22:32:45Z · updated: 2026-12-08T22:35:32Z
+- Title: Publish verified parish sources, separate Christmas schedules, and ma…
+- Event: push · branch main · commit 6acd8b2f
+- Started: 2026-12-08T22:58:10Z · updated: 2026-12-08T23:00:50Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48177509422
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181924090
 
 ## Jobs
 
 - gate: success
 - deploy: success
 
-## Warnings and errors (2)
+## Warnings and errors (4)
 
-- warning: 2
+- warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48177509422) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181924090) for details.
