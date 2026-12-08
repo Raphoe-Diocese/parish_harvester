@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48040483028
+# Deploy Parish Press to GitHub Pages — run 48041954975
 
-- Title: Drop unverified Ballycastle/Culfeightrin/Loughguile joint declaration…
-- Event: push · branch main · commit c25ed1cc
-- Started: 2026-12-08T10:30:57Z · updated: 2026-12-08T10:33:38Z
+- Title: Handover: one coding agent; reviewer writes findings to docs/REVIEW_F…
+- Event: push · branch main · commit fd95b0e2
+- Started: 2026-12-08T10:39:31Z · updated: 2026-12-08T10:45:38Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48040483028
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48041954975
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 8
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48040483028) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48041954975) for details.
