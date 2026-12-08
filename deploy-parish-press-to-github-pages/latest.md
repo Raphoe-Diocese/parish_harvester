@@ -1,18 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 48157628961
+# Deploy Parish Press to GitHub Pages — run 48161272941
 
-- Title: Verify Raphoe Christmas citations and correct two event listings
-- Event: push · branch main · commit 57312c83
-- Started: 2026-12-08T20:46:41Z · updated: 2026-12-08T20:49:33Z
+- Title: Fix audited Parish Press publication and source issues
+- Event: push · branch main · commit 8c7dfb7e
+- Started: 2026-12-08T21:05:51Z · updated: 2026-12-08T21:08:41Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48157628961
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161272941
 
 ## Jobs
 
 - gate: success
 - deploy: success
 
-## Warnings and errors (7)
+## Warnings and errors (5)
 
-- warning: 7
+- warning: 5
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48157628961) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161272941) for details.
