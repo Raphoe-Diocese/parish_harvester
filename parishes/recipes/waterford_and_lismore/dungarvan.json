@@ -3,33 +3,30 @@
   "parish_key": "dungarvan",
   "display_name": "Dungarvan",
   "diocese": "waterford_and_lismore",
-  "start_url": "https://dungarvanparish.ie/wp-content/uploads/2026/10/St.-Marys-Parish-Newsletter-November-2026.pdf",
-  "site_type": "predicted_dated_pdf",
+  "start_url": "https://dungarvanparish.ie/",
+  "site_type": "wp_json_newest_media",
   "href_patterns": [
-    "St.-Marys-Parish-Newsletter",
-    "Parish-Newsletter",
-    ".pdf"
+    "St.-Marys-Parish-Newsletter"
   ],
   "href_skip_patterns": [
     "Faith-at-Home",
-    "Faith-at-Home-Photo",
     "Youth-Club",
     "Church-on-Easter",
-    "-Page-"
+    "-Page-",
+    ".jpg"
   ],
   "timeout_ms": 30000,
   "total_timeout_s": 90,
-  "weeks_ahead": 1,
-  "recorded_date": "2026-11-07",
-  "example_url": "https://dungarvanparish.ie/wp-content/uploads/2026/10/St.-Marys-Parish-Newsletter-November-2026.pdf",
+  "recorded_date": "2026-12-08",
   "steps": [
     {
-      "action": "download",
-      "url": "https://dungarvanparish.ie/wp-content/uploads/2026/10/St.-Marys-Parish-Newsletter-November-2026.pdf"
+      "action": "goto",
+      "url": "https://dungarvanparish.ie/"
     }
   ],
   "operator_notes": [
-    "07/11/2026: href_patterns required October so November was skipped. Monthly St.-Marys-Parish-Newsletter-November-2026.pdf is in /2026/10/. Proved GET 200 application/pdf 226478 bytes magic %PDF-1.7. Skip Faith-at-Home and -Page- JPEGs. start_url is the PDF."
+    "07/11/2026: href_patterns required October so November was skipped. Monthly St.-Marys-Parish-Newsletter-November-2026.pdf is in /2026/10/. Proved GET 200 application/pdf 226478 bytes magic %PDF-1.7. Skip Faith-at-Home and -Page- JPEGs. start_url is the PDF.",
+    "08/12/2026 identity review (south): start_url was pinned to the November monthly PDF and the weekly Faith-at-Home family sheet (diocese resource, not the parish bulletin) was being published as this week's. The parish bulletin is a monthly 'St.-Marys-Parish-Newsletter-<Month>-2026.pdf' (media library newest = November, uploaded 02/11; December not up yet 08/12). Now scrape the media library."
   ],
   "do_not": [
     "Do not require October in href_patterns — that misses November.",
@@ -41,5 +38,6 @@
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "playbook_type": "wp_json_newest_media"
 }

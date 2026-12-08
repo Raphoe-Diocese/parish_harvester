@@ -1,0 +1,39 @@
+{
+  "parish_key": "turnerscross",
+  "display_name": "Turner's Cross",
+  "diocese": "cork_and_ross",
+  "start_url": "https://turnerscross.com/category/bulletin/",
+  "site_type": "http_scrape_newest_html",
+  "playbook_type": "html_text_bulletin",
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://turnerscross.com/category/bulletin/"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
+    }
+  ],
+  "post_slug_patterns": [
+    "bulletin-"
+  ],
+  "timeout_ms": 60000,
+  "total_timeout_s": 300,
+  "max_bulletin_pages": 8,
+  "recorded_date": "2026-12-08",
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "08/12/2026 identity review (south): recipe-less entry printed the category listing and published the 20 September post as this week's. Each week is a post /YYYY/MM/DD/bulletin-<d>-<month>-2026/ (newest on 08/12: bulletin-29-november-2026, posted 27/11; no media-library PDF). Print the newest post, picked by the date in its slug."
+  ],
+  "do_not": [
+    "Do not publish the category listing as a bulletin.",
+    "Do not pin a dated post."
+  ],
+  "version": 2,
+  "status": "active",
+  "skip": false
+}

@@ -2,14 +2,15 @@
   "parish_key": "ballyhea",
   "display_name": "Ballyhea",
   "diocese": "cloyne",
-  "recorded_date": "2026-11-10",
+  "recorded_date": "2026-12-08",
   "start_url": "https://ballyheaparish.com/",
   "site_type": "http_scrape_newest_pdf",
   "playbook_type": "direct_download",
   "status": "active",
   "skip": false,
   "href_patterns": [
-    ".pdf"
+    "/Newsletter-26/",
+    "Newsletter-20"
   ],
   "steps": [
     {
@@ -19,10 +20,12 @@
   ],
   "version": 1,
   "operator_notes": [
-    "10/11/2026 pasted miss scan: homepage lists resources/Newsletter-26/Newsletter-2026-11-08.pdf. Proved GET 200 application/pdf 117622 bytes %PDF-1.7. Parser date 08/11/2026. Do not pin the dated filename."
+    "10/11/2026 pasted miss scan: homepage lists resources/Newsletter-26/Newsletter-2026-11-08.pdf. Proved GET 200 application/pdf 117622 bytes %PDF-1.7. Parser date 08/11/2026. Do not pin the dated filename.",
+    "08/12/2026 identity review (south): the generic '.pdf' pattern picked an unrelated theology PDF (Ressourcement/20251027-disegnare-nuove-mappe) and the bishops' 'Why Sunday Matters' leaflet as the newsletter. The homepage no longer lists resources/Newsletter-26/... (newest seen 08/11). Pattern restricted to the Newsletter folder/name so a non-newsletter file is never published; with no match the parish falls to the holding page. No current newsletter online 08/12."
   ],
   "do_not": [
     "Do not pin a dated filename.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not use a bare '.pdf' pattern: the homepage links Communio/Ressourcement/Mass-Times leaflets, none is the newsletter."
   ]
 }

@@ -103,7 +103,7 @@ class Nov8TimeoutPinTests(unittest.TestCase):
         self.assertEqual(recipe["start_url"], "https://cloyneparish.com/")
         self.assertEqual(recipe["site_type"], "wp_json_newest_media")
         self.assertEqual(recipe["playbook_type"], "wp_json_newest_media")
-        self.assertIn("Newsletter-", recipe["href_patterns"])
+        self.assertIn("Newsletter", recipe["href_patterns"])
         self.assertFalse(recipe.get("skip", False))
 
     def test_crossmolina_predicts_new_week_using_parish_owned_document(self) -> None:

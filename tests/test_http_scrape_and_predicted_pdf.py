@@ -2709,10 +2709,10 @@ class HarvestMissRecipeTests(unittest.TestCase):
         newmarket = json.loads(
             Path("parishes/recipes/cloyne/newmarkettaur.json").read_text(encoding="utf-8")
         )
-        self._assert_wordpress_direct_download(
-            newmarket, "Newsletter-Sunday-8th-November-2026.pdf"
-        )
-        self.assertNotIn("1st-November", newmarket["start_url"])
+        # 08/12/2026: no longer pinned to the 8 November file; the media library gives each week's issue.
+        self.assertEqual(newmarket["site_type"], "wp_json_newest_media")
+        self.assertIn("Newsletter-Sunday", newmarket["href_patterns"])
+        self.assertNotIn(".pdf", newmarket["start_url"])
 
     def test_parishes_together_use_8_november_pdfs(self) -> None:
         cases = {
