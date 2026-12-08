@@ -197,6 +197,18 @@ def first_data_day(rd: "Reader", end: date, days: int = 120) -> str | None:
     return seen[0] if seen else None
 
 
+def earlier_weeks(code: str, token: str, start: date, get: GetJson, notes: list[str], n: int = 6) -> list[tuple[str, str, int | None]]:
+    """Pageviews in each of the n 7-day windows before *start* (None = could not be read)."""
+    rd = Reader(code, token, get, notes)
+    out = []
+    for i in range(1, n + 1):
+        e = start - timedelta(days=7 * (i - 1) + 1)
+        s = e - timedelta(days=6)
+        total = rd.call("stats/total", _span(s, e))
+        out.append((s.isoformat(), e.isoformat(), int(total.get("total") or 0) if isinstance(total, dict) and total.get("total") is not None else None))
+    return out
+
+
 def _count_daily(row: dict) -> int:
     try:
         return int(row.get("daily") or sum(row.get("hourly") or []))
@@ -422,12 +434,20 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
             prev_text = f"{prev} could not be read"
         elif not before and first and date.fromisoformat(first) > prev_end:
             prev_text = f"{prev} {_dm(prev_start)} to {_dm(prev_end)}: no data, counting began {_dm(date.fromisoformat(first))}"
+        weeks = gc_now.get("earlier_weeks") or []
+        if weeks and not first:
+            known = [w for w in weeks if w[2] is not None]
+            if known and not any(w[2] for w in known):
+                prev_text = f"{prev}: GoatCounter recorded no pageviews in any of the {len(known)} weeks before this one"
         lines.append(f"## {span_label}")
         lines.append("")
         lines.append(
             f"**Visitors: {gc_now['visitors']:,}** ({prev_text}) · "
             f"PDF opens {gc_now['pdf_opens']:,} · shares {gc_now['shares']:,}"
         )
+        if weeks:
+            lines.append("Pageviews in the weeks before (oldest first): " + ", ".join(
+                f"{_dm(date.fromisoformat(s))[:5]} {'?' if n is None else f'{n:,}'}" for s, _e, n in reversed(weeks)))
         if gc_now.get("pageviews") is not None:
             pb = (gc_before or {}).get("pageviews")
             lines.append(f"Pageviews: {gc_now['pageviews']:,}" + (f" ({prev} {pb:,}, {_pct(gc_now['pageviews'], pb)})" if pb is not None else ""))
@@ -515,6 +535,10 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
         gc_now = _read_goatcounter(code, token, start, end, get, notes)
         if gc_now is not None:
             gc_before = _read_goatcounter(code, token, prev_start, prev_end, get, notes)
+            try:
+                gc_now["earlier_weeks"] = earlier_weeks(code, token, start, get, notes)
+            except Exception:  # pragma: no cover - optional context
+                pass
             if args.period == "week":  # advertisers ask for monthly figures
                 ads = _read_goatcounter(code, token, end - timedelta(days=29), end, get, notes)
         if gc_now is None and any(" 404" in n for n in notes):

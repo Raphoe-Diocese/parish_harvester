@@ -235,3 +235,20 @@ def test_phone_share_falls_back_to_systems_and_periods_are_labelled(tmp_path, mo
     assert "## This week, 7 days (01/12/2026 to 07/12/2026)" in text
     assert "last week 24/11/2026 to 30/11/2026: no data, counting began 01/12/2026" in text
     assert "ad or tracker blockers" in text
+
+
+def test_earlier_weeks_are_listed_and_zero_history_is_explained(tmp_path, monkeypatch) -> None:
+    def get(url: str, headers: dict) -> object:
+        if "/stats/hits" in url and "start=2026-11-24" in url:
+            return {"total": 0, "hits": []}
+        if "/stats/total" in url and "start=2026-12-01" not in url:
+            return {"total": 0}
+        return rich_get(url, headers)
+
+    monkeypatch.setenv("GOATCOUNTER_API_TOKEN", "t")
+    monkeypatch.delenv("GSC_SERVICE_ACCOUNT_JSON", raising=False)
+    out = tmp_path / "s.md"
+    ws.main(["--end", "2026-12-07", "--out", str(out)], get=get)
+    text = out.read_text()
+    assert "Pageviews in the weeks before (oldest first): 20/10 0, 27/10 0" in text
+    assert "no pageviews in any of the 6 weeks before this one" in text
