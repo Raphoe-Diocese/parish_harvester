@@ -1,10 +1,10 @@
-# Run tests — run 48128191118
+# Run tests — run 48153973612
 
-- Title: HANDOVER: review leftovers log entry
-- Event: push · branch main · commit 80a2c11e
-- Started: 2026-12-08T18:16:22Z · updated: 2026-12-08T18:19:43Z
+- Title: Fix Parish Press source attribution and publication reliability
+- Event: push · branch main · commit f842e1f4
+- Started: 2026-12-08T20:27:27Z · updated: 2026-12-08T20:30:24Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48128191118
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48153973612
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48128191118) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48153973612) for details.
