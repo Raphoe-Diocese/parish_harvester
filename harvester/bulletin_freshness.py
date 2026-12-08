@@ -1071,9 +1071,7 @@ def masthead_issue_date(text: str, target: date) -> date | None:
     from .liturgical import liturgical_date_from_text
 
     lines = _nonempty_text_lines(text)
-    candidates = list(lines[:60])
-    candidates += [f"{a} {b}" for a, b in zip(lines[:59], lines[1:60])]
-    for line in candidates:
+    for line in lines[:60]:  # name and year must be on the same line
         flat = " ".join(line.split())
         if len(flat) > 160 or not _LITURGICAL_MASTHEAD_RE.search(flat):
             continue

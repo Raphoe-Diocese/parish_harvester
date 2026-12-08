@@ -3189,6 +3189,78 @@ def _is_site_furniture(href: str) -> bool:
     return bool(_SITE_FURNITURE_RE.search(urlparse(href).path or ""))
 
 
+_WRAPPER_TITLE_LINK_RE = re.compile(
+    r"<(?:div|span|section|figure)\b[^>]*?\btitle=\"(?P<title>[^\"]*)\"[^>]*>\s*"
+    r"<a\b[^>]*?\bhref=\"(?P<href>[^\"]+)\"",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def wrapper_title_links(html_text: str, base_url: str) -> list[tuple[str, str]]:
+    """(href, wrapper title) for each link whose *wrapping element* carries a title attribute.
+
+    Wix tiles look like ``<div id=comp-x title="Bulletin Website.jpg"><a href=.../_files/ugd/e92d66_<hash>.pdf>``:
+    the label is on the wrapper div, not on the link (St Mary's on the Hill, 08/12/2026).
+    """
+    out: list[tuple[str, str]] = []
+    for m in _WRAPPER_TITLE_LINK_RE.finditer(html_text or ""):
+        href = urljoin(base_url, html_lib.unescape(m.group("href")).strip())
+        out.append((href, html_lib.unescape(m.group("title")).strip()))
+    return out
+
+
+async def _try_http_wrapper_title_pdf(
+    start_url: str,
+    dest: Path,
+    *,
+    title_patterns: list[str],
+    href_patterns: list[str],
+    title_skip_patterns: list[str] | None = None,
+) -> tuple[str, str] | None:
+    """Plain-HTTP: the first link on the page whose wrapper title matches and href is a document.
+
+    No browser, no pinned hash: the hash changes each time the parish re-uploads, but the tile
+    keeps its title. The caller's freshness gate still reads the printed date.
+    """
+    got = await asyncio.to_thread(
+        _fetch_bytes_with_retries,
+        start_url,
+        max_attempts=_DROPFILES_HTTP_ATTEMPTS,
+        per_attempt_timeout_s=_DROPFILES_HTTP_PER_ATTEMPT_TIMEOUT_S,
+        total_budget_s=_DROPFILES_HTTP_LISTING_BUDGET_S,
+    )
+    if not got:
+        return None
+    page = got[0].decode("utf-8", errors="ignore")
+    wanted = [p.lower() for p in title_patterns if p]
+    skip = [p.lower() for p in (title_skip_patterns or []) if p]
+    hpats = [p.lower() for p in href_patterns if p]
+    for href, title in wrapper_title_links(page, start_url):
+        low_title, low_href = title.lower(), href.lower()
+        if wanted and not any(p in low_title for p in wanted):
+            continue
+        if any(p in low_title for p in skip):
+            continue
+        if hpats and not any(p in low_href for p in hpats):
+            continue
+        file_url = quote_http_url(href)
+        file_result = await asyncio.to_thread(
+            _fetch_bytes_with_retries,
+            file_url,
+            max_attempts=_DROPFILES_HTTP_ATTEMPTS,
+            per_attempt_timeout_s=_DROPFILES_HTTP_PER_ATTEMPT_TIMEOUT_S,
+            total_budget_s=_DROPFILES_HTTP_FILE_BUDGET_S,
+        )
+        if not file_result:
+            continue
+        body, headers = file_result
+        if _is_pdf_content(body):
+            dest.write_bytes(body)
+            print(f"   📄 wrapper-title picked {file_url} (title {title!r}, {len(body):,} bytes)", flush=True)
+            return file_url, "pdf"
+    return None
+
+
 async def _try_http_scrape_newest_pdf(
     listing_url: str,
     dest: Path,
@@ -6177,6 +6249,20 @@ async def replay_recipe(
             raise UnverifiedParishMediaError("No current bulletin from the verified parish archive")
         raise RecipeReplayError(
             f"Archive at {start_url} has no verified PDF headed {target_date}"
+        )
+
+    if site_type == "http_wrapper_title_pdf" and target_date is not None:
+        found = await _try_http_wrapper_title_pdf(
+            start_url,
+            dest,
+            title_patterns=[str(p) for p in (recipe.get("wrapper_title_patterns") or [])],
+            href_patterns=[str(p) for p in (recipe.get("href_patterns") or [])],
+            title_skip_patterns=[str(p) for p in (recipe.get("wrapper_title_skip_patterns") or [])],
+        )
+        if found:
+            return dest, found[1], found[0]
+        raise RecipeReplayError(
+            f"No link wrapped in an element titled {recipe.get('wrapper_title_patterns')} on {start_url}"
         )
 
     if site_type == "http_scrape_newest_pdf" and target_date is not None:
