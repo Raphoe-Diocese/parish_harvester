@@ -1,16 +1,18 @@
-# Run tests — run 48051319486
+# Run tests — run 48116712137
 
-- Title: fetch-check: eastwest proof pdftext for fixed Dublin recipes (2)
-- Event: push · branch main · commit b37d5afc
-- Started: 2026-12-08T11:36:00Z · updated: 2026-12-08T11:38:58Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48051319486
+- Title: fetch-check: north reviewer Ashbourne proof
+- Event: push · branch main · commit 9b1bb8e1
+- Started: 2026-12-08T17:18:40Z · updated: 2026-12-08T17:21:39Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48116712137
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48051319486) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48116712137) for details.
