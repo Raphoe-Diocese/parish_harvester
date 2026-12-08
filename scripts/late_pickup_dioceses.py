@@ -27,6 +27,10 @@ from harvester.report import _recipe_is_inactive  # noqa: E402
 LEDGER = REPO / "docs" / "discovery" / "batch-bulletin-probes.json"
 STATUS = REPO / "parishes" / "parish_status.json"
 RECIPES = REPO / "parishes" / "recipes"
+# Parishes whose recipe was fixed after the Sunday harvest, so the published copy is old or
+# withheld although the status row says ok (the scanner never flags those). One per line:
+# "<key> <target Sunday YYYY-MM-DD>  # why". Only counts for that week's target date.
+FORCE = REPO / "parishes" / "late_pickup_force.txt"
 # harvest.yml's diocese choices are "<folder>_diocese", except these two.
 NO_SUFFIX = {"cork_and_ross", "down_and_connor"}
 
@@ -43,6 +47,17 @@ def recipe_index() -> dict[str, tuple[str, dict]]:
         except (OSError, ValueError):
             continue
     return out
+
+
+def forced_keys(target: date, path: Path = FORCE) -> list[str]:
+    keys: list[str] = []
+    if not path.exists():
+        return keys
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.split("#", 1)[0].split()
+        if len(line) >= 2 and line[1] == target.isoformat() and line[0] not in keys:
+            keys.append(line[0])
+    return keys
 
 
 def late_pickups() -> tuple[str, list[dict]]:
@@ -77,6 +92,20 @@ def late_pickups() -> tuple[str, list[dict]]:
             "harvest_choice": harvest_choice(folder),
             "outcome_now": outcome or "missing",
             "url": url,
+        })
+    for key in forced_keys(target):
+        if key in seen or key not in recipes:
+            continue
+        folder, recipe = recipes[key]
+        if _recipe_is_inactive(recipe):
+            continue
+        seen.add(key)
+        rows.append({
+            "parish": key,
+            "diocese": folder,
+            "harvest_choice": harvest_choice(folder),
+            "outcome_now": (status.get(key) or {}).get("outcome") or "missing",
+            "url": "forced (parishes/late_pickup_force.txt)",
         })
     return target.isoformat(), rows
 
