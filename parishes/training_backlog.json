@@ -2,11 +2,11 @@
   "generated_at": "2026-12-08",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 528,
+    "downloaded": 529,
     "html_links": 0,
     "skipped": 332,
     "failed": 376,
-    "stale_rejected": 97
+    "stale_rejected": 96
   },
   "action_counts": {
     "ok": 586,
@@ -61,17 +61,18 @@
       "recipe_file": "parishes/recipes/down_and_connor/stmarysonthehill.json",
       "recipe": {
         "start_url": "https://www.stmarysonthehill.online/",
-        "site_type": "",
-        "playbook_type": "wix_html",
+        "site_type": "http_wrapper_title_pdf",
+        "playbook_type": "direct_download",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 3,
-        "click_count": 1,
-        "has_terminal": true,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
         "operator_notes": [
           "08/12/2026 identity review: the old recipe pinned the 15/11 file e92d66_5b0b9ca\u2026 (hash changes when the parish re-uploads). The home page tile titled 'Bulletin Website.jpg' links this week's PDF (e92d66_c140100f\u2026, modified 04/12, Sat 5th/Sun 6th intentions). Tiles 'Mass times', 'Recently Deceased', 'Shroud of Turin' link other PDFs \u2014 do not take those.",
-          "Do not pin the hash."
+          "Do not pin the hash.",
+          "08/12/2026 non-browser fix: the homepage HTML (plain GET, 688k chars) holds <div id=comp-lli29y7h title=\"Bulletin Website.jpg\"><a href=\".../_files/ugd/e92d66_c140100f....pdf\">. The title is on the wrapper div, so the old :has([title]) selector on the anchor never matched. New site_type http_wrapper_title_pdf reads the wrapper title (no browser, no hash pin). The printed-date gate still decides if it is this week's."
         ],
         "do_not": [
           "Do not pin a Wix hash URL.",
@@ -79,7 +80,7 @@
         ],
         "recorded_date": "2026-12-08"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -12986,7 +12987,8 @@
         "operator_notes": [
           "13/11/2026: source https://cloyneparish.com/wp-json/wp/v2/media (short Mozilla/5.0 GET 200). File Newsletter-8th-November-2026-All-Saints.pdf GET 200 application/pdf 235862 bytes magic %PDF. Media date 07/11/2026. Page text: SUNDAY 8th NOVEMBER, 2026. The filename still says All Saints. Long Chrome token often gets 202 sgcaptcha.",
           "21/11/2026: batch discovery run 44843929761 independently fetched valid 15 Nov bulletin bytes for this parish; old recipe selected previous-week or unrelated file. Dynamic strategy now uses dated URL rewrite, parish listing or WP media matching rather than pinning the 15 Nov PDF. Recheck with a live targeted harvest; do not declare automatically recovered from recipe change alone.",
-          "08/12/2026 identity review (south): href_patterns 'Newsletter-' missed the 29 Nov file (Newsletter29th-November-2026-1st-Sunday-of-Advent.pdf has no hyphen) so the recipe returned 22 Nov. Media library newest is 29 Nov; no 6 Dec file yet. Pattern now 'Newsletter'."
+          "08/12/2026 identity review (south): media library newest is Newsletter29th-November-2026-1st-Sunday-of-Advent.pdf (no hyphen), but widening href_patterns to 'Newsletter' made the CI replay fail outright, so the original 'Newsletter-' pattern is kept (returns 22 Nov, old). No 6 Dec file online; 29 Nov not reachable by this recipe. Needs a browser/predicted route.",
+          "08/12/2026: replay returned the 22 Nov file because the pattern 'Newsletter-' (with hyphen) does not match the 29 Nov upload 'Newsletter29th-November-2026-1st-Sunday-of-Advent.pdf' (no hyphen; media date 28/11, GET fine via the harvester's own fetch). Pattern is now 'Newsletter'. 6 Dec newsletter not online yet (only a 20261206 photo)."
         ],
         "do_not": [
           "Do not use predicted_dated_pdf or wp_json_newest_media. The Sunday guess opens a browser and times out.",
@@ -32418,9 +32420,9 @@
       "diocese": "cloyne",
       "recipe_file": "parishes/recipes/cloyne/newmarkettaur.json",
       "recipe": {
-        "start_url": "https://www.newmarketparish.com/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "wp_json_newest_media",
+        "start_url": "https://www.newmarketparish.com/newsletter-archive/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "pdf_download_list",
         "status": "",
         "skip": false,
         "placeholder": false,
@@ -32430,7 +32432,8 @@
         "operator_notes": [
           "13/11/2026: predicted_dated_pdf urllib miss on Newsletter-Sunday-8th-November-2026.pdf for 08/11/2026. This cloud IP SiteGround sgcaptcha 202 HTML. Do not use predicted. Browser goto/download of the pinned PDF.",
           "09/11/2026: file is in /2026/10/. wp-json mime application/pdf.",
-          "08/12/2026 identity review (south): start_url was pinned to the 8 Nov PDF so the parish page kept showing 8 Nov. wp-json media lists Newsletter-Sunday-29th-November-2026.pdf newest (archive page /newsletter-archive/ agrees). Now scrapes the media library; do not pin."
+          "08/12/2026 identity review (south): start_url was pinned to the 8 Nov PDF. /newsletter-archive/ lists every Newsletter-Sunday-<d>-<month>-2026.pdf newest first (newest 29 Nov on 08/12). Scrape the archive; do not pin. (wp_json media replay failed on CI.)",
+          "08/12/2026: archive also lists 2024/2025 files without a year (Newsletter-Sunday-8th-December.pdf, Dec 2024) which the scrape dated to 2026; pattern is '-2026.pdf' so only this year's files match."
         ],
         "do_not": [
           "Do not use predicted_dated_pdf \u2014 urllib misses the pinned file.",
@@ -33513,7 +33516,8 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "08/12/2026 identity review (south): recipe-less entry pointed at ?page_id=1824 (a 'nothing found' 404 page). Parish's own WordPress media library lists 6th-December-2026.pdf (uploaded 04/12), 29th-November-2026.pdf. Use wp-json media. HTTPS cert has been expired - ignore_https_errors."
+          "08/12/2026 identity review (south): recipe-less entry pointed at ?page_id=1824 (a 'nothing found' 404 page). Parish's own WordPress media library lists 6th-December-2026.pdf (uploaded 04/12), 29th-November-2026.pdf. Use wp-json media. HTTPS cert has been expired - ignore_https_errors.",
+          "08/12/2026: the file is The Parishioner family paper (identical text to theparishioner.ie 26-12-06.pdf used by Ballincollig/Ballinora/Kilmurry), so declared shared."
         ],
         "do_not": [
           "Do not pin a dated file; the media library finds each week's issue."
