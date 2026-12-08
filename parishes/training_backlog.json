@@ -2,18 +2,20 @@
   "generated_at": "2026-12-08",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 527,
+    "downloaded": 526,
     "html_links": 0,
     "skipped": 332,
-    "failed": 382,
-    "stale_rejected": 92
+    "failed": 383,
+    "stale_rejected": 92,
+    "future_dated_rejected": 1
   },
   "action_counts": {
-    "ok": 580,
+    "ok": 579,
     "skip": 708,
     "investigate": 28,
     "retrain_image": 1,
     "mark_inactive": 11,
+    "verify_autofix": 1,
     "retrain": 1
   },
   "parishes": [
@@ -33943,9 +33945,9 @@
       },
       "has_extension_diagnosis": true,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"; headful fallback: Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"",
+      "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/?page_id=98\nCall log:\n  - navigating to \"https://stmarysportglenone.org/?page_id=98\", waiting until \"domcontentloaded\"\n; headful fallback: Reci",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"; headful fallback: Recipe replay failed: APIRequestContext"
+      "suggested_reason": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/?page_id=98\nCall log:\n  - navigating to \"https://stmarysportgle"
     },
     {
       "parish_key": "portaferryparish",
@@ -36226,10 +36228,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: Page.goto: Timeout 90000ms exceeded.\nCall log:\n  - navigating to \"https://www.saintmalachysparish.com/\", waiting until \"domcontentloaded\"\n",
+      "suggested_action": "verify_autofix",
+      "suggested_reason": "retry after recipe autofix"
     },
     {
       "parish_key": "sallins",
