@@ -2720,6 +2720,15 @@ _MONTH_WORD_RE = re.compile(
 )
 
 
+def _liturgical_year_hint(blob: str, default_year: int) -> int:
+    """A year written in the file name ("2nd-sunday-advent-b-2026.pdf") beats the /uploads/YYYY/ folder."""
+    name = unquote(urlparse(blob).path.rsplit("/", 1)[-1]) if "/" in blob else blob
+    m = re.search(r"(?<!\d)(20\d\d)(?!\d)", name)
+    if m:
+        return int(m.group(1))
+    return year_hint_from_upload_url(blob, default_year)
+
+
 def _http_scrape_item_date(text: str, target_date: date) -> date | None:
     """Date from a URL or listing-page label. Empty text is a miss."""
     from .bulletin_freshness import extract_bulletin_date
@@ -2764,7 +2773,7 @@ def _http_scrape_item_date(text: str, target_date: date) -> date | None:
     found = (
         extract_date_from_string(blob)
         or liturgical_date_from_text(
-            blob, year_hint_from_upload_url(blob, target_date.year)
+            blob, _liturgical_year_hint(blob, target_date.year)
         )
         or extract_bulletin_date(blob)
         or yearless_slug_date(blob, target_date.year, near=target_date)

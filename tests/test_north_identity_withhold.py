@@ -56,3 +56,10 @@ def test_ashbourne_liturgical_file_names_are_dated():
     base = "https://ashbourneparish.ie/wp-content/uploads/2025/08/"
     assert extract_bulletin_date(base + "2nd-sunday-advent-b-2026.pdf") == date(2026, 12, 6)
     assert extract_bulletin_date(base + "1st-sunday-advent-b-2026.pdf") == date(2026, 11, 29)
+
+
+def test_ashbourne_scrape_date_uses_year_in_file_name():
+    from datetime import date
+    from harvester.replay import _http_scrape_item_date
+    url = "https://ashbourneparish.ie/wp-content/uploads/2025/08/2nd-sunday-advent-b-2026.pdf"
+    assert _http_scrape_item_date(url, date(2026, 12, 6)) == date(2026, 12, 6)
