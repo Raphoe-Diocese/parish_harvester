@@ -2634,6 +2634,11 @@ def improve_pages(site: Path, status: dict) -> int:
     parishes = status.get("parishes") or {}
     changed = 0
     for page in site.glob("parishes/*/*.html"):
+        text = page.read_text(encoding="utf-8", errors="replace")
+        # A compatibility redirect owns its title and canonical URL. Looking
+        # up an old slug can pick a different parish with the same name.
+        if re.search(r"""<meta\b[^>]*\bhttp-equiv\s*=\s*(['"])refresh\1""", text, re.I):
+            continue
         stem = page.stem
         is_text = stem.endswith("-ocr")
         is_pdf = stem.endswith("-pdf")
@@ -2653,7 +2658,6 @@ def improve_pages(site: Path, status: dict) -> int:
             "Read the PDF or the searchable text."
         )
         url = f"{BASE}/{page.relative_to(site).as_posix()}"
-        text = page.read_text(encoding="utf-8", errors="replace")
         new = _set_head(text, title, description, url)
         if not is_pdf:
             new = _add_share(new)

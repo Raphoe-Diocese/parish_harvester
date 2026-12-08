@@ -85,6 +85,21 @@ def test_titles_descriptions_and_share(tmp_path):
     assert (site / "parishes" / "achonry" / "ballyroan.html").read_text().count("/assets/share.js") == 1
 
 
+def test_old_dromore_redirect_keeps_its_local_title(tmp_path):
+    folder = tmp_path / "parishes" / "dromore"
+    folder.mkdir(parents=True)
+    old = folder / "dromore.html"
+    redirect = (
+        '<html><head><title>Dromore parish, County Down | Parish Press</title>'
+        '<meta http-equiv="refresh" content="0; url=/parishes/dromore/dromoreparish.html">'
+        '<link rel="canonical" href="/parishes/dromore/dromoreparish.html">'
+        '</head><body>County Down</body></html>'
+    )
+    old.write_text(redirect)
+    mod.improve_pages(tmp_path, {"parishes": {"dromore": {"display_name": "Dromore", "diocese": "Clogher"}}})
+    assert old.read_text() == redirect
+
+
 def test_harvest_week_used_when_no_printed_date():
     assert mod._date_uk({"last_pdf_week": "2026-11-29"}) == "29/11/2026"
     assert mod._date_uk({}) == ""
