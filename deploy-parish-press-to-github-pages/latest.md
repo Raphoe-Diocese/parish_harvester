@@ -1,18 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 48124202476
+# Deploy Parish Press to GitHub Pages — run 48153974100
 
-- Title: Christmas 2026 dublin: Arklow schedule from 29/11 issue (from_issue)
-- Event: push · branch main · commit f6b05a68
-- Started: 2026-12-08T17:56:14Z · updated: 2026-12-08T18:01:48Z
+- Title: Fix Parish Press source attribution and publication reliability
+- Event: push · branch main · commit f842e1f4
+- Started: 2026-12-08T20:27:27Z · updated: 2026-12-08T20:30:18Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48124202476
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48153974100
 
 ## Jobs
 
 - gate: success
 - deploy: success
 
-## Warnings and errors (6)
+## Warnings and errors (10)
 
-- warning: 6
+- warning: 10
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48124202476) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48153974100) for details.
