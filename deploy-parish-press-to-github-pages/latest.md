@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48181924090
+# Deploy Parish Press to GitHub Pages — run 48182551289
 
-- Title: Publish verified parish sources, separate Christmas schedules, and ma…
-- Event: push · branch main · commit 6acd8b2f
-- Started: 2026-12-08T22:58:10Z · updated: 2026-12-08T23:00:50Z
+- Title: Publish the verified Dromahair original link on its holding page
+- Event: push · branch main · commit 5afc435d
+- Started: 2026-12-08T23:01:52Z · updated: 2026-12-08T23:05:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181924090
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182551289
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181924090) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182551289) for details.
