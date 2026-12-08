@@ -70,6 +70,10 @@ def audit_christmas(entries: dict, today: date) -> tuple[list[dict], dict]:
         for e in plist:
             for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
                 for line, src in zip(e["times"][day], e["time_sources"][day], strict=True):
+                    if e.get("curated"):  # validated by check_christmas_curated.py instead
+                        rows.setdefault(slug, []).append({"parish": e["name"], "key": e["key"], "date_uk": e["date_uk"],
+                                                          "day": label, "line": line, "source": src, "flags": []})
+                        continue
                     flags = _clock_flags(line, src)
                     if not src:
                         flags.append("no source snippet")

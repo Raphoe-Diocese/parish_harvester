@@ -1457,8 +1457,19 @@ def _cur_sort(svc: dict) -> tuple:
     return (svc.get("time_24") or "99:99", (svc.get("church") or "").lower())
 
 
-def curated_entry_parts(cur: dict, cite) -> dict:
+def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "") -> dict:
     """times/time_urls/time_sources/items/extra for one curated parish (curated data only)."""
+    main = f"/parishes/{folder}/{key}.html"
+
+    def link(svc: dict) -> str:
+        if svc.get("pdf_verified") and isinstance(svc.get("pdf_page"), int):
+            return f"/parishes/{folder}/{key}.pdf#page={svc['pdf_page']}"
+        url = cite(svc.get("source") or "", "")
+        if url.split("#")[0].split("?")[0].endswith("-ocr.html"):  # never the standalone OCR page
+            q = f"?find={quote(svc['source'], safe='')}" if svc.get("source") else ""
+            return f"{main}{q}#panel-ocr"
+        return url
+
     times: dict[str, list[str]] = {"eve": [], "day": []}
     urls: dict[str, list[str]] = {"eve": [], "day": []}
     sources: dict[str, list[str]] = {"eve": [], "day": []}
@@ -1466,12 +1477,12 @@ def curated_entry_parts(cur: dict, cite) -> dict:
     item_urls: list[str] = []
     extra: list[tuple[str, str, str]] = []  # (heading, line, url)
     for svc in sorted(cur.get("services") or [], key=lambda s: (s.get("date") or "", *_cur_sort(s))):
-        line, url = _cur_line(svc), cite(svc.get("source") or "", "")
-        key = next((k for lbl, k in _CUR_DAYS if svc.get("day") == lbl), None)
-        if key:
-            times[key].append(line)
-            urls[key].append(url)
-            sources[key].append(svc.get("source") or "")
+        line, url = _cur_line(svc), link(svc)
+        dk = next((k for lbl, k in _CUR_DAYS if svc.get("day") == lbl), None)
+        if dk:
+            times[dk].append(line)
+            urls[dk].append(url)
+            sources[dk].append(svc.get("source") or svc.get("pdf_quote") or "")
         else:
             label = svc.get("day") if svc.get("day") != "other" else _cur_date(svc)
             items.append(("cservice", f"{label}: {line}"))
@@ -1481,7 +1492,7 @@ def curated_entry_parts(cur: dict, cite) -> dict:
     for svc in conf:
         line = f"Confessions, {_cur_date(svc)}: {_cur_line(svc)}"
         items.append(("cconf", line))
-        item_urls.append(cite(svc.get("source") or "", ""))
+        item_urls.append(link(svc))
         extra.append(("Confessions", line, item_urls[-1]))
     return {"times": times, "time_urls": urls, "time_sources": sources, "items": items,
             "item_urls": item_urls, "extra": extra}
@@ -1522,10 +1533,11 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
         if cur is not None:  # curated data replaces the regex output for this parish
             if cur.get("status") == "none-printed":
                 continue
-            ocr_href, cite = (f"/parishes/{folder}/{key}-ocr.html", lambda line, day="": f"/parishes/{folder}/{key}-ocr.html")
+            ocr_href, cite = (f"/parishes/{folder}/{key}.html", lambda line, day="": f"/parishes/{folder}/{key}.html")
             if link:
-                ocr_href, cite = _citation_source(ocr_page, page_html)
-            parts = curated_entry_parts(cur, cite)
+                _, cite = _citation_source(ocr_page, page_html)
+                ocr_href = f"/parishes/{folder}/{key}.html"
+            parts = curated_entry_parts(cur, cite, folder, key)
             if not (any(parts["times"].values()) or parts["items"]):
                 continue
             slug_for[diocese] = slug

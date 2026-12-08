@@ -72,10 +72,55 @@ def newsletter_text(site: Path, folder: str, key: str) -> str | None:
     return None
 
 
-def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen: set) -> None:
+def _pdf_pages(site: Path, folder: str, key: str):
+    """(page_count, fitz_doc) or (None, None) when the PDF is missing/unreadable."""
+    p = site / "parishes" / folder / f"{key}.pdf"
+    if not p.is_file():
+        return None, None
+    try:
+        import fitz  # PyMuPDF
+        doc = fitz.open(p)
+        return doc.page_count, doc
+    except Exception:  # noqa: BLE001
+        return None, None
+
+
+def _check_pdf_item(svc: dict, where: str, pdf, errs: list[str], warns: list[str]) -> None:
+    n, doc = pdf
+    pg, q = svc.get("pdf_page"), svc.get("pdf_quote")
+    if not isinstance(pg, int) or isinstance(pg, bool) or pg < 1:
+        errs.append(f"{where}: pdf_verified needs pdf_page (1-based integer)")
+        return
+    if not isinstance(q, str) or not q.strip():
+        errs.append(f"{where}: pdf_verified needs a non-empty pdf_quote")
+        return
+    if n is None:
+        errs.append(f"{where}: pdf_verified but the parish PDF is missing/unreadable")
+        return
+    if pg > n:
+        errs.append(f"{where}: pdf_page {pg} beyond the PDF's {n} pages")
+        return
+    if not _time_in(svc["time"], q.lower()) and re.sub(r"\D", "", svc["time"]) not in re.sub(r"\D", "", q):
+        errs.append(f"{where}: time {svc['time']!r} not in pdf_quote")
+    if svc["church"].strip() and fold(svc["church"]) not in fold(q):
+        errs.append(f"{where}: church {svc['church']!r} not in pdf_quote")
+    try:
+        ptxt = fold(doc[pg - 1].get_text())
+    except Exception:  # noqa: BLE001
+        ptxt = ""
+    if len(ptxt) < 40:
+        warns.append(f"{where}: PDF page {pg} has no text layer (image-only); pdf_quote not machine-checked")
+    elif fold(q) not in ptxt:
+        warns.append(f"{where}: pdf_quote not found in PDF page {pg} text (soft check)")
+
+
+def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen: set,
+                   pdf=(None, None), warns: list[str] | None = None) -> None:
+    warns = [] if warns is None else warns
     if not isinstance(svc, dict):
         errs.append(f"{where}: not an object")
         return
+    pdfv = svc.get("pdf_verified") is True
     for f in ("day", "date", "time", "time_24", "church", "kind", "source"):
         if not isinstance(svc.get(f), str):
             errs.append(f"{where}: missing/non-string '{f}'")
@@ -95,21 +140,30 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
     if svc["kind"] not in (CONF_KINDS if conf else KINDS):
         errs.append(f"{where}: bad kind {svc['kind']!r}")
     src = svc["source"]
-    if not src.strip():
-        errs.append(f"{where}: empty source")
-        return
-    if len(src) > 300:
-        errs.append(f"{where}: source longer than 300 chars")
     ident = (svc["date"], svc["time_24"], fold(svc["church"]), svc["kind"], conf)
     if ident in seen:
         errs.append(f"{where}: duplicate of an identical service")
     seen.add(ident)
+    if pdfv:
+        _check_pdf_item(svc, where, pdf, errs, warns)
+        if not src.strip():
+            return
+    elif not src.strip():
+        errs.append(f"{where}: empty source")
+        return
+    if len(src) > 300:
+        errs.append(f"{where}: source longer than 300 chars")
     if text is None:
         return
     fsrc, ftext = fold(src), fold(text)
     at = ftext.find(fsrc) if fsrc else -1
+    if at < 0 and pdfv:
+        warns.append(f"{where}: source quote not found in OCR text (pdf_quote used instead)")
+        return
     if at < 0:
         errs.append(f"{where}: source quote not found in the newsletter text: {src[:80]!r}")
+        return
+    if pdfv:
         return
     if not _time_in(svc["time"], src.lower()):
         # search around the quote, in compact space then raw text
@@ -124,7 +178,8 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
 
 def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None = None) -> tuple[list[str], dict]:
     errs: list[str] = []
-    stats = {"parishes": 0, "services": 0, "confessions": 0, "held": 0}
+    warns: list[str] = []
+    stats = {"parishes": 0, "services": 0, "confessions": 0, "held": 0, "warnings": warns}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
@@ -147,7 +202,9 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
         if text is None:
             errs.append(f"{w}: no published newsletter text (docs/parishes/{folder}/{key}-ocr.html) - unknown parish key?")
         nd = p.get("newsletter_date")
-        if not isinstance(nd, str) or not _ISO.fullmatch(nd):
+        if nd is None and p.get("status") == "none-printed":
+            pass  # no newsletter date needed when nothing is printed
+        elif not isinstance(nd, str) or not _ISO.fullmatch(nd):
             errs.append(f"{w}: newsletter_date must be YYYY-MM-DD")
         else:
             try:
@@ -171,10 +228,13 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
         if st == "complete" and not services:
             errs.append(f"{w}: status complete but no services")
         seen: set = set()
+        pdf = None
+        if any(isinstance(x, dict) and x.get("pdf_verified") for x in services + confs):
+            pdf = _pdf_pages(site, folder, key)
         for i, svc in enumerate(services):
-            _check_service(svc, f"{w} services[{i}]", False, text, errs, seen)
+            _check_service(svc, f"{w} services[{i}]", False, text, errs, seen, pdf or (None, None), warns)
         for i, svc in enumerate(confs):
-            _check_service(svc, f"{w} confessions[{i}]", True, text, errs, seen)
+            _check_service(svc, f"{w} confessions[{i}]", True, text, errs, seen, pdf or (None, None), warns)
         for i, h in enumerate(held):
             if not (isinstance(h, dict) and isinstance(h.get("reason"), str) and isinstance(h.get("source"), str)):
                 errs.append(f"{w} held[{i}]: needs string 'reason' and 'source'")
@@ -203,6 +263,7 @@ def report(errors: dict[str, list[str]], stats: dict[str, dict]) -> str:
         lines.append(f"  {folder:32} parishes {s['parishes']:3} services {s['services']:3} confessions "
                      f"{s['confessions']:3} held {s['held']:3} | {'OK' if not e else f'{len(e)} ERROR(S)'}")
         lines += [f"      ERROR {m}" for m in e]
+        lines += [f"      WARN  {m}" for m in s.get("warnings", [])]
     if not errors:
         lines.append("  (no curated files found)")
     n = sum(len(e) for e in errors.values())

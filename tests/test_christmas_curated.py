@@ -139,3 +139,42 @@ def test_pages_render_curated(tmp_path, monkeypatch):
 def test_all_curated_files_in_repo_validate():
     errors, stats = cc.check_all(ROOT / "parishes" / "christmas_2026", ROOT / "docs", date.today())
     assert not any(errors.values()), cc.report(errors, stats)
+
+
+def _pdf(site, pages=2, text="Christmas Eve Cill Chartha Church 7.30pm Mass " * 3):
+    import fitz
+    doc = fitz.open()
+    for _ in range(pages):
+        doc.new_page().insert_text((72, 72), text)
+    doc.save(site / "parishes" / "achonry" / "ballyroan.pdf")
+
+
+def _pdf_item(**kw):
+    return _svc(source="", pdf_verified=True, pdf_page=2, church="Cill Chartha Church", time="7.30pm",
+                time_24="19:30", kind="Mass", pdf_quote="Cill Chartha Church 7.30pm Mass", **kw)
+
+
+def test_pdf_verified_item_ok_and_links_to_pdf(tmp_path):
+    p = _good(); p["services"].append(_pdf_item())
+    site, cur = _setup(tmp_path, p)
+    _pdf(site)
+    errs, stats = cc.check_file(cur / "achonry.json", site, TODAY)
+    assert errs == [], errs
+    data = es.christmas_entries(site, _status(), TODAY, link=True, curated_dir=cur)
+    e = data["by_diocese"]["Achonry"][0]
+    assert "/parishes/achonry/ballyroan.pdf#page=2" in e["time_urls"]["eve"]
+    assert all("-ocr.html" not in u for u in e["time_urls"]["eve"] + e["time_urls"]["day"] + e["item_urls"])
+
+
+@pytest.mark.parametrize("mut,frag", [
+    (lambda i: i.update(pdf_page=9), "beyond"),
+    (lambda i: i.update(pdf_quote="Cill Chartha Church Mass"), "time"),
+    (lambda i: i.update(pdf_quote="Church 7.30pm Mass"), "church"),
+])
+def test_pdf_verified_errors(tmp_path, mut, frag):
+    it = _pdf_item(); mut(it)
+    p = _good(); p["services"].append(it)
+    site, cur = _setup(tmp_path, p)
+    _pdf(site)
+    errs, _ = cc.check_file(cur / "achonry.json", site, TODAY)
+    assert any(frag in e for e in errs), errs
