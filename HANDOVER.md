@@ -410,6 +410,14 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 08/12/2026, 22:42 UTC — Dromore direct source and OCR publication blocker
+
+- Dromore’s 6 December original from St Colman’s (also names All Saints, Ballela) was verified again, SHA-256 `ea9cebc7a018be5f82eb69bf31d7385c653f20e430f3ffc773895e7def6e3497`. `64a4ff5` adds a committed HTML redirect for the old County Down bookmark plus a direct, explicitly rolling parish-original PDF link on the holding page only. [Pages run 48176947116](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48176947116) is processing. Do not call either live until checked. This does not certify that the newsletter is in the diocesan PDF or searchable. [Late pickup 48165647767](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48165647767) is queued behind another pickup; a parish-only recipe test does not publish a diocesan edition.
+- The regenerated Ballycastle and Bagenalstown OCR is already correct in the repository. [Pages run 48172050234](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48172050234) stopped at the Christmas-source gate, so the public pages still have old text. Address only the 19 failing citation rows across Cookstown, Antrim, Ballymoney, Bray Holy Redeemer, Beaumont, Crossmolina and Milford; use the original and a shorter matching quote, or withhold an unproven entry. This work is underway. Never disable the gate or repeat the all-diocese OCR rebuild to fix this.
+- Down & Connor and Kilmore OCR receipts genuinely refer to different PDF/page-index pairs from the public PDFs. Rebuild only against the exact verified public pairs, or a newer complete validated harvest; never renew a receipt on mismatched text. Achonry’s current source hashes match its repository receipt; test that set through final deployment before spending time on OCR again.
+- Full CI failures on Ardara’s two parish-page fixtures came from turning “Sunday mass at 10am” into a heading plus the time, not from missing text. Preserve each schedule line as a unit. Record live checks and blockers in [REVIEW_FINDINGS.md](docs/REVIEW_FINDINGS.md).
+
+
 ### 08/12/2026, 22:02 UTC — Parish Press fixes and verification handoff
 
 Keep [REVIEW_FINDINGS.md](docs/REVIEW_FINDINGS.md) current (80 open, 86 checked at this checkpoint). It is the evidence and closure ledger; this handover tells the next agent what to pick up. Check current main and the live site first. Don't redo a committed fix or requeue a running job. Tick a row only after the public page matches the parish's original.
