@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48171152419
+# Deploy Parish Press to GitHub Pages — run 48171583750
 
-- Title: Publish homepage notice and mobile header
-- Event: push · branch main · commit 69dc798c
-- Started: 2026-12-08T21:58:24Z · updated: 2026-12-08T22:01:35Z
+- Title: Publish the old Dromore bookmark redirect
+- Event: push · branch main · commit 3ae76515
+- Started: 2026-12-08T22:00:45Z · updated: 2026-12-08T22:06:49Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171152419
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171583750
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171152419) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171583750) for details.
