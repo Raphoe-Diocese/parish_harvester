@@ -275,7 +275,10 @@ def extract_bulletin_date(url_or_text: str) -> date | None:
                 return prefer_upload_folder_year(text, filename_date)
             from .liturgical import liturgical_date_from_text
 
-            liturgical = liturgical_date_from_text(basename, folder_year)
+            name_year = re.search(r"(?<!\d)(20\d\d)(?!\d)", basename)
+            liturgical = liturgical_date_from_text(
+                basename, int(name_year.group(1)) if name_year else folder_year
+            )
             if liturgical:
                 return liturgical
             # Yearless "Dromod-1st-November-Newsletter.pdf" under /uploads/2026/10/

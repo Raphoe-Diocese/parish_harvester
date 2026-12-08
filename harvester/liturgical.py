@@ -234,6 +234,8 @@ def liturgical_date_from_text(text: str, year: int) -> date | None:
     needle = normalize_liturgical_phrase(basename)
     if len(needle) < 8:
         return None
+    # "2nd-sunday-advent-b-2026" (Ashbourne) drops the "of".
+    needle = re.sub(r"\bsunday (advent|lent|easter)\b", r"sunday of \1", needle)
 
     compact_ot = re.search(
         r"\b(\d{1,2})(?:st|nd|rd|th)? sunday(?: in)?(?: ordinary time| ot)\b",

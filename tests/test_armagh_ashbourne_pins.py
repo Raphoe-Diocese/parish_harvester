@@ -45,7 +45,7 @@ class ArmaghAshbournePinTests(unittest.TestCase):
                 encoding="utf-8-sig"
             )
         )
-        self.assertEqual(recipe["site_type"], "archive_pdf_with_printed_date")
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
         self.assertTrue(recipe["start_url"].endswith("/newsletters/"))
         self.assertFalse(recipe["start_url"].lower().endswith(".pdf"))
         self.assertTrue(all(step.get("action") != "download" for step in recipe["steps"]))
