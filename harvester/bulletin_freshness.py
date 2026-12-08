@@ -1374,6 +1374,16 @@ def pdf_body_heading_verdict(
     # 07/12/2026 Dunboyne: a "13 February 2027" event heading was the newest
     # date, so the 06/12 paper was refused as next year's. A heading weeks
     # after the harvest Sunday is a notice, not the issue date.
+    # 08/12/2026 Cherry Orchard: masthead "6th November 2026, Second Sunday of Advent" (month
+    # typo) read as 06/11. The liturgical Sunday in the masthead names the real week.
+    masthead = masthead_issue_date(text, target)
+    if masthead is not None:
+        return FreshnessVerdict(
+            status="fresh",
+            extracted_date=masthead,
+            reason="masthead_liturgical_sunday",
+            days_from_target=(masthead - target).days,
+        )
     dates = [d for d in heading_dates_in_text(text) if d <= target + timedelta(days=14)]
     if dates:
         newest = max(dates)

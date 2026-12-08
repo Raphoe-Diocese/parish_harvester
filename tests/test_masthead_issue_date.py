@@ -21,3 +21,17 @@ def test_old_masthead_is_still_old():
     old = "Sunday 29th Nov 2026 Winning Numbers\n29th November 2026, First Sunday of Advent\n"
     assert masthead_issue_date(old, T) is None
     assert text_date_before_harvest_week(old, T) == date(2026, 11, 29)
+
+
+def test_body_heading_verdict_is_fresh_for_masthead(tmp_path):
+    from harvester.bulletin_freshness import pdf_body_heading_verdict
+    from reportlab.pdfgen import canvas
+    pdf = tmp_path / "c.pdf"
+    c = canvas.Canvas(str(pdf))
+    y = 800
+    for line in CHERRY.splitlines():
+        c.drawString(40, y, line)
+        y -= 20
+    c.save()
+    v = pdf_body_heading_verdict(pdf, T)
+    assert v is not None and v.status == "fresh" and v.extracted_date == T
