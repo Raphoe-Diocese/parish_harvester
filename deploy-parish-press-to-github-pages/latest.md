@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48170716398
+# Deploy Parish Press to GitHub Pages — run 48171152419
 
-- Title: Tell readers Parish Press is a work in progress
-- Event: push · branch main · commit 2b9323ae
-- Started: 2026-12-08T21:55:59Z · updated: 2026-12-08T21:58:32Z
+- Title: Publish homepage notice and mobile header
+- Event: push · branch main · commit 69dc798c
+- Started: 2026-12-08T21:58:24Z · updated: 2026-12-08T22:01:35Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48170716398
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171152419
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48170716398) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48171152419) for details.
