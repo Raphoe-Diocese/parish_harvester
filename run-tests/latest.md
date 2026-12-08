@@ -1,10 +1,10 @@
-# Run tests — run 48118092457
+# Run tests — run 48118117637
 
-- Title: Christmas: curated data pipeline (parishes/christmas_2026), validator…
-- Event: push · branch main · commit 4796bc57
-- Started: 2026-12-08T17:25:25Z · updated: 2026-12-08T17:25:36Z
+- Title: Christmas 2026 curated: fixes killala/elphin/achonry
+- Event: push · branch main · commit 2420d033
+- Started: 2026-12-08T17:25:32Z · updated: 2026-12-08T17:25:53Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118092457
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118117637
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118092457) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118117637) for details.
