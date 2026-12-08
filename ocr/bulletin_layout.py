@@ -183,6 +183,10 @@ def split_heading_prefix(plain: str) -> tuple[str | None, str]:
         return None, text
     head = match.group(0).strip()
     rest = text[match.end() :].lstrip(" \t")
+    # "Sunday Mass at 10am" is one schedule line, not a heading and a
+    # separate venue/time fragment. Keep explicit "Sunday Mass:" headings.
+    if re.search(r"\bmass(?:es)?$", head, re.I) and re.match(r"at\s+\d", rest, re.I):
+        return None, text
     # Keep "Cuimhneacháin báis & bás le gairid" as one heading.
     paired = re.match(
         r"^(?:[&/|]\s*)+"
