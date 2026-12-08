@@ -1001,8 +1001,9 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
   <main class=\"content\">
     <div class=\"intro pp-welcome\">
       <h1>Welcome to Parish Press</h1>
+      <p><strong>Parish Press is still a work in progress.</strong> We’re adding more parish newsletters and improving the searchable text. Some newsletters may be missing or out of date, and the searchable text and listings can contain errors. Please check the original parish newsletter for Mass and confession times and event details. If it’s not here, check with the parish directly.</p>
       <p>Every Sunday, Parish Press gathers the parish newsletters from across Ireland&#39;s 26 dioceses and puts them in one place, free to read.</p>
-      <p><a href=\"#\" data-pp-find><strong>Find your parish</strong></a> to see this week&#39;s newsletter: Mass times, notices, baptisms, anniversaries and parish news. Every newsletter also has a <strong>text version</strong> you can search and read easily on a phone.</p>
+      <p><a href=\"#\" data-pp-find><strong>Find your parish</strong></a> to see this week&#39;s newsletter: Mass times, notices, baptisms, anniversaries and parish news. Where available, you can also read a <strong>searchable text version</strong> on your phone.</p>
       <p>Each diocese page shows <strong>all its parishes together</strong>, with <a href=\"/events/\"><strong>What&#39;s on</strong></a> (fairs, concerts, coffee mornings and more) and, in season, <strong>Christmas and Easter times</strong>. You can also get a <a href=\"#\" data-pp-find><strong>reminder email every Sunday evening</strong></a> when your diocese&#39;s newsletters are ready.</p>
       <p>Ideal for parishioners, visitors, and family at home or abroad who want to keep in touch with home.</p>
       <p class=\"pp-welcome-note\"><em>Parish office? Email your weekly newsletter to <a href=\"mailto:bulletins@parishpress.ie\">bulletins@parishpress.ie</a> and it will appear automatically every Sunday.</em></p>
