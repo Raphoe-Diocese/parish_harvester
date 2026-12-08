@@ -1,0 +1,75 @@
+# Identity review: south dioceses (08/12/2026)
+
+diocese · parish · verdict · action · proof run id (fetch-check run)
+
+- kerry · Baile an Fheirtearaigh · verified OK (right parish, 5-7 Dec) · none (Fossa: replay now returns the 5/6 Dec file, the published copy was a June file) · 48045689977
+- kerry · Ballydonoghue · verified OK (right parish, 5-7 Dec) · none (Fossa: replay now returns the 5/6 Dec file, the published copy was a June file) · 48045689977
+- kerry · Cahersiveen · verified OK (right parish, 5-7 Dec) · none (Fossa: replay now returns the 5/6 Dec file, the published copy was a June file) · 48045689977
+- kerry · Causeway/Ballyduff · verified OK (right parish, 5-7 Dec) · none (Fossa: replay now returns the 5/6 Dec file, the published copy was a June file) · 48045689977
+- kerry · Duagh · verified OK (right parish, 5-7 Dec) · none (Fossa: replay now returns the 5/6 Dec file, the published copy was a June file) · 48045689977
+- kerry · Fossa · verified OK (right parish, 5-7 Dec) · none (Fossa: replay now returns the 5/6 Dec file, the published copy was a June file) · 48045689977
+- kerry · Glenbeigh · verified OK (right parish, 5-7 Dec) · none (Fossa: replay now returns the 5/6 Dec file, the published copy was a June file) · 48045689977
+- kerry · Glenflesk · verified OK (right parish, 5-7 Dec) · none (Fossa: replay now returns the 5/6 Dec file, the published copy was a June file) · 48045689977
+- kerry · Killorglin · verified OK (right parish, 5-7 Dec) · none (Fossa: replay now returns the 5/6 Dec file, the published copy was a June file) · 48045689977
+- kerry · Our Lady & St Brendan's Tralee · verified OK (right parish, 5-7 Dec) · none (Fossa: replay now returns the 5/6 Dec file, the published copy was a June file) · 48045689977
+- kerry · Killarney · verified OK after fix (was Holy Week 2025 PDF) · recipe already scrapes /parish-newsletter/; replay returns Newsletter-December-7th-2026.pdf (Mass intentions 7-13 Dec) · 48045689977
+- kerry · Kilgarvan · verified OK (own 5 Dec issue); withhold over-reached · Beaufort-copy signature no longer matches text containing "KILGARVAN PARISH, CHURCH OF ST. PATRICK" (scripts/withhold_misfiled_kerry.py + test); the Beaufort copy still matches · 48118736450
+- kerry · Listowel · verified OK (own 6 Dec docx, no Milltown text) · recipe correct; docx text checked (listowel@dioceseofkerry.ie, 0 Milltown). Page shows "no newsletter" because the committed copy is the old Milltown file; rebuilds on next harvest/late pickup · 48046505759 / docxtext 48117672280
+- kerry · Adrigole · no current newsletter online (Milltown copy quarantined) · recipe returns an old file (June-Nov) or nothing; date gate / holding page. Parish card has no 6 Dec file · 48046505759 / 48046925174
+- kerry · Ballylongford · no current newsletter online (Milltown copy quarantined) · recipe returns an old file (June-Nov) or nothing; date gate / holding page. Parish card has no 6 Dec file · 48046505759 / 48046925174
+- kerry · Ballymacelligott · no current newsletter online (Milltown copy quarantined) · recipe returns an old file (June-Nov) or nothing; date gate / holding page. Parish card has no 6 Dec file · 48046505759 / 48046925174
+- kerry · Brosna · no current newsletter online (Milltown copy quarantined) · recipe returns an old file (June-Nov) or nothing; date gate / holding page. Parish card has no 6 Dec file · 48046505759 / 48046925174
+- kerry · Eyeries · no current newsletter online (Milltown copy quarantined) · recipe returns an old file (June-Nov) or nothing; date gate / holding page. Parish card has no 6 Dec file · 48046505759 / 48046925174
+- kerry · Glengarriff · no current newsletter online (Milltown copy quarantined) · recipe returns an old file (June-Nov) or nothing; date gate / holding page. Parish card has no 6 Dec file · 48046505759 / 48046925174
+- kerry · Knocknagoshel · no current newsletter online (Milltown copy quarantined) · recipe returns an old file (June-Nov) or nothing; date gate / holding page. Parish card has no 6 Dec file · 48046505759 / 48046925174
+- kerry · Sneem · no current newsletter online (Milltown copy quarantined) · recipe returns an old file (June-Nov) or nothing; date gate / holding page. Parish card has no 6 Dec file · 48046505759 / 48046925174
+- kerry · Ardfert · no current newsletter online (newest 29/11) · none needed: banner/OLD path (Ardfert, St John's already in OLD_INCIDENTS) · 48046925174
+- kerry · St John's Tralee · no current newsletter online (newest 29/11) · none needed: banner/OLD path (Ardfert, St John's already in OLD_INCIDENTS) · 48046925174
+- kerry · Caherdaniel · no current newsletter online (newest 29/11) · none needed: banner/OLD path (Ardfert, St John's already in OLD_INCIDENTS) · 48046925174
+- cork_and_ross · Ballinhassig · verified OK (this week; Curraheen Latest.pdf is 5/6 Dec, Castlehaven shares the West Cork paper) · none · 48045689977
+- cork_and_ross · Ballinlough · verified OK (this week; Curraheen Latest.pdf is 5/6 Dec, Castlehaven shares the West Cork paper) · none · 48045689977
+- cork_and_ross · Bantry · verified OK (this week; Curraheen Latest.pdf is 5/6 Dec, Castlehaven shares the West Cork paper) · none · 48045689977
+- cork_and_ross · Blackrock · verified OK (this week; Curraheen Latest.pdf is 5/6 Dec, Castlehaven shares the West Cork paper) · none · 48045689977
+- cork_and_ross · Castlehaven & Myross · verified OK (this week; Curraheen Latest.pdf is 5/6 Dec, Castlehaven shares the West Cork paper) · none · 48045689977
+- cork_and_ross · Gurranabraher · verified OK (this week; Curraheen Latest.pdf is 5/6 Dec, Castlehaven shares the West Cork paper) · none · 48045689977
+- cork_and_ross · Kilmichael · verified OK (this week; Curraheen Latest.pdf is 5/6 Dec, Castlehaven shares the West Cork paper) · none · 48045689977
+- cork_and_ross · Curraheen Road · verified OK (this week; Curraheen Latest.pdf is 5/6 Dec, Castlehaven shares the West Cork paper) · none · 48045689977
+- cork_and_ross · Blackrock Road · verified OK (this week; Curraheen Latest.pdf is 5/6 Dec, Castlehaven shares the West Cork paper) · none · 48045689977
+- cork_and_ross · Aughadown · SHARED genuine (West Cork FOP paper for 5 parishes) · shared_bulletin_with + shared_bulletins.json group (aughadown, castlehavenmyross, kilmacabea, raththeislands, skibbereen) · 48045689977
+- cork_and_ross · Blackpool/Glen/Ballyvolane + Ss Peter & Paul's · SHARED (Cork Cathedral FOP paper) · added to shared group with thecathedral; thecathedral replay returns the 6 Dec file. Their own pages still show the old listing (recipe do_not forbids per-parish recipes) · 48046505759
+- cork_and_ross · Ovens & Farran · FIXED (was a 404 page) · new recipe wp-json media on ovensparish.com; file is The Parishioner paper, declared shared with ballincollig/ballinora/kilmurry · 48050181869
+- cork_and_ross · Ballineaspaig · FIXED recipe (was archive page); no current newsletter (newest 22/11) · new wp-json media recipe, Bulletin- · 48050181869
+- cork_and_ross · Turner's Cross · recipe added (was category listing published as 20 Sept); no current newsletter (newest post 29/11) · new http_scrape_newest_html recipe on posts; browser-only so not replayable in fetch-check, needs a one-parish harvest to prove · 48046925174
+- cork_and_ross · Togher · WRONG parish (Louth Togher bulletin under Cork Togher: recipe_path_for("togher") finds Armagh's recipe) · withhold Incident added (scripts/withhold_misfiled_kerry.py); no current newsletter online. Root cause = key collision armagh/togher vs cork togher, not fixed in engine · 48046505759
+- cork_and_ross · Clogheen-Kerry Pike · not a newsletter (corkandross.org directory card) · new link_only skip recipe; falls to holding page; no current newsletter online · 48046505759
+- cork_and_ross · Clontead · not a newsletter (corkandross.org directory card) · new link_only skip recipe; falls to holding page; no current newsletter online · 48046505759
+- cork_and_ross · Drimoleague · not a newsletter (corkandross.org directory card) · new link_only skip recipe; falls to holding page; no current newsletter online · 48046505759
+- cork_and_ross · Dunmanway · not a newsletter (corkandross.org directory card) · new link_only skip recipe; falls to holding page; no current newsletter online · 48046505759
+- cork_and_ross · Farranree · not a newsletter (corkandross.org directory card) · new link_only skip recipe; falls to holding page; no current newsletter online · 48046505759
+- cork_and_ross · Knocknaheeny-Hollyhill · not a newsletter (corkandross.org directory card) · new link_only skip recipe; falls to holding page; no current newsletter online · 48046505759
+- cork_and_ross · Mahon · not a newsletter (corkandross.org directory card) · new link_only skip recipe; falls to holding page; no current newsletter online · 48046505759
+- cork_and_ross · Uibh Laoire · not a newsletter (corkandross.org directory card) · new link_only skip recipe; falls to holding page; no current newsletter online · 48046505759
+- cork_and_ross · Kinsale · no current newsletter online (newest Beacon 15/11) · none; recipe correct · 48046925174
+- cork_and_ross · Wilton · no current newsletter online (newest nl-29.11.26) · none; recipe correct · 48045689977
+- cork_and_ross · St Joseph's Mayfield · no current newsletter online (newsletter.pdf last-modified 20/10/2025) · none; unchanged hash falls to stale path · 48050181869
+- cloyne · Killavullen & Annakisha · verified OK · none · 48045689977
+- cloyne · Ballyhea · WRONG (bishops' leaflet / theology PDF); no current newsletter online · href_patterns restricted to the Newsletter folder so junk is never picked · 48050181869
+- cloyne · Cloyne · no current newsletter online via recipe (media has 29/11; 6 Dec none) · recipe unchanged; 29/11 file (no hyphen) not reachable by recipe from CI · 48050181869
+- cloyne · Newmarket & Taur · FIXED (start_url was pinned to 8 Nov); no current newsletter (newest 29/11) · archive scrape, pattern -2026.pdf · 48119232842
+- limerick · St John's Cathedral · verified OK (Newsletter Sunday 6th Dec 2026) · none · 48045689977
+- killaloe · Ennis · verified OK (Cathedral/St Joseph's/Cloughleigh, Fr Carroll, 6th Dec) · none · 48045689977
+- killaloe · Birr · verified OK (Brendan Cluster) · shared_bulletin_with kinnitty (link-only) · 48045689977
+- killaloe · Castleconnell · SHARED (Castleconnell-Clonlara-Killaloe pastoral sheet) · shared_bulletin_with clonlara, killaloeparish · 48050181869
+- killaloe · Kilmaley · verified OK · none · 48045689977
+- killaloe · O'Gonnelloe · verified OK · none · 48045689977
+- killaloe · Roscrea (Emissalette 06 Dec jpg) · verified OK · none · 48045689977
+- waterford_and_lismore · Dungarvan · WRONG (Faith@Home family sheet); monthly parish newsletter is November only · recipe now scrapes St.-Marys-Parish-Newsletter media; no current newsletter online · 48050181869
+- waterford_and_lismore · Clonmel Ss Peter & Paul · verified OK (6 Dec in text or file name) · none · 48045689977
+- waterford_and_lismore · Killea/Crooke/Faithlegg · verified OK (6 Dec in text or file name) · none · 48045689977
+- waterford_and_lismore · Newcastle & Fourmilewater (shared with Touraneena) · verified OK (6 Dec in text or file name) · none · 48045689977
+- waterford_and_lismore · St Paul's · verified OK (6 Dec in text or file name) · none · 48045689977
+- waterford_and_lismore · Touraneena · verified OK (6 Dec in text or file name) · none · 48045689977
+- waterford_and_lismore · Tramore · verified OK (6 Dec in text or file name) · none · 48045689977
+- cashel_and_emly · Holycross-Ballycahill · verified OK · none · 48045689977
+- cashel_and_emly · Killenaule & Moyglass · verified OK · none · 48045689977
+- cashel_and_emly · Thurles · verified OK · none · 48045689977
