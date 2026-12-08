@@ -125,7 +125,14 @@ def _describe_saved_file(path: Path, target, url: str) -> list[str]:
         return out
     pages = read_pdf_page_texts(path, max_pages=4)
     out.append(f"- pages read {len(pages)}; url date {extract_bulletin_date(url)}")
-    from harvester.bulletin_freshness import pdf_date_before_harvest_week
+    from harvester.bulletin_freshness import freshness_verdict_for_ok_result, pdf_date_before_harvest_week
+    try:
+        from harvester.fetcher import FetchResult
+        verdict = freshness_verdict_for_ok_result(
+            FetchResult(key="x", display_name="x", status="ok", url=url, file_path=path, file_type="pdf"), target)
+        out.append(f"- harvest freshness verdict: {verdict}")
+    except Exception as exc:  # proof helper only
+        out.append(f"- harvest freshness verdict: EXC {type(exc).__name__}: {str(exc)[:200]}")
     out.append(f"- book check (pdf_date_before_harvest_week): {pdf_date_before_harvest_week(path, target)}")
     printed, way = saved_bulletin_issue_date(path, target=target, url=url)
     out.append(f"- printed issue date {printed} ({way or 'none'}); covers target Sunday: "
