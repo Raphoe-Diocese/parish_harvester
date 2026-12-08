@@ -14,6 +14,7 @@ from pathlib import Path
 
 _CODE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
 MARKER = "data-goatcounter="
+CODE_FILE = "goatcounter-code.txt"
 
 
 def snippet(code: str) -> str:
@@ -32,6 +33,13 @@ def inject(site: Path, code: str) -> int:
     if not _CODE.match(code):
         raise SystemExit(f"GoatCounter code looks wrong: {code!r} (letters, digits, dashes)")
     tag = snippet(code)
+    # Remember the code inside the site so later deploy steps that make NEW pages
+    # (enrich_site: Christmas and events pages) can add the counter too.
+    try:
+        (site / "assets").mkdir(parents=True, exist_ok=True)
+        (site / "assets" / CODE_FILE).write_text(code + "\n", encoding="utf-8")
+    except OSError:
+        pass
     changed = 0
     for page in site.rglob("*.html"):
         try:
@@ -48,6 +56,15 @@ def inject(site: Path, code: str) -> int:
         changed += 1
     print(f"Visitor counter added to {changed} pages ({code}.goatcounter.com).")
     return changed
+
+
+def inject_remembered(site: Path) -> int:
+    """Re-run for pages made after the main step (uses the code the main step saved)."""
+    try:
+        code = (site / "assets" / CODE_FILE).read_text(encoding="utf-8").strip()
+    except OSError:
+        return 0
+    return inject(site, code)
 
 
 if __name__ == "__main__":

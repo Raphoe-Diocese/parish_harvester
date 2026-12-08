@@ -54,7 +54,7 @@ def test_report_line_compares_with_last_week(tmp_path, monkeypatch, capsys) -> N
     assert "**Visitors: 300** (last week 200, +50%)" in text
     assert "1. Buncrana — 55" in text
     assert "Pageviews: 450" in text and "1. / — 90" in text
-    assert "Top referrers: Google (70)" in text
+    assert "Top referrers (pageviews, not visitors): Google (70)" in text
     assert "Search Console not read" in text
 
 
@@ -150,8 +150,8 @@ def test_rich_report_and_json(tmp_path, monkeypatch) -> None:
     assert text.index("## Advertising numbers") < text.index("**Visitors: 200**")
     assert "Phone share of visits: **75%**" in text
     assert "Visits staying 30 seconds or more: **40%**" in text
-    assert "| raphoe | 60 |" in text.replace("  ", " ") or "| raphoe | 80 |" in text
-    assert "Top 5 dioceses by visitors: raphoe (80), derry (15)" in text
+    assert "| Raphoe Diocese | 80 |" in text
+    assert "Top 5 dioceses by visitors: Raphoe Diocese (80), Derry Diocese (15)" in text
     assert "25 visits: raphoe-2026-12-06 (25)" in text
     assert "Scrolled to 90% of page | 20 | 10%" in text
     assert "PDF opens 7" in text and "PDF downloads 2" in text and "text-version opens 4" in text and "sign-ups 3" in text
@@ -188,3 +188,50 @@ def test_hits_retries_with_plain_dates() -> None:
 
     week = ws.goatcounter_week("parishpress", "t", date(2026, 12, 7), END, get)
     assert week["visitors"] == 200
+
+
+def test_paths_merge_and_dioceses_get_names() -> None:
+    assert ws.normalize_path("/dioceses/raphoe/index.html") == "/dioceses/raphoe"
+    assert ws.normalize_path("/dioceses/raphoe/") == "/dioceses/raphoe"
+    assert ws.normalize_path("/parishes/dromore/seapatrick.html?googsrc=ai-uk") == "/parishes/dromore/seapatrick.html"
+    assert ws.normalize_path("/?x=1") == "/"
+    assert ws.diocese_of("/dioceses/raphoe/index.html?a=b") == "raphoe"
+    assert ws.diocese_name("down_and_connor").startswith("Down")
+    assert ws.diocese_name("unknown_place") == "Unknown Place"
+
+    def get(url: str, headers: dict) -> object:
+        return {"total": 90, "hits": [
+            {"path": "/dioceses/raphoe", "title": "R", "count": 41},
+            {"path": "/dioceses/raphoe/index.html", "title": "R", "count": 36},
+            {"path": "/parishes/raphoe/a.html?googsrc=x", "count": 5},
+            {"path": "/parishes/raphoe/a.html", "count": 4},
+        ]}
+
+    week = ws.goatcounter_week("c", "t", date(2026, 12, 7), END, get)
+    assert week["dioceses"] == [("raphoe", 86)]
+    assert week["top_pages"][0][1:] == ("/dioceses/raphoe", 77)
+
+
+def test_phone_share_falls_back_to_systems_and_periods_are_labelled(tmp_path, monkeypatch) -> None:
+    def get(url: str, headers: dict) -> object:
+        if "/stats/hits" in url and "start=2026-11-24" in url:
+            return {"total": 0, "hits": []}
+        if "/stats/sizes" in url:
+            return {"stats": []}
+        if "/stats/systems" in url:
+            return {"stats": [{"name": "Android", "count": 60}, {"name": "iOS", "count": 20}, {"name": "Windows", "count": 20}]}
+        if "/stats/total" in url:
+            return {"total": 500, "stats": [{"day": "2026-12-01", "daily": 5}, {"day": "2026-12-02", "daily": 9}]}
+        return rich_get(url, headers)
+
+    monkeypatch.setenv("GOATCOUNTER_API_TOKEN", "t")
+    monkeypatch.delenv("GSC_SERVICE_ACCOUNT_JSON", raising=False)
+    out = tmp_path / "s.md"
+    ws.main(["--end", "2026-12-07", "--out", str(out)], get=get)
+    text = out.read_text()
+    assert "Phone share of visits: **80%**" in text
+    assert "Last 30 days (08/11/2026 to 07/12/2026)" in text
+    assert "GoatCounter only started counting on 01/12/2026, so this covers 7 of 30 days" in text
+    assert "## This week, 7 days (01/12/2026 to 07/12/2026)" in text
+    assert "last week 24/11/2026 to 30/11/2026: no data, counting began 01/12/2026" in text
+    assert "ad or tracker blockers" in text

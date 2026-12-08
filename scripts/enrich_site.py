@@ -1778,6 +1778,12 @@ def main(argv: list[str]) -> int:
     except (OSError, json.JSONDecodeError):
         folders = {}
     add_archive_links(site, folders)
+    # The visitor counter was added before these pages (Christmas, events) existed.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("inject_site_stats", Path(__file__).with_name("inject_site_stats.py"))
+    stats = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(stats)
+    stats.inject_remembered(site)
     return 0
 
 

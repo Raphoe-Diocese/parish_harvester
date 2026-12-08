@@ -100,11 +100,49 @@ def _count(item: object) -> int:
         return 0
 
 
+def normalize_path(path: str) -> str:
+    """'/dioceses/raphoe/index.html?googsrc=ai-uk' and '/dioceses/raphoe/' -> '/dioceses/raphoe'."""
+    p = re.split(r"[?#]", str(path or ""), maxsplit=1)[0].strip()
+    p = re.sub(r"/index\.html?$", "", p, flags=re.I)
+    p = p.rstrip("/")
+    if not p:
+        return "/"
+    return p if p.startswith("/") or "/" not in p else p
+
+
 def diocese_of(path: str) -> str:
-    parts = [p for p in str(path).split("/") if p]
+    parts = [p for p in normalize_path(path).split("/") if p]
     if len(parts) >= 2 and parts[0] in DIOCESE_PREFIXES:
         return parts[1]
     return ""
+
+
+def diocese_name(key: str) -> str:
+    """Display name for a diocese folder name ('down_and_connor' -> 'Down & Connor Diocese')."""
+    norm = key.replace("_", "-").lower()
+    try:
+        from harvester.hero_slides import HERO_SLIDES
+        for s in HERO_SLIDES:
+            if s.diocese_key.replace("_", "-").lower() == norm and s.eyebrow:
+                return s.eyebrow
+    except Exception:  # pragma: no cover - the report must not fail on a name
+        pass
+    return key.replace("_", " ").replace("-", " ").title()
+
+
+def merge_pages(pages: list[dict]) -> list[dict]:
+    """One row per normalised path (query strings and /index.html variants added together)."""
+    merged: dict[str, dict] = {}
+    for h in pages:
+        key = normalize_path(str(h.get("path") or ""))
+        n = _count(h)
+        if key in merged:
+            merged[key]["count"] += n
+            if n > merged[key]["_best"] and h.get("title"):
+                merged[key]["title"], merged[key]["_best"] = h.get("title"), n
+        else:
+            merged[key] = {**h, "path": key, "count": n, "_best": n}
+    return list(merged.values())
 
 
 def _span(start: date, end: date, fmt: str = "full") -> str:
@@ -149,6 +187,23 @@ def _named(payload: object) -> list[tuple[str, int]]:
     return out
 
 
+def first_data_day(rd: "Reader", end: date, days: int = 120) -> str | None:
+    """Earliest day in the last *days* days with any pageviews (None if unknown)."""
+    saved = len(rd.notes)
+    payload = rd.call("stats/total", _span(end - timedelta(days=days), end) + "&daily=true")
+    del rd.notes[saved:]  # optional probe: an unsupported option is not news
+    rows = payload.get("stats", []) if isinstance(payload, dict) else []
+    seen = sorted(str(r.get("day"))[:10] for r in rows if isinstance(r, dict) and r.get("day") and _count_daily(r) > 0)
+    return seen[0] if seen else None
+
+
+def _count_daily(row: dict) -> int:
+    try:
+        return int(row.get("daily") or sum(row.get("hourly") or []))
+    except (TypeError, ValueError):
+        return 0
+
+
 def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson, notes: list[str] | None = None) -> dict:
     """All GoatCounter numbers for start..end (any length of period)."""
     notes = notes if notes is not None else []
@@ -168,7 +223,7 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
     if not isinstance(hits_payload, dict):
         raise RuntimeError("the visitor list (stats/hits) could not be read")
     hits = hits_payload.get("hits", [])
-    pages = [h for h in hits if isinstance(h, dict) and not h.get("event")]
+    pages = merge_pages([h for h in hits if isinstance(h, dict) and not h.get("event")])
     events = [h for h in hits if isinstance(h, dict) and h.get("event")]
 
     # Exact totals for the fixed-name events (the top-100 list can cut off small ones).
@@ -212,6 +267,15 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
 
     phone = sum(n for name, n in sizes if "phone" in name.lower())
     sized = sum(n for name, n in sizes if "unknown" not in name.lower())
+    phone_source = "screen sizes"
+    if not sized:  # stats/sizes came back empty: use the operating systems instead
+        phone = sum(n for name, n in systems if name.lower() in ("android", "ios", "kaios", "windows phone"))
+        sized = sum(n for name, n in systems if "unknown" not in name.lower())
+        phone_source = "operating systems (Android, iOS)"
+        if sized:
+            note = "GoatCounter's screen-size list was empty, so phone share counts Android and iOS hits"
+            if note not in notes:
+                notes.append(note)
     email_visits = sum(n for _name, n in campaigns)
     engaged = {name: fixed.get(name, 0) for name, _ in ENGAGE}
     scroll = {name: fixed.get(name, 0) for name, _ in SCROLL}
@@ -223,6 +287,7 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
         return [(str(h.get("title") or h.get("path")), str(h.get("path")), _count(h)) for h in items[:n]]
 
     return {
+        "first_data_day": first_data_day(rd, end),
         "visitors": visitors,
         "pageviews": pageviews,
         "top_pages": title_pairs(top_pages, 20),
@@ -242,6 +307,7 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
         "sizes": sizes,
         "countries": countries,
         "phone_share": round(phone / sized * 100, 1) if sized else None,
+        "phone_share_source": phone_source,
         "email_campaigns": campaigns,
         "email_visits": email_visits,
         "engaged": engaged,
@@ -294,17 +360,36 @@ def _share(v: float | None) -> str:
     return "n/a" if v is None else f"{v:g}%"
 
 
-def advertising_section(ads: dict | None, label: str) -> list[str]:
+def _dm(d: date) -> str:
+    return d.strftime("%d/%m/%Y")
+
+
+def _since(first: str | None, start: date, end: date) -> str:
+    """Words to add when GoatCounter began counting inside (or after) the period."""
+    if not first:
+        return ""
+    try:
+        f = date.fromisoformat(first)
+    except ValueError:
+        return ""
+    if f > end:
+        return f" No data: GoatCounter only started counting on {_dm(f)}."
+    if f > start:
+        return f" GoatCounter only started counting on {_dm(f)}, so this covers {(end - f).days + 1} of {(end - start).days + 1} days."
+    return ""
+
+
+def advertising_section(ads: dict | None, label: str, note: str = "") -> list[str]:
     if not ads:
         return []
     eng = ads.get("engaged_share", {}).get("engaged-30s")
-    lines = ["## Advertising numbers", f"_{label}_", "",
+    lines = ["## Advertising numbers", f"_{label}{note}_", "",
              f"- Unique visitors: **{ads['visitors']:,}**",
              f"- Pageviews: **{ads['pageviews']:,}**" if ads.get("pageviews") is not None else "- Pageviews: not available",
              f"- Visits staying 30 seconds or more: **{_share(eng)}**",
-             f"- Phone share of visits: **{_share(ads.get('phone_share'))}**"]
+             f"- Phone share of visits: **{_share(ads.get('phone_share'))}** (from {ads.get('phone_share_source', 'screen sizes')})"]
     if ads.get("dioceses"):
-        lines.append("- Top 5 dioceses by visitors: " + ", ".join(f"{d} ({n:,})" for d, n in ads["dioceses"][:5]))
+        lines.append("- Top 5 dioceses by visitors: " + ", ".join(f"{diocese_name(d)} ({n:,})" for d, n in ads["dioceses"][:5]))
     if ads.get("email_visits"):
         lines.append(f"- Visits from the Sunday email: {ads['email_visits']:,}")
     return lines + [""]
@@ -315,17 +400,32 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
     if period == "month":
         start, _ = month_bounds(end)
         title, prev = f"month {start.strftime('%B %Y')}", "last month"
-        ads_label = f"{start.strftime('%B %Y')} (calendar month)"
+        ads_label = f"{start.strftime('%B %Y')} (calendar month, {_dm(start)} to {_dm(end)})"
+        ads_start, ads_end = start, end
+        prev_end = start - timedelta(days=1)
+        prev_start = prev_end.replace(day=1)
+        span_label = f"This month ({_dm(start)} to {_dm(end)})"
     else:
         start, _ = week_bounds(end)
-        title, prev = f"week {start.strftime('%d/%m/%Y')} to {end.strftime('%d/%m/%Y')}", "last week"
-        ads_label = "Last 30 days"
+        title, prev = f"week {_dm(start)} to {_dm(end)}", "last week"
+        ads_start, ads_end = end - timedelta(days=29), end
+        ads_label = f"Last 30 days ({_dm(ads_start)} to {_dm(ads_end)})"
+        prev_start, prev_end = week_bounds(start - timedelta(days=1))
+        span_label = f"This week, 7 days ({_dm(start)} to {_dm(end)})"
     lines = [f"# Parish Press — {title}", ""]
     if gc_now is not None:
-        lines += advertising_section(ads if ads is not None else gc_now, ads_label)
+        first = gc_now.get("first_data_day")
+        lines += advertising_section(ads if ads is not None else gc_now, ads_label, _since(first, ads_start, ads_end))
         before = (gc_before or {}).get("visitors", 0)
+        prev_text = f"{prev} {before:,}, {_pct(gc_now['visitors'], before)}"
+        if gc_before is None:
+            prev_text = f"{prev} could not be read"
+        elif not before and first and date.fromisoformat(first) > prev_end:
+            prev_text = f"{prev} {_dm(prev_start)} to {_dm(prev_end)}: no data, counting began {_dm(date.fromisoformat(first))}"
+        lines.append(f"## {span_label}")
+        lines.append("")
         lines.append(
-            f"**Visitors: {gc_now['visitors']:,}** ({prev} {before:,}, {_pct(gc_now['visitors'], before)}) · "
+            f"**Visitors: {gc_now['visitors']:,}** ({prev_text}) · "
             f"PDF opens {gc_now['pdf_opens']:,} · shares {gc_now['shares']:,}"
         )
         if gc_now.get("pageviews") is not None:
@@ -339,21 +439,21 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
             lines += ["", "Top 20 pages (visitors):"]
             lines += [f"{i}. {path} — {n:,}" for i, (_t, path, n) in enumerate(gc_now["top_pages"], 1)]
         if gc_now.get("dioceses"):
-            lines += ["", "## By diocese (visitors to its pages)", ""]
-            lines += _table(["Diocese", "Visitors"], [[d, n] for d, n in gc_now["dioceses"][:15]])
+            lines += ["", "## By diocese (visitors per page, added up; a visitor who reads two pages counts twice)", ""]
+            lines += _table(["Diocese", "Visitors"], [[diocese_name(d), n] for d, n in gc_now["dioceses"][:15]])
         if gc_now["top_parishes"]:
             lines += ["", "Top parish pages:"]
             lines += [f"{i}. {title_} — {n:,}" for i, (title_, _path, n) in enumerate(gc_now["top_parishes"], 1)]
         if gc_now.get("top_refs"):
-            lines += ["", "Top referrers: " + ", ".join(f"{name} ({n})" for name, n in gc_now["top_refs"])]
+            lines += ["", "Top referrers (pageviews, not visitors): " + ", ".join(f"{name} ({n})" for name, n in gc_now["top_refs"])]
         if gc_now.get("countries"):
-            lines += ["", "Countries: " + ", ".join(f"{name} ({n})" for name, n in gc_now["countries"])]
+            lines += ["", "Countries (hits): " + ", ".join(f"{name} ({n})" for name, n in gc_now["countries"])]
         if gc_now.get("sizes"):
-            lines += ["", f"Devices (phone share {_share(gc_now.get('phone_share'))}): " + ", ".join(f"{name} ({n})" for name, n in gc_now["sizes"])]
+            lines += ["", f"Devices, hits (phone share {_share(gc_now.get('phone_share'))}): " + ", ".join(f"{name} ({n})" for name, n in gc_now["sizes"])]
         if gc_now.get("browsers"):
-            lines.append("Browsers: " + ", ".join(f"{name} ({n})" for name, n in gc_now["browsers"][:8]))
+            lines.append("Browsers (hits): " + ", ".join(f"{name} ({n})" for name, n in gc_now["browsers"][:8]))
         if gc_now.get("systems"):
-            lines.append("Systems: " + ", ".join(f"{name} ({n})" for name, n in gc_now["systems"][:8]))
+            lines.append("Systems (hits): " + ", ".join(f"{name} ({n})" for name, n in gc_now["systems"][:8]))
         lines += ["", "## Visits from the Sunday email", ""]
         if gc_now.get("email_campaigns"):
             lines.append(f"{gc_now['email_visits']:,} visits: " + ", ".join(f"{n} ({c})" for n, c in gc_now["email_campaigns"][:10]))
@@ -365,8 +465,12 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
         lines += _table(["Stayed / scrolled", "Visitors", "Share"], rows)
         if gc_now["top_searches"]:
             lines += ["", "Top searches: " + ", ".join(f"{term} ({n})" for term, n in gc_now["top_searches"])]
+    if gc_now is not None:
+        lines += ["", "_How to read GoatCounter: it counts only people whose browser runs the page's counter script, so it misses visitors with ad or tracker blockers, "
+                  "people who leave before the page loads, and PDFs opened directly from Google or from the files site (those never run a page script). "
+                  "Google Search Console counts every click, so its number is always higher. Referrer, country, browser and system lists count pageviews, not visitors._"]
     if gsc is not None:
-        lines += ["", f"**Google search: {gsc['clicks']:,} clicks, {gsc['impressions']:,} impressions**"]
+        lines += ["", f"**Google search, same period ({_dm(start)} to {_dm(end)}): {gsc['clicks']:,} clicks, {gsc['impressions']:,} impressions**"]
         if gsc["top_queries"]:
             lines.append("Top queries: " + ", ".join(f"{q} ({c}/{i})" for q, c, i in gsc["top_queries"]))
     if notes:

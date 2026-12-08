@@ -38,3 +38,13 @@ def test_no_code_means_no_counter(tmp_path):
 def test_bad_code_stops_the_deploy(tmp_path):
     with pytest.raises(SystemExit):
         mod.inject(_site(tmp_path), "https://evil/x")
+
+
+def test_later_pages_get_the_counter_from_the_remembered_code(tmp_path):
+    site = _site(tmp_path)
+    mod.inject(site, "parishpress")
+    (site / "christmas").mkdir()
+    (site / "christmas" / "index.html").write_text("<html><head></head><body></body></html>")
+    assert mod.inject_remembered(site) == 1
+    assert "data-goatcounter=" in (site / "christmas" / "index.html").read_text()
+    assert mod.inject_remembered(tmp_path / "nowhere") == 0
