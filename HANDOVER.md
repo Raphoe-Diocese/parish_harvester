@@ -410,6 +410,13 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 08/12/2026 — Discovery from the saved website and MCN lists
+
+- Used the saved website/MCN leads and recipe brain; 40 MCN camera links yielded 35 listings labelled 6 December, two copies of one 8 December Mass-intentions update, and three older issues. No previously uncovered independent bulletin was proved by this MCN batch. Butlerstown, Ballykinlar, Clar, St Thérèse’s Banbridge, Kentstown, Gneeveguilla and Tyholland were confirmed shared or already covered. Don't count an alias or image thumbnail as new coverage.
+- Recovered the genuine [6 Dec Ballydaly–Cullen–Millstreet article](https://millstreet.ie/archives/220487). `5a6683b` follows the canonical newest article permalink rather than old /blog/archives links; live listing and printed masthead verified. Full Chromium replay still to prove in a normal harvest. `70114dc` adds it to the dated pickup list; do not start a duplicate full harvest merely to test it.
+- Rejected Kilrush, Clare's already-covered PDF as a false source for Kilrush, Wexford. Rathfarnham has an official dated post, but direct PDF could not be verified; leave it as a lead. See [REVIEW_FINDINGS.md](docs/REVIEW_FINDINGS.md).
+
+
 ### 08/12/2026 — Verified parish corrections, events and source fallbacks
 
 - `3d83717` preserves old bookmark titles/canonicals during page enrichment (two tests passed), so the County Down Dromore redirect no longer borrows the Clogher preview. `0dd7b6f` corrects Coleraine's underlying parish identity and maps the retired St John’s listing to the verified [DMA 6 Dec newsletter](https://dmaparish.com/pdf/061226.pdf). The four Mass times are unchanged.
