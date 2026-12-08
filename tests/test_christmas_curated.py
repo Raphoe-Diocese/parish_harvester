@@ -178,3 +178,13 @@ def test_pdf_verified_errors(tmp_path, mut, frag):
     _pdf(site)
     errs, _ = cc.check_file(cur / "achonry.json", site, TODAY)
     assert any(frag in e for e in errs), errs
+
+
+def test_last_years_weekday_fails_unless_held(tmp_path):
+    ocr = "<p>Christmas Eve Wednesday 24th St Mary's Church 6pm Vigil Mass</p>"
+    p = {"newsletter_date": "2026-12-06", "status": "partial", "services": [_svc(source="Christmas Eve Wednesday 24th St Mary's Church 6pm Vigil Mass")], "confessions": [], "held": []}
+    errs, _, _ = _run(tmp_path, p, ocr=ocr)
+    assert any("weekday does not match 2026" in e for e in errs)
+    p["held"] = [{"reason": "weekday", "source": p["services"][0]["source"]}]; p["services"] = []
+    errs, _, _ = _run(tmp_path / "b", p, ocr=ocr)
+    assert errs == []

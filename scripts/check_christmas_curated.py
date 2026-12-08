@@ -72,6 +72,39 @@ def newsletter_text(site: Path, folder: str, key: str) -> str | None:
     return None
 
 
+_WD = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
+_WD_DATE = re.compile(
+    r"\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,?\s+(?:the\s+)?(2[3-7])(?:st|nd|rd|th)?\b"
+    r"(?!\s*[:.]\s*\d|\s*[ap]\.?\s?m\b|\s*(?:of\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov))", re.I)
+
+
+def weekday_problems(own: str, around: str = "", day_of_month: int | None = None) -> list[str]:
+    """Weekday+day pairs for 23-27 December that do not match 2026 (Thu 24, Fri 25, Sat 26).
+
+    Every pair in the item's own quote counts; a pair in the surrounding text counts only when it is for
+    the same day of the month as the item (so a wrong 'Friday 26th' does not taint the 24th's Masses)."""
+    out = []
+    for text, only in ((own, None), (around, day_of_month)):
+        for m in _WD_DATE.finditer(text):
+            d = int(m.group(2))
+            if only is not None and d != only:
+                continue
+            if _WD[m.group(1).lower()[:3]] != date(2026, 12, d).weekday():
+                out.append(m.group(0).strip())
+    return out
+
+
+def _raw_context(text: str, src: str) -> str:
+    """The quote's raw text plus ~400 chars either side (falls back to the quote alone)."""
+    flat = re.sub(r"\s+", " ", text)
+    words = [w for w in re.split(r"\s+", src.strip()) if w]
+    if words:
+        m = re.search(r"\s+".join(re.escape(w) for w in words), flat, re.I)
+        if m:
+            return flat[max(0, m.start() - WINDOW): m.end() + WINDOW]
+    return src
+
+
 def _pdf_pages(site: Path, folder: str, key: str):
     """(page_count, fitz_doc) or (None, None) when the PDF is missing/unreadable."""
     p = site / "parishes" / folder / f"{key}.pdf"
@@ -140,6 +173,15 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
     if svc["kind"] not in (CONF_KINDS if conf else KINDS):
         errs.append(f"{where}: bad kind {svc['kind']!r}")
     src = svc["source"]
+    own = " ".join([src, svc.get("pdf_quote") or ""])
+    around = _raw_context(text, src) if text and src.strip() else ""
+    try:
+        dom = date.fromisoformat(svc["date"]).day
+    except ValueError:
+        dom = None
+    if wrong := weekday_problems(own, around, dom):
+        errs.append(f"{where}: weekday does not match 2026 ({', '.join(sorted(set(wrong)))}) - possibly last year's "
+                    "schedule; move this item to 'held' unless the parish confirms")
     ident = (svc["date"], svc["time_24"], fold(svc["church"]), svc["kind"], conf)
     if ident in seen:
         errs.append(f"{where}: duplicate of an identical service")
