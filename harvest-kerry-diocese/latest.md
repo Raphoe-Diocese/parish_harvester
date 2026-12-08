@@ -1,10 +1,10 @@
-# Harvest kerry_diocese — run 48149643917
+# Harvest kerry_diocese — run 48179659108
 
 - Title: Harvest kerry_diocese
-- Event: workflow_dispatch · branch main · commit 638823bf
-- Started: 2026-12-08T20:05:13Z · updated: 2026-12-08T20:12:44Z
+- Event: workflow_dispatch · branch main · commit b0c669d1
+- Started: 2026-12-08T22:44:53Z · updated: 2026-12-08T22:53:26Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48149643917
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48179659108
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48149643917) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48179659108) for details.
