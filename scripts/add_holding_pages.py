@@ -246,6 +246,23 @@ def _repair_dromore_links(page: str, out_dir: Path, diocese_dir: str) -> str:
             out_dir.mkdir(parents=True, exist_ok=True)
             canonical.write_text(holding_page("Dromore", diocese_dir, "http://www.stcolmans.org/"),
                                  encoding="utf-8")
+        # The parish publishes online even when our harvest is late. Only add
+        # the direct source on a holding page; leave a harvested PDF/OCR intact.
+        if canonical.is_file():
+            body = canonical.read_text(encoding="utf-8")
+            if MARK in body and "<h2>No newsletter here this week</h2>" in body:
+                body = body.replace(
+                    "<h2>No newsletter here this week</h2>\n"
+                    "<p>We don't have a Dromore newsletter for this Sunday. "
+                    "If the parish puts one online, it will appear here once we find it.</p>",
+                    "<h2>Read the latest newsletter on the parish website</h2>\n"
+                    "<p>Parish Press has not yet added this issue to the searchable edition. "
+                    '<a href="http://www.stcolmans.org/get_pdf.php?do=latest">'
+                    "Open the latest Dromore newsletter (original PDF)</a> or "
+                    '<a href="http://www.stcolmans.org/bulletins.php">browse the parish archive</a>.</p>',
+                    1,
+                )
+                canonical.write_text(body, encoding="utf-8")
         page = page.replace(f'href="{legacy_href}"', f'href="{canonical_href}"')
         wrong_county = legacy.is_file() and re.search(
             r"<title>[^<]*\bClogher\b[^<]*</title>",
