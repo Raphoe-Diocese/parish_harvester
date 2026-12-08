@@ -1,18 +1,15 @@
-# Run tests — run 48181924094
+# Run tests — run 48182363627
 
-- Title: Publish verified parish sources, separate Christmas schedules, and ma…
-- Event: push · branch main · commit 6acd8b2f
-- Started: 2026-12-08T22:58:10Z · updated: 2026-12-08T23:00:48Z
+- Title: Include verified Millstreet source in the dated late pickup
+- Event: push · branch main · commit 70114dc9
+- Started: 2026-12-08T23:00:49Z · updated: 2026-12-08T23:01:46Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181924094
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182363627
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181924094) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182363627) for details.
