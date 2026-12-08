@@ -1,10 +1,10 @@
-# Run tests — run 48122488888
+# Run tests — run 48122579201
 
-- Title: Split shared parish keys: Cork togher/monkstown/sacredheart -> *-cork…
-- Event: push · branch main · commit fd452831
-- Started: 2026-12-08T17:47:29Z · updated: 2026-12-08T17:48:00Z
+- Title: Late pickup: parishes/late_pickup_force.txt so fixed-recipe parishes …
+- Event: push · branch main · commit 6d68ad12
+- Started: 2026-12-08T17:47:57Z · updated: 2026-12-08T17:48:55Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48122488888
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48122579201
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48122488888) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48122579201) for details.
