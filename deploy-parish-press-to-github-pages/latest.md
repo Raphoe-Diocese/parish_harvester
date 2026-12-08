@@ -2,15 +2,15 @@
 
 - Title: Repair dated Dromore and Ballon harvests and verified parish links
 - Event: push · branch main · commit 394c1dcf
-- Started: 2026-12-08T21:28:51Z · updated: 2026-12-08T21:31:23Z
+- Started: 2026-12-08T21:41:36Z · updated: 2026-12-08T21:45:01Z
 - Result: **failure**
 - Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48165647729
 
 ## Jobs
 
-- gate: success
 - deploy: failure
     - step 'Deploy to GitHub Pages': failure
+- gate: success
 
 ## Warnings and errors (6)
 
