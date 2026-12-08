@@ -1,18 +1,16 @@
-# Run tests — run 48127790826
+# Run tests — run 48128191118
 
-- Title: fetch-check: Turner's Cross links
-- Event: push · branch main · commit fe775018
-- Started: 2026-12-08T18:14:24Z · updated: 2026-12-08T18:16:35Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48127790826
+- Title: HANDOVER: review leftovers log entry
+- Event: push · branch main · commit 80a2c11e
+- Started: 2026-12-08T18:16:22Z · updated: 2026-12-08T18:19:43Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48128191118
 
 ## Jobs
 
-- test: cancelled
-    - step 'Install dependencies': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48127790826) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48128191118) for details.
