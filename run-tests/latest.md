@@ -1,18 +1,15 @@
-# Run tests — run 48117639718
+# Run tests — run 48117683570
 
-- Title: Christmas 2026 curated: elphin
-- Event: push · branch main · commit 03eb41b9
-- Started: 2026-12-08T17:23:13Z · updated: 2026-12-08T17:23:22Z
+- Title: Identity review East/West: IDENTITY_REVIEW_eastwest.md; tick Curry, A…
+- Event: push · branch main · commit 38269ccc
+- Started: 2026-12-08T17:23:25Z · updated: 2026-12-08T17:23:33Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117639718
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117683570
 
 ## Jobs
 
-- test: cancelled
-    - step 'Set up job': cancelled
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117639718) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117683570) for details.
