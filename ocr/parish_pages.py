@@ -319,9 +319,9 @@ def add_shortened_note(page_html: str, shortened_from: int, left_out: str, full_
         return page_html
     note = (
         '<p class="shortened-note">Shortened from '
-        f"{int(shortened_from)} pages: {html.escape(left_out or 'extra pages')} left out \u2014 "
-        f'full newsletter: <a href="{html.escape(full_href)}" target="_blank" rel="noopener">'
-        "original PDF</a></p>"
+        f"{int(shortened_from)} pages: {html.escape(left_out or 'extra pages')} left out.</p>\n      "
+        f'<a class="hero-full-link" href="{html.escape(full_href)}" target="_blank" rel="noopener">'
+        f"Full newsletter ({int(shortened_from)} pages)</a>"
     )
     match = re.search(r'<p class="meta">.*?</p>', page_html, re.DOTALL)
     if not match:

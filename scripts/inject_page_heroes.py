@@ -31,6 +31,8 @@ html,body{overflow-x:hidden}
 .header.has-hero .meta{color:#dcecea}
 .header.has-hero .stale-note{color:#ffd89a}
 .header.has-hero .download-link-top{background:#fff;color:#14524f;padding:8px 18px;border-radius:4px}
+.header.has-hero .shortened-note{color:#fff;margin:8px 0 0}
+.header.has-hero .hero-full-link{display:inline-block;margin:8px 6px 0;padding:10px 20px;border-radius:6px;border:2px solid #fff;color:#fff;font-weight:700;text-decoration:none}
 .hero-text{color:#eef8f7;font-size:1.05rem;margin:0 auto 10px;max-width:40rem}
 .hero-credit{color:#6b7686;font-size:.72rem;text-align:center;max-width:960px;margin:8px auto 22px;padding:0 18px}
 </style>"""
@@ -56,6 +58,8 @@ def tidy_existing_hero(page: str) -> str:
         page = page[::-1].replace("</body>"[::-1], (foot + "</body>")[::-1], 1)[::-1]
     if 'id="pp-hero-css"' not in page:
         page = page.replace("</head>", CSS + "\n</head>", 1)
+    elif "hero-full-link" not in page.split('id="pp-hero-css"', 1)[1].split("</style>", 1)[0]:
+        page = re.sub(r'<style id="pp-hero-css">.*?</style>', lambda m: CSS, page, count=1, flags=re.DOTALL)
     return page
 
 
@@ -81,18 +85,47 @@ def move_back_link(page: str) -> str:
     return page[:gt] + "\n      " + link + page[gt:]
 
 
+_MOBILE_JUMP_RE = re.compile(r'\s*<div class="mobile-jump"[^>]*>.*?</div>', re.DOTALL)
+
+
+def drop_duplicate_text_box(page: str) -> str:
+    """The boxed 'Tap to read the text version' repeats the hero button; remove it (Frank 08/12/2026)."""
+    if 'class="hero-text-link"' not in page:
+        return page
+    return _MOBILE_JUMP_RE.sub("", page, count=1)
+
+
 def add_text_button(page: str) -> str:
     """'Read the text version' on the photo, jumping to the plain-text bulletin (Frank 07/12/2026)."""
-    if 'class="hero-text-link"' in page or 'id="panel-ocr"' not in page:
+    if 'class="hero-text-link"' in page:
+        return drop_duplicate_text_box(page)
+    if 'id="panel-ocr"' not in page:
         return page
     start = page.find('<header class="header has-hero"')
     if start < 0:
         return page
     end = page.find("</header>", start)
-    return page[:end] + "  " + TEXT_BUTTON + "\n    " + page[end:]
+    return drop_duplicate_text_box(page[:end] + "  " + TEXT_BUTTON + "\n    " + page[end:])
+
+
+_OLD_NOTE_RE = re.compile(
+    r'<p class="shortened-note">Shortened from (\d+) pages: (.*?) left out \u2014 full newsletter: '
+    r'<a href="([^"]*)"[^>]*>original PDF</a></p>',
+    re.DOTALL,
+)
+
+
+def upgrade_shortened_note(page: str) -> str:
+    """Pages built before 08/12/2026 carry the note with a teal link; make it a hero button."""
+    def _new(m):
+        n, left, href = m.group(1), m.group(2), m.group(3)
+        return (f'<p class="shortened-note">Shortened from {n} pages: {left} left out.</p>\n      '
+                f'<a class="hero-full-link" href="{href}" target="_blank" rel="noopener">Full newsletter ({n} pages)</a>')
+    return _OLD_NOTE_RE.sub(_new, page, count=1)
 
 
 def add_hero(page: str, hero: HeroImage | None, text: str) -> str:
+    page = upgrade_shortened_note(page)
     if 'class="header has-hero"' in page:
         return move_back_link(add_text_button(tidy_existing_hero(page)))
     if hero is None or not hero.credit:
