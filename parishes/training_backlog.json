@@ -2,17 +2,16 @@
   "generated_at": "2026-12-08",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 529,
+    "downloaded": 527,
     "html_links": 0,
     "skipped": 332,
-    "failed": 376,
-    "stale_rejected": 96,
-    "future_dated_rejected": 1
+    "failed": 382,
+    "stale_rejected": 92
   },
   "action_counts": {
-    "ok": 586,
+    "ok": 580,
     "skip": 708,
-    "investigate": 22,
+    "investigate": 28,
     "retrain_image": 1,
     "mark_inactive": 11,
     "retrain": 1
@@ -4163,9 +4162,9 @@
       "diocese": "kildare_and_leighlin",
       "recipe_file": "parishes/recipes/kildare_and_leighlin/ballonrathoe.json",
       "recipe": {
-        "start_url": "https://www.kandle.ie/parish/ballon-rathoe/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "direct_download",
+        "start_url": "https://www.ballonvillage.com/parish-newsletter/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "pdf_download_list",
         "status": "active",
         "skip": false,
         "placeholder": false,
@@ -4173,13 +4172,12 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "18/10/2026 Recipe Brain hub scan: proved GET 200 pdf 256000 bytes dated 17/10/2026. Do not pin https://www.kandle.ie/wp-content/uploads/2026/09/Working-Document-of-the-National-Synodal-Assembly-on-17-October-2026.pdf."
+          "08/12/2026: Ballon Village hosts the original parish-issued newsletter. The production dated listing fetch matched the 6 December PDF byte for byte (293703 bytes, SHA-256 c9a5d4e4753048306bfc758601cdb2394f34e83475fc7dbd7dcc0639fc9945dd). Printed parish office, both churches and Advent weekend Mass schedule independently checked."
         ],
         "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
+          "Do not pin a dated file. Never scrape the wider Kandle media library for this parish; it previously returned a Synodal Assembly document. The diocesan profile is for parish information, not bulletin discovery."
         ],
-        "recorded_date": "2026-10-18"
+        "recorded_date": "2026-12-08"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
@@ -4891,10 +4889,10 @@
       "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Total timeout exceeded",
+      "suggested_action": "investigate",
+      "suggested_reason": "Total timeout exceeded"
     },
     {
       "parish_key": "ballyfermotstmatthews",
@@ -7292,10 +7290,10 @@
       "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: HTTP-scrape listing https://blessingtonparish.ie/newsletters/ \u2014 no dated bulletin PDF matching ['/wp-content/uploads/'] (not a selector problem; parish may not have posted)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: HTTP-scrape listing https://blessingtonparish.ie/newsletters/ \u2014 no dated bulletin PDF matching ['/wp-content/uploads/'] (not a selector pr"
     },
     {
       "parish_key": "bluebell",
@@ -11088,10 +11086,10 @@
       "learned_pattern": "newsletter-YYYY-MM-DD.pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: HTTP download failed for https://churchtownparish.com/wp-content/uploads/2026/11/churchtown-auto-8c9056d343f7583cb7ff273d592cecd688e25151b674411fa05efb7d75b30aff.pdf (browser was not opened)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: HTTP download failed for https://churchtownparish.com/wp-content/uploads/2026/11/churchtown-auto-8c9056d343f7583cb7ff273d592cecd688e25151b"
     },
     {
       "parish_key": "churchtownliscarroll",
@@ -16073,35 +16071,30 @@
     },
     {
       "parish_key": "dromara",
-      "display_name": "Dromara",
+      "display_name": "Dromara & Drumgooland",
       "diocese": "dromore",
       "recipe_file": "parishes/recipes/dromore/dromara.json",
       "recipe": {
-        "start_url": "https://nebula.wsimg.com/345cac9267121d452bf093c40184c0ca?AccessKeyId=5B43307DE3E595A34E9E&disposition=0&alloworigin=1",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "http://www.dromaradgooland.org/bulletins-1.html",
+        "site_type": "archive_pdf_with_printed_date",
+        "playbook_type": "pdf_download_list",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "13/11/2026 leftover FAILED: harvest saved the Dromore diocese card. Own-site Weebly listing http://www.dromaradgooland.org/bulletins-1.html labels the 8 November 2026 button. HTTPS cert is not valid for www.dromaradgooland.org, so the listing was opened on http. GET 200 application/pdf 526955 bytes magic %PDF-1.7. Two pages. Title Church of the Immaculate Conception. Author Dromara & Drumgooland Parishes. CreationDate 2026-11-06. Text: Parishes of Dromara and Drumgooland. 32nd Sunday in ordinary time 8th November 2026. Weekend masses Sat 6:00pm Dechomet, 7:30pm Leitrim; Sun 9:00am Gargory, 11:00am Dromara. Pin wordpress + direct_download of the 8 November nebula file. Drumgooland is the same paper \u2014 harvest once under dromara. Do not open bulletins-1.html or dromorediocese.org."
+          "08/12/2026: The previous 8 November direct URL remained stale. The official HTTP archive hosts unordered, dated buttons to rotating HTTPS GoDaddy file URLs. Match the date label first and independently require the printed issue date; do not pin the file.",
+          "Verified 6 December 2026: two-page joint Dromara and Drumgooland newsletter, SHA-256 71f3df4e393f1244f6c712c3a9f35095a312568d6ceecd81c43fd28b253ead37. Verified the 29 November edition independently too. The archive itself returns 503 via HTTPS; the downloaded PDF is HTTPS."
         ],
         "do_not": [
-          "Do not pin nebula hash 366f88e3f30e7d6de57c562a15ce3910 \u2014 that listing is 15 November 2026.",
-          "Do not pin nebula hash 9baacf34b2c04679a933099d5093fd93 \u2014 that is 1 November 2026.",
-          "Do not pin nebula hash 6eed6dbb6454a17ae5ab6399b3d59c2d \u2014 that is 25 October 2026.",
-          "Do not set start_url to http://www.dromaradgooland.org or /bulletins-1.html \u2014 the listing also has 15 November above 8 November.",
-          "Do not scrape https://www.dromorediocese.org/parishes/.",
-          "Do not harvest drumgooland separately \u2014 same Dromara & Drumgooland PDF.",
-          "Do not use predicted_dated_pdf.",
-          "Do not harvest Facebook."
+          "Do not pin a dated opaque file hash.",
+          "Do not use the diocese directory or harvest Drumgooland a second time."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-08"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -16302,30 +16295,27 @@
       "diocese": "dromore",
       "recipe_file": "parishes/recipes/dromore/dromoreparish.json",
       "recipe": {
-        "start_url": "http://www.stcolmans.org/get_pdf.php?do=archive&id=1277",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "http://www.stcolmans.org/bulletins.php",
+        "site_type": "archive_pdf_with_printed_date",
+        "playbook_type": "pdf_download_list",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "13/11/2026 leftover FAILED: harvest saved the Dromore diocese card. Own-site listing /bulletins.php labels archive id=1277 Sun 8th Nov 2026. GET 200 application/pdf 606692 bytes magic %PDF-1.7. Two pages. Text: PARISH OF DROMORE. Thirty Second Sunday in Ordinary Time 8th November 2026. Sunday masses All Saints, Ballela 9.45am; St Colman's, Dromore 11.00am. Remembrance Sunday 8th November. HTTPS cert is not valid for www.stcolmans.org \u2014 pin http. Pin wordpress + direct_download of id=1277. Do not open bulletins.php or dromorediocese.org."
+          "08/12/2026: fixed archive id 1277 was still returning 8 November. Use the official bulletin archive, whose rolling latest link and dated archive entries are checked against the PDF\u2019s own printed issue date.",
+          "GET of rolling latest on 08/12/2026: printed PARISH OF DROMORE / 6th December 2026. SHA-256 ea9cebc7a018be5f82eb69bf31d7385c653f20e430f3ffc773895e7def6e3497. HTTP verified for the origin; no guessed IDs."
         ],
         "do_not": [
-          "Do not pin get_pdf.php?do=latest \u2014 that listing is Sun 15th Nov 2026.",
-          "Do not pin archive id=1275 \u2014 that is Sun 1st Nov 2026.",
-          "Do not set start_url to http://www.stcolmans.org or /bulletins.php \u2014 the listing also has 15th above 8th.",
-          "Do not scrape https://www.dromorediocese.org/parishes/.",
-          "Do not switch this pin to https://www.stcolmans.org \u2014 TLS hostname mismatch.",
-          "Do not use predicted_dated_pdf.",
-          "Do not harvest Facebook."
+          "Do not pin an archive ID.",
+          "Do not merge with the separate Dromore parish in Clogher.",
+          "Do not use the diocese directory as the newsletter source."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-08"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -16626,7 +16616,7 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "13/11/2026 leftover FAILED: the 8 November 2026 Weebly file is Parishes of Dromara and Drumgooland. Pin and harvest once under dromara. Alias like Caheragh / Bantry."
+          "08/12/2026: Verified common 6 December issue. Keep this alias; Dromara now reads the dated rotating archive rather than pinning an old PDF."
         ],
         "do_not": [
           "Do not harvest Drumgooland separately from dromara.",
@@ -16644,7 +16634,7 @@
       "harvest_status": "skipped",
       "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Same Dromara & Drumgooland weekly PDF on dromaradgooland.org. Harvest once under dromara."
+      "suggested_reason": "Joint Dromara & Drumgooland newsletter, collected once from the official weekly archive under dromara."
     },
     {
       "parish_key": "drumgoon",
@@ -19631,10 +19621,10 @@
       "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Downloaded file looks like a website error/security page, not a bulletin PDF",
+      "suggested_action": "investigate",
+      "suggested_reason": "Downloaded file looks like a website error/security page, not a bulletin PDF"
     },
     {
       "parish_key": "francisstreet",
@@ -20104,10 +20094,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: wp-json media at https://glasnevinparish.ie/ \u2014 no dated bulletin PDF matching ['a3-newsletter'] (listing page was not opened)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: wp-json media at https://glasnevinparish.ie/ \u2014 no dated bulletin PDF matching ['a3-newsletter'] (listing page was not opened)"
     },
     {
       "parish_key": "glasthule",
@@ -21247,10 +21237,10 @@
       "learned_pattern": "saved_http_scrape_newest_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Total timeout exceeded",
+      "suggested_action": "investigate",
+      "suggested_reason": "Total timeout exceeded"
     },
     {
       "parish_key": "greenlough",
