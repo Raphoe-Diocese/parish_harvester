@@ -1,18 +1,18 @@
-# Run tests — run 48125226353
+# Run tests — run 48125699865
 
-- Title: fetch-check pdftext: print the harvest freshness verdict
-- Event: push · branch main · commit aeb47ffc
-- Started: 2026-12-08T18:01:26Z · updated: 2026-12-08T18:04:05Z
+- Title: Cherry Orchard: masthead liturgical Sunday decides the body-heading v…
+- Event: push · branch main · commit 13d082d0
+- Started: 2026-12-08T18:03:50Z · updated: 2026-12-08T18:07:10Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48125226353
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48125699865
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run tests': failure
 
 ## Warnings and errors (2)
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48125226353) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48125699865) for details.
