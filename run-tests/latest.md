@@ -1,10 +1,10 @@
-# Run tests — run 48181610000
+# Run tests — run 48181924094
 
-- Title: Identify the DMA newsletter as Coleraine, not Claudy
-- Event: push · branch main · commit 0dd7b6f7
-- Started: 2026-12-08T22:56:16Z · updated: 2026-12-08T22:58:27Z
+- Title: Publish verified parish sources, separate Christmas schedules, and ma…
+- Event: push · branch main · commit 6acd8b2f
+- Started: 2026-12-08T22:58:10Z · updated: 2026-12-08T23:00:48Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181610000
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181924094
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181610000) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181924094) for details.
