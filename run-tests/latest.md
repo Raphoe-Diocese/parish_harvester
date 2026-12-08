@@ -1,10 +1,10 @@
-# Run tests — run 48118251976
+# Run tests — run 48118284227
 
-- Title: Christmas 2026 curated data: armagh (reader-north)
-- Event: push · branch main · commit bbaba7a4
-- Started: 2026-12-08T17:26:12Z · updated: 2026-12-08T17:26:24Z
+- Title: Christmas 2026 curated: checker fixes (killala elphin galway achonry …
+- Event: push · branch main · commit c0375746
+- Started: 2026-12-08T17:26:21Z · updated: 2026-12-08T17:26:39Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118251976
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118284227
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118251976) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118284227) for details.
