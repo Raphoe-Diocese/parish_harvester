@@ -20,7 +20,7 @@ import html
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
@@ -73,18 +73,24 @@ _SPACED_TIME = re.compile(r"(?<![\d.:])(\d)(?: ?(\d))? ?([.:]) ?([0-5]) ?(\d) ?(
 
 
 def _fix_spaced_times(text: str) -> str:
-    return _SPACED_TIME.sub(
-        lambda m: f"{m.group(1)}{m.group(2) or ''}{m.group(3)}{m.group(4)}{m.group(5)}{m.group(6).lower()}m", text
-    )
+    """Repair digits split by OCR ("9 .3 0 am"). Times already readable as printed ("7.00 p.m.") are left alone."""
+    def fix(m: re.Match) -> str:
+        if re.fullmatch(r"\d{1,2}[.:]\d{2} ?[ap]\.? ?m\.?", m.group(0), re.I):
+            return m.group(0)
+        return f"{m.group(1)}{m.group(2) or ''}{m.group(3)}{m.group(4)}{m.group(5)}{m.group(6).lower()}m"
+    return _SPACED_TIME.sub(fix, text)
 
 
 _SOURCE_P = re.compile(r'<p(?: id="pp-source-(\d+)")?>(.*?)</p>', re.S)
 
-def _paragraphs(page_html: str) -> list[str]:
+def _paragraphs(page_html: str, fix: bool = True) -> list[str]:
+    """Source paragraphs. ``fix=False`` keeps spaced-out OCR times exactly as printed (for checking)."""
     out = []
     for _, raw in _SOURCE_P.findall(page_html):
         text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
-        text = _fix_spaced_times(re.sub(r"\s+", " ", text).strip())
+        text = re.sub(r"\s+", " ", text).strip()
+        if fix:
+            text = _fix_spaced_times(text)
         if text and not re.fullmatch(r"Page \d+", text):
             out.append(text)
     return out
@@ -402,7 +408,7 @@ def _times_before_printed_day(paras: list[str]) -> dict[str, list[str]] | None:
     return None
 
 
-def christmas_mass_times(page_html: str) -> dict[str, list[str]]:
+def christmas_mass_times(page_html: str, limit: int = 2) -> dict[str, list[str]]:
     """{"eve": [...], "day": [...]}: the printed Christmas Eve and Christmas
     Day Mass time lines of one newsletter, as printed (churches kept).
 
@@ -486,9 +492,331 @@ def christmas_mass_times(page_html: str) -> dict[str, list[str]]:
             if key in seen:
                 continue
             seen.add(key)
-            if len(out[kind]) < 2:
+            if len(out[kind]) < limit:
                 out[kind].append(text)
     return out
+
+
+# ── Accuracy rules (Frank 08/12/2026): what may be shown on the public lists ──
+# Christmas Mass times and events can be read out on air, so a line is shown only
+# when it is clearly a Mass/service time for 24 or 25 December of this year, from a
+# recent newsletter, and every time in it is printed verbatim in the source.
+# Anything less certain goes to a review list instead of the public page.
+ACCURACY_NOTE = (
+    "Times are copied from each parish's own newsletter (date shown). "
+    "Please check with the parish before travelling."
+)
+RECENT_SUNDAYS = 2
+RAW_LINE_LIMIT = 8  # more lines than this for one day: the list may be cut, so none is shown
+
+
+def recent_cutoff(today: date) -> date:
+    """The Sunday before the latest Sunday: newsletters dated before it are stale."""
+    last_sunday = today - timedelta(days=(today.weekday() + 1) % 7)
+    return last_sunday - timedelta(days=7 * (RECENT_SUNDAYS - 1))
+
+
+def newsletter_date(row: dict) -> date | None:
+    uk = _date_uk(row)
+    m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", uk)
+    if not m:
+        return None
+    try:
+        return date(int(m[3]), int(m[2]), int(m[1]))
+    except ValueError:
+        return None
+
+
+def newsletter_problem(row: dict, today: date) -> str:
+    """'' when the newsletter is recent enough to quote, else why not."""
+    d = newsletter_date(row)
+    if d is None:
+        return "newsletter date unknown"
+    if d < recent_cutoff(today):
+        return f"newsletter dated {d.strftime('%d/%m/%Y')} is older than the last {RECENT_SUNDAYS} Sundays"
+    if d > date.fromordinal(today.toordinal() + 7):
+        return f"newsletter date {d.strftime('%d/%m/%Y')} is in the future (check the year)"
+    return ""
+
+
+def _raw_plain(page_html: str) -> str:
+    """The newsletter text as printed (spaced-out OCR times NOT repaired)."""
+    return " ".join(_paragraphs(page_html, fix=False))
+
+
+def _body_fingerprint(page_html: str, name: str) -> str:
+    import hashlib
+    text = _raw_plain(page_html).lower()
+    if name:
+        text = text.replace(name.lower(), " ")
+    text = re.sub(r"[^a-z0-9]+", "", text)
+    return hashlib.sha1(text.encode()).hexdigest() if len(text) > 200 else ""
+
+
+_WD_ANY = (r"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday"
+           r"|mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)")
+_WD_DATE_A = re.compile(rf"\b(?P<wd>{_WD_ANY})\b\.?,?\s*(?:dec(?:ember|\.)?\s*)?(?P<d>\d{{1,2}})(?:st|nd|rd|th)?\b(?!\s*[:.]\s*\d|\s*[ap]\.?m)", re.I)
+_WD_DATE_B = re.compile(rf"\b(?P<wd>{_WD_ANY})\b\.?,?\s*(?P<d>\d{{1,2}})(?:st|nd|rd|th)?\s*(?:of\s+)?dec", re.I)
+_DEC_DATE = re.compile(r"\b(?P<d>\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s+)?dec(?:ember|\.)?\b|\bdec(?:ember|\.)?\s*(?P<d2>\d{1,2})(?:st|nd|rd|th)?\b", re.I)
+_YEAR = re.compile(r"\b(20\d\d)\b")
+_BAD_IN_LINE = re.compile(
+    r"confession|reconciliation|penance|penitential|rehears|practi[cs]e|intention|\brota\b|reader|collection"
+    r"|choir|anniversar|funeral|adoration|exposition|no mass|cancel|office|bouquet|raffle|draw\b|lotto"
+    r"|free |counsell|retreat|booking|meeting|school mass|\brip\b|month'?s mind", re.I)
+_BAD_BEFORE = re.compile(r"confession|reconciliation|penance|penitential|rehears|practi[cs]e|intention|adoration|exposition", re.I)
+_MASS_WORD = re.compile(r"\bmass(?:es)?\b|\bvigil|liturgy|eucharist|\bservice", re.I)
+_CHURCH_WORD = re.compile(r"\b(?:church|chapel|cathedral|basilica)\b", re.I)
+_RANGE = re.compile(r"[ap]\.?m\.?\s*(?:[-–—]|to)\s*\d|(?:12\s?)?noon\s*(?:[-–—]|to)\s*\d|\d\s*(?:[-–—]|to)\s*\d{1,2}[.:]?\d{0,2}\s?[ap]\.?m", re.I)
+_OK_LOWER = {
+    "and", "or", "at", "in", "of", "the", "mass", "masses", "church", "chapel", "cathedral", "noon", "midnight",
+    "am", "pm", "with", "de", "na", "an", "children’s", "children's", "childrens", "childrens’", "vigil", "family",
+    "night", "morning", "dawn", "day", "eve", "christmas", "irish", "language", "through", "carol", "carols",
+    "service", "liturgy", "all", "other", "evening", "first", "second", "special", "anticipated", "x-mas", "a.m", "p.m",
+    "a.m.", "p.m.", "for", "children", "young", "families",
+}
+_CONNECTORS = {"and", "or", "at", "in", "of", "the", "with", "de", "na", "an", "for", "through", "&", "-", "–", "—", "/", "+"}
+_TOKEN_STRIP = "()[]{}:;,.–—-/&+\"'’“”*•"
+_UPPER_START = "ÀÁÂÃÄÅÉÍÓÚ"
+
+
+def _grammar_problem(day: str, line: str) -> str:
+    """Reject lines that are not a plain 'times + churches' list (trailing sentences, rotas, notes)."""
+    tokens = line.replace("/", " / ").split()
+    last_clock = -1
+    for i, tok in enumerate(tokens):
+        t = tok.strip(_TOKEN_STRIP)
+        if not t:
+            continue
+        low = t.lower()
+        if re.fullmatch(r"\d{1,2}[.:]\d{2}(?:am|pm|a\.m|p\.m)?|\d{1,2}(?:am|pm|a\.m|p\.m)", low) or low in {"noon", "midnight", "12noon"}:
+            last_clock = i
+            continue
+        if low in {"am", "pm", "a.m", "p.m"} and i > 0 and re.fullmatch(r"\d{1,2}(?:[.:]\d{2})?", tokens[i - 1].strip(_TOKEN_STRIP)):
+            last_clock = i
+            continue
+        if re.fullmatch(r"\d{1,2}(?:[.:]\d{2})?", low) and i + 1 < len(tokens) and tokens[i + 1].strip(_TOKEN_STRIP).lower() in {"am", "pm", "a.m", "p.m", "noon"}:
+            continue
+        if re.fullmatch(r"(?:24|25)(?:th)?", low):
+            continue
+        if any(ch.isdigit() for ch in t):
+            return f"stray number '{t}'"
+        if low in _OK_LOWER or t[0].isupper() or t[0] in _UPPER_START:
+            continue
+        return f"unexpected word '{t}'"
+    if last_clock < 0:
+        return "no clear time"
+    if tokens[-1].strip(_TOKEN_STRIP).lower() in _CONNECTORS or tokens[-1].strip().lower() in _CONNECTORS:
+        return "line ends mid-sentence"
+    tail = tokens[last_clock + 1:]
+    if len(tail) > 5:
+        return "long text after the last time (probably another notice)"
+    if any(re.fullmatch(_WD_ANY, w.strip(_TOKEN_STRIP), re.I) for w in tail):
+        return "weekday after the last time"
+    if re.search(r"\b(?:thu\w*|fri\w*)\.?\s+\d{1,2}(?:[.:]\d{2})?\s?(?:[ap]\.?m|noon)", line, re.I):
+        return "a weekday straight before a time: a weekday timetable, not Christmas"
+    if "," in " ".join(tail).strip(", ") and len(tail) > 3 and not re.search(r"church|chapel|cathedral|oratory", " ".join(tail), re.I):
+        return "names after the last time"
+    if re.search(r"\b(?:advent|resources?|annual|welcome|happy|peaceful|merry|interested|churchgate|society|vincent|appeal|newsletter|notices?)\b",
+                 " ".join(tail), re.I):
+        return "words after the last time that belong to another notice"
+    if re.search(r"school|hall\b|centre|\bcentre\b", " ".join(tail), re.I):
+        return "a school or hall after the last time: not a church Mass line"
+    first = tokens[0].strip(_TOKEN_STRIP) if tokens else ""
+    if first and first[0].islower() and first not in {"at", "in", "mass", "masses", "vigil", "and", "children’s", "children's"}:
+        return f"starts mid-sentence ('{first}')"
+    return ""
+
+
+def _date_problem(text: str, year: int, *, strict_days: bool = True) -> str:
+    """Wrong year, weekday that does not match the date, or a date outside 24-26 December."""
+    for y in _YEAR.findall(text):
+        if int(y) != year:
+            return f"printed year {y}, not {year}"
+    for rx in (_WD_DATE_A, _WD_DATE_B):
+        for m in rx.finditer(text):
+            d = int(m.group("d"))
+            wd = m.group("wd").lower()[:3]
+            if not 1 <= d <= 31:
+                continue
+            if rx is _WD_DATE_A and "dec" not in m.group(0).lower() and d not in (24, 25, 26):
+                continue
+            try:
+                real = date(year, 12, d).weekday()
+            except ValueError:
+                continue
+            if wd in _WDS and _WDS[wd] != real:
+                return (f"'{m.group(0).strip()}' does not match {year} "
+                        f"(that date is a {_WEEKDAY_NAMES[real]}): last year's wording?")
+    if strict_days:
+        for m in _DEC_DATE.finditer(text):
+            d = int(m.group("d") or m.group("d2"))
+            if d not in (24, 25, 26):
+                return f"date {d} December is outside 24-26 December"
+    return ""
+
+
+def vet_christmas_line(day: str, line: str, before: str, year: int, cue_before: str = "") -> str:
+    """'' when a Christmas Eve/Day Mass line is safe to show, else the reason to hold it back."""
+    clocks = list(_CLOCK.finditer(line))
+    if not clocks:
+        return "no time in the line"
+    if not all(_printed_clock_is_clear(m) for m in clocks):
+        return "time without a clear am/pm"
+    if _RANGE.search(line):
+        return "a time range (opening hours?), not a Mass time"
+    if _BAD_IN_LINE.search(line):
+        return "line mentions confession/rehearsal/intention/other notice"
+    if _BAD_BEFORE.search(before[-60:]):
+        return "follows a confession/rehearsal/intention heading"
+    if not (_MASS_WORD.search(before[-260:] + " " + cue_before[-260:] + " " + line) or _CHURCH_WORD.search(line)):
+        return "not clearly a Mass or service"
+    ctx = before[-40:] + " " + line
+    low = line.lower()
+    if day == "eve" and re.search(r"christmas\s+day|dawn|\b25(?:th)?\b", low):
+        return "Christmas Eve line mentions Christmas Day"
+    if day == "day" and re.search(r"christmas\s+eve|\bvigil|midnight|\b24(?:th)?\b|x-mas eve", low):
+        return "Christmas Day line mentions Christmas Eve/vigil"
+    if problem := _date_problem(ctx, year, strict_days=False):
+        return problem
+    if problem := _date_problem(line, year):
+        return problem
+    for m in clocks:
+        key = _clock_key(m.group())
+        hour = re.match(r"\d{1,2}", key)
+        if day == "day" and key.endswith("pm") and hour and 5 <= int(hour.group()) <= 11:
+            return "evening time on Christmas Day (possible OCR error for am)"
+        if re.match(r"12[.:]?[0-5]\d(?:am)$", key) and key != "1200am":
+            return "12.xx am: possible OCR error"
+    wds = {w.lower()[:3] for w in re.findall(rf"\b{_WD_ANY}\b", line, re.I)}
+    if wds - ({"thu"} if day == "eve" else {"fri"}):
+        return "a weekday that is not Christmas Eve/Day"
+    return _grammar_problem(day, line)
+
+
+_DAY_CUE = {
+    "eve": re.compile(r"christmas\s+eve|\b24(?:th)?\b|vigil|midnight|x-mas eve|oíche", re.I),
+    "day": re.compile(r"christmas\s+(?:day|morning)|\b25(?:th)?\b|dawn|x-mas day|lá\s+(?:na\s+)?nollag", re.I),
+}
+
+
+def _locate_source(plain: str, line: str, day: str = "") -> tuple[int, str]:
+    """(position, source snippet) where ``line`` is printed in the raw newsletter text, or (-1, '').
+
+    Every time in the line must be printed exactly so in the snippet. When the line occurs more than
+    once the occurrence that follows a Christmas Eve/Day cue for ``day`` wins.
+    """
+    clocks = [m.group(0) for m in _CLOCK.finditer(line)]
+    if not clocks:
+        return -1, ""
+    candidates: list[int] = []
+    pos = plain.find(line)
+    while pos != -1:
+        candidates.append(pos)
+        pos = plain.find(line, pos + 1)
+    if not candidates:
+        snippet = find_snippet(plain, line)
+        low, snip = plain.lower(), snippet.lower()
+        pos = low.find(snip) if snippet else -1
+        while pos != -1:
+            window = plain[pos: pos + len(line) + 160]
+            at, ok = 0, True
+            for c in clocks:
+                i = window.find(c, at)
+                if i < 0:
+                    ok = False
+                    break
+                at = i + len(c)
+            if ok:
+                candidates.append(pos)
+            pos = low.find(snip, pos + 1)
+    if not candidates:
+        return -1, ""
+    cue = _DAY_CUE.get(day)
+    if cue:
+        candidates.sort(key=lambda p: not cue.search(plain[max(0, p - 160): p + len(line)]))
+    pos = candidates[0]
+    return pos, plain[pos: pos + len(line) + 160]
+
+
+def held_day(held: list[dict], day: str) -> bool:
+    return any(h["day"] == day for h in held)
+
+
+_NOT_VENUE = {"christmas", "eve", "day", "mass", "masses", "vigil", "family", "children’s", "children's", "childrens", "midnight",
+              "night", "morning", "dawn", "irish", "language", "through", "x-mas", "am", "pm", "noon", "of", "in", "the", "and",
+              "at", "children", "evening", "solemn", "during", "carol", "service", "candlelight", "anticipated", "first", "second"}
+
+
+def _has_venue(line: str) -> bool:
+    for tok in line.replace("/", " ").split():
+        t = tok.strip(_TOKEN_STRIP)
+        if t and not any(c.isdigit() for c in t) and t.lower() not in _NOT_VENUE and (t[0].isupper() or t[0] in _UPPER_START):
+            return True
+    return False
+
+
+def vet_times(page_html: str, times: dict[str, list[str]], year: int):
+    """Split the extractor's Christmas lines into (shown, held-back with reasons, source snippet per shown line)."""
+    plain = _raw_plain(page_html)
+    whole = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page_html)))
+    shown: dict[str, list[str]] = {"eve": [], "day": []}
+    sources: dict[str, list[str]] = {"eve": [], "day": []}
+    held: list[dict] = []
+    for day in ("eve", "day"):
+        for line in times.get(day, []):
+            pos, window = _locate_source(plain, line, day)
+            if pos < 0:
+                reason = "could not find this line, with every time exactly as printed, in the newsletter text"
+            else:
+                # Words like "Mass Times for" can sit outside the numbered paragraphs: use the page text as a cue.
+                wp = whole.find(line)
+                reason = vet_christmas_line(day, line, plain[max(0, pos - 260):pos], year,
+                                            whole[max(0, wp - 260):wp] if wp >= 0 else "")
+            if reason:
+                held.append({"day": day, "line": line, "reason": reason, "source": window or ""})
+            else:
+                shown[day].append(line)
+                sources[day].append(window)
+        raw_n = len(times.get(day, []))
+        why = ""
+        if raw_n >= RAW_LINE_LIMIT:
+            why = "very long list: it may have been cut"
+        elif held_day(held, day) and shown[day]:
+            why = "another line for the same day was held back; showing only part of the day could mislead"
+        elif len(shown[day]) > 1 and any(not _has_venue(x) for x in shown[day]):
+            why = "several lines for one day, some without a church name: could not tell which is which"
+        if why:
+            for line in shown[day]:
+                held.append({"day": day, "line": line, "reason": why, "source": ""})
+            shown[day], sources[day] = [], []
+    return shown, held, sources
+
+
+def christmas_notice_ok(text: str, plain: str, year: int) -> str:
+    """'' when a Christmas notice (carols, services) may be shown; Mass times only come through the strict table."""
+    if re.search(r"\bmass(?:es)?\b|\bvigil", text, re.I) and _CLOCK.search(text):
+        return "a Mass time: only shown through the checked Mass table"
+    if problem := _date_problem(text, year, strict_days=False):
+        return problem
+    words = lambda t: " ".join(x.group().lower() for x in _WORD.finditer(t))
+    if words(text.strip("…")) not in words(plain):
+        return "text not found exactly as printed (OCR spacing repaired?)"
+    return ""
+
+
+def duplicate_groups(status: dict, pages: dict[str, Path]) -> dict[str, list[str]]:
+    """{key: [all keys sharing the same newsletter text]} for parishes whose OCR text is identical.
+
+    One parish's bulletin saved under several parishes would put the wrong times under a name.
+    """
+    by_hash: dict[str, list[str]] = {}
+    for key, row in (status.get("parishes") or {}).items():
+        if row.get("outcome") != "ok" or key not in pages:
+            continue
+        fp = _body_fingerprint(pages[key].read_text(encoding="utf-8", errors="replace"), row.get("display_name") or key)
+        if fp:
+            by_hash.setdefault(fp, []).append(key)
+    return {k: v for v in by_hash.values() if len(v) > 1 for k in v}
 
 
 def _highlight_times(text: str) -> str:
@@ -511,7 +839,7 @@ def _diocese_short(name: str) -> str:
     return re.sub(r"\s+(?:Arch)?[Dd]iocese$", "", name or "").strip()
 
 
-def _page_shell(title: str, description: str, canonical: str, body: str) -> str:
+def _page_shell(title: str, description: str, canonical: str, body: str, head_extra: str = "") -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -525,7 +853,7 @@ def _page_shell(title: str, description: str, canonical: str, body: str) -> str:
   <meta property="og:url" content="{canonical}" />
   <link rel="canonical" href="{canonical}" />
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <style>
+{head_extra}  <style>
     * {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
            background: #f5f8f8; color: #16202a; line-height: 1.5; }}
@@ -565,6 +893,10 @@ def _page_shell(title: str, description: str, canonical: str, body: str) -> str:
       table.times td {{ display: block; border: 0; padding: 2px 10px; width: auto !important; }}
       table.times td[data-label]::before {{ content: attr(data-label) ": "; font-weight: 700; color: #7a1f1f; }}
     }}
+    .accuracy {{ background: #fff3cd; border: 2px solid #e0b400; border-radius: 8px; padding: 10px 14px;
+                margin: 0 0 14px; font-size: 1rem; }}
+    .from-line {{ margin: 2px 0 4px; font-size: .85rem; font-weight: 400; color: #44525e; }}
+    .for-radio {{ font-size: .85rem; margin: 0 0 14px; }}
     footer {{ color: #5b6a75; font-size: .85rem; margin: 30px 0 10px; }}
   </style>
 </head>
@@ -860,6 +1192,22 @@ def _event_source_text(kind: str, text: str) -> str:
     return text
 
 
+def _text_version_url(entry: dict) -> str:
+    """Link to the text version of the newsletter, at the first printed Christmas line when there is one."""
+    for urls in (entry.get("time_urls", {}).get("eve"), entry.get("time_urls", {}).get("day"), entry.get("item_urls")):
+        if urls:
+            return urls[0]
+    return entry.get("ocr_href") or entry.get("href", "")
+
+
+def _from_line(entry: dict) -> str:
+    """'From the <Parish> newsletter dated DD/MM/YYYY' linked to that newsletter's text version."""
+    return (
+        f'<span class="from">From the {html.escape(entry["name"])} newsletter dated {html.escape(entry["date_uk"])} · '
+        f'<a href="{html.escape(_text_version_url(entry))}">text version</a></span>'
+    )
+
+
 def _parish_block(entry: dict) -> str:
     urls = entry.get("item_urls") or []
     items = "".join(
@@ -870,19 +1218,17 @@ def _parish_block(entry: dict) -> str:
         for i, (kind, text) in enumerate(entry["items"])
     )
     return (
-        f'<div class="parish"><h3><a href="{html.escape((entry.get("item_urls") or [entry["href"]])[0])}">{html.escape(entry["name"])}</a> '
-        f'<small>— newsletter of {entry["date_uk"]}</small></h3><ul>{items}</ul></div>'
+        f'<div class="parish"><h3><a href="{html.escape(entry["href"])}">{html.escape(entry["name"])}</a></h3>'
+        f'<p class="from-line">{_from_line(entry)}</p><ul>{items}</ul></div>'
     )
 
 
-def _times_cell(lines: list[str], urls: list[str], unclear: str = "") -> str:
+def _times_cell(lines: list[str], urls: list[str]) -> str:
     items = [
         f'{_highlight_clock(line)} <a class="jump" href="{html.escape(url)}">Source text</a>'
         for line, url in zip(lines, urls, strict=True)
     ]
-    if unclear:
-        items.append(f'<a class="jump" href="{html.escape(unclear)}">Time unclear: check source text</a>')
-    return "<br>".join(items) or '<span class="none">not printed yet</span>'
+    return "<br>".join(items) or '<span class="none">not shown</span>'
 
 
 def _highlight_clock(text: str) -> str:
@@ -891,84 +1237,234 @@ def _highlight_clock(text: str) -> str:
 
 
 def _times_table(entries: list[dict], waiting: int) -> str:
-    rows = [e for e in entries if any(e["times"].values()) or e["unclear_times"]]
+    rows = [e for e in entries if any(e["times"].values())]
     if not rows:
         return ""
     body = "".join(
-        f'<tr><td><a href="{html.escape(e["ocr_href"])}">{html.escape(e["name"])}</a></td>'
-        f'<td data-label="Christmas Eve">{_times_cell(e["times"]["eve"], e["time_urls"]["eve"], e["unclear_times"].get("eve", ""))}</td>'
-        f'<td data-label="Christmas Day">{_times_cell(e["times"]["day"], e["time_urls"]["day"], e["unclear_times"].get("day", ""))}</td></tr>'
+        f'<tr><td><a href="{html.escape(e["ocr_href"])}">{html.escape(e["name"])}</a>'
+        f'<div class="from-line">{_from_line(e)}</div></td>'
+        f'<td data-label="Christmas Eve">{_times_cell(e["times"]["eve"], e["time_urls"]["eve"])}</td>'
+        f'<td data-label="Christmas Day">{_times_cell(e["times"]["day"], e["time_urls"]["day"])}</td></tr>'
         for e in rows
     )
     later = (
-        f" {waiting} more {'parish has' if waiting == 1 else 'parishes have'} not printed their times yet; "
-        "the table fills up each week."
+        f" {waiting} more {'parish has' if waiting == 1 else 'parishes have'} no Christmas times shown here: "
+        "not printed yet, or not clear enough to show safely. Check the parish newsletter."
         if waiting else ""
     )
     return (
         '<table class="times"><thead><tr><th>Parish</th><th>Christmas Eve</th><th>Christmas Day</th></tr></thead>'
         f"<tbody>{body}</tbody></table>"
-        '<p class="times-note">Times are extracted from newsletter text and can contain errors. Open Source text and check the original PDF before travelling. '
-        f"Times can change.{later}</p>"
+        '<p class="times-note">Only lines that clearly give the day, the time and that it is a Mass or service are shown, '
+        f"exactly as printed. Times can change.{later}</p>"
     )
 
 
-def build_christmas(site: Path, status: dict, today: date) -> int:
-    if not season_is_on(today):
-        return 0
+def _accuracy_box() -> str:
+    return f'<p class="accuracy"><strong>{html.escape(ACCURACY_NOTE)}</strong></p>'
+
+
+def _broadcast_link(path: str) -> str:
+    return (f'<p class="for-radio"><a href="{path}">For radio and newspapers: plain printable page</a></p>')
+
+
+# ── Broadcast pages: plain, large, printable, for radio and newspapers ──
+_BROADCAST_HEAD = """  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    body { background: #fff; font-size: 20px; line-height: 1.45; }
+    .wrap { max-width: 860px; }
+    h1 { font-size: 1.9rem; line-height: 1.2; }
+    h2 { font-size: 1.5rem; border: 0; margin: 0 0 4px; padding: 0; }
+    h3.day { font-size: 1.5rem; border-bottom: 3px solid #16202a; margin: 28px 0 8px; padding-bottom: 2px; }
+    .bp { border-top: 1px solid #b9c4c2; padding: 12px 0; break-inside: avoid; }
+    .bp p { margin: 2px 0; }
+    .bp .src, .ev .src { font-size: .78rem; color: #44525e; }
+    .ev { padding: 8px 0; border-top: 1px solid #b9c4c2; break-inside: avoid; }
+    .ev p { margin: 0; }
+    button.copy { font-size: 1.1rem; font-weight: 700; padding: 10px 18px; border-radius: 8px; border: 2px solid #0f2f2f;
+                  background: #0f2f2f; color: #fff; cursor: pointer; margin: 0 0 6px; }
+    #copy-status { margin-left: 10px; font-weight: 700; color: #0d5a4f; }
+    .accuracy { font-size: 1.05rem; }
+    textarea.plain { position: absolute; left: -9999px; }
+    @media print {
+      .topbar, .noprint, footer { display: none !important; }
+      body { font-size: 12pt; }
+      .wrap { max-width: none; padding: 0; }
+      a { color: #000; text-decoration: none; }
+    }
+  </style>
+"""
+_COPY_SCRIPT = """<script>
+function ppCopy() {
+  var t = document.getElementById('pp-plain').value, s = document.getElementById('copy-status');
+  function done(ok) { s.textContent = ok ? 'Copied. Paste it into your script or email.' : 'Could not copy: select the text and copy it.'; }
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); }); return; }
+  var a = document.getElementById('pp-plain'); a.style.position = 'static'; a.select();
+  try { done(document.execCommand('copy')); } catch (e) { done(false); }
+  a.style.position = 'absolute';
+}
+</script>"""
+
+
+def _broadcast_page(title: str, url: str, heading: str, back: str, intro: str, content: str, plain: str) -> str:
+    body = (
+        f'<p class="pp-back noprint" style="margin:0 0 12px">{back}</p>'
+        f"<h1>{html.escape(heading)}</h1>"
+        f"{_accuracy_box()}{intro}"
+        '<p class="noprint"><button type="button" class="copy" onclick="ppCopy()">Copy all as plain text</button>'
+        '<span id="copy-status" role="status"></span></p>'
+        f"{content}"
+        f'<textarea id="pp-plain" class="plain" readonly aria-hidden="true">{html.escape(plain)}</textarea>'
+        f"{_COPY_SCRIPT}"
+    )
+    return _page_shell(title, heading, url, body, _BROADCAST_HEAD)
+
+
+def _christmas_plain(heading: str, entries: list[dict]) -> str:
+    out = [heading.upper(), ACCURACY_NOTE, ""]
+    for e in entries:
+        out.append(e["name"])
+        for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
+            out.append(f"{label}: " + (" / ".join(e["times"][day]) or "not shown here; check with the parish"))
+        out.append(f"From the {e['name']} newsletter dated {e['date_uk']}")
+        out.append("")
+    return "\n".join(out).strip() + "\n"
+
+
+def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, entries: list[dict]) -> None:
+    rows = [e for e in entries if any(e["times"].values())]
+    heading = f"Christmas Mass times — {diocese} — for broadcast and print"
+    blocks = []
+    for e in rows:
+        lines = "".join(
+            f'<p><strong>{label}:</strong> '
+            + (" / ".join(html.escape(x) for x in e["times"][day]) or '<span class="none">not shown here; check with the parish</span>')
+            + "</p>"
+            for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day"))
+        )
+        blocks.append(f'<div class="bp"><h2>{html.escape(e["name"])}</h2>{lines}<p class="src">{_from_line(e)}</p></div>')
+    intro = (f'<p class="lede">{len(rows)} parishes, A to Z. Each line is copied as printed; '
+             f'parishes not listed have not printed clear times yet.</p>')
+    back = f'<a href="/christmas/{slug}/">← Back to Christmas in {html.escape(diocese)}</a>'
+    page = _broadcast_page(f"{heading} | Parish Press", f"{BASE}/christmas/{slug}/broadcast/", heading, back, intro,
+                           "".join(blocks), _christmas_plain(heading, rows))
+    out = site / "christmas" / slug / "broadcast" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+
+
+def christmas_year(today: date) -> int:
+    return today.year if today.month >= 11 else today.year - 1
+
+
+def christmas_entries(site: Path, status: dict, today: date, *, link: bool = True) -> dict:
+    """Everything the Christmas pages and the audit need, applying the accuracy rules.
+
+    {"by_diocese": {name: [entry]}, "slug_for": {...}, "current": {name: n}, "review": [dict]}
+    ``review`` lists every Christmas line or whole newsletter that was NOT shown, with the reason.
+    ``link=False`` skips the ?find= links (those write anchors into the OCR pages).
+    """
     parishes = status.get("parishes") or {}
     pages = {p.stem[: -len("-ocr")]: p for p in site.glob("parishes/*/*-ocr.html")}
+    dupes = duplicate_groups(status, pages)
+    year = christmas_year(today)
     by_diocese: dict[str, list[dict]] = {}
     slug_for: dict[str, str] = {}
     current_by_diocese: dict[str, int] = {}
+    review: list[dict] = []
     for key, row in parishes.items():
         if row.get("outcome") != "ok" or key not in pages:
             continue
         ocr_page = pages[key]
         page_html = ocr_page.read_text(encoding="utf-8", errors="replace")
-        items = christmas_items(page_html, today)
-        times = christmas_mass_times(page_html)
-        ocr_href, cite = _citation_source(ocr_page, page_html)
         folder = ocr_page.parent.name
         diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
+        name = html.unescape(row.get("display_name") or key)
         current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
-        if times["eve"] or times["day"]:  # the table already says it
-            # A stop marker like Confessions is not a Mass table entry.
+        slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
+        raw_times = christmas_mass_times(page_html, limit=RAW_LINE_LIMIT)
+        items = christmas_items(page_html, today)
+        has_candidates = bool(raw_times["eve"] or raw_times["day"] or items)
+        whole = newsletter_problem(row, today)
+        if not whole and key in dupes:
+            others = ", ".join(sorted(k for k in dupes if k != key and dupes[k] == dupes[key]))
+            whole = f"same newsletter text as other parishes ({others}): possibly the wrong bulletin was saved"
+        if whole:
+            if has_candidates:
+                lines = [{"day": d, "line": ln, "reason": whole, "source": ""} for d in ("eve", "day") for ln in raw_times[d]]
+                review.append({"key": key, "name": name, "diocese": diocese, "slug": slug, "date_uk": _date_uk(row),
+                               "whole": whole, "held": lines, "held_items": [t for _, t in items]})
+            continue
+        if raw_times["eve"] or raw_times["day"]:  # Mass times only through the checked table
             items = [
                 it for it in items
                 if re.search(r"\b(confessions?|reconciliation|penitential)\b", it[1], re.I)
                 or not (_CLOCK.search(it[1]) and any(m.lastgroup in {"eve", "day"} for m in _DAY_MARK.finditer(it[1])))
             ]
+        times, held, sources = vet_times(page_html, raw_times, year)
+        plain = _raw_plain(page_html)
+        kept_items, held_items = [], []
+        for it in items:
+            why = christmas_notice_ok(it[1], plain, year)
+            (held_items if why else kept_items).append((it, why))
+        items = [it for it, _ in kept_items]
+        if held or held_items:
+            review.append({"key": key, "name": name, "diocese": diocese, "slug": slug, "date_uk": _date_uk(row),
+                           "whole": "", "held": held,
+                           "held_items": [f"{t[1]}  [{why}]" for t, why in held_items if "Mass time" not in why]})
         if not items and not (times["eve"] or times["day"]):
             continue
-        slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
-        time_urls = {"eve": [], "day": []}
-        unclear_times = {}
-        for day, lines in times.items():
-            kept = []
-            for line in lines:
-                link = cite(line, day)
-                clocks = list(_CLOCK.finditer(line))
-                if not clocks or not all(_printed_clock_is_clear(m) for m in clocks):
-                    unclear_times.setdefault(day, link)
-                    continue
-                kept.append(line)
-                time_urls[day].append(link)
-            times[day] = kept
+        slug_for[diocese] = slug
+        time_urls: dict[str, list[str]] = {"eve": [], "day": []}
+        ocr_href = f"/parishes/{folder}/{key}-ocr.html"
+        cite = None
+        if link:
+            ocr_href, cite = _citation_source(ocr_page, page_html)
+            for day, lines in times.items():
+                time_urls[day] = [cite(line, day) for line in lines]
         by_diocese.setdefault(diocese, []).append({
-            "name": row.get("display_name") or key,
+            "key": key,
+            "name": name,
+            "folder": folder,
             "href": f"/parishes/{folder}/{key}.html",
             "ocr_href": ocr_href,
             "date_uk": _date_uk(row),
             "items": items,
             "times": times,
-            "item_urls": [cite(text) for _, text in items],
+            "time_sources": sources,
+            "item_urls": [cite(text) for _, text in items] if cite else [],
             "time_urls": time_urls,
-            "unclear_times": unclear_times,
         })
+    return {"by_diocese": by_diocese, "slug_for": slug_for, "current": current_by_diocese, "review": review}
+
+
+def write_christmas_review(review: list[dict], path: Path) -> None:
+    """Plain-text list of what was held back from the public Christmas pages, and why."""
+    out = ["# Christmas lines NOT shown publicly (held for review)", ""]
+    for r in sorted(review, key=lambda r: (r["diocese"], r["name"].lower())):
+        out.append(f"## {r['name']} ({r['diocese']}), newsletter dated {r['date_uk'] or 'unknown'}")
+        if r["whole"]:
+            out.append(f"- WHOLE NEWSLETTER HELD: {r['whole']}")
+        for h in r["held"]:
+            out.append(f"- [{h['day']}] {h['line']}   <- {h['reason']}")
+        for t in r.get("held_items", []):
+            out.append(f"- [notice] {t}")
+        out.append("")
+    path.write_text("\n".join(out), encoding="utf-8")
+
+
+def build_christmas(site: Path, status: dict, today: date) -> int:
+    if not season_is_on(today):
+        return 0
+    data = christmas_entries(site, status, today)
+    by_diocese, slug_for, current_by_diocese = data["by_diocese"], data["slug_for"], data["current"]
+    try:
+        write_christmas_review(data["review"], site.parent / "christmas_review.md")
+    except OSError:
+        pass
     if not by_diocese:
         return 0
-    year = today.year if today.month >= 11 else today.year - 1
+    year = christmas_year(today)
     total = sum(len(v) for v in by_diocese.values())
     order = sorted(by_diocese)
     chips = "".join(f'<li><a href="/christmas/{slug_for[d]}/">{html.escape(d)}</a></li>' for d in order)
@@ -981,9 +1477,9 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
     for d in order:
         entries = sorted(by_diocese[d], key=lambda e: e["name"].lower())
         blocks = "".join(_parish_block(e) for e in entries if e["items"])
-        with_times = sum(1 for e in entries if any(e["times"].values()) or e["unclear_times"])
+        with_times = sum(1 for e in entries if any(e["times"].values()))
         timed += with_times
-        table = _times_table(entries, current_by_diocese.get(d, 0) - with_times)
+        table = _times_table(entries, max(current_by_diocese.get(d, 0) - with_times, 0))
         sections.append(
             f'<h2 id="{slug_for[d]}"><a href="/christmas/{slug_for[d]}/">{html.escape(d)}</a></h2>{table}{blocks}'
         )
@@ -995,14 +1491,18 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         body = (
             f'<p class="pp-back" style="margin:0 0 12px"><a href="/dioceses/{slug_for[d]}/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to {html.escape(d)}</a></p>'
             f"<h1>Christmas {year} in {html.escape(d)} parishes</h1>"
-            f'<p class="lede">Christmas Masses, services and parish events from this week\'s newsletters. '
+            f"{_accuracy_box()}"
+            f'<p class="lede">Christmas Masses, services and parish events from recent newsletters. '
             f'<a href="/christmas/">All dioceses</a></p>{note}'
+            + (_broadcast_link(f"/christmas/{slug_for[d]}/broadcast/") if with_times else "")
             + (f"<h2>Christmas Eve and Christmas Day Masses</h2>{table}" if table else "")
             + (f"<h2>Christmas notices from each parish</h2>{blocks}" if blocks else "")
         )
         out = site / "christmas" / slug_for[d] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(_page_shell(title, desc, f"{BASE}/christmas/{slug_for[d]}/", body), encoding="utf-8")
+        if with_times:
+            _write_christmas_broadcast(site, d, slug_for[d], year, entries)
     title = f"Christmas Mass times {year} – Irish parishes | Parish Press"
     desc = (
         f"Christmas Masses, carol services and parish events {year} from this week's "
@@ -1011,8 +1511,9 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
     body = (
         '<p class="pp-back" style="margin:0 0 12px"><a href="/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to home</a></p>'
         f"<h1>Christmas {year} in Irish parishes</h1>"
+        f"{_accuracy_box()}"
         '<p class="lede">Christmas Masses, carol services, penitential services and parish events, '
-        "from this week's parish newsletters.</p>"
+        "from recent parish newsletters.</p>"
         f'{note}<ul class="dioceses">{chips}</ul>{"".join(sections)}'
     )
     (site / "christmas").mkdir(parents=True, exist_ok=True)
@@ -1450,31 +1951,57 @@ def _date_heading(d: date) -> str:
     return f"{_WEEKDAY_NAMES[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}"
 
 
-def _events_body(name: str, slug: str, groups: dict[date, list[dict]]) -> str:
-    parts = []
-    for d in sorted(groups):
-        lis = "".join(
-            f"<li>{html.escape(ev['text'])} — "
-            + ", ".join(f'<a href="{html.escape(p.get("url", p["href"]))}">{html.escape(p["name"])}</a>' for p in ev["parishes"])
-            + "</li>"
-            for ev in groups[d]
-        )
-        parts.append(f"<h2>{_date_heading(d)}</h2><div class=\"parish\"><ul>{lis}</ul></div>")
-    return (
-        f'<p class="pp-back" style="margin:0 0 12px"><a href="/dioceses/{slug}/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to {html.escape(name)}</a></p>'
-        f"<h1>What's on in {html.escape(name)} parishes</h1>"
-        "<p class=\"lede\">Community events gathered from this week's parish newsletters: fairs, Santa visits, "
-        "bingo, dances, coffee mornings, courses, concerts and more. Please check the parish newsletter "
-        'for the details. <a href="/events/">All dioceses</a></p>'
-        + "".join(parts)
-    )
+def _words(text: str) -> str:
+    return " ".join(x.group().lower() for x in _WORD.finditer(text))
 
 
-def build_events(site: Path, status: dict, today: date) -> int:
-    """/events/<diocese>/ pages of dated community events (EVENT_DIOCESES), plus /events/."""
+def _event_problem(text: str, plain: str, today: date | None = None) -> str:
+    """'' when the event text is one contiguous quote of the newsletter, with its dates and times exactly as printed."""
+    bare = text.strip("…").strip()
+    if f" {_words(bare)} " not in f" {_words(plain)} ":
+        return "text is not one exact quote of the newsletter (contact details cut, OCR spacing repaired or two notices joined)"
+    if re.match(r"(?:in|at|followed|with|and|to|for|from|by|of|afterward|then)\b", bare, re.I):
+        return "text starts mid-sentence (the start of the notice is missing)"
+    for rx in (_DATE_DM, _DATE_MD, _DATE_NUM, _DATE_ORD):
+        for m in rx.finditer(text):
+            if m.group(0) not in plain:
+                return f"date '{m.group(0)}' not found exactly as printed in the newsletter"
+    for m in _CLOCK.finditer(text):
+        if m.group(0) not in plain:
+            return f"time '{m.group(0)}' not found exactly as printed in the newsletter"
+    if today:
+        for rx in (_DATE_DM, _DATE_MD):
+            for m in rx.finditer(text):
+                g = m.groupdict()
+                try:
+                    mo = _MONTHS[g["m"][:3].lower()]
+                    d = date(int(g["y"]) if g.get("y") else today.year, mo, int(g["d"]))
+                except (KeyError, ValueError, TypeError):
+                    continue
+                if d < today and mo >= 11 or (d < today and g.get("y")):
+                    return f"text also names a past date ({m.group(0)}): probably a heading or an earlier notice"
+    return ""
+
+
+def event_source(plain: str, text: str) -> str:
+    """The newsletter words around the event text, for the audit (side by side with what is shown)."""
+    bare = text.strip("…")
+    pos = plain.find(bare)
+    if pos >= 0:
+        return plain[max(0, pos - 60): pos + len(bare) + 60]
+    # contact details were removed or a hyphen joined: show a wide window from the first words
+    snippet = find_snippet(plain, text)
+    pos = plain.lower().find(snippet.lower()) if snippet else -1
+    return plain[max(0, pos - 100): pos + len(text) + 320] if pos >= 0 else ""
+
+
+def event_entries(site: Path, status: dict, today: date, *, link: bool = True) -> dict:
+    """{"by_slug": {slug: {"name", "events": [...]}}, "review": [...]} with the accuracy rules applied."""
     parishes = status.get("parishes") or {}
     pages = {p.stem[: -len("-ocr")]: p for p in site.glob("parishes/*/*-ocr.html")}
+    dupes = duplicate_groups(status, pages)
     by_slug: dict[str, dict] = {}
+    review: list[dict] = []
     for key, row in parishes.items():
         if row.get("outcome") != "ok" or key not in pages:
             continue
@@ -1486,18 +2013,131 @@ def build_events(site: Path, status: dict, today: date) -> int:
         base_year = int(week[:4]) if re.match(r"\d{4}-", week) else today.year
         page_html = pages[key].read_text(encoding="utf-8", errors="replace")
         items = event_items(page_html, today, base_year)
-        _, cite = _citation_source(pages[key], page_html)
-        entry = by_slug.setdefault(slug, {"name": _diocese_short(row.get("diocese") or slug.title()), "events": []})
-        parish = {"name": row.get("display_name") or key, "href": f"/parishes/{folder}/{key}.html"}
+        name = html.unescape(row.get("display_name") or key)
+        diocese = _diocese_short(row.get("diocese") or slug.title())
+        whole = newsletter_problem(row, today)
+        if not whole and key in dupes:
+            others = ", ".join(sorted(k for k in dupes if k != key and dupes[k] == dupes[key]))
+            whole = f"same newsletter text as other parishes ({others}): possibly the wrong bulletin was saved"
+        if whole:
+            if items:
+                review.append({"key": key, "name": name, "diocese": diocese, "slug": slug, "date_uk": _date_uk(row),
+                               "whole": whole, "held": [{"date": d, "text": t, "reason": whole} for d, t in items]})
+            continue
+        plain = _raw_plain(page_html)
+        cite = _citation_source(pages[key], page_html)[1] if link else None
+        entry = by_slug.setdefault(slug, {"name": diocese, "events": []})
+        parish = {"name": name, "key": key, "href": f"/parishes/{folder}/{key}.html", "date_uk": _date_uk(row)}
+        held = []
         for d, text in items:
-            link = dict(parish, url=cite(text))
+            if d < today:
+                held.append({"date": d, "text": text, "reason": "event date is in the past"})
+                continue
+            if why := _event_problem(text, plain, today):
+                held.append({"date": d, "text": text, "reason": why})
+                continue
+            link_ = dict(parish, url=cite(text) if cite else parish["href"], source=event_source(plain, text))
             for ev in entry["events"]:
-                if ev["date"] == d and _same_event(ev["text"], text):
+                if ev["date"] == d and _same_event(ev["text"], text) and not _event_problem(ev["text"], plain):
                     if not any(x["href"] == parish["href"] for x in ev["parishes"]):
-                        ev["parishes"].append(link)
+                        ev["parishes"].append(link_)
                     break
             else:
-                entry["events"].append({"date": d, "text": text, "parishes": [link]})
+                entry["events"].append({"date": d, "text": text, "parishes": [link_]})
+        if held:
+            review.append({"key": key, "name": name, "diocese": diocese, "slug": slug, "date_uk": _date_uk(row),
+                           "whole": "", "held": held})
+    return {"by_slug": by_slug, "review": review}
+
+
+def _event_sources(ev: dict) -> str:
+    return "; ".join(
+        f'From the {html.escape(p["name"])} newsletter dated {html.escape(p["date_uk"])} · '
+        f'<a href="{html.escape(p.get("url", p["href"]))}">text version</a>'
+        for p in ev["parishes"]
+    )
+
+
+def _events_body(name: str, slug: str, groups: dict[date, list[dict]]) -> str:
+    parts = []
+    for d in sorted(groups):
+        lis = "".join(
+            f"<li>{html.escape(ev['text'])} — "
+            + ", ".join(f'<a href="{html.escape(p["href"])}">{html.escape(p["name"])}</a>' for p in ev["parishes"])
+            + f'<div class="from-line">{_event_sources(ev)}</div></li>'
+            for ev in groups[d]
+        )
+        parts.append(f"<h2>{_date_heading(d)}</h2><div class=\"parish\"><ul>{lis}</ul></div>")
+    return (
+        f'<p class="pp-back" style="margin:0 0 12px"><a href="/dioceses/{slug}/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to {html.escape(name)}</a></p>'
+        f"<h1>What's on in {html.escape(name)} parishes</h1>"
+        f"{_accuracy_box()}"
+        "<p class=\"lede\">Community events gathered from recent parish newsletters: fairs, Santa visits, "
+        "bingo, dances, coffee mornings, courses, concerts and more. Please check the parish newsletter "
+        'for the details. <a href="/events/">All dioceses</a></p>'
+        + _broadcast_link(f"/events/{slug}/broadcast/")
+        + "".join(parts)
+    )
+
+
+BROADCAST_EVENT_DAYS = 7
+
+
+def _short_day(d: date) -> str:
+    return f"{_WEEKDAY_NAMES[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}"
+
+
+def _write_events_broadcast(site: Path, name: str, slug: str, groups: dict[date, list[dict]], today: date) -> None:
+    last = date.fromordinal(today.toordinal() + BROADCAST_EVENT_DAYS - 1)
+    heading = f"What's on this week — {name} — for broadcast and print"
+    plain = [heading.upper(), ACCURACY_NOTE, ""]
+    parts = []
+    for d in sorted(groups):
+        if not today <= d <= last:
+            continue
+        plain.append(_short_day(d))
+        lis = []
+        for ev in groups[d]:
+            who = ", ".join(p["name"] for p in ev["parishes"])
+            froms = "; ".join(f"From the {p['name']} newsletter dated {p['date_uk']}" for p in ev["parishes"])
+            plain += [f"- {ev['text']} ({who})", f"  {froms}"]
+            lis.append(f'<div class="ev"><p>{html.escape(ev["text"])} <strong>({html.escape(who)})</strong></p>'
+                       f'<p class="src">{_event_sources(ev)}</p></div>')
+        plain.append("")
+        parts.append(f'<h3 class="day">{_short_day(d)}</h3>{"".join(lis)}')
+    if not parts:
+        parts.append('<p>No events found in the next 7 days. See the full What\'s on page.</p>')
+        plain.append("No events found in the next 7 days.")
+    intro = (f'<p class="lede">{today.strftime("%d/%m/%Y")} to {last.strftime("%d/%m/%Y")}, grouped by day. '
+             'Each event is copied as printed.</p>')
+    back = f'<a href="/events/{slug}/">← Back to What\'s on in {html.escape(name)}</a>'
+    page = _broadcast_page(f"{heading} | Parish Press", f"{BASE}/events/{slug}/broadcast/", heading, back, intro,
+                           "".join(parts), "\n".join(plain).strip() + "\n")
+    out = site / "events" / slug / "broadcast" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+
+
+def write_events_review(review: list[dict], path: Path) -> None:
+    out = ["# Events NOT shown publicly (held for review)", ""]
+    for r in sorted(review, key=lambda r: (r["diocese"], r["name"].lower())):
+        out.append(f"## {r['name']} ({r['diocese']}), newsletter dated {r['date_uk'] or 'unknown'}")
+        if r["whole"]:
+            out.append(f"- WHOLE NEWSLETTER HELD: {r['whole']}")
+        for h in r["held"]:
+            out.append(f"- [{h['date']}] {h['text']}   <- {h['reason']}")
+        out.append("")
+    path.write_text("\n".join(out), encoding="utf-8")
+
+
+def build_events(site: Path, status: dict, today: date) -> int:
+    """/events/<diocese>/ pages of dated community events (EVENT_DIOCESES), plus /events/."""
+    data = event_entries(site, status, today)
+    by_slug = data["by_slug"]
+    try:
+        write_events_review(data["review"], site.parent / "events_review.md")
+    except OSError:
+        pass
     made = {}
     for slug, entry in by_slug.items():
         if not entry["events"]:
@@ -1513,13 +2153,15 @@ def build_events(site: Path, status: dict, today: date) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(_add_share(_page_shell(title, desc, f"{BASE}/events/{slug}/", _events_body(name, slug, groups))),
                        encoding="utf-8")
+        _write_events_broadcast(site, name, slug, groups, today)
         made[slug] = (name, len(entry["events"]))
     if not made:
         return 0
     chips = "".join(f'<li><a href="/events/{s}/">{html.escape(n)}</a></li>' for s, (n, _) in sorted(made.items(), key=lambda kv: kv[1][0]))
     body = ('<p class="pp-back" style="margin:0 0 12px"><a href="/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to home</a></p>'
             "<h1>What's on in Irish parishes</h1>"
-            "<p class=\"lede\">Community events gathered from this week's parish newsletters. Choose a diocese.</p>"
+            f"{_accuracy_box()}"
+            "<p class=\"lede\">Community events gathered from recent parish newsletters. Choose a diocese.</p>"
             f'<ul class="dioceses">{chips}</ul>')
     title = "What's on in Irish parishes | Parish Press"
     desc = "Parish and community events from this week's newsletters, by diocese."

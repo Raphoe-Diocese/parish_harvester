@@ -397,3 +397,5 @@ Spot-check generated CSS for:
 - [ ] **todo (not live yet)** · 2026-12-07 · Honest parish groups now reach ALL diocese pages (deploy refresh skipped dioceses whose newest PDF index was an older week; now judged per diocese and any page with the old "stitch" wording is rebuilt). Home phone: purple bar one line, Pause button text inside. Advent wreath (scripts/advent_candles.py) on Christmas bars. Header inner width 1100px; one footer everywhere (scripts/tidy_footer.py): no GitHub, Donate hidden until harvester/site_chrome.py DONATE_URL is set, tiny Photo credits link, home credit line removed. Check live after deploy.
 <!-- deploy nudge 07/12/2026 -->
 
+
+- 08/12/2026 Christmas/events accuracy rules, audit tool (`scripts/audit_christmas_events.py`) and broadcast pages (`/christmas/<diocese>/broadcast/`, `/events/<diocese>/broadcast/`) added in `scripts/enrich_site.py`. Not live-checked yet.

@@ -123,7 +123,7 @@ def test_mass_times_under_a_heading_and_repeated_day_words():
 
 def test_mass_times_table_on_diocese_page(tmp_path):
     site, status = _site(tmp_path)
-    (site / "parishes" / "achonry" / "ballyroan-ocr.html").write_text(TIMETABLE)
+    (site / "parishes" / "achonry" / "ballyroan-ocr.html").write_text("<p>Christmas Masses</p>" + TIMETABLE)
     mod.build_christmas(site, status, date(2026, 12, 6))
     page = (site / "christmas" / "achonry" / "index.html").read_text()
     assert '<table class="times">' in page
@@ -183,7 +183,8 @@ def test_both_published_tables_use_the_correct_church_and_day(tmp_path):
         ("tawnawillyparish", "Tawnawilly", TAWNAWILLY),
     ):
         (folder / f"{key}-ocr.html").write_text(ocr, encoding="utf-8")
-        status["parishes"][key] = {"outcome": "ok", "display_name": name, "diocese": "Raphoe Diocese"}
+        status["parishes"][key] = {"outcome": "ok", "display_name": name, "diocese": "Raphoe Diocese",
+                                   "bulletin_date_uk": "06/12/2026"}
     mod.build_christmas(site, status, date(2026, 12, 7))
     for path in ("christmas/index.html", "christmas/raphoe/index.html"):
         page = (site / path).read_text(encoding="utf-8")
@@ -241,7 +242,7 @@ def test_inline_trailing_day_does_not_reverse_times_or_guess_am(tmp_path):
     mod.build_christmas(site, status, date(2026, 12, 7))
     page = (site / "christmas" / "achonry" / "index.html").read_text()
     assert '<td data-label="Christmas Eve"><strong>6pm</strong> &amp; <strong>9pm</strong>' in page
-    assert 'Time unclear: check source text' in page
+    assert 'Time unclear' not in page and '<strong>10.30</strong>' not in page
     assert '<strong>10.30</strong>' not in page
 
 
