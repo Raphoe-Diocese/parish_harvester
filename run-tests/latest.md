@@ -1,17 +1,18 @@
-# Run tests — run 48048594864
+# Run tests — run 48048641785
 
-- Title: Identity review (north): Ashbourne scrapes /newsletters/ (was pinned …
-- Event: push · branch main · commit a21dd864
-- Started: 2026-12-08T11:19:21Z · updated: 2026-12-08T11:19:40Z
+- Title: fetch-check: south reviewer hraw embeds
+- Event: push · branch main · commit ed4b23cf
+- Started: 2026-12-08T11:19:38Z · updated: 2026-12-08T11:22:31Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48048594864
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48048641785
 
 ## Jobs
 
 - test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48048594864) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48048641785) for details.
