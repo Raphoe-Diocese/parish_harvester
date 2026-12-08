@@ -22,6 +22,7 @@ source of truth for "is this parish currently working?" — filtered to
 here is hardcoded to a fixed parish roster.
 """
 
+import filecmp
 import html
 import io
 import json
@@ -240,14 +241,12 @@ def _page_index_candidates(pdf_path: Path) -> list[Path]:
     """
     name = f"{pdf_path.stem}.pages.json"
     candidates = [pdf_path.with_name(name)]
-    try:
-        size = pdf_path.stat().st_size
-    except OSError:
+    if not pdf_path.is_file():
         return candidates
     for folder in (DOCS_DIR / "mega_pdf", REPO_ROOT / "mega_pdf"):
         twin = folder / pdf_path.name
         try:
-            same = twin.is_file() and twin.stat().st_size == size
+            same = twin.is_file() and filecmp.cmp(pdf_path, twin, shallow=False)
         except OSError:
             same = False
         if same:
@@ -269,7 +268,7 @@ def load_mega_page_index(pdf_path: Path | None) -> dict[str, tuple[int, int]]:
         data = json.loads(index_path.read_text(encoding="utf-8"))
     except Exception:
         return {}
-    parishes = data.get("parishes")
+    parishes = data.get("parishes") if isinstance(data, dict) else None
     if not isinstance(parishes, dict):
         return {}
     out: dict[str, tuple[int, int]] = {}
@@ -296,7 +295,7 @@ def load_mega_page_meta(pdf_path: Path | None) -> dict[str, dict]:
                 data = json.loads(candidate.read_text(encoding="utf-8"))
             except Exception:
                 return {}
-            rows = data.get("parishes")
+            rows = data.get("parishes") if isinstance(data, dict) else None
             return {str(k): v for k, v in rows.items() if isinstance(v, dict)} if isinstance(rows, dict) else {}
     return {}
 
@@ -561,8 +560,13 @@ def write_parish_pages_for_diocese(
                 html_chunks[key] = chunk._replace(start_page=start, end_page=end)
     else:
         html_chunks = split_ocr_html_by_parish(raw_ocr_fragment, entries)
-    plain_text = _fragment_to_plain_text(tighten_ocr_paragraphs(raw_ocr_fragment or ""))
-    text_chunks = split_ocr_by_parish(plain_text, entries)
+    # A missing OCR slice must not be substituted with another parish's
+    # notice that happens to mention this parish. Use name matching only
+    # for legacy runs without a stitcher page map.
+    text_chunks = {}
+    if not page_index:
+        plain_text = _fragment_to_plain_text(tighten_ocr_paragraphs(raw_ocr_fragment or ""))
+        text_chunks = split_ocr_by_parish(plain_text, entries)
 
     mega_exists = bool(pdf_path and Path(pdf_path).exists())
     try:

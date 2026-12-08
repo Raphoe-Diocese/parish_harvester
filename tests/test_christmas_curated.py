@@ -237,3 +237,58 @@ def test_from_issue_conflicting_with_current_item_fails(tmp_path):
     p["services"].append(_svc())  # current issue: 6pm, same church and day
     (cur / "achonry.json").write_text(json.dumps({"diocese": "achonry", "edition": "2026-12-06", "parishes": {"ballyroan": p}}))
     assert any("current issue wins" in e for e in cc.check_file(cur / "achonry.json", site, TODAY)[0])
+
+
+@pytest.mark.parametrize("review_status", ["partial", "none-printed"])
+def test_older_curated_decision_cannot_override_new_issue(tmp_path, review_status):
+    parish = _good()
+    parish["status"] = review_status
+    ocr = "<p>Christmas Masses 2026</p><p>Christmas Eve: St Mary's Church, 7pm Mass</p>"
+    site, cur = _setup(tmp_path, parish, ocr=ocr)
+    status = _status()
+    status["parishes"]["ballyroan"]["bulletin_date_uk"] = "13/12/2026"
+    data = es.christmas_entries(site, status, date(2026, 12, 14), link=False, curated_dir=cur)
+    row = data["by_diocese"]["Achonry"][0]
+    assert not row.get("curated")
+    assert "7pm" in row["times"]["eve"][0] and "6pm" not in str(row["times"])
+    assert "review was for 06/12/2026" in data["review"][0]["whole"]
+
+
+def test_previous_christmas_review_cannot_reappear_next_year(tmp_path):
+    parish = _good()
+    site, cur = _setup(tmp_path, parish, ocr="<p>No Christmas times in this edition</p>")
+    status = _status()
+    status["parishes"]["ballyroan"]["bulletin_date_uk"] = "05/12/2027"
+    data = es.christmas_entries(site, status, date(2027, 12, 6), link=False, curated_dir=cur)
+    assert not data["by_diocese"]
+    assert "for Christmas 2026, not 2027" in data["review"][0]["whole"]
+
+
+def test_old_issue_link_displays_the_cited_date(tmp_path):
+    site, cur, _ = _issue_setup(tmp_path)
+    row = es.christmas_entries(site, _status(), TODAY, link=True, curated_dir=cur)["by_diocese"]["Achonry"][0]
+    assert "29/11/2026" in es._from_line(row)
+    assert "06/12/2026" not in es._from_line(row)
+
+
+def test_milford_ignores_the_wrong_name_in_existing_status(tmp_path):
+    key = "milfordrathmullanparishes"
+    site, cur = _setup(tmp_path, _good(), folder="raphoe", key=key)
+    status = {"parishes": {key: {"outcome": "ok", "display_name": "Milford Kilkeel",
+                                "diocese": "Raphoe Diocese", "bulletin_date_uk": "06/12/2026"}}}
+    data = es.christmas_entries(site, status, TODAY, link=False, curated_dir=cur)
+    assert data["by_diocese"]["Raphoe"][0]["name"] == "Milford, Rathmullan & Kerrykeel"
+
+
+def test_review_can_pin_the_exact_pdf_when_printed_and_metadata_dates_differ(tmp_path):
+    item = _good()
+    item["source_pdf_sha256"] = "a" * 64
+    site, cur = _setup(tmp_path, item)
+    status = _status()
+    meta = status["parishes"]["ballyroan"]
+    meta.update(bulletin_date_uk="04/12/2026", last_pdf_sha256="a" * 64, last_pdf_week="2026-12-06")
+    row = es.christmas_entries(site, status, TODAY, link=False, curated_dir=cur)["by_diocese"]["Achonry"][0]
+    assert row["curated"] and row["date_uk"] == "06/12/2026"
+    meta["last_pdf_sha256"] = "b" * 64
+    row = es.christmas_entries(site, status, TODAY, link=False, curated_dir=cur)["by_diocese"]["Achonry"][0]
+    assert not row.get("curated")

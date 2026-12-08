@@ -1056,7 +1056,7 @@ _PDF_SOURCE_ASSET = '<script id="pp-pdf-source-script" defer src="/assets/parish
 
 
 
-def _source_records(page: Path, page_html: str, *, embedded: bool = False) -> list[tuple[str, str]]:
+def _source_records(page: Path, page_html: str, *, embedded: bool = False, write: bool = True) -> list[tuple[str, str]]:
     """Number only the citation text, excluding parish-page headers and controls."""
     records: list[tuple[str, str]] = []
 
@@ -1091,7 +1091,7 @@ def _source_records(page: Path, page_html: str, *, embedded: bool = False) -> li
         # Keep the viewer's own dynamic fallback and its duplicate check in sync.
         updated = re.sub(r"pdf-inpage-viewer\.js\?v=[\w-]+",
                          "pdf-inpage-viewer.js?v=20261207-source", updated)
-    if updated != page_html:
+    if write and updated != page_html:
         page.write_text(updated, encoding="utf-8")
     return records
 
@@ -1184,9 +1184,9 @@ def _source_link(href: str, records: list[tuple[str, str]], line: str = "", day:
     return href
 
 
-def _citation_source(page: Path, page_html: str):
+def _citation_source(page: Path, page_html: str, *, write: bool = True):
     """Prefer the parish page only when the cited wording exists in its OCR."""
-    standalone = _source_records(page, page_html)
+    standalone = _source_records(page, page_html, write=write)
     key = page.stem.removesuffix("-ocr")
     base = f"/parishes/{page.parent.name}/{key}"
     main = page.with_name(f"{key}.html")
@@ -1194,7 +1194,7 @@ def _citation_source(page: Path, page_html: str):
     if main.is_file():
         main_html = main.read_text(encoding="utf-8", errors="replace")
         if 'id="panel-pdf"' in main_html:
-            embedded = _source_records(main, main_html, embedded=True)
+            embedded = _source_records(main, main_html, embedded=True, write=write)
     main_url = f"{base}.html"
     ocr_url = f"{base}-ocr.html"
     entry_url = f"{main_url}#panel-ocr" if embedded else ocr_url
@@ -1420,6 +1420,11 @@ def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, e
 
 CURATED_DIR = Path(__file__).resolve().parent.parent / "parishes" / "christmas_2026"
 _CUR_DAYS = (("Christmas Eve", "eve"), ("Christmas Day", "day"))
+# Keep the already-harvested status label from reintroducing the unrelated
+# Kilkeel name before the next harvest refreshes the parish metadata.
+_CHRISTMAS_PARISH_NAMES = {
+    ("raphoe", "milfordrathmullanparishes", "Milford Kilkeel"): "Milford, Rathmullan & Kerrykeel"
+}
 
 
 def load_curated(curated_dir: Path | None = None) -> dict[str, dict]:
@@ -1514,6 +1519,41 @@ def christmas_year(today: date) -> int:
     return today.year if today.month >= 11 else today.year - 1
 
 
+def _curated_issue_problem(cur: dict, row: dict, today: date, year: int) -> str:
+    """A review applies only to the issue actually read, never the next one."""
+    try:
+        reviewed = date.fromisoformat(cur.get("newsletter_date") or "")
+    except (TypeError, ValueError):
+        return "review has no valid newsletter date"
+    if reviewed.year != year:
+        return f"review is for Christmas {reviewed.year}, not {year}"
+    published = newsletter_date(row)
+    # Some sources have a filename/upload date that differs from the date
+    # printed on their masthead. An independently checked PDF hash can pin
+    # the review to those exact source bytes despite the metadata date.
+    reviewed_hash = cur.get("source_pdf_sha256") or ""
+    if reviewed_hash and (not isinstance(reviewed_hash, str) or
+                          not re.fullmatch(r"[a-f0-9]{64}", reviewed_hash) or
+                          reviewed_hash != row.get("last_pdf_sha256")):
+        return "reviewed PDF no longer matches the harvested original"
+    same_pdf = bool(reviewed_hash and reviewed.isoformat() == row.get("last_pdf_week"))
+    if reviewed != published and not same_pdf:
+        return (
+            f"review was for {_issue_uk(reviewed.isoformat())}; "
+            f"published newsletter is {_date_uk(row) or 'undated'}"
+        )
+    return newsletter_problem(row, today)
+
+
+def _curated_display_issue(cur: dict) -> str:
+    """The date next to the link must identify the original it opens."""
+    items = [*(cur.get("services") or []), *(cur.get("confessions") or [])]
+    issues = {item.get("from_issue") or cur.get("from_issue") or cur.get("newsletter_date") for item in items}
+    if len(issues) == 1:
+        return _issue_uk(issues.pop())
+    return _issue_uk(cur.get("newsletter_date"))
+
+
 def christmas_entries(site: Path, status: dict, today: date, *, link: bool = True,
                       curated_dir: Path | None = None) -> dict:
     """Everything the Christmas pages and the audit need, applying the accuracy rules.
@@ -1539,10 +1579,15 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
         folder = ocr_page.parent.name
         diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
         name = html.unescape(row.get("display_name") or key)
+        name = _CHRISTMAS_PARISH_NAMES.get((folder, key, name), name)
         current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
         slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
         cur = curated.get(folder, {}).get(key)
-        if cur is not None:  # curated data replaces the regex output for this parish
+        if cur is not None and (problem := _curated_issue_problem(cur, row, today, year)):
+            review.append({"key": key, "name": name, "diocese": diocese, "slug": slug,
+                           "date_uk": _date_uk(row), "whole": problem, "held": [], "held_items": []})
+            cur = None  # The older review cannot override new, conservatively checked OCR.
+        if cur is not None:  # curated data replaces the regex output for the reviewed issue
             if cur.get("status") == "none-printed":
                 continue
             ocr_href, cite = (f"/parishes/{folder}/{key}.html", lambda line, day="": f"/parishes/{folder}/{key}.html")
@@ -1553,8 +1598,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             if not (any(parts["times"].values()) or parts["items"]):
                 continue
             slug_for[diocese] = slug
-            d = cur.get("newsletter_date") or ""
-            date_uk = f"{d[8:10]}/{d[5:7]}/{d[:4]}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else _date_uk(row)
+            date_uk = _curated_display_issue(cur) or _date_uk(row)
             by_diocese.setdefault(diocese, []).append({
                 "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
                 "ocr_href": ocr_href, "date_uk": date_uk, "curated": True, **parts})
@@ -1821,6 +1865,7 @@ EVENT_DIOCESES: set[str] | None = None  # None = every diocese with parish text 
 EVENT_WINDOW_DAYS = 42
 EVENT_MAX_CHARS = 200
 EVENTS_BANNER_COLOUR = "#1a6b6b"
+REVIEWED_EVENTS_PATH = Path(__file__).resolve().parent.parent / "parishes" / "events_reviewed.json"
 
 _WD = (r"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday"
        r"|mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)")
@@ -1860,7 +1905,7 @@ _EV_KEEP = re.compile(
     r"|\bchristmas (?:lunch|dinner|party|tree|lights|craft|fair|market|concert|event)\b|\bdinner\b|\blunch\b"
     r"|\bbake\b|\bpanto|\bpantomime\b|\bworkshop\b|\bexhibition\b|\bfilm\b|\bcraft\b|\bretreat\b"
     r"|afternoon tea|guest tea|festive tea|tea dance|\bcards? night\b|\bsponsored\b|\bopen day\b|\bremembrance tree"
-    r"|\bnativity play\b|\bchristmas play\b|\bhooley\b|\bappreciation evening\b|\bevents?\b|\bpop[- ]up\b"
+    r"|\b(?:christmas )?nativity(?: play)?\b|\bflower arranging\b|\bchristmas play\b|\bhooley\b|\bappreciation evening\b|\bevents?\b|\bpop[- ]up\b"
     r"|\bcursillo\b|\bultreya\b|\bstall\b|\bhamper"
     r"|\breflection\b|\b(?:30|thirty)\s*min(?:ute)?s?\s+adoration|time out to pray|prayer time for advent|\bpenitential|reconciliation|\bchristmas tree\b|\btractor run|\bbreakfast\b|\boutings?\b|\bbus trip"
     r"|information evening|support evening|\bbook (?:signing|launch)|service of remembrance|\bhooley|\bclaus\b"
@@ -1871,6 +1916,7 @@ _EV_KEEP = re.compile(
 _EV_WEAK = re.compile(
     r"\bclub\b|\b(?:30|thirty)\s*min(?:ute)?s?\s+adoration|\bclass(?:es)?\b|\bevents?\b|\bwalk\b|\bfilm\b|\bsocial\b|\btalk\b|\bstall\b|\bcraft\b|\bdraw\b"
     r"|\bsale\b|\bhampers?\b|\bcourses?\b|\bworkshop\b|\bsponsored\b|\bdinner\b|\blunch\b|\bmarkets?\b", re.I)
+_EV_NEW_HEADING = re.compile(r"[!?)][ ]+((?:[A-ZÀ-Þ]{3,} +){2,}[A-ZÀ-Þ]{3,}[^:;.!?]{0,100})$")
 _EV_DANGLING = re.compile(r"\b(?:on|for|at|is|are|will be|takes? place|held|next|from|starts?|begins?|commences?|until)\s*$", re.I)
 _EV_STRONG = re.compile(
     r"\bbingo\b|\bdances?\b|\bfairs?\b|\bf[eê]te\b|\bmarkets?\b|\bsanta\b|\bconcerts?\b|coffee morning|\bquiz\b"
@@ -1880,6 +1926,11 @@ _EV_STRONG = re.compile(
 _EV_MEETING = re.compile(r"\bmeeting\b|\bmeets\b", re.I)
 _EV_PUBLIC = re.compile(r"all (?:are )?welcome|everyone|open to|public|new members|fáilte", re.I)
 # Never an event: deaths, Mass intentions, devotions, collections / finance, safeguarding, adverts.
+# Dotted calendar abbreviations are not sentence boundaries: "Sun 13th Dec.
+# 3rd Sun. Advent, Carol Service" is a single dated notice.
+_EVENT_SENTENCE_SPLIT = re.compile(
+    _SENTENCE_SPLIT.pattern.replace(r"\s+", r"(?<!\b(?i:jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec|mon|tue|wed|thu|fri|sat|sun)\.)\s+")
+)
 _EV_HARD = re.compile(
     r"\bfunerals?\b|\bdied\b|\bdeath|\bdeceased\b|\banniversar|month'?s mind|\bR\.?I\.?P\b"
     r"|\bburial|\bcemetery|\bgrave|\bremembered\b|(?<!retiring )\bcollection|\benvelope|\boffertory|standing order|\bsafeguarding"
@@ -2036,7 +2087,7 @@ def event_items(page_html: str, today: date, base_year: int | None = None) -> li
     units: list[str] = []
     para_of: list[int] = []
     for pi, para in enumerate(_paragraphs(page_html)):
-        for sent in _SENTENCE_SPLIT.split(para):
+        for sent in _EVENT_SENTENCE_SPLIT.split(para):
             units.append(sent)
             para_of.append(pi)
     for i, sentence in enumerate(units):
@@ -2047,8 +2098,7 @@ def event_items(page_html: str, today: date, base_year: int | None = None) -> li
             continue
         text = sentence
         starts_with_date = dates[0][1] <= 3
-        if not _EV_KEEP.search(_EV_WEAK.sub(" ", text) if starts_with_date else text) or len(text) < 90:
-            skipped = 0
+        if not _EV_KEEP.search(_EV_WEAK.sub(" ", text) if starts_with_date else text):
             for back in (1, 2, 3):
                 if i - back < 0:
                     break
@@ -2061,20 +2111,26 @@ def event_items(page_html: str, today: date, base_year: int | None = None) -> li
                     break  # a past (or far-off) date line, such as a Mass timetable row
                 prev_dates = _event_dates(prev, today, base_year)
                 if prev_dates:
-                    tail = prev[prev_dates[-1][2]:]
-                    if _EV_KEEP.search(_EV_WEAK.sub(" ", tail)):
-                        text = tail.lstrip(" ,;:-–&") + " " + sentence  # "...Evening" / "Thursday 10th December..."
-                        break
-                    if dangling and _EV_KEEP.search(prev):
-                        text = prev + " " + sentence
-                        break
-                    # a list of date lines under one heading ("PENITENTIAL SERVICES / Sun 20th ... / Sun 22nd ...")
-                    if len(prev) < 80 and skipped < 2:
-                        skipped += 1
-                        continue
+                    # An explicit list continuation can share the same heading:
+                    # "Services ... on" / "Friday 11th December &" / "Friday 18th December".
+                    if (back == 1 and i >= 2
+                            and re.fullmatch(r"\s*(?:&|and)\s*", prev[prev_dates[-1][2]:], re.I)
+                            and not prev[:prev_dates[0][1]].strip()
+                            and not _event_dates(units[i - 2], today, base_year)
+                            and _EV_DANGLING.search(units[i - 2])
+                            and _EV_KEEP.search(units[i - 2])):
+                        text = " ".join(units[i - 2:i + 1])
+                    # Otherwise this is a dated notice, not a heading.
+                    break
+                if heading := _EV_NEW_HEADING.search(prev):
+                    title = heading[1]
+                    if _EV_KEEP.search(title) and not _CLOCK.search(title):
+                        text = title + " " + sentence
+                    break
+                if _CLOCK.search(prev) and not dangling:
                     break
                 if _EV_KEEP.search(prev if dangling else _EV_WEAK.sub(" ", prev)):
-                    text = (prev + " " + sentence) if skipped else " ".join(units[i - back:i + 1])
+                    text = " ".join(units[i - back:i + 1])
                     break
             else:
                 pass
@@ -2147,6 +2203,15 @@ def _event_problem(text: str, plain: str, today: date | None = None) -> str:
         if m.group(0) not in plain:
             return f"time '{m.group(0)}' not found exactly as printed in the newsletter"
     if today:
+        candidates = _event_dates(bare, today, today.year)
+        if len({day for day, _, _ in candidates}) > 1:
+            return "text names more than one upcoming date: verify each notice separately"
+        title = _EV_KEEP.search(bare)
+        if title and candidates:
+            before_title = {_clock_key(m.group()) for m in _CLOCK.finditer(bare[:title.start()])}
+            after_date = {_clock_key(m.group()) for m in _CLOCK.finditer(bare[candidates[0][2]:])}
+            if before_title and after_date and before_title.isdisjoint(after_date):
+                return "different clocks before the event title and after its date: check neighbouring notices"
         for rx in (_DATE_DM, _DATE_MD):
             for m in rx.finditer(text):
                 g = m.groupdict()
@@ -2172,23 +2237,65 @@ def event_source(plain: str, text: str) -> str:
     return plain[max(0, pos - 100): pos + len(text) + 320] if pos >= 0 else ""
 
 
-def event_entries(site: Path, status: dict, today: date, *, link: bool = True) -> dict:
+def _load_reviewed_events(path: Path) -> dict:
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("schema_version") != 1 or not isinstance(data.get("parishes"), dict):
+        raise ValueError(f"Invalid reviewed event data: {path}")
+    return data["parishes"]
+
+
+def _reviewed_event_rows(record: dict, today: date, cite, plain: str) -> tuple[list, list]:
+    """Use an exact OCR excerpt where possible, else the explicitly reviewed PDF page."""
+    rows, held = [], []
+    for event in record.get("events", []):
+        day = date.fromisoformat(event["day"])
+        if not today <= day <= today + timedelta(days=EVENT_WINDOW_DAYS):
+            continue
+        excerpt = event.get("ocr_excerpt", "")
+        url = cite(excerpt) if cite and excerpt and f" {_words(excerpt)} " in f" {_words(plain)} " else ""
+        if re.fullmatch(r"pp-source-\d+", urlsplit(url).fragment):
+            source_label = "Source text"
+        else:
+            url = event.get("pdf", "")
+            if not url:  # the OCR no longer matches; don't guess a citation
+                held.append({"date": day, "text": event["text"], "reason": "reviewed OCR citation not found"})
+                continue
+            parsed = urlsplit(url)
+            if parsed.scheme != "https" or not parsed.netloc or not re.fullmatch(r"page=[1-9]\d*", parsed.fragment):
+                raise ValueError(f"Reviewed event needs a page-specific original PDF: {event['text']}")
+            source_label = "Original bulletin PDF"
+        rows.append((day, event["text"], url, source_label, excerpt))
+    return rows, held
+
+
+def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
+                  reviewed_path: Path | None = None) -> dict:
     """{"by_slug": {slug: {"name", "events": [...]}}, "review": [...]} with the accuracy rules applied."""
     parishes = status.get("parishes") or {}
     pages = {p.stem[: -len("-ocr")]: p for p in site.glob("parishes/*/*-ocr.html")}
     dupes = duplicate_groups(status, pages)
     by_slug: dict[str, dict] = {}
     review: list[dict] = []
+    reviewed = _load_reviewed_events(REVIEWED_EVENTS_PATH if reviewed_path is None else reviewed_path)
     for key, row in parishes.items():
-        if row.get("outcome") != "ok" or key not in pages:
+        record = reviewed.get(key)
+        if not record or (record.get("issue") != row.get("last_pdf_week")
+                          or not record.get("pdf_sha256")
+                          or record["pdf_sha256"] != row.get("last_pdf_sha256")):
+            record = {}
+        if row.get("outcome") != "ok" or (key not in pages and not record):
             continue
-        folder = pages[key].parent.name
+        folder = pages[key].parent.name if key in pages else record["folder"]
+        if record and record.get("folder") != folder:
+            record = {}
         slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
         if EVENT_DIOCESES is not None and slug not in EVENT_DIOCESES:
             continue
         week = str(row.get("last_pdf_week") or row.get("bulletin_date") or "")
         base_year = int(week[:4]) if re.match(r"\d{4}-", week) else today.year
-        page_html = pages[key].read_text(encoding="utf-8", errors="replace")
+        page_html = pages[key].read_text(encoding="utf-8", errors="replace") if key in pages else ""
         items = event_items(page_html, today, base_year)
         name = html.unescape(row.get("display_name") or key)
         diocese = _diocese_short(row.get("diocese") or slug.title())
@@ -2202,11 +2309,22 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True) -
                                "whole": whole, "held": [{"date": d, "text": t, "reason": whole} for d, t in items]})
             continue
         plain = _raw_plain(page_html)
-        cite = _citation_source(pages[key], page_html)[1] if link else None
+        cite = _citation_source(pages[key], page_html, write=link)[1] if key in pages and (link or record) else None
         entry = by_slug.setdefault(slug, {"name": diocese, "events": []})
         parish = {"name": name, "key": key, "href": f"/parishes/{folder}/{key}.html", "date_uk": _date_uk(row)}
-        held = []
+        reviewed_rows, held = _reviewed_event_rows(record, today, cite, plain)
+        for day, text, url, label, excerpt in reviewed_rows:
+            source = dict(parish, url=url, citation_label=label, reviewed=True,
+                          source=event_source(plain, excerpt) if excerpt and label == "Source text" else url,
+                          date_uk=_issue_uk(record["issue"]))
+            entry["events"].append({"date": day, "text": text, "parishes": [source]})
         for d, text in items:
+            normal = _words(text)
+            if any(f" {_words(needle)} " in f" {normal} " for needle in record.get("suppress", ())):
+                held.append({"date": d, "text": text, "reason": "superseded by the reviewed bulletin notice"})
+                continue
+            if any(d == day and _same_event(text, corrected) for day, corrected, *_ in reviewed_rows):
+                continue
             if d < today:
                 held.append({"date": d, "text": text, "reason": "event date is in the past"})
                 continue
@@ -2230,7 +2348,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True) -
 def _event_sources(ev: dict) -> str:
     return "; ".join(
         f'From the {html.escape(p["name"])} newsletter dated {html.escape(p["date_uk"])} · '
-        f'<a href="{html.escape(p.get("url", p["href"]))}">Source text</a>'
+        f'<a href="{html.escape(p.get("url", p["href"]))}">{html.escape(p.get("citation_label", "Source text"))}</a>'
         for p in ev["parishes"]
     )
 
@@ -2276,7 +2394,11 @@ def _write_events_broadcast(site: Path, name: str, slug: str, groups: dict[date,
         lis = []
         for ev in groups[d]:
             who = ", ".join(p["name"] for p in ev["parishes"])
-            froms = "; ".join(f"From the {p['name']} newsletter dated {p['date_uk']}" for p in ev["parishes"])
+            froms = "; ".join(
+                f"From the {p['name']} newsletter dated {p['date_uk']} · "
+                f"{p.get('citation_label', 'Source text')}: {p['url'] if p['url'].startswith('https://') else BASE + p['url']}"
+                for p in ev["parishes"]
+            )
             plain += [f"- {ev['text']} ({who})", f"  {froms}"]
             lis.append(f'<div class="ev"><p>{html.escape(ev["text"])} <strong>({html.escape(who)})</strong></p>'
                        f'<p class="src">{_event_sources(ev)}</p></div>')
@@ -2286,7 +2408,7 @@ def _write_events_broadcast(site: Path, name: str, slug: str, groups: dict[date,
         parts.append('<p>No events found in the next 7 days. See the full What\'s on page.</p>')
         plain.append("No events found in the next 7 days.")
     intro = (f'<p class="lede">{today.strftime("%d/%m/%Y")} to {last.strftime("%d/%m/%Y")}, grouped by day. '
-             'Each event is copied as printed.</p>')
+             'Each event links to the newsletter it came from.</p>')
     back = f'<a href="/events/{slug}/">← Back to What\'s on in {html.escape(name)}</a>'
     page = _broadcast_page(f"{heading} | Parish Press", f"{BASE}/events/{slug}/broadcast/", heading, back, intro,
                            "".join(parts), "\n".join(plain).strip() + "\n")

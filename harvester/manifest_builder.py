@@ -10,6 +10,7 @@ from email.utils import format_datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from harvester.diocese_intro import public_diocese_slug
 from ocr.generate_bulletin_pages import DIOCESES
 
 PAGES_BASE_URL = "https://raphoe-diocese.github.io/parish_harvester"
@@ -493,7 +494,7 @@ def build_manifest(
         # and skipped parishes, so Cashel showed 100% when it was 3 of 46.
         tracked = len(parish_keys)
         success_rate = f"{(downloaded / tracked * 100) if tracked else 0.0:.1f}%"
-        diocese_page = f"{PAGES_BASE_URL}/dioceses/{ocr_slug.replace('_', '-')}/"
+        diocese_page = f"{PAGES_BASE_URL}/dioceses/{public_diocese_slug(ocr_slug)}/"
 
         entry: dict[str, object] = {
             "display_name": _display_name(normalized_diocese, ocr_slug),

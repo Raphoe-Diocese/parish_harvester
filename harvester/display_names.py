@@ -21,7 +21,7 @@ _SLUG_OVERRIDES: dict[str, str] = {
     "naomhfionan": "Falcarragh",
     "steunanscathedral": "Cathedral",
     "gort-a-choirce": "Gortahork",
-    "milfordrathmullanparishes": "Milford Kilkeel",
+    "milfordrathmullanparishes": "Milford, Rathmullan & Kerrykeel",
     "newtownkilleaparish": "Newtown Killea",
     "stranorlarparish": "Stranolar",
     "tawnawillyparish": "Tawnawilly",

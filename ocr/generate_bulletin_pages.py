@@ -25,10 +25,10 @@ from harvester.events_extractor import (
 )
 from harvester.weekly_diff import diff_bulletins
 from harvester.diocese_intro import lookup_internal_href
-from harvester.parish_aliases import collapse_named_links
+from harvester.parish_aliases import canonical_key_for_name, collapse_named_links
 from harvester.site_chrome import FOOTER_CSS, site_footer_html, favicon_link_tags, scroll_top_css, scroll_top_html, scroll_top_js, sticky_search_css, sticky_search_js
 from ocr.bulletin_layout import ocr_masthead_css, structure_ocr_html
-from ocr.parish_splitter import split_ocr_by_parish
+from ocr.parish_splitter import split_ocr_by_parish, split_ocr_html_by_page_ranges
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
@@ -673,6 +673,8 @@ def prepare_ocr_fragment(
     ocr_fragment: str,
     parish_links: list[tuple[str, str]] | None = None,
     bulletin_date: str = "",
+    *,
+    parish_page_spans: dict[str, tuple[int, int]] | None = None,
 ) -> str:
     """Clean OCR HTML into one continuous, page-ordered scrollable document.
 
@@ -695,7 +697,9 @@ def prepare_ocr_fragment(
         parish_entries=entries,
         bulletin_date=bulletin_date,
         parish_urls=url_by_name,
-        parish_page_spans=_parish_page_spans(diocese),
+        parish_page_spans=(
+            _parish_page_spans(diocese) if parish_page_spans is None else parish_page_spans
+        ),
     )
     if not parish_links or not entries:
         return structured
@@ -780,6 +784,8 @@ def _write_parish_reader_outputs(
     bulletin_date: str,
     ocr_text: str,
     parish_links: list[tuple[str, str]],
+    *,
+    mapped_parish_chunks: dict[str, str] | None = None,
 ) -> None:
     parish_entries = _load_parish_entries(diocese, parish_links)
     if not parish_entries:
@@ -798,7 +804,11 @@ def _write_parish_reader_outputs(
         print("AI bulletin summaries disabled via PARISH_AI_SUMMARIES_DISABLE=1")
 
     mistral_api_key = os.getenv("MISTRAL_API_KEY")
-    parish_chunks = split_ocr_by_parish(ocr_text, parish_entries)
+    parish_chunks = (
+        split_ocr_by_parish(ocr_text, parish_entries)
+        if mapped_parish_chunks is None
+        else mapped_parish_chunks
+    )
     previous_chunks = (
         split_ocr_by_parish(previous_text, parish_entries) if previous_text else {}
     )
@@ -3125,6 +3135,11 @@ def regenerate_viewer_from_existing(existing_path: Path) -> Path:
     return output_path
 
 
+def _primary_shared_name(display: str) -> str:
+    """The first parish in a display name already verified as a shared bulletin."""
+    return _normalise_name(display.split(" (", 1)[0].split(" & ", 1)[0])
+
+
 def write_viewer_page(diocese: str, bulletin_date: str, pdf_path: Path, ocr_html_path: Path) -> Path:
     if not is_valid_weekly_bulletin_date(bulletin_date):
         raise ValueError(f"OCR viewer issue date must be a valid Sunday, got {bulletin_date!r}")
@@ -3148,8 +3163,61 @@ def write_viewer_page(diocese: str, bulletin_date: str, pdf_path: Path, ocr_html
         except Exception as exc:
             print(f"  ⚠️  Advert-page filter skipped: {exc}")
     parish_links = parse_parish_links(config.evidence_path)
-    ocr_plain_text = _fragment_to_plain_text(tighten_ocr_paragraphs(raw_ocr_fragment))
-    ocr_fragment = prepare_ocr_fragment(diocese, raw_ocr_fragment, parish_links, bulletin_date=bulletin_date)
+    from ocr.parish_pages import load_mega_page_index, load_mega_page_meta
+
+    page_ranges = load_mega_page_index(pdf_path)
+    page_meta = load_mega_page_meta(pdf_path) if page_ranges else {}
+    entry_names = dict(_load_parish_entries(diocese, parish_links)) if page_ranges else {}
+    page_spans: dict[str, tuple[int, int]] = {}
+    names_to_index_keys: dict[str, list[str]] = {}
+    for key, span in page_ranges.items():
+        display = entry_names.get(key) or page_meta.get(key, {}).get("display_name")
+        if isinstance(display, str) and display.strip():
+            page_spans[display.strip()] = span
+            names_to_index_keys.setdefault(_normalise_name(display), []).append(key)
+
+    mapped_parish_chunks = None
+    ocr_plain_text = ""
+    if page_ranges:
+        indexed_chunks = {
+            key: re.sub(r"(?im)^Page\s+\d+$", "", _fragment_to_plain_text(chunk.html)).strip()
+            for key, chunk in split_ocr_html_by_page_ranges(raw_ocr_fragment, page_ranges).items()
+        }
+        mapped_parish_chunks = {}
+        mapped_index_keys = set()
+        for key, display in entry_names.items():
+            index_keys = names_to_index_keys.get(_normalise_name(display), [])
+            # Reader and stitcher keys can differ. Bridge those catalogs
+            # with a unique display-name match, not name inference from OCR.
+            index_key = key if key in indexed_chunks else (index_keys[0] if len(index_keys) == 1 else "")
+            if index_key:
+                mapped_parish_chunks[key] = indexed_chunks[index_key]
+                mapped_index_keys.add(index_key)
+        # Explicit shared-bulletin catalog links alternative display names
+        # to one original. If several directory entries resolve to it,
+        # use only the primary name, not all of its alias parishes.
+        aliases: dict[str, list[tuple[str, str]]] = {}
+        for key, display in entry_names.items():
+            if key not in mapped_parish_chunks:
+                canonical = canonical_key_for_name(display)
+                if canonical in indexed_chunks and canonical not in mapped_index_keys:
+                    aliases.setdefault(canonical, []).append((key, display))
+        for index_key, candidates in aliases.items():
+            if len(candidates) > 1:
+                index_display = page_meta.get(index_key, {}).get("display_name")
+                primary = _primary_shared_name(index_display) if isinstance(index_display, str) else ""
+                candidates = [
+                    (key, display) for key, display in candidates
+                    if primary and primary == _primary_shared_name(display)
+                ]
+            if len(candidates) == 1:
+                mapped_parish_chunks[candidates[0][0]] = indexed_chunks[index_key]
+    else:
+        ocr_plain_text = _fragment_to_plain_text(tighten_ocr_paragraphs(raw_ocr_fragment))
+    ocr_fragment = prepare_ocr_fragment(
+        diocese, raw_ocr_fragment, parish_links, bulletin_date=bulletin_date,
+        parish_page_spans=page_spans,
+    )
     output_path = BULLETINS_DIR / f"{diocese}-{bulletin_date}.html"
     _receipt_path(diocese, bulletin_date).unlink(missing_ok=True)
     output_path.write_text(
@@ -3171,7 +3239,10 @@ def write_viewer_page(diocese: str, bulletin_date: str, pdf_path: Path, ocr_html
         ),
         encoding="utf-8",
     )
-    _write_parish_reader_outputs(diocese, bulletin_date, ocr_plain_text, parish_links)
+    _write_parish_reader_outputs(
+        diocese, bulletin_date, ocr_plain_text, parish_links,
+        mapped_parish_chunks=mapped_parish_chunks,
+    )
     _write_parish_bulletin_pages(diocese, bulletin_date, pdf_path, raw_ocr_fragment)
     _write_source_receipt(diocese, bulletin_date, pdf_path, ocr_html_path, output_path, ocr_only_path)
     return output_path

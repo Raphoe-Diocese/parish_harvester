@@ -63,6 +63,15 @@ def recipe_folder_name(diocese_key: str) -> str:
     return _RECIPE_FOLDER_ALIASES.get(key) or key.replace("-", "_")
 
 
+def public_diocese_slug(diocese_key: str) -> str:
+    """Public route for a recipe or published asset stem."""
+    key = recipe_folder_name(diocese_key)
+    return next(
+        (slug for slug, stem in _RECIPE_FOLDER_ALIASES.items() if "-" in slug and stem == key),
+        key.replace("_", "-"),
+    )
+
+
 def welcome_line(diocese_display_name: str) -> str:
     display = (diocese_display_name or "").strip() or "this diocese"
     short = display.removesuffix(" Diocese").strip() or display

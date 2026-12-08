@@ -410,6 +410,12 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 08/12/2026 evening — reliability fixes authorised by Frank
+- Christmas reviews now apply to the issue the reviewer actually read; later issues go through normal vetting and stale reviews are flagged. Archived citations show the cited issue date. Milford/Rathmullan/Kerrykeel no longer inherits the Kilkeel label from old status metadata.
+- The Down & Connor image filed under Carryduff/Saintfield is not a source for that parish's Christmas times. Do not re-add it there. A confirmed genuine Drumbo source is still needed before a full restoration there.
+- What's On uses reviewed, source-linked notices for verified corrections. Diocesan OCR assigns pages by the stitch map rather than headings inside the bulletin. Ardagh/Galway use canonical PDF paths; a proven conflicting OCR copy cannot reappear through an identical embedded copy.
+- This is not closure of the review log. Check deployed pages and their source links before ticking a finding or sharing station copy.
+
 ### 08/12/2026 evening (helper7) — review leftovers
 - **Keys:** Cork's `togher`, `monkstown`, `sacredheart` are now `togher-cork`, `monkstown-cork`, `sacredheart-cork` (evidence `# key:` + contacts), Armagh's Donaghmore evidence key is `donaghmorearmagh`; `tests/test_unique_parish_keys.py` fails if a key is in two evidence files; old Cork Togher pages are redirect stubs; `parish_aliases.LEGACY_KEY_REDIRECTS`.
 - **Dates:** wp-json media picks use the upload date when the file name is >20 days older in the same year (Donnycarney 6.9.2026, Palmerstown "Nov"); a masthead liturgical Sunday + year in this week beats body notice dates (Cherry Orchard).

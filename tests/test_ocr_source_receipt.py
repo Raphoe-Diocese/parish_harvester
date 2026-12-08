@@ -99,3 +99,44 @@ def test_preserve_verified_text_when_only_other_variant_changes(tmp_path, monkey
     assert apply(tmp_path) == (0, 1, 0)
     assert text.read_text() == "right OCR"
     assert "being checked" in viewer.read_text()
+
+
+def test_diocese_page_does_not_republish_same_confirmed_conflicting_ocr(tmp_path, monkeypatch):
+    from scripts.verify_ocr_sources import apply
+
+    folder, pdf, index, text, viewer = _publication(tmp_path, monkeypatch)
+    wrong = "<section><p>Wrong source text</p></section>"
+    html = (
+        '<a href="/mega_pdf/achonry_mega_bulletin.pdf">Open PDF</a>'
+        f'<div id="ocr-panel">{wrong}</div><div class="note-box">Please check PDF</div>'
+    )
+    viewer.write_text(html)
+    text.write_text(f'<div class="ocr-body">{wrong}</div><p class="note-box">Check PDF</p>')
+    embedded = tmp_path / "dioceses" / "achonry" / "index.html"
+    embedded.parent.mkdir(parents=True)
+    embedded.write_text(html)
+    gen._write_source_receipt("achonry", "2026-12-06", pdf, viewer, viewer, text)
+    pdf.write_bytes(b"Different PDF now deployed")
+
+    assert apply(tmp_path) == (0, 1, 0)
+    result = embedded.read_text()
+    assert "Wrong source text" not in result
+    assert "Searchable text is being checked" in result
+    assert 'href="/mega_pdf/achonry_mega_bulletin.pdf"' in result
+    assert "being checked" in viewer.read_text() and "being checked" in text.read_text()
+
+
+def test_different_embedded_ocr_is_not_withheld_without_proof(tmp_path, monkeypatch):
+    from scripts.verify_ocr_sources import apply
+
+    folder, pdf, index, text, viewer = _publication(tmp_path, monkeypatch)
+    viewer.write_text('<div id="ocr-panel"><p>Old</p></div><div class="note-box">Check PDF</div>')
+    embedded = tmp_path / "dioceses" / "achonry" / "index.html"
+    embedded.parent.mkdir(parents=True)
+    other = '<div id="ocr-panel"><p>Independently generated</p></div><div class="note-box">Check PDF</div>'
+    embedded.write_text(other)
+    gen._write_source_receipt("achonry", "2026-12-06", pdf, viewer, viewer, text)
+    pdf.write_bytes(b"Different PDF now deployed")
+
+    assert apply(tmp_path) == (0, 1, 0)
+    assert embedded.read_text() == other

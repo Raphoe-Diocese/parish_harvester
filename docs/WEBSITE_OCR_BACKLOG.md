@@ -23,6 +23,8 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 ## Source links and service-time checks
 
+- [ ] 2026-12-08 · After deployment, verify both Raphoe Christmas editions, Ardagh/Galway PDF links, mapped diocesan OCR and reviewed What's On items. Curated schedules are limited to the reviewed issue; do not mark findings closed until the live evidence agrees.
+
 - [ ] 2026-12-07 · Recheck both Christmas tables and parish notices after Pages. Every displayed item links directly to the OCR source. Verified paragraphs get native anchors, ambiguous clocks are not guessed, and regression tests cover inline day labels, continuation across OCR paragraphs, and unrelated following notices.
 
 ## Wrong-parish bulletin attribution

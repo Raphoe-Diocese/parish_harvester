@@ -898,6 +898,8 @@ def _match_entry_name(
         other = (display or "").strip()
         if other.lower() == base.lower():
             return other
+    for _key, display in entries:
+        other = (display or "").strip()
         long, short = (other, base) if len(other) > len(base) else (base, other)
         if short and long.lower().startswith(short.lower()) and long[len(short)] in " (":
             return other
@@ -911,12 +913,16 @@ def _name_belongs_on_page(
 
     Parish names get printed in other parishes' notices, so a bare name match
     is not a section boundary. When the stitcher told us the page span, honour
-    it; parishes it does not cover (directory-only entries) still match by name.
+    it. Directory-only entries cannot claim pages assigned to another parish.
+    Keep legacy inference on pages the stitcher did not map.
     """
-    span = spans.get((display_name or "").lower())
-    if not span or not page:
-        return True
-    return span[0] <= page <= span[1]
+    marker = (display_name or "").lower()
+    if not page:
+        return not spans
+    span = spans.get(marker)
+    if span:
+        return span[0] <= page <= span[1]
+    return not any(start <= page <= end for start, end in spans.values())
 
 
 def _is_url_only_line(plain: str) -> bool:

@@ -8,9 +8,19 @@ import re
 import sys
 from pathlib import Path
 
+from harvester.diocese_intro import public_diocese_slug, recipe_folder_name
+
 KEY_RE = re.compile(r"[a-z][a-z0-9_]*")
 DAY_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 SHA_RE = re.compile(r"[a-f0-9]{64}")
+_EMBEDDED_TEXT = re.compile(
+    r'(<div id="ocr-panel">)\s*(.*?)\s*(</div>\s*<div class="note-box">)',
+    re.IGNORECASE | re.DOTALL,
+)
+_STANDALONE_TEXT = re.compile(
+    r'<div class="ocr-body"[^>]*>\s*(.*?)\s*</div>\s*<p class="note-box">',
+    re.IGNORECASE | re.DOTALL,
+)
 
 
 def sha(path: Path) -> str:
@@ -59,10 +69,11 @@ def candidate_is_bound(pdf: Path, bulletins: Path) -> bool:
     return True
 
 
-def _pending(path: Path, dio: str, edition: str) -> None:
+def _pending(path: Path, dio: str, edition: str, current: Path | None) -> None:
     name = html.escape(dio.replace("_", " ").title())
     date = html.escape(edition)
-    target = html.escape(f"/dioceses/{dio.replace('_', '-')}/", quote=True)
+    slug = current.parent.name if current else public_diocese_slug(dio)
+    target = html.escape(f"/dioceses/{slug}/", quote=True)
     path.write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -74,9 +85,33 @@ def _pending(path: Path, dio: str, edition: str) -> None:
     )
 
 
+def _withhold_reused_ocr(current: Path | None, *sources: tuple[Path, re.Pattern[str], int]) -> None:
+    """Remove only embedded text proved to be copied from a conflicting output."""
+    if current is None:
+        return
+    source = current.read_text(encoding="utf-8")
+    embedded = _EMBEDDED_TEXT.search(source)
+    if not embedded or not embedded[2].strip():
+        return
+    for path, pattern, group in sources:
+        artifact = pattern.search(path.read_text(encoding="utf-8"))
+        if artifact and artifact[group].strip() == embedded[2].strip():
+            message = (
+                '<p class="ocr-pending">Searchable text is being checked against '
+                'the original newsletter PDF above.</p>'
+            )
+            start, end = embedded.span(2)
+            current.write_text(source[:start] + message + source[end:], encoding="utf-8")
+            break
+
+
 def apply(site: Path) -> tuple[int, int, int]:
     verified = withheld = legacy = 0
     bulletins = site / "bulletins"
+    current_pages = {
+        recipe_folder_name(p.parent.name): p
+        for p in sorted((site / "dioceses").glob("*/index.html"))
+    }
     for index in sorted((site / "mega_pdf").glob("*_mega_bulletin.pages.json")):
         dio = index.name.removesuffix("_mega_bulletin.pages.json")
         edition = _json(index).get("date")
@@ -117,9 +152,19 @@ def apply(site: Path) -> tuple[int, int, int]:
             continue
         withheld += 1
         print(f"::warning::{dio} {edition} OCR identity conflict; original PDF remains published.")
+        current = current_pages.get(dio)
+        if actual[:2] != wanted[:2]:
+            identified_sources = [
+                (path, pattern, group)
+                for i, (path, pattern, group) in enumerate(
+                    ((viewer, _EMBEDDED_TEXT, 2), (text, _STANDALONE_TEXT, 1)), start=2
+                )
+                if actual[i] == wanted[i]
+            ]
+            _withhold_reused_ocr(current, *identified_sources)
         for i, path in enumerate((viewer, text), start=2):
             if path.exists() and (actual[:2] != wanted[:2] or actual[i] != wanted[i]):
-                _pending(path, dio, edition)
+                _pending(path, dio, edition, current)
     print(f"OCR sources: {verified} verified, {withheld} conflicts withheld, {legacy} not yet verified.")
     return verified, withheld, legacy
 

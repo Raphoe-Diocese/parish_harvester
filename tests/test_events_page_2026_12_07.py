@@ -114,3 +114,77 @@ def test_build_events_pages_banner_and_dedupe(tmp_path):
     home = (site / "dioceses" / "raphoe" / "index.html").read_text()
     assert home.index("christmas-banner") < home.index("events-banner") < home.index("</header>") < home.index("<main>")
     assert "#1a6b6b" in home
+
+
+def test_no_title_or_time_inherited_from_preceding_dated_notice():
+    got = _items(
+        "Sun 13th Dec. 3rd Sun. Advent, Carol Service, 5.00 – 6.00 pm. JOY.",
+        "Sun 20th Dec. 4th Sun. Advent, 5.00 – 6.00 pm. LOVE.",
+    )
+    assert got and {d for d, _ in got} == {date(2026, 12, 13)}
+    merged = ("Tuesday 6.30 pm: St Mary’s, Cloughcor Carols by Candlelight will take place "
+              "on Wednesday 9th December at 7.00 pm")
+    assert "different clocks" in es._event_problem(merged, merged, TODAY)
+    joined = "Christmas concert on Thursday 10 December; drama on Tuesday 29 December at 6pm"
+    assert "more than one upcoming date" in es._event_problem(joined, joined, TODAY)
+
+
+def test_reviewed_event_pins_issue_pdf_and_preserves_ocr_citation_in_broadcast(tmp_path, monkeypatch):
+    issue = "2026-12-06"
+    pdf_hash = "7" * 64
+    reviewed = tmp_path / "reviewed.json"
+    site = tmp_path / "site"
+    folder = site / "parishes" / "raphoe"
+    folder.mkdir(parents=True)
+    excerpt = "Member Appreciation Evening December 13th @6pm in the Bosco Centre"
+    ocr = _page("AGM on 12 December at 7.30pm in the Abbey Hotel and " + excerpt)
+    main = '<div id="panel-pdf"></div><div id="ocr-panel">' + ocr + '</div><div class="note-box"></div>'
+    (folder / "sample.html").write_text(main)
+    (folder / "sample-ocr.html").write_text(ocr)
+    reviewed.write_text(json.dumps({"schema_version": 1, "parishes": {"sample": {
+        "folder": "raphoe", "issue": issue, "pdf_sha256": pdf_hash,
+        "suppress": ["Member Appreciation Evening"],
+        "events": [
+            {"day": "2026-12-13", "text": "Member Appreciation Evening, 6pm at the Bosco Centre.", "ocr_excerpt": excerpt},
+            {"day": "2026-12-12", "text": "Christmas Procession", "pdf": "https://example.org/bulletin.pdf#page=2"},
+            {"day": "2026-12-13", "text": "Do not publish", "ocr_excerpt": "Not a real OCR snippet"},
+        ],
+    }}}))
+    monkeypatch.setattr(es, "REVIEWED_EVENTS_PATH", reviewed)
+    row = {"outcome": "ok", "display_name": "Sample", "diocese": "Raphoe Diocese",
+           "last_pdf_week": issue, "last_pdf_sha256": pdf_hash}
+    status = {"parishes": {"sample": row}}
+
+    preview = es.event_entries(site, status, TODAY, link=False)
+    assert len(preview["by_slug"]["raphoe"]["events"]) == 2
+    assert len(preview["review"]) == 1
+    assert (folder / "sample.html").read_text() == main  # the audit is read-only
+
+    assert es.build_events(site, status, TODAY) == 2
+    for dest in (site / "events" / "raphoe", site / "events" / "raphoe" / "broadcast"):
+        page = (dest / "index.html").read_text()
+        assert "6pm at the Bosco Centre." in page and "Abbey Hotel" not in page
+        assert "/parishes/raphoe/sample.html?find=" in page and "#pp-source-1" in page
+        assert "https://example.org/bulletin.pdf#page=2" in page and "Original bulletin PDF" in page
+        assert "Do not publish" not in page
+    broadcast = (site / "events" / "raphoe" / "broadcast" / "index.html").read_text()
+    assert "https://www.parishpress.ie/parishes/raphoe/sample.html?find=" in broadcast
+
+    for change in ({"last_pdf_sha256": "a" * 64}, {"last_pdf_week": "2026-12-13"}):
+        wrong_issue = {"parishes": {"sample": dict(row, **change)}}
+        entries = es.event_entries(site, wrong_issue, TODAY, link=False)["by_slug"]["raphoe"]["events"]
+        assert not any(p.get("reviewed") for ev in entries for p in ev["parishes"])
+
+
+def test_explicit_new_heading_and_date_only_continuation_are_kept():
+    got = _items(
+        "Concludes at 5pm with a cuppa! (Sponsored by the Cursillo Community) "
+        "LETTERKENNY CATHEDRAL QUARTER CHRISTMAS EVENT, Church Lane,",
+        "Sat 12th Dec, 12 – 5pm.",
+        "Advent Exposition & Reconciliation will take place in St Peter’s Church from 7:30pm until 8:30pm, on",
+        "Friday 11th December &",
+        "Friday 18th December.",
+    )
+    town = next(t for d, t in got if d == date(2026, 12, 12))
+    assert town.startswith("LETTERKENNY CATHEDRAL QUARTER") and "cuppa" not in town
+    assert all(any(d == date(2026, 12, day) and "Advent Exposition" in text for d, text in got) for day in (11, 18))

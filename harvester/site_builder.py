@@ -1075,6 +1075,7 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
 
 def _ocr_standalone_url(diocese_key: str, week: str = "") -> str:
     """Same-origin text page. A github.io address bounces and the tap misses."""
+    diocese_key = recipe_folder_name(diocese_key)
     standalone = _latest_ocr_standalone(diocese_key, week)
     if standalone is not None:
         return f"/bulletins/{standalone.name}"
@@ -1091,7 +1092,7 @@ def _mega_pdf_url(
     week: str = "",
     harvested_at: str = "",
 ) -> str:
-    stem = diocese_key.replace("-", "_")
+    stem = recipe_folder_name(diocese_key)
     filename = f"{stem}_mega_bulletin.pdf"
     # Same-origin path avoids the github.io → parishpress.ie 301, which
     # breaks or delays HTTP Range requests on phones (14–20 MB mega PDFs).
@@ -1125,10 +1126,9 @@ def _latest_pdf_standalone(diocese_key: str, week: str = "") -> Path | None:
 
 
 def _pdf_standalone_url(diocese_key: str, week: str = "", harvested_at: str = "") -> str:
-    standalone = _latest_pdf_standalone(diocese_key, week)
-    pages_base = "https://raphoe-diocese.github.io/parish_harvester"
+    standalone = _latest_pdf_standalone(recipe_folder_name(diocese_key), week)
     if standalone is not None:
-        return f"{pages_base}/bulletins/{standalone.name}"
+        return f"/bulletins/{standalone.name}"
     return _mega_pdf_url(
         diocese_key, same_origin=True, week=week, harvested_at=harvested_at
     )
