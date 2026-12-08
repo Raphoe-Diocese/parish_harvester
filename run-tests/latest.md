@@ -1,10 +1,10 @@
-# Run tests — run 48033940562
+# Run tests — run 48034084701
 
-- Title: run-now: prove site-health push trigger
-- Event: push · branch main · commit 8589833d
-- Started: 2026-12-08T09:53:00Z · updated: 2026-12-08T09:53:54Z
+- Title: Short links parishpress.ie/<county> (counted by GoatCounter, noindex,…
+- Event: push · branch main · commit 28bd0307
+- Started: 2026-12-08T09:53:50Z · updated: 2026-12-08T09:54:13Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48033940562
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48034084701
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48033940562) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48034084701) for details.
