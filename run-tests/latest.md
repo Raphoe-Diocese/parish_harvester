@@ -1,10 +1,10 @@
-# Run tests — run 48119253933
+# Run tests — run 48119424182
 
-- Title: Christmas 2026 curated data: ardagh, armagh, derry, down_and_connor (…
-- Event: push · branch main · commit 97068543
-- Started: 2026-12-08T17:31:14Z · updated: 2026-12-08T17:32:18Z
+- Title: Christmas 2026 curated data: clogher (reader-north)
+- Event: push · branch main · commit 7a6ef259
+- Started: 2026-12-08T17:32:05Z · updated: 2026-12-08T17:32:40Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119253933
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119424182
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119253933) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119424182) for details.
