@@ -1,16 +1,18 @@
-# Run tests — run 48044310386
+# Run tests — run 48045689935
 
-- Title: Identity + date check: verify_parish_identity.py, harvest identity gu…
-- Event: push · branch main · commit f2a8a87e
-- Started: 2026-12-08T10:53:36Z · updated: 2026-12-08T10:56:33Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48044310386
+- Title: fetch-check: south reviewer pdftext batch 1 (identity review)
+- Event: push · branch main · commit 42dcc282
+- Started: 2026-12-08T11:02:03Z · updated: 2026-12-08T11:02:58Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48045689935
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48044310386) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48045689935) for details.
