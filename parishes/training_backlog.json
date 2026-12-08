@@ -2,18 +2,18 @@
   "generated_at": "2026-12-08",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 524,
+    "downloaded": 525,
     "html_links": 0,
     "skipped": 332,
-    "failed": 379,
+    "failed": 378,
     "stale_rejected": 98
   },
   "action_counts": {
-    "ok": 583,
-    "skip": 707,
-    "mark_inactive": 12,
+    "ok": 584,
+    "skip": 708,
     "investigate": 23,
     "retrain_image": 1,
+    "mark_inactive": 11,
     "retrain": 2
   },
   "parishes": [
@@ -2095,7 +2095,7 @@
       "recipe_file": "parishes/recipes/meath/ashbourne.json",
       "recipe": {
         "start_url": "https://ashbourneparish.ie/2025/08/11/newsletters/",
-        "site_type": "archive_pdf_with_printed_date",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "",
         "status": "",
         "skip": false,
@@ -2104,7 +2104,7 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "08/12/2026 identity review: the pinned 32nd-sunday-a-2026.pdf kept Ashbourne on 08/11. The /2025/08/11/newsletters/ page (probe fetch OK) lists 33rd-sunday-a, christ-the-king-a, 1st-sunday-advent-b and 2nd-sunday-advent-b-2026.pdf; the scraper dates liturgical names. Folder year 2025 is not the bulletin date. Dates are not in the file names, so site_type is archive_pdf_with_printed_date (reads the printed issue date from each PDF)."
+          "08/12/2026 identity review: the pinned 32nd-sunday-a-2026.pdf kept Ashbourne on 08/11. The /2025/08/11/newsletters/ page (probe fetch OK) lists 33rd-sunday-a, christ-the-king-a, 1st-sunday-advent-b and 2nd-sunday-advent-b-2026.pdf; the scraper dates liturgical names. Folder year 2025 is not the bulletin date. The 06/12 PDF's heading has a typo ('6h December'), so dates come from the liturgical file name (2nd-sunday-advent-b-2026 = 06/12/2026); the year is read from the name, not the /2025/ folder."
         ],
         "do_not": [
           "Do not pin a dated file.",
@@ -2139,7 +2139,8 @@
         "has_terminal": false,
         "operator_notes": [
           "09/11/2026 Parish scan: proved pdf dated 08/11/2026. Do not pin https://www.stmantan.ie/wp-content/uploads/Share2026Newsletter.pdf.",
-          "10/11/2026: /newsletters/parish/ashford_glenealy/ returned HTTP 200 and lists af-news-08.11.26.pdf (HTTP 206, application/pdf, bytes 0-7/1565889, magic %PDF-1.7) and older af-news-01.11.26.pdf. Scrape that list with href af-news. Do not pin the dated filename. Do not take ww-news. Do not take Share2026Newsletter.pdf."
+          "10/11/2026: /newsletters/parish/ashford_glenealy/ returned HTTP 200 and lists af-news-08.11.26.pdf (HTTP 206, application/pdf, bytes 0-7/1565889, magic %PDF-1.7) and older af-news-01.11.26.pdf. Scrape that list with href af-news. Do not pin the dated filename. Do not take ww-news. Do not take Share2026Newsletter.pdf.",
+          "08/12/2026: shared_bulletin_with (Wicklow) removed. Own file af-news/kbb-news-06.12.26.pdf exists on this parish's own stmantan listing; a Wicklow copy under this name is a wrong copy and must be held back, not declared joint."
         ],
         "do_not": [
           "Do not pin a dated filename.",
@@ -4894,8 +4895,8 @@
       "recipe_file": "parishes/recipes/dublin/ballyfermotassumption.json",
       "recipe": {
         "start_url": "https://assumptionballyfermot.ie/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "wp_json_newest_media",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "http_scrape_newest_pdf",
         "status": "",
         "skip": false,
         "placeholder": false,
@@ -4904,7 +4905,8 @@
         "has_terminal": false,
         "operator_notes": [
           "13/11/2026: source https://assumptionballyfermot.ie/wp-json/wp/v2/media listed this file (media date 06/11/2026). URL Sunday-Messge-32nd-Sunday-in-Ordinary-time-8-Nov-2026-A4-Double.pdf GET 200 application/pdf 891119 bytes magic %PDF. Page text: 8 November 2026, Thirty-second Sunday in Ordinary Time. The filename spelling is Messge. Long Chrome token often gets 202 sgcaptcha; short Mozilla/5.0 returned the PDF.",
-          "21/11/2026: batch discovery produced genuine 15 Nov weekly document with target-date masthead. current 15 November filename changes spelling and liturgical number; old direct URL stale. Changed to dynamic source to avoid weekly stale pins. Requires targeted live harvest before counting as recovered."
+          "21/11/2026: batch discovery produced genuine 15 Nov weekly document with target-date masthead. current 15 November filename changes spelling and liturgical number; old direct URL stale. Changed to dynamic source to avoid weekly stale pins. Requires targeted live harvest before counting as recovered.",
+          "08/12/2026 identity review (east/west): wp-json media now returns nothing, so the recipe fell back to the 8 Nov file and an earlier harvest published the LOOK children's sheet as the newsletter. Homepage links this week's Sunday-Message-6-Dec-2026-2nd-Sunday-of-Advent-A4ML.pdf (post /newsletter/2nd-sunday-of-advent-6th-december-2026/). Scrape the homepage with href Sunday-Mess."
         ],
         "do_not": [
           "Do not set start_url to the homepage.",
@@ -4912,7 +4914,9 @@
           "Do not take SHARE-2026-Newsletter, Safeguarding-Sunday-Letter, LOOK, or the 32nd-Sunday-OT split PDFs.",
           "Do not pin the 1 November Sunday Message.",
           "Do not harvest Facebook.",
-          "Do not publish an older or wrong-parish issue as a current bulletin; check date and identity before mega PDF."
+          "Do not publish an older or wrong-parish issue as a current bulletin; check date and identity before mega PDF.",
+          "Do not take LOOK-*.pdf (Redemptorist children's gospel sheet, not the newsletter).",
+          "Do not take CSPS-Newsletter-December (diocesan safeguarding), Finance leaflet or 2nd-Sunday-Advent-2026-1/-2 (liturgy booklet)."
         ],
         "recorded_date": "2026-11-21"
       },
@@ -14583,6 +14587,39 @@
       "suggested_reason": "downloaded or not in failure list"
     },
     {
+      "parish_key": "curry",
+      "display_name": "Curry",
+      "diocese": "achonry",
+      "recipe_file": "parishes/recipes/achonry/curry.json",
+      "recipe": {
+        "start_url": "https://achonrydiocese.org/parishes/sligo/curry/",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026: card photo was published as the 06/12 newsletter (REVIEW_FINDINGS, identity review). No newsletter source found: mayo.ie/MCN/own site checked by fetch-check; treat as no current newsletter online."
+        ],
+        "do_not": [
+          "Do not harvest achonrydiocese.org parish card.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "No weekly downloadable bulletin found. The Achonry diocese card holds only a photo of the church (cloonacool.jpg); it was being published as this week's newsletter."
+    },
+    {
       "parish_key": "cushendall",
       "display_name": "Cushendall (Layde)",
       "diocese": "down_and_connor",
@@ -15590,17 +15627,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/donnycarney.json",
       "recipe": {
-        "start_url": "https://donnycarneyparish.ie/wp-content/uploads/2026/11/Newsletter-online-8.11.2026pub.pdf",
-        "site_type": "predicted_dated_pdf",
-        "playbook_type": "",
+        "start_url": "https://donnycarneyparish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "08/11/2026: media still had Newsletter-ONLINE-1.11.2026pub.pdf as the harvested file. Newest parish file is Newsletter-online-8.11.2026pub.pdf. Proved GET 200 application/pdf 1090371 bytes magic %PDF-1.5. The cc copy is the same paper. start_url is the parish file."
+          "08/11/2026: media still had Newsletter-ONLINE-1.11.2026pub.pdf as the harvested file. Newest parish file is Newsletter-online-8.11.2026pub.pdf. Proved GET 200 application/pdf 1090371 bytes magic %PDF-1.5. The cc copy is the same paper. start_url is the parish file.",
+          "08/12/2026 identity review (east/west): recipe pinned the 8 Nov file. Media library lists Newsletter-1-online-6.9.2026pub.pdf (uploaded 04/12; '6.9' is a typo for 6.12) and the post /newsletter-6-12-2026/. Use newest media instead of a pin; the 'cc' copies are the Clongriffin duplicate."
         ],
         "do_not": [
           "Do not harvest Newsletter-online-cc-8.11.2026pub.pdf as a second copy.",
@@ -15610,7 +15648,7 @@
         ],
         "recorded_date": "2026-11-08"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -23237,7 +23275,8 @@
         "has_terminal": false,
         "operator_notes": [
           "09/11/2026 Parish scan: proved pdf dated 08/11/2026. Do not pin https://www.stmantan.ie/wp-content/uploads/Share2026Newsletter.pdf.",
-          "10/11/2026: /newsletters/parish/kbb/ returned HTTP 200 and lists kbb-news-08.11.26.pdf (HTTP 206, application/pdf, bytes 0-7/1683758, magic %PDF-1.7) and older kbb-news-01.11.26.pdf. Scrape that list with href kbb-news. Do not pin the dated filename. Do not take ww-news or af-news. Do not take Share2026Newsletter.pdf."
+          "10/11/2026: /newsletters/parish/kbb/ returned HTTP 200 and lists kbb-news-08.11.26.pdf (HTTP 206, application/pdf, bytes 0-7/1683758, magic %PDF-1.7) and older kbb-news-01.11.26.pdf. Scrape that list with href kbb-news. Do not pin the dated filename. Do not take ww-news or af-news. Do not take Share2026Newsletter.pdf.",
+          "08/12/2026: shared_bulletin_with (Wicklow) removed. Own file af-news/kbb-news-06.12.26.pdf exists on this parish's own stmantan listing; a Wicklow copy under this name is a wrong copy and must be held back, not declared joint."
         ],
         "do_not": [
           "Do not pin a dated filename.",
@@ -25893,10 +25932,10 @@
       "learned_pattern": "Mayo County Council parish-newsletters",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://kilmoveeparish.org/wp-content/uploads/2019/02/Consent-Form-GDPR.pdf",
-      "suggested_action": "mark_inactive",
-      "suggested_reason": "non-automatable source"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "kilmuckridge",
@@ -30724,9 +30763,9 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/monkstown.json",
       "recipe": {
-        "start_url": "https://monkstownparish.ie/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "wp_json_newest_media",
+        "start_url": "https://monkstownparish.ie/newsletter/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "http_scrape_newest_pdf",
         "status": "",
         "skip": false,
         "placeholder": false,
@@ -30736,7 +30775,8 @@
         "operator_notes": [
           "20/11/2026: verified weekly WordPress post https://monkstownparish.ie/newsletter-22nd-november-2026/ with linked Monkstown-Newsletter-2026-11-22-Wk34-OT-V1 PDF. 15 November previous week at /newsletter-15th-november-2026/ linked dated PDF. Old /newsletter/ archive was observed showing August issues, therefore do not rely on that archive page. Use newest WordPress media ranked by dated PDF filename and target Sunday.",
           "Require target-week PDF validation: do not select an old media attachment or future dated issue for an earlier harvest.",
-          "20/11/2026: narrowed href_patterns to the unique parish file token. Replay uses OR matching across patterns; a generic '.pdf' or 'sunday-newsletter' would admit unrelated parish PDFs from the same WordPress media library."
+          "20/11/2026: narrowed href_patterns to the unique parish file token. Replay uses OR matching across patterns; a generic '.pdf' or 'sunday-newsletter' would admit unrelated parish PDFs from the same WordPress media library.",
+          "08/12/2026 identity review (east/west): the WordPress media list holds only photos (PDFs sit in the post), so replay chose the 25 Oct file. /newsletter/ lists Monkstown-Newsletter-2026-12-06-AD02-Second-Sunday-of-Advent_.pdf and older issues; scrape that list, newest dated."
         ],
         "do_not": [
           "Do not pin a dated November PDF URL.",
@@ -33581,7 +33621,7 @@
       "recipe": {
         "start_url": "https://palmerstownparish.com/",
         "site_type": "wp_json_newest_media",
-        "playbook_type": "direct_download",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
@@ -33591,7 +33631,8 @@
         "operator_notes": [
           "10/11/2026: newsletter page lists Nov-No.-2-07-08-Nov-2026.pdf. GET 200 application/pdf 563776 bytes. Slug date 08/11/2026. PDF heading 08/11/2026, Parish Bulletin of St Philomena. Do not pin the dated filename.",
           "10/11/2026 media library: GET https://palmerstownparish.com/wp-json/wp/v2/media?per_page=20&after=2026-11-06T00:00:00. The same PDF is in the library. GET 200 application/pdf 563776 bytes, magic %PDF-1.7. PDF text: Parish Bulletin, The Parish of St Philomena, Palmerstown, Saturday 07 Nov and Sunday 08 Nov. The issue token 2-07-08 is not the date. Pattern -No.- is the weekly series (Oct-No, Nov-No). Do not pin the dated filename.",
-          "The same library also has Sunday-08-Nov-26-Thirty-Second-Sunday-in-Ordinary-Time-Year-A.pdf (Getting Ready for Sunday, 11 pages) and Palmerstown-Library-Brochure-November-2026.pdf. Those are not the parish bulletin."
+          "The same library also has Sunday-08-Nov-26-Thirty-Second-Sunday-in-Ordinary-Time-Year-A.pdf (Getting Ready for Sunday, 11 pages) and Palmerstown-Library-Brochure-November-2026.pdf. Those are not the parish bulletin.",
+          "08/12/2026 identity review (east/west): the 6 Dec bulletin is 01-Dec-No.-1-05-06-Nov-2026.pdf (parish typo 'Nov' for Dec, media 04/12); filename date made the scraper keep the 28-29 Nov file. Newest media (-No.-) picks it by upload date."
         ],
         "do_not": [
           "Do not pin Nov-No.-2-07-08-Nov-2026.pdf.",
@@ -42016,7 +42057,8 @@
         "has_terminal": false,
         "operator_notes": [
           "09/11/2026 Parish scan: proved pdf dated 08/11/2026. Do not pin https://www.stmantan.ie/wp-content/uploads/Share2026Newsletter.pdf.",
-          "10/11/2026: /newsletters/parish/wicklow_rathnew/ lists ww-news-08.11.26.pdf (filename date 08/11/2026). Scrape that list. Do not pin the dated filename. Do not take Share2026Newsletter.pdf."
+          "10/11/2026: /newsletters/parish/wicklow_rathnew/ lists ww-news-08.11.26.pdf (filename date 08/11/2026). Scrape that list. Do not pin the dated filename. Do not take Share2026Newsletter.pdf.",
+          "08/12/2026: the 06/12 issue is named ww-06.12.26.pdf (no 'news'); pattern widened to ww-0 / ww-1 (date-led names) so it is found. Not shared with Ashford or Kilbride: each has its own listing and issue (af-news / kbb-news). shared_bulletin_with removed 08/12."
         ],
         "do_not": [
           "Do not pin a dated filename.",
