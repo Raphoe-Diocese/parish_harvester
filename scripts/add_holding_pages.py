@@ -257,7 +257,8 @@ def _add_verified_original(parish: Path, url: str) -> None:
         "The searchable version is not available here yet.</p>"
     )
     updated = re.sub(
-        r"<h2>No newsletter here this week</h2>\s*<p>We don't have a [^<]+</p>",
+        r"<h2>(?:No newsletter here this week|This week's newsletter)</h2>\s*"
+        r"<p>(?:We don't have a [^<]+|This week's [^<]+newsletter is in <a href=\"[^\"]+\">[^<]+ for this Sunday</a>\.)</p>",
         lambda _: replacement, raw, count=1,
     )
     if updated != raw:
