@@ -300,6 +300,25 @@ def main() -> int:
         import mcn_sweep
         sys.argv = ["mcn_sweep", "--first", m.group(1), "--last", m.group(2), "--out", "mcn-sweep.json"]
         return mcn_sweep.main()
+    if re.search(r"^mode:\s*docxtext\s*$", text, re.M):
+        # What is inside a Word file: text of body, headers and text boxes, plus parish-name counts (08/12/2026).
+        import io, zipfile
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from harvester import replay as _rp
+        for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
+            got = _rp._fetch_bytes_with_retries(url, max_attempts=3, per_attempt_timeout_s=25.0, total_budget_s=60.0)
+            print(f"### {url}")
+            if not got:
+                print("- fetch failed")
+                continue
+            z = zipfile.ZipFile(io.BytesIO(got[0]))
+            for name in sorted(n for n in z.namelist() if re.match(r"word/(document|header\d*|footer\d*)\.xml$", n)):
+                xml = z.read(name).decode("utf-8", "replace")
+                plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"</w:p>", " | ", xml))).strip()
+                low = plain.lower()
+                print(f"- {name}: {len(plain)} chars; milltown {low.count('milltown')}, listowel {low.count('listowel')}, listry {low.count('listry')}")
+                print(f"  {plain[:1400]}")
+        return 0
     if re.search(r"^mode:\s*pdftext\s*$", text, re.M):
         return pdftext_mode(text)
     if re.search(r"^mode:\s*replay\s*$", text, re.M):
