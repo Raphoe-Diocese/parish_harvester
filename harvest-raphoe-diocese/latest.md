@@ -1,10 +1,10 @@
-# Harvest raphoe_diocese — run 47737764167
+# Harvest raphoe_diocese — run 47963892145
 
 - Title: Harvest raphoe_diocese
-- Event: workflow_dispatch · branch main · commit bb9ff368
-- Started: 2026-12-07T02:45:39Z · updated: 2026-12-07T02:52:34Z
+- Event: workflow_dispatch · branch main · commit cace3083
+- Started: 2026-12-08T01:35:53Z · updated: 2026-12-08T01:43:28Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47737764167
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47963892145
 
 ## Jobs
 
@@ -14,4 +14,6 @@
 
 ## Warnings and errors (1)
 
-- **warning**: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+- warning: 1
+
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47963892145) for details.
