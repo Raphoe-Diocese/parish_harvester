@@ -1,10 +1,10 @@
-# Harvest down_and_connor — run 48163473785
+# Harvest down_and_connor — run 48186503968
 
 - Title: Harvest down_and_connor
-- Event: workflow_dispatch · branch main · commit 5a5827fb
-- Started: 2026-12-08T21:17:24Z · updated: 2026-12-08T21:32:54Z
+- Event: workflow_dispatch · branch main · commit a59e71f3
+- Started: 2026-12-08T23:25:14Z · updated: 2026-12-08T23:44:08Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48163473785
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48186503968
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48163473785) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48186503968) for details.
