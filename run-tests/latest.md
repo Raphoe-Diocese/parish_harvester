@@ -1,10 +1,10 @@
-# Run tests — run 48040482925
+# Run tests — run 48041955197
 
-- Title: Drop unverified Ballycastle/Culfeightrin/Loughguile joint declaration…
-- Event: push · branch main · commit c25ed1cc
-- Started: 2026-12-08T10:30:57Z · updated: 2026-12-08T10:34:18Z
+- Title: Handover: one coding agent; reviewer writes findings to docs/REVIEW_F…
+- Event: push · branch main · commit fd95b0e2
+- Started: 2026-12-08T10:39:31Z · updated: 2026-12-08T10:42:16Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48040482925
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48041955197
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48040482925) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48041955197) for details.
