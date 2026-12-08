@@ -1,10 +1,10 @@
-# Run tests — run 48120032556
+# Run tests — run 48120110115
 
-- Title: Christmas 2026 curated: dublin
-- Event: push · branch main · commit 078271cd
-- Started: 2026-12-08T17:35:07Z · updated: 2026-12-08T17:35:32Z
+- Title: Christmas 2026 curated: pdf-verified fixes (dublin, kildare_and_leigh…
+- Event: push · branch main · commit fe073572
+- Started: 2026-12-08T17:35:29Z · updated: 2026-12-08T17:35:45Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48120032556
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48120110115
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48120032556) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48120110115) for details.
