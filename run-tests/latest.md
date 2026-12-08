@@ -1,18 +1,16 @@
-# Run tests — run 48120662014
+# Run tests — run 48121444016
 
-- Title: Tick curated Christmas findings (reader-north)
-- Event: push · branch main · commit a09c8b11
-- Started: 2026-12-08T17:38:14Z · updated: 2026-12-08T17:41:39Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48120662014
+- Title: Test isolation from curated data; backlog note
+- Event: push · branch main · commit fdab07af
+- Started: 2026-12-08T17:42:11Z · updated: 2026-12-08T17:45:10Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48121444016
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48120662014) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48121444016) for details.
