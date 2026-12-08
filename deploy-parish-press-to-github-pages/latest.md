@@ -1,18 +1,15 @@
-# Deploy Parish Press to GitHub Pages — run 48117615480
+# Deploy Parish Press to GitHub Pages — run 48119646470
 
-- Title: Identity review north: IDENTITY_REVIEW_north.md, tick REVIEW_FINDINGS…
-- Event: push · branch main · commit 350ebdae
-- Started: 2026-12-08T17:23:06Z · updated: 2026-12-08T17:27:30Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117615480
+- Title: IDENTITY_REVIEW_south.md; tick Listowel and Kilgarvan findings
+- Event: push · branch main · commit 22f0069b
+- Started: 2026-12-08T17:33:11Z · updated: 2026-12-08T17:34:03Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119646470
 
 ## Jobs
 
-- gate: success
-- deploy: success
 
-## Warnings and errors (7)
+## Warnings and errors (0)
 
-- warning: 7
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117615480) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119646470) for details.
