@@ -1,18 +1,17 @@
-# Run tests — run 48050135221
+# Run tests — run 48050181892
 
-- Title: Identity review (south): fix recipes that published wrong/old files, …
-- Event: push · branch main · commit 7687263d
-- Started: 2026-12-08T11:28:46Z · updated: 2026-12-08T11:29:07Z
+- Title: fetch-check: south reviewer proof run: fixed recipes pdftext 2026-12-06
+- Event: push · branch main · commit 57b0abd5
+- Started: 2026-12-08T11:29:04Z · updated: 2026-12-08T11:32:10Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48050135221
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48050181892
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48050135221) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48050181892) for details.
