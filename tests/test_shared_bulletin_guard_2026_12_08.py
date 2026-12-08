@@ -70,7 +70,7 @@ def test_source_text_link_on_christmas_and_events_not_in_plain_copy():
     assert ">Source text</a>" in E._from_line(entry)
     ev = {"parishes": [{"name": "Bray", "date_uk": "06/12/2026", "href": "/p/bray/", "url": "/p/bray/?find=x#panel-ocr"}]}
     assert ">Source text</a>" in E._event_sources(ev)
-    plain = E._christmas_plain("H", [{"name": "Bray", "date_uk": "06/12/2026", "times": {"eve": ["6pm"], "day": []}}])
+    plain = E._christmas_plain("H", [{"name": "Bray", "date_uk": "06/12/2026", "times": {"eve": ["6pm"], "day": []}, "time_urls": {"eve": ["/p/bray/?find=6pm"], "day": []}}])
     assert "Source text" not in plain
 
 
