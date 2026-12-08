@@ -1,18 +1,18 @@
-# Run tests — run 48157628874
+# Run tests — run 48161273023
 
-- Title: Verify Raphoe Christmas citations and correct two event listings
-- Event: push · branch main · commit 57312c83
-- Started: 2026-12-08T20:46:41Z · updated: 2026-12-08T20:50:00Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48157628874
+- Title: Fix audited Parish Press publication and source issues
+- Event: push · branch main · commit 8c7dfb7e
+- Started: 2026-12-08T21:05:51Z · updated: 2026-12-08T21:08:49Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161273023
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48157628874) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161273023) for details.
