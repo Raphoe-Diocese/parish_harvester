@@ -1,10 +1,10 @@
-# Run tests — run 47962323677
+# Run tests — run 47962536548
 
-- Title: fetch-check: hraw prints whole match
-- Event: push · branch main · commit bcfefeba
-- Started: 2026-12-08T01:24:46Z · updated: 2026-12-08T01:26:19Z
+- Title: Fix PDF.js 'Could not draw page': repair broken ICC profiles, crop sp…
+- Event: push · branch main · commit 1c1621e6
+- Started: 2026-12-08T01:26:16Z · updated: 2026-12-08T01:27:43Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47962323677
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47962536548
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47962323677) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47962536548) for details.
