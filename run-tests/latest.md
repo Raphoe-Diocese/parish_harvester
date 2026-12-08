@@ -1,10 +1,10 @@
-# Run tests — run 48118117637
+# Run tests — run 48118178374
 
-- Title: Christmas 2026 curated: fixes killala/elphin/achonry
-- Event: push · branch main · commit 2420d033
-- Started: 2026-12-08T17:25:32Z · updated: 2026-12-08T17:25:53Z
+- Title: Christmas 2026 curated list: Limerick (reader-south)
+- Event: push · branch main · commit 0a665845
+- Started: 2026-12-08T17:25:50Z · updated: 2026-12-08T17:26:17Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118117637
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118178374
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118117637) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118178374) for details.
