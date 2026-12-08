@@ -14,6 +14,7 @@ week's file is never reused.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from datetime import date
 from pathlib import Path
@@ -43,6 +44,30 @@ def _published_pdf(key: str, root: Path) -> Path | None:
     return None
 
 
+_DATE_TITLE_RE = re.compile(
+    r"\b\d{1,2}(?:st|nd|rd|th)?\s*(?:[A-Za-z]{3,9}\s*)?/\s*\d{1,2}(?:st|nd|rd|th)?\s+"
+    r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+20\d\d\b",
+    re.I,
+)
+
+
+def is_archive_landing_page(pdf: Path) -> bool:
+    """True when a PDF is a printed web page listing many dated issues.
+
+    08/12/2026 Glencolmcille: the website's landing page (church photo, the
+    "5 / 6 December 2026, 28 / 29 November 2026 ..." dropdown, cookie notice)
+    was accepted once, and every later re-run "kept" it as this week's
+    newsletter. A real bulletin never lists three or more dated issue titles.
+    """
+    try:
+        from harvester.bulletin_freshness import read_pdf_page_texts
+
+        text = " ".join(read_pdf_page_texts(Path(pdf), max_pages=3))
+    except Exception:
+        return False
+    return len(set(m.group(0).lower() for m in _DATE_TITLE_RE.finditer(text))) >= 3
+
+
 def keep_this_weeks_good(
     results: list,
     target: date,
@@ -69,7 +94,7 @@ def keep_this_weeks_good(
         if str(row.get("last_pdf_week") or "") != week:
             continue
         source = _published_pdf(result.key, published_root)
-        if source is None:
+        if source is None or is_archive_landing_page(source):
             continue
         raw_dir = Path(raw_dir)
         raw_dir.mkdir(parents=True, exist_ok=True)

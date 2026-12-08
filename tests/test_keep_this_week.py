@@ -52,3 +52,17 @@ def test_parish_marked_failed_by_an_earlier_rerun_is_restored(tmp_path):
     status, pub = _setup(tmp_path, outcome="failed")
     results = [FetchResult(key="mooncoin", display_name="Mooncoin", status="error")]
     assert keep_this_weeks_good(results, date(2026, 11, 29), tmp_path / "raw", status, pub) == ["mooncoin"]
+
+
+def test_never_keeps_a_printed_archive_landing_page(tmp_path):
+    """08/12/2026 Glencolmcille: the dropdown of dated issues was 'kept' as the newsletter."""
+    import fitz
+
+    status, pub = _setup(tmp_path)
+    doc = fitz.open()
+    doc.new_page().insert_text((40, 60), "St Columba's Church Newsletter 2026\n5 / 6 December 2026\n"
+                               "28 / 29 November 2026\n21 / 22 November 2026\n31 Oct / 1 Nov 2026\nCookie notice", fontsize=11)
+    doc.save(str(pub / "ossory" / "mooncoin.pdf"))
+    results = [FetchResult(key="mooncoin", display_name="Mooncoin", status="error")]
+    assert keep_this_weeks_good(results, date(2026, 11, 29), tmp_path / "raw", status, pub) == []
+    assert results[0].status == "error"

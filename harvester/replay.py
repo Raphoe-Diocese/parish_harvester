@@ -6039,7 +6039,11 @@ async def replay_recipe(
                     card.status == "unknown"
                     and body is not None
                     and body.status == "fresh"
-                ) or weekly_schedule_covers_target
+                )
+                # 08/12/2026: last Sunday's MCN issue whose schedule runs into
+                # this week must NOT beat the website's own panel for this
+                # Sunday (MCN lags by days). The HTML step below accepts the
+                # previous-Sunday panel itself if this week's is absent.
                 if dated_current:
                     return dest, candidate_kind, candidate_url
                 # An older MCN newsletter does not prevent the independent

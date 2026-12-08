@@ -405,6 +405,10 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 08/12/2026 — Glencolmcille showed the website landing page
+
+Cause: a daytime 07/12 run accepted a printed carrickonline landing page; tonight MCN (Uploads/661, still the 29 Nov file) was taken as "current" because its schedule ran to 6 Dec, went stale, the HTML step re-run failed, and `keep_this_weeks_good` re-kept the bad published PDF. Fixes: previous-Sunday MCN no longer beats the website panel; kept PDFs that list 3+ dated issue titles are refused. The 5 / 6 Dec issue is pasted HTML in panel `article781-sliders1`, not a file.
+
 ### 07/12/2026 — highlight quoted OCR evidence
 
 Source links carry an excerpt copied from the original paragraph. The standalone reader highlights the exact occurrence inside that paragraph, without changing its text or guessing where ambiguous wording came from. Plain anchor links still outline the paragraph with CSS. Regression: Derriaghy's St Anne's 17:00 and St Colman's 19:30 are highlighted together, not the following Christmas Day time.
