@@ -410,6 +410,13 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 08/12/2026 evening (helper7) — review leftovers
+- **Keys:** Cork's `togher`, `monkstown`, `sacredheart` are now `togher-cork`, `monkstown-cork`, `sacredheart-cork` (evidence `# key:` + contacts), Armagh's Donaghmore evidence key is `donaghmorearmagh`; `tests/test_unique_parish_keys.py` fails if a key is in two evidence files; old Cork Togher pages are redirect stubs; `parish_aliases.LEGACY_KEY_REDIRECTS`.
+- **Dates:** wp-json media picks use the upload date when the file name is >20 days older in the same year (Donnycarney 6.9.2026, Palmerstown "Nov"); a masthead liturgical Sunday + year in this week beats body notice dates (Cherry Orchard).
+- **Stitcher** no longer drops text-less scan/photo pages as blank (Mooncoin, Wexford slices were 1 page of 4).
+- **Cloyne** pattern `Newsletter-` missed `Newsletter29th-November-...`; **St Mary's on the Hill** now `http_wrapper_title_pdf` (title on the wrapper div; no browser).
+- **Late pickup** also takes `parishes/late_pickup_force.txt` (Listowel, Kilgarvan for 06/12). Turner's Cross needs the browser to print its post: left for Sunday.
+
 ### 08/12/2026 10:40 — Frank: ONE agent writes code from now on
 - This Claude session (and the helpers it starts) owns all code changes. Frank's other AI agent has stood down from
   writing code; it only RESCANS for mistakes. It reports findings in docs/REVIEW_FINDINGS.md (one dated line per
