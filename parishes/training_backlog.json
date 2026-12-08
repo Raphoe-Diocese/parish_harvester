@@ -2,19 +2,20 @@
   "generated_at": "2026-12-08",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 530,
+    "downloaded": 529,
     "html_links": 0,
     "skipped": 332,
     "failed": 376,
-    "stale_rejected": 95
+    "stale_rejected": 96,
+    "future_dated_rejected": 1
   },
   "action_counts": {
     "ok": 586,
     "skip": 708,
-    "investigate": 21,
+    "investigate": 22,
     "retrain_image": 1,
     "mark_inactive": 11,
-    "retrain": 2
+    "retrain": 1
   },
   "parishes": [
     {
@@ -51,41 +52,6 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Recipe for Millstreet is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Millstreet\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/blog/archives/']:has-text('Millstreet Par",
-      "suggested_action": "retrain",
-      "suggested_reason": "outdated selectors"
-    },
-    {
-      "parish_key": "stmarysonthehill",
-      "display_name": "St Mary's on the Hill",
-      "diocese": "down_and_connor",
-      "recipe_file": "parishes/recipes/down_and_connor/stmarysonthehill.json",
-      "recipe": {
-        "start_url": "https://www.stmarysonthehill.online/",
-        "site_type": "http_wrapper_title_pdf",
-        "playbook_type": "direct_download",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 1,
-        "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [
-          "08/12/2026 identity review: the old recipe pinned the 15/11 file e92d66_5b0b9ca\u2026 (hash changes when the parish re-uploads). The home page tile titled 'Bulletin Website.jpg' links this week's PDF (e92d66_c140100f\u2026, modified 04/12, Sat 5th/Sun 6th intentions). Tiles 'Mass times', 'Recently Deceased', 'Shroud of Turin' link other PDFs \u2014 do not take those.",
-          "Do not pin the hash.",
-          "08/12/2026 non-browser fix: the homepage HTML (plain GET, 688k chars) holds <div id=comp-lli29y7h title=\"Bulletin Website.jpg\"><a href=\".../_files/ugd/e92d66_c140100f....pdf\">. The title is on the wrapper div, so the old :has([title]) selector on the anchor never matched. New site_type http_wrapper_title_pdf reads the wrapper title (no browser, no hash pin). The printed-date gate still decides if it is this week's."
-        ],
-        "do_not": [
-          "Do not pin a Wix hash URL.",
-          "Do not take the Mass times / Recently Deceased / Shroud PDFs."
-        ],
-        "recorded_date": "2026-12-08"
-      },
-      "bulletin_format": "pdf_download",
-      "learned_pattern": "",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe for St Mary's on the Hill is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"St Mary's on the Hill\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*=\"/_files/ugd/e92d66_\"",
       "suggested_action": "retrain",
       "suggested_reason": "outdated selectors"
     },
@@ -38064,6 +38030,41 @@
       "last_error": "Parish website checked this Sunday: no file dated this week found",
       "suggested_action": "skip",
       "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+    },
+    {
+      "parish_key": "stmarysonthehill",
+      "display_name": "St Mary's on the Hill",
+      "diocese": "down_and_connor",
+      "recipe_file": "parishes/recipes/down_and_connor/stmarysonthehill.json",
+      "recipe": {
+        "start_url": "https://www.stmarysonthehill.online/",
+        "site_type": "http_wrapper_title_pdf",
+        "playbook_type": "direct_download",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review: the old recipe pinned the 15/11 file e92d66_5b0b9ca\u2026 (hash changes when the parish re-uploads). The home page tile titled 'Bulletin Website.jpg' links this week's PDF (e92d66_c140100f\u2026, modified 04/12, Sat 5th/Sun 6th intentions). Tiles 'Mass times', 'Recently Deceased', 'Shroud of Turin' link other PDFs \u2014 do not take those.",
+          "Do not pin the hash.",
+          "08/12/2026 non-browser fix: the homepage HTML (plain GET, 688k chars) holds <div id=comp-lli29y7h title=\"Bulletin Website.jpg\"><a href=\".../_files/ugd/e92d66_c140100f....pdf\">. The title is on the wrapper div, so the old :has([title]) selector on the anchor never matched. New site_type http_wrapper_title_pdf reads the wrapper title (no browser, no hash pin). The printed-date gate still decides if it is this week's."
+        ],
+        "do_not": [
+          "Do not pin a Wix hash URL.",
+          "Do not take the Mass times / Recently Deceased / Shroud PDFs."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "failed",
+      "last_error": "Too many pages: 13 pages (max 4)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Too many pages: 13 pages (max 4)"
     },
     {
       "parish_key": "stmarycladdagh",
