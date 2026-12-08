@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/waterford_and_lismore/index.html" target="_blank" rel="noopener noreferrer">← Back to Waterford and Lismore Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Waterford_Holy_Trinity_Cathedral_2014_09_22.jpg/1280px-Waterford_Holy_Trinity_Cathedral_2014_09_22.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/waterford_and_lismore/index.html" target="_blank" rel="noopener noreferrer">← Back to Waterford and Lismore newsletters</a>
       <p class="diocese-label">WATERFORD AND LISMORE</p>
       <h1>Clonmel - SS Peter &amp; Paul Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Clonmel - SS Peter &amp; Paul.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Clonmel - SS Peter &amp; Paul — 06/12/2026. Part of the Waterford and Lismore Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="clonmelsspeterpaul.pdf" download="clonmelsspeterpaul.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Clonmel - SS Peter &amp; Paul — 06/12/2026. Also in the Waterford and Lismore Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="clonmelsspeterpaul.pdf" download="clonmelsspeterpaul.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="clonmelsspeterpaul.pdf" title="Clonmel - SS Peter &amp; Paul bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1016,22 +1047,22 @@
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-clonmel-ss-peter-paul" data-parish-name="Clonmel - SS Peter &amp; Paul"><h2 class="ocr-parish-name">Clonmel - SS Peter &amp; Paul</h2><p class="ocr-parish-date">06/12/2026</p></header>
 <p class="page-label">Page 4</p>
 <h3 class="b-head">Ss. Peter and Pauls, Clonmel Parish Newsletter</h3>
-<p>Sunday 6th December 2026 Fr. John Treacy PPFr Brendan Crowley PEFr Deo Mayanja The key is to keep company only with people who uplift you, whose presence calls forth your best. - Epictetus Masses on Radio and On-line 108fm Radio <a href="https://www.churchservices.tv/clonmelpeterpaul" target="_blank" rel="noopener noreferrer">www.churchservices.tv/clonmelpeterpaul</a> Parish Shop 61 22138 Resurrection: 61 27747 Pay Zone for online Donations on FBSS. Peter Pauls Clonmel and on our Webpage <a href="https://www.sspeterandpaul.ie" target="_blank" rel="noopener noreferrer">www.sspeterandpaul.ie</a> easy payments plus If you are a new Parishioner or just visiting Ss Peter and Paul&#x27;s church, you are very welcome and we hope you feel at home here.</p>
+<p>Sunday 6th December 2026 Fr. John Treacy PPFr Brendan Crowley PEFr Deo Mayanja The key is to keep company only with people who uplift you, whose presence calls forth your best. - Epictetus Masses on Radio and On-line 108fm Radio <a href="https://www.churchservices.tv" target="_blank" rel="noopener noreferrer">www.churchservices.tv</a> Clonmelpeterpaul Parish Shop 61 22138 Resurrection: 61 27747 Pay Zone for online Donations on FBSS. Peter Pauls Clonmel and on our Webpage <a href="https://www.sspeterandpaul.ie" target="_blank" rel="noopener noreferrer">www.sspeterandpaul.ie</a> easy payments plus If you are a new Parishioner or just visiting Ss Peter and Paul&#x27;s church, you are very welcome and we hope you feel at home here.</p>
 <p>If you are new to the parish, please make yourself known to Fr John Treacy P.P, Fr Deo Mayanja or Fr Brendan Crowley</p>
-<p>Weeks of Mercy</p>
-<p>Donal Neary SJ There&#x27;s a family expectancy on the air about Christmas, people looking forward to the celebration just now.</p>
+<p>Weeks of Mercy - Donal Neary SJ</p>
+<p>There&#x27;s a family expectancy on the air about Christmas, people looking forward to the celebration just now.</p>
 <p>Even if we dread bits of Christmas, and many do, we know that there is something very good about it.</p>
 <p>We look forward to it, as we look forward to the visit of someone we love, or a holiday afterwards, or the break from work.</p>
 <p>The people at Jesus&#x27; time were like that - looking forward to the&#x27;one who is to come&#x27;. It would all take time, and the last of the messengers was John the Baptist. His mother would await his birth with huge expectation.</p>
 <p>He preached forgiveness. This is one of the special gifts of God, and one of the big celebrations of Advent.</p>
 <p>We are a forgiven people, and we welcome the forgiveness of God in our repentance.</p>
-<p>This means we are firstly grateful for forgiveness, that we do not have to carry forever the burden of sin, meannness and our faults and failings.</p>
+<p>This means we are firstly grateful for forgiveness, that we do not have to carry forever the burden of sin, meanness and our faults and failings.</p>
 <p>God covers them over in mercy. The second step of welcoming forgiveness is to try to do better in life - to move on from this sinfulness and meanness to a life of care, compassion, love and joy.</p>
 <p>It is a call and a challenge to forgive others.</p>
 <p>Advent is not complete without some admission of sin and our need for mercy.</p>
 <p>The parish celebrations of the sacrament of Penance in common or individually is step which makes our celebration of Christmas complete.</p>
 <h3 class="b-head">Confessions</h3>
-<p>Sat 12 to 1pm &amp; 7 to 2.25pm Exposition of Blessed Sacrament Wed and Fri 12pm-1pm. Live Crib at Holy Family Mission</p>
+<p>Sat 12 to 1pm &amp; 7 to 7.25pm Exposition of Blessed Sacrament Wed and Fri 12pm-1pm. Live Crib at Holy Family Mission</p>
 <p>Sunday 6th December, 3 - 6pm. Holy Family Mission, Glencomeragh House, Kilsheelan, Co. Tipperary E91H584. Free of charge - lots of fun for all the family - hot chocolate, Christmas Carols and a very special guest appearance from Santa!</p>
 <p>Family Carers Ireland Are you caring for a loved one at home with additional needs?</p>
 <p>A spouse, partner, child, close relative, or neighbour?</p>
@@ -1041,7 +1072,7 @@
 <p>Your generosity is greatly appreciated. Medjugorje Pilgrimage - May 2027 13th May 2027 - 7 nights.</p>
 <p>Spiritual Director: Fr John McEneaney. €929. €100 off per person if paid in full by 30th November 2026. Travelling with Joe Walsh Tours.</p>
 <p>For more info: Helen <a href="tel:+353861678027" style="color:#1d4ed8;font-weight:600;">086 1678027</a></p>
-<p>Clontempo Choir Performs Handel Messiah, Part 1 on</p>
+<p>Clontempo Choir Performs Handels Messiah, Part 1 on</p>
 <p>Sunday 13th December 2026 at 7pm with Polly Roche: Soprano. Gina Oberoi: Mezzo Soprano. Joe Roche: Tenor, Derek Ryan: Bass.</p>
 <p>Venue: St. Mary&#x27;s Church Irishtown. Admission €15 on the door.</p>
 <p>Our Sincere thanks to SS Peter and Pauls organist Tony Egan, his son Thomas and Willie Nagle for the beautiful job they did on the Christmas tree.</p>
@@ -1050,31 +1081,32 @@
 <p>Gaudete means &quot;rejoice&quot; and on this Feast Day we rejoice because we are almost at Christmas, the day where we celebrate the coming Jesus into the world, the greatest gift we have ever been given.</p>
 <p>To mark the Feast, our parish will join with parishes around the world, in celebrating the tradition of Bambinelli Sunday.</p>
 <p>We invite each family in the parish to bring the figurine of Jesus from their family crib to Mass on weekend of the 12th &amp; 13th December, where they will be blessed.</p>
-<p>The figure will then be wrapped in gift paper and place under the Christmas tree and placed in the Crib on Christmas morning.</p>
-<p>Sisters of Charity Carol service will take place in Ss.</p>
-<p>Peter and Pauls Church at 7.30pm on the 17th of December.</p>
-<p>Bereavement Mass The annual Mass for the Bereaved will be celebrated on Wednesday the 9th of December at 7.30pm in Ss.</p>
-<p>Pauls Church. All those who have died over the past year in this Parish will be remembered and named at the Mass.</p>
+<p>The figure then will be wrapped in gift paper and place under the Christmas tree and placed in the Crib on Christmas morning.</p>
+<p>Sisters of Charity</p>
+<p>Carol service will take place in Ss. Peter and Pauls Church at 7.30pm on the 17th of December.</p>
+<p>Bereavement Mass</p>
+<p>The annual Mass for the Bereaved will be celebrated on Wednesday the 9th of December at 7.30pm in Ss.</p>
+<p>Peter and Pauls Church. All those who have died over the past year in this Parish will be remembered and named at the Mass.</p>
 <p>All are welcome to attend to remember your loved ones.</p>
-<p>You can listen on the radio on 108fm or join the Mass livestream on <a href="https://www.churchservicestvclonmelpeterandpaul" target="_blank" rel="noopener noreferrer">www.churchservicestvclonmelpeterandpaul</a>.</p>
+<p>You can listen on the radio on 108fm or join the Mass livestream on <a href="https://www.churchservicestvclonmetpeterpaul" target="_blank" rel="noopener noreferrer">www.churchservicestvclonmetpeterpaul</a>.</p>
 <p>We hope this Mass will bring you some comfort.</p>
 <p>Masses This Weekend</p>
-<p>7.30pm Carmel Dillon (Months Mind) 11.00am People of the Parish 12.30pm Bridie Mordaunt (Anniv) Mary Dwan (1st Anniv)</p>
-<h4 class="b-sub">Church of the Resurrection</h4>
-<p>10.00 am Jack and Madge Byrne (Anniv) Bridie Mordaunt (Anniv)</p>
+<p>7.30pm Carmel Dillon (Months Mind) - 11.00am People of the Parish - 12.30pm Bridie Mordaunt (Anniv) - Mary Dwan (1st Anniv)</p>
+<p>Church of the Resurrection</p>
+<p>- 10.00 am Jack and Madge Byrne (Anniv) - Bridie Mordaunt (Anniv)</p>
 <p>Masses Next Weekend</p>
 <h4 class="b-sub">Ss. Peter &amp; Paul&#x27;s Church</h4>
-<p>7.30pm Ann Condon (2nd Anniv) 11.00am Matt and Eileen Kavanagh (Anniv) Tom and Ella Casey (Anniv) Dick and May Baker (Anniv) 12.30pm Michael Somers (1st Anniv) Ellen (Joanie) Halley (Anniv)</p>
+<p>7.30pm Ann Condon (2nd Anniv) - 11.00am Matt and Eileen Kavanagh (Anniv) - Tom and Ella Casey (Anniv) - Dick and May Baker (Anniv) - 12.30pm Michael Somers (1st Anniv) - Ellen (Joanie) Halley (Anniv)</p>
 <h4 class="b-sub">Church of the Resurrection</h4>
-<p>10.00 am People of the Parish</p>
+<p>- 10.00 am People of the Parish</p>
 <p>Readers Rota</p>
 <h4 class="b-sub">This Week 5th/6th December Team B</h4>
-<p>Bobby Walsh, Leah O&#x27;Regan, Ned O&#x27;Dwyer.</p>
+<p>- Bobby Walsh, Leah O&#x27;Regan, Ned O&#x27;Dwyer.</p>
 <h4 class="b-sub">Next Week 12th/13th December Team C</h4>
-<p>Sr Bridie Mullins, Bobby Walsh, Martina Flavin, Brian O&#x27;Keeffe.</p>
-<h4 class="b-sub">Extraordinary Ministers of Holy Communion</h4>
+<p>- Sr Bridie Mullins, Bobby Walsh, Martina Flavin, Brian O&#x27;Keeffe.</p>
+<p>Extraordinary Ministers of Holy Communion</p>
 <h4 class="b-sub">This Week 5th/6th December Team 2</h4>
-<p>M Kearney, Cuddihy, C Noonan, C Gentles, T Maunsell, P Hanley, J Sexton.</p>
+<p>- M Kearney, Cuddihy, C Noonan, C Gentles, T Maunsell, P Hanley, J Sexton.</p>
 <h4 class="b-sub">Next Week 12th/13th December Team 3</h4>
 <p>M Kearney, Cuddihy, K Griffin, R Slattery, Souza, M Berrigan.</p>
 <p>C-Saw Tipperary Bereavement Listening Service will take place on the 1st Wednesday of every month from 7-8pm at C-Saw House, 24 William Street, Clonmel, Co. Tipperary.</p>
@@ -1089,7 +1121,7 @@
 <p>Any questions please contact Evelyn <a href="tel:+353833000639" style="color:#1d4ed8;font-weight:600;">0833000639</a> .</p>
 <p>Remember Those Who Died Recently</p>
 <p>Thomas Looby, Fairfields and late of New Inn.</p>
-<p>Anna Flaherty (née O&#x27;Keeffe), Rathronan, Clonmel. (Sister of Parishioners Michael and Sean O&#x27;Keeffe) Philomena Roche (Née Desmond), Toberaheena.</p>
+<p>Anna Flaherty (née O&#x27;Keeffe), Rathronan, Clonmel. (Sister of Parishioners Michael and Sean O&#x27;Keeffe) Philomena Nene (Née Desmond), Toberaheena.</p>
 <p>Rosemary Callan (Née Binchy) Clonmel and late of the Warren, Roscommon.</p>
 <p>Annette Farrell, Bianconi Drive, Clonmel.</p>
 <p>Rosemary Cox(Née Tobin) Cooleens Close. John Ralph, Heywood Heights, Clonmel.</p>
@@ -1098,7 +1130,7 @@
 <h3 class="b-head">Months Mind</h3>
 <p>Carmel Dillon, Mary Hayes, Helen Askins.</p>
 <p>Anniversaries of</p>
-<p>Michael O&#x27;Meara, Jim Wall, Colm Fennessy, Jack and Madge Byrne, Bridie Mordaunt, Mary Dwan, Elizabeth and Maurice McGrath, Murray Family, Annie Griffin, Andrew and Bridget McGough, Gerry Sheils.</p>
+<p>Michael O&#x27;Meara, Jim Wall, Colm Fenessy, Jack and Madge Byrne, Bridie Mordaunt, Mary Dwan, Elizabeth and Maurice McGrath, Murray Family, Annie Griffin, Andrew and Bridget McGough, Gerry Sheils.</p>
 <p>Brendan Grandville, Rebecca McGrath, Frank Browne, Maureen Markley, Michael Burke, Patrick and Eileen Ryan, Bríd Cummins.</p>
 <p>Weekly Collections</p>
 <p>Envelopes: €1,315 Collection: €1,355 Thank You. Active Retirement Group Takes place on</p>
@@ -1107,13 +1139,13 @@
 <p>Expect inspiring talks and workshops, Mass, music, prayer, and plenty of opportunities to chill out and meet other young Catholics.</p>
 <p>Whether you are new to the faith or looking to be refreshed, all are welcome.</p>
 <p>To register or find out more, visit youth2000.ie or follow @Youth2000Ireland.</p>
-<p>We welcome to the Parish and the Christian Community Emily Kathleen Kelly, Donagh Ciarán Hogan, Paddy James Larkin.</p>
-<p>We congratulate the Parents and Godparents</p>
-<h3 class="b-head">ST PETER &amp; PAUL&#x27;S CHOIR CHRISTMAS SINGING</h3>
+<p>We welcome to the Parish and the Christian Community Emily Kathleen Kelly Donagh Ciarán Hogan Paddy James Larkin We congratulate the Parents and Godparents</p>
+<p>St Peter &amp; Paul&#x27;s Choir</p>
+<h4 class="b-sub">Christmas Singing</h4>
 <p>Join us for some festive music and Christmas cheer!</p>
-<p>SUNDAY 13TH DECEMBER 2pm - 4pm DOVE HILL SHOPPING VILLAGE Donations To CRY.ie Cardiac Risk In The Young</p>
+<p>Sunday 13th December 2pm - 4pm Dove Hill Shopping Village Donations To CRY.ie Cardiac Risk In The Young</p>
 <hr></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1122,15 +1154,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardfinnan"><a class="parish-link" href="ardfinnan.html" target="_blank" rel="noopener noreferrer">Ardfinnan</a></li><li class="parish-item" data-name="clonmel - st. mary&#x27;s"><a class="parish-link" href="clonmelstmarys.html" target="_blank" rel="noopener noreferrer">Clonmel - St. Mary&#x27;s</a></li><li class="parish-item" data-name="dungarvan"><a class="parish-link" href="dungarvan.html" target="_blank" rel="noopener noreferrer">Dungarvan</a></li><li class="parish-item" data-name="killea"><a class="parish-link" href="killeawaterford.html" target="_blank" rel="noopener noreferrer">Killea</a></li><li class="parish-item" data-name="newcastle &amp; fourmilewater"><a class="parish-link" href="newcastlefourmilewater.html" target="_blank" rel="noopener noreferrer">Newcastle &amp; Fourmilewater</a></li><li class="parish-item" data-name="sacred heart"><a class="parish-link" href="sacredheart.html" target="_blank" rel="noopener noreferrer">Sacred Heart</a></li><li class="parish-item" data-name="st. joseph &amp; st. benildus &amp; st. mary&#x27;s"><a class="parish-link" href="stjosephstbenildusstmarys.html" target="_blank" rel="noopener noreferrer">St. Joseph &amp; St. Benildus &amp; St. Mary&#x27;s</a></li><li class="parish-item" data-name="st. paul&#x27;s"><a class="parish-link" href="stpaulswaterford.html" target="_blank" rel="noopener noreferrer">St. Paul&#x27;s</a></li><li class="parish-item" data-name="touraneena"><a class="parish-link" href="touraneena.html" target="_blank" rel="noopener noreferrer">Touraneena</a></li><li class="parish-item" data-name="tramore &amp; carbally"><a class="parish-link" href="tramore.html" target="_blank" rel="noopener noreferrer">Tramore &amp; Carbally</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1681,6 +1705,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Holy Trinity Cathedral, Waterford — Photo: Andreas F. Borchert / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/ossory/index.html" target="_blank" rel="noopener noreferrer">← Back to Ossory Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/St_Mary%27s_Cathedral%2C_Kilkenny_-_geograph.org.uk_-_1537876.jpg/1280px-St_Mary%27s_Cathedral%2C_Kilkenny_-_geograph.org.uk_-_1537876.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/ossory/index.html" target="_blank" rel="noopener noreferrer">← Back to Ossory newsletters</a>
       <p class="diocese-label">OSSORY</p>
       <h1>St Canice&#x27;s Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from St Canice&#x27;s.</p>
       
-      <p class="meta">This week&#x27;s bulletin for St Canice&#x27;s — 06/12/2026. Part of the Ossory Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="stcanices.pdf" download="stcanices.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for St Canice&#x27;s — 06/12/2026. Also in the Ossory Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="stcanices.pdf" download="stcanices.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="stcanices.pdf" title="St Canice&#x27;s bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1061,7 +1092,7 @@
 <p>the peace and healing of God&#x27;s mercy. We warmly encourage parishioners to come along and take some quiet time for prayer and reflection as we prepare spiritually for the coming of Christ at Christmas.</p>
 <p>All are very welcome. Fr. Willie Purcell - <a href="tel:+353876286858" style="color:#1d4ed8;font-weight:600;">087 6286858</a> . Parish Centre <a href="tel:+353567721533" style="color:#1d4ed8;font-weight:600;">056 7721533</a></p>
 <p>St Canice&#x27;s <a href="https://stcanicesparish.ie" target="_blank" rel="noopener noreferrer">https://stcanicesparish.ie</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1070,15 +1101,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballyhale"><a class="parish-link" href="ballyhale.html" target="_blank" rel="noopener noreferrer">Ballyhale</a></li><li class="parish-item" data-name="durrow"><a class="parish-link" href="durrow.html" target="_blank" rel="noopener noreferrer">Durrow</a></li><li class="parish-item" data-name="ferrybank"><a class="parish-link" href="ferrybank.html" target="_blank" rel="noopener noreferrer">Ferrybank</a></li><li class="parish-item" data-name="inistioge"><a class="parish-link" href="inistioge.html" target="_blank" rel="noopener noreferrer">Inistioge</a></li><li class="parish-item" data-name="kilmacow"><a class="parish-link" href="kilmacow.html" target="_blank" rel="noopener noreferrer">Kilmacow</a></li><li class="parish-item" data-name="mooncoin"><a class="parish-link" href="mooncoin.html" target="_blank" rel="noopener noreferrer">Mooncoin</a></li><li class="parish-item" data-name="rathdowney"><a class="parish-link" href="rathdowney.html" target="_blank" rel="noopener noreferrer">Rathdowney</a></li><li class="parish-item" data-name="rosbercon"><a class="parish-link" href="rosbercon.html" target="_blank" rel="noopener noreferrer">Rosbercon</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohns.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="templeorum"><a class="parish-link" href="templeorum.html" target="_blank" rel="noopener noreferrer">Templeorum</a></li><li class="parish-item" data-name="thomastown"><a class="parish-link" href="thomastown.html" target="_blank" rel="noopener noreferrer">Thomastown</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1629,6 +1652,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Mary&#x27;s Cathedral, Kilkenny — Photo: Eirian Evans / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

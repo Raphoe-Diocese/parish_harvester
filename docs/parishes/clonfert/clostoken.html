@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/clonfert/index.html" target="_blank" rel="noopener noreferrer">← Back to Clonfert Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Loughrea_Cathedral.jpg/1280px-Loughrea_Cathedral.jpg');background-position:center;">
+      <a class="back-link" href="../../dioceses/clonfert/index.html" target="_blank" rel="noopener noreferrer">← Back to Clonfert newsletters</a>
       <p class="diocese-label">CLONFERT</p>
       <h1>Clostoken (Kilconieron) Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Clostoken (Kilconieron).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Clostoken (Kilconieron) — 06/12/2026. Part of the Clonfert Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="clostoken.pdf" download="clostoken.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Clostoken (Kilconieron) — 06/12/2026. Also in the Clonfert Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="clostoken.pdf" download="clostoken.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="clostoken.pdf" title="Clostoken (Kilconieron) bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1042,24 +1073,16 @@
 <p>Mon 7th Dec: Kilconieron: 6.30pm</p>
 <p>Tues 8th Dec: Clostoken: 10am Ministers of God’s Word Sat: 5th Dec: Sean Farrell Sun: 6th Dec: Brigid Ryan Sat: 12th Dec: Gearoid Keogh Sun: 13th Dec: Joanna Fitzpatrick Eucharistic Minister John Hynes Gerry Plower Marian Hynes Theresa Keogh Servers Team G Team D Team H Team C Team F Team Weekday</p>
 <p>Mon 9.30am Holy Family Centre Clostoken (Kilconieron) <a href="https://clonfertgalway.ie/parish/clostoken/" target="_blank" rel="noopener noreferrer">https://clonfertgalway.ie/parish/clostoken/</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLONFERT Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughrim &amp; kilconnell"><a class="parish-link" href="aughrimkilconnell.html" target="_blank" rel="noopener noreferrer">Aughrim &amp; Kilconnell</a></li><li class="parish-item" data-name="ballinakill &amp; derrybrien"><a class="parish-link" href="ballinakillclonfert.html" target="_blank" rel="noopener noreferrer">Ballinakill &amp; Derrybrien</a></li><li class="parish-item" data-name="ballinasloe (creagh &amp; kilclooney)"><a class="parish-link" href="ballinasloe.html" target="_blank" rel="noopener noreferrer">Ballinasloe (Creagh &amp; Kilclooney)</a></li><li class="parish-item" data-name="ballymacward &amp; gurteen"><a class="parish-link" href="ballymacwardgurteen.html" target="_blank" rel="noopener noreferrer">Ballymacward &amp; Gurteen</a></li><li class="parish-item" data-name="cappatagle &amp; kilrickle"><a class="parish-link" href="cappatagle.html" target="_blank" rel="noopener noreferrer">Cappatagle &amp; Kilrickle</a></li><li class="parish-item" data-name="eyrecourt, clonfert &amp; meelick"><a class="parish-link" href="eyrecourt.html" target="_blank" rel="noopener noreferrer">Eyrecourt, Clonfert &amp; Meelick</a></li><li class="parish-item" data-name="kilnadeema &amp; aille"><a class="parish-link" href="kilnadeema.html" target="_blank" rel="noopener noreferrer">Kilnadeema &amp; Aille</a></li><li class="parish-item" data-name="leitrim &amp; kilmeen"><a class="parish-link" href="leitrimclonfert.html" target="_blank" rel="noopener noreferrer">Leitrim &amp; Kilmeen</a></li><li class="parish-item" data-name="loughrea (st brendan&#x27;s cathedral)"><a class="parish-link" href="loughrea.html" target="_blank" rel="noopener noreferrer">Loughrea (St Brendan&#x27;s Cathedral)</a></li><li class="parish-item" data-name="new inn &amp; bullaun"><a class="parish-link" href="newinnbullaun.html" target="_blank" rel="noopener noreferrer">New Inn &amp; Bullaun</a></li><li class="parish-item" data-name="taughmaconnell (moore)"><a class="parish-link" href="taughmaconnell.html" target="_blank" rel="noopener noreferrer">Taughmaconnell (Moore)</a></li><li class="parish-item" data-name="tynagh"><a class="parish-link" href="tynagh.html" target="_blank" rel="noopener noreferrer">Tynagh</a></li><li class="parish-item" data-name="woodford &amp; looscaun"><a class="parish-link" href="woodford.html" target="_blank" rel="noopener noreferrer">Woodford &amp; Looscaun</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughrim &amp; kilconnell"><a class="parish-link" href="aughrimkilconnell.html" target="_blank" rel="noopener noreferrer">Aughrim &amp; Kilconnell</a></li><li class="parish-item" data-name="ballinakill &amp; derrybrien"><a class="parish-link" href="ballinakillclonfert.html" target="_blank" rel="noopener noreferrer">Ballinakill &amp; Derrybrien</a></li><li class="parish-item" data-name="ballinasloe (creagh &amp; kilclooney)"><a class="parish-link" href="ballinasloe.html" target="_blank" rel="noopener noreferrer">Ballinasloe (Creagh &amp; Kilclooney)</a></li><li class="parish-item" data-name="ballymacward &amp; gurteen"><a class="parish-link" href="ballymacwardgurteen.html" target="_blank" rel="noopener noreferrer">Ballymacward &amp; Gurteen</a></li><li class="parish-item" data-name="cappatagle &amp; kilrickle"><a class="parish-link" href="cappatagle.html" target="_blank" rel="noopener noreferrer">Cappatagle &amp; Kilrickle</a></li><li class="parish-item" data-name="clontuskert"><a class="parish-link" href="clontuskert.html" target="_blank" rel="noopener noreferrer">Clontuskert</a></li><li class="parish-item" data-name="eyrecourt, clonfert &amp; meelick"><a class="parish-link" href="eyrecourt.html" target="_blank" rel="noopener noreferrer">Eyrecourt, Clonfert &amp; Meelick</a></li><li class="parish-item" data-name="kilnadeema &amp; aille"><a class="parish-link" href="kilnadeema.html" target="_blank" rel="noopener noreferrer">Kilnadeema &amp; Aille</a></li><li class="parish-item" data-name="leitrim &amp; kilmeen"><a class="parish-link" href="leitrimclonfert.html" target="_blank" rel="noopener noreferrer">Leitrim &amp; Kilmeen</a></li><li class="parish-item" data-name="loughrea (st brendan&#x27;s cathedral)"><a class="parish-link" href="loughrea.html" target="_blank" rel="noopener noreferrer">Loughrea (St Brendan&#x27;s Cathedral)</a></li><li class="parish-item" data-name="new inn &amp; bullaun"><a class="parish-link" href="newinnbullaun.html" target="_blank" rel="noopener noreferrer">New Inn &amp; Bullaun</a></li><li class="parish-item" data-name="taughmaconnell (moore)"><a class="parish-link" href="taughmaconnell.html" target="_blank" rel="noopener noreferrer">Taughmaconnell (Moore)</a></li><li class="parish-item" data-name="tynagh"><a class="parish-link" href="tynagh.html" target="_blank" rel="noopener noreferrer">Tynagh</a></li><li class="parish-item" data-name="woodford &amp; looscaun"><a class="parish-link" href="woodford.html" target="_blank" rel="noopener noreferrer">Woodford &amp; Looscaun</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1610,6 +1633,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Brendan&#x27;s Cathedral, Loughrea — Photo: Vanessa Kennedy / Wikimedia Commons / CC BY 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Keash Bulletin</title>
+  <title>Keash Bulletin — 06/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/achonry/index.html" target="_blank" rel="noopener noreferrer">← Back to Achonry Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/BallaghaderreenCathedral.jpg/1280px-BallaghaderreenCathedral.jpg');background-position:center 40%;">
+      <a class="back-link" href="../../dioceses/achonry/index.html" target="_blank" rel="noopener noreferrer">← Back to Achonry newsletters</a>
       <p class="diocese-label">ACHONRY</p>
       <h1>Keash Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 29/11/2026 (not this week)</p>
+      <p class="hero-text">Mass times, notices and parish news from Keash.</p>
       
-      <p class="meta">Latest bulletin we have: 29/11/2026 (not this week).</p>
-      <a class="download-link-top pdf-force-download" href="keash.pdf" download="keash.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Keash — 06/12/2026. Also in the Achonry Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="keash.pdf" download="keash.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="keash.pdf" title="Keash bulletin PDF"></iframe>
@@ -987,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1014,48 +1044,53 @@
         </div>
         <a class="ocr-open-text" href="keash-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-keash" data-parish-name="Keash"><h2 class="ocr-parish-name">Keash</h2></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-keash" data-parish-name="Keash"><h2 class="ocr-parish-name">Keash</h2><p class="ocr-parish-date">06/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Keash/Culfadda Newsletter</p>
-<p>29</p>
-<p>th November 2026</p>
-<p>First Sunday of Advent, Year B</p>
+<p>6th December 2026</p>
+<p>Second Sunday of Advent, Year B</p>
 <p>Phone: Fr. Gabriel Murphy (086)3429686</p>
 <h3 class="b-head">Notices for Newsletter</h3>
 <h4 class="b-sub">email</h4>
-<p><a href="mailto:gmurphy@achonrydiocese.org" target="_blank" rel="noopener noreferrer">gmurphy@achonrydiocese.org</a> Masses from Keash &amp; Culfadda Churches are Live streamed.</p>
-<p>For more information visit our website: <a href="https://www.keashparish.ie" target="_blank" rel="noopener noreferrer">www.keashparish.ie</a> Please note that the Webcam will be in operation in the Sanctuary area, and it’s surrounds of both Churches within our parish.</p>
+<p><a href="mailto:gmurphy@achonrydiocese.org" target="_blank" rel="noopener noreferrer">gmurphy@achonrydiocese.org</a></p>
+<p>Masses from Keash &amp; Culfadda Churches are Live streamed.</p>
+<p>For more information visit our website:</p>
+<p>Please note that the Webcam will be in operation in the Sanctuary area, and it’s surrounds of both Churches within our parish.</p>
 <p>St Kevin’s Church Keash</p>
-<p>Saturday 28th 6.30pm Michael &amp; Mary Ellen McGowan, Broher, their son Martin and daughter Mary O’ Connell.</p>
-<p>Also, Annual Remembrance Mass for all who died in the last year.</p>
-<p>Wednesday 2nd 10.00am People of the parish. Frist</p>
-<p>Friday 4th 9.30 – 10.00am Confessions, followed by Mass.</p>
 <p>Saturday 5th 6.30pm Paddy, May, John &amp; Kevin Brennan, Cletta.</p>
 <p>Also, John, Bridie &amp; Tom Breheny, Tonaponra.</p>
 <p>Also, Ann &amp; Patrick Joyce and their son Paddy.</p>
-<p>Also, Daniel Dolphin, Ballymote.</p>
+<p>Also, Daniel Dolphin, Ballymote. Feast of the Immaculate Conception (Vigil Mass).</p>
+<p>Monday 7th 6.30pm Sean &amp; Pakie Tansey and their parent’s Patrick &amp; Bridget, Knockoconnor.</p>
+<p>Wednesday 9th 10.00am People of the parish.</p>
+<p>Friday 11th 10.00am.</p>
+<p>Saturday 12th 10.00am Linda Keogh &amp; Elaine Morton, London &amp; Manchester (nieces of Joe Supple, Carrowcrory).</p>
 <p>Our Lady of the Rosary Church Culfadda</p>
-<p>Sunday 29th 10.00am Jim &amp; Mary Ellen McGowan, Knockanaher, their son Seamus and grandson John. Also, Annual Remembrance Mass for all who died in the last year.</p>
-<p>Monday 30th 10.00am.</p>
-<p>Tuesday 1st 10.00am.</p>
-<p>Sunday 6th 10.00am Regina Wynne, Battlefield (18th Anniversary). Also, Margaret &amp; Chris Mulhern, Ballymote &amp; Broher. Readers.</p>
-<p>Saturday 28th Mary Frances Dwyer.</p>
-<p>Sunday 29th Margaret Cryan.</p>
+<p>Sunday 6th 10.00am Regina Wynne, Battlefield (18th Anniversary).</p>
+<p>Also, Margaret &amp; Chris Mulhern, Ballymote &amp; Broher.</p>
+<p>Feast of the Immaculate Conception (Day Mass).</p>
+<p>Tuesday 8th 10.00am Fr Michael Nealon, Carrowcrory &amp; Leeds.</p>
+<p>Sunday 13th 10.00am Kate Judge, Battlefield. Readers.</p>
 <p>Saturday 5th Maí Mitchell.</p>
 <p>Sunday 6th Sharon Hunt.</p>
-<h3 class="b-head">Recent Deaths</h3>
-<p>Your prayers are requested for Kevin McBrien, Roscommon and formerly of Ballinacarrow (brother of Kathleen Higgins, Townaghmore).</p>
-<p>Also, Fr Tommy Towey Ballaghaderreen. Also, Robert Newell, Boyle who lived for a period in Battlefield who died recently.</p>
-<p>May their souls rest in peace. Amen. Visitation of the Sick &amp; Housebound.</p>
-<p>The visitation of the sick &amp; housebound will take place on Wednesday next December 2nd in the Culfadda Church area and in the Keash Church area on Friday next December 5th.</p>
-<p>If you or a member of your family would like to receive the sacraments in your own home, please let Fr Gabriel know on <a href="tel:+353863429686" style="color:#1d4ed8;font-weight:600;">086-3429686</a> and he will visit.</p>
-<p>Annual Special Remembrance Masses for the Dead.</p>
-<p>Our Annual Special Remembrance Masses for the dead will take place on this weekend of the 28th/29th of November at both Masses.</p>
-<p>A member of each family will be invited to come forward to light a candle for their loved ones who have died.</p>
-<p>The names of those who have died during the past year will be recalled.</p>
-<p>Parish Secretary (part time). The Parishes of Keash and Aughanagh wish to appoint a Parish Secretary.</p>
-<p>This is a part-time role for approximately six to eight hours per week, spread over two days.</p>
-<p>Job Description and application procedure available at <a href="https://www.achonryelphin.ie" target="_blank" rel="noopener noreferrer">www.achonryelphin.ie</a> Closing date for applications 4th December 2026. Keash <a href="https://www.keashparish.ie/" target="_blank" rel="noopener noreferrer">https://www.keashparish.ie/</a></p>
+<p>Saturday 12th William Henry.</p>
+<p>Sunday 13th Kieran Kielty. Keash Christmas Bazaar.</p>
+<p>The Annual Christmas Bazaar to take place in the White Hall Keash on Sunday the 13th December, commencing at 6 p.m.</p>
+<p>Everyone welcome to come along. Preparations for the Bazaar will take place in the Hall on</p>
+<p>Thursday 10th at 7.30pm, everyone’s help is appreciated.</p>
+<p>Raffle tickets are available and donations can be presented in the hall that evening or given to any member of the committee.</p>
+<p>Thank you. Keash National School Christmas Play.</p>
+<p>The children of Keash National school will be performing their Christmas play in St Kevin&#x27;s Church, Keash on</p>
+<p>Thursday 17th December at 7:00pm. Ms Mitchell&#x27;s Junior children will be presenting a traditional Nativity story, and 3rd to 6th Class will be performing a musical play called&#x27;Lights, Camel, Action!</p>
+<p>It promises to be a fantastic night, with lots of song, dance and laughter, while also keeping the message of Christmas centre stage.</p>
+<p>We hope you will join us in our wonderful celebration.</p>
+<p>Christmas Carol Concert, Killaraght Church.</p>
+<p>A Christmas Carol Concert will take place in Killaraght Church Sunday, 20 December at 7pm. Free Admission.</p>
+<p>Donation to St. Attracta’s Church appreciated.</p>
+<p>Post Concert refreshments. St. Vincent de Paul Annual Collection.</p>
+<p>The St. Vincent de Paul Annual Collection will take place at both Masses next</p>
+<p>Saturday 12th and</p>
+<p>Sunday 13th December. All funds collected will be spent locally. Your support as always would be gratefully appreciated. Keash <a href="https://www.keashparish.ie/" target="_blank" rel="noopener noreferrer">https://www.keashparish.ie/</a></p>
 <hr>
 <p class="page-label">Page 2</p>
 <p>Offertory Envelopes for 2027 &amp; Statements for 2024 and 2025. The Offertory Envelopes for 2027 and individual contribution statements for 2024 and 2025 are currently being prepared.</p>
@@ -1091,42 +1126,17 @@
 <p>Online Donation to Parish - €276.43</p>
 <p>Vat Returns for 2025 via Achonry Diocese - €939</p>
 <p>Please Donate Online, <a href="https://www.keashparish.ie" target="_blank" rel="noopener noreferrer">www.keashparish.ie</a></p>
-<p>Thank you for your support.</p>
-<hr>
-<p class="page-label">Page 3</p>
-<p>Keash Christmas Bazaar. The Annual Christmas Bazaar to take place in the White Hall Keash on Sunday,13th December, commencing at 6 p.m.</p>
-<p>Everyone welcome to come along. Congratulations to Eastern Harps U-20 team and management.</p>
-<p>Congratulations to Eastern Harps U-20 team and management who won the Sligo U-20 Co. final in Markievicz Park recently.</p>
-<p>Gurteen Community Care Christmas Party. Gurteen Community Care Christmas Party will take place on Sunday December 6th at The Dapper Duck, Gurteen.</p>
-<p>Dinner served 2pm, doors open 1pm, Music by John Dwyer, Fr. James McDonagh &amp; friends.</p>
-<p>Names by Monday Nov 30th to: Veronica: (086) 8679173, Mary: (087) 6099579 or Paddy: ( 087) 7870013 or to staff at Gurteen Day Center.</p>
-<p>Please join us for a wonderful day, all welcome!</p>
-<p>Coleman Music Centre. PJ Murrihy &amp; Seamus Shannon live in concert at the Coleman Music Centre, Gurteen, Co Sligo F56 TF88 on Sat, 28th Nov at 8pm. Early booking advisable for this concert.</p>
-<p>Adm €20. To book Call: <a href="tel:+353719182599" style="color:#1d4ed8;font-weight:600;">071 9182599</a>, Scan QR code on posters or online <a href="https://www.colemanirishmusic.com" target="_blank" rel="noopener noreferrer">www.colemanirishmusic.com</a> Fr Peyton Centre – Upcoming Events.</p>
-<p>Advent Guided Prayer Afternoon Fr Peyton Centre, Attymass, Ballina Co. Mayo F26 X884, - Join the Fr Peyton Centre for Guided Prayer Afternoon on Thursday, December 10th from 2pm to 4.30pm. The afternoon will include: rosary, meditation, silent time and Mass.</p>
-<p>For information contact: Fina <a href="tel:+3539645374" style="color:#1d4ed8;font-weight:600;">096 45374</a> / <a href="tel:+353876816821" style="color:#1d4ed8;font-weight:600;">087 681 6821</a></p>
-<p>One Day Advent Retreat - Saturday December 5th Advent Retreat: What Gift will you Give?</p>
-<p>Beginning at 11am, and concluding at 4.30pm, the day includes: spiritual talks, reflection, quiet time, rosary and Mass.</p>
-<p>The cost is €25, which includes tea, coffee on arrival &amp; light lunch.</p>
-<p>Booking is essential. For enquiries and booking contact Fina <a href="tel:+3539645374" style="color:#1d4ed8;font-weight:600;">096 45374</a> / <a href="tel:+353876816821" style="color:#1d4ed8;font-weight:600;">087 681 6821</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>Thank you for your support.</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other ACHONRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="achonry-mullinabreena"><a class="parish-link" href="achonrymullinabreena.html" target="_blank" rel="noopener noreferrer">Achonry-Mullinabreena</a></li><li class="parish-item" data-name="ballymote"><a class="parish-link" href="ballymote.html" target="_blank" rel="noopener noreferrer">Ballymote</a></li><li class="parish-item" data-name="collooney"><a class="parish-link" href="collooney.html" target="_blank" rel="noopener noreferrer">Collooney</a></li><li class="parish-item" data-name="coolaney"><a class="parish-link" href="coolaney.html" target="_blank" rel="noopener noreferrer">Coolaney</a></li><li class="parish-item" data-name="curry"><a class="parish-link" href="curry.html" target="_blank" rel="noopener noreferrer">Curry</a></li><li class="parish-item" data-name="foxford"><a class="parish-link" href="foxford.html" target="_blank" rel="noopener noreferrer">Foxford</a></li><li class="parish-item" data-name="gurteen"><a class="parish-link" href="gurteen.html" target="_blank" rel="noopener noreferrer">Gurteen</a></li><li class="parish-item" data-name="killasser"><a class="parish-link" href="killasser.html" target="_blank" rel="noopener noreferrer">Killasser</a></li><li class="parish-item" data-name="kilmovee"><a class="parish-link" href="kilmovee.html" target="_blank" rel="noopener noreferrer">Kilmovee</a></li><li class="parish-item" data-name="kiltimagh"><a class="parish-link" href="kiltimagh.html" target="_blank" rel="noopener noreferrer">Kiltimagh</a></li><li class="parish-item" data-name="straide"><a class="parish-link" href="straide.html" target="_blank" rel="noopener noreferrer">Straide</a></li><li class="parish-item" data-name="tourlestrane"><a class="parish-link" href="tourlestrane.html" target="_blank" rel="noopener noreferrer">Tourlestrane</a></li><li class="parish-item" data-name="tubbercurry-cloonacool"><a class="parish-link" href="tubbercurrycloonacool.html" target="_blank" rel="noopener noreferrer">Tubbercurry-Cloonacool</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="achonry-mullinabreena"><a class="parish-link" href="achonrymullinabreena.html" target="_blank" rel="noopener noreferrer">Achonry-Mullinabreena</a></li><li class="parish-item" data-name="ballymote"><a class="parish-link" href="ballymote.html" target="_blank" rel="noopener noreferrer">Ballymote</a></li><li class="parish-item" data-name="bonniconlon"><a class="parish-link" href="bonniconlon.html" target="_blank" rel="noopener noreferrer">Bonniconlon</a></li><li class="parish-item" data-name="charlestown"><a class="parish-link" href="charlestown.html" target="_blank" rel="noopener noreferrer">Charlestown</a></li><li class="parish-item" data-name="collooney"><a class="parish-link" href="collooney.html" target="_blank" rel="noopener noreferrer">Collooney</a></li><li class="parish-item" data-name="coolaney"><a class="parish-link" href="coolaney.html" target="_blank" rel="noopener noreferrer">Coolaney</a></li><li class="parish-item" data-name="curry"><a class="parish-link" href="curry.html" target="_blank" rel="noopener noreferrer">Curry</a></li><li class="parish-item" data-name="foxford"><a class="parish-link" href="foxford.html" target="_blank" rel="noopener noreferrer">Foxford</a></li><li class="parish-item" data-name="gurteen"><a class="parish-link" href="gurteen.html" target="_blank" rel="noopener noreferrer">Gurteen</a></li><li class="parish-item" data-name="killasser"><a class="parish-link" href="killasser.html" target="_blank" rel="noopener noreferrer">Killasser</a></li><li class="parish-item" data-name="kiltimagh"><a class="parish-link" href="kiltimagh.html" target="_blank" rel="noopener noreferrer">Kiltimagh</a></li><li class="parish-item" data-name="straide"><a class="parish-link" href="straide.html" target="_blank" rel="noopener noreferrer">Straide</a></li><li class="parish-item" data-name="tourlestrane"><a class="parish-link" href="tourlestrane.html" target="_blank" rel="noopener noreferrer">Tourlestrane</a></li><li class="parish-item" data-name="tubbercurry-cloonacool"><a class="parish-link" href="tubbercurrycloonacool.html" target="_blank" rel="noopener noreferrer">Tubbercurry-Cloonacool</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1677,6 +1687,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of the Annunciation and St Nathy, Ballaghaderreen — Photo: JohnArmagh / Wikimedia Commons / CC BY-SA 3.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

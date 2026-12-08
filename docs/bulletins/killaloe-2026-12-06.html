@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Killaloe Diocese Bulletin Viewer — 06/12/2026</title>
+  <title>Killaloe parish newsletters – 06/12/2026 | Parish Press</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" href="../mega_pdf/killaloe_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1042" as="image">
+  <link rel="preload" href="../mega_pdf/killaloe_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035" as="image">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -953,46 +982,48 @@
   <div class="page">
     <a class="back-link" href="index.html" target="_blank" rel="noopener noreferrer">← Back to bulletin archive</a>
     <header class="header">
+      
       <p class="diocese-label">KILLALOE</p>
-      <h1>Killaloe Collated Bulletin</h1>
+      <h1>Killaloe parish newsletters</h1>
+      
       
       <p class="meta">Generated for 06/12/2026.</p>
-      <a class="download-link-top pdf-force-download" href="../mega_pdf/killaloe_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1042" download="killaloe_mega_bulletin.pdf">Download PDF</a>
+      <a class="download-link-top pdf-force-download" href="../mega_pdf/killaloe_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" download="killaloe_mega_bulletin.pdf">Download all (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       <nav class="az-row" aria-label="Jump to a parish in the pdf viewer"><span class="az-row-label">Jump to</span><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ballynacally – Lissycasey (Clondegad)|Birr|Bodyke (Kilnoe and Tuamgraney)|Borrisokane|Broadford" title="Ballynacally – Lissycasey (Clondegad), Birr, Bodyke (Kilnoe and Tuamgraney), Borrisokane, Broadford" aria-label="Jump to Ballynacally – Lissycasey (Clondegad)">B</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Carrigaholt|Castleconnell and Ahane|Clarecastle – Ballyea (Clare Abbey)|Clonlara (Doonass and Truagh)|Cloughjordan|Coolmeen – Cranny (Kilfidane)|Cooraclare (Kilmacduane)|Corofin (Crusheen, Ruan &amp; Dysart, Tubber)|Cross (Kilballyowen)" title="Carrigaholt, Castleconnell and Ahane, Clarecastle – Ballyea (Clare Abbey), Clonlara (Doonass and Truagh), Cloughjordan, Coolmeen – Cranny (Kilfidane), Cooraclare (Kilmacduane), Corofin (Crusheen, Ruan &amp; Dysart, Tubber), Cross (Kilballyowen)" aria-label="Jump to Carrigaholt">C</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Doonbeg (Killard)|Doora-Barefield (Doora and Kilraghtis)|Dunkerrin" title="Doonbeg (Killard), Doora-Barefield (Doora and Kilraghtis), Dunkerrin" aria-label="Jump to Doonbeg (Killard)">D</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ennis" title="Ennis" aria-label="Jump to Ennis">E</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Feakle" title="Feakle" aria-label="Jump to Feakle">F</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Inagh and Kilnamona" title="Inagh and Kilnamona" aria-label="Jump to Inagh and Kilnamona">I</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Kilcolman|Kildysart|Kilkee (Kilfearagh)|Killaloe|Killanena and Flagmount|Killimer and Knockerra|Kilmaley Inch &amp; Connolly|Kilmihil|Kilmurry McMahon-Labasheeda|Kilrush|Kinnitty" title="Kilcolman, Kildysart, Kilkee (Kilfearagh), Killaloe, Killanena and Flagmount, Killimer and Knockerra, Kilmaley Inch &amp; Connolly, Kilmihil, Kilmurry McMahon-Labasheeda, Kilrush, Kinnitty" aria-label="Jump to Kilcolman">K</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Lorrha and Dorrha" title="Lorrha and Dorrha" aria-label="Jump to Lorrha and Dorrha">L</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Miltown Malbay (Kilfarboy)|Mountshannon (Clonrush) and Whitegate|Mullagh (Kilmurry-Ibrickane)" title="Miltown Malbay (Kilfarboy), Mountshannon (Clonrush) and Whitegate, Mullagh (Kilmurry-Ibrickane)" aria-label="Jump to Miltown Malbay (Kilfarboy)">M</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Nenagh|Newmarket-on-Fergus (Shannon, Sixmilebridge)" title="Nenagh, Newmarket-on-Fergus (Shannon, Sixmilebridge)" aria-label="Jump to Nenagh">N</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ogonnelloe|O’Callaghan’s Mills &amp; Kilkishen" title="Ogonnelloe, O’Callaghan’s Mills &amp; Kilkishen" aria-label="Jump to Ogonnelloe">O</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Portroe (Castletown Arrha)|Puckane (Cloghprior and Monsea)" title="Portroe (Castletown Arrha), Puckane (Cloghprior and Monsea)" aria-label="Jump to Portroe (Castletown Arrha)">P</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Quin &amp; Clooney" title="Quin &amp; Clooney" aria-label="Jump to Quin &amp; Clooney">Q</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Roscrea (Bournea, Kyle &amp; Knock)" title="Roscrea (Bournea, Kyle &amp; Knock)" aria-label="Jump to Roscrea (Bournea, Kyle &amp; Knock)">R</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Scariff and Moynoe|Shinrone|Silvermines" title="Scariff and Moynoe, Shinrone, Silvermines" aria-label="Jump to Scariff and Moynoe">S</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Templederry (Killenaive)|Terryglass and Kilbarron|Toomevara|Tulla" title="Templederry (Killenaive), Terryglass and Kilbarron, Toomevara, Tulla" aria-label="Jump to Templederry (Killenaive)">T</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Youghalarra (Burgess and Youghal)" title="Youghalarra (Burgess and Youghal)" aria-label="Jump to Youghalarra (Burgess and Youghal)">Y</button></nav>
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="../mega_pdf/killaloe_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1042" title="Killaloe Diocese bulletin PDF"></iframe>
+        <iframe data-pdf-url="../mega_pdf/killaloe_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" title="Killaloe Diocese bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/killaloe_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1042" data-pdf-preview="../mega_pdf/killaloe_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1042">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/killaloe_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" data-pdf-preview="../mega_pdf/killaloe_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="../mega_pdf/killaloe_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1042" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="../mega_pdf/killaloe_mega_bulletin.pdf?d=2026-12-06&amp;h=20261207T1042" download="killaloe_mega_bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="../mega_pdf/killaloe_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="../mega_pdf/killaloe_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" download="killaloe_mega_bulletin.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
-          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/killaloe_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261207T1042" alt="" style="display:block;width:100%;height:auto"></div></div>
+          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/killaloe_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035" alt="" style="display:block;width:100%;height:auto"></div></div>
         </div>
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1635,6 +1666,7 @@ Sat 12th Shay Kennedy – Reader: Confirmation student - Prayers</p>
 <p>Tuesday 8th December 2pm to 4pm at Kilrush Community Hall.</p>
 <p>This public event is organised by the Clare Older People’s Council &amp; supported by the Clare Age Friendly Programme.</p>
 <p>Guests speakers from various agencies and stallholders with helpful resources will be present.</p>
+<p>Art Exhibition in Vandeleur Walled Gardens on 5th &amp; 6th December by artists Hazel Murray &amp; Ailish Malone Doonbeg (Killard) <a href="http://doonbegparish.com/Doonbeg" target="_blank" rel="noopener noreferrer">http://doonbegparish.com/Doonbeg</a> (Killard) <a href="http://doonbegparish.com/" target="_blank" rel="noopener noreferrer">http://doonbegparish.com/</a></p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-doora-barefield-doora-and-kilraghtis" data-parish-name="Doora-Barefield (Doora and Kilraghtis)"><h2 class="ocr-parish-name">Doora-Barefield (Doora and Kilraghtis)</h2></header>
 <p class="page-label">Page 12</p>
@@ -1873,24 +1905,15 @@ Sat 12th Shay Kennedy – Reader: Confirmation student - Prayers</p>
 <p>Newly Baptised</p>
 <p>We welcome into the Christian Community through the Sacrament of Baptism: Vinnie Patrick Lynch Joseph Brian Kelly The St. Vincent de Paul Society will hold a Church Door Collection at all Masses in the parish on</p>
 <p>Sunday 13th December and the vigil masses on</p>
-<p>Saturday 12th. Your support is very much appreciated.</p>
-<p>Ecumenical Carol Service</p>
-<p>On Sunday next the combined choirs of Ennis Parish will hold our annual Carol Service in the Cathedral at 7pm. This year we are privileged to welcome the President of Ireland Catherine Connolly and her husband Ennis Native Brian McEnery to the service.</p>
-<p>We ask people to be seated by 6.50pm as the President is scheduled to arrive before 7pm.</p>
-<p>Parish Calendar 2027</p>
-<p>Our Calendar for 2027 is now available free of charge and will be distributed with the yearly box of envelopes.</p>
+<p>Saturday 12th. Your support is very much appreciated. ————————————————— Ecumenical Carol Service On Sunday next the combined choirs of Ennis Parish will hold our annual Carol Service in the Cathedral at 7pm. This year we are privileged to welcome the President of Ireland Catherine Connolly and her husband Ennis Native Brian McEnery to the service.</p>
+<p>We ask people to be seated by 6.50pm as the President is scheduled to arrive before 7pm. ——————————————————————————————————-- Parish Calendar 2027 Our Calendar for 2027 is now available free of charge and will be distributed with the yearly box of envelopes.</p>
 <p>Priest on Duty</p>
 <p>Contact Fr. David Carroll - Tel. <a href="tel:+353656869098" style="color:#1d4ed8;font-weight:600;">065 6869098</a></p>
 <p>Feast of the Immaculate Conception</p>
-<p>Tuesday 8th December - a Holy Day Mass times are as follows: Monday: 7.30pm Vigil Mass Cathedral; Tuesday: 7.40am Cathedral 7.45am Poor Clare Monastery 9.30am Cloughleigh 10am Friary 10.30am St. Joseph’s 11am &amp; 7.30am: Cathedral</p>
-<p>Matt Talbot Prayer Society</p>
-<p>Praying for all suffering or sharing in the life of addiction. Monthly Mass on the first Monday of the month at 7.30pm in the Cathedral.</p>
-<p>Bambenelli Sunday</p>
-<p>Next weekend the third Sunday of Advent we celebrate Bambenelli Sunday.</p>
-<p>We invite you to bring the figure of your Baby Jesus from the crib for a blessing for you and all your family this Christmas.</p>
-<p>Advent Reconciliation Service</p>
-<p>On</p>
-<p>Monday 14th December the Abbey Pastoral Area will hold our Annual Reconciliation Service with the opportunity for individual Confession in the Cathedral at 7 . 3 0 An ideal spiritual preparation for Christmas.</p>
+<p>Tuesday 8th December - a Holy Day Mass times are as follows: Monday: 7.30pm Vigil Mass Cathedral; Tuesday: 7.40am Cathedral 7.45am Poor Clare Monastery 9.30am Cloughleigh 10am Friary 10.30am St. Joseph’s 11am &amp; 7.30am: Cathedral ——————————————————————————- Matt Talbot Prayer Society Praying for all suffering or sharing in the life of addiction.</p>
+<p>Monthly Mass on the first Monday of the month at 7.30pm in the Cathedral. ——————————————————————————- Bambenelli Sunday Next weekend the third Sunday of Advent we celebrate Bambenelli Sunday.</p>
+<p>We invite you to bring the figure of your Baby Jesus from the crib for a blessing for you and all your family this Christmas. ——————————————————————-- Advent Reconciliation Service On</p>
+<p>Monday 14th December the Abbey Pastoral Area will hold our Annual Reconciliation Service with the opportunity for individual Confession in the Cathedral at 7.30pm. An ideal spiritual preparation for Christmas.</p>
 <hr>
 <p class="page-label">Page 17</p>
 <p>Holy Family Schools’ Charity Evening Holy Family Schools are delighted to announce a Charity Evening with a screening of the internationally acclaimed film ‘People, Places and Things’ with Ennis Native and actress Denise Gough on</p>
@@ -2305,7 +2328,7 @@ All welcome. ——————————————————————�
 <h3 class="b-head">Notices for Newsletter</h3>
 <p>can be sent by email to <a href="mailto:kilmaleyparish@gmail.com" target="_blank" rel="noopener noreferrer">kilmaleyparish@gmail.com</a> or drop them in the letterbox at Kilmaley presbytery by 1.00pm on Wednesday.</p>
 <p>We include notices for parish and church related events.</p>
-<p>Where space permits we also include notices for local not- for-proĮt groups.</p>
+<p>Where space permits we also include notices for local not- for-profit groups.</p>
 <p>Please pray for the happy repose of the soul of: PJ Culligan, Kilclogher.</p>
 <p>Prayers for reception of remains in Kilmaley church on Sunday Dec 6th at 4pm followed by reposing until 6pm. Funeral mass on Monday at 12 noon.</p>
 <p>Burial in Kilmaley We offer our condolences to his family and friends.</p>
@@ -2567,18 +2590,18 @@ All welcome. ——————————————————————�
 <p>6 December 2026</p>
 <p>Second Sunday of Advent</p>
 <h4 class="b-sub">Email</h4>
-<p>ofÞce@nenaghparish.ie</p>
+<p><a href="mailto:office@nenaghparish.ie" target="_blank" rel="noopener noreferrer">office@nenaghparish.ie</a></p>
 <h4 class="b-sub">Pastoral Council</h4>
 <p><a href="mailto:nenaghpastoralcouncil@gmail.com" target="_blank" rel="noopener noreferrer">nenaghpastoralcouncil@gmail.com</a></p>
 <p>Website:</p>
-<p>OfÞce Phone:</p>
+<p>Office Phone:</p>
 <p><a href="tel:+3536731272" style="color:#1d4ed8;font-weight:600;">067-31272</a></p>
 <p>Priest on Duty:</p>
 <p><a href="tel:+353872405762" style="color:#1d4ed8;font-weight:600;">087 2405762</a></p>
 <p>Pastoral Centre:</p>
 <p><a href="tel:+353871878984" style="color:#1d4ed8;font-weight:600;">087-1878984</a> / <a href="tel:+3536737590" style="color:#1d4ed8;font-weight:600;">067-37590</a></p>
 <p>Fr Pat Gilbert Fr Rexon Chullickal</p>
-<p>Fr Lorcán Kenny Fr Joܪn Jose</p>
+<p>Fr Lorcán Kenny Fr Jofin Jose</p>
 <p>Odhrán Pastoral Area</p>
 <h3 class="b-head">Mass Times</h3>
 <p>Friday</p>
@@ -2640,10 +2663,10 @@ All welcome. ——————————————————————�
 <p>6.15pm Mary McGrath 7.30pm Patricia Ryan 8am Johncy Mathew 10.30am Donal Mackey 12noon Mary Slattery 6pm Martin O’Brien</p>
 <h3 class="b-head">Parish office</h3>
 <p>notice Board</p>
-<p>Weekly Collection €4,010 Thank you for continued support. Oice Opening Hours Mon-Fri | 9am-5pm (4pm Fridays)</p>
+<p>Weekly Collection €4,010 Thank you for continued support. Office Opening Hours Mon-Fri | 9am-5pm (4pm Fridays)</p>
 <p>This Week We Offer A Special Prayer For</p>
 <p>.the Second Sunday of Advent</p>
-<p>Oholy, patient, and loving God, in this season of grace-ǖlled longing, we await the coming of your Son and our Savior.</p>
+<p>Oholy, patient, and loving God, in this season of grace-filled longing, we await the coming of your Son and our Savior.</p>
 <p>It is difficult for us to remember that this is a holy time.</p>
 <p>There are many distractions: commitments seem to pile up, and expectations are high.</p>
 <p>In the midst of our busy world, our busy lives, we need your help to remind us of what is important and necessary.</p>
@@ -2651,7 +2674,7 @@ All welcome. ——————————————————————�
 <p>Bless us, our family and friends, and the food and the company that we share.</p>
 <p>Increase in us a growing urgency to celebrate the birth of your Son, in whose name we pray.</p>
 <p>Amen.</p>
-<p>Parish Cèéê Draw 2026</p>
+<p>Parish Christmas Draw 2026</p>
 <p>Tickets available in the Parish Office &amp; Parish Shop €2 each, 3 for €51st Prize Hamper value €300 2nd Prize Voucher €200 3rd Prize Voucher €100 Proceeds in aid of Church Renovation Funds</p>
 <p>Triduum Mass Intentions</p>
 <p>Christmas Triduum Mass Intentions, an ideal way to link with our loved ones this Christmas is to send them a Parish Christmas card and include them in our Christmas Triduum of Masses.</p>
@@ -2673,7 +2696,7 @@ All welcome. ——————————————————————�
 <p>These vouchers will be delivered to households in need of assistance this Christmas Season.</p>
 <p>Donations can be left into the Parish Office.</p>
 <p>Bambinelli Sunday/Gaudete Sunday</p>
-<p>Do bring the Baby Jesus ǖgure to be blessed at all Masses on 13 December</p>
+<p>Do bring the Baby Jesus figure to be blessed at all Masses on 13 December</p>
 <p>St Vincent de Paul Nenagh</p>
 <p>Christmas Appeal 2026 Ways to donate: Blue Envelopes: Available in the church Vincent’s Shop Quintins Way, E45 A002 (receipt given) Web svp.ie/fundraiser/nenagh-svp-appeal-2026/ Thank you for your donations which will go a long way to helping people in need in the Nenagh Area.</p>
 <p>Without this help, we simply would not be able to support those struggling.</p>
@@ -2719,7 +2742,7 @@ All welcome. ——————————————————————�
 <p>The book will be launched on</p>
 <p>Saturday 12 December at 2:30pm at the Tipperary Excel Centre, Tipperary Town, by Dr. Tim Cassidy, Consultant in Stroke and Elderly Medicine at St. Vincent’s University Hospital, Dublin, and Chairperson of the Irish National Audit of Stroke Governance Committee.</p>
 <p>All are welcome.</p>
-<p>Odhrán Paéoral Aëa Cíir</p>
+<p>Odhrán Pastoral Area Choir</p>
 <p>CAROL SERVICE</p>
 <p>The Greatest Story Ever Told</p>
 <p>with</p>
@@ -2740,7 +2763,7 @@ All welcome. ——————————————————————�
 <p>Living Links</p>
 <p>We know Christmas and the New Year period can be a time of sorrow and ongoing questioning for the families and friends of people who have died by suicide.</p>
 <p>It can be hard to cope and look forward.</p>
-<p>You are very welcome to attend our monthly support group meeting, which is held in the Pastoral Centre from 7.30pm the ǖrst Tuesday each month.</p>
+<p>You are very welcome to attend our monthly support group meeting, which is held in the Pastoral Centre from 7.30pm the first Tuesday each month.</p>
 <p>Our next meeting is 5th January. If you would like to know more/meet some of our volunteers, we will be at the Christmas Tree Festival 9-13th December.</p>
 <p>Do call us on <a href="tel:+353872250215" style="color:#1d4ed8;font-weight:600;">0872250215</a> if you would like to speak to someone.</p>
 <hr>
@@ -2767,7 +2790,7 @@ All welcome. ——————————————————————�
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:office@sixmilebridgeparish.ie" target="_blank" rel="noopener noreferrer">office@sixmilebridgeparish.ie</a> Website: sixmilebridgeparish.ie.</p>
 <p>Open Tue - Fri 10am to 12 noon Newsletter Deadline: Please note that the deadline for items to be included in the newsletter is</p>
-<p>Wed 12 noon Papal Blessings: If you wish to receive the blessing of Pope Leo together with a parchment on the occasion of an important event in your life you will: nd details at <a href="https://www.elemosineria.va/papal-blessing-parchments/Occasions" target="_blank" rel="noopener noreferrer">https://www.elemosineria.va/papal-blessing-parchments/Occasions</a> for which papal blessings are granted include baptism, Frist Holy Communion, con: rmation, ordination, marriage, signi: cant anniversary of marriage or birthday.</p>
+<p>Wed 12 noon Papal Blessings: If you wish to receive the blessing of Pope Leo together with a parchment on the occasion of an important event in your life you will find details at <a href="https://www.elemosineria.va/papal-blessing-parchments/Occasions" target="_blank" rel="noopener noreferrer">https://www.elemosineria.va/papal-blessing-parchments/Occasions</a> for which papal blessings are granted include baptism, Frist Holy Communion, confirmation, ordination, marriage, significant anniversary of marriage or birthday.</p>
 <hr>
 <p>Help Mary’s Meals Feed A Child This Christmas: Mary’s Meals provides life-changing school meals to more than 3 million children living in some of the world’s poorest communities.</p>
 <p>The promise of a good meal brings hungry children into the classroom, where they can gain an education and better opportunities for the future.</p>
@@ -2837,15 +2860,16 @@ All welcome. ——————————————————————�
 <p>James, Mary and Kevin Shiels. Maura and Joe Quinn.</p>
 <p>Pauline and Sharon Hickey. Sun. 13th Dec. 10.30am Christy and Gretta McDonagh.</p>
 <p>Sun. 13th Dec. 12 noon SSJ&amp;P: Kathleen O’Shea (1st A) remembering her husband, Ray O’Shea.</p>
-<p>Martin Abbott. Milcie Danny Dunne. Donal Magee.</p>
-<p>Mary O’Callaghan. Jimmy Wall. Mon. 14th Dec. 7pm SSJ&amp;P: Clare Monaghan Tony and Marie Alford.</p>
+<p>Martin Abbott. Milcie Duff. Danny Dunne.</p>
+<p>Donal Magee. Mary O’Callaghan. Jimmy Wall.</p>
+<p>Mon. 14th Dec. 7pm SSJ&amp;P: Clare Monaghan Tony and Marie Alford.</p>
 <p>Also Remembering: Pat Chaplin.</p>
 <h3 class="b-head">Recent Deaths</h3>
 <p>Pray for the happy repose of the souls of Rita Murnane, Stonehall and Mike Hammell, Limerick Road.</p>
 <p>May they rest in peace. Church Collection: €1757.92, Thank you.</p>
 <p>Parish Envelopes: The 2027 parish envelope boxes are ready for distribution.</p>
 <p>Sincere thanks to all our volunteer distributors, who give their time each year to deliver them to our parishioners.</p>
-<p>If you can deliver again in 2027, please contact the parish o Jice.</p>
+<p>If you can deliver again in 2027, please contact the parish office.</p>
 <p>New helpers are always welcome, and we are very grateful for your help.</p>
 <p>Annual Christmas Party, Sun, 6 Dec 1:30pm in the Rhine Hotel: The Christmas Party is for all Senior Citizens currently residing in Newmarket-on-Fergus Parish, and we look forward to welcoming everyone for a wonderful afternoon together.</p>
 <p>We extend our sympathy to. Pat Monahan, Cappa, on the death of his mother Anne Monahan R.I.P. in Gort.</p>
@@ -2855,7 +2879,7 @@ All welcome. ——————————————————————�
 <p>To. Brid Keating, Deerpark, on the death of her father John Farrell R.I.P. in Shannon.</p>
 <p>May all their loved ones Rest in eternal Peace.</p>
 <p>Eucharistic Ministers next week – Team C Last week’s Collection was €1,178.61. Thank you for your continued support to our Parish.</p>
-<p>A selection of Parish Christmas Mass Bouquet Cards which include Novena of Masses are available (€5) in the Parish OJice.</p>
+<p>A selection of Parish Christmas Mass Bouquet Cards which include Novena of Masses are available (€5) in the Parish Office.</p>
 <p>Remembrance Tree - we invite you to remember all those who cannot be here with us at Christmas by placing a card on our tree in Sixmilebridge Church.</p>
 <p>Sale of Work Sun. 6th Dec 12.30pm - 2.30pm in Bridge Active Hall.</p>
 <p>Kilmurry Set Dancers will hold their Christmas night on</p>
@@ -2935,7 +2959,7 @@ All welcome. ——————————————————————�
 <p>Quin Clooney Maghera Parish Notes</p>
 <p>5th Dec 2026/6th Dec 2026 Fr Tom Ryan, Co Parish Priest and Vicar Forane Abbey Cluster <a href="tel:+353872349816" style="color:#1d4ed8;font-weight:600;">087-2349816</a></p>
 <p>Priest on Duty for Abbey Pastoral Area <a href="tel:+353656869098" style="color:#1d4ed8;font-weight:600;">065-6869098</a></p>
-<p>Parish Secretary, <a href="tel:+353656825612" style="color:#1d4ed8;font-weight:600;">065-6825612</a> <a href="https://www.quinclooneymagheraparish.ie" target="_blank" rel="noopener noreferrer">www.quinclooneymagheraparish.ie</a> <a href="mailto:parishqcm@gmail.com" target="_blank" rel="noopener noreferrer">parishqcm@gmail.com</a> Broadcasng on 107.9 Date</p>
+<p>Parish Secretary, <a href="tel:+353656825612" style="color:#1d4ed8;font-weight:600;">065-6825612</a> <a href="https://www.quinclooneymagheraparish.ie" target="_blank" rel="noopener noreferrer">www.quinclooneymagheraparish.ie</a> <a href="mailto:parishqcm@gmail.com" target="_blank" rel="noopener noreferrer">parishqcm@gmail.com</a> Broadcasting on 107.9 Date</p>
 <h3 class="b-head">Anniversaries</h3>
 <p>Eucharistic Ministers Readers Tellers Sat Dec 5th Clooney 7pm Special Intentions.</p>
 <p>Pauline Conheady Nuala Daffy Sun Dec 6th Maghera 9.30am Sean, Mary Ann, Michael O’Halloran, Derryhalla.</p>
@@ -3010,7 +3034,7 @@ All welcome. ——————————————————————�
 <p>Mob <a href="tel:+353879302214" style="color:#1d4ed8;font-weight:600;">087-9302214</a> <a href="mailto:banner21faithfull@gmail.com" target="_blank" rel="noopener noreferrer">banner21faithfull@gmail.com</a> Fr Pat Larkin Co-PP - Tel <a href="tel:+35361921212" style="color:#1d4ed8;font-weight:600;">061-921212</a></p>
 <p>Mob <a href="tel:+353872300627" style="color:#1d4ed8;font-weight:600;">087-2300627</a> <a href="mailto:larkpj2019@gmail.com" target="_blank" rel="noopener noreferrer">larkpj2019@gmail.com</a> Fr. John Jones – <a href="tel:+35361927213" style="color:#1d4ed8;font-weight:600;">061-927213</a></p>
 <p>Mob <a href="tel:+353861933479" style="color:#1d4ed8;font-weight:600;">086-1933479</a></p>
-<p>Fr Jackie Sharpe MINISTRY OF PASTORAL CARE: Michael Daly <a href="tel:+353863813677" style="color:#1d4ed8;font-weight:600;">086-3813677</a> <a href="mailto:mdaly178@gmail.com" target="_blank" rel="noopener noreferrer">mdaly178@gmail.com</a> PARISH EMAIL scari: <a href="mailto:parish@gmail.com" target="_blank" rel="noopener noreferrer">parish@gmail.com</a> ANNIVERSARIES-Micheál Pearl <a href="tel:+353879117593" style="color:#1d4ed8;font-weight:600;">087-9117593</a></p>
+<p>Fr Jackie Sharpe MINISTRY OF PASTORAL CARE: Michael Daly <a href="tel:+353863813677" style="color:#1d4ed8;font-weight:600;">086-3813677</a> <a href="mailto:mdaly178@gmail.com" target="_blank" rel="noopener noreferrer">mdaly178@gmail.com</a> PARISH EMAIL <a href="mailto:scariffparish@gmail.com" target="_blank" rel="noopener noreferrer">scariffparish@gmail.com</a> ANNIVERSARIES-Micheál Pearl <a href="tel:+353879117593" style="color:#1d4ed8;font-weight:600;">087-9117593</a></p>
 <p>PARISH WEBSITE, INCL. WEBCAM: <a href="https://www.scariffparish.ie" target="_blank" rel="noopener noreferrer">www.scariffparish.ie</a> Fr Jackie Appeal A Penitential Service for the Pastoral Area will take place on</p>
 <p>Monday 21st December at 7.30pm in Sacred Heart, Church Scariff.</p>
 <p>Come and experience God’s forgiveness, love and peace.</p>
@@ -3033,24 +3057,16 @@ All welcome. ——————————————————————�
 <p>Tickets available from Glór box office at <a href="tel:+353656843103" style="color:#1d4ed8;font-weight:600;">065 6843103</a> or from <a href="https://www.glor.ie" target="_blank" rel="noopener noreferrer">www.glor.ie</a>.</p>
 <p>Thanks for your kind and generous support for our Offertory collection: 29 November €600. Cantare Choir and Festival Orchestra Offertory Collection Christmas Schedule of Masses: Inis Cealtra This Christmas please support the St Caimin&#x27;s East Clare Appeal 2026. Our annual Church gate collection takes place on 12th &amp; 13th December.</p>
 <p>Blue donation envelopes &amp; our QR code can be found at the back of the church. 100% of all money raised goes directly to people who are struggling with impossible choices in East Clare. “Make each day your masterpiece” Thought for the Week Patient People SVP East Clare Church gate collection Family Carers Ireland Scariff National School Fundraisers</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
-      <h2 class="section-heading">KILLALOE Parishes with Working Bulletin Links</h2>
+      <h2 class="section-heading">KILLALOE parishes: newsletter links</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballynacally – lissycasey (clondegad)"><a class="parish-link" href="https://www.killaloediocese.ie/parish/ballynacally-clondegad/" target="_blank" rel="noopener noreferrer">Ballynacally – Lissycasey (Clondegad)</a></li><li class="parish-item" data-name="birr"><a class="parish-link" href="https://www.stbrendansbirr.ie/newsletter/" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="https://www.bodyketuamgraneyparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="https://borrisokaneparish.ie/wp-content/uploads/2026/10/4th-Oct.2026-Newsletter.pdf" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="broadford"><a class="parish-link" href="https://www.killaloediocese.ie/parish/broadford/" target="_blank" rel="noopener noreferrer">Broadford</a></li><li class="parish-item" data-name="carrigaholt"><a class="parish-link" href="https://www.killaloediocese.ie/parish/carrigaholt/" target="_blank" rel="noopener noreferrer">Carrigaholt</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="https://www.castleconnellparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="https://www.clarecastleballyeaparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="clonlara (doonass and truagh)"><a class="parish-link" href="https://www.killaloediocese.ie/parish/clonlara-doonas-and-truagh/" target="_blank" rel="noopener noreferrer">Clonlara (Doonass and Truagh)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="https://www.killaloediocese.ie/parish/cloughjordan/" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="coolmeen – cranny (kilfidane)"><a class="parish-link" href="https://www.killaloediocese.ie/parish/coolmeen-kilfidane/" target="_blank" rel="noopener noreferrer">Coolmeen – Cranny (Kilfidane)</a></li><li class="parish-item" data-name="cooraclare (kilmacduane)"><a class="parish-link" href="https://www.killaloediocese.ie/parish/cooraclare-kilmacduane/" target="_blank" rel="noopener noreferrer">Cooraclare (Kilmacduane)</a></li><li class="parish-item" data-name="corofin (crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="https://imeallboirne.ie/newsletter/" target="_blank" rel="noopener noreferrer">Corofin (Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="cross (kilballyowen)"><a class="parish-link" href="https://www.killaloediocese.ie/parish/cross-kilballyowen/" target="_blank" rel="noopener noreferrer">Cross (Kilballyowen)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="https://www.doonbegparish.com/churches" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="https://www.doorabarefieldparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="dunkerrin"><a class="parish-link" href="https://www.killaloediocese.ie/parish/dunkerrin/" target="_blank" rel="noopener noreferrer">Dunkerrin</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="https://www.ennisparish.com/newsletter/" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="feakle"><a class="parish-link" href="https://www.killaloediocese.ie/parish/feakle/" target="_blank" rel="noopener noreferrer">Feakle</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="https://inaghkilnamonaparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilcolman"><a class="parish-link" href="https://www.killaloediocese.ie/parish/kilcolman/" target="_blank" rel="noopener noreferrer">Kilcolman</a></li><li class="parish-item" data-name="kildysart"><a class="parish-link" href="https://www.killaloediocese.ie/parish/kildysart/" target="_blank" rel="noopener noreferrer">Kildysart</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="https://www.kilkeeparish.com/newsletter/" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killaloe"><a class="parish-link" href="https://www.killaloediocese.ie/parish/killaloe/" target="_blank" rel="noopener noreferrer">Killaloe</a></li><li class="parish-item" data-name="killanena and flagmount"><a class="parish-link" href="https://www.killaloediocese.ie/parish/killanena-and-flagmount/" target="_blank" rel="noopener noreferrer">Killanena and Flagmount</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="https://www.killimerparish.com/wp-content/uploads/2026/10/Killimer-Parish-Newsletter-3rd-4th-October-2026.pdf" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="https://www.kilmaleyparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilmihil"><a class="parish-link" href="https://www.killaloediocese.ie/parish/kilmihil/" target="_blank" rel="noopener noreferrer">Kilmihil</a></li><li class="parish-item" data-name="kilmurry mcmahon-labasheeda"><a class="parish-link" href="https://www.killaloediocese.ie/parish/kilmurry-mcmahon/" target="_blank" rel="noopener noreferrer">Kilmurry McMahon-Labasheeda</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="https://www.kilrushparish.com/newsletter/" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="kinnitty"><a class="parish-link" href="https://www.killaloediocese.ie/parish/kinnitty/" target="_blank" rel="noopener noreferrer">Kinnitty</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="https://lorrhadorrha.ie/wp-content/uploads/2026/10/Newsletter-Sunday-4th-October-2026.pdf" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="https://miltownmalbayparish.ie/newsletters/" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mountshannon (clonrush) and whitegate"><a class="parish-link" href="https://www.killaloediocese.ie/parish/mountshannon-clonrush/" target="_blank" rel="noopener noreferrer">Mountshannon (Clonrush) and Whitegate</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="http://www.kibparish.ie/parish-newsletter/" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="https://nenaghparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (shannon, sixmilebridge)"><a class="parish-link" href="https://www.newmarketonfergusparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (Shannon, Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="https://www.ogonnelloeparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="o’callaghan’s mills &amp; kilkishen"><a class="parish-link" href="https://www.killaloediocese.ie/parish/ocallaghans-mills/" target="_blank" rel="noopener noreferrer">O’Callaghan’s Mills &amp; Kilkishen</a></li><li class="parish-item" data-name="portroe (castletown arrha)"><a class="parish-link" href="https://www.killaloediocese.ie/parish/portroe-castletown-arrha/" target="_blank" rel="noopener noreferrer">Portroe (Castletown Arrha)</a></li><li class="parish-item" data-name="puckane (cloghprior and monsea)"><a class="parish-link" href="https://www.killaloediocese.ie/parish/puckane-cloghprior-and-monsea/" target="_blank" rel="noopener noreferrer">Puckane (Cloghprior and Monsea)</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="http://www.quinclooneymagheraparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="roscrea (bournea, kyle &amp; knock)"><a class="parish-link" href="http://stcronanscluster.ie/" target="_blank" rel="noopener noreferrer">Roscrea (Bournea, Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="https://scariffparish.ie/newsletters/" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li><li class="parish-item" data-name="shinrone"><a class="parish-link" href="https://www.killaloediocese.ie/parish/shinrone/" target="_blank" rel="noopener noreferrer">Shinrone</a></li><li class="parish-item" data-name="silvermines"><a class="parish-link" href="https://www.killaloediocese.ie/parish/silvermines/" target="_blank" rel="noopener noreferrer">Silvermines</a></li><li class="parish-item" data-name="templederry (killenaive)"><a class="parish-link" href="https://www.killaloediocese.ie/parish/killanave-and-templederry/" target="_blank" rel="noopener noreferrer">Templederry (Killenaive)</a></li><li class="parish-item" data-name="terryglass and kilbarron"><a class="parish-link" href="https://www.killaloediocese.ie/parish/terryglass-and-kilbarron/" target="_blank" rel="noopener noreferrer">Terryglass and Kilbarron</a></li><li class="parish-item" data-name="toomevara"><a class="parish-link" href="https://www.killaloediocese.ie/parish/toomevara/" target="_blank" rel="noopener noreferrer">Toomevara</a></li><li class="parish-item" data-name="tulla"><a class="parish-link" href="https://www.killaloediocese.ie/parish/tulla/" target="_blank" rel="noopener noreferrer">Tulla</a></li><li class="parish-item" data-name="youghalarra (burgess and youghal)"><a class="parish-link" href="https://www.killaloediocese.ie/parish/youghalarra-burgess-and-youghal/" target="_blank" rel="noopener noreferrer">Youghalarra (Burgess and Youghal)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -3601,6 +3617,7 @@ All welcome. ——————————————————————�
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

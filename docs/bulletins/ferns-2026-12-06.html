@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Ferns Diocese Bulletin Viewer — 06/12/2026</title>
+  <title>Ferns parish newsletters – 06/12/2026 | Parish Press</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" href="../mega_pdf/ferns_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T2311" as="image">
+  <link rel="preload" href="../mega_pdf/ferns_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035" as="image">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -953,46 +982,48 @@
   <div class="page">
     <a class="back-link" href="index.html" target="_blank" rel="noopener noreferrer">← Back to bulletin archive</a>
     <header class="header">
+      
       <p class="diocese-label">FERNS</p>
-      <h1>Ferns Collated Bulletin</h1>
+      <h1>Ferns parish newsletters</h1>
+      
       
       <p class="meta">Generated for 06/12/2026.</p>
-      <a class="download-link-top pdf-force-download" href="../mega_pdf/ferns_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T2311" download="ferns_mega_bulletin.pdf">Download PDF</a>
+      <a class="download-link-top pdf-force-download" href="../mega_pdf/ferns_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" download="ferns_mega_bulletin.pdf">Download all (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       <nav class="az-row" aria-label="Jump to a parish in the pdf viewer"><span class="az-row-label">Jump to</span><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Adamstown|Annacurra" title="Adamstown, Annacurra" aria-label="Jump to Adamstown">A</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ballindaggin|Ballycullane|Ballygarrett|Ballymore/Mayglass|Blackwater|Bree|Bunclody" title="Ballindaggin, Ballycullane, Ballygarrett, Ballymore/Mayglass, Blackwater, Bree, Bunclody" aria-label="Jump to Ballindaggin">B</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Camolin|Carnew/Tomacork|Carrig-on-Bannow|Castlebridge|Clonard|Clongeen|Cloughbawn|Craanford|Crossabeg|Cushinstown" title="Camolin, Carnew/Tomacork, Carrig-on-Bannow, Castlebridge, Clonard, Clongeen, Cloughbawn, Craanford, Crossabeg, Cushinstown" aria-label="Jump to Camolin">C</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Davidstown|Duncannon" title="Davidstown, Duncannon" aria-label="Jump to Davidstown">D</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Enniscorthy St Aidans|Enniscorthy St Senan&#x27;s" title="Enniscorthy St Aidans, Enniscorthy St Senan&#x27;s" aria-label="Jump to Enniscorthy St Aidans">E</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ferns" title="Ferns" aria-label="Jump to Ferns">F</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Glynn|Gorey" title="Glynn, Gorey" aria-label="Jump to Glynn">G</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Horeswood" title="Horeswood" aria-label="Jump to Horeswood">H</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Kilanerin|Kilaveney|Kilmore|Kilmuckridge|Kilrane &amp; Rosslare Harbour|Kilrush" title="Kilanerin, Kilaveney, Kilmore, Kilmuckridge, Kilrane &amp; Rosslare Harbour, Kilrush" aria-label="Jump to Kilanerin">K</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Marshalstown|Monageer" title="Marshalstown, Monageer" aria-label="Jump to Marshalstown">M</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="New Ross|Newbawn" title="New Ross, Newbawn" aria-label="Jump to New Ross">N</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Oulart|Our Lady&#x27;s Island|Oylegate" title="Oulart, Our Lady&#x27;s Island, Oylegate" aria-label="Jump to Oulart">O</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Piercestown" title="Piercestown" aria-label="Jump to Piercestown">P</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ramsgrange|Rathangan|Rathnure|Riverchapel" title="Ramsgrange, Rathangan, Rathnure, Riverchapel" aria-label="Jump to Ramsgrange">R</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Taghmon|Tagoat|Templetown" title="Taghmon, Tagoat, Templetown" aria-label="Jump to Taghmon">T</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Wexford" title="Wexford" aria-label="Jump to Wexford">W</button></nav>
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="../mega_pdf/ferns_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T2311" title="Ferns Diocese bulletin PDF"></iframe>
+        <iframe data-pdf-url="../mega_pdf/ferns_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" title="Ferns Diocese bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/ferns_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T2311" data-pdf-preview="../mega_pdf/ferns_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T2311">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/ferns_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" data-pdf-preview="../mega_pdf/ferns_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="../mega_pdf/ferns_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T2311" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="../mega_pdf/ferns_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T2311" download="ferns_mega_bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="../mega_pdf/ferns_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="../mega_pdf/ferns_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" download="ferns_mega_bulletin.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
-          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/ferns_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T2311" alt="" style="display:block;width:100%;height:auto"></div></div>
+          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/ferns_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035" alt="" style="display:block;width:100%;height:auto"></div></div>
         </div>
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1231,7 +1262,7 @@
 <p>Saturday 11:00am. Eucharistic Service: Monday &amp;</p>
 <p>Tuesday 9:00am Weekend Mass: Vigil (Sat) 7:30pm &amp;</p>
 <p>Sunday 11:30am Confessions: Bunclody</p>
-<p>Saturday 11:30am Safeguarding Rep: Gertrude Rowlands: <a href="tel:+3538768477698" style="color:#1d4ed8;font-weight:600;">087 68477698</a> . Bunclody Parish Oice Opening Hours: Monday: 9:00am – 1:00pm, Tuesday &amp; Wednesday: 8am – 4:30pm,</p>
+<p>Saturday 11:30am Safeguarding Rep: Gertrude Rowlands: <a href="tel:+3538768477698" style="color:#1d4ed8;font-weight:600;">087 68477698</a> . Bunclody Parish Office Opening Hours: Monday: 9:00am – 1:00pm, Tuesday &amp; Wednesday: 8am – 4:30pm,</p>
 <p>Thursday 8:00am – 3:00pm,:</p>
 <p>Friday 8:00am – 12:00, Saturday: 8:00am – 11:11:30am.</p>
 <p>Contact: <a href="tel:+353539376190" style="color:#1d4ed8;font-weight:600;">053 9376190</a> .</p>
@@ -1282,16 +1313,16 @@
 <p>Lighting of the 2nd Candle on the Advent Wreath The Priest makes the Sign of the Cross and greets the people Priest: In today’s readings we will hear about the mission of John the Baptist. John was sent to prepare the way for the coming of Jesus, the light of the world.</p>
 <p>Today, remembering John, we light the second candle on the Advent wreath and we pray: Gracious God, with tender comfort You come into our midst, O God of mercy and might.</p>
 <p>Clear a straight path in our hearts, and make ready a way in the wilderness of our lives that we may recognise Christ in his coming among us.(The 2nd candle is now lit on the Advent wreath.</p>
-<p>Lord have mercy. Christ have mercy. Lord have mercy.</p>
-<p>Christmas Concert</p>
+<p>Lord have mercy… Christ have mercy… Lord have mercy…</p>
+<h4 class="b-sub">Christmas Concert</h4>
 <p>The HFC Concert Band, Wexford, along with special guests The Bridge Singers will perform a wonderful Christmas Concert in the National Opera House on</p>
 <p>Sunday 13th of December 2026 at 4pm. Tickets are €20 for adults and €5 for children.</p>
 <p>Tickets are available from: National Opera House - book online by visiting <a href="https://www.nationaloperahouse.ie" target="_blank" rel="noopener noreferrer">www.nationaloperahouse.ie</a> or phone <a href="tel:+353539122144" style="color:#1d4ed8;font-weight:600;">053 9122144</a> .</p>
-<p>Friary Roof Restoration Fund</p>
+<h4 class="b-sub">Friary Roof Restoration Fund</h4>
 <p>Slates for Friary Roof and entry into the book of Remembrance €25. Actual Slates with Friary Stamp €15. Great present for the person who has everything.</p>
 <p>Candle Light Procession in honour of Our Lady</p>
-<p>Tuesday 8th Dec, Feast of the Immaculate Conception Mass at 6pm in the Franciscan Friary Gather in the Carpark from 6.45pm Process around Wexford Town returning to the Friary</p>
-<p>Intentions for this weekend</p>
+<p>Tuesday 8th Dec Feast of the Immaculate Conception Mass at 6pm in the Franciscan Friary Gather in the Carpark from 6.45pm Process around Wexford Town returning to the Friary</p>
+<h4 class="b-sub">Intentions for this weekend</h4>
 <h4 class="b-sub">Saturday 6pm</h4>
 <p>Kathleen Brennan (Birthday Rem) Sr. Martina Hayes (Anniv) Brendan Kehoe (Anniv) Mary Hamilton (Anniv) Eddie O’Connor (Anniv) Maud Jones (Anniv) also her husband Alfie Rosie O’Leary (Anniv) also Tom and Jim O’Leary John Lacey (Anniv) and deceased members of the Lacey Family</p>
 <h4 class="b-sub">Sunday 9.30am</h4>
@@ -1303,7 +1334,7 @@
 <p>For many of us, the coming weeks will be hectic as we prepare for the celebration.</p>
 <p>Shopping for presents, writing letters to Santa and sending cards are just a few of the tasks on our to-do list. At our parish, we invite you to take some time from your busy schedule to join us in reflection and prayer as we prepare for Jesus’s birthday.</p>
 <h4 class="b-sub">A Time of Preparation</h4>
-<p>We invite you to join Sr. Maureen on the Mondays of Advent, November 30th, and December 7th, 14th and 21st for prayer and reflection in St Kevins Room in Clonard Community Centre at 7 pm</p>
+<p>We invite you to join Sr. Maureen on the Mondays of Advent, November 30th, and December 7th, 14th and 2nd for prayer and reflection in St Kevins Room in Clonard Community Centre at 7 pm</p>
 <h4 class="b-sub">Taize Prayer</h4>
 <p>Prayer around the Cross will take place on Tuesdays of Advent from 7 to 8 pm (December 1st, 8th, 15th and 22nd) in the Day Chapel.</p>
 <h4 class="b-sub">A Time of Prayer and Meditation with the Blessed Sacrament</h4>
@@ -1311,37 +1342,39 @@
 <p>The prayer time will end with Benediction of the Blessed Sacrament</p>
 <h4 class="b-sub">Carols Around the Christmas Tree</h4>
 <p>On Sunday December 6th at 6 pm we will gather with our children and young people to turn on the lights on the Christmas Tree in the church carpark. <a href="https://www.clonardparish.ie" target="_blank" rel="noopener noreferrer">www.clonardparish.ie</a></p>
-<p>Weekly Envelopes</p>
+<h4 class="b-sub">Weekly Envelopes</h4>
 <p>The Weekly Envelopes for last week amounted to €2,030.00 Your continued support is greatly appreciated.</p>
 <p>If you would like to make a donation by debit/credit card please contact the office on <a href="tel:+353539123672" style="color:#1d4ed8;font-weight:600;">053 91 23672</a></p>
-<p>Safeguarding</p>
+<h4 class="b-sub">Safeguarding</h4>
 <p>Our Parish Representative in respect of the Diocese of Ferns Child Safeguarding is Tom Aherne</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353876626915" style="color:#1d4ed8;font-weight:600;">087-6626915</a></p>
-<p>First Friday Visits</p>
+<h4 class="b-sub">First Friday Visits</h4>
 <p>If you or somebody you know is sick or housebound and would like a First Friday visit, please contact the Parish office on <a href="tel:+353539123672" style="color:#1d4ed8;font-weight:600;">053 9123672</a></p>
 <p>CLONARD PARISH RADIO</p>
 <p>Please be advised that all Church services are streamed live on the Parish website <a href="https://www.clonardparish.ie" target="_blank" rel="noopener noreferrer">www.clonardparish.ie</a> and the Parish Facebook Page Church of the Annunciation - Clonard Parish accessible on 92.9FM</p>
-<p>Masses</p>
+<h4 class="b-sub">Masses</h4>
 <p>Saturday: Vigil Mass 6pm. Sunday: 9.30am &amp; 11.30am Weekdays Tuesday, Wednesday, Thursday 10am Service of God’s Word and Holy Communion: Monday and Friday 10am</p>
-<p>Holy Days</p>
+<h4 class="b-sub">Holy Days</h4>
 <p>Eve of Holy Day: 7pm Vigil. Holy Day: 10am</p>
-<h3 class="b-head">Confession</h3>
+<h4 class="b-sub">Confession</h4>
 <p>Saturday: 4.30pm – 5.30pm. Sunday from 10.30am – 11.15am</p>
-<p>Adoration Times</p>
+<h4 class="b-sub">Adoration Times</h4>
 <p>Monday: 10.30am – 5pm. Tuesday: 10.30am – 11.30am First Friday’s: 10.30am – 12 noon, First Sunday: 2pm – 5pm</p>
-<p>Acorn Shop Opening Hours</p>
+<h4 class="b-sub">Acorn Shop Opening Hours</h4>
 <p>Monday to Friday 9:30am – 1:00pm Wednesday 2:00pm – 5:00pm Christmas Stock now in!</p>
-<p>Clonard Bingo</p>
+<h4 class="b-sub">Clonard Bingo</h4>
 <p>Bingo Every Wednesday in Clonard Community Centre at 8pm (doors open at 7pm)</p>
-<p>Meals on Wheels</p>
+<h4 class="b-sub">Meals on Wheels</h4>
 <p>Fresh Meals delivered to home allows people to remain in their own homes as long as possible.</p>
 <p>Service provided in Wexford Town. For enquiries please contact Amy Murphy at <a href="tel:+353539123337" style="color:#1d4ed8;font-weight:600;">053 9123337</a></p>
-<p>St. Bridget’s Day Care Centre, Wexford. Places are available for those aged 65+ living in Wexford town and the surrounding areas.</p>
-<p>St. Bridget’s is a place of care and support, fun and friendship.</p>
+<h4 class="b-sub">St. Bridget’s Day Care Centre, Wexford</h4>
+<p>Places are available for those aged 65+ living in Wexford town and the surrounding areas.</p>
+<p>St. Bridget’s is a place and care and support, fun and friendship.</p>
 <p>Bus service available. Meals included. For enquiries, please phone (053) 9140870 or drop in from Monday to Friday, 10am to 4 pm. All are welcome.</p>
-<h3 class="b-head">CLONARD LOTTO</h3>
-<p>Lotto results for the 2nd of December 2026 No Jackpot Winner 10 Match 3 Winners receives €75.00 each Winning numbers: 8 – 17 – 22 – 26 Jackpot for the 9th of December 2026 - €13,750 Tickets are €2.00 at the Parish Office.</p>
+<p>ON ARDLOT TO</p>
+<h4 class="b-sub">Lotto results for the 2nd of December 2026</h4>
+<p>No Jackpot Winner 10 Match 3 Winners receives €75.00 each Winning numbers: 8 - 17 - 22 - 26 Jackpot for the 9th of December 2026 - €13,750 Tickets are €2.00 at the Parish Office.</p>
 <p>Lotto draw takes place every Wednesday night at 8.30pm Play online at <a href="https://www.clonardparish.ie" target="_blank" rel="noopener noreferrer">www.clonardparish.ie</a> with your local promoter or in the Parish Office.</p>
 <p>If you wish to become a promoter, please call to the Parish Office to have it arranged.</p>
 <p>Help Mary’s Meals Feed A Child This Christmas:</p>
@@ -1720,18 +1753,17 @@
 <p>We thank the many of you, who regularly support our work.</p>
 <p>Without this help we would not be able to support those struggling in our community.</p>
 <p>Annual Church Gate Collection</p>
-<h4 class="b-sub">Saturday &amp; Sunday December 12th &amp; 13th</h4>
-<p>We are also undertaking a *Christmas Appeal- Online Fundraiser* which is active from *early November 2026 until January 31st 2027*. Scan the QR code or click on link to donate directly to Horeswood SVP. Thank you for your support. [<a href="https://www.svp.ie/st-james-horeswood-annual-appeal-26/](https://www.svp.ie/st-james-horeswood-annual-appeal-26/)" target="_blank" rel="noopener noreferrer">https://www.svp.ie/st-james-horeswood-annual-appeal-26/](https://www.svp.ie/st-james-horeswood-annual-appeal-26/)</a></p>
+<p>Saturday &amp; Sunday December 12th &amp; 13th We are also undertaking a Christmas Appeal- Online Fundraiser which is active from early November 2026 until January 2027. Scan the QR code or click on link to donate directly to Horeswood SVP. Thank you for your support. [<a href="https://www.svp.ie/st-james-horeswood-annual-appeal-26/](https://www.svp.ie/st-james-horeswood-annual-appeal-26/)" target="_blank" rel="noopener noreferrer">https://www.svp.ie/st-james-horeswood-annual-appeal-26/](https://www.svp.ie/st-james-horeswood-annual-appeal-26/)</a></p>
 <hr>
-<h3 class="b-head">DIOCESAN LOURDES PILGRIMAGE 2027-MAY 14TH-19TH</h3>
+<h3 class="b-head">DIOCESAN LOURDES PILGRIMAGE 2027 -</h3>
 <p>As well as welcoming pilgrims, on the Diocesan Pilgrimage to Lourdes, members of the Lourdes helpers&#x27; team are actively looking for helpers, including, adult volunteers as handmaids, brancardiers, and healthcare assistants.</p>
-<p>If you are interested or know of anyone who think may be interested to encourage them to contact Tricia Murphy on <a href="tel:+353851653851" style="color:#1d4ed8;font-weight:600;">085-1653851</a> . The closing date for assistant pilgrim and helpers is February 26th 2027.</p>
+<p>If you are interested or know of anyone who think may be interested to encourage them to contact: Tricia Murphy on <a href="tel:+353851653851" style="color:#1d4ed8;font-weight:600;">085-1653851</a> . The closing date for assistant pilgrim and helpers is February 2027$.</p>
 <p>MASS CARDS</p>
 <p>Mass cards for the deceased, Mass bouquet cards, birthday &amp; Thank You Mass bouquets, Anniversary Mass cards, Exam Mass &amp; Get Well Mass bouquets are available either in the parish office or the sacristy.</p>
 <p>Christmas Mass Bouquets are now available.</p>
 <hr>
-<h4 class="b-sub">Church of St. James, Horeswood</h4>
-<h4 class="b-sub">Church of St. Brigid, Ballykelly</h4>
+<p>Church of St. James, Horeswood</p>
+<p>Church of St. Brigid, Ballykelly</p>
 <p>Volume 16 No. 49 December 6th 2026 Second Sunday of Advent</p>
 <p>IN LOVING MEMORY</p>
 <p>Saturday 6.30pm Breda Cummins, Horeswood, anniversary AND Bridget Power, Ballyvelig anniversary AND Tom Crosbie, Ballybrazil, anniversary.</p>
@@ -1750,157 +1782,161 @@
 <p>Masses are as follows: Horeswood: Monday at 7pm Ballykelly: Tuesday at 10am Please note the change of time for both Masses.</p>
 <hr>
 <h3 class="b-head">MASS INTENTIONS</h3>
-<p>Weekend December 12th &amp; 13th Horeswood:</p>
-<p>Saturday 6:30pm James Furlong, Ballyvelig, anniversary AND Park Murrintown, anniversary AND Shane Jordan, Blarney, Cork, son of Larry &amp; Catherine Jordan, formerly The Ferry, Great Island, who died recently.</p>
+<h4 class="b-sub">Weekend December 12th &amp; 13th</h4>
+<p>Saturday 6:30pm James Furlong, Ballyvelig, anniversary AND Helena Henneberry, Kilmokea, anniversary. 10am Kathleen Colfer, Skeeter Park Murrintown, anniversary AND Shane Jordan, Blarney, Cork, son of Larry &amp; Catherine Jordan, formerly The Ferry, Great Island, who died recently.</p>
 <p>Ballykelly:</p>
 <p>Sunday 11:30am Mai Leacy, Dunganstown, anniversary AND Margaret Hearn, Ballykelly, anniversary.</p>
 <hr>
 <p>HORESWOOD PARISH INFORMATION</p>
 <p>Gerald O&#x27;Leary CO-PP VF** 051/388129 — 086/8515394 Parish Secretary: Elmar Whelan <a href="tel:+35351388129" style="color:#1d4ed8;font-weight:600;">051-388129</a></p>
-<p>Website: <a href="https://www.horeswoodparish.ie" target="_blank" rel="noopener noreferrer">www.horeswoodparish.ie</a></p>
+<p>Website: [ <a href="https://www.horeswoodparish.ie](http://www.horeswoodparish.ie)" target="_blank" rel="noopener noreferrer">www.horeswoodparish.ie](http://www.horeswoodparish.ie)</a></p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:info@horeswoodparish.ie" target="_blank" rel="noopener noreferrer">info@horeswoodparish.ie</a> Parish Office Opening Hours: Monday - Friday 10am-1pm Horeswood Church Bank Account: BIC: BOFIIE2D &amp; IBAN: IE80BOFI906638 11507042</p>
 <p>Ballykelly Church Bank Account: BIC: BOFIIE2D &amp; IBAN: IE28 BOFI 906638 11490324</p>
 <hr>
 <h3 class="b-head">MASS TIMES</h3>
-<p>Saturday: 6:30pm Sunday: 10am Wednesday &amp; Thursday: 9.30am Confessions 1st Thursday: 7.00pm Baptisms Horeswood: First &amp; Third Saturday of the month 3:00pm Baptisms Ballykelly: Second &amp; Fourth Saturday of the month 3:00pm Marriages: A minimum of three months notice must be given to both Church &amp; State.</p>
-<h4 class="b-sub">BALLYKELLY</h4>
-<p>Sunday: 11:30am Tuesday &amp; Friday: 9:30am</p>
+<table class="b-table">
+<tr><th>HORESWOOD</th><th></th><th>BALLYKELLY</th><th></th></tr>
+<tr><td>Saturday</td><td>6:30pm</td><td></td><td></td></tr>
+<tr><td>Sunday</td><td>10am</td><td>Sunday</td><td>11:30am</td></tr>
+<tr><td>Wednesday &amp; Thursday</td><td>9.30am</td><td>Tuesday &amp; Friday</td><td>9:30am</td></tr>
+<tr><td>Confessions Thursday</td><td>7.00pm</td><td></td><td></td></tr>
+<tr><td>Baptisms Horeswood:</td><td>First &amp; Third Saturday of the month 3:00pm</td><td></td><td></td></tr>
+<tr><td>Baptisms Ballykelly:</td><td>Second &amp; Fourth Saturday of the month 3:00pm</td><td></td><td></td></tr>
+<tr><td>Marriages: A minimum of three months notice must be given to both Church &amp; State.</td><td></td><td></td><td></td></tr>
+</table>
 <hr>
 <p>All MASS INTENTIONS are to be booked through the parish office <a href="tel:+35351388129" style="color:#1d4ed8;font-weight:600;">051-388129</a> or <a href="mailto:info@horeswoodparish.ie" target="_blank" rel="noopener noreferrer">info@horeswoodparish.ie</a></p>
 <hr>
-<header class="ocr-parish-masthead" id="ocr-parish-kilmore" data-parish-name="Kilmore"><h2 class="ocr-parish-name">Kilmore</h2></header>
+<header class="ocr-parish-masthead" id="ocr-parish-kilmore" data-parish-name="Kilmore"><h2 class="ocr-parish-name">Kilmore</h2><p class="ocr-parish-date">06/12/2026</p></header>
 <p class="page-label">Page 17</p>
-<p>It helps if you remember that everyone is doing their best from their level of consciousness. (Deepak Chopra) You are not Alone is a national organization that strives to enable older people to age at home, safely and securely, for as long as they wish.</p>
-<p>If you are an older person who would like to learn more about this service, please call ALONE’s National Support Line on 0818 222 024. Available seven days a week from 8am to 8pm. Domestic Abuse You do not have to live with control and abuse in your home, Support is right here in your community.</p>
-<p>Visit <a href="https://www.safeireland.ie" target="_blank" rel="noopener noreferrer">www.safeireland.ie</a> to find your local service or call the National Abuse Helpline 1800 341 900</p>
-<p>Child Protection Services To seek support or advice, or to report any concerns you may have with regard to child protection matters, please contact any the following parish safe-guarding officers: Paul: <a href="tel:+353877745546" style="color:#1d4ed8;font-weight:600;">087 774 5546</a> (Kilmore area), Pat <a href="tel:+353872785156" style="color:#1d4ed8;font-weight:600;">087 278 5156</a> (Tomhaggard / Mulrankin area) and John <a href="tel:+353879148009" style="color:#1d4ed8;font-weight:600;">087 914 8009</a> (Kilmore Quay area).</p>
-<p>Samaritans Helpline Call Us Free, From Any Phone.</p>
-<p>Find Out More Now. You Talk, We Listen. Call Us Free on 116 123. Bereavement Support Line If you or someone you know is struggling at this time, we are here to help you.</p>
-<p>It is free to call our Bereavement Support line 1800 80 7077</p>
-<p>Monday to Friday 10am to 1pm. Pieta If you have any concerns, please contact our team on 0818 111 126. Pieta Crisis helpline 1800 247 or text Help to 51444 Women’s Refuge For women in crises there is a 24- hour Free Helpline 1800 220 444</p>
-<p>Alzheimer Society of Ireland The Alzheimer Society of Ireland’s National Helpline Service is open six days a week.</p>
-<p>Call 1800 341/email <a href="mailto:helpline@alzheimer.ie" target="_blank" rel="noopener noreferrer">helpline@alzheimer.ie</a> Be gentle with each other today.</p>
-<p>You have no idea how much we all hurt Lonely Voices The voice of John the Baptist is a lonely voice which many of his contemporaries ignored.</p>
-<p>There are many lonely voices in our world.</p>
-<p>Somewhere at this moment a child is crying ---crying for love or maybe simply for bread Somewhere a young person is crying—crying for a listening ear or an understanding heart.</p>
-<p>Somewhere an old person is crying—crying for a visit, or a word from his/her children.</p>
-<p>There thousands of unheard voices in our world, coming from the victims of injustice and neglect.</p>
-<p>Lord, help us to listen to these voices And above all help us to listen to your voice, whispering to us in the wilderness of our hearts, telling us that we are loved by you, and that we are to love one another. (Flor McCarthy) Christmas Craft Fair Kilmore National School Parents’ Association are holding their Christmas Craft Fair this Sunday, 6th December, in Kilmore National School from 11am to 3pm. Come along and get into the Christmas spirit.</p>
-<p>Congratulations Special congratulations go to the very well-known and respected gentleman, Barty Wright of Tullibards, who recently celebrated his 90th birthday.</p>
-<p>We wish him many more years of health and happiness.</p>
-<p>ICA News The December meeting will be held on Wednesday December 9th at 2pm. Chair Yoga will take place at 1pm. The ladies had a most enjoyable Christmas Party in Stella Maris on Wednesday last. A huge thank you to Bernie and all the staff for beautiful meal and entertainment afterwards.</p>
-<p>Thank you also to the Kilmore Scouts for making lovely Christmas presents and cards for everyone.</p>
-<p>Its a wonderful gesture which they do every Christmas.</p>
-<p>Second Sunday of Advent – 6th December 2026 Golden evening sunlight paints the sky with beauty refreshing the soul</p>
-<p>and bringing peace to the heart</p>
-<p>Reflection for 2nd week of Advent The question for each of us this week is simple: What do I need to change in my life to make a little more room for Jesus?</p>
+<p>weekly Newsletter</p>
+<p>Parish Priest: Very Rev Fr Patrick Mernagh. Mobile: <a href="tel:+353862256794" style="color:#1d4ed8;font-weight:600;">086 225 6794</a>.</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Opening hours of the parish office in Kilmore church are 10.30am to 12.30pm, Tuesday to Friday.</p>
+<p>Phone <a href="tel:+353539191830" style="color:#1d4ed8;font-weight:600;">053 919 1830</a> . Parish Website: <a href="https://www.kilmoreparish.com" target="_blank" rel="noopener noreferrer">www.kilmoreparish.com</a> for all parish information.</p>
+<p>Newsletter for the weekend of 5-6 December 2026. Reflection on the Gospel for the sec-ond Sunday of Advent The question for each of us this week is simple: What do I need to change in my life to make a lit-tle more room for Jesus?</p>
 <p>We do not need to make grand promises or achieve great things.</p>
-<p>Sometimes the most meaningful preparation begins with a small act of kindness, a sincere apology, a moment of prayer, a listening ear or a willingness to forgive.</p>
+<p>Sometimes the most mean- ingful preparation begins with a small act of kind- ness, a sincere apology, a moment of prayer, a listening ear or a willingness to forgive.</p>
 <p>Let us remember that Christmas is not just about celebrating the birth of Jesus more than two thousand years ago.</p>
-<p>It is also about welcoming him into our hearts today and allowing his presence to shape the way we live.</p>
-<p>May this Second week of Advent fill us with renewed hope and encourage us to prepare the way of the Lord, not just in words, but through our actions each day.</p>
-<p>If You Look for Me at Christmas, you won’t need a special star.</p>
-<p>I’m no longer just in Bethlehem, I’m right there where you are.</p>
-<p>You may not be aware of me amid the celebrations.</p>
-<p>You’ll have to look beyond the stores and all the decorations.</p>
-<p>But if you take a moment from your list of things to do And listen in your heart, you’ll find I’m waiting there for you.</p>
-<p>You’re the one I want to be with, you’re the reason that I came, And you’ll find me in the stillness as I’m whispering your name.</p>
-<p>Love, Jesus. Reflection Lord, I hear Christmas is coming again; help me truly to understand what Christ’s coming means.</p>
-<p>Lord, be of help to all travelling along difficult roads, all who are in difficulty, delayed, lost or abandoned.</p>
-<p>Lord, let me help those who are tired and harassed, especially after a long journey.</p>
-<p>Lord, help me to recognise you in others’ needs, especially the cold, hungry, the forsaken, the unattractive, the lonely and the forlorn.</p>
-<p>Lord, let the coming of this new day give newness of meaning and worth to my life by giving up minutes and hours to your service.</p>
-<p>Let me meet with my fellow worshippers to honour and adore you and to give joyful thanks for the unique and unexpected gift of your blessed Son.</p>
-<p>Amen. Newsletter Notes Please email notes for the newsletter to Mary before Friday noon at <a href="mailto:maryokeeffearcher@gmail.com" target="_blank" rel="noopener noreferrer">maryokeeffearcher@gmail.com</a></p>
-<p>NEWS &amp; REFLECTIONS</p>
-<p>St Peter’s Church</p>
-<p>Kilmore Quay</p>
-<p>Co Wexford</p>
-<p>V Rev Fr. Patrick Mernagh: <a href="tel:+353862256794" style="color:#1d4ed8;font-weight:600;">086 2256794</a></p>
-<hr>
-<p class="page-label">Page 18</p>
-<p>WE REMEMBER &amp; PRAY</p>
-<p>FOR</p>
-<p>KILMORE QUAY: 6pm Saturday. Dec 5th: We pray for the soul of John Moore, Kilmore Quay whose anniversary occurs now.</p>
-<p>We pray for the soul of Mag White, Kilmore Quay, whose anniversary occurs now.</p>
-<p>Dec 12th: We pray for the soul of Declan Bates, Kilmore Quay, whose 1st anniversary occurs now TOMHAGGARD:</p>
-<p>Saturday 7.30 pm. . Dec 5th: We pray for the souls of Paddy and Joan Murphy, Tenacre and the deceased members of the family.</p>
-<p>We pray for the soul of Martha Povey, (nee Casey), formerly of Genstown, who died during the week, sympathy to her family and friends.</p>
+<p>It is also about welcoming him into our hearts today and allowing his pres- ence to shape the way we live.</p>
+<p>May this Second week of Advent fill us with re- newed hope and encourage us to prepare the way of the Lord, not just in words, but through our ac- tions each day.</p>
+<p>Weekend Masses and Anniversaries</p>
+<p>Saturday: 6.00pm Kilmore Quay Dec 5th: We pray for the soul of John Moore, Kilmore Quay, whose anniversary occurs now.</p>
+<p>We pray for the soul of Mag White, Kil- more Quay, whose anniversary occurs now.</p>
+<p>Dec 12th: We pray for the soul of Declan Bates, Kilmore Quay, whose 1st anniversary occurs now.</p>
+<p>Saturday: 7.30pm Tomhaggard Dec 5th: We pray for the souls of Paddy and Joan Murphy, Tenacre, and the deceased members of the family.</p>
+<p>We pray for the soul of Martha Povey, (née Casey), formerly of Genstown, who died during the week, sympa- thy to her family and friends.</p>
 <p>Dec 12th: We pray for all the members of our community at this time, may they feel loved and cherished.</p>
-<p>KILMORE: Sunday 10am</p>
-<p>Dec 6th: We pray for the soul of Tommy Cousins, Ballask, whose 9th anniversary occurs now and we also remember his parents, Jack and Johanna Cousins, Ballyharty at this time.</p>
-<p>We pray for the soul of John Moore, Kilmore Quay whose anniversary occurs now.</p>
+<p>Sunday: 10.00am Kilmore Dec 6th: We pray for the soul of Tommy Cous- ins, Ballask, whose 9th anniversary occurs now and we also remember his parents, Jack and Johanna Cousins, Ballyharty, at this time.</p>
+<p>We pray for the soul of John Moore, Kil- more Quay, whose anniversary occurs now.</p>
 <p>We pray for the soul of Mag White, Kilmore Quay, whose anniversary occurs now.</p>
 <p>We pray for the soul of Nigel Hoddel, The Hill, whose anniversary occurs now.</p>
-<p>Dec 13th: We pray for the souls of John and Nellie Murphy, Moortown whose 23rd and 27th anniversaries occur now and we also remember the deceased members of the Murphy and Roche families at this time.</p>
+<p>Dec 13th: We pray for the souls of John and Nellie Murphy, Moortown whose 23rd and 27th anniversaries occur now and we also re- member the deceased members of the Mur-phy and Roche families at this time.</p>
 <p>We pray for the soul of Billy Lambert, Rackardstown, whose anniversary occurs now.</p>
-<p>MULRANKIN: Sunday 11.30 am</p>
-<p>Dec 6th: We pray for the souls of Mary and Joseph Murphy, The Dirr, Bridgetown, whose anniversaries occur now.</p>
-<p>We pray for the soul of Pat Hogan, Ballylibernagh, whose 25th anniversary occurs now.</p>
-<p>Dec 13th: We pray for the soul of Mary Cassidy, Bridgetown, whose 1st anniversary occurs now.</p>
-<p>We pray for the soul of Anne Sinnott, Mulrankin, whose anniversary occurs now We also remember and pray for our loved ones who have gone before us, and all those whose anniversaries occur at this time.</p>
-<p>May they all rest in peace When our earthly life is over, all that matters is the love we shared and the difference we made.</p>
-<p>There is no death, only a change of worlds.</p>
-<p>Let us look at our shortcomings and leave other people’s alone: There is no reason why we should expect everyone else to travel by our road. (Teresa of Avila).</p>
-<p>Reflection</p>
-<p>Whatever else is lost among the years; let us keep Christmas still a shining thing.</p>
-<p>Whatever doubts assail us, or what fears, let us hold close one day, remembering its poignant meaning for the hearts of all.</p>
-<p>Let us get back our childlike faith again.</p>
-<p>Requests for</p>
-<h3 class="b-head">Anniversary</h3>
-<p>Masses All requests for</p>
-<h3 class="b-head">anniversary</h3>
-<p>masses must be made to the</p>
-<h3 class="b-head">parish office</h3>
-<p>The office is open Tuesday to Friday between 10.30am and 2.30pm. We cannot accept any requests that are left on the answering machine in accordance with <a href="tel:+353539191830" style="color:#1d4ed8;font-weight:600;">053 919 1830</a> . Escape The Master became a legend in his lifetime.</p>
-<p>It was said that God once sought his advice. “I want to play a game of hide-and-seek with humankind.</p>
-<p>I’ve asked my angels what the best place is to hide in.</p>
-<p>Some say the depth of the ocean. Others the top of the highest mountain.</p>
-<p>Others still the far side of the moon or a distant star.</p>
-<p>What do you suggest?” Said the Master. “Hide in the human heart.</p>
-<p>That’s the last place they will think of” A cobbler came to Rabbi Isaac of Ger and said. “Tell me what to do about my morning prayer.</p>
-<p>My customers are poor men who have only one pair of shoes.</p>
-<p>I pick up their shoes late in the evening and work on them most of the night; at dawn there is still work to be done if the men are to have their shoes ready before they go to work.</p>
-<p>Now my question is: What should I do about my morning prayer?” “What have you been doing till now?” the Rabbi asked. “Sometimes I rush through the prayer quickly and get back to my work—but then I feet bad about it.</p>
-<p>At other times I let the hour of prayer go by Then too I feel a sense of loss and every now and then, as I raise my hammer from the shoes, I can almost hear my heart sigh. “What an unlucky man I am that I am not able to make my morning prayer.” Said the Rabbi. “If I were God I would value that more than the prayer.” (Anthony de Mello, Prayer of the Frog).</p>
+<p>Sunday: 11.30am Mulrankin Dec 6th: We pray for the souls of Mary and Jo- seph Murphy, The Dirr, Bridgetown, whose anniversaries occur now.</p>
+<p>We pray for the soul of Pat Hogan, Ballylibernagh, whose 25th an- niversary occurs now.</p>
+<p>Reader: Mary Doyle. Dec 13th: We pray for the soul of Mary Cas- sidy, Bridgetown, whose 1st anniversary oc- curs now.</p>
+<p>We pray for the soul of Anne Sinnott, Mulrankin, whose anniversary oc- curs now.</p>
+<p>Reader: Mary Kehoe.</p>
 <p>Dates for your Diary</p>
-<p>v Tuesday, 8th December: Mass in Kilmore at 6pm for the Feast of the Immaculate Conception, a Holy Day.</p>
+<p>Tuesday, 8th December: Mass in Kilmore at 6pm for the Feast of the Im- maculate Conception, a Holy Day.</p>
 <p>This celebration is for everyone in our parish community.</p>
-<p>All are warmly welcome. v Monday, 14th December: Christmas Concert with the Kilmore Community Choir in St Mary’s Church at 7pm. €10 entry.</p>
-<p>Under 18s free.</p>
+<p>All are warmly welcome. Monday, 14th December: Christmas Concert with the Kilmore Community Choir in St Mary’s Church at 7pm. €10 en-try.</p>
+<p>Under 18s free. Not to be missed.</p>
+<p>Congratulations</p>
+<p>Special congratulations go to the very well-known and respected gentleman, Barty Wright of Tul- libards, who recently celebrated his 90th birthday.</p>
+<p>We wish him many more years of health and hap- piness.</p>
+<p>Tower and Bell Restoration Appeal</p>
+<p>Together, let us give Kilmore’s much-loved church tower and bell a new lease of life for gen- erations to come.</p>
+<p>To getin- volved or ask how to donate, please contact the Kilmore Par-ish Office on <a href="tel:+353539191830" style="color:#1d4ed8;font-weight:600;">053 919 1830</a> . Thank you for your generosity and support.</p>
+<h3 class="b-head">Parish notices</h3>
+<hr>
+<p class="page-label">Page 18</p>
+<p>Parish Newsletter</p>
+<p>Our newsletter is available on the parish website at <a href="https://kilmoreparish.com/newsletter" target="_blank" rel="noopener noreferrer">https://kilmoreparish.com/newsletter</a>.</p>
+<p>Please take home a copy home to a house-bound neigh- bour so that he/she feels connected to the parish.</p>
+<p>Mass online and via the parish radio</p>
+<p>To access Mass on the parish website, go to <a href="https://www.kilmoreparish.com" target="_blank" rel="noopener noreferrer">www.kilmoreparish.com</a>.</p>
+<p>The webcam goes live 15 minutes before Mass.</p>
+<p>To access Mass on the parish radio, tune in to 103.90FM.</p>
+<p>Requests for Anniversary Masses</p>
+<p>All requests for anniversary masses must be made to the parish office.</p>
+<p>The office is open Tuesday to Friday between 10.30am and 12.30pm. We cannot accept any requests that are left on the an- swering machine in accordance with</p>
+<p>Child Protection Services</p>
+<p>To seek support or advice, or to report any con- cerns you may have with regard to child protection matters, please contact any the following parish safe-guarding officers: Paul: <a href="tel:+353877745546" style="color:#1d4ed8;font-weight:600;">087 774 5546</a> (Kil- more), Pat <a href="tel:+353872785156" style="color:#1d4ed8;font-weight:600;">087 278 5156</a> (Tomhaggard / Mulrankin area) and John <a href="tel:+353879148009" style="color:#1d4ed8;font-weight:600;">087 914 8009</a> (Kilmore Quay area).</p>
+<p>Christmas Craft Fair</p>
+<p>Kilmore Na- tional School Parents’ As- sociation are holding their Christmas Craft Fair this Sunday, 6th December, in Kilmore Na- tional School from 11am to 3pm. Come along and get into the Christmas spirit.</p>
 <p>Launch of Kilmore Parish Journal</p>
-<p>The 55th edition of Kilmore Parish Journal was launched in Stella Maris Community Centre, Kilmore Quay on Friday evening Dec. 4th 2026. The Journal is now on sale in most shops in the local area at a cost of 15 euros.</p>
-<p>It is also on sale in Wexford town. We hope you enjoy reading about the life, history and traditions in Kilmore again this year.</p>
-<p>Christmas Traditional Music Night Kilmore SCOPE is hosting a Christmas Traditional Music Night on Friday, 11th December, at The AOH Hall, Bridgetown.</p>
-<p>Doors open at 6.45pm, with music starting at 7.15pm. Funds raised on the night will be donated to Kilmore Meals on Wheels.</p>
-<p>Christmas church gate collection Members of the local Society of St Vincent de Paul are holding their annual Christmas church gate collection next weekend,</p>
+<p>The 55th edition of Kilmore Parish Journal was launched in Stella Maris Community Centre, Kil- more Quay on Friday evening Dec 4th, 2026. The Journal is now on sale in most shops in the local area at a cost of €15. It is also on sale in Wex- ford town.</p>
+<p>We hope you enjoy reading about the life, history and traditions in Kilmore again this year.</p>
+<p>ICA News</p>
+<p>The December meeting will be held on Wednesday next December 9th at 2pm. Chair Yoga will take place at 1pm. The ladies had a most enjoyable Christmas Party in Stella Maris on Wednesday last. A huge thank you to Bernie and all the staff for beauti- ful meal and entertainment afterwards.</p>
+<p>Thank you also to the Kilmore Scouts for making lovely Christmas presents and cards for everyone.</p>
+<p>Its a wonderful gesture which they do every Christ- mas.</p>
+<p>Foróige Junior Youth Club - Tasty</p>
+<p>Bakes Christmas Morning!</p>
+<p>Since establishing Kilmore Junior Foróige in September, we&#x27;ve grown to over 20 young members who are enjoying making friends, building confidence, learning new skills and getting involved in their community.</p>
+<p>Inspired by the Foróige ethos of empowering young people to reach their full potential, our members are now putting their skills into action by hosting a festive morning for the community!</p>
+<p>Join us in Kilmore Hall next Sunday, 13th December, after Mass for a morning of Christmas cheer, with: tea, coffee and delicious homemade bakes, raffle and fun competitions for the kids, Christmas crafts made by our club members for sale, and perhaps a special visit from the bigman himself!</p>
+<p>Come along, relax, enjoy a cuppa and support our fantastic young members as they bring a little ex-tra Christmas magic to Kilmore.</p>
+<p>Everyone wel- come – we look forward to seeing you there!</p>
+<p>Accommodation Wanted</p>
+<p>Quiet-going, respectful local couple (both born, raised, and working in the lo- cality) are seeking a 2- or 3-bedroom home to rent long-term in Kilmore Parish or surrounding areas.</p>
+<p>Non-smokers. Please call or text Mary on <a href="tel:+353862747270" style="color:#1d4ed8;font-weight:600;">086 274 7270</a> .</p>
+<p>Mulrankin Memory Tree</p>
+<p>It’s that time of year again when we re- member our loved ones who have passed on in the parish.</p>
+<p>From the 6th of December we will be placing the names of our loved ones on the tree.</p>
+<p>There will be a bucket in the porch of Mulrankin church for anyone that would like to donate to Meals on Wheels.</p>
+<p>Just write the names of your loved one on the paper provided and they will be laminated and placed on the tree.</p>
+<p>On Christmas morning all of the names will be prayed for by Father Mernagh.</p>
+<p>Thank you in advance for any support.</p>
+<p>Christmas Traditional Music</p>
+<p>Night</p>
+<p>Kilmore SCOPE is hosting a Christmas Traditional Music Night on Friday, 11th December, at The AOH Hall, Bridgetown.</p>
+<p>Doors open at 6.45pm, with music start- ing at 7.15pm. Funds raised on the night will be donated to Kilmore Meals on Wheels.</p>
+<p>Christmas church gate collection</p>
+<p>Members of the local Society of St Vincent de Paul are holding their annual Christmas church gate collection next weekend,</p>
 <p>Saturday 12th and</p>
 <p>Sunday 13th December. Your support in helping them to help local families in need to have a happy Christmas would be greatly appreciated.</p>
-<p>Community Lotto The numbers drawn in this week&#x27;s Lotto were5. 7. 18 28. There were 3 match 3 winners each receiving €70. There was no jackpot winner.</p>
-<p>Next week&#x27;s jackpot stands at €4,400 We can never judge the lives of others because each person knows only their own pain and renunciation.</p>
-<p>It is okay to feel you are on the right path, but it is NOT okay to think that yours is the only path.</p>
-<p>Mass for the Feast of the Immaculate Conception on</p>
-<p>Tuesday 8th at 6pm in St Marys Kilmore</p>
+<p>Community Lotto draw results</p>
+<p>The numbers drawn in this week&#x27;s Lotto were 5, 7, 18, and 28. There were three winners each receiving €70. There was no jackpot winner.</p>
+<p>Next week&#x27;s jackpot stands at €4,400.</p>
+<p>Community Connections</p>
+<p>The Bridgetown College Community Connections project that was a great success last year will commence again on</p>
+<p>Friday 20th November and run up until</p>
+<p>Friday 18th December inclusive when it will conclude with a Christmas celebration and sing along.</p>
+<p>This is an opportunity for senior mem- bers of our community to come along and get help with phones and IT, play board games, meet our new school assistance dog &quot;Jack&quot; or just simply have a cup of tea and a chat.</p>
+<p>Starts</p>
+<p>Friday 20th November 11:30-12:30pm. Please call the school at <a href="tel:+353539135257" style="color:#1d4ed8;font-weight:600;">053 913 5257</a> to reserve a place in advance. All are welcome.</p>
+<p>Development Association</p>
+<p>The Association welcomes anyone who wishes to help the community by becoming a Director of the Association.</p>
+<p>Application forms are available at re- ception at the Centre.</p>
+<p>We ask that applications are submitted by Monday evening December 21st.</p>
+<p>Community Centre Car Park</p>
+<p>We apologise for the inconvenience caused to all our patrons and groups due to ongoing work.</p>
+<p>Next newsletter</p>
+<p>Items for publication in next weekend’s ‘Community notices’ are very welcome and should be submitted before 12 noon on Friday to kilmore- <a href="mailto:newsletter@gmail.com" target="_blank" rel="noopener noreferrer">newsletter@gmail.com</a>.</p>
+<h3 class="b-head">Community notices</h3>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-new-ross" data-parish-name="New Ross"><h2 class="ocr-parish-name">New Ross</h2></header>
 <p class="page-label">Page 19</p>
 <p>SECOND SUNDAY OF ADVENT 6th December 2026 Year B</p>
-<h3 class="b-head">ENTRANCE ANTIPHON</h3>
-<p>Opeople of Zion, behold, the Lord will come to save the nations, and the Lord will make the glory of his voice heard in the joy of your heart.</p>
-<h3 class="b-head">GREETING</h3>
+<p>ENTRANCE ANTIPHON</p>
+<p>Opeople of Sion, behold, the Lord will come to save the nations, and the Lord will make the glory of his voice heard in the joy of your heart.</p>
+<p>GREETING</p>
 <p>In the name of the Father and of the Son and of the Holy Spirit. Amen. The Lord be with you. And with your spirit.</p>
-<h3 class="b-head">PENITENTIAL ACT</h3>
+<p>PENITENTIAL ACT</p>
 <p>You raise the dead to life in the Spirit: Lord, have mercy.</p>
 <p>Lord, have mercy. You bring pardon and peace to the sinner: Christ, have mercy.</p>
 <p>Christ, have mercy. You bring light to those in darkness: Lord, have mercy.</p>
 <p>Lord, have mercy. May almighty God have mercy on Amen. *(The Gloria is omitted awaiting its Christmas Proclamation.)*</p>
-<h3 class="b-head">OPENING PRAYER</h3>
+<p>OPENING PRAYER</p>
 <p>Almighty and merciful God, may no earthly undertaking hinder those who set out in haste to meet your Son, but may our learning of heavenly wisdom gain us admittance to his company.</p>
 <p>Who lives and reigns.</p>
-<h3 class="b-head">LITURGY OF THE WORD</h3>
-<p>FIRST READING Isaiah 40:1-5.9-11</p>
-<p>A reading from the prophet Isaiah&#x27;Console my people, console them,&#x27; says your God. &#x27;Speak to the heart of Jerusalem and call to her that her time of service is ended, that her sin is atoned for, that she has received from the hand of the Lord double punishment for all her crimes.</p>
+<p>LITURGY OF THE WORD</p>
+<h4 class="b-sub">FIRST READING Isaiah 40:1-5.9-11</h4>
+<p>A reading from the prophet Isaiah&#x27;Console my people, console them,&#x27; says your God. &#x27;Speak to the heart of Jerusalem and call to her that her time of service is ended, that her sin is attoned for, that she has received from the hand of the Lord double punishment for all her crimes.</p>
 <p>A voice cries, &#x27;Prepare in the wilderness a way for the Lord.</p>
 <p>Make a straight highway for our God across the desert.</p>
 <p>Let every valley be filled in, every mountain and hill be laid low, let every cliff become a plain, and the ridges a valley; then the glory of the Lord shall be revealed and all mankind shall see it; for the mouth of the Lord has spoken.</p>
@@ -1911,23 +1947,23 @@
 <p>The prize of his victory is with him, his trophies all go before him.</p>
 <p>He is like a shepherd feeding his flock, gathering lambs in his arms, holding them against his breast and leading to their rest the mother ewes The word of the Lord.</p>
 <p>Thanks be to God.</p>
-<p>RESPONSORIAL PSALM Ps. 84: 9-14</p>
-<p>R. Let us see, O Lord, your mercy and give us your saving help. 1. I will hear what the Lord God has to say, a voice that speaks of peace, peace for his people.</p>
+<h4 class="b-sub">RESPONSORIAL PSALM Ps. 84: 9-14</h4>
+<p>Let us see, O Lord, your mercy and give us your saving help.** 1. I will hear what the Lord God has to say, a voice that speaks of peace, peace for his people.</p>
 <p>His help is near for those who fear him and his glory will dwell in our land. 2. Mercy and faithfulness have met; justice and peace have embraced.</p>
 <p>Faithfulness shall spring from the earth and justice look down from heaven. 3. The Lord will make us prosper and our earth shall yield its fruit.</p>
 <p>Justice shall march before him and peace shall follow his steps.</p>
-<p>SECOND READING 2 Peter 3:8-14</p>
+<h4 class="b-sub">SECOND READING 2 Peter 3:8-14</h4>
 <p>A reading from the second letter of Peter.</p>
-<p>There is one thing, my friends, that you must never forget: that with the Lord, a day&#x27; can mean a thousand years, and a thousand years is like a day.</p>
+<p>There is one thing, my friends, that you must never forget: that with the Lord,&#x27; a day&#x27; can mean a thousand years, and a thousand years is like a day.</p>
 <p>The Lord is not being slow to carry out his promises, as anybody else might be called slow; but he is being patient with you all, wanting nobody to be lost and everybody to be brought to change his ways.</p>
 <p>The Day of the Lord will come like a thief, and then with a roar the sky will vanish, the elements will catch fire and fall apart, the earth and all that it contains will be burnt up.</p>
 <p>Since everything is coming to an end like this, you should be living holy and saintly lives while you wait and long for the Day of God to come, when the sky will dissolve in flames and the elements melt in the heat.</p>
-<p>What we are waiting for is what he promised: the new heavens and new earth, the place where righteousness will be at home.</p>
+<p>What we are waiting for is what we promised: the new heavens and new earth, the place where righteousness will be at home.</p>
 <p>So then, my friends, while you are waiting, do your best to live lives without spot or stain so that he will find you at peace.</p>
 <p>The word of the Lord. Thanks be to God.</p>
-<p>GOSPEL ACCLAMATION</p>
+<h4 class="b-sub">GOSPEL ACCLAMATION</h4>
 <p>Alleluia, alleluia! Prepare a way for the Lord, make his paths straight, and all mankind shall see the salvation of God. Alleluia!</p>
-<p>GOSPEL Mark 1:1-8</p>
+<h4 class="b-sub">GOSPEL Mark 1:1-8</h4>
 <p>A reading from the holy Gospel according to Mark.</p>
 <p>The beginning of the Good News about Jesus Christ, the Son of God.</p>
 <p>It is written in the book of the prophet Isaiah: Look, I am going to send my messenger before you; he will prepare your way.</p>
@@ -1937,11 +1973,11 @@
 <p>In the course of his preaching he said, &#x27;Someone is following me, someone who is more powerful than I am, and I am not fit to kneel down and undo the strap of his sandals.</p>
 <p>I have baptised you with water, but he will baptise you with the Holy Spirit.</p>
 <p>The Gospel of the Lord. Praise to you, Lord Jesus Christ.</p>
-<h3 class="b-head">NICENE CREED</h3>
+<p>NICENE CREED</p>
 <p>I believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible.</p>
 <p>I believe in one Lord Jesus Christ, the Only Begotten Son of God, born of the Father before all ages.</p>
 <p>God from God, Light from Light, true God from true God, begotten, not made, consubstantial with the Father; through him all things were made.</p>
-<p>For us men and for our salvation he came down from heaven, *[Allbow for following three lines: and by the Holy Spirit]* was incarnate of the Virgin Mary, and became man.</p>
+<p>For us men and for our salvation he came down from heaven, allbow for following three lines: and by the Holy Spirit was incarnate of the Virgin Mary, and became man.</p>
 <p>For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures.</p>
 <p>He ascended into heaven and is seated at the right hand of the Father.</p>
 <p>He will come again in glory to judge the living and the dead and his kingdom will have no end.</p>
@@ -1949,12 +1985,12 @@
 <p>I believe in one, holy, catholic and apostolic Church.</p>
 <p>I confess one Baptism for the forgiveness of sins and I look forward to the resurrection of the dead and the life of the world to come.</p>
 <p>Amen.</p>
-<h3 class="b-head">LITURGY OF THE EUCHARIST</h3>
+<p>LITURGY OF THE EUCHARIST</p>
 <p>Pray brothers and sisters,. May the Lord accept the sacrifice at your hands for the praise and glory of his name, for our good and the good of all his holy Church.</p>
-<h3 class="b-head">PRAYER OVER THE OFFERINGS</h3>
+<p>PRAYER OVER THE OFFERINGS</p>
 <p>Be pleased, O Lord, with our humble prayers and offerings, and, since we have no merits to plead our cause, come, we pray, to our rescue with the protection of your mercy.</p>
 <p>Through Christ our Lord.</p>
-<h3 class="b-head">EUCHARISTIC PRAYER</h3>
+<p>EUCHARISTIC PRAYER</p>
 <p>The Lord be with you. And with your spirit. Lift up your hearts. We lift them up to the Lord. Let us give thanks to the Lord our God. It is right and just.</p>
 <p>SANCTUS</p>
 <p>Holy, Holy, Holy Lord God of hosts. Heaven and earth are full of your glory.</p>
@@ -1962,22 +1998,23 @@
 <p>Hosanna in the highest.</p>
 <p>AFTER THE CONSECRATION</p>
 <p>The mystery of faith. We proclaim your Death, O Lord, and profess your Resurrection until you come again.</p>
-<h3 class="b-head">INVITATION TO HOLY COMMUNION</h3>
+<p>INVITATION TO HOLY COMMUNION</p>
 <p>Behold the Lamb of God, . Lord, I am not worthy that you should enter under my roof, but only say the word and my soul shall be healed.</p>
-<h3 class="b-head">COMMUNION ANTIPHON</h3>
-<p>Jerusalem, arise and stand up upon the heights, and behold the joy which comes to you from God.</p>
-<h3 class="b-head">PRAYER AFTER COMMUNION</h3>
+<p>COMMUNION ANTIPHON</p>
+<p>Jerusalem, arise and stand upon the heights, and behold the joy which comes to you from God.</p>
+<p>PRAYER AFTER COMMUNION</p>
 <p>Replenished by the food of spiritual nourishment, we humbly beseech you, O Lord, that, through our partaking in this mystery, you may teach us to judge wisely the things of earth and hold firm to the things of heaven.</p>
 <p>Through Christ our Lord.</p>
-<h3 class="b-head">CONCLUDING RITE</h3>
+<p>CONCLUDING RITE</p>
 <p>The Lord be with you. And with your spirit.</p>
 <p>May the blessing of almighty God, the Father, and the Son, and the Holy Spirit, come down on you and remain with you for ever.</p>
 <p>Amen. Go in peace. Thanks be to God.</p>
+<hr>
 <h3 class="b-head">Focus on Sunday</h3>
 <p>SECOND SUNDAY OF ADVENT 6th December 2026 Year B</p>
-<p>The message of repentance during this season of Advent is a call to each one of us to look deeply into our lives, to renew and deepen our relationship with God. *Prepare a way for the Lord.</p>
+<p>The message of repentance during this season of Advent is a call to each of us to look deeply into our lives, to renew and deepen our relationship with God. *Prepare a way for the Lord.</p>
 <p>He will Baptise you with the Holy Spirit.* This year the people of the United States have been celebrating the 250th anniversary of their country&#x27;s declaration of independence.</p>
-<p>In Europe and the&#x27;European&#x27; world, the second half of the 18th century was one of those moments when it appeared that, maybe, &#x27;hope and history rhyrme&#x27;. There was a sort of second Renaissance going on.</p>
+<p>In Europe and the&#x27;European&#x27; world, the second half of the 18th century was one of those moments when it appeared that, maybe, &#x27;hope and history rhyme&#x27;. There was a sort of second Renaissance going on.</p>
 <p>This time it was called the Enlightenment.</p>
 <p>Exploration was completing the mapping of the planet and science seemed destined to complete the mapping of everything else.</p>
 <p>Things didn&#x27;t work out quite as magnificently as the pioneers of life, liberty and the pursuit of happiness imagined.</p>
@@ -1990,7 +2027,7 @@
 <p>It seems more than apt, then, to use a piece of scripture that is celebrating a big roundly anniversary of its own this year, to reflect on how we often seek to reinvent ourselves and the times we live in while ignoring the deeper need for the renewal that comes out of conversion.</p>
 <p>The first thing to grasp is that time belongs to God, to whom St Peter recalls, &#x27;a thousand years are like a day&#x27;. The new heaven and the new earth, where righteousness will be at home, will come in the patience of God rather than the revolutionary fury of people who feel they have waited long enough.</p>
 <p>The anniversary of Jesus birthday, which we celebrate at Christmas, demands that we ask what it means now.</p>
-<p>If we believe in the resurrection of the body, which is what Jesus achieves at the end of what I&#x27;ll call his&#x27;early life&#x27;, how are we, part, now, of the fullness of life we believe signifies resurrection?</p>
+<p>If we believe in the resurrection of the body, which is what Jesus achieves at the end of what I&#x27;ll call his&#x27;early life&#x27;, how are we, part now, of the fullness of life we believe signifies resurrection?</p>
 <p>To build a new world is possible but only, as experience and revelation teach us, if we seek to do so in discipleship with Christ, whose new order of the ages begins in the starkest simplicity of the manger, the vulnerability of being on the run from people like Herod and the shadow of the cross.</p>
 <p>Paschal Scallon CM</p>
 <hr>
@@ -2014,34 +2051,34 @@ Parish Mobile <a href="tel:+353871212707" style="color:#1d4ed8;font-weight:600;"
 <p>Candles aid the focus of our prayer. Have you been asked by a family member or a friend to “Light a candle for me” as comfort &amp; assurance of Prayer?</p>
 <p>Available €10.00 / week. Commencing</p>
 <p>Saturday 10.00am to the following Saturday.</p>
-<p>Our Lady’s (Left): Mary O’Neill, Irishtown - Anniversary Remembrance Altar (Centre): Seanie Furlong, Ballyrue - Anniversary Remembrance St. Joseph’s (Right): Patrick Richardson, Fairgate - 60th Anniversary Remembrance Blessed Sacrament Chapel: Patrick Hamilton, PondĮelds - Anniversary Remembrance</p>
+<p>Our Lady’s (Left): Mary O’Neill, Irishtown - Anniversary Remembrance Altar (Centre): Seanie Furlong, Ballyrue - Anniversary Remembrance St. Joseph’s (Right): Patrick Richardson, Fairgate - 60th Anniversary Remembrance Blessed Sacrament Chapel: Patrick Hamilton, Pondfields - Anniversary Remembrance</p>
 <h3 class="b-head">RECENTLY DECEASED</h3>
 <p>We remember &amp; pray of the souls of - Norann Doyle (nee Walsh), Brooklawn &amp; Dungarvan, Waterford) Carmel Dunne, Whitechurch &amp; Michael (Mick) Cleary, Ard Na Greine, who have passed away recently.</p>
 <p>May they rest in peace.</p>
 <p>ANNIVERSARY PRAYERS:</p>
-<p>We remember &amp; pray for the souls of - Mary CaulĮeld (36th Anniversary), Charleton Hill, Anita Bolger (2nd Anniversary), Ard Na Greine, Jeremiah O’Rourke (20th Anniversary), Ballyrue, Jim &amp; Mollie Dunne, Carlow, Dolores Sutton, Southknock, Godfrey Hill, Butlersland, Josie Goggins, The Maudlins, Patrick, John &amp; all deceased members of the McCarthy family, Ryleen, James, Mary Whelan &amp; all deceased family members, Ryleen, Jack Shannon, Henry Street &amp; Detta Wlson, Robert Street, whose anniversaries occur around this time. *Should you wish to have a loved one included in this section, please contact the Parish Oĸce with the details by the previous Wednesday before 2.00pm.</p>
+<p>We remember &amp; pray for the souls of - Mary Caulfield (36th Anniversary), Charleton Hill, Anita Bolger (2nd Anniversary), Ard Na Greine, Jeremiah O’Rourke (20th Anniversary), Ballyrue, Jim &amp; Mollie Dunne, Carlow, Dolores Sutton, Southknock, Godfrey Hill, Butlersland, Josie Goggins, The Maudlins, Patrick, John &amp; all deceased members of the McCarthy family, Ryleen, James, Mary Whelan &amp; all deceased family members, Ryleen, Jack Shannon, Henry Street &amp; Detta Wlson, Robert Street, whose anniversaries occur around this time. *Should you wish to have a loved one included in this section, please contact the Parish Office with the details by the previous Wednesday before 2.00pm.</p>
 <p>PRAYER FOR</p>
 <p>VOCATIONS: “God our Father, we trust in your loving kindness.</p>
 <p>Bless our Diocese of Ferns with many priestly and religious vocations.</p>
 <p>Give the men and women you call the light to understand your gift and the love to follow in the footsteps of your Son.</p>
-<p>Amen”. To Įnd out more about a vocation to the priesthood please contact: Fr. Roger O’Neill - Vocations Director,</p>
+<p>Amen”. To find out more about a vocation to the priesthood please contact: Fr. Roger O’Neill - Vocations Director,</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:vocations@ferns.ie" target="_blank" rel="noopener noreferrer">vocations@ferns.ie</a> Please call into the Sacristy BEFORE Mass to remind the celebrant of the Intention. Date Time</p>
-<p>Sat 5th Dec 5.00pm Michael Murphy, PondĮelds 1st Anniversary</p>
+<p>Sat 5th Dec 5.00pm Michael Murphy, Pondfields 1st Anniversary</p>
 <p>Sunday 6th December 8.00am Special Intention 10.00am Anita Bolger, Ard Na Greine Eoghan Brennan, Tower Grove 2nd Anniversary 7th Anniversary Children’s Sunday School in the Sacristy during 10.00am Mass 12.00 Noon Bridget Goggins (nee Connors), Stable Doors, The Maudlins</p>
 <h3 class="b-head">Months Mind</h3>
 <p>2nd Sunday of Advent we light the Candle of PEACE SVP Annual Church Gate Collections takes place. Please donate generously</p>
 <p>Monday 7th December 8.00am Morning Prayer &amp; Communion Service 9.30am Rosary is recited every morning in the Parish Church from Monday to Saturday, however on the 1st Saturday of the month the Novena to Our Lady of Fatima is held 9.15am. 10.00am James &amp; Catherine Murphy, Ballyrue</p>
 <h3 class="b-head">Anniversaries</h3>
-<p>5.00pm Jack Richardson, PondĮelds &amp; his son; Danny</p>
+<p>5.00pm Jack Richardson, Pondfields &amp; his son; Danny</p>
 <h3 class="b-head">Anniversaries</h3>
 <p>Tuesday 8th December 8.00am Jeremiah O’Rourke, Ballyrue</p>
 <h3 class="b-head">Anniversary</h3>
 <p>10.00am Mary O’Neill, Irishtown</p>
 <h3 class="b-head">Anniversary</h3>
-<p>NO Adoration takes place &amp; Parish Oĸce is closed due to the Holy Day 1.05pm Seanie Furlong, Ballyrue</p>
+<p>NO Adoration takes place &amp; Parish Office is closed due to the Holy Day 1.05pm Seanie Furlong, Ballyrue</p>
 <h3 class="b-head">Anniversary</h3>
-<p>Wednesday 9th December 8.00am Morning Prayer &amp; Communion Service 10.00am People of the Parish &amp; Parish Mass Association Patrick Hamilton, PonĮelds Remembrance</p>
+<p>Wednesday 9th December 8.00am Morning Prayer &amp; Communion Service 10.00am People of the Parish &amp; Parish Mass Association Patrick Hamilton, Ponfields Remembrance</p>
 <h3 class="b-head">Anniversary</h3>
 <p>Thursday 10th Dec 8.00am Nancy Martin, Town Wall Birthday Remembrance 10.00am Patrick Richardson, Fairgate 60th Anniversary Church Cleaning takes place every second Thursday after 10.00am Mass 3.00pm Divine Mercy Holy Hour for Vocations &amp; Religious life in The Blessed Sacrament Chapel</p>
 <p>Friday 11th December 8.00am Morning Prayer &amp; Communion Service 10.00am Elizabeth &amp; John Cooney, Robert Street</p>
@@ -2049,7 +2086,7 @@ Parish Mobile <a href="tel:+353871212707" style="color:#1d4ed8;font-weight:600;"
 <p>Saturday 12th December 8.00am Morning Prayer &amp; Communion Service 5.00pm Rosie Moran, Waterford &amp; Robert Rochford, Upper William Street 1st Anniversaries</p>
 <p>Sunday 13th December 8.00am Phil &amp; Helen O’Kennedy, Marymount, their parents; Gus &amp; Eileen O’Kennedy, John &amp; Margaret Dillon Remembrance 10.00am John Joe &amp; Marcella Meehan, Charleton Hill 24th Anniversaries Children’s Sunday School in the Sacristy during 10.00am Mass 12.00 Noon Mary Merrigan (nee Mackey), The Bullawn</p>
 <h3 class="b-head">Months Mind</h3>
-<p>3rd Sunday of Advent we light the Candle of JOY Bambellini Sunday is a beloved Advent tradition in the Catholic Church where children and families bring the Baby Jesus Įgurine (bambinelli) from their home nativity sets to be blessed at all masses.</p>
+<p>3rd Sunday of Advent we light the Candle of JOY Bambellini Sunday is a beloved Advent tradition in the Catholic Church where children and families bring the Baby Jesus figurine (bambinelli) from their home nativity sets to be blessed at all masses.</p>
 <p>ALL DAY PARKING</p>
 <p>GATE CLOSES 6.00PM EVERY</p>
 <p>EVENING. CHURCH GROUNDS</p>
@@ -2070,20 +2107,21 @@ Parish Mobile <a href="tel:+353871212707" style="color:#1d4ed8;font-weight:600;"
 <p>No. Envelopes &amp; 2nd Collection combined). Should you wish to become a regular Parish Contributor, please contact the</p>
 <h3 class="b-head">Parish Office</h3>
 <p>. We can also accept donations over the telephone.</p>
-<p>Please ring the Parish Oĸce. Thank you for the support.</p>
+<p>Please ring the Parish Office. Thank you for the support.</p>
 <p>Please make all cheques payable to St. Mary &amp; St. Michael Parish Church New Ross.</p>
 <p>Advent 2 - PEACE (6th December) Last Sunday we lit the candle of Hope, remembering the hope which comes in Christ. Today we light the second candle of Advent, the candle of PEACE. God has a peaceful dream for the world, and we dream it too.</p>
 <p>We dream of a peaceful world full of wolves, leopards and lions eating, sleeping and dancing with lambs, kids and calves.</p>
 <p>We dream of a peaceful world where nations come together, where war is a memory, and we eat at one table.</p>
-<p>We light this candle in Peace. ( Light Candle) On this day, we remember to look forward in hope for the coming of Christ. ‘Bambinelli Sunday’ - 13th December ‘Bambinelli Sunday’ is a beautiful Advent tradition celebrated on the ‘Third Sunday of Advent, Gaudete Sunday’. The word ‘Bambinelli’ refers to the little Įgure of the Infant Jesus from the family Nativity scene.</p>
-<p>The tradition began in Rome, where children brought their Baby Jesus Įgures to St Peter’s Square to be blessed.</p>
+<p>We light this candle in Peace. ( Light Candle) On this day, we remember to look forward in hope for the coming of Christ. ‘Bambinelli Sunday’ - 13th December ‘Bambinelli Sunday’ is a beautiful Advent tradition celebrated on the ‘Third Sunday of Advent, Gaudete Sunday’. The word ‘Bambinelli’ refers to the little figure of the Infant Jesus from the family Nativity scene.</p>
+<p>The tradition began in Rome, where children brought their Baby Jesus figures to St Peter’s Square to be blessed.</p>
 <p>It is now celebrated in parishes around the world.</p>
 <p>The blessing reminds us that ‘Jesus is the greatest gift of Christmas’ and helps us prepare our hearts and homes for His coming.</p>
-<p>How to participate: Families and individuals are invited to bring the ‘Baby Jesus Įgure from their home crib’ to Mass on Bambinelli Sunday.</p>
-<p>The Įgure can be carried by a child or any member of the family and will be blessed during the celebration. after the blessing, a lovely tradition is to ‘wrap the Bambinelli and place it under the Christmas tree’. On Christmas Day, the family can unwrap it and place the Infant Jesus in the manger.</p>
+<p>How to participate: Families and individuals are invited to bring the ‘Baby Jesus figure from their home crib’ to Mass on Bambinelli Sunday.</p>
+<p>The figure can be carried by a child or any member of the family and will be blessed during the celebration.</p>
+<p>After the blessing, a lovely tradition is to ‘wrap the Bambinelli and place it under the Christmas tree’. On Christmas Day, the family can unwrap it and place the Infant Jesus in the manger.</p>
 <p>In this way, the placing of Jesus in the crib becomes a special family moment and a reminder that ‘Christ is the true gift of Christmas’. Everyone is welcome to take part — children, families and adults alike.</p>
-<p>If you have a family crib, simply bring the Baby Jesus Įgure with you to Mass at 5pm Saturday (parish church), 8am Sunday (Carmelites) or 10am and Noon at the Parish Church.</p>
-<p>A small blessed decoration will be given to all participants to hang on Christmas trees at home this Christmas. ‘Bambinelli Sunday’ is particularly Įƫng for our parish community in New Ross as we prepare together, in faith and joy, for the celebration of Christmas.</p>
+<p>If you have a family crib, simply bring the Baby Jesus figure with you to Mass at 5pm Saturday (parish church), 8am Sunday (Carmelites) or 10am and Noon at the Parish Church.</p>
+<p>A small blessed decoration will be given to all participants to hang on Christmas trees at home this Christmas. ‘Bambinelli Sunday’ is particularly fitting for our parish community in New Ross as we prepare together, in faith and joy, for the celebration of Christmas.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-wexford" data-parish-name="Wexford"><h2 class="ocr-parish-name">Wexford</h2><p class="ocr-parish-date">06/12/2026</p></header>
 <p class="page-label">Page 21</p>
@@ -2117,24 +2155,16 @@ Parish Mobile <a href="tel:+353871212707" style="color:#1d4ed8;font-weight:600;"
 <p>The word of the Lord. Thanks be to God. RESPONSORIAL PSALM Ps84:9-14. R.v.8 R. Let us see, O Lord, your mercy and give us your saving help. 1. I will hear what the Lord God has to say, a voice that speaks of peace, peace for his people, His help is near for those who fear him and his glory will dwell in our land. (R) 2. Mercy and faithfulness have met; justice and peace have embraced.</p>
 <p>Faithfulness shall spring from the earth and justice look down from heaven. (R) 3. The Lord will make us prosper and our earth shall yield its fruit.</p>
 <p>Justice shall march before him and peace shall follow his steps. (R)</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
-      <h2 class="section-heading">FERNS Parishes with Working Bulletin Links</h2>
+      <h2 class="section-heading">FERNS parishes: newsletter links</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="adamstown"><a class="parish-link" href="https://ferns.ie/adamstown/" target="_blank" rel="noopener noreferrer">Adamstown</a></li><li class="parish-item" data-name="annacurra"><a class="parish-link" href="https://ferns.ie/annacurra/" target="_blank" rel="noopener noreferrer">Annacurra</a></li><li class="parish-item" data-name="ballindaggin"><a class="parish-link" href="https://ferns.ie/church-st-john-the-baptist-mass-times-vigil-7-pm-winter-7-30pm-summer-sunday-8-11-am-daily-9-30-am/" target="_blank" rel="noopener noreferrer">Ballindaggin</a></li><li class="parish-item" data-name="ballycullane"><a class="parish-link" href="https://ferns.ie/ballycullane/" target="_blank" rel="noopener noreferrer">Ballycullane</a></li><li class="parish-item" data-name="ballygarrett"><a class="parish-link" href="https://ferns.ie/ballygarrett/" target="_blank" rel="noopener noreferrer">Ballygarrett</a></li><li class="parish-item" data-name="ballymore/mayglass"><a class="parish-link" href="https://ferns.ie/ballymoremayglass/" target="_blank" rel="noopener noreferrer">Ballymore/Mayglass</a></li><li class="parish-item" data-name="blackwater"><a class="parish-link" href="https://ferns.ie/blackwater/" target="_blank" rel="noopener noreferrer">Blackwater</a></li><li class="parish-item" data-name="bree"><a class="parish-link" href="https://ferns.ie/bree/" target="_blank" rel="noopener noreferrer">Bree</a></li><li class="parish-item" data-name="bunclody"><a class="parish-link" href="https://ferns.ie/bunclody/" target="_blank" rel="noopener noreferrer">Bunclody</a></li><li class="parish-item" data-name="camolin"><a class="parish-link" href="https://ferns.ie/camolin/" target="_blank" rel="noopener noreferrer">Camolin</a></li><li class="parish-item" data-name="carnew/tomacork"><a class="parish-link" href="https://ferns.ie/carnew/" target="_blank" rel="noopener noreferrer">Carnew/Tomacork</a></li><li class="parish-item" data-name="carrig-on-bannow"><a class="parish-link" href="https://ferns.ie/bannow/" target="_blank" rel="noopener noreferrer">Carrig-on-Bannow</a></li><li class="parish-item" data-name="castlebridge"><a class="parish-link" href="https://ferns.ie/castlebridge/" target="_blank" rel="noopener noreferrer">Castlebridge</a></li><li class="parish-item" data-name="clonard"><a class="parish-link" href="https://ferns.ie/clonard/" target="_blank" rel="noopener noreferrer">Clonard</a></li><li class="parish-item" data-name="clongeen"><a class="parish-link" href="https://ferns.ie/clongeen/" target="_blank" rel="noopener noreferrer">Clongeen</a></li><li class="parish-item" data-name="cloughbawn"><a class="parish-link" href="https://ferns.ie/cloughbawn/" target="_blank" rel="noopener noreferrer">Cloughbawn</a></li><li class="parish-item" data-name="craanford"><a class="parish-link" href="https://ferns.ie/craanford/" target="_blank" rel="noopener noreferrer">Craanford</a></li><li class="parish-item" data-name="crossabeg"><a class="parish-link" href="https://ferns.ie/crossabeg/" target="_blank" rel="noopener noreferrer">Crossabeg</a></li><li class="parish-item" data-name="cushinstown"><a class="parish-link" href="https://ferns.ie/cushinstown-parish/" target="_blank" rel="noopener noreferrer">Cushinstown</a></li><li class="parish-item" data-name="davidstown"><a class="parish-link" href="https://ferns.ie/davidstown/" target="_blank" rel="noopener noreferrer">Davidstown</a></li><li class="parish-item" data-name="duncannon"><a class="parish-link" href="https://ferns.ie/duncannon/" target="_blank" rel="noopener noreferrer">Duncannon</a></li><li class="parish-item" data-name="enniscorthy st aidans"><a class="parish-link" href="https://ferns.ie/enniscorthy-st-aidans/" target="_blank" rel="noopener noreferrer">Enniscorthy St Aidans</a></li><li class="parish-item" data-name="enniscorthy st senan&#x27;s"><a class="parish-link" href="https://ferns.ie/enniscorthy-st-senans/" target="_blank" rel="noopener noreferrer">Enniscorthy St Senan&#x27;s</a></li><li class="parish-item" data-name="ferns"><a class="parish-link" href="https://fernsparish.ie/parish-newsletter/" target="_blank" rel="noopener noreferrer">Ferns</a></li><li class="parish-item" data-name="glynn"><a class="parish-link" href="https://ferns.ie/glynn/" target="_blank" rel="noopener noreferrer">Glynn</a></li><li class="parish-item" data-name="gorey"><a class="parish-link" href="https://www.stmichaelsgorey.ie/about-our-parish/st-michaels-newsletter" target="_blank" rel="noopener noreferrer">Gorey</a></li><li class="parish-item" data-name="horeswood"><a class="parish-link" href="https://ferns.ie/horeswood/" target="_blank" rel="noopener noreferrer">Horeswood</a></li><li class="parish-item" data-name="kilanerin"><a class="parish-link" href="https://ferns.ie/kilanerin/" target="_blank" rel="noopener noreferrer">Kilanerin</a></li><li class="parish-item" data-name="kilaveney"><a class="parish-link" href="https://ferns.ie/kilaveney/" target="_blank" rel="noopener noreferrer">Kilaveney</a></li><li class="parish-item" data-name="kilmore"><a class="parish-link" href="https://kilmoreparish.com/newsletter" target="_blank" rel="noopener noreferrer">Kilmore</a></li><li class="parish-item" data-name="kilmuckridge"><a class="parish-link" href="https://ferns.ie/kilmuckridge/" target="_blank" rel="noopener noreferrer">Kilmuckridge</a></li><li class="parish-item" data-name="kilrane &amp; rosslare harbour"><a class="parish-link" href="https://ferns.ie/kilrane/" target="_blank" rel="noopener noreferrer">Kilrane &amp; Rosslare Harbour</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="https://ferns.ie/kilrush/" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="marshalstown"><a class="parish-link" href="https://ferns.ie/marshalstown/" target="_blank" rel="noopener noreferrer">Marshalstown</a></li><li class="parish-item" data-name="monageer"><a class="parish-link" href="https://ferns.ie/monageer/" target="_blank" rel="noopener noreferrer">Monageer</a></li><li class="parish-item" data-name="new ross"><a class="parish-link" href="https://newrossparish.ie/" target="_blank" rel="noopener noreferrer">New Ross</a></li><li class="parish-item" data-name="newbawn"><a class="parish-link" href="https://ferns.ie/newbawn/" target="_blank" rel="noopener noreferrer">Newbawn</a></li><li class="parish-item" data-name="oulart"><a class="parish-link" href="https://ferns.ie/oulart/" target="_blank" rel="noopener noreferrer">Oulart</a></li><li class="parish-item" data-name="our lady&#x27;s island"><a class="parish-link" href="https://ferns.ie/our-ladys-island/" target="_blank" rel="noopener noreferrer">Our Lady&#x27;s Island</a></li><li class="parish-item" data-name="oylegate"><a class="parish-link" href="https://ferns.ie/oylegate/" target="_blank" rel="noopener noreferrer">Oylegate</a></li><li class="parish-item" data-name="piercestown"><a class="parish-link" href="https://ferns.ie/piercestown/" target="_blank" rel="noopener noreferrer">Piercestown</a></li><li class="parish-item" data-name="ramsgrange"><a class="parish-link" href="https://ferns.ie/ramsgrange/" target="_blank" rel="noopener noreferrer">Ramsgrange</a></li><li class="parish-item" data-name="rathangan"><a class="parish-link" href="https://ferns.ie/rathangan/" target="_blank" rel="noopener noreferrer">Rathangan</a></li><li class="parish-item" data-name="rathnure"><a class="parish-link" href="https://ferns.ie/rathnure/" target="_blank" rel="noopener noreferrer">Rathnure</a></li><li class="parish-item" data-name="riverchapel"><a class="parish-link" href="https://ferns.ie/riverchapel/" target="_blank" rel="noopener noreferrer">Riverchapel</a></li><li class="parish-item" data-name="taghmon"><a class="parish-link" href="https://ferns.ie/taghmon/" target="_blank" rel="noopener noreferrer">Taghmon</a></li><li class="parish-item" data-name="tagoat"><a class="parish-link" href="https://ferns.ie/tagoat/" target="_blank" rel="noopener noreferrer">Tagoat</a></li><li class="parish-item" data-name="templetown"><a class="parish-link" href="https://ferns.ie/templetown/" target="_blank" rel="noopener noreferrer">Templetown</a></li><li class="parish-item" data-name="wexford"><a class="parish-link" href="https://wexfordparish.com/" target="_blank" rel="noopener noreferrer">Wexford</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -2685,6 +2715,7 @@ Parish Mobile <a href="tel:+353871212707" style="color:#1d4ed8;font-weight:600;"
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

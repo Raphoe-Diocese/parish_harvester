@@ -48,6 +48,11 @@
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
     /* Hero photo behind the page title (diocese cathedral or parish church). */
     html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
     .header.has-hero {
       margin-left: calc(50% - 50vw);
       margin-right: calc(50% - 50vw);
@@ -886,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -984,25 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe Diocese bulletin</a>
+    
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg');background-position:center;">
+      <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe newsletters</a>
       <p class="diocese-label">RAPHOE</p>
       <h1>Falcarragh Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Falcarragh.</p>
       
-      <p class="meta">Bulletin for Falcarragh. Part of the Raphoe Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="naomhfionan.pdf" download="naomhfionan.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Falcarragh. Also in the Raphoe Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="naomhfionan.pdf" download="naomhfionan.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="naomhfionan.pdf" title="Falcarragh bulletin PDF"></iframe>
@@ -1020,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1052,7 +1049,7 @@
 <h4 class="b-sub">Facebook</h4>
 <p>@falcarraghparish Fr. John Boyce P.P.</p>
 <p>Parochial House, Falcarragh, Co. Donegal. F92 N6Y9. <a href="tel:+353749135196" style="color:#1d4ed8;font-weight:600;">074 91 35196</a></p>
-<p>I Įonannewsletter@gmail.com Please scan the QR code below to donate to either Falcarragh Church or Graveyard Collection</p>
+<p>I <a href="mailto:fionannewsletter@gmail.com" target="_blank" rel="noopener noreferrer">fionannewsletter@gmail.com</a> Please scan the QR code below to donate to either Falcarragh Church or Graveyard Collection</p>
 <h3 class="b-head">Church Collection</h3>
 <p>Graveyard Collection</p>
 <h3 class="b-head">Mass Times and Intentions for the Week</h3>
@@ -1083,7 +1080,7 @@
 <p>6:15pm—6:45pm</p>
 <p>Saturdays</p>
 <h3 class="b-head">Eucharistic Adoration</h3>
-<p>Wednesday: Holy Hour: 8– 9 pm Thursday: 10:00am – 9:00pm. Thursday adoration includes the Divine Mercy 5:30pm and concludes with Rosary 8:30pm All Masses are available live on: <a href="https://www.naomhĮonan.com" target="_blank" rel="noopener noreferrer">www.naomhĮonan.com</a> &amp; Parish Radio 106.5 FM</p>
+<p>Wednesday: Holy Hour: 8– 9 pm Thursday: 10:00am – 9:00pm. Thursday adoration includes the Divine Mercy 5:30pm and concludes with Rosary 8:30pm All Masses are available live on: <a href="https://www.naomhfionan.com" target="_blank" rel="noopener noreferrer">www.naomhfionan.com</a> &amp; Parish Radio 106.5 FM</p>
 <p>Reflection</p>
 <p>Today is the second Sunday of Advent. As a family of God’s people, we continue to move in the hope of receiving the fulfilment of God’s promise through our ancestors in faith.</p>
 <p>Hence, this Sunday, the Church reminds us that while we are sustained by the great hope of the Lord’s coming, we have to heed the voice of the one crying out in the wilderness: “Prepare the way of the Lord, make his path straight.” One thing is common to the readings of this Sunday.</p>
@@ -1125,19 +1122,19 @@
 <p>Saturday 7:00pm Cathal Gallagher</p>
 <p>Sunday 9:00am Máire Nic Gairbhe Uí Bhaoill 10:30am Christopher Smyth Ministers of Holy Communion:</p>
 <p>Saturday 7:00pm William Boyle and Cathal Gallagher</p>
-<p>Sunday 10:30am Kathleen Coyle and Joe McClafferty If you are unable to cover your speciÞed Mass, please make arrangements for a replacement minister.</p>
+<p>Sunday 10:30am Kathleen Coyle and Joe McClafferty If you are unable to cover your specified Mass, please make arrangements for a replacement minister.</p>
 <p>Church Envelopes The Church Envelopes are being prepared.</p>
 <p>If you don’t already have a box, or are new to the Parish, please ask for one.</p>
-<p>In these Þnancially challenging times your support is urgently needed.</p>
+<p>In these financially challenging times your support is urgently needed.</p>
 <p>Distribution of Parish Envelopes The envelopes can be collected in the Parochial House from Thursday onwards.</p>
 <p>We would appreciate if the usual people would distribute them.</p>
 <p>Thank you for your help in the past. Signed Christmas Mass Cards If you wish to send a Mass card to someone for Christmas, signed Christmas Mass Bouquets are available from the Parochial House.</p>
-<p>Bambinelli Sunday (Baby Jesus Sunday) Many homes have cribs as part of our Christmas decorations to remind us of the central meaning of Christmas, the birth of Christ. If you would like to have the Baby Jesus Þgure from your crib blessed for Christmas this year, I will bless them at all Masses on 12th/13th December.</p>
+<p>Bambinelli Sunday (Baby Jesus Sunday) Many homes have cribs as part of our Christmas decorations to remind us of the central meaning of Christmas, the birth of Christ. If you would like to have the Baby Jesus figure from your crib blessed for Christmas this year, I will bless them at all Masses on 12th/13th December.</p>
 <p>Feast of the Immaculate Conception Tuesday is the Feast of the Immaculate Conception.</p>
 <p>Miraculous Medals are available in the Church porches.</p>
 <p>Please help yourself. Knock Night Vigil 7th December 2026 Bus leaving Falcarragh 4pm. Allso pick up at Dunfanaghy, Creeslough and Letterkenny To book Call Noirin <a href="tel:+353872447152" style="color:#1d4ed8;font-weight:600;">087 2447152</a> . Falcarragh Folk Choir are celebrating 30 years of making music in Teach Phobail Naomh Fionán.</p>
 <p>We always welcome new musicians and singers.</p>
-<p>If you are interested in joining us, Þnd out about practice times and performances by getting in touch with Bernie on <a href="tel:+353868454957" style="color:#1d4ed8;font-weight:600;">086 845 4957</a> . Beidh fáilte romhat!</p>
+<p>If you are interested in joining us, find out about practice times and performances by getting in touch with Bernie on <a href="tel:+353868454957" style="color:#1d4ed8;font-weight:600;">086 845 4957</a> . Beidh fáilte romhat!</p>
 <p>Service of Remembrance 2026 Our annual Service of Remembrance for bereaved parents and their families will be held on Tuesday, December 8th at 8pm in Teach Pobail Cholmcille, Cnocfola, F92X348. All are welcome.</p>
 <p>For more information, please contact Sadie-Marie at <a href="tel:+353876625280" style="color:#1d4ed8;font-weight:600;">0876625280</a> or Olive at <a href="tel:+353749135305" style="color:#1d4ed8;font-weight:600;">0749135305</a> .</p>
 <p>CURSILLO</p>
@@ -1164,14 +1161,14 @@
 <p>We are looking into some new classes for the new year.</p>
 <p>If you have any suggestions please get in touch.</p>
 <p>Dates for Diary 2027 First Holy Communion:</p>
-<p>Saturday 1st May 12:00 noon ConÞrmation:</p>
+<p>Saturday 1st May 12:00 noon Confirmation:</p>
 <p>Sunday 14th February 11:00am Graveyard Sunday:</p>
 <p>Sunday 1st August 1:00pm</p>
 <p>Fógraí</p>
 <p>St. Vincent de Paul: Local number: <a href="tel:+353871443464" style="color:#1d4ed8;font-weight:600;">087 1443464</a></p>
 <p>Cloughaneely Food Bank: <a href="tel:+353857560177" style="color:#1d4ed8;font-weight:600;">085 7560177</a></p>
 <p>MABS Gweedore: 0818 072650</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1180,15 +1177,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="drumholm (ballintra)"><a class="parish-link" href="drumholm-parish.html" target="_blank" rel="noopener noreferrer">Drumholm (Ballintra)</a></li><li class="parish-item" data-name="gartan/termon (kilmacrenan)"><a class="parish-link" href="drive-1kna8f6t54.html" target="_blank" rel="noopener noreferrer">Gartan/Termon (Kilmacrenan)</a></li><li class="parish-item" data-name="glencolmcille (carrick &amp; meenaneary)"><a class="parish-link" href="glencolmcille.html" target="_blank" rel="noopener noreferrer">Glencolmcille (Carrick &amp; Meenaneary)</a></li><li class="parish-item" data-name="glenfin"><a class="parish-link" href="glenfin-parish.html" target="_blank" rel="noopener noreferrer">Glenfin</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford kilkeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford Kilkeel</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already

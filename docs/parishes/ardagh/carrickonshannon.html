@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/ardagh/index.html" target="_blank" rel="noopener noreferrer">← Back to Ardagh and Clonmacnoise Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/St_Mel%27s_Cathedral%2C_Longford_%2816168208807%29.jpg/1280px-St_Mel%27s_Cathedral%2C_Longford_%2816168208807%29.jpg');background-position:center 45%;">
+      <a class="back-link" href="../../dioceses/ardagh/index.html" target="_blank" rel="noopener noreferrer">← Back to Ardagh and Clonmacnoise newsletters</a>
       <p class="diocese-label">ARDAGH AND CLONMACNOISE</p>
       <h1>Carrick-on-Shannon (Kiltoghert) Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Carrick-on-Shannon (Kiltoghert).</p>
       
-      <p class="meta">Bulletin for Carrick-on-Shannon (Kiltoghert). Part of the Ardagh and Clonmacnoise Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="carrickonshannon.pdf" download="carrickonshannon.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Carrick-on-Shannon (Kiltoghert). Also in the Ardagh and Clonmacnoise Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="carrickonshannon.pdf" download="carrickonshannon.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="carrickonshannon.pdf" title="Carrick-on-Shannon (Kiltoghert) bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1015,56 +1046,43 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-carrick-on-shannon-kiltoghert" data-parish-name="Carrick-on-Shannon (Kiltoghert)"><h2 class="ocr-parish-name">Carrick-on-Shannon (Kiltoghert)</h2></header>
 <p class="page-label">Page 1</p>
-<p>PRIEST ON DUTY: FR. MARK BENNETT C.C. <a href="tel:+353719620118" style="color:#1d4ed8;font-weight:600;">071-9620118</a> 1st SUNDAY OF ADVENT JAMESTOWN Vigil 7pm: ST. MARY’S Sat Vigil 8pm: Joe Ganley (2nd Anniv) Sunday 9am: Cornelius &amp; Ann Marie Evans (Anniv) 12noon: John Joe, Mai &amp; Liam Butler (Anniv) LEITRIM 10.15am: Children’s Mass GOWEL 10.15am: John &amp; Bridie Guckian (Anniv) MASSES FROM</p>
-<p>MONDAY 30th NOV- TO</p>
-<p>SATURDAY 5th DECEMBER Monday 8pm: Padre Pio Tuesday 10am: Janusz Jedruczek Wednesday 10am: Thursday 10am: Thomas, Kathleen &amp; Mary Keaney (Anniv) Friday 8pm: Helen Gilligan (1st Anniv) &amp; her husband Billy (16th Anniv) Saturday 10am: Sean &amp; Shane Matthews (Anniv) LEITRIM Tuesday 8pm: Henry &amp; Elizabeth Molloy (Anniv)</p>
-<p>FIRST FRIDAY 10am:</p>
-<p>GOWEL Friday 7pm: Paddy &amp; Teresa Mollohan (Anniv) MASSES FOR</p>
-<p>SATURDAY 5th &amp;</p>
-<p>SUNDAY 6th DECEMBER JAMESTOWN Sat Vigil 7pm Pakie &amp; Babby Lavin (Anniv) ST. MARY’S Sat Vigil 8pm: Brendan McLoughlin (Anniv) Sunday 9am: James &amp; Elizabeth Guckian &amp; their daughters Lily, Kathy &amp; Frances &amp; their son Jim 12noon: John Connon (1st Anniv) LEITRIM 10.15am: Peggy &amp; Sean Whitney (Anniv) GOWEL 10.15am: Laurence &amp; Una Guckian &amp; their son Tom</p>
+<p>KILTOGHERT PARISH</p>
+<p>(071) 962 0118 <a href="mailto:parishkiltoghert@gmail.com" target="_blank" rel="noopener noreferrer">parishkiltoghert@gmail.com</a></p>
+<p>OFFICE HOURS:</p>
+<p>Mon, Tues, Thurs: 2.pm-5.pm Wed &amp; Fri: 10.30am-5.pm Closed Sat, Sun, &amp; Bank Holidays PRIEST ON DUTY: FR. FRANK GARVEY P.P. <a href="tel:+353719620118" style="color:#1d4ed8;font-weight:600;">071-9620118</a> 2nd SUNDAY OF ADVENT JAMESTOWN Vigil 7pm: Pakie &amp; Babby Lavin (Anniv) ST. MARY’S Sat Vigil 8pm: Brendan McLoughlin (Anniv) Sunday 9am: James &amp; Elizabeth Guckian &amp; their daughters Lily, Kathy &amp; Frances &amp; their son Jim (Anniv) 12noon: John Connon (1st Anniv) LEITRIM 10.15am: Peggy &amp; Sean Whitney (Anniv) GOWEL 10.15am: Laurence &amp; Una Guckian &amp; their son Tom</p>
+<p>MASSES FOR IMMACULATE CONCEPTION</p>
+<p>ST MARY’S</p>
+<p>Monday Vigil 8pm: Eamon Taylor (Anniv) Tuesday 12noon: Kathleen &amp; Willie Moran &amp; brothers John &amp; Joe</p>
+<p>GOWEL 10. 15</p>
+<p>am: LEITRIM 8pm: Frank Corcoran (Anniv)</p>
+<p>MASSES FROM WEDNESDAY 9th—SATURDAY 12th DECEMBER</p>
+<p>Wednesday 10am: Patricia Guckian (Anniv) Thursday 10am: John &amp; Mary Stokes, their daughters, Sons &amp; grandchildren Friday 8pm: Joan O’Shea Saturday 10am: Cecil Harman (Anniv) GOWEL Friday 7pm: Tom Pat &amp; Gretta Earley (Anniv) MASSES FOR</p>
+<p>SATURDAY 12th &amp;</p>
+<p>SUNDAY 13th DECEMBER JAMESTOWN Sat Vigil 7pm Margaret Cox (Months Mind) We also remember &amp; pray for Timothy Noone (Anniv) ST. MARY’S Sat Vigil 8pm: Tom Hughes (Anniv) &amp; Family Mass Sunday 9am: 12noon: Shane &amp; Yvonne Flynn (Anniv) LEITRIM 10.15am: Margaret Gill (Anniv) GOWEL 10.15am:</p>
 <h3 class="b-head">PARISH NOTICES</h3>
-<p>DEATHS: We pray for the happy repose of the soul of Padraic Reynolds (Drumliffin) whose funeral Mass took place in Gowel, last Monday.</p>
-<p>May he rest in the peace of Christ.</p>
-<p>COLLECTORS-DECEMBER-ST. MARY’S</p>
-<p>Sat Vigil 8pm: Sean Murray, Ronan McElgunn, Michael O’Rourke, Brian McCann</p>
+<p>ADORATION: During Advent there will be a twenty minute period of Adoration every Saturday morning after 10am Mass.</p>
 <h3 class="b-head">COMMUNITY NOTICES</h3>
-<p>KILTOGHERT COMMUNITY CENTRE WOMEN’S GROUP: will have Catherine McGuire from Ardcarne garden centre, on</p>
-<p>Wednesday 2nd Dec., at 8.30pm KILTOGHERT ADULT CHRISTMAS PARTY: The 49th annual Kiltoghert Adult Christmas Party will be held at The Bush Hotel on Sunday, January 10, 2027, from 3:00pm. The popular Killina Céilí Band will provide live music for the afternoon.</p>
-<p>The entertainment will also include performances by the Crossan School of Dancing and Caroline&#x27;s group and other CÓR COMÁIN-- Music for Christmas: Cór Comáin are delighted to be hosting this year&#x27;s Christmas Concert in the Church of the Immaculate Conception, Strokestown along with guest choir Scoil Mhuire Secondary School Choir, Strokestown on December 13 December at 7pm. Please join us for a delightful evening of music as we celebrate the joy and warmth of the Christmas season.</p>
-<p>Tickets €15 in aid of Western Alzheimer&#x27;s.</p>
-<p>For tickets please contact Bernie (087) 989 1136 or Joanne (086) 231 8992. MISSION SUNDAY: Thank you for your support.</p>
-<p>If you haven’t donated before and you wish to do so, you can donate over the phone (01-4972035) or on our website: <a href="https://missio.ie/donate" target="_blank" rel="noopener noreferrer">https://missio.ie/donate</a> A CALL FOR SPIRITUAL JOURNEY TO CHRISTMAS: The season of advent is a sacred season.</p>
-<p>It is the time of the Lord’s favour, the day of salvation, peace, and reconciliation.</p>
-<p>The Patriarchs and the prophets longed and prayed and yearned with all their heart for this time.</p>
-<p>The just man Simeon saw that time and his joy was boundless.</p>
-<p>And the church has kept this season in a special way.</p>
-<p>We too must continue to prepare and celebrate it beyond the social dimension that comes with Christmas in an appropriate manner.</p>
-<p>The church calls this mystery to mind each year to stir us to renew constantly our memory of the great love God has shown to us.</p>
-<p>Also, that our hearts should be prepared now for the second coming of Christ our Lord as if he were still come in human form again.</p>
-<p>We should understand that Jesus came once into the world in the flesh so now if we remove all barriers, he is ready to come to us again at any minute or hour to make his home spiritually within us in all his grace.</p>
-<p>The only way to be prepared for an unpredictable future is to be faithful in the present.</p>
-<p>It is to make ourselves ready by being active agents of love, justice, peace and reconciliation.</p>
-<p>It is to be daily conscious that this world is not our home, that this world is a passing away, and that we have an eternal home with Christ in heaven.</p>
-<p>THE MARIST LAITY: The meeting will take place on Tuesday, 8th December, from 10 to 11.15 in the Education Centre, Marymount.</p>
-<p>New members are most welcome. Carrick-on-Shannon (Kiltoghert) <a href="http://www.carrickonshannonparish.com" target="_blank" rel="noopener noreferrer">http://www.carrickonshannonparish.com</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>KILTOGHERT CHRISTMAS PARTY INVITATIONS: If you are free for an hour or so and would like to help out in writing and preparing the invitations for the Kiltoghert Adult Christmas Party then please come along to the canteen in Saint Patrick’s Hospital on Monday night next the 7th of December 2026 at 7.00 pm. The more volunteers the speedier the exercise.</p>
+<p>KILTOGHERT CHRISTMAS PARTY APPEAL: The Organising Committee of the Kiltoghert Adult Christmas Party which will be held on Sunday the 10th of January 2027 are appealing for financial sponsorship to help offset some of the enormous burden involved in this undertaking.</p>
+<p>Financial assistance can be given to any of the Parish Clergy or committee members in Jamestown, Leitrim, Kilnagross, Gowel or Carrick-on- Shannon.</p>
+<p>NORTH WEST STOP: – Will hold their Annual General Meeting on Friday, 11th December 2026 7pm. In the North West Stop Office in Drumkeeran N41 P922. Please come along to this meeting.</p>
+<p>ADVENT SAFEGUARDING MESSAGE 2026. As we journey through Advent towards Christmas, a season of hope, peace, joy and love, we are reminded of the precious gift of every child.</p>
+<p>As a Catholic faith community, we in the Diocese of Ardagh &amp; Clonmacnois, renew our commitment to safeguarding children, ensuring that they are kept safe and feel valued, respected and listened to.</p>
+<p>May the light of Christ guide us in creating a welcoming and nurturing Church where every child can grow in faith and can flourish in safety and love.</p>
+<p>A sincere thanks to all of our safeguarding personnel and volunteers.</p>
+<p>Their generosity and commitment to the task of safeguarding children is deeply appreciated.</p>
+<p>May God continue to bless their vital work.</p>
+<p>Carrick-on-Shannon (Kiltoghert) <a href="http://www.carrickonshannonparish.com" target="_blank" rel="noopener noreferrer">http://www.carrickonshannonparish.com</a></p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other ARDAGH AND CLONMACNOISE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardagh and moydow"><a class="parish-link" href="ardaghandmoydow.html" target="_blank" rel="noopener noreferrer">Ardagh and Moydow</a></li><li class="parish-item" data-name="athlone"><a class="parish-link" href="athlone.html" target="_blank" rel="noopener noreferrer">Athlone</a></li><li class="parish-item" data-name="cloghan &amp; banagher (gallen &amp; reynagh)"><a class="parish-link" href="cloghanbanagher.html" target="_blank" rel="noopener noreferrer">Cloghan &amp; Banagher (Gallen &amp; Reynagh)</a></li><li class="parish-item" data-name="cloone"><a class="parish-link" href="aughavas.html" target="_blank" rel="noopener noreferrer">Cloone</a></li><li class="parish-item" data-name="drumshanbo"><a class="parish-link" href="drumshanbo.html" target="_blank" rel="noopener noreferrer">Drumshanbo</a></li><li class="parish-item" data-name="edgeworthstown (mostrim)"><a class="parish-link" href="edgeworthstown.html" target="_blank" rel="noopener noreferrer">Edgeworthstown (Mostrim)</a></li><li class="parish-item" data-name="ferbane (tisarn &amp; fuithre)"><a class="parish-link" href="ferbane.html" target="_blank" rel="noopener noreferrer">Ferbane (Tisarn &amp; Fuithre)</a></li><li class="parish-item" data-name="kilronan (keadue, arigna, ballyfarnon)"><a class="parish-link" href="kilronan.html" target="_blank" rel="noopener noreferrer">Kilronan (Keadue, Arigna, Ballyfarnon)</a></li><li class="parish-item" data-name="longford (templemichael)"><a class="parish-link" href="longford.html" target="_blank" rel="noopener noreferrer">Longford (Templemichael)</a></li><li class="parish-item" data-name="newtownforbes (clonguish)"><a class="parish-link" href="newtownforbes.html" target="_blank" rel="noopener noreferrer">Newtownforbes (Clonguish)</a></li><li class="parish-item" data-name="rathowen &amp; streete"><a class="parish-link" href="rathowen.html" target="_blank" rel="noopener noreferrer">Rathowen &amp; Streete</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardagh and moydow"><a class="parish-link" href="ardaghandmoydow.html" target="_blank" rel="noopener noreferrer">Ardagh and Moydow</a></li><li class="parish-item" data-name="athlone"><a class="parish-link" href="athlone.html" target="_blank" rel="noopener noreferrer">Athlone</a></li><li class="parish-item" data-name="cloghan &amp; banagher (gallen &amp; reynagh)"><a class="parish-link" href="cloghanbanagher.html" target="_blank" rel="noopener noreferrer">Cloghan &amp; Banagher (Gallen &amp; Reynagh)</a></li><li class="parish-item" data-name="cloone"><a class="parish-link" href="aughavas.html" target="_blank" rel="noopener noreferrer">Cloone</a></li><li class="parish-item" data-name="drumshanbo"><a class="parish-link" href="drumshanbo.html" target="_blank" rel="noopener noreferrer">Drumshanbo</a></li><li class="parish-item" data-name="edgeworthstown (mostrim)"><a class="parish-link" href="edgeworthstown.html" target="_blank" rel="noopener noreferrer">Edgeworthstown (Mostrim)</a></li><li class="parish-item" data-name="ferbane (tisarn &amp; fuithre)"><a class="parish-link" href="ferbane.html" target="_blank" rel="noopener noreferrer">Ferbane (Tisarn &amp; Fuithre)</a></li><li class="parish-item" data-name="kilenummery &amp; killery"><a class="parish-link" href="kilenummerykillery.html" target="_blank" rel="noopener noreferrer">Kilenummery &amp; Killery</a></li><li class="parish-item" data-name="kilronan (keadue, arigna, ballyfarnon)"><a class="parish-link" href="kilronan.html" target="_blank" rel="noopener noreferrer">Kilronan (Keadue, Arigna, Ballyfarnon)</a></li><li class="parish-item" data-name="kiltubrid"><a class="parish-link" href="kiltubrid.html" target="_blank" rel="noopener noreferrer">Kiltubrid</a></li><li class="parish-item" data-name="longford (templemichael)"><a class="parish-link" href="longford.html" target="_blank" rel="noopener noreferrer">Longford (Templemichael)</a></li><li class="parish-item" data-name="newtowncashel"><a class="parish-link" href="newtowncashel.html" target="_blank" rel="noopener noreferrer">Newtowncashel</a></li><li class="parish-item" data-name="newtownforbes (clonguish)"><a class="parish-link" href="newtownforbes.html" target="_blank" rel="noopener noreferrer">Newtownforbes (Clonguish)</a></li><li class="parish-item" data-name="rathowen &amp; streete"><a class="parish-link" href="rathowen.html" target="_blank" rel="noopener noreferrer">Rathowen &amp; Streete</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1615,6 +1633,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Mel&#x27;s Cathedral, Longford — Photo: J.W Photographic Collection / Wikimedia Commons / CC BY 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

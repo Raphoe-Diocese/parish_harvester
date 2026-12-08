@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg/1280px-Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry newsletters</a>
       <p class="diocese-label">KERRY</p>
       <h1>Spa Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Spa.</p>
       
-      <p class="meta">Bulletin for Spa. Part of the Kerry Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="spakerry.pdf" download="spakerry.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Spa. Also in the Kerry Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="spakerry.pdf" download="spakerry.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="spakerry.pdf" title="Spa bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1016,15 +1047,15 @@
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-spa" data-parish-name="Spa"><h2 class="ocr-parish-name">Spa</h2></header>
 <p class="page-label">Page 1</p>
 <p>MESSAGE FROM FR. FRANCIS</p>
-<p>A Chara, wishing you well. SECOND SUNDAY OF AVENT - JESSE TREE: This is the second Sunday of Advent and we light the second candle on our Advent Wreath and focus on four more symbols: This week we focus on the-rst three symbols on the Jess Tree: (1) Abraham, (2) Isaac, (3) Jacob and (4) Moses.</p>
+<p>A Chara, wishing you well. SECOND SUNDAY OF AVENT - JESSE TREE: This is the second Sunday of Advent and we light the second candle on our Advent Wreath and focus on four more symbols: This week we focus on the first three symbols on the Jess Tree: (1) Abraham, (2) Isaac, (3) Jacob and (4) Moses.</p>
 <p>CHRISTMAS CAROL SERVICE: Takes place on</p>
-<p>Sunday 13th December in Churchill Church at 6.00pm. We encourage all groups to par9cipate.</p>
+<p>Sunday 13th December in Churchill Church at 6.00pm. We encourage all groups to participate.</p>
 <p>It is good for us all to join together as we prepare for Christmas.</p>
-<p>A Contribu9on Box will be available on the night in aid of Gaza.</p>
-<p>FENIT NS: Christmas Na9vity Play takes place on</p>
+<p>A Contribution Box will be available on the night in aid of Gaza.</p>
+<p>FENIT NS: Christmas Nativity Play takes place on</p>
 <p>Thursday 17th December at 7.00pm in Fenit Church.</p>
-<p>All Welcome. LECTIO DIVINO: A re@ec9on of the Gospel during Advent on Monday, 7th Dec Fenit Parish Centre, 10.30am. (The session will take place even though there will be no 10am Mass).</p>
-<p>The Gospel for the following Sunday will be re@ected on.</p>
+<p>All Welcome. LECTIO DIVINO: A reflection of the Gospel during Advent on Monday, 7th Dec Fenit Parish Centre, 10.30am. (The session will take place even though there will be no 10am Mass).</p>
+<p>The Gospel for the following Sunday will be reflected on.</p>
 <p>All welcome. CHRISTMAS HOLY COMMUNION CALLS: I will be making the Christmas Holy Communion calls to our sick and housebound parishioners next Thursday and Friday (10th/11th December).</p>
 <p>CHRISTMAS: A Christmas Card and a Family Prayer Card and the Capital Fund Envelope Box for 2027 will be delivered to your home this week.</p>
 <p>We hope the Prayer Card will be a help for Family Prayer in the New Year.</p>
@@ -1047,57 +1078,49 @@
 <p>5th/6th December 2026 EMERGENCY CALLS: Saturday &amp; Sunday will be covered by the priests of the Tralee Pastoral Area (St. John’s, Our Lady &amp; St. Brendan’s &amp; Spa).</p>
 <p>The priest on duty this weekend (5th/6th Dec) is Fr. Bernard Healy.</p>
 <p>Phone: <a href="tel:+353872069656" style="color:#1d4ed8;font-weight:600;">087 2069656</a> . The priest on duty next weekend (12th/13th Dec) is Fr. Sospeter Kiprop.</p>
-<p>Phone: <a href="tel:+353872069656" style="color:#1d4ed8;font-weight:600;">087 2069656</a> . Masses streamed <a href="mailto:livesspaparish@dioceseoHerry.ie" target="_blank" rel="noopener noreferrer">livesspaparish@dioceseoHerry.ie</a> Click on Churchill or Fenit Church Please pray for all those who died recently: And for all those whose anniversaries occur at this %me, including:</p>
+<p>Phone: <a href="tel:+353872069656" style="color:#1d4ed8;font-weight:600;">087 2069656</a> . Masses streamed <a href="mailto:livesspaparish@dioceseofkerry.ie" target="_blank" rel="noopener noreferrer">livesspaparish@dioceseofkerry.ie</a> Click on Churchill or Fenit Church Please pray for all those who died recently: And for all those whose anniversaries occur at this time, including:</p>
 <p>ADORATION OF THE MOST BLESSED</p>
 <p>SACRAMENT</p>
-<p>Tuesday in Fenit Church from 10.30am un9l 12 noon. Rosary 9.45am. Thursday in Churchill Church from 3.00pm un9l 7.15pm with Benedic9on before evening Mass.</p>
+<p>Tuesday in Fenit Church from 10.30am until 12 noon. Rosary 9.45am. Thursday in Churchill Church from 3.00pm until 7.15pm with Benediction before evening Mass.</p>
 <hr>
 <p>ANNUAL DIOCESAN COLLECTION</p>
 <p>FOR YOUTH SERVICES will be held at Masses this weekend, 5th/6th December. SCHEDULE OF MASSES THIS WEEKEND &amp; COMING WEEK</p>
 <p>Saturday 5th Dec. Churchill 7.30pm Jimmy Turner, Baltygarron, (anniversary).</p>
-<p>Sunday 6th Dec. Fenit Churchill 9.30am 11.30am Patrick King, Fenit, (anniversary). Sonny &amp; Be Ky Reidy, Knockanish, (anniversaries).</p>
+<p>Sunday 6th Dec. Fenit Churchill 9.30am 11.30am Patrick King, Fenit, (anniversary). Sonny &amp; Betty Reidy, Knockanish, (anniversaries).</p>
 <p>Monday 7th Dec. Churchill 7.30pm No 10.00am Mass in Fenit Jo Coleman, Cork, (anniversary).</p>
-<p>Tuesday 8th Dec. Feast of Immaculate Concep9on Fenit 10.00am O’Mahony, Kilfenora, (anniversary).</p>
-<p>Thursday 10th Dec. Churchill 7.30pm Special Inten9on</p>
+<p>Tuesday 8th Dec. Feast of Immaculate Conception Fenit 10.00am O’Mahony, Kilfenora, (anniversary).</p>
+<p>Thursday 10th Dec. Churchill 7.30pm Special Intention</p>
 <p>Friday 11th Dec. Churchill 7.30pm Daire Foley, Knockanish, (21st anniversary).</p>
 <p>Saturday 12th Dec. Churchill 7.30pm Kay McGillicuddy, Knockanish, (anniversary).</p>
 <p>Sunday 13th Dec. Fenit Churchill 9.30am 11.30am Deceased Members of Churchill GAA. Mary Harmon, Listrim, (1st anniversary).</p>
 <p>MASS CARDS: Mass Bouquet Cards, Christmas, sympathy, get well and general Mass Bouquet Cards signed by Fr. Francis are available in the Gala Shop, Fenit and also from Anne Daughton, Sacristan, Churchill.</p>
 <p>CHRISTMAS MARKET AT NAVO FENIT: This</p>
-<p>Sunday 6th December 10.00am – 3.00pm. Come and enjoy fes9ve arts, cra Ns and food, carol singing and of course a surprise visit from Santa.</p>
+<p>Sunday 6th December 10.00am – 3.00pm. Come and enjoy festive arts, crafts and food, carol singing and of course a surprise visit from Santa.</p>
 <p>ST. JOHN’S CHURCH OF IRELAND CHRISTMAS FAIR: Will be held on Saturday next, 12TH December from 10am-2pm in Teach an t- Solais, next to St John’s Church of Ireland, Ashe St, Tralee.</p>
-<p>Fes9ve fun for all the family. All welcome.</p>
+<p>Festive fun for all the family. All welcome.</p>
 <p>Cór Seoda Tíre: Recital in Our Lady &amp; St. Brendan’s Church, Upper Rock St., Tralee on</p>
-<p>Sunday 13th December at 7.30pm. Tickets €15. Proceeds in aid of Kerry Mental Health Associa9on.</p>
-<p>All welcome – please support. REMEMBRANCE TREE for loved ones lost to suicide, at which you are invited to place a li Kle ornament on the tree in memory of your loved ones on Sunday December 13th at 5pm at the Motor Tax ORce, Princes Quay, Tralee.</p>
+<p>Sunday 13th December at 7.30pm. Tickets €15. Proceeds in aid of Kerry Mental Health Association.</p>
+<p>All welcome – please support. REMEMBRANCE TREE for loved ones lost to suicide, at which you are invited to place a little ornament on the tree in memory of your loved ones on Sunday December 13th at 5pm at the Motor Tax Office, Princes Quay, Tralee.</p>
 <p>BLESSING OF THE CRIB AT RATH CEMETERY, TRALEE: This</p>
 <p>Sunday 6th December at 3pm, all welcome.</p>
 <p>CHRISTMAS MASS TIMES</p>
 <p>Christmas Eve Churchill 3.00pm (Children’s Mass) Fenit: 5.00pm Churchill: 7.30pm. Christmas Day Fenit: 9.30am Churchill: 11.30am</p>
 <p>FEAST OF THE IMMACULATE CONCEPTION</p>
-<p>Tuesday 8th December A Holy Day of Obliga9on as we honour Mary our Mother. Vigil Mass</p>
+<p>Tuesday 8th December A Holy Day of Obligation as we honour Mary our Mother. Vigil Mass</p>
 <p>Monday 7.30pm Churchill Church. Tuesday: 10.00am Mass in Fenit Church.</p>
-<p>PARISH COLLECTION: 21st/22nd Nov. €2,577.00. (OTertory &amp; Envelopes €1,652.00, Priests Income €925,00. 28th/29th Nov. €1,581.80 (OTertory &amp; Envelopes €1,431.80, priests Income €150.00. Thank you for your support.</p>
-<p>HOUR OF GRACE in honour of the Feast of the Immaculate Concep9on will be held in the Church of the Immaculate Concep9on Rathass, Tralee on Tuesday next, 8th Dec from12 noon to 1.00pm. All welcome.</p>
+<p>PARISH COLLECTION: 21st/22nd Nov. €2,577.00. (Offertory &amp; Envelopes €1,652.00, Priests Income €925,00. 28th/29th Nov. €1,581.80 (Offertory &amp; Envelopes €1,431.80, priests Income €150.00. Thank you for your support.</p>
+<p>HOUR OF GRACE in honour of the Feast of the Immaculate Conception will be held in the Church of the Immaculate Conception Rathass, Tralee on Tuesday next, 8th Dec from12 noon to 1.00pm. All welcome.</p>
 <p>Spa <a href="https://www.dioceseofkerry.ie/parish/spa/" target="_blank" rel="noopener noreferrer">https://www.dioceseofkerry.ie/parish/spa/</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="adrigole"><a class="parish-link" href="adrigole.html" target="_blank" rel="noopener noreferrer">Adrigole</a></li><li class="parish-item" data-name="allihies"><a class="parish-link" href="allihies.html" target="_blank" rel="noopener noreferrer">Allihies</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballinskelligs/prior"><a class="parish-link" href="ballinskelligs.html" target="_blank" rel="noopener noreferrer">Ballinskelligs/Prior</a></li><li class="parish-item" data-name="ballybunion"><a class="parish-link" href="ballybunion.html" target="_blank" rel="noopener noreferrer">Ballybunion</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="ballylongford"><a class="parish-link" href="ballylongford.html" target="_blank" rel="noopener noreferrer">Ballylongford</a></li><li class="parish-item" data-name="ballymacelligott"><a class="parish-link" href="ballymacelligott.html" target="_blank" rel="noopener noreferrer">Ballymacelligott</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="boherbue"><a class="parish-link" href="boherbue.html" target="_blank" rel="noopener noreferrer">Boherbue</a></li><li class="parish-item" data-name="brosna"><a class="parish-link" href="brosna.html" target="_blank" rel="noopener noreferrer">Brosna</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castlegregory"><a class="parish-link" href="castlegregory.html" target="_blank" rel="noopener noreferrer">Castlegregory</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="eyeries"><a class="parish-link" href="eyeries.html" target="_blank" rel="noopener noreferrer">Eyeries</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="fossa"><a class="parish-link" href="fossa.html" target="_blank" rel="noopener noreferrer">Fossa</a></li><li class="parish-item" data-name="glenbeigh"><a class="parish-link" href="glenbeigh.html" target="_blank" rel="noopener noreferrer">Glenbeigh</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="glengarriff"><a class="parish-link" href="glengarriff.html" target="_blank" rel="noopener noreferrer">Glengarriff</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="killorglin"><a class="parish-link" href="killorglin.html" target="_blank" rel="noopener noreferrer">Killorglin</a></li><li class="parish-item" data-name="knocknagoshel"><a class="parish-link" href="knocknagoshel.html" target="_blank" rel="noopener noreferrer">Knocknagoshel</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltownkerry.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="sneem"><a class="parish-link" href="sneem.html" target="_blank" rel="noopener noreferrer">Sneem</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="adrigole"><a class="parish-link" href="adrigole.html" target="_blank" rel="noopener noreferrer">Adrigole</a></li><li class="parish-item" data-name="allihies"><a class="parish-link" href="allihies.html" target="_blank" rel="noopener noreferrer">Allihies</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballinskelligs/prior"><a class="parish-link" href="ballinskelligs.html" target="_blank" rel="noopener noreferrer">Ballinskelligs/Prior</a></li><li class="parish-item" data-name="ballybunion"><a class="parish-link" href="ballybunion.html" target="_blank" rel="noopener noreferrer">Ballybunion</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="ballylongford"><a class="parish-link" href="ballylongford.html" target="_blank" rel="noopener noreferrer">Ballylongford</a></li><li class="parish-item" data-name="ballymacelligott"><a class="parish-link" href="ballymacelligott.html" target="_blank" rel="noopener noreferrer">Ballymacelligott</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="boherbue"><a class="parish-link" href="boherbue.html" target="_blank" rel="noopener noreferrer">Boherbue</a></li><li class="parish-item" data-name="brosna"><a class="parish-link" href="brosna.html" target="_blank" rel="noopener noreferrer">Brosna</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castlegregory"><a class="parish-link" href="castlegregory.html" target="_blank" rel="noopener noreferrer">Castlegregory</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="eyeries"><a class="parish-link" href="eyeries.html" target="_blank" rel="noopener noreferrer">Eyeries</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="fossa"><a class="parish-link" href="fossa.html" target="_blank" rel="noopener noreferrer">Fossa</a></li><li class="parish-item" data-name="glenbeigh"><a class="parish-link" href="glenbeigh.html" target="_blank" rel="noopener noreferrer">Glenbeigh</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="glengarriff"><a class="parish-link" href="glengarriff.html" target="_blank" rel="noopener noreferrer">Glengarriff</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="killorglin"><a class="parish-link" href="killorglin.html" target="_blank" rel="noopener noreferrer">Killorglin</a></li><li class="parish-item" data-name="knocknagoshel"><a class="parish-link" href="knocknagoshel.html" target="_blank" rel="noopener noreferrer">Knocknagoshel</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltownkerry.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="sneem"><a class="parish-link" href="sneem.html" target="_blank" rel="noopener noreferrer">Sneem</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1648,6 +1671,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Mary&#x27;s Cathedral, Killarney — Photo: Dieglop / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

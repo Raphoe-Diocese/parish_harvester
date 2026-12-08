@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/St_Macartans_Cathedral_Monaghan_Ireland.jpg/1280px-St_Macartans_Cathedral_Monaghan_Ireland.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher newsletters</a>
       <p class="diocese-label">CLOGHER</p>
       <h1>Fintona (Donacavey) Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Fintona (Donacavey).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Fintona (Donacavey) — 06/12/2026. Part of the Clogher Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="fintona.pdf" download="fintona.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Fintona (Donacavey) — 06/12/2026. Also in the Clogher Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="fintona.pdf" download="fintona.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="fintona.pdf" title="Fintona (Donacavey) bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1015,42 +1046,32 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-fintona-donacavey" data-parish-name="Fintona (Donacavey)"><h2 class="ocr-parish-name">Fintona (Donacavey)</h2><p class="ocr-parish-date">06/12/2026</p></header>
 <p class="page-label">Page 33</p>
-<h3 class="b-head">Fintona (Donacavey)</h3>
-<p>Christmas Raffle:</p>
-<p>Tickets are still available online and from the Parish Office for our Christmas Raffle.</p>
+<p>Fintona (Donacavey) <a href="https://fintonaparish.com/Christmas" target="_blank" rel="noopener noreferrer">https://fintonaparish.com/Christmas</a> Raffle: Tickets are still available online and from the Parish Office for our Christmas Raffle.</p>
 <p>All proceeds go towards our Church Restoration Project.</p>
 <p>Draw will take place on 17th December. Many thanks to those who donated prizes and to all who purchased tickets.</p>
-<p>A Gentle Reminder - Silence in the Church:</p>
-<p>In recent weeks it has been brought to our attention regarding loud conversations taking place in the church before Mass.</p>
+<p>A Gentle Reminder - Silence in the Church: In recent weeks it has been brought to our attention regarding loud conservations taking place in the church before Mass.</p>
 <p>To help everyone prepare for Mass through their private prayer and quiet reflection we would respectfully ask that the silence and sanctity of the church be respected.</p>
 <p>Thank you for your understanding.</p>
-<h3 class="b-head">Adoration of the Blessed Sacrament</h3>
-<p>Wednesday 9th December in the Oratory 10.30am to 5.00pm.</p>
-<p>Holly Jolly Coffee Afternoon:</p>
-<p>The Friends of St Lawrence&#x27;s invite you to their Holly Jolly Coffee Afternoon in St. Lawrence&#x27;s Primary School on</p>
-<p>Sunday 13th December at 12.15pm. Come along for a cuppa, some festive treats and some Christmas fun! Free entry. Everyone Welcome.</p>
-<p>Cookery Demonstration:</p>
-<p>Looking for the perfect Christmas gift? Why not purchase tickets for a cookery demonstration by Irish celebrity chef Neev Maguire. Tickets cost £20 each.</p>
+<h3 class="b-head">Adoration of The Blessed Sacrament</h3>
+<p>Wednesday 9th December in the Oratory 10.30am to 5.00pm. Holly Jolly Coffee Afternoon: The Friends of St Lawrence&#x27;s invite you to their Holly Jolly Coffee Afternoon!</p>
+<p>In St. Lawrence&#x27;s Primary School on</p>
+<p>Sunday 13th December at 12:15pm. Come along for a cuppa, some festive treats and some Christmas fun!</p>
+<p>Free entry. Everyone Welcome. Cookery Demonstration: Looking for the perfect Christmas gift?</p>
+<p>Why not purchase tickets for a cookery demonstration by Irish celebrity chef Neven Maguire.</p>
+<p>Tickets cost £20 each,</p>
 <p>Tuesday 9th February at 7pm at Silver Birch hotel Omagh.</p>
-<p>All proceeds in aid of Rise &amp; Shine Trust, raising local children to Lourdes on Pilgrimage for a week at Easter.</p>
-<p>Contact Therese Armstrong on <a href="tel:+3537894167109" style="color:#1d4ed8;font-weight:600;">07894167109</a> for tickets. Thank you.</p>
-<p>GAA Corner:</p>
-<p>This week&#x27;s Lotto numbers were 11,18,21,22. There was no Jackpot winner.</p>
+<p>All proceeds in aid of Rise &amp; Shine Trust, taking local children to Lourdes on Pilgrimage for a week at Easter.</p>
+<p>Contact Therese Armstrong on <a href="tel:+3537894167109" style="color:#1d4ed8;font-weight:600;">07894167109</a> for tickets.</p>
+<p>Thank you. GAA Corner: This week&#x27;s Lotto numbers were 11,18,21,22. There was no Jackpot winner.</p>
 <p>One person matched three numbers and won £100. The Jackpot is now £2400, and the next draw will take place on</p>
 <p>Thursday 10th December 2026 in the Beeches Pastoral Centre.</p>
-<p>Congratulations to Nial Murray on winning Junior Player of the Year and to his place on Team of the Year along with Conor McGlinch.</p>
+<p>Congratulations to Nial Murray on winning Junior Player of the Year and for his place on Team of the Year along with Conor McGillion.</p>
 <p>Also, to Peter Colton for the recognition of his 2026 season with both Tyrone and Fintona.</p>
-<p>Supporting Your Parish by Internet Banking</p>
-<p>Account Name: CATHOLIC PARISH OF DONACAVEY NO. 1 ACCOUNT 8 High St., Omagh, Co. Tyrone, BT78 1BH Account No: <a href="tel:+3532134007" style="color:#1d4ed8;font-weight:600;">02134-007</a></p>
-<p>Branch Sort Code: 93-80-41 BIC: FTBKGB28 IBAN: GB26. Online payments require full name or envelope number as a reference.</p>
-<p>If you are making a payment by cheque, please make cheque payable to&#x27;Catholic Parish of Donacavey&#x27;.</p>
-<p>Donating to the Church Renovation Fund:</p>
-<p>Please use the following bank account details: Sort Code 93-80-41 Account No. <a href="tel:+3532134197" style="color:#1d4ed8;font-weight:600;">02134-197</a> payable to'Catholic Parish of Donacavey'. Thank you for your support.</p>
-<hr>
-<h3 class="b-head">Donacavey Parish Bulletin</h3>
-<p>SECOND SUNDAY OF ADVENT</p>
-<h4 class="b-sub">6TH DECEMBER 2026</h4>
-<p>Fr. Seán Mulligan PP</p>
+<p>Supporting Your Parish by Internet Banking Account Name CATHOLIC PARISH OF DONACAVEY NO. 1 ACCOUNT 8 High St., Omagh, Co. Tyrone, BT78 1BH Account No: <a href="tel:+3532134007" style="color:#1d4ed8;font-weight:600;">02134-007</a></p>
+<p>Branch Sort Code: 93-80-41 BIC: FTBKGB2B IBAN: GB26. Online payments require full name or envelope number as a reference.</p>
+<p>If you are making a payment by cheque, please make cheque payable to&#x27;Catholic Parish of Donacavey&#x27;. Donating to the Church Renovation Fund: Anyone using the online banking for the Church Renovation Fund, please use the following bank account details: Sort Code 93-80-41 Account No. <a href="tel:+3532134197" style="color:#1d4ed8;font-weight:600;">02134-197</a> payable to&#x27;Catholic Parish of Donacavey&#x27;. Thank you for your support.</p>
+<p>St. Vincent de Paul Helpline <a href="tel:+3537803551793" style="color:#1d4ed8;font-weight:600;">07803551793</a></p>
+<p>Donacavey Parish Bulletin SECOND SUNDAY OF ADVENT 6TH DECEMBER 2026 Fr. Seán Mulligan PP</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+442882848037" style="color:#1d4ed8;font-weight:600;">028 82848037</a></p>
 <p>Mobile <a href="tel:+3537979823653" style="color:#1d4ed8;font-weight:600;">07979823653</a> (Urgent calls only) Parish Secretary: Anne Monteith:</p>
@@ -1058,21 +1079,43 @@
 <p><a href="tel:+442882841244" style="color:#1d4ed8;font-weight:600;">028 82841244</a></p>
 <p>Parish Caretaker: Kevin Wilson:</p>
 <h4 class="b-sub">Tel</h4>
-<p><a href="tel:+3537866159448" style="color:#1d4ed8;font-weight:600;">07866159448</a></p>
+<p><a href="tel:+3537856159448" style="color:#1d4ed8;font-weight:600;">07856159448</a></p>
 <p>Parish Choir: Contact No:</p>
 <h4 class="b-sub">Tel</h4>
-<p><a href="tel:+353774948933" style="color:#1d4ed8;font-weight:600;">0774948933</a></p>
+<p><a href="tel:+3537749149833" style="color:#1d4ed8;font-weight:600;">07749149833</a></p>
 <p>Email address: <a href="mailto:fintona@clogherparishes.ie" target="_blank" rel="noopener noreferrer">fintona@clogherparishes.ie</a> Parish Website: <a href="https://www.fintonaparish.com" target="_blank" rel="noopener noreferrer">www.fintonaparish.com</a></p>
-<h4 class="b-sub">MASS TIMES AND INTENTIONS FOR NEXT WEEK</h4>
+<p>MASS TIMES AND INTENTIONS FOR NEXT WEEK</p>
 <table class="b-table">
 <tr><th>Day</th><th>Time</th><th>Intention</th></tr>
 <tr><td>Sun</td><td>8.30am</td><td>First Mass</td></tr>
 <tr><td></td><td>11.30am</td><td>Sunday Mass</td></tr>
 <tr><td>Mon</td><td>7.00pm</td><td>Vigil Mass - Feast of the Immaculate Conception</td></tr>
-<tr><td>Tues</td><td>10.00am</td></tr>
+<tr><td>Tues</td><td>10.00am</td><td>Feast of the Immaculate Conception</td></tr>
+<tr><td>Wed</td><td>10.00am</td><td>Private Intention</td></tr>
+<tr><td>Thurs</td><td>10.00am</td><td>Private Intention</td></tr>
+<tr><td>Fri</td><td>7.30pm</td><td>Maurice McCloughan (10th Anniversary)</td></tr>
+<tr><td>Sat</td><td>10.00am</td><td>Vincent McGirr (Month's Mind)</td></tr>
+<tr><td></td><td>6.00pm</td><td>Vigil Mass Michael Mullan (1st Anniversary)</td></tr>
+<tr><td>Sun</td><td>8.30am</td><td>First Mass</td></tr>
+<tr><td></td><td>11.30am</td><td>Sunday Mass</td></tr>
 </table>
+<h3 class="b-head">Recently deceased</h3>
+<p>You are asked to pray for: Eileen Corrigan, Galbally Eternal rest grant unto her, O Lord, and let perpetual light shine upon her.</p>
+<p>May her soul and the souls of all the faithful departed, through the mercy of God, Rest in peace.</p>
+<p>Amen.</p>
+<p>Please Note:</p>
+<p>Anyone wishing to book an Anniversary Mass or Baptism for January 2027 will need to contact the parish office before</p>
+<p>Friday 18th December as the parish office will be closed for two weeks.</p>
+<p>Remembrance Mass:</p>
+<p>On Friday evening last we had a Mass to remember those from the Parish who had died during the previous twelve months.</p>
+<p>During the Mass, Fr. Seán read out the names of the thirty-five people who had died.</p>
+<p>As each of the names were being read out, a family member carried a candle bearing the name of their loved one to the front of the Chapel.</p>
+<p>The candles were lit and placed on a table in front of a photographic memorial of all those who had died.</p>
+<p>Family members of those who had died were also involved in the readings and prayers of the faithful.</p>
+<p>Music, reflective of the occasion, was provided by St. Lawrence&#x27;s Parish Choir.</p>
+<p>All notices for the bulletin should be with Anne before Wed each week</p>
 <hr></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1081,15 +1124,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="castleblayney (muckno, includes clontibret)"><a class="parish-link" href="castleblayney.html" target="_blank" rel="noopener noreferrer">Castleblayney (Muckno, includes Clontibret)</a></li><li class="parish-item" data-name="clones"><a class="parish-link" href="clones.html" target="_blank" rel="noopener noreferrer">Clones</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="derrygonnelly (botha)"><a class="parish-link" href="derrygonnelly.html" target="_blank" rel="noopener noreferrer">Derrygonnelly (Botha)</a></li><li class="parish-item" data-name="donagh"><a class="parish-link" href="donagh.html" target="_blank" rel="noopener noreferrer">Donagh</a></li><li class="parish-item" data-name="donaghmoyne"><a class="parish-link" href="donaghmoyne.html" target="_blank" rel="noopener noreferrer">Donaghmoyne</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="lisnaskea-maguiresbridge (aghalurcher)"><a class="parish-link" href="lisnaskeamaguiresbridge.html" target="_blank" rel="noopener noreferrer">Lisnaskea-Maguiresbridge (Aghalurcher)</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="newtownbutler (galloon)"><a class="parish-link" href="newtownbutler.html" target="_blank" rel="noopener noreferrer">Newtownbutler (Galloon)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li><li class="parish-item" data-name="tempo (pobal)"><a class="parish-link" href="tempo.html" target="_blank" rel="noopener noreferrer">Tempo (Pobal)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1640,6 +1675,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Macartan&#x27;s Cathedral, Monaghan — Photo: Whoisjohngalt / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

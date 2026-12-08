@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross newsletters</a>
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Gurranabraher Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 29/11/2026 (not this week)</p>
+      <p class="hero-text">Mass times, notices and parish news from Gurranabraher.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
-      <a class="download-link-top pdf-force-download" href="gurranabraher.pdf" download="gurranabraher.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Gurranabraher. Also in the Cork and Ross Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="gurranabraher.pdf" download="gurranabraher.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="gurranabraher.pdf" title="Gurranabraher bulletin PDF"></iframe>
@@ -987,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1016,11 +1046,11 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-gurranabraher" data-parish-name="Gurranabraher"><h2 class="ocr-parish-name">Gurranabraher</h2></header>
 <p class="page-label">Page 1</p>
-<p>The Season of Advent – A Time to get Ready Today we begin a New Liturgical Year by celebrating the Season of Advent.</p>
-<p>Advent is a time for getting ready - making preparations to receive the Christ child when he comes again at Christmas.</p>
+<p>The Season of Advent – a Time to get Ready to receive the Christ Today we enter the second week of the Season of Advent.</p>
+<p>Advent is a time for getting ready - for making preparations to receive the Christ child when he comes again at Christmas.</p>
 <p>Without some type of spiritual preparation there is a great danger that we will miss the true significance of this very special and holy season.</p>
 <p>Christmas will then be reduced to just an occasion used to over-indulge the worst aspects of our nature.</p>
-<p>We appeal to families to make Advent special by having some form of family prayer in the home each day during Advent.</p>
+<p>We appeal to families especially to make Advent special by having some form of family prayer in the home each day during Advent.</p>
 <p>The Advent liturgy for today directs our minds to the Last Day, to the Second Coming of Christ, to the Day of Judgement.</p>
 <p>We look at this not as individuals, but as a great gathering of all peoples.</p>
 <p>The suddenness of the coming of the Lord may make us a little afraid, but we should look forward in joy - rejoice when we hear them say - ‘Let us go to God’s house’. St Paul tells us how to live in the meantime: be fully awake and cast off the works of darkness.</p>
@@ -1033,60 +1063,68 @@
 <h4 class="b-sub">email</h4>
 <p><a href="mailto:ascensionparish123@gmail.com" target="_blank" rel="noopener noreferrer">ascensionparish123@gmail.com</a> Website: <a href="https://www.gurranabraherparish.ie" target="_blank" rel="noopener noreferrer">www.gurranabraherparish.ie</a> OFFICE HOURS: 10:30 – 12:30. MON – FRI</p>
 <h3 class="b-head">Mass Intentions</h3>
-<p>this Week Sat, 28th November, (5.30pm) Vigil Mass Christopher Connolly RIP (15th Anniv) Remembering Cork Dockers RIP Kathleen Lee Pearson RIP (53rd Anniv) &amp; William, David &amp; Tony Lee RIP Sun, 29th November, (9:00am) Sr. Ann Maria Ryan RIP (Died recently) Sun, 29th November, (11:30am) Gerald O’Brien RIP (11th Anniv) Mon, 30th November, (10am) Noel O’Riordan RIP (4th Anniv) Ita English RIP Tue, 1st December, (10am) Diarmuid O’Connell RIP Mary Carroll’s Intentions Holy Souls Thurs, 3rd December, (10am) Mark Sullivan RIP (6th Anniv) Catherine Daly RIP (Died recently) Sat, 5th December, (10am) Pro populo The Offertory collection last weekend amounted to €1,108 This collection is for the ordinary day-to-day running of the Church at Gurranabraher.</p>
-<p>Donations for Church Renovations gratefully accepted at the Parish Office – or it can be lodged directly into: Ascension Church Building Fund A/c at any AIB Bank IE65 AIBK 934194 32642064 Or To our Local Credit Union Gurranabraher Credit Union Account Church of the Ascension Renovation Fund – A/c No. <a href="tel:+3532255200" style="color:#1d4ed8;font-weight:600;">02255200</a> . We thank the people of the parish who support us tirelessly.</p>
-<p>We pray for those recently deceased… Michael Daly, Cathedral Road Brother Seamus Gill, Christian Brothers</p>
+<p>this Week Sat, 5th December, (5.30pm) Vigil Mass Kiely &amp; Myers families RIP Keane &amp; O’Brien families RIP Paddy Galgey RIP (9th Anniv) iv).</p>
+<p>Noreen Milner RIP (6th Anniv) Sun, 6th December, (9:00am) Jimmy Cotter RIP (10th Anniv) Noel, Michael &amp; Mary O’Riordan RIP Sun, 6th December, (11:30am) Molly O’Riordan RIP Francis Healy RIP John &amp; Ellen Bruton RIP (Birth Remb) Mon, 7th December, (10am) Frank Curtin RIP Thomas Dorgan RIP (1st Anniv) Mon, 7th December, (5:30pm) Vigil Mass of the Immaculate Conception Daniel O’Connor &amp; family RIP Tue, 8th December, (10am) Immaculate Conception Dora O’Connor &amp; Mary O’Donovan RIP Michael &amp; Mary O’Donovan RIP Kathleen &amp; Denis O’Mahoney RIP Thurs, 10th December, (10am) Martin O’Dea RIP (4th Anniv) Michael Buckley RIP (49th Anniv) Maura Kiely RIP Sat, 12th December, (10am) Pro populo The Offertory collection last weekend amounted to €900 This collection is for the ordinary day-to-day running of the Church at Gurranabraher.</p>
+<p>The Building Fund collection last weekend amounted to €1,099 Donations for Church Renovations gratefully accepted at the Parish Office – or it can be lodged directly into: Ascension Church Building Fund A/c at any AIB Bank IE65 AIBK 934194 32642064 Or To our Local Credit Union Gurranabraher Credit Union Account Church of the Ascension Renovation Fund – A/c No. <a href="tel:+3532255200" style="color:#1d4ed8;font-weight:600;">02255200</a> . We thank the people of the parish who support us tirelessly.</p>
+<p>We pray for those recently deceased… Paul Field, Churchfield Green</p>
 <h3 class="b-head">Requiescat in Pace</h3>
-<p>Pope Leo’s Prayer Intention December 2026 This month, Pope Leo XIV invites us to pray for single-parent families Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
+<p>Pope Leo’s Prayer Intention December 2026 This month, Pope Leo XIV invites us to pray for single-parent families: Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
 <p>Gurranabraher <a href="https://www.gurranabraherparish.ie/" target="_blank" rel="noopener noreferrer">https://www.gurranabraherparish.ie/</a></p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>Building Fund Collection (28th November &amp; 29th November) The end-of-month building fund collection will take place at all Masses this weekend.</p>
-<p>The debt for the replacement of the roof is still ongoing and now we have the additional expense of restorative work on the grounds.</p>
-<p>We ask for your continued support for the renovation project.</p>
-<p>Annual Seniors Christmas Party at The Hut The Annual Seniors Christmas Party on will be on</p>
-<p>Sunday 13th, from 3-6pm, at The Hut, 11 Gurranabraher Road, Gurranabraher, Cork, T23 HD59. Admission free and refreshments provided.</p>
+<p>St Vincent de Paul Monthly Church-door Collection (12th &amp; 13th December) The monthly Church-door collection taken up by St Vincent de Paul Society will take place next weekend.</p>
+<p>We ask you to be generous to this collection.</p>
 <p>Christmas Mass Times - Christmas Dues Collection Shortly the Christmas Dues envelopes will be distributed throughout the parish by our very dedicated volunteers, and will also be available in the Sacristy should anyone wish to help us to deliver them – please let us know.</p>
 <p>This collection goes towards the up- keep of the church and support of the priests of the parish.</p>
 <p>Fr. Tomás and Fr. Aidan deeply appreciate your generosity, cooperation and friendship in 2026. Christmas</p>
 <h3 class="b-head">Mass times</h3>
 <p>Christmas Eve – 10am, 5:30pm (Children), &amp; 7pm (Adults).</p>
-<p>Christmas Day – 9am &amp; 11:30am. St Stephen’s Day – 10am &amp; 5:30pm. Christmas Mass Bouquet cards Ascension Parish Christmas Mass Bouquet cards are now available.</p>
+<p>Christmas Day – 9am &amp; 11:30am. St Stephen’s Day – 10am &amp; 5:30pm. Feast of Immaculate Conception (Tuesday, 8th December at 10am) Holy Day of Obligation.</p>
+<p>Vigil Mass on Monday – 5.30pm. On Tuesday, 8th December, Christians all over the world celebrate the Feast of the Immaculate Conception.</p>
+<p>This feast recalls a hugely decisive moment in salvation history when God intervenes to spare Mary [at her moment of conception in the womb of her mother, Ann], from the consequences of the sin of Adam, (Original sin).</p>
+<p>What were/are these consequences of Original Sin?</p>
+<p>The Church teaches that because of Adam’s disobedience every human being ever born is contaminated by that original sin – resulting in the loss of innocence - where the human will is weakened, the intellect is darkened and human passions are inclined towards evil.</p>
+<p>Why was Mary granted this special grace from God?</p>
+<p>For one reason only – Mary was singularly chosen to bring forth in her womb the Saviour of the world.</p>
+<p>It could not happen that this Saviour could dwell in the womb of a person contaminated in any way by sin - original or actual.</p>
+<p>Thus, Mary, seen by God, even before she took existence, as an exemplary disciple, is spared the contamination of that original sin and so is indeed a worthy vessel for the Christ to take human form and to be born.</p>
+<p>What was granted to Mary before Christ’s death and resurrection is now granted to all of us at Baptism.</p>
+<p>O Mary conceived without original sin, pray for us who have recourse to you.</p>
+<p>Booking of Masses The Mass book for 2027 is now open.</p>
+<p>We advise those who wish to book Masses, especially First Anniversaries to book immediately so that they are not disappointed later.</p>
+<p>There are no Masses on Wednesdays and Fridays.</p>
+<p>Christmas Mass Bouquet cards Ascension Parish Christmas Mass Bouquet cards are now available.</p>
 <p>The recipient of these cards will share in a Triduum of Masses celebrated on Christmas Eve, Christmas Day, and St. Stephen’s Day.</p>
 <p>The cards remain €10 for 6, €5 for 3, and €2 each.</p>
-<p>The cards will be available after weekend Masses in the Sacristy and in the parish office from 10:30am to 12:30pm. Brother Séamus Gill RIP (24/11/2026) Brother Séamus Gill (RIP) is fondly remembered on the northside of Cork City for his many years of dedicated service to both Ascension Parish, Gurranabraher and Churchfield Community Trust, Knockfree Avenue.</p>
-<p>Working within an organisation founded by local religious congregations to provide a safe, supportive environment and new pathways for people facing life challenges.</p>
-<p>He gave generously of his time to uplift the local community.</p>
-<p>Through his quiet commitment, compassion, and tireless pastoral and community work, Brother Séamus left a lasting, positive mark on the countless individuals and families whose lives he touched.</p>
-<p>Annual Gurranabraher Christmas Market The very popular Christmas Market will take place again this year at Gurranabraher Parochial Hall on</p>
+<p>The cards will be available after weekend Masses in the Sacristy and in the parish office from 10:30am to 12:30pm. Annual Gurranabraher Christmas Market The very popular Christmas Market will take place again this year at Gurranabraher Parochial Hall on</p>
 <p>Friday 11th Of December, from 10am until 3pm. Includes gift ideas, Christmas carols, and a raffle.</p>
-<p>All welcome. Sunday Bingo at Gurranabraher Credit Union/Parochial Hall Arena Join us every week at Parochial Hall for a brilliant evening of fun and a chance to win cash prizes!</p>
-<p>Doors open at 8pm on Sundays, with a single book costing €7 and a double book €10. With a friendly crowd and proceeds helping to keep this facility running, it is an ideal way to support your community while having fun.</p>
-<p>The Extraordinary Case for Christianity “All in all, no more attractive religion has ever been presented to mankind.</p>
-<p>It offered itself without restriction to all individuals, classes, and nations; it was not limited to one people, like Judaism, nor to the freemen of one state, like the official cults of Greece and Rome.</p>
-<p>By making all men heirs of Christ’s victory over death, Christianity announced the basic equality of all humanity, and made transiently trivial all differences of earthly degree.</p>
-<p>To the miserable, maimed, bereaved, disheartened, and humiliated it brought the new virtue of compassion; it gave them the inspiring figure, and ethic of Christ; it brightened their lives with the hope of the coming Kingdom, and of endless happiness beyond the grave.</p>
-<p>To even the greatest sinners it promised forgiveness, and their full acceptance into the community of the saved.</p>
-<p>To minds harassed with the problems of origin and destiny, evil and suffering, it brought a system of divinely revealed doctrine in which the simplest soul could find mental rest. To men and women imprisoned in the prose of poverty and toil it brought the poetry of the sacraments and the Mass, a ritual that made every major event of life a vital scene in the moving drama of God and man.</p>
-<p>Into the moral vacuum of a dying paganism, into the coldness of Stoicism and the corruption of Epicureanism, into a world sick of brutality, cruelty, oppression, and sexual chaos, into a pacified empire that seemed no longer to need the masculine virtues or the gods of war, it brought a new morality of brotherhood, kindliness, decency, and peace.” Above is a quote from the famous historian and atheist Will Durant from his ten- volume series on the ‘Story of Civilization’. This is from volume three titled Caesar and Christ, Page 601.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>All welcome. Donations of Food Items for the Needy.</p>
+<p>Gurranabraher is one of few parishes in the city that makes a serious effort to come to the aid of its needy at Christmas time.</p>
+<p>We ask parishioners again this year to place donations of non-perishable food in the baskets in the sanctuary.</p>
+<p>May God bless all givers. If you know families that could benefit from extra food this Christmas, let us know.</p>
+<p>Bishop Lucey Park Christmas Market The much-loved Christmas Market returns in a brand-new location at Bishop Lucey Park.</p>
+<p>The market will offer a magical mix of seasonal food, special gifts, and family entertainment.</p>
+<p>It&#x27;s the perfect place to soak up the Christmas atmosphere, discover something special and enjoy the spirit of the season in the heart of Cork.</p>
+<p>Dates:</p>
+<p>Friday 20th November to</p>
+<p>Tuesday 22nd December Times: 12 noon to 8pm: Wednesday, Thursday, Friday &amp; 10am to 8pm: Saturday and Sunday. (Closed Mondays and Tuesdays, except 21st and 22nd December) A Day of Judgement awaits us all Advent and Lent are seasons of grace when we are called each year to take a stock- take of our lives – and reflect on where we are in our relationship with God.</p>
+<p>At the end of our lives the only thing that really matters is whether our orientation is towards God or away from God.</p>
+<p>The choices we make in this life will determine whether our eternity is spent in Heaven (where God is) or in Hell (where God isn’t).</p>
+<p>Pope Benedict XVI, made appeals to Christians to return to God.</p>
+<p>He wrote: “One of the great errors of believers today is to feel at ease with sin.</p>
+<p>As a result, the heart becomes blind, ceases to seek God, does not desire grace, and does not feel any need for repentance.” He spoke out of ‘a day of judgement’ that awaits all people; where the good are rewarded and the evil are cast forever from God’s presence.</p>
+<p>Pope Benedict said: “It is not possible to remove God’s judgement and punishment from the Christian faith, because to do so would mean that God is indifferent to evil.</p>
+<p>God combats evil and for this reason, as judge, he must also punish to do justice.”</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="clogheen-kerry pike"><a class="parish-link" href="clogheenkerrypike.html" target="_blank" rel="noopener noreferrer">Clogheen-Kerry Pike</a></li><li class="parish-item" data-name="clontead"><a class="parish-link" href="clontead.html" target="_blank" rel="noopener noreferrer">Clontead</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="douglas &amp; rochestown"><a class="parish-link" href="douglasrochestown.html" target="_blank" rel="noopener noreferrer">Douglas &amp; Rochestown</a></li><li class="parish-item" data-name="drimoleague"><a class="parish-link" href="drimoleague.html" target="_blank" rel="noopener noreferrer">Drimoleague</a></li><li class="parish-item" data-name="dunmanway"><a class="parish-link" href="dunmanway.html" target="_blank" rel="noopener noreferrer">Dunmanway</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="farranree"><a class="parish-link" href="farranree.html" target="_blank" rel="noopener noreferrer">Farranree</a></li><li class="parish-item" data-name="frankfield &amp; grange"><a class="parish-link" href="frankfieldgrange.html" target="_blank" rel="noopener noreferrer">Frankfield &amp; Grange</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="knocknaheeny-hollyhill"><a class="parish-link" href="knocknaheenyhollyhill.html" target="_blank" rel="noopener noreferrer">Knocknaheeny-Hollyhill</a></li><li class="parish-item" data-name="mahon"><a class="parish-link" href="mahon.html" target="_blank" rel="noopener noreferrer">Mahon</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="ss. peter &amp; paul&#x27;s"><a class="parish-link" href="sspeterpauls.html" target="_blank" rel="noopener noreferrer">Ss. Peter &amp; Paul&#x27;s</a></li><li class="parish-item" data-name="the cathedral"><a class="parish-link" href="thecathedral.html" target="_blank" rel="noopener noreferrer">The Cathedral</a></li><li class="parish-item" data-name="togher"><a class="parish-link" href="togher.html" target="_blank" rel="noopener noreferrer">Togher</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="uibh laoire"><a class="parish-link" href="uibhlaoire.html" target="_blank" rel="noopener noreferrer">Uibh Laoire</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="castlehaven &amp; myross"><a class="parish-link" href="castlehavenmyross.html" target="_blank" rel="noopener noreferrer">Castlehaven &amp; Myross</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="murragh &amp; templemartin"><a class="parish-link" href="murraghtemplemartin.html" target="_blank" rel="noopener noreferrer">Murragh &amp; Templemartin</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="the cathedral"><a class="parish-link" href="thecathedral.html" target="_blank" rel="noopener noreferrer">The Cathedral</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1637,6 +1675,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St Mary and St Anne, Cork — Photo: William Murphy / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ennis_-_Ennis_Cathedral_-_20180705195117.jpg/1280px-Ennis_-_Ennis_Cathedral_-_20180705195117.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe newsletters</a>
       <p class="diocese-label">KILLALOE</p>
       <h1>Ennis Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Ennis.</p>
       
-      <p class="meta">Bulletin for Ennis. Part of the Killaloe Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="ennis.pdf" download="ennis.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Ennis. Also in the Killaloe Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="ennis.pdf" download="ennis.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="ennis.pdf" title="Ennis bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1075,24 +1106,15 @@
 <p>Newly Baptised</p>
 <p>We welcome into the Christian Community through the Sacrament of Baptism: Vinnie Patrick Lynch Joseph Brian Kelly The St. Vincent de Paul Society will hold a Church Door Collection at all Masses in the parish on</p>
 <p>Sunday 13th December and the vigil masses on</p>
-<p>Saturday 12th. Your support is very much appreciated.</p>
-<p>Ecumenical Carol Service</p>
-<p>On Sunday next the combined choirs of Ennis Parish will hold our annual Carol Service in the Cathedral at 7pm. This year we are privileged to welcome the President of Ireland Catherine Connolly and her husband Ennis Native Brian McEnery to the service.</p>
-<p>We ask people to be seated by 6.50pm as the President is scheduled to arrive before 7pm.</p>
-<p>Parish Calendar 2027</p>
-<p>Our Calendar for 2027 is now available free of charge and will be distributed with the yearly box of envelopes.</p>
+<p>Saturday 12th. Your support is very much appreciated. ————————————————— Ecumenical Carol Service On Sunday next the combined choirs of Ennis Parish will hold our annual Carol Service in the Cathedral at 7pm. This year we are privileged to welcome the President of Ireland Catherine Connolly and her husband Ennis Native Brian McEnery to the service.</p>
+<p>We ask people to be seated by 6.50pm as the President is scheduled to arrive before 7pm. ——————————————————————————————————-- Parish Calendar 2027 Our Calendar for 2027 is now available free of charge and will be distributed with the yearly box of envelopes.</p>
 <p>Priest on Duty</p>
 <p>Contact Fr. David Carroll - Tel. <a href="tel:+353656869098" style="color:#1d4ed8;font-weight:600;">065 6869098</a></p>
 <p>Feast of the Immaculate Conception</p>
-<p>Tuesday 8th December - a Holy Day Mass times are as follows: Monday: 7.30pm Vigil Mass Cathedral; Tuesday: 7.40am Cathedral 7.45am Poor Clare Monastery 9.30am Cloughleigh 10am Friary 10.30am St. Joseph’s 11am &amp; 7.30am: Cathedral</p>
-<p>Matt Talbot Prayer Society</p>
-<p>Praying for all suffering or sharing in the life of addiction. Monthly Mass on the first Monday of the month at 7.30pm in the Cathedral.</p>
-<p>Bambenelli Sunday</p>
-<p>Next weekend the third Sunday of Advent we celebrate Bambenelli Sunday.</p>
-<p>We invite you to bring the figure of your Baby Jesus from the crib for a blessing for you and all your family this Christmas.</p>
-<p>Advent Reconciliation Service</p>
-<p>On</p>
-<p>Monday 14th December the Abbey Pastoral Area will hold our Annual Reconciliation Service with the opportunity for individual Confession in the Cathedral at 7 . 3 0 An ideal spiritual preparation for Christmas.</p>
+<p>Tuesday 8th December - a Holy Day Mass times are as follows: Monday: 7.30pm Vigil Mass Cathedral; Tuesday: 7.40am Cathedral 7.45am Poor Clare Monastery 9.30am Cloughleigh 10am Friary 10.30am St. Joseph’s 11am &amp; 7.30am: Cathedral ——————————————————————————- Matt Talbot Prayer Society Praying for all suffering or sharing in the life of addiction.</p>
+<p>Monthly Mass on the first Monday of the month at 7.30pm in the Cathedral. ——————————————————————————- Bambenelli Sunday Next weekend the third Sunday of Advent we celebrate Bambenelli Sunday.</p>
+<p>We invite you to bring the figure of your Baby Jesus from the crib for a blessing for you and all your family this Christmas. ——————————————————————-- Advent Reconciliation Service On</p>
+<p>Monday 14th December the Abbey Pastoral Area will hold our Annual Reconciliation Service with the opportunity for individual Confession in the Cathedral at 7.30pm. An ideal spiritual preparation for Christmas.</p>
 <hr>
 <p class="page-label">Page 2</p>
 <p>Holy Family Schools’ Charity Evening Holy Family Schools are delighted to announce a Charity Evening with a screening of the internationally acclaimed film ‘People, Places and Things’ with Ennis Native and actress Denise Gough on</p>
@@ -1182,24 +1204,16 @@
 <p>Alleluia! A reading from the holy Gospel according to Mark.</p>
 <p>Mk 1:1-8 The beginning of the Good News about Jesus Christ, the Son of God.</p>
 <p>It is written in the book of the prophet Isaiah:</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KILLALOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="cloughjordan.html" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (includes shannon &amp; sixmilebridge)"><a class="parish-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="quin.html" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="cloughjordan.html" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (includes shannon &amp; sixmilebridge)"><a class="parish-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="quin.html" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1750,6 +1764,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of Saints Peter and Paul, Ennis — Photo: Ruhrfisch / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

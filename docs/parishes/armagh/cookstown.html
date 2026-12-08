@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Cookstown (Desertcreight &amp; Derryloran) Bulletin</title>
+  <title>Cookstown (Desertcreight &amp; Derryloran) Bulletin — 06/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/armagh/index.html" target="_blank" rel="noopener noreferrer">← Back to Armagh Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Armagh_Roman_Catholic_Cathedral_of_St._Patrick_2013_09_24.jpg/1280px-Armagh_Roman_Catholic_Cathedral_of_St._Patrick_2013_09_24.jpg');background-position:center 25%;">
+      <a class="back-link" href="../../dioceses/armagh/index.html" target="_blank" rel="noopener noreferrer">← Back to Armagh newsletters</a>
       <p class="diocese-label">ARMAGH</p>
       <h1>Cookstown (Desertcreight &amp; Derryloran) Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Cookstown (Desertcreight &amp; Derryloran).</p>
       
-      <p class="meta">Bulletin for Cookstown (Desertcreight &amp; Derryloran). Part of the Armagh Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="cookstown.pdf" download="cookstown.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Cookstown (Desertcreight &amp; Derryloran) — 06/12/2026. Also in the Armagh Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="cookstown.pdf" download="cookstown.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="cookstown.pdf" title="Cookstown (Desertcreight &amp; Derryloran) bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1013,131 +1044,170 @@
         </div>
         <a class="ocr-open-text" href="cookstown-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-cookstown-desertcreight-derryloran" data-parish-name="Cookstown (Desertcreight &amp; Derryloran)"><h2 class="ocr-parish-name">Cookstown (Desertcreight &amp; Derryloran)</h2></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-cookstown-desertcreight-derryloran" data-parish-name="Cookstown (Desertcreight &amp; Derryloran)"><h2 class="ocr-parish-name">Cookstown (Desertcreight &amp; Derryloran)</h2><p class="ocr-parish-date">06/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <h3 class="b-head">Parish News</h3>
-<p>DECEMBER This month is dedicated to THE DIVINE P ARISH OF DESERTCREIGHT, DERR YLORAN &amp; COOKSTOWN</p>
-<p>Sunday 6th Dec ember 2 0 2 6 – Second Sunday in Advent</p>
+<p>DECEMBER This month is dedicated to THE DIVINE INFANCY</p>
+<p>PARISH OF</p>
+<p>DESERTCREIGHT,</p>
+<p>DERRYLORAN &amp;</p>
+<p>COOKSTOWN</p>
+<p>Sunday 6th December 2026 – Second Sunday in Advent</p>
 <h3 class="b-head">Recently Deceased</h3>
-<p>Pauline Kilpatrick – Rockdale Road, Rock Maureen Kelly – Coolnafranky Park, Cookstown Calum McDon ald – The Dales, Cookstown Kathleen McC or mack, Orritor Lane, Cookstown Peter Corr – Drum Road, Cookstown Eternal Rest Grant Unto Them, O Lord Anniversaries 5th – 13th December 2026</p>
-<p>Saturday 5th Dec ember 1 0 am Margaret Campbell</p>
-<p>Saturday 5th Dec ember 6 pm Mickey Bradley, Annie Corr, John McElwee, Mardie Boy le</p>
-<p>Sunday 6th Dec ember 9 .3 0 am Joe Lawn, Malachy O’ Hare</p>
-<p>Sunday 6th Dec ember Slatequ ar 1 0 .3 0 am Mary Raerty, Mary Carroll, Ignatius Kelly</p>
-<p>Sunday 6th Dec ember 1 2 Noon Genie Sweeney, Teresa Keightley, Frank Nugent Mon day 7th Dec ember 1 0 am Annie Farrell, Joanie Quinn, Rose Boylan, William Harbison</p>
-<p>Tuesday 8th Dec ember 1 0 am Andrew McC loskey, Patrick Doherty, Cookstown (Desertcreight &amp; Derryloran) <a href="https://cookstownparish.com/" target="_blank" rel="noopener noreferrer">https://cookstownparish.com/</a></p>
+<p>Pauline Kilpatrick – Rockdale Road, Rock Maureen Kelly – Coolnafranky Park, Cookstown Calum McDonald – The Dales, Cookstown Kathleen McCormack, Orritor Lane, Cookstown Peter Corr – Drum Road, Cookstown Eternal Rest Grant Unto Them, O Lord</p>
+<p>Anniversaries 5th – 13th</p>
+<p>December 2026</p>
+<p>Saturday 5th December 10am Margaret Campbell</p>
+<p>Saturday 5th December 6pm Mickey Bradley, Annie Corr, John McElwee, Mardie Boyle</p>
+<p>Sunday 6th December 9.30am Joe Lawn, Malachy O’Hare</p>
+<p>Sunday 6th December Slatequarry 10.30am Mary Rafferty, Mary Carroll, Ignatius Kelly</p>
+<p>Sunday 6th December 12 Noon Genie Sweeney, Teresa Keightley, Frank Nugent</p>
+<p>Monday 7th December 10am Annie Farrell, Joanie Quinn, Rose Boylan, William Harbison</p>
+<p>Tuesday 8th December 10am Andrew McCloskey, Patrick Doherty, Cookstown (Desertcreight &amp; Derryloran) <a href="https://cookstownparish.com/" target="_blank" rel="noopener noreferrer">https://cookstownparish.com/</a></p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>Feast of the Immaculate Conception: Tuesday 8th December:</p>
+<p>Feast of the Immaculate</p>
+<p>Conception:</p>
+<p>Tuesday 8th December:</p>
 <h3 class="b-head">Mass Times</h3>
-<p>Holy Trinity Church – 1 0 .0 0 am and 1 1 .3 0 am Second Sunday of Advent: Of ten called the Bethlehem Candle; it represents preparation and peace.</p>
-<p>Christmas Appeal: As we do each year, we invite you to support worthy causes this Christmas.</p>
-<p>Families in Gaza have faced displacement and severe shortages of food, cle an water and medical care.</p>
-<p>Your generosity oers compassion and support to those in need this Christmas and donations of any amount are warmly welcomed.</p>
-<p>If you would like to donate, please place your donation in the collection baskets at Masses or leave it at the parish o ce marked “Chr istmas Appeal”. In addition to our Gaza appeal, we will once again be selling packs of Christmas Mass Cards.</p>
-<p>Cards will be available in the church and parish o ce.</p>
-<p>All proceeds from the sale of these cards will be donated to our chosen charities this Christmas; Gaza Families and The Kevin Bell Repatriation Trust. Matt Donaghy, Michael McGurk, George McOscar, Margaret McC ullagh</p>
-<p>Tuesday 8th Dec ember 1 1 .3 0 am Mary Hagan, Annie Toner</p>
-<p>Wednesday 9th Dec ember 1 0 am Barney McCreesh, Roisin Dargan, Pauline Quinn Margaret Graham, Mary O’ Brie n, Jim Devlin, Kitty Mullan</p>
-<p>Thursday 10th Dec ember 1 0 am Bernie McLaughlin ( First Anniversary ), Josie Downey, Willie McQuaid, Geraldine Lennon, Dr Regina Graham, Alex</p>
-<p>Friday 11th Dec ember 1 0 am Charles Eastwood Jnr, Molly Eastwood, Jim Loughrey, Cyril Loughran, Francie Montgomery, Shelagh and Brian McGinn</p>
-<p>Saturday 12th Dec ember 1 0 am Matthew Fox ( First Anniversary ), Bree ge He ron, Francis McGe ough, Bernard Conway, Austin Quinn, Annie Vincent, Peter Collins</p>
-<p>Saturday 12th Dec ember 6 pm Brenda Mulgrew</p>
-<p>Sunday 13th Dec ember 9 .3 0 am Parish Mass Intentions</p>
-<p>Sunday 13th Dec ember Rock 1 0 .3 0 am Gerry Donnelly ( First Anniversary ), Mary Maguire</p>
+<p>Holy Trinity Church – 10.00am and 11.30am</p>
+<p>Second Sunday of Advent:</p>
+<p>Often called the Bethlehem Candle; it represents preparation and peace.</p>
+<p>Christmas Appeal:</p>
+<p>As we do each year, we invite you to support worthy causes this Christmas.</p>
+<p>Families in Gaza have faced displacement and severe shortages of food, clean water and medical care.</p>
+<p>Your generosity offers compassion and support to those in need this Christmas and donations of any amount are warmly welcomed.</p>
+<p>If you would like to donate, please place your donation in the collection baskets at Masses or leave it at the parish office marked “Christmas Appeal”. In addition to our Gaza appeal, we will once again be selling packs of Christmas Mass Cards.</p>
+<p>Cards will be available in the church and parish office.</p>
+<p>All proceeds from the sale of these cards will be donated to our chosen charities this Christmas; Gaza Families and The Kevin Bell Repatriation Trust. Matt Donaghy, Michael McGurk, George McOscar, Margaret McCullagh</p>
+<p>Tuesday 8th December 11.30am Mary Hagan, Annie Toner</p>
+<p>Wednesday 9th December 10am Barney McCreesh, Roisin Dargan, Pauline Quinn Margaret Graham, Mary O’Brien, Jim Devlin, Kitty Mullan</p>
+<p>Thursday 10th December 10am Bernie McLaughlin (First Anniversary), Josie Downey, Willie McQuaid, Geraldine Lennon, Dr Regina Graham, Alex Duffy</p>
+<p>Friday 11th December 10am Charles Eastwood Jnr, Molly Eastwood, Jim Loughrey, Cyril Loughran, Francie Montgomery, Shelagh and Brian McGinn</p>
+<p>Saturday 12th December 10am Matthew Fox (First Anniversary), Francis McGeough, Bernard Conway, Austin Quinn, Annie Vincent, Peter Collins</p>
+<p>Saturday 12th December 6pm Brenda Mulgrew, Breege Heron</p>
+<p>Sunday 13th December 9.30am Parish Mass Intentions</p>
+<p>Sunday 13th December Rock 10.30am Gerry Donnelly (First Anniversary), Mary Maguire</p>
 <hr>
 <p class="page-label">Page 3</p>
-<p>Please write the names of those you would like remembered in prayer in the Christmas Card book in the church or give the names in to the parish office.</p>
+<p>Please write the names of those you would like remembered in prayer in the Christmas Card book in the church or give the names into the parish office.</p>
 <p>Coffee Morning:</p>
 <p>Please join us on</p>
-<p>Tuesday 8th December after 1 0 .0 0 am mass in The Stables for our Christmas refreshments and mince pies. We look forward to welcoming you.</p>
+<p>Tuesday 8th December after 10.00am mass in The Stables for our Christmas refreshments and mince pies. We look forward to welcoming you.</p>
 <p>Adoration – Sunday 13th</p>
 <p>December:</p>
-<p>There will be a dora tion of the Blessed Sacrament on</p>
-<p>Sunday 13th December 3 .0 0 pm – 6 .0 0 pm</p>
+<p>There will be adoration of the Blessed Sacrament on Sunday 13th December 3.00pm – 6.00pm</p>
 <p>A Celtic Christmas by</p>
 <p>Candlelight:</p>
 <p>On</p>
-<p>Sunday 20th December in Holy Trinity Church at 6 .3 0 pm, Patrick Slev in is presenting an enchanted family evening filled with Christmas carols, and proceeds are in aid of the missionaries.</p>
+<p>Sunday 20th December in Holy Trinity Church at 6.30pm, Patrick Slevin is presenting an enchanted family evening filled with Christmas carols, and proceeds are in aid of the missionaries.</p>
 <p>Under the soft glow of candlelight let the spirit of Christmas surround you with music from local singers.</p>
-<p>Tickets cost £ 2 5, with limited availability.</p>
-<p>Buy yours at ev entbrite.co.uk or Sheehy’s Shop, Cookstown.</p>
+<p>Tickets cost £25, with limited availability.</p>
+<p>Buy yours at eventbrite.co.uk or Sheehy’s Shop, Cookstown.</p>
 <p>Teddy Bear Christmas at</p>
-<p>Killymo on Castle:</p>
+<p>Killymoon Castle:</p>
 <p>Step into a magical Christmas world where the historic rooms and</p>
-<p>Sunday 13th December 1 2 Noon Seamus Ward, Michael McF adden</p>
+<p>Sunday 13th December 12 Noon Seamus Ward, Michael McFadden</p>
 <p>Confessions for</p>
 <p>December:</p>
-<p>There will be N Oconfessions on</p>
+<p>There will be NO confessions on</p>
 <p>Saturday 5th December – the next confessions will be on</p>
 <p>Monday 21st,</p>
 <p>Tuesday 22nd, and</p>
-<p>Wednesday 2 3 December after 1 0 .0 0 a m mass.</p>
+<p>Wednesday 23rd December after 10.00am mass.</p>
 <p>Blessing of Holly Wreaths</p>
 <p>for Cemeteries:</p>
-<p>Wreaths for your loved ones’ grav es will be blessed at the Christmas Eve morning masses: 9 .3 0 amin St. Luá rán’s and 1 0 .0 0 amin Holy Trinity Churches.</p>
+<p>Wreaths for your loved ones’ graves will be blessed at the Christmas Eve morning masses: 9.30am in St. Luárán’s and 10.00am in Holy Trinity Churches.</p>
 <p>Christmas</p>
 <h3 class="b-head">Mass Times</h3>
 <p>Christmas Eve –</p>
-<p>Thursday 9 .3 0 am St. Lúarán’s 1 0 .0 0 a m Holy Trinity Church 5 .0 0 pm + 7 .0 0 pm Holy Trinity Church 5 .0 0 pm Sacred Heart Church, Rock Christmas Day –</p>
-<p>Friday 8 .0 0 a m + 1 0 .0 0 a m Holy Trinity Church 1 0 .3 0 am St. John’s Church, S/qu a rry</p>
+<p>Thursday 9.30am St. Lúarán’s 10.00am Holy Trinity Church 5.00pm + 7.00pm Holy Trinity Church 5.00pm Sacred Heart Church, Rock Christmas Day –</p>
+<p>Friday 8.00am + 10.00am Holy Trinity Church 10.30am St. John’s Church, S/quarry</p>
 <hr>
 <p class="page-label">Page 4</p>
-<p>grounds of Killy moon Castle are brought to life through enchanting teddy be ar displays inspired by the Nativity, The Twelve Days of Christmas and much-loved Christmas carols.</p>
-<p>Through out the weekend of 4th – 6th Dec ember, enjoy special musical performances from Holy Trinity Church Youth Choir, Cookstown Youth Choir and talented local musicians. – See Fac ebook for further information A guided tour of the castle’s themed festive rooms A Teddy Bear Christmas activity sheet Make your own reindeer food A visit to Santa in his grotto and workshop A special gift for every child Festive refreshments Tickets – Children (under 1 6 ) – £ 1 5, Infants (under 1 ) – Free, Adults (over 1 6 ) – £ 1 0 Rock and District Historical Society: “James Irwin – From Pomeroy to the Moon ” , a presentation by Heather Montgomery in the Old Rock School at 8 .0 0 pm on</p>
-<p>Thursday 10th Dec ember. Everyone very welcome. St. Vincent de Paul – Annual Christmas Appeal: 1 2 Noon Holy Trinity Church St. Stephen’s Day –</p>
-<p>Saturday 1 2 Noon Holy Trinity Church 6 pm NO VIGIL MASS Feast of the Holy Family –</p>
-<p>Sunday 27th 9 .3 0 am + 1 2 Noon Holy Trinity Church 1 0 .3 0 am Sacred Heart Church, Rock Christmas</p>
+<p>grounds of Killymoon Castle are brought to life through enchanting teddy bear displays inspired by the Nativity, The Twelve Days of Christmas and much-loved Christmas carols.</p>
+<p>Throughout the weekend of 4th – 6th December, enjoy special musical performances from Holy Trinity Church Youth Choir, Cookstown Youth Choir and talented local musicians. – See Facebook for further information A guided tour of the castle’s themed festive rooms A Teddy Bear Christmas activity sheet Make your own reindeer food A visit to Santa in his grotto and workshop A special gift for every child Festive refreshments Tickets – Children (under 16) – £15, Infants (under 1) – Free, Adults (over 16) – £10</p>
+<p>Rock and District</p>
+<p>Historical Society:</p>
+<p>“James Irwin – From Pomeroy to the Moon”, a presentation by Heather Montgomery in the Old Rock School at 8.00pm on</p>
+<p>Thursday 10th December. Everyone very welcome.</p>
+<p>St. Vincent de Paul –</p>
+<p>Annual Christmas Appeal:</p>
+<p>12 Noon Holy Trinity Church St. Stephen’s Day –</p>
+<p>Saturday 12 Noon Holy Trinity Church 6 pm NO VIGIL MASS Feast of the Holy Family –</p>
+<p>Sunday 27th 9.30am + 12 Noon Holy Trinity Church 10.30 am Sacred Heart Church, Rock</p>
+<p>Christmas</p>
 <h3 class="b-head">Mass Times</h3>
 <p>Christmas Eve –</p>
-<p>Thursday 9 .3 0 am St. Lú ar án’s 1 0 .0 0 am Holy Trinity Church 5 .0 0 pm + 7 .0 0 pm Holy Trinity Church 5 .0 0 pm Sacred Heart Church, Rock Christmas Day –</p>
-<p>Friday 8 .0 0 am + 1 0 .0 0 am Holy Trinity Church 1 0 .3 0 am St. John’s Church, S/qu ar 1 2 Noon Holy Trinity Church St. Stephen’s Day –</p>
-<p>Saturday 1 2 Noon Holy Trinity Church</p>
+<p>Thursday 9.30am St. Lúarán’s 10.00am Holy Trinity Church 5.00pm + 7.00pm Holy Trinity Church 5.00pm Sacred Heart Church, Rock Christmas Day –</p>
+<p>Friday 8.00am + 10.00am Holy Trinity Church 10.30am St. John’s Church, S/quarry 12 Noon Holy Trinity Church St. Stephen’s Day –</p>
+<p>Saturday 12 Noon Holy Trinity Church</p>
 <hr>
 <p class="page-label">Page 5</p>
-<p>SVP will collect at the weekend masses in Holy Trinity Church next weekend, 12th /13th Dec ember.</p>
-<p>Last year, SVP spent £ 9 1 ,2 5 5 helping people in our community.</p>
+<p>SVP will collect at the weekend masses in Holy Trinity Church next weekend, 12th/13th December.</p>
+<p>Last year, SVP spent £91,255 helping people in our community.</p>
 <p>Thank you for your yearly generosity – we could not support our fellow parishioners without you.</p>
-<p>Son Light Christmas Carol Service: Son Light will have their Christmas Carol Service with Adoration on day 13th Dec ember at 7 pm in the Sacred He art House of Prayer, 4 6 James Street.</p>
-<p>Admission free and light refreshments provided.</p>
-<p>All welcome. Senior Citizen’s Dinner –</p>
-<p>Sunday 13th December: Pupils and sta of St Jose ph’s Grammar School together with St Patrick’s Primary and Donaghmore Primary school’s will be hosting a Senior Citizens Dinner Party on</p>
-<p>Sunday 13th Dec ember at 1 2 .3 0 pmtoo cially launch our “Growing Conne ctions” event funded through Peace Plus Change Maker Project.</p>
-<p>This is a complimentary event. If you would like to join us for an afternoon of Christmas lunch, music, please contact the school o on 0 2 8 8 7 7 6 1 2 2 7 by Mon day 7th Dec ember 2 0 2 6 . Transport will be available on request. All welcome. 6 pm NO VIGIL MASS Feast of the Holy Family –</p>
-<p>Sunday 27th 9 .3 0 am + 1 2 Noon Holy Trinity Church 1 0 .3 0 am Sacred Heart Church, Rock Christmas Anniversary Requests: The Parish Oce closes</p>
+<p>Son Light Christmas Carol</p>
+<p>Service:</p>
+<p>Son Light will have their Christmas Carol Service with Adoration on</p>
+<p>Sunday 13th December at 7pm in the Sacred Heart House of Prayer, 46 James Street. Admission free and light refreshments provided. All welcome.</p>
+<p>Senior Citizen’s Dinner –</p>
+<p>Sunday 13th December:</p>
+<p>Pupils and staff of St Joseph’s Grammar School together with St Patrick’s Primary and Donaghmore Primary school’s will be hosting a Senior Citizens Dinner Party on</p>
+<p>Sunday 13th December at 12.30pm to officially launch our “Growing Connections” event funded through Peace Plus Change Maker Project.</p>
+<p>This is a complimentary event. If you would like to join us for an afternoon of Christmas lunch, music, please contact the school office on <a href="tel:+442887761227" style="color:#1d4ed8;font-weight:600;">028 8776 1227</a> by</p>
+<p>Monday 7th December 2026. Transport will be available on request. All welcome. 6 pm NO VIGIL MASS Feast of the Holy Family –</p>
+<p>Sunday 27th 9.30am + 12 Noon Holy Trinity Church 10.30 am Sacred Heart Church, Rock</p>
+<p>Christmas Anniversary</p>
+<p>Requests:</p>
+<p>The Parish Office closes</p>
 <p>Wednesday 23rd December and reopens</p>
 <p>Monday 4th January. All anniversary notices up to 9th January MUST be received by</p>
-<p>Friday 18th Dec ember to ensure inclusion in the bulletin and to be prayed for at mass.</p>
-<p>The bulletin after Christmas will be for 9th / 10th January.</p>
-<p>Rock/Slatequarry Mass Rotation: St. John’s Church, Slatequ ar – 6th December Sacred Heart Church, Rock – 13th December St. John’s Church, Slatequ ar – 20th December Sacred Heart Church, Rock – 24th December – 5 .0 0 pm St. John’s Church, Slatequ ar – 25th December – 1 0 .3 0 am</p>
+<p>Friday 18th December to ensure inclusion in the bulletin and to be prayed for at mass. The bulletin after Christmas will be for 9th/10th January.</p>
+<p>Rock/Slatequarry Mass</p>
+<p>Rotation:</p>
+<p>St. John’s Church, Slatequarry – 6th December Sacred Heart Church, Rock – 13th December St. John’s Church, Slatequarry – 20th December Sacred Heart Church, Rock – 24th December – 5.00pm St. John’s Church, Slatequarry – 25th December – 10.30am</p>
 <hr>
 <p class="page-label">Page 6</p>
-<p>Starting School in September 2027? If your child is due to start school in September 2 0 2 6, we would be delighted to welcome you to visit Sacred Heart Primary School, Rock.</p>
-<p>Families are invited to arrange a personal guided tour of our school, where you can visit our classrooms, meet our dedicated teachers and classroom assistants, le arn more about school life and experience the warm, caring atmosphere we aim to prov ide for every child.</p>
+<p>Starting School in</p>
+<p>September 2027?</p>
+<p>If your child is due to start school in September 2026, we would be delighted to welcome you to visit Sacred Heart Primary School, Rock.</p>
+<p>Families are invited to arrange a personal guided tour of our school, where you can visit our classrooms, meet our dedicated teachers and classroom assistants, learn more about school life and experience the warm, caring atmosphere we aim to provide for every child.</p>
 <p>Our school vision is that We Grow Together, We Try Our Best, We Care Deeply and We Shine Bright, all underpinned by our school motto: Respect Others, Choose Kindness.</p>
 <p>Personal tours are available by appointment.</p>
-<p>To arrange a visit, please contact the school or email jk elly8 0 0 c 2 kni.net.</p>
-<p>We would be delighted to meet you and your child and show you what makes our school such a special place to le arn, grow and be long.</p>
-<p>St. Mary’s Grammar – Magherafelt – 100 years old: St Mary’s Grammar School, Magherafelt will celebrate its centenary next year, marking 1 0 0 years of educating and supporting Due to many requests, the Rock/ Slate quarry Mass rotation will change ONLY for a requested Month’s Mind mass at aspecic church, therefore First Anniversaries masses will only take place in the church where mass is to be celebrated that Sunday.</p>
-<p>Candlelight Mass: On</p>
-<p>Saturday 5th, 12th and 19th Dec ember at 6 .0 0 pm we will celebrate mass under the soft glow of candlelight.</p>
-<p>Holy Trinity Church Car Park: Recent incidents have highlighted that some vehicles are being left outside the clearly marked parking spaces, blocking access and exit routes.</p>
+<p>To arrange a visit, please contact the school or email <a href="mailto:jkelly800@c2kni.net" target="_blank" rel="noopener noreferrer">jkelly800@c2kni.net</a>.</p>
+<p>We would be delighted to meet you and your child and show you what makes our school such a special place to learn, grow and belong.</p>
+<p>St. Mary’s Grammar –</p>
+<p>Magherafelt – 100 years</p>
+<p>old:</p>
+<p>St Mary’s Grammar School, Magherafelt will celebrate its centenary next year, marking 100 years of educating and supporting Due to many requests, the Rock/Slatequarry Mass rotation will change ONLY for a requested Month’s Mind mass at a specific church, therefore First Anniversaries masses will only take place in the church where mass is to be celebrated that Sunday.</p>
+<p>Candlelight Mass:</p>
+<p>On</p>
+<p>Saturday 5th, 12th and 19th December at 6.00pm we will celebrate mass under the soft glow of candlelight.</p>
+<p>Holy Trinity Church Car</p>
+<p>Park:</p>
+<p>Recent incidents have highlighted that some vehicles are being left outside the clearly marked parking spaces, blocking access and exit routes.</p>
 <p>This is unacceptable and creates a serious safety risk by preventing emergency vehicles from entering the car park.</p>
 <p>In an emergency, any delay could put lives at risk.</p>
 <p>Park only in the designated spaces and be mindful of the safety of others.</p>
-<p>St. Lúarán’s – Adoration: Adoration of the Blessed Sacrament every Mon day and Wednesday from 1 1 .0 0 am – 5 .0 0 pm.</p>
+<p>St. Lúarán’s – Adoration:</p>
+<p>Adoration of the Blessed Sacrament every Monday and Wednesday from 11.00am – 5.00pm.</p>
 <p>Anniversary Requests:</p>
 <hr>
 <p class="page-label">Page 7</p>
-<p>young people in our community. As part of the celebrations, we are hoping to reconnect with former pupils, sta and families by gathering photographs, memories and stories from throughout the school’s history.</p>
-<p>Help us reach past pupils and former members of sta who may have memories or photographs they would be willing to share.</p>
-<p>Every story and photograph he lps us build a richer picture of St Mary’s history and the many lives that have been part of its journey over the past century.</p>
-<p>Email your stories and photographs to – info@ st.marys.maghe rafe lt.ni.sch.uk Al-Anon Meeting: Every</p>
-<p>Tuesday 8 .0 0 pm – SVP Building. Do you or some one you live with have an alcohol problem which is acting your life and the life of those you live with?</p>
-<p>Help is here – you are not alone. Thought of the Week: Some of the most generous people have little or no money Some of the wisest people have no education Some of the kindest people were hurt the most If you wish for an anniversary of your loved one to be printed in the bulletin and prayed for at mass, please ensure the anniversary is in writing as we no longer accept telephone calls.</p>
-<p>Please ensure the anniversary is presented to theo ce by Thursday prior to the date.</p>
+<p>young people in our community. As part of the celebrations, we are hoping to reconnect with former pupils, staff and families by gathering photographs, memories and stories from throughout the school’s history.</p>
+<p>Help us reach past pupils and former members of staff who may have memories or photographs they would be willing to share.</p>
+<p>Every story and photograph helps us build a richer picture of St Mary’s history and the many lives that have been part of its journey over the past century.</p>
+<p>Email your stories and photographs to – <a href="mailto:info@st.marys.magherafelt.ni.sch.uk" target="_blank" rel="noopener noreferrer">info@st.marys.magherafelt.ni.sch.uk</a></p>
+<p>Al-Anon Meeting:</p>
+<p>Every</p>
+<p>Tuesday 8.00pm – SVP Building. Do you or someone you live with have an alcohol problem which is affecting your life and the life of those you live with?</p>
+<p>Help is here – you are not alone.</p>
+<p>Thought of the Week:</p>
+<p>Some of the most generous people have little or no money Some of the wisest people have no education Some of the kindest people were hurt the most If you wish for an anniversary of your loved one to be printed in the bulletin and prayed for at mass, please ensure the anniversary is in writing as we no longer accept telephone calls.</p>
+<p>Please ensure the anniversary is presented to the office by Thursday prior to the date.</p>
 <p>If the anniversary occurs at the weekend, please put the mass time on the request. Thank you.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1146,15 +1216,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardee &amp; collon"><a class="parish-link" href="ardeeandcollon.html" target="_blank" rel="noopener noreferrer">Ardee &amp; Collon</a></li><li class="parish-item" data-name="beragh"><a class="parish-link" href="beragh.html" target="_blank" rel="noopener noreferrer">Beragh</a></li><li class="parish-item" data-name="carlingford &amp; omeath"><a class="parish-link" href="carlingfordandomeath.html" target="_blank" rel="noopener noreferrer">Carlingford &amp; Omeath</a></li><li class="parish-item" data-name="clogherhead"><a class="parish-link" href="clogherhead.html" target="_blank" rel="noopener noreferrer">Clogherhead</a></li><li class="parish-item" data-name="coalisland (ballyclog &amp; donaghenry)"><a class="parish-link" href="coalisland.html" target="_blank" rel="noopener noreferrer">Coalisland (Ballyclog &amp; Donaghenry)</a></li><li class="parish-item" data-name="cooley"><a class="parish-link" href="cooley.html" target="_blank" rel="noopener noreferrer">Cooley</a></li><li class="parish-item" data-name="crossmaglen (creggan upper)"><a class="parish-link" href="crossmaglen.html" target="_blank" rel="noopener noreferrer">Crossmaglen (Creggan Upper)</a></li><li class="parish-item" data-name="cullyhanna (creggan lower)"><a class="parish-link" href="cullyhanna.html" target="_blank" rel="noopener noreferrer">Cullyhanna (Creggan Lower)</a></li><li class="parish-item" data-name="darver &amp; dromiskin"><a class="parish-link" href="darveranddromiskin.html" target="_blank" rel="noopener noreferrer">Darver &amp; Dromiskin</a></li><li class="parish-item" data-name="drogheda, st peter&#x27;s"><a class="parish-link" href="saintpetersdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda, St Peter&#x27;s</a></li><li class="parish-item" data-name="dundalk, st. joseph&#x27;s"><a class="parish-link" href="dundalkstjosephs.html" target="_blank" rel="noopener noreferrer">Dundalk, St. Joseph&#x27;s</a></li><li class="parish-item" data-name="dungannon (drumglass, killyman &amp; tullyniskin)"><a class="parish-link" href="dungannon.html" target="_blank" rel="noopener noreferrer">Dungannon (Drumglass, Killyman &amp; Tullyniskin)</a></li><li class="parish-item" data-name="faughart"><a class="parish-link" href="faughart.html" target="_blank" rel="noopener noreferrer">Faughart</a></li><li class="parish-item" data-name="haggardstown &amp; blackrock"><a class="parish-link" href="haggardstownandblackrock.html" target="_blank" rel="noopener noreferrer">Haggardstown &amp; Blackrock</a></li><li class="parish-item" data-name="kildress"><a class="parish-link" href="kildress.html" target="_blank" rel="noopener noreferrer">Kildress</a></li><li class="parish-item" data-name="killeeshil"><a class="parish-link" href="killeeshil.html" target="_blank" rel="noopener noreferrer">Killeeshil</a></li><li class="parish-item" data-name="monasterboice (tenure)"><a class="parish-link" href="monasterboice.html" target="_blank" rel="noopener noreferrer">Monasterboice (Tenure)</a></li><li class="parish-item" data-name="newbridge (ardtrea north)"><a class="parish-link" href="newbridge.html" target="_blank" rel="noopener noreferrer">Newbridge (Ardtrea North)</a></li><li class="parish-item" data-name="termonfechin"><a class="parish-link" href="termonfechin.html" target="_blank" rel="noopener noreferrer">Termonfechin</a></li><li class="parish-item" data-name="termonmaguirc (carrickmore, loughmacrory &amp; creggan)"><a class="parish-link" href="termonmaguirc.html" target="_blank" rel="noopener noreferrer">Termonmaguirc (Carrickmore, Loughmacrory &amp; Creggan)</a></li><li class="parish-item" data-name="whitecross (loughgilly)"><a class="parish-link" href="whitecross.html" target="_blank" rel="noopener noreferrer">Whitecross (Loughgilly)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1705,6 +1767,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Patrick&#x27;s Cathedral, Armagh — Photo: Andreas F. Borchert / Wikimedia Commons / CC BY-SA 3.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

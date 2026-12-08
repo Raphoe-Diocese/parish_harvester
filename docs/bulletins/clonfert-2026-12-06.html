@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Clonfert Diocese Bulletin Viewer — 06/12/2026</title>
+  <title>Clonfert parish newsletters – 06/12/2026 | Parish Press</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" href="../mega_pdf/clonfert_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T1825" as="image">
+  <link rel="preload" href="../mega_pdf/clonfert_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035" as="image">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -953,46 +982,48 @@
   <div class="page">
     <a class="back-link" href="index.html" target="_blank" rel="noopener noreferrer">← Back to bulletin archive</a>
     <header class="header">
+      
       <p class="diocese-label">CLONFERT</p>
-      <h1>Clonfert Collated Bulletin</h1>
+      <h1>Clonfert parish newsletters</h1>
+      
       
       <p class="meta">Generated for 06/12/2026.</p>
-      <a class="download-link-top pdf-force-download" href="../mega_pdf/clonfert_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1825" download="clonfert_mega_bulletin.pdf">Download PDF</a>
+      <a class="download-link-top pdf-force-download" href="../mega_pdf/clonfert_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" download="clonfert_mega_bulletin.pdf">Download all (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       <nav class="az-row" aria-label="Jump to a parish in the pdf viewer"><span class="az-row-label">Jump to</span><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Aughrim &amp; Kilconnell" title="Aughrim &amp; Kilconnell" aria-label="Jump to Aughrim &amp; Kilconnell">A</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ballinakill &amp; Derrybrien|Ballinasloe (Creagh &amp; Kilclooney)|Ballymacward &amp; Gurteen" title="Ballinakill &amp; Derrybrien, Ballinasloe (Creagh &amp; Kilclooney), Ballymacward &amp; Gurteen" aria-label="Jump to Ballinakill &amp; Derrybrien">B</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Cappatagle &amp; Kilrickle|Clontuskert|Clostoken (Kilconieron)" title="Cappatagle &amp; Kilrickle, Clontuskert, Clostoken (Kilconieron)" aria-label="Jump to Cappatagle &amp; Kilrickle">C</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Eyrecourt, Clonfert &amp; Meelick" title="Eyrecourt, Clonfert &amp; Meelick" aria-label="Jump to Eyrecourt, Clonfert &amp; Meelick">E</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Fahy &amp; Quansboro|Fohenagh &amp; Killure" title="Fahy &amp; Quansboro, Fohenagh &amp; Killure" aria-label="Jump to Fahy &amp; Quansboro">F</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Killimor &amp; Tiranascragh|Kilnadeema &amp; Aille|Kiltulla &amp; Attymon (Kiltullagh)" title="Killimor &amp; Tiranascragh, Kilnadeema &amp; Aille, Kiltulla &amp; Attymon (Kiltullagh)" aria-label="Jump to Killimor &amp; Tiranascragh">K</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Lawrencetown &amp; Kiltormer|Leitrim &amp; Kilmeen|Loughrea (St Brendan&#x27;s Cathedral)|Lusmagh" title="Lawrencetown &amp; Kiltormer, Leitrim &amp; Kilmeen, Loughrea (St Brendan&#x27;s Cathedral), Lusmagh" aria-label="Jump to Lawrencetown &amp; Kiltormer">L</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Mullagh &amp; Killoran" title="Mullagh &amp; Killoran" aria-label="Jump to Mullagh &amp; Killoran">M</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="New Inn &amp; Bullaun" title="New Inn &amp; Bullaun" aria-label="Jump to New Inn &amp; Bullaun">N</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Portumna (Lickmolassy)" title="Portumna (Lickmolassy)" aria-label="Jump to Portumna (Lickmolassy)">P</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Taughmaconnell (Moore)|Tynagh|Tynagh &amp; Killeen (Abbey &amp; Duniry)" title="Taughmaconnell (Moore), Tynagh, Tynagh &amp; Killeen (Abbey &amp; Duniry)" aria-label="Jump to Taughmaconnell (Moore)">T</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Woodford &amp; Looscaun" title="Woodford &amp; Looscaun" aria-label="Jump to Woodford &amp; Looscaun">W</button></nav>
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="../mega_pdf/clonfert_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1825" title="Clonfert Diocese bulletin PDF"></iframe>
+        <iframe data-pdf-url="../mega_pdf/clonfert_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" title="Clonfert Diocese bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/clonfert_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1825" data-pdf-preview="../mega_pdf/clonfert_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T1825">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/clonfert_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" data-pdf-preview="../mega_pdf/clonfert_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="../mega_pdf/clonfert_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1825" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="../mega_pdf/clonfert_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1825" download="clonfert_mega_bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="../mega_pdf/clonfert_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="../mega_pdf/clonfert_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" download="clonfert_mega_bulletin.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
-          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/clonfert_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T1825" alt="" style="display:block;width:100%;height:auto"></div></div>
+          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/clonfert_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035" alt="" style="display:block;width:100%;height:auto"></div></div>
         </div>
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1272,8 +1303,73 @@
 <p>Collections: The second collection this weekend (6th Dec) is for the local St. Vincent de Paul.</p>
 <p>The second envelope and collection next weekend (13th) is the Priests Christmas Collection.</p>
 <hr>
-<header class="ocr-parish-masthead" id="ocr-parish-clostoken-kilconieron" data-parish-name="Clostoken (Kilconieron)"><h2 class="ocr-parish-name">Clostoken (Kilconieron)</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<header class="ocr-parish-masthead" id="ocr-parish-clontuskert" data-parish-name="Clontuskert"><h2 class="ocr-parish-name">Clontuskert</h2></header>
 <p class="page-label">Page 10</p>
+<p>Masses</p>
+<p>10am</p>
+<p>Sunday 6th December Vincent Poland (1st Anniversary). 10am</p>
+<p>Sunday 13th “ Maureen Quinn. Please remember in your prayers Deirdre Curley, whose funeral took place during the week.</p>
+<p>Sincere condolences to her mother Mary Jo, sisters and the extended Callaghan &amp; Curley families.</p>
+<p>Please continue to pray for all the sick of the parish and for peace.</p>
+<p>Readers:</p>
+<p>Sunday 6th December: John Salmon;</p>
+<p>Sunday 13th: Monica Cormican. Ministers of the Eucharist</p>
+<p>Sunday 6th December: Mary Callaghan;</p>
+<p>Sunday 13th: Padraic Colohan. Altar Society for December: Mary Callaghan &amp; Martina Salmon.</p>
+<p>Please Support The Moll’s Stall in Croffey’s Yard H53D6X5 for the Months of November and December from 9am to 1pm every Friday.</p>
+<p>All donations of clothes, toys, household items and books in good condition are most welcome.</p>
+<p>We will be raising funds for Freewheelers MC Ireland who will be delivering toys at Christmas to children in Portiuncula Hospital.</p>
+<p>Calling our Clonfert and Galway Lourdes Pilgrimage Family Staff past and present along with pilgrims past and present are invited to Mass for the Feast of the Immaculate Conception, Tuesday December 8th 2026 at 6.00pm in the Cathedral of Our Lady Assumed into Heaven and St Nicholas, Galway.</p>
+<p>In gathering together, we keep the spirit of Lourdes alive in our hearts.</p>
+<p>Keeping Connected Why not visit Clonfert Diocese Facebook Page or follow on Clonfert Diocese Twitter.</p>
+<p>REGARI Wellbeing Christmas Coffee Meetup Wednesday, 9th December, Ballinasloe, Family Centre, 1.30 pm – 4.30 pm. Free.</p>
+<p>For more information please contact: Amanda Hunt,</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:regarirecoverycollege@gmail.com" target="_blank" rel="noopener noreferrer">regarirecoverycollege@gmail.com</a>,</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353879684352" style="color:#1d4ed8;font-weight:600;">087 968 4352</a> . All voices welcome. 18+ Changes in our Parishes Clontuskert and Lawrencetown/Kiltormer Our sincere thanks to Msgr Cathal Geraghty, Father Ray Sweeney and the team of priests who supported them in the Parishes of Clontuskert and Lawrencetown and Kiltormer over the last years.</p>
+<p>We also owe a debt of gratitude to Father Joe Clarke for his continued service to the Parish of Lawrencetown and Kiltormer along with Father John Garvey and the Priests of Ballinasloe and Creagh Parish.</p>
+<p>From the weekend of 13/14th December Father Bernie Costello will take over from them as Administrator of both our Parishes.</p>
+<p>We welcome Fr Bernie and the team of Priests who will support him – Father Joe Clarke and Fr John Garvey and the Ballinasloe Creagh Parish Team of Priests.</p>
+<p>We wish them all the best going forward.</p>
+<p>Ballinasloe COPD Support Group, a community-based exercise programme for people living with COPD. This exercise programme is free of charge.</p>
+<p>The classes will also offer a social gathering where individuals living with COPD can meet others who have a lived experience of this long-term lung condition.</p>
+<p>Classes are every Friday at 12pm in the Padraig Pearse GAA Club, H53 E398. New Members welcome.</p>
+<p>Please contact Katie in COPD Support Ireland on <a href="tel:+353830864118" style="color:#1d4ed8;font-weight:600;">083 086 4118</a> or email <a href="mailto:support@copd.ie" target="_blank" rel="noopener noreferrer">support@copd.ie</a> for more details and to book your place.</p>
+<p>Ballinasloe Garden and Flower Club are holding a Christmas Flower Arranging Demonstration by Ann Clifford, AOIFA Dundrum in Gullane’s Hotel, Ballinasloe on Wednesday, 9th at 8.00pm. Arranger&#x27;s Competition: By Candlelight.</p>
+<p>Admission 10 euro. “A Welcoming Church” - Children’s Art Competition Launched for the Dioceses of Clonfert, Galway, Kilmacduagh and Kilfenora.</p>
+<p>The Art Competition is being organised by the Diocesan Safeguarding Committee.</p>
+<p>The Competition invites children and young people to reflect on what it means to be part of a welcoming Church.</p>
+<p>Through their artwork, we hope they will share their own experiences of belonging and express how our churches can be places where everyone feels included and valued.</p>
+<p>The closing date for entries is 15 January 2027. Full competition details, rules and application forms are available below.</p>
+<p>For further information, please contact <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> or telephone <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a> . Advent Inspiration It is 800 years since the death of St. Francis of Assisi in 1226. A presentation on the significance of his life and witness for our times will be given on Sunday, Dec 13th by Fr. Francis Cotter, OFM. from 3-5 p.m. in The Supper Room of Ballinasloe Social Centre (H53X7T1).</p>
+<p>All most welcome. Help Mary’s Meals Feed A Child This Christmas Mary’s Meals provides life-changing school meals to more than 3 million children living in some of the world’s poorest communities.</p>
+<p>It costs just €22 to feed a child with Mary’s Meals every day for a school year.</p>
+<p>We are delighted to share that each donation will have double the impact with our Double the Love campaign.</p>
+<p>Thanks to the generosity of the Tom Cunningham Trust, donations will be doubled until 11th January 2027 or until the matched funding pot has reached its limit.</p>
+<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every donation is greatly appreciated.</p>
+<p>Thank you. The Lough Derg Christmas Mass Bouquet Card is an ideal gift for family and friends.</p>
+<p>Mgr Joe will offer the 10:30am Mass on Christmas Morning for the intentions of all who gave and received a Lough Derg Christmas Mass Bouquet.</p>
+<p>The Special Mass will be live streamed on <a href="https://www.churchservices.tv/pettigoWorldYouth" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/pettigoWorldYouth</a> Day 2027 Seoul Ages 19-30 Expression of Interest Are you interested in joining our pilgrimage to Korea for World Youth Day 2027? If so, send an email with your and parish to <a href="mailto:dlohan@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">dlohan@clonfertgalway.ie</a> Travel Dates will be 27th July - 12th August 2027 approx.</p>
+<p>Relationship Counselling. ACCORD Ballinasloe offers a professional, confidential, specialist couple counselling service to couples who would like to improve their relationship.</p>
+<p>For more information or to make an appointment call <a href="tel:+353909643573" style="color:#1d4ed8;font-weight:600;">0909643573</a> / <a href="tel:+353864149033" style="color:#1d4ed8;font-weight:600;">0864149033</a> or email <a href="mailto:Ballinasloe@accord.ie" target="_blank" rel="noopener noreferrer">Ballinasloe@accord.ie</a> A Weekend Like No Other Catholic Marriage Encounter Weekend St. Mary&#x27;s, Knock, Co. Mayo</p>
+<p>Friday 9th to</p>
+<p>Sunday 11th April 2027 This residential weekend starts at 7.30pm on Friday and finishes at 4.30pm on Sunday, and is open to all married couples.</p>
+<p>Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a> Progressive 25 in Ballinasloe Golf Club on Tuesday next 8th December at 8.30pm. All welcome.</p>
+<p>Kiltormer G.A.A. Club Weekly Lottery Results 29th November - Jackpot: €6,300. Numbers drawn: 4,8,28,29. No Jackpot Winner.</p>
+<p>Lucky Dips: Ciara Heffernan, Mairead Rafferty, Liam Dervan, Rory Lyons, Keith Glynn.</p>
+<p>Sellers Prize: Paddy Murphy. Jackpot next week: €6,400. Venue: Sports Complex.</p>
+<p>Thank you for your continued support. Planning Sunday Funerals Given a reduction in the number of available priests and their advancing age please note that the Diocesan Council of Priests has asked that Sunday Funerals throughout the Diocese of Clonfert are to take place at the Normal Scheduled Sunday Masses only and not at any other time.</p>
+<p>St. Augustine’s Church, Clontuskert</p>
+<p>Monsignor Cathal Geraghty <a href="tel:+35391841212" style="color:#1d4ed8;font-weight:600;">091 841212</a></p>
+<p>Ballinasloe Faith Community Area <a href="tel:+353909643916" style="color:#1d4ed8;font-weight:600;">090 9643916</a></p>
+<p>Second Sunday of Advent 105.5FM Radio 6th December 2026</p>
+<p>Masses and liturgical services live streamed. <a href="https://www.churchcamlive.ie/clontuskert" target="_blank" rel="noopener noreferrer">www.churchcamlive.ie/clontuskert</a> Mass Bookings &amp;</p>
+<h3 class="b-head">notices for newsletter</h3>
+<p>contact - <a href="tel:+353876305804" style="color:#1d4ed8;font-weight:600;">087 6305804</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-clostoken-kilconieron" data-parish-name="Clostoken (Kilconieron)"><h2 class="ocr-parish-name">Clostoken (Kilconieron)</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 11</p>
 <p>Kilconieran &amp; Clostoken Parish Carrabane, Athenry, Co. Galway Holy Family Centre Immaculate Conception Clostoken Carrabane Kilconieran Fr. Brendan Lawless: Parish Priest</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+35391841103" style="color:#1d4ed8;font-weight:600;">091 841103</a> - Mobile Number. <a href="tel:+353872622076" style="color:#1d4ed8;font-weight:600;">087-2622076</a> .</p>
@@ -1302,7 +1398,7 @@
 <p>Tues 8th Dec: Clostoken: 10am Ministers of God’s Word Sat: 5th Dec: Sean Farrell Sun: 6th Dec: Brigid Ryan Sat: 12th Dec: Gearoid Keogh Sun: 13th Dec: Joanna Fitzpatrick Eucharistic Minister John Hynes Gerry Plower Marian Hynes Theresa Keogh Servers Team G Team D Team H Team C Team F Team Weekday</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-eyrecourt-clonfert-meelick" data-parish-name="Eyrecourt, Clonfert &amp; Meelick"><h2 class="ocr-parish-name">Eyrecourt, Clonfert &amp; Meelick</h2></header>
-<p class="page-label">Page 11</p>
+<p class="page-label">Page 12</p>
 <p>Eyrecourt Meelick &amp; Clonfert (Portumna Faith Community Area) Second Sunday of Advent Office (090) 9675113</p>
 <p>Tuesday to Friday 10am to 2pm</p>
 <h4 class="b-sub">Email</h4>
@@ -1352,7 +1448,7 @@
 <p>PARISH ACCOUNT; BIC BOFIIE2D IBAN IE89BOFI90165034759840, Many thanks Fr. Kieran and the Parish Finance Committee.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-kilnadeema-aille" data-parish-name="Kilnadeema &amp; Aille"><h2 class="ocr-parish-name">Kilnadeema &amp; Aille</h2></header>
-<p class="page-label">Page 12</p>
+<p class="page-label">Page 13</p>
 <p>Kilnadeema &amp; Aille Parish Newsle2er</p>
 <p>Sunday 6th December, 2026</p>
 <p>Second Sunday of Advent</p>
@@ -1370,7 +1466,7 @@
 <p>Kilnadeema Leitrim GAALo So Kilnadeema Leitrim GAA Jackpot: €5,800. Draw Date: 29-11-2026. Lo_o Numbers: 8, 19, 25, 32. Match 3 Numbers: Gerry Kenny and Daithi O’Donoghue.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-leitrim-kilmeen" data-parish-name="Leitrim &amp; Kilmeen"><h2 class="ocr-parish-name">Leitrim &amp; Kilmeen</h2></header>
-<p class="page-label">Page 13</p>
+<p class="page-label">Page 14</p>
 <p>THE PARISH OF LEITRIM, BALLYDUGAN/KILMEEN (Loughrea Faith</p>
 <p>Community Area)</p>
 <p>Fr. Iomar Daniels P.P.</p>
@@ -1432,7 +1528,7 @@
 <p>It’s greatly appreciated. I’m making steady progress, thank God.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-loughrea-st-brendan-s-cathedral" data-parish-name="Loughrea (St Brendan&#x27;s Cathedral)"><h2 class="ocr-parish-name">Loughrea (St Brendan&#x27;s Cathedral)</h2></header>
-<p class="page-label">Page 14</p>
+<p class="page-label">Page 15</p>
 <p>MASS INTENTIONS FOR THE CATHEDRAL THIS WEEK Wedding Congratulations to Leanne Murphy and Brian Burke who were married in the Cathedral this week.</p>
 <p>Baptism: Please welcome into God’s family Ruby Dillon, The Waterfront, Loughrea.</p>
 <p>Please pray for the repose of the soul of Moira Leahy, Aille Cross, Loughrea who died recently.</p>
@@ -1464,7 +1560,7 @@
 <p>Feast of the Immaculate Conception Tues. 11am Tim Moylan 8pm Kenny Greally Wed. 11am Nora &amp; Patrick Lake and the Byrnes family Special Intention 8pm Eileen Horgan Thurs. 11am People of the Parish 8pm Valerie McGhee M.M. Fri. 11am Willie Grealy Catherine &amp; Michael Murphy Private Intention 8pm Anne Clarke M.M. Sat. 11am Sonny Ryan M.M. 8pm Martin McGhee Tony McPartland Sun. 10am Br.</p>
 <p>Declan (Tom) Loughnane 12 noon Agatha, Michael &amp; Gerard Manton Mary Staunton Eucharistic Ministers of the Word Sat. 12th Dec. 8pm: D. Fergus, H. Oliveira &amp; P. Sousa Sun. 13th Dec. 10am: K. McKenna, M. Harris &amp; T. Kennedy 12 Mahony, M. Connolly &amp; A. Wade Sat. 12th Dec. 8pm: A. Dolan Ochana Sun. 13th Dec. 10am: 6th Class Children 12 noon: J. Hayes Mass Servers Sat. 12th Dec. 8pm: Team Sun. 13th Dec. 10am: Team F 12 noon: Team G Cathedral Sunday Collection €1,375 Society of St. Vincent De Paul <a href="tel:+353860551134" style="color:#1d4ed8;font-weight:600;">086 0551134</a></p>
 <hr>
-<p class="page-label">Page 15</p>
+<p class="page-label">Page 16</p>
 <p>Keeping Connected Why not visit Clonfert Diocese Facebook Page or follow on Clonfert Diocese Twitter. “A Welcoming Church” - Children’s Art Competition Launched for the Dioceses of Clonfert, Galway, Kilmacduagh and Kilfenora.</p>
 <p>The Art Competition is being organised by the Diocesan Safeguarding Committee.</p>
 <p>The Competition invites children and young people to reflect on what it means to be part of a welcoming Church.</p>
@@ -1517,7 +1613,7 @@
 <p><a href="mailto:cathedral@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">cathedral@clonfertdiocese.ie</a> Temperance Hall</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-new-inn-bullaun" data-parish-name="New Inn &amp; Bullaun"><h2 class="ocr-parish-name">New Inn &amp; Bullaun</h2></header>
-<p class="page-label">Page 16</p>
+<p class="page-label">Page 17</p>
 <p>New Inn/Bullaun Parish (Loughrea Faith Community Area)</p>
 <p>Fr. Declan McInerney PP- <a href="tel:+353874665770" style="color:#1d4ed8;font-weight:600;">087-4665770</a></p>
 <p>Dec 6th, 2026 Parish Facebook page – Parish of New Inn Bullaun Parish email – <a href="mailto:newinnbullaunparish@gmail.com" target="_blank" rel="noopener noreferrer">newinnbullaunparish@gmail.com</a></p>
@@ -1554,7 +1650,7 @@
 <p>The Special Mass will be live streamed on <a href="https://www.churchservices.tv/pettigo2NDBASKETCOLLECTIONNEXTWEEKEND12/13THDec" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/pettigo2NDBASKETCOLLECTIONNEXTWEEKEND12/13THDec</a> FOR ST VINCENT DE PAUL Planning Sunday Funerals - Given a reduction in the number of available priests and their advancing age please note that the Diocesan Council of Priests has asked that Sunday Funerals throughout the Diocese of Clonfert are to take place at the Normal Scheduled Sunday Masses only and not at any other time.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-taughmaconnell-moore" data-parish-name="Taughmaconnell (Moore)"><h2 class="ocr-parish-name">Taughmaconnell (Moore)</h2></header>
-<p class="page-label">Page 17</p>
+<p class="page-label">Page 18</p>
 <p>Advent Time in Our Parish</p>
 <p>Second Sunday of Advent</p>
 <p>Sat 5th 2pm Marian Devotions 7pm Children’s Mass Paddy &amp; Bessy Fallon</p>
@@ -1589,7 +1685,7 @@
 <p>It is where we learn to become whole, stable And yet always open to change and surprise.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-tynagh" data-parish-name="Tynagh"><h2 class="ocr-parish-name">Tynagh</h2></header>
-<p class="page-label">Page 18</p>
+<p class="page-label">Page 19</p>
 <p>‘ 6 Vi</p>
 <p>SATURDAY 5th/SUNDAY 6th DECEMBER 2026</p>
 <p>Parish Priest: Fr Séamus Bohan –</p>
@@ -1641,7 +1737,7 @@
 <p>Portumna Faith Community Area</p>
 <p>Tynagh &amp; Killeen (Abbey &amp; Duniry) <a href="https://clonfertgalway.ie/find-your-parish/" target="_blank" rel="noopener noreferrer">https://clonfertgalway.ie/find-your-parish/</a></p>
 <hr>
-<p class="page-label">Page 19</p>
+<p class="page-label">Page 20</p>
 <p>RIP: Jerry Kelly, Dublin (friend of Eleanor Beecher, Hillcrest) - sincere sympathy to his family, relatives &amp; friends.</p>
 <p>Congratulations – to Diarmuid Noel Forde, Loughrea on his baptism xand to his parents Alan and Paula.</p>
 <p>Abbey &amp; Duniry December House Calls – Fr. Brendan has rescheduled his house calls to</p>
@@ -1687,7 +1783,7 @@
 <p>Sunday 6th December – Jackpot €3000. Quote: ‘One of the greatest gifts you can give to anyone is the gift of your attention’. Jim Rohn</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-woodford-looscaun" data-parish-name="Woodford &amp; Looscaun"><h2 class="ocr-parish-name">Woodford &amp; Looscaun</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 20</p>
+<p class="page-label">Page 21</p>
 <p>Parish of Ballinakill/Derrybrien/Parish of Woodford/looscaun Portumna Faith Community Area</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353909745021" style="color:#1d4ed8;font-weight:600;">090 9745021</a></p>
@@ -1761,24 +1857,16 @@
 <p>Raffle on the night. Doors open 9pm/ music 10pm. The Magic of Christmas; A Charity Concert Mon. 21 Dec.: Ballinasloe Town Band 7:30pm. Concert 8pm. Shearwater Hotel, Ballinasloe, H53 F5P9; Ger Fahy/Seán Keane/Johnny Brady/Rachel Goode, in aid of East Galway/Midlands Cancer Support Centre and Ballinasloe Social Services Tickets: Around €30; via Eventbrite or by</p>
 <h4 class="b-sub">Tel</h4>
 <p>Shearwater Hotel reception <a href="tel:+353909644700" style="color:#1d4ed8;font-weight:600;">090 964 4700</a> <a href="tel:+353909630400" style="color:#1d4ed8;font-weight:600;">090 963 0400</a> . Ballinakill/Derrybrien Community Centre Chair Yoga With Olwyn: 10am every Wednesday for 1 hour.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
-      <h2 class="section-heading">CLONFERT Parishes with Working Bulletin Links</h2>
+      <h2 class="section-heading">CLONFERT parishes: newsletter links</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughrim &amp; kilconnell"><a class="parish-link" href="https://www.churchtv.ie/" target="_blank" rel="noopener noreferrer">Aughrim &amp; Kilconnell</a></li><li class="parish-item" data-name="ballinakill &amp; derrybrien"><a class="parish-link" href="https://clonfertgalway.ie/parish/ballinakill/" target="_blank" rel="noopener noreferrer">Ballinakill &amp; Derrybrien</a></li><li class="parish-item" data-name="ballinasloe (creagh &amp; kilclooney)"><a class="parish-link" href="https://clonfertgalway.ie/parish/ballinasloe/" target="_blank" rel="noopener noreferrer">Ballinasloe (Creagh &amp; Kilclooney)</a></li><li class="parish-item" data-name="ballymacward &amp; gurteen"><a class="parish-link" href="https://clonfertgalway.ie/parish/ballymacward-gurteen/" target="_blank" rel="noopener noreferrer">Ballymacward &amp; Gurteen</a></li><li class="parish-item" data-name="cappatagle &amp; kilrickle"><a class="parish-link" href="https://clonfertgalway.ie/parish/cappatagle-kilrickle/" target="_blank" rel="noopener noreferrer">Cappatagle &amp; Kilrickle</a></li><li class="parish-item" data-name="clontuskert"><a class="parish-link" href="https://clonfertgalway.ie/parish/clontuskert/" target="_blank" rel="noopener noreferrer">Clontuskert</a></li><li class="parish-item" data-name="clostoken (kilconieron)"><a class="parish-link" href="https://clonfertgalway.ie/parish/clostoken/" target="_blank" rel="noopener noreferrer">Clostoken (Kilconieron)</a></li><li class="parish-item" data-name="eyrecourt, clonfert &amp; meelick"><a class="parish-link" href="https://clonfertgalway.ie/parish/eyrecourt-clonfert/" target="_blank" rel="noopener noreferrer">Eyrecourt, Clonfert &amp; Meelick</a></li><li class="parish-item" data-name="fahy &amp; quansboro"><a class="parish-link" href="https://clonfertgalway.ie/parish/fahy-quansboro/" target="_blank" rel="noopener noreferrer">Fahy &amp; Quansboro</a></li><li class="parish-item" data-name="fohenagh &amp; killure"><a class="parish-link" href="https://clonfertgalway.ie/find-your-parish/" target="_blank" rel="noopener noreferrer">Fohenagh &amp; Killure</a></li><li class="parish-item" data-name="killimor &amp; tiranascragh"><a class="parish-link" href="https://clonfertgalway.ie/parish/killimor-tiranascragh/" target="_blank" rel="noopener noreferrer">Killimor &amp; Tiranascragh</a></li><li class="parish-item" data-name="kilnadeema &amp; aille"><a class="parish-link" href="https://clonfertgalway.ie/parish/kilnadeema-aille/" target="_blank" rel="noopener noreferrer">Kilnadeema &amp; Aille</a></li><li class="parish-item" data-name="kiltulla &amp; attymon (kiltullagh)"><a class="parish-link" href="https://clonfertgalway.ie/parish/kiltulla/" target="_blank" rel="noopener noreferrer">Kiltulla &amp; Attymon (Kiltullagh)</a></li><li class="parish-item" data-name="lawrencetown &amp; kiltormer"><a class="parish-link" href="https://clonfertgalway.ie/parish/lawrencetown-kiltormer/" target="_blank" rel="noopener noreferrer">Lawrencetown &amp; Kiltormer</a></li><li class="parish-item" data-name="leitrim &amp; kilmeen"><a class="parish-link" href="https://clonfertgalway.ie/parish/leitrim-ballydugan/" target="_blank" rel="noopener noreferrer">Leitrim &amp; Kilmeen</a></li><li class="parish-item" data-name="loughrea (st brendan&#x27;s cathedral)"><a class="parish-link" href="https://clonfertgalway.ie/parish/loughrea/" target="_blank" rel="noopener noreferrer">Loughrea (St Brendan&#x27;s Cathedral)</a></li><li class="parish-item" data-name="lusmagh"><a class="parish-link" href="https://clonfertgalway.ie/parish/lusmagh/" target="_blank" rel="noopener noreferrer">Lusmagh</a></li><li class="parish-item" data-name="mullagh &amp; killoran"><a class="parish-link" href="https://clonfertgalway.ie/parish/mullagh-killoran/" target="_blank" rel="noopener noreferrer">Mullagh &amp; Killoran</a></li><li class="parish-item" data-name="new inn &amp; bullaun"><a class="parish-link" href="https://clonfertgalway.ie/parish/new-inn-bullaun/" target="_blank" rel="noopener noreferrer">New Inn &amp; Bullaun</a></li><li class="parish-item" data-name="portumna (lickmolassy)"><a class="parish-link" href="https://clonfertgalway.ie/parish/portumna/" target="_blank" rel="noopener noreferrer">Portumna (Lickmolassy)</a></li><li class="parish-item" data-name="taughmaconnell (moore)"><a class="parish-link" href="https://clonfertgalway.ie/parish/taughmaconnell/" target="_blank" rel="noopener noreferrer">Taughmaconnell (Moore)</a></li><li class="parish-item" data-name="tynagh"><a class="parish-link" href="https://www.tynaghkilleen.com/newsletters.html" target="_blank" rel="noopener noreferrer">Tynagh</a></li><li class="parish-item" data-name="tynagh &amp; killeen (abbey &amp; duniry)"><a class="parish-link" href="https://clonfertgalway.ie/parish/duniry-abbey/" target="_blank" rel="noopener noreferrer">Tynagh &amp; Killeen (Abbey &amp; Duniry)</a></li><li class="parish-item" data-name="woodford &amp; looscaun"><a class="parish-link" href="https://clonfertgalway.ie/parish/woodford-looscaun/" target="_blank" rel="noopener noreferrer">Woodford &amp; Looscaun</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -2329,6 +2417,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

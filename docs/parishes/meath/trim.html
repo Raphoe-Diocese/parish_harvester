@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg/1280px-Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath newsletters</a>
       <p class="diocese-label">MEATH</p>
       <h1>Trim &amp; Boardsmill Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Trim &amp; Boardsmill.</p>
       
-      <p class="meta">Bulletin for Trim &amp; Boardsmill. Part of the Meath Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="trim.pdf" download="trim.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Trim &amp; Boardsmill. Also in the Meath Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="trim.pdf" download="trim.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="trim.pdf" title="Trim &amp; Boardsmill bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1030,7 +1061,7 @@
 <p>We are dedicating the four Fridays of Advent to Eucharistic Adoration in the parish.</p>
 <p>It will take place each Friday of Advent from 2pm until 6pm. We are asking parishioners to pray during Adoration for these two intentions: peace in the world vocations to the priesthood and religious life.</p>
 <p>Blessing of cribs – Next Sunday 11am</p>
-<p>You are invited to bring the ‘baby Jesus’ āgure from your cribs to Mass next Sunday at 11am. We will have the traditional Bambinelli prayer and blessing of the crib āgures on that day.</p>
+<p>You are invited to bring the ‘baby Jesus’ figure from your cribs to Mass next Sunday at 11am. We will have the traditional Bambinelli prayer and blessing of the crib figures on that day.</p>
 <p>It is a reminder to families during the Advent season to prepare a crib at home.</p>
 <p>Confessions for Advent -</p>
 <p>Thursday 17 December 7pm</p>
@@ -1038,13 +1069,13 @@
 <p>Thursday 17 December at 7pm. We also have confessions every Saturday at 12 noon to 1pm.</p>
 <p>Why do we hear so much about the</p>
 <p>prophet Isaiah during advent?</p>
-<p>The ārst reading at Mass on the Sundays of Advent (and most of the weekday Masses) is taken from the prophet Isaiah.</p>
+<p>The first reading at Mass on the Sundays of Advent (and most of the weekday Masses) is taken from the prophet Isaiah.</p>
 <p>We are told that he lived in Jerusalem about 750 years before the birth of Jesus.</p>
 <p>He began his ministry as a prophet at the age of 18. Later he is married with two sons.</p>
-<p>Uniquely among the prophets, his writings are quite poetic, as we hear in today’s ārst reading. described a God of mercy, comfort and consolation, much like the Father of whom Jesus spoke.</p>
+<p>Uniquely among the prophets, his writings are quite poetic, as we hear in today’s first reading. described a God of mercy, comfort and consolation, much like the Father of whom Jesus spoke.</p>
 <p>Praying with the readings from Isaiah helps us to enter into the Advent preparations for the birth of Jesus with anticipation and hope.</p>
 <h3 class="b-head">Mass Intentions</h3>
-<p>06 – 12 December 2026 Saturday 7pm Christum, Nora Leonard &amp; Dec’d of McDowell Family / Michael Raƫgan / Claire Campbell / John Smith &amp; Dec’d of Smith Family Sunday 9am George, Maureen McCaffrey &amp; Mary Caffrey Sunday 10am Mollie Nolan &amp; daughter Agnes / Jim, Margaret Quinn Sunday 11am Colin Fagan (MM) / Patrick Melia / Sean McCambridge / Catherine, William Patchell &amp; son Billy / Tom, Patsy Brogan &amp; Dec’d Family / Johnny McEvoy, Michael, Marguerite Keogh</p>
+<p>06 – 12 December 2026 Saturday 7pm Christum, Nora Leonard &amp; Dec’d of McDowell Family / Michael Rattigan / Claire Campbell / John Smith &amp; Dec’d of Smith Family Sunday 9am George, Maureen McCaffrey &amp; Mary Caffrey Sunday 10am Mollie Nolan &amp; daughter Agnes / Jim, Margaret Quinn Sunday 11am Colin Fagan (MM) / Patrick Melia / Sean McCambridge / Catherine, William Patchell &amp; son Billy / Tom, Patsy Brogan &amp; Dec’d Family / Johnny McEvoy, Michael, Marguerite Keogh</p>
 <p>Sunday 12.30pm Deirdre, Ann &amp; Larry McEntee / Noel Payne &amp; Dec’d Family Monday 10am Gerry, Olive &amp; Elizabeth McEvoy Tuesday 10am Paul, Noel McKenna &amp; Anna Owens Tuesday 7pm Mass Wednesday 10am Kathleen, Patrick &amp; Jim McManus Thursday 10am Gwen, Tony Farnan Friday 10am Alex Bermingham Saturday 10am Bernard Lacey Saturday 7pm David Reston (MM) / Patricia Murray, Jim, Josephine Rochford, Eugene, Mary Farrell &amp; Peter, Mary Rochford / Emily Lavin &amp; Dec’d of Lavin &amp; Naughton Families / Margaret Weldon / Hilary Murray / Ian Walsh Sunday 9am Mass for people’s intentions Sunday 10am Philip, Mary McLoughlin Sunday 11am Mai Dunne (First Anniv) / Mary Jones / Brenda Barthram / Eileen Kennedy / Dec’d of O’Brien &amp; Davy Families</p>
 <p>Sunday 12.30pm Rita Butler (nee Finnegan) / Patrick Tobin</p>
 <p>WE PRAY FOR RECENTLY DECEASED</p>
@@ -1061,25 +1092,25 @@
 <p>Scoil Naomh Padraig Carol Service in Trim Parish Church on</p>
 <p>Tuesday 15 December 7pm Church of Ireland Carol Service in St Patrick’s Cathedral, Trim next</p>
 <p>Friday 7.30pm.</p>
-<p>Message from Enāeld Parish</p>
+<p>Message from Enfield Parish</p>
 <p>Christmas Concert – next Friday at 8pm in St Michael&#x27;s Church Rathmolyon.</p>
-<p>Tickets available from the Parish Ofāce <a href="tel:+353469541282" style="color:#1d4ed8;font-weight:600;">046 9541282</a> . Annual Christmas Experience – next</p>
-<p>Sunday 4–6pm at the Parochial House in Enāeld. Tickets from the Parish ofāce <a href="tel:+353469541282" style="color:#1d4ed8;font-weight:600;">046 9541282</a> .</p>
+<p>Tickets available from the Parish Office <a href="tel:+353469541282" style="color:#1d4ed8;font-weight:600;">046 9541282</a> . Annual Christmas Experience – next</p>
+<p>Sunday 4–6pm at the Parochial House in Enfield. Tickets from the Parish office <a href="tel:+353469541282" style="color:#1d4ed8;font-weight:600;">046 9541282</a> .</p>
 <p>Parish Christmas cards now available</p>
-<p>We will have our new cards for Christmas available in the parish ofāce.</p>
+<p>We will have our new cards for Christmas available in the parish office.</p>
 <p>These cards feature a beautiful image of the crib from our parish church.</p>
 <p>We know that many people, especially family and friends abroad, love to receive them.</p>
 <p>Meals on Wheels for Christmas Day</p>
 <p>We want to make sure that no one is left without a Christmas dinner on Christmas Day.</p>
 <p>Trim Castle Hotel has generously offered to provide us with meals for anyone who wants to avail of them for Christmas Day.</p>
-<p>So if you know someone who will be alone on Christmas Day for whatever reason and would like this service, please call Rosemary in the parish ofāce ( <a href="tel:+353469431251" style="color:#1d4ed8;font-weight:600;">046 94 31251</a> ) and we will make arrangements for delivery too.</p>
+<p>So if you know someone who will be alone on Christmas Day for whatever reason and would like this service, please call Rosemary in the parish office ( <a href="tel:+353469431251" style="color:#1d4ed8;font-weight:600;">046 94 31251</a> ) and we will make arrangements for delivery too.</p>
 <p>St Vincent de Paul annual appeal next weekend</p>
 <p>Envelopes will be distributed at Masses this weekend.</p>
 <p>The envelope collection will take place at Masses next weekend 12/13 December.</p>
 <p>SVP Trim appreciates your generosity and support.</p>
 <p>Your help is urgently needed.</p>
 <p>Trócaire</p>
-<p>A Trocaire Gift Card offers much needed help to children and families facing poverty and conĂict, supporting them to access the essentials they need to build safer, brighter futures.</p>
+<p>A Trocaire Gift Card offers much needed help to children and families facing poverty and conflict, supporting them to access the essentials they need to build safer, brighter futures.</p>
 <p>Check out <a href="https://www.trocaire.org" target="_blank" rel="noopener noreferrer">www.trocaire.org</a> or call 1800 408.</p>
 <p>CHRISTMAS 2026</p>
 <p>in the parish of Trim and boardsmill</p>
@@ -1089,8 +1120,9 @@
 <p>Masses on Christmas Day</p>
 <p>Trim 9am, 11am, 12.30pm</p>
 <p>Boardsmill 10am</p>
-<p>Confessions for Christmas Tursday 17 December: 7pm in Trim Christmas Eve: 11am - 3pm in Trim Mass for New Years&#x27;s Day - 11am in Trim</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>Confessions for Christmas</p>
+<p>Thursday 17 December: 7pm in Trim Christmas Eve: 11am - 3pm in Trim Mass for New Years&#x27;s Day - 11am in Trim</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1099,15 +1131,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="athboy"><a class="parish-link" href="athboy.html" target="_blank" rel="noopener noreferrer">Athboy</a></li><li class="parish-item" data-name="ballivor"><a class="parish-link" href="ballivor.html" target="_blank" rel="noopener noreferrer">Ballivor</a></li><li class="parish-item" data-name="beauparc"><a class="parish-link" href="beauparc.html" target="_blank" rel="noopener noreferrer">Beauparc</a></li><li class="parish-item" data-name="bohermeen"><a class="parish-link" href="bohermeen.html" target="_blank" rel="noopener noreferrer">Bohermeen</a></li><li class="parish-item" data-name="castlepollard"><a class="parish-link" href="castlepollard.html" target="_blank" rel="noopener noreferrer">Castlepollard</a></li><li class="parish-item" data-name="castletown-geoghegan"><a class="parish-link" href="castletowngeoghegan.html" target="_blank" rel="noopener noreferrer">Castletown-Geoghegan</a></li><li class="parish-item" data-name="clara"><a class="parish-link" href="clara.html" target="_blank" rel="noopener noreferrer">Clara</a></li><li class="parish-item" data-name="clonmellon"><a class="parish-link" href="clonmellon.html" target="_blank" rel="noopener noreferrer">Clonmellon</a></li><li class="parish-item" data-name="curraha"><a class="parish-link" href="curraha.html" target="_blank" rel="noopener noreferrer">Curraha</a></li><li class="parish-item" data-name="donore"><a class="parish-link" href="donore.html" target="_blank" rel="noopener noreferrer">Donore</a></li><li class="parish-item" data-name="drogheda (st mary&#x27;s)"><a class="parish-link" href="stmarysdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda (St Mary&#x27;s)</a></li><li class="parish-item" data-name="duleek"><a class="parish-link" href="duleek.html" target="_blank" rel="noopener noreferrer">Duleek</a></li><li class="parish-item" data-name="dunboyne &amp; kilbride"><a class="parish-link" href="dunboyne.html" target="_blank" rel="noopener noreferrer">Dunboyne &amp; Kilbride</a></li><li class="parish-item" data-name="dunshaughlin &amp; culmullen"><a class="parish-link" href="dunshaughlin.html" target="_blank" rel="noopener noreferrer">Dunshaughlin &amp; Culmullen</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstown.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kells"><a class="parish-link" href="kells.html" target="_blank" rel="noopener noreferrer">Kells</a></li><li class="parish-item" data-name="kilbeggan"><a class="parish-link" href="kilbeggan.html" target="_blank" rel="noopener noreferrer">Kilbeggan</a></li><li class="parish-item" data-name="kilcloon"><a class="parish-link" href="kilcloon.html" target="_blank" rel="noopener noreferrer">Kilcloon</a></li><li class="parish-item" data-name="killina"><a class="parish-link" href="killina.html" target="_blank" rel="noopener noreferrer">Killina</a></li><li class="parish-item" data-name="kingscourt-corlea-muff"><a class="parish-link" href="kingscourt.html" target="_blank" rel="noopener noreferrer">Kingscourt-Corlea-Muff</a></li><li class="parish-item" data-name="moynalvey"><a class="parish-link" href="moynalvey.html" target="_blank" rel="noopener noreferrer">Moynalvey</a></li><li class="parish-item" data-name="mullingar (cathedral of christ the king)"><a class="parish-link" href="mullingar.html" target="_blank" rel="noopener noreferrer">Mullingar (Cathedral of Christ the King)</a></li><li class="parish-item" data-name="navan (st mary&#x27;s)"><a class="parish-link" href="navan.html" target="_blank" rel="noopener noreferrer">Navan (St Mary&#x27;s)</a></li><li class="parish-item" data-name="rathmolyon"><a class="parish-link" href="rathmolyon.html" target="_blank" rel="noopener noreferrer">Rathmolyon</a></li><li class="parish-item" data-name="tullamore - durrow"><a class="parish-link" href="tullamore.html" target="_blank" rel="noopener noreferrer">Tullamore - Durrow</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1658,6 +1682,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of Christ the King, Mullingar — Photo: Scaramanga731 / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

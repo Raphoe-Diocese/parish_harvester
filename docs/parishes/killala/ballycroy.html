@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/killala/index.html" target="_blank" rel="noopener noreferrer">← Back to Killala Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Ballina_St._Muredach%27s_Cathedral_2013_09_14.jpg/1280px-Ballina_St._Muredach%27s_Cathedral_2013_09_14.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/killala/index.html" target="_blank" rel="noopener noreferrer">← Back to Killala newsletters</a>
       <p class="diocese-label">KILLALA</p>
       <h1>Ballycroy Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Ballycroy.</p>
       
-      <p class="meta">Bulletin for Ballycroy. Part of the Killala Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="ballycroy.pdf" download="ballycroy.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Ballycroy. Also in the Killala Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="ballycroy.pdf" download="ballycroy.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="ballycroy.pdf" title="Ballycroy bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1018,25 +1049,26 @@
 <p>Ballycroy - Church of the Holy Family Inishbiggle Island - Mass Centre Bangor - Church of the Sacred Heart Christopher J. Ginnelly (098) 49 134 (086) 89 33 278 <a href="mailto:ballycroyparish@gmail.com" target="_blank" rel="noopener noreferrer">ballycroyparish@gmail.com</a> James M Cribben, Geesala (087) 64 69 016 6th Dec 2026 Special Thanks to Shelly for the beautiful selection of music and hymns.</p>
 <p>Booking a Mass: If you wish to book a Mass, please ring Fr. Chris on his mobile <a href="tel:+353868933278" style="color:#1d4ed8;font-weight:600;">086-8933278</a> .</p>
 <p>Second Sunday of Advent</p>
-<p>Sat 1pm | Island Mass - Christmas Party --- | --- Sat 5pm | Ballymunnelly Church Sat 8pm | Ballycroy Church - Youth Mass 1. Noel Masterson (B&#x27;day Rem)(Kilduun) 2. Breege Cormack (16th Anni), Jack, Baby (Knockmoyleen)</p>
-<p>Sun 11.30am | Bangor Church --- | --- Sun 5pm - Ballycroy Social Services Christmas Party Mass in Community Centre</p>
+<p>Sat 1pm | Island Mass - Christmas Party Sat 5pm | Ballymunnelly Church Sat 8pm | Ballycroy Church - Youth Mass 1. Noel Masterson (B&#x27;day Rem) (Kildun) 2. Breege Cormack Anni), Jack, Baby (Knockmoyleen)</p>
+<p>Sun 11.30am | Bangor Church Sun 5pm - Ballycroy Social Services Christmas Party Mass in Community Centre</p>
 <p>Feast of the Immaculate Conception of our Lady</p>
-<p>Tue 7pm | Bangor Church --- | --- Tue 8pm | Ballycroy Church - Holy Souls</p>
+<p>Tue 7pm | Bangor Church Tue 8pm | Ballycroy Church - Holy Souls</p>
 <p>Weekly Mass Schedule</p>
 <table class="b-table">
-<tr><th>Wed 9th Dec</th><th>10am</th><th>Mass - All Welcome</th></tr>
-<tr><td></td><td>11.30am</td><td>Sick Calls</td></tr>
-<tr><td>Thur 10th Dec</td><td>7pm</td><td>William, Catherine Keane, Dec'd Family</td></tr>
-<tr><td>Fri 11th Dec</td><td>10am</td><td>Fr Ben Corrigan (1st Anni)</td></tr>
-<tr><td>Sat 12th Dec</td><td>12noon</td><td>Matt Costello (Months Mind)</td></tr>
-<tr><td></td><td>2pm</td><td>Baptism - Baby Tommy Fitzgibbon Parents Rachel and Donal.</td></tr>
+<tr><th>Date</th><th>Time</th><th>Intention</th></tr>
+<tr><td>Wed $9^{\text{th}}$ Dec</td><td>10am</td><td>Mass - All Welcome</td></tr>
+<tr><td>Wed $9^{\text{th}}$ Dec</td><td>11.30am</td><td>Sick Calls</td></tr>
+<tr><td>Thur $10^{\text{th}}$ Dec</td><td>7pm</td><td>William, Catherine Keane, Dec'd Family</td></tr>
+<tr><td>Fri $11^{\text{th}}$ Dec</td><td>10am</td><td>Fr Ben Corrigan Anni)</td></tr>
+<tr><td>Sat $12^{\text{th}}$ Dec</td><td>12noon</td><td>Matt Costello (Months Mind)</td></tr>
+<tr><td>Sat $12^{\text{th}}$ Dec</td><td>2pm</td><td>Baptism - Baby Tommy Fitzgibbon Parents Rachel and Donal.</td></tr>
 </table>
-<p>Third Sunday in Advent (Pink Candle) Gaudete (Rejoyce) Sunday</p>
-<p>Sat 8.15pm | Bangor Church --- | ---</p>
-<p>Sun 11.30am | Ballycroy Church 1. Michael, Bridgie, Martin Leneghan (Tarsaghaun) - Paddy, Annie, Petie Sweeney. 2. Michael (Neil) Cafferkey (4th Anni), Dec&#x27;d Cafferkey Family 3. John, Rosemary Collins, John jn, Edward, Nora, Pat, Tom Campbell, Bridgie Conway.</p>
-<p>Sun 3pm | Bangor Christmas Party. --- |</p>
-<p>Confessions - Mon 14th Dec</p>
-<p>7pm | Bangor --- | --- 8pm | Ballycroy Our Beloved Dead:</p>
+<p>Third Sunday in Advent (Pink Candle) Gaudete (Rejoice) Sunday</p>
+<p>Sat 8.15pm | Bangor Church</p>
+<p>Sun 11.30am | Ballycroy Church 1. Michael, Bridgie, Martin Leneghan (Tarsaghaun) - Paddy, Annie, Petie Sweeney. 2. Michael (Neil) Cafferkey Anni), Dec&#x27;d Cafferkey Family 3. John, Rosemary Collins, John jn, Edward, Nora, Pat, Tom Campbell, Bridgie Conway.</p>
+<p>Sun 3pm | Bangor Christmas Party.</p>
+<p>Confessions - Mon Dec</p>
+<p>7pm | Bangor 8pm | Ballycroy Our Beloved Dead:</p>
 <p>Please pray for the Faithful Departed, Pat Gallagher (Shranamonragh).</p>
 <p>May he Rest In Peace. Priest&#x27;s Christmas Collection - will be taken up next weekend.</p>
 <p>Thank you for your generosity. Christmas Cards - Parish Christmas Cards will be available again this week please place your order with Fr Chris or Shelly.</p>
@@ -1044,28 +1076,29 @@
 <p>Ballycroy Group Water Scheme - Winter Water Reminder: Members are reminded to regularly check their properties for leaks and monitor water meters to avoid unnecessary year-end charges.</p>
 <p>Turn off unused field connections, drinkers and outhouses.</p>
 <p>Check live drinkers and exposed pipe work for frost damage.</p>
-<p>If you notice unusually high water usage, contact the Scheme Manager ( <a href="tel:+353873822537" style="color:#1d4ed8;font-weight:600;">087 382 2537</a> ) or Caretaker ( <a href="tel:+353861937176" style="color:#1d4ed8;font-weight:600;">086 193 7176</a> ) Ballycroy Social Services Senior Citizens Christmas Party will take place in the Community Centre this Sun December 6th.</p>
-<p>Mass at 5pm with Dinner at 6pm Naíonra Baile Chruaich - The staff and parents of Naíonra Baile Chruaich wish to thank everyone who attended our 25 Card Drive Fundraiser on Thur, 26th November.</p>
+<p>If you notice unusually high water usage, contact the Scheme Manager ( <a href="tel:+353873822537" style="color:#1d4ed8;font-weight:600;">087 382 2537</a> ) or Caretaker ( <a href="tel:+353861937176" style="color:#1d4ed8;font-weight:600;">086 193 7176</a> ) Ballycroy Social Services Senior Citizens Christmas Party will take place in the Community Centre this Sun December Mass at 5pm with Dinner at 6pm Naíonra Baile Chruaich - The staff and parents of Naíonra Baile Chruaich wish to thank everyone who attended our 25 Card Drive Fundraiser on Thur, November.</p>
 <p>A sincere thank you to all the businesses who kindly sponsored raffle prizes and to everyone who helped out in any way.</p>
 <p>Your support and generosity are very much appreciated.</p>
-<p>Drumgallagh NS - will be participating in &quot;Christmas Jumper&quot; sponsored walk in December.</p>
+<p>Drumgallagh NS - will be participating in a &quot;Christmas Jumper&quot; sponsored walk in December.</p>
 <p>There are tickets on sale with fantastic prizes to be won.</p>
 <p>Tickets can be purchased locally in AJ Keanes, Cafferkey&#x27;s Bar and from school parents.</p>
-<p>The raffle will take place on Wednesday the 16th Of December.</p>
-<p>Your continued support is appreciated. Kiltane GAA bingo:</p>
-<p>Tue 8th Dec 8pm the jackpot will be €900 in 51 calls Bangor Hall bingo: Thur 10th Dec 8pm. Jackpot will be €1300 in 48 calls</p>
+<p>The raffle will take place on Wednesday the Of December.</p>
+<p>Your continued support is appreciated. Kiltane GAA bingo: Tue Dec 8pm the jackpot will be €900 in 51 calls Bangor Hall bingo: Thur Dec 8pm. Jackpot will be €1300 in 48 calls</p>
 <table class="b-table">
 <tr><th>Readers Schedule</th><th>Readers</th><th>Eucharistic Ministers</th></tr>
-<tr><td>6th Dec</td><td>Family</td><td>Marian Masterson</td></tr>
-<tr><td>13th Dec</td><td>Family</td><td>Noreen Grealis</td></tr>
-<tr><td>Altar Society</td><td></td></tr>
-<tr><td>6th Dec</td><td>Kathleen R: A McManamon, J. Keane, G Grealis G3</td></tr>
-<tr><td>13th Dec</td><td>Christina Keane, M. Conway, K Campbell G4</td></tr>
+<tr><td>$6^{\text{th}}$ Dec</td><td>Family</td><td>Marian Masterson</td></tr>
+<tr><td>$13^{\text{th}}$ Dec</td><td>Family</td><td>Noreen Grealis</td></tr>
+</table>
+<h4 class="b-sub">Altar Society</h4>
+<table class="b-table">
+<tr><th>Date</th><th>Names</th></tr>
+<tr><td>$6^{\text{th}}$ Dec</td><td>Kathleen R: A McManamon, J. Keane, G Grealis G3</td></tr>
+<tr><td>$13^{\text{th}}$ Dec</td><td>Christina Keane, M. Conway, K Campbell G4</td></tr>
 </table>
 <p>Keeping Children Safe: The Diocese of Killala is fully committed to keeping children safe.</p>
 <p>If you have any concerns around their safety in any circumstance, please contact; The Diocesan Liaison Person - Confidential No - <a href="tel:+353876473755" style="color:#1d4ed8;font-weight:600;">087 6473755</a> . (Please see more information on the notice board).</p>
 <hr></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1074,15 +1107,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="belmullet"><a class="parish-link" href="belmullet.html" target="_blank" rel="noopener noreferrer">Belmullet</a></li><li class="parish-item" data-name="crossmolina"><a class="parish-link" href="crossmolina.html" target="_blank" rel="noopener noreferrer">Crossmolina</a></li><li class="parish-item" data-name="kilmoremoy"><a class="parish-link" href="kilmoremoy.html" target="_blank" rel="noopener noreferrer">Kilmoremoy</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1633,6 +1658,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Muredach&#x27;s Cathedral, Ballina — Photo: Andreas F. Borchert / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

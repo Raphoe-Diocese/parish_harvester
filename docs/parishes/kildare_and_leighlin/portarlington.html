@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Portarlington Bulletin — 29/11/2026</title>
+  <title>Portarlington Bulletin — 06/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/kildare_and_leighlin/index.html" target="_blank" rel="noopener noreferrer">← Back to Kildare and Leighlin Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Carlow_Cathedral_-_geograph.org.uk_-_4195280.jpg/1280px-Carlow_Cathedral_-_geograph.org.uk_-_4195280.jpg');background-position:center 25%;">
+      <a class="back-link" href="../../dioceses/kildare_and_leighlin/index.html" target="_blank" rel="noopener noreferrer">← Back to Kildare and Leighlin newsletters</a>
       <p class="diocese-label">KILDARE AND LEIGHLIN</p>
       <h1>Portarlington Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 29/11/2026 (not this week)</p>
+      <p class="hero-text">Mass times, notices and parish news from Portarlington.</p>
       
-      <p class="meta">Latest bulletin we have: 29/11/2026 (not this week).</p>
-      <a class="download-link-top pdf-force-download" href="portarlington.pdf" download="portarlington.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Portarlington — 06/12/2026. Also in the Kildare and Leighlin Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="portarlington.pdf" download="portarlington.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="portarlington.pdf" title="Portarlington bulletin PDF"></iframe>
@@ -987,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1014,125 +1044,195 @@
         </div>
         <a class="ocr-open-text" href="portarlington-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-portarlington" data-parish-name="Portarlington"><h2 class="ocr-parish-name">Portarlington</h2></header>
-<p class="page-label">Page 82</p>
-<p>Portarlington Parishes of Portarlington &amp; Emo Parishes are part of the Pastoral Area along with Killeigh, Clonaslee, Rosenallis &amp; Mountmellick PRIESTS CONTACT NUMBERS Fr. Patrick Hughes P.P. - Presbytery, Patrick Street, Portarlington.</p>
-<p>Phone <a href="tel:+353578643004" style="color:#1d4ed8;font-weight:600;">057 8643004</a></p>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-portarlington" data-parish-name="Portarlington"><h2 class="ocr-parish-name">Portarlington</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 87</p>
+<h3 class="b-head">Parishes of Portarlington &amp; Emo</h3>
+<p>Portarlington &amp; Emo Parishes are part of the Pastoral Area along with Killeigh, Clonaslee, Rosenallis &amp; Mountmellick.</p>
+<p>Priests Contact Numbers</p>
+<p>Fr. Patrick Hughes P.P. - Presbytery, Patrick Street, Portarlington. Phone <a href="tel:+353578643004" style="color:#1d4ed8;font-weight:600;">057 8643004</a></p>
 <p>Fr. Piotr Jakubiak C.C. - Parochial House, Emo. Phone <a href="tel:+353877213976" style="color:#1d4ed8;font-weight:600;">087 7213976</a></p>
 <p>Fr. Michael Noonan Parochial House, Portarlington.</p>
-<h3 class="b-head">PARISH OFFICE</h3>
+<h3 class="b-head">Parish Office</h3>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353578643004" style="color:#1d4ed8;font-weight:600;">057 8643004</a> -</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:portarlingtonparishoffice@eircom.net" target="_blank" rel="noopener noreferrer">portarlingtonparishoffice@eircom.net</a> / Parish Office Hours: 9.30am - 1.30pm Mon. - Fri.</p>
 <p>Anniversary Masses, Baptisms and Weddings can be booked by contacting the Parish Office during opening hours.</p>
-<p>DIOCESE <a href="https://www.kandle.ie" target="_blank" rel="noopener noreferrer">www.kandle.ie</a> OST. VINCENT DE PAUL <a href="tel:+35351350725" style="color:#1d4ed8;font-weight:600;">051-350725</a></p>
-<p>SAMARITANS 24-hour helpline: 116 123</p>
+<p>Diocese <a href="https://www.kandle.ie" target="_blank" rel="noopener noreferrer">www.kandle.ie</a> Samaritans 24-hour helpline: 116 123</p>
 <h4 class="b-sub">Email</h4>
-<p><a href="mailto:jo@samaritans.org" target="_blank" rel="noopener noreferrer">jo@samaritans.org</a> AWARE Lo-call Helpline 1890 303 302 G.R.O.W. <a href="https://www.grow.ie" target="_blank" rel="noopener noreferrer">www.grow.ie</a> Info: 1890 474 PARISH SAFEGUARDING REPRESENTATIVES: Jackie McNulty; Frances O&#x27;Dwyer, Mary Joyce; Clare Nerney Ailish Higgins - Diocesan Director of Safeguarding</p>
+<p><a href="mailto:jo@samaritans.org" target="_blank" rel="noopener noreferrer">jo@samaritans.org</a> Vincent De Paul** <a href="tel:+35351350725" style="color:#1d4ed8;font-weight:600;">051-350725</a></p>
+<p>Aware Lo-call helpline 1890 303 302 G.R.O.W. <a href="https://www.grow.ie" target="_blank" rel="noopener noreferrer">www.grow.ie</a> Info:1890 474 Parish Safeguarding Representatives: Jackie McNulty; Frances O&#x27;Dwyer; Mary Joyce; Clare Nerney Ailish Higgins - Diocesan Director of Safeguarding</p>
 <h4 class="b-sub">Tel</h4>
-<p><a href="tel:+353858021633" style="color:#1d4ed8;font-weight:600;">085-8021633</a> <a href="mailto:dlp@kandie.ie" target="_blank" rel="noopener noreferrer">dlp@kandie.ie</a> / E-mail <a href="mailto:safeguarding@kandle.ie" target="_blank" rel="noopener noreferrer">safeguarding@kandle.ie</a> 29th November 2026</p>
-<h3 class="b-head">MASS TIMES</h3>
-<p>St. Michael&#x27;s Church, Portarlington 10am Daily Mass (Monday - Friday) / 6.15pm (Vigil Saturday) 9am &amp; 12.15pm Sunday St. John&#x27;s Church, Killenard 10.30am Sunday St. Paul&#x27;s Church, Emo 7.30pm Sat. /11am Sun.</p>
-<p>Sacred Heart Church, Rath 9am Sunday ANNIVERSARIES - PORTARLINGTON Sat. 28th November 6.15pm Ronnie Ridgeway, Garryhinch Carmel Crombie, Marian Hill (10th Anniv.</p>
-<p>Mick &amp; Molly Dunne, Cloneyquinn; Maura, James, Pat Crossan &amp; deceased members of the Crossan Family Sun. 29th November 12,15pm Kathleen Malone, Rosecourt; Michael &amp; Maureen Mulligan, Bishopswood: John Mulligan; Angela Shiels, Patrick St. (2&quot;d Anniv.); Kathleen Mangan, Crann Nua: Gerard Hyland Station Road (3 Anniv.): Declan Murphy, Woodbrook: Patsy &amp; Esther Murphy, Station Rd &amp; Lea.</p>
-<p>Kathieen &amp; John Murphy, London &amp; Treascon, Eilish &amp; Timothy Devaney, Nenagh, Ann, Michael, David &amp; Marion O&#x27;Brien, London, Dec members of the Doyle family, Treason, &amp; the O&#x27;Connor family, Treason, Dan &amp; Mary Gallagher, Dec members of the Gallagher family, Treason, Christy, Paddy &amp; Ned Whelan, Treascon, Dec members of the Whelan family, Andy &amp; Mary Gallagher, Birmingham Sat. 5&quot;h December 6.15pm Kevin Slattery, Botley Court (9h Anniv.); Richard Mangan, Spa Street; Teresa McMahon, Bracklone St: George &amp; Kathleen Donagher, Bishopswood; Patrick &amp; Marie McNelis; Paul McNelis, Anne Anniv.); Joe O&#x27;Connor (69t Anniv.) &amp; dec members of the Bourke, Walsh, Douglas &amp; O&#x27;Meara Families; Michael &amp; Peg Mullally, Portlaoise Road: Luis Gómez Pérez, The Boundary &amp; Spain Sun. 6th December 12.15pm Mary Lawlor (1 Anniv.), Lauri Lawlor Snr. &amp; Lauri Lawlor Kilbride: Brioid Emerson, Bishopswood (3 Anniv Mary &amp; Eugene Boland Main Street: Elizabeth Flanagan, Glasshouse: Danny Hynes, St. Joseph&#x27;s Tce: Adam Finlay, Crowe Lane PLEASE PRAY FOR THE FOLLONG WHO DIED DURING THE WEEK Imelda Clark (nee Maher), Scotland &amp; formerly St. Briaid&#x27;s Sauare Gerard (Gerry) Flanagan, Castlegate &amp; Dublin Teresa McBride (nee McEvoy), Avondale Tom Hargrove, Salthill &amp; formerly Portarlington First Sunday of Advent ANNIVERSARIES - KILLENARD Sun. 29th November 10.30am James McDonnell, Springfield &amp; dec. members of the McDonnell Family; Jeremiah &amp; Annie Culleton, Rathleash; Kathleen Hickey, Kilmullen (8 Anniv.); Mary McElwee (4h Anniv.): Tony Mullen, Corrig (Birthday Remembrance): Eddie McGoldrick (8th Anniv.</p>
-<p>Sun. 6th December 10.30am Eileen Carroll, Clonanny House Carol Kinsella ANNIVERSARIES - EMO Sat. 28th November 7.30pm Jack &amp; Maureen Nerney, Cappakeel Jim &amp; Mary Nerney, The Poplars, Cappakeel Sarah Ann, Jer &amp; Matthew Kelly, Carn Sun. 29&quot;h November 11am Catherine Horne &amp; deceased members of the Horne Family Sat. 5*h December 7.30pm reda Carroll.</p>
-<p>Morette Philip Carney, Killimy Jim McEvoy, Coolaghy Sun. 6*h December 11am Breda Carroll, Morette Bridget Keegan, Morette (4hh Anniv.</p>
-<p>ANNIVERSARIES - RATH Sun. 29th November 9am Dan &amp; Pat Coffey.</p>
-<p>Naas: Dec. members of the Currims &amp; Coffey Families; Dec. members of Courtwood also players, officers, presidents &amp; friends of Courtwood G.A.A. Chris Connolly, Coolroe Sun. 6h December 9am Eamon, Anne &amp; David Mullen, Bracklone St: Tony Mullen, Corrig (Birthday Remembrance): Dan &amp; Geraldine O&#x27;Dwyer, Kilcullen VOLUNTEERS NEEDED Rath / Ballybrittas Development Assoc.</p>
-<p>RBDA. are looking for volunteers for Sat. 5th Dec. from 11am until 1pm to help clean Rath Church.</p>
-<p>If you are available, please come along.</p>
-<p>COLLECTORS ROTA RATH DECEMBER John Dunne &amp; David O&#x27;Connell Year CELEBRATION OF MASS VIA WEBCAM Link to live streaming from St. Michael&#x27;s Church, Portarlington <a href="https://www.mcnlive/camera/st-michaels-church-" target="_blank" rel="noopener noreferrer">www.mcnlive/camera/st-michaels-church-</a> portarlington &amp; Emo Parish @EmoParish CHRISTMAS STATIONS for the su DDon ortne Priests of the Parish will be taken up as a second collection at all Masses this weekend 28* &amp; 29h Nov.).</p>
-<p>There are envelopes in the envelope boxes &amp; also at the Church Porch.</p>
-<p>This is one of the five times during the year you give to the direct support of the priests of the parish.</p>
-<p>Your support is greatly appreciated. CONGRATULATIONS to Mrs. Lill Ryan of Marian Hill, who was awarded the Benemerenti Medai &amp; Scroll on Thursday last, 26th November in St. Michael&#x27;s Church.</p>
-<p>Portarlington. Fr. Pat Hughes awarded the medal and scroll to Lill for all her work &amp; commitment over the years to the community. the parish and the family.</p>
-<p>ADVENT dvent begins today, Sun. 29&quot;h November Exposition of the Blessed Sacrament will take place each Sunday in Advent in St. Wichael&#x27;s Church, Portarlington from 5pm concluding with the Rosary. firs Communion 2027 This weekend, the First Weekend of Advent. we welcome, to our Mass the children from the parish who will receive their Sacrament of First Holy Communion in 2027. CHRISTMAS Carol SERVICE - SACRED HEART CHURCH, RATH The Carol Service will take place on Mon. 14th December commencina 7.30pm Donations on the night to the Oesophageal Cancer Fund.</p>
-<p>All very weicome. A DAILY PRAYER FOR ADVENT Light a candle to begin this prayer.</p>
-<p>Loving God, your light grows in the dark of winter, bringing its gifts of hope, peace, joy and love to our world.</p>
-<p>Just as you sent the star of Bethlehem to lead the way to your Son, guide and lead us to follow your ways of justice and peace.</p>
-<p>As we remember the journey of Mary and Joseph, may the Holy Family be a source of courage for our family, inspiring us to reach out in friendship to all those in need.</p>
-<p>Help us to see in the Christ child the one who came to end all divisions, who came to love us and be with us.</p>
-<p>And may the Lord bless us and keep us safe from all harm, this Advent day and always.</p>
-<p>Amen. Come, Lord Jesus. ADVENT WREATH The candles remind us that Jesus is the light of the world.</p>
-<p>As we light the candles each week, we are made aware of our journey through the Advent Season.</p>
-<p>The use of evergreen leaves around the candles reminds us that God&#x27;s love is everlasting A BLESSING PRAYER Loving God, let your blessing come upon us as we light this wreath.</p>
-<p>May it be a sign of hope for us as we prepare for your coming and may it tum our hearts to you in the days ahead.</p>
-<p>Give us your peace and love as we wait in joyful hope.</p>
-<p>We ask this through Christ our Lord. Amen.</p>
-<p>Come, Lord Jesus! JESSE TREE The Jesse tree tells about the ancestry of Jesus through symbols and relates Scripture to salvation history, progressing from creation to the birth of Jesus.</p>
-<p>CHRISTMAS CHOIR St. Michael&#x27;s Parish, Portarlington Christmas Choir - practice continues Saturday&#x27;s at 11am and Wednesday&#x27;s at 7.30pm in St. Michael&#x27;s Church.</p>
-<p>YOUTH 2000 CHRISTMAS RETREAT 11* - 13 December 2026 Calling all young people aged 16-35! Join us at the Youth 2000 Christmas Retreat in Newbridge College, Co. Kildare.</p>
+<p><a href="tel:+353858021633" style="color:#1d4ed8;font-weight:600;">085-8021633</a> <a href="mailto:dlp@kandle.ie" target="_blank" rel="noopener noreferrer">dlp@kandle.ie</a> / E-mail <a href="mailto:safeguarding@kandle.ie" target="_blank" rel="noopener noreferrer">safeguarding@kandle.ie</a></p>
+<hr>
+<p>6th December 2026</p>
+<h4 class="b-sub">Second Sunday of Advent</h4>
+<p>Year</p>
+<h4 class="b-sub">Mass Times</h4>
+<p>Michael&#x27;s Church, Portarlington** 10am Daily Mass (Monday - Friday) / 6.15pm (Vigil Saturday) 9am &amp; 12.15pm Sunday St. John&#x27;s Church, Killenard 10.30am Sunday St. Paul&#x27;s Church, Emo 7.30pm Sat. / 11am Sun.</p>
+<p>Sacred Heart Church, Rath 9am Sunday</p>
+<h4 class="b-sub">Anniversaries - Portarlington</h4>
+<p>Sat. 5th December 6.15pm Kevin Slattery, Botley Court (9th Anniv.); Richard Mangan, Spa Street; Teresa McMahon, Bracklone St; George &amp; Kathleen Donagher, Bishopswood; Patrick &amp; Marie McNelis; Paul McNelis, Anne McNelis &amp; Kevin McNelis, Market Square &amp; Pine Villa; Anne Shortall; Paddy Confrey, St. Michael&#x27;s Park; Ann &amp; Tom Burbage, Spa Street; Peg O&#x27;Connor (14th Anniv.); Joe O&#x27;Connor (69th Anniv.) &amp; dec. members of the Bourke, Walsh, Douglas &amp; O&#x27;Meara Families; Michael &amp; Peg Mullally, Portlaoise Road; Luis Gómez Pérez, The Boundary &amp; Spain; John &amp; Eileen Clarke, Marian Hill; John Joe &amp; BB Cummins, Marian Hill Sun. 6th December 12.15pm Mary Lawlor (1st Anniv.), Lauri Lawlor Snr. &amp; Lauri Lawlor Kilbride; Brigid Emerson, Bishopswood (3rd Anniv.); Mary &amp; Eugene Boland, Main Street; Elizabeth Flanagan, Glasshouse; Danny Hynes, St. Joseph&#x27;s Tce; Adam Finay, Crowe Lane; Margaret (Maudie) Walsh; Sean Walsh; Stasia Walsh; Catherine Milner; Catherine Banks (nee Walsh) Sat. 12th December 6.15pm Sean Egan, Cushina (2nd Anniv.); John Maher, Treascon (2nd Anniv.); John &amp; Ida Maher, Treascon; Lily Tinker, Assumpta Tce. &amp; Spiddal (5th Anniv.); Denise Geoghegan, Cathair Na gCapaill (4th Anniv.); Gerry Lanigan, Lansdowne (6th Anniv.); Margaret Kennedy, Gracefield; Bernie Nolan, St. Joseph&#x27;s Terrace; Michael Ward, St. Michael&#x27;s Park (6th Anniv.</p>
+<p>Sun. 13th December 12.15pm Michael (Mick) Finlay, Bracklone St. Ray McEvoy, Garryhinch Cross (1st Anniv.</p>
+<p>John Maher, Treascon (2nd Anniv.); John &amp; Ida Maher, Treascon, Clare O&#x27;Byrne, Station Rd.</p>
+<h4 class="b-sub">Please pray for the following who died recently</h4>
+<p>Ursuala Kirwan, Dublin &amp; Portarlington Hubert Deegan, Coolroe &amp; Stradbally Shane Sweeney, Ballagh, Monasterevin Mary Bridget O&#x27;Keeffe (nee Hoey), Waterford &amp; formerly Kilmalogue Maureen McDonagh (nee Gorman), New York &amp; Rathmore</p>
+<hr>
+<h4 class="b-sub">Anniversaries - Killenard</h4>
+<p>Sun. 6th December 10.30am Eileen Carroll, Clonanny House Carol Kinsella Sun. 13th December 10.30am Celine Knight; Annie Phillips, Seskin; Mary &amp; Pat Flanagan; John Maher, Treascon; John &amp; Ida Maher, Treascon</p>
+<hr>
+<h4 class="b-sub">Anniversaries - Emo</h4>
+<p>Sat. 5th December 7.30pm Breda Carroll, Morette Philip Carney, Killimy; Jim McEvoy, Coolaghy; Mary &amp; Brian Fenlon &amp; Susan Fenlon, Bracknagh &amp; Emo Daniel Keane, Rath Sun. 6th December 11am Breda Carroll, Morette Bridget Keegan, Morette (4th Anniv.</p>
+<p>Sat. 12th December 7.30pm Darren Langford, Carn; Grandparents, Christina &amp; Michael Maher; John &amp; Eileen Maher; Bernie Behan (nee Langford); Dec. members of the Langford &amp; Travers Family; Dec. members of the Maher Family; Willie Gleeson; Mary Commins, New Inn; Bridie (Bridget) Carroll, New Inn; Robert Pigott, Woodbrook (26th Anniv.); Jack &amp; Nellie Pigott Sun. 13th December 11am Patrick Mangan, Caron; Dec. members of the Emo Choir; Brigid Delaney, Killeen; Michael Keegan (11th Anniv.) &amp; Maisie Keegan (7th Anniv.), Botley Court &amp; Emo; Noel Davis, Emo Park (6th Anniv.)</p>
+<hr>
+<h4 class="b-sub">Anniversaries - Rath</h4>
+<p>Sun. 6th December 9am Eamon, Anne &amp; David Mullen, Bracklone St; Tony Mullen, Corrig (Birthday Remembrance); Dan &amp; Geraldine O&#x27;Dwyer, Kilcullen Sun. 13th December 9am Chrissy Fenlon, Rath (1st Anniv.)</p>
+<hr>
+<h4 class="b-sub">Weekday Anniversaries - Portarlington</h4>
+<p>Mon. 7th Dec. 10am: Joe &amp; Una Mulhall Cappakeel Thurs. 10th Dec. 10am: Kathy &amp; Mick Brennan &amp; Ted Lawlor Fri. 11th Dec. 10am: Michael Hanlon, Assumpta Tce. (13th Anniv.) &amp; also Noelle Williams (nee Rogers), formerly Portarlington (Mass &amp; Burial of Ashes)</p>
+<hr>
+<h4 class="b-sub">Celebration of Mass Via Webcam</h4>
+<p>Link to live streaming from St. Michael's Church, Portarlington <a href="https://www.mcnmedia/camera/st-michaels-church-portarlington" target="_blank" rel="noopener noreferrer">www.mcnmedia/camera/st-michaels-church-portarlington</a> &amp; Emo Parish @EmoParish</p>
+<h4 class="b-sub">Feast of the Immaculate Conception</h4>
+<p>Tues. Next, 8th December is the Feast of the Immaculate Conception and is a Holy Day of Obligation.</p>
+<p>Masses for the Holy Day will be celebrated as follows:- Portarlington: 10am &amp; 6.15pm Killenard: 10.30am Rath: 9am 7.30pm</p>
+<h4 class="b-sub">Diocesan Advent Prayer</h4>
+<h4 class="b-sub">Loving God,</h4>
+<p>As your light grows in the dark of winter, bring its strength and its hope to the people of the Holy Land and to all people who suffer through war and conflict.</p>
+<p>Just as you sent the star of Bethlehem to lead the way to your Son, guide all people - leaders and citizens - to follow your ways of peace and justice.</p>
+<p>As we remember the difficult journey of Mary and Joseph, May the Holy Family be a source of courage for each of us, helping us to reach out in friendship to the oppressed and displaced of this world.</p>
+<p>Help us to see in the Christ-child we welcome this Christmas, the one who came to bring an end to all divisions.</p>
+<p>Through Christ our Lord. Amen. And may the Lord bless us and keep us safe this Advent day and always.</p>
+<p>AMEN</p>
+<hr>
+<h4 class="b-sub">Christmas Stations</h4>
+<h4 class="b-sub">Thank You!</h4>
+<p>Sincere thanks to everyone who contributed to the recent Christmas Stations. Your continued generosity is greatly appreciated.</p>
+<h4 class="b-sub">Advent</h4>
+<p>Exposition of the Blessed Sacrament will take place each Sunday in Advent in St. Michael&#x27;s Church from 5pm concluding with the Rosary.</p>
+<h4 class="b-sub">Please Welcome Into The Christian Community Through Baptism</h4>
+<p>Cillian Michael McKenna, Pine Villa Lily Nicole Flanagan, Shandra Woods Noah Edward Jordan, Cahir Na gCapaill</p>
+<hr>
+<p>A Blessing Prayer by the Family Crib</p>
+<h4 class="b-sub">God of all people,</h4>
+<p>from the very beginning of creation you have shown us your love: when our need for a Saviour was great you sent your Son to be born of the Virgin Mary.</p>
+<p>To our lives He brings joy and peace, justice, mercy, and love.</p>
+<p>Lord, bless our family and all who look upon this crib in the coming days; may it remind us of the humble birth of Jesus, and lift our thoughts to Him, who is God-with-us, our Emmanuel and the Saviour of all.</p>
+<p>Amen.</p>
+<h4 class="b-sub">Confirmation 2027</h4>
+<p>This weekend, we welcome, to our Mass the children from the parish who will receive their Confirmation in 2027. We wish them well in their preparations.</p>
+<h4 class="b-sub">Marys Meals - Feed a Child!</h4>
+<p>Mary&#x27;s Meals provides life-changing school meals to more than 3 million children living in some of the world&#x27;s poorest communities.</p>
+<p>It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
+<p>To donate: <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 8535163.</p>
+<hr>
+<h4 class="b-sub">Christmas Choir</h4>
+<p>St. Michael&#x27;s Parish, Portarlington Christmas Choir - practice continues Saturday&#x27;s at 11am and Wednesday&#x27;s at 7.30pm in St. Michael&#x27;s Church.</p>
+<h4 class="b-sub">Youth 2000 Christmas Retreat</h4>
+<p>11th - 13th December 2026 Calling all young people aged 16-35! Join us at the Youth 2000 Christmas Retreat in Newbridge College, Co. Kildare.</p>
 <p>This is a donation-only event, with free buses available across the country and all meals included.</p>
 <p>Expect inspiring talks and workshops, Mass, music, prayer, and plenty of opportunities to chill out and meet other young Catholics.</p>
-<p>Whether you are new to the faith or looking to be refreshed, all are welcome.</p>
-<p>To register or find out more, visit youth2000 or follow @Youth2000Ireland.</p>
-<p>ST. BRIGID&#x27;S SOCIAL CLUB CLONEYHURKE Keep Fit Classes: Wednesday &amp; Friday nights with Eimear, from 7-8pm. €8 per night.</p>
-<p>Dancing Lessons: With Noeleen on Thursday niahts 7.30pm - 9pm. €10 each niaht.</p>
-<p>Irish Speaking: Monday night at 7-8pm. &quot;It is the beautiful task of Advent to awaken in all of us memories of goodness and thus open doors of hope&quot;. (Cardinal Joseph Ratzinger 1984) ANAM CARA Online Bereavement Information Evening is taking place Wed. 9th Dec. with guest speaker Bryan Nolan.</p>
-<p>Time: 7 - 8.30pm This event is open to all parents whose child or children have died, regardless of the age of their child, circumstances of their death, or time since bereavement.</p>
-<p>Further info: <a href="mailto:info@anamcara.ie" target="_blank" rel="noopener noreferrer">info@anamcara.ie</a> or call <a href="tel:+353852888888" style="color:#1d4ed8;font-weight:600;">085 288 8888</a> . PORTARLINGTON COMMUNITY CHOIR CHRISTMAS CONCERT Sun. 13t Dec. 7.30pm. Doors open 7pm. Venue: St. Paul&#x27;s Church, Portarlington R32DP20. With guest performer.</p>
-<p>Tickets €20 each available from Pat Cooper Florists or phone <a href="tel:+353876715668" style="color:#1d4ed8;font-weight:600;">087 6715668</a> . BRAVE HEARTS In partnership with the roba CHRISTMAS EXPERIENCE AT DERRYOUNCE LAKES &amp; TRAILS</p>
-<p>Saturday 5&quot;h December from 12 Noon - 5pm Christmas Experience Event in Derryounce.</p>
-<p>A wonderful day for families &amp; friends to meet up. have a hot chocolate or coffee, purchase some gifts from the many stalls, listen to our Christmas Choir &amp; a visit to SANTA. You can send your Letter to Santa / There will be a nature walk where you might just see RUDOLPH! €5 per child - Tickets available on eventbrite. (Sensory Santa- Christmas Experience - Derryounce Lakes &amp; Walkways) EMO / RATH PARISH LOTTO Week No. 2043 - 23 Nov. 2026 - Numbers 1, 11. 18, 23 - No jackpot winner. €25 each to Mick O&#x27;Shaughnessy c/o Mena; Shauna Strong c/o Shauna; Colm Strong c/o Shauna; Bernie Fenlon c/o Deirdre: Barry Deering c/o Anne.</p>
-<p>Next draw takes place 30&quot;h Nov. with a Jackpot of €6,200. 15 45رية Lotto: GRACEFIELD GAA CLUB 23/11/2026 - Week No. 48 - Numbers 23, 29. 10. 20 - No jackpot winner. €50 each to the following: Amy Slevin; Melanie Broderick; David Connolly: Maureen Murphy &amp; Eugene McCabe.</p>
-<p>Promoter prize Jamie Hanlon. Next Jackpot is €14,000 NOTICE Are you caring for a loved one at home with additional needs?</p>
+<p>To register or find out more, visit youth2000.ie or follow @Youth2000Ireland.</p>
+<h4 class="b-sub">Emo / Rath Senior Citizens Committee</h4>
+<p>Thank all who kindly donated prizes for our Annual Senior Citizens Party and everyone who supported the event: Fletchers Hardware; Port Pharmacy; Super Valu; Luttrell Oil; Emo Tyres; Emo 25 Card Games; A &amp; A Studio; Finline Furniture; Bespoke Engineering; Fisherstown Construction; Jessica Wallace.</p>
+<p>A most enjoyable day was had by all.</p>
+<hr>
+<p>Carol Service - Sacred Heart Church, Rath</p>
+<p>The Carol Service will take place on Mon. 14th December commencing 7.30pm. Donations on the night to the Oesophageal Cancer Fund. All very welcome.</p>
+<hr>
+<p>Anam Cara</p>
+<p>Online Bereavement Information Evening is taking place Wed. 9th Dec.</p>
+<p>Guest speaker Bryan Nolan. 7 - 8.30pm Open to all parents whose child or children have died, regardless of the age of their child, circumstances of death or time since loss.</p>
+<p>Further info: <a href="mailto:info@anamcara.ie" target="_blank" rel="noopener noreferrer">info@anamcara.ie</a> or call <a href="tel:+353852888888" style="color:#1d4ed8;font-weight:600;">085 288 8888</a> .</p>
+<h4 class="b-sub">Portarlington Community Choir Christmas Concert</h4>
+<p>Sun. 13th Dec. 7.30pm. Doors open 7pm. Venue: St. Paul&#x27;s Church, Portarlington R32DP20. With guest performer.</p>
+<p>Tickets €20 each available from Pat Cooper Florists or phone <a href="tel:+353876715668" style="color:#1d4ed8;font-weight:600;">087 6715668</a> .</p>
+<hr>
+<p>Emo / Rath Parish Lotto</p>
+<p>Week No. 2044 - 30th Nov. 2026 Numbers: 4, 5, 12, 13 - No jackpot winner. €25 each to Donna Booth Gorman; John Strong; Emma Lawlor; Eabhan Joyce Gorman; Shauna Strong.</p>
+<p>Next draw takes place 7th December with a Jackpot of €6,400.</p>
+<hr>
+<p>Lotto</p>
+<h4 class="b-sub">Gracefield GAA Club</h4>
+<p>30/11/2026 - Week No. 49 Numbers: 3, 28, 20, 10 - No jackpot winner. €50 each to the following: Maria Storey; Nuala McEvoy; Ann Molloy; Kay McDermott; Fran Keogh.</p>
+<p>Promoter prize: Anthony Earley. Next week&#x27;s Jackpot is €14,200</p>
+<h4 class="b-sub">Notice</h4>
+<p>Are you caring for a loved one at home with additional needs?</p>
 <p>A spouse, partner, child, close relative or neighbour?</p>
 <p>Then you are a family carer! Become a member of Family Carers Ireland, the national charity supporting Ireland&#x27;s 624,000+ family carers nationwide.</p>
-<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 9370221</a> and hear how we can support you or for further info. visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a> ST VINCENT DE PAUL COLLECTION The National Annual St Vincent de Paul Collection will take place at all masses on the weekend of &amp; 6 December.</p>
+<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 9370221</a> and hear how we can support you or for further info. visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a></p>
+<h4 class="b-sub">St Vincent De Paul Collection</h4>
+<p>The National Annual St Vincent de Paul Collection will take place at all masses this weekend.</p>
 <p>Sincere thanks to everyone who supports St Vincent de Paul.</p>
-<p>Your donations are always appreciated. You can contact St. Vincent de Paul on <a href="tel:+35351350725" style="color:#1d4ed8;font-weight:600;">051-350725</a></p>
-<p>O&#x27;DEMPSEY&#x27;S G.A.A Draw results 23 Nov. : 08, 11. 17, 25 - No Jackpot winner.</p>
-<p>Match 3 Winners): Tony Kavanagh, Ber Turley, John O&#x27;Leary, Matt Dunne, Vanessa Lennon, Kevin McCormack, Larry Keodh, Promoter: Willie Bannon.</p>
-<p>Next Draw Mondav 29th Nov. with a Jackoot of €13.700 Best of luck &amp; thanks for your support. <a href="https://mcn.live/Camera/st-michaels-church-portarlingtonPORTARLINGTON" target="_blank" rel="noopener noreferrer">https://mcn.live/Camera/st-michaels-church-portarlingtonPORTARLINGTON</a> WOMEN&#x27;S SHED ANNUAL CHRISTMAS MARKET Sun. 29 Nov. (today) from 12 Noon - 3pm in Portarlington Community Centre R32 D797. Unique gifts &amp; artisan crafts &amp; foods, cakes, cookies, jams &amp; more.</p>
-<p>Refreshments served Entertainment and kids craft table.</p>
-<p>Free visit to Santa. Fabulous raffle prizes.</p>
-<p>Come along &amp; enjoy a festive afternoon for the whole family.</p>
-<p>PORTARLINGTON LIBRARY To book call in to Library, Ph: <a href="tel:+353578643751" style="color:#1d4ed8;font-weight:600;">057 8643751</a></p>
-<p>Email <a href="mailto:portarlingtonlibrary@laoiscoco.ie" target="_blank" rel="noopener noreferrer">portarlingtonlibrary@laoiscoco.ie</a> Lilliput to Portarlington a talk with Dr Brendan Twomey - Portarlington Library Wed 2h° Dec 6:30pm. Tradition holds that Jonathan Swift wrote substantial parts of Gulliver&#x27;s Travels while visiting Woodbrook House Portarlington. linking this local landscapes with one of Ireland&#x27;s best love literary works.</p>
-<p>Join us for this fascinating talk. Please book!</p>
-<p>Christmas Craft Table: (No booking) Sat. 5 Dec. from 10am while stocks last. Songs and Story-telling: Join Nuala Kelly from Music Generation Laois for a session of Storytelling, song &amp; music.</p>
-<p>Fri. 11th Dec. 4pm. Suitable 4-6 years. Please book.</p>
-<p>Christmas Story-time &amp; Colouring: Sat. 12th Dec. 10:30am. Join Bridin for this festive story-time &amp; colouring session.</p>
-<p>Sat. 19h Dec. 10:30am. Join Edel for this festive story-time &amp; colouring session.</p>
-<p>No need to book. Christmas Coffee Moming Tues. 22 Dec.</p>
-<p>Drop in &amp; celebrate the season with a cuppa and a mince pie.</p>
-<p>Ciorcal Comhra: Every Tuesday 11am. New members welcome.</p>
-<p>Digital Support Drop In Sessions: An LOETB tutor will be available on</p>
-<p>Friday 4th &amp; 18 Dec. 10:30 - 12:30pm for one on one support sessions.</p>
-<p>Bring along your device and any digital queries you may have.</p>
-<p>No booking necessary. Knitting Club: Friday mornings 10:30am-12:30 Lego Free Play: Saturday&#x27;s 10am-1pm Social Chess (Adults only): Wednesday evenings 6pm-7pm - New members welcome.</p>
-<p>Portarlington Junior Book Club: Meeting on the last Wednesday of the month this club is suitable for 9-12year olds.</p>
-<p>Please book. Adult Book Club: Meeting on the last Tues. of the month at 11am Baby Book Club: Wednesday&#x27;s at 10:30am (during term time) Suitable for children aged 0-3. Please book.</p>
-<p>COURTWOOD COMBINED LOTTO €20,000! Tickets available from: The Clubforce App. The attached QR Code.</p>
-<p>Ballybrittas Service Station or the Final Furlong.</p>
-<p>Support Courtwood GAA by purchasing a weekly Lotto ticket.</p>
-<p>Courtwood AGMAGM will take place on Wed 9a December at 8pm in Courtwood GAA Club Hall.</p>
-<p>IRISH GUIDE DOGS FOR THE BLIND Calendars 2027 (€10) / Christmas Cards (2 packs €6 - Eight per cards per pack) now on sale in the Parish Office.</p>
-<p>All proceeds go to the Irish Guide Dogs for the Blind Organisation.</p>
-<p>MARKET SOUARE BINGO Market Square Bingo Portarlington Mondays with doors open 6.30pm. Eye&#x27;s down 7.30pm. All ages welcome.</p>
-<p>Monster Christmas Draw on Mon. 14 December.</p>
-<p>Tickets are 3 for €5</p>
+<p>Thanks also to all our collectors. Your donations and help are always appreciated.</p>
+<p>You can contact St. Vincent de Paul on <a href="tel:+35351350725" style="color:#1d4ed8;font-weight:600;">051-350725</a></p>
+<h4 class="b-sub">St. Brigid&#x27;s Social Club Cloneyhurke</h4>
+<p>Enjoy a friendly 25 Christmas Card Game Fri. 11th &amp; Fri. 18th Dec. commencing 8.45pm. Lots of prizes.</p>
+<p>Adm: €10. Refreshments served Keep Fit Classes: Wednesday &amp; Friday nights with Eimear, from 7-8pm. €8 per night.</p>
+<p>Dancing Lessons: With Noeleen on Thursday nights 7.30pm - 9pm. €10 each night.</p>
+<p>Irish Speaking: Monday night at 7-8pm. The next Social Dance will take place Sat.19th Dec. - Music by Pat Daly.</p>
+<h4 class="b-sub">Celine Byrne</h4>
+<h4 class="b-sub">A Christmas Music Celebration</h4>
+<p>Rathangan Parish Church 12th Dec. 7.30pm. Tickets €20 U.16 €10. <a href="https://www.rathanganparish.ie" target="_blank" rel="noopener noreferrer">www.rathanganparish.ie</a></p>
+<h4 class="b-sub">Carmelite Friary, White Abbey, Kildare</h4>
+<p>Advent Retreat 13th - 16th Dec. at 6.30pm each evening.</p>
+<p>Christmas Carol Service 17th Dec. at 7pm. All welcome. <a href="tel:+353830904124" style="color:#1d4ed8;font-weight:600;">083 0904124</a> or Email <a href="mailto:carmelitekildarechurch@gmail.com" target="_blank" rel="noopener noreferrer">carmelitekildarechurch@gmail.com</a></p>
+<hr>
+<p>Portarlington Library</p>
+<p>To book call in to Library, Ph: <a href="tel:+353578643751" style="color:#1d4ed8;font-weight:600;">057 8643751</a></p>
+<p>Email <a href="mailto:portarlingtonlibrary@laoiscoco.ie" target="_blank" rel="noopener noreferrer">portarlingtonlibrary@laoiscoco.ie</a></p>
+<h4 class="b-sub">Songs and Story-telling:</h4>
+<p>Join Nuala Kelly from Music Generation Laois for a session of Storytelling, song &amp; music. Fri. 11th Dec. 4pm. Suitable 4-6 years. Please book.</p>
+<h4 class="b-sub">Christmas Story-colouring &amp; colouring:</h4>
+<p>Sat. 12th Dec. 10:30am. Join Bridin for this festive story-time &amp; colouring session.</p>
+<p>Sat. 19th Dec. 10:30am. Join Edel for this festive story-time &amp; colouring session.</p>
+<p>No need to book.</p>
+<h4 class="b-sub">Christmas Coffee Morning</h4>
+<p>Tues. 22nd Dec. Drop in &amp; celebrate the season with a cuppa and a mince pie. Ciorcal Comhrá: Every Tuesday 11am.</p>
+<h4 class="b-sub">Digital Support in Sessions:</h4>
+<p>An LOETB tutor will be available</p>
+<p>Friday 18th Dec. 10:30-12:30pm for 1-1 support sessions.</p>
+<p>Knitting Club / Lego Free Play / Social Chess (Adults only) / Portarlington Junior Book Club / Adult Book Club / Baby Book Club:</p>
+<h4 class="b-sub">Courtwood Combined Lotto</h4>
+<p>Courtwood Combined Lotto €20,000! Tickets available from: The Clubforce App. The attached QR Code. Ballybrittas Service Station, Final Furlong.</p>
+<h4 class="b-sub">Courtwood AGM</h4>
+<p>AGM will take place on Wed. 9th December at 8pm in Courtwood GAA Club Hall.</p>
+<h4 class="b-sub">Market Square Bingo</h4>
+<p>Mondays with doors open 6.30pm. Eye&#x27;s down 7.30pm. Lots of prizes to be won.</p>
+<p>See Facebook page (Market square bingo).</p>
+<p>Christmas Draw Mon. 14th Dec. Tickets 3 for €5.</p>
+<h4 class="b-sub">Happy Hearts Active Retirement</h4>
+<p>Weekly meet up dance, fitness, bingo, art and crafts. Venue: Sandra's Studio - Port. Community Centre. Thursday from 2-4pm. Phone <a href="tel:+353878061567" style="color:#1d4ed8;font-weight:600;">087 8061567</a></p>
+<h4 class="b-sub">O&#x27;Dempsay&#x27;s G.A.A</h4>
+<p>Lotto results 30th Nov. Numbers 01, 04, 15, 16. No jackpot winner.</p>
+<p>Match 3 winners: Mark &amp; Michelle Fitzpatrick.</p>
+<p>Promoter Ursula Dunne Next draw takes place 7th Dec. with a Jackpot of €13,800. Thank you for your support.</p>
+<h4 class="b-sub">Fibres of Time</h4>
+<p>A celebration of the seasons through&#x27;Felt&#x27;. Showcasing work from the Felting Programme delivered by LOETB Community Education with Killenard Active Retirement.</p>
+<p>Wed. 9th Dec. at 6pm in The Market House, Portarlington.</p>
+<p>All are welcome.</p>
+<h4 class="b-sub">2026 Portarlington Lions Club Christmas Collection</h4>
+<p>Collecting in Supervalu &amp; Centra, Main St. on Fri. 11th &amp; Sat. 12th Dec.</p>
+<p>This will help buy food vouchers &amp; to assist those in need of help over the Christmas.</p>
+<p>Due to a large number of requests, all requests must be in writing and no later than Wed. 16th Dec.</p>
+<p>Requests to have name, address, phone number and email if available.</p>
+<p>Drop requests into the Credit Union or in Whelan&#x27;s Electrical, Main St. Requests confidential.</p>
+<h4 class="b-sub">Gracefield - Christmas 50/50 Draw</h4>
+<p>Extra draws every Monday up till Christmas.</p>
+<p>Mon 7th Dec. 50/50 Draw &amp; Voucher (sponsored by Railway View Valeting Services) Mon. 14th Dec. 50/50 Draw &amp; Voucher (sponsored by Eddie Hot Pot).</p>
+<p>Mon. 21st Dec. 50/50 Draw &amp; €100 Christmas Hamper + Car service voucher. (Sponsored by Nolan &amp; Son Mechanic).</p>
+<p>Tickets available on the Gracefield FC App or via the link on the Gracefield FC Facebook page.</p>
 <hr></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KILDARE AND LEIGHLIN Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonegal"><a class="parish-link" href="clonegal.html" target="_blank" rel="noopener noreferrer">Clonegal</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kildare"><a class="parish-link" href="kildareparish.html" target="_blank" rel="noopener noreferrer">Kildare</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portlaoise"><a class="parish-link" href="portlaoise.html" target="_blank" rel="noopener noreferrer">Portlaoise</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li><li class="parish-item" data-name="tullow"><a class="parish-link" href="tullow.html" target="_blank" rel="noopener noreferrer">Tullow</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonaslee"><a class="parish-link" href="clonaslee.html" target="_blank" rel="noopener noreferrer">Clonaslee</a></li><li class="parish-item" data-name="clonegal"><a class="parish-link" href="clonegal.html" target="_blank" rel="noopener noreferrer">Clonegal</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kildare"><a class="parish-link" href="kildareparish.html" target="_blank" rel="noopener noreferrer">Kildare</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portlaoise"><a class="parish-link" href="portlaoise.html" target="_blank" rel="noopener noreferrer">Portlaoise</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li><li class="parish-item" data-name="tullow"><a class="parish-link" href="tullow.html" target="_blank" rel="noopener noreferrer">Tullow</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1683,6 +1783,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of the Assumption, Carlow — Photo: Humphrey Bolton / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

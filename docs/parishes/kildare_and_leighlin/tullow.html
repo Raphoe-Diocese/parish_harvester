@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/kildare_and_leighlin/index.html" target="_blank" rel="noopener noreferrer">← Back to Kildare and Leighlin Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Carlow_Cathedral_-_geograph.org.uk_-_4195280.jpg/1280px-Carlow_Cathedral_-_geograph.org.uk_-_4195280.jpg');background-position:center 25%;">
+      <a class="back-link" href="../../dioceses/kildare_and_leighlin/index.html" target="_blank" rel="noopener noreferrer">← Back to Kildare and Leighlin newsletters</a>
       <p class="diocese-label">KILDARE AND LEIGHLIN</p>
       <h1>Tullow Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Tullow.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Tullow — 06/12/2026. Part of the Kildare and Leighlin Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="tullow.pdf" download="tullow.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Tullow — 06/12/2026. Also in the Kildare and Leighlin Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="tullow.pdf" download="tullow.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="tullow.pdf" title="Tullow bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1021,52 +1052,52 @@
 <p>Envelope Collection: €1,870. Basket Collection: €850. Many thanks.</p>
 <p>HOLY COMMUNION TO THE SICK &amp; HOUSEBOUND If you or someone known to you is housebound and would like to receive Holy Communion monthly, please contact Fr. Ger or the Parish Office.</p>
 <p>MICHAEL ENGLISH CHURCH CHRISTMAS CONCERT</p>
-<p>Sunday 13th December at 8pm in Church of The Most Holy Rosary, Tullow Tickets are now on sale - €30. Available from Tullow/Castledermot Parish O&#x27;ces or on Event Brite All Proceeds to Arda*n N Splayground development.</p>
+<p>Sunday 13th December at 8pm in Church of The Most Holy Rosary, Tullow Tickets are now on sale - €30. Available from Tullow/Castledermot Parish Offices or on Event Brite All Proceeds to Ardattin N Splayground development.</p>
 <p>The A.G.M. of Tullow Community Groups CLG will take place in Tullow Parish Centre on</p>
 <p>Tuesday 8th December. commencing at 6.30pm. For any enquiries contact Liz or Jeni at <a href="tel:+353599180977" style="color:#1d4ed8;font-weight:600;">059 9180977</a> .</p>
 <p>Open Invitation to Advent Mondays 2026</p>
 <p>Monday 7th Dec: Dr. Amelia Fleming: Women in the Bible: Mary and Elizabeth</p>
-<p>Monday 14th Dec: Dr Noel Kea-ng: Rediscovering Contempla ve Prayer 7:30pm each evening in Carlow Cathedral Parish Centre.</p>
+<p>Monday 14th Dec: Dr Noel Keating: Rediscovering Contemplative Prayer 7:30pm each evening in Carlow Cathedral Parish Centre.</p>
 <p>MURPHY MEMORIAL HALL CHRISTMAS MARKET</p>
 <p>will be held on Saturday 12th December, 2026</p>
 <p>from 10 a.m. – 2 p.m. in Murphy Memorial Hall (R93 RR67) Spaces still available for Stall Holders.</p>
-<p>Contact <a href="tel:+353857150412" style="color:#1d4ed8;font-weight:600;">085 7150412</a> . ST. VINCENT de PAUL ANNUAL CHRISTMAS COLLECTION 2026 Thank you very much to everyone that supports our Christmas Collec-on every year.</p>
-<p>Your support provides families with essen; al help during this di&#x27;cult; me of year for many families and individuals.</p>
+<p>Contact <a href="tel:+353857150412" style="color:#1d4ed8;font-weight:600;">085 7150412</a> . ST. VINCENT de PAUL ANNUAL CHRISTMAS COLLECTION 2026 Thank you very much to everyone that supports our Christmas Collection every year.</p>
+<p>Your support provides families with essential help during this difficult time of year for many families and individuals.</p>
 <p>This year’s SVP COLLECTION takes place on the weekend of 12/13th December.</p>
-<p>You can donate by using SVP Blue envelopes at the back of the Church, Parish Centre and the Post O&#x27;ce.</p>
-<p>Any other envelope may be used also. The dona; ons can be into Parish Centre post box or the Parish O&#x27;ce.</p>
-<p>All funds raised will be spent locally - Tullow/ Grange/ Arda8n, Ballon/ Rathoe and Clonmore/ Balllyconnell Parishes.</p>
+<p>You can donate by using SVP Blue envelopes at the back of the Church, Parish Centre and the Post Office.</p>
+<p>Any other envelope may be used also. The donations can be left into Parish Centre post box or the Parish Office.</p>
+<p>All funds raised will be spent locally - Tullow/ Grange/ Ardattin, Ballon/ Rathoe and Clonmore/ Balllyconnell Parishes.</p>
 <p>Thank you</p>
 <p>Christmas Flower Appeal</p>
 <p>Help Us Prepare our Churches for Christmas!</p>
-<p>The Flower in Tullow, Grange and Arda8n would be very grateful for dona-ons of Flowers, Greenery or Monetary Contribu-ons.</p>
+<p>The Flower Committee in Tullow, Grange and Ardattin would be very grateful for donations of Flowers, Greenery or Monetary Contributions.</p>
 <p>Red and White Floral theme throughout our churches.</p>
-<p>Flowers and greenery may be at any of the Churches before 20th December.</p>
-<p>Your generosity and support are greatly appreciated and will help create a welcoming, fes-ve and prayerful atmosphere as we celebrate the Birth of Christ.</p>
+<p>Flowers and greenery may be left at any of the Churches before 20th December.</p>
+<p>Your generosity and support are greatly appreciated and will help create a welcoming, festive and prayerful atmosphere as we celebrate the Birth of Christ.</p>
 <p>Feast of the Immaculate Conception</p>
 <p>On Tuesday, 8th of December, we honour Mary, Mother of God. Masses for the holyday will be at 7.30pm on Monday and at 11am on Tuesday.</p>
 <p>FAMILY MASS</p>
-<p>Saturday (12th) evening’s 7.30pm Mass will be a special Family Mass for our Con Crma-on candidates.</p>
+<p>Saturday (12th) evening’s 7.30pm Mass will be a special Family Mass for our Confirmation candidates.</p>
 <p>Sunday (13th): 9am in Grange &amp; 11am in Tullow will be for First Communion children.</p>
 <p>It was very encouraging to see almost all of them with family members at our November Mass.</p>
-<p>It was really to have so many in the church celebra; ng Mass together.</p>
-<p>Hopefully we can look forward to having a good a Aendance next weekend.</p>
-<p>Leighlin Demen-a Friendly Community: CHRISTMAS CUPPA &amp; CHAT</p>
-<p>We would like to welcome people living with Demen; a and their carers to join us on Friday, December 11th in Leighlinbridge Parish Centre (R93KR83) for a Christmas cuppa and chat, and maybe a few songs!</p>
+<p>It was really uplifting to have so many in the church celebrating Mass together.</p>
+<p>Hopefully we can look forward to having a good attendance next weekend.</p>
+<p>Leighlin Dementia Friendly Community: CHRISTMAS CUPPA &amp; CHAT</p>
+<p>We would like to welcome people living with Dementia and their carers to join us on Friday, December 11th in Leighlinbridge Parish Centre (R93KR83) for a Christmas cuppa and chat, and maybe a few songs!</p>
 <p>Time: 11am to 12.30pm.</p>
 <p>Help Mary’s Meals Feed A Child This Christmas</p>
-<p>Mary’s Meals provides life-changing school meals to more than 3 million children living in some of the world’s poorest communi; es.</p>
-<p>The promise of a good meal brings hungry children into the classroom, where they can gain an educa; on and be Aer opportuni; es for the future.</p>
+<p>Mary’s Meals provides life-changing school meals to more than 3 million children living in some of the world’s poorest communities.</p>
+<p>The promise of a good meal brings hungry children into the classroom, where they can gain an education and better opportunities for the future.</p>
 <p>It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
-<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every dona; on is greatly appreciated.</p>
+<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every donation is greatly appreciated.</p>
 <p>Thank you.</p>
 <p>PARISH ENVELOPES 2027</p>
-<p>We would appreciate it if Distributors could collect their envelopes for distribu-on at the Parish OJce. Thank you to all distributors for your help.</p>
+<p>We would appreciate it if Distributors could collect their envelopes for distribution at the Parish Office. Thank you to all distributors for your help.</p>
 <p>Tullow Museum</p>
-<p>Recently completed the full records &quot; Verba; m&quot; of the Headstone Inscrip; ons in Grange Cemetery some back to the early 1800&#x27;s.</p>
-<p>This project commi Aed to print over one thousand records some that were nearly illegible.</p>
-<p>Work on local graveyards in the Tullow area Lrst started in 1993 with the assistance of a 3rd. level Student Summer Work scheme.</p>
-<p>The Lles were updated recently and a printed copy was presented to the Grange Cemetery Record Keeper and will help future researchers.</p>
+<p>Recently completed the full records &quot; Verbatim&quot; of the Headstone Inscriptions in Grange Cemetery some dating back to the early 1800&#x27;s.</p>
+<p>This project committed to print over one thousand records some that were nearly illegible.</p>
+<p>Work on local graveyards in the Tullow area first started in 1993 with the assistance of a 3rd. level Student Summer Work scheme.</p>
+<p>The files were updated recently and a printed copy was presented to the Grange Cemetery Record Keeper and will help future researchers.</p>
 <p>Tullow <a href="https://www.tullowparish.com" target="_blank" rel="noopener noreferrer">https://www.tullowparish.com</a></p>
 <hr>
 <p class="page-label">Page 2</p>
@@ -1111,44 +1142,36 @@
 <p>The Gospel text we hear at Mass today comes from the very beginning of Mark’s Gospel and he opens with a very direct message.</p>
 <p>Jesus Christ, the Son of God, is the Good News, the gospel.</p>
 <p>Mark’s whole Gospel is about revealing for us who Jesus is.</p>
-<p>Every day we listen out for the news of the day – and it is bleak.</p>
-<p>But the Gospel of Jesus is the good news of salva-on.</p>
-<p>And the message of John the Bap-st points Crmly to Jesus as the source of our salva-on.</p>
-<p>The challenging Cgure of John the Bap-st con-nues to call us, even today, to examine ourselves as we prepare to welcome Jesus into our lives once more.</p>
-<p>John reminds us that we are a bap-sed, forgiven people.</p>
-<p>We can be grateful for this forgiveness, but we can also choose to be a as a result of it.</p>
+<p>Every day we listen out for the news of the day – and it is often bleak.</p>
+<p>But the Gospel of Jesus is the good news of salvation.</p>
+<p>And the message of John the Baptist points firmly to Jesus as the source of our salvation.</p>
+<p>The challenging figure of John the Baptist continues to call us, even today, to examine ourselves as we prepare to welcome Jesus into our lives once more.</p>
+<p>John reminds us that we are a baptised, forgiven people.</p>
+<p>We can be grateful for this forgiveness, but we can also choose to be a better person as a result of it.</p>
 <p>And we can choose to share forgiveness with others in our lives.</p>
-<p>A key part of our Advent prepara-on is about Cguring out this ques-on: what would it mean for me to be a forgiven and forgiving person, straightening the path for Jesus to take root in my life?</p>
+<p>A key part of our Advent preparation is about figuring out this question: what would it mean for me to be a better person, to be a forgiven and forgiving person, straightening the path for Jesus to take root in my life?</p>
 <p>Looking Ahead to Next Sunday - Rejoice and Bambinelli Sunday</p>
-<p>Families are invited to bring their Cgure of the infant Jesus from their family Christmas Crib to Mass next Sunday for a special blessing.</p>
-<p>This is a tradi-on begun in Rome by St John Paul that con-nues today.</p>
-<p>As well as being Rejoice Sunday, in Italy the day is now also known a Rec-onally as Bambinelli Sunday, the Italian for babies.</p>
-<p>In many places the blessed Cgure is wrapped and placed under the family Christmas tree to be unwrapped and Cnally placed in the crib on Christmas Eve night – reminding us of the Crst and most important of Christmas!</p>
+<p>Families are invited to bring their figure of the infant Jesus from their family Christmas Crib to Mass next Sunday for a special blessing.</p>
+<p>This is a tradition begun in Rome by St John Paul that continues today.</p>
+<p>As well as being Rejoice Sunday, in Italy the day is now also known affectionally as Bambinelli Sunday, the Italian for babies.</p>
+<p>In many places the blessed figure is wrapped and placed under the family Christmas tree to be unwrapped and finally placed in the crib on Christmas Eve night – reminding us of the first and most important gift of Christmas!</p>
 <p>A Daily Prayer for Advent</p>
-<p>Loving God, your light grows in the dark of winter, bringing its of hope, peace, joy and love to our world.</p>
-<p>Just as you sent the star of Bethlehem to lead the way to your Son, guide and lead us to follow your ways of jus-ce and peace.</p>
+<p>Loving God, your light grows in the dark of winter, bringing its gifts of hope, peace, joy and love to our world.</p>
+<p>Just as you sent the star of Bethlehem to lead the way to your Son, guide and lead us to follow your ways of justice and peace.</p>
 <p>As we remember the journey of Mary and Joseph, may the Holy Family be a source of courage for our family, inspiring us to reach out in friendship to all those in need.</p>
 <p>Help us to see in the Christ child the one who came to end all divisions, who came to love us and be with us.</p>
 <p>And may the Lord bless us and keep us safe from all harm, this Advent day and always.</p>
 <p>Amen.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KILDARE AND LEIGHLIN Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonaslee"><a class="parish-link" href="clonaslee.html" target="_blank" rel="noopener noreferrer">Clonaslee</a></li><li class="parish-item" data-name="clonegal"><a class="parish-link" href="clonegal.html" target="_blank" rel="noopener noreferrer">Clonegal</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kildare"><a class="parish-link" href="kildareparish.html" target="_blank" rel="noopener noreferrer">Kildare</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portlaoise"><a class="parish-link" href="portlaoise.html" target="_blank" rel="noopener noreferrer">Portlaoise</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonaslee"><a class="parish-link" href="clonaslee.html" target="_blank" rel="noopener noreferrer">Clonaslee</a></li><li class="parish-item" data-name="clonegal"><a class="parish-link" href="clonegal.html" target="_blank" rel="noopener noreferrer">Clonegal</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kildare"><a class="parish-link" href="kildareparish.html" target="_blank" rel="noopener noreferrer">Kildare</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portarlington"><a class="parish-link" href="portarlington.html" target="_blank" rel="noopener noreferrer">Portarlington</a></li><li class="parish-item" data-name="portlaoise"><a class="parish-link" href="portlaoise.html" target="_blank" rel="noopener noreferrer">Portlaoise</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1699,6 +1722,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of the Assumption, Carlow — Photo: Humphrey Bolton / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

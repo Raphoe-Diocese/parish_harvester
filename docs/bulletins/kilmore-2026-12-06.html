@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Kilmore Diocese Bulletin Viewer — 06/12/2026</title>
+  <title>Kilmore parish newsletters – 06/12/2026 | Parish Press</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" href="../mega_pdf/kilmore_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T1455" as="image">
+  <link rel="preload" href="../mega_pdf/kilmore_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035" as="image">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -953,46 +982,48 @@
   <div class="page">
     <a class="back-link" href="index.html" target="_blank" rel="noopener noreferrer">← Back to bulletin archive</a>
     <header class="header">
+      
       <p class="diocese-label">KILMORE</p>
-      <h1>Kilmore Collated Bulletin</h1>
+      <h1>Kilmore parish newsletters</h1>
+      
       
       <p class="meta">Generated for 06/12/2026.</p>
-      <a class="download-link-top pdf-force-download" href="../mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1455" download="kilmore_mega_bulletin.pdf">Download PDF</a>
+      <a class="download-link-top pdf-force-download" href="../mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" download="kilmore_mega_bulletin.pdf">Download all (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       <nav class="az-row" aria-label="Jump to a parish in the pdf viewer"><span class="az-row-label">Jump to</span><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Annagh (Belturbet, Redhills)" title="Annagh (Belturbet, Redhills)" aria-label="Jump to Annagh (Belturbet, Redhills)">A</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ballaghmeehan (Kiltyclogher)|Ballinaglera (Dowra)|Ballintemple" title="Ballaghmeehan (Kiltyclogher), Ballinaglera (Dowra), Ballintemple" aria-label="Jump to Ballaghmeehan (Kiltyclogher)">B</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Carrigallen|Castlerahan (Ballyjamesduff)|Castletara (Ballyhaise)|Cloonclare (Manorhamilton)|Corlough|Crosserlough (Kilnaleck)" title="Carrigallen, Castlerahan (Ballyjamesduff), Castletara (Ballyhaise), Cloonclare (Manorhamilton), Corlough, Crosserlough (Kilnaleck)" aria-label="Jump to Carrigallen">C</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Denn (Crosskeys)|Dromahair|Drumgoon (Cootehill)|Drumlane (Milltown)" title="Denn (Crosskeys), Dromahair, Drumgoon (Cootehill), Drumlane (Milltown)" aria-label="Jump to Denn (Crosskeys)">D</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Glenfarne" title="Glenfarne" aria-label="Jump to Glenfarne">G</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Inishmagrath (Drumkeerin)" title="Inishmagrath (Drumkeerin)" aria-label="Jump to Inishmagrath (Drumkeerin)">I</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Kildallan (Ballyconnell)|Killann (Bailieborough, Shercock)|Killeshandra (Killeshandra, Arva)|Killesher|Killinagh (Blacklion, Glangevlin)|Killinkere|Kilmainhamwood|Kilmore (Ballinagh)|Kilsherdany and Drung|Kinawley (Swanlinbar)|Kinlough and Glenade|Knockbride|Knockninny (Derrylin, Teemore)" title="Kildallan (Ballyconnell), Killann (Bailieborough, Shercock), Killeshandra (Killeshandra, Arva), Killesher, Killinagh (Blacklion, Glangevlin), Killinkere, Kilmainhamwood, Kilmore (Ballinagh), Kilsherdany and Drung, Kinawley (Swanlinbar), Kinlough and Glenade, Knockbride, Knockninny (Derrylin, Teemore)" aria-label="Jump to Kildallan (Ballyconnell)">K</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Laragh (Stradone)|Lavey|Lurgan (Virginia)" title="Laragh (Stradone), Lavey, Lurgan (Virginia)" aria-label="Jump to Laragh (Stradone)">L</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Mullagh and Cross" title="Mullagh and Cross" aria-label="Jump to Mullagh and Cross">M</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Oughteragh (Ballinamore)" title="Oughteragh (Ballinamore)" aria-label="Jump to Oughteragh (Ballinamore)">O</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Templeport (Bawnboy)" title="Templeport (Bawnboy)" aria-label="Jump to Templeport (Bawnboy)">T</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Urney and Annagelliff (Cavan)" title="Urney and Annagelliff (Cavan)" aria-label="Jump to Urney and Annagelliff (Cavan)">U</button></nav>
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="../mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1455" title="Kilmore Diocese bulletin PDF"></iframe>
+        <iframe data-pdf-url="../mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" title="Kilmore Diocese bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1455" data-pdf-preview="../mega_pdf/kilmore_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T1455">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" data-pdf-preview="../mega_pdf/kilmore_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="../mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1455" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="../mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06&amp;h=20261206T1455" download="kilmore_mega_bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="../mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="../mega_pdf/kilmore_mega_bulletin.pdf?d=2026-12-06&amp;h=20261208T0035" download="kilmore_mega_bulletin.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
-          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/kilmore_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261206T1455" alt="" style="display:block;width:100%;height:auto"></div></div>
+          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/kilmore_mega_bulletin_p1.jpg?d=2026-12-06&amp;h=20261208T0035" alt="" style="display:block;width:100%;height:auto"></div></div>
         </div>
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1130,77 +1161,71 @@
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-dromahair" data-parish-name="Dromahair"><h2 class="ocr-parish-name">Dromahair</h2></header>
 <p class="page-label">Page 3</p>
-<p>Church Collection 29th November Partry € 428 Tourmakeady €639 Thank you. Readers Partry:</p>
-<p>Sunday 13th December 10.00am Maureen Byrne McKeon.</p>
-<p>Sunday 20th December 10.00am Teresa Horan. Readers Tourmakeady:</p>
-<p>Friday 11th December 7.30pm Siobhán De Burc.</p>
-<p>Sunday 13th December 11.30am John Power. Eucharistic Ministers Partry:</p>
-<p>Sunday 13th December 10.00am John Staunton.</p>
-<p>Sunday 20th December 10.00am Cathy O’Neill. Eucharistic Ministers Tourmakeady: .</p>
-<p>Friday 11th December 7.30pm Ann Uí Éanacháin</p>
-<p>Sunday 13th December 11.30am Breege Heneghan.</p>
-<p>Church Care Team. Tourmakeady: Donal &amp; James.</p>
-<p>Church Care Team. Partry: week 28th December November Ann Burke, Mary Staunton &amp; Eleanor Mannion Adoration will be held in Partry Church on</p>
-<p>Monday 5.30pm-9.00pm and on Fridays in Tourmakeady Church at 6.30pm-7.30pm with Mass.</p>
-<p>Defibrillator in Partry There is defibrillator at the back of the Community Centre.</p>
-<p>Events in Partry Community Centre Bingo every Monday at 20:30. Imeachtaí/Weekly Events in Halla Tuar Mhic Éadaigh: Monday: Knitting Circle 7.30-9.30pm. Tuesday: Parent and Toddler Group 10.30- 12.30pm. Yoga 6.30-7.30pm Wednesday: Concertina Classes with Ríona @4.15pm-7.45pm Thursday: Social Club every</p>
-<p>Thursday 2.00- 5.00pm Mary’s Meal’s Ireland The vision of this charity is that every child re- ceives one meal a day in their place of education and that those who have more than they need share with those who lack even the most basic things You can support this charity by donating as per price list below €11 equals 100 meals €22 will feed a child for a full school year €60 Plates or Mugs to give meals to hungry chil- dren €250 Cook Pot and Stove To make a Donation please contact Stephen and Evelyn Donaghue at <a href="tel:+353879771709" style="color:#1d4ed8;font-weight:600;">087-9771709</a></p>
-<p>A WEEKEND LIKE NO OTHER Catholic Marriage Encounter Weekend St. Mary&#x27;s, Knock, Co. Mayo</p>
-<p>Friday 9th to</p>
-<p>Sunday 11th April 2027 This resi- dential Weekend starts at 7.30pm on Friday and finishes at 4.30pm on Sunday, and is open to all married couples.</p>
-<p>Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a> INFINITY – The Music of Karl Jenkins An uplift- ing celebration of Karl Jenkins’ music, including his beautiful Christmas works, featuring Vo- calessence Ladies Choir and Mayo Concert Or- chestra, conducted by Kathy Fahey.</p>
-<p>St. Marys Church, The Mall, Westport</p>
-<p>Sunday 6th December, 8pm Tickets €20 available on Eventbrite.</p>
-<p>Are you caring for a loved one at home with ad- ditional needs?</p>
-<p>A spouse, partner, child, close relative, or neighbour?</p>
-<p>Then you are a family carer! Become a member of Family Carers Ire- land, the national charity supporting Ireland’s 624,000+ family carers nationwide.</p>
-<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can support you or for more info visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a> Pilgrimage to Medjugorje for New Year&#x27;s Eve includes 7 nights half board &amp; flights with Mari- an Pilgrimages for more information contact Nicola <a href="tel:+353879622800" style="color:#1d4ed8;font-weight:600;">087 9622800</a> . Ballintubber tractor run will be taking place on Sunday the 20th of December.</p>
-<p>Registration from 3pm and take off at 4.30pm. All welcome.</p>
-<p>Christmas Concert! at Ballintubber Abbey.</p>
-<p>Ball- intubber Abbey Choir and the Mayo Male Voice Choir will perform on</p>
-<p>Sunday 13th December at 7.30pm. Donations at the door or online all go towards the preservation and upkeep of our beautiful Abbey.</p>
-<p>A lovely way to start the festive season.</p>
-<p>All welcome. Castlebar Concert Band and Mayo Youth Or- chestra present a Christmas Extravaganza, church of the Holy Rosary, Castlebar, , 11th De- cember at 7.30pm, donation welcome on the door.</p>
-<p>Ladies&#x27; Christmas Wreath Making Evening at Partry Community Centre.</p>
-<p>Join us for a festive evening of creativity, mulled wine, mince pies and good company.</p>
-<p>Make your very own Christ- mas wreath to take home.</p>
-<p>Thursday, 17th De- cember 8pm in Partry Community Centre €10 per person, including materials and re- freshments.</p>
-<p>Please bring along: Greenery from your garden.</p>
-<p>Scissors. Gardening gloves (if needed). Wire cutters or pliers.</p>
-<p>We have wreath-making materials for 30 people, so please let us know in advance if you&#x27;re coming to help us plan for numbers.</p>
-<p>No experience needed. Ladies only, aged 18+. Looking forward to a lovely evening of festive fun, laughter and Christmas creativity!</p>
-<p>Christmas Bingo at Partry Community Center strting 7th December.</p>
-<p>Hampers and bonus priz- es on every game.</p>
-<p>Ceili in Partry Community Cenre on 12th De- cember.</p>
-<p>Music by Matt Cunningham. Advent Prayer Lord Jesus, Master of light and darkness, bless our Christmas preparations, quiet our anxieties, and guide us from darkness into your presence as we await your coming.</p>
-<p>Come, Lord Jesus! Amen. Ballyovey Parish (Partry &amp; Tuar Mhic Éadaigh) 6th December —13th December 2026 Fr Jarlath Heraty</p>
-<h4 class="b-sub">Tel</h4>
-<p>(094) 9543013– <a href="tel:+353872524446" style="color:#1d4ed8;font-weight:600;">087 2524446</a></p>
-<h4 class="b-sub">Email</h4>
-<p><a href="mailto:partrytourmakeadynewsletter@yahoo.ie" target="_blank" rel="noopener noreferrer">partrytourmakeadynewsletter@yahoo.ie</a> (Churchtv.ie /Radio Mass on 106.5FM)</p>
-<p>Friday 4th December 7.30pm</p>
-<p>Sunday 6th December 11.30am. Tommy &amp; Noreen Gavin &amp; DM of Gavin &amp; Maher Families. Michael &amp; Bridgid Derrig, son John. Stephen &amp; Mary O’Malley, Cappaduff.</p>
-<p>Tuesday 8th December 11.30am Feast of Immaculate Conception</p>
-<p>Friday 4th December 7.30pm (Preceded by the Children of Trianlaur N.S. having a Christmas Carol service at 7pm. All are most welcome.</p>
-<p>Sunday 13th December 11.30am. Paddy &amp; Mary Burke, Gortnacullin.</p>
-<p>Tom McGing, Partry (2nd Anniv). Mary &amp; Staffey Derrig, &amp; son Michael, Letterineen.</p>
-<p>Thomas Prendergast (Birthday Rem) &amp; son Michael, parents Dan &amp; Bridget, Glenmask.</p>
-<p>Sunday 6th December 10.00am</p>
-<p>Monday 7th December 7.30pm Eve of Immaculate Conception. Paul McMahon.</p>
-<p>Wednesday 9th December 7.30pm</p>
-<p>Sunday 13th December 10.00am John Gibbons, Derrew. (Anniv) Séipéal Naomh Muire, Tuar Mhic Éadaigh St Mary’s Church Partry Act of Spiritual Communion.</p>
-<p>My Jesus, I believe that You are present in the Most Holy Sacrament.</p>
-<p>I love You above all things, and I desire to receive You into my soul.</p>
-<p>Since I cannot at this moment receive You sacramentally, come at least spiritually into my heart.</p>
-<p>I embrace You as if You were already there and unite myself wholly to You.</p>
-<p>Never permit me to be separated from You.</p>
-<p>Amen.</p>
-<p>Please remember in your pray</p>
-<p>Margaret McGreal, Curran Achill, Mother of Maura Staunton, Shanvallyard.</p>
-<p>Mary Nee, Cashel Connemara sister of Ann Ronan, Upperchurchfield.</p>
+<p>Our Lady of Lourdes Church Caltra</p>
+<p>Fr Micheál Donnelly Phone: <a href="tel:+353909688617" style="color:#1d4ed8;font-weight:600;">090-9688617</a>, <a href="tel:+353871033172" style="color:#1d4ed8;font-weight:600;">087-1033172</a></p>
+<p>Radio 108 FM. LIVESTREAM <a href="https://churchtv.ie/caltra" target="_blank" rel="noopener noreferrer">https://churchtv.ie/caltra</a></p>
+<p>All</p>
+<h3 class="b-head">notices for the newsletter</h3>
+<p>must be emailed to <a href="mailto:ahascraghcaltraparish@gmail.com" target="_blank" rel="noopener noreferrer">ahascraghcaltraparish@gmail.com</a> by 12 noon on the preceding Wednesday.</p>
+<p>Please contact Fr Micheál for Mass, Baptism and Wedding arrangements.</p>
+<h3 class="b-head">WEEKLY MASSES</h3>
+<p>Date Church Time Intentions Sat. 5th Dec.</p>
+<p>Caltra 7.00 p.m. Adrian Crosby, 13th Ann.</p>
+<p>Tom, Liam Carroll and granddaughter Isabella, Latoon.</p>
+<p>John and Bridie Heavey, Esker and deceased family members.</p>
+<p>Paddy and Catherine Daly, Cloonfarries, their daughter Joan and the deceased of the Owens and Daly families.</p>
+<p>Sun. 6th Dec. Ahascragh 10.00 a.m. Tony Kelly, Kingston, 5th Ann.</p>
+<p>Joe Kelly, Cloncannon. Sean MacDonncha, Ahascragh.</p>
+<p>Mon. 7th Dec. Ahascragh 7.00 p.m. Feast of the Immaculate conception.</p>
+<p>Tues. 8th Dec. Caltra 10.00 a.m. John and Mary Teresa Martin, Graigue, and their daughter Goretti Wallace.</p>
+<p>Thurs. 10th Dec. Caltra 7.00 p.m. Martin Clarke Greenville, and the deceased of the Clarke family.</p>
+<p>Mick Niland Greenville and the deceased of the Niland family.</p>
+<p>Fri. 11th Dec. Ahascragh 8.00 p.m. Mary Glynn Coolea, Months Mind.</p>
+<p>Sat. 12th Dec. Caltra 7.00 p.m. Lily Mannion, Castleffrench.</p>
+<p>Sun.13th Dec. Ahascragh 10.00 a.m. Tom Egan, Weston.</p>
+<p>John Leonard, Eglish. Mary Morgan, her husband Thomas and daughter-in-law Catherine, Kilcrin.</p>
+<p>Pa (Pat) and Mary Connelly, Castlegar. ROSARY: Join us for the Rosary next week Monday to Friday @7.30 p.m. in the church or on the radio 108fm.</p>
+<p>CHURCH FINANCES: The weekly church collection for 29th November amounted to €510. Thank you.</p>
+<p>Outstanding envelopes can be collected at Mass or left in box at Caltra shop.</p>
+<p>SYMPATHIES We remember in our prayers Chris Buchan, Caltra.</p>
+<p>May he Rest in Peace. COLLECTORS FOR DECEMBER – Carmel Murray and Sean Kitt.</p>
+<p>EUCHARISTIC MINISTER FOR DECEMBER – Kathleen Nolan COFFEE MORNING FOR GALWAY HOSPICE in the home of Valerie Higgins, Castleblakeney on</p>
+<p>Friday 11th December from 10am to 2pm. Please Support.</p>
+<p>CALTRA VILLAGE CHRISTMAS LIGHTS Fr Micheál will switch on the Christmas lights in the village after 7pm Mass tonight.</p>
+<p>The choir will sing Christmas carols and a very special guest will be in attendance.</p>
+<p>A special Thank You to all those who helped put up the Christmas tree, street lights, and the Crib at the grotto.</p>
+<p>CALTRA COMMUNITY COUNCIL wishes to thank most sincerely the Caltra Drama Group for their very generous contribution of €500 to the Tidy Towns and the Christmas lights.</p>
+<p>They also contributed another €500 to the Caltra Graveyard Committee for the care and ongoing upkeep of the graveyard.</p>
+<p>Míle Buíochas.</p>
+<p>ADVENT NOVENA PRAYER</p>
+<p>Hail and blessed be the hour and moment in which the Son of God was born of the most pure Virgin Mary, at midnight, in Bethlehem, in the piercing cold.</p>
+<p>In that hour vouchsafe, I beseech Thee, Omy God, to hear my prayer and grant my desires (mention your intentions here) through the merits of Our Savior Jesus Christ, and of His Blessed Mother.</p>
+<p>Amen. The Novena Prayer is traditionally recited 15 times each day from November 30 (the Feast of St. Andrew) through Christmas.</p>
+<p>CALTRA CHRISTMAS LIGHTS are having their Christmas raffle at Stall in the Hall on</p>
+<p>Sunday 6th December. Your support would be much appreciated to help with the ongoing cost of the Christmas village lights.</p>
+<p>ST VINCENT DE PAUL’S MOUNTBELLEW BRANCH supports people experiencing hardship in surrounding parishes, including Caltra.</p>
+<p>Donations to its Christmas Appeal on 5th &amp; 6th Dec can be returned using postage-free envelopes available in the church porch or placed in offertory baskets.</p>
+<p>All funds assist local people. For confidential help, call <a href="tel:+353851846866" style="color:#1d4ed8;font-weight:600;">085 184 6866</a> . Thank you for your continued generosity.</p>
+<p>STALL IN THE HALL</p>
+<p>CHRISTMAS CONCERT A Christmas Evening of Songs and Stories of Percy French featuring Eleanor Shanley, Ultan Conlon &amp; Jimmy Higgins in St Cuans Church Ahascragh on Saturday, 5th December at 8:30pm sharp Admission: €30. MOUNTBELLEW TIDY TOWNS are holding a Christmas Floral demonstration on</p>
+<p>Thurs 10th December at 7.30 in the Community Centre, by Collette Hughes from Blooming Hues €10 to attend. refreshments served afterwards.</p>
+<p>BALLINASLOE GARDEN AND FLOWER CLUB are holding a Christmas Flower Arranging Demonstration by Ann Clifford, AOIFA Dundrum in Gullanes Hotel, Ballinasloe on Wednesday ,9th at 8.00pm. Arranger&#x27;s Competition: By Candlelight.</p>
+<p>Admission €10. DEERPARK SERVICES CHRISTMAS SALE OF WORK AND BAKE SALE will take place on</p>
+<p>Wednesday 9th December from 10.30 am - 1 pm in the Shearwater Hotel. Monster Raffle with lots of Prizes.</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>Our Lady of Lourdes Church Caltra</p>
+<p>Fr Micheál Donnelly Phone: <a href="tel:+353909688617" style="color:#1d4ed8;font-weight:600;">090-9688617</a>, <a href="tel:+353871033172" style="color:#1d4ed8;font-weight:600;">087-1033172</a></p>
+<p>Radio 108 FM. LIVESTREAM <a href="https://churchtv.ie/caltra" target="_blank" rel="noopener noreferrer">https://churchtv.ie/caltra</a></p>
+<p>All</p>
+<h3 class="b-head">notices for the newsletter</h3>
+<p>must be emailed to <a href="mailto:ahascraghcaltraparish@gmail.com" target="_blank" rel="noopener noreferrer">ahascraghcaltraparish@gmail.com</a> by 12 noon on the preceding Wednesday.</p>
+<p>Please contact Fr Micheál for Mass, Baptism and Wedding arrangements.</p>
+<p>COLÁISTE AN CHREAGÁIN FIRST YEAR APPLICATION CLOSING DATE APPROACHING Applications for admission to first year in Coláiste an Chreagáin, Mountbellew close on 18th December 2026. We encourage all parents/guardians to submit completed application forms before the deadline.</p>
+<p>For any questions or assistance, please contact us on <a href="tel:+353909679231" style="color:#1d4ed8;font-weight:600;">09096 79231</a> or <a href="mailto:admin.cc@gretb.ie" target="_blank" rel="noopener noreferrer">admin.cc@gretb.ie</a></p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-inishmagrath-drumkeerin" data-parish-name="Inishmagrath (Drumkeerin)"><h2 class="ocr-parish-name">Inishmagrath (Drumkeerin)</h2></header>
-<p class="page-label">Page 4</p>
+<p class="page-label">Page 5</p>
 <p>Second Sunday of Advent</p>
 <p>6th December 2026 Parish Office, Drumkeeran - CLOSED Parish Administrator - Fr P Casey and Parish Office - <a href="tel:+353719164143" style="color:#1d4ed8;font-weight:600;">071 916 4143</a></p>
 <p>Neighbouring Priest: Fr T Mannion <a href="tel:+353719643014" style="color:#1d4ed8;font-weight:600;">071 964 3014</a>, Fr J Gilhooly <a href="tel:+353719855042" style="color:#1d4ed8;font-weight:600;">071 985 5042</a> .</p>
@@ -1234,7 +1259,7 @@
 <p>Annual Christmas Ecumenical Carol Service: Will be held in St Patrick’s Church, Dromahair on</p>
 <p>Sun 13 Dec at 7:00pm. Everyone is invited to join with this festive celebration - light refreshments afterwards.</p>
 <hr>
-<p class="page-label">Page 5</p>
+<p class="page-label">Page 6</p>
 <p>Parish Bank Accounts: In order to streamline the Parish bank accounts, we will soon be closing down the AIB accounts, can any parishioner who has a direct payment set up to the Drumkeeran or Creevelea AIB bank accounts please make contact so that you can get the BOI, IBAN to switch over your payment.</p>
 <p>Please contact Angela in the office on a Friday morning between 9:30am and 12:30pm or email <a href="mailto:drumkeerin@kilmorediocese.ie" target="_blank" rel="noopener noreferrer">drumkeerin@kilmorediocese.ie</a> or <a href="mailto:newsletter@inishmagrath.com" target="_blank" rel="noopener noreferrer">newsletter@inishmagrath.com</a> and she can give you the details.</p>
 <p>Online Advent Retreat: The Priory Institute is delighted to offer a free of charge, Advent retreat.</p>
@@ -1269,8 +1294,121 @@
 <p>Sun 13 Dec. New members welcome. North West STOP: Annual General Meeting (AGM) to be held on</p>
 <p>Fri 11 Dec at 7:00pm in the centre on Main St, Drumkeeran, N41P922. A warm welcome to anyone who may be interested in attending from the local community.</p>
 <hr>
+<header class="ocr-parish-masthead" id="ocr-parish-kilsherdany-and-drung" data-parish-name="Kilsherdany and Drung"><h2 class="ocr-parish-name">Kilsherdany and Drung</h2><p class="ocr-parish-date">06/12/2026</p></header>
+<p class="page-label">Page 7</p>
+<p>Parish of Kilsherdany &amp; Drung</p>
+<p>Second Sunday of Advent</p>
+<p>6 Dec 2026</p>
+<p>Weekend Masses This Week:</p>
+<p>Sat 5th – 8.00 pm – (Month’s Memory) Thomas McGill – (1st Anniv) Frank Brady, Drumherriff, Tullyvin - Dan, Pat, Mick, &amp; Hugh Hill, Drumherriff; &amp; Terence &amp; Nora O’Hare, Belfast - Mary &amp; John Smith; Bridget &amp; Bernard Smith; Noeleen Mary &amp; Susan Smith, Corcavity</p>
+<p>Wed 9th – 6-8pm – Adoration – come and join us for an hour with the Lord</p>
+<p>Thu 10th - 9.30 am</p>
+<p>Sat 12th – 8.00 pm – Jimmy O’Reilly, Bunnoe and his late wife Bridie, recently deceased, &amp; all the members of the O’Reilly family, including Una &amp; John Joe McDonald - John &amp; Susan O’Rourke, Kilmacnoran - Patrick Dowd, Lisgannon, Tullyco - Andrew &amp; Kathleen Reilly, Kilmacnoran; and Peter &amp; Margaret Reilly, Gortskeagh</p>
+<p>Sat 5th – NO MASS</p>
+<p>Wed 9th – 9.30 am</p>
+<p>Sat 12th – NO MASS</p>
+<p>Sun 6th – 10.00 am – Michael &amp; Kathleen Hand, their daughters Eileen &amp; Monica, and deceased family members - Michael &amp; Mary O’Rourke and deceased family members - Joe &amp; Molly McIntyre and deceased family members</p>
+<p>Fri 11th – 6.30 pm – Luke Smith, Drumnagran - Joe &amp; Molly McIntyre, of Campstown &amp; deceased family members</p>
+<p>Sun 13th – 10.00 am</p>
+<p>Sun 6th – NO MASS</p>
+<p>Tue 8th – 9.30 am</p>
+<p>Tue 8th – 6-7pm – Eucharistic Adoration – come spend time with Jesus</p>
+<p>Sun 13th – NO MASS</p>
+<p>UPCOMING CHRISTMAS MASSES</p>
+<p>CHRISTMAS EVE</p>
+<p>CHRISTMAS MORNING</p>
+<p>Bunnoe Children’s mass 5:00pm Corick 10:00am Kill 6:30pm Drung 8:00pm There will be no mass on</p>
+<p>Saturday 26th December Mass as normal on</p>
+<p>Sunday 27th in Corick at 10am Confessions will be available after all church masses in the week up to Christmas and there will be confessions in Cootehill in run up to Christmas. 2027 masses continuing as is, on our current schedule Drumgoon</p>
+<h3 class="b-head">Mass times</h3>
+<p>Sat 6.30pm – Middle Chapel; Sun 10.15am – Maudabawn; Sun 11.30am - Cootehill</p>
+<p>St Brigid’s Church, Kill</p>
+<p>Church of Immaculate Conception, Drung</p>
+<p>St Mary’s Church, Bunnoe</p>
+<p>St Patrick’s Church, Corick</p>
+<hr>
+<p class="page-label">Page 8</p>
+<p>Feast Days During Coming Week: Church Gate Collection in aid of Cuan Cancer Support throughout County Cavan on Sat/Sun, Dec 5/6St Vincent de Paul Collection on weekend of 12 and 13 December.</p>
+<h3 class="b-head">Recent Death</h3>
+<p>Please pray for the soul of Terence (Terry), Smith, Ballyhaise and formerly of Drumman, Cootehill (brother of Joe (RIP), Sean &amp; Michael Smith, and Margaret Heerey), who died on</p>
+<p>Friday 27th November 2026, and whose Requiem Funeral Mass took place on</p>
+<p>Monday 30th November 2026 in St Mary’s Church Ballyhaise, with interment afterwards in St Patrick&#x27;s Cemetery, Castletara.</p>
+<p>May his gentle soul rest in eternal peace.</p>
+<h3 class="b-head">Recent Death</h3>
+<p>Please pray for the soul of Fr Thomas (Thos) Keogan, retired Parish Priest of Kinlough and former Principal of St Felim’s College, Ballinamore, who died on</p>
+<p>Sunday 29th November 2026. We extend our sincere sympathy to his family, friends and all who mourn his death.</p>
+<p>Please remember Fr Thos in your prayers and pray for the happy repose of his soul.</p>
+<p>Christmas Penitential Service &amp; Confessions In the Pastoral Area: Christmas Penitential Service &amp; Confessions</p>
+<p>Sunday 20 Dec, 7.30pm in St. Michael’s Church, Cootehill Brief Penitential Service &amp; Confession,</p>
+<p>Saturday 19th December, after 8.00pm Mass in Drung Brief Penitential Service &amp; Confession,</p>
+<p>Sunday 20th December, after 10.00am Mass in Corick Confession,</p>
+<p>Tuesday 22nd December, after 9.30am Mass in Kill Confession,</p>
+<p>Wednesday 23rd December, after 9.30am Mass in Bunnoe “Lighten the darkness of all who suffer in the land of the Holy One.</p>
+<p>Strengthen all who seek to serve them there.” Advent 2026 begins on Sunday, November 29, 2026, and concludes on Christmas Eve, Thursday, December 24, 2026. This 26 day period marks the start of the new liturgical year for many Christian traditions.</p>
+<p>It is a season of preparation, anticipation, and reflection ahead of Christmas, remembering Christ’s first coming and looking toward his second coming. 2026 Advent Sundays First Sunday of Advent: 29 November 2026 (theme: Hope: Prophecy Candle) Second Sunday of Advent: 6 December 2026 (theme: Peace: Bethlehem Candle) Third Sunday of Advent: 13 December 2026 (theme: Joy; Shepherd’s Candle - marked by the pink candle) Fourth Sunday of Advent: 20 December 2026 (theme: Love: Angel’s Candle) Christmas Eve/Christmas Day: We light a white candle, to represent the birth of Jesus.</p>
+<p>Advent Wreath Features 3 purple candles (the primary colour of Advent, symbolizing royalty) and 1 pink candle (the liturgical colour for joy), lit progressively each Sunday, with a white Christ candle in the centre to be lit at Christmas.</p>
+<p>Important Church Information</p>
+<p>Mon 7: St Ambrose</p>
+<p>Thu 10: Our Lady of Loreto</p>
+<p>Tue 8: The Immaculate Conception of the BVM</p>
+<p>Fri 11: St Damasus I</p>
+<p>Wed 9: St Juan Diego Cuauhtlatoatzin</p>
+<p>Sat 12: Our Lady of Guadalupe, St Finnian</p>
+<hr>
+<p class="page-label">Page 9</p>
+<p>NOTICE: If you submitted a payment in a plain white envelope for the November List of the Dead, please contact the Parish Office.</p>
+<p>There is an envelope in question. Thank you.</p>
+<p>Ecumenical Carol Service Annual Ecumenical Carol Service takes place in Bunnoe Community Centre on Tuesday next 8th December at 7.30pm. Refreshments afterwards.</p>
+<p>Everyone welcome. Bunnoe Youth Choir: Our Annual Carol Service will take place on Saturday, 18th December at 5pm in St. Mary&#x27;s Church Bunnoe.</p>
+<p>Admission is free and donations gratefully accepted in aid of St. Vincent de Paul.</p>
+<p>An evening of song and community. Everyone is welcome!</p>
+<p>Drung Bowling Club is implementing an earlier start time for the winter.</p>
+<p>They will now be meeting on Wednesdays at 7.45 pm in Drung Community Centre.</p>
+<p>Whist in Tullyvin Community Centre is finishing up on Tuesday the 15th Dec at 8.30pm, and starting in the new year on Tuesday the 19th of Jan at 8.30pm, and every fortnight.</p>
+<p>Do you have a challenge with anxiety, nervousness, depression, OCD, anger or insomnia?</p>
+<p>For better mental health, the Recovery Self Help Method can help.</p>
+<p>Come to our weekly Monday evening meetings which are held from 7:30 p.m. to 9:00 p.m. in the Kilmore Diocesan Pastoral Centre, Cullies, Cavan, H12 E5C7. Further information about the Recovery Self-Help Method can be accessed through the website: <a href="https://www.RecoveryIreland.ie" target="_blank" rel="noopener noreferrer">www.RecoveryIreland.ie</a>, by phoning/texting (086) 827 9374 or by email to <a href="mailto:info@recoveryireland.ie" target="_blank" rel="noopener noreferrer">info@recoveryireland.ie</a> Please come and see.</p>
+<p>It’s free. The Pastoral Visitation of the Parish by Bishop Hayes has been rescheduled to</p>
+<p>Friday 26th February 2027. Further details will be forthcoming.</p>
+<p>Kill Altar Society Dec Bernadette O&#x27;Brien, Geraldine Pritchard Corick Altar Society Dec Carmel Brady &amp; Phyllis Smith Drung Rotas Dec Ministers of the Eucharist: Kitty Keogh, Ann Galligan Ministers of the Word: Miriam McConnell Bunnoe Rotas Dec NO MASSES - Altar Society (Flowers): Susie McCaul Door Collectors (Christmas Mass): Hugh John Cassidy/ Padraig Cusack Servers (Christmas Mass): Group A Fr Yusuf Bamai, PP <a href="tel:+353495553035" style="color:#1d4ed8;font-weight:600;">049 555 3035</a> or <a href="tel:+353899645065" style="color:#1d4ed8;font-weight:600;">089 964 5065</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:kill@kilmorediocese.ie" target="_blank" rel="noopener noreferrer">kill@kilmorediocese.ie</a> or <a href="mailto:drung@kilmorediocese.ie" target="_blank" rel="noopener noreferrer">drung@kilmorediocese.ie</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>hours: Tuesdays and Fridays, from 10.00am-12.30pm Landline: <a href="tel:+353495893239" style="color:#1d4ed8;font-weight:600;">049 589 3239</a></p>
+<p>Parish Website: <a href="http://kilsherdanyanddrungparish.com" target="_blank" rel="noopener noreferrer">http://kilsherdanyanddrungparish.com</a> Office</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:kilsherdanyanddrungparish@gmail.com" target="_blank" rel="noopener noreferrer">kilsherdanyanddrungparish@gmail.com</a> Newsletter items due before 9pm on Wednesday Webcam (for Live Streaming of Masses): <a href="https://www.churchtv.ie" target="_blank" rel="noopener noreferrer">www.churchtv.ie</a> Christenings are set for the last Saturday of the month at 12.30pm.</p>
+<p>Further Church Information</p>
+<p>Local Information</p>
+<p>Bingo Mon 8pm Bunnoe Community Centre Drung Bowling Club</p>
+<p>Wed 7.45pm Drung Community Centre Whist:</p>
+<p>Tue 15 Dec, Tullyvin Community Centre Tullyvin Bowls Mon nights 8pm Tullyvin Community Ctr Cootehill Badminton St Aidan&#x27;s on Mondays at 8pm. Set Dancing Thur 8-9.30pm Gallonray House Hurling</p>
+<p>Mon 7.30-8.30pm GAA Pitch, Cootehill (boys born 2014-2017), equip. supplied, Kevin Óg <a href="tel:+353873126925" style="color:#1d4ed8;font-weight:600;">0873126925</a></p>
+<hr>
+<p class="page-label">Page 10</p>
+<p>Free of Charge Online Advent Retreat offered by The Priory Institute, in honour of the 800 anniversary of the death of St Francis.</p>
+<p>Four 15 minute recorded presentations, referencing to the four Advent Sunday gospel readings, will become available progressively on the Sundays during Advent.</p>
+<p>Register at this link - <a href="https://prioryinstitute.com/events/2026-online-advent-retreatHelp" target="_blank" rel="noopener noreferrer">https://prioryinstitute.com/events/2026-online-advent-retreatHelp</a> Mary’s Meals Feed A Child This Christmas: Mary’s Meals provides life-changing school meals to more than 3 million children living in some of the world’s poorest communities.</p>
+<p>The promise of a good meal brings hungry children into the classroom, where they can gain an education and better opportunities for the future.</p>
+<p>It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
+<p>We are delighted to share that each donation will have double the impact with our Double the Love campaign.</p>
+<p>Thanks to the generosity of the Tom Cunningham Trust, donations will be doubled until 11th January 2027 or until the matched funding pot has reached its limit.</p>
+<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every donation is greatly appreciated.</p>
+<p>Thank you. Welcome to</p>
+<h4 class="b-sub">our new Parish Pastoral Council</h4>
+<p>Kill Corick Bunnoe Drung Patricia Ward Lorraine Foster Maureen Stevens Ann Galligan Colum Hammond Damien Foster Patsy Fitzpatrick Sean Reilly Pearse McKenna Sinead McMenamin Gavin Smith Mary Noonan Bernadette O&#x27;Brien Michelle Foy Conlan Andrea Conaty Matt Curran Safeguarding Officers Stephanie Drumm + Rachel Reilly</p>
+<p>Here are some Support numbers you may find useful:</p>
+<p>ALONE (Elderly): <a href="tel:+353818222024" style="color:#1d4ed8;font-weight:600;">0818222024</a></p>
+<p>AWARE (Anxious/Depressed): 1800804848 TEARMANN (Dom Abuse): <a href="tel:+353858102433" style="color:#1d4ed8;font-weight:600;">0858102433</a></p>
+<p>PIETA (Mental Health): 1800247247 SAMARITANS (To Talk): 116 123 CHILDLINE (Children): 1800 666 WOMEN’S AID(Dom Abuse): 1800341900 MEN’S AID: <a href="tel:+35315543811" style="color:#1d4ed8;font-weight:600;">015543811</a></p>
+<p>NORTH WEST STOP (Free counselling): <a href="tel:+35386777200" style="color:#1d4ed8;font-weight:600;">086 777200</a></p>
+<p>Other Priests of the Pastoral Area Fr Darragh Connolly, PP Cootehill: <a href="tel:+353495552120" style="color:#1d4ed8;font-weight:600;">049 555 2120</a> / <a href="tel:+353863224346" style="color:#1d4ed8;font-weight:600;">086 322 4346</a></p>
+<p>Most Rev. Dr. Martin Hayes, Diocesan Bishop, Kilmore Diocesan Website: <a href="https://www.kilmorediocese.ie" target="_blank" rel="noopener noreferrer">https://www.kilmorediocese.ie</a></p>
+<p>Local Information</p>
+<p>Local Information &amp; General News</p>
+<hr>
 <header class="ocr-parish-masthead" id="ocr-parish-knockninny-derrylin-teemore" data-parish-name="Knockninny (Derrylin, Teemore)"><h2 class="ocr-parish-name">Knockninny (Derrylin, Teemore)</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 6</p>
+<p class="page-label">Page 11</p>
 <p>Second Sunday of Advent</p>
 <p>6th December 2026 Fr. Gerard Alwill – <a href="tel:+442867748315" style="color:#1d4ed8;font-weight:600;">028 6774 8315</a></p>
 <p>Mobile: 00 353 87 230 5557</p>
@@ -1316,7 +1454,7 @@
 <p>Christmas Mass Times</p>
 <p>St. Ninnidh’s Church, Derrylin St. Mary’s Church, Teemore Christmas Eve 7.00pm Christmas Eve 8.30pm Christmas Day 11.30am Christmas Day 10.00 am House Calls: Fr Alwill plans to visit sick and housebound parishioners over one week, commencing</p>
 <hr>
-<p class="page-label">Page 7</p>
+<p class="page-label">Page 12</p>
 <p>St. Ninnidh’s Church Christmas Choir Practice: Christmas Choir Practice will take place in St. Ninnidh’s Church following the 11.15am Sunday Mass.</p>
 <p>Everyone is warmly invited to join us, whether you would like to sing with the choir for Christmas or become a regular member.</p>
 <p>New voices are always welcome! Big Bingo at St Ninnidh’s Parish Centre on Friday night at 8.30pm. Great Prizes and Jackpot of £2400 to be won, 45 calls or less.</p>
@@ -1359,8 +1497,17 @@
 <p>Second Sunday of Advent</p>
 <p>6th December 2026</p>
 <hr>
+<header class="ocr-parish-masthead" id="ocr-parish-laragh-stradone" data-parish-name="Laragh (Stradone)"><h2 class="ocr-parish-name">Laragh (Stradone)</h2></header>
+<p class="page-label">Page 13</p>
+<p>Lenten Programme</p>
+<h4 class="b-sub">ASH WEDNESDAY</h4>
+<h4 class="b-sub">Stations of the Cross</h4>
+<hr>
+<p class="page-label">Page 14</p>
+<p>Things we can do within our parish for during Lent Attend weekday Mass Complete the Stations of the Cross Partake in the Family Rosary Read Spiritual Readings from our Parish Library Attend Exposition in the Parish</p>
+<hr>
 <header class="ocr-parish-masthead" id="ocr-parish-mullagh-and-cross" data-parish-name="Mullagh and Cross"><h2 class="ocr-parish-name">Mullagh and Cross</h2></header>
-<p class="page-label">Page 8</p>
+<p class="page-label">Page 15</p>
 <h3 class="b-head">Eucharistic Adoration</h3>
 <h3 class="b-head">Confessions</h3>
 <p>St. Mary’s Cross 9.30am – 10.30am; Wed. 6.00pm – 7.00pm. First Wednesdays before 7pm Mass St. Kilian’s Mullagh: …Thurs. 9.45am – 10.15am; Fri. 9.45am –10.15am. First Fridays before Mass, or on request To arrange Baptisms/Marriage/Confessions/Anointing/Holy Communion house visits please call the Parish Office.</p>
@@ -1399,7 +1546,7 @@
 <p>Saturday Sunday Monday &amp; Wednesday 9am - 11:30am 6:00pm St. Matthew’s, Maghera 9:30am St. Patrick’s, Lurgan Thursday 10am - 12:30pm 7:00pm ST. MARY’S, CROSS 10:00am St. Ultan’s, Killinkere.</p>
 <p>Parish Office, Old School, 8:00pm St. Mary’s, Clannaphilip 10.00am St Bartholomew’s, Munterconnaught Mullagh, A82 EA36 8.00pm St Mary’s, Castlerahan 11:00am Mary Immaculate, Virginia Phone: <a href="tel:+353469242611" style="color:#1d4ed8;font-weight:600;">046 9242611</a> 11:30am ST. KILIAN’S, MULLAGH 11.30am St Joseph’s, Ballyjamesduff Notices for Parish Newsletter to be submitted by noon on Thursday to <a href="mailto:mullagh@kilmorediocese.ie" target="_blank" rel="noopener noreferrer">mullagh@kilmorediocese.ie</a> Visit Mullagh Parish website - <a href="https://mullaghparish.ie" target="_blank" rel="noopener noreferrer">https://mullaghparish.ie</a> Mullagh and Cross <a href="https://www.kilmorediocese.ie/mullagh/" target="_blank" rel="noopener noreferrer">https://www.kilmorediocese.ie/mullagh/</a></p>
 <hr>
-<p class="page-label">Page 9</p>
+<p class="page-label">Page 16</p>
 <p>Collections for November 2026 Offertory Dues Mullagh €3,571 €2,429 Cross €2,495 €1,049 Ministries for December: CROSS –</p>
 <p>Saturday 7.00pm Reader: John Paul Garvey.</p>
 <p>Eucharistic Ministers: Anne Farrelly/Brenda O’Reilly.</p>
@@ -1451,7 +1598,7 @@
 <p>Prepaid winner €40 Zenita Smith.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-oughteragh-ballinamore" data-parish-name="Oughteragh (Ballinamore)"><h2 class="ocr-parish-name">Oughteragh (Ballinamore)</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 10</p>
+<p class="page-label">Page 17</p>
 <p>6th Dec 2026 OUGHTERAGH &amp; DRUMREILLY LOWER PARISH NEWSLETTER 2nd Sunday of Advent Aughawillan – Aughnasheelin - Ballinamore &amp; Corraleehan 7rd Dec St Ambrose, 8th Dec Immaculate Conception of the Blessed Virgin Mary, 10th Dec Our Lady of Loreto.</p>
 <p>Fr Seán Mawn P.P. Home: <a href="tel:+353719681992" style="color:#1d4ed8;font-weight:600;">071 - 96 81992</a></p>
 <p>Mobile: <a href="tel:+353876869040" style="color:#1d4ed8;font-weight:600;">087 - 6869040</a></p>
@@ -1501,7 +1648,7 @@
 <p>Sun 9:45am</p>
 <h3 class="b-head">Mass Intentions</h3>
 <hr>
-<p class="page-label">Page 11</p>
+<p class="page-label">Page 18</p>
 <h3 class="b-head">RECENT DEATHS</h3>
 <p>We pray for Volodymyr Vasyliev (formerly of Ukraine), who was living in Aughlin, Aghacashel and died 28th November.</p>
 <p>Volodymyr was the father of the late Serghi, husband of Raisa and father of Tetanya.</p>
@@ -1556,7 +1703,7 @@
 <p>Amen. All new items for the Newsletter should be dropped into the Parish Office, Convent Road or emailed before 12 noon on Thursdays to <a href="mailto:ballinamore@kilmorediocese.ie" target="_blank" rel="noopener noreferrer">ballinamore@kilmorediocese.ie</a>.</p>
 <p>The editor reserves the right to edit or omit items according to suitability of content &amp; space in the newsletter.</p>
 <hr>
-<p class="page-label">Page 12</p>
+<p class="page-label">Page 19</p>
 <p>ADDITIONAL PARISH AND COMMUNITY ITEMS</p>
 <p>DATES FOR YOUR 2027 DIARY: Confirmation:</p>
 <p>Saturday 29th May St. Patrick’s Church Ballinamore 11am. First Holy Communion: AUGHAWILLAN:</p>
@@ -1598,7 +1745,7 @@
 <p>If you would like further information or an appointment, please contact <a href="tel:+353719150578" style="color:#1d4ed8;font-weight:600;">071 9150578</a> / <a href="tel:+353858759319" style="color:#1d4ed8;font-weight:600;">085 875 9319</a> or email <a href="mailto:sligoleitrim@alcoholforum.com" target="_blank" rel="noopener noreferrer">sligoleitrim@alcoholforum.com</a>.</p>
 <p>You don’t have to be addicted to suffer from addiction!</p>
 <hr>
-<p class="page-label">Page 13</p>
+<p class="page-label">Page 20</p>
 <p>BALLINAMORE LIBRARY EVENTS: Craft in Company: Join a friendly group of needle crafters every Thursday at 11-1pm for problem solving and a chat at Ballinamore Library.</p>
 <p>Refreshments Served. Mum2Mum Breast Feeding Support Group Meets on the 2nd and 4th Tuesday of every month at Ballinamore Library 10-12pm. All new mums welcome (whether breast feeding or not).</p>
 <p>Refreshments served. For more information contact Nadia <a href="tel:+353868618460" style="color:#1d4ed8;font-weight:600;">086 8618460</a> . VOLUNTEERS NEEDED URGENTLY: ALONE is currently seeking volunteers in your area.</p>
@@ -1638,28 +1785,20 @@
 <p>LEITRIM CALLING: would like to hear from people willing to get involved as a volunteer on our Befriending Visitation Service - one hour per week commitment visiting an older person in their home for company and chat.</p>
 <p>Full training and support is provided. For further details, contact: Marion on <a href="tel:+353879585029" style="color:#1d4ed8;font-weight:600;">087 9585029</a> or e-mail <a href="mailto:leitrimcalling@gmail.com" target="_blank" rel="noopener noreferrer">leitrimcalling@gmail.com</a></p>
 <hr>
-<p class="page-label">Page 14</p>
+<p class="page-label">Page 21</p>
 <p>THE SACRED HEART MESSENGER MAGAZINE is always a pleasant and thoughtful read with Items on scripture and prayerful reflection sitting beside those with a focus on the Jesuit priorities of social and climate justice and creating a hope-filled world for our young people.</p>
 <p>Subscribe here <a href="https://www.messenger.ie/product/sacred-heart-messenger-subscription/RADIOMARIA" target="_blank" rel="noopener noreferrer">https://www.messenger.ie/product/sacred-heart-messenger-subscription/RADIOMARIA</a> IRELAND: Thank God and sincere thanks also to our many listeners and supporters as Radio Maria continues to grow.</p>
 <p>As an Irish-run Catholic Talk-Radio Station we enjoy commercial free broadcasting - Prayer, Catechesis, and Uplifting music, Talks, Interviews and Testimonies –Here’s how you can listen: 1. via Digital TV - Saorview Channel 210, 2. Download our FREE App “RADIO MARIA IRELAND” 3. Streaming on our WEBSITE - <a href="https://www.radiomaria.ie" target="_blank" rel="noopener noreferrer">www.radiomaria.ie</a>, 4. Via our ‘Listen Live Radio’ link on our Facebook Page. 5. Via PHONE – get live radio feed by calling +353 (0) 1 437 3277. Why not drop a line to our Priest Director, Fr. Eamonn McCarthy by text on <a href="tel:+353894672000" style="color:#1d4ed8;font-weight:600;">089 467 2000</a>, by phone on 01 412 3456, or come and pay us a visit at Radio Maria Ireland, St. Anthony’s Business Park, Ballymount Road, Dublin D22 R7W2.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
-      <h2 class="section-heading">KILMORE Parishes with Working Bulletin Links</h2>
+      <h2 class="section-heading">KILMORE parishes: newsletter links</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagh (belturbet, redhills)"><a class="parish-link" href="https://www.kilmorediocese.ie/belturbet/" target="_blank" rel="noopener noreferrer">Annagh (Belturbet, Redhills)</a></li><li class="parish-item" data-name="ballaghmeehan (kiltyclogher)"><a class="parish-link" href="https://www.kilmorediocese.ie/ballaghameehan/" target="_blank" rel="noopener noreferrer">Ballaghmeehan (Kiltyclogher)</a></li><li class="parish-item" data-name="ballinaglera (dowra)"><a class="parish-link" href="https://www.kilmorediocese.ie/ballinaglera/" target="_blank" rel="noopener noreferrer">Ballinaglera (Dowra)</a></li><li class="parish-item" data-name="ballintemple"><a class="parish-link" href="https://www.kilmorediocese.ie/ballintemple/" target="_blank" rel="noopener noreferrer">Ballintemple</a></li><li class="parish-item" data-name="carrigallen"><a class="parish-link" href="https://www.kilmorediocese.ie/carringallena-drumreilly-up/" target="_blank" rel="noopener noreferrer">Carrigallen</a></li><li class="parish-item" data-name="castlerahan (ballyjamesduff)"><a class="parish-link" href="https://www.kilmorediocese.ie/castlerahan/" target="_blank" rel="noopener noreferrer">Castlerahan (Ballyjamesduff)</a></li><li class="parish-item" data-name="castletara (ballyhaise)"><a class="parish-link" href="https://www.kilmorediocese.ie/castletara/" target="_blank" rel="noopener noreferrer">Castletara (Ballyhaise)</a></li><li class="parish-item" data-name="cloonclare (manorhamilton)"><a class="parish-link" href="https://www.cloonclarekillasnett.ie/newsletter" target="_blank" rel="noopener noreferrer">Cloonclare (Manorhamilton)</a></li><li class="parish-item" data-name="corlough"><a class="parish-link" href="https://www.kilmorediocese.ie/corlough-drumreilly-lr/" target="_blank" rel="noopener noreferrer">Corlough</a></li><li class="parish-item" data-name="crosserlough (kilnaleck)"><a class="parish-link" href="https://crosserloughparish.ie/wp-content/uploads/2026/10/Sunday-4th-October-2026.pdf" target="_blank" rel="noopener noreferrer">Crosserlough (Kilnaleck)</a></li><li class="parish-item" data-name="denn (crosskeys)"><a class="parish-link" href="http://www.parishofdenn.com" target="_blank" rel="noopener noreferrer">Denn (Crosskeys)</a></li><li class="parish-item" data-name="dromahair"><a class="parish-link" href="http://drumlease-killargue.com/index.htm" target="_blank" rel="noopener noreferrer">Dromahair</a></li><li class="parish-item" data-name="drumgoon (cootehill)"><a class="parish-link" href="https://www.kilmorediocese.ie/drumgoon/" target="_blank" rel="noopener noreferrer">Drumgoon (Cootehill)</a></li><li class="parish-item" data-name="drumlane (milltown)"><a class="parish-link" href="https://www.kilmorediocese.ie/drumlane/" target="_blank" rel="noopener noreferrer">Drumlane (Milltown)</a></li><li class="parish-item" data-name="glenfarne"><a class="parish-link" href="https://www.kilmorediocese.ie/glenfarne/" target="_blank" rel="noopener noreferrer">Glenfarne</a></li><li class="parish-item" data-name="inishmagrath (drumkeerin)"><a class="parish-link" href="http://www.inishmagrath.com" target="_blank" rel="noopener noreferrer">Inishmagrath (Drumkeerin)</a></li><li class="parish-item" data-name="kildallan (ballyconnell)"><a class="parish-link" href="https://www.kilmorediocese.ie/ballyconnell-kildallan/" target="_blank" rel="noopener noreferrer">Kildallan (Ballyconnell)</a></li><li class="parish-item" data-name="killann (bailieborough, shercock)"><a class="parish-link" href="https://www.kilmorediocese.ie/killann/" target="_blank" rel="noopener noreferrer">Killann (Bailieborough, Shercock)</a></li><li class="parish-item" data-name="killeshandra (killeshandra, arva)"><a class="parish-link" href="https://www.kilmorediocese.ie/killeshandra/" target="_blank" rel="noopener noreferrer">Killeshandra (Killeshandra, Arva)</a></li><li class="parish-item" data-name="killesher"><a class="parish-link" href="https://www.kilmorediocese.ie/killesher/" target="_blank" rel="noopener noreferrer">Killesher</a></li><li class="parish-item" data-name="killinagh (blacklion, glangevlin)"><a class="parish-link" href="https://www.kilmorediocese.ie/killinagh-glangevlin/" target="_blank" rel="noopener noreferrer">Killinagh (Blacklion, Glangevlin)</a></li><li class="parish-item" data-name="killinkere"><a class="parish-link" href="https://www.kilmorediocese.ie/killinkere/" target="_blank" rel="noopener noreferrer">Killinkere</a></li><li class="parish-item" data-name="kilmainhamwood"><a class="parish-link" href="https://www.kilmorediocese.ie/kilmainhamwood/" target="_blank" rel="noopener noreferrer">Kilmainhamwood</a></li><li class="parish-item" data-name="kilmore (ballinagh)"><a class="parish-link" href="https://www.kilmorediocese.ie/kilmore/" target="_blank" rel="noopener noreferrer">Kilmore (Ballinagh)</a></li><li class="parish-item" data-name="kilsherdany and drung"><a class="parish-link" href="https://www.kilmorediocese.ie/kilsherdany/" target="_blank" rel="noopener noreferrer">Kilsherdany and Drung</a></li><li class="parish-item" data-name="kinawley (swanlinbar)"><a class="parish-link" href="http://www.kinawleykillesherparish.com" target="_blank" rel="noopener noreferrer">Kinawley (Swanlinbar)</a></li><li class="parish-item" data-name="kinlough and glenade"><a class="parish-link" href="https://www.kilmorediocese.ie/kinlough-and-glenade/" target="_blank" rel="noopener noreferrer">Kinlough and Glenade</a></li><li class="parish-item" data-name="knockbride"><a class="parish-link" href="https://www.kilmorediocese.ie/knockbride/" target="_blank" rel="noopener noreferrer">Knockbride</a></li><li class="parish-item" data-name="knockninny (derrylin, teemore)"><a class="parish-link" href="https://www.kilmorediocese.ie/knockninny/" target="_blank" rel="noopener noreferrer">Knockninny (Derrylin, Teemore)</a></li><li class="parish-item" data-name="laragh (stradone)"><a class="parish-link" href="http://laraghparish.com/wp/newsletter/" target="_blank" rel="noopener noreferrer">Laragh (Stradone)</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="https://www.kilmorediocese.ie/lavey/" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="lurgan (virginia)"><a class="parish-link" href="https://www.kilmorediocese.ie/lurgan/" target="_blank" rel="noopener noreferrer">Lurgan (Virginia)</a></li><li class="parish-item" data-name="mullagh and cross"><a class="parish-link" href="https://mullaghparish.ie/category/newsletter/" target="_blank" rel="noopener noreferrer">Mullagh and Cross</a></li><li class="parish-item" data-name="oughteragh (ballinamore)"><a class="parish-link" href="https://www.ballinamoreparish.com/newsletters/" target="_blank" rel="noopener noreferrer">Oughteragh (Ballinamore)</a></li><li class="parish-item" data-name="templeport (bawnboy)"><a class="parish-link" href="https://www.kilmorediocese.ie/templeport/" target="_blank" rel="noopener noreferrer">Templeport (Bawnboy)</a></li><li class="parish-item" data-name="urney and annagelliff (cavan)"><a class="parish-link" href="https://www.cavantownparish.com/" target="_blank" rel="noopener noreferrer">Urney and Annagelliff (Cavan)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -2210,6 +2349,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/armagh/index.html" target="_blank" rel="noopener noreferrer">← Back to Armagh Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Armagh_Roman_Catholic_Cathedral_of_St._Patrick_2013_09_24.jpg/1280px-Armagh_Roman_Catholic_Cathedral_of_St._Patrick_2013_09_24.jpg');background-position:center 25%;">
+      <a class="back-link" href="../../dioceses/armagh/index.html" target="_blank" rel="noopener noreferrer">← Back to Armagh newsletters</a>
       <p class="diocese-label">ARMAGH</p>
       <h1>Haggardstown &amp; Blackrock Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Haggardstown &amp; Blackrock.</p>
       
-      <p class="meta">Bulletin for Haggardstown &amp; Blackrock. Part of the Armagh Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="haggardstownandblackrock.pdf" download="haggardstownandblackrock.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Haggardstown &amp; Blackrock. Also in the Armagh Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="haggardstownandblackrock.pdf" download="haggardstownandblackrock.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="haggardstownandblackrock.pdf" title="Haggardstown &amp; Blackrock bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1016,69 +1047,6 @@
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-haggardstown-blackrock" data-parish-name="Haggardstown &amp; Blackrock"><h2 class="ocr-parish-name">Haggardstown &amp; Blackrock</h2></header>
 <p class="page-label">Page 39</p>
 <p>Second Sunday of Advent Year B 6 December 2026 Colour: Violet Psalter Week 2</p>
-<p>ENTRANCE ANTIPHON</p>
-<p>Opeople of Sion, behold, the Lord will come to save the nations, and the Lord will make the glory of his voice heard in the joy of your heart.</p>
-<p>COLLECT</p>
-<p>Almighty and merciful God, may no earthly undertaking hinder those who set out in haste to meet your Son, but our learning of heavenly wisdom gain us admittance to his company.</p>
-<p>Who lives and reigns with you in the unity of the Holy Spirit, God, for ever and ever.</p>
-<p>Amen.</p>
-<p>FIRST READING</p>
-<p>Isaiah 40:1-5, 9-11 A reading from the prophet Isaiah&#x27;Console my people, console them&#x27; says your God. &#x27;Speak to the heart of Jerusalem and call to her that her time of service is ended, that her sin is stoned for, that she has received from the hand of the Lord double punishment for all her crimes.</p>
-<p>A voice cries, &#x27;Prepare in the wilderness a way for the Lord.</p>
-<p>Make a straight highway for our God across the desert.</p>
-<p>Let every valley be filled in, every mountain and hill be laid low, let every cliff become a plain, and the ridges a valley; then the glory of the Lord shall be revealed and all mankind shall see it; for the mouth of the Lord has spoken.</p>
-<p>Go up on a high mountain, joyful messenger to Zion.</p>
-<p>Shout with a loud voice, joyful messenger to Jerusalem.</p>
-<p>Shout without fear, say to the towns of Judah, &#x27;Here is your God.</p>
-<p>Here is the Lord coming with power, his arm subduing all things to him.</p>
-<p>The prize of his victory is with him, his trophies all go before him.</p>
-<p>He is like a shepherd feeding his flock, gathering lambs in his breast and leading to their rest the mother ewes.</p>
-<p>The word of the Lord. Thanks be to God.</p>
-<p>PSALM</p>
-<p>Ps 84:9-14 Response: Let us see, O Lord, your mercy and give us your saving help. 1. I will hear what the Lord God has to say, a voice that speaks of peace, peace for his people.</p>
-<p>His help is near for those who fear him and his glory will dwell in our land. 2. Mercy and faithfulness have met; justice and peace have embraced.</p>
-<p>Faithfulness shall spring from the earth and justice look down from heaven. 3. The Lord will make us prosper and our earth shall yield its fruit.</p>
-<p>Justice shall march before him and peace shall follow his steps.</p>
-<p>SECOND READING</p>
-<p>2 Peter 3:8-14 A reading from the second letter of St Peter There is one thing, my friends, that you must never forget: that with the Lord, &#x27;a day&#x27; can mean a thousand years, and a thousand years is like a day.</p>
-<p>The Lord is not being slow to carry out his promises, as anybody else might be called slow; but he is being patient with you all, wanting nobody to lose and everybody to be brought to change his ways.</p>
-<p>The Day of the Lord will come like a thief, and then with a roar the sky will vanish, the elements will catch fire and fall apart, the earth and all that it contains will be burnt up.</p>
-<p>Since everything is coming to an end like this, you should be living holy and saintly lives while you wait and long for the Day of God to come, when the sky will dissolve in flames and the elements melt in the heat.</p>
-<p>What we are waiting for is what he promised: the new heavens and new earth, the place where righteousness will be at home.</p>
-<p>So then, my friends, while you are waiting, do your best to live lives without spot or stain to so that he will find you at peace.</p>
-<p>The word of the Lord. Thanks be to God.</p>
-<p>GOSPEL ACCLAMATION</p>
-<p>Alleluia, alleluia! Prepare a way for the Lord, make his paths straight, and all mankind shall see the salvation of God. Alleluia!</p>
-<p>GOSPEL</p>
-<p>Mark 1:1-8 A reading from the holy Gospel according to Mark The beginning of the Good News about Jesus Christ, the Son of God.</p>
-<p>It is written in the book of the prophet Isaiah: Look, I am going to send my messenger before you; he will prepare your way.</p>
-<p>A voice cries in the wilderness: Prepare a way for the Lord, make his paths straight, and so it was that John the Baptist appeared in the wilderness, proclaiming a baptism of repentance for the forgiveness of sins.</p>
-<p>All Judaea and all the people of Jerusalem made their way to him, and as they were baptised by him in the river Jordan they confessed their sins.</p>
-<p>John wore a garment of camel-skin, and he lived on locusts and wild honey.</p>
-<p>In the course of his preaching he said, &#x27;Someone is following me, someone who is more powerful than I am; am not fit to kneel down and undo the strap of his sandals.</p>
-<p>I have baptised you with water, but he will baptise you with the Holy Spirit.</p>
-<p>The Gospel of the Lord. Praise to you, Lord Jesus Christ.</p>
-<p>PROFESSION OF FAITH</p>
-<p>I believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible.</p>
-<p>I believe in one Lord Jesus Christ, the Only Begotten Son of God, born of the Father before all ages.</p>
-<p>God from God, Light from Light, true God from true God, begotten, not made, consubstantial with the Father; through him all things were made.</p>
-<p>For us men and for our salvation he came down from heaven, *(allbow during the next three lines)* and by the Holy Spirit was incarnate of the Virgin Mary, and became man.</p>
-<p>For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures.</p>
-<p>He ascended into heaven and is seated at the right hand of the Father.</p>
-<p>He will come again in glory to judge the living and the dead and his kingdom will have no end.</p>
-<p>I believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father and the Son, who with the Father and the Son is adored and glorified, who has spoken through the prophets.</p>
-<p>I believe in one, holy, catholic and apostolic Church.</p>
-<p>I confess one Baptism for the forgiveness of sins and I look forward to the resurrection of the dead and the life of the world to come.</p>
-<p>Amen.</p>
-<p>PRAYER OVER THE OFFERINGS</p>
-<p>Be pleased, O Lord, with our humble prayers and offerings, and, since we have no merits to plead our cause, come, we pray, to our rescue with the protection of your mercy.</p>
-<p>Through Christ our Lord. Amen.</p>
-<p>COMMUNION ANTIPHON</p>
-<p>Jerusalem, arise and stand upon the heights, and behold the joy which comes to you from God.</p>
-<p>PRAYER AFTER COMMUNION</p>
-<p>Replenished by the food of spiritual nourishment, we humbly beseech you, O Lord, that, through our partaking in this mystery, you may teach us to judge wisely the things of earth and hold firm to the things of heaven.</p>
-<p>Through Christ our Lord. Amen.</p>
-<hr>
 <h3 class="b-head">Sunday Message</h3>
 <p>THE WORD</p>
 <h4 class="b-sub">JOHN THE BAPTIST PREPARES THE WAY</h4>
@@ -1086,17 +1054,16 @@
 <p>There is no account of Jesus&#x27; birth or childhood.</p>
 <p>Instead, Mark begins by announcing &quot;the beginning of the Good News of Jesus Christ, the Son of God.</p>
 <p>From the very first sentence, the reader knows that this Gospel is centred on the identity and mission of Jesus.</p>
-<p>Mark presents John the Baptist as the one foretold by the prophets, preparing the way to draw attention to himself.</p>
+<p>Mark presents John the Baptist as the one foretold by the prophets, preparing the way for to draw attention to himself.</p>
 <p>Instead, he points beyond himself to the One who is coming. &quot;I am not worthy to stoop down and untie the thong of his sandals.</p>
 <p>His ministry finds its fulfilment in Jesus, who will baptise not merely with water but with the Holy Spirit, bringing about a new and lasting relationship between God and his people.</p>
 <p>John&#x27;s humility is as striking as his preaching.</p>
 <p>Although crowds gather around him, he refuses to draw attention to himself.</p>
 <p>Instead, he points beyond himself to the One who is coming. &quot;I am not worthy to stoop down and untie the thong of his sandals.</p>
 <p>His ministry finds its fulfilment in Jesus, who will baptise not merely with water but with the Holy Spirit, bringing about a new and lasting relationship between God and his people.</p>
-<p>This brief passage sets the tone for Mark&#x27;s entire Gospel.</p>
-<p>It is a call to prepare our hearts for Christ, to recognise our need for conversion, and to place our hope in human achievement but in the saving power of the One who comes to bring new life through the gift of the Holy Spirit.</p>
-<hr>
-<p>REFLECT</p>
+<p>This brief passage sets the tone for mark&#x27;s entire Gospel.</p>
+<p>It is a call to prepare our hearts for Christ, to recognise our need for conversion, and to place our hope not in human achievement but in the saving power of the One who comes to bring new life through the gift of the Holy Spirit.</p>
+<h4 class="b-sub">REFLECT</h4>
 <p>John understood that his role was not to be the centre of attention but to prepare people to encounter Christ. There is an important lesson here for all of us.</p>
 <p>Our lives are full of preparation. We prepare for birthdays, holidays, weddings, and family gatherings.</p>
 <p>We spend time getting ready because we know the event matters.</p>
@@ -1109,18 +1076,78 @@
 <p>In a world that often encourages us to seek attention and approval, John reminds us that true greatness is found in pointing others towards Christ through our kindness, honesty, and love.</p>
 <p>Today, we are invited to prepare the way for the Lord in our own hearts.</p>
 <p>As we do so, we discover that the Good News is not simply a story from It is the living presence of Christ, who continues to renew our lives through the gift of the Holy Spirit.</p>
-<hr>
-<p>DO</p>
-<p>Take one concrete step this week—whether it is reaching out to someone, letting go of a bad habit, or committing to a daily act of kindness.</p>
-<p>This simple practice helps live out John&#x27;s call to &quot;prepare a way for the Lord.&quot;</p>
-<hr>
-<p>SAY</p>
+<h4 class="b-sub">SAY</h4>
 <p>Lord, help me to see where I need to change. Give me the courage to turn back to You, And the grace to live with a renewed heart. Amen.</p>
-<hr>
-<p>LEARN</p>
+<h4 class="b-sub">DO</h4>
+<p>Take one concrete step this week—whether it&#x27;s reaching out to forgive someone, letting go of a bad habit, or committing to a daily act of kindness.</p>
+<p>This simple practice helps live out John&#x27;s call to &quot;prepare a way for the Lord.&quot;</p>
+<h4 class="b-sub">LEARN</h4>
 <p>&quot;Interior repentance is a radical reorientation of our whole life&quot; Catechism of the Catholic Church, 1431</p>
+<hr>
+<h4 class="b-sub">ENTRANCE ANTIPHON</h4>
+<p>Opeople of Sion, behold, the Lord will come to save the nations, and the Lord will make the glory of his voice heard in the joy of your heart.</p>
+<h4 class="b-sub">COLLECT</h4>
+<p>Almighty and merciful God, may no earthly undertaking hinder those who set out in haste to meet your Son, but our learning of heavenly wisdom gain us admittance to his company.</p>
+<p>Who lives and reigns with you in the unity of the Holy Spirit, God, for ever and ever.</p>
+<p>Amen.</p>
+<h4 class="b-sub">FIRST READING: Isaiah 40:1-5, 9-11</h4>
+<p>A reading from the prophet Isaiah&#x27;Console my people, console them!&#x27; says your God. &#x27;Speak to the heart of Jerusalem and call to her that her time of service is ended, that her sin is stoned for, that she has received from the hand of the Lord double punishment for all her crimes.</p>
+<p>A voice cries, &#x27;Prepare in the wilderness a way for the Lord.</p>
+<p>Make a straight highway for our God across the desert.</p>
+<p>Let every valley be filled in, every mountain and hill be laid low, let every cliff become a plain, and the ridges a valley; then the glory of the Lord shall be revealed and all mankind shall see it; for the mouth of the Lord has spoken.</p>
+<p>Go up on a high mountain, joyful messenger to Zion.</p>
+<p>Shout with a loud voice, joyful messenger to Jerusalem.</p>
+<p>Shout without fear, say to the towns of Judah, &#x27;Here is your God.</p>
+<p>Here is the Lord coming with power, his arm subdung all things to him.</p>
+<p>The prize of his victory is with him, his trophies all go before him.</p>
+<p>He is like a shepherd feeding his flock, gathering lambs in his breast, holding them against his breast and leading to their rest the mother ewes.</p>
+<p>The word of the Lord. Thanks be to God.</p>
+<h4 class="b-sub">PSALM: Ps 84:9-14</h4>
+<p>Response: Let us see, O Lord, your mercy and give us your saving help. 1. I will hear what the Lord God has to say, a voice that speaks of peace, peace for his people.</p>
+<p>His help is near for those who fear him and his glory will dwell in our land. 2. Mercy and faithfulness have met; justice and peace have embraced.</p>
+<p>Faithfulness shall spring from the earth and justice look down from heaven. 3. The Lord will make us prosper and our earth shall yield its fruit.</p>
+<p>Justice shall march before him and peace shall follow his steps.</p>
+<h4 class="b-sub">SECOND READING: 2 Peter 3:8-14</h4>
+<p>A reading from the second letter of St Peter There is one thing, my friends, that you must never forget: that with the Lord, &#x27;a day&#x27; can mean a thousand years, and a thousand years is like a day.</p>
+<p>The Lord is not being slow to carry out his promises, as anybody else might be called slow; but he is being patient with you all, wanting nobody to be lost and everybody to be brought to change his ways.</p>
+<p>The Day of the Lord will come like a thief, and then with a roar the sky will vanish, the elements will catch fire and fall apart, the earth and all that it contains will be burnt up.</p>
+<p>Since everything is coming to an end like this, you should be living holy and saintly lives while you wait and long for the Day of God to come, when the sky will dissolve in flames and the elements melt in the heat.</p>
+<p>What we are waiting for is what he promised: the new heavens and new earth, the place where righteousness will be at home.</p>
+<p>So then, my friends, while you are waiting, do your best to live lives without spot or stain so that he will find you at peace.</p>
+<p>The word of the Lord. Thanks be to God.</p>
+<h4 class="b-sub">GOSPEL ACCLAMATION</h4>
+<p>Alleluia, alleluia! Prepare a way for the Lord, make his paths straight, and all mankind shall see the salvation of God. Alleluia!</p>
+<h4 class="b-sub">GOSPEL: Mark 1:1-8</h4>
+<p>A reading from the holy Gospel according to Mark The beginning of the Good News about Jesus Christ, the Son of God.</p>
+<p>It is written in the book of the prophet Isaiah: Look, I am going to send my messenger before you; he will prepare your way.</p>
+<p>A voice cries in the wilderness: Prepare a way for the Lord, make his paths straight, and so it was that John the Baptist appeared in the wilderness, proclaiming a baptism of repentance for the forgiveness of sins.</p>
+<p>All Judaea and all the people of Jerusalem made their way to him, and as they were baptised by him in the river Jordan they confessed their sins.</p>
+<p>John wore a garment of camel-skin, and he lived on locusts and wild honey.</p>
+<p>In the course of his preaching he said, &#x27;Someone is following me, someone who is more powerful than I am; am not fit to kneel down and undo the strap of his sandals.</p>
+<p>I have baptised you with water, but he will baptise you with the Holy Spirit.</p>
+<p>The Gospel of the Lord. Praise to you, Lord Jesus Christ.</p>
+<h4 class="b-sub">PROFESSION OF FAITH</h4>
+<p>I believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible.</p>
+<p>I believe in one Lord Jesus Christ, the Only Begotten Son of God, born of the Father before all ages.</p>
+<p>God from God, Light from Light, true God from true God, begotten, not made, consubstantial with the Father; through him all things were made.</p>
+<p>For us men and for our salvation he came down from heaven, *(allbow during the next three lines)* and by the Holy Spirit was incarnate of the Virgin Mary, and became man.</p>
+<p>For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures.</p>
+<p>He ascended into heaven and is seated at the right hand of the Father.</p>
+<p>He will come again in glory to judge the living and the dead and his kingdom will have no end.</p>
+<p>I believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father and the Son, who with the Father and the Son is adored and glorified, who has spoken through the prophets.</p>
+<p>I believe in one, holy, catholic and apostolic Church.</p>
+<p>I confess one Baptism for the forgiveness of sins and I look forward to the resurrection of the dead and the life of the world to come.</p>
+<p>Amen.</p>
+<h4 class="b-sub">PRAYER OVER THE OFFERINGS</h4>
+<p>Be pleased, O Lord, with our humble prayers and offerings, and, since we have no merits to plead our cause, come, we pray, to our rescue with the protection of your mercy.</p>
+<p>Through Christ our Lord. Amen.</p>
+<h4 class="b-sub">COMMUNION ANTIPHON</h4>
+<p>Jerusalem, arise and stand upon the heights, and behold the joy which comes to you from God.</p>
+<h4 class="b-sub">PRAYER AFTER COMMUNION</h4>
+<p>Replenished by the food of spiritual nourishment, we humbly beseech you, O Lord, that, through our partaking in this mystery, you may teach us to judge wisely the things of earth and hold firm to the things of heaven.</p>
+<p>Through Christ our Lord. Amen.</p>
 <hr></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1129,15 +1156,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardee &amp; collon"><a class="parish-link" href="ardeeandcollon.html" target="_blank" rel="noopener noreferrer">Ardee &amp; Collon</a></li><li class="parish-item" data-name="beragh"><a class="parish-link" href="beragh.html" target="_blank" rel="noopener noreferrer">Beragh</a></li><li class="parish-item" data-name="carlingford &amp; omeath"><a class="parish-link" href="carlingfordandomeath.html" target="_blank" rel="noopener noreferrer">Carlingford &amp; Omeath</a></li><li class="parish-item" data-name="clogherhead"><a class="parish-link" href="clogherhead.html" target="_blank" rel="noopener noreferrer">Clogherhead</a></li><li class="parish-item" data-name="coalisland (ballyclog &amp; donaghenry)"><a class="parish-link" href="coalisland.html" target="_blank" rel="noopener noreferrer">Coalisland (Ballyclog &amp; Donaghenry)</a></li><li class="parish-item" data-name="cookstown (desertcreight &amp; derryloran)"><a class="parish-link" href="cookstown.html" target="_blank" rel="noopener noreferrer">Cookstown (Desertcreight &amp; Derryloran)</a></li><li class="parish-item" data-name="cooley"><a class="parish-link" href="cooley.html" target="_blank" rel="noopener noreferrer">Cooley</a></li><li class="parish-item" data-name="crossmaglen (creggan upper)"><a class="parish-link" href="crossmaglen.html" target="_blank" rel="noopener noreferrer">Crossmaglen (Creggan Upper)</a></li><li class="parish-item" data-name="cullyhanna (creggan lower)"><a class="parish-link" href="cullyhanna.html" target="_blank" rel="noopener noreferrer">Cullyhanna (Creggan Lower)</a></li><li class="parish-item" data-name="darver &amp; dromiskin"><a class="parish-link" href="darveranddromiskin.html" target="_blank" rel="noopener noreferrer">Darver &amp; Dromiskin</a></li><li class="parish-item" data-name="drogheda, st peter&#x27;s"><a class="parish-link" href="saintpetersdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda, St Peter&#x27;s</a></li><li class="parish-item" data-name="dundalk, st. joseph&#x27;s"><a class="parish-link" href="dundalkstjosephs.html" target="_blank" rel="noopener noreferrer">Dundalk, St. Joseph&#x27;s</a></li><li class="parish-item" data-name="dungannon (drumglass, killyman &amp; tullyniskin)"><a class="parish-link" href="dungannon.html" target="_blank" rel="noopener noreferrer">Dungannon (Drumglass, Killyman &amp; Tullyniskin)</a></li><li class="parish-item" data-name="faughart"><a class="parish-link" href="faughart.html" target="_blank" rel="noopener noreferrer">Faughart</a></li><li class="parish-item" data-name="kildress"><a class="parish-link" href="kildress.html" target="_blank" rel="noopener noreferrer">Kildress</a></li><li class="parish-item" data-name="killeeshil"><a class="parish-link" href="killeeshil.html" target="_blank" rel="noopener noreferrer">Killeeshil</a></li><li class="parish-item" data-name="monasterboice (tenure)"><a class="parish-link" href="monasterboice.html" target="_blank" rel="noopener noreferrer">Monasterboice (Tenure)</a></li><li class="parish-item" data-name="newbridge (ardtrea north)"><a class="parish-link" href="newbridge.html" target="_blank" rel="noopener noreferrer">Newbridge (Ardtrea North)</a></li><li class="parish-item" data-name="termonfechin"><a class="parish-link" href="termonfechin.html" target="_blank" rel="noopener noreferrer">Termonfechin</a></li><li class="parish-item" data-name="termonmaguirc (carrickmore, loughmacrory &amp; creggan)"><a class="parish-link" href="termonmaguirc.html" target="_blank" rel="noopener noreferrer">Termonmaguirc (Carrickmore, Loughmacrory &amp; Creggan)</a></li><li class="parish-item" data-name="whitecross (loughgilly)"><a class="parish-link" href="whitecross.html" target="_blank" rel="noopener noreferrer">Whitecross (Loughgilly)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1688,6 +1707,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Patrick&#x27;s Cathedral, Armagh — Photo: Andreas F. Borchert / Wikimedia Commons / CC BY-SA 3.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

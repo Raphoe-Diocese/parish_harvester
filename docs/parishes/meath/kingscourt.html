@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg/1280px-Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath newsletters</a>
       <p class="diocese-label">MEATH</p>
       <h1>Kingscourt-Corlea-Muff Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Kingscourt-Corlea-Muff.</p>
       
-      <p class="meta">Bulletin for Kingscourt-Corlea-Muff. Part of the Meath Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="kingscourt.pdf" download="kingscourt.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Kingscourt-Corlea-Muff. Also in the Meath Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="kingscourt.pdf" download="kingscourt.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="kingscourt.pdf" title="Kingscourt-Corlea-Muff bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1017,22 +1048,24 @@
 <p class="page-label">Page 1</p>
 <p>Kingscourt Parish Bulletin Sunday December 6th, 2026 <a href="https://www.kingscourtparish.ie" target="_blank" rel="noopener noreferrer">www.kingscourtparish.ie</a> <a href="mailto:info@kingscourtparish.ie" target="_blank" rel="noopener noreferrer">info@kingscourtparish.ie</a> f@kingscourtpar <a href="tel:+353429667314" style="color:#1d4ed8;font-weight:600;">042 9667314</a></p>
 <p>Parish House <a href="tel:+353838287147" style="color:#1d4ed8;font-weight:600;">083 8287147</a> (Emergency) Fr. Gerry The Emmaus Pastoral Area December 5th/6th: Saturday Vigil 6 Altar List of the Dead and Anniversaries Occurring: Mary and Eddie Fleming; Johnny and Tony McCullagh; John Reilly; Jim Carroll; Mattie, Kathleen and Peggy Reilly; Charlie Lynch; Sr. Rose Lynch; P.J. and Rachel Lynch; Denis Riordan; Pat Hegarty; Kevin and Patsy Tracey; Ann and Jack Hegarty; Jim Carroll; Tom and Monica Barrett; Sheila Lydon; Tom Kieran; Tomás and Seán McCabe; Phil and Della Maguire; Kevin McArdle; Jane and Pat McCahey; Peter and Bridget Clarke; Rose and Peter McEntee; Dan Molloy; Patti Cosgrave; James, Annie and Alice McCaul and deceased family; Mina, Miley and Caroline Hegarty; Elizabeth and Eugene Martin; Deceased members of the Martin and Lynch families.</p>
-<p>Mu8 Vigil 7 Patrick and Elizabeth Tinnelly and deceased family, Anniversary.</p>
-<p>Corlea 9 Gene Martin, Months Memory. 10.30 Paddy Malone, First Anniversary. 12 Noon: Collette O’Reilly (née Finnegan) Months Memory; Patrick and Kathleen Martin, Anniversary; Patrick and Christine O’Reilly, Anniversary; Tommy and Nellie Owens, Anniversary; Hugh, Sheila and Al Cli2ord, Anniversary.</p>
+<p>Muff Vigil 7 Patrick and Elizabeth Tinnelly and deceased family, Anniversary.</p>
+<p>Corlea 9 Gene Martin, Months Memory. 10.30 Paddy Malone, First Anniversary. 12 Noon: Collette O’Reilly (née Finnegan) Months Memory; Patrick and Kathleen Martin, Anniversary; Patrick and Christine O’Reilly, Anniversary; Tommy and Nellie Owens, Anniversary; Hugh, Sheila and Al Clifford, Anniversary.</p>
 <p>December 12th/13th: Saturday Vigil 6 Maggie and Lukey Reilly and deceased family; Liam Gaynor; Daniel Mahon; Owen and Annie Martin and deceased family; Berniece Doughty; Rickie Carolan; Thomas Leahy; Ted O’Reilly and deceased family.</p>
-<p>Mu8 Vigil 7 Thomas, Catsy, Tom, Brendan and Michael (Jnr.</p>
-<p>Carolan. Corlea 9 Bridie and John Ward and deceased family. 10.30 Edward Crosby, Months Memory; Seamus Cali2, Anniversary. 12 Noon: Margaret and Cornelieus Burns; John and Nancy Lynch; Michael and Mary McKenna and deceased family; Michael and Mary Lynch and deceased family, Anniversary.</p>
+<p>Muff Vigil 7 Thomas, Catsy, Tom, Brendan and Michael (Jnr.</p>
+<p>Carolan. Corlea 9 Bridie and John Ward and deceased family. 10.30 Edward Crosby, Months Memory; Seamus Califf, Anniversary. 12 Noon: Margaret and Cornelieus Burns; John and Nancy Lynch; Michael and Mary McKenna and deceased family; Michael and Mary Lynch and deceased family, Anniversary.</p>
 <p>Tuesday 8th 10 Feast of Immaculate Conception. John Smith Jnr.</p>
 <h3 class="b-head">Anniversary</h3>
 <p>Wednesday 9th 10 Liam and Peggy McDonnell, Anniversary.</p>
-<p>Thursday 10th 10 Mass for all who had Masses said, lit candles and o2ered prayers for Oliver Martin during his recent illness.</p>
+<p>Thursday 10th 10 Mass for all who had Masses said, lit candles and offered prayers for Oliver Martin during his recent illness.</p>
 <p>Friday 11th 10 Catherine and John Finnegan,</p>
 <h3 class="b-head">Anniversary</h3>
-<p>Saturday 12th 1 Wedding in Kingscourt. Parish O8ice: Eternal rest grant unto them O Lord: Reborn through Baptism and The Holy Spirit: Supporting the parish: The Parish O8ice is open on Monday, Tuesday, and Thursday from 10.30 a.m. to 12.30 p.m.</p>
+<p>Saturday 12th 1 Wedding in Kingscourt.</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Eternal rest grant unto them O Lord: Reborn through Baptism and The Holy Spirit: Supporting the parish: The Parish Office is open on Monday, Tuesday, and Thursday from 10.30 a.m. to 12.30 p.m.</p>
 <p>All bookings and enquiries can be made during these times.</p>
-<p>All notices to be included in the bulletin should be at The Parish O2ice by 10.00 a.m. on Thursday.</p>
+<p>All notices to be included in the bulletin should be at The Parish Office by 10.00 a.m. on Thursday.</p>
 <p>Anne Boyle, Loughmourne, Betty Lynch, Bracklyn &amp; Colchester, Brian Smith, London &amp; Kingscourt, Rita Reid, Liverpool, Kevin McKenna, Belturbet.</p>
-<p>Congratulations to Mollie McHugh and So?a Moan on their recent baptisms. Baptisms take place on the 2nd and 4th Saturday of every month at 4 p.m. in Kingscourt Church.</p>
+<p>Congratulations to Mollie McHugh and Sofia Moan on their recent baptisms. Baptisms take place on the 2nd and 4th Saturday of every month at 4 p.m. in Kingscourt Church.</p>
 <p>The next baptism preparation meeting is on</p>
 <p>Thursday 7TH January 2027 at 8 p.m. in The Parish Centre, with Team D. Please note ALL BAPTISMS TAKE PLACE IN KINGSCOURT. Development Fund: € 1,475 Plate: € 1,380 Many thanks.</p>
 <p>Kingscourt-Corlea-Muff <a href="https://kingscourtparish.ie/" target="_blank" rel="noopener noreferrer">https://kingscourtparish.ie/</a></p>
@@ -1063,7 +1096,7 @@
 <h3 class="b-head">Community Notices</h3>
 <p>*All are welcome to Kingscourt Social Services Bingo on this Sunday at 3 p.m. in The Matt Talbot Hall.</p>
 <p>Great prizes with a wonderful Jackpot which must go on the day! *Congratulations to Kim Gilmore on her recent success in gymnastics achieving both gold and silver awards. *Saint Mary’s Brass and Reed Band hold their Weekly Bingo in The Matt Talbot Hall on each Thursday, and all are welcome.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1072,15 +1105,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="athboy"><a class="parish-link" href="athboy.html" target="_blank" rel="noopener noreferrer">Athboy</a></li><li class="parish-item" data-name="ballivor"><a class="parish-link" href="ballivor.html" target="_blank" rel="noopener noreferrer">Ballivor</a></li><li class="parish-item" data-name="beauparc"><a class="parish-link" href="beauparc.html" target="_blank" rel="noopener noreferrer">Beauparc</a></li><li class="parish-item" data-name="bohermeen"><a class="parish-link" href="bohermeen.html" target="_blank" rel="noopener noreferrer">Bohermeen</a></li><li class="parish-item" data-name="castlepollard"><a class="parish-link" href="castlepollard.html" target="_blank" rel="noopener noreferrer">Castlepollard</a></li><li class="parish-item" data-name="castletown-geoghegan"><a class="parish-link" href="castletowngeoghegan.html" target="_blank" rel="noopener noreferrer">Castletown-Geoghegan</a></li><li class="parish-item" data-name="clara"><a class="parish-link" href="clara.html" target="_blank" rel="noopener noreferrer">Clara</a></li><li class="parish-item" data-name="clonmellon"><a class="parish-link" href="clonmellon.html" target="_blank" rel="noopener noreferrer">Clonmellon</a></li><li class="parish-item" data-name="curraha"><a class="parish-link" href="curraha.html" target="_blank" rel="noopener noreferrer">Curraha</a></li><li class="parish-item" data-name="donore"><a class="parish-link" href="donore.html" target="_blank" rel="noopener noreferrer">Donore</a></li><li class="parish-item" data-name="drogheda (st mary&#x27;s)"><a class="parish-link" href="stmarysdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda (St Mary&#x27;s)</a></li><li class="parish-item" data-name="duleek"><a class="parish-link" href="duleek.html" target="_blank" rel="noopener noreferrer">Duleek</a></li><li class="parish-item" data-name="dunboyne &amp; kilbride"><a class="parish-link" href="dunboyne.html" target="_blank" rel="noopener noreferrer">Dunboyne &amp; Kilbride</a></li><li class="parish-item" data-name="dunshaughlin &amp; culmullen"><a class="parish-link" href="dunshaughlin.html" target="_blank" rel="noopener noreferrer">Dunshaughlin &amp; Culmullen</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstown.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kells"><a class="parish-link" href="kells.html" target="_blank" rel="noopener noreferrer">Kells</a></li><li class="parish-item" data-name="kilbeggan"><a class="parish-link" href="kilbeggan.html" target="_blank" rel="noopener noreferrer">Kilbeggan</a></li><li class="parish-item" data-name="kilcloon"><a class="parish-link" href="kilcloon.html" target="_blank" rel="noopener noreferrer">Kilcloon</a></li><li class="parish-item" data-name="killina"><a class="parish-link" href="killina.html" target="_blank" rel="noopener noreferrer">Killina</a></li><li class="parish-item" data-name="moynalvey"><a class="parish-link" href="moynalvey.html" target="_blank" rel="noopener noreferrer">Moynalvey</a></li><li class="parish-item" data-name="mullingar (cathedral of christ the king)"><a class="parish-link" href="mullingar.html" target="_blank" rel="noopener noreferrer">Mullingar (Cathedral of Christ the King)</a></li><li class="parish-item" data-name="navan (st mary&#x27;s)"><a class="parish-link" href="navan.html" target="_blank" rel="noopener noreferrer">Navan (St Mary&#x27;s)</a></li><li class="parish-item" data-name="rathmolyon"><a class="parish-link" href="rathmolyon.html" target="_blank" rel="noopener noreferrer">Rathmolyon</a></li><li class="parish-item" data-name="trim &amp; boardsmill"><a class="parish-link" href="trim.html" target="_blank" rel="noopener noreferrer">Trim &amp; Boardsmill</a></li><li class="parish-item" data-name="tullamore - durrow"><a class="parish-link" href="tullamore.html" target="_blank" rel="noopener noreferrer">Tullamore - Durrow</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1631,6 +1656,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of Christ the King, Mullingar — Photo: Scaramanga731 / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

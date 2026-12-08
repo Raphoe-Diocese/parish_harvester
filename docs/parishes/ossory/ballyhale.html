@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/ossory/index.html" target="_blank" rel="noopener noreferrer">← Back to Ossory Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/St_Mary%27s_Cathedral%2C_Kilkenny_-_geograph.org.uk_-_1537876.jpg/1280px-St_Mary%27s_Cathedral%2C_Kilkenny_-_geograph.org.uk_-_1537876.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/ossory/index.html" target="_blank" rel="noopener noreferrer">← Back to Ossory newsletters</a>
       <p class="diocese-label">OSSORY</p>
       <h1>Ballyhale Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Ballyhale.</p>
       
-      <p class="meta">Bulletin for Ballyhale. Part of the Ossory Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="ballyhale.pdf" download="ballyhale.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Ballyhale. Also in the Ossory Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="ballyhale.pdf" download="ballyhale.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="ballyhale.pdf" title="Ballyhale bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1015,54 +1046,57 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-ballyhale" data-parish-name="Ballyhale"><h2 class="ocr-parish-name">Ballyhale</h2></header>
 <p class="page-label">Page 1</p>
-<p>he Ire Ossor</p>
-<p>Ossory</p>
-<p>Second Sunday Of Christmas</p>
-<p>Anniversary Mass: 7.30 p.m. Stella O’Neill, Margaret Queenie Enright, Paddy Prendergast – Month’s Mind 9 a.m.</p>
-<p>John, Mary, Nellie &amp; Brigid Fitzpatrick, Jack Mason 11 a.m.</p>
+<p>Second Sunday Of Advent</p>
+<p>Anniversary Mass: 7.30 p.m. 9 a.m. Eugene Coffey 11 a.m. Agnes Lennon, Steve &amp; Rita Edwards,</p>
 <h3 class="b-head">Recently Deceased</h3>
-<p>Bobby Grace, Lawson Lodge, Ballyhale Month’s Mind: Eugene Coffey, Monday, Knocktopher, 11 a.m.</p>
-<h3 class="b-head">Anniversary</h3>
-<p>Joe Reid, Tuesday, 11 a.m. Mary Rice, Wednesday, 10 a.m.</p>
-<p>Next Week’s Anniversaries: 7.30 p.m. Teresa &amp; Kevin Fennelly, Pat O’Keeffe 9 a.m. 11 a.m.</p>
-<p>Brigid Hoyne, Tommy Kelly Ministers of the Word &amp; Eucharistic Ministers next weekend Ballyhale Carmel Fennelly, Alex Murphy, Mollie Lennon Knocktopher Deirdre Walsh, Eleanor Phelan, Betty Costin St. Vincent De Paul The St. Vincent De Paul Collection takes place this weekend, January 4th &amp; 5th.</p>
-<p>Thank you for your support. Trinity Homeless Outreach We are looking for good warm clothes, socks, new underwear, coats, jumpers, shoes, hats, sleeping bags etc.</p>
-<p>Also welcome are toiletries, cakes, buns, hot cups, biscuits, sweets, coffee, tea bags, sugar etc.</p>
-<p>Contact Larry Cody <a href="tel:+353879834031" style="color:#1d4ed8;font-weight:600;">087 983 4031</a> /Eamon Murphy <a href="tel:+353872940598" style="color:#1d4ed8;font-weight:600;">087 294 0598</a></p>
-<p>A Blessing for the New Year “May the God of PEACE be with you, stilling your heart, removing doubt or anxiety; May the mantle of his PEACE enfold those who are troubled and anxious, May the blessing of PEACE be with you.” The people that walked in darkness have seen a great light; on those who live in a land of deep shadow a light has shone.” Ossory Pilgrimage to Lourdes – Monday, 19th May – Saturday, 24th May Direct flights to Lourdes from Cork.</p>
-<p>Full religious programme. Choice of 3* and 4* hotels €949 and €995 respectively.</p>
-<p>Bookings JWT 01- 2410800 or email <a href="mailto:info@joewalshtours.ie" target="_blank" rel="noopener noreferrer">info@joewalshtours.ie</a>.</p>
-<p>Assisted pilgrims contact Fr. M.A. O’Connor <a href="tel:+353872517766" style="color:#1d4ed8;font-weight:600;">087-2517766</a> . Parishioners who would like to, and are unable to give their contribution to the parish, can do so through the Parish Bank Account.</p>
+<p>Jimmy O’Keeffe, Kilcurl, Knocktopher</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Kathleen Kavanagh Anastasia Brophy, Friday at 10 a.m.</p>
+<p>Next Week’s Anniversaries: 9 a.m. Brigid O’Shea, Mary Dermody 7.30 p.m.</p>
+<p>Una &amp; Maurice Curtin 11 a.m. Máire T Hession Ministers of the Word &amp; Eucharistic Ministers next weekend Ballyhale Carmel Fennelly, Ger Long, Holly Long Knocktopher Anna Walsh, Eleanor Phelan, John O’Keeffe Feast of the Immaculate Conception Monday, 7th Vigil Mass, Knocktopher 7 p.m.</p>
+<p>Tuesday, 8th Mass, Ballyhale 11 a.m. Annual St. Vincent de Paul Collection This important collection, coming up to Christmas, takes place this weekend 5th &amp; 6th December.</p>
+<p>Your generosity is greatly appreciated. The Parish Of Ballyhale – Parish Church of Knocktopher The Tower is 18ft from east to west and 16ft from north to south.</p>
+<p>The entrance door in the west wall has three round-headed arches, built of cut gritstone with a bead mounding around the edge and carvings on the capitals underneath the imposts.</p>
+<p>The inner arch is 9ft and 4ft wide. This door might be taken for purely Celtic or Hiberno-Romanesque work, were it not for the Early English foliage observable on the capitals of the middle arch, dating around 1200. Facing this is another round- headed door which gave immediate entrance to the nave (to be continued…) Carrigan Christmas Day – Knockmoylan Church All singers/musicians of all ages are welcome to join us for our yearly performance on Christmas Day in Knockmoylan Church.</p>
+<p>First practice,</p>
+<p>Tuesday 8th in Knockmoylan Church at 7.15 p.m.</p>
+<p>Trinity Homeless Outreach Looking for warm adult clothes: coats, jumpers, hoodies, tracksuits, new socks, scarves, hats, new underwear, runners, hurling socks, sleeping bags, tea and coffee, chocolate bars, sweets, biscuits etc.</p>
+<p>Contact Larry Cody <a href="tel:+353879834031" style="color:#1d4ed8;font-weight:600;">087 9834031</a> /Eamon Murphy <a href="tel:+353872940598" style="color:#1d4ed8;font-weight:600;">087 2940598</a> 15th Annual Tractor Run For Murt &amp; Minty Monday, 28th December Registration of €25 at Ballyhale GAA Grounds at 10 a, m.</p>
+<p>Tractor Run starts at 12 noon. Refreshments in Ballyhale Hall afterwards.</p>
+<p>Music in Andys Bar, Ballyhale later that evening.</p>
+<p>Proceeds going to C.E.R.T., Southend United FC and PICU, Crumlin Hospital.</p>
+<p>Please support! Dates For 2027 Sacrament of Confirmation, Friday, 12th March 2027 in Knocktopher.</p>
+<p>First Holy Communion, Saturday, 8th May 2027 in Knocktopher.</p>
+<p>Ossory Pilgrimage To Lourdes, 14th May - 19th May, inclusive.</p>
+<p>Details to follow. Parishioners who would like to, and are unable to give their contribution to the parish, can do so through the Parish Bank Account.</p>
 <p>Details: Bank of Ireland IBAN: IE68 BOFI 9060 9911 7047 59</p>
 <p>BIC: BOFIIE2D Sincere thanks to all who contribute so generously every weekend to all the various collections.</p>
 <p>If you wish to make a donation to the parish, you may do so by logging on to our parish website <a href="https://www.ballyhaleparish.ie" target="_blank" rel="noopener noreferrer">www.ballyhaleparish.ie</a> select the “donate to a parish” option and follow the instructions and organise a once off donation or set up a monthly direct payment through PayPal.</p>
-<p>Ballyhale, Knocktopher &amp; Knockmoylan</p>
-<p>PARISH NEWSLETTER</p>
-<h3 class="b-head">Parish Contacts</h3>
-<p>Fr. Sean O’Connor P.P. Home (056)7766696</p>
-<p>Mobile (086)3895911</p>
-<p>Parish Email <a href="mailto:ballyhalekkparish@gmail.com" target="_blank" rel="noopener noreferrer">ballyhalekkparish@gmail.com</a> Website <a href="https://www.ballyhaleparish.ie" target="_blank" rel="noopener noreferrer">www.ballyhaleparish.ie</a> St. Vincent de Paul St. Martin’s Conference – Ballyhale Parish Area; Confidential Contact No.: <a href="tel:+353833653932" style="color:#1d4ed8;font-weight:600;">083 3653932</a> between 6 p.m. and 9 p.m.</p>
-<p>Ballyhale Parish Office Hours Please note Aoife is in the Parish Office for Mass bookings, queries etc. <a href="tel:+353857471926" style="color:#1d4ed8;font-weight:600;">085 7471926</a></p>
-<p>Wednesdays 9.30 a.m.-2.00 p.m. &amp; Fridays 9.30 11.00 a.m.</p>
-<p>Or alternatively email <a href="mailto:ballyhalekkparish@gmail.com" target="_blank" rel="noopener noreferrer">ballyhalekkparish@gmail.com</a> Please submit items for Parish Newsletter by Thursday evening please Mass for the Feast of the Epiphany,</p>
-<p>Monday 6th, 11 a.m. in Knocktopher Church The Feast of the Epiphany is celebrated on 6th January.</p>
-<p>This feast is also called Little Christmas and Women’s Christmas.</p>
-<p>The Three Kings have arrived from the East to honour the Infant Jesus.</p>
-<p>They represented the Gentiles and were directed by a star to Bethlehem.</p>
-<p>They knew that a King was born who deserved homage and respect.</p>
-<p>They knelt to worship Him and offered Him precious gifts of gold, frankincense and myrrh.</p>
-<p>They returned home a different way disregarding Herod’s request. If we follow Jesus Christ we will reach heaven.</p>
-<p>May God guide us and set us on the right course.</p>
-<p>Amen. Prayer Of The Epiphany Three wonders mark this day we celebrate: Today the star led the Magi to the manger; Today water was changed into wine at the marriage feast; Today Christ desired to be baptised by John in the river Jordan to brin us salvation, alleluia.</p>
-<p>Christmas Offerings Sincere thanks to all who have contributed so generously to the various collections during the year.</p>
-<p>My Jesus, I believe that you are present in the most Blessed Sacrament I love You above all things and I desire to receive You into my soul.</p>
-<p>Since I cannot now receive You sacramentally, come at least spiritually into my heart.</p>
-<p>I embrace You as if You were already there, and unite myself wholly to You.</p>
-<p>Never permit me to be separated from You.</p>
-<p>Amen. Mass Bookings Due to the volume of Mass Bookings, a Mass intention made for a specific date will continue to be a ‘shared’ Mass.</p>
-<p>We hope in this way, all families are facilitated in remembering their loved ones on the date they require.</p>
-<p>Thank you. If you have a child safeguarding concern or wish to raise a matter from the past you may contact:- Diocesan Designated Liaison Person, Ms. Ailish Higgins, <a href="tel:+353871000232" style="color:#1d4ed8;font-weight:600;">087 100 0232</a> email <a href="mailto:dlp@ossory.ie" target="_blank" rel="noopener noreferrer">dlp@ossory.ie</a> TUSLA Tel. <a href="tel:+353599115570" style="color:#1d4ed8;font-weight:600;">059-9115570</a> <a href="https://www.ossory.ie/safeguarding" target="_blank" rel="noopener noreferrer">www.ossory.ie/safeguarding</a> Parish Safeguarding Representatives: Helena Trait &amp; Brian Murphy Ballyhale <a href="https://ballyhaleparish.ie" target="_blank" rel="noopener noreferrer">https://ballyhaleparish.ie</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>All Saints Pastoral Area</p>
+<p>Parishes - Aghaviller, Ballyhale &amp; Mullinavat</p>
+<p>Priests In The Pastoral Area Fr. Seán O’Connor P.P. (Ballyhale) <a href="tel:+353863895911" style="color:#1d4ed8;font-weight:600;">086 3895911</a> <a href="mailto:ballyhalekkparish@gmail.com" target="_blank" rel="noopener noreferrer">ballyhalekkparish@gmail.com</a> Fr. Liam Cassin (Hugginstown) <a href="tel:+353872312354" style="color:#1d4ed8;font-weight:600;">087 2312354</a> <a href="mailto:liamcassin@ossory.ie" target="_blank" rel="noopener noreferrer">liamcassin@ossory.ie</a> Fr. Liam Barron (Mullinavat) <a href="tel:+353872722824" style="color:#1d4ed8;font-weight:600;">087 2722824</a> <a href="mailto:mullinavat@ossory.ie" target="_blank" rel="noopener noreferrer">mullinavat@ossory.ie</a> Fr. Peter Hoyne (Newmarket – Retired) <a href="tel:+353567768678" style="color:#1d4ed8;font-weight:600;">056 7768678</a>/<a href="tel:+353863738492" style="color:#1d4ed8;font-weight:600;">086 373 8492</a></p>
+<p>Ballyhale, Knocktopher &amp; Knockmoylan Parish Newsletter</p>
+<p>Fr. Seán O’Connor P.P. <a href="tel:+353567766696" style="color:#1d4ed8;font-weight:600;">056 7766696</a> / <a href="tel:+353863895911" style="color:#1d4ed8;font-weight:600;">086 3895911</a></p>
+<p>Parish Email <a href="mailto:ballyhalekkparish@gmail.com" target="_blank" rel="noopener noreferrer">ballyhalekkparish@gmail.com</a> Website <a href="https://www.ballyhaleparish.ie" target="_blank" rel="noopener noreferrer">www.ballyhaleparish.ie</a> St. Vincent de Paul, Ballyhale Parish Area Confidential Contact No.: <a href="tel:+353874289516" style="color:#1d4ed8;font-weight:600;">087 4289516</a> between 6 p.m. - 9 p.m.</p>
+<p>Please submit items for Parish Newsletter by</p>
+<p>Friday 9 a.m. please Christmas Mass Times Christmas Eve Knocktopher 5 p.m.</p>
+<p>Ballyhale 7.30 p.m. Christmas Day Knockmoylan 9 a.m.</p>
+<p>Knocktopher 11 a.m. Advent – 2nd Sunday The Advent Wreath is made in the shape of a circle, to express God’s eternity.</p>
+<p>He has no beginning and no end. The evergreen symbolises that God is always with us and will never change.</p>
+<p>The four candles, one for each week of Advent, represent the thousands of years that the People of God awaited the promised Messiah.</p>
+<p>The purple candles are a reminder of the spirit of reconciliation, a turning back to God, which marks the Advent season.</p>
+<p>A rose candle, used on the third Sunday of Advent (“Gaudete or Joyful Sunday”) symbolises joy and hope in awaiting Jesus’ birthday.</p>
+<p>During Advent, we are preparing for the coming of Jesus Christ. In the readings at Mass, we are asked to prepare the way of the Lord.</p>
+<p>Preparations are important during Advent.</p>
+<p>We prepare at home, in school and at the church.</p>
+<p>But the most important preparation is the preparation of our hearts.</p>
+<p>This second Sunday of Advent, we light the second purple candle.</p>
+<p>This candle represents PEACE. This week why not start or end your day with one of the following prayer phrases taken from the Scripture readings of the Second Sunday of Advent! “Put on the beauty of the glory of God for ever, wrap the cloak of integrity around you.” “Prepare a way for the Lord, make straight a path.</p>
+<p>And all will see the salvation of God.”“God will guide us in joy by the light of his glory, with his mercy and integrity for escort.” “What marvels the Lord has worked for us!</p>
+<p>Indeed we are glad.” “Come Lord Jesus” Pope’s Monthly Intention – December Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
+<p>Christmas Offerings are due around this time.</p>
+<p>Thank you for your continued support. If you have a child safeguarding concern or wish to raise a matter from the past you may contact:- Diocesan Designated Liaison Person, Mr. Fintan Fanning, <a href="tel:+353871000232" style="color:#1d4ed8;font-weight:600;">087 100 0232</a> email <a href="mailto:dlp@ossory.ie" target="_blank" rel="noopener noreferrer">dlp@ossory.ie</a> TUSLA Tel. <a href="tel:+353599115570" style="color:#1d4ed8;font-weight:600;">059-9115570</a> <a href="https://www.ossory.ie/safeguarding" target="_blank" rel="noopener noreferrer">www.ossory.ie/safeguarding</a> Parish Safeguarding Representatives: Helena Trait &amp; Brian Murphy Ballyhale <a href="https://ballyhaleparish.ie" target="_blank" rel="noopener noreferrer">https://ballyhaleparish.ie</a></p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1071,15 +1105,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="durrow"><a class="parish-link" href="durrow.html" target="_blank" rel="noopener noreferrer">Durrow</a></li><li class="parish-item" data-name="ferrybank"><a class="parish-link" href="ferrybank.html" target="_blank" rel="noopener noreferrer">Ferrybank</a></li><li class="parish-item" data-name="inistioge"><a class="parish-link" href="inistioge.html" target="_blank" rel="noopener noreferrer">Inistioge</a></li><li class="parish-item" data-name="kilmacow"><a class="parish-link" href="kilmacow.html" target="_blank" rel="noopener noreferrer">Kilmacow</a></li><li class="parish-item" data-name="mooncoin"><a class="parish-link" href="mooncoin.html" target="_blank" rel="noopener noreferrer">Mooncoin</a></li><li class="parish-item" data-name="rathdowney"><a class="parish-link" href="rathdowney.html" target="_blank" rel="noopener noreferrer">Rathdowney</a></li><li class="parish-item" data-name="rosbercon"><a class="parish-link" href="rosbercon.html" target="_blank" rel="noopener noreferrer">Rosbercon</a></li><li class="parish-item" data-name="st canice&#x27;s"><a class="parish-link" href="stcanices.html" target="_blank" rel="noopener noreferrer">St Canice&#x27;s</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohns.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="templeorum"><a class="parish-link" href="templeorum.html" target="_blank" rel="noopener noreferrer">Templeorum</a></li><li class="parish-item" data-name="thomastown"><a class="parish-link" href="thomastown.html" target="_blank" rel="noopener noreferrer">Thomastown</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1630,6 +1656,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Mary&#x27;s Cathedral, Kilkenny — Photo: Eirian Evans / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

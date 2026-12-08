@@ -48,6 +48,11 @@
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
     /* Hero photo behind the page title (diocese cathedral or parish church). */
     html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
     .header.has-hero {
       margin-left: calc(50% - 50vw);
       margin-right: calc(50% - 50vw);
@@ -886,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -984,25 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe Diocese bulletin</a>
+    
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg');background-position:center;">
+      <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe newsletters</a>
       <p class="diocese-label">RAPHOE</p>
       <h1>Drumholm (Ballintra) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Drumholm (Ballintra).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Drumholm (Ballintra) — 06/12/2026. Part of the Raphoe Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="drumholm-parish.pdf" download="drumholm-parish.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Drumholm (Ballintra) — 06/12/2026. Also in the Raphoe Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="drumholm-parish.pdf" download="drumholm-parish.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="drumholm-parish.pdf" title="Drumholm (Ballintra) bulletin PDF"></iframe>
@@ -1020,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1049,35 +1046,26 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-drumholm-ballintra" data-parish-name="Drumholm (Ballintra)"><h2 class="ocr-parish-name">Drumholm (Ballintra)</h2><p class="ocr-parish-date">06/12/2026</p></header>
 <p class="page-label">Page 9</p>
-<p>Drumholm (Ballintra) <a href="https://www.parishpress.net/wp-content/uploads/parish-bulletins/donegal/raphoe/drumholm-parish/bulletin.pdf?t=1782303743" target="_blank" rel="noopener noreferrer">https://www.parishpress.net/wp-content/uploads/parish-bulletins/donegal/raphoe/drumholm-parish/bulletin.pdf?t=1782303743</a></p>
-<h3 class="b-head">2nd SUNDAY in ADVENT</h3>
-<p>ST BRIDGET&#x27;S CHURCH Drumholm Parish, Ballintra Fr Adrian Gavigan. <a href="tel:+353749734642" style="color:#1d4ed8;font-weight:600;">074 97 34642</a> or <a href="tel:+353876984508" style="color:#1d4ed8;font-weight:600;">087 6984508</a></p>
+<p>Drumholm (Ballintra) <a href="https://www.parishpress.wp-content/uploads/parish-bulletins/donegal/raphoe/drumholm-parish/bulletin.pdf?t=1782303743" target="_blank" rel="noopener noreferrer">https://www.parishpress.wp-content/uploads/parish-bulletins/donegal/raphoe/drumholm-parish/bulletin.pdf?t=1782303743</a></p>
+<h3 class="b-head">2nd SUNDAY in ADVENT.</h3>
+<p>ST BRIDGET&#x27;S CHURCH</p>
+<p>Drumholm Parish, Ballintra Fr Adrian Gavigan. <a href="tel:+353749734642" style="color:#1d4ed8;font-weight:600;">074 97 34642</a> or <a href="tel:+353876984508" style="color:#1d4ed8;font-weight:600;">087 6984508</a></p>
 <h4 class="b-sub">EMAIL</h4>
-<p><a href="mailto:drumholmparish@gmail.com" target="_blank" rel="noopener noreferrer">drumholmparish@gmail.com</a> FACEBOOK; DRUMHOLM RC PARISH. ST VINCENT DE PAUL; <a href="tel:+353873433409" style="color:#1d4ed8;font-weight:600;">087 3433409</a></p>
-<h4 class="b-sub">WE PRAY FOR OUR DEAD</h4>
-<p>We Pray for all our Dead, and for all those whose anniversaries occurs around this time</p>
-<h3 class="b-head">REST IN PEACE</h3>
-<p>SIGNED MASS CARDS. Signed Mass Cards / Bouquets will be available now at the Sacristy and Parochial House.</p>
-<p>Stipend €10. MASS INTENTIONS; From now on only three Anniversary Masses will be offered on Saturday &amp; Sunday Masses.</p>
-<p>Please book your Masses early.</p>
-<h4 class="b-sub">PARISH COLLECTIONS</h4>
-<p>A big thank you to everyone who continues to support the parish.</p>
-<p>Contributions can be made in the normal way or they can be made electronically: Bank: Bank Ireland, Donegal.</p>
-<p>Acc name: Drumholm RC Parish; Account No: 27936239; IBAN: IE50BOFI90483527936239. BIC: BOFII E2D If electronic payments please include your name and the envelope number.</p>
-<p>Collection - €1,355.00</p>
-<h4 class="b-sub">MASS TIMES</h4>
-<p>6.30pm</p>
+<p><a href="mailto:drumholmparish@gmail.com" target="_blank" rel="noopener noreferrer">drumholmparish@gmail.com</a> FACEBOOK; DRUMHOLM RC PARISH. ST VINCENT DE PAUL; <a href="tel:+353873433409" style="color:#1d4ed8;font-weight:600;">087 3433409</a> 6.30pm</p>
 <p>SATURDAY 5TH DECEMBER. JOEY GALLAGHER MARGARET McGEE 11.00am.</p>
 <p>SUNDAY 6TH DECEMBER. ANNIE, TONY, PATRICIA &amp; SR CATHERINE GIBSON. SARAH PATTON. CHARLES MANGAN. 07.00pm.</p>
-<p>MONDAY 7TH DECEMBER. Vigil - IMMACULATE CONCEPTION 10.00am.</p>
-<p>TUESDAY 8TH DECEMBER. MASS - IMMACULATE CONCEPTION 10.00am.</p>
+<p>MONDAY 7TH DECEMBER. Vigil - IMMACUCATE CONCEPTION 10.00am.</p>
+<p>TUESDAY 8TH DECEMBER. MASS - IMMACUTATE CONCEPTION 10.00am.</p>
 <p>WEDNESDAY 9TH DECEMBER. MASS &amp; ADORATION.</p>
 <p>THURSDAY 10th DECEMBER. NO MASS. 10.00am.</p>
-<p>FRIDAY 11TH DECEMBER. MASS. 06.30pm</p>
+<p>FRIDAY 11th DECEMBER. MASS. 06.30pm</p>
 <p>SATURDAY 12TH DECEMBER. MARY, MICHAEL, JOHN McGARRIGLE BENNY McGUINNESS. MARY-BRIDGET, JOHN, JAMES, MARGARET CUNNINGHAM, ENA &amp; JOHN UNDERWOOD, ANNE SHEPARD NEE CUNNINGHAM. 11.00am</p>
-<p>SUNDAY 13th DECEMBER. HUGHIE Snr, HUGHIE Jnr &amp; ROSEANNE LAPPIN. DECEASED MEMBERS OF MCGONIGLE FAMILY.</p>
-<hr>
-<p>CLG NAOMH BRÍD WEEKLY NEWS. LOTTO RESULTS. 30/11/26, This week&#x27;s numbers are 02, 06, 10, 19, 23, There were no winners of this week&#x27;s jackpot. €1,550. Next week&#x27;s jackpot is now €1,600. Lucky dip winners of €25 - Mary O&#x27;Donnell, Ann Mullin, Thomas Walls, Sheila Fawcett, Thanks for all your support with this week&#x27;s draw, Tickets are on sale online through Clubzap or in the Post Office, Cassidy&#x27;s Shop, Kee&#x27;s Shop.</p>
+<p>SUNDAY 13th DECEMBER. HUGHIE Snr, HUGHIE Jnr &amp; ROSEANNE LAPPIN. DECEASED MEMBERS OF MCGONIGLE FAMILY. WE PRAY FOR OUR DEAD, We Pray for all our dead, and for all those whose anniversaries occurs around this time REST IN PEACE. SIGNED MASS CARDS. Signed Mass Cards / Bouquets will be available now at the Sacristy and Parochial House.</p>
+<p>Stipend €10. MASS INTENTIONS; From now on only three Anniversary Masses will be offered on Saturday &amp; Sunday Masses.</p>
+<p>Please book your Masses early. PARISH COLLECTIONS A big thank you to everyone who continues to support the parish.</p>
+<p>Contributions can be made in the normal way or they can be made electronically: Bank: Bank Ireland, Donegal.</p>
+<p>Acc name: Drumholm RC Parish; Account No: 27936239; IBAN: IE50BOFI90483527936239. BIC: BOFII E2D If electronic payments please include your name and the envelope number.</p>
+<p>Collection - €1,355.00 CLG NAOMH BRÍD WEEKLY NEWS. LOTTO RESULTS. 30/11/26, This week&#x27;s numbers are 02, 06, 10, 19, 23, There were no winners of this week&#x27;s jackpot. €1,550, Next week&#x27;s jackpot is now €1,600, Lucky dip winners of €25- Mary O&#x27;Donnell, Ann Mullin, Thomas Walls, Sheila Fawcett, Thanks for all your support with this week&#x27;s draw, Tickets are on sale online through Clupzap or in the Post Office, Cassidy&#x27;s Shop, Kee&#x27;s Shop.</p>
 <p>Next draw will take place on</p>
 <p>Monday 8:30pm in THE SEVEN ARCHES. ST BRIDGET&#x27;S COMMUNITY CENTRE - A MAGICAL SANTA EXPERIENCE Will take place on</p>
 <p>Sunday 6th Dec 2026 between 3.00pm-5.00pm. Activites will include Wishing Tree, Make Reindeer Food, Decorate Gingerbread Men, Jot Chocolate, Write your Santa Letter.</p>
@@ -1086,8 +1074,7 @@
 <p>Spiritual Director Fr James Gillespie. Group leader Nuala Slevin.</p>
 <p>For further information please contact Patricia on <a href="tel:+353872850862" style="color:#1d4ed8;font-weight:600;">087 2850862</a> .&quot; LOUGH DERG. The Lough Derg Christmas Mass Bouquet Card is an ideal gift for family and friends.</p>
 <p>Mgr Joe will offer the 10:30am Mass on Christmas Morning for the intentions of all who gave and received a Lough Derg Christmas Mass Bouquet.</p>
-<p>The Special Mass will be live streamed on <a href="https://www.churchservices.tv/pettigoLAGHEY/BALLINTRASENIORCITIZENCHRISTMASPARTY" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/pettigoLAGHEY/BALLINTRASENIORCITIZENCHRISTMASPARTY</a>. Will take place in The Sandhouse Hotel, Rossnowlagh,</p>
-<p>Thu 10th Dec, Starting at 1.30pm, €20.00 per person, Call Margaret on <a href="tel:+353871184117" style="color:#1d4ed8;font-weight:600;">0871184117</a> or <a href="tel:+353749722325" style="color:#1d4ed8;font-weight:600;">0749722325</a> to book your place.</p>
+<p>The Special Mass will be live streamed on <a href="https://www.churchservices.tv/pettigoLAGHEY/BALLINTRASENIORCITIZENCHRISTMASPARTY" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/pettigoLAGHEY/BALLINTRASENIORCITIZENCHRISTMASPARTY</a>. Will take place in The Sandhouse Hotel, Rossnowlagh, Thur 10th Dec, Starting at 1.30pm, €20.00 per person, Call Margaret on <a href="tel:+353871184117" style="color:#1d4ed8;font-weight:600;">0871184117</a> or <a href="tel:+353749722325" style="color:#1d4ed8;font-weight:600;">0749722325</a> to book your place.</p>
 <p>SEE POSTER IN ADDITIONAL NEWS. LIGHT IN THE DARK. Experience the hope of Advent on</p>
 <p>Saturday 5th December in St Eunan&#x27;s Cathedral Letterkenny from 8-10pm with Eucharistic Adoration, Confession, music and quiet reflection.</p>
 <p>All Welcome. SEE POSTER IN ADDITIONAL NEWS. CHURCH ENVELOPES FOR 2027. The Church Envelopes for 2027 are at the back of the Church.</p>
@@ -1098,18 +1085,18 @@
 <p>SEE POSTER IN ADDITIONAL NEWS. HELP MARY&#x27;S MEALS FEED A CHILD THIS CHRISTMAS: Mary&#x27;s Meals provides life-changing school meals to more than 3 million children living in some of the world&#x27;s poorest communities.</p>
 <p>The promise of a good meal brings hungry children into the classroom, where they can gain an education and better opportunities for the future.</p>
 <p>It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
-<p>We are delighted to shafe that each donation will have double the impact with Our Double the Love campaign.</p>
+<p>We are delighted to shafe that each donation will have double the impact with our Double the Love campaign.</p>
 <p>Thanks to the generosity of the Tom Cunningham Trust, donations will be doubled until 11th January 2027 or until the matched funding pot has reached its limit.</p>
 <p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every donation is greatly appreciated.</p>
-<p>Thank you DONEGAL CREDIT UNION, Is a Non-for-Profit organisation and gives back to the communities they serve!</p>
+<p>Thank you DONEGAL CREDIT UNION, IS a Non-for-Profit organisation and gives back to the communities they serve!</p>
 <p>This year, the Credit Union will be donating a once off donation of £1000 to each local primary school as part of the new School Wellbeing Fund initiative, the purpose of providing Sensory Supports that promote student well-being.</p>
 <p>We extend a warm welcome to all members to our AGM: December 10th @7.30pm in the Abbey Hotel and Member Appreciation Evening December 16th @6pm in the Bosco Centre, where we will have Mr &amp; Mrs Claus, entertainment and refreshments - hope to see you there!</p>
 <p>CURSILLO. There will be an Ultreya in Donegal Town on Wednesday the 9th Dec - 7:30pm in the Church of Ireland hall (opposite castle).</p>
 <p>All Cursillo members welcome PRAYER Suitable for the 2nd SUNDAY in ADVENT. God of power and mercy, open our hearts in welcome as we light this second candle of peace.</p>
 <p>Clear a straight path in the wilderness of our busy lives, and remove everything that hinders us from receiving your Son with joy, so that we may become instruments of your peace in our homes and world.</p>
-<p>We ask this through Christ our Lord. Amen.</p>
+<p>We ask this through Christ Our Lord. Amen.</p>
 <hr></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1118,15 +1105,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="gartan/termon (kilmacrenan)"><a class="parish-link" href="drive-1kna8f6t54.html" target="_blank" rel="noopener noreferrer">Gartan/Termon (Kilmacrenan)</a></li><li class="parish-item" data-name="glencolmcille (carrick &amp; meenaneary)"><a class="parish-link" href="glencolmcille.html" target="_blank" rel="noopener noreferrer">Glencolmcille (Carrick &amp; Meenaneary)</a></li><li class="parish-item" data-name="glenfin"><a class="parish-link" href="glenfin-parish.html" target="_blank" rel="noopener noreferrer">Glenfin</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford kilkeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford Kilkeel</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already

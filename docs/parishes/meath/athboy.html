@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg/1280px-Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath newsletters</a>
       <p class="diocese-label">MEATH</p>
       <h1>Athboy Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Athboy.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Athboy — 06/12/2026. Part of the Meath Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="athboy.pdf" download="athboy.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Athboy — 06/12/2026. Also in the Meath Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="athboy.pdf" download="athboy.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="athboy.pdf" title="Athboy bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1024,28 +1055,23 @@
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:athboyensis@gmail.com" target="_blank" rel="noopener noreferrer">athboyensis@gmail.com</a></p>
 <h3 class="b-head">Parish Office</h3>
-<p>hours: Thursday &amp; Friday 9am-1pm &amp; 2-[illegible]</p>
+<p>hours: Thursday &amp; Friday 9am-1pm &amp; 2-.</p>
 <h3 class="b-head">MASS TIMES</h3>
-<p>this week:</p>
-<p>Sunday: 9am Rathmore 10.15am Rathcairn 11.30am Athboy Monday 8am Tuesday 10am &amp; 7.30pm Wed, Thursday &amp;</p>
+<p>this week: Sunday: 9am Rathmore 10.15am Rathcairn 11.30am Athboy Monday 8am Tuesday 10am &amp; 7.30pm Wed, Thursday &amp;</p>
 <p>Friday 9.30am Saturday 10am, Vigil 6.15pm Confessions:</p>
-<p>Saturday 5.45pm</p>
-<p>MASS INTENTIONS this week:</p>
-<p>Saturday Vigil 6.15pm: Eugene &amp; Lily Sheridan dec family, Frank &amp; Hanna Dalton, son Billy, Kathleen &amp; Johannah, Jean &amp; Paddy, John Bailey Sunday 9am: Tom Farrell, Richard &amp; Lily Knowles, dec family 11.30am: John Tuite MM, Dolores O&#x27;Shea, Jimmy &amp; Maureen Magee</p>
+<p>Saturday 5.45pm MASS INTENTIONS this week: Saturday Vigil 6.15pm: Eugene &amp; Lily Sheridan dec family, Frank &amp; Hanna Dalton, son Billy, Kathleen &amp; Johannah, Jean &amp; Paddy, John Bailey Sunday 9am: Tom Farrell, Richard &amp; Lily Knowles, dec family 11.30am: John Tuite MM, Dolores O&#x27;Shea, Jimmy &amp; Maureen Magee</p>
 <p>Tue 7.30pm: Baby Colm MacNamara, Florence &amp; Tony, Paul &amp; Maria Leahy</p>
-<p>Sat 10 Dan &amp; Maureen Prendergast</p>
-<h4 class="b-sub">Next Saturday Vigil 6.15pm:</h4>
-<p>Dominic &amp; May Brady, Tommy &amp; Flora Mahon, dec family, Mary Fagan</p>
-<h4 class="b-sub">Next Sunday 9am:</h4>
-<p>Nancy Garry 10.15 Muintir Chulainn, Flood &amp; MacDonncha 11.30am: Andrew Warren, Agnes Smith, John O&#x27;Donnell, grandson John Baptisms:</p>
+<p>Sat 10 Dan &amp; Maureen Prendergast Next Saturday Vigil 6.15pm: Dominic &amp; May Brady, Tommy &amp; Flora Mahon, dec family, Mary Fagan Next Sunday 9am: Nancy Garry 10.15 Muintir Chulainn, Flood &amp; MacDonncha 11.30am: Andrew Warren, Agnes Smith, John O&#x27;Donnell, grandson John Baptisms:</p>
 <p>contact Parish Office</p>
 <p>Offertory Collection</p>
-<p>Sunday 29th November Athboy €990 Rathmore €220 Rathcairn €175 (Thank You!)</p>
+<p>Sunday 29th November Athboy €990 (Thank You!) Rathmore €220 Rathcairn €175</p>
 <p>RIP</p>
-<p>Hugh Lynagh, Church View Brendan O&#x27;Sullivan, Croydon, London</p>
-<p>Sunday 6th December 2026 Immaculate Conception of the Blessed Virgin Mary:</p>
+<p>Hugh Lynagh, Church View Brendan O&#x27;Sullivan, Croydon, London SECOND SUNDAY OF ADVENT</p>
+<p>Sunday 6th December 2026</p>
+<p>Immaculate Conception of the Blessed Virgin Mary:</p>
 <p>Tuesday 8th December, a holy day of obligation.</p>
-<p>We celebrate Mary who, &quot;from the first instant of her existence in the womb of her mother Anne, was&#x27;by a singular grace and privilege of Almighty God, preserved free from original sin.&#x27;&quot; Mass on Tuesday at 10am &amp; 7.30pm An Evening of Seasonal Music in Athboy Church, on</p>
+<p>We celebrate Mary who, from the first instant of her existence in the womb of her mother Anne, was &quot;by a singular grace and privilege of Almighty God, preserved free from original sin.</p>
+<p>Mass on Tuesday at 10am &amp; 7.30pm An Evening of Seasonal Music in Athboy Church, on</p>
 <p>Friday 11th December, at 7.30pm, featuring Credo Vocal Ensemble, O&#x27;Growney NS Choir &amp; Trim Brass Band.</p>
 <p>Tickets €10 on sale after Mass and also available in the Darnley Lodge.</p>
 <p>Christmas Bingo &amp; Raffle: in aid of parish funds</p>
@@ -1056,13 +1082,14 @@
 <p>Tax Reclaim Forms: thank you to all who have returned their forms, if you received a form and are eligible, we would be grateful if you could sign and return it.</p>
 <p>Thank you to our parishioners who contribute to parish funds online and to those who have made annual donations recently.</p>
 <p>You can donate via online banking and set up direct debit to: Bank of Ireland, Trim IBAN IE09 BOFI 9031 9728 6021 85</p>
-<p>BOFIIE2D Payee Athboy Church *(Please include your name in Message to Payee)* Congratulations to Athboy Christmas Lights Committee on their lights and Crib. *&quot;This is the true meaning of Christmas, for which we are preparing: a night of silence and anticipation, of tenderness and simplicity.</p>
+<p>BIC BOFIIE2D Payee Athboy Church (Please include your name in Message to Payee) Congratulations to Athboy Christmas Lights Committee on their lights and Crib. &quot;This is the true meaning of Christmas, for which we are preparing: a night of silence and anticipation, of tenderness and simplicity.</p>
 <p>It recalls the night when God became man — an event that took place more than two thousand years by grace he remains alive and present today within us, calling us to pause, lower our defences, and find rest in the Father&#x27;s arms. Grasping this mystery, however, requires practice and patience, because the Lord — respectful of our freedom — does not shout or break down doors, but knocks (cf.</p>
-<p>Rev 3:20), tirelessly whispering words of truth and love to us (cf. 1 Kings 19:11–13).</p>
+<p>Rev 3:20), tirelessly whispering words of truth and love to us (cf. 1 Kings 19:11-13).</p>
 <p>To be watchful means training ourselves to hear his voice and welcome his presence.</p>
-<p>We can all do this through prayer, participation in the Eucharist, Confession, listening to the word of God and works of charity.&quot;* Pope Leo XIV</p>
+<p>We can all do this through prayer, participation in the Eucharist, Confession, listening to the word of God and works of charity.</p>
+<p>Pope Leo XIV</p>
 <hr></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1071,15 +1098,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballivor"><a class="parish-link" href="ballivor.html" target="_blank" rel="noopener noreferrer">Ballivor</a></li><li class="parish-item" data-name="beauparc"><a class="parish-link" href="beauparc.html" target="_blank" rel="noopener noreferrer">Beauparc</a></li><li class="parish-item" data-name="bohermeen"><a class="parish-link" href="bohermeen.html" target="_blank" rel="noopener noreferrer">Bohermeen</a></li><li class="parish-item" data-name="castlepollard"><a class="parish-link" href="castlepollard.html" target="_blank" rel="noopener noreferrer">Castlepollard</a></li><li class="parish-item" data-name="castletown-geoghegan"><a class="parish-link" href="castletowngeoghegan.html" target="_blank" rel="noopener noreferrer">Castletown-Geoghegan</a></li><li class="parish-item" data-name="clara"><a class="parish-link" href="clara.html" target="_blank" rel="noopener noreferrer">Clara</a></li><li class="parish-item" data-name="clonmellon"><a class="parish-link" href="clonmellon.html" target="_blank" rel="noopener noreferrer">Clonmellon</a></li><li class="parish-item" data-name="curraha"><a class="parish-link" href="curraha.html" target="_blank" rel="noopener noreferrer">Curraha</a></li><li class="parish-item" data-name="donore"><a class="parish-link" href="donore.html" target="_blank" rel="noopener noreferrer">Donore</a></li><li class="parish-item" data-name="drogheda (st mary&#x27;s)"><a class="parish-link" href="stmarysdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda (St Mary&#x27;s)</a></li><li class="parish-item" data-name="duleek"><a class="parish-link" href="duleek.html" target="_blank" rel="noopener noreferrer">Duleek</a></li><li class="parish-item" data-name="dunboyne &amp; kilbride"><a class="parish-link" href="dunboyne.html" target="_blank" rel="noopener noreferrer">Dunboyne &amp; Kilbride</a></li><li class="parish-item" data-name="dunshaughlin &amp; culmullen"><a class="parish-link" href="dunshaughlin.html" target="_blank" rel="noopener noreferrer">Dunshaughlin &amp; Culmullen</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstown.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kells"><a class="parish-link" href="kells.html" target="_blank" rel="noopener noreferrer">Kells</a></li><li class="parish-item" data-name="kilbeggan"><a class="parish-link" href="kilbeggan.html" target="_blank" rel="noopener noreferrer">Kilbeggan</a></li><li class="parish-item" data-name="kilcloon"><a class="parish-link" href="kilcloon.html" target="_blank" rel="noopener noreferrer">Kilcloon</a></li><li class="parish-item" data-name="killina"><a class="parish-link" href="killina.html" target="_blank" rel="noopener noreferrer">Killina</a></li><li class="parish-item" data-name="kingscourt-corlea-muff"><a class="parish-link" href="kingscourt.html" target="_blank" rel="noopener noreferrer">Kingscourt-Corlea-Muff</a></li><li class="parish-item" data-name="moynalvey"><a class="parish-link" href="moynalvey.html" target="_blank" rel="noopener noreferrer">Moynalvey</a></li><li class="parish-item" data-name="mullingar (cathedral of christ the king)"><a class="parish-link" href="mullingar.html" target="_blank" rel="noopener noreferrer">Mullingar (Cathedral of Christ the King)</a></li><li class="parish-item" data-name="navan (st mary&#x27;s)"><a class="parish-link" href="navan.html" target="_blank" rel="noopener noreferrer">Navan (St Mary&#x27;s)</a></li><li class="parish-item" data-name="rathmolyon"><a class="parish-link" href="rathmolyon.html" target="_blank" rel="noopener noreferrer">Rathmolyon</a></li><li class="parish-item" data-name="trim &amp; boardsmill"><a class="parish-link" href="trim.html" target="_blank" rel="noopener noreferrer">Trim &amp; Boardsmill</a></li><li class="parish-item" data-name="tullamore - durrow"><a class="parish-link" href="tullamore.html" target="_blank" rel="noopener noreferrer">Tullamore - Durrow</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1630,6 +1649,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of Christ the King, Mullingar — Photo: Scaramanga731 / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

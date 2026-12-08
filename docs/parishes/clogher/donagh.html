@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/St_Macartans_Cathedral_Monaghan_Ireland.jpg/1280px-St_Macartans_Cathedral_Monaghan_Ireland.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher newsletters</a>
       <p class="diocese-label">CLOGHER</p>
       <h1>Donagh Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Donagh.</p>
       
-      <p class="meta">Bulletin for Donagh. Part of the Clogher Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="donagh.pdf" download="donagh.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Donagh. Also in the Clogher Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="donagh.pdf" download="donagh.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="donagh.pdf" title="Donagh bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1018,7 +1049,7 @@
 <h3 class="b-head">Parish News</h3>
 <p>“Pray, hope, and don’t worry.” – Padre Pio</p>
 <p>DONAGH PARISH</p>
-<p>6th December 2 0 2 6 We pray for Jim Harvey, Sougher Mena Connolly, Roslea. Eugene McCarney, Wexford, formerly Eskra. May they rest in peace</p>
+<p>6th December 2026 We pray for Jim Harvey, Sougher Mena Connolly, Roslea. Fr. Eugene McCarney, Wexford, formerly Eskra. May they rest in peace</p>
 <p>We Pray For All Our</p>
 <h3 class="b-head">Recently Deceased</h3>
 <p>If you would prefer to donate</p>
@@ -1029,71 +1060,77 @@
 <p>support</p>
 <p>Anniversary Masses 5th –</p>
 <p>13th Dec</p>
-<p>Saturday 5th Dec St Mary’s 6 .3 0 pm Vigil Month’s Memory: Mary Connolly (Nee O’ Hanlon), Ardbanagher</p>
-<p>Sunday 6th Dec St Patrick’s 1 1 a m Mass</p>
-<p>Monday 7th Nov Donagh Ora tory 1 0 a m Mass</p>
-<p>Monday 7th Dec St Mary’s 6 .3 0 pm Vigil – The Immaculate Conception</p>
-<p>Tuesday 8th Dec St Mary’s 1 0 a m The Immaculate Conception</p>
-<p>Tuesday 8th Donagh Ora tory</p>
-<p>Donagh</p>
+<p>Saturday 5th Dec St Mary’s 6.30pm Vigil Month’s Memory: Mary Connolly (Nee O’Hanlon), Ardbanagher</p>
+<p>Sunday 6th Dec St Patrick’s 11am Mass</p>
+<p>Monday 7th Nov Donagh Oratory 10am Mass</p>
+<p>Monday 7th Dec St Mary’s 6.30pm Vigil – The Immaculate Conception</p>
+<p>Tuesday 8th Dec St Mary’s 10am The Immaculate Conception</p>
+<p>Tuesday 8th Dec Donagh Oratory Donagh <a href="https://donaghparish.com/" target="_blank" rel="noopener noreferrer">https://donaghparish.com/</a></p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>To down load a standing or der form click here Clogher don Óige will host an Advent Taizé A round the Cross on</p>
-<p>Sunday 6th December at 6 pm in St. Jose ph’s Church, Park Street, Monaghan.</p>
-<p>Everyone is welcome. Weekly offertory envelopes 2027 2 0 2 7 envelopes will soon be delivered to you.</p>
+<p>To download a standing order form click here</p>
+<p>Clogher don Óige</p>
+<p>Clogher don Óige will host an Advent Taizé Around the Cross on</p>
+<p>Sunday 6th December at 6pm in St. Joseph’s Church, Park Street, Monaghan. Everyone is welcome.</p>
+<p>Weekly offertory</p>
+<p>envelopes 2027</p>
+<p>2027 envelopes will soon be delivered to you.</p>
 <p>We wish to acknowledge the commitment and hard work of our envelope distributors who ensure that everyone receives their new box each year.</p>
-<p>This is vital work and unde rpins the nancial running of the parish from year to year.</p>
+<p>This is vital work and underpins the financial running of the parish from year to year.</p>
 <p>Note: If you contribute via standing order, you will still receive a box of envelopes.</p>
 <p>This is to give you a tangible link and also to give you your new envelope number, which changes every year.</p>
 <p>You do not need to make any changes to your standing order.</p>
 <p>Contributions will continue as normal. Thank you.</p>
-<p>St. Vincent De Paul Collection: 5th &amp; 6th December.</p>
-<p>Please support the SVd Pcollection by donating what you can.</p>
-<p>You can (1 2 – 1 pm) Hour of Grace</p>
-<p>Tuesday 8th Dec Donagh Oratory (5 pm – 8 pm)</p>
+<p>St. Vincent De Paul</p>
+<p>Collection: 5th &amp; 6th</p>
+<p>December. Please support the SVd Pcollection by donating what you can. You can (12 – 1pm) Hour of Grace</p>
+<p>Tuesday 8th Dec Donagh Oratory (5pm – 8pm)</p>
 <h3 class="b-head">Eucharistic Adoration</h3>
-<p>Wednesday 9th Dec St Mary’s 1 0 am Mass</p>
-<p>Thursday 10th Dec St Mary’s 1 0 am Mass</p>
-<p>Friday 11th Dec St Patrick’s 7 .3 0 pm A nniv: James &amp; Molly Tre anor, Toney silloga.</p>
-<p>A nniv: Daniel O’Neill, Sruth an Mhuilinn.</p>
-<p>Also Phine, Kevin &amp; Stephen O’Neill. A nniv: Kathleen &amp; Jason McGove rn, Knocknagrave</p>
-<p>Saturday 12th Dec St Mary’s 6 .3 0 pm Vigil A nniv: Moira Brumitt, Balliode Also James, Mary &amp; Francis Jose ph Boylan. A nniv: Mick O’Neill, Sillis</p>
-<p>Sunday 13th Dec St Patrick’s 11 am Mass Eucharistic ministers: St. Mary’s Glenn an: 12th May McGlade, Bernie Lavery St. Patrick Corr in: 13th Eamon McKernan, Niall Kelly</p>
+<p>Wednesday 9th Dec St Mary’s 10am Mass</p>
+<p>Thursday 10th Dec St Mary’s 10am Mass</p>
+<p>Friday 11th Dec St Patrick’s 7.30pm Anniv: James &amp; Molly Treanor, Toneysilloga.</p>
+<p>Anniv: Daniel O’Neill, Sruth an Mhuilinn.</p>
+<p>Also Phine, Kevin &amp; Stephen O’Neill. Anniv: Kathleen &amp; Jason McGovern, Knocknagrave</p>
+<p>Saturday 12th Dec St Mary’s 6.30pm Vigil Anniv: Moira Brumitt, Balliode Also James, Mary &amp; Francis Joseph Boylan. Anniv: Mick O’Neill, Sillis</p>
+<p>Sunday 13th Dec St Patrick’s 11am Mass</p>
+<p>Eucharistic ministers:</p>
+<p>St. Mary’s Glennan: 12th Dec May McGlade, Bernie Lavery St. Patrick’s, Corracrin: 13th Dec Eamon McKernan, Niall Kelly</p>
 <hr>
 <p class="page-label">Page 3</p>
-<p>also drop your donation in to Parish Office in an env elope marked St. Vincent De Paul. All funds raised locally will help those in our community. Thank you.</p>
+<p>also drop your donation in to Parish Office in an envelope marked St. Vincent De Paul. All funds raised locally will help those in our community. Thank you.</p>
 <p>Christmas Confessions:</p>
-<p>Tuesday 15th Dec from 7 pm – 8 pm in Donagh Oratory</p>
-<p>Tuesday 22nd Dec from 7 pm – 8 pm in Donagh Oratory</p>
+<p>Tuesday 15th Dec from 7pm – 8pm in Donagh Oratory</p>
+<p>Tuesday 22nd Dec from 7pm – 8pm in Donagh Oratory</p>
 <p>Emyvale Leisure Centre</p>
 <p>Christmas Dinner</p>
-<p>We are inviting interested people to join us from 1 pm – 3 pm on Christmas Day in the main hall of Emyvale Leisure Centre.</p>
+<p>We are inviting interested people to join us from 1pm – 3pm on Christmas Day in the main hall of Emyvale Leisure Centre.</p>
 <p>You will enjoy a warm welcome, good company, a festive atmosphere and a Christmas Dinner.</p>
-<p>To ensure a place at this event, please call 1 of the following: Vida Hair Salon on 0 8 7 4 1 0 2 2 2 5 Norah Ryan on 0 8 6 3 4 8 9 6 6 1 Donagh Parish Office 8 7 2 2 1 before</p>
-<p>Friday 11th December.</p>
+<p>To ensure a place at this event, please call 1 of the following: Vida Hair Salon on <a href="tel:+353874102225" style="color:#1d4ed8;font-weight:600;">087 410 2225</a></p>
+<p>Norah Ryan on <a href="tel:+353863489661" style="color:#1d4ed8;font-weight:600;">086 348 9661</a></p>
+<p>Donagh Parish Office 87221 before Friday 11th December.</p>
 <p>Coláiste Bhríde</p>
-<p>Launch of Coláiste Bhríde Irish College Rannafast Gaeltacht book written by Brendan Ó Dufaigh in the Monaghan town Pastoral Centre on this coming Monday night, 7th December at 8 pm – by Gearóidin Bhreathnach, Rann na Feirste</p>
+<p>Launch of Coláiste Bhríde Irish College Rannafast Gaeltacht book written by Brendan Ó Dufaigh in the Monaghan town Pastoral Centre on this coming Monday night, 7th December at 8pm – by Gearóidin Bhreathnach, Rann na Feirste</p>
 <p>St. Dympna’s Church</p>
 <p>Tydavnet</p>
 <p>Centenary Celebrations:</p>
-<p>Celebrating 1 0 0 Years of Faith, Community and Tradition</p>
-<p>Friday 11th December at 7 .3 0 pm in St. Dympna’s – Christmas Carol Serv by refreshments and the Launch of the special commemorative Book ‘ Tigh Damhnata’ .</p>
-<p>Sunday 13th December at 1 0 am – Centenary Concelebrated Mass with Monsignor Shane McCaughey. Followed by refreshments in the Centre. Everyone welcome.</p>
+<p>Celebrating 100 Years of Faith, Community and Tradition</p>
+<p>Friday 11th December at 7.30pm in St. Dympna’s – Christmas Carol Service, followed by refreshments and the Launch of the special commemorative Book ‘Tigh Damhnata’.</p>
+<p>Sunday 13th December at 10am – Centenary Concelebrated Mass with Monsignor Shane McCaughey. Followed by refreshments in the Centre. Everyone welcome.</p>
 <p>Clogher don Óige –</p>
 <p>Christmas Cards. Thank you to everyone who supported our sale last weekend.</p>
-<p>All proceeds will support the work of Clogher donÓige, helping to prov ide opportunities for young people to grow in faith.</p>
-<p>There are still some packs available to purchase at the Parish Office priced at € 5 per pack of 6 . Thank you.</p>
+<p>All proceeds will support the work of Clogher don Óige, helping to provide opportunities for young people to grow in faith.</p>
+<p>There are still some packs available to purchase at the Parish Office priced at €5 per pack of 6. Thank you.</p>
 <p>Mary’s Meals Feed A Child</p>
 <p>This Christmas:</p>
-<p>Mary’s Meals prov ides life-changing school meals to more than 3 million children living in some of the w orld’s poorest communities.</p>
+<p>Mary’s Meals provides life-changing school meals to more than 3 million children living in some of the world’s poorest communities.</p>
 <p>The promise of a good meal brings hungry children into the classroom, where they can gain an education and better opportunities for the future.</p>
-<p>It costs just € 2 2 to feed a</p>
+<p>It costs just €22 to feed a</p>
 <hr>
 <p class="page-label">Page 4</p>
-<p>caint, comhrá, amhráin agus sólaistí. Beidh fáilte romhat. child with Mary’s Meals everyday for a school year.</p>
+<p>caint, comhrá, amhráin agus sólaistí. Beidh fáilte romhat. child with Mary’s Meals every day for a school year.</p>
 <p>We are delighted to share that each donation will help.</p>
-<p>To donate, go to www .mary smeals.ie or phone 0 1 8 5 3 5 1 6 3 . Copy - Plus.co.uk</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Copyright - SM Gdesign Plus.co.uk</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1102,15 +1139,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="castleblayney (muckno, includes clontibret)"><a class="parish-link" href="castleblayney.html" target="_blank" rel="noopener noreferrer">Castleblayney (Muckno, includes Clontibret)</a></li><li class="parish-item" data-name="clones"><a class="parish-link" href="clones.html" target="_blank" rel="noopener noreferrer">Clones</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="derrygonnelly (botha)"><a class="parish-link" href="derrygonnelly.html" target="_blank" rel="noopener noreferrer">Derrygonnelly (Botha)</a></li><li class="parish-item" data-name="donaghmoyne"><a class="parish-link" href="donaghmoyne.html" target="_blank" rel="noopener noreferrer">Donaghmoyne</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="fintona (donacavey)"><a class="parish-link" href="fintona.html" target="_blank" rel="noopener noreferrer">Fintona (Donacavey)</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="lisnaskea-maguiresbridge (aghalurcher)"><a class="parish-link" href="lisnaskeamaguiresbridge.html" target="_blank" rel="noopener noreferrer">Lisnaskea-Maguiresbridge (Aghalurcher)</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="newtownbutler (galloon)"><a class="parish-link" href="newtownbutler.html" target="_blank" rel="noopener noreferrer">Newtownbutler (Galloon)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li><li class="parish-item" data-name="tempo (pobal)"><a class="parish-link" href="tempo.html" target="_blank" rel="noopener noreferrer">Tempo (Pobal)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1661,6 +1690,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Macartan&#x27;s Cathedral, Monaghan — Photo: Whoisjohngalt / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

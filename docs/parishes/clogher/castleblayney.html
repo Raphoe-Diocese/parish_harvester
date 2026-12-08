@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/St_Macartans_Cathedral_Monaghan_Ireland.jpg/1280px-St_Macartans_Cathedral_Monaghan_Ireland.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher newsletters</a>
       <p class="diocese-label">CLOGHER</p>
       <h1>Castleblayney (Muckno, includes Clontibret) Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Castleblayney (Muckno, includes Clontibret).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Castleblayney (Muckno, includes Clontibret) — 06/12/2026. Part of the Clogher Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="castleblayney.pdf" download="castleblayney.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Castleblayney (Muckno, includes Clontibret) — 06/12/2026. Also in the Clogher Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="castleblayney.pdf" download="castleblayney.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="castleblayney.pdf" title="Castleblayney (Muckno, includes Clontibret) bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1018,15 +1049,18 @@
 <p>Parish Newsletter</p>
 <p>Clontibret &amp; Muckno Parishes</p>
 <p>Canon Adi Walshe PPFr Kevin Connolly CCFr Jeremiah Munyoki wa Kalekye CC Deacon Gary Carville</p>
-<p>Sunday 6 December 2026 Second Sunday of Advent Parish Oĸce Parish Centre, St Marys Church, Castleblayney.</p>
-<p>Eircode: A75 TY89 Parish Oĸce Hours: Mon—Fri: 10am –2pm</p>
+<p>Sunday 6 December 2026 Second Sunday of Advent</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Parish Centre, St Marys Church, Castleblayney. Eircode: A75 TY89</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Hours: Mon—Fri: 10am –2pm</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353429740027" style="color:#1d4ed8;font-weight:600;">042 9740027</a></p>
 <h4 class="b-sub">Email</h4>
-<p>mcparishoĸce@clogherparishes.ie Emergency Number / Sick Calls only: 083 09 72 683</p>
-<p>ReŇection for the Second Sunday of Advent In today&#x27;s Gospel, John the Baptist calls us to prepare the way of the Lord.</p>
+<p><a href="mailto:mcparishoffice@clogherparishes.ie" target="_blank" rel="noopener noreferrer">mcparishoffice@clogherparishes.ie</a> Emergency Number / Sick Calls only: 083 09 72 683</p>
+<p>Reflection for the Second Sunday of Advent In today&#x27;s Gospel, John the Baptist calls us to prepare the way of the Lord.</p>
 <p>His message reminds us that Advent is not just a time of waiting, but a time of pre- paring our hearts for Jesus.</p>
-<p>As we journey through the second week of Advent, we are invited to make room for Christ by leƫng go of anything that keeps us away from God.</p>
+<p>As we journey through the second week of Advent, we are invited to make room for Christ by letting go of anything that keeps us away from God.</p>
 <p>Through kind- ness, forgiveness, prayer and love, we can prepare a place for Jesus in our hearts and in the lives of others.</p>
 <p>Let us listen to John&#x27;s call and remember that even small acts of goodness can help make the way ready for the Lord.</p>
 <p>Prayer for the Second Sunday of Advent Heavenly Father, as we journey through this second week of Advent, help us prepare our hearts for the coming of Your Son, Jesus.</p>
@@ -1034,7 +1068,7 @@
 <p>May we always be ready to welcome Jesus into our lives.</p>
 <p>Amen. Feast Day: The Immaculate Conception of the Blessed Virgin Mary will be celebrated on</p>
 <p>Tuesday 8th December.</p>
-<p>Mass times are as follows: St. Mary’s Church, Castleblayney at 10am St. Mary’s Church, Clontibret at 7.30pm The Parish Oĸce is Closed</p>
+<p>Mass times are as follows: St. Mary’s Church, Castleblayney at 10am St. Mary’s Church, Clontibret at 7.30pm The Parish Office is Closed</p>
 <p>Tuesday 8th December Castleblayney / Muckno (Clontibret) <a href="http://www.mucknoparish.ie/" target="_blank" rel="noopener noreferrer">http://www.mucknoparish.ie/</a></p>
 <hr>
 <p class="page-label">Page 2</p>
@@ -1048,7 +1082,7 @@
 <h3 class="b-head">Confessions</h3>
 <p>1st Saturday of each month at 12noon in St Mary’s Church Castleblayney Adoration St. Michael’s:</p>
 <p>Wed 6-8pm St. Mary’s:</p>
-<p>Thurs 2.30-8pm Sick &amp; Housebound Please ring the oĸce to arrange a visitation.</p>
+<p>Thurs 2.30-8pm Sick &amp; Housebound Please ring the office to arrange a visitation.</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353429740632" style="color:#1d4ed8;font-weight:600;">042 9740632</a></p>
 <p>Sat 5th 6pm Vigil 1st Anniversary: Michael McHugh, Tullynacrunnett.</p>
@@ -1110,17 +1144,17 @@
 <p>John &amp; Margaret McQuaid, Tullyreaghan North.</p>
 <p>Sun 13h 10am All Saints Ned &amp; Mary Smyth, Willie Smyth, D.M Smyth Family, Tonnyscallon.</p>
 <p>D.M Hamilton Family, Tonnyscallon. Muckno Singers Carol Service: joined by St Marys Church Senior Choir; St Marys Church Folk Choir; St Patrick’s Oram Choir, Castleblayney Presbyterian Church Choir, Muckno Singers &amp; Special Guest Portadown Male Voice Choir on Wedneday 16th Dec in St Marys Church, Castle- blayney at 7pm. In aid of Muckno Parish Renovation Fund, Donations on the night.</p>
-<p>The Advent ReŇection continues this</p>
+<p>The Advent Reflection continues this</p>
 <p>Thursday 10th Dec at 7.30pm in the Parish Centre.</p>
-<p>All welcome Christmas Mass Bouquets are now available from the Parish Oĸce.</p>
-<p>Muckno Parish Draw: The Įrst two months of our new Parish Draws (Nov &amp; Dec) will take place Thursday, 10th December, upstairs in the Parish Centre.</p>
+<p>All welcome Christmas Mass Bouquets are now available from the Parish Office.</p>
+<p>Muckno Parish Draw: The first two months of our new Parish Draws (Nov &amp; Dec) will take place Thursday, 10th December, upstairs in the Parish Centre.</p>
 <p>Everyone is welcome to call in, watch the draw live, and enjoy a cuppa tea and a Mince Pie!</p>
-<p>The draw will also be available to view online via the parish webcam. Promoters: please ensure any outstanding tickets and money is returned to the oĸce by Tuesday lunchtime.</p>
+<p>The draw will also be available to view online via the parish webcam. Promoters: please ensure any outstanding tickets and money is returned to the office by Tuesday lunchtime.</p>
 <p>Thank you. Sacrament of Marriage: Congratulations to Erin McArdle &amp; Mark Kelly married in All Saints Church, Doohamlet last weekend and to Alanna Murtagh &amp; Jack McEntee married in St Marys Castleblayney last weekend also.</p>
 <hr>
 <p class="page-label">Page 4</p>
 <p>Deadline for the Community Notices is noon on Wednesdays. Email your notice to</p>
-<p>mcparishoĸce@clogherparishes.ie</p>
+<p><a href="mailto:mcparishoffice@clogherparishes.ie" target="_blank" rel="noopener noreferrer">mcparishoffice@clogherparishes.ie</a></p>
 <p>Rosary for the Protection of the Unborn &amp; for Ireland</p>
 <p>Sun 6th Dec at Our Lady&#x27;s Grotto, Drumillard Castleblayney at 2.30pm. All welcome. Please note change of venue. Knights of St Columbanus: meeting</p>
 <p>Tues 8th December in the Fr Pat McHugh meeting room at the back of the church next the gallery stairs.</p>
@@ -1142,7 +1176,7 @@
 <p>Clontibret Camogie Club wishes to thank everyone who sup- ported our very successful annual fundraisers, in so many ways, last Friday evening.</p>
 <p>Congratulations to all the prize win- ners! 3 Day Pilgrimage to San Giovanni Rotondo where St. Padre Pio spent most of his life.</p>
 <p>From the 11th- 14th of March 2027. Cost is €839 per person sharing.</p>
-<p>This includes Ňights, accom- modation and all meals.</p>
+<p>This includes flights, accom- modation and all meals.</p>
 <p>Contact <a href="tel:+353868455455" style="color:#1d4ed8;font-weight:600;">086 8455455</a></p>
 <p>St Stephen’s Day 5K Walk &amp; Vintage Run: from Toome Comm Centre in aid of MS on</p>
 <p>Fri 26th Dec at 12 Noon. Donations on the day, no registration or fee. Refreshments will be served For more info contact Mickey <a href="tel:+353876824192" style="color:#1d4ed8;font-weight:600;">087 682 4192</a></p>
@@ -1150,10 +1184,10 @@
 <p>Please call <a href="tel:+353429753412" style="color:#1d4ed8;font-weight:600;">042 9753412</a> for further information or to book your place on a class or course.</p>
 <p>Weekly Classes Walking Group &amp; A Cuppa – Monday 11am | €2 Enjoy some fresh air, gentle exercise and good company, fol- lowed by a cuppa!</p>
 <p>Monday Movers Dance Class – 7pm–8pm | €7 PAYG Get moving, have fun and enjoy dancing to songs you know and love.</p>
-<p>Exercise To Music – Tuesday 11am–12pm | €7 PAYG Keep active with this gentle, low-impact Įtness class.</p>
-<p>Yoga – Tuesday 2pm–3pm | €7PAYG Gentle yoga designed to improve strength, Ňexibility and relaxation.</p>
+<p>Exercise To Music – Tuesday 11am–12pm | €7 PAYG Keep active with this gentle, low-impact fitness class.</p>
+<p>Yoga – Tuesday 2pm–3pm | €7PAYG Gentle yoga designed to improve strength, flexibility and relaxation.</p>
 <p>All levels welcome. Health &amp; Wellbeing – Thursday 2pm–4pm | €7 PAYG Relax, move and recharge with gentle Tai Chi exercises and calming meditation Pilates –</p>
-<p>Thursday 7.30pm–8.30pm | €7 PAYG Build strength, improve posture and boost Ňexibility with Pilates.</p>
+<p>Thursday 7.30pm–8.30pm | €7 PAYG Build strength, improve posture and boost flexibility with Pilates.</p>
 <p>Suitable for all levels. Art Therapy 2nd Wednesday of Every Month – 9th December 2026 11.00 am – 12.30pm €10 per class with all materials and light refreshments included Enjoy a little time for yourself through art and creativity.</p>
 <p>Unwind, try new ideas and express yourself.</p>
 <p>No artistic experience is needed – just come along and enjoy!</p>
@@ -1165,7 +1199,7 @@
 <p>For more info, please con- tact: Caroline</p>
 <h4 class="b-sub">Email</h4>
 <p>Caroline. <a href="mailto:Maguire@alone.ie" target="_blank" rel="noopener noreferrer">Maguire@alone.ie</a> Phone: <a href="tel:+353834177119" style="color:#1d4ed8;font-weight:600;">083- 4177119</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
@@ -1174,15 +1208,7 @@
       <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="clones"><a class="parish-link" href="clones.html" target="_blank" rel="noopener noreferrer">Clones</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="derrygonnelly (botha)"><a class="parish-link" href="derrygonnelly.html" target="_blank" rel="noopener noreferrer">Derrygonnelly (Botha)</a></li><li class="parish-item" data-name="donagh"><a class="parish-link" href="donagh.html" target="_blank" rel="noopener noreferrer">Donagh</a></li><li class="parish-item" data-name="donaghmoyne"><a class="parish-link" href="donaghmoyne.html" target="_blank" rel="noopener noreferrer">Donaghmoyne</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="fintona (donacavey)"><a class="parish-link" href="fintona.html" target="_blank" rel="noopener noreferrer">Fintona (Donacavey)</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="lisnaskea-maguiresbridge (aghalurcher)"><a class="parish-link" href="lisnaskeamaguiresbridge.html" target="_blank" rel="noopener noreferrer">Lisnaskea-Maguiresbridge (Aghalurcher)</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="newtownbutler (galloon)"><a class="parish-link" href="newtownbutler.html" target="_blank" rel="noopener noreferrer">Newtownbutler (Galloon)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li><li class="parish-item" data-name="tempo (pobal)"><a class="parish-link" href="tempo.html" target="_blank" rel="noopener noreferrer">Tempo (Pobal)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1733,6 +1759,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Macartan&#x27;s Cathedral, Monaghan — Photo: Whoisjohngalt / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

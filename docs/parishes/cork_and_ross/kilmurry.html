@@ -47,7 +47,15 @@
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
     /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
     .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
       position: relative;
       overflow: hidden;
       border: 0;
@@ -75,7 +83,7 @@
       border-radius: 4px;
     }
     .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
-    .hero-credit { color: rgba(255, 255, 255, 0.72); font-size: 0.68rem; margin: 14px 0 0; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -883,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -981,26 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross Diocese bulletin</a>
+    
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross newsletters</a>
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Kilmurry Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Kilmurry.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Kilmurry — 06/12/2026. Part of the Cork and Ross Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="kilmurry.pdf" download="kilmurry.pdf">Download PDF</a>
-      <p class="hero-credit">Cathedral of St Mary and St Anne, Cork — Photo: William Murphy / Wikimedia Commons / CC BY-SA 2.0</p>
+      <p class="meta">This week&#x27;s bulletin for Kilmurry — 06/12/2026. Also in the Cork and Ross Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="kilmurry.pdf" download="kilmurry.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="kilmurry.pdf" title="Kilmurry bulletin PDF"></iframe>
@@ -1018,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1052,7 +1051,7 @@
 <p>The Parishioner</p>
 <p>Society of St. Vincent de Paul - Christmas Appeal</p>
 <p>Sunday 06-December-2026 Let us see, 0 Lord, your mercy and give us your saving help.</p>
-<p>Visit Our Website: theparishioner.ie or Facebook <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">www.facebook.com/</a> Ballincollig Parish Number for Priest on Duty is: <a href="tel:+353874021357" style="color:#1d4ed8;font-weight:600;">087 4021357</a></p>
+<p>Visit Our Website: theparishioner.ie or Facebook <a href="https://www.facebook.com/BallincolligParish" target="_blank" rel="noopener noreferrer">www.facebook.com/BallincolligParish</a> Ballincollig Parish Number for Priest on Duty is: <a href="tel:+353874021357" style="color:#1d4ed8;font-weight:600;">087 4021357</a></p>
 <p>For Parish office Telephone is <a href="tel:+353894008181" style="color:#1d4ed8;font-weight:600;">089 4008181</a></p>
 <p>Mon - Wed. 9.00am - 12.30pm The Society of St. Vincent de Paul would like to take this opportunity to thank you all for your generosity throughout the year.</p>
 <p>Without your help and support, we would find it impossible to give help and assistance to those families who require our support.</p>
@@ -1145,11 +1144,11 @@
 <p>Ballinora Parish</p>
 <p>Fr. John Collins PE</p>
 <p>Ovens &amp; Farran Bulletin Board</p>
-<p>Ovens/ Farran Mass Times Vigil Mass 6pm Saturdays 7pm on Eve of working holidays</p>
+<p>Ovens/Farran Mass Times Vigil Mass 6pm Saturdays 7pm on Eve of working holidays</p>
 <p>Vigil Masses for Dec ember2026</p>
 <p>Holy Hour Tuesdays from 7.30pm to 8.30pm Rosary: Recited every Friday Morning at 9.10am before 9.30am Mass</p>
 <h3 class="b-head">Eucharistic Adoration</h3>
-<p>Friday Morning after Mass between 10.am and 11.am. Weekend Anniversaries: 5th/6th December Ovens: 6pm: Nora Glavin Beverly Court, 1st Anniversary Bridget Muldoon, Brown Hill, Months Mind Ovens: 11.00am: Caite O’Connell, Chapel Road, 1st Anniversary Con Lynch, Currabeg Farran: 9.30am: Denis and Peggy Cooper, Knocknashanavee Feast of the Immaculate Conception Masses: Monday the 7th at 7pm Tuesday the 8th 9.30 in Farran and 11.am in ovens/ Farran 7th Parish Assembly The Next meeting of the Ovens/Farran Parish Assembly is on</p>
+<p>Friday Morning after Mass between 10.am and 11.am. Weekend Anniversaries: 5th/6th December Ovens: 6pm: Nora Glavin Beverly Court, 1st Anniversary Bridget Muldoon, Brown Hill, Months Mind Ovens: 11.00am: Caite O’Connell, Chapel Road, 1st Anniversary Con Lynch, Currabeg Farran: 9.30am: Denis and Peggy Cooper, Knocknashanavee Feast of the Immaculate Conception Masses: Monday the 7th at 7pm Tuesday the 8th 9.30 in Farran and 11.am in ovens/Farran 7th Parish Assembly The Next meeting of the Ovens/Farran Parish Assembly is on</p>
 <p>Monday 14th Dec at 8pm in Parish Centre.</p>
 <p>Collection in Support of Edel House on 5th /6th of Dec will take place before and after all Masses in both Farran Church and Ovens Parish Centre Any of the following would be greatly appreciated for men, women and children.</p>
 <p>All items must be new: toiletries, towels, pjs &amp; underwear, school supplies, gift sets, bedding, beauty products or vouchers for supermarkets, clothes shops or activity places such as the cinema.</p>
@@ -1163,7 +1162,7 @@
 <p>First Friday The first Friday of each month there will be a Rosary recited in the church at 9.30am before Mass.</p>
 <p>Exposition of the Blessed Sacrament will take place after Mass until 11am. Feast of the Immaculate Conception Please note there will be 10am Mass</p>
 <p>Tuesday 8th December for Feast of the Immaculate Conception.</p>
-<p>BALLINORA LOTTO (GAA/ Camogie/ LGFA) Congratulations to recent Lotto Match 3 winners of €100 each: Donal Hegarty, Brian Mehigan, Ian Anderson, Peter &amp; Jean O&#x27;Brien, Ted O&#x27;Donoghue, Edel Murphy Lotto draw takes place every Monday night with jackpot now at €13,600 To join the lotto please go to ballinoragaa.ie and open Lotto Quick Guide for online instructions or contact Colm on <a href="tel:+353858759298" style="color:#1d4ed8;font-weight:600;">085- 8759298</a> for Cash/Revolut options.</p>
+<p>BALLINORA LOTTO (GAA/Camogie/LGFA) Congratulations to recent Lotto Match 3 winners of €100 each: Donal Hegarty, Brian Mehigan, Ian Anderson, Peter &amp; Jean O&#x27;Brien, Ted O&#x27;Donoghue, Edel Murphy Lotto draw takes place every Monday night with jackpot now at €13,600 To join the lotto please go to ballinoragaa.ie and open Lotto Quick Guide for online instructions or contact Colm on <a href="tel:+353858759298" style="color:#1d4ed8;font-weight:600;">085- 8759298</a> for Cash/Revolut options.</p>
 <p>Continued thanks to all our lotto players who continue to support development of our grounds and facilities each week through the Ballinora Lotto.</p>
 <p>Your ongoing contributions are very much appreciated.</p>
 <p>Thanking you Ballinora Lotto Committee.</p>
@@ -1230,24 +1229,16 @@
 <p>You will be familiar with some of these artefacts and each one provides information on how people lived, worked and played over the past 100 or more years.</p>
 <p>Photos of the artefacts will be displayed on screen during each presentation, and they will be available to inspect at the end of the presentation.</p>
 <p>This promises to be a very interesting night as previous nights of historical artefacts have shown</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="murragh &amp; templemartin"><a class="parish-link" href="murraghtemplemartin.html" target="_blank" rel="noopener noreferrer">Murragh &amp; Templemartin</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="the cathedral"><a class="parish-link" href="thecathedral.html" target="_blank" rel="noopener noreferrer">The Cathedral</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="castlehaven &amp; myross"><a class="parish-link" href="castlehavenmyross.html" target="_blank" rel="noopener noreferrer">Castlehaven &amp; Myross</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="murragh &amp; templemartin"><a class="parish-link" href="murraghtemplemartin.html" target="_blank" rel="noopener noreferrer">Murragh &amp; Templemartin</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="the cathedral"><a class="parish-link" href="thecathedral.html" target="_blank" rel="noopener noreferrer">The Cathedral</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1798,6 +1789,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St Mary and St Anne, Cork — Photo: William Murphy / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>
