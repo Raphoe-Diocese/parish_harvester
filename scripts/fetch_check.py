@@ -221,7 +221,7 @@ def main() -> int:
         return 0
     m_hraw = re.search(r"^mode:\s*hraw\s+(.+)$", text, re.M)
     if m_hraw:
-        # Like 'raw' (tags kept) but fetched with the harvester's tolerant GET,
+        # Like 'raw' (tags kept, prints the whole match) but fetched with the harvester's tolerant GET,
         # for sites probe.fetch cannot open (carrickonline.net, 08/12/2026).
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
         from harvester import replay as _rp
@@ -232,7 +232,7 @@ def main() -> int:
             hits = list(pat.finditer(raw))
             print(f"### {url} - {len(raw)} chars, {len(hits)} matches")
             for m in hits[:12]:
-                print("----\n" + raw[max(0, m.start() - 300): m.end() + 1500])
+                print("----\n" + m.group(0)[:30000])
         return 0
     m_raw = re.search(r"^mode:\s*raw\s+(.+)$", text, re.M)
     if m_raw:
