@@ -3425,6 +3425,7 @@ async def _try_archive_pdf_with_printed_date(
     *,
     target_date: date,
     href_patterns: list[str],
+    allowed_pdf_hosts: frozenset[str] = frozenset(),
 ) -> tuple[str, str] | None:
     """Fetch archive PDF links with no .pdf suffix; require printed issue date.
 
@@ -3445,21 +3446,24 @@ async def _try_archive_pdf_with_printed_date(
     if "text/html" not in (headers.get("content-type") or "").lower():
         return None
     html = listing_body.decode("utf-8", "replace")
-    links = _extract_matching_hrefs(html, listing_url, href_patterns)
+    links = _extract_matching_href_texts(html, listing_url, href_patterns)
     listing_path = urlparse(listing_url).path.rstrip("/")
     host = urlparse(listing_url).hostname
-    checked: set[str] = set()
-    # The archive is newest-first. Limit cost, but validate the actual
-    # PDF's front page instead of relying on WordPress HTML sort order.
-    for link in links:
+    candidates = []
+    for link, label in links:
         parsed = urlparse(link)
-        if parsed.hostname != host or parsed.path.rstrip("/") == listing_path:
+        if parsed.username or parsed.password:
             continue
-        if link in checked:
-            continue
-        checked.add(link)
-        if len(checked) > 10:
-            break
+        if parsed.hostname == host:
+            if parsed.scheme not in {"http", "https"} or parsed.path.rstrip("/") == listing_path:
+                continue
+        elif parsed.scheme != "https" or parsed.hostname not in allowed_pdf_hosts:
+            continue  # an off-site archive CDN must be explicitly named by the recipe
+        candidates.append((link, _http_scrape_item_date(label, target_date) == target_date))
+    # An archive can be unordered. Prefer the labelled target before the
+    # bounded scan, but accept only a PDF whose own printed heading agrees.
+    candidates.sort(key=lambda pair: not pair[1])
+    for link, _ in candidates[:10]:
         response = await asyncio.to_thread(
             _fetch_bytes_with_retries,
             link,
@@ -6240,8 +6244,13 @@ async def replay_recipe(
     # the raw HTML for matching PDF hrefs and download the newest dated one.
     if site_type == "archive_pdf_with_printed_date" and target_date is not None:
         patterns = [str(p).strip() for p in (recipe.get("href_patterns") or []) if str(p).strip()]
+        archive_hosts = recipe.get("archive_pdf_hosts")
+        allowed = frozenset(
+            h.strip().lower() for h in archive_hosts
+            if isinstance(h, str) and re.fullmatch(r"[a-z0-9.-]+", h.strip().lower())
+        ) if isinstance(archive_hosts, list) else frozenset()
         found = await _try_archive_pdf_with_printed_date(
-            start_url, dest, target_date=target_date, href_patterns=patterns
+            start_url, dest, target_date=target_date, href_patterns=patterns, allowed_pdf_hosts=allowed
         )
         if found:
             return dest, found[1], found[0]

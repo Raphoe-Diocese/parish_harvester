@@ -55,3 +55,79 @@ def test_missing_parish_page_and_click_counter(tmp_path):
     assert real.count('id="pp-outreach-click"') == 1 and "outreach_click" in real
     hp.add_click_beacon(site)
     assert (site / "parishes" / "raphoe" / "ardara.html").read_text().count('pp-outreach-click') == 1
+
+
+def test_dromore_links_repair_wrong_diocese_and_keep_status(tmp_path):
+    dioc = tmp_path / "dioceses" / "dromore"
+    pages = tmp_path / "parishes" / "dromore"
+    clogher = tmp_path / "parishes" / "clogher"
+    for folder in (dioc, pages, clogher):
+        folder.mkdir(parents=True)
+    index = dioc / "index.html"
+    index.write_text(
+        '<ul class="intro-names"><li>Dromore — no newsletter online since 08/11/2026</li>'
+        '<li>Saval</li><li>Newry</li><li>Unknown</li></ul>'
+        '<a class="parish-link" href="../../parishes/dromore/dromore.html">Dromore</a>'
+        '<a class="parish-link" href="../../parishes/dromore/saval.html">Saval</a>'
+        '<a class="parish-link" href="../../parishes/dromore/newry.html">Newry</a>'
+    )
+    wrong = "<title>Dromore Parish Newsletter | Clogher | Parish Press</title>"
+    (pages / "dromore.html").write_text(wrong)
+    (clogher / "dromore.html").write_text(wrong)
+    (pages / "newry.html").write_text("<title>Newry</title>")
+    (pages / "saval.html").write_text(
+        '<a href="https://www.dromorediocese.org/parishes/" target="_blank">the parish website</a>'
+    )
+    hp.process_diocese(tmp_path, "dromore")
+    before = index.read_text()
+    assert '<li><a href="../../parishes/dromore/dromoreparish.html">Dromore</a> — no newsletter online since 08/11/2026</li>' in before
+    assert '<li><a href="../../parishes/dromore/saval.html">Saval</a></li>' in before
+    assert '<li><a href="../../parishes/dromore/newry.html">Newry</a></li>' in before
+    assert "<li>Unknown</li>" in before
+    assert 'class="parish-link" href="../../parishes/dromore/dromoreparish.html"' in before
+    assert "No newsletter here this week" in (pages / "dromoreparish.html").read_text()
+    assert 'href="http://www.stcolmans.org/"' in (pages / "dromoreparish.html").read_text()
+    assert 'url=dromoreparish.html' in (pages / "dromore.html").read_text()
+    assert (clogher / "dromore.html").read_text() == wrong
+    assert 'href="https://www.savalparish.com/"' in (pages / "saval.html").read_text()
+    (pages / "dromoreparish.html").write_text("<title>Real current Dromore newsletter</title>")
+    hp.process_diocese(tmp_path, "dromore")
+    assert index.read_text() == before
+    assert (pages / "dromoreparish.html").read_text() == "<title>Real current Dromore newsletter</title>"
+
+
+def test_plain_status_links_require_a_unique_exact_existing_local_grid_name(tmp_path):
+    (tmp_path / "one.html").touch()
+    (tmp_path / "two.html").touch()
+    a = '<a class="parish-link" href="../../parishes/{}/{}.html">{}</a>'
+    page = ("".join((a.format("raphoe", "one", "A &amp; B"), a.format("raphoe", "one", "Twin"),
+                     a.format("raphoe", "two", "Twin"), a.format("clogher", "one", "Other Diocese"),
+                     a.format("raphoe", "missing", "Missing"))) +
+            '<ul class="intro-names"><li>A &amp; B — pending</li><li>AB</li><li>Twin</li>'
+            '<li>Other Diocese</li><li>Missing</li></ul>')
+    result = hp._link_plain_status_names(page, tmp_path, "raphoe")
+    assert '<li><a href="../../parishes/raphoe/one.html">A &amp; B</a> — pending</li>' in result
+    for name in ("AB", "Twin", "Other Diocese", "Missing"):
+        assert f"<li>{name}</li>" in result
+
+
+def test_ballon_rathoe_uses_diocesan_parish_profile_not_school(tmp_path):
+    diocese = tmp_path / "dioceses" / "kildare-and-leighlin"
+    parishes = tmp_path / "parishes" / "kildare_and_leighlin"
+    diocese.mkdir(parents=True)
+    parishes.mkdir(parents=True)
+    index = diocese / "index.html"
+    index.write_text('<a class="parish-link" href="https://rathoens.wordpress.com/">Ballon Rathoe</a>')
+    names = {"ballonrathoe": ["ballonrathoe"]}
+    hp.process_diocese(tmp_path, "kildare-and-leighlin", names)
+    page = parishes / "ballonrathoe.html"
+    repaired = page.read_text()
+    assert "No newsletter here this week" in repaired
+    assert 'href="https://www.kandle.ie/parish/ballon-rathoe/"' in repaired
+    assert ">the diocesan parish profile</a>" in repaired
+    assert "rathoens.wordpress.com" not in repaired
+    hp.process_diocese(tmp_path, "kildare-and-leighlin", names)
+    assert page.read_text() == repaired
+    page.write_text('<p>Current bulletin references <a href="https://rathoens.wordpress.com/" target="_blank">the parish website</a>.</p>')
+    hp.process_diocese(tmp_path, "kildare-and-leighlin", names)
+    assert "rathoens.wordpress.com" in page.read_text()  # never alter original bulletin content

@@ -410,6 +410,10 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 08/12/2026 — Dromore parish archives and reader navigation
+- Replaced the fixed 8 November downloads for Dromara/Drumgooland and Dromore parish in County Down. The parish archive label prioritises candidates but only a matching printed issue date passes. HTTP is necessary for these listing pages; Dromara's independent file host is restricted to its named HTTPS CDN. Verified both 6 December originals and the prior Dromara edition with the real archive reader. Drumgooland remains an alias, not a second PDF.
+- Dromore’s directory no longer guesses the Clogher parish; Saval points to its official site. Plain status names gain links only from an exact, unique, existing same-diocese directory destination. No status wording is changed. Ten unmatched names from the 26-diocese inventory still need exact alias/evidence review.
+
 ### 08/12/2026 evening — Raphoe press-copy recheck
 - Rechecked 41 published Christmas Eve/Day entries against eight originals. Keep Glenvar out until the conflicting church names are resolved. Killybegs' venue isn't printed and Templecrone is provisional, so neither goes in the separately verified outlet copy.
 - Inver and Donegal Town/Clar citations now target short OCR passages on the main parish page. St Eunan's historical issue cites page 4 of the original PDF, labeled accordingly. Reviewed event corrections remove the duplicate Meenacross carol and false entry fee on the Kilclooney carol listing.

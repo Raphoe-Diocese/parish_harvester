@@ -2,24 +2,29 @@
   "parish_key": "ballonrathoe",
   "display_name": "Ballon Rathoe",
   "diocese": "kildare_and_leighlin",
-  "recorded_date": "2026-10-18",
-  "start_url": "https://www.kandle.ie/parish/ballon-rathoe/",
-  "site_type": "wp_json_newest_media",
-  "playbook_type": "direct_download",
+  "recorded_date": "2026-12-08",
+  "start_url": "https://www.ballonvillage.com/parish-newsletter/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "pdf_download_list",
   "status": "active",
   "skip": false,
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.kandle.ie/parish/ballon-rathoe/"
+      "url": "https://www.ballonvillage.com/parish-newsletter/"
     }
   ],
-  "version": 1,
+  "version": 2,
   "operator_notes": [
-    "18/10/2026 Recipe Brain hub scan: proved GET 200 pdf 256000 bytes dated 17/10/2026. Do not pin https://www.kandle.ie/wp-content/uploads/2026/09/Working-Document-of-the-National-Synodal-Assembly-on-17-October-2026.pdf."
+    "08/12/2026: Ballon Village hosts the original parish-issued newsletter. The production dated listing fetch matched the 6 December PDF byte for byte (293703 bytes, SHA-256 c9a5d4e4753048306bfc758601cdb2394f34e83475fc7dbd7dcc0639fc9945dd). Printed parish office, both churches and Advent weekend Mass schedule independently checked."
   ],
   "do_not": [
-    "Do not pin a dated filename.",
-    "Do not harvest Facebook."
-  ]
+    "Do not pin a dated file. Never scrape the wider Kandle media library for this parish; it previously returned a Synodal Assembly document. The diocesan profile is for parish information, not bulletin discovery."
+  ],
+  "href_patterns": [
+    "/wp-content/uploads/"
+  ],
+  "parish_scoped_only": true,
+  "max_bulletin_pages": 6,
+  "example_url": "https://www.ballonvillage.com/wp-content/uploads/2026/12/December-6th-2026.pdf"
 }

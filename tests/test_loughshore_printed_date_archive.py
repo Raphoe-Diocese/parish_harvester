@@ -66,3 +66,39 @@ def test_old_only_archive_does_not_forge_a_new_sunday(tmp_path):
         found=asyncio.run(_try_archive_pdf_with_printed_date(LISTING,dest,target_date=date(2026,11,22),href_patterns=["/sunday-bulletin/"]))
     assert found is None
     assert not dest.exists()
+
+
+def test_dated_archive_prefers_target_beyond_first_ten_and_checks_pdf(tmp_path):
+    target = date(2026, 11, 22)
+    good = pdf_bytes(tmp_path / "good.pdf", target)
+    stale = pdf_bytes(tmp_path / "old.pdf", date(2026, 11, 15))
+    listing = "http://parish.example/bulletins-1.html"
+    cdn = "https://nebula.wsimg.com/"
+    bad = cdn + "mislabelled"
+    valid = cdn + "rotating-new-hash"
+    off_host = "https://nebula.wsimg.com.unrelated.example/rotating-new-hash"
+    insecure = "http://nebula.wsimg.com/rotating-new-hash"
+    body = (
+        "".join(f'<a href="{cdn}old-{i}">Archive</a>' for i in range(15))
+        + "".join(f'<a href="{u}"><span>22 November 2026</span></a>'
+                  for u in (off_host, insecure, bad, valid))
+    )
+    fetched = []
+
+    def fetch(url, **kwargs):
+        fetched.append(url)
+        if url == listing:
+            return body.encode(), {"content-type": "text/html"}
+        if url in (bad, valid):
+            return (stale if url == bad else good), {"content-type": "application/pdf"}
+        return None
+
+    dest = tmp_path / "current.pdf"
+    with patch("harvester.replay._fetch_bytes_with_retries", side_effect=fetch):
+        result = asyncio.run(_try_archive_pdf_with_printed_date(
+            listing, dest, target_date=target, href_patterns=["nebula.wsimg.com"],
+            allowed_pdf_hosts=frozenset({"nebula.wsimg.com"}),
+        ))
+    assert fetched == [listing, bad, valid]
+    assert result == (valid + "?bulletin_date=2026-11-22", "pdf")
+    assert dest.read_bytes() == good

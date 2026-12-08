@@ -1,48 +1,40 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "dromara",
-  "display_name": "Dromara",
+  "display_name": "Dromara & Drumgooland",
   "diocese": "dromore",
-  "start_url": "https://nebula.wsimg.com/345cac9267121d452bf093c40184c0ca?AccessKeyId=5B43307DE3E595A34E9E&disposition=0&alloworigin=1",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
+  "start_url": "http://www.dromaradgooland.org/bulletins-1.html",
+  "site_type": "archive_pdf_with_printed_date",
+  "playbook_type": "pdf_download_list",
   "status": "active",
   "skip": false,
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-11-13",
-  "example_url": "https://nebula.wsimg.com/345cac9267121d452bf093c40184c0ca?AccessKeyId=5B43307DE3E595A34E9E&disposition=0&alloworigin=1",
+  "recorded_date": "2026-12-08",
+  "example_url": "https://nebula.wsimg.com/ee5a3ebe072fb185041d3b515353150e?AccessKeyId=5B43307DE3E595A34E9E&disposition=0&alloworigin=1",
   "href_patterns": [
-    "345cac9267121d452bf093c40184c0ca",
-    ".pdf"
+    "nebula.wsimg.com/"
   ],
   "steps": [
     {
       "action": "goto",
-      "url": "https://nebula.wsimg.com/345cac9267121d452bf093c40184c0ca?AccessKeyId=5B43307DE3E595A34E9E&disposition=0&alloworigin=1"
-    },
-    {
-      "action": "download",
-      "url": "https://nebula.wsimg.com/345cac9267121d452bf093c40184c0ca?AccessKeyId=5B43307DE3E595A34E9E&disposition=0&alloworigin=1",
-      "use_captured_url": true
+      "url": "http://www.dromaradgooland.org/bulletins-1.html"
     }
   ],
   "operator_notes": [
-    "13/11/2026 leftover FAILED: harvest saved the Dromore diocese card. Own-site Weebly listing http://www.dromaradgooland.org/bulletins-1.html labels the 8 November 2026 button. HTTPS cert is not valid for www.dromaradgooland.org, so the listing was opened on http. GET 200 application/pdf 526955 bytes magic %PDF-1.7. Two pages. Title Church of the Immaculate Conception. Author Dromara & Drumgooland Parishes. CreationDate 2026-11-06. Text: Parishes of Dromara and Drumgooland. 32nd Sunday in ordinary time 8th November 2026. Weekend masses Sat 6:00pm Dechomet, 7:30pm Leitrim; Sun 9:00am Gargory, 11:00am Dromara. Pin wordpress + direct_download of the 8 November nebula file. Drumgooland is the same paper — harvest once under dromara. Do not open bulletins-1.html or dromorediocese.org."
+    "08/12/2026: The previous 8 November direct URL remained stale. The official HTTP archive hosts unordered, dated buttons to rotating HTTPS GoDaddy file URLs. Match the date label first and independently require the printed issue date; do not pin the file.",
+    "Verified 6 December 2026: two-page joint Dromara and Drumgooland newsletter, SHA-256 71f3df4e393f1244f6c712c3a9f35095a312568d6ceecd81c43fd28b253ead37. Verified the 29 November edition independently too. The archive itself returns 503 via HTTPS; the downloaded PDF is HTTPS."
   ],
   "do_not": [
-    "Do not pin nebula hash 366f88e3f30e7d6de57c562a15ce3910 — that listing is 15 November 2026.",
-    "Do not pin nebula hash 9baacf34b2c04679a933099d5093fd93 — that is 1 November 2026.",
-    "Do not pin nebula hash 6eed6dbb6454a17ae5ab6399b3d59c2d — that is 25 October 2026.",
-    "Do not set start_url to http://www.dromaradgooland.org or /bulletins-1.html — the listing also has 15 November above 8 November.",
-    "Do not scrape https://www.dromorediocese.org/parishes/.",
-    "Do not harvest drumgooland separately — same Dromara & Drumgooland PDF.",
-    "Do not use predicted_dated_pdf.",
-    "Do not harvest Facebook."
+    "Do not pin a dated opaque file hash.",
+    "Do not use the diocese directory or harvest Drumgooland a second time."
   ],
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "top"
-  }
+  "archive_pdf_hosts": [
+    "nebula.wsimg.com"
+  ],
+  "parish_scoped_only": true,
+  "shared_bulletin_with": [
+    "drumgooland"
+  ]
 }

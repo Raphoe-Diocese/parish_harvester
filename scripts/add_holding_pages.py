@@ -222,9 +222,102 @@ def process_diocese(site: Path, diocese_dir: str, names: dict[str, list[str]] | 
 
     new_page = _LINK_RE.sub(swap, page)
     new_page = _INTRO_NAMES_RE.sub(lambda m: _ANY_LINK_RE.sub(swap, m.group(0)), new_page)
+    if diocese_dir == "dromore" and parish_dir == "dromore":
+        new_page = _repair_dromore_links(new_page, out_dir, diocese_dir)
+    if diocese_dir == "kildare-and-leighlin" and parish_dir == "kildare_and_leighlin":
+        _repair_ballon_rathoe_source(out_dir)
+    new_page = _link_plain_status_names(new_page, out_dir, parish_dir)
     if new_page != page:
         page_path.write_text(new_page, encoding="utf-8")
     return made
+
+
+def _repair_dromore_links(page: str, out_dir: Path, diocese_dir: str) -> str:
+    """Keep the Co Down parish separate from the same-name parish in Clogher."""
+    prefix = "../../parishes/dromore/"
+    legacy_href, canonical_href = prefix + "dromore.html", prefix + "dromoreparish.html"
+    legacy = out_dir / "dromore.html"
+    canonical = out_dir / "dromoreparish.html"
+    # The slug of the Co Tyrone parish was reused by the Dromore directory.
+    # Prefer the canonical recipe key when that directory publicly lists Dromore.
+    if re.search(r'class="parish-link" href="(?:' + re.escape(legacy_href) +
+                 "|" + re.escape(canonical_href) + r')"[^>]*>Dromore</a>', page):
+        if not canonical.exists():
+            out_dir.mkdir(parents=True, exist_ok=True)
+            canonical.write_text(holding_page("Dromore", diocese_dir, "http://www.stcolmans.org/"),
+                                 encoding="utf-8")
+        page = page.replace(f'href="{legacy_href}"', f'href="{canonical_href}"')
+        if legacy.is_file() and re.search(r"<title>[^<]*\bClogher\b[^<]*</title>",
+                                         legacy.read_text(encoding="utf-8"), re.I):
+            # Do not alter the genuine Clogher route or any correctly owned page.
+            legacy.write_text(
+                '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                '<meta http-equiv="refresh" content="0; url=dromoreparish.html">'
+                '<link rel="canonical" href="dromoreparish.html"><title>Dromore — Parish Press</title>'
+                '</head><body><a href="dromoreparish.html">Dromore parish, County Down</a></body></html>',
+                encoding="utf-8",
+            )
+    saval = out_dir / "saval.html"
+    if saval.is_file():
+        raw = saval.read_text(encoding="utf-8")
+        updated = re.sub(
+            r'(href=")https://www\.dromorediocese\.org/parishes/?(" [^>]*>the parish website</a>)',
+            r'\g<1>https://www.savalparish.com/\2',
+            raw,
+            count=1,
+        )
+        if updated != raw:
+            saval.write_text(updated, encoding="utf-8")
+    return page
+
+
+def _repair_ballon_rathoe_source(out_dir: Path) -> None:
+    """The diocesan profile embeds school URLs; do not label either a parish site."""
+    parish = out_dir / "ballonrathoe.html"
+    if not parish.is_file():
+        return
+    raw = parish.read_text(encoding="utf-8")
+    if MARK not in raw:
+        return
+    updated = re.sub(
+        r'(href=")https://rathoens\.wordpress\.com/?(" [^>]*>)the parish website(</a>)',
+        r'\g<1>https://www.kandle.ie/parish/ballon-rathoe/\2the diocesan parish profile\3',
+        raw,
+        count=1,
+    )
+    if updated != raw:
+        parish.write_text(updated, encoding="utf-8")
+
+
+def _link_plain_status_names(page: str, out_dir: Path, parish_dir: str) -> str:
+    """Link an exact status label only to a unique existing same-diocese grid page."""
+    prefix = f"../../parishes/{parish_dir}/"
+
+    def label(text: str) -> str:
+        return " ".join(html.unescape(text).split()).casefold()
+
+    candidates: dict[str, set[str]] = {}
+    for m in _LINK_RE.finditer(page):
+        name = label(re.sub(r"<[^>]+>", "", m.group(4)))
+        href = m.group(2)
+        candidates.setdefault(name, set()).add(href)
+
+    def link_plain(match: re.Match) -> str:
+        def link_name(item: re.Match) -> str:
+            name, note = item.group(1), item.group(2) or ""
+            matches = candidates.get(label(name), set())
+            if len(matches) != 1:
+                return item.group(0)
+            href = next(iter(matches))
+            if not href.startswith(prefix):
+                return item.group(0)
+            filename = href.removeprefix(prefix)
+            if not re.fullmatch(r"[a-z0-9_-]+\.html", filename) or not (out_dir / filename).is_file():
+                return item.group(0)
+            return f'<li><a href="{href}">{name}</a>{note}</li>'
+        return re.sub(r"<li>([^<]+?)( — [^<]*)?</li>", link_name, match.group(0))
+
+    return _INTRO_NAMES_RE.sub(link_plain, page)
 
 
 MISSING_PATH = ROOT / "parishes" / "missing_parishes.json"

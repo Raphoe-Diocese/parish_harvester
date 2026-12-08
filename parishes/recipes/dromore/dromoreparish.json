@@ -1,48 +1,36 @@
 {
-  "version": 2,
+  "version": 3,
   "parish_key": "dromoreparish",
   "display_name": "Dromore",
   "diocese": "dromore",
-  "start_url": "http://www.stcolmans.org/get_pdf.php?do=archive&id=1277",
-  "site_type": "wordpress",
-  "playbook_type": "direct_download",
+  "start_url": "http://www.stcolmans.org/bulletins.php",
+  "site_type": "archive_pdf_with_printed_date",
+  "playbook_type": "pdf_download_list",
   "status": "active",
   "skip": false,
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-11-13",
-  "example_url": "http://www.stcolmans.org/get_pdf.php?do=archive&id=1277",
+  "recorded_date": "2026-12-08",
+  "example_url": "http://www.stcolmans.org/get_pdf.php?do=latest",
   "href_patterns": [
-    "id=1277",
-    "get_pdf.php",
-    ".pdf"
+    "get_pdf.php?do=latest",
+    "get_pdf.php?do=archive"
   ],
   "steps": [
     {
       "action": "goto",
-      "url": "http://www.stcolmans.org/get_pdf.php?do=archive&id=1277"
-    },
-    {
-      "action": "download",
-      "url": "http://www.stcolmans.org/get_pdf.php?do=archive&id=1277",
-      "use_captured_url": true
+      "url": "http://www.stcolmans.org/bulletins.php"
     }
   ],
   "operator_notes": [
-    "13/11/2026 leftover FAILED: harvest saved the Dromore diocese card. Own-site listing /bulletins.php labels archive id=1277 Sun 8th Nov 2026. GET 200 application/pdf 606692 bytes magic %PDF-1.7. Two pages. Text: PARISH OF DROMORE. Thirty Second Sunday in Ordinary Time 8th November 2026. Sunday masses All Saints, Ballela 9.45am; St Colman's, Dromore 11.00am. Remembrance Sunday 8th November. HTTPS cert is not valid for www.stcolmans.org — pin http. Pin wordpress + direct_download of id=1277. Do not open bulletins.php or dromorediocese.org."
+    "08/12/2026: fixed archive id 1277 was still returning 8 November. Use the official bulletin archive, whose rolling latest link and dated archive entries are checked against the PDF’s own printed issue date.",
+    "GET of rolling latest on 08/12/2026: printed PARISH OF DROMORE / 6th December 2026. SHA-256 ea9cebc7a018be5f82eb69bf31d7385c653f20e430f3ffc773895e7def6e3497. HTTP verified for the origin; no guessed IDs."
   ],
   "do_not": [
-    "Do not pin get_pdf.php?do=latest — that listing is Sun 15th Nov 2026.",
-    "Do not pin archive id=1275 — that is Sun 1st Nov 2026.",
-    "Do not set start_url to http://www.stcolmans.org or /bulletins.php — the listing also has 15th above 8th.",
-    "Do not scrape https://www.dromorediocese.org/parishes/.",
-    "Do not switch this pin to https://www.stcolmans.org — TLS hostname mismatch.",
-    "Do not use predicted_dated_pdf.",
-    "Do not harvest Facebook."
+    "Do not pin an archive ID.",
+    "Do not merge with the separate Dromore parish in Clogher.",
+    "Do not use the diocese directory as the newsletter source."
   ],
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "top"
-  }
+  "parish_scoped_only": true
 }
