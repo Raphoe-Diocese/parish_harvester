@@ -1,18 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 48161272941
+# Deploy Parish Press to GitHub Pages — run 48161792444
 
-- Title: Fix audited Parish Press publication and source issues
-- Event: push · branch main · commit 8c7dfb7e
-- Started: 2026-12-08T21:05:51Z · updated: 2026-12-08T21:08:41Z
+- Title: Rebuild three matching OCR editions and request verified parish pickups
+- Event: push · branch main · commit ea60c8a8
+- Started: 2026-12-08T21:08:36Z · updated: 2026-12-08T21:12:42Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161272941
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161792444
 
 ## Jobs
 
 - gate: success
 - deploy: success
 
-## Warnings and errors (5)
+## Warnings and errors (2)
 
-- warning: 5
+- warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161272941) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161792444) for details.
