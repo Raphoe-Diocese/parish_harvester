@@ -1,10 +1,10 @@
-# Run tests — run 48050113763
+# Run tests — run 48050135221
 
-- Title: fetch-check: eastwest links hunt (Ballyfermot, Monkstown, Glasnevin, …
-- Event: push · branch main · commit 0772755e
-- Started: 2026-12-08T11:28:38Z · updated: 2026-12-08T11:28:50Z
+- Title: Identity review (south): fix recipes that published wrong/old files, …
+- Event: push · branch main · commit 7687263d
+- Started: 2026-12-08T11:28:46Z · updated: 2026-12-08T11:29:07Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48050113763
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48050135221
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48050113763) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48050135221) for details.
