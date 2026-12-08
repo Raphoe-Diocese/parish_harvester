@@ -1,10 +1,10 @@
-# Run tests — run 48117263492
+# Run tests — run 48117490659
 
-- Title: fetch-check: south reviewer grep Listowel article
-- Event: push · branch main · commit 9de59cbb
-- Started: 2026-12-08T17:21:22Z · updated: 2026-12-08T17:22:34Z
+- Title: Christmas 2026 curated: killala
+- Event: push · branch main · commit d1b87c0a
+- Started: 2026-12-08T17:22:29Z · updated: 2026-12-08T17:23:09Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117263492
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117490659
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117263492) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48117490659) for details.
