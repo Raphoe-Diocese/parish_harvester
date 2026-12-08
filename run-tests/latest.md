@@ -1,16 +1,18 @@
-# Run tests — run 48154921237
+# Run tests — run 48157628874
 
-- Title: Group repeated What's On notices by source evidence
-- Event: push · branch main · commit f09dee4f
-- Started: 2026-12-08T20:32:26Z · updated: 2026-12-08T20:35:24Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48154921237
+- Title: Verify Raphoe Christmas citations and correct two event listings
+- Event: push · branch main · commit 57312c83
+- Started: 2026-12-08T20:46:41Z · updated: 2026-12-08T20:50:00Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48157628874
 
 ## Jobs
 
-- test: success
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (0)
+## Warnings and errors (1)
 
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48154921237) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48157628874) for details.
