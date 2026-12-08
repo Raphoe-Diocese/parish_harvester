@@ -18,6 +18,12 @@ on:
       - .github/workflows/deploy-pages.yml
       - .github/run-now/deploy-pages.txt
   workflow_dispatch:
+  # Monday 07:00 Europe/Dublin: rebuild the "this week" What's on and broadcast pages
+  # (events are built at deploy time). GitHub cron is UTC: 07:00 in winter (GMT),
+  # 06:00 UTC in summer (IST), so both fire and the guard step skips the wrong one.
+  schedule:
+    - cron: '0 6 * * 1'
+    - cron: '0 7 * * 1'
 
 permissions:
   pages: write
@@ -30,12 +36,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    # Scheduled runs fire at both 06:00 and 07:00 UTC; only the one that is 07:00 in Dublin deploys.
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.g.outputs.ok }}
+    steps:
+      - id: g
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(TZ=Europe/Dublin date +%H)" = "07" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
+    needs: gate
     if: >-
-      ${{ github.event_name != 'workflow_run' ||
+      ${{ needs.gate.outputs.ok == 'true' &&
+       (github.event_name != 'workflow_run' ||
        (github.event.workflow_run.conclusion == 'success' &&
         github.event.workflow_run.head_branch == github.event.repository.default_branch &&
-        github.event.workflow_run.head_repository.full_name == github.repository) }}
+        github.event.workflow_run.head_repository.full_name == github.repository)) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

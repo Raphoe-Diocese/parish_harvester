@@ -531,7 +531,28 @@ def generate_report(
     failed: list[dict] = []
     stale_rejected: list[dict] = []
 
+    # Wrong-copy guard (08/12/2026): never publish one parish's file under another's name
+    # unless both declare shared_bulletin_with (see harvester/shared_bulletins.py).
+    try:
+        from .shared_bulletins import reject_wrong_copies
+
+        other_rows: dict = {}
+        status_path = Path(__file__).resolve().parent.parent / "parishes" / "parish_status.json"
+        if status_path.is_file():
+            other_rows = (json.loads(status_path.read_text(encoding="utf-8")) or {}).get("parishes") or {}
+        wrong_copies = reject_wrong_copies(results, target, other_rows)
+    except Exception:  # the guard must never stop a harvest
+        wrong_copies = {}
+
     for r in results:
+        if r.key in wrong_copies:
+            failed.append({
+                "parish": r.key,
+                "display_name": r.display_name,
+                "url": r.url,
+                "error": wrong_copies[r.key],
+            })
+            continue
         if r.is_stale:
             kept = _copy_harvested_pdf(r, stale_dir)
             stale_rejected.append({

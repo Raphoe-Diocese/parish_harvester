@@ -840,7 +840,19 @@ def duplicate_groups(status: dict, pages: dict[str, Path]) -> dict[str, list[str
         fp = _body_fingerprint(pages[key].read_text(encoding="utf-8", errors="replace"), row.get("display_name") or key)
         if fp:
             by_hash.setdefault(fp, []).append(key)
-    return {k: v for v in by_hash.values() if len(v) > 1 for k in v}
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from harvester.shared_bulletins import is_declared_shared
+
+    out: dict[str, list[str]] = {}
+    for members in by_hash.values():
+        if len(members) < 2:
+            continue
+        for k in members:
+            # A genuine joint bulletin (recipes' shared_bulletin_with) is not a wrong copy.
+            if all(is_declared_shared(k, o) for o in members if o != k):
+                continue
+            out[k] = members
+    return out
 
 
 def _highlight_times(text: str) -> str:
@@ -1244,7 +1256,7 @@ def _from_line(entry: dict) -> str:
     """'From the <Parish> newsletter dated DD/MM/YYYY' linked to that newsletter's text version."""
     return (
         f'<span class="from">From the {html.escape(entry["name"])} newsletter dated {html.escape(entry["date_uk"])} · '
-        f'<a href="{html.escape(_text_version_url(entry))}">text version</a></span>'
+        f'<a href="{html.escape(_text_version_url(entry))}">Source text</a></span>'
     )
 
 
@@ -1319,6 +1331,7 @@ _BROADCAST_HEAD = """  <meta name="robots" content="noindex, nofollow" />
     .bp { border-top: 1px solid #b9c4c2; padding: 12px 0; break-inside: avoid; }
     .bp p { margin: 2px 0; }
     .bp .src, .ev .src { font-size: .78rem; color: #44525e; }
+    .bp .src a, .ev .src a { font-size: .72rem; font-weight: 400; }
     .ev { padding: 8px 0; border-top: 1px solid #b9c4c2; break-inside: avoid; }
     .ev p { margin: 0; }
     button.copy { font-size: 1.1rem; font-weight: 700; padding: 10px 18px; border-radius: 8px; border: 2px solid #0f2f2f;
@@ -2097,7 +2110,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True) -
 def _event_sources(ev: dict) -> str:
     return "; ".join(
         f'From the {html.escape(p["name"])} newsletter dated {html.escape(p["date_uk"])} · '
-        f'<a href="{html.escape(p.get("url", p["href"]))}">text version</a>'
+        f'<a href="{html.escape(p.get("url", p["href"]))}">Source text</a>'
         for p in ev["parishes"]
     )
 
