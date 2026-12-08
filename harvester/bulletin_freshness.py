@@ -1060,6 +1060,35 @@ def _liturgical_date_in_week(page: str, target: date) -> date | None:
     return _pick_in_week(found, target)
 
 
+def masthead_issue_date(text: str, target: date) -> date | None:
+    """This week's date from a masthead line: a liturgical Sunday name plus a printed year.
+
+    Cherry Orchard's front page reads "6th November 2026, Second Sunday of Advent" (month typo)
+    and also has a lottery line "Sunday 29th Nov 2026" and a collection date. The liturgical
+    name names the real Sunday (06/12/2026); body notices must not decide the issue date.
+    Only a masthead that falls inside the harvest week is returned.
+    """
+    from .liturgical import liturgical_date_from_text
+
+    lines = _nonempty_text_lines(text)
+    candidates = list(lines[:60])
+    candidates += [f"{a} {b}" for a, b in zip(lines[:59], lines[1:60])]
+    for line in candidates:
+        flat = " ".join(line.split())
+        if len(flat) > 160 or not _LITURGICAL_MASTHEAD_RE.search(flat):
+            continue
+        if _ADJACENT_BODY_PARAGRAPH_RE.search(flat):
+            continue
+        years = [int(y) for y in _FULL_YEAR_RE.findall(flat)]
+        if not years:
+            continue
+        for year in years:
+            parsed = liturgical_date_from_text(flat, year)
+            if parsed is not None and _pick_in_week([parsed], target) is not None:
+                return parsed
+    return None
+
+
 def issue_date_from_pages(
     pages: list[str],
     target: date,
@@ -1087,6 +1116,9 @@ def issue_date_from_pages(
     in_week = _pick_in_week(front_dates, target)
     if in_week is not None:
         return in_week, "front_page"
+    masthead = masthead_issue_date(front, target)
+    if masthead is not None:
+        return masthead, "masthead"
     if front_dates:
         if url:
             parsed = extract_bulletin_date(url)
@@ -1463,6 +1495,8 @@ def text_date_before_harvest_week(text: str, target: date) -> date | None:
     dates = _printed_issue_stamp_dates(text)
     if not dates:
         return None
+    if masthead_issue_date(text, target) is not None:
+        return None  # the masthead names this week; a body notice date does not
     if any(verdict_for_extracted_date(item, target).status == "fresh" for item in dates):
         return None
     start, _end = week_window(target)
