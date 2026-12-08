@@ -1,18 +1,18 @@
-# Run tests — run 48049238332
+# Run tests — run 48049539227
 
-- Title: Ashbourne/Cooley: read the printed issue date (file names carry no da…
-- Event: push · branch main · commit ef720811
-- Started: 2026-12-08T11:23:11Z · updated: 2026-12-08T11:25:07Z
+- Title: fetch-check: north reviewer Ashbourne advent files
+- Event: push · branch main · commit 6a66e65b
+- Started: 2026-12-08T11:25:01Z · updated: 2026-12-08T11:25:25Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48049238332
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48049539227
 
 ## Jobs
 
 - test: cancelled
-    - step 'Install dependencies': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48049238332) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48049539227) for details.
