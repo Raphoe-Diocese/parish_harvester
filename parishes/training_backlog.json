@@ -9,8 +9,8 @@
     "stale_rejected": 98
   },
   "action_counts": {
-    "ok": 580,
-    "skip": 699,
+    "ok": 583,
+    "skip": 707,
     "mark_inactive": 12,
     "investigate": 23,
     "retrain_image": 1,
@@ -3695,6 +3695,38 @@
       "suggested_reason": "downloaded or not in failure list"
     },
     {
+      "parish_key": "ballineaspaig",
+      "display_name": "Ballineaspaig (Dennehy's Cross)",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/ballineaspaig.json",
+      "recipe": {
+        "start_url": "https://www.dennehyscrossparish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
+        "status": "active",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review (south): recipe-less entry harvested the /2025/12/ archive page (22/11 text). Each week's bulletin is a PDF post: wp-json media lists Bulletin-22nd-November-2026.pdf (newest on 08/12), Bulletin-15th-November-2026.pdf. Use the media library, not the listing page."
+        ],
+        "do_not": [
+          "Do not pin a dated file; the media library finds each week's issue."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
+    },
+    {
       "parish_key": "ballinfoyle",
       "display_name": "Ballinfoyle",
       "diocese": "galway",
@@ -5260,13 +5292,15 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "10/11/2026 pasted miss scan: homepage lists resources/Newsletter-26/Newsletter-2026-11-08.pdf. Proved GET 200 application/pdf 117622 bytes %PDF-1.7. Parser date 08/11/2026. Do not pin the dated filename."
+          "10/11/2026 pasted miss scan: homepage lists resources/Newsletter-26/Newsletter-2026-11-08.pdf. Proved GET 200 application/pdf 117622 bytes %PDF-1.7. Parser date 08/11/2026. Do not pin the dated filename.",
+          "08/12/2026 identity review (south): the generic '.pdf' pattern picked an unrelated theology PDF (Ressourcement/20251027-disegnare-nuove-mappe) and the bishops' 'Why Sunday Matters' leaflet as the newsletter. The homepage no longer lists resources/Newsletter-26/... (newest seen 08/11). Pattern restricted to the Newsletter folder/name so a non-newsletter file is never published; with no match the parish falls to the holding page. No current newsletter online 08/12."
         ],
         "do_not": [
           "Do not pin a dated filename.",
-          "Do not harvest Facebook."
+          "Do not harvest Facebook.",
+          "Do not use a bare '.pdf' pattern: the homepage links Communio/Ressourcement/Mass-Times leaflets, none is the newsletter."
         ],
-        "recorded_date": "2026-11-10"
+        "recorded_date": "2026-12-08"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "saved_http_scrape_newest_pdf",
@@ -11759,6 +11793,39 @@
       "suggested_reason": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG."
     },
     {
+      "parish_key": "clogheenkerrypike",
+      "display_name": "Clogheen-Kerry Pike",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/clogheenkerrypike.json",
+      "recipe": {
+        "start_url": "https://corkandross.org/parishes/clogheen-kerry-pike",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review (south): corkandross.org card is a directory page (office hours, 'Join the email list'), not a newsletter. Parish has no website newsletter (README: Facebook-only). Link-only so it falls to the holding page."
+        ],
+        "do_not": [
+          "Do not harvest the corkandross.org parish card as a bulletin.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "No newsletter online. The diocese directory card (parish info page, no bulletin) was being published as the parish's newsletter."
+    },
+    {
       "parish_key": "clogherparish",
       "display_name": "Clogher",
       "diocese": "clogher",
@@ -12678,6 +12745,39 @@
       "suggested_reason": "downloaded or not in failure list"
     },
     {
+      "parish_key": "clontead",
+      "display_name": "Clontead",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/clontead.json",
+      "recipe": {
+        "start_url": "https://corkandross.org/parishes/clontead",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review (south): corkandross.org card is a directory page (office hours, 'Join the email list'), not a newsletter. Parish has no website newsletter (README: Facebook-only). Link-only so it falls to the holding page."
+        ],
+        "do_not": [
+          "Do not harvest the corkandross.org parish card as a bulletin.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "No newsletter online. The diocese directory card (parish info page, no bulletin) was being published as the parish's newsletter."
+    },
+    {
       "parish_key": "clontibret",
       "display_name": "Clontibret (bulletin with Castleblayney / Muckno)",
       "diocese": "clogher",
@@ -12881,7 +12981,8 @@
         "has_terminal": false,
         "operator_notes": [
           "13/11/2026: source https://cloyneparish.com/wp-json/wp/v2/media (short Mozilla/5.0 GET 200). File Newsletter-8th-November-2026-All-Saints.pdf GET 200 application/pdf 235862 bytes magic %PDF. Media date 07/11/2026. Page text: SUNDAY 8th NOVEMBER, 2026. The filename still says All Saints. Long Chrome token often gets 202 sgcaptcha.",
-          "21/11/2026: batch discovery run 44843929761 independently fetched valid 15 Nov bulletin bytes for this parish; old recipe selected previous-week or unrelated file. Dynamic strategy now uses dated URL rewrite, parish listing or WP media matching rather than pinning the 15 Nov PDF. Recheck with a live targeted harvest; do not declare automatically recovered from recipe change alone."
+          "21/11/2026: batch discovery run 44843929761 independently fetched valid 15 Nov bulletin bytes for this parish; old recipe selected previous-week or unrelated file. Dynamic strategy now uses dated URL rewrite, parish listing or WP media matching rather than pinning the 15 Nov PDF. Recheck with a live targeted harvest; do not declare automatically recovered from recipe change alone.",
+          "08/12/2026 identity review (south): href_patterns 'Newsletter-' missed the 29 Nov file (Newsletter29th-November-2026-1st-Sunday-of-Advent.pdf has no hyphen) so the recipe returned 22 Nov. Media library newest is 29 Nov; no 6 Dec file yet. Pattern now 'Newsletter'."
         ],
         "do_not": [
           "Do not use predicted_dated_pdf or wp_json_newest_media. The Sunday guess opens a browser and times out.",
@@ -12890,7 +12991,7 @@
           "Do not harvest Facebook.",
           "Do not pin a specific Sunday PDF or accept previous-week content as fresh."
         ],
-        "recorded_date": "2026-11-21"
+        "recorded_date": "2026-12-08"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "wp_json+direct_download",
@@ -15775,6 +15876,39 @@
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs."
     },
     {
+      "parish_key": "drimoleague",
+      "display_name": "Drimoleague",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/drimoleague.json",
+      "recipe": {
+        "start_url": "https://corkandross.org/parishes/drimoleague",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review (south): corkandross.org card is a directory page (office hours, 'Join the email list'), not a newsletter. Parish has no website newsletter (README: Facebook-only). Link-only so it falls to the holding page."
+        ],
+        "do_not": [
+          "Do not harvest the corkandross.org parish card as a bulletin.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "No newsletter online. The diocese directory card (parish info page, no bulletin) was being published as the parish's newsletter."
+    },
+    {
       "parish_key": "holyfamilydrogheda",
       "display_name": "Drogheda (Holy Family)",
       "diocese": "meath",
@@ -17288,17 +17422,18 @@
       "diocese": "waterford_and_lismore",
       "recipe_file": "parishes/recipes/waterford_and_lismore/dungarvan.json",
       "recipe": {
-        "start_url": "https://dungarvanparish.ie/wp-content/uploads/2026/10/St.-Marys-Parish-Newsletter-November-2026.pdf",
-        "site_type": "predicted_dated_pdf",
-        "playbook_type": "",
+        "start_url": "https://dungarvanparish.ie/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "07/11/2026: href_patterns required October so November was skipped. Monthly St.-Marys-Parish-Newsletter-November-2026.pdf is in /2026/10/. Proved GET 200 application/pdf 226478 bytes magic %PDF-1.7. Skip Faith-at-Home and -Page- JPEGs. start_url is the PDF."
+          "07/11/2026: href_patterns required October so November was skipped. Monthly St.-Marys-Parish-Newsletter-November-2026.pdf is in /2026/10/. Proved GET 200 application/pdf 226478 bytes magic %PDF-1.7. Skip Faith-at-Home and -Page- JPEGs. start_url is the PDF.",
+          "08/12/2026 identity review (south): start_url was pinned to the November monthly PDF and the weekly Faith-at-Home family sheet (diocese resource, not the parish bulletin) was being published as this week's. The parish bulletin is a monthly 'St.-Marys-Parish-Newsletter-<Month>-2026.pdf' (media library newest = November, uploaded 02/11; December not up yet 08/12). Now scrape the media library."
         ],
         "do_not": [
           "Do not require October in href_patterns \u2014 that misses November.",
@@ -17307,9 +17442,9 @@
           "Do not pin November-2026 forever \u2014 predicted rewrites the month.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-07"
+        "recorded_date": "2026-12-08"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -17535,6 +17670,39 @@
       "last_error": "",
       "suggested_action": "skip",
       "suggested_reason": "No parish website on the official directory \u2014 diocese card link only (Facebook page listed)"
+    },
+    {
+      "parish_key": "dunmanway",
+      "display_name": "Dunmanway",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/dunmanway.json",
+      "recipe": {
+        "start_url": "https://corkandross.org/parishes/dunmanway",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review (south): corkandross.org card is a directory page (office hours, 'Join the email list'), not a newsletter. Parish has no website newsletter (README: Facebook-only). Link-only so it falls to the holding page."
+        ],
+        "do_not": [
+          "Do not harvest the corkandross.org parish card as a bulletin.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "No newsletter online. The diocese directory card (parish info page, no bulletin) was being published as the parish's newsletter."
     },
     {
       "parish_key": "dunmore",
@@ -18744,6 +18912,39 @@
       "last_error": "",
       "suggested_action": "ok",
       "suggested_reason": "downloaded or not in failure list"
+    },
+    {
+      "parish_key": "farranree",
+      "display_name": "Farranree",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/farranree.json",
+      "recipe": {
+        "start_url": "https://corkandross.org/parishes/farranree",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review (south): corkandross.org card is a directory page (office hours, 'Join the email list'), not a newsletter. Parish has no website newsletter (README: Facebook-only). Link-only so it falls to the holding page."
+        ],
+        "do_not": [
+          "Do not harvest the corkandross.org parish card as a bulletin.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "No newsletter online. The diocese directory card (parish info page, no bulletin) was being published as the parish's newsletter."
     },
     {
       "parish_key": "faughart",
@@ -27088,6 +27289,39 @@
       "suggested_reason": "downloaded or not in failure list"
     },
     {
+      "parish_key": "knocknaheenyhollyhill",
+      "display_name": "Knocknaheeny-Hollyhill",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/knocknaheenyhollyhill.json",
+      "recipe": {
+        "start_url": "https://corkandross.org/parishes/knocknaheeny-hollyhill",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review (south): corkandross.org card is a directory page (office hours, 'Join the email list'), not a newsletter. Parish has no website newsletter (README: Facebook-only). Link-only so it falls to the holding page."
+        ],
+        "do_not": [
+          "Do not harvest the corkandross.org parish card as a bulletin.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "No newsletter online. The diocese directory card (parish info page, no bulletin) was being published as the parish's newsletter."
+    },
+    {
       "parish_key": "knockninny",
       "display_name": "Knockninny (Derrylin, Teemore)",
       "diocese": "kilmore",
@@ -29131,6 +29365,39 @@
       "last_error": "Parish website checked this Sunday: no file dated this week found",
       "suggested_action": "skip",
       "suggested_reason": "No this-week (27/09/2026) bulletin file proved yet on 02/10/2026 \u2014 official table / kitchen-sink still open. Do not invent Facebook PDFs."
+    },
+    {
+      "parish_key": "mahon",
+      "display_name": "Mahon",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/mahon.json",
+      "recipe": {
+        "start_url": "https://corkandross.org/parishes/mahon",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review (south): corkandross.org card is a directory page (office hours, 'Join the email list'), not a newsletter. Parish has no website newsletter (README: Facebook-only). Link-only so it falls to the holding page."
+        ],
+        "do_not": [
+          "Do not harvest the corkandross.org parish card as a bulletin.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "No newsletter online. The diocese directory card (parish info page, no bulletin) was being published as the parish's newsletter."
     },
     {
       "parish_key": "mahoonaghfeohanaghcastlemahon",
@@ -32111,30 +32378,30 @@
       "diocese": "cloyne",
       "recipe_file": "parishes/recipes/cloyne/newmarkettaur.json",
       "recipe": {
-        "start_url": "https://www.newmarketparish.com/wp-content/uploads/2026/10/Newsletter-Sunday-8th-November-2026.pdf",
-        "site_type": "wordpress",
-        "playbook_type": "direct_download",
+        "start_url": "https://www.newmarketparish.com/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
           "13/11/2026: predicted_dated_pdf urllib miss on Newsletter-Sunday-8th-November-2026.pdf for 08/11/2026. This cloud IP SiteGround sgcaptcha 202 HTML. Do not use predicted. Browser goto/download of the pinned PDF.",
-          "09/11/2026: file is in /2026/10/. wp-json mime application/pdf."
+          "09/11/2026: file is in /2026/10/. wp-json mime application/pdf.",
+          "08/12/2026 identity review (south): start_url was pinned to the 8 Nov PDF so the parish page kept showing 8 Nov. wp-json media lists Newsletter-Sunday-29th-November-2026.pdf newest (archive page /newsletter-archive/ agrees). Now scrapes the media library; do not pin."
         ],
         "do_not": [
           "Do not use predicted_dated_pdf \u2014 urllib misses the pinned file.",
-          "Do not set start_url to the homepage \u2014 newsletter_brain hangs.",
           "Do not keep Newsletter-Sunday-1st-November-2026.pdf.",
           "Do not require September/October in href_patterns \u2014 that misses November.",
           "Do not harvest the \u00c9ala Horgan photo.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-13"
+        "recorded_date": "2026-12-08"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -33183,6 +33450,38 @@
       },
       "bulletin_format": "download",
       "learned_pattern": "saved_http_scrape_newest_pdf",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
+    },
+    {
+      "parish_key": "ovensfarran",
+      "display_name": "Ovens & Farran",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/ovensfarran.json",
+      "recipe": {
+        "start_url": "https://ovensparish.com/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
+        "status": "active",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review (south): recipe-less entry pointed at ?page_id=1824 (a 'nothing found' 404 page). Parish's own WordPress media library lists 6th-December-2026.pdf (uploaded 04/12), 29th-November-2026.pdf. Use wp-json media. HTTPS cert has been expired - ignore_https_errors."
+        ],
+        "do_not": [
+          "Do not pin a dated file; the media library finds each week's issue."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
@@ -40982,6 +41281,39 @@
       "suggested_reason": "downloaded or not in failure list"
     },
     {
+      "parish_key": "turnerscross",
+      "display_name": "Turner's Cross",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/turnerscross.json",
+      "recipe": {
+        "start_url": "https://turnerscross.com/category/bulletin/",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_text_bulletin",
+        "status": "active",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 2,
+        "click_count": 0,
+        "has_terminal": true,
+        "operator_notes": [
+          "08/12/2026 identity review (south): recipe-less entry printed the category listing and published the 20 September post as this week's. Each week is a post /YYYY/MM/DD/bulletin-<d>-<month>-2026/ (newest on 08/12: bulletin-29-november-2026, posted 27/11; no media-library PDF). Print the newest post, picked by the date in its slug."
+        ],
+        "do_not": [
+          "Do not publish the category listing as a bulletin.",
+          "Do not pin a dated post."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "html",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
+    },
+    {
       "parish_key": "twomilehouse",
       "display_name": "Two Mile House (bulletin with Naas)",
       "diocese": "kildare_and_leighlin",
@@ -41066,6 +41398,39 @@
       "last_error": "",
       "suggested_action": "ok",
       "suggested_reason": "downloaded or not in failure list"
+    },
+    {
+      "parish_key": "uibhlaoire",
+      "display_name": "Uibh Laoire",
+      "diocese": "cork_and_ross",
+      "recipe_file": "parishes/recipes/cork_and_ross/uibhlaoire.json",
+      "recipe": {
+        "start_url": "https://corkandross.org/parishes/uibh-laoire",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "08/12/2026 identity review (south): corkandross.org card is a directory page (office hours, 'Join the email list'), not a newsletter. Parish has no website newsletter (README: Facebook-only). Link-only so it falls to the holding page."
+        ],
+        "do_not": [
+          "Do not harvest the corkandross.org parish card as a bulletin.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "No newsletter online. The diocese directory card (parish info page, no bulletin) was being published as the parish's newsletter."
     },
     {
       "parish_key": "universitychurch",
