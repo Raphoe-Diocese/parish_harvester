@@ -1,18 +1,18 @@
-# Run tests — run 48123494448
+# Run tests — run 48124048361
 
-- Title: Stitcher keeps text-less (scan/photo) pages; fetch-check prints more …
-- Event: push · branch main · commit c0019210
-- Started: 2026-12-08T17:52:37Z · updated: 2026-12-08T17:55:44Z
+- Title: fetch-check: cloyne media listing
+- Event: push · branch main · commit 76b4eb1f
+- Started: 2026-12-08T17:55:26Z · updated: 2026-12-08T17:56:17Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48123494448
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48124048361
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48123494448) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48124048361) for details.
