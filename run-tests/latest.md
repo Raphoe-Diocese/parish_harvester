@@ -1,15 +1,17 @@
-# Run tests — run 48182534396
+# Run tests — run 48182315075
 
-- Title: Show Dromahair’s original when the holding page wrongly claims collat…
-- Event: push · branch main · commit 30b9c690
-- Started: 2026-12-08T23:01:45Z · updated: 2026-12-08T23:01:53Z
+- Title: Read Millstreet newsletters from the current dated article archive
+- Event: push · branch main · commit 5a6683b9
+- Started: 2026-12-08T23:00:33Z · updated: 2026-12-08T23:05:50Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182534396
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182315075
 
 ## Jobs
 
+- test: cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (1)
 
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182534396) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182315075) for details.
