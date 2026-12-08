@@ -1,18 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 48154921138
+# Deploy Parish Press to GitHub Pages — run 48157628961
 
-- Title: Group repeated What's On notices by source evidence
-- Event: push · branch main · commit f09dee4f
-- Started: 2026-12-08T20:32:26Z · updated: 2026-12-08T20:37:41Z
+- Title: Verify Raphoe Christmas citations and correct two event listings
+- Event: push · branch main · commit 57312c83
+- Started: 2026-12-08T20:46:41Z · updated: 2026-12-08T20:49:33Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48154921138
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48157628961
 
 ## Jobs
 
 - gate: success
 - deploy: success
 
-## Warnings and errors (9)
+## Warnings and errors (7)
 
-- warning: 9
+- warning: 7
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48154921138) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48157628961) for details.
