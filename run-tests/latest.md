@@ -1,18 +1,16 @@
-# Run tests — run 48034084701
+# Run tests — run 48034137705
 
-- Title: Short links parishpress.ie/<county> (counted by GoatCounter, noindex,…
-- Event: push · branch main · commit 28bd0307
-- Started: 2026-12-08T09:53:50Z · updated: 2026-12-08T09:54:13Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48034084701
+- Title: Stats report: list pageviews for the six weeks before, so 'last week …
+- Event: push · branch main · commit c69ff3af
+- Started: 2026-12-08T09:54:09Z · updated: 2026-12-08T09:57:10Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48034137705
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48034084701) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48034137705) for details.
