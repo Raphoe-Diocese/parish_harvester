@@ -1,10 +1,10 @@
-# Run tests — run 48124611531
+# Run tests — run 48125226353
 
-- Title: Masthead issue date beats body notices (Cherry Orchard); Cloyne patte…
-- Event: push · branch main · commit 4604837a
-- Started: 2026-12-08T17:58:22Z · updated: 2026-12-08T18:01:33Z
+- Title: fetch-check pdftext: print the harvest freshness verdict
+- Event: push · branch main · commit aeb47ffc
+- Started: 2026-12-08T18:01:26Z · updated: 2026-12-08T18:04:05Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48124611531
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48125226353
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48124611531) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48125226353) for details.
