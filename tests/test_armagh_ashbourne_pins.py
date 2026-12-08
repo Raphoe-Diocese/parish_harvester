@@ -38,16 +38,17 @@ class ArmaghAshbournePinTests(unittest.TestCase):
         self.assertEqual(recipe["site_type"], "predicted_dated_pdf")
         self.assertEqual(recipe["playbook_type"], "dated_pdf_bulletin")
 
-    def test_ashbourne_pins_32nd_sunday_pdf(self) -> None:
+    def test_ashbourne_scrapes_newsletters_page_not_a_pinned_sunday(self) -> None:
+        """08/12/2026 identity review: the 32nd-Sunday pin kept Ashbourne on 08/11."""
         recipe = json.loads(
             Path("parishes/recipes/meath/ashbourne.json").read_text(
                 encoding="utf-8-sig"
             )
         )
-        self.assertIn("32nd-sunday-a-2026.pdf", recipe["start_url"])
-        self.assertIn("/2025/08/", recipe["start_url"])
-        self.assertEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertNotIn("newsletters", recipe["start_url"])
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
+        self.assertTrue(recipe["start_url"].endswith("/newsletters/"))
+        self.assertFalse(recipe["start_url"].lower().endswith(".pdf"))
+        self.assertTrue(all(step.get("action") != "download" for step in recipe["steps"]))
 
 
 if __name__ == "__main__":
