@@ -1,10 +1,10 @@
-# Run tests — run 48119815054
+# Run tests — run 48119922927
 
-- Title: Curated Christmas: pdf_verified items, main-page/PDF source links, au…
-- Event: push · branch main · commit 87731a28
-- Started: 2026-12-08T17:34:02Z · updated: 2026-12-08T17:34:38Z
+- Title: Christmas 2026 curated data: raphoe (reader-north)
+- Event: push · branch main · commit 373263ec
+- Started: 2026-12-08T17:34:34Z · updated: 2026-12-08T17:35:11Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119815054
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119922927
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119815054) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48119922927) for details.
