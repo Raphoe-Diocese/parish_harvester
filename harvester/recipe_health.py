@@ -11,7 +11,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .site_health import DEFAULT_HEALTH_PATH, load_health, should_mark_inactive
+from .site_health import DEFAULT_HEALTH_PATH, hostname_from_url, load_health, should_mark_inactive
 
 PARISHES_DIR = Path(__file__).resolve().parent.parent / "parishes"
 
@@ -66,6 +66,13 @@ def apply_dns_inactive_flags(
 
         health_entry = parishes_health.get(key)
         if not isinstance(health_entry, dict) or not should_mark_inactive(health_entry):
+            continue
+
+        # A site's old domain can remain DNS-dead after its recipe moves to
+        # a new host. That observation is not evidence against the new source.
+        active_host = hostname_from_url(str(meta.get("start_url") or meta.get("url") or ""))
+        checked_host = str(health_entry.get("hostname") or "").strip().lower()
+        if active_host and checked_host and active_host != checked_host:
             continue
 
         meta["status"] = "inactive"

@@ -2282,6 +2282,8 @@ async def _recover_stale_bulletin(
         return result
 
     recipe_meta = recipe_meta or {}
+    if recipe_meta.get("parish_scoped_only") is True:
+        return mark_result_stale(result, verdict, entry=entry)
     strategy = suggest_retry_strategy(result, entry)
     # Permanent redirect recipes already have the canonical file. Homepage
     # rescrape pulls admin PDFs (Bellaghy pope-francis jpeg, 28/10/2026).
@@ -2412,6 +2414,8 @@ async def _site_discovery_result(
     Returns an ``ok`` FetchResult that has already passed the normal
     non-bulletin URL check and freshness gate, or None.
     """
+    if (recipe_meta or {}).get("parish_scoped_only") is True:
+        return None
     if os.environ.get("HARVEST_SITE_DISCOVERY", "1") == "0":
         return None
     key = entry.key
@@ -2538,7 +2542,7 @@ async def _fetch_entry(
                 missed_week_should_retry,
             )
 
-            if missed_week_should_retry(recipe_meta):
+            if recipe_meta.get("parish_scoped_only") is not True and missed_week_should_retry(recipe_meta):
                 start = str(recipe_meta.get("start_url") or target_url or "")
                 proved = await asyncio.to_thread(
                     download_missed_week,
@@ -2614,7 +2618,8 @@ async def _fetch_entry(
                 dest.unlink(missing_ok=True)
 
     trained_recipe = _trained_recipe_exists(recipe_path, recipe_meta)
-    legacy_fallbacks = _legacy_fallbacks_enabled(recipe_path, recipe_meta)
+    scoped_only = recipe_meta.get("parish_scoped_only") is True
+    legacy_fallbacks = not scoped_only and _legacy_fallbacks_enabled(recipe_path, recipe_meta)
     navigation_timeout_ms = int(host_profile.get("navigation_timeout_ms", PAGE_LOAD_TIMEOUT_MS))
     recipe_page_limit = recipe_max_bulletin_pages(recipe_meta)
     # A trained recipe can be WAF-blocked even though the independent
@@ -2622,7 +2627,7 @@ async def _fetch_entry(
     # Only use same-host, current-week, readable-masthead PDF bytes.
     # The discovery file is never trusted without re-downloading and
     # passing this harvest's ordinary PDF/staleness referee.
-    if target is not None:
+    if target is not None and not scoped_only:
         try:
             from .discovery_fallback import fetch_verified_discovery_pdf
 
