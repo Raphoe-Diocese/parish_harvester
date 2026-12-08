@@ -1,18 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 48122488901
+# Deploy Parish Press to GitHub Pages — run 48123244367
 
-- Title: Split shared parish keys: Cork togher/monkstown/sacredheart -> *-cork…
-- Event: push · branch main · commit fd452831
-- Started: 2026-12-08T17:47:29Z · updated: 2026-12-08T17:52:01Z
+- Title: Curated Christmas: from_issue (earlier issue) support, validator, ren…
+- Event: push · branch main · commit b9275660
+- Started: 2026-12-08T17:51:20Z · updated: 2026-12-08T17:54:31Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48122488901
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48123244367
 
 ## Jobs
 
 - gate: success
 - deploy: success
 
-## Warnings and errors (8)
+## Warnings and errors (7)
 
-- warning: 8
+- warning: 7
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48122488901) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48123244367) for details.
