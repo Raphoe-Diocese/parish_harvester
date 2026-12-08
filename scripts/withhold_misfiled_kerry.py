@@ -60,6 +60,16 @@ def _signature(*markers: str) -> Callable[[str], bool]:
     return matches
 
 
+def _own_issue_excluded(matches: Callable[[str], bool], own_masthead: str) -> Callable[[str], bool]:
+    """A copy signature that never matches the parish's own genuine issue (Kilgarvan 08/12/2026:
+    its real 05/12 newsletter also mentions Beaufort and the Black Valley, so the wrong-copy
+    signature withheld it as well)."""
+    def identifies(text: str) -> bool:
+        normalized = re.sub(r"\W+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)).lower())
+        return own_masthead not in normalized and matches(text)
+    return identifies
+
+
 KERRY_MILLTOWN = Incident(
     "kerry", NAMES, DIGEST, milltown_copy,
     {k: "https://listowelparish.com/" if k == "listowel" else f"https://www.dioceseofkerry.ie/parish/{k}/"
@@ -138,7 +148,7 @@ INCIDENTS = (
              {"magheralin": "http://www.magheralinparish.com"}),
     Incident("kerry", {"kilgarvan": "Kilgarvan"},
              "35ead17e535805b3d0241ee2debea65a3ff56073ce864e54535625e6d4dedb06",
-             _signature("beaufort dioceseofkerry ie", "black valley"),
+             _own_issue_excluded(_signature("beaufort dioceseofkerry ie", "black valley"), "kilgarvan parish church of st patrick"),
              {"kilgarvan": "https://www.dioceseofkerry.ie/parish/kilgarvan/"}),
     # Cork's Togher has no recipe, so recipe_path_for("togher") finds Armagh's Togher (Co. Louth,
     # togherparish.com) and the Louth bulletin was published under Cork's Togher (08/12/2026).

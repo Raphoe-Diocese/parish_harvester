@@ -2711,9 +2711,9 @@ class HarvestMissRecipeTests(unittest.TestCase):
             Path("parishes/recipes/cloyne/newmarkettaur.json").read_text(encoding="utf-8")
         )
         # 08/12/2026: no longer pinned to the 8 November file; the media library gives each week's issue.
-        self.assertEqual(newmarket["site_type"], "wp_json_newest_media")
+        self.assertEqual(newmarket["site_type"], "http_scrape_newest_pdf")
         self.assertIn("Newsletter-Sunday", newmarket["href_patterns"])
-        self.assertNotIn(".pdf", newmarket["start_url"])
+        self.assertIn("newsletter-archive", newmarket["start_url"])
 
     def test_parishes_together_use_8_november_pdfs(self) -> None:
         cases = {

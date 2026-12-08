@@ -3,11 +3,12 @@
   "parish_key": "newmarkettaur",
   "display_name": "Newmarket & Taur",
   "diocese": "cloyne",
-  "start_url": "https://www.newmarketparish.com/",
-  "site_type": "wp_json_newest_media",
-  "playbook_type": "wp_json_newest_media",
+  "start_url": "https://www.newmarketparish.com/newsletter-archive/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "pdf_download_list",
   "href_patterns": [
-    "Newsletter-Sunday"
+    "Newsletter-Sunday",
+    ".pdf"
   ],
   "href_skip_patterns": [
     "jpg",
@@ -20,13 +21,13 @@
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.newmarketparish.com/"
+      "url": "https://www.newmarketparish.com/newsletter-archive/"
     }
   ],
   "operator_notes": [
     "13/11/2026: predicted_dated_pdf urllib miss on Newsletter-Sunday-8th-November-2026.pdf for 08/11/2026. This cloud IP SiteGround sgcaptcha 202 HTML. Do not use predicted. Browser goto/download of the pinned PDF.",
     "09/11/2026: file is in /2026/10/. wp-json mime application/pdf.",
-    "08/12/2026 identity review (south): start_url was pinned to the 8 Nov PDF so the parish page kept showing 8 Nov. wp-json media lists Newsletter-Sunday-29th-November-2026.pdf newest (archive page /newsletter-archive/ agrees). Now scrapes the media library; do not pin."
+    "08/12/2026 identity review (south): start_url was pinned to the 8 Nov PDF. /newsletter-archive/ lists every Newsletter-Sunday-<d>-<month>-2026.pdf newest first (newest 29 Nov on 08/12). Scrape the archive; do not pin. (wp_json media replay failed on CI.)"
   ],
   "do_not": [
     "Do not use predicted_dated_pdf — urllib misses the pinned file.",
