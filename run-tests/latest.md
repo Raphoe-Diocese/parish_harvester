@@ -1,18 +1,17 @@
-# Run tests — run 48118646160
+# Run tests — run 48118736497
 
-- Title: Christmas 2026 curated data: derry (reader-north)
-- Event: push · branch main · commit 7e1287f1
-- Started: 2026-12-08T17:28:14Z · updated: 2026-12-08T17:28:39Z
+- Title: fetch-check: south reviewer proof run 2: Newmarket, Cloyne, Kilgarvan
+- Event: push · branch main · commit 4946bebb
+- Started: 2026-12-08T17:28:41Z · updated: 2026-12-08T17:28:48Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118646160
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118736497
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118646160) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48118736497) for details.
