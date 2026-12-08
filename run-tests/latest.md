@@ -1,16 +1,18 @@
-# Run tests — run 48035678649
+# Run tests — run 48036640520
 
-- Title: Late pickup: no Thursday/Friday runs (Frank: from Thursday it's next …
-- Event: push · branch main · commit 90679924
-- Started: 2026-12-08T10:03:15Z · updated: 2026-12-08T10:06:03Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48035678649
+- Title: fetch-check: media contact pages sweep
+- Event: push · branch main · commit e0320307
+- Started: 2026-12-08T10:08:45Z · updated: 2026-12-08T10:10:31Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48036640520
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run extension JavaScript tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48035678649) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48036640520) for details.
