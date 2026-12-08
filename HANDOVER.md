@@ -410,6 +410,12 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 08/12/2026 10:40 — Frank: ONE agent writes code from now on
+- This Claude session (and the helpers it starts) owns all code changes. Frank's other AI agent has stood down from
+  writing code; it only RESCANS for mistakes. It reports findings in docs/REVIEW_FINDINGS.md (one dated line per
+  problem: parish/page, what's wrong, evidence link) — no code, no pushes to other files. This session reads that
+  file and fixes what's in it, then marks each line FIXED with the commit.
+
 ### 08/12/2026 — Glencolmcille showed the website landing page
 
 Cause: a daytime 07/12 run accepted a printed carrickonline landing page; tonight MCN (Uploads/661, still the 29 Nov file) was taken as "current" because its schedule ran to 6 Dec, went stale, the HTML step re-run failed, and `keep_this_weeks_good` re-kept the bad published PDF. Fixes: previous-Sunday MCN no longer beats the website panel; kept PDFs that list 3+ dated issue titles are refused. The 5 / 6 Dec issue is pasted HTML in panel `article781-sliders1`, not a file.
