@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/achonry/index.html" target="_blank" rel="noopener noreferrer">← Back to Achonry Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/BallaghaderreenCathedral.jpg/1280px-BallaghaderreenCathedral.jpg');background-position:center 40%;">
+      <a class="back-link" href="../../dioceses/achonry/index.html" target="_blank" rel="noopener noreferrer">← Back to Achonry newsletters</a>
       <p class="diocese-label">ACHONRY</p>
       <h1>Kilmovee Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 06/12/2026 (not this week)</p>
+      <p class="hero-text">Mass times, notices and parish news from Kilmovee.</p>
       
-      <p class="meta">Latest bulletin we have: 06/12/2026 (not this week).</p>
-      <a class="download-link-top pdf-force-download" href="kilmovee.pdf" download="kilmovee.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Kilmovee. Also in the Achonry Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="kilmovee.pdf" download="kilmovee.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="kilmovee.pdf" title="Kilmovee bulletin PDF"></iframe>
@@ -987,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1023,76 +1053,81 @@
 <h4 class="b-sub">EMAIL</h4>
 <p><a href="mailto:frjosephgavigan@gmail.com" target="_blank" rel="noopener noreferrer">frjosephgavigan@gmail.com</a> WEBSITE kilmoveeparish.org</p>
 <p>ITEMS FOR NEWSLETTER</p>
-<p><a href="mailto:news@kilmoveeparish.org" target="_blank" rel="noopener noreferrer">news@kilmoveeparish.org</a> Nov 28th &amp; 29th 2026 First Sunday of Advent</p>
-<p>You are Loved</p>
-<p>Take a deep breath and be at peace. You are here because God has drawn you by love.</p>
-<p>There is no need to be ashamed or afraid.</p>
-<p>No sin is too great for God’s mercy. No heart is too burdened for His forgiveness.</p>
-<p>Be honest. Be Humble. Trust in the Lord.</p>
-<p>He already knows your struggles, and He longs to heal you.</p>
-<p>Open your heart and leave the rest to God.</p>
-<p>You will walk away lighter, with a head full of joy and a soul at peace. “The Lord is kind and merciful, slow to anger and rich in compassion.” Psalm 103 Church of Immaculate Conception - Kilmovee St Celsus’ Church - Kilkelly St Patrick’s Church - Glann St Joseph’s Church - Urlaur Kilmovee <a href="http://kilmoveeparish.org" target="_blank" rel="noopener noreferrer">http://kilmoveeparish.org</a></p>
+<p><a href="mailto:news@kilmoveeparish.org" target="_blank" rel="noopener noreferrer">news@kilmoveeparish.org</a> Dec 5th &amp; 6th 2026 Second Sunday of Advent Lord Jesus,</p>
+<p>You have called us together through</p>
+<p>Baptism and faith.</p>
+<p>During Advent make us a Church</p>
+<p>that proclaims your Gospel, accompanies all who seek you, heals the wounded, walks with people on their journey, and empowers all the baptised to share in your mission.</p>
+<p>Guide the National Synodal Assembly</p>
+<p>and all who participate in it.</p>
+<p>May we listen to one another, discern your will</p>
+<p>and courageously follow where the Holy Spirit leads.</p>
+<p>Amen</p>
+<p>Church of Immaculate Conception - Kilmovee St Celsus’ Church - Kilkelly St Patrick’s Church - Glann St Joseph’s Church - Urlaur Kilmovee <a href="http://kilmoveeparish.org" target="_blank" rel="noopener noreferrer">http://kilmoveeparish.org</a></p>
 <hr>
 <p class="page-label">Page 2</p>
 <p>DEATH NOTICES</p>
 <h3 class="b-head">Please pray for</h3>
-<p>Jimmy Moran, Glasgow &amp; Glann &amp; Anne Costello (née Molony), Thurles and all those whose anniversaries occur around this time. May they all</p>
+<p>all those whose anniversaries occur around this time. May they all</p>
 <h3 class="b-head">Rest in Peace</h3>
-<p>Dec 5th &amp; 6th</p>
+<p>Dec 12th &amp; 13th</p>
 <p>MINISTERS OF</p>
 <p>THE EUCHARIST</p>
-<p>Urlaur Peader Grennan Glann Mary T Duffy Kilmovee Michelle Jordan Kilkelly Tina Coakley Dec 5th &amp; 6th</p>
+<p>Urlaur Lorraine Collins Glann Sadie Dunleavy Kilmovee James Hunt Kilkelly Eamon Tigue Dec 12th &amp; 13th</p>
 <p>MINISTERS OF</p>
 <p>THE WORD</p>
-<p>Urlaur Louise Egan Glann Mary Brennan Kilmovee James Hunt Kilkelly Bernadette Laffey</p>
-<p>NOVEMBER MASSES FOR THE DEAD</p>
-<p>Thank you to all who participated in the November Remembrance Service for the Dead last Sunday in Kilmovee Church especially the choir members, musicians and readers.</p>
-<p>Fr Joseph is very grateful for your generous donations towards the Novena of Masses for the Dead in November.</p>
-<p>FIRST FRIDAY</p>
-<p>VISITS</p>
-<p>Fr Joseph will make the first Friday visits during the week.</p>
-<p>If you or any of your family would like to be added to this list, please contact Fr. Joseph on <a href="tel:+353861605373" style="color:#1d4ed8;font-weight:600;">086 160 5373</a></p>
+<p>Urlaur Fiona Walsh Boyle Glann Tina Coakley Kilmovee Michelle Jordan Kilkelly Ivan Leetch</p>
+<h3 class="b-head">CONFESSIONS</h3>
+<p>Fr Joseph will be available to hear Confessions after all Masses or by telephone arrangement <a href="tel:+353861605373" style="color:#1d4ed8;font-weight:600;">086 160 5373</a></p>
+<p>THANK YOU FROM</p>
+<p>HUMAN LIFE</p>
+<p>INTERNATIONAL</p>
+<p>A sincere thank you from Human Life International (Ireland) to the Parishioners of Kilmovee and Glann Churches for your generosity to the Church Gate Collections the weekend of the 21st and 22nd of Nov. €196.84 was raised to help our Pro-life, Faith and Family Apostolate.</p>
+<p>It is so greatly appreciated!</p>
 <p>POST COMMUNION REFLECTION</p>
-<p>My God you have created me to do some work in your service which you have not given to any other.</p>
-<p>I have my place in your plan, therefore I will trust you in all things.</p>
-<p>If I am sick, my sickness may serve you.</p>
-<p>If I am in sorrow, my sorrow may serve you.</p>
-<p>You do nothing in vain, you may take away my friends, you may hide my future from me.</p>
-<p>Still you know what you are doing and my God I trust you.</p>
-<p>Amen A key was found at the entrance to the Naomh Mobhí Cemetery last Sunday November 22nd.</p>
-<p>Please call Fr. Joseph on <a href="tel:+353861605373" style="color:#1d4ed8;font-weight:600;">086 160 5373</a></p>
+<p>Lord, we are your people, the sheep of your flock.</p>
+<p>Heal us when we are wounded, comfort us when we are in pain.</p>
+<p>Touch us when we are lonely. Strengthen us when we are weak.</p>
+<p>Help us to know the Father’s love through Jesus the shepherd and through the Holy Spirit.</p>
+<p>Help us to lift up that love, and show it all over this land.</p>
+<p>Help us to build love on justice and justice on love.</p>
+<p>Help us to Believe mightily, Hope joyfully, Love divinely.</p>
+<p>Renew us that we may help renew the face of the earth.</p>
+<p>Amen. St. Vincent de Paul Pius Xconference will collect at the 11.30am Mass in Kilkelly on 13th December.</p>
+<p>This is our Christmas Collection. You can donation envelopes available at the door of the church, We thank you in advance for your ongoing support of our work in your community.</p>
+<p>SVP Pius X Help line is <a href="tel:+353868899077" style="color:#1d4ed8;font-weight:600;">086 889 9077</a></p>
 <hr>
 <p class="page-label">Page 3</p>
 <p>KILMOVEE BINGO</p>
 <p>Bingo will take place in KCC every Sunday at 8.30pm. All welcome.</p>
-<p>CHRISTMAS FAMILY MUSIC SESSION</p>
-<p>Kilmovee Comhaltas will be hosting a special Christmas Family Music Session on</p>
-<p>Sun 6th Dec at 11am in the Thatch cottage.</p>
-<p>As a special guest, we will be joined by All Ireland flute champion John Greene from Swinford Comhaltas.</p>
-<p>There will also be an opportunity on the day to join or renew Comhaltas membership.</p>
-<p>Everyone is welcome and admission is free with a raffle taking place on the day.</p>
-<p>Bígí Linn! St. Vincent de Paul Pius Xconference will collect at the 11.30am Mass in Kilkelly on 13th December.</p>
-<p>This is our Christmas Collection. You can donation envelopes available at the door of the church, We thank you in advance for your ongoing support of our work in your community.</p>
-<p>Pius X Help line is <a href="tel:+353868899077" style="color:#1d4ed8;font-weight:600;">086 889 9077</a></p>
-<p>BRIDGE IN KILKELLY</p>
-<p>Come along to BRIDGE starting in Kilkelly Community Centre on</p>
-<p>Wednesday 2nd December from 2-4 pm. Tea and cake supplied. Newcomers Welcome. Organised by the Kitchen Table Crew. For more information contact <a href="tel:+353873528953" style="color:#1d4ed8;font-weight:600;">087 3528953</a></p>
-<p>SHAMROCK NEW</p>
-<p>The lotto numbers drawn for Sat 21st Nov were 3, 4, 29, 35. There was no winner.</p>
 <p>KILMOVEE URLAUR GROUP WATER SCHEME</p>
 <p>Notice to all Members: please turn off any land and domestic connections at your meter box that are not in use for the winter months to avoid any unnecessary leaks due to low temperatures.</p>
 <p>Many Thanks.</p>
+<p>THANK YOU FROM KILMOVEE CFR GROUP</p>
+<p>Kilmovee Community First Responders thank everyone who supported &amp; donated at our recent fundraising bake sale at Kilmovee Xmas fair.</p>
+<p>Special thanks to Kilmovee Kids Kraft Club &amp; their mentors, who generously donated their own proceeds of €700, to give a total of €1,215 raised.</p>
+<p>This money enabled us to purchase another Public Access Defibrillator which will now be located in our community &amp; operational over the coming weeks.</p>
+<p>SHAMROCK NEW</p>
+<p>The lotto numbers drawn for Sat 28th Nov were 4, 12, 28, 43. There was no winner.</p>
 <p>CHRISTMAS EVENTS IN THE PARISH:</p>
+<p>Sunday 6th December at 11am – The Thatch Kilmovee Comhaltas Christmas Family Music Session.</p>
+<p>We welcome Special guest All Ireland flute champion John Greene from Swinford Comhaltas.</p>
+<p>You can join or renew Comhaltas membership.</p>
+<p>Everyone is welcome and admission is free with a raffle taking place on the day.</p>
+<p>Bígí Linn!</p>
 <p>Sunday 6th December from 12-3pm – Santa’s Grotto with facepainting.</p>
 <p>Christmas Café &amp; Bake Sale in Kilkelly Trimoige Community Centre. €10 per child call <a href="tel:+353894105659" style="color:#1d4ed8;font-weight:600;">089 410 5659</a> to book Santa.</p>
-<p>Thursday 10th December at 7pm for 7.30pm – Kilmovee CC Festive fundraising evening, with mince pies, mulled wine and a raffle.</p>
-<p>Tickets €10 for sale on the door.</p>
+<p>Thursday 10th December at 7pm for 7.30pm – Kilmovee CC Festive evening, with mince pies, mulled wine and a raffle. Tickets €10 for sale on the door.</p>
 <p>Friday 11th December at 7pm - Blessing of the Crib in Kilkelly.</p>
 <p>Community gathering to bless the crib and meet Santa on his sleigh Light up your bikes and trikes Sing Christmas Carols.</p>
 <p>Friday 11th December at 8pm in Kilkelly - Light up a life (floating Lanterns down the river in memory) the River.</p>
 <p>Lantern Candles are €5 each and can be purchased in the town.</p>
 <p>Proceeds to Mayo Roscommon hospice and Kilkelly Lights</p>
-<p>Sunday 13th December at 1pm sharp at Kilmovee CC - Community Christmas Lunch. €20pp. To book your place, chose your menu and arrange payment, please call <a href="tel:+353949649484" style="color:#1d4ed8;font-weight:600;">094 964 9484</a> .</p>
+<p>Sunday 13th December at 1pm at Kilmovee CC - Community Christmas Lunch. €20pp. To book your place, chose your menu and arrange payment, please call <a href="tel:+353949649484" style="color:#1d4ed8;font-weight:600;">094 964 9484</a> .</p>
+<p>KILMOVEE NATIONAL SCHOOL FESTIVE CELEBRATIONS</p>
+<p>The pupils and staff of Kilmovee NS would like to invite you to our Christmas plays and a performance by our school band on Tuesday15th December at 7pm in Kilmovee Community Centre.</p>
+<p>We are very excited and hope it will be an enjoyable festive evening.</p>
+<p>There will be a raffle on the night. Thank you for your support.</p>
 <hr>
 <p class="page-label">Page 4</p>
 <p>MASS INTENTIONS FOR THE WEEK</p>
@@ -1101,56 +1136,50 @@
 <p>TIME</p>
 <p>INTENTION</p>
 <p>URLAUR</p>
-<p>Sat 28th 6.30pm Patricia McCann RIP, Magheraboy</p>
-<p>GLANN</p>
-<p>Sat 28th 8.00pm Rosemary Horan &amp; Ursula &amp; Horan &amp; Briscoe families RIP, Glann</p>
-<p>KILMOVEE</p>
-<p>Sun 29th 10.00am George &amp; Rose Reid &amp; daughter-in-law Margaret Reid &amp; Reid &amp; Griffin families RIP, Cloonamna</p>
-<p>KILKELLY</p>
-<p>Sun 29th 11.30am Frances &amp; Bernard Dunleavy RIP, Shammer KILMOVEE</p>
-<p>Mon 30th 9.35am Monica &amp; Rowena Casey RIP, Glann</p>
-<p>KILKELLY</p>
-<p>Tues 1st 9.30am Peter &amp; Nora Duffy &amp; family RIP, Culmore</p>
-<p>KILMOVEE</p>
-<p>Wed 2nd 9.30am People of the Parish</p>
-<p>KILKELLY</p>
-<p>Thurs 3rd 9.30am Celine Lydon &amp; family RIP, The Square, Kilkelly</p>
-<p>KILKELLY</p>
-<p>Fri 4th 9.30am</p>
-<p>KILMOVEE</p>
-<p>Fri 4th 7.00pm PJ &amp; Kathleen Duffy &amp; family RIP, Clooncara</p>
-<p>URLAUR</p>
 <p>Sat 5th 6.30pm Winnie &amp; Frank Keane &amp; son John &amp; family RIP</p>
 <p>GLANN</p>
 <p>Sat 5th 8.00pm Paddy &amp; Bridgie McTigue &amp; son Joe RIP, Culmore</p>
 <p>KILMOVEE</p>
 <p>Sun 6th 10.00am Sean Regan &amp; family RIP, Shraheens Grow In Love Mass –The Christmas Crib</p>
 <p>KILKELLY</p>
-<p>Sun 6th 11.30am Kathleen &amp; Seán Maye RIP, Goulane</p>
+<p>Sun 6th 11.30am Kathleen &amp; Seán Maye RIP, Goulane KILMOVEE</p>
+<p>Mon 7th 9.35am Bernard &amp; Bridget Shiel &amp; son Martin &amp; daughter Kay Lewis RIP, Rathnagussane</p>
+<p>URLAUR</p>
+<p>Mon 7th 6.30pm Gerald Nyland RIP (19th Anniv.), Urlaur</p>
+<p>GLANN</p>
+<p>Mon 7th 8.00pm James &amp; Winifred Moran &amp; family RIP, Glann</p>
+<p>KILMOVEE</p>
+<p>Tues 8th 10.00am People of the Parish</p>
+<p>KILKELLY</p>
+<p>Tues 8th 11.30am Luke, Delia, Tommie, Marian &amp; Eithna Harrison RIP, Shammer</p>
+<p>KILMOVEE</p>
+<p>Wed 9th 9.30am Joe Henry &amp; family RIP, Sinolane</p>
+<p>KILKELLY</p>
+<p>Thurs 10th 9.30am Thomas &amp; Mary Flatley RIP</p>
+<p>KILMOVEE</p>
+<p>Fri 11th 9.30am Michael Duffy RIP, Carralackey</p>
+<p>URLAUR</p>
+<p>Sat 12th 6.30pm Michael Luke (10th Anniv.) &amp; Belinda Bowens &amp; Bowens &amp; Geraghty families RIP</p>
+<p>GLANN</p>
+<p>Sat 12th 8.00pm Callaghan &amp; Glavey families &amp; Johnnie Cafferkey RIP, Tavrane</p>
+<p>KILMOVEE</p>
+<p>Sun 13th 10.00am Mary Duffy (3rd Anniv.) &amp; family RIP, Clooncara &amp; London</p>
+<p>KILKELLY</p>
+<p>Sun 13th 11.30am Bernie Kenny &amp; family RIP, Kilkelly</p>
 <p>GROW IN LOVE PROGRAMME</p>
 <p>We continue our preparation this weekend for the pupils in our National School who will receive their First Holy Communion next May.</p>
 <p>I would like to thank Bridget Reid and our teachers who are helping to prepare our children for this special occasion.</p>
-<p>This weekend our theme is The Christmas Crib.</p>
-<h3 class="b-head">EUCHARISTIC ADORATION</h3>
-<p>Eucharistic Adoration will take place, as follows: Mon: Kilmovee from 10am to 12pm and Glann from 4 to 8pm Weds: Urlaur from 7pm to 8pm Thurs: Kilkelly from 10am to 2pm</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>This weekend our theme is The Christmas Crib.</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other ACHONRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="achonry-mullinabreena"><a class="parish-link" href="achonrymullinabreena.html" target="_blank" rel="noopener noreferrer">Achonry-Mullinabreena</a></li><li class="parish-item" data-name="ballymote"><a class="parish-link" href="ballymote.html" target="_blank" rel="noopener noreferrer">Ballymote</a></li><li class="parish-item" data-name="collooney"><a class="parish-link" href="collooney.html" target="_blank" rel="noopener noreferrer">Collooney</a></li><li class="parish-item" data-name="coolaney"><a class="parish-link" href="coolaney.html" target="_blank" rel="noopener noreferrer">Coolaney</a></li><li class="parish-item" data-name="curry"><a class="parish-link" href="curry.html" target="_blank" rel="noopener noreferrer">Curry</a></li><li class="parish-item" data-name="foxford"><a class="parish-link" href="foxford.html" target="_blank" rel="noopener noreferrer">Foxford</a></li><li class="parish-item" data-name="gurteen"><a class="parish-link" href="gurteen.html" target="_blank" rel="noopener noreferrer">Gurteen</a></li><li class="parish-item" data-name="keash"><a class="parish-link" href="keash.html" target="_blank" rel="noopener noreferrer">Keash</a></li><li class="parish-item" data-name="killasser"><a class="parish-link" href="killasser.html" target="_blank" rel="noopener noreferrer">Killasser</a></li><li class="parish-item" data-name="kiltimagh"><a class="parish-link" href="kiltimagh.html" target="_blank" rel="noopener noreferrer">Kiltimagh</a></li><li class="parish-item" data-name="straide"><a class="parish-link" href="straide.html" target="_blank" rel="noopener noreferrer">Straide</a></li><li class="parish-item" data-name="tourlestrane"><a class="parish-link" href="tourlestrane.html" target="_blank" rel="noopener noreferrer">Tourlestrane</a></li><li class="parish-item" data-name="tubbercurry-cloonacool"><a class="parish-link" href="tubbercurrycloonacool.html" target="_blank" rel="noopener noreferrer">Tubbercurry-Cloonacool</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="achonry-mullinabreena"><a class="parish-link" href="achonrymullinabreena.html" target="_blank" rel="noopener noreferrer">Achonry-Mullinabreena</a></li><li class="parish-item" data-name="ballymote"><a class="parish-link" href="ballymote.html" target="_blank" rel="noopener noreferrer">Ballymote</a></li><li class="parish-item" data-name="bonniconlon"><a class="parish-link" href="bonniconlon.html" target="_blank" rel="noopener noreferrer">Bonniconlon</a></li><li class="parish-item" data-name="charlestown"><a class="parish-link" href="charlestown.html" target="_blank" rel="noopener noreferrer">Charlestown</a></li><li class="parish-item" data-name="collooney"><a class="parish-link" href="collooney.html" target="_blank" rel="noopener noreferrer">Collooney</a></li><li class="parish-item" data-name="coolaney"><a class="parish-link" href="coolaney.html" target="_blank" rel="noopener noreferrer">Coolaney</a></li><li class="parish-item" data-name="curry"><a class="parish-link" href="curry.html" target="_blank" rel="noopener noreferrer">Curry</a></li><li class="parish-item" data-name="foxford"><a class="parish-link" href="foxford.html" target="_blank" rel="noopener noreferrer">Foxford</a></li><li class="parish-item" data-name="gurteen"><a class="parish-link" href="gurteen.html" target="_blank" rel="noopener noreferrer">Gurteen</a></li><li class="parish-item" data-name="keash"><a class="parish-link" href="keash.html" target="_blank" rel="noopener noreferrer">Keash</a></li><li class="parish-item" data-name="killasser"><a class="parish-link" href="killasser.html" target="_blank" rel="noopener noreferrer">Killasser</a></li><li class="parish-item" data-name="kiltimagh"><a class="parish-link" href="kiltimagh.html" target="_blank" rel="noopener noreferrer">Kiltimagh</a></li><li class="parish-item" data-name="straide"><a class="parish-link" href="straide.html" target="_blank" rel="noopener noreferrer">Straide</a></li><li class="parish-item" data-name="tubbercurry-cloonacool"><a class="parish-link" href="tubbercurrycloonacool.html" target="_blank" rel="noopener noreferrer">Tubbercurry-Cloonacool</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1701,6 +1730,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of the Annunciation and St Nathy, Ballaghaderreen — Photo: JohnArmagh / Wikimedia Commons / CC BY-SA 3.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>
