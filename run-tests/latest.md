@@ -1,18 +1,16 @@
-# Run tests — run 48165647705
+# Run tests — run 48168024263
 
-- Title: Repair dated Dromore and Ballon harvests and verified parish links
-- Event: push · branch main · commit 394c1dcf
-- Started: 2026-12-08T21:28:51Z · updated: 2026-12-08T21:32:18Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48165647705
+- Title: Test rolling Dromore and Dromara bulletin archives instead of retired…
+- Event: push · branch main · commit 7cf6d0d0
+- Started: 2026-12-08T21:41:23Z · updated: 2026-12-08T21:44:34Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48168024263
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48165647705) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48168024263) for details.
