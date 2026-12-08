@@ -1,18 +1,18 @@
-# Run tests — run 48177509303
+# Run tests — run 48181313157
 
-- Title: Deploy Dromore and rebuilt OCR after validating Christmas sources
-- Event: push · branch main · commit b83a809f
-- Started: 2026-12-08T22:32:45Z · updated: 2026-12-08T22:35:53Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48177509303
+- Title: Preserve redirect titles and canonical links in parish page publishing
+- Event: push · branch main · commit 3d83717d
+- Started: 2026-12-08T22:54:30Z · updated: 2026-12-08T22:56:20Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181313157
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: cancelled
+    - step 'Install dependencies': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48177509303) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48181313157) for details.
