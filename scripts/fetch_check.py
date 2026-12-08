@@ -219,6 +219,21 @@ def main() -> int:
             for h in hits[:300]:
                 print(f"- {h}")
         return 0
+    m_hraw = re.search(r"^mode:\s*hraw\s+(.+)$", text, re.M)
+    if m_hraw:
+        # Like 'raw' (tags kept) but fetched with the harvester's tolerant GET,
+        # for sites probe.fetch cannot open (carrickonline.net, 08/12/2026).
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from harvester import replay as _rp
+        pat = re.compile(m_hraw.group(1).strip(), re.I | re.S)
+        for url in [u.strip() for u in text.splitlines() if u.strip().startswith("http")]:
+            got = _rp._fetch_bytes_with_retries(url, max_attempts=3, per_attempt_timeout_s=25.0, total_budget_s=60.0)
+            raw = (got[0] if got else b"").decode("utf-8", "replace")
+            hits = list(pat.finditer(raw))
+            print(f"### {url} - {len(raw)} chars, {len(hits)} matches")
+            for m in hits[:12]:
+                print("----\n" + raw[max(0, m.start() - 300): m.end() + 1500])
+        return 0
     m_raw = re.search(r"^mode:\s*raw\s+(.+)$", text, re.M)
     if m_raw:
         # Raw HTML (tags kept) around each match — for working out a page's
