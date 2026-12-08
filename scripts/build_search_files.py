@@ -55,7 +55,7 @@ def build(site: Path, verification: str = "") -> int:
     lines.append("</urlset>")
     (site / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    robots = ["User-agent: *"] + [f"Disallow: {path}" for path in DISALLOW]
+    robots = ["User-agent: *"] + [f"Disallow: {path}" for path in DISALLOW] + ["Disallow: /parishes/*-issue-*"]
     robots += ["", f"Sitemap: {BASE}/sitemap.xml", ""]
     (site / "robots.txt").write_text("\n".join(robots), encoding="utf-8")
     print(f"sitemap.xml: {len(rels)} pages; robots.txt written.")

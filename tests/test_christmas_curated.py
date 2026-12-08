@@ -188,3 +188,52 @@ def test_last_years_weekday_fails_unless_held(tmp_path):
     p["held"] = [{"reason": "weekday", "source": p["services"][0]["source"]}]; p["services"] = []
     errs, _, _ = _run(tmp_path / "b", p, ocr=ocr)
     assert errs == []
+
+
+ISSUE_TXT = "Christmas Masses: St Mary's Church Christmas Eve Thursday 24th 8pm Vigil Mass. Christmas Day 10am Mass."
+
+
+def _issue_setup(tmp_path, issue="2026-11-29", with_txt=True, ocr="<p>Parish news only</p>"):
+    parish = {"newsletter_date": "2026-12-06", "status": "partial", "from_issue": issue,
+              "services": [_svc(time="8pm", time_24="20:00", source="St Mary's Church Christmas Eve Thursday 24th 8pm Vigil Mass")],
+              "confessions": [], "held": []}
+    site, cur = _setup(tmp_path, parish, ocr=ocr)
+    if with_txt:
+        (site / "parishes" / "achonry" / f"ballyroan-issue-{issue}-ocr.txt").write_text(ISSUE_TXT)
+    return site, cur, parish
+
+
+def test_from_issue_ok_renders_note_and_issue_pdf_link(tmp_path):
+    site, cur, _ = _issue_setup(tmp_path)
+    assert cc.check_file(cur / "achonry.json", site, TODAY)[0] == []
+    e = es.christmas_entries(site, _status(), TODAY, link=True, curated_dir=cur)["by_diocese"]["Achonry"][0]
+    assert e["times"]["eve"][0].endswith("(from the 29/11/2026 newsletter)")
+    assert e["time_urls"]["eve"] == ["/parishes/achonry/ballyroan-issue-2026-11-29.pdf"]
+
+
+def test_from_issue_pdf_page_link(tmp_path):
+    site, cur, p = _issue_setup(tmp_path)
+    p["services"][0].update(pdf_page=3)
+    (cur / "achonry.json").write_text(json.dumps({"diocese": "achonry", "edition": "2026-12-06", "parishes": {"ballyroan": p}}))
+    e = es.christmas_entries(site, _status(), TODAY, link=False, curated_dir=cur)["by_diocese"]["Achonry"][0]
+    assert e["time_urls"]["eve"] == ["/parishes/achonry/ballyroan-issue-2026-11-29.pdf#page=3"]
+
+
+def test_from_issue_too_old_missing_files_and_bad_quote(tmp_path):
+    site, cur, _ = _issue_setup(tmp_path / "a", issue="2026-11-15")
+    assert any("older than" in e for e in cc.check_file(cur / "achonry.json", site, TODAY)[0])
+    site, cur, _ = _issue_setup(tmp_path / "b", with_txt=False)
+    assert any("neither" in e for e in cc.check_file(cur / "achonry.json", site, TODAY)[0])
+    site, cur, p = _issue_setup(tmp_path / "c")
+    p["services"][0]["source"] = "St Mary's Church Christmas Eve 9pm Vigil Mass"
+    (cur / "achonry.json").write_text(json.dumps({"diocese": "achonry", "edition": "2026-12-06", "parishes": {"ballyroan": p}}))
+    assert any("not found" in e for e in cc.check_file(cur / "achonry.json", site, TODAY)[0])
+
+
+def test_from_issue_conflicting_with_current_item_fails(tmp_path):
+    site, cur, p = _issue_setup(tmp_path, ocr="<p>Christmas Eve: St Mary's Church 6pm Vigil Mass</p>")
+    del p["from_issue"]
+    p["services"][0]["from_issue"] = "2026-11-29"
+    p["services"].append(_svc())  # current issue: 6pm, same church and day
+    (cur / "achonry.json").write_text(json.dumps({"diocese": "achonry", "edition": "2026-12-06", "parishes": {"ballyroan": p}}))
+    assert any("current issue wins" in e for e in cc.check_file(cur / "achonry.json", site, TODAY)[0])

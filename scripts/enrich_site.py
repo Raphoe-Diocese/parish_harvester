@@ -1438,11 +1438,17 @@ def load_curated(curated_dir: Path | None = None) -> dict[str, dict]:
     return out
 
 
-def _cur_line(svc: dict) -> str:
+def _issue_uk(iso: str) -> str:
+    return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", iso or "") else ""
+
+
+def _cur_line(svc: dict, issue: str = "") -> str:
     church, kind, time = (svc.get("church") or "").strip(), svc.get("kind") or "Service", svc.get("time") or ""
     line = f"{church}: {kind}, {time}" if church else f"{kind}, {time}"
     if svc.get("note"):
         line += f" ({svc['note'].strip()})"
+    if issue:
+        line += f" (from the {_issue_uk(issue)} newsletter)"
     return line
 
 
@@ -1461,7 +1467,13 @@ def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "") -> dic
     """times/time_urls/time_sources/items/extra for one curated parish (curated data only)."""
     main = f"/parishes/{folder}/{key}.html"
 
+    def issue_of(svc: dict) -> str:
+        return svc.get("from_issue") or cur.get("from_issue") or ""
+
     def link(svc: dict) -> str:
+        if issue_of(svc):  # earlier issue: its own PDF, at the page when known
+            pg = f"#page={svc['pdf_page']}" if isinstance(svc.get("pdf_page"), int) else ""
+            return f"/parishes/{folder}/{key}-issue-{issue_of(svc)}.pdf{pg}"
         if svc.get("pdf_verified") and isinstance(svc.get("pdf_page"), int):
             return f"/parishes/{folder}/{key}.pdf#page={svc['pdf_page']}"
         url = cite(svc.get("source") or "", "")
@@ -1477,7 +1489,7 @@ def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "") -> dic
     item_urls: list[str] = []
     extra: list[tuple[str, str, str]] = []  # (heading, line, url)
     for svc in sorted(cur.get("services") or [], key=lambda s: (s.get("date") or "", *_cur_sort(s))):
-        line, url = _cur_line(svc), link(svc)
+        line, url = _cur_line(svc, issue_of(svc)), link(svc)
         dk = next((k for lbl, k in _CUR_DAYS if svc.get("day") == lbl), None)
         if dk:
             times[dk].append(line)
@@ -1490,7 +1502,7 @@ def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "") -> dic
             extra.append((str(label), line, url))
     conf = sorted(cur.get("confessions") or [], key=lambda s: (s.get("date") or "", *_cur_sort(s)))
     for svc in conf:
-        line = f"Confessions, {_cur_date(svc)}: {_cur_line(svc)}"
+        line = f"Confessions, {_cur_date(svc)}: {_cur_line(svc, issue_of(svc))}"
         items.append(("cconf", line))
         item_urls.append(link(svc))
         extra.append(("Confessions", line, item_urls[-1]))

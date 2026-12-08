@@ -61,6 +61,14 @@ def _time_in(time: str, window: str) -> bool:
     return bool(re.search(pat, window))
 
 
+MIN_ISSUE = date(2026, 11, 22)
+
+
+def issue_text(site: Path, folder: str, key: str, issue: str) -> str | None:
+    p = site / "parishes" / folder / f"{key}-issue-{issue}-ocr.txt"
+    return p.read_text(encoding="utf-8", errors="replace") if p.is_file() else None
+
+
 def newsletter_text(site: Path, folder: str, key: str) -> str | None:
     for name in (f"{key}-ocr.html", f"{key}.html"):
         p = site / "parishes" / folder / name
@@ -105,9 +113,9 @@ def _raw_context(text: str, src: str) -> str:
     return src
 
 
-def _pdf_pages(site: Path, folder: str, key: str):
+def _pdf_pages(site: Path, folder: str, key: str, issue: str = ""):
     """(page_count, fitz_doc) or (None, None) when the PDF is missing/unreadable."""
-    p = site / "parishes" / folder / f"{key}.pdf"
+    p = site / "parishes" / folder / (f"{key}-issue-{issue}.pdf" if issue else f"{key}.pdf")
     if not p.is_file():
         return None, None
     try:
@@ -270,13 +278,49 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
         if st == "complete" and not services:
             errs.append(f"{w}: status complete but no services")
         seen: set = set()
-        pdf = None
-        if any(isinstance(x, dict) and x.get("pdf_verified") for x in services + confs):
-            pdf = _pdf_pages(site, folder, key)
-        for i, svc in enumerate(services):
-            _check_service(svc, f"{w} services[{i}]", False, text, errs, seen, pdf or (None, None), warns)
-        for i, svc in enumerate(confs):
-            _check_service(svc, f"{w} confessions[{i}]", True, text, errs, seen, pdf or (None, None), warns)
+        cache: dict = {}
+
+        def ctx_for(svc, where):
+            issue = (svc.get("from_issue") if isinstance(svc, dict) else None) or p.get("from_issue") or ""
+            if issue in cache:
+                return cache[issue]
+            itext, ipdf = text, None
+            if issue:
+                if not (isinstance(issue, str) and _ISO.fullmatch(issue)):
+                    errs.append(f"{where}: bad from_issue {issue!r}")
+                    cache[issue] = (None, (None, None))
+                    return cache[issue]
+                if date.fromisoformat(issue) < MIN_ISSUE:
+                    errs.append(f"{where}: from_issue {issue} is older than {MIN_ISSUE}")
+                itext = issue_text(site, folder, key, issue)
+                ipdf = _pdf_pages(site, folder, key, issue)
+                if itext is None and ipdf[0] is None:
+                    errs.append(f"{where}: from_issue {issue} but neither {key}-issue-{issue}-ocr.txt nor the -issue PDF exists")
+            elif any(isinstance(x, dict) and x.get("pdf_verified") for x in services + confs):
+                ipdf = _pdf_pages(site, folder, key)
+            cache[issue] = (itext, ipdf or (None, None))
+            return cache[issue]
+
+        for lst, name, conf in ((services, "services", False), (confs, "confessions", True)):
+            for i, svc in enumerate(lst):
+                w2 = f"{w} {name}[{i}]"
+                t_i, pdf_i = ctx_for(svc, w2)
+                if isinstance(svc, dict) and (svc.get("from_issue") or p.get("from_issue")) and t_i is None:
+                    # issue has only a PDF: quotes must be verified against it
+                    if not svc.get("pdf_verified"):
+                        errs.append(f"{w2}: from_issue item without an issue OCR text needs pdf_verified/pdf_page/pdf_quote")
+                _check_service(svc, w2, conf, t_i, errs, seen, pdf_i, warns)
+        # a back-dated item must not conflict with a current-issue item for the same church/day
+        cur_items = [x for x in services if isinstance(x, dict) and not (x.get("from_issue") or p.get("from_issue"))]
+        for i, x in enumerate(services):
+            if not (isinstance(x, dict) and (x.get("from_issue") or p.get("from_issue"))):
+                continue
+            for c in cur_items:
+                same_church = not (fold(c.get("church", "")) and fold(x.get("church", ""))) or fold(c["church"]) == fold(x["church"])
+                if c.get("day") == x.get("day") and same_church and c.get("time_24") != x.get("time_24"):
+                    errs.append(f"{w} services[{i}]: back-dated item ({x.get('time')}) conflicts with current-issue "
+                                f"{c.get('day')} {c.get('time')} for the same church; the current issue wins")
+                    break
         for i, h in enumerate(held):
             if not (isinstance(h, dict) and isinstance(h.get("reason"), str) and isinstance(h.get("source"), str)):
                 errs.append(f"{w} held[{i}]: needs string 'reason' and 'source'")

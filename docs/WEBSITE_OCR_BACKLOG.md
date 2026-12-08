@@ -402,3 +402,4 @@ Spot-check generated CSS for:
 - 2026-12-08: Christmas curated data pipeline (parishes/christmas_2026/*.json, scripts/check_christmas_curated.py) feeds /christmas/ pages; regex is fallback only.
 - 2026-12-08: curated schema extended with pdf_verified/pdf_page/pdf_quote; curated Source text links go to main parish page or PDF page.
 - 2026-12-08: curated validator also fails parishes printing weekdays that don't match 2026 for 24-27 Dec.
+- 2026-12-08: curated from_issue support (earlier issue 22/11+; <key>-issue-<date>.pdf / -ocr.txt; robots disallow /parishes/*-issue-*).
