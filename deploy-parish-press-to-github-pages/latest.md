@@ -1,18 +1,20 @@
-# Deploy Parish Press to GitHub Pages — run 48161792444
+# Deploy Parish Press to GitHub Pages — run 48165647729
 
-- Title: Rebuild three matching OCR editions and request verified parish pickups
-- Event: push · branch main · commit ea60c8a8
-- Started: 2026-12-08T21:08:36Z · updated: 2026-12-08T21:12:42Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161792444
+- Title: Repair dated Dromore and Ballon harvests and verified parish links
+- Event: push · branch main · commit 394c1dcf
+- Started: 2026-12-08T21:28:51Z · updated: 2026-12-08T21:31:23Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48165647729
 
 ## Jobs
 
 - gate: success
-- deploy: success
+- deploy: failure
+    - step 'Deploy to GitHub Pages': failure
 
-## Warnings and errors (2)
+## Warnings and errors (6)
 
-- warning: 2
+- failure: 3
+- warning: 3
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161792444) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48165647729) for details.
