@@ -410,6 +410,14 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 08/12/2026, 23:20 UTC — Live verification after the parish repair batch
+
+- [Pages 48182551289](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182551289) succeeded. Live Derry, national, and broadcast/copy give the four original Coleraine Mass times under the correct parish, with a working canonical parish link and no false unlinked Coleraine row. Remaining: link each time to its exact OCR passage (current Christmas links go only to the text panel).
+- Live Down & Connor and broadcast/copy give Saintfield and Carrickmannon’s three verified services separately from Drumbo & Carryduff. The linked OCR and public two-page PDF content match the official issue; its generated PDF banner still uses the old combined name. Drumbo’s date/time poster is separate; venue not directly printed there, so keep its broadcast row withheld.
+- The two Twin Towns carols and Teelin AGM are live, each once, with source anchors. They are outside the current weekly press window. Ballon–Rathoe and Dromahair now have the correct 6 Dec original PDF links live, but not harvested searchable parish copies.
+- Kilmore’s 6 Dec standalone text is live, excludes the bad Caltra/Laragh content, and the public PDF `59b98b66…` and page map `67af121f…` match the live receipt. Do not redo that rebuild. [Full CI 48182551185](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182551185) still fails the held source quote validation and Raphoe recall/junk tests; this successful release does not clear the full media copy.
+
+
 ### 08/12/2026 — Discovery from the saved website and MCN lists
 
 - Used the saved website/MCN leads and recipe brain; 40 MCN camera links yielded 35 listings labelled 6 December, two copies of one 8 December Mass-intentions update, and three older issues. No previously uncovered independent bulletin was proved by this MCN batch. Butlerstown, Ballykinlar, Clar, St Thérèse’s Banbridge, Kentstown, Gneeveguilla and Tyholland were confirmed shared or already covered. Don't count an alias or image thumbnail as new coverage.
