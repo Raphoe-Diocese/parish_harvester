@@ -285,7 +285,7 @@ def update_stale_bulletins(
     matching ``bulletin_freshness.MAX_STALE_DAYS_FROM_TARGET``. Falling back
     to ``date.today()`` keeps unit tests and ad-hoc callers working.
     """
-    from .bulletin_freshness import MAX_STALE_DAYS_FROM_TARGET
+    from .bulletin_freshness import ahead_grace_days
 
     path = bulletins_path or _STALE_BULLETINS_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -315,7 +315,7 @@ def update_stale_bulletins(
 
         days_from_target = (extracted - reference).days
         days_old = abs(days_from_target)
-        if days_from_target < 0 or days_from_target > MAX_STALE_DAYS_FROM_TARGET:
+        if days_from_target < 0 or days_from_target > ahead_grace_days():
             stale.append(
                 {
                     "key": key,

@@ -11,6 +11,10 @@ on:
       - "Generate OCR bulletin viewers"
     types:
       - completed
+  push:
+    branches: [main]
+    paths:
+      - '.github/run-now/parish-pdfs-to-release.txt'
   workflow_dispatch:
 
 permissions:

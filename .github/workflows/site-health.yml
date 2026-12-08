@@ -3,6 +3,10 @@ name: Parish site health (DNS probe)
 on:
   schedule:
     - cron: '0 6 * * 1'   # Monday 06:00 UTC
+  push:
+    branches: [main]
+    paths:
+      - '.github/run-now/site-health.txt'
   workflow_dispatch:
 
 permissions:

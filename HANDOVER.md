@@ -56,6 +56,11 @@ detail of every change — read the entries from 05/12 onwards.
   each week; parish pages say "usually posts by <day>" for regular late posters (harvester/arrivals.py).
 
 ### Tools you will use every day
+- **Start any job without the "Run workflow" button:** see `docs/RUN_NOW.md` - one table of every
+  workflow, how it runs on its own, and which small file to push (e.g. `.github/run-now/site-health.txt`)
+  to start it on demand. Midweek rule: late pickups on Mon-Wed evenings (19:10) are for the Sunday just
+  published only; a newsletter dated for the coming Sunday is rejected (`PP_MIDWEEK_PICKUP`) and waits for
+  Sunday's full harvest.
 - **Can't reach parish websites from a dev box?** Use the `fetch-check` workflow: write
   `.github/fetch-check.txt`, commit, push; read `gh run view <id> --log`. Modes (scripts/fetch_check.py):
   `links` (URLs → links found), `scrape` (`LISTING | href,patterns | slug,patterns | YYYY-MM-DD` — runs the real

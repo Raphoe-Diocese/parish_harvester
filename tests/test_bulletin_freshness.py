@@ -1406,3 +1406,21 @@ class RangeCoveringTargetTests(unittest.TestCase):
         from harvester.bulletin_freshness import range_covering_target
         self.assertTrue(range_covering_target("27th Dec - 3rd Jan", date(2026, 12, 27)))
         self.assertTrue(range_covering_target("27th Dec - 3rd Jan", date(2027, 1, 3)))
+
+
+class MidweekAheadRuleTests(unittest.TestCase):
+    """Mon-Wed pickups reject a paper dated for the coming Sunday."""
+
+    def test_coming_sunday_rejected_midweek_but_fresh_normally(self):
+        import os
+        from datetime import date
+        from unittest import mock
+        from harvester.bulletin_freshness import verdict_for_extracted_date
+
+        target = date(2026, 12, 6)
+        coming = date(2026, 12, 13)
+        with mock.patch.dict(os.environ, {"PP_MIDWEEK_PICKUP": ""}):
+            self.assertEqual(verdict_for_extracted_date(coming, target).status, "fresh")
+        with mock.patch.dict(os.environ, {"PP_MIDWEEK_PICKUP": "1"}):
+            self.assertEqual(verdict_for_extracted_date(coming, target).status, "stale")
+            self.assertEqual(verdict_for_extracted_date(date(2026, 12, 9), target).status, "fresh")

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -35,6 +36,18 @@ if TYPE_CHECKING:
 # exactly 7 days before the target Sunday is stale, not this week.
 # Two weeks behind stays stale.
 MAX_STALE_DAYS_FROM_TARGET = 8
+# Monday-Wednesday runs (workflow sets PP_MIDWEEK_PICKUP=1) only pick up the Sunday
+# just published: a paper dated 7+ days ahead is for the COMING Sunday and is
+# rejected (08/12/2026, Frank). The Sunday harvest keeps the normal grace.
+MIDWEEK_MAX_AHEAD_DAYS = 6
+
+
+def ahead_grace_days() -> int:
+    """Days after the target Sunday that still count as this week's paper."""
+    if os.environ.get("PP_MIDWEEK_PICKUP", "").strip() == "1":
+        return MIDWEEK_MAX_AHEAD_DAYS
+    return MAX_STALE_DAYS_FROM_TARGET
+
 # Bulletin week window used by fetcher candidate scoring (Sun − 6 … target Sun).
 WEEK_LOOKBACK_DAYS = 6
 
@@ -587,7 +600,7 @@ def verdict_for_extracted_date(
         )
 
     days_from_target = (extracted - target).days
-    if 0 < days_from_target <= MAX_STALE_DAYS_FROM_TARGET:
+    if 0 < days_from_target <= ahead_grace_days():
         return FreshnessVerdict(
             status="fresh",
             extracted_date=extracted,

@@ -9,6 +9,10 @@ on:
     # Once a day (GAMEPLAN C5/E11). It ran every 6 hours and committed its
     # cursor every time: ~240 commits a month for about one win in 60 runs.
     - cron: '20 3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/run-now/recipe-brain-hunt.txt'
   workflow_dispatch:
 
 permissions:

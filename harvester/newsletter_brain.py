@@ -18,6 +18,7 @@ from urllib.parse import unquote, urljoin, urlparse, urlunparse
 from .bulletin_freshness import (
     FreshnessVerdict,
     MAX_STALE_DAYS_FROM_TARGET,
+    ahead_grace_days,
     check_bulletin_freshness,
     extract_bulletin_date_from_text,
     verdict_for_extracted_date,
@@ -816,7 +817,7 @@ def same_sunday_urls(scored: list[tuple[date, str]], target: date) -> list[str]:
     ahead = [
         (found, url)
         for found, url in scored
-        if 0 < (found - target).days <= MAX_STALE_DAYS_FROM_TARGET
+        if 0 < (found - target).days <= ahead_grace_days()
     ]
     if ahead:
         best = min(found for found, _url in ahead)

@@ -19,6 +19,10 @@ on:
       - Site discovery probe
       - OCR queue
     types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - '.github/run-now/run-reports.txt'
   workflow_dispatch:
     inputs:
       run_id:
@@ -40,12 +44,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'push'
+      - name: Read the run-now file (push start only)
+        if: github.event_name == 'push'
+        run: |
+          # run_id: value  (lines starting with # are ignored)
+          v="$(grep -iE '^run_id:' .github/run-now/run-reports.txt 2>/dev/null | head -1 | sed 's/^[^:]*:[[:space:]]*//' | tr -d '\r' || true)"
+          echo "RUN_NOW_RUN_ID=${v}" >> "$GITHUB_ENV"
       - name: Write report
         id: write_report
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          RUN_ID: ${{ github.event.workflow_run.id || github.event.inputs.run_id }}
+          RUN_ID: ${{ github.event.workflow_run.id || github.event.inputs.run_id || env.RUN_NOW_RUN_ID }}
         run: |
           set -euo pipefail
           if [[ -z "$RUN_ID" ]]; then echo "No run id"; exit 0; fi
@@ -110,7 +122,7 @@ jobs:
       - name: Save to ops-reports branch
         if: steps.write_report.outputs.ready == 'true'
         env:
-          RUN_ID: ${{ github.event.workflow_run.id || github.event.inputs.run_id }}
+          RUN_ID: ${{ github.event.workflow_run.id || github.event.inputs.run_id || env.RUN_NOW_RUN_ID }}
           REPO: ${{ github.repository }}
           TOKEN: ${{ github.token }}
         run: |

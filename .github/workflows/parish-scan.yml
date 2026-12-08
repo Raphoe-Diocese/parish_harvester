@@ -8,6 +8,10 @@ name: Parish scan
 on:
   schedule:
     - cron: '30 5 * * 0'
+  push:
+    branches: [main]
+    paths:
+      - '.github/run-now/parish-scan.txt'
   workflow_dispatch:
     inputs:
       mode:
@@ -43,6 +47,14 @@ jobs:
       - name: Install PDF text reader
         run: pip install 'pypdf==7.3.0' 'pymupdf>=1.24.0'
 
+      - name: Read the run-now file (push start only)
+        if: github.event_name == 'push'
+        run: |
+          # mode: fast|deep|both|more|pasted  (default both; lines starting with # are ignored)
+          v="$(grep -iE '^mode:' .github/run-now/parish-scan.txt 2>/dev/null | head -1 | sed 's/^[^:]*:[[:space:]]*//' | tr -d '\r ' || true)"
+          case "$v" in both|fast|deep|more|pasted) ;; *) v=both ;; esac
+          echo "RUN_NOW_MODE=${v}" >> "$GITHUB_ENV"
+
       - name: Date saved bulletins from the front page
         env:
           PYTHONPATH: ${{ github.workspace }}
@@ -51,7 +63,7 @@ jobs:
       - name: Scan parish websites
         env:
           PYTHONPATH: ${{ github.workspace }}
-          SCAN_MODE: ${{ github.event.inputs.mode || 'both' }}
+          SCAN_MODE: ${{ github.event.inputs.mode || env.RUN_NOW_MODE || 'both' }}
         run: |
           if [ "$SCAN_MODE" = "pasted" ]; then
             python scripts/scan_pasted_sites.py --apply --workers 30

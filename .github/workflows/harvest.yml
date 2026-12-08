@@ -175,6 +175,12 @@ jobs:
 
       # Newsletters parishes uploaded themselves (GAMEPLAN G1): main.py uses
       # the newest one of the harvest week instead of the parish's recipe.
+      # Mon-Wed rule (08/12/2026, Frank): midweek runs are only for the Sunday just
+      # published. A newsletter dated for the coming Sunday must wait for Sunday's
+      # full harvest, so it is rejected as ahead (harvester/bulletin_freshness.py).
+      - name: Midweek rule (Mon-Wed Irish time)
+        run: |
+          if [ "$(TZ=Europe/Dublin date +%u)" -le 3 ]; then echo "PP_MIDWEEK_PICKUP=1" >> "$GITHUB_ENV"; fi
       - name: Fetch parish uploads from Drive
         env:
           GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
@@ -657,6 +663,12 @@ jobs:
 
       # Newsletters parishes uploaded themselves (GAMEPLAN G1): main.py uses
       # the newest one of the harvest week instead of the parish's recipe.
+      # Mon-Wed rule (08/12/2026, Frank): midweek runs are only for the Sunday just
+      # published. A newsletter dated for the coming Sunday must wait for Sunday's
+      # full harvest, so it is rejected as ahead (harvester/bulletin_freshness.py).
+      - name: Midweek rule (Mon-Wed Irish time)
+        run: |
+          if [ "$(TZ=Europe/Dublin date +%u)" -le 3 ]; then echo "PP_MIDWEEK_PICKUP=1" >> "$GITHUB_ENV"; fi
       - name: Fetch parish uploads from Drive
         env:
           GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
