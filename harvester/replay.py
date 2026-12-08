@@ -3639,6 +3639,30 @@ def _kerry_shared_parish_page(url: str) -> bool:
     )
 
 
+def reconcile_filename_date(
+    file_date: date | None,
+    upload_date: date | None,
+    *,
+    max_gap_days: int = 20,
+) -> date | None:
+    """Trust the upload date over a file-name date that is clearly a typo.
+
+    Donnycarney ``Newsletter-1-online-6.9.2026pub.pdf`` (really 6 Dec) and Palmerstown
+    ``01-Dec-No.-1-05-06-Nov-2026.pdf`` (Nov for Dec) were uploaded the week they were
+    printed. When the name says an earlier date than the upload by more than
+    ``max_gap_days`` in the same year, use the upload date. Older-year names are left alone
+    (bulk back-fills), and a name that is later than the upload keeps its date.
+    """
+    if file_date is None:
+        return upload_date
+    if upload_date is None:
+        return file_date
+    gap = (upload_date - file_date).days
+    if gap > max_gap_days and file_date.year == upload_date.year:
+        return upload_date
+    return file_date
+
+
 async def _try_wp_json_newest_media(
     start_url: str,
     dest: Path,
@@ -3739,16 +3763,16 @@ async def _try_wp_json_newest_media(
             or liturgical_date_from_text(filename, target_date.year)
             or liturgical_date_from_text(title, target_date.year)
         )
+        raw_media = str(item.get("date") or "")[:10]
+        try:
+            upload_day: date | None = date.fromisoformat(raw_media)
+        except ValueError:
+            upload_day = None
+        found = reconcile_filename_date(found, upload_day)
         if is_image:
             if found and found <= target_date:
                 image_scored.append((found, src))
             continue
-        if found is None:
-            raw_media = str(item.get("date") or "")[:10]
-            try:
-                found = date.fromisoformat(raw_media)
-            except ValueError:
-                found = None
         if found and found <= ahead:
             scored.append((found, src))
     best_pdf = max(scored) if scored else None
