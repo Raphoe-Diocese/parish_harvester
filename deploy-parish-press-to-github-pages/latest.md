@@ -1,18 +1,15 @@
-# Deploy Parish Press to GitHub Pages — run 48044310390
+# Deploy Parish Press to GitHub Pages — run 48050090024
 
-- Title: Identity + date check: verify_parish_identity.py, harvest identity gu…
-- Event: push · branch main · commit f2a8a87e
-- Started: 2026-12-08T10:53:36Z · updated: 2026-12-08T10:57:46Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48044310390
+- Title: Deploy Parish Press to GitHub Pages
+- Event: workflow_run · branch main · commit f7882a45
+- Started: 2026-12-08T11:28:29Z · updated: 2026-12-08T11:29:33Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48050090024
 
 ## Jobs
 
-- gate: success
-- deploy: success
 
-## Warnings and errors (6)
+## Warnings and errors (0)
 
-- warning: 6
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48044310390) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48050090024) for details.
