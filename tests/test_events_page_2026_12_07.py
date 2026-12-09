@@ -326,3 +326,10 @@ def test_reviewed_distinct_concerts_share_precise_source_without_merging(tmp_pat
         for clock in ("5pm", "7:30pm"):
             assert rendered.count(f"Cross-Border Orchestra concert, {clock} at St Joseph’s Church, Dundalk.") == mult
         assert f"/parishes/armagh/{key}.html?find=" in rendered and "#pp-source-2" in rendered
+
+
+def test_reviewed_event_does_not_suppress_a_second_performance():
+    first = "Orchestra concert at 5pm in St Joseph’s Church, Dundalk."
+    second = "Orchestra concert at 7.30pm in St Joseph’s Church, Dundalk."
+    assert not es._same_event(first, second)
+    assert es._same_event(second, second.replace("7.30pm", "7:30pm"))

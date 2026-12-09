@@ -3,7 +3,7 @@
   "parish_key": "lucansouth",
   "display_name": "Lucan South",
   "diocese": "dublin",
-  "start_url": "https://www.lucansouthparish.net/",
+  "start_url": "https://www.lucansouthparish.net/index.php/newsletters/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
     "Lucan-South-Notices"
@@ -15,10 +15,11 @@
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.lucansouthparish.net/"
+      "url": "https://www.lucansouthparish.net/index.php/newsletters/"
     }
   ],
   "operator_notes": [
+    "09/12/2026: the retry of the homepage recipe was marked failed despite a genuine current PDF. Follow the parish's newsletter index to the dated weekly Parish Notices article and resolve the published Lucan-South-Notices attachment there. Replayed the route for 6 December (79,387 bytes), with masthead verified; no filename prediction or unrelated downloads.",
     "09/12/2026: parish homepage exposes the matching official weekly attachment. Verified PDF prints Church of Divine Mercy, Lucan South, Sunday 6 December 2026; stop predicting the date and issue number.",
     "02/12/2026: tried wp_json_newest_media (test harvest 46942312257) — media library did not give this week's issue; kept the old recipe. Scanner fallback can still rescue it weekly.",
     "08/11/2026: href_patterns required October, so the row stayed on 44-Lucan-South-Notices-November-1st-2026.pdf. Proved 45-Lucan-South-Notices-November-8th-2026.pdf GET 206 application/pdf magic %PDF, full size 74461 bytes. The 44 November 8th filename is 404.",
@@ -35,5 +36,6 @@
   },
   "post_slug_patterns": [
     "parish-notices-sunday"
-  ]
+  ],
+  "parish_scoped_only": true
 }

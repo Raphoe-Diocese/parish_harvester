@@ -2941,6 +2941,37 @@ def _newest_dated_post_url_from_listing(
     return max(scored)[1]
 
 
+def _same_week_post_from_title(
+    html: str, base_url: str, path_patterns: list[str], title_prefixes: list[str],
+    target_date: date,
+) -> str | None:
+    """Opt-in for trusted archives with opaque, undated article URLs."""
+    listing = urlparse(base_url)
+    listing_origin = (listing.scheme, listing.netloc.casefold())
+    matches: set[str] = set()
+    for href, text in _extract_matching_href_texts(html, base_url, path_patterns):
+        url = urlparse(href)
+        if listing.scheme not in {"https", "http"} or not listing.netloc or (
+            url.scheme, url.netloc.casefold()
+        ) != listing_origin:
+            continue
+        if _is_non_bulletin_url(href):
+            continue
+        title = html_lib.unescape(text).strip()
+        for prefix in title_prefixes:
+            if not title.casefold().startswith(prefix.casefold()):
+                continue
+            suffix = title[len(prefix):]
+            if not suffix or suffix[0] not in " :–—-":
+                continue
+            date_text = suffix.lstrip(" :–—-")
+            # An undated tag link or a future/old issue is not the requested article.
+            if re.search(r"\b20\d{2}\b", date_text) and extract_date_from_string(date_text) == target_date:
+                matches.add(href)
+    # Avoid guessing if the publisher has issued two conflicting titles.
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
 _TWO_SUNDAY_LABEL_RE = re.compile(
     r"&\s*(\d{1,2})(?:st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|"
     r"September|October|November|December)\s+(20\d\d)",
@@ -6406,7 +6437,10 @@ async def replay_recipe(
         ] or ["newsletter-"]
         listing_html = ""
         listing_fetched_from = start_url
-        for candidate in _mdocs_listing_url_candidates(start_url):
+        title_prefixes = _normalized_href_patterns(recipe.get("post_title_prefixes"))
+        # Verified title mode does not retry an HTTPS listing on plain HTTP.
+        listing_urls = [start_url] if title_prefixes else _mdocs_listing_url_candidates(start_url)
+        for candidate in listing_urls:
             listing_result = await asyncio.to_thread(
                 _fetch_bytes_with_retries,
                 candidate,
@@ -6430,12 +6464,13 @@ async def replay_recipe(
             listing_fetched_from = candidate
             break
         post_url = None
-        if listing_html:
+        if listing_html and title_prefixes:
+            post_url = _same_week_post_from_title(
+                listing_html, listing_fetched_from, post_slug_patterns, title_prefixes, target_date
+            )
+        elif listing_html:
             post_url = _newest_dated_post_url_from_listing(
-                listing_html,
-                listing_fetched_from,
-                post_slug_patterns,
-                target_date,
+                listing_html, listing_fetched_from, post_slug_patterns, target_date,
             )
         max_pages = recipe.get("max_bulletin_pages")
         try:
@@ -6443,15 +6478,16 @@ async def replay_recipe(
         except (TypeError, ValueError):
             max_pages_i = None
         if post_url:
-            printed = await _print_brain_html(
-                post_url,
-                dest,
-                browser,
-                target_date,
-                max_pages=max_pages_i,
-            )
+            if _recipe_http_first_html(recipe):
+                printed = await _try_http_first_html_print(post_url, dest, browser, target_date, recipe)
+            else:
+                printed = await _print_brain_html(
+                    post_url, dest, browser, target_date, max_pages=max_pages_i,
+                )
             if printed:
                 return dest, printed[1], printed[0]
+        if title_prefixes or recipe.get("parish_scoped_only") is True:
+            raise UnverifiedParishMediaError("No current newsletter article from the verified parish archive")
         brain = await _try_newsletter_brain(start_url, dest, target_date, browser)
         if brain:
             return dest, brain[1], brain[0]

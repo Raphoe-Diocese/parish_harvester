@@ -1276,3 +1276,9 @@ Format:
 ### 09/12/2026 — What’s On source corrections
 
 - Armagh and Ardagh review findings: checked originals for all 14 reported problems. Issue- and PDF-hash-bound event records repair dates, titles, times and venues, merge corroborating notices without merging distinct performances, and hold replacement if sources change. Ardee’s crib is one ongoing notice, not a one-day event on its closing date; a malformed ongoing notice is held without blocking the rest. This week’s exact corrections are not a promise that future publications are automatically complete.
+
+### 09/12/2026 — recurring Lucan South and Millstreet recipes
+
+- Lucan South now follows the [parish newsletter index](https://www.lucansouthparish.net/index.php/newsletters/) to the dated article and its own attachment, not a guessed file number. Live-source replay downloaded 79,387 bytes; the masthead confirms Church of Divine Mercy, Lucan South, 6 December. The test proves that the prior issue stays stale if the next edition has not appeared.
+- Millstreet's real post links are numbered and the old link filter discarded them. Its opt-in archive reader requires a same-origin, explicitly dated and uniquely matching parish-newsletter title, then prints only the selected article. Live-source replay of [06/12](https://millstreet.ie/archives/220487) produced three pages with the Ballydaly–Cullen–Millstreet masthead and printed date; this is a capture of publisher HTML, not a publisher PDF. No dated file is pinned. Do not close the publication findings until the individual pages and diocesan PDF/OCR are live.
+- Reviewed event matching now preserves separate performances with different printed clocks, even if the notices have nearly identical titles.

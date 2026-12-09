@@ -2341,6 +2341,11 @@ def _tokens(text: str) -> set[str]:
 
 
 def _same_event(a: str, b: str) -> bool:
+    # This also suppresses redundant raw rows next to reviewed entries.
+    # Similar titles alone must not hide a separate performance.
+    ac, bc = _duplicate_event_clocks(a), _duplicate_event_clocks(b)
+    if ac and bc and set(ac) != set(bc):
+        return False
     ta, tb = _tokens(a), _tokens(b)
     if not ta or not tb:
         return False
