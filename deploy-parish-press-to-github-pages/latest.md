@@ -1,20 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 48433104485
+# Deploy Parish Press to GitHub Pages — run 48433526456
 
-- Title: Recover the verified Aghaviller weekly newsletter
-- Event: push · branch main · commit 30f399a3
-- Started: 2026-12-09T23:43:07Z · updated: 2026-12-09T23:45:59Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48433104485
+- Title: Keep outlet copy marked draft and fix verified Raphoe sources
+- Event: push · branch main · commit 487c4c58
+- Started: 2026-12-09T23:45:50Z · updated: 2026-12-09T23:49:43Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48433526456
 
 ## Jobs
 
 - gate: success
-- deploy: failure
-    - step 'Deploy to GitHub Pages': failure
+- deploy: success
 
-## Warnings and errors (4)
+## Warnings and errors (1)
 
-- failure: 3
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48433104485) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48433526456) for details.
