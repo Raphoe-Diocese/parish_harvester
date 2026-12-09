@@ -1306,3 +1306,9 @@ Format:
 - Both radio/print pages and clipboard copies now explicitly say this is draft material for checking and may miss notices. Christmas output no longer says unlisted parishes have not published; external PDF links are preserved in copied text.
 - Exact Milford group citations carry their reviewed church context as well as the short highlight. The PDF matcher still refuses any repeated context; it highlights only the intended short phrase. On the original Milford PDF text 13 cited phrases resolved uniquely with context, versus five without. Verify the temporary cue on the live parish reader before clearing any copy.
 - Lurgybrack and Glenfin were checked against their original PDFs and corrected in reviewed Raphoe events. Lurgybrack points to the genuine PDF page because the timetable's OCR reading order is misleading; that is not an exact PDF highlight, so it remains a draft. Glenfin points to its tree-lighting notice rather than a same-time GAA notice.
+
+### 09/12/2026 — tolerant filenames, strict issue checks
+
+- Predicted PDF recipes try a few extra shapes based on the parish’s previous filename before stepping back to a previous issue: adjacent Saturday/Monday dates and punctuation variants inside a numeric date. These are short, bounded probes at the known origin, including an existing public HTTP source. A recovered file must show the right parish and current Sunday in its own opening text; an unrelated notice date or an old issue mentioning next Sunday is not enough. Ordinary download and publication safeguards still apply.
+- Read Ashbourne’s real `6h December 2026` masthead as 6 December, without changing the printed numbers or words. Real original passed for 6 December and stayed outside the 13 December issue.
+- A file-size change or changed URL no longer erases an explicit wrong-week date. Comparing document bytes is useful for spotting a changed file; it does not establish its issue date.

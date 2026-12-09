@@ -3632,6 +3632,93 @@ async def _try_archive_pdf_with_printed_date(
     return None
 
 
+def _nearby_pdf_filename_urls(example_url: str, target: date) -> list[str]:
+    """A small extra probe set based on the parish's own observed filename."""
+    observed = urlparse(example_url)
+    if observed.scheme not in {"http", "https"} or not observed.netloc:
+        return []
+    if observed.query or observed.fragment or not observed.path.lower().endswith(".pdf"):
+        return []
+    sunday = rewrite_date_url(example_url, target)
+    saturday = rewrite_date_url(example_url, target - timedelta(days=1))
+    monday = rewrite_date_url(example_url, target + timedelta(days=1))
+    out = [v for v in (saturday, monday) if v not in {example_url, sunday}]
+    # Vary separators only inside one complete date, not elsewhere in a slug,
+    # upload folder, query string, or WordPress attachment ID.
+    date_part = re.compile(r"(?<![\d,.])\d{1,2}([.,-])\d{1,2}\1(?:20\d{2}|\d{2})(?!\d)")
+    for url in (sunday, *out):
+        u = urlparse(url)
+        folder, _, leaf = unquote(u.path).rpartition("/")
+        matches = list(date_part.finditer(leaf))
+        if len(matches) != 1:
+            continue
+        m = matches[0]
+        for sep in (",", ".", "-"):
+            if sep == m[1]:
+                continue
+            variant = leaf[:m.start()] + m[0].replace(m[1], sep) + leaf[m.end():]
+            out.append(u._replace(path=f"{folder}/{variant}").geturl())
+    return list(dict.fromkeys(v for v in out if v not in {example_url, sunday}))[:6]
+
+
+def _has_nearby_pdf_issue_proof(body: bytes, target: date, parish_name: str) -> bool:
+    """A guessed filename is a lead: require a date and parish inside the PDF."""
+    from .bulletin_freshness import _MONTH_WORDS, _line_issue_date, _nonempty_text_lines, _pdf_page_texts
+    from .parish_identity import is_distinctive, masthead, name_variants
+
+    try:
+        pages = _pdf_page_texts(PdfReader(io.BytesIO(body)), 1, body)
+    except Exception:
+        return False
+    if not pages:
+        return False
+    name_terms = {term for term in name_variants(parish_name) if is_distinctive(term)}
+    head = masthead(pages[0])
+    if not any(f" {term} " in f" {head} " for term in name_terms):
+        return False
+    lines = _nonempty_text_lines(pages[0])[:10]
+    # Refuse a contradiction in the opening lines; dates after the masthead
+    # (including next week’s Mass intentions) aren't evidence of this issue.
+    dates = {d for line in lines if (d := _line_issue_date(line)) is not None}
+    if dates != {target}:
+        return False
+    heading = re.compile(
+        rf"^(?:(?:Sunday|Parish Newsletter|Parish Bulletin|Newsletter|Bulletin)[\s,:–—-]+)?"
+        rf"(?:\d{{1,2}}(?:st|nd|rd|th|h)?[.,]?\s+(?:{_MONTH_WORDS})[.,]?\s+20\d{{2}}"
+        rf"|\d{{1,2}}[.,/\-]\d{{1,2}}[.,/\-]20\d{{2}})(?:[. ]|[–—:])?.*$",
+        re.I,
+    )
+    return any(_line_issue_date(line) == target and heading.match(line) for line in lines)
+
+
+async def _try_nearby_pdf_filename(
+    example_url: str, dest: Path, target: date, parish_name: str, tried: set[str],
+) -> tuple[str, str] | None:
+    if not parish_name:
+        return None
+    deadline = time.monotonic() + 18
+    for url in _nearby_pdf_filename_urls(example_url, target):
+        url = quote_http_url(url)
+        remaining = deadline - time.monotonic()
+        if remaining < 1:
+            break
+        if url in tried:
+            continue
+        tried.add(url)
+        wait = min(4.0, remaining)
+        response = await asyncio.to_thread(
+            _fetch_bytes_with_retries, url, max_attempts=1,
+            per_attempt_timeout_s=wait, total_budget_s=wait, want_file=True,
+        )
+        if not response or not _is_pdf_content(response[0]):
+            continue
+        body, headers = response
+        if _dropfiles_body_looks_like_file(headers, body) and _has_nearby_pdf_issue_proof(body, target, parish_name):
+            dest.write_bytes(body)
+            return url_with_stated_issue_date(url, target), "pdf"
+    return None
+
+
 async def _try_predicted_dated_pdf(
     example_url: str,
     dest: Path,
@@ -3639,6 +3726,7 @@ async def _try_predicted_dated_pdf(
     *,
     weeks_back: int = 8,
     weeks_ahead: int = 0,
+    parish_name: str = "",
 ) -> tuple[str, str] | None:
     """Try rewrite_date_url guesses for *target_date* and nearby Sundays.
 
@@ -3647,12 +3735,19 @@ async def _try_predicted_dated_pdf(
     (newtownkilleaparish.ie). *weeks_ahead* (recipe key ``weeks_ahead``)
     tries next Sunday first when this week's file is already the next one.
     """
-    for url in predicted_dated_upload_urls(
-        example_url,
-        target_date,
-        weeks_back=weeks_back,
-        weeks_ahead=weeks_ahead,
-    ):
+    current = predicted_dated_upload_urls(
+        example_url, target_date, weeks_back=0, weeks_ahead=weeks_ahead,
+    )
+    candidates = predicted_dated_upload_urls(
+        example_url, target_date, weeks_back=weeks_back, weeks_ahead=weeks_ahead,
+    )
+    tried = {quote_http_url(u) for u in current}
+    # Test this week's filename variations before stepping back to old issues.
+    for url in [*current, None, *candidates[len(current):]]:
+        if url is None:
+            if nearby := await _try_nearby_pdf_filename(example_url, dest, target_date, parish_name, tried):
+                return nearby
+            continue
         file_result = await asyncio.to_thread(
             _fetch_bytes_with_retries,
             url,
@@ -6551,6 +6646,7 @@ async def replay_recipe(
             target_date,
             weeks_back=weeks_back,
             weeks_ahead=weeks_ahead,
+            parish_name=str(recipe.get("display_name") or ""),
         )
         if found:
             pin_url, pin_kind = found
@@ -6648,6 +6744,7 @@ async def replay_recipe(
                 target_date,
                 weeks_back=weeks_back,
                 weeks_ahead=weeks_ahead,
+                parish_name=str(recipe.get("display_name") or ""),
             )
             if predicted:
                 return dest, predicted[1], predicted[0]

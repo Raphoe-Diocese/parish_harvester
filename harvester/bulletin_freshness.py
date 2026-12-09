@@ -841,6 +841,9 @@ _NUMERIC_MONTHS = (
     "August", "September", "October", "November", "December",
 )
 _HEADING_DATE_TIDY = (
+    # Ashbourne 06/12/2026 printed “6h December”. Restore only the
+    # missing ordinal letter; never change any printed day or month.
+    (re.compile(rf"\b(\d{{1,2}})h(?=\s+({_MONTH_WORDS})\b)", re.I), r"\1th"),
     # Some PDF generators place a separate space before superscript ordinals.
     (re.compile(rf"\b(\d{{1,2}})[ \t]+(st|nd|rd|th)(?=\s+({_MONTH_WORDS})\b)", re.I), r"\1\2"),
     # "29th. November 2026" / "29Nov 2026" -> "29th November 2026"
@@ -1684,7 +1687,9 @@ def _this_week_url_or_unknown(
     extracted = verdict.extracted_date
     if extracted is not None:
         week_start, week_end = week_window(target)
-        if extracted < week_start and verdict.status == "stale":
+        # Changed bytes or a different link are reasons to inspect, not to
+        # drop a known wrong-week date (including next Sunday's midweek).
+        if verdict.status == "stale":
             return verdict
         if week_start <= extracted <= week_end or verdict.status == "fresh":
             return verdict
