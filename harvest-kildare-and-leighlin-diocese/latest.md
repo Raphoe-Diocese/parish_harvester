@@ -1,10 +1,10 @@
-# Harvest kildare_and_leighlin_diocese — run 48288401162
+# Harvest kildare_and_leighlin_diocese — run 48360155949
 
 - Title: Harvest kildare_and_leighlin_diocese
-- Event: workflow_dispatch · branch main · commit de4bfb2f
-- Started: 2026-12-09T11:08:50Z · updated: 2026-12-09T11:19:00Z
+- Event: workflow_dispatch · branch main · commit ffe5d652
+- Started: 2026-12-09T17:19:16Z · updated: 2026-12-09T17:32:49Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48288401162
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48360155949
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48288401162) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48360155949) for details.
