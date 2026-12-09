@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,34 +980,35 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg/1280px-Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath newsletters</a>
       <p class="diocese-label">MEATH</p>
       <h1>Ashbourne-Donaghmore Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 08/11/2026 (not this week)</p>
-      
-      <p class="meta">This is the newsletter from 08/11/2026 — this week&#x27;s isn&#x27;t online yet.</p>
-      <a class="download-link-top pdf-force-download" href="ashbourne.pdf" download="ashbourne.pdf">Download PDF</a>
+      <p class="hero-text">Mass times, notices and parish news from Ashbourne-Donaghmore.</p>
+      <p class="stale-note">This week&#x27;s PDF page for Ashbourne-Donaghmore could not be separated from the diocese PDF</p>
+      <p class="meta">Bulletin for Ashbourne-Donaghmore. Also in the Meath Diocese newsletters. This week&#x27;s PDF page for Ashbourne-Donaghmore could not be separated from the diocese PDF.</p>
+      <a class="download-link-top pdf-force-download" href="" download="bulletin.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="ashbourne.pdf" title="Ashbourne-Donaghmore bulletin PDF"></iframe>
+        <iframe data-pdf-url="" title="Ashbourne-Donaghmore bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="ashbourne.pdf">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="ashbourne.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="ashbourne.pdf" download="ashbourne.pdf">Download</a>
+              <a class="pdf-open-newtab" href="" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="" download="bulletin.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
@@ -987,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1015,105 +1045,17 @@
         <a class="ocr-open-text" href="ashbourne-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-ashbourne-donaghmore" data-parish-name="Ashbourne-Donaghmore"><h2 class="ocr-parish-name">Ashbourne-Donaghmore</h2></header>
-<p class="page-label">Page 1</p>
-<p>Ashbourne</p>
-<p>Donaghmore</p>
-<p>Parish NEWSLETTER</p>
-<p>1st Sunday Advent B 29th November 2026 And what I say to you I say to all: Stay Awake!” (Mark 13:37) Celebrating Advent 2026 The word’Advent’ is from the Latin adventus and it means getting ready for the coming of Jesus.</p>
-<p>This coming is twofold- Jesus birth here on earth and his second coming is at the end of time.</p>
-<p>On this first Sunday before Christmas we light the first of four candles on the rim of our Advent wreath.</p>
-<p>This lighting signifies the countdown of four weeks of reflection and prayer leading to the celebration of the mystery of the Incarnation.</p>
-<p>Today is the first Sunday of the New Church Year and we will hear excerpts from the shortest gospel, that of St. Mark, read at Sunday Masses throughout 2027. Advent Wreath - Candle One Our churches, schools and homes put up Advent wreaths to help us reflect on the meaning of our Saviour’s birth.</p>
-<p>We bless these wreaths today. The first purple candle lit on our wreath is called the ‘Prophesy Candle’. It represents ‘Hope’ and the word ‘Hope’ is placed on our Advent tree.</p>
-<p>Our hope in Jesus helps us face our fears as we journey through life.</p>
-<p>Because of Jesus we always have hope. Think of what hope means to you this first week of Advent.</p>
-<p>Blessing of the Advent Wreath Lord God, your church joyfully awaits the coming of its Saviour, who enlightens our hearts and dispels the darkness of ignorance and sin.</p>
-<p>Pour forth your blessings upon us as we light the candles of our Advent wreath; may their light reflect the splendour of Christ, who is Lord, for ever and ever.</p>
-<p>Amen.</p>
-<p>Priests of the Parish</p>
-<p>Fr. Michael Kilmartin, P.P. Fr. Jinse Jose, C.C. Parish Secretary - Sinéad Carroll</p>
-<h4 class="b-sub">Telephone</h4>
-<p>(01) 8353149</p>
-<h3 class="b-head">Parish Office</h3>
-<p>Hours: Monday - Thursday, 9am - 12.30pm Website: ashbourneparish.ie <a href="mailto:ashbournedonaghmoreparish@gmail.com" target="_blank" rel="noopener noreferrer">ashbournedonaghmoreparish@gmail.com</a> Facebook Follow Ashbourne Parish Ashbourne is Part of the Meath Diocesan Pastoral Area of Ratoath, Curraha, Ardcath, Dunshaughlin and Skyrne</p>
-<h3 class="b-head">Mass Times and Intentions</h3>
-<p>Saturday 28th November Shared Mass Intentions 7pm Vera and Geoff Smith; Gráinne Redmond; John McAleese; Paud and Aily O’ Regan; John and Etty Kelly; Les and Jane Broome; Joe and Maureen McCormick; Joseph McKane; Fionn and Mark Gibbons; Pat and Adam Hopkins + deceased of Hopkins and Tate families</p>
-<p>Sunday 29th 9am Frank Meegan Donaghmore 10am Vera and Wally Browne; Fintan Holleran Hospitality in the Parish Centre after Mass 11am Declan Daly, Deerpark, (Month’s Mind) with Interment of Ashes after Mass 12.30pm Mary Ferguson, Huntsgrove, (Month’s Mind)</p>
-<p>Monday 30th 10am Deceased Members of Ashbourne Bridge Club</p>
-<p>Tuesday 1st December 10am Baby Armstrong and Margaret Lee</p>
-<p>Wednesday 2nd 10am McLoughlin and Tierney Families Mass With Anointing of the Sick</p>
-<p>Thursday 3rd 10am and Kathleen O’Brien</p>
-<p>Friday 4th 10am Parish List of The Dead</p>
-<p>Saturday 5th Shared Mass Intentions 7pm Deceased Members of the Grattan and Garland Families; Kathleen Tubbritt; Mary, Julia and Patrick Brady; Maureen Hurley; Margaret and Michael Daly; Kathleen Johnson</p>
-<p>Sunday 6th 9am Mass For Petitions Received Donaghmore 10am Mary, Teresa and Berty Clarke and Deceased Family Members Hospitality in the Parish Centre after Mass 11am Chris Beary 12.30pm Margaret and Joseph Kelly Exposition of the Blessed Sacrament - Thursdays 10.30am—8pm Confessions</p>
-<p>Saturday 5 to 6pm—Ashbourne Church Ashbourne-Donaghmore <a href="https://ashbourneparish.ie/" target="_blank" rel="noopener noreferrer">https://ashbourneparish.ie/</a></p>
-<hr>
-<p class="page-label">Page 2</p>
-<p>To Help You Pray and Reflect This Advent A meeting for those interested in deepening their understanding of the ‘Advent of the Messiah’ will take place tomorrow evening (Monday), at 7pm in the Parish Centre.</p>
-<p>Fr. Michael will lead the Advent reflection and share resources. ‘Walk With Me’ Scripture Booklets are available at our Lady’s statue this Sunday.</p>
-<p>These booklets are a companion for those who wish to grow spirituality during Advent.</p>
-<p>Donation €2. There are some spare Children’s Advent Calendars available also at</p>
-<h3 class="b-head">Sunday Mass</h3>
-<p>today. An Advent Online Calendar is produced by the Irish bishop’s.</p>
-<p>Behind each virtual door of the calendar there is content aimed at assisting prayer and reflection on how to keep Christ at the centre of our preparations for Christmas.</p>
-<p>The calendar is available at <a href="https://www.catholicbishops.ie/advent-calendar" target="_blank" rel="noopener noreferrer">www.catholicbishops.ie/advent-calendar</a>.</p>
-<p>Preparing Our Children for the Sacraments On Tuesday morning at 10.45am the monthly catechism class in the church for First Communion children takes place.</p>
-<p>The second ‘Confirming our Children’ Mass is next Sunday and the candidates are learning about the link between the sacraments of baptism and confirmation.</p>
-<p>Meeting for Eucharistic Ministers On Wednesday evening, December 2nd, there is a meeting for Eucharistic Ministers in the Parish Centre at 7pm. Meeting for Ministers of the Word/ Readers On Wednesday evening, December 2nd, at 7.45pm there is a meeting for all readers in the Parish Centre.</p>
-<p>Mass With Anointing of the Sick The Sacrament of the Sick and Holy Anointing will take place as part of the 10am Mass on Wednesday morning.</p>
-<p>This Mass gives parishioners the opportunity to receive this Sacrament of Healing, and to remember in prayer all those who are sick, and those in need of physical or spiritual healing.</p>
-<p>Petitions for the sick are especially welcome at this time.</p>
-<p>If anyone is ever sick at home and would like the Anointing of the Sick please let the Parish Office know and one of our priests will be happy to call.</p>
-<p>First Friday and Monthly Communion Calls Friday next is the First Friday in December.</p>
-<p>Our priests will offer their Masses that day for all of those enrolled on the new Parish List of the Dead.</p>
-<p>They will also bring the Blessed Sacrament on that day to the sick and infirm who have requested the sacrament.</p>
-<p>Anyone housebound who would like the sacrament brought to them in the run up to Christmas should let us know.</p>
-<p>Feast of the Immaculate Conception The Feast of the Immaculate Conception of the Blessed Virgin Mary takes place on Tuesday week.</p>
-<p>The 8th of December is a Holy Day of Obligation and is the feast day of Ashbourne Church.</p>
-<p>Masses for the Feast are at 10am and 7pm. O Mary, conceived without sin, pray for us who have recourse to thee.</p>
-<p>We are gathering in Ashbourne Church to sing carols and songs at 6pm on Sunday next, December 6th.</p>
-<p>Listening to carols, and singing Christmas songs, are part of the Christian tradition and are known to cheer a person up and lift their spirits.</p>
-<p>On this feast of St. Nicholas, all are invited, young and old, to this fun, light hearted, parish celebration, and to be part of filling the air of Ashbourne with music and song in celebrating the true spirit of Christmas.</p>
-<p>The singing will last about 45 minutes and start at 6pm sharp.</p>
-<p>We thank Giovanna and Ephrem and our Church Choir for leading us.</p>
-<p>We thank the Parish Pastoral Council for their work.</p>
-<p>Thank You For Volunteering Next Sunday we say thank you to all the volunteers in our parish.</p>
-<p>Volunteers play a vital role in helping our parish live out its mission.</p>
-<p>We are very grateful to the many volunteers in Ashbourne and Donaghmore churches.</p>
-<p>Here is a list of just some of our parish volunteer team groups that assist our priests and parishioners: Eucharistic Ministers; Readers; Church Cleaners; Assistant Sacristans; Key Holders; Office Personnel; Collectors; Counters; Hospitality; Parish Pastoral Council,</p>
-<h3 class="b-head">Parish Finance</h3>
-<p>Committee, Safeguarding Representatives, Cemetery Committee Members.</p>
-<p>In the Spirit of Giving The St Vincent de Paul Annual Christmas Appeal is taking place right now.</p>
-<p>Envelopes are being sent out to homes and the parish is happy once again to facilitate the taking up of these envelopes.</p>
-<p>Anyone wishing to donate to St. Vincent de Paul can leave a contribution in the Safe Deposit Box, near the old confession box at the back of Ashbourne Church.</p>
-<p>Our parish refers people in need to St. Vincent de Paul who act in the name of the parish in helping those needing assistance.</p>
-<p>Thank you to all those who support the work of the society and thank you to all the active members in our local SVPSt Enda Conference, founded by our late PP, Fr. Martin Burke.</p>
-<p>The church collection amounts for last week were as follows: Offertory Plate €2050; Shrines €845; Envelope/Development Fund €720. Gratitude is expressed to all those who contribute, collect and count monies given to our parish.</p>
-<p>St. Nicholas and Greenogue The feast of St. Nicholas is on Sunday next and has been celebrated by Christians on this date since the Fifth century.</p>
-<p>St. Nicholas was a bishop in Turkey who was kind to poor people and helped them give gifts to children at Christmas.</p>
-<p>He dropped bags of money down the chimneys of people in need, and is the patron saint of children.</p>
-<p>The old church in Greenogue is called after this great man as are a number of other churches in Meath.</p>
-<p>No one knows why Greenogue has this name but an ecclesiastical tax list compiled between 1302 and 1306 reveals our parish connection to St. Nicholas.</p>
-<p>Roughly 90 metres from the church is a holy well on the roadside of the R125. Local tradition attests that the well is dedicated also to St. Nicholas.</p>
-<p>It is fitting that this year’s celebration of carols and songs for Christmas reclaims our parish link with this ancient saint.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<div class="ocr-failed-banner" role="status">⚠️ This week&#x27;s PDF page for Ashbourne-Donaghmore could not be separated from the diocese PDF</div></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other MEATH Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="athboy"><a class="parish-link" href="athboy.html" target="_blank" rel="noopener noreferrer">Athboy</a></li><li class="parish-item" data-name="ballivor"><a class="parish-link" href="ballivor.html" target="_blank" rel="noopener noreferrer">Ballivor</a></li><li class="parish-item" data-name="beauparc"><a class="parish-link" href="beauparc.html" target="_blank" rel="noopener noreferrer">Beauparc</a></li><li class="parish-item" data-name="bohermeen"><a class="parish-link" href="bohermeen.html" target="_blank" rel="noopener noreferrer">Bohermeen</a></li><li class="parish-item" data-name="castletown-geoghegan"><a class="parish-link" href="castletowngeoghegan.html" target="_blank" rel="noopener noreferrer">Castletown-Geoghegan</a></li><li class="parish-item" data-name="clara"><a class="parish-link" href="clara.html" target="_blank" rel="noopener noreferrer">Clara</a></li><li class="parish-item" data-name="clonmellon"><a class="parish-link" href="clonmellon.html" target="_blank" rel="noopener noreferrer">Clonmellon</a></li><li class="parish-item" data-name="curraha"><a class="parish-link" href="curraha.html" target="_blank" rel="noopener noreferrer">Curraha</a></li><li class="parish-item" data-name="donore"><a class="parish-link" href="donore.html" target="_blank" rel="noopener noreferrer">Donore</a></li><li class="parish-item" data-name="drogheda (st mary&#x27;s)"><a class="parish-link" href="stmarysdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda (St Mary&#x27;s)</a></li><li class="parish-item" data-name="drumconrath"><a class="parish-link" href="drumconrath.html" target="_blank" rel="noopener noreferrer">Drumconrath</a></li><li class="parish-item" data-name="duleek"><a class="parish-link" href="duleek.html" target="_blank" rel="noopener noreferrer">Duleek</a></li><li class="parish-item" data-name="dunshaughlin &amp; culmullen"><a class="parish-link" href="dunshaughlin.html" target="_blank" rel="noopener noreferrer">Dunshaughlin &amp; Culmullen</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstown.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kells"><a class="parish-link" href="kells.html" target="_blank" rel="noopener noreferrer">Kells</a></li><li class="parish-item" data-name="kilcloon"><a class="parish-link" href="kilcloon.html" target="_blank" rel="noopener noreferrer">Kilcloon</a></li><li class="parish-item" data-name="killina"><a class="parish-link" href="killina.html" target="_blank" rel="noopener noreferrer">Killina</a></li><li class="parish-item" data-name="kilskyre"><a class="parish-link" href="kilskyre.html" target="_blank" rel="noopener noreferrer">Kilskyre</a></li><li class="parish-item" data-name="kingscourt-corlea-muff"><a class="parish-link" href="kingscourt.html" target="_blank" rel="noopener noreferrer">Kingscourt-Corlea-Muff</a></li><li class="parish-item" data-name="mullingar (cathedral of christ the king)"><a class="parish-link" href="mullingar.html" target="_blank" rel="noopener noreferrer">Mullingar (Cathedral of Christ the King)</a></li><li class="parish-item" data-name="navan (st mary&#x27;s)"><a class="parish-link" href="navan.html" target="_blank" rel="noopener noreferrer">Navan (St Mary&#x27;s)</a></li><li class="parish-item" data-name="oldcastle"><a class="parish-link" href="oldcastle.html" target="_blank" rel="noopener noreferrer">Oldcastle</a></li><li class="parish-item" data-name="trim &amp; boardsmill"><a class="parish-link" href="trim.html" target="_blank" rel="noopener noreferrer">Trim &amp; Boardsmill</a></li><li class="parish-item" data-name="tullamore - durrow"><a class="parish-link" href="tullamore.html" target="_blank" rel="noopener noreferrer">Tullamore - Durrow</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="athboy"><a class="parish-link" href="athboy.html" target="_blank" rel="noopener noreferrer">Athboy</a></li><li class="parish-item" data-name="ballivor"><a class="parish-link" href="ballivor.html" target="_blank" rel="noopener noreferrer">Ballivor</a></li><li class="parish-item" data-name="beauparc"><a class="parish-link" href="beauparc.html" target="_blank" rel="noopener noreferrer">Beauparc</a></li><li class="parish-item" data-name="bohermeen"><a class="parish-link" href="bohermeen.html" target="_blank" rel="noopener noreferrer">Bohermeen</a></li><li class="parish-item" data-name="castlepollard"><a class="parish-link" href="castlepollard.html" target="_blank" rel="noopener noreferrer">Castlepollard</a></li><li class="parish-item" data-name="castletown-geoghegan"><a class="parish-link" href="castletowngeoghegan.html" target="_blank" rel="noopener noreferrer">Castletown-Geoghegan</a></li><li class="parish-item" data-name="clara"><a class="parish-link" href="clara.html" target="_blank" rel="noopener noreferrer">Clara</a></li><li class="parish-item" data-name="clonmellon"><a class="parish-link" href="clonmellon.html" target="_blank" rel="noopener noreferrer">Clonmellon</a></li><li class="parish-item" data-name="curraha"><a class="parish-link" href="curraha.html" target="_blank" rel="noopener noreferrer">Curraha</a></li><li class="parish-item" data-name="donore"><a class="parish-link" href="donore.html" target="_blank" rel="noopener noreferrer">Donore</a></li><li class="parish-item" data-name="drumconrath"><a class="parish-link" href="drumconrath.html" target="_blank" rel="noopener noreferrer">Drumconrath</a></li><li class="parish-item" data-name="duleek"><a class="parish-link" href="duleek.html" target="_blank" rel="noopener noreferrer">Duleek</a></li><li class="parish-item" data-name="dunboyne &amp; kilbride"><a class="parish-link" href="dunboyne.html" target="_blank" rel="noopener noreferrer">Dunboyne &amp; Kilbride</a></li><li class="parish-item" data-name="dunshaughlin &amp; culmullen"><a class="parish-link" href="dunshaughlin.html" target="_blank" rel="noopener noreferrer">Dunshaughlin &amp; Culmullen</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstown.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kells"><a class="parish-link" href="kells.html" target="_blank" rel="noopener noreferrer">Kells</a></li><li class="parish-item" data-name="kilbeggan"><a class="parish-link" href="kilbeggan.html" target="_blank" rel="noopener noreferrer">Kilbeggan</a></li><li class="parish-item" data-name="kilcloon"><a class="parish-link" href="kilcloon.html" target="_blank" rel="noopener noreferrer">Kilcloon</a></li><li class="parish-item" data-name="killina"><a class="parish-link" href="killina.html" target="_blank" rel="noopener noreferrer">Killina</a></li><li class="parish-item" data-name="kingscourt-corlea-muff"><a class="parish-link" href="kingscourt.html" target="_blank" rel="noopener noreferrer">Kingscourt-Corlea-Muff</a></li><li class="parish-item" data-name="moynalvey"><a class="parish-link" href="moynalvey.html" target="_blank" rel="noopener noreferrer">Moynalvey</a></li><li class="parish-item" data-name="mullingar (cathedral of christ the king)"><a class="parish-link" href="mullingar.html" target="_blank" rel="noopener noreferrer">Mullingar (Cathedral of Christ the King)</a></li><li class="parish-item" data-name="navan (st mary&#x27;s)"><a class="parish-link" href="navan.html" target="_blank" rel="noopener noreferrer">Navan (St Mary&#x27;s)</a></li><li class="parish-item" data-name="rathmolyon"><a class="parish-link" href="rathmolyon.html" target="_blank" rel="noopener noreferrer">Rathmolyon</a></li><li class="parish-item" data-name="trim &amp; boardsmill"><a class="parish-link" href="trim.html" target="_blank" rel="noopener noreferrer">Trim &amp; Boardsmill</a></li><li class="parish-item" data-name="tullamore - durrow"><a class="parish-link" href="tullamore.html" target="_blank" rel="noopener noreferrer">Tullamore - Durrow</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1664,6 +1606,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of Christ the King, Mullingar — Photo: Scaramanga731 / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>
