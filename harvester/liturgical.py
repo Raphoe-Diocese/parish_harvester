@@ -234,6 +234,17 @@ def liturgical_date_from_text(text: str, year: int) -> date | None:
     needle = normalize_liturgical_phrase(basename)
     if len(needle) < 8:
         return None
+    # Ashbourne archives use short names such as “33rd Sunday A 2026”.
+    # Require both the cycle letter and an explicit year for this shorthand;
+    # a bare ordinal Sunday could refer to a different season or list item.
+    shorthand = re.fullmatch(r"(\d{1,2})(?:st|nd|rd|th) sunday [abc] (20\d{2})(?: pdf)?", needle)
+    if shorthand and 1 <= int(shorthand[1]) <= 34:
+        want = normalize_liturgical_phrase(_ordinary_time_name(int(shorthand[1])))
+        return next((sunday for sunday, name in get_liturgical_sundays(int(shorthand[2])).items()
+                     if normalize_liturgical_phrase(name) == want), None)
+    king = re.fullmatch(r"christ the king(?: [abc])? (20\d{2})(?: pdf)?", needle)
+    if king:
+        return first_advent_sunday(int(king[1])) - timedelta(days=7)
     # "2nd-sunday-advent-b-2026" (Ashbourne) drops the "of".
     needle = re.sub(r"\bsunday (advent|lent|easter)\b", r"sunday of \1", needle)
 

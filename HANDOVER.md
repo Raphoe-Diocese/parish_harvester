@@ -1312,3 +1312,8 @@ Format:
 - Predicted PDF recipes try a few extra shapes based on the parish’s previous filename before stepping back to a previous issue: adjacent Saturday/Monday dates and punctuation variants inside a numeric date. These are short, bounded probes at the known origin, including an existing public HTTP source. A recovered file must show the right parish and current Sunday in its own opening text; an unrelated notice date or an old issue mentioning next Sunday is not enough. Ordinary download and publication safeguards still apply.
 - Read Ashbourne’s real `6h December 2026` masthead as 6 December, without changing the printed numbers or words. Real original passed for 6 December and stayed outside the 13 December issue.
 - A file-size change or changed URL no longer erases an explicit wrong-week date. Comparing document bytes is useful for spotting a changed file; it does not establish its issue date.
+
+### 09/12/2026 — Ashbourne archive replay
+
+- A live replay proved that the changed opaque-URL ranking was letting `33rd-sunday-a-2026.pdf` outrank Ashbourne’s real Advent issue and then stamping it as the target Sunday. Exact numbered Sunday/cycle/year filenames and the abbreviated Christ the King filename are now dated from their printed naming convention, not from the archive folder or the link changing. A ranking hint is no longer written as a real issue date.
+- Real [Ashbourne open archive](https://ashbourneparish.ie/2025/08/11/newsletters/) replayed: the correct [6 December original](https://ashbourneparish.ie/wp-content/uploads/2025/08/2nd-sunday-advent-b-2026.pdf) won with its own date; the 13 December rehearsal rejected the previously published material. Public pickup still needs verification.

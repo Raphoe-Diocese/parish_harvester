@@ -3503,6 +3503,14 @@ async def _try_http_scrape_newest_pdf(
     pool = current or pool
     pdf_url = pick_same_day_file(pool, href_patterns) or pool[0]
     scored_date = {u: d for d, u in scored}.get(pdf_url)
+    label = labels.get(pdf_url, "")
+    # A changed address or a generic “latest” label helps rank candidates.
+    # Reconstruct only an actual date before forwarding it to freshness.
+    explicit_date = (
+        target_date if _date_in_explicit_bulletin_range(label, target_date) else
+        _http_scrape_item_date(pdf_url, target_date) or _http_scrape_item_date(label, target_date)
+    )
+    proved_date = explicit_date if explicit_date == scored_date else None
     # Joomla route-download links are an HTML thank-you landing page. The
     # corresponding /download/ path returns PDF bytes despite the .html suffix
     # (Ballybrack-Killiney, 14–15 November 2026). Resolve only this named
@@ -3524,8 +3532,8 @@ async def _try_http_scrape_newest_pdf(
     # this week's; stamp the scorer's date so the freshness check that runs
     # later does not re-read the folder as the issue date.
     report_url = pdf_url
-    if scored_date is not None and extract_bulletin_date(pdf_url) != scored_date:
-        report_url = url_with_stated_issue_date(pdf_url, scored_date)
+    if proved_date is not None and extract_bulletin_date(pdf_url) != proved_date:
+        report_url = url_with_stated_issue_date(pdf_url, proved_date)
     print(
         f"   📄 http-scrape picked {pdf_url} "
         f"({len(file_body):,} bytes, {(file_headers.get('content-type') or '?')[:40]})",
