@@ -72,3 +72,26 @@ def test_refuses_different_sanitizer_output_even_if_matching_receipt_is_claimed(
     assert not mod.stage_kilmore_pair(pdf, receipts, output)
     assert mod._pair_hashes(pdf) == mod.DIRTY_PAIR
     assert not output.exists()
+
+
+def test_restored_dromahair_pair_applies_only_the_laragh_incident(inputs, monkeypatch):
+    pdf, receipts, output, write_pair = inputs
+    newer = write_pair(pdf, "restored-dromahair-with-laragh")
+    clean = write_pair(pdf, "restored-dromahair-without-laragh")
+    write_pair(pdf, "restored-dromahair-with-laragh")
+    monkeypatch.setattr(mod, "DROMAHAIR_RESTORED_INPUT", newer)
+    monkeypatch.setattr(mod, "DROMAHAIR_RESTORED_OUTPUT", clean)
+    visits = []
+
+    def sanitize(folder, incident):
+        visits.append(set(incident.names))
+        write_pair(folder / mod.PDF_NAME, "restored-dromahair-without-laragh")
+
+    monkeypatch.setattr(mod, "clean_pdf", sanitize)
+    monkeypatch.setattr(mod, "candidate_is_bound", lambda candidate, folder: (
+        folder == receipts and mod._pair_hashes(candidate) == clean
+    ))
+    assert mod.stage_kilmore_pair(pdf, receipts, output)
+    assert visits == [{"laraghkilmore"}]
+    assert mod._pair_hashes(pdf) == newer
+    assert mod._pair_hashes(output / mod.PDF_NAME) == clean

@@ -23,6 +23,16 @@ CLEAN_PAIR = (
     "59b98b66dc1da18e25803939954b3446933ccf53ba72234840728c2dda911a47",
     "67af121fe0f4095427be645ec3c759cfe7a152672bc12c000ed0ca5feff2a52c",
 )
+# The next 6 December snapshot contains the genuine uploaded Dromahair
+# issue; only Laragh's unrelated Lenten document needs to be withheld.
+DROMAHAIR_RESTORED_INPUT = (
+    "c970e33a1f96f2d3553bac0366681a95bb5e21135f3c765543a01e5bf31585dc",
+    "7d35414ac50ac11f03d99cce39f4ce41819fc6279a257f2887ea5244092e351e",
+)
+DROMAHAIR_RESTORED_OUTPUT = (
+    "c9307d58fef13a11def46195b95345473e43d636ce322589c5041b4301404446",
+    "3dff6e483483e992ed351aaae3b081e86e644dc78499dd96e9f6a7edc83b7bec",
+)
 CALTRA_DIGEST = "307c08d6283081b6e278e0fe4c7d7a4116a0efc30ba4a196c54ed8f3346212af"
 
 
@@ -48,7 +58,11 @@ def stage_kilmore_pair(source_pdf: Path, bulletins: Path, output: Path) -> bool:
     if source_pdf.name != PDF_NAME or output.exists() or not output.parent.is_dir():
         return False
     original = _pair_hashes(source_pdf)
-    if original not in (DIRTY_PAIR, CLEAN_PAIR):
+    if original in (DROMAHAIR_RESTORED_INPUT, DROMAHAIR_RESTORED_OUTPUT):
+        expected = DROMAHAIR_RESTORED_OUTPUT
+    elif original in (DIRTY_PAIR, CLEAN_PAIR):
+        expected = CLEAN_PAIR
+    else:
         return False
     try:
         with tempfile.TemporaryDirectory(dir=output.parent) as work:
@@ -62,7 +76,9 @@ def stage_kilmore_pair(source_pdf: Path, bulletins: Path, output: Path) -> bool:
             if original == DIRTY_PAIR:
                 for incident in _kilmore_incidents():
                     clean_pdf(ready, incident)
-            if _pair_hashes(pdf) != CLEAN_PAIR or not candidate_is_bound(pdf, bulletins):
+            elif original == DROMAHAIR_RESTORED_INPUT:
+                clean_pdf(ready, _kilmore_incidents()[1])
+            if _pair_hashes(pdf) != expected or not candidate_is_bound(pdf, bulletins):
                 return False
             ready.rename(output)
             return True
