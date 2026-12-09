@@ -875,6 +875,29 @@ def _diocese_short(name: str) -> str:
     return re.sub(r"\s+(?:Arch)?[Dd]iocese$", "", name or "").strip()
 
 
+def _status_diocese_folder(row: dict) -> str:
+    """Canonical parish folder for a status row, independent of its parish slug."""
+    name = _diocese_short(row.get("diocese") or "")
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", " and ")).strip("-")
+    return next((folder for folder, route in FOLDER_TO_DIOCESE_SLUG.items() if route == slug),
+                slug.replace("-", "_"))
+
+
+def _scoped_ocr_pages(site: Path, parishes: dict) -> dict[str, Path]:
+    """Never take another diocese's OCR just because its filename matches."""
+    by_key: dict[str, list[Path]] = {}
+    for page in site.glob("parishes/*/*-ocr.html"):
+        by_key.setdefault(page.stem.removesuffix("-ocr"), []).append(page)
+    matched = {}
+    for key, row in parishes.items():
+        locations = by_key.get(key, [])
+        folder = _status_diocese_folder(row)
+        candidates = [p for p in locations if not folder or p.parent.name == folder]
+        if len(candidates) == 1:
+            matched[key] = candidates[0]
+    return matched
+
+
 def _page_shell(title: str, description: str, canonical: str, body: str, head_extra: str = "") -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1570,7 +1593,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
     ``link=False`` skips the ?find= links (those write anchors into the OCR pages).
     """
     parishes = status.get("parishes") or {}
-    pages = {p.stem[: -len("-ocr")]: p for p in site.glob("parishes/*/*-ocr.html")}
+    pages = _scoped_ocr_pages(site, parishes)
     dupes = duplicate_groups(status, pages)
     year = christmas_year(today)
     by_diocese: dict[str, list[dict]] = {}
@@ -2371,7 +2394,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
                   reviewed_path: Path | None = None) -> dict:
     """{"by_slug": {slug: {"name", "events": [...]}}, "review": [...]} with the accuracy rules applied."""
     parishes = status.get("parishes") or {}
-    pages = {p.stem[: -len("-ocr")]: p for p in site.glob("parishes/*/*-ocr.html")}
+    pages = _scoped_ocr_pages(site, parishes)
     dupes = duplicate_groups(status, pages)
     by_slug: dict[str, dict] = {}
     review: list[dict] = []
@@ -2385,6 +2408,8 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
         if row.get("outcome") != "ok" or (key not in pages and not record):
             continue
         folder = pages[key].parent.name if key in pages else record["folder"]
+        if (expected_folder := _status_diocese_folder(row)) and expected_folder != folder:
+            continue
         if record and record.get("folder") != folder:
             record = {}
         slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
@@ -2633,9 +2658,11 @@ def _add_share(page_html: str) -> str:
 
 def improve_pages(site: Path, status: dict) -> int:
     parishes = status.get("parishes") or {}
+    diocese_names = {_status_diocese_folder(row): _diocese_short(row.get("diocese") or "")
+                     for row in parishes.values() if row.get("diocese")}
     changed = 0
     for page in site.glob("parishes/*/*.html"):
-        text = page.read_text(encoding="utf-8", errors="replace")
+        original = text = page.read_text(encoding="utf-8", errors="replace")
         # A compatibility redirect owns its title and canonical URL. Looking
         # up an old slug can pick a different parish with the same name.
         if re.search(r"""<meta\b[^>]*\bhttp-equiv\s*=\s*(['"])refresh\1""", text, re.I):
@@ -2645,8 +2672,20 @@ def improve_pages(site: Path, status: dict) -> int:
         is_pdf = stem.endswith("-pdf")
         key = stem[:-4] if (is_text or is_pdf) else stem
         row = parishes.get(key) or {}
-        name = row.get("display_name") or key.replace("-", " ").title()
-        diocese = _diocese_short(row.get("diocese") or "")
+        folder = page.parent.name
+        if (expected_folder := _status_diocese_folder(row)) and expected_folder != folder:
+            # The route's own heading is safer than a same-slug status in another diocese.
+            heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", text, re.I | re.S)
+            name = html.unescape(re.sub(r"<[^>]+>", "", heading[1])).strip() if heading else ""
+            name = re.sub(r"\s+Parish Newsletter$", "", name, flags=re.I)
+            row = {}
+            diocese = diocese_names.get(folder, folder.replace("_", " ").title())
+            text = re.sub(r'<meta\s+(?:name="description"|property="og:(?:title|description|type|url)")\s+[^>]*>\s*',
+                          "", text)
+        else:
+            name = row.get("display_name")
+            diocese = _diocese_short(row.get("diocese") or "")
+        name = name or key.replace("-", " ").title()
         current = row.get("outcome") == "ok"
         when = f" – {_date_uk(row)}" if current and _date_uk(row) else ""
         where = f" | {diocese}" if diocese else ""
@@ -2662,7 +2701,7 @@ def improve_pages(site: Path, status: dict) -> int:
         new = _set_head(text, title, description, url)
         if not is_pdf:
             new = _add_share(new)
-        if new != text:
+        if new != original:
             page.write_text(new, encoding="utf-8")
             changed += 1
     for page in site.glob("dioceses/*/index.html"):

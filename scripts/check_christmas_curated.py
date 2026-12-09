@@ -251,6 +251,7 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
         if public_status is not None:
             row = public_status.get(key, {})
             if (row.get("outcome") != "ok" or p.get("status") == "none-printed"
+                    or ((row_folder := es._status_diocese_folder(row)) and row_folder != folder)
                     or not (site / "parishes" / folder / f"{key}-ocr.html").is_file()
                     or es._curated_issue_problem(p, row, today, es.christmas_year(today))):
                 continue  # not selected by the production Christmas renderer
