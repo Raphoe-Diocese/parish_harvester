@@ -1,10 +1,10 @@
-# Harvest achonry_diocese — run 48185266800
+# Harvest achonry_diocese — run 48272770580
 
 - Title: Harvest achonry_diocese
-- Event: workflow_dispatch · branch main · commit db4df70c
-- Started: 2026-12-08T23:17:46Z · updated: 2026-12-08T23:24:55Z
+- Event: workflow_dispatch · branch main · commit 4920cbf1
+- Started: 2026-12-09T09:38:11Z · updated: 2026-12-09T09:46:09Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48185266800
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48272770580
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48185266800) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48272770580) for details.
