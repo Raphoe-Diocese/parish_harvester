@@ -1,18 +1,18 @@
-# Run tests — run 48433526818
+# Run tests — run 48434986150
 
-- Title: Keep outlet copy marked draft and fix verified Raphoe sources
-- Event: push · branch main · commit 487c4c58
-- Started: 2026-12-09T23:45:50Z · updated: 2026-12-09T23:49:28Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48433526818
+- Title: Try nearby volunteer bulletin filenames without trusting guessed dates
+- Event: push · branch main · commit 5e96eb08
+- Started: 2026-12-09T23:55:18Z · updated: 2026-12-09T23:56:57Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48434986150
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48433526818) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48434986150) for details.
