@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Gortahork Bulletin — 15/11/2026</title>
+  <title>Gortahork Bulletin</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -663,9 +701,21 @@
     }
     #ocr-panel strong { color: #0f2b5b; }
     #ocr-panel a {
-      color: #1a6b6b;
-      font-weight: 600;
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
       overflow-wrap: anywhere;
+    }
+    #ocr-panel a:visited { color: #6535a5; }
+    #ocr-panel a:hover, #ocr-panel a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    #ocr-panel a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
     }
     #ocr-panel mark {
       background: #fef08a;
@@ -841,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -935,53 +976,54 @@
       .ocr-search-bar .search-input { flex: 1 1 100%; }
     }
   </style>
-  <script src="/assets/pdf-inpage-viewer.js?v=20261018a" defer></script>
+  <script src="/assets/pdf-inpage-viewer.js?v=20261130a" defer></script>
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg');background-position:center;">
+      <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe newsletters</a>
       <p class="diocese-label">RAPHOE</p>
       <h1>Gortahork Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
+      <p class="hero-text">Mass times, notices and parish news from Gortahork.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
-      <a class="download-link-top pdf-force-download" href="gort-a-choirce.pdf" download="gort-a-choirce.pdf">Download PDF</a>
+      <p class="meta">There is no bulletin for this Sunday.</p>
+      
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="gort-a-choirce.pdf" title="Gortahork bulletin PDF"></iframe>
+        <iframe data-pdf-url="" title="Gortahork bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="gort-a-choirce.pdf">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="gort-a-choirce.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="gort-a-choirce.pdf" download="gort-a-choirce.pdf">Download</a>
+              
+              
             </div>
           </div>
-          <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
+          <div class="pdf-inpage-status">There is no bulletin for this Sunday.</div>
           <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"></div>
         </div>
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1002,63 +1044,18 @@
         </div>
         <a class="ocr-open-text" href="gort-a-choirce-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-gortahork" data-parish-name="Gortahork"><h2 class="ocr-parish-name">Gortahork</h2><p class="ocr-parish-date">15/11/2026</p></header>
-<p class="page-label">Page 1</p>
-<h3 class="b-head">MASS TIMES</h3>
-<p>WE EXTEND OUR DEEP EST SYMPA THY to the families of Peter Patton, Lily Flatley , John McGettigan, Maurice Foster &amp; Angela Toner who died recently.</p>
-<p>May they rest in peace. READERS for 21st/22nd November: 6.30pm; Maureen O’Donnell &amp; Rosemarie Gildea. 9.30am; Eva Curran &amp; Sheila Sweeney. 11.30am; Bairbre Cahill &amp; Colm Rafferty.</p>
-<p>ERRIGAL COLL EGE OPEN NIGHT,</p>
-<p>Thursday 19th November. This is an opportunity for 5th and 6th class students to see the school and for parents and guardians to discover the wide range of curricular and extracurricular activities on offer in Errigal College.</p>
-<p>Pre-registration is required for all parents and students attending the event at <a href="https://www.errigalcollege.ie" target="_blank" rel="noopener noreferrer">www.errigalcollege.ie</a> . AID TO THE CHURCH IN NEED WEEK OF WITNES S, 15th – 22nd Nov.</p>
-<p>Join us in standing with persecuted Christians in prayerful solidarity, especially on RED WEDN ESDAY , 18th Nov, where we invite you to wear something red, light a red candle in your window and pray for their welfare.</p>
-<p>For more info: acnireland.org. DANU YOUNG WOMEN’S CHOIR CON CERT 4th &amp; 5th December, 7pm , St Columb’s Hall, Derry.</p>
-<p>To book, go to dywctickets.com DRAW IN AID OF MARY’S MEALS: Tickets are available from Maggie on <a href="tel:+353860513036" style="color:#1d4ed8;font-weight:600;">086- 0513036</a> . A COFFEE MORNING and Draw will take place on the 8th December in the Vestry/Carde Le Cheile, Town Park, Letterkenny.</p>
-<p>THE PARE NTS COMMI AT GAELSCOIL ADHA MHNÁIN would like to sincerely thank all who contributed to their recent church gate collection.</p>
-<p>The total collected at the Church of the Irish Martyrs was €697.13. Míle buíochas!</p>
-<h3 class="b-head">FUNDRAISING</h3>
-<p>CHRISTMAS SALE,</p>
-<p>Sun 15th Nov, 11am - 4pm at Letterkenny Community Centre.</p>
-<p>Admission : €2 for adults , children free.</p>
-<p>Admission proceeds will be shared between the Community Centre Development Fund and Hearts on Hangers Charity Shop, in support of Bumbleance Children&#x27;s Ambulance Service.</p>
-<p>PILGRIMAGE TO MEDJ UGORJE, 8th September 2027 departing from CITY OF DERRY AIRPORT for 8 nights for the price of 7 with Spiritual Director.</p>
-<p>Cost €929 pp. EARLY BOOKING OFFER €100 OFF if paid in full by 1st December 2026. For more info and to book contact Mairead - <a href="tel:+353877698195" style="color:#1d4ed8;font-weight:600;">087-7698195</a> or Kathleen - <a href="tel:+353863721962" style="color:#1d4ed8;font-weight:600;">086-3721962</a> . ALZHEIMERS INFOR MATION EVENT at Cara House,</p>
-<p>Tuesday 17th November at 2pm . Aimed towards family members of people with Alzheimers and Dementia.</p>
-<p>All community members welcome SCOIL CHOLMCIL LE are now accepting enrolments of new Junior Infants for September 2027. Parents are welcome to visit our school for a tour on</p>
-<p>Tuesday 1st December at 10am or</p>
-<p>Thursday 3rd December at 1pm. FLOURISH WORKSHOP hosted by Líonra Leitir Ceanainn,</p>
-<p>Wednesday 18th November in the Himalayan café. Our history, heritage, our sense of who we are and where we live are all shaped by the language around us.</p>
-<p>Come along and find out more. The FLOURISH Project is run by Ulster University and is a PEACEPLUS funded Project.</p>
-<p>This workshop is free and will be a bilingual Irish/English event.</p>
-<p>Registration essential by emailing <a href="mailto:flourish@ulster.ac.uk" target="_blank" rel="noopener noreferrer">flourish@ulster.ac.uk</a> or <a href="mailto:eolas@lionralc.ie" target="_blank" rel="noopener noreferrer">eolas@lionralc.ie</a> . MARY&#x27;S MEALS CHRISTMAS FAYRE, Trinity Hall, Cathedral Square,</p>
-<p>Sat 21st Nov, 10.30am – 4pm. Mary Hegarty ( <a href="tel:+353872382110" style="color:#1d4ed8;font-weight:600;">0872382110</a> ) is looking for help with home bakes . Fr Kelly’s new book, WE CAN CHANGE, will be launched on the day at 2.30pm. SAN GIOVANNI AND ALBA ADRIA TICA , Depart 24th May 2027, 7 nights.</p>
-<p>Spiritual Director Fr James Gillespie. Group leader Nuala Slevin.</p>
-<p>For further information please contact Patricia on <a href="tel:+353872850862" style="color:#1d4ed8;font-weight:600;">087 2850862</a> . Church of the Irish Martyrs Fr Ciaran Harkin P. P./Fr Dominic Thoomkuzhy Ballyraine, Letterkenny. <a href="tel:+353749127600" style="color:#1d4ed8;font-weight:600;">074 91 27600</a> ; <a href="mailto:irishmartyrschurch@gmail.com" target="_blank" rel="noopener noreferrer">irishmartyrschurch@gmail.com</a> Newsletter 15th November 2026 14th Nov Saturday Vigil Mass 9.30am 6.30pm Ita Carr RIP, Month’s Mind John Walsh RIP, Leonard Timoney RIP, Natasha Rodgers RIP, Robert Haughey RIP, Paul Canning RIP, Peter Hoines RIP, Charlie, Nora &amp; Brid Carr RIP, Maire McGowan RIP, Neil Browne RIP 15th Nov</p>
-<p>Sunday 9.30am 11.30am 5.00pm For the intentions of all parishioners Barney Doherty RIP Mass for Syro Malabar Community 16th Nov</p>
-<p>Monday 9.30am For all the sick of the Parish 17th Nov</p>
-<p>Tuesday 9.30am Celine, Sam &amp; May McCarron RIP 18th Nov</p>
-<p>Wednesday 9.30am Thomas &amp; Agnes Coll RIP 19th Nov</p>
-<p>Thursday 9.30am Deceased members of the McDonagh family RIP 20th Nov</p>
-<p>Friday 9.30am Susan &amp; John Brady RIP 21st Nov Saturday Vigil Mass 9.30am 6.30pm Mark Doherty RIP Mary &amp; Eddie McKenna RIP, Gary Doyle RIP, Mary, Patsy &amp; Paul Coyle RIP, Angela &amp; Neil McDaid RIP 22nd Nov</p>
-<p>Sunday 9.30am 11.30am 5.00pm For the inten3ons of all parishioners Tom Mahon RIP, Month’s Mind Mass for Syro Malabar Community If you wish to donate to the Church online, you can do so by scanning the QR Code to the left and following the Instructions on the online form.</p>
-<p>Thank you. Irish Martyrs <a href="https://drive.google.com/file/d/1m6sOGz3dECWvbbpXCnRGdHG77yWiLXxR/view" target="_blank" rel="noopener noreferrer">https://drive.google.com/file/d/1m6sOGz3dECWvbbpXCnRGdHG77yWiLXxR/view</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div id="ocr-panel"><header data-issue-iso="2026-11-08" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-gortahork" data-parish-name="Gortahork"><h2 class="ocr-parish-name">Gortahork</h2></header>
+<p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other RAPHOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="drumholm (ballintra)"><a class="parish-link" href="drumholm-parish.html" target="_blank" rel="noopener noreferrer">Drumholm (Ballintra)</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="milford kilkeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford Kilkeel</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="drumholm (ballintra)"><a class="parish-link" href="drumholm-parish.html" target="_blank" rel="noopener noreferrer">Drumholm (Ballintra)</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="gartan/termon (kilmacrenan)"><a class="parish-link" href="drive-1kna8f6t54.html" target="_blank" rel="noopener noreferrer">Gartan/Termon (Kilmacrenan)</a></li><li class="parish-item" data-name="glencolmcille (carrick &amp; meenaneary)"><a class="parish-link" href="glencolmcille.html" target="_blank" rel="noopener noreferrer">Glencolmcille (Carrick &amp; Meenaneary)</a></li><li class="parish-item" data-name="glenfin"><a class="parish-link" href="glenfin-parish.html" target="_blank" rel="noopener noreferrer">Glenfin</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford, rathmullan &amp; kerrykeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford, Rathmullan &amp; Kerrykeel</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1099,9 +1096,9 @@
         try { standalone.removeAttribute('src'); } catch (e) {}
       }
 
-      if (!document.querySelector('script[src="/assets/pdf-inpage-viewer.js?v=20261018a"]')) {
+      if (!document.querySelector('script[src="/assets/pdf-inpage-viewer.js?v=20261130a"]')) {
         var s = document.createElement('script');
-        s.src = '/assets/pdf-inpage-viewer.js?v=20261018a';
+        s.src = '/assets/pdf-inpage-viewer.js?v=20261130a';
         s.defer = true;
         document.head.appendChild(s);
       }
@@ -1609,6 +1606,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St. Eunan and St. Columba, Letterkenny — Photo: Dieglop / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>
