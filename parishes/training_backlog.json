@@ -9700,40 +9700,6 @@
       "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 Galway kitchen-sink still open. Do not invent Facebook PDFs."
     },
     {
-      "parish_key": "carryduffsaintfield",
-      "display_name": "Carryduff and Saintfield",
-      "diocese": "down_and_connor",
-      "recipe_file": "parishes/recipes/down_and_connor/carryduffsaintfield.json",
-      "recipe": {
-        "start_url": "https://www.carryduffsaintfield.co.uk/bulletin/",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "pdf_download_list",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 1,
-        "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [
-          "Listing /bulletin/. Proved 10/09/2026: newest this-week file is /app/uploads/2026/09/2026-No-36-6th-September-2026.docx (HTTP 200, 329832, Word). Older weeks are PDFs.",
-          "http_scrape_newest_pdf scores the listing and converts docx to PDF. Do not pin a dated filename. Skip Canva screenshot JPEGs."
-        ],
-        "do_not": [
-          "Do not pin 16th-August-2026.pdf or any dated filename.",
-          "Do not pick Canva screenshot JPEGs."
-        ],
-        "recorded_date": "2026-09-10"
-      },
-      "bulletin_format": "pdf_download",
-      "learned_pattern": "saved_http_scrape_newest_pdf",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
-    },
-    {
       "parish_key": "cashelrosegreen",
       "display_name": "Cashel & Rosegreen",
       "diocese": "cashel_and_emly",
@@ -36224,6 +36190,38 @@
       },
       "bulletin_format": "download",
       "learned_pattern": "",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
+    },
+    {
+      "parish_key": "carryduffsaintfield",
+      "display_name": "Saintfield and Carrickmannon",
+      "diocese": "down_and_connor",
+      "recipe_file": "parishes/recipes/down_and_connor/carryduffsaintfield.json",
+      "recipe": {
+        "start_url": "https://www.carryduffsaintfield.co.uk/parishes/mary-mother-of-the-church-saintfield/",
+        "site_type": "publisher_parish_document",
+        "playbook_type": "",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 1,
+        "click_count": 0,
+        "has_terminal": false,
+        "operator_notes": [
+          "The publisher's church picker declares an exact key-to-bulletin map. On 9 December 2026 the Saintfield and Carrickmannon keys both point to the issue for 6 December 2026; Carryduff has a separate bulletin. Use only the selected church record and its stated edition."
+        ],
+        "do_not": [
+          "Do not use an unscoped archive search on this shared site or pin an issue filename."
+        ],
+        "recorded_date": "2026-12-09"
+      },
+      "bulletin_format": "pdf_download",
+      "learned_pattern": "saved_http_scrape_newest_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
