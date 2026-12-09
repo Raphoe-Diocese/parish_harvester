@@ -2,11 +2,11 @@
   "generated_at": "2026-12-09",
   "target_date": "2026-12-06",
   "summary": {
-    "downloaded": 530,
+    "downloaded": 531,
     "html_links": 0,
     "skipped": 332,
     "failed": 377,
-    "stale_rejected": 94
+    "stale_rejected": 93
   },
   "action_counts": {
     "ok": 585,
@@ -1380,7 +1380,7 @@
       "diocese": "raphoe",
       "recipe_file": "parishes/recipes/raphoe/ardara.json",
       "recipe": {
-        "start_url": "https://ardara.ie/news/",
+        "start_url": "https://ardara.ie/notices/",
         "site_type": "html_text_bulletin",
         "playbook_type": "html_text_bulletin",
         "status": "",
@@ -1391,15 +1391,15 @@
         "has_terminal": true,
         "operator_notes": [
           "Bulletin is HTML on the article page \u2014 not a downloadable PDF.",
-          "Click the newest Holy Family Newsletter on /news/, then html step prints it.",
+          "Click the newest explicitly titled Holy Family Newsletter on /notices/, then html step prints it. On 9 Dec the dedicated archive led with 6 Dec, then 29 Nov and 22 Nov; /news/ did not expose the current route.",
           "skip_listing_nav=true prevents html_capture re-navigating away from the article."
         ],
         "do_not": [
           "Do not pin a fixed weekly URL \u2014 the slug changes every Sunday.",
           "Do not remove skip_listing_nav \u2014 without it html_capture re-navigates away and prints a blank page.",
-          "Do not put the generic '#wpsp-24188 article:first-child' selector first \u2014 that widget also shows non-newsletter posts (e.g. a community press release), and first_match blindly clicks whatever is first without checking the title."
+          "Do not use a generic first-child fallback; this community archive also lists unrelated notices."
         ],
-        "recorded_date": "2026-07-29"
+        "recorded_date": "2026-12-09"
       },
       "bulletin_format": "html",
       "learned_pattern": "iframe_viewer",
@@ -28967,28 +28967,29 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/lucansouth.json",
       "recipe": {
-        "start_url": "https://www.lucansouthparish.net/wp-content/uploads/2026/11/45-Lucan-South-Notices-November-8th-2026.pdf",
-        "site_type": "predicted_dated_pdf",
+        "start_url": "https://www.lucansouthparish.net/",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "",
         "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
+          "09/12/2026: parish homepage exposes the matching official weekly attachment. Verified PDF prints Church of Divine Mercy, Lucan South, Sunday 6 December 2026; stop predicting the date and issue number.",
           "02/12/2026: tried wp_json_newest_media (test harvest 46942312257) \u2014 media library did not give this week's issue; kept the old recipe. Scanner fallback can still rescue it weekly.",
           "08/11/2026: href_patterns required October, so the row stayed on 44-Lucan-South-Notices-November-1st-2026.pdf. Proved 45-Lucan-South-Notices-November-8th-2026.pdf GET 206 application/pdf magic %PDF, full size 74461 bytes. The 44 November 8th filename is 404.",
           "Rewrite keeps issue 45 and changes 8th to 15th. Next Sunday may need 46."
         ],
         "do_not": [
-          "Do not require October in href_patterns.",
-          "Do not keep 44-Lucan-South-Notices-November-1st-2026.pdf.",
+          "Do not pin or predict the numbered PDF URL.",
+          "Keep the Lucan-South-Notices filter; the parish site also contains unrelated documents.",
           "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-08"
+        "recorded_date": "2026-12-09"
       },
-      "bulletin_format": "download",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
