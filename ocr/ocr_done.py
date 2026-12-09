@@ -8,9 +8,11 @@ overwrote good event lists with "AI unavailable".
 
 ``Bulletins/ocr_done.json`` remembers, per diocese, the week and a
 fingerprint of the mega PDF that was last turned into pages. The
-fingerprint covers what OCR actually reads — the page map, each page's
-text and the raw bytes of each page's images — not the PDF file bytes,
-which change on every stitch (creation dates, random file ids).
+fingerprint covers the page map, each page's text and the raw bytes of
+each page's images. Reuse also requires a receipt for the exact staged
+PDF, page map, dated viewer and dated standalone text. A re-stitch with
+identical content but different bytes needs a new receipt from a real
+OCR run; the per-page OCR cache can still avoid duplicate reads.
 
     python -m ocr.ocr_done check  DIOCESE WEEK PDF   # exit 0 = unchanged, skip
     python -m ocr.ocr_done record DIOCESE WEEK PDF   # after pages were written
@@ -24,6 +26,8 @@ import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+from scripts.verify_ocr_sources import candidate_is_bound
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RECORD_PATH = REPO_ROOT / "Bulletins" / "ocr_done.json"
@@ -87,9 +91,16 @@ def unchanged(diocese: str, week: str, pdf_path: str | Path) -> bool:
     row = (_load().get("dioceses") or {}).get(diocese) or {}
     if row.get("week") != week or not row.get("fingerprint"):
         return False
-    if not (VIEWER_DIR / f"{diocese}-{week}.html").is_file():
+    pdf = Path(pdf_path)
+    if pdf.name != f"{diocese}_mega_bulletin.pdf":
         return False
-    return mega_fingerprint(pdf_path) == row["fingerprint"]
+    try:
+        edition = json.loads(pdf.with_suffix(".pages.json").read_text(encoding="utf-8")).get("date")
+    except (OSError, ValueError, AttributeError):
+        return False
+    if edition != week or not candidate_is_bound(pdf, VIEWER_DIR):
+        return False
+    return mega_fingerprint(pdf) == row["fingerprint"]
 
 
 def record(diocese: str, week: str, pdf_path: str | Path) -> None:

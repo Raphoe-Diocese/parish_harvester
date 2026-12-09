@@ -336,10 +336,12 @@ jobs:
               continue
             fi
             index_path="${pdf_path%.pdf}.pages.json"
-            # Every one-diocese harvest ships all 25 PDFs. Only re-read the
-            # dioceses whose pages or text changed since their last OCR.
+            # Every one-diocese harvest ships all 25 PDFs. Reuse OCR only
+            # when its receipt binds this exact pair and both dated outputs.
+            # If bytes changed, per-page OCR caching still avoids rereading
+            # pages that are identical.
             if [ "${FORCE_ALL}" != "true" ] && python -m ocr.ocr_done check "${diocese}" "${WEEK}" "${pdf_path}"; then
-              echo "=== ${diocese}: same PDF content as its last OCR for ${WEEK}, kept"
+              echo "=== ${diocese}: exact receipt-bound source and OCR for ${WEEK}, kept"
               UNCHANGED=$((UNCHANGED + 1))
               continue
             fi

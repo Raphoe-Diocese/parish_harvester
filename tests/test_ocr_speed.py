@@ -130,32 +130,62 @@ def _mega(path, texts, parishes):
     path.with_suffix(".pages.json").write_text(json.dumps({"date": "2026-11-29", "parishes": parishes}))
 
 
-def test_unchanged_mega_is_skipped_until_content_changes(tmp_path, monkeypatch):
+def test_only_exact_receipt_bound_mega_skips_ocr(tmp_path, monkeypatch):
+    import hashlib
+    import json
+
     from ocr import ocr_done
 
+    viewer_dir = tmp_path / "bulletins"
     monkeypatch.setattr(ocr_done, "RECORD_PATH", tmp_path / "ocr_done.json")
-    monkeypatch.setattr(ocr_done, "VIEWER_DIR", tmp_path / "bulletins")
+    monkeypatch.setattr(ocr_done, "VIEWER_DIR", viewer_dir)
     pdf = tmp_path / "raphoe_mega_bulletin.pdf"
+    index = pdf.with_suffix(".pages.json")
     spans = {"ardara": {"start_page": 1, "end_page": 1}}
     _mega(pdf, ["Ardara Masses 10am"], spans)
     week = "2026-11-29"
 
     assert not ocr_done.unchanged("raphoe", week, pdf)  # never read
     ocr_done.record("raphoe", week, pdf)
-    assert not ocr_done.unchanged("raphoe", week, pdf)  # no viewer page yet
-    (tmp_path / "bulletins").mkdir()
-    (tmp_path / "bulletins" / f"raphoe-{week}.html").write_text("<html></html>")
-    assert ocr_done.unchanged("raphoe", week, pdf)
+    viewer_dir.mkdir()
+    viewer = viewer_dir / f"raphoe-{week}.html"
+    text = viewer_dir / f"raphoe-{week}-ocr.html"
+    receipt = viewer_dir / f"raphoe-{week}.receipt.json"
+    viewer.write_text("<html>Ardara Masses 10am</html>")
+    text.write_text("<html>Ardara Masses 10am (text)</html>")
+    assert not ocr_done.unchanged("raphoe", week, pdf)  # legacy output lacks proof
 
-    _mega(pdf, ["Ardara Masses 10am"], spans)  # re-stitched, same content
+    def ref(path):
+        return {"name": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+
+    receipt.write_text(json.dumps({
+        "schema_version": 1, "diocese": "raphoe", "edition": week,
+        "pdf": ref(pdf), "page_map": ref(index),
+        "ocr": {"viewer": ref(viewer), "text": ref(text)},
+    }))
+    receipt_bytes = receipt.read_bytes()
     assert ocr_done.unchanged("raphoe", week, pdf)
-    assert not ocr_done.unchanged("raphoe", "2026-12-06", pdf)  # new week
+    assert not ocr_done.unchanged("raphoe", "2026-12-06", pdf)
     assert not ocr_done.unchanged("derry", week, pdf)
 
-    _mega(pdf, ["Ardara Masses 11am"], spans)  # text changed
+    original_text = text.read_bytes()
+    text.write_text("unrelated OCR")
     assert not ocr_done.unchanged("raphoe", week, pdf)
-    _mega(pdf, ["Ardara Masses 10am"], {"ardara": {"start_page": 1, "end_page": 2}})
-    assert not ocr_done.unchanged("raphoe", week, pdf)  # page map changed
+    text.write_bytes(original_text)
+
+    original_map = index.read_bytes()
+    index.write_bytes(original_map + b"\n")  # same mapping, different receipt bytes
+    assert not ocr_done.unchanged("raphoe", week, pdf)
+    index.write_bytes(original_map)
+
+    original_pdf = pdf.read_bytes()
+    fingerprint = ocr_done.mega_fingerprint(pdf)
+    pdf.write_bytes(original_pdf + b"\n")  # same rendered pages, different receipt bytes
+    assert ocr_done.mega_fingerprint(pdf) == fingerprint
+    assert not ocr_done.unchanged("raphoe", week, pdf)
+    _mega(pdf, ["Ardara Masses 11am"], spans)  # same issue date, corrected text
+    assert not ocr_done.unchanged("raphoe", week, pdf)
+    assert receipt.read_bytes() == receipt_bytes  # never bless the new source in a skip check
 
 
 def test_ocr_workflow_skips_unchanged_and_can_force():
