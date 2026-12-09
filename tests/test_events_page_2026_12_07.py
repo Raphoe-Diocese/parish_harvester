@@ -268,7 +268,9 @@ def test_reviewed_letterkenny_pop_up_groups_both_bulletins_and_cites_its_own_clo
         "outcome": "ok", "diocese": "Raphoe Diocese", "display_name": key,
         "last_pdf_week": reviewed[key]["issue"], "last_pdf_sha256": reviewed[key]["pdf_sha256"],
     } for key in keys}}
-    assert es.build_events(tmp_path, status, date(2026, 12, 8)) == 1
+    # The Irish Martyrs issue now also supplies a separately verified,
+    # PDF-backed Lurgybrack carol service.
+    assert es.build_events(tmp_path, status, date(2026, 12, 8)) == 2
     caption = "Letterkenny Cathedral Quarter pop-up Christmas event, Church Lane, noon to 5pm."
     normal = (tmp_path / "events" / "raphoe" / "index.html").read_text()
     printable = (tmp_path / "events" / "raphoe" / "broadcast" / "index.html").read_text()
@@ -333,3 +335,47 @@ def test_reviewed_event_does_not_suppress_a_second_performance():
     second = "Orchestra concert at 7.30pm in St Joseph’s Church, Dundalk."
     assert not es._same_event(first, second)
     assert es._same_event(second, second.replace("7.30pm", "7:30pm"))
+
+
+def test_reviewed_raphoe_carol_date_and_tree_citation_match_original(tmp_path):
+    from html import unescape
+    import re
+
+    today = date(2026, 12, 9)
+    site = tmp_path / "site"
+    folder = site / "parishes" / "raphoe"
+    folder.mkdir(parents=True)
+    reviewed = json.loads(es.REVIEWED_EVENTS_PATH.read_text())["parishes"]
+    fixtures = {
+        "drive-1m6sogz3de": _page("LURGYBRACK CAROL SERVICE 12th Dec"),
+        "glenfin-parish": _page(
+            "this Sunday 6th December at 6pm in the GAA Clubhouse Hall",
+            "tree will be lit on Sunday 13th December at",
+            "6pm.",
+        ),
+    }
+    status = {"parishes": {}}
+    for key, raw in fixtures.items():
+        (folder / f"{key}-ocr.html").write_text(raw, encoding="utf-8")
+        (folder / f"{key}.html").write_text(
+            '<div id="panel-pdf"></div><div id="ocr-panel">' + raw + '</div><div class="note-box"></div>',
+            encoding="utf-8",
+        )
+        status["parishes"][key] = {
+            "outcome": "ok", "diocese": "Raphoe Diocese", "display_name": key,
+            "last_pdf_week": reviewed[key]["issue"],
+            "last_pdf_sha256": reviewed[key]["pdf_sha256"],
+        }
+    assert es.build_events(site, status, today) == 2
+    normal = (site / "events/raphoe/index.html").read_text()
+    broadcast = (site / "events/raphoe/broadcast/index.html").read_text()
+    match = re.search(r'<textarea[^>]*id="pp-plain"[^>]*>(.*?)</textarea>', broadcast, re.S)
+    plain = unescape(match[1])
+    for output in (normal, plain):
+        assert "Friday 11/12/2026" in output
+        assert "Lurgybrack Carol Service, 10:30am." in output
+        assert "Original bulletin PDF" in output and "drive-1m6sogz3de.pdf#page=1" in output
+        assert "Saturday 12/12/2026" not in output
+        assert "Community Christmas Tree lighting, 6pm." in output
+        assert "glenfin-parish.html?find=tree%20will%20be%20lit" in output and "#pp-source-2" in output
+        assert "glenfin-parish-ocr.html" not in output and "?find=6pm" not in output

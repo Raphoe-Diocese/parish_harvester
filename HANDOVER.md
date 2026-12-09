@@ -1300,3 +1300,9 @@ Format:
 
 - Aghaviller's own [5–6 December newsletter](https://stoneyford.ie/2026/12/04/aghaviller-parish-newsletter-426/) explicitly directs readers to the Stoneyford website for its newsletter every week. The older diocesan attachment is not the weekly source. The new recipe follows the same-site numbered article from the archive, but uses the printed Aghaviller weekend heading and church names to decide the issue. Real fetch through the harvester returned six pages with issue date 6 December; public publication still needs verification.
 - Curraheen Road was examined as a potential recurring miss. Its rolling PDF has the parish name and Advent Sunday heading but no explicit year there. Leave the freshness rule in place until independent evidence verifies the issue.
+
+### 09/12/2026 — outlet copy stays a draft and Raphoe source repairs
+
+- Both radio/print pages and clipboard copies now explicitly say this is draft material for checking and may miss notices. Christmas output no longer says unlisted parishes have not published; external PDF links are preserved in copied text.
+- Exact Milford group citations carry their reviewed church context as well as the short highlight. The PDF matcher still refuses any repeated context; it highlights only the intended short phrase. On the original Milford PDF text 13 cited phrases resolved uniquely with context, versus five without. Verify the temporary cue on the live parish reader before clearing any copy.
+- Lurgybrack and Glenfin were checked against their original PDFs and corrected in reviewed Raphoe events. Lurgybrack points to the genuine PDF page because the timetable's OCR reading order is misleading; that is not an exact PDF highlight, so it remains a draft. Glenfin points to its tree-lighting notice rather than a same-time GAA notice.

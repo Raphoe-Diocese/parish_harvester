@@ -1075,7 +1075,7 @@ _SOURCE_ASSETS = (
     '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=3">\n'
     '<script defer src="/assets/parish-source-highlight.js?v=4"></script>\n'
 )
-_PDF_SOURCE_ASSET = '<script id="pp-pdf-source-script" defer src="/assets/parish-pdf-source.js?v=1"></script>\n'
+_PDF_SOURCE_ASSET = '<script id="pp-pdf-source-script" defer src="/assets/parish-pdf-source.js?v=2"></script>\n'
 
 
 
@@ -1257,7 +1257,8 @@ def _citation_source(page: Path, page_html: str, *, write: bool = True):
         if focus:
             if match := _contextual_source_focus(embedded, line, focus):
                 anchor, excerpt = match
-                return f"{main_url}?find={quote(excerpt, safe='')}#{anchor}"
+                context = f"&pdf_context={quote(line, safe='')}" if 0 < len(line) <= 700 else ""
+                return f"{main_url}?find={quote(excerpt, safe='')}{context}#{anchor}"
             return ""  # The specifically reviewed line has no exact live target.
         link = _source_link(ocr_url, standalone, line, day)
         if not embedded:
@@ -1424,15 +1425,26 @@ function ppCopy() {
 </script>"""
 
 
+_BROADCAST_DRAFT = (
+    "Draft for checking, not for broadcast or print. This list may miss notices. "
+    "Check every item against the original parish bulletin before sharing."
+)
+
+
+def _broadcast_source_url(url: str) -> str:
+    return url if urlsplit(url).scheme == "https" else BASE + url
+
+
 def _broadcast_page(title: str, url: str, heading: str, back: str, intro: str, content: str, plain: str) -> str:
+    draft = f"{_BROADCAST_DRAFT}\n\n{plain}"
     body = (
         f'<p class="pp-back noprint" style="margin:0 0 12px">{back}</p>'
         f"<h1>{html.escape(heading)}</h1>"
-        f"{_accuracy_box()}{intro}"
-        '<p class="noprint"><button type="button" class="copy" onclick="ppCopy()">Copy all as plain text</button>'
+        f'{_accuracy_box()}<p class="accuracy"><strong>{html.escape(_BROADCAST_DRAFT)}</strong></p>{intro}'
+        '<p class="noprint"><button type="button" class="copy" onclick="ppCopy()">Copy all as plain text (draft)</button>'
         '<span id="copy-status" role="status"></span></p>'
         f"{content}"
-        f'<textarea id="pp-plain" class="plain" readonly aria-hidden="true">{html.escape(plain)}</textarea>'
+        f'<textarea id="pp-plain" class="plain" readonly aria-hidden="true">{html.escape(draft)}</textarea>'
         f"{_COPY_SCRIPT}"
     )
     return _page_shell(title, heading, url, body, _BROADCAST_HEAD)
@@ -1446,9 +1458,9 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
             if not e["times"][day] and not e.get("curated"):
                 out.append(f"{label}: not shown here; check with the parish")
             for line, url in zip(e["times"][day], e["time_urls"][day], strict=True):
-                out.extend((f"{label}: {line}", f"Source: {BASE}{url}"))
+                out.extend((f"{label}: {line}", f"Source: {_broadcast_source_url(url)}"))
         for heading, line, url in e.get("extra", []):
-            out.extend((line if heading == "Confessions" else f"{heading}: {line}", f"Source: {BASE}{url}"))
+            out.extend((line if heading == "Confessions" else f"{heading}: {line}", f"Source: {_broadcast_source_url(url)}"))
         out.append(f"From the {e['name']} newsletter dated {e['date_uk']}")
         out.append("")
     return "\n".join(out).strip() + "\n"
@@ -1472,8 +1484,8 @@ def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, e
             for h, ln, u in e.get("extra", [])
         )
         blocks.append(f'<div class="bp"><h2>{html.escape(e["name"])}</h2>{lines}<p class="src">{_from_line(e)}</p></div>')
-    intro = (f'<p class="lede">{len(rows)} parishes, A to Z. Each line is copied as printed; '
-             f'parishes not listed have not printed clear times yet.</p>')
+    intro = (f'<p class="lede">{len(rows)} parishes listed, A to Z. A missing parish may still have '
+             f'published times in its own newsletter.</p>')
     back = f'<a href="/christmas/{slug}/">← Back to Christmas in {html.escape(diocese)}</a>'
     page = _broadcast_page(f"{heading} | Parish Press", f"{BASE}/christmas/{slug}/broadcast/", heading, back, intro,
                            "".join(blocks), _christmas_plain(heading, rows))
@@ -2672,7 +2684,7 @@ def _write_events_broadcast(site: Path, name: str, slug: str, groups: dict[date,
             who = ", ".join(p["name"] for p in ev["parishes"])
             froms = "; ".join(
                 f"From the {p['name']} newsletter dated {p['date_uk']} · "
-                f"{p.get('citation_label', 'Source text')}: {p['url'] if p['url'].startswith('https://') else BASE + p['url']}"
+                f"{p.get('citation_label', 'Source text')}: {_broadcast_source_url(p['url'])}"
                 for p in ev["parishes"]
             )
             plain += [f"- {ev['text']} ({who})", f"  {froms}"]
@@ -2681,8 +2693,8 @@ def _write_events_broadcast(site: Path, name: str, slug: str, groups: dict[date,
         plain.append("")
         parts.append(f'<h3 class="day">{_short_day(d)}</h3>{"".join(lis)}')
     if not parts:
-        parts.append('<p>No events found in the next 7 days. See the full What\'s on page.</p>')
-        plain.append("No events found in the next 7 days.")
+        parts.append('<p>No events listed here in the next 7 days. Check local parish newsletters.</p>')
+        plain.append("No events listed here in the next 7 days. Check local parish newsletters.")
     intro = (f'<p class="lede">{today.strftime("%d/%m/%Y")} to {last.strftime("%d/%m/%Y")}, grouped by day. '
              'Each event links to the newsletter it came from.</p>')
     back = f'<a href="/events/{slug}/">← Back to What\'s on in {html.escape(name)}</a>'

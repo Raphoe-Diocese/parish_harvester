@@ -27,9 +27,13 @@
     status.hidden = !text;
   }
 
-  async function find(pdf, wanted, active) {
+  async function find(pdf, wanted, context, active) {
     // Limit work on unusual parish files; don't claim uniqueness if not all pages were checked.
     if (pdf.numPages > 24) return null;
+    const needle = context.length ? context : wanted;
+    const offset = context.length ? context.findIndex((_, i) => wanted.every((w, j) => w === context[i + j])) : 0;
+    if (offset < 0 || (context.length &&
+        context.some((_, i) => i !== offset && wanted.every((w, j) => w === context[i + j])))) return null;
     let found;
     for (let number = 1; number <= pdf.numPages; number++) {
       if (!active()) return null;
@@ -39,13 +43,13 @@
         tokens(item.str || "").map((w) => ({
           index, start: w.index, end: w.index + w[0].length, key: token(w[0]),
         })));
-      for (let i = 0; i + wanted.length <= indexed.length; i++) {
-        if (!wanted.every((w, j) => w === indexed[i + j].key)) continue;
+      for (let i = 0; i + needle.length <= indexed.length; i++) {
+        if (!needle.every((w, j) => w === indexed[i + j].key)) continue;
         if (found) return null;
-        found = { page, content, hit: indexed.slice(i, i + wanted.length) };
+        found = { page, content, hit: indexed.slice(i + offset, i + offset + wanted.length) };
       }
     }
-    return found;
+    return found || null;
   }
 
   async function geometry(slot, page, content, hit) {
@@ -117,7 +121,10 @@
     clearCue();
     const id = generation;
     const wanted = snippet.length <= 700 ? tokens(snippet).map((w) => token(w[0])) : [];
-    if (!wanted.length || typeof window.parishPressLocatePdfSource !== "function") return;
+    const sourceBlock = new URLSearchParams(location.search).get("pdf_context") || "";
+    if (sourceBlock.length > 700) return;
+    const context = tokens(sourceBlock).map((w) => token(w[0]));
+    if ((sourceBlock && !context.length) || !wanted.length || typeof window.parishPressLocatePdfSource !== "function") return;
     if (!automatic) {
       history.pushState(null, "", "#panel-pdf");
       panel.scrollIntoView({ block: "start" });
@@ -127,7 +134,7 @@
     let success;
     try {
       success = await window.parishPressLocatePdfSource(async (pdf, paint) => {
-        const match = await find(pdf, wanted, active);
+        const match = await find(pdf, wanted, context, active);
         if (!match || !active()) return false;
         const slot = await paint(match.page.pageNumber);
         if (!slot || !active()) return false;

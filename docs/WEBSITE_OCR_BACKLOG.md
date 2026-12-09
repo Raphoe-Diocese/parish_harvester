@@ -421,3 +421,5 @@ Spot-check generated CSS for:
 - [ ] 2026-12-09 · Gortahork showed a 6 December title/share preview while the reader said no newsletter. Enrichment now respects an explicit unavailable panel with no PDF. Verify the title and social metadata on the live page; this does not supply the missing issue.
 
 - [ ] 2026-12-09 · Gortahork’s verified 13 December scan must not appear in the 6 December Raphoe collection. Staged build keeps its source PDF and Irish searchable text on the parish reader with the printed date, and keeps those two matching images out of the prior edition. Verify the live reader, combined PDF, map and text together after deployment.
+
+- [ ] 2026-12-09 · Radio and newspaper copy stays a draft until Mass, confession and What's On rows have verified original PDF evidence and complete coverage within the stated scope. A generic OCR jump, unmarked PDF page, source-only web issue, or repeated clock is not an exact PDF highlight; check the visible and copied outputs separately.

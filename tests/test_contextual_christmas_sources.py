@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import parse_qs, urlsplit
 
 from scripts import enrich_site as es
 
@@ -39,6 +39,30 @@ class ContextualChristmasSourcesTest(unittest.TestCase):
                 f'<div id="panel-pdf"></div><div id="ocr-panel">{body}</div><div class="note-box">'
             )
             _, cite = es._citation_source(ocr, body, write=False)
-            self.assertEqual(unquote(cite(self.context, focus=self.focus)),
-                             "/parishes/raphoe/church.html?find=Christmas Eve: 4:00pm & 8:00pm#pp-source-5")
+            url = urlsplit(cite(self.context, focus=self.focus))
+            self.assertEqual(url.path, "/parishes/raphoe/church.html")
+            self.assertEqual(url.fragment, "pp-source-5")
+            self.assertEqual(parse_qs(url.query), {
+                "find": ["Christmas Eve: 4:00pm & 8:00pm"],
+                "pdf_context": [self.context],
+            })
             self.assertEqual(cite(self.context.replace("Milford", "Raphoe"), focus=self.focus), "")
+
+
+class BroadcasterDraftTest(unittest.TestCase):
+    def test_no_release_claim_in_html_or_clipboard(self):
+        page = es._broadcast_page("News", "https://example.test", "News", "", "", "<p>Item</p>", "ITEM")
+        self.assertEqual(page.count(es._BROADCAST_DRAFT), 2)
+        self.assertIn("Copy all as plain text (draft)", page)
+
+    def test_copy_keeps_absolute_original_pdf_links_intact(self):
+        url = "https://example.test/bulletin.pdf#page=3"
+        item = {
+            "name": "Parish",
+            "date_uk": "06/12/2026",
+            "times": {"eve": ["Vigil Mass, 6pm"], "day": []},
+            "time_urls": {"eve": [url], "day": []},
+        }
+        plain = es._christmas_plain("Christmas", [item])
+        self.assertIn(f"Source: {url}\n", plain)
+        self.assertNotIn(es.BASE + url, plain)
