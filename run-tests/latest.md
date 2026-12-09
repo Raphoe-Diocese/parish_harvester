@@ -1,10 +1,10 @@
-# Run tests — run 48416018241
+# Run tests — run 48416446985
 
-- Title: Repair recurring Lucan South and Millstreet newsletter selection
-- Event: push · branch main · commit c7ac3e0b
-- Started: 2026-12-09T22:03:32Z · updated: 2026-12-09T22:05:42Z
+- Title: Do not advertise a current newsletter on an unavailable reader
+- Event: push · branch main · commit 5fcc9d71
+- Started: 2026-12-09T22:05:49Z · updated: 2026-12-09T22:08:23Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48416018241
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48416446985
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48416018241) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48416446985) for details.
