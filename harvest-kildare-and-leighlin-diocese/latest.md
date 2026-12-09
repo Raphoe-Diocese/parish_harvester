@@ -1,10 +1,10 @@
-# Harvest kildare_and_leighlin_diocese — run 47799578971
+# Harvest kildare_and_leighlin_diocese — run 48198243460
 
 - Title: Harvest kildare_and_leighlin_diocese
-- Event: workflow_dispatch · branch main · commit 69bb56e8
-- Started: 2026-12-07T10:23:02Z · updated: 2026-12-07T10:33:59Z
+- Event: workflow_dispatch · branch main · commit 63b88c3e
+- Started: 2026-12-09T00:41:20Z · updated: 2026-12-09T00:56:32Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/47799578971
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48198243460
 
 ## Jobs
 
@@ -14,4 +14,6 @@
 
 ## Warnings and errors (1)
 
-- **warning**: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+- warning: 1
+
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48198243460) for details.
