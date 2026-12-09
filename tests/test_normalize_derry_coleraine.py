@@ -57,3 +57,50 @@ class ColeraineStageTest(unittest.TestCase):
         index = self.write(repair.DIOCESE, self.fixture().replace("dmaparish.html", "not-canonical.html"))
         repair.normalize(self.site, self.status)
         self.assertIn(repair._RETIRED_ROW, index.read_text())
+
+    def test_stale_status_does_not_restore_wrong_title_or_christmas_label(self):
+        from datetime import date
+        from scripts import enrich_site
+
+        other = {"display_name": repair.OLD}
+        self.status["parishes"]["claudy"] = other
+        self.status["parishes"]["dmaparish"].update(
+            display_name=repair.OLD, diocese="Derry Diocese", bulletin_date_uk="06/12/2026"
+        )
+        text = (
+            '<title>DMA Parish (Claudy area) – 06/12/2026</title>'
+            + "".join(f"<p>Unrelated notice {i}</p>" for i in range(173))
+            + '<p id="pp-source-174">Christmas Eve – 24th December</p>'
+            '<p id="pp-source-175">St Johns Church – 6pm</p>'
+            '<p id="pp-source-176">Aghadowey 8pm</p>'
+            '<p id="pp-source-177">Christmas Day – 25th December</p>'
+            '<p id="pp-source-178">Dunboe – 9.30am</p>'
+            '<p id="pp-source-179">St Johns 11.00am</p>'
+        )
+        parish = self.write(
+            repair.CANONICAL,
+            f'<section id="panel-pdf"></section><div id="ocr-panel">{text}</div><div class="note-box"></div>',
+        )
+        self.write("parishes/derry/dmaparish-ocr.html", text)
+        repair.normalize(self.site, self.status)
+        self.assertTrue(repair.normalize_status(self.status))
+        self.assertFalse(repair.normalize_status(self.status))
+        self.assertEqual(other["display_name"], repair.OLD)
+        enrich_site.improve_pages(self.site, self.status)
+        self.assertNotIn(repair.OLD, parish.read_text())
+        self.assertIn(repair.NEW, parish.read_text())
+        result = enrich_site.christmas_entries(self.site, self.status, date(2026, 12, 9))
+        entry = result["by_diocese"]["Derry"][0]
+        self.assertEqual(entry["name"], repair.NEW)
+        links = entry["time_urls"]["eve"] + entry["time_urls"]["day"]
+        expected = {
+            "pp-source-175": "St Johns Church – 6pm", "pp-source-176": "Aghadowey 8pm",
+            "pp-source-178": "Dunboe – 9.30am", "pp-source-179": "St Johns 11.00am",
+        }
+        from urllib.parse import parse_qs, urlsplit
+        actual = {}
+        for link in links:
+            parsed = urlsplit(link)
+            self.assertEqual(parsed.path, "/" + repair.CANONICAL)
+            actual[parsed.fragment] = parse_qs(parsed.query)["find"][0]
+        self.assertEqual(actual, expected)

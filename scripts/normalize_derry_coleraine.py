@@ -71,15 +71,29 @@ def normalize(site: Path, status: dict) -> int:
     return updated
 
 
+def normalize_status(status: dict) -> bool:
+    """Stop downstream renderers reintroducing a stale harvest label."""
+    row = status.get("parishes", {}).get("dmaparish", {})
+    if row.get("display_name") != OLD:
+        return False
+    row["display_name"] = NEW
+    return True
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path)
-    parser.add_argument("status", nargs="?", type=Path, default=Path("parishes/parish_status.json"))
+    parser.add_argument("status", type=Path, help="staged public status JSON, not tracked parish status")
     args = parser.parse_args()
     if args.site.resolve() == (Path(__file__).resolve().parent.parent / "docs").resolve():
         parser.error("use the deployment staging directory, not committed docs")
+    if args.status.resolve() == (Path(__file__).resolve().parent.parent / "parishes/parish_status.json").resolve():
+        parser.error("use staged public status, not tracked parish status")
     status = json.loads(args.status.read_text(encoding="utf-8"))
-    print(f"Derry Coleraine identity: {normalize(args.site, status)} staged HTML page(s) updated")
+    pages = normalize(args.site, status)
+    if normalize_status(status):
+        args.status.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Derry Coleraine identity: {pages} staged HTML page(s) updated")
 
 
 if __name__ == "__main__":
