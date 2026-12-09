@@ -1,10 +1,10 @@
-# Run tests — run 48415351811
+# Run tests — run 48416018241
 
-- Title: Correct verified Armagh and Ardagh events and report withheld Christm…
-- Event: push · branch main · commit b261c335
-- Started: 2026-12-09T22:00:00Z · updated: 2026-12-09T22:02:55Z
+- Title: Repair recurring Lucan South and Millstreet newsletter selection
+- Event: push · branch main · commit c7ac3e0b
+- Started: 2026-12-09T22:03:32Z · updated: 2026-12-09T22:05:42Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48415351811
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48416018241
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48415351811) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48416018241) for details.
