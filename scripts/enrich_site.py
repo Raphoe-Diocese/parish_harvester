@@ -1207,6 +1207,36 @@ def _source_link(href: str, records: list[tuple[str, str]], line: str = "", day:
     return href
 
 
+def _contextual_source_focus(records: list[tuple[str, str]], context: str, focus: str) -> tuple[str, str] | None:
+    """Locate one reviewed block, then one printed line within that block.
+
+    A clock line may repeat under several churches. The longer, contiguous
+    source quote disambiguates it; only the physical clock line is highlighted.
+    """
+    context_words = [w.group().casefold() for w in _WORD.finditer(context)]
+    focus_words = [w.group().casefold() for w in _WORD.finditer(focus)]
+    if not context_words or not focus_words:
+        return None
+    tokens = [(word.group().casefold(), anchor, text, word.start(), word.end())
+              for anchor, text in records for word in _WORD.finditer(text)]
+    words = [t[0] for t in tokens]
+    hits = [i for i in range(len(words) - len(context_words) + 1)
+            if words[i:i + len(context_words)] == context_words]
+    if len(hits) != 1:
+        return None
+    start = hits[0]
+    end = start + len(context_words)
+    focus_hits = [i for i in range(start, end - len(focus_words) + 1)
+                  if words[i:i + len(focus_words)] == focus_words]
+    if len(focus_hits) != 1:
+        return None
+    a = tokens[focus_hits[0]]
+    b = tokens[focus_hits[0] + len(focus_words) - 1]
+    if a[1] != b[1]:
+        return None
+    return a[1], a[2][a[3]:b[4]]
+
+
 def _citation_source(page: Path, page_html: str, *, write: bool = True):
     """Prefer the parish page only when the cited wording exists in its OCR."""
     standalone = _source_records(page, page_html, write=write)
@@ -1223,7 +1253,12 @@ def _citation_source(page: Path, page_html: str, *, write: bool = True):
     entry_url = f"{main_url}#panel-ocr" if embedded else ocr_url
     standalone_texts = dict(standalone)
 
-    def cite(line: str, day: str = "") -> str:
+    def cite(line: str, day: str = "", *, focus: str = "") -> str:
+        if focus:
+            if match := _contextual_source_focus(embedded, line, focus):
+                anchor, excerpt = match
+                return f"{main_url}?find={quote(excerpt, safe='')}#{anchor}"
+            return ""  # The specifically reviewed line has no exact live target.
         link = _source_link(ocr_url, standalone, line, day)
         if not embedded:
             return link
@@ -1511,7 +1546,9 @@ def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "") -> dic
             return f"/parishes/{folder}/{key}-issue-{issue_of(svc)}.pdf{pg}"
         if svc.get("pdf_verified") and isinstance(svc.get("pdf_page"), int):
             return f"/parishes/{folder}/{key}.pdf#page={svc['pdf_page']}"
-        url = cite(svc.get("source") or "", "")
+        focus = svc.get("source_focus")
+        source = svc.get("source") or ""
+        url = cite(source, "", focus=focus) if focus else cite(source, "")
         if url.split("#")[0].split("?")[0].endswith("-ocr.html"):  # never the standalone OCR page
             q = f"?find={quote(svc['source'], safe='')}" if svc.get("source") else ""
             return f"{main}{q}#panel-ocr"
@@ -1525,6 +1562,8 @@ def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "") -> dic
     extra: list[tuple[str, str, str]] = []  # (heading, line, url)
     for svc in sorted(cur.get("services") or [], key=lambda s: (s.get("date") or "", *_cur_sort(s))):
         line, url = _cur_line(svc, issue_of(svc)), link(svc)
+        if not url:
+            continue
         dk = next((k for lbl, k in _CUR_DAYS if svc.get("day") == lbl), None)
         if dk:
             times[dk].append(line)
@@ -1538,9 +1577,10 @@ def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "") -> dic
     conf = sorted(cur.get("confessions") or [], key=lambda s: (s.get("date") or "", *_cur_sort(s)))
     for svc in conf:
         line = f"Confessions, {_cur_date(svc)}: {_cur_line(svc, issue_of(svc))}"
-        items.append(("cconf", line))
-        item_urls.append(link(svc))
-        extra.append(("Confessions", line, item_urls[-1]))
+        if url := link(svc):
+            items.append(("cconf", line))
+            item_urls.append(url)
+            extra.append(("Confessions", line, url))
     return {"times": times, "time_urls": urls, "time_sources": sources, "items": items,
             "item_urls": item_urls, "extra": extra}
 
@@ -1620,7 +1660,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
         if cur is not None:  # curated data replaces the regex output for the reviewed issue
             if cur.get("status") == "none-printed":
                 continue
-            ocr_href, cite = (f"/parishes/{folder}/{key}.html", lambda line, day="": f"/parishes/{folder}/{key}.html")
+            ocr_href, cite = (f"/parishes/{folder}/{key}.html", lambda line, day="", **kwargs: f"/parishes/{folder}/{key}.html")
             if link:
                 _, cite = _citation_source(ocr_page, page_html)
                 ocr_href = f"/parishes/{folder}/{key}.html"

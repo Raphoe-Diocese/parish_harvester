@@ -181,6 +181,10 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
     if svc["kind"] not in (CONF_KINDS if conf else KINDS):
         errs.append(f"{where}: bad kind {svc['kind']!r}")
     src = svc["source"]
+    focus = svc.get("source_focus")
+    if focus is not None and (not isinstance(focus, str) or not focus.strip() or
+                              not es._matching_span(src, focus) or pdfv):
+        errs.append(f"{where}: source_focus must be a single excerpt inside its OCR source")
     own = " ".join([src, svc.get("pdf_quote") or ""])
     around = _raw_context(text, src) if text and src.strip() else ""
     try:
@@ -308,6 +312,13 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
             cache[issue] = (itext, ipdf or (None, None))
             return cache[issue]
 
+        focused = any(isinstance(item, dict) and item.get("source_focus") for item in services + confs)
+        embedded = []
+        if public_status is not None and focused:
+            main_page = site / "parishes" / folder / f"{key}.html"
+            if main_page.is_file():
+                embedded = es._source_records(main_page, main_page.read_text(encoding="utf-8"),
+                                              embedded=True, write=False)
         for lst, name, conf in ((services, "services", False), (confs, "confessions", True)):
             for i, svc in enumerate(lst):
                 w2 = f"{w} {name}[{i}]"
@@ -317,6 +328,12 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                     if not svc.get("pdf_verified"):
                         errs.append(f"{w2}: from_issue item without an issue OCR text needs pdf_verified/pdf_page/pdf_quote")
                 _check_service(svc, w2, conf, t_i, errs, seen, pdf_i, warns)
+                if public_status is not None and isinstance(svc, dict):
+                    focus, quote = svc.get("source_focus"), svc.get("source")
+                    if isinstance(focus, str) and isinstance(quote, str) and focus and not (
+                        es._contextual_source_focus(embedded, quote, focus)
+                    ):
+                        errs.append(f"{w2}: no unique reviewed source line in the main parish viewer")
         # a back-dated item must not conflict with a current-issue item for the same church/day
         cur_items = [x for x in services if isinstance(x, dict) and not (x.get("from_issue") or p.get("from_issue"))]
         for i, x in enumerate(services):
