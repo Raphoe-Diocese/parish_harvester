@@ -352,3 +352,27 @@ def test_repeated_quote_in_parish_page_does_not_guess_at_source(tmp_path):
     entry, cite = mod._citation_source(ocr, quote)
     assert entry.endswith("example.html#panel-ocr")
     assert "-ocr.html?find=" in cite("Vigil Mass at 7:30pm")
+
+
+def test_parish_head_does_not_advertise_a_withheld_issue(tmp_path):
+    site, status = _site(tmp_path)
+    page = site / "parishes" / "achonry" / "ballyroan.html"
+    shell = (
+        '<html><head><title>Current 29/11/2026</title>'
+        '<meta name="description" content="This week 29/11/2026">'
+        '<meta property="og:title" content="Current 29/11/2026">'
+        '<meta property="og:description" content="This week 29/11/2026">'
+        '</head><body><iframe data-pdf-url="{url}"></iframe>'
+        '<p data-no-bulletin="1">No searchable text</p></body></html>'
+    )
+    page.write_text(shell.format(url=""))
+    mod.improve_pages(site, status)
+    result = page.read_text()
+    assert "29/11/2026" not in result.split("</head>")[0]
+    assert result.count("No newsletter is available on this page.") == 2
+    mod.improve_pages(site, status)
+    assert page.read_text() == result
+    page.write_text(shell.format(url="https://example.org/bulletin.pdf"))
+    mod.improve_pages(site, status)
+    assert "<title>Ballyroan Parish Newsletter – 29/11/2026" in page.read_text()
+    assert "No newsletter is available on this page." not in page.read_text()

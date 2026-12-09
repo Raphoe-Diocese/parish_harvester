@@ -417,3 +417,5 @@ Spot-check generated CSS for:
 - [ ] 2026-12-09 · Stamullen native Christmas source: tested that the review names a missing or expired source without republishing it; recheck the publisher’s newer issue before the 20 December freshness rollover and confirm both public pages.
 
 - [ ] 2026-12-09 · Verify the reviewed Armagh/Ardagh events after Pages: single Athlone concert and Drumshanbo quiz, distinct Dundalk performances, and Ardee crib as an ongoing notice. Check public source links and broadcast copy before closing findings.
+
+- [ ] 2026-12-09 · Gortahork showed a 6 December title/share preview while the reader said no newsletter. Enrichment now respects an explicit unavailable panel with no PDF. Verify the title and social metadata on the live page; this does not supply the missing issue.

@@ -2844,7 +2844,15 @@ def improve_pages(site: Path, status: dict) -> int:
             name = row.get("display_name")
             diocese = _diocese_short(row.get("diocese") or "")
         name = name or key.replace("-", " ").title()
-        current = row.get("outcome") == "ok"
+        # A harvest status can say "ok" even when a staged split or the
+        # publication safety checks withheld this reader. The visible page
+        # must not advertise a current issue if it explicitly has neither copy.
+        pdf_urls = re.findall(r'\bdata-pdf-(?:url|src)="([^"]*)"', text)
+        withheld = 'data-no-bulletin="1"' in text and bool(pdf_urls) and not any(u.strip() for u in pdf_urls)
+        if withheld:
+            text = re.sub(r'<meta\s+(?:name="description"|property="og:(?:title|description|type|url)")\s+[^>]*>\s*',
+                          "", text)
+        current = row.get("outcome") == "ok" and not withheld
         when = f" – {_date_uk(row)}" if current and _date_uk(row) else ""
         where = f" | {diocese}" if diocese else ""
         kind = " (text)" if is_text else ""
@@ -2855,6 +2863,8 @@ def improve_pages(site: Path, status: dict) -> int:
             f"{', ' + diocese if diocese else ''}: Mass times, notices and parish news. "
             "Read the PDF or the searchable text."
         )
+        if withheld:
+            description = f"{name} parish newsletters{', ' + diocese if diocese else ''}. No newsletter is available on this page."
         url = f"{BASE}/{page.relative_to(site).as_posix()}"
         new = _set_head(text, title, description, url)
         if not is_pdf:
