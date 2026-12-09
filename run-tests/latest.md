@@ -1,18 +1,18 @@
-# Run tests — run 48433104469
+# Run tests — run 48433526818
 
-- Title: Recover the verified Aghaviller weekly newsletter
-- Event: push · branch main · commit 30f399a3
-- Started: 2026-12-09T23:43:07Z · updated: 2026-12-09T23:46:06Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48433104469
+- Title: Keep outlet copy marked draft and fix verified Raphoe sources
+- Event: push · branch main · commit 487c4c58
+- Started: 2026-12-09T23:45:50Z · updated: 2026-12-09T23:49:28Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48433526818
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48433104469) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48433526818) for details.
