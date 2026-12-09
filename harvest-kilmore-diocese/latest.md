@@ -1,19 +1,19 @@
-# Harvest kilmore_diocese — run 48291965874
+# Harvest kilmore_diocese — run 48365104874
 
 - Title: Harvest kilmore_diocese
-- Event: workflow_dispatch · branch main · commit 59821aba
-- Started: 2026-12-09T11:29:56Z · updated: 2026-12-09T11:38:32Z
+- Event: workflow_dispatch · branch main · commit 8b862b5d
+- Started: 2026-12-09T17:43:25Z · updated: 2026-12-09T17:56:40Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48291965874
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48365104874
 
 ## Jobs
 
 - harvest: success
-- stitch: skipped
 - diocese: skipped
+- stitch: skipped
 
 ## Warnings and errors (1)
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48291965874) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48365104874) for details.
