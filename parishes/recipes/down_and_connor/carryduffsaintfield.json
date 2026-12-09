@@ -1,28 +1,25 @@
 {
   "version": 2,
   "parish_key": "carryduffsaintfield",
-  "display_name": "Carryduff and Saintfield",
+  "display_name": "Saintfield and Carrickmannon",
   "diocese": "down_and_connor",
-  "start_url": "https://www.carryduffsaintfield.co.uk/bulletin/",
-  "site_type": "http_scrape_newest_pdf",
-  "href_patterns": [".docx", ".pdf", "app/uploads"],
-  "href_skip_patterns": ["screenshot", "canva"],
-  "playbook_type": "pdf_download_list",
+  "start_url": "https://www.carryduffsaintfield.co.uk/parishes/mary-mother-of-the-church-saintfield/",
+  "site_type": "publisher_parish_document",
   "timeout_ms": 55000,
   "total_timeout_s": 250,
-  "recorded_date": "2026-09-10",
+  "recorded_date": "2026-12-09",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.carryduffsaintfield.co.uk/bulletin/"
+      "url": "https://www.carryduffsaintfield.co.uk/parishes/mary-mother-of-the-church-saintfield/"
     }
   ],
   "operator_notes": [
-    "Listing /bulletin/. Proved 10/09/2026: newest this-week file is /app/uploads/2026/09/2026-No-36-6th-September-2026.docx (HTTP 200, 329832, Word). Older weeks are PDFs.",
-    "http_scrape_newest_pdf scores the listing and converts docx to PDF. Do not pin a dated filename. Skip Canva screenshot JPEGs."
+    "The publisher's church picker declares an exact key-to-bulletin map. On 9 December 2026 the Saintfield and Carrickmannon keys both point to the issue for 6 December 2026; Carryduff has a separate bulletin. Use only the selected church record and its stated edition."
   ],
   "do_not": [
-    "Do not pin 16th-August-2026.pdf or any dated filename.",
-    "Do not pick Canva screenshot JPEGs."
-  ]
+    "Do not use an unscoped archive search on this shared site or pin an issue filename."
+  ],
+  "publisher_parish_key": "mary-mother-of-the-church-saintfield",
+  "parish_scoped_only": true
 }

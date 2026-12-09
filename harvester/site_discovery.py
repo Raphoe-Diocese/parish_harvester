@@ -279,6 +279,28 @@ def bulletin_page_links(body: str, page_url: str) -> list[str]:
     return out[:MAX_FOLLOW_PAGES]
 
 
+def current_bulletin_article_links(body: str, page_url: str, target: date) -> list[str]:
+    """Same-site dated parish-news posts; never traverse undated menu links."""
+    out = []
+    for absolute, label in _anchors(body, page_url):
+        parsed = urlparse(absolute)
+        clean = absolute.split("#", 1)[0]
+        if (not eligible_start_url(clean) or _host(clean) != _host(page_url)
+                or parsed.username or parsed.password or ":" in parsed.netloc
+                or _kind_for(clean) is not None
+                or _NOT_BULLETIN_RE.search(f"{label} {parsed.path}")
+                or not _BULLETIN_WORD_RE.search(label)
+                or not re.search(r"\b20\d{2}\b", label)):
+            continue
+        if date_from_label(label, target, clean) not in {target, target - timedelta(days=1)}:
+            continue
+        if clean not in out and clean.rstrip("/") != page_url.rstrip("/"):
+            out.append(clean)
+        if len(out) == 2:
+            break
+    return out
+
+
 def wordpress_media_url(start_url: str, search: str) -> str:
     parsed = urlparse(start_url)
     origin = f"{parsed.scheme}://{parsed.netloc}"
@@ -487,6 +509,16 @@ def discover_this_week_file(
     candidates: list[tuple[Candidate, str]] = []
     seen: set[str] = set()
     found_on: dict[str, str] = {}
+    article_links: list[str] = []
+    origin = _host(start_url)
+
+    def remember_articles(body: str, page: str) -> None:
+        if _host(page) != origin:
+            return
+        for link in current_bulletin_article_links(body, page, target):
+            if link not in article_links:
+                article_links.append(link)
+
 
     def add(items: list[Candidate], source: str, page: str = "") -> None:
         for item in items:
@@ -521,26 +553,49 @@ def discover_this_week_file(
         if not got or got[0] != 200:
             continue
         body = got[2].decode("utf-8", errors="ignore")
-        add(document_candidates(body, got[3] or page, target), "bulletin_page", got[3] or page)
+        page_url = got[3] or page
+        add(document_candidates(body, page_url, target), "bulletin_page", page_url)
+        remember_articles(body, page_url)
 
-    ranked = _rank([c for c, _src in candidates], target)
-    sources = {c.url: src for c, src in candidates}
-    for candidate in ranked[:MAX_DOCUMENT_PROBES]:
-        proved = _prove_candidate(candidate, target, fetch)
-        if not proved:
+    def probe(items: list[tuple[Candidate, str]], limit: int) -> dict | None:
+        sources = {candidate.url: src for candidate, src in items}
+        for candidate in _rank([c for c, _src in items], target)[:limit]:
+            proved = _prove_candidate(candidate, target, fetch)
+            if not proved:
+                continue
+            pdf, issue, final = proved
+            if sources[candidate.url] == "dated_bulletin_article" and _host(final or candidate.url) != origin:
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(pdf)
+            say(f"site discovery: {candidate.url} dated {issue.isoformat()}")
+            return {
+                "url": final or candidate.url,
+                "date": issue.isoformat(),
+                "kind": candidate.kind,
+                "source": sources[candidate.url],
+                "page": found_on[candidate.url],
+            }
+        return None
+
+    if found := probe(candidates, MAX_DOCUMENT_PROBES):
+        return found
+
+    # A parish homepage can link only to an archive; the actual dated
+    # newsletter post may be where the attachment is exposed.
+    previous = len(candidates)
+    visited = {p.split("#", 1)[0].rstrip("/") for p in [start_url, remembered_page, *pages]}
+    follow = [link for link in article_links if link.rstrip("/") not in visited]
+    for article in follow[:2]:
+        got = _safe_fetch(fetch, article, 2_000_000)
+        if not got or got[0] != 200 or _host(got[3] or article) != origin:
             continue
-        pdf, issue, final = proved
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(pdf)
-        say(f"site discovery: {candidate.url} dated {issue.isoformat()}")
-        return {
-            "url": final or candidate.url,
-            "date": issue.isoformat(),
-            "kind": candidate.kind,
-            "source": sources.get(candidate.url, ""),
-            "page": found_on.get(candidate.url, ""),
-        }
-    return None
+        page_url = got[3] or article
+        body = got[2].decode("utf-8", errors="ignore")
+        items = [c for c in document_candidates(body, page_url, target)
+                 if _host(c.url) == origin]
+        add(items, "dated_bulletin_article", page_url)
+    return probe(candidates[previous:], 2)
 
 
 def recipe_is_placeholder(recipe: dict) -> bool:

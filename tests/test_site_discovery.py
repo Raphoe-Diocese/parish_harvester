@@ -161,6 +161,64 @@ class DiscoverTests(unittest.TestCase):
         self.assertEqual(web.calls, [])
 
 
+
+class DatedArticleHopTests(unittest.TestCase):
+    def test_lucan_south_shape_follows_only_current_same_host_post(self):
+        from unittest.mock import Mock
+
+        site = "https://www.lucansouthparish.net"
+        archive = site + "/index.php/newsletters/"
+        post = site + "/index.php/2026/12/04/parish-notices-sunday-6th-december-2026/"
+        pdf = site + "/wp-content/uploads/2026/12/49-Lucan-South-Notices-December-6th-2026.pdf"
+        old = site + "/index.php/2026/11/27/parish-notices-sunday-29th-november-2026/"
+        wrong = "https://lucansouthparish.net.example.com/current"
+        foreign_pdf = "https://wrong-parish.example.com/current-06-12-2026.pdf"
+        sunday = date(2026, 12, 6)
+        body = (
+            f'<a href="{old}">Parish Notices – Sunday 29th November 2026</a>'
+            f'<a href="{wrong}">Parish Notices – Sunday 6th December 2026</a>'
+            f'<a href="{post}">Parish Notices – Sunday 6th December 2026</a>'
+        )
+        web = FakeWeb({
+            site: (200, "text/html", f'<a href="{archive}">Newsletters</a>'.encode()),
+            archive: (200, "text/html", body.encode()),
+            post: (200, "text/html", (
+                f'<a href="{foreign_pdf}">Newsletter 6th December 2026</a>'
+                f'<a href="{pdf}">Lucan South Parish Notices December 6th 2026</a>'
+            ).encode()),
+            pdf: (200, "application/pdf", PDF),
+        })
+        dest = Mock()
+        found = discover_this_week_file(site, sunday, dest, fetch=web)
+        self.assertEqual(found["source"], "dated_bulletin_article")
+        self.assertEqual(found["page"], post)
+        self.assertEqual(found["url"], pdf)
+        dest.write_bytes.assert_called_once_with(PDF)
+        self.assertNotIn(old, web.calls)
+        self.assertNotIn(wrong, web.calls)
+        self.assertNotIn(foreign_pdf, web.calls)
+
+    def test_current_document_does_not_request_article_fallback(self):
+        from unittest.mock import Mock
+
+        site = "https://www.example-parish.ie"
+        archive = site + "/newsletters/"
+        post = archive + "current/"
+        pdf = site + "/parish-newsletter-06-12-2026.pdf"
+        web = FakeWeb({
+            site: (200, "text/html", f'<a href="{archive}">Newsletters</a>'.encode()),
+            archive: (200, "text/html", (
+                f'<a href="{post}">Parish Newsletter – 6th December 2026</a>'
+                f'<a href="{pdf}">Parish Newsletter – 6th December 2026</a>'
+            ).encode()),
+            pdf: (200, "application/pdf", PDF),
+        })
+        found = discover_this_week_file(site, date(2026, 12, 6), Mock(), fetch=web)
+        self.assertEqual(found["source"], "bulletin_page")
+        self.assertNotIn(post, web.calls)
+
+
+
 if __name__ == "__main__":
     unittest.main()
 

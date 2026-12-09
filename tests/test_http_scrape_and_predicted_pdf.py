@@ -2602,7 +2602,7 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertNotIn("cloudfront", recipe["start_url"].lower())
         self.assertNotIn("Parish-Life-Newsletter", recipe["start_url"])
 
-    def test_athy_and_lucan_south_use_8_november_pdfs(self) -> None:
+    def test_athy_uses_8_november_pdf(self) -> None:
         athy = json.loads(
             Path("parishes/recipes/dublin/athy.json").read_text(encoding="utf-8")
         )
@@ -2610,13 +2610,15 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertIn("Sunday-8th-November-2026.pdf", athy["start_url"])
         self.assertNotIn("1st-November", athy["start_url"])
         self.assertNotIn("October", " ".join(athy.get("href_patterns") or []))
+
+    def test_lucan_south_reads_published_notices_instead_of_guessing_issue_number(self) -> None:
         lucan = json.loads(
             Path("parishes/recipes/dublin/lucansouth.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(lucan["site_type"], "predicted_dated_pdf")
-        self.assertIn("45-Lucan-South-Notices-November-8th-2026.pdf", lucan["start_url"])
-        self.assertNotIn("November-1st", lucan["start_url"])
-        self.assertNotIn("October", " ".join(lucan.get("href_patterns") or []))
+        self.assertEqual(lucan["site_type"], "http_scrape_newest_pdf")
+        self.assertEqual(lucan["start_url"], "https://www.lucansouthparish.net/")
+        self.assertEqual([value.lower() for value in lucan["href_patterns"]], ["lucan-south-notices"])
+        self.assertEqual(lucan["post_slug_patterns"], ["parish-notices-sunday"])
 
     def test_four_more_nov8_pdfs_replace_1_november(self) -> None:
         cases = {

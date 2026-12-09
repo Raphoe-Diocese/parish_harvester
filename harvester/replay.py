@@ -3261,6 +3261,84 @@ async def _try_http_wrapper_title_pdf(
     return None
 
 
+def _publisher_parish_document(
+    page: str, source_url: str, parish_key: str, target_date: date,
+) -> str | None:
+    """Select a current document from an explicit church key, never its neighbors.
+
+    Some shared pastoral-area sites supply a public latest-bulletin map behind
+    a church picker. Treat it as JSON, not JavaScript, and do not guess from
+    a generic filename, the next church in the list, or an old issue.
+    """
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", parish_key):
+        return None
+    matches = list(re.finditer(r"^\s*window\.LATEST_BULLETINS\s*=\s*", page, re.M))
+    if len(matches) != 1:
+        return None
+    try:
+        remainder = page[matches[0].end():]
+        mapping, end = json.JSONDecoder().raw_decode(remainder)
+        if not remainder[end:].lstrip().startswith(";") or not isinstance(mapping, dict):
+            return None
+        entry = mapping.get(parish_key)
+        if not isinstance(entry, dict):
+            return None
+        file, label = entry.get("file"), entry.get("date")
+        if not isinstance(file, str) or not isinstance(label, str):
+            return None
+        if datetime.strptime(label.strip(), "%d %B %Y").date() != target_date:
+            return None
+        url = urljoin(source_url, file)
+        source, document = urlparse(source_url), urlparse(url)
+        if (
+            source.scheme != "https" or document.scheme != "https"
+            or not source.hostname or document.netloc != source.netloc
+            or document.username is not None or document.password is not None
+            or not document.path.lower().endswith((".pdf", ".docx"))
+        ):
+            return None
+        file_date = extract_bulletin_date(url)
+        if file_date is not None and file_date != target_date:
+            return None
+        return quote_http_url(url)
+    except (ValueError, TypeError, RecursionError):
+        return None
+
+
+async def _try_publisher_parish_document(
+    start_url: str, dest: Path, *, parish_key: str, target_date: date,
+) -> tuple[str, str] | None:
+    # On a verified shared site this is at most one listing and one file.
+    page = await asyncio.to_thread(_http_html_for_print, start_url)
+    if not page:
+        return None
+    url = _publisher_parish_document(page, start_url, parish_key, target_date)
+    if not url:
+        return None
+    result = await asyncio.to_thread(
+        _fetch_bytes_with_retries,
+        url,
+        max_attempts=_DROPFILES_HTTP_ATTEMPTS,
+        per_attempt_timeout_s=_DROPFILES_HTTP_PER_ATTEMPT_TIMEOUT_S,
+        total_budget_s=_DROPFILES_HTTP_FILE_BUDGET_S,
+    )
+    if not result:
+        return None
+    body, _headers = result
+    if _is_pdf_content(body):
+        dest.write_bytes(body)
+        method = "pdf"
+    elif urlparse(url).path.lower().endswith(".docx") and body.startswith(b"PK"):
+        dest.write_bytes(await _convert_docx_to_pdf_bytes(body))
+        method = "docx_to_pdf"
+    else:
+        return None
+    # A generic filename need not carry a date; retain the publisher's stated
+    # issue day as a hint. The normal printed-date/identity checks still run.
+    report_url = url if extract_bulletin_date(url) else url_with_stated_issue_date(url, target_date)
+    return report_url, method
+
+
 async def _try_http_scrape_newest_pdf(
     listing_url: str,
     dest: Path,
@@ -6273,6 +6351,16 @@ async def replay_recipe(
         raise RecipeReplayError(
             f"No link wrapped in an element titled {recipe.get('wrapper_title_patterns')} on {start_url}"
         )
+
+    if site_type == "publisher_parish_document":
+        parish_key = recipe.get("publisher_parish_key")
+        if isinstance(parish_key, str) and target_date is not None:
+            found = await _try_publisher_parish_document(
+                start_url, dest, parish_key=parish_key, target_date=target_date,
+            )
+            if found:
+                return dest, found[1], found[0]
+        raise UnverifiedParishMediaError("No current document for the exact church on the shared parish site")
 
     if site_type == "http_scrape_newest_pdf" and target_date is not None:
         href_patterns = [
