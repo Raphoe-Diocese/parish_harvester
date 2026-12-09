@@ -1,18 +1,18 @@
-# Run tests — run 48237022208
+# Run tests — run 48237278025
 
-- Title: Keep verified Coleraine identity and exact Christmas sources through …
-- Event: push · branch main · commit 0be12c5a
-- Started: 2026-12-09T05:34:17Z · updated: 2026-12-09T05:36:33Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48237022208
+- Title: Scope parish titles and service evidence to the correct diocese
+- Event: push · branch main · commit 0e2f2be1
+- Started: 2026-12-09T05:36:17Z · updated: 2026-12-09T05:39:32Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48237278025
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48237022208) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48237278025) for details.
