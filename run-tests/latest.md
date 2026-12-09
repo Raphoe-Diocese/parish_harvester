@@ -1,10 +1,10 @@
-# Run tests — run 48239027804
+# Run tests — run 48277531328
 
-- Title: Queue verified Ardara and Lucan South newsletters from stable source …
-- Event: push · branch main · commit 7856998a
-- Started: 2026-12-09T05:50:08Z · updated: 2026-12-09T05:52:49Z
+- Title: Restore Kilmore OCR against the verified Dromahair-inclusive bulletin
+- Event: push · branch main · commit edf7cf6d
+- Started: 2026-12-09T10:05:39Z · updated: 2026-12-09T10:08:24Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48239027804
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48277531328
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48239027804) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48277531328) for details.
