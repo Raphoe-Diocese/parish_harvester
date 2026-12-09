@@ -1,18 +1,18 @@
-# Run tests — run 48431474238
+# Run tests — run 48431793767
 
-- Title: Harvest the dated Ballyvaughan and Fanore newsletter
-- Event: push · branch main · commit f0ad9ed0
-- Started: 2026-12-09T23:32:44Z · updated: 2026-12-09T23:34:48Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48431474238
+- Title: Keep Gortahork’s 13 December scan out of the 6 December edition
+- Event: push · branch main · commit 2663f2f6
+- Started: 2026-12-09T23:34:44Z · updated: 2026-12-09T23:38:02Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48431793767
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/setup-python@v6': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48431474238) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48431793767) for details.
