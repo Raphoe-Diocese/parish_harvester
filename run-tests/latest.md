@@ -1,18 +1,18 @@
-# Run tests — run 48277531328
+# Run tests — run 48278229481
 
-- Title: Restore Kilmore OCR against the verified Dromahair-inclusive bulletin
-- Event: push · branch main · commit edf7cf6d
-- Started: 2026-12-09T10:05:39Z · updated: 2026-12-09T10:08:24Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48277531328
+- Title: Publish verified Stamullen and Julianstown web newsletter and Christm…
+- Event: push · branch main · commit 5ee983b9
+- Started: 2026-12-09T10:09:41Z · updated: 2026-12-09T10:10:47Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278229481
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48277531328) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278229481) for details.
