@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Newry_Cathedral_-_geograph.org.uk_-_1497510.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore newsletters</a>
       <p class="diocese-label">DROMORE</p>
       <h1>Drumgath (Rathfriland) Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Drumgath (Rathfriland).</p>
       
-      <p class="meta">Bulletin for Drumgath (Rathfriland). Part of the Dromore Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="drumgath.pdf" download="drumgath.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Drumgath (Rathfriland). Also in the Dromore Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="drumgath.pdf" download="drumgath.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="drumgath.pdf" title="Drumgath (Rathfriland) bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1014,72 +1045,78 @@
         <a class="ocr-open-text" href="drumgath-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-drumgath-rathfriland" data-parish-name="Drumgath (Rathfriland)"><h2 class="ocr-parish-name">Drumgath (Rathfriland)</h2></header>
-<p class="page-label">Page 3</p>
+<p class="page-label">Page 6</p>
 <h3 class="b-head">Drumgath Parish Newsletter</h3>
 <p>6th December 2026 2nd Sunday of Advent Cycle B</p>
 <h4 class="b-sub">Parish Office</h4>
 <p><a href="tel:+442830850270" style="color:#1d4ed8;font-weight:600;">02830850270</a>; Mon - Thurs 9.00am-3.00pm</p>
 <h4 class="b-sub">Email</h4>
-<p><a href="mailto:drumgathparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">drumgathparish@dromorediocese.org</a> SAFEGUARDING DIRECTOR Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a>, <a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a>; Parish Rep: Gerald Devlin Fr Charles Byrne PP <a href="tel:+442840630306" style="color:#1d4ed8;font-weight:600;">02840630306</a> / <a href="tel:+3537764941606" style="color:#1d4ed8;font-weight:600;">07764941606</a> 91</p>
-<p>Newry Road, Rathfriland, Co Down BT34 5AP Website <a href="https://www.drumgathparish.org" target="_blank" rel="noopener noreferrer">www.drumgathparish.org</a> Masses &amp; Parish Anniversaries:</p>
-<p>Contact Parish Office at least one week before publishing</p>
+<p><a href="mailto:drumgathparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">drumgathparish@dromorediocese.org</a></p>
+<p>SAFEGUARDING DIRECTOR Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a>, <a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a>; Parish Rep: Gerald Devlin</p>
+<p>Fr Charles Byrne PP <a href="tel:+442840630306" style="color:#1d4ed8;font-weight:600;">02840630306</a>/<a href="tel:+3537764941606" style="color:#1d4ed8;font-weight:600;">07764941606</a></p>
+<p>91 Newry Road, Rathfriland, Co Down BT34 5AP</p>
+<p>Website <a href="https://www.drumgathparish.org" target="_blank" rel="noopener noreferrer">www.drumgathparish.org</a></p>
+<p>Masses &amp; Parish Anniversaries: Contact Parish Office at least one week before publishing</p>
 <table class="b-table">
-<tr><th></th><th></th></tr>
+<tr><th>Date</th><th>Mass Details</th></tr>
 <tr><td>Saturday 5 December</td><td>7.30pm St Patrick's</td></tr>
 <tr><td>Sunday 6 December</td><td>10.00am St Mary's: Pat &amp; Maureen Maginn &amp; deceased family members; Seamus &amp; Briege McArdle &amp; deceased family members; James Dickson &amp; deceased family members; Joan &amp; Francis McAteer &amp; deceased family members; Pat &amp; Madge Lynch; Gráinne Rooney</td></tr>
 <tr><td>Feast of the Immaculate Conception</td><td></td></tr>
 <tr><td>Monday 7 December</td><td>7.00pm St Mary's Vigil Mass: Rosaleen, Charlie and Deirdre Quinn</td></tr>
 <tr><td>Tuesday 8 December</td><td>9.30am Ballymaghery, Hilltown</td></tr>
 <tr><td>Friday</td><td>9.30am St Mary's</td></tr>
-<tr><td>Saturday 12 December</td><td>7.30pm St Patrick's: Brendan Keenan</td><td>BAMBINELLI SUNDAY</td></tr>
-<tr><td>Sunday 13 November</td><td>10.00am St Mary's: Lily McPolin; Larry O'Neill</td><td></td></tr>
+<tr><td>Saturday 12 December</td><td>7.30pm St Patrick's: Brendan Keenan</td></tr>
+<tr><td>Sunday 13 November</td><td>10.00am St Mary's: Lily McPolin; Larry O'Neill</td></tr>
+<tr><td>BAMBINELLI SUNDAY</td><td></td></tr>
 </table>
-<p>OFFERTORY COLLECTIONS: £924.13. Thank you for your generosity. SOLITARY PRAYER: St Colman&#x27;s:</p>
-<p>Sunday 1-5pm</p>
+<p>OFFERTORY COLLECTIONS: £924.13. Thank you for your generosity.</p>
+<p>SOLITARY PRAYER: St Colman&#x27;s: Sunday 1-5pm</p>
 <p>BAMBINELLI SUNDAY</p>
 <p>Children are invited to bring the Baby Jesus figure from their homes to be blessed at masses on Third Sunday of Advent (Gaudete Sunday) - weekend of 12th &amp; 13th December: &quot;this helps children and young people to prepare for Jesus&quot; Children then can take their&#x27;Bambinelli&#x27; home, wrap it and open it as a family on Christmas morning where maybe the youngest member of the family can place it in the crib - a gift of the presence of Christ in your home this Christmas</p>
 <p>THE ADVENT WREATH</p>
-<p>2nd candle-(purple) THE CANDLE OF PREPARATION:</p>
-<h4 class="b-sub">CANDLE OF PEACE</h4>
+<p>2nd candle-(purple)</p>
+<p>THE CANDLE OF PREPARATION:</p>
+<p>CANDLE OF PEACE</p>
 <p>God kept his promise of a Saviour who would be born in Bethlehem.</p>
 <p>We can hope because God is faithful and will keep the promises made to us.</p>
 <p>We can prepare the way for Christ through repentance, personal renewal, and peace.</p>
 <p>CHRISTMAS FLOWERS COLLECTION</p>
 <p>St Mary&#x27;s &amp; St Patrick&#x27;s taking place in both churches over next few weekends</p>
 <p>Support the Benedictine Community</p>
-<p>119 Kilbroney Road, Rostrevor, Co. Down BT34 3BN Candles and Soaps made by the monks, Books and a range of different gifts.</p>
-<p>Shop opens 9-11am &amp; 2.30-5pm Buy your Christmas gifts at the shop of Holy Cross Abbey</p>
+<p>119 Kilbroney Road, Rostrevor, Co. Down BT34 3BN</p>
+<p>Candles and Soaps made by the monks, Books and a range of different gifts.</p>
+<p>Shop opens 9-11am &amp; 2.30-5pm</p>
+<p>Buy your Christmas gifts at the shop of Holy Cross Abbey</p>
 <p>OUR LADY&#x27;S GRAMMAR SCHOOL OPEN NIGHT</p>
-<p>8th December, 7 - 9pm Students considering A-Level studies starting September 2027 also welcome Pope&#x27;s Intention: December - For Single Parent Families Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
+<p>8th December, 7 - 9pm</p>
+<p>Students considering A-Level studies starting September 2027 also welcome</p>
+<p>Pope&#x27;s Intention: December - For Single Parent Families</p>
+<p>Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
 <p>&#x27;MAKING ROOM FOR CHRIST&#x27;</p>
-<p>Archbishop Eamon Martin has launched the theme for Ireland&#x27;s 2026 digital Advent Calendar - &#x27;Making Room for Christ&#x27;. The four weeks of Advent has already begun and the digital doors of the calendar can be opened each day on the homepage of <a href="https://www.catholicbishops.ie" target="_blank" rel="noopener noreferrer">www.catholicbishops.ie</a> He tells us &quot;Advent is a special season of preparation, penance and taking stock of our lives.</p>
-<p>Yet, it can sometimes feel strange that, while we are called to slow down and reflect, the world around us is already rushing towards Christmas. &#x27;Making Room for Christ - preparing our hearts, our work, and our world for the coming of Jesus&#x27; has been specifically chosen to spiritually support the lived reality of many in our fast-paced world.</p>
+<p>Archbishop Eamon Martin has launched the theme for Ireland&#x27;s 2026 digital Advent Calendar - &#x27;Making Room for Christ&#x27;.</p>
+<p>The four weeks of Advent has already begun and the digital doors of the calendar can be opened each day on the homepage of <a href="https://www.catholicbishops.ie" target="_blank" rel="noopener noreferrer">www.catholicbishops.ie</a></p>
+<p>He tells us &quot;Advent is a special season of preparation, penance and taking stock of our lives.</p>
+<p>Yet, it can sometimes feel strange that, while we are called to slow down and reflect, the world around us is already rushing towards Christmas.</p>
+<p>&#x27;Making Room for Christ - preparing our hearts, our work, and our world for the coming of Jesus&#x27; has been specifically chosen to spiritually support the lived reality of many in our fast-paced world.</p>
 <p>DRUMGATH LADIES GROUP</p>
 <p>Drumgath Ladies continue their annual collection for Women&#x27;s Aid; donations of new items eg pyjamas, toiletries, towels, toys, gifts for all ages and non-perishable foods/treats etc.</p>
 <p>Items can be left in the box in the Parish Centre or given to any committee member; cheques can be made payable to Women&#x27;s Aid, placed in the post box at the Parish Centre, clearly marked Drumgath Ladies Group.</p>
 <p>Arrangements for final contributions - The Parish Centre will be open each</p>
 <p>Tuesday 10-12 noon; each Wednesday during Slimming World sessions and also</p>
-<p>Thursday 17th December 6.30-7.30pm. This will be the final opportunity to contribute or make a donation.</p>
-<p>St Mary&#x27;s Parish Centre: Hall Requirements - Marie McComish <a href="tel:+3537598819438" style="color:#1d4ed8;font-weight:600;">07598819438</a></p>
+<p>Thursday 17th December 6.30-7.30pm.</p>
+<p>This will be the final opportunity to contribute or make a donation.</p>
+<p>St Mary's Parish Centre: Hall Requirements - Marie McComish <a href="tel:+3537598819438" style="color:#1d4ed8;font-weight:600;">07598819438</a></p>
 <hr></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DROMORE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="donaghmore"><a class="parish-link" href="donaghmore.html" target="_blank" rel="noopener noreferrer">Donaghmore</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st mary’s clonallon (burren)"><a class="parish-link" href="stmarysclonallon.html" target="_blank" rel="noopener noreferrer">St Mary’s Clonallon (Burren)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="tullylish"><a class="parish-link" href="tullylish.html" target="_blank" rel="noopener noreferrer">Tullylish</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="donaghmore"><a class="parish-link" href="donaghmore.html" target="_blank" rel="noopener noreferrer">Donaghmore</a></li><li class="parish-item" data-name="dromara"><a class="parish-link" href="dromara.html" target="_blank" rel="noopener noreferrer">Dromara</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromoreparish.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st mary’s clonallon (burren)"><a class="parish-link" href="stmarysclonallon.html" target="_blank" rel="noopener noreferrer">St Mary’s Clonallon (Burren)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1630,6 +1667,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St Patrick and St Colman, Newry — Photo: Henry Clark / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

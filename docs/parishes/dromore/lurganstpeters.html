@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Newry_Cathedral_-_geograph.org.uk_-_1497510.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore newsletters</a>
       <p class="diocese-label">DROMORE</p>
       <h1>St Peter&#x27;s Lurgan (Shankill) Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from St Peter&#x27;s Lurgan (Shankill).</p>
       
-      <p class="meta">This week&#x27;s bulletin for St Peter&#x27;s Lurgan (Shankill) — 06/12/2026. Part of the Dromore Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="lurganstpeters.pdf" download="lurganstpeters.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for St Peter&#x27;s Lurgan (Shankill) — 06/12/2026. Also in the Dromore Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="lurganstpeters.pdf" download="lurganstpeters.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="lurganstpeters.pdf" title="St Peter&#x27;s Lurgan (Shankill) bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1015,36 +1046,100 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-st-peter-s-lurgan-shankill" data-parish-name="St Peter&#x27;s Lurgan (Shankill)"><h2 class="ocr-parish-name">St Peter&#x27;s Lurgan (Shankill)</h2><p class="ocr-parish-date">06/12/2026</p></header>
 <p class="page-label">Page 1</p>
-<p>As parishioners we offer our sincere sympathy, prayers and support to the family members of those who have died recently:</p>
+<p>As parishioners we offer our sincere</p>
+<p>sympathy, prayers and support to the family</p>
+<p>members of those who have died recently:</p>
 <h3 class="b-head">RECENTLY DECEASED</h3>
-<p>Sean Cassidy, Forest Glade Bernadette Jackson née McNally Victoria St Brian King, Chestnut Grove.</p>
-<p>Derrymacash Gerard (Gerry) Reid, Lurgan/Kilmore Gordon Brush, Cooldreena Brigid Locke, Knockramer Meadows</p>
-<p>SATURDAY 5 DECEMBER 2026 10.30AM William and Elizabeth Leathem, Shankill Street Brendan Gilmore, Dingwell Park</p>
-<p>SATURDAY 5 DECEMBER VIGIL MASS 7.00PM Madeline Doyle, Riverglade Manor Joe Cafolla, Mansefield Colum O’Hagan, Monbrief Walk Gordon De Carteret, Cafolla Gardens</p>
-<p>SUNDAY 6 DECEMBER 2026 9.00AM No Anniversaries</p>
-<p>SUNDAY 6 DECEMBER 2026 10.30AM Resa McCoy (MM), Francis Street Peggy Kingman, Edward Street Kenny McConaghy, Lough Road Ellen Markey, Whitecross</p>
-<p>MONDAY 7 DECEMBER 2026 10.00AM Bill and Lydia Doyle, Brownlow Terrace Mona Doonan (née Anderson), Waringstown Andrew and Emma Byrne, Gilford Charlotte McConville, Arthur Street</p>
-<p>TUESDAY 8 DECEMBER 2026 10.00AM Mary McCorry, Glenavy Tommy Lynch, Edward Street</p>
-<p>WEDNESDAY 9 DECEMBER 2026 10.00AM Elizabeth (Lily) McShane, Shore Road Aaron Vincent Frencillo, Philippines Austin and Doreen Toman, Antrim Road Malachy Hogan, Gosselin Drive Henry O’Neill, Derrytrasna</p>
-<p>THURSDAY 10 DECEMBER 2026 10.00AM Jane (Jeanie) Quinn, Prospect Way Kathleen Magee, Hawthorne Avenue Donald McCorry, Victoria Street Place Thomas Hill, The Temple, Magheralin</p>
+<p>Sean Cassidy, Forest Glade</p>
+<p>Bernadette Jackson née McNally Victoria St</p>
+<p>Brian King, Chestnut Grove. Derrymacash</p>
+<p>Gerard (Gerry) Reid, Lurgan/Kilmore</p>
+<p>Gordon Brush, Cooldreena</p>
+<p>Brigid Locke, Knockramer Meadows</p>
+<p>SATURDAY 5 DECEMBER 2026 10.30AM</p>
+<p>William and Elizabeth Leathem, Shankill Street</p>
+<p>Brendan Gilmore, Dingwell Park</p>
+<p>SATURDAY 5 DECEMBER VIGIL MASS 7.00PM</p>
+<p>Madeline Doyle, Riverglade Manor</p>
+<p>Joe Cafolla, Mansefield</p>
+<p>Colum O’Hagan, Monbrief Walk</p>
+<p>Gordon De Carteret, Cafolla Gardens</p>
+<p>SUNDAY 6 DECEMBER 2026 9.00AM</p>
+<p>No Anniversaries</p>
+<p>SUNDAY 6 DECEMBER 2026 10.30AM</p>
+<p>Resa McCoy (MM), Francis Street</p>
+<p>Peggy Kingman, Edward Street</p>
+<p>Kenny McConaghy, Lough Road</p>
+<p>Ellen Markey, Whitecross</p>
+<p>MONDAY 7 DECEMBER 2026 10.00AM</p>
+<p>Bill and Lydia Doyle, Brownlow Terrace</p>
+<p>Mona Doonan (née Anderson), Waringstown</p>
+<p>Andrew and Emma Byrne, Gilford</p>
+<p>Charlotte McConville, Arthur Street</p>
+<p>TUESDAY 8 DECEMBER 2026 10.00AM</p>
+<p>Mary McCorry, Glenavy</p>
+<p>Tommy Lynch, Edward Street</p>
+<p>WEDNESDAY 9 DECEMBER 2026 10.00AM</p>
+<p>Elizabeth (Lily) McShane, Shore Road</p>
+<p>Aaron Vincent Frencillo, Philippines</p>
+<p>Austin and Doreen Toman, Antrim Road</p>
+<p>Malachy Hogan, Gosselin Drive</p>
+<p>Henry O’Neill, Derrytrasna</p>
+<p>THURSDAY 10 DECEMBER 2026 10.00AM</p>
+<p>Jane (Jeanie) Quinn, Prospect Way</p>
+<p>Kathleen Magee, Hawthorne Avenue</p>
+<p>Donald McCorry, Victoria Street Place</p>
+<p>Thomas Hill, The Temple, Magheralin</p>
 <p>FRIDAY 11 DECEMBER 2026 10.00</p>
-<p>AM Brendan Doran, Silverwood Drive Mary McConville, Silverwood Drive Conal Smyth, Taghnevan Drive Thomas Dummigan, Sloan Street Joseph Burns, Beechcourt Maureen Walsh, Kinnego</p>
-<p>SATURDAY 12 DECEMBER 2026 10.30AM Rose Skeffington, Garland Avenue Edward McCluskey, Shankill Street Seamus McCann, Villiers Avenue</p>
-<p>SATURDAY 12 DECEMBER VIGIL MASS 7.00PM Lena May, Silverwood Drive Jim McAleese, Ardmore Julia Mitchell, Annaloiste Road THOUGHT FOR THE DAY Each Advent Candle has a name and special symbolism.</p>
-<p>The first is the Prophet’s Candle (Isaiah waiting in HOPE for our Saviour).</p>
-<p>The second candle, is the Bethlehem candle a symbol of FAITH from the prophet Micah who prophesied Jesus would be born in Bethlehem.</p>
-<p>The third candle is called the Shepherd’s Candle and is pink and symbolises rejoicing as we reflect on the joy the shepherds felt at the birth of Jesus.</p>
-<p>During the final week we light the Angel’s Candle and reflect on the good news of God’s love brought to us from angel Gabriel.</p>
-<p>Rejoicing in the endless love of God for us which is made apparent in the birth of his Son. dynamiccatholic.com BAPTISMS All parents wishing to have a child baptised in St Paul’s Parish, must notify the</p>
+<p>AM</p>
+<p>Brendan Doran, Silverwood Drive</p>
+<p>Mary McConville, Silverwood Drive</p>
+<p>Conal Smyth, Taghnevan Drive</p>
+<p>Thomas Dummigan, Sloan Street</p>
+<p>Joseph Burns, Beechcourt</p>
+<p>Maureen Walsh, Kinnego</p>
+<p>SATURDAY 12 DECEMBER 2026 10.30AM</p>
+<p>Rose Skeffington, Garland Avenue</p>
+<p>Edward McCluskey, Shankill Street</p>
+<p>Seamus McCann, Villiers Avenue</p>
+<p>SATURDAY 12 DECEMBER VIGIL MASS 7.00PM</p>
+<p>Lena May, Silverwood Drive</p>
+<p>Jim McAleese, Ardmore</p>
+<p>Julia Mitchell, Annaloiste Road</p>
+<p>THOUGHT FOR THE DAY</p>
+<p>Each Advent Candle has a name and special</p>
+<p>symbolism. The first is the Prophet’s Candle (Isaiah</p>
+<p>waiting in HOPE for our Saviour). The second candle, is</p>
+<p>the Bethlehem candle a symbol of FAITH from the</p>
+<p>prophet Micah who prophesied Jesus would be born in</p>
+<p>Bethlehem. The third candle is called the Shepherd’s</p>
+<p>Candle and is pink and symbolises rejoicing as we</p>
+<p>reflect on the joy the shepherds felt at the birth of Jesus.</p>
+<p>During the final week we light the Angel’s Candle and</p>
+<p>reflect on the good news of God’s love brought to us</p>
+<p>from angel Gabriel. Rejoicing in the endless love of God</p>
+<p>for us which is made apparent in the birth of his Son.</p>
+<p>BAPTISMS</p>
+<p>All parents wishing to have a child baptised in St</p>
+<p>Paul’s Parish, must notify the</p>
 <h3 class="b-head">PARISH OFFICE</h3>
-<p>IN PERSON. ONE MONTH’S NOTICE IS REQUIRED Baptisms take place on the second and fourth Sunday of each month.</p>
-<p>We extend a warm welcome to all who attend our church.</p>
-<p>We hope you will find our parish community a place where your life of faith will be nourished.</p>
-<p>Your prayers, your presence and your talents are most welcome!</p>
+<p>IN PERSON.</p>
+<p>ONE MONTH’S NOTICE IS REQUIRED</p>
+<p>Baptisms take place on the second and fourth</p>
+<p>Sunday of each month.</p>
+<p>We extend a warm welcome to all who attend our church. We hope you will find</p>
+<p>our parish community a place where your life of faith will be nourished. Your</p>
+<p>prayers, your presence and your talents are most welcome!</p>
 <p>May God bless all of us.</p>
 <p>SAINT PAUL’S PARISH, SHANKILL</p>
 <p>OUR PARISH BULLETIN</p>
-<p>SUNDAY 6TH DECEMBER 2026 SECOND SUNDAY OF ADVENT 24-HOUR NUMBER FOR ALL SICK CALLS AND EMERGENCIES</p>
+<p>SUNDAY 6TH DECEMBER</p>
+<p>2026</p>
+<p>SECOND SUNDAY OF</p>
+<p>ADVENT</p>
+<p>24-HOUR NUMBER FOR ALL</p>
+<p>SICK CALLS AND</p>
+<p>EMERGENCIES</p>
 <h4 class="b-sub">TEL</h4>
 <p>(028) 3832 3161</p>
 <h4 class="b-sub">TEL</h4>
@@ -1053,22 +1148,44 @@
 <h4 class="b-sub">web</h4>
 <p><a href="https://www.lurganparish.com" target="_blank" rel="noopener noreferrer">www.lurganparish.com</a></p>
 <h4 class="b-sub">Facebook</h4>
-<p>@lurganparish Parish App: Parish365 Download App Store or Google Play Saint Vincent de Paul William Street: (028) 3832 5725 &quot;Volunteers needed.</p>
-<p>Please give your time&quot;</p>
+<p>@lurganparish</p>
+<p>Parish App: Parish365</p>
+<p>Download App Store or Google Play</p>
+<p>Saint Vincent de Paul</p>
+<p>William Street:</p>
+<p>(028) 3832 5725</p>
+<p>&quot;Volunteers needed. Please give your</p>
+<p>time&quot;</p>
 <p>SAFEGUARDING CHILDREN AND</p>
 <p>ADULTS WHO REQUIRE PROTECTION:</p>
-<p>Dromore Diocesan Designated Liaison Person Mr Stephen Sherry: <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a> <a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a> Saint Paul’s Parish Safeguarding Representative and Parish Sacristan.</p>
+<p>Dromore Diocesan</p>
+<p>Designated Liaison Person</p>
+<p>Mr Stephen Sherry: <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a></p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>Saint Paul’s Parish Safeguarding</p>
+<p>Representative and Parish Sacristan.</p>
 <h4 class="b-sub">Telephone</h4>
 <p>07563 293429</p>
-<p>OUR PARISH CLERGY Father Colum Murphy PP (208) 3832 3161</p>
-<p>Fr Colum Wright CC Father Kingsley Idoghor (028) 3832 3161</p>
-<p>St Paul’s Presbytery 66-70 North Street, Lurgan BT67 9AH 54 Francis Street Father Anthony Moffet, CC (028) 3832 3161</p>
-<p>Lurgan BT66 6DL 66-70 North Street, Lurgan BT67 9AH (028) 3832 7173 colum.wright: btinternet.com Father Maciej Zacharek, PP:</p>
+<p>OUR PARISH CLERGY</p>
+<p>Father Colum Murphy PP (208) 3832 3161</p>
+<p>Fr Colum Wright CC</p>
+<p>Father Kingsley Idoghor (028) 3832 3161</p>
+<p>St Paul’s Presbytery</p>
+<p>66-70 North Street, Lurgan BT67 9AH</p>
+<p>54 Francis Street</p>
+<p>Father Anthony Moffet, CC (028) 3832 3161</p>
+<p>Lurgan BT66 6DL</p>
+<p>66-70 North Street, Lurgan BT67 9AH</p>
+<p>(028) 3832 7173</p>
+<p>E: colum.wright: btinternet.com</p>
+<p>Father Maciej Zacharek, PP:</p>
 <h4 class="b-sub">Tel</h4>
-<p>0739 466 3709 25</p>
-<p>Bottier Road, Moirae: <a href="mailto:magheralinparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">magheralinparish@dromorediocese.org</a> Our Parish Deacons: Rev Kevin Devine (028) 3832 3161</p>
+<p>0739 466 3709</p>
+<p>25 Bottier Road, Moirae: <a href="mailto:magheralinparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">magheralinparish@dromorediocese.org</a></p>
+<p>Our Parish Deacons: Rev Kevin Devine (028) 3832 3161</p>
 <h4 class="b-sub">Email</h4>
-<p><a href="mailto:deaconkevin628@gmail.com" target="_blank" rel="noopener noreferrer">deaconkevin628@gmail.com</a> Rev. Pearse Thornbury (028) 3832 3161</p>
+<p><a href="mailto:deaconkevin628@gmail.com" target="_blank" rel="noopener noreferrer">deaconkevin628@gmail.com</a></p>
+<p>Rev. Pearse Thornbury (028) 3832 3161</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:ppmtho@gmail.com" target="_blank" rel="noopener noreferrer">ppmtho@gmail.com</a></p>
 <p>ST PETER’S PARISH</p>
@@ -1083,7 +1200,8 @@
 <p>Saturday 9.30am</p>
 <p>Saint Peter’s Parish Office</p>
 <p>Parish Secretary</p>
-<p>(028) 3832 3161 <a href="mailto:stpetersparishlurgan@dromorediocese.org" target="_blank" rel="noopener noreferrer">stpetersparishlurgan@dromorediocese.org</a></p>
+<p>(028) 3832 3161</p>
+<p><a href="mailto:stpetersparishlurgan@dromorediocese.org" target="_blank" rel="noopener noreferrer">stpetersparishlurgan@dromorediocese.org</a></p>
 <p>Office Hours</p>
 <p>Monday 10:00am – 1:00pm and</p>
 <p>1:45pm –4.00pm</p>
@@ -1092,103 +1210,256 @@
 <p>Friday 9.00am–1.00pm</p>
 <p>ST PAUL’S PARISH</p>
 <h3 class="b-head">MASS SCHEDULE</h3>
-<p>Sunday Vigil 7:00pm (Saturday) 9:00am and 10:30am. Weekdays Monday to Friday: 10:00am</p>
-<p>Saturday 10.30am Saint Paul’s Parish Office Parish Secretary</p>
+<p>Sunday</p>
+<p>Vigil 7:00pm (Saturday)</p>
+<p>9:00am and 10:30am.</p>
+<p>Weekdays</p>
+<p>Monday to Friday: 10:00am</p>
+<p>Saturday 10.30am</p>
+<p>Saint Paul’s Parish Office</p>
+<p>Parish Secretary</p>
 <h4 class="b-sub">Telephone</h4>
 <p>(028) 3832 1289</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:stpaulsparishlurgan@dromorediocese.org" target="_blank" rel="noopener noreferrer">stpaulsparishlurgan@dromorediocese.org</a></p>
 <p>Office Hours</p>
 <p>Monday to Friday 9.00am to 12.30pm</p>
-<p>Requests for Anniversaries and Month’s Mind notices must be left into the Parish Office on or before 12 noon on the Wednesday prior to the week before if they are to be included in the Bulletin.</p>
-<p>The minimum diocesan stipend is £10. ENVELOPES ARE PROVIDED AT THE BACK OF THE CHURCH WHICH WE WOULD ASK YOU TO PLEASE USE. REMEMBER THEM O LORD St Paul’s Parish now accepts ONLINE DONATIONS Just scan the QR code with your phone camera to donate Or visit <a href="https://donate.mydona.com/st-pauls-parish-lurganBAPTISMSSTVINCENTDEPAULCHRISTMASHAMPER" target="_blank" rel="noopener noreferrer">https://donate.mydona.com/st-pauls-parish-lurganBAPTISMSSTVINCENTDEPAULCHRISTMASHAMPER</a> AND TOY APPEAL All food donations received will go to St Vincent de Paul in preparation for the Christmas hampers.</p>
-<p>Our aim is to have the hampers completed by December 11. We will put up the Giving Tree in the back of the church during November so that the gift and toy appeal will also end by December 11. This gives the volunteers time to complete all the hampers and gift/toy bags to be distributed to the families.</p>
-<p>The SVP Annual Christmas Appeal Talk given by a member of the SVP Conference will take place at all the Masses on the weekend of December 5-6 and the Annual Appeal Collection will take place the following weekend, December 12-13. At this time the St. Vincent de Paul Conference would like to thank you, on behalf of all the families in need, for your continued generosity.</p>
-<p>May God bless you and your families. ANAM CARA ONLINE BEREAVEMENT Information Evening</p>
-<p>Wednesday 9th December at 7pm with guest speaker Bryan Nolan.</p>
-<p>This event is open to all parents whose child or children have died, regardless of the age of their child, circumstances of their death, or time since bereavement and will take place online Bereaved parents are warmly invited to register using this link <a href="https://bit.ly/4j9pLvp" target="_blank" rel="noopener noreferrer">https://bit.ly/4j9pLvp</a></p>
+<p>Requests for Anniversaries and Month’s</p>
+<p>Mind notices must be left into the</p>
+<p>Parish Office on or before 12 noon on</p>
+<p>the Wednesday prior to the week before</p>
+<p>if they are to be included in the Bulletin.</p>
+<p>The minimum diocesan stipend is £10.</p>
+<p>ENVELOPES ARE PROVIDED AT THE</p>
+<p>BACK OF THE CHURCH WHICH WE</p>
+<p>WOULD ASK YOU TO PLEASE USE.</p>
+<p>REMEMBER THEM O LORD</p>
+<p>St Paul’s Parish now accepts ONLINE</p>
+<p>DONATIONS Just scan the QR code with your</p>
+<p>phone camera to donate</p>
+<p>Or visit <a href="https://donate.mydona.com/st-pauls-" target="_blank" rel="noopener noreferrer">https://donate.mydona.com/st-pauls-</a></p>
+<p>parish-lurgan</p>
+<p>BAPTISMS</p>
+<p>ST VINCENT DE PAUL CHRISTMAS</p>
+<p>HAMPER AND TOY APPEAL</p>
+<p>All food donations received will go to St Vincent de</p>
+<p>Paul in preparation for the Christmas hampers. Our</p>
+<p>aim is to have the hampers completed by December</p>
+<p>11. We will put up the Giving Tree in the back of the</p>
+<p>church during November so that the gift and toy</p>
+<p>appeal will also end by December 11. This gives the</p>
+<p>volunteers time to complete all the hampers and</p>
+<p>gift/toy bags to be distributed to the families.</p>
+<p>The SVP Annual Christmas Appeal Talk given by a</p>
+<p>member of the SVP Conference will take place at all</p>
+<p>the Masses on the weekend of December 5-6 and</p>
+<p>the Annual Appeal Collection will take place the</p>
+<p>following weekend, December 12-13.</p>
+<p>At this time the St. Vincent de Paul Conference</p>
+<p>would like to thank you, on behalf of all the families</p>
+<p>in need, for your continued generosity. May God</p>
+<p>bless you and your families.</p>
+<p>ANAM CARA ONLINE</p>
+<p>BEREAVEMENT</p>
+<p>Information Evening</p>
+<p>Wednesday 9th December at 7pm</p>
+<p>with guest speaker Bryan Nolan.</p>
+<p>This event is open to all parents whose</p>
+<p>child or children have died, regardless of</p>
+<p>the age of their child, circumstances of</p>
+<p>their death, or time since bereavement</p>
+<p>and will take place online</p>
+<p>Bereaved parents are warmly invited to</p>
+<p>register using this link <a href="https://bit.ly/4j9pLvp" target="_blank" rel="noopener noreferrer">https://bit.ly/4j9pLvp</a></p>
 <hr>
-<p>COMMUNITY OUTREACH Community Christmas Carol Service, Friday, 11 December at 7:30pm in the Jethro Center.</p>
-<p>This year we are featuring Christmas Traditions in Scripture Readings, Carols and Songs from different countries by choirs and individuals who live here in our community in Lurgan.</p>
-<p>Please come - pray and sing with us. Light refreshments afterwards.</p>
+<p>COMMUNITY OUTREACH</p>
+<p>Community Christmas Carol Service,</p>
+<p>Friday, 11 December at 7:30pm in the</p>
+<p>Jethro Center.</p>
+<p>This year we are featuring Christmas</p>
+<p>Traditions in Scripture Readings, Carols</p>
+<p>and Songs from different countries by</p>
+<p>choirs and individuals who live here in our</p>
+<p>community in Lurgan.</p>
+<p>Please come - pray and sing with us.</p>
+<p>Light refreshments afterwards.</p>
 <p>All are welcome.</p>
 <hr>
-<p>ST PAUL’S CAROL SERVICE Please come along and join with the Choir of St Paul’s for our ANNUAL CAROL SERVICE on</p>
-<p>Sunday 13th December at 7pm. We shall prepare for the coming of Jesus through prayers, readings &amp; Carols.</p>
-<p>A time to stop and reflect on the true meaning of Christmas.</p>
-<p>Refreshments served afterwards at the back of the Chapel.</p>
+<p>ST PAUL’S CAROL SERVICE</p>
+<p>Please come along and join with the Choir of</p>
+<p>St Paul’s for our</p>
+<p>ANNUAL CAROL SERVICE on</p>
+<p>Sunday 13th December at 7pm.</p>
+<p>We shall prepare for the coming of Jesus</p>
+<p>through prayers, readings &amp; Carols. A time to</p>
+<p>stop and reflect on the true meaning of</p>
+<p>Christmas. Refreshments served afterwards</p>
+<p>at the back of the Chapel.</p>
 <hr>
-<p>The next HEALING MASS with anointing for Advent will take place on</p>
-<p>Tuesday 15th December 2025 in St Peter’s Church commencing at 6.00pm. There will be confessions, Adoration, Rosary with music, Benediction.</p>
-<p>Holy Mass Confessions and Adoration of the Blessed Sacrament.</p>
+<p>The next HEALING MASS with</p>
+<p>anointing for Advent will take place on</p>
+<p>Tuesday 15th December 2025 in St Peter’s</p>
+<p>Church commencing at 6.00pm.</p>
+<p>There will be confessions, Adoration,</p>
+<p>Rosary with music, Benediction. Holy</p>
+<p>Mass Confessions and Adoration of the</p>
+<p>Blessed Sacrament.</p>
 <hr>
-<p>ST FRANCIS PRIMARY SCHOOL Carol Service in St Paul’s Church on</p>
-<p>Wednesday 16th December at 1.30pm All Welcome.</p>
+<p>ST FRANCIS PRIMARY SCHOOL</p>
+<p>Carol Service in St Paul’s Church</p>
+<p>on Wednesday 16th December at 1.30pm</p>
+<p>All Welcome.</p>
 <hr>
-<p>BUNSCOIL PRIMARY SCHOOL Carol Service in St Paul’s Church On</p>
-<p>Thursday 17th December at 1.30pm All Welcome.</p>
-<p>SAINT PETER’S &amp; ST PAUL’S PARISHES UPDATED THEIR WEBSITES Céad míle fáilte to our parish website!</p>
-<p>We want to make our parish website an interesting and worthwhile location for both parishioners and visitors to keep up to date with what’s happening in our parish.</p>
-<p>To access the website go to <a href="https://lurganparish.com/" target="_blank" rel="noopener noreferrer">https://lurganparish.com/</a> On the front page you will see Mass times and WEBCAMS (inred) and you can access St Paul’s or St Peter’s parish information there We hope that all parish and community groups will see it as a useful resource for getting information out to people.</p>
-<p>Father Colum Murphy P.P. OUR LADY OF PERPETUAL HELP NOVENA The Novena concludes on</p>
-<p>Monday 7TH December in St Pauls and in St Peters on</p>
-<p>Tuesday 8th December’ FAMILY MASS On</p>
-<p>Sunday 20th December we’ll be having our Nativity Mass.</p>
-<p>We’d love to see all the children come along to Mass dressed as shepherds and angels.</p>
-<p>We will be doing a small Nativity Play at this Mass.</p>
-<p>Many thanks to all who support our Children’s Mass and Merry Christmas.</p>
+<p>BUNSCOIL PRIMARY SCHOOL</p>
+<p>Carol Service in St Paul’s Church</p>
+<p>On Thursday 17th December at 1.30pm</p>
+<p>All Welcome.</p>
+<p>SAINT PETER’S &amp; ST PAUL’S</p>
+<p>PARISHES UPDATED THEIR WEBSITES</p>
+<p>Céad míle fáilte to our parish website!</p>
+<p>We want to make our parish website an</p>
+<p>interesting and worthwhile location for both</p>
+<p>parishioners and visitors to keep up to date with</p>
+<p>what’s happening in our parish.</p>
+<p>To access the website go to</p>
+<p>On the front page you will see Mass times and</p>
+<p>WEBCAMS (inred) and you can access</p>
+<p>St Paul’s or St Peter’s parish information there</p>
+<p>We hope that all parish and community groups</p>
+<p>will see it as a useful resource for getting</p>
+<p>information out to people.</p>
+<p>Father Colum Murphy P.P.</p>
+<p>OUR LADY OF PERPETUAL HELP NOVENA</p>
+<p>The Novena concludes on Monday</p>
+<p>7TH December in St Pauls</p>
+<p>and in St Peters on Tuesday 8th December’</p>
+<p>FAMILY MASS</p>
+<p>On Sunday 20th December we’ll be</p>
+<p>having our Nativity Mass. We’d love to</p>
+<p>see all the children come along to</p>
+<p>Mass dressed as shepherds and</p>
+<p>angels. We will be doing a small</p>
+<p>Nativity Play at this Mass.</p>
+<p>Many thanks to all who support our</p>
+<p>Children’s Mass and Merry Christmas.</p>
 <hr>
-<p>A SERVICE WITH A BLESSING FOR PARENTS EXPECTING NEW BABIES Will take place on</p>
-<p>Sunday 6th December at 2.00pm in St Paul’s Church The Relic of St Gerard Majella will be available.</p>
+<p>A SERVICE WITH A BLESSING</p>
+<p>FOR PARENTS EXPECTING NEW</p>
+<p>BABIES</p>
+<p>Will take place on</p>
+<p>Sunday 6th December</p>
+<p>at 2.00pm in St Paul’s Church</p>
+<p>The Relic of St Gerard Majella will be</p>
+<p>available.</p>
 <hr>
-<p>CANTIBLE PRESENTS “CAROLS BY CANDLEIGHT” St Paul’s Church Lurgan on</p>
-<p>Sunday 6th December at 7.00pm Admission is free with a voluntary collection in aid of St Vincent De Paul and Craigavon Food Bank.</p>
+<p>CANTIBLE PRESENTS</p>
+<p>“CAROLS BY CANDLEIGHT”</p>
+<p>St Paul’s Church Lurgan on Sunday</p>
+<p>6th December at 7.00pm</p>
+<p>Admission is free with a voluntary</p>
+<p>collection in aid of St Vincent De Paul and</p>
+<p>Craigavon Food Bank.</p>
 <hr>
-<p>BETTER TOGETHER MONTHLY TEA DANCE</p>
-<p>Sunday 6th Dec. 3pm—-5 30. Brownlow Community Hub.</p>
-<p>Live Music. Refreshments: Tea+cake. Age friendly event: Seniors especially welcome.</p>
-<p>Admission £4 at door. Transport: In certain circumstances.</p>
-<p>Phone ahead. Mary: <a href="tel:+3537840985576" style="color:#1d4ed8;font-weight:600;">07840985576</a></p>
-<p>Michael: <a href="tel:+3537876057550" style="color:#1d4ed8;font-weight:600;">07876057550</a> .</p>
+<p>BETTER TOGETHER MONTHLY</p>
+<p>TEA DANCE</p>
+<p>Sunday 6th Dec. 3pm—-5 30.</p>
+<p>Brownlow Community Hub. Live Music.</p>
+<p>Refreshments: Tea+cake.</p>
+<p>Age friendly event: Seniors especially</p>
+<p>welcome. Admission £4 at door.</p>
+<p>Transport: In certain circumstances.</p>
+<p>Phone ahead. Mary:<a href="tel:+3537840985576" style="color:#1d4ed8;font-weight:600;">07840985576</a></p>
+<p>Michael: <a href="tel:+3537876057550" style="color:#1d4ed8;font-weight:600;">07876057550</a>.</p>
 <hr>
-<p>Join us for a short LIGHT UP A LIFE SERVICE to remember our loved ones at Craigavon Civic Centre</p>
-<p>Tuesday 8th December 12 noon. Everyone welcome.</p>
+<p>Join us for a short</p>
+<p>LIGHT UP A LIFE SERVICE</p>
+<p>to remember our loved ones at</p>
+<p>Craigavon Civic Centre</p>
+<p>Tuesday 8th December 12 noon.</p>
+<p>Everyone welcome.</p>
 <hr>
-<p>ST BRENDAN’S PS/NURSERY UNIT Christmas Fayre and Open Evening</p>
-<p>Wednesday 9th December 2026 5:30 – 7:30pm. All welcome.</p>
-<p>Come along and enjoy the festivities, visit Santa, watch our school choir performance, shop our stalls and enjoy complimentary refreshments.</p>
-<p>OFFERTORY COLLECTION Apologies. Please note the collection for</p>
-<p>Sunday 22nd November should have read £2,108.81</p>
-<p>Sunday 29th November 2026 £2222.23 Thank you for your continued generosity to your Parish and your Priests.</p>
-<p>DATES FOR YOUR DIARY ST PAULS PARISH CHRISTMAS CARD The Parish Christmas card is now available until</p>
-<p>Monday 21st December and can be purchased from the Parish Office for £3. TRÓCAIRE - CHRISTMAS GIFTS OF LOVE Cards available from the Parish Office from</p>
-<p>Monday 30 November. To</p>
-<p>Friday 18th December Soap £5, Chicks £10, Menstrual dignity £10, Seeds and Tools £10, Solar Lamp £15, Emergency Water £20, School Lunches £20, School Kit £20, Emergency Food £35, Food &amp; Nourishment £40, Goat £40, Health Protection £40, Mental Health Lifeline £50, New Mother’s Care Kit £50, Urgent Financial Aid £60, Honey Bees £60, Protection from Climate Change £90, Water Systems £90, Women’s Empowerment £90, A Just World £90, A Safe Home £125, Ox Plough &amp; Farming Tools £200, Fix a Well £1,000, Solar Panel Water Pump £1,400. Pkts of Christmas Cards £5. THE POPE’S MONTHLY INTENTION December 2026: For single-parent families Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church and help and strength in the Faith during difficult times.</p>
-<p>TUESDAY 8TH DECEMBER 2026 FEAST OF THE IMMACULATE CONCEPTION – MASS TIMES St Paul’s:</p>
-<p>Tuesday 8th December at 10.00am St Peter’s:</p>
-<p>Tuesday 8th December at 8.00am and 7.00pm EVORA HOSPICE CARE presents The Legends Show plus MADS! songs from the Musicals followed by DISCO in the Woodville Arms on</p>
-<p>Friday 18 December show starts 8.30pm sharp.</p>
-<p>Tickets £12 on Sale at The Woodville Arms: <a href="tel:+442838324005" style="color:#1d4ed8;font-weight:600;">028 3832 4005</a> . ‘Merry Christmas’ 23 track CD &amp; Card QR Code now on Sale Tel. 07564 990140. All proceeds to Evora Hospice Care.</p>
-<p>SUPPORT THE BENEDICTINE COMMUNITY Buy your Christmas gifts at the shop of Holy Cross Abbey 119 Kilbroney Road, Rostrevor, Co. Down BT34 3BN. Candles and Soaps made by the monks, Books and a range of different gifts.</p>
-<p>Shop opens 9-11am &amp; 2.30-5pm <a href="https://www.benedictinemonks.co.uk" target="_blank" rel="noopener noreferrer">www.benedictinemonks.co.uk</a> St Peter&#x27;s Lurgan (Shankill) <a href="https://www.lurganparish.com/" target="_blank" rel="noopener noreferrer">https://www.lurganparish.com/</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>ST BRENDAN’S PS/NURSERY UNIT</p>
+<p>Christmas Fayre and Open Evening</p>
+<p>Wednesday 9th December 2026</p>
+<p>5:30 – 7:30pm. All welcome.</p>
+<p>Come along and enjoy the festivities,</p>
+<p>visit Santa, watch our school choir</p>
+<p>performance, shop our stalls and enjoy</p>
+<p>complimentary refreshments.</p>
+<p>OFFERTORY COLLECTION</p>
+<p>Apologies. Please note the collection for Sunday</p>
+<p>22nd November should have read £2,108.81</p>
+<p>Sunday 29th November 2026</p>
+<p>£2222.23</p>
+<p>Thank you for your continued generosity to your</p>
+<p>Parish and your Priests.</p>
+<p>DATES FOR YOUR DIARY</p>
+<p>ST PAULS PARISH CHRISTMAS CARD</p>
+<p>The Parish Christmas card is now available</p>
+<p>until Monday 21st December and can be</p>
+<p>purchased from</p>
+<p>the Parish Office for £3.</p>
+<p>TRÓCAIRE - CHRISTMAS GIFTS OF LOVE</p>
+<p>Cards available from the Parish Office from</p>
+<p>Monday 30 November. To Friday 18th December</p>
+<p>Soap £5, Chicks</p>
+<p>£10, Menstrual dignity</p>
+<p>£10, Seeds and Tools £10, Solar Lamp £15,</p>
+<p>Emergency Water £20, School Lunches £20,</p>
+<p>School Kit £20, Emergency Food £35, Food</p>
+<p>&amp; Nourishment £40, Goat £40, Health</p>
+<p>Protection £40, Mental Health Lifeline £50,</p>
+<p>New Mother’s Care Kit £50, Urgent Financial</p>
+<p>Aid £60, Honey Bees £60, Protection from</p>
+<p>Climate Change £90, Water Systems £90,</p>
+<p>Women’s Empowerment £90, A Just World</p>
+<p>£90, A Safe Home £125, Ox Plough &amp;</p>
+<p>Farming Tools £200, Fix a Well £1,000, Solar</p>
+<p>Panel Water Pump £1,400. Pkts of Christmas</p>
+<p>Cards £5.</p>
+<p>THE POPE’S MONTHLY INTENTION</p>
+<p>December 2026: For single-parent</p>
+<p>families</p>
+<p>Let us pray for families experiencing the absence</p>
+<p>of a mother or father, that they may find support</p>
+<p>and accompaniment in the Church and help and</p>
+<p>strength in the Faith during difficult times.</p>
+<p>TUESDAY 8TH DECEMBER 2026</p>
+<p>FEAST OF THE IMMACULATE CONCEPTION – MASS TIMES</p>
+<p>St Paul’s:</p>
+<p>Tuesday 8th December at 10.00am</p>
+<p>St Peter’s:</p>
+<p>Tuesday 8th December at 8.00am and 7.00pm</p>
+<p>EVORA HOSPICE CARE</p>
+<p>presents The Legends Show plus MADS!</p>
+<p>songs from the Musicals followed by DISCO in</p>
+<p>the Woodville Arms</p>
+<p>on Friday 18 December show starts 8.30pm</p>
+<p>sharp.</p>
+<p>Tickets £12 on Sale at The Woodville Arms:</p>
+<p><a href="tel:+442838324005" style="color:#1d4ed8;font-weight:600;">028 3832 4005</a>.</p>
+<p>‘Merry Christmas’ 23 track CD &amp; Card QR Code</p>
+<p>now on Sale Tel. 07564 990140.</p>
+<p>All proceeds to Evora Hospice Care.</p>
+<p>SUPPORT THE BENEDICTINE</p>
+<p>COMMUNITY</p>
+<p>Buy your Christmas gifts at the shop of Holy</p>
+<p>Cross Abbey 119 Kilbroney Road, Rostrevor, Co.</p>
+<p>Down BT34 3BN.</p>
+<p>Candles and Soaps made by the monks, Books</p>
+<p>and a range of different gifts.</p>
+<p>Shop opens 9-11am &amp; 2.30-5pm</p>
+<p>St Peter&#x27;s Lurgan (Shankill)</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DROMORE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="donaghmore"><a class="parish-link" href="donaghmore.html" target="_blank" rel="noopener noreferrer">Donaghmore</a></li><li class="parish-item" data-name="drumgath (rathfriland)"><a class="parish-link" href="drumgath.html" target="_blank" rel="noopener noreferrer">Drumgath (Rathfriland)</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st mary’s clonallon (burren)"><a class="parish-link" href="stmarysclonallon.html" target="_blank" rel="noopener noreferrer">St Mary’s Clonallon (Burren)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="tullylish"><a class="parish-link" href="tullylish.html" target="_blank" rel="noopener noreferrer">Tullylish</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="donaghmore"><a class="parish-link" href="donaghmore.html" target="_blank" rel="noopener noreferrer">Donaghmore</a></li><li class="parish-item" data-name="dromara"><a class="parish-link" href="dromara.html" target="_blank" rel="noopener noreferrer">Dromara</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromoreparish.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="drumgath (rathfriland)"><a class="parish-link" href="drumgath.html" target="_blank" rel="noopener noreferrer">Drumgath (Rathfriland)</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st mary’s clonallon (burren)"><a class="parish-link" href="stmarysclonallon.html" target="_blank" rel="noopener noreferrer">St Mary’s Clonallon (Burren)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1739,6 +2010,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St Patrick and St Colman, Newry — Photo: Henry Clark / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

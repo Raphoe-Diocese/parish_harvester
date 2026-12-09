@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Newry_Cathedral_-_geograph.org.uk_-_1497510.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore newsletters</a>
       <p class="diocese-label">DROMORE</p>
       <h1>Seapatrick (Banbridge) Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Seapatrick (Banbridge).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Seapatrick (Banbridge) — 06/12/2026. Part of the Dromore Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="seapatrick.pdf" download="seapatrick.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Seapatrick (Banbridge) — 06/12/2026. Also in the Dromore Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="seapatrick.pdf" download="seapatrick.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="seapatrick.pdf" title="Seapatrick (Banbridge) bulletin PDF"></iframe>
@@ -986,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1014,67 +1045,473 @@
         <a class="ocr-open-text" href="seapatrick-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-seapatrick-banbridge" data-parish-name="Seapatrick (Banbridge)"><h2 class="ocr-parish-name">Seapatrick (Banbridge)</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 4</p>
-<p>Seapatrick (Banbridge) <a href="http://www.parishseapatrick.co.uk" target="_blank" rel="noopener noreferrer">http://www.parishseapatrick.co.uk</a> Second Sunday of Advent</p>
-<p>Sunday 6th December 2026 ENTRANCE ANTIPHON Cf.</p>
-<p>Is 30:19, 30 Opeople of Sion, behold, the Lord will come to save the nations, and the Lord will make the glory of his voice heard in the joy of your heart.</p>
-<p>OPENING PRAYER Almighty and merciful God, may no earthly undertaking hinder those who set out in haste to meet your Son, but may our learning of heavenly wisdom gain us admittance to his company.</p>
-<p>Who lives and reigns with you in the unity of the Holy Spirit, one God, for ever and ever.</p>
-<p>Amen FIRST READING Isaiah 40:1-5. 9-11 A reading from the prophet Isaiah&#x27;Console my people, console them&#x27; says your God. &#x27;Speak to the heart of Jerusalem and call to her that her time of service is ended, that her sin is atoned for, that she has received from the hand of the Lord double punishment for all her crimes.</p>
-<p>A voice cries, &#x27;Prepare in the wilderness a way for the Lord.</p>
-<p>Make a straight highway for our God across the desert.</p>
-<p>Let every valley be filled in, every mountain and hill be laid low, let every cliff become a plain, and the ridges a valley; then the glory of the Lord shall be revealed and all mankind shall see it; for the mouth of the Lord has spoken.</p>
-<p>Go up on a high mountain, joyful messenger to Zion.</p>
-<p>Shout with a loud voice, joyful messenger to Jerusalem.</p>
-<p>Shout without fear, say to the towns of Judah, &#x27;Here is your God.</p>
-<p>Here is the Lord coming with power, his arm subduing all things to him.</p>
-<p>The prize of his victory is with him, his trophies all go before him.</p>
-<p>He is like a shepherd feeding his flock, gathering lambs in his arms, holding them against his breast and leading to their rest the mother ewes.</p>
-<p>The Word of the Lord Thanks be to God RESPONSORIAL PSALM Ps 84 Response: Let us see, O Lord, your mercy and give us your saving help. 1. I will hear what the Lord God has to say, a voice that speaks of peace, peace for his people.</p>
-<p>His help is near for those who fear him and his glory will dwell in our land. (R) 2. Mercy and faithfulness have met; justice and peace have embraced.</p>
-<p>Faithfulness shall spring from the earth and justice look down from heaven. (R) 3. The Lord will make us prosper and our earth shall yield its fruit.</p>
-<p>Justice shall march before him and peace shall follow his steps. (R) SECOND READING Peter 3:8-14 A reading from the second letter of St Peter There is one thing, my friends, that you must never forget: that with the Lord, &#x27;a day&#x27; can mean a thousand years, and a thousand years is like a day.</p>
-<p>The Lord is not being slow to carry out his promises, as anybody else might be called slow; but he is being patient with you all, wanting nobody to be lost and everybody to be brought to change his ways.</p>
-<p>The Day of the Lord will come like a thief, and with a roar the sky will vanish, the elements will catch fire and fall apart, the earth and all that it contains will be burnt up.</p>
-<p>Since everything is coming to an end like this, you should be living holy and saintly lives while you wait and long for the Day of God to come, when the sky will dissolve in flames and the elements melt in the heat.</p>
-<p>What we are waiting for is what he promised; the new heavens and new earth, the place where righteousness will be at home.</p>
-<p>So then, my friends, while you are waiting, do your best to live lives without spot or stain so that he will find you at peace.</p>
-<p>The word of the Lord. Thanks be to God GOSPEL ACCLAMATION Alleluia, alleluia!</p>
-<p>Prepare a way for the Lord, make his paths straight, and all mankind shall see the salvation of God.</p>
-<p>Alleluia! GOSPEL Mark 1:1-8 The Lord be with you.</p>
-<p>And with your spirit. A reading from the holy Gospel according to Mark Glory to you, O Lord.</p>
-<p>The beginning of the Good News about Jesus Christ, the Son of God.</p>
-<p>It is written in the book of the prophet Isaiah: Look, I am going to send my messenger before you; he will prepare your way.</p>
-<p>A voice cries in the wilderness: Prepare a way for the Lord, make his path straight, and so it was that John the Baptist appeared in the wilderness, proclaiming a baptism of repentance for the forgiveness of sins.</p>
-<p>All Judea and all the people of Jerusalem made their way to him, and as they were baptised by him in the river Jordan they confessed their sins.</p>
-<p>John wore a garment of camel-skin, and he lived on locusts and wild honey.</p>
-<p>In the course of his preaching he said, &#x27;Someone is following me, someone who is more powerful than I am, and I am not fit to kneel down and undo the strap of his sandals.</p>
-<p>I have baptised you with water, but he will baptise you with the Holy Spirit.</p>
-<p>The Gospel of the Lord. Praise to you Lord Jesus Christ. PROFESSION OF FAITH I believe in God, the Father Almighty, Creator of heaven and earth, and in Jesus Christ, His only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; He descended into hell; on the third day He rose again from the dead; He ascended into heaven, and is seated at the right hand of God the Father Almighty; from there He will come to judge the living and the dead.</p>
-<p>I believe in the Holy Spirit, the Holy Catholic Church, the communion of Saints, the forgiveness of sins, the resurrection of the body, and life everlasting.</p>
-<p>Amen. PRAYER OVER THE OFFERINGS Be pleased, O Lord, with our humble prayers and offerings, and, since we have no merits to plead our cause, come, we pray, to our rescue with the protection of your mercy.</p>
-<p>Through Christ our Lord. Amen MEMORIAL ACCLAMATION My Lord and my God COMMUNION ANTIPHON Jerusalem, arise and stand upon the heights, and behold the joy which comes to you from God.</p>
-<p>PRAYER AFTER COMMUNION Replenished by the food of spiritual nourishment, we humbly beseech you, O Lord, that, through our partaking in this mystery, you may teach us to judge wisely the things of earth and hold firm to the things of heaven.</p>
-<p>Through Christ our Lord. Amen</p>
+<p class="page-label">Page 7</p>
+<p>Seapatrick (Banbridge)</p>
+<p>Second Sunday of Advent</p>
+<p>Sunday 6th December 2026</p>
+<p>ENTRANCE ANTIPHON Cf. Is 30:19,30</p>
+<p>Opeople of Sion, behold,</p>
+<p>the Lord will come to save the nations,</p>
+<p>and the Lord will make the glory of his</p>
+<p>voice heard in the joy of your heart.</p>
+<p>OPENING PRAYER</p>
+<p>Almighty and merciful God,</p>
+<p>may no earthly undertaking hinder those</p>
+<p>who set out in haste to meet your Son,</p>
+<p>but may our learning of heavenly wisdom</p>
+<p>gain us admittance to his company.</p>
+<p>Who lives and reigns with you in the unity</p>
+<p>of the Holy Spirit,</p>
+<p>one God, for ever and ever.</p>
+<p>Amen</p>
+<p>FIRST READING Isaiah 40:1-5. 9-11</p>
+<p>A reading from the prophet Isaiah</p>
+<p>&#x27;Console my people, console them&#x27;</p>
+<p>says your God.</p>
+<p>&#x27;Speak to the heart of Jerusalem</p>
+<p>and call to her that her time of service is</p>
+<p>ended, that her sin is atoned for, that she</p>
+<p>has received from the hand of the Lord</p>
+<p>double punishment for all her crimes.&#x27;</p>
+<p>A voice cries, &#x27;Prepare in the wilderness</p>
+<p>a way for the Lord. Make a straight</p>
+<p>highway for our God across the desert.</p>
+<p>Let every valley be filled in,</p>
+<p>every mountain and hill be laid low,</p>
+<p>let every cliff become a plain,</p>
+<p>and the ridges a valley; then the glory of</p>
+<p>the Lord shall be revealed</p>
+<p>and all mankind shall see it;</p>
+<p>for the mouth of the Lord has spoken.&#x27;</p>
+<p>Go up on a high mountain,</p>
+<p>joyful messenger to Zion.</p>
+<p>Shout with a loud voice,</p>
+<p>joyful messenger to Jerusalem.</p>
+<p>Shout without fear,</p>
+<p>say to the towns of Judah,</p>
+<p>&#x27;Here is your God.&#x27;</p>
+<p>Here is the Lord coming with power,</p>
+<p>his arm subduing all things to him.</p>
+<p>The prize of his victory is with him,</p>
+<p>his trophies all go before him.</p>
+<p>He is like a shepherd feeding his flock,</p>
+<p>gathering lambs in his arms,</p>
+<p>holding them against his breast</p>
+<p>and leading to their rest the mother ewes.</p>
+<p>The Word of the Lord</p>
+<p>Thanks be to God</p>
+<p>RESPONSORIAL PSALM Ps 84</p>
+<p>Response:</p>
+<p>Let us see, O Lord, your mercy</p>
+<p>and give us your saving help.</p>
+<p>1. I will hear what the Lord God has to say,</p>
+<p>a voice that speaks of peace,</p>
+<p>peace for his people.</p>
+<p>His help is near for those who fear him</p>
+<p>and his glory will dwell in our land. (R)</p>
+<p>2. Mercy and faithfulness have met;</p>
+<p>justice and peace have embraced.</p>
+<p>Faithfulness shall spring from the earth</p>
+<p>and justice look down from heaven. (R)</p>
+<p>3. The Lord will make us prosper</p>
+<p>and our earth shall yield its fruit.</p>
+<p>Justice shall march before him</p>
+<p>and peace shall follow his steps. (R)</p>
+<p>SECOND READING Peter 3:8-14</p>
+<p>A reading from the second letter of</p>
+<p>St Peter</p>
+<p>There is one thing, my friends, that you</p>
+<p>must never forget: that with the Lord, &#x27;a</p>
+<p>day&#x27; can mean a thousand years, and a</p>
+<p>thousand years is like a day. The Lord is</p>
+<p>not being slow to carry out his promises,</p>
+<p>as anybody else might be called slow; but</p>
+<p>he is being patient with you all, wanting</p>
+<p>nobody to be lost and everybody to be</p>
+<p>brought to change his ways. The Day of</p>
+<p>the Lord will come like a thief, and with</p>
+<p>a roar the sky will vanish, the</p>
+<p>elements will catch fire and fall apart, the</p>
+<p>earth and all that it contains will be burnt</p>
+<p>up.</p>
+<p>Since everything is coming to an end</p>
+<p>like this, you should be living holy and</p>
+<p>saintly lives while you wait and long for</p>
+<p>the Day of God to come, when the sky</p>
+<p>will dissolve in flames and the elements</p>
+<p>melt in the heat. What are we waiting for</p>
+<p>is what he promised; the new heavens</p>
+<p>and new earth, the place where</p>
+<p>righteousness will be at home. So then,</p>
+<p>my friends, while you are waiting, do</p>
+<p>your best to live lives without spot or</p>
+<p>stain so that he will find you at peace.</p>
+<p>The word of the Lord.</p>
+<p>Thanks be to God</p>
+<p>GOSPEL ACCLAMATION</p>
+<p>Alleluia, alleluia!</p>
+<p>Prepare a way for the Lord,</p>
+<p>make his paths straight, and all mankind</p>
+<p>shall see the salvation of God.</p>
+<p>Alleluia!</p>
+<p>GOSPEL Mark 1:1-8</p>
+<p>The Lord be with you.</p>
+<p>And with your spirit.</p>
+<p>A reading from the holy Gospel</p>
+<p>according to Mark</p>
+<p>Glory to you, O Lord.</p>
+<p>The beginning of the Good News about</p>
+<p>Jesus Christ, the Son of God. It is written in</p>
+<p>the book of the prophet Isaiah:</p>
+<p>Look, I am going to send my messenger</p>
+<p>before you; he will prepare your way.</p>
+<p>A voice cries in the wilderness:</p>
+<p>Prepare a way for the Lord,</p>
+<p>make his path straight,</p>
+<p>and so it was that John the Baptist</p>
+<p>appeared in the wilderness, proclaiming a</p>
+<p>baptism of repentance for the forgiveness</p>
+<p>of sins. All Judea and all the people of</p>
+<p>Jerusalem made their way to him, and as</p>
+<p>they were baptised by him in the river</p>
+<p>Jordan they confessed their sins. John</p>
+<p>wore a garment of camel-skin, and he</p>
+<p>lived on locusts and wild honey. In the</p>
+<p>course of his preaching he said, &#x27;Someone</p>
+<p>is following me, someone who is more</p>
+<p>powerful than I am, and I am not fit to</p>
+<p>kneel down and undo the strap of his</p>
+<p>sandals. I have baptised you with water,</p>
+<p>but he will baptise you with the Holy</p>
+<p>Spirit.&#x27;</p>
+<p>The Gospel of the Lord.</p>
+<p>Praise to you Lord Jesus Christ.</p>
+<p>PROFESSION OF FAITH</p>
+<p>I believe in God, the Father Almighty,</p>
+<p>Creator of heaven and earth,</p>
+<p>and in Jesus Christ, His only Son,</p>
+<p>our Lord, who was conceived by the</p>
+<p>Holy Spirit, born of the Virgin Mary,</p>
+<p>suffered under Pontius Pilate,</p>
+<p>was crucified, died and was buried;</p>
+<p>He descended into hell; on the third day</p>
+<p>He rose again from the dead;</p>
+<p>He ascended into heaven, and is seated</p>
+<p>at the right hand of God the Father</p>
+<p>Almighty; from there He will come to</p>
+<p>judge the living and the dead.</p>
+<p>I believe in the Holy Spirit, the Holy</p>
+<p>Catholic Church, the communion</p>
+<p>of Saints, the forgiveness of sins,</p>
+<p>the resurrection of the body,</p>
+<p>and life everlasting. Amen.</p>
+<p>PRAYER OVER THE OFFERINGS</p>
+<p>Be pleased, O Lord, with our humble</p>
+<p>prayers and offerings, and, since we have</p>
+<p>no merits to plead our cause,</p>
+<p>come, we pray, to our rescue</p>
+<p>with the protection of your mercy.</p>
+<p>Through Christ our Lord.</p>
+<p>Amen</p>
+<p>MEMORIAL ACCLAMATION</p>
+<p>My Lord and my God</p>
+<p>COMMUNION ANTIPHON</p>
+<p>Jerusalem, arise and stand upon the</p>
+<p>heights, and behold the joy which comes</p>
+<p>to you from God.</p>
+<p>PRAYER AFTER COMMUNION</p>
+<p>Replenished by the food of spiritual</p>
+<p>nourishment, we humbly beseech you,</p>
+<p>O Lord, that, through our partaking in this</p>
+<p>mystery, you may teach us to judge wisely</p>
+<p>the things of earth and hold firm to the</p>
+<p>things of heaven.</p>
+<p>Through Christ our Lord.</p>
+<p>Amen</p>
+<hr>
+<p class="page-label">Page 8</p>
+<h3 class="b-head">Seapatrick Parish</h3>
+<p>Living and sharing Catholic faith within the Banbridge community</p>
+<p>New website currently under construction. The new details will be available shortly</p>
+<h4 class="b-sub">Facebook</h4>
+<p><a href="https://www.facebook.com/SeapatrickParish-" target="_blank" rel="noopener noreferrer">www.facebook.com/SeapatrickParish-</a></p>
+<h4 class="b-sub">PARISH OFFICE</h4>
+<p>PARISH CENTRE, EDENDERRY ROAD, BANBRIDGE BT32 3AF</p>
+<p>Please contact the Parish Office for the arranging of Anniversary &amp; Month&#x27;s Mind Masses, applications for Baptism &amp; Marriage, bookings of the Parish Centre &amp; other Parish-related enquiries</p>
+<p>OFFICE HOURS: Monday, Tuesday &amp; Wednesday: 9am - 1pm</p>
+<h4 class="b-sub">TEL</h4>
+<p><a href="tel:+442840662136" style="color:#1d4ed8;font-weight:600;">028 406 62136</a> - Voice Messages can be left at this number outside Office Hours</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:seapatrickparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">seapatrickparish@dromorediocese.org</a></p>
+<p>Cemetery Enquiries: <a href="mailto:seapatrickcemetery@dromorediocese.org" target="_blank" rel="noopener noreferrer">seapatrickcemetery@dromorediocese.org</a></p>
+<p>PARISH PRIEST: Fr Andrew McMahon <a href="tel:+442840629551" style="color:#1d4ed8;font-weight:600;">028 406 29551</a></p>
+<p>PARISH DEACON: Rev. Michael Rooney <a href="tel:+442840671401" style="color:#1d4ed8;font-weight:600;">028 406 71401</a></p>
+<h3 class="b-head">MASS TIMES</h3>
+<table class="b-table">
+<tr><th>St Thérèse's Church, Scarva Road</th><th></th></tr>
+<tr><td>Saturday Vigil</td><td>5.30pm</td></tr>
+<tr><td>Sunday</td><td>11am</td></tr>
+<tr><td>St Patrick's Church, Dromore Street</td><td></td></tr>
+<tr><td>Sunday</td><td>9am</td></tr>
+<tr><td>Tues - Fri</td><td>10am</td></tr>
+<tr><td>Our Lady Queen of Peace, Drumnavaddy</td><td></td></tr>
+<tr><td>10am - today, Sunday 6th December</td><td></td></tr>
+</table>
+<p>THE ROSARY - St Patrick&#x27;s Church</p>
+<p>9.35am Tuesday - Friday</p>
+<h4 class="b-sub">St Therese&#x27;s Church - Weekday Opening</h4>
+<p>St Therese&#x27;s Church is open for individual visits and personal prayer on Tuesdays &amp; Wednesdays 10.45am - 12.45pm.</p>
+<p>Access Church by door closest to the Parish Centre</p>
+<h4 class="b-sub">SACRAMENT OF RECONCILIATION</h4>
+<p>Saturdays 4.20pm - 5.20pm in St Therese&#x27;s Church</p>
+<p>EUCHARISTIC ADORATION TIMES</p>
+<table class="b-table">
+<tr><th>St Patrick's Church</th><th></th></tr>
+<tr><td>Tuesday &amp; Friday</td><td>5 - 8pm</td></tr>
+<tr><td>Wednesday</td><td>10.30am - 12 noon</td></tr>
+<tr><td>Saturday</td><td>9 - 11am</td></tr>
+</table>
+<h4 class="b-sub">Children&#x27;s Liturgy</h4>
+<p>11am Sunday Mass for children from P1 and upwards.</p>
+<p>Parents must register all children/young people who wish to take part either by scanning the QR code or emailing: <a href="mailto:seapatrickyouthministry@dromorediocese.org" target="_blank" rel="noopener noreferrer">seapatrickyouthministry@dromorediocese.org</a></p>
+<p>Safeguarding Children and Vulnerable Adults</p>
+<p>Diocesan Designated Person:</p>
+<p>Mr Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a></p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>Local Safeguarding Contact:</p>
+<p>Mrs Cathy Devine <a href="tel:+3537714214702" style="color:#1d4ed8;font-weight:600;">07714214702</a></p>
+<p>Solemnity of the Immaculate Conception</p>
+<p>A Holy Day of Obligation</p>
+<h3 class="b-head">Mass Times</h3>
+<p>St Patrick&#x27;s Church</p>
+<p>Monday 7th December at 7.30pm</p>
+<p>Tuesday 8th December at 10am</p>
+<p>Vocations Society of St. Joseph</p>
+<p>A Meeting of the Society will take place this Monday, 7th December, at 8pm in the Parish Meeting Rooms. New members welcome.</p>
+<p>SVd P Christmas Appeal</p>
+<p>The St Vincent de Paul Society will be holding their Annual Pre-Christmas Appeal at all Masses next</p>
+<p>Saturday 12th &amp;</p>
+<p>Sunday 13th December. Local Conference members will be on hand to receive donations as you leave church.</p>
+<p>There will also be envelopes available, in each church, which can be used to forward donations to the Society in advance of Christmas time.</p>
+<p>ROSARY PROCESSION FOR LIFE</p>
+<p>Join us for a Candlelight Rosary Procession through Belfast City Centre on the Feast of Our Lady of Guadalupe, next Saturday, 12th December at 4.15pm. Meet at St Malachy&#x27;s Church, Alfred Street, BT2 8EN. Come and pray for the protection of unborn children.</p>
+<p>Youth 2000 Christmas Retreat</p>
+<p>11th - 13th December 2026</p>
+<p>Calling all young people aged 16-35! Join us at the Youth 2000 Christmas Retreat in Newbridge College, Co. Kildare.</p>
+<p>This is a donation-only event, with free buses available across the country and all meals included.</p>
+<p>Expect inspiring talks and workshops, Mass, music, prayer, and plenty of opportunities to chill out and meet other young Catholics.</p>
+<p>Whether you are new to the faith or looking to be refreshed, all are welcome.</p>
+<p>To register or find out more, visit youth2000.ie or follow @Youth2000Ireland</p>
+<hr>
+<p class="page-label">Page 9</p>
+<p>&quot;In this Advent time, let us pray to the Lord, through the intercession of the Virgin Mary, that this season leading us to Christmas may be a time when concrete steps are taken toward peace wherever there is war, and that those worn down by war may receive the aid they need.</p>
+<p>Pope Leo, November 2026</p>
+<p>Come Lord Jesus - An Advent invitation to prayer and reflection:</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Arrangements for Christmas &amp; New Year</p>
+<p>The Parish Office will be closed from Wednesday December until Friday January.</p>
+<p>To ensure inclusion in the relevant bulletin all requests for notices to be included in the bulletins of Dec &amp; Jan (including Anniversary requests) must be received in the Parish Office no later than Wednesday December.</p>
+<p>The Magic of Christmas Concert</p>
+<p>this Sunday - 6th December - at 7.30pm</p>
+<p>St Brigid&#x27;s Church, The Meadow, Newry BT35 6EQ</p>
+<p>Join international soprano Margaret Keys and Fr Eugene &amp; Fr Martin O&#x27;Hagan of&#x27;The Priests&#x27; for a night of festive celebration - and of fundraising in support of Newry Parish</p>
+<p>They will perform with a string orchestra, guest choirs and musicians. A night not to be missed!</p>
+<p>Tickets available (Eventbrite, Margaretkeys.co.uk or Newry Parish Office 02830 262586)</p>
+<p>St Therese&#x27;s Church Cleaning</p>
+<p>Do you have a couple of hours to spare on Tuesday December at 11am?</p>
+<p>All volunteers welcome.</p>
+<p>PARISH CAROL SERVICE</p>
+<p>A service - with scripture readings and carols for Advent and Christmas - will be held in</p>
+<p>St Patrick&#x27;s Church on</p>
+<p>Sunday December, at 7.30pm.</p>
+<h3 class="b-head">Mass Times</h3>
+<p>for Christmas</p>
+<h4 class="b-sub">St Therese&#x27;s Church</h4>
+<p>Christmas Eve</p>
+<p>7.00pm &amp; 9.00pm</p>
+<p>Christmas Day</p>
+<p>11am</p>
+<h4 class="b-sub">St Patrick&#x27;s Church</h4>
+<p>Christmas Day</p>
+<p>9am</p>
+<h4 class="b-sub">Our Lady Queen of Peace</h4>
+<p>Christmas Day - 10am</p>
+<hr>
+<p>Remembering the Faithful Departed</p>
+<p>*‘It is a holy and wholesome thought to pray for the dead.’*</p>
+<h4 class="b-sub">ANNIVERSARIES</h4>
+<p>Sunday $6^{\text{th}}$ December</p>
+<p>Daniel Rea, Primrose Gardens</p>
+<p>Bridget Doyle, Hillview Terrace</p>
+<p>Deirdre &amp; George Beattie, Dromore Street</p>
+<p>John McGuinness, The Rowans</p>
+<p>Peggy McAlinden, Foxleigh Fields</p>
+<p>Vincent Moore, Primrose Gardens</p>
+<p>James McAteer, Drumnavaddy</p>
+<p>Eileen Murphy, Maryville Drive</p>
+<p>Bridie Sweeney, Seapatrick</p>
+<p>Molly Davies, Victoria Park</p>
+<p>Martin, Patrick &amp; Alice Moloney</p>
+<p>Rose Byrne, Bannview Road</p>
+<p>Harry &amp; Margaret McCann, Primrose Gardens</p>
+<p>Peter Donnelly, Belfast</p>
+<p>Edith McCourt, Dromore Street</p>
+<p>Margaret Campbell, Granville Gardens</p>
+<p>Aileen Lennon, Willow Avenue</p>
+<p>Sam, Jo &amp; Deceased Members of Downey Family</p>
+<p>Tuesday $8^{\text{th}}$ December</p>
+<p>Kathleen Doran, Annaclone</p>
+<h4 class="b-sub">RECENTLY DECEASED</h4>
+<p>Eamon Devlin, Newry</p>
+<p>Searching for Christmas Gifts.</p>
+<p>Support the Benedictine Community</p>
+<p>Buy your Christmas gifts at the shop of Holy Cross Abbey, 119 Kilboney Road, Rostrevor, Co. Down BT34 3BN</p>
+<p>Candles and Soaps made by the monks, Books and a range of different gifts.</p>
+<p>Shop opens 9-11am &amp; 2.30-5pm</p>
+<p>Aid to the Church in Need offers a variety of gifts and cards. Proceeds support Christians around the world.</p>
+<p>Trócaire Gifts of Change offer a variety of gifts to help those less fortunate, beginning at £5.</p>
+<p>Newry Cathedral Shop</p>
+<p>You are encouraged to support the Cathedral Shop on the Mall, Newry.</p>
+<p>There is a wide selection of religious goods, Christmas Mass Bouquets, Christmas Cards, and gifts.</p>
+<p>PARISH DRAW WINNER ~ December</p>
+<p>£100 Winning No: 3994</p>
+<p>Winner: Tobias Murphy, c/o Dromore Road</p>
+<hr>
+<p class="page-label">Page 10</p>
+<p>These are the first words of the earliest gospel.</p>
+<p>It is the gospel that will be with us most often during this present Liturgical year.</p>
+<p>Mark&#x27;s is also the shortest of the four gospels, and was probably written sometime between 60 and 70 AD. In the first thirty (orso) years of its life the Church had no written gospels.</p>
+<p>What it had was an oral tradition: memories shared by people who had known Jesus, or who knew people who had known him.</p>
+<p>It is &quot;good news,&quot; Mark writes, even though there is a strong emphasis throughout on the suffering of Jesus, and the final third of this short gospel is devoted to the last week of his life.</p>
+<p>How such a tragic story could be good news is the mystery we are plunged into from the opening words.</p>
+<p>Clearly, it is only with hindsight that anyone could call it good news.</p>
+<p>That hindsight is provided by the resurrection.</p>
+<p>&#x27;Provided&#x27;? We should not be too quick to provide the solution to this tragic story.</p>
+<p>The resurrection does not slip into place like the final piece of a jigsaw puzzle.</p>
+<p>Unlike all the other pieces of a jigsaw puzzle, the last piece is no surprise.</p>
+<p>But the resurrection is from beyond the frame, so it is right to speak of &quot;the surprise of the resurrection.</p>
+<p>In Mark&#x27;s gospel Jesus seems reluctant even to be recognised as the Messiah, the Promised One; he refers to himself only as the &quot;Son of Man,&quot; and orders his followers to tell no one about him until after his resurrection (Mark 9:9); this is called the &quot;Messianic Secret&quot;.</p>
+<p>In this Advent season we are to let the story develop in its ownway, so that we too can experience the surprise of the resurrection.</p>
+<p>We are not advised to skip to the end. And so, like many a story, Mark&#x27;s gospel begins at a certain distance from the main subject.</p>
+<p>It begins with John the Baptist. Next Sunday&#x27;s gospel reading is also about him.</p>
+<p>The point seems to be that we have to learn to wait - a difficult thing for us who move so fast, and who tend to concentrate on facts rather than their meaning, and who prefer to see results rather than contemplate their causes.</p>
+<p>Advent is a season of depth, and waiting.</p>
+<p>Fr Donagh O'Shea, <a href="https://www.goodnews.ie" target="_blank" rel="noopener noreferrer">www.goodnews.ie</a></p>
+<p>Ear Wax Removal</p>
+<p>- Was £75</p>
+<p>- Now £55</p>
+<p>Hearing Aids</p>
+<p>Hearing Tests</p>
+<p>Blueberry</p>
+<p>Simply better hearing</p>
+<p>Newry, Banbridge, Lurgan &amp; Belfast (coming soon)</p>
+<p><a href="tel:+442830250438" style="color:#1d4ed8;font-weight:600;">028 3025 0438</a></p>
+<p>THE WINDSOR</p>
+<p>36-38 NEWRY STREET BANBRIDGE CO DOWN</p>
+<h4 class="b-sub">TEL</h4>
+<p><a href="tel:+442840623666" style="color:#1d4ed8;font-weight:600;">028 406 23666</a></p>
+<p>WINTER OFFERS</p>
+<p>LOGS, COAL &amp; FIRELIGHTERS FOR SALE AT</p>
+<p>KENNY</p>
+<p>- Capper Premium Coal 20kg - £10</p>
+<p>- Capper Multi Glo 20kg - £10</p>
+<p>- Tonne Bag of Logs - £70</p>
+<p>- Large Net Firelighters - £3.50</p>
+<p>Delivery Available</p>
+<p>KENNY</p>
+<p>1 White Row, Ballydown, Banbridge T: <a href="tel:+442840662252" style="color:#1d4ed8;font-weight:600;">028 4066 2252</a></p>
+<p>Peter McEvoy Financial Guidance</p>
+<p>Shocked by your Insurance Renewal?</p>
+<p>Annual renewal prices are up by as much as 150%. You don&#x27;t have to stay with your current Company. I&#x27;ll help you find a better deal!</p>
+<p>Call Peter at <a href="tel:+3537803178868" style="color:#1d4ed8;font-weight:600;">07803178868</a></p>
+<p>TERRA CONCRETE IMPLANTS LTD.</p>
+<p>- Concrete Sealers</p>
+<p>- Brick Pavers Sealers</p>
+<p>- Tarmac Sealers</p>
+<p>- Concrete Colour Hardeners</p>
+<p>- Concrete Imprinting Products &amp; Materials</p>
+<p>Free Quotations for Imprinted Concrete Supplier of all necessary materials.</p>
+<p>Contact Damien <a href="tel:+3537743874074" style="color:#1d4ed8;font-weight:600;">077438 74074</a></p>
+<p>CON LAVERY &amp; CO</p>
+<p>A MEMBER OF THE LAW GROUP</p>
+<p>SENSIBLE, PRACTICAL, CLEAR ADVICE</p>
+<p>OFFERING SUPPORT AND EXPERIENCE TO MAKE LIFE LESS COMPLICATED.</p>
+<p>T: +44 <a href="tel:+442840629933" style="color:#1d4ed8;font-weight:600;">028 406 29933</a></p>
+<p>E: <a href="mailto:info@conlavery.co.uk" target="_blank" rel="noopener noreferrer">info@conlavery.co.uk</a></p>
+<p>W: <a href="https://www.conlavery.co.uk" target="_blank" rel="noopener noreferrer">www.conlavery.co.uk</a></p>
+<p>NESBITT MEMORIALS</p>
+<p>Headstones Additional Lettering Renovations</p>
+<p>Call us on <a href="tel:+3537833938" style="color:#1d4ed8;font-weight:600;">07833 938</a> 527</p>
+<p>COASTWAYS Storage &amp; Removals Ltd</p>
+<p>For all your moving and storage needs contact: Dominic Murray</p>
+<p>Coastways Storage and Removals Ltd Belfast</p>
+<h4 class="b-sub">Tel</h4>
+<p>028 690 748588</p>
+<p><a href="mailto:info@coastways-storage.com" target="_blank" rel="noopener noreferrer">info@coastways-storage.com</a></p>
+<p>P.I.P.S. Hope and Support</p>
+<p>Christmas Service of Remembrance &amp; Hope &amp; Healing</p>
+<p>For families and friends of loved ones lost through suicide</p>
+<p>Church of the Assumption (Drumgath Chapel)</p>
+<p>6 Dublin Road, Newry BT35 8DA</p>
+<p>Sunday 13th December 2026 at 4pm</p>
+<p>For Further Information</p>
+<h4 class="b-sub">Telephone</h4>
+<p><a href="tel:+442830266195" style="color:#1d4ed8;font-weight:600;">028 3026 6195</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:info@pipshopeandsupport.org" target="_blank" rel="noopener noreferrer">info@pipshopeandsupport.org</a></p>
+<p>Paul McEvoy Funeral Directors</p>
+<p>24hr Personal Service Available to all areas</p>
+<p><a href="tel:+442830160474" style="color:#1d4ed8;font-weight:600;">028 301 60474</a></p>
+<p>80 Canal St</p>
+<p>Newry, BT35 6DX</p>
+<p>Charles Digney &amp; Sons Funeral Directors</p>
+<p>7 Old Kenlis Street Banbridge</p>
+<p><a href="tel:+442840669549" style="color:#1d4ed8;font-weight:600;">028 4066 9549</a></p>
+<p>Pre-Paid Funeral Plans Available</p>
+<p>P.W. SALES ELECTRICAL WHOLESALE</p>
+<p>- CCTV</p>
+<p>- Domestic Appliances</p>
+<p>- Heating</p>
+<p>- Home Cinema</p>
+<p>- Lighting</p>
+<p>- Security Systems</p>
+<p>- Televisions &amp; Hi-Fi</p>
+<p>- White Goods</p>
+<p>Unit 1 Mill Court</p>
+<p>17 Castlewellan Rd, Banbridge</p>
+<h4 class="b-sub">Tel</h4>
+<p>4066 2744</p>
+<p>P. McCARTAN &amp; SONS LTD. EST. 1957</p>
+<p>Monumental Sculptors</p>
+<p>- New memorials in any Shape or Colour of Granite</p>
+<p>- Memorials Cleaned &amp; Renovated</p>
+<p>- Additional Inscriptions</p>
+<p>(028) 4377 8607</p>
+<p><a href="mailto:info@pmccartanandsons.com" target="_blank" rel="noopener noreferrer">info@pmccartanandsons.com</a></p>
+<p>58 Bann Road Castlewellan</p>
+<p>- Memory Cards</p>
+<p>- Mass Booklets</p>
+<p>- Wedding Invitations</p>
+<p>- All printing needs</p>
+<p>Call Bronagh:</p>
+<p><a href="tel:+442841753646" style="color:#1d4ed8;font-weight:600;">028 4175 3646</a></p>
+<p>RICE&#x27;S HOTEL BAR &amp; RESTAURANT</p>
+<p>- Poyntzpass -</p>
+<p>Open Tuesday - Sunday from 12pm</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+442838318893" style="color:#1d4ed8;font-weight:600;">028 383 18893</a></p>
+<p>To advertise contact Tara on <a href="tel:+3537595221" style="color:#1d4ed8;font-weight:600;">07595 221</a> 497 or by email at <a href="mailto:tarabooklet@gmail.com" target="_blank" rel="noopener noreferrer">tarabooklet@gmail.com</a></p>
 <hr></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DROMORE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="donaghmore"><a class="parish-link" href="donaghmore.html" target="_blank" rel="noopener noreferrer">Donaghmore</a></li><li class="parish-item" data-name="drumgath (rathfriland)"><a class="parish-link" href="drumgath.html" target="_blank" rel="noopener noreferrer">Drumgath (Rathfriland)</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="st mary’s clonallon (burren)"><a class="parish-link" href="stmarysclonallon.html" target="_blank" rel="noopener noreferrer">St Mary’s Clonallon (Burren)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="tullylish"><a class="parish-link" href="tullylish.html" target="_blank" rel="noopener noreferrer">Tullylish</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="donaghmore"><a class="parish-link" href="donaghmore.html" target="_blank" rel="noopener noreferrer">Donaghmore</a></li><li class="parish-item" data-name="dromara"><a class="parish-link" href="dromara.html" target="_blank" rel="noopener noreferrer">Dromara</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromoreparish.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="drumgath (rathfriland)"><a class="parish-link" href="drumgath.html" target="_blank" rel="noopener noreferrer">Drumgath (Rathfriland)</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="st mary’s clonallon (burren)"><a class="parish-link" href="stmarysclonallon.html" target="_blank" rel="noopener noreferrer">St Mary’s Clonallon (Burren)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1625,6 +2062,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St Patrick and St Colman, Newry — Photo: Henry Clark / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>
