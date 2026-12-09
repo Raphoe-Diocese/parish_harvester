@@ -1244,3 +1244,7 @@ Format:
 ### 09/12/2026 05:41 UTC — both publication fixes verified live
 
 - [Pages run 48237278414](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48237278414) succeeded. All 11 same-slug parish titles on the affected holding pages now name the right diocese without inherited 6 Dec dates; dated Dromore Donaghmore and Dublin Monkstown are unchanged. Coleraine’s correct title and four linked OCR lines were verified on the Derry reader and broadcast pages, in the copied broadcaster text, and on the parish viewer; the national Christmas page and diocesan directory retain the correct name and no false unlinked status row. This does not clear the full Christmas copy for outlets.
+
+### 09/12/2026 05:46 UTC — exact Raphoe sources and omitted confession session
+
+- Re-read Milford group and Donegal Town/Clar archived 6 December PDFs. The full church/date quote now uniquely disambiguates an exact single-line OCR focus; validated staged viewers reject nonunique or missing focus rather than silently linking to a generic panel. [scoped fix](https://github.com/Raphoe-Diocese/parish_harvester/commit/a0e50c2dc12456eeafe150efde329f53d6a822d3). Production replay with current public OCR passed three focused tests and yielded exact anchors for 13 Masses and three confession rows, including Fri 11 Dec at St Peter's Milford, previously omitted as incorrectly marked past. Glenvar remains withheld because the venue label conflicts with the diocesan directory. No full media clearance. Await live reader and copied broadcast verification.
