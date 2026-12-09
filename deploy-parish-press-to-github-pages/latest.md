@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48237278414
+# Deploy Parish Press to GitHub Pages — run 48238504816
 
-- Title: Scope parish titles and service evidence to the correct diocese
-- Event: push · branch main · commit 0e2f2be1
-- Started: 2026-12-09T05:36:18Z · updated: 2026-12-09T05:40:14Z
+- Title: Tie Raphoe Christmas and confession rows to exact parish newsletter l…
+- Event: push · branch main · commit a0e50c2d
+- Started: 2026-12-09T05:45:58Z · updated: 2026-12-09T05:48:33Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48237278414
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48238504816
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48237278414) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48238504816) for details.
