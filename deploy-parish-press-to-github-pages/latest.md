@@ -1,18 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 48277531380
+# Deploy Parish Press to GitHub Pages — run 48278229511
 
-- Title: Restore Kilmore OCR against the verified Dromahair-inclusive bulletin
-- Event: push · branch main · commit edf7cf6d
-- Started: 2026-12-09T10:05:39Z · updated: 2026-12-09T10:10:23Z
+- Title: Publish verified Stamullen and Julianstown web newsletter and Christm…
+- Event: push · branch main · commit 5ee983b9
+- Started: 2026-12-09T10:09:41Z · updated: 2026-12-09T10:14:28Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48277531380
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278229511
 
 ## Jobs
 
 - gate: success
 - deploy: success
 
-## Warnings and errors (5)
+## Warnings and errors (6)
 
-- warning: 5
+- warning: 6
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48277531380) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278229511) for details.
