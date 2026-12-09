@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Newry Bulletin — 29/11/2026</title>
+  <title>Newry Bulletin</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #14524f;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #14524f;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -853,22 +891,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +980,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Newry_Cathedral_-_geograph.org.uk_-_1497510.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore newsletters</a>
       <p class="diocese-label">DROMORE</p>
       <h1>Newry Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 29/11/2026 (not this week)</p>
+      <p class="hero-text">Mass times, notices and parish news from Newry.</p>
       
-      <p class="meta">This is the newsletter from 29/11/2026 — this week&#x27;s isn&#x27;t online yet.</p>
-      <a class="download-link-top pdf-force-download" href="newry.pdf" download="newry.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Newry. Also in the Dromore Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="newry.pdf" download="newry.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="newry.pdf" title="Newry bulletin PDF"></iframe>
@@ -987,13 +1017,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1014,444 +1044,2171 @@
         </div>
         <a class="ocr-open-text" href="newry-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-newry" data-parish-name="Newry"><h2 class="ocr-parish-name">Newry</h2><p class="ocr-parish-date">29/11/2026</p></header>
-<p class="page-label">Page 4</p>
-<p>Parishes of</p>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-newry" data-parish-name="Newry"><h2 class="ocr-parish-name">Newry</h2></header>
+<p class="page-label">Page 7</p>
+<p>Parishesof</p>
 <p>Newry &amp; Saval</p>
-<p>For many people two of the hardest tasks each day are to get up and to go to bed.</p>
-<p>They are not separate of course; they are really two sides of the same task.</p>
-<p>It is because we don’t go to bed on time that we can&#x27;t getup, and it is because we didn’t get up early that we don&#x27;t want to go to bed.</p>
-<p>Would that we experienced this problem only at the beginning and the end of a day!</p>
-<p>But it repeats itself throughout the day, in our ‘waking’ hours.</p>
-<p>We find it hard to finish things, and so we are seldom completely ready for the next thing when it begins.</p>
-<p>Like the great spiritual teachers of all times, Jesus kept saying, &quot;Wake up!&quot; (Matthew 25:13; Mark 13:33; 14:38; Luke 21:36).</p>
-<p>He did not mean (as some have meant) that this life was a nightmare from which we would do well to awaken; Jesus had no hatred of this life, and would never have called it &quot;a bad dream between two awakenings.</p>
-<p>Rather he meant that by being asleep we were missing the wonder of what God was doing.</p>
-<p>He meant something like that great line in Genesis, &quot;Jacob woke from his sleep and said, &#x27;Surely the Lord is in this place and I did not know (28:16).</p>
-<p>Advent is the season when we hear that wake-up call repeatedly, as in today&#x27;s gospel reading.</p>
-<p>The master of the house, Jesus said, could come at any moment.</p>
-<p>Later, the first Christians expected the Second Coming of Jesus in their own lifetime, but as the years passed they had to get used to a longer perspective.</p>
-<p>This was difficult for them, and they had to struggle to make sense of it.</p>
-<p>Peter did so by quoting Psalm 89, &quot;To your eyes a thousand years are like yesterday, come and gone, no more than a watch in the night.&quot; (2 Peter 3:8).</p>
-<p>Paul had to tell the Thessalonians to get back to work: &quot;We hear that some of you are living in idleness, mere busybodies, not doing any work.</p>
-<p>Such persons we command and exhort in the Lord Jesus Christ to do their work quietly and to earn their own living&quot; (2 Thessalonians 3:11-12). “Oh, that you would tear the heavens open and come down!” cried Isaiah (today’s first reading).</p>
-<p>Julian of Norwich (14th century) prayed to God for a deeper longing for God.</p>
-<p>She longed to long more for God. She called it a wound, “the wound of longing.” Our world no longer struggles with this.</p>
-<p>On the contrary we look for complete fulfilment through our own work; and we expect nothing to happen (unless it be of a scientific nature).</p>
-<p>Many now expect nothing really from their religion, and some even see it as an obstacle to life.</p>
-<p>In The White Peacock D.H. Lawrence described a new friend of his.“He was very good stuff.</p>
-<p>He had hardly a single dogma, save that of pleasing himself.</p>
-<p>Religion was nothing to him. So he heard all I had to say with an open mind.” The mistake is to think that pleasing only oneself doesn’t close the mind.</p>
-<p>Nothing closes it more effectively. By God&#x27;s grace we may feel some opening of the “wound of longing” in this Advent season.</p>
-<p>We are never finished with our work, and so we are never ready for the completely new.</p>
-<p>We need to be reminded again to look up from our frenzied labour, to wake up from our dream, to awaken our spirit to the master who can come at any moment.</p>
-<p>Fr Donagh O’Shea, <a href="https://www.goodnews.ie" target="_blank" rel="noopener noreferrer">www.goodnews.ie</a></p>
-<p>Sunday 29th November 2026</p>
-<p>The First Sunday of Advent</p>
+<p>These</p>
+<p>are the first</p>
+<p>words</p>
+<p>of the earliest</p>
+<p>gospel.</p>
+<p>It is the gospel</p>
+<p>that</p>
+<p>will be</p>
+<p>with</p>
+<p>us most</p>
+<p>often</p>
+<p>during</p>
+<p>this</p>
+<p>present</p>
+<p>Liturgical</p>
+<p>year.</p>
+<p>Mark&#x27;s</p>
+<p>is also</p>
+<p>the</p>
+<p>shortest</p>
+<p>of the four</p>
+<p>gospels,</p>
+<p>and</p>
+<p>was</p>
+<p>probably</p>
+<p>written</p>
+<p>sometime</p>
+<p>between</p>
+<p>60 and</p>
+<p>70 AD.</p>
+<p>In the first</p>
+<p>thirty</p>
+<p>(orso) years</p>
+<p>of its life the Church</p>
+<p>had</p>
+<p>no</p>
+<p>written</p>
+<p>gospels.</p>
+<p>What</p>
+<p>it had</p>
+<p>was</p>
+<p>an oral</p>
+<p>tradition:</p>
+<p>memories</p>
+<p>shared</p>
+<p>by</p>
+<p>people</p>
+<p>who</p>
+<p>had</p>
+<p>known</p>
+<p>Jesus,</p>
+<p>or who</p>
+<p>knew</p>
+<p>people</p>
+<p>who</p>
+<p>had</p>
+<p>known</p>
+<p>him.</p>
+<p>It is &quot;good</p>
+<p>news,&quot;</p>
+<p>Mark</p>
+<p>writes,</p>
+<p>even</p>
+<p>though</p>
+<p>there</p>
+<p>is a strong</p>
+<p>emphasis</p>
+<p>throughout</p>
+<p>on the suffering</p>
+<p>of Jesus,</p>
+<p>and</p>
+<p>the final</p>
+<p>third</p>
+<p>of this</p>
+<p>short</p>
+<p>gospel</p>
+<p>is devoted</p>
+<p>to the last</p>
+<p>week</p>
+<p>of his life.</p>
+<p>How</p>
+<p>such</p>
+<p>a tragic</p>
+<p>story</p>
+<p>could</p>
+<p>be</p>
+<p>good</p>
+<p>news</p>
+<p>is the mystery</p>
+<p>we are plunged</p>
+<p>into</p>
+<p>from</p>
+<p>the opening</p>
+<p>words.</p>
+<p>Clearly,</p>
+<p>it is only</p>
+<p>with</p>
+<p>hindsight</p>
+<p>that</p>
+<p>anyone</p>
+<p>could</p>
+<p>call</p>
+<p>it good</p>
+<p>news.</p>
+<p>That</p>
+<p>hindsight</p>
+<p>is provided</p>
+<p>by the resurrection.</p>
+<p>&#x27;Provided&#x27;?</p>
+<p>We should</p>
+<p>not</p>
+<p>be too</p>
+<p>quick</p>
+<p>to provide</p>
+<p>the solution</p>
+<p>to this</p>
+<p>tragic</p>
+<p>story.</p>
+<p>The resurrection</p>
+<p>does</p>
+<p>not</p>
+<p>slip</p>
+<p>into</p>
+<p>place</p>
+<p>like the final</p>
+<p>piece</p>
+<p>of</p>
+<p>a jigsaw</p>
+<p>puzzle.</p>
+<p>Unlike</p>
+<p>all the other</p>
+<p>pieces</p>
+<p>of a jigsaw</p>
+<p>puzzle,</p>
+<p>the last</p>
+<p>piece</p>
+<p>is no surprise.</p>
+<p>But</p>
+<p>the resurrection</p>
+<p>is from</p>
+<p>beyond</p>
+<p>the frame,</p>
+<p>so it is</p>
+<p>right</p>
+<p>to speak</p>
+<p>of &quot;the</p>
+<p>surprise</p>
+<p>of the resurrection.&quot;</p>
+<p>In Mark&#x27;s</p>
+<p>gospel</p>
+<p>Jesus</p>
+<p>seems</p>
+<p>reluctant</p>
+<p>even</p>
+<p>to be recognised</p>
+<p>as the</p>
+<p>Messiah,</p>
+<p>the Promised</p>
+<p>One;</p>
+<p>he refers</p>
+<p>to himself</p>
+<p>only</p>
+<p>as the &quot;Son</p>
+<p>of Man,&quot;</p>
+<p>and</p>
+<p>orders</p>
+<p>his followers</p>
+<p>to tell no one</p>
+<p>about</p>
+<p>him</p>
+<p>until</p>
+<p>after</p>
+<p>his resurrection</p>
+<p>(Mark</p>
+<p>9:9);</p>
+<p>this</p>
+<p>is called</p>
+<p>the &quot;Messianic</p>
+<p>Secret&quot;.</p>
+<p>In this</p>
+<p>Advent</p>
+<p>season</p>
+<p>we are to let the story</p>
+<p>develop</p>
+<p>in its own</p>
+<p>way,</p>
+<p>so</p>
+<p>that</p>
+<p>we too</p>
+<p>can</p>
+<p>experience</p>
+<p>the surprise</p>
+<p>of the resurrection.</p>
+<p>We are not</p>
+<p>advised</p>
+<p>to skip</p>
+<p>to the end.</p>
+<p>And</p>
+<p>so, like many</p>
+<p>a story,</p>
+<p>Mark&#x27;s</p>
+<p>gospel</p>
+<p>begins</p>
+<p>at a certain</p>
+<p>distance</p>
+<p>from</p>
+<p>the main</p>
+<p>subject.</p>
+<p>It begins</p>
+<p>with</p>
+<p>John</p>
+<p>the</p>
+<p>Baptist.</p>
+<p>Next</p>
+<p>Sunday&#x27;s</p>
+<p>gospel</p>
+<p>reading</p>
+<p>is also</p>
+<p>about</p>
+<p>him.</p>
+<p>The point</p>
+<p>seems</p>
+<p>to be that</p>
+<p>we have</p>
+<p>to learn</p>
+<p>to wait</p>
+<p>a difficult</p>
+<p>thing</p>
+<p>for us who</p>
+<p>move</p>
+<p>so fast,</p>
+<p>and</p>
+<p>who</p>
+<p>tend</p>
+<p>to concentrate</p>
+<p>on facts</p>
+<p>rather</p>
+<p>than</p>
+<p>their</p>
+<p>meaning,</p>
+<p>and</p>
+<p>who</p>
+<p>prefer</p>
+<p>to see results</p>
+<p>rather</p>
+<p>than</p>
+<p>contemplate</p>
+<p>their</p>
+<p>causes.</p>
+<p>Advent</p>
+<p>is a season</p>
+<p>of depth,</p>
+<p>and</p>
+<p>waiting·.</p>
+<p>Fr Donagh</p>
+<p>O·Shea,</p>
+<p>Sunday</p>
+<p>6th December</p>
+<p>2026</p>
+<p>The Second Sunday</p>
+<p>of Advent</p>
 <h3 class="b-head">Mass Times</h3>
-<p>The Cathedral of SS. Patrick &amp; Colman, Hill Street Weekend Mass Times Saturday (vigil Mass) 6.00pm Sunday: 9.00am, 12noon &amp; 5.30pm</p>
-<h3 class="b-head">Weekday Mass</h3>
-<p>Times Monday</p>
-<p>Saturday 10.30am St. Brigid’s Church, Rooney’s Meadow Weekend Mass Times Saturday Evening (vigil Mass) 7.30pm Friday: 7.30pm St. Mary’s Church, Chapel Street Tuesday: 7.30pm Sunday: 10.30am St. Catherine’s Church, Dominican Priory, Dominic Street Mon-Sat: 7.30am &amp; 11.00am &amp; 7.30pm</p>
-<h3 class="b-head">Sunday Masses</h3>
-<p>VIGIL [SAT] 7.30pm 8.00am, 9.30am, 11.00am &amp; 12.30</p>
+<p>The</p>
+<p>Cathedral</p>
+<p>of</p>
+<p>&amp; Colman,</p>
+<p>Hill</p>
+<p>Street</p>
+<p>Weekend</p>
+<p>Mass</p>
+<p>Times</p>
+<p>Saturday</p>
+<p>(vigil</p>
+<p>Mass)</p>
+<p>6.00pm</p>
+<p>Sunday:</p>
+<p>9.00am,</p>
+<p>12noon</p>
+<p>&amp; 5.30pm</p>
+<p>Weekday</p>
+<p>Mass</p>
+<p>Times</p>
+<p>Monday</p>
+<p>Saturday</p>
+<p>10.30am</p>
+<p>St.</p>
+<p>Brigid·s</p>
+<p>Church,</p>
+<p>Rooney·s</p>
+<p>Meadow</p>
+<p>Weekend</p>
+<p>Mass</p>
+<p>Times</p>
+<p>Saturday</p>
+<p>Evening</p>
+<p>(vigil</p>
+<p>Mass)</p>
+<p>7.30pm</p>
+<p>Friday:</p>
+<p>7.30pm</p>
+<p>St.</p>
+<p>Mary·s</p>
+<p>Church,</p>
+<p>Chapel</p>
+<p>Street</p>
+<p>Tuesday:</p>
+<p>7.30pm</p>
+<p>Sunday:</p>
+<p>10.30am</p>
+<p>St.</p>
+<p>Catherine·s</p>
+<p>Church,</p>
+<p>Dominican</p>
+<p>Priory,</p>
+<p>Dominic</p>
+<p>Street</p>
+<p>Mon-Sat:</p>
+<p>7.30am</p>
+<p>&amp; 11.00am</p>
+<p>&amp; 7.30pm</p>
+<p>Sunday</p>
+<p>Masses</p>
+<p>VIGIL</p>
+<p>[SAT]</p>
+<p>7.30pm</p>
+<p>8.00am,</p>
+<p>9.30am,</p>
+<p>11.00am</p>
+<p>&amp; 12.30</p>
 <p>Scan To Donate</p>
 <p>Via PayPal</p>
-<p>St. Colman’s Shinn Saturday: 6.00pm St. Joseph’s Sheeptown Wednesday: 7.30pm Sunday: 10.30am <a href="https://www.newrycathedralparish.org" target="_blank" rel="noopener noreferrer">www.newrycathedralparish.org</a> NOURISHED BY WORD AND SACRAMENT WE SEEK TO BECOME CHRIST FOR EACH OTHER. Newry <a href="https://www.newrycathedralparish.org" target="_blank" rel="noopener noreferrer">https://www.newrycathedralparish.org</a></p>
-<hr>
-<p class="page-label">Page 5</p>
-<p>Congregation stands Entrance Hymn or Entrance Antiphon Cf.</p>
-<p>Ps 24:1-3 All: To you, I lift up my soul, Omy God.</p>
-<p>In you, I have trusted; let me not be put to shame.</p>
-<p>Nor let my enemies exult over me; and let none who hope in you be put to shame.</p>
-<p>Priest: In the name of the Father, and of the Son, and of the Holy Spirit.</p>
-<p>All: Amen Priest: Grace to you and peace from God our Father and the Lord Jesus Christ. All: And with your spirit.</p>
-<p>Priest: Brothers and sisters, let us acknowledge our sins, and so prepare ourselves to celebrate the sacred mysteries.</p>
-<p>All: I confess to almighty God and to you, my brothers and sisters, that I have greatly sinned, in my thoughts and in my words, in what I have done and in what I have failed to do, Striking your breast as you say: through my fault, through my fault, through my most grievous fault; therefore I ask blessed Mary ever-Virgin, all the Angels and Saints, and you, my brothers and sisters, to pray for me to the Lord our God.</p>
-<p>Priest: May almighty God have mercy on us, forgive us our sins, and bring us to everlasting life.</p>
-<p>All: Amen Lord, have mercy. Lord, have mercy.</p>
-<p>Christ, have mercy. Christ, have mercy. Lord, have mercy.</p>
-<p>Lord, have mercy. Priest: Let us pray. Pause for silent prayer Priest: Grant your faithful, we pray, almighty God, the resolve to run forth to meet your Christ with righteous deeds at his coming, so that, gathered at his right hand, they may be worthy to possess the heavenly Kingdom.</p>
-<p>Through our Lord Jesus Christ, your Son, who lives and reigns with you in the unity of the Holy Spirit, one God, for ever and ever.</p>
-<p>All: Amen. Congregation Sits A reading from the prophet Isaiah 63:16-17; 64:1. 3-8 You, Lord, yourself are our Father, Priest: Almighty ever-living God, Our Redeemer is your ancient name.</p>
-<p>Why, Lord, leave us to stray from your ways and harden our hearts against fearing you?</p>
-<p>Return, for the sake of your servants, the tribes of your inheritance.</p>
-<p>Oh, that you would tear the heavens open and come down-at your Presence the mountains would melt.</p>
-<p>No ear has heard, no eye has seen any god but you act like this for those who trust him.</p>
-<p>You guide those who act with integrity and keep your ways in mind.</p>
-<p>You were angry when we were sinners; we had long been rebels against you.</p>
-<p>We were all like men unclean, all that integrity of ours like filthy clothing.</p>
-<p>We have all withered like leaves and our sins blew us away like the wind.</p>
-<p>No one invoked your name or roused himself to catch hold of you.</p>
-<p>For you hid your face from us and gave us up to the power of our sins.</p>
-<p>And yet, Lord, you are our Father; we the clay, you the potter, we are all the work of your hand.</p>
-<p>The word of the Lord All: Thanks be to God. (R) God of hosts, bring us back; let your face shine on us and we shall be saved. 1. Oshepherd of Israel, hear us, shine forth from your cherubim throne.</p>
-<p>O Lord, rouse up your might, O Lord, come to our help. (R) 2. God of hosts, turn again, we implore, look down from heaven and see.</p>
-<p>Visit this vine and protect it, the vine your right hand has planted. (R) 3. May your hand be on the man you have chosen, the man you have given your strength.</p>
-<p>And we shall never forsake you again: give us life that we may call upon your name. (R) A reading from the first letter of St Paul to the Corinthians 1:3-9 May God our Father and the Lord Jesus Christ send you grace and peace.</p>
-<p>I never stop thanking God for all the graces you have received through Jesus Christ. I thank him that you have been enriched in so many ways, especially in your teachers and preachers; the witness to Christ has indeed been strong among you so that you will not be without any of the gifts of the Spirit while you are waiting for our Lord Jesus Christ to be revealed; and he will keep you steady and without blame until the last day, the day of our Lord Jesus Christ, because God by calling you has joined you to his Son, Jesus Christ; and God is faithful.</p>
-<p>The word of the Lord. All: Thanks be to God.</p>
-<p>Congregation stands</p>
-<p>THE FIRST SUNDAY OF ADVENT</p>
-<p>INTRODUCTORY RITES</p>
-<p>GREETING</p>
-<p>PENITENTIAL ACT</p>
-<p>THE LITURGY OF THE WORD</p>
-<p>FIRST READING</p>
-<p>RESPONSORIAL PSALM Ps 79:2-3. 15-16. 18-19. R v.4</p>
-<p>SECOND READING</p>
-<p>THE COLLECT</p>
-<hr>
-<p class="page-label">Page 6</p>
-<p>ACCLAMATION</p>
-<p>Ps 84:8 All: Alleluia, alleluia! Let us see, O Lord, your mercy and give us your saving help.</p>
-<p>Alleluia! Priest: The Lord be with you. All: And with your spirit.</p>
-<p>Priest: A reading from the holy Gospel according to Mark 13:33-37 All: Glory to you, O Lord.</p>
-<p>Jesus said to his disciples: ‘Be on your guard, stay awake, because you never know when the time will come.</p>
-<p>It is like a man travelling abroad: he has gone from home, and left his servants in charge, each with his own task; and he has told the doorkeeper to stay awake.</p>
-<p>So stay awake, because you do not know when the master of the house is coming, evening, midnight, cockcrow, dawn; if he comes unexpectedly, he must not find you asleep.</p>
-<p>And what I say to you I say to all: Stay awake!</p>
-<p>The Gospel of the Lord. All: Praise to you Lord Jesus Christ. Congregation sits Congregation stand All: I believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible.</p>
-<p>I believe in one Lord Jesus Christ, the Only Begotten Son of God, born of the Father before all ages.</p>
-<p>God from God, Light from Light, true God from true God, begotten, not made, consubstantial with the Father; through him all things were made For us men and for our salvation he came down from heaven, (bow your head up to the words ‘and became man’) and by the Holy Spirit was incarnate of the Virgin Mary, and became man.</p>
-<p>For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures.</p>
-<p>He ascended into heaven and is seated at the right hand of the Father.</p>
-<p>He will come again in glory to judge the living and the dead and his kingdom will have no end.</p>
-<p>I believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father and the Son, who with the Father and the Son is adored and glorified, who has spoken through the prophets.</p>
-<p>I believe in one, holy, catholic and apostolic Church.</p>
-<p>I confess one Baptism for the forgiveness of sins and I look forward to the resurrection of the dead and the life of the world to come.</p>
-<p>Amen. Congregation sits Offertory Procession The gifts of bread and wine which will become the Lord’s body and blood are brought to the altar.</p>
-<p>The celebrant raises the host on the paten saying: Priest: Blessed are you, Lord God of all creation, for through your goodness we have received the bread we offer you: fruit of the earth and work of human hands, it will become for us the bread of life.</p>
-<p>All: Blessed be God for ever. The celebrant pours wine and a little water into the chalice, saying quietly: Priest: By the mystery of this water and wine may we come to share in the divinity of Christ who humbled himself to share in our humanity.</p>
-<p>The celebrant then raises the chalice above the altar and says: Blessed are you, Lord God of all creation, for through your goodness we have received the wine we offer you: fruit of the vine and work of human hands, it will become our spiritual drink.</p>
-<p>All: Blessed be God for ever. Bowing, the celebrant says quietly: Priest: With humble spirit and contrite heart may we be accepted by you, O Lord, and may our sacrifice in your sight this day be pleasing to you, Lord God.</p>
-<p>Then the celebrant washes his hands, saying quietly: Wash me, O Lord, from my iniquity and cleanse me from my sin.</p>
-<p>Pray, brothers and sisters, that my sacrifice and yours may be acceptable to God, the almighty Father.</p>
-<p>All: May the Lord accept the sacrifice at your hands for the praise and glory of his name, for our good and the good of all his holy Church.</p>
-<p>Priest: Accept, we pray, O Lord, these offerings we make, gathered from among your gifts to us, and may what you grant us to celebrate devoutly here below gain for us the prize of eternal redemption.</p>
-<p>Through Christ our Lord. All: Amen Congregation stands</p>
-<p>HOMILY</p>
-<p>PRAYER OF THE FAITHFUL</p>
-<p>THE LITURGY OF THE EUCHARIST</p>
-<p>PRAYER OVER THE OFFERINGS</p>
-<p>GOSPEL</p>
-<p>THE FIRST SUNDAY OF ADVENT</p>
-<p>THE CREED</p>
-<hr>
-<p class="page-label">Page 7</p>
-<p>Priest: The Lord be with you. All: And with your spirit.</p>
-<p>Priest: Lift up your hearts. All: We lift them up to the Lord.</p>
-<p>Priest: Let us give thanks to the Lord our God.</p>
-<p>All: It is right and just. PREFACE (Advent I) Priest: It is truly right and just, our duty and our salvation, always and everywhere to give you thanks, Lord, holy Father, almighty and eternal God, through Christ our Lord.</p>
-<p>For he assumed at his first coming the lowliness of human flesh, and so fulfilled the design you formed and opened for us the way to eternal salvation, that, when he comes again in glory and majesty and all is at last made manifest, we who watch for that day may inherit the great promise in which now we dare to hope.</p>
-<p>And so, with Angels and Archangels, with Thrones and Dominions, and with all the hosts and Powers of heaven, we sing the hymn of your glory, as without end we acclaim:</p>
-<p>ACCLAMATION</p>
-<p>All: Holy, Holy, Holy Lord God of hosts.</p>
-<p>Heaven and earth are full of your glory.</p>
-<p>Hosanna in the highest. Blessed is he who comes in the name of the Lord.</p>
-<p>Hosanna in the highest. Congregation kneels Priest: You are indeed Holy, O Lord, and all you have created rightly gives you praise, for through your Son our Lord Jesus Christ, by the power and working of the Holy Spirit, you give life to all things and make them holy, and you never cease to gather a people to yourself, so that from the rising of the sun to its setting a pure sacrifice may be offered to your name.</p>
-<p>Therefore, O Lord, we humbly implore you: by the same Spirit graciously make holy these gifts we have brought to you for consecration, that they may become the Body and + Blood of your Son our Lord Jesus Christ, at whose command we celebrate these mysteries.</p>
-<p>For on the night he was betrayed he himself took bread, and, giving you thanks, he said the blessing, broke the bread and gave it to his disciples, saying: TAKE THIS, ALL OF YOU, AND EAT OF IT, FOR THIS IS MY BODY WHICH WILL BE GIVEN UP FOR YOU. In a similar way, when supper was ended, he took the chalice and, giving you thanks, he said the blessing, and gave the chalice to his disciples, saying: TAKE THIS, ALL OF YOU, AND DRINK FROM IT, FOR THIS IS THE CHALICE OF MY BLOOD, THE BLOOD OF THE NEW AND ETERNAL COVENANT, WHICH WILL BE POURED OUT FOR YOU AND FOR MANY FOR THE FORGIVENESS OF SINS. DO THIS IN MEMORY OF ME. Priest: The mystery of faith.</p>
-<p>All: Save us, Saviour of the world, for by your Cross and Resurrection you have set us free.</p>
-<p>Priest: Therefore, O Lord, as we celebrate the memorial of the saving Passion of your Son, his wondrous Resurrection and Ascension into heaven, and as we look forward to his second coming, we offer you in thanksgiving this holy and living sacrifice.</p>
-<p>Look, we pray, upon the oblation of your Church and, recognising the sacrificial Victim by whose death you willed to reconcile us to yourself, grant that we, who are nourished by the Body and Blood of your Son and filled with his Holy Spirit, may become one body, one spirit in Christ. May he make of us an eternal offering to you, so that we may obtain an inheritance with your elect, especially with the most Blessed Virgin Mary, Mother of God, with blessed Joseph, her spouse, with your blessed Apostles and glorious Martyrs with Saint Patrick and with all the Saints, on whose constant intercession in your presence we rely for unfailing help.</p>
-<p>May this Sacrifice of our reconciliation, we pray, O Lord, advance the peace and salvation of all the world.</p>
-<p>Be pleased to confirm in faith and charity your pilgrim Church on earth, with your servant Leo our Pope and Nour Bishop, the Order of Bishops, all the clergy, and the entire people you have gained for your own.</p>
-<p>Listen graciously to the prayers of this family, whom you have summoned before you: in your compassion, Omerciful Father, gather to yourself all your children scattered throughout the world.</p>
-<p>To our departed brothers and sisters and to all who were pleasing to you at their passing from this life, give kind admittance to your kingdom.</p>
-<p>There we hope to enjoy for ever the fullness of your glory through Christ our Lord, through whom you bestow on the world all that is good.</p>
-<p>Priest: Through him, and with him, and in him, O God, almighty Father, in the unity of the Holy Spirit, all glory and honour is yours, for ever and ever.</p>
-<p>All: Amen. Congregation stands</p>
-<p>EUCHARISTIC PRAYER III</p>
-<p>THE FIRST SUNDAY OF ADVENT</p>
+<p>St.</p>
+<p>Colman·s</p>
+<p>Shinn</p>
+<p>Saturday:</p>
+<p>6.00pm</p>
+<p>St.</p>
+<p>Joseph·s</p>
+<p>Sheeptown</p>
+<p>Wednesday:</p>
+<p>7.30pm</p>
+<p>Sunday:</p>
+<p>10.30am</p>
+<p>NOURISHED</p>
+<p>BY WORD</p>
+<p>AND</p>
+<p>SACRAMENT</p>
+<p>WE SEEK</p>
+<p>TO BECOME</p>
+<p>CHRIST</p>
+<p>FOR</p>
+<p>EACH</p>
+<p>OTHER.</p>
+<p>Newry</p>
 <hr>
 <p class="page-label">Page 8</p>
-<p>Priest: May the Body of Christ keep me safe for eternal life.</p>
-<p>Priest: May the Blood of Christ keep me safe for eternal life.</p>
-<p>All: The Lord will bestow his bounty, and our earth shall yield its increase.</p>
-<p>Purifying the chalice the celebrant says quietly: What has passed our lips as food, O Lord, may we possess in purity of heart, that what has been given to us in time may be our healing for eternity.</p>
-<p>Congregation kneels Priest: Let us pray.</p>
-<p>May these mysteries, O Lord, in which we have participated, profit us, we pray, for even now, as we walk amid passing things, you teach us by them to love the things of heaven and hold fast to what endures.</p>
-<p>Through Christ our Lord. All: Amen Priest: The Lord be with you.</p>
-<p>All: And with your spirit. Priest: May the almighty and merciful God, by whose grace you have placed your faith in the First Coming of his Only Begotten Son and yearn for his coming again sanctify you by the radiance of Christ’s Advent and enrich you with his blessing.</p>
-<p>All: Amen Priest: As you run the race of this present life, may he make you firm in faith, joyful in hope and active in charity.</p>
-<p>All: Amen Priest: So that you, rejoicing now with devotion at our Redeemer’s coming in the flesh, you may be endowed with the rich reward of eternal life when he comes again in majesty.</p>
-<p>All: Amen Priest: And may the blessing of almighty God, the Father, and the Son, + and the Holy Spirit, come down on you and remain with you for ever.</p>
-<p>All: Amen Then the celebrant, with hands joined and facing the people, says: Priest: Go in peace.</p>
-<p>All: Thanks be to God. Imprimatur nihil obstat: + Most Rev. Alan McGuckian, SJ, Bishop of Down and Connor.</p>
-<p>Excerpts from the English translation of The Roman Missal 2010, International Committee on English in the Liturgy Corporation.</p>
-<p>All rights reserved. Jerusalem Bible version of the scriptures copyright: Darton, Longman &amp; Todd Ltd and Doubleday &amp; Co. Inc.</p>
-<p>Responsorial Psalms are copyright The Grail and/or Geoffrey Chapman Ltd.</p>
-<p>Created and published by Tara Lees, 1 Lille Park, Belfast, BT10 0LR. <a href="tel:+442890302817" style="color:#1d4ed8;font-weight:600;">02890302817</a> . <a href="mailto:tarabooklet@gmail.com" target="_blank" rel="noopener noreferrer">tarabooklet@gmail.com</a>.</p>
-<p>Priest: At the Saviour’s command and formed by divine teaching, we dare to say: All: Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done on earth as it is in heaven.</p>
-<p>Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil.</p>
-<p>Priest: Deliver us, Lord, we pray, from every evil, graciously grant peace in our days, that, by the help of your mercy, we may be always free from sin and safe from all distress, as we await the blessed hope and the coming of our Saviour, Jesus Christ. All: For the kingdom, the power and the glory are yours now and for ever.</p>
-<p>Priest: Lord Jesus Christ, who said to your Apostles: Peace I leave you, my peace I give you, look not on our sins, but on the faith of your Church, and graciously grant her peace and unity in accordance with your will.</p>
-<p>Who live and reign for ever and ever. All: Amen.</p>
-<p>Priest: The peace of the Lord be with you always.</p>
-<p>All: And with your spirit. Priest: May this mingling of the Body and Blood of our Lord Jesus Christ bring eternal life to us who receive it.</p>
-<p>All: Lamb of God, you take away the sins of the world, have mercy on us.</p>
-<p>Lamb of God, you take away the sins of the world, have mercy on us.</p>
-<p>Lamb of God, you take away the sins of the world, grant us peace.</p>
-<p>Congregation kneels The celebrant says quietly: Lord Jesus Christ, Son of the living God, who, by the will of the Father and the work of the Holy Spirit, through your Death gave life to the world, free me by this, your most holy Body and Blood, from all my sins and from every evil; keep me always faithful to your commandments, and never let me be parted from you.</p>
-<p>Priest: Behold the Lamb of God, behold him who takes away the sins of the world.</p>
-<p>Blessed are those called to the supper of the Lamb.</p>
-<p>All: Lord, I am not worthy that you should enter under my roof, but only say the word and my soul shall be healed.</p>
-<p>THE TWENTY-NINTH SUNDAY IN ORDINARY TIME - WORLD MISSION SUNDAY</p>
-<p>THE COMMUNION RITE</p>
-<p>INVITATION TO HOLY COMMUNION</p>
-<p>COMMUNION ANTIPHON Ps 84:13</p>
-<p>PRAYER AFTER COMMUNION</p>
-<p>THE FIRST SUNDAY OF ADVENT</p>
-<p>THE CONCLUDING RITES</p>
+<p>SEAPATRICK</p>
+<p>PARISH:</p>
+<p>Sunday</p>
+<p>17th</p>
+<p>May</p>
+<p>2015</p>
+<p>PARISHES</p>
+<p>OF</p>
+<p>NEWRY</p>
+<p>AND</p>
+<p>SAVAL:</p>
+<p>Sunday</p>
+<p>6th</p>
+<p>December</p>
+<p>2026</p>
+<p>MESSAGE</p>
+<p>FROM</p>
+<p>THE</p>
+<p>ADMINISTRATOR</p>
+<p>Two</p>
+<p>·gures</p>
+<p>who</p>
+<p>stand</p>
+<p>out</p>
+<p>in</p>
+<p>the</p>
+<p>Advent</p>
+<p>liturgy</p>
+<p>are</p>
+<p>Mary</p>
+<p>and</p>
+<p>John</p>
+<p>the</p>
+<p>Baptist.</p>
+<p>In their</p>
+<p>di·erent</p>
+<p>ways</p>
+<p>they</p>
+<p>personify</p>
+<p>Advent</p>
+<p>and</p>
+<p>attitude</p>
+<p>to</p>
+<p>which</p>
+<p>Advent</p>
+<p>calls</p>
+<p>us.</p>
+<p>John</p>
+<p>presents</p>
+<p>a rugged,</p>
+<p>perhaps</p>
+<p>even</p>
+<p>a jarring</p>
+<p>side</p>
+<p>to</p>
+<p>Advent.</p>
+<p>John</p>
+<p>is the</p>
+<p>eschatological</p>
+<p>prophet</p>
+<p>preaching</p>
+<p>the</p>
+<p>coming</p>
+<p>of</p>
+<p>God</p>
+<p>in</p>
+<p>judgement</p>
+<p>and</p>
+<p>calling</p>
+<p>us to</p>
+<p>repentance</p>
+<p>for</p>
+<p>our</p>
+<p>sins.</p>
+<p>He</p>
+<p>is the</p>
+<p>man</p>
+<p>of</p>
+<p>the</p>
+<p>desert,</p>
+<p>dressed</p>
+<p>in</p>
+<p>rough</p>
+<p>clothing</p>
+<p>and</p>
+<p>feeding</p>
+<p>on</p>
+<p>what</p>
+<p>the</p>
+<p>desert</p>
+<p>provides.</p>
+<p>On</p>
+<p>·rst</p>
+<p>consideration</p>
+<p>the</p>
+<p>desert</p>
+<p>doesn·t</p>
+<p>seem</p>
+<p>a likely</p>
+<p>place</p>
+<p>for</p>
+<p>hope.</p>
+<p>It is barren</p>
+<p>and</p>
+<p>empty;</p>
+<p>uninhabited</p>
+<p>because</p>
+<p>it</p>
+<p>is largely</p>
+<p>uninhabitable.</p>
+<p>Yet,</p>
+<p>it is precisely</p>
+<p>this</p>
+<p>barrenness</p>
+<p>and</p>
+<p>emptiness</p>
+<p>that</p>
+<p>are</p>
+<p>the</p>
+<p>foundation</p>
+<p>for</p>
+<p>hope.</p>
+<p>Hope</p>
+<p>has</p>
+<p>to</p>
+<p>do</p>
+<p>with</p>
+<p>the</p>
+<p>future.</p>
+<p>When</p>
+<p>I re·ect</p>
+<p>on</p>
+<p>what</p>
+<p>I consider</p>
+<p>the</p>
+<p>future,</p>
+<p>I discover</p>
+<p>that</p>
+<p>often</p>
+<p>what</p>
+<p>I consider</p>
+<p>my</p>
+<p>future</p>
+<p>is simply</p>
+<p>a</p>
+<p>rearranged</p>
+<p>present.</p>
+<p>I eliminate</p>
+<p>what</p>
+<p>I don·t</p>
+<p>like,</p>
+<p>add</p>
+<p>some</p>
+<p>things</p>
+<p>that</p>
+<p>I want,</p>
+<p>and</p>
+<p>call</p>
+<p>it a future.</p>
+<p>For</p>
+<p>all</p>
+<p>practical</p>
+<p>purposes</p>
+<p>there</p>
+<p>isn·t</p>
+<p>in</p>
+<p>the</p>
+<p>desert</p>
+<p>to</p>
+<p>rearrange.</p>
+<p>The</p>
+<p>desert</p>
+<p>calls</p>
+<p>us to</p>
+<p>look</p>
+<p>beyond</p>
+<p>our</p>
+<p>present</p>
+<p>resources</p>
+<p>to</p>
+<p>a true</p>
+<p>future,</p>
+<p>God·s</p>
+<p>future</p>
+<p>that</p>
+<p>doesn·t</p>
+<p>yet</p>
+<p>exist</p>
+<p>anything</p>
+<p>to</p>
+<p>rearrange</p>
+<p>in</p>
+<p>my</p>
+<p>imagination.</p>
+<p>The</p>
+<p>desert</p>
+<p>calls</p>
+<p>to</p>
+<p>hope</p>
+<p>for</p>
+<p>what</p>
+<p>is truly</p>
+<p>new.</p>
+<p>True,</p>
+<p>we</p>
+<p>do</p>
+<p>not</p>
+<p>live</p>
+<p>in</p>
+<p>a desert;</p>
+<p>although</p>
+<p>there</p>
+<p>is much</p>
+<p>about</p>
+<p>the</p>
+<p>winter</p>
+<p>landscape</p>
+<p>that</p>
+<p>reminds</p>
+<p>me</p>
+<p>of</p>
+<p>the</p>
+<p>desert.</p>
+<p>Each</p>
+<p>year</p>
+<p>Advent</p>
+<p>calls</p>
+<p>us to</p>
+<p>enter</p>
+<p>into</p>
+<p>our</p>
+<p>inner</p>
+<p>deserts.</p>
+<p>We</p>
+<p>are</p>
+<p>called</p>
+<p>to</p>
+<p>leave</p>
+<p>behind</p>
+<p>what</p>
+<p>is familiar</p>
+<p>and</p>
+<p>comfortable</p>
+<p>and</p>
+<p>acknowledge</p>
+<p>the</p>
+<p>poverty</p>
+<p>of</p>
+<p>our</p>
+<p>own</p>
+<p>resources</p>
+<p>and</p>
+<p>wait</p>
+<p>in</p>
+<p>hopeful</p>
+<p>expectation</p>
+<p>for</p>
+<p>the</p>
+<p>coming</p>
+<p>God·s</p>
+<p>future.</p>
+<p>Jesus</p>
+<p>Christ</p>
+<p>brings</p>
+<p>God·s</p>
+<p>future!</p>
+<p>Too</p>
+<p>frequently</p>
+<p>our</p>
+<p>familiar</p>
+<p>routines</p>
+<p>prevent</p>
+<p>us from</p>
+<p>recognising</p>
+<p>Him,</p>
+<p>or</p>
+<p>our</p>
+<p>impatience</p>
+<p>calls</p>
+<p>us to</p>
+<p>more</p>
+<p>immediate</p>
+<p>interests.</p>
+<p>Fortunately,</p>
+<p>God</p>
+<p>is more</p>
+<p>patient</p>
+<p>with</p>
+<p>us than</p>
+<p>we</p>
+<p>are</p>
+<p>with</p>
+<p>Him.</p>
+<p>Once</p>
+<p>again,</p>
+<p>John</p>
+<p>the</p>
+<p>Baptist</p>
+<p>calls</p>
+<p>us to</p>
+<p>repentance;</p>
+<p>to</p>
+<p>look</p>
+<p>within</p>
+<p>ourselves</p>
+<p>and</p>
+<p>to</p>
+<p>prepare</p>
+<p>a place</p>
+<p>in</p>
+<p>our</p>
+<p>hearts</p>
+<p>for</p>
+<p>the</p>
+<p>coming</p>
+<p>of</p>
+<p>Christ.</p>
+<p>Let</p>
+<p>us answer</p>
+<p>this</p>
+<p>call</p>
+<p>with</p>
+<p>gratitude</p>
+<p>and</p>
+<p>hope.</p>
+<p>Canon</p>
+<p>Francis</p>
+<p>Brown</p>
+<p>Newry</p>
+<p>Parish</p>
+<p>Draw</p>
+<p>The</p>
+<p>Parish</p>
+<p>Draw</p>
+<p>had</p>
+<p>a great</p>
+<p>success</p>
+<p>this</p>
+<p>year</p>
+<p>and</p>
+<p>is helping</p>
+<p>to</p>
+<p>reduce</p>
+<p>our</p>
+<p>parish</p>
+<p>debt.</p>
+<p>Our</p>
+<p>sincere</p>
+<p>thanks</p>
+<p>to</p>
+<p>the</p>
+<p>team</p>
+<p>of</p>
+<p>·ve</p>
+<p>who</p>
+<p>did</p>
+<p>the</p>
+<p>work</p>
+<p>this</p>
+<p>year</p>
+<p>in</p>
+<p>setting</p>
+<p>up</p>
+<p>the</p>
+<p>draw</p>
+<p>and</p>
+<p>ensuring</p>
+<p>that</p>
+<p>the</p>
+<p>draw</p>
+<p>took</p>
+<p>place</p>
+<p>each</p>
+<p>month.</p>
+<p>The</p>
+<p>plan</p>
+<p>is to</p>
+<p>continue</p>
+<p>the</p>
+<p>draw</p>
+<p>next</p>
+<p>year.</p>
+<p>I ask</p>
+<p>all</p>
+<p>parishioners</p>
+<p>to</p>
+<p>consider</p>
+<p>joining</p>
+<p>the</p>
+<p>draw,</p>
+<p>because</p>
+<p>if you</p>
+<p>are</p>
+<p>not</p>
+<p>in</p>
+<p>you</p>
+<p>can·t</p>
+<p>win.</p>
+<p>You</p>
+<p>are</p>
+<p>also</p>
+<p>making</p>
+<p>a positive</p>
+<p>e·ort</p>
+<p>in</p>
+<p>reducing</p>
+<p>our</p>
+<p>debt</p>
+<p>of</p>
+<p>£1.3million</p>
+<p>by</p>
+<p>contributing</p>
+<p>£10.00</p>
+<p>each</p>
+<p>month.</p>
+<p>Everyone·s</p>
+<p>support</p>
+<p>is</p>
+<p>needed</p>
+<p>so please</p>
+<p>consider</p>
+<p>joining</p>
+<p>up.</p>
+<p>You</p>
+<p>may</p>
+<p>do</p>
+<p>so by</p>
+<p>coming</p>
+<p>to</p>
+<p>the</p>
+<p>Parish</p>
+<p>O·ce.</p>
+<p>If all</p>
+<p>parishioners</p>
+<p>would</p>
+<p>join</p>
+<p>up,</p>
+<p>we</p>
+<p>could</p>
+<p>reduce</p>
+<p>the</p>
+<p>debt</p>
+<p>considerably</p>
+<p>in</p>
+<p>2027.</p>
+<p>The</p>
+<p>·rst</p>
+<p>draw</p>
+<p>will</p>
+<p>take</p>
+<p>place</p>
+<p>on</p>
+<p>4th</p>
+<p>January</p>
+<p>2027.</p>
+<p>New</p>
+<p>Year</p>
+<p>Bonus</p>
+<p>Draw</p>
+<p>Sign</p>
+<p>up</p>
+<p>in</p>
+<p>time</p>
+<p>for</p>
+<p>the</p>
+<p>·rst</p>
+<p>draw</p>
+<p>on</p>
+<p>4th</p>
+<p>January</p>
+<p>2027</p>
+<p>and</p>
+<p>you·ll</p>
+<p>also</p>
+<p>be</p>
+<p>entered</p>
+<p>into</p>
+<p>a special</p>
+<p>draw</p>
+<p>to</p>
+<p>win</p>
+<p>one</p>
+<p>of</p>
+<p>three</p>
+<p>additional</p>
+<p>£150</p>
+<p>cash</p>
+<p>prizes.</p>
+<p>Start</p>
+<p>your</p>
+<p>New</p>
+<p>years</p>
+<p>with</p>
+<p>a</p>
+<p>cash</p>
+<p>windfall.</p>
+<p>RECENTLY</p>
+<p>BAPTISED</p>
+<p>Cassiodeia</p>
+<p>Phyllis</p>
+<p>Patterson,</p>
+<p>2St. Clare·s</p>
+<p>Avenue</p>
+<p>Athena</p>
+<p>Dawn</p>
+<p>Patterson,</p>
+<p>2St. Clare·s</p>
+<p>Avenue</p>
+<p>Grace</p>
+<p>Rosaleen</p>
+<p>Turley,</p>
+<p>69</p>
+<p>Mourneview</p>
+<p>Park</p>
+<p>Ella</p>
+<p>Grace</p>
+<p>McParland,</p>
+<p>25</p>
+<p>Forest</p>
+<p>Hills</p>
+<p>Dromore</p>
+<p>Diocesan</p>
+<p>Lourdes</p>
+<p>Pilgrimage</p>
+<p>24th</p>
+<p>May</p>
+<p>29th</p>
+<p>May</p>
+<p>2027</p>
+<p>Price</p>
+<p>£930</p>
+<p>Includes</p>
+<p>Full</p>
+<p>Board,</p>
+<p>Transfers</p>
+<p>&amp; Insurance</p>
+<p>(Up</p>
+<p>to</p>
+<p>85yrs)</p>
+<p>An</p>
+<p>information</p>
+<p>evening</p>
+<p>will</p>
+<p>be</p>
+<p>held</p>
+<p>on</p>
+<p>Wednesday</p>
+<p>20th</p>
+<p>January</p>
+<p>2027</p>
+<p>7:30pm</p>
+<p>in</p>
+<p>Newry</p>
+<p>Parish</p>
+<p>Centre.</p>
+<p>The</p>
+<p>meeting</p>
+<p>is</p>
+<p>for</p>
+<p>everyone</p>
+<p>interested</p>
+<p>in</p>
+<p>joining</p>
+<p>the</p>
+<p>pilgrimage,</p>
+<p>especially</p>
+<p>those</p>
+<p>who</p>
+<p>may</p>
+<p>require</p>
+<p>any</p>
+<p>type</p>
+<p>of</p>
+<p>assistance.</p>
+<p>Nurse</p>
+<p>/Doctor</p>
+<p>will</p>
+<p>be</p>
+<p>available</p>
+<p>at</p>
+<p>the</p>
+<p>meeting</p>
+<p>to</p>
+<p>answer</p>
+<p>any</p>
+<p>questions.</p>
+<p>Booking</p>
+<p>forms</p>
+<p>will</p>
+<p>be</p>
+<p>available</p>
+<p>on</p>
+<p>the</p>
+<p>evening.</p>
+<p>Should</p>
+<p>anyone</p>
+<p>wishing</p>
+<p>to</p>
+<p>put</p>
+<p>their</p>
+<p>name</p>
+<p>forward</p>
+<p>for</p>
+<p>consideration</p>
+<p>to</p>
+<p>travel</p>
+<p>to</p>
+<p>Lourdes</p>
+<p>as an</p>
+<p>assisted</p>
+<p>pilgrim</p>
+<p>please</p>
+<h3 class="b-head">contact</h3>
+<p>Phil:</p>
+<p>07803</p>
+<p>264298</p>
+<p>Carmel:</p>
+<p>07720</p>
+<p>291112</p>
+<p>or</p>
+<p>Philip</p>
+<p><a href="tel:+3537803019179" style="color:#1d4ed8;font-weight:600;">07803019179</a></p>
+<p>Saval</p>
+<p>Parish</p>
+<h3 class="b-head">Contact</h3>
+<p>Brendan</p>
+<p>Heaney</p>
+<p><a href="tel:+3537881818433" style="color:#1d4ed8;font-weight:600;">07881818433</a>.</p>
+<p>Newry</p>
+<p>Parish</p>
+<p>Carol</p>
+<p>Service</p>
+<p>Newry</p>
+<p>Parish</p>
+<p>Carol</p>
+<p>Service</p>
+<p>will</p>
+<p>take</p>
+<p>place</p>
+<p>on</p>
+<p>the</p>
+<p>4th</p>
+<p>Sunday</p>
+<p>of</p>
+<p>Advent,</p>
+<p>the</p>
+<p>20th</p>
+<p>December</p>
+<p>at</p>
+<p>7.30pm</p>
+<p>in</p>
+<p>the</p>
+<p>Cathedral.</p>
+<p>Please</p>
+<p>come</p>
+<p>and</p>
+<p>let</p>
+<p>this</p>
+<p>be</p>
+<p>the</p>
+<p>beginning</p>
+<p>of</p>
+<p>your</p>
+<p>celebrations.</p>
+<p>PIPS</p>
+<p>Hope</p>
+<p>&amp; Support,</p>
+<p>Christmas</p>
+<p>Service</p>
+<p>of</p>
+<p>Remembrance,</p>
+<p>Hope</p>
+<p>&amp; Healing</p>
+<p>for</p>
+<p>Families</p>
+<p>and</p>
+<p>Friends</p>
+<p>Bereaved</p>
+<p>by</p>
+<p>Suicide</p>
+<p>Every</p>
+<p>year</p>
+<p>since</p>
+<p>2003,</p>
+<p>PIPS</p>
+<p>Hope</p>
+<p>&amp; Support</p>
+<p>welcomes</p>
+<p>families</p>
+<p>and friends</p>
+<p>bereaved</p>
+<p>by suicide</p>
+<p>to an</p>
+<p>Interdenominational</p>
+<p>Christmas</p>
+<p>Service</p>
+<p>of Remembrance,</p>
+<p>Hope</p>
+<p>&amp; Healing.</p>
+<p>It creates</p>
+<p>a tender</p>
+<p>and peaceful</p>
+<p>space</p>
+<p>to</p>
+<p>honour</p>
+<p>those</p>
+<p>we·ve</p>
+<p>lost, with moments</p>
+<p>of comfort</p>
+<p>through</p>
+<p>reflections,</p>
+<p>poems,</p>
+<p>beautiful</p>
+<p>music</p>
+<p>and singing,</p>
+<p>a candlelight</p>
+<p>procession</p>
+<p>and the Memory</p>
+<p>Tree.</p>
+<p>This year, the service</p>
+<p>will be held in the Church</p>
+<p>of the</p>
+<p>Assumption,</p>
+<p>(Dromalane</p>
+<p>Chapel)</p>
+<p>Newry,</p>
+<p>on Sunday</p>
+<p>13th</p>
+<p>December</p>
+<p>at 4. 00pm. The</p>
+<p>Christmas</p>
+<p>Service</p>
+<p>provides</p>
+<p>a</p>
+<p>peaceful</p>
+<p>moment</p>
+<p>for personal</p>
+<p>reflection</p>
+<p>and remembrance.</p>
+<p>As</p>
+<p>in previous</p>
+<p>years,</p>
+<p>Memorial</p>
+<p>Candles</p>
+<p>will be lit and Memorial</p>
+<p>Cards</p>
+<p>added</p>
+<p>to the Memory</p>
+<p>Tree. As in previous</p>
+<p>years</p>
+<p>following</p>
+<p>the service,</p>
+<p>the Memory</p>
+<p>Tree will then</p>
+<p>be placed</p>
+<p>in Newry</p>
+<p>Cathedral</p>
+<p>throughout</p>
+<p>the Christmas</p>
+<p>period</p>
+<p>for anyone</p>
+<p>who</p>
+<p>wishes</p>
+<p>to visit or add their</p>
+<p>own memorabilia.</p>
+<p>It will remain</p>
+<p>there</p>
+<p>until 6th January</p>
+<p>2026.</p>
+<p>We hope</p>
+<p>that this year·s</p>
+<p>Christmas</p>
+<p>Service</p>
+<p>brings</p>
+<p>comfort</p>
+<p>and peace</p>
+<p>to all who need</p>
+<p>it.&quot;</p>
+<p>Next</p>
+<p>Family</p>
+<p>Mass</p>
+<p>is on</p>
+<p>Sunday</p>
+<p>13th</p>
+<p>December</p>
+<p>at</p>
+<p>12</p>
+<p>noon</p>
+<p>in</p>
+<p>the</p>
+<p>Cathedral.</p>
+<p>It will be led</p>
+<p>by St. Joseph·s</p>
+<p>Convent</p>
+<p>Primary</p>
+<p>School.</p>
+<p>St. Colman·s</p>
+<p>Primary</p>
+<p>School,</p>
+<p>Saval</p>
+<p>celebrates</p>
+<p>on</p>
+<p>the</p>
+<p>8th</p>
+<p>December</p>
+<p>the</p>
+<p>Silver</p>
+<p>Jubilee</p>
+<p>of</p>
+<p>its</p>
+<p>opening.</p>
+<p>Most</p>
+<p>Rev.</p>
+<p>Eamon</p>
+<p>Martin</p>
+<p>will</p>
+<p>celebrate</p>
+<p>Mass</p>
+<p>in</p>
+<p>St. Joseph·s,</p>
+<p>Sheeptown</p>
+<p>on</p>
+<p>the</p>
+<p>8th</p>
+<p>December</p>
+<p>at</p>
+<p>10.30am</p>
+<p>as a means</p>
+<p>of</p>
+<p>acknowledging</p>
+<p>the</p>
+<p>great</p>
+<p>work</p>
+<p>of</p>
+<p>the</p>
+<p>Sta·</p>
+<p>and</p>
+<p>pupils</p>
+<p>since</p>
+<p>the</p>
+<p>school</p>
+<p>opened</p>
+<p>and</p>
+<p>giving</p>
+<p>his</p>
+<p>blessing</p>
+<p>for</p>
+<p>the</p>
+<p>next</p>
+<p>25</p>
+<p>years.</p>
+<p>Prepare</p>
+<p>your</p>
+<p>heart</p>
+<p>this</p>
+<p>Advent</p>
+<p>with</p>
+<p>Newry</p>
+<p>Cathedral</p>
+<p>Shop</p>
+<p>Make</p>
+<p>this</p>
+<p>season</p>
+<p>a time</p>
+<p>of</p>
+<p>quiet</p>
+<p>prayer</p>
+<p>and</p>
+<p>meaningful</p>
+<p>re·ection</p>
+<p>for</p>
+<p>you</p>
+<p>and</p>
+<p>your</p>
+<p>family.</p>
+<p>We</p>
+<p>stock</p>
+<p>everything</p>
+<p>you</p>
+<p>need</p>
+<p>to</p>
+<p>mark</p>
+<p>each</p>
+<p>week</p>
+<p>of</p>
+<p>Advent,</p>
+<p>from</p>
+<p>candles</p>
+<p>and</p>
+<p>calendars</p>
+<p>to</p>
+<p>inspiring</p>
+<p>devotional</p>
+<p>literature.</p>
+<p>As you</p>
+<p>look</p>
+<p>ahead</p>
+<p>to</p>
+<p>celebrating</p>
+<p>the</p>
+<p>true</p>
+<p>meaning</p>
+<p>of</p>
+<p>Christmas,</p>
+<p>pop</p>
+<p>in</p>
+<p>to</p>
+<p>browse</p>
+<p>our</p>
+<p>range</p>
+<p>of</p>
+<p>thoughtful,</p>
+<p>faith-inspired</p>
+<p>items,</p>
+<p>including:</p>
+<p>Newry</p>
+<p>Cathedral</p>
+<p>Parish</p>
+<p>Christmas</p>
+<p>Mass</p>
+<p>Bouquets</p>
+<p>Beautiful</p>
+<p>Nativity</p>
+<p>sets</p>
+<p>Meaningful</p>
+<p>Christmas</p>
+<p>cards</p>
+<p>Faith-inspired</p>
+<p>gifts</p>
+<p>for</p>
+<p>your</p>
+<p>loved</p>
+<p>ones</p>
+<p>Visit</p>
+<p>us to</p>
+<p>·nd</p>
+<p>something</p>
+<p>truly</p>
+<p>special</p>
+<p>for</p>
+<p>the</p>
+<p>season.</p>
+<p>Tuesday</p>
+<p>8th</p>
+<p>December</p>
+<p>Feast</p>
+<p>of</p>
+<p>the</p>
+<p>Immaculate</p>
+<p>Conception</p>
+<p>is a Holyday</p>
+<p>of</p>
+<p>Obligation).</p>
+<p>Masses</p>
+<p>will</p>
+<p>be</p>
+<p>held</p>
+<p>at the</p>
+<p>following</p>
+<p>times:</p>
+<p>-</p>
+<p>Cathedral</p>
+<p>10.30am</p>
+<p>St. Mary·s</p>
+<p>7.30pm</p>
+<p>St. Joseph·s</p>
+<p>Sheeptown</p>
+<p>10.30am</p>
+<p>Mass</p>
+<p>will</p>
+<p>be</p>
+<p>celebrated</p>
+<p>during</p>
+<p>Advent,</p>
+<p>(Monday-Friday)</p>
+<p>in the</p>
+<p>Cathedral</p>
+<p>at 7.30am.</p>
+<p>de</p>
+<p>Paul</p>
+<p>Collection</p>
+<p>A Collection</p>
+<p>for</p>
+<p>the</p>
+<p>de</p>
+<p>Paul</p>
+<p>Society</p>
+<p>will</p>
+<p>be</p>
+<p>held</p>
+<p>on</p>
+<p>the</p>
+<p>12th</p>
+<p>&amp; 13th</p>
+<p>December</p>
+<p>after</p>
+<p>all</p>
+<p>Masses</p>
+<p>in</p>
+<p>the</p>
+<p>parish.</p>
+<p>Please</p>
+<p>give</p>
+<p>as generously</p>
+<p>as you</p>
+<p>can.</p>
+<p>Our</p>
+<p>Lady·s</p>
+<p>Grammar</p>
+<p>School</p>
+<p>OPEN</p>
+<p>NIGHT</p>
+<p>will</p>
+<p>be</p>
+<p>held</p>
+<p>on</p>
+<p>Tuesday</p>
+<p>8th</p>
+<p>December</p>
+<p>2026</p>
+<p>7.00pm-9.00pm.</p>
+<p>Principals</p>
+<p>Address</p>
+<p>will</p>
+<p>be</p>
+<p>at</p>
+<p>8.30pm</p>
+<p>in</p>
+<p>the</p>
+<p>Catherine</p>
+<p>McAuley</p>
+<p>Hall.</p>
+<p>Newry</p>
+<p>Gateway</p>
+<p>Club</p>
+<p>Annual</p>
+<p>Co·ee</p>
+<p>Morning</p>
+<p>will</p>
+<p>be</p>
+<p>held</p>
+<p>this</p>
+<p>Sunday</p>
+<p>6th</p>
+<p>December</p>
+<p>11am</p>
+<p>2pm.</p>
+<p>Refreshments</p>
+<p>&amp;</p>
+<p>entertainment</p>
+<p>provided.</p>
+<p>All</p>
+<p>welcome.</p>
 <hr>
 <p class="page-label">Page 9</p>
-<p>SEAPATRICK PARISH: Sunday 17th May 2015</p>
-<p>PARISHES OF NEWRY AND SAVAL: Sunday 29th November 2026</p>
-<p>MESSAGE FROM THE ADMINISTRATOR</p>
-<p>This weekend we begin the season of Advent, a season of hope and preparation.</p>
-<p>The readings call us to stay awake, readying our hearts for Christ’s coming both at Christmas and at the end of time.</p>
-<p>Isaiah envisions a world where all nations stream to God’s mountain, seeking peace.</p>
-<p>St. Paul urges us to ‘wake from sleep,’ living honourably as Christ’s return draws near.</p>
-<p>In the Gospel, Jesus warns of the suddenness of his coming, urging vigilance: ‘stay awake!</p>
-<p>Like the days of Noah, people were unprepared; we must be different.</p>
-<p>Advent invites us to prepare not just for Christmas but for Christ’s second coming.</p>
-<p>These readings challenge us to live with purpose, aligning our live with God’s kingdom of justice, peace and love.</p>
-<p>Advent is a wake-up call. In a world distracted by busyness, materialism, or fear, Jesus urges us to stay alert.</p>
-<p>Isaiah’s vision of peace inspires us to build God’s kingdom now through acts of compassion, forgiveness, and justice.</p>
-<p>St. Paul’s call to ‘put on Christ’ means shedding selfishness and embracing love.</p>
-<p>The Gospel’s urgency reminds us that life is floating; we don’t know the hour of Christ’s return.</p>
-<p>This Advent, let us prepare by deepening our prayer, seeking reconciliation, and serving others.</p>
-<p>Examine your heart: what keeps you from Christ?</p>
-<p>Confession, charity and scripture can refocus us.</p>
-<p>As we light the Advent Wreath, let its growing light symbolise our growing readiness for Jesus.</p>
-<p>In a culture that rushes Christmas, let us embrace Advent’s quiet anticipation, trusting that Christ, our hope, is coming to make all things new.</p>
-<p>As we enter Advent, let us stay awake, preparing our hearts for Christ. Through prayer, penance, and love, may we welcome Him at Christmas and always.</p>
-<p>May this Eucharist strengthen us to live as His light in the world, ready for His return.</p>
-<p>Canon Francis Brown Newry Parish Draw The Parish Draw had a great success this year and is helping to reduce our parish debt.</p>
-<p>Our sincere thanks to the team of five who did the work this year in setting up the draw and ensuring that the draw took place each month.</p>
-<p>The plan is to continue the draw next year.</p>
-<p>I ask all parishioners to consider joining the draw, because if you are not in you can’t win.</p>
-<p>You are also making a positive effort in reducing our debt of £1.3million by contributing £10.00 each month.</p>
-<p>Everyone’s support is needed so please consider joining up.</p>
-<p>You may do so by coming to the Parish Office.</p>
-<p>If all parishioners would join up, we could reduce the debt considerably in 2027. The first draw will take place on 4th January 2027. New Year Bonus Draw Sign up in time for the first draw on 4th January 2027 and you’ll also be entered into a special draw to win one of three additional £150 cash prizes.</p>
-<p>Start your New years with a cash windfall.</p>
-<p>RECENTLY BAPTISED</p>
-<p>Enya Finnegan, 18 Darragh Park Eliza Alex Idzhar, 11 Cherrywood Grove Olivia Kirsty Shannon Byrne, 80 Shandon Park Imogen Mary Crozier Beveridge, 68 Primrose Gardens Patrick Ryan Marcus Byrne, 80 Shandon Park</p>
-<h3 class="b-head">RECENTLY DECEASED</h3>
-<p>John Patrick Treanor, formerly Plunkett Street Sean McParland, Plunkett Street Patricia Fallon, Ashfield Avenue Irene Fegan, Ashgrove Avenue May Mallon, Chestnut Grove Kathleen Hughes, Michael Mallin Park Briege Murray, 1 Riverview, Damolly Michael McGovern, Armagh Road.</p>
-<p>Leontia McKevitt (Neé McMahon), Fifth Avenue, Derrybeg Nancy Kane, 1 Michael Mallon Park Sean O’Hare, Banbridge Dan McKernan, Burren May Ellis (Neé Manley), formerly Church Street Parishioners are invited to join us in cleaning our beautiful Cathedral of Ss.</p>
-<p>Patrick and Colman on</p>
-<p>Saturday 19th December after the 10.30 morning mass.</p>
-<p>Please bring cloths, buckets and mop and bucket.</p>
-<p>Cleaning products and hot water will be provided.</p>
-<p>All are welcome and it shouldn’t take more than 1 hour if enough people join us.</p>
-<p>Please come along and bring a friend. Newry Gateway Club presents Christmas Carols by Candlelight on</p>
-<p>Sunday 29th November at 3.00pm in St. Mary’s Church of Ireland, John Mitchel Place, Newry.</p>
-<p>Donations on retiring. Newry Cathedral Shop We are encouraging all parishioners to support the Cathedral Shop on the Mall as that is of benefit to the parish.</p>
-<p>There is a wide selection of religious goods, Christmas Mass Bouquets, Christmas Cards and gifts.</p>
-<p>Every pound you spend in the Cathedral Shop is of benefit to the parish.</p>
-<p>Newry Schools Singing Programme Advent Mass The Schools Singing Programme will hold a special Advent Mass on</p>
-<p>Thursday 3 December at 10.30am in the Cathedral.</p>
-<p>P6 children from eight primary schools involved with the Schools Singing Programme will participate in this unique mass singing hymns and mass parts.</p>
-<p>Everyone is most welcome to come along and celebrate their beautiful singing in the first week of Advent.</p>
-<p>PIPS Hope &amp; Support, Christmas Service of Remembrance, Hope &amp; Healing for Families and Friends Bereaved by Suicide Every year since 2003, PIPS Hope &amp; Support welcomes families and friends bereaved by suicide to an Interdenominational Christmas Service of Remembrance, Hope &amp; Healing.</p>
-<p>It creates a tender and peaceful space to honour those we’ve lost, with moments of comfort through reflections, poems, beautiful music and singing, a candlelight procession and the Memory Tree.</p>
-<p>This year, the service will be held in the Church of the Assumption, (Dromalane Chapel) Newry, on</p>
-<p>Sunday 13th December at 4. 00pm. The Christmas Service provides a peaceful moment for personal reflection and remembrance.</p>
-<p>As in previous years, Memorial Candles will be lit and Memorial Cards added to the Memory Tree.</p>
-<p>As in previous years following the service, the Memory Tree will then be placed in Newry Cathedral throughout the Christmas period for anyone who wishes to visit or add their own memorabilia.</p>
-<p>It will remain there until 6th January 2026. We hope that this year’s Christmas Service brings comfort and peace to all who need it.</p>
-<p>Mass will be celebrated during Advent, (Monday-Friday) in the Cathedral at 7.30am. Christmas Together: A Celebration for Families with Additional Needs Get into the festive spirit with a special Advent celebration for families with loved ones with additional needs at Newry Cathedral on Saturday, 5th December at 2pm. Join us for a short, family-friendly service in the cathedral, with the opportunity to receive Holy Communion or a blessing.</p>
-<p>Enjoy Christmas storytelling, carol singing and festive fun in the cathedral garden afterwards (weather permitting).</p>
-<p>Everyone in the family is welcome. Come along and share the joy of Christmas together!</p>
-<p>St. Colman’s Primary School, Saval celebrates on the 8th December the Silver Jubilee of its opening.</p>
-<p>Most Rev. Eamon Martin will celebrate Mass in St. Joseph’s, Sheeptown on the 8th December at 10.30am as a means of acknowledging the great work of the Staff and pupils since the school opened and giving his blessing for the next 25 years.</p>
-<hr>
-<p class="page-label">Page 10</p>
-<p>PARISHES OF NEWRY AND SAVAL: Sunday 29th November 2026</p>
-<p>NEWRY PARISH ANNIVERSARIES FOR OUR DECEASED RELATIVES</p>
-<p>Saturday 28 November 6.00pm Rita, Stephen &amp; Kieran Sands, Innisfree Park | Noel McKevitt, College Gardens Jim Keenan, Maginnis Villas | Deborah Croskery, Woodgrove, Castlewellan Daniel Taylor, St. Clare’s Avenue | Irene &amp; Pat O’Loughlin, Carnagh Park.</p>
-<p>Michael &amp; Sadie Torley &amp; deceased family members, Church Street.</p>
-<p>Thomas, Tim &amp; Patricia (Patsy) McCoy, Newry</p>
-<p>Sunday 29 November 9.00am Annie Teresa Rice &amp; Agnes Burns 12 noon Deceased Knights of St. Columbanus | Tommy Carlin, Flagstaff Road | Adrienne O’Hare, Lisnaree Road Loretta Rocks, Toragh Park | Peter O’Hare, Glengormley | Peter Curley, Mill St | John &amp; Mary McNulty &amp; deceased Family members, Newport, Co Mayo | Kathleen McGivern, Balomoral Park | Louise Woods, Wales</p>
-<p>Monday 30 November 10.30am Danielle Dillon, Church Street | Gene &amp; Phil Farrell, Church Street</p>
-<p>Wednesday 2 December 10.30am Patrick, Mary &amp; Liam McMahon, Thomas Street, Nuala Power, Dungarvan &amp; Patricia Dolaghan, Belfast</p>
-<p>Friday 4 December 10.30am Ann Boyd, Drumcashel Court | Joseph &amp; Sharon O’Driscoll, Liverpool | Holy Souls</p>
-<p>Saturday 5 December 6.00pm Patrick &amp; Eileen Crinion, Canal Street | Bridie Finnegan, Innisfree Park | Frank &amp; Bridie Keeley, Eilish &amp; Ray Gaffney, Magennis Villas | Elizabeth Murphy-Hughes, Well Lane &amp; Brian &amp; Feargal Murphy &amp; Kathleen &amp; Joe Barron, The Meadow Paddy &amp; Peggy Carr, Greenisland, Warrenpoint Road</p>
-<p>Sunday 6 December 12 noon Alice Carr, Lisgullion Park | James McLory, Newry | Marie McGrath (Nee Cully), Joe &amp; Geraldine McGrath | Marie Ward, Ashtree Cottages St. Mary’s Anniversaries</p>
-<p>Sunday 29 November 10.30am Fr. Oliver Mooney, Newry | Una McAteer, Innisfree Park Leo &amp; Phyllis McAllister, Boat Street &amp; Eddie Campbell, Oaklands | Pat Keenan, formerly Hennessy Park &amp; Margaret McGovern, St. Mary’s Villas | Terry, Marie &amp; Theresa McGovern, Green wood Drive | Josephine Stewart, Warrenpoint, Tony &amp; Kathleen O’Callaghan, Hawthorn Hill &amp; Jim Madden, Billy’s Road | Molly Manley, Mountpleasant | Jim Smyth, Violet Hill Avenue | Elizabeth &amp; James Devine, Greenwood Drive | Maureen McAnulty, O’Neill Avenue.</p>
-<p>Sunday 1 December 7.30pm Sheila McAteer, Templehill Road | Sean Maguire, Ardmaine Gardens</p>
-<p>Sunday 6 December 10.30am George &amp; Mary Franks, Daisy Hill Gardens | Bridie &amp; Peter Woods, Ashtree Cottages &amp; Deceased family members | Kathleen, Tommy &amp; Leo McArdle, Ballyholland Gerald Woods, Mountainview Drive | Poppy &amp; Annie Rooney, Greenwood Drive St. Catherine’s Anniversaries</p>
-<p>Saturday 28 November 7.30pm Declan McAteer | Eithen McAteer</p>
-<p>Sunday 29 November 11.00am Marie &amp; Pat Keenan | Marie Graham | Dolores &amp; Paul Heaney &amp; deceased members of the Heaney family | Michael, Margaret &amp; Paul Behan 12.30pm Marian Fitzsimons | Mai &amp; Philip McConville</p>
-<p>Monday 30 November 11.00am Paddy &amp; Michael Ward 7.30pm Brian, Michael &amp; Kathleen Keenan | Paddy &amp; Michael Ward &amp; Ann McDonagh &amp; Deceased Family members</p>
-<p>Tuesday 1 December 7.30pm Donna Murphy | Annie Hughes | John Brennan | Maureen &amp; Kieran Murtagh &amp; Deceased Members of the Murtagh, McKevitt &amp; Hollywood Families</p>
-<p>Thursday 3 December 11.00am Philomena, Patrick &amp; Gerald Boyle &amp; Philomena Heatley 7.30pm Bernadette Rocks | Goretti Hughes</p>
-<p>Friday 4 December 11.00am Eugene Lynch | Kenneth &amp; Mary Cunningham &amp; Una Griffin 7.30pm Una Griffin | Lily Manley</p>
-<p>Saturday 5 December 7.30am Paddy Fee 11.00am Moira &amp; George Jordan | John McAleavey | Leo Lambe | Paddy &amp; Marie McArdle Brian Duffy &amp; John Todd 7.30pm Phil &amp; Patsy Downey | Rita &amp; Eamon McArdle | Deceased members of the Bannon &amp; Kearney Families | Anthony Patrick Campbell | Fionnuala Hartigan</p>
-<p>Sunday 6 December 9.30am Marian O’Hare 11.00am Susan Matthews | Patricia Kavanagh, Dave Waller, Matt, Agnes &amp; Tony Kelly Gerald, Rose &amp; Seamus Lonergan | Paddy Larkin &amp; Deceased members of the Larkin Family Josephine &amp; Denis Hagan | Des Hughes 12.30pm Jim &amp; Rita Moore &amp; Deceased members of the Moore &amp; O’Meara Families | Sean O’Hanlon</p>
-<p>Saturday 28 November 7.30pm Kathleen Heaney, Mountpleasant | Kathleen &amp; Campbell, Innisfree Park &amp; deceased Family members | Sheila Harte, Main Avenue, Derrybeg | Francie Loughran, Third Avenue, Derrybeg | William &amp; Michaela Hughes, Greenfield Park</p>
-<p>Friday 4 December 7.30pm Eileen Coffey, Orior Road | Frank Craven, Iveagh Crescent Hanratty, Derrybeg Drive Patrick Devlin, Crown Crescent, Crieve</p>
-<p>Saturday 5 December 7.30pm Pat &amp; Annie Rafferty, Canal Street St. Brigid’s Anniversaries Saval Anniversaries</p>
-<p>Saturday 28 November 6.00pm Fiona Cane | Gerry Jennings | Matt Turley &amp; deceased members of the Turley &amp; Caulfield Families</p>
-<p>Saturday 5 December 6.00pm Adam Hegarty | Brian Tumilty</p>
-<p>Sunday 6 December 10.30am Teddy Yewlett Cathedral Anniversaries</p>
-<p>NEWRY PARISH COLLECTIONS</p>
-<p>Sunday 22 November 2026</p>
-<p>Weekly</p>
-<p>£ 2169.71</p>
-<p>Loose Plate</p>
-<p>£ 2196.14</p>
-<p>Direct Debits</p>
-<p>£ 1723.04 £ 6088.89</p>
-<p>Priests’ Collection</p>
-<p>£ 166.50 To make ends meet each week we need another £2200.00 each week.</p>
-<p>Newry Parish is part of the Dromore Diocesan Trust. Registered with the Charity Commission for Northern Ireland.</p>
-<p>NIC105046</p>
-<p>SAVAL PARISH COLLECTIONS</p>
-<p>Sunday 22 November 2026</p>
-<p>Weekly</p>
-<p>£ 339.00</p>
-<p>Loose Plate</p>
-<p>£ 56.10</p>
-<p>Direct Debits</p>
-<p>£ 126.59 £ 521.69</p>
-<p>Priests’ Collection</p>
-<p>£ 20.00</p>
-<p>Saval Parish is part of the Dromore Diocesan Trust. Registered</p>
-<p>with the Charity Commission for Northern Ireland. NIC105046</p>
-<hr>
-<p class="page-label">Page 11</p>
-<h3 class="b-head">NEWRY AND MOURNE MUSEUM</h3>
-<p>Comhairle Ceantair an Iúir, Mhúirín agus an Dúin Newry, Mourne and Down District Council</p>
-<p>Christmas Arts &amp; Crafts Workshops</p>
-<p>5th &amp; 12th December 10.30am-12pm &amp; 1.30pm-3pm For ages 5-11yrs, £2 per child Spaces limited, early booking advised. 0330 137 4992 | <a href="mailto:museum@nmandd.org" target="_blank" rel="noopener noreferrer">museum@nmandd.org</a> <a href="https://www.visitmournemountains.co.uk/museums/newry-and-mourne-museum" target="_blank" rel="noopener noreferrer">www.visitmournemountains.co.uk/museums/newry-and-mourne-museum</a> Free tour every Wednesday at 2pm - Booking Essential</p>
-<hr>
-<h3 class="b-head">Ear Wax Removal</h3>
-<p>Was £75 Now £55</p>
-<h3 class="b-head">Hearing Aids</h3>
-<h3 class="b-head">Hearing Tests</h3>
-<p>Blueberry Simply better hearing Newry, Banbridge, Lurgan &amp; Belfast (coming soon) <a href="tel:+442830250438" style="color:#1d4ed8;font-weight:600;">028 3025 0438</a></p>
-<hr>
-<h3 class="b-head">Ballybot Dental Surgery</h3>
-<p>Dental Implants Crowns &amp; Bridges Tooth Whitening Dentures Hygienist Services Orthodontics Root Canal Treatments Dr Raymond Duffin BDSDr Gerard Daly Dr Sali Gyulyumer DDM 25 Patrick Street, Newry (028) 30263326 <a href="mailto:info@ballybot.com" target="_blank" rel="noopener noreferrer">info@ballybot.com</a></p>
-<hr>
-<h3 class="b-head">LIAM INDOOR/OUTDOOR MAINTENANCE</h3>
-<p>HANDYMAN</p>
-<p>FOR ALL INDOOR HOME REPAIRS AND GENERAL MAINTENANCE</p>
-<p>Electrical Repair/Replace - DIY tasks - Waste Removal - Garage Clearance - Weed Control - Hedge Trimming - Garden Tidy up - Pressure Washing - Grass Cutting/Strimming Call today: <a href="tel:+3537388922209" style="color:#1d4ed8;font-weight:600;">07388922209</a> or <a href="tel:+353862508574" style="color:#1d4ed8;font-weight:600;">0862508574</a></p>
-<p>FREE QUOTATIONS COVERING YOUR AREA NOW</p>
-<hr>
-<h3 class="b-head">P. MCCARTAN &amp; SONS LTD.</h3>
-<p>EST. 1957</p>
-<p>Monumental Sculptors</p>
-<p>- New Memorials in any Shape or Colour of Granite - Memorials Cleaned &amp; Renovated - Additional Inscriptions (028) 4377 8607 <a href="mailto:info@pmccartanandsons.com" target="_blank" rel="noopener noreferrer">info@pmccartanandsons.com</a> 58 Bann Road Castlewellan</p>
-<hr>
-<h3 class="b-head">P.I.P.S.</h3>
-<p>Hope and Support</p>
-<p>Christmas Service</p>
-<p>For families and friends of loved ones lost through suicide Church of the Assumption (Drumalane Chapel) 6 Dublin Road, Newry BT35 8DA</p>
-<p>Sunday 15th December 2026 at 4pm</p>
-<h4 class="b-sub">Telephone</h4>
-<p><a href="tel:+442830266195" style="color:#1d4ed8;font-weight:600;">028 3026 6195</a></p>
-<hr>
-<h3 class="b-head">Peter McEvoy</h3>
-<p>Financial Guidance Shocked by your Insurance Renewal this year?</p>
-<p>Annual renewal prices are up by as much as 150% You don&#x27;t have to stay with your current Company.</p>
-<p>I&#x27;ll help you find a better deal! Call Peter at <a href="tel:+3537803178868" style="color:#1d4ed8;font-weight:600;">07803178868</a></p>
-<hr>
-<h3 class="b-head">HEALTH ONE GROUP</h3>
-<p>HEALTHCARE AGENCY</p>
-<p>What we Offer:</p>
-<p>- Day Visits &amp; Daytime Care - Night Sits &amp; Overnight Care - Personal Care - Practical Help at Home - Companionship &amp; Social Support - Specialised Care Call us for more info <a href="tel:+442896227356" style="color:#1d4ed8;font-weight:600;">028 9622 7356</a> (Ext 3) "Your Care, Your Home, Your Way"</p>
-<hr>
-<h3 class="b-head">Health One Homecare</h3>
-<hr>
-<h3 class="b-head">COASTWAYS</h3>
-<p>Storage &amp; Removals Ltd For all your moving and storage needs contact: Dominic Murray Coastways Storage and Removals Ltd Belfast</p>
-<h4 class="b-sub">Tel</h4>
-<p>028 2890 748588 <a href="mailto:info@coastways-storage.com" target="_blank" rel="noopener noreferrer">info@coastways-storage.com</a> <a href="https://www.coastways-storage.com" target="_blank" rel="noopener noreferrer">www.coastways-storage.com</a></p>
-<hr>
-<h3 class="b-head">COAL OFFERS</h3>
-<p>LOGS, COAL &amp; FIRELIGHTERS FOR SALE AT Capper PREMIUM COAL</p>
-<p>KENNY</p>
-<p>- Capper Premium Coal 20kg - £10 - Capper Multi Glo 20kg - £10 - Tonne Bag of Logs - £70 - Large Net Firelighters - £3.50 - Delivery Available KENNY 1 White Row, Ballydown, Banbridge T: <a href="tel:+442840662252" style="color:#1d4ed8;font-weight:600;">028 4066 2252</a></p>
-<hr>
-<h3 class="b-head">Elliott - Trainor Solicitors</h3>
-<p>Call us for all of your legal needs</p>
-<p><a href="tel:+442830268116" style="color:#1d4ed8;font-weight:600;">028 3026 8116</a></p>
-<p>Gerard. Trainor@ETP Solicitors.com</p>
-<hr>
-<h3 class="b-head">TERRA CONCRETE IMPRINTS LTD.</h3>
-<p>Concrete Sealers - Brick Pavers Sealers - Tarmac Sealers - Concrete Colour Hardeners - Concrete Imprinting Products &amp; Materials - Free Quotations for Imprinted Concrete - Supplier of all necessary materials.</p>
-<p>High Gloss Sealer 25 Ltr, Suitable for all concrete surfaces Enhances colour, easy to apply &amp; maintain For more information contact Damien <a href="tel:+3537743874074" style="color:#1d4ed8;font-weight:600;">077438 74074</a></p>
-<hr>
-<h3 class="b-head">Rafferty &amp; Co. SOLICITORS</h3>
-<p>HERE TO REPRESENT YOU ALONE!</p>
-<h4 class="b-sub">Tel</h4>
-<p><a href="tel:+442830261102" style="color:#1d4ed8;font-weight:600;">028 3026 1102</a> 83</p>
-<p>Hill Street, Newry, BT34 1DG</p>
-<hr>
-<h3 class="b-head">MOURNE OFFICE SUPPLIES PRINT &amp; DESIGN</h3>
-<p>- Memory Cards - Mass Booklets - Wedding Invitations - All printing needs Call Bronagh: <a href="tel:+442841753646" style="color:#1d4ed8;font-weight:600;">028 4175 3646</a></p>
-<hr>
-<h3 class="b-head">Southern Area Hospice Services</h3>
-<p>Social Dance</p>
-<p>Saturday 5th December, 8.30pm - 11.30pm Music by Damien Davis All Profits Donated to Newry Hospice Altnaveigh House, Belfast Rd, Newry (Opposite Tescos)</p>
-<p>For Info</p>
-<h4 class="b-sub">Tel</h4>
-<p><a href="tel:+3537775510049" style="color:#1d4ed8;font-weight:600;">077 7551 0049</a></p>
-<p>Light Supper Served. Raffle Tickets Available on the Night</p>
-<hr>
-<h3 class="b-head">McCann Teggart Ltd</h3>
-<p>Accountancy Services 2 Patrick Street, Newry, BT35 8EB <a href="tel:+442830269765" style="color:#1d4ed8;font-weight:600;">028 302 69765</a></p>
-<hr>
-<h3 class="b-head">Casa Bella Interiors</h3>
-<p>Curtains - Blinds - Paints | Wallpapers - Soft Furnishings</p>
-<h4 class="b-sub">Tel</h4>
-<p><a href="tel:+442830263794" style="color:#1d4ed8;font-weight:600;">028 302 63794</a></p>
-<p>The Mall, Newry</p>
-<hr>
-<h3 class="b-head">EST. 1798</h3>
-<p>RICE&#x27;S HOTEL</p>
-<p>BAR &amp; RESTAURANT - Poyntzpass - Open Tuesday - Sunday from 12pm</p>
-<h4 class="b-sub">Tel</h4>
-<p><a href="tel:+442838318893" style="color:#1d4ed8;font-weight:600;">028 383 18893</a></p>
-<hr>
-<h3 class="b-head">TIMONEY&#x27;S Home Made Ice Cream</h3>
-<p>6 Canal Street, Newry Friar Tucks, Warrenpoint Fiships, Camlough Fiveways, Newry <a href="tel:+3537731374768" style="color:#1d4ed8;font-weight:600;">077313 74768</a></p>
-<hr>
-<h3 class="b-head">Call to appear here</h3>
-<hr>
-<h3 class="b-head">P. HANNA FUELS</h3>
-<p>OIL TO HEAT YOUR HOME</p>
-<h3 class="b-head">Contact</h3>
-<p>Office: 028 30 262686</p>
-<p>Claran: 079 85 532317</p>
-<p>Pat Jr: 079 44 410892</p>
-<hr>
-<p>To advertise contact Tara on <a href="tel:+3537595221" style="color:#1d4ed8;font-weight:600;">07595 221</a> 497 or by email at <a href="mailto:tarabooklet@gmail.com" target="_blank" rel="noopener noreferrer">tarabooklet@gmail.com</a></p>
+<p>PARISHES</p>
+<p>OF</p>
+<p>NEWRY</p>
+<p>AND</p>
+<p>SAVAL:</p>
+<p>Sunday</p>
+<p>6th</p>
+<p>December</p>
+<p>2026</p>
+<p>NEWRY</p>
+<p>PARISH</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>FOR</p>
+<p>OUR</p>
+<p>DECEASED</p>
+<p>RELATIVES</p>
+<p>Saturday</p>
+<p>5 December</p>
+<p>6.00pm</p>
+<p>Ryan</p>
+<p>McEvoy,</p>
+<p>Mullaghaliann</p>
+<p>Patrick</p>
+<p>&amp; Eileen</p>
+<p>Crinion,</p>
+<p>Canal</p>
+<p>Street</p>
+<p>| Bridie</p>
+<p>Finnegan,</p>
+<p>Innisfree</p>
+<p>Park</p>
+<p>| Frank</p>
+<p>&amp; Bridie</p>
+<p>Keeley,</p>
+<p>Eilish</p>
+<p>&amp; Ray</p>
+<p>Ga·ney,</p>
+<p>Magennis</p>
+<p>Villas</p>
+<p>| Elizabeth</p>
+<p>Murphy-Hughes,</p>
+<p>Well</p>
+<p>Lane</p>
+<p>&amp; Brian</p>
+<p>&amp; Feargal</p>
+<p>Murphy</p>
+<p>&amp; Kathleen</p>
+<p>&amp;</p>
+<p>Joe</p>
+<p>Barron,</p>
+<p>The</p>
+<p>Meadow</p>
+<p>| Paddy</p>
+<p>&amp; Peggy</p>
+<p>Carr,</p>
+<p>Greenisland,</p>
+<p>Warrenpoint</p>
+<p>Road</p>
+<p>| Frederick</p>
+<p>&amp; Mary</p>
+<p>McDermott</p>
+<p>&amp; Deceased</p>
+<p>family</p>
+<p>members,</p>
+<p>Kathleen</p>
+<p>McDermott,</p>
+<p>Cedar</p>
+<p>Grove</p>
+<p>&amp; Sydney</p>
+<p>McGovern,</p>
+<p>O·Neill</p>
+<p>Avenue</p>
+<p>| Thomas</p>
+<p>Nealon</p>
+<p>&amp; deceased</p>
+<p>family</p>
+<p>members,</p>
+<p>Ballina</p>
+<p>co</p>
+<p>Mayo.</p>
+<p>Kathleen</p>
+<p>Savage,</p>
+<p>Innisfree</p>
+<p>Park</p>
+<p>&amp; Paddy</p>
+<p>Savage</p>
+<p>(Jnr),</p>
+<p>Rock·eld</p>
+<p>Heights</p>
+<p>Sunday</p>
+<p>6 December</p>
+<p>12</p>
+<p>noon</p>
+<p>Alice</p>
+<p>Carr,</p>
+<p>Lisgullion</p>
+<p>Park</p>
+<p>| James</p>
+<p>McLory,</p>
+<p>Newry</p>
+<p>| Marie</p>
+<p>McGrath</p>
+<p>(Nee</p>
+<p>Cully),</p>
+<p>Joe</p>
+<p>&amp;</p>
+<p>Geraldine</p>
+<p>McGrath</p>
+<p>| Marie</p>
+<p>Ward,</p>
+<p>Ashtree</p>
+<p>Cottages</p>
+<p>| Paddy</p>
+<p>Fox,</p>
+<p>Commons</p>
+<p>Way</p>
+<p>&amp; deceased</p>
+<p>Members</p>
+<p>of</p>
+<p>the</p>
+<p>Fox</p>
+<p>Family,</p>
+<p>Boat</p>
+<p>Street</p>
+<p>Monday</p>
+<p>7 December</p>
+<p>10.30am</p>
+<p>Danny</p>
+<p>&amp; Phyllis</p>
+<p>McLoughlin,</p>
+<p>Ashgrove</p>
+<p>Park</p>
+<p>&amp; deceased</p>
+<p>family</p>
+<p>members</p>
+<p>Tuesday</p>
+<p>8 December</p>
+<p>10.30am</p>
+<p>Alfedo</p>
+<p>Neponuceno,</p>
+<p>Laurel</p>
+<p>Grove</p>
+<p>| Patrick,</p>
+<p>Teresa,</p>
+<p>Peter,</p>
+<p>William,</p>
+<p>Philomena,</p>
+<p>Martha</p>
+<p>&amp;</p>
+<p>McMahon,</p>
+<p>Grinan</p>
+<p>Thursday</p>
+<p>10</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Deirdre</p>
+<p>Patterson,</p>
+<p>Hillside</p>
+<p>Villas</p>
+<p>| Mary</p>
+<p>Kennedy,</p>
+<p>O·Neill</p>
+<p>Avenue</p>
+<p>| Pat</p>
+<p>&amp; Rose</p>
+<p>O·Keefe,</p>
+<p>Monaghan</p>
+<p>Row</p>
+<p>&amp; James</p>
+<p>&amp; Mary</p>
+<p>Ellen</p>
+<p>Moan,</p>
+<p>Bessbrook</p>
+<p>Saturday</p>
+<p>12</p>
+<p>December</p>
+<p>10.30am</p>
+<p>McConville</p>
+<p>| Martin,</p>
+<p>Kathleen,</p>
+<p>Maura</p>
+<p>&amp; Cathy</p>
+<p>Magill,</p>
+<p>Armagh</p>
+<p>Road</p>
+<p>&amp; Bridie</p>
+<p>&amp;</p>
+<p>Eddie</p>
+<p>Diamond,</p>
+<p>Drumgullion</p>
+<p>Avenue</p>
+<p>6.00pm</p>
+<p>Patrick</p>
+<p>&amp; Emily</p>
+<p>Woods,</p>
+<p>Church</p>
+<p>Street,</p>
+<p>Seamus</p>
+<p>Woods,</p>
+<p>Hillside</p>
+<p>Villas</p>
+<p>&amp; the</p>
+<p>Woods</p>
+<p>Family</p>
+<p>Templehill</p>
+<p>Road</p>
+<p>&amp; Walter,</p>
+<p>Kathleen</p>
+<p>&amp; Isaac</p>
+<p>Kay,</p>
+<p>Daisyhill</p>
+<p>Gardens</p>
+<p>| Noel,</p>
+<p>Bernard</p>
+<p>&amp;</p>
+<p>Margaret</p>
+<p>Curran,</p>
+<p>Kathleen,</p>
+<p>Joe</p>
+<p>&amp; Karl</p>
+<p>Heaney,</p>
+<p>Patricia</p>
+<p>&amp; Brendan</p>
+<p>McConville,</p>
+<p>Darren</p>
+<p>Bannon</p>
+<p>&amp; Kendra</p>
+<p>Curran</p>
+<p>| Pat</p>
+<p>Price,</p>
+<p>Hollywood</p>
+<p>Grove</p>
+<p>Sunday</p>
+<p>13</p>
+<p>December</p>
+<p>9.00am</p>
+<p>Canon</p>
+<p>Desmond</p>
+<p>Knowles</p>
+<p>12</p>
+<p>noon</p>
+<p>Jim</p>
+<p>&amp; Marguerite</p>
+<p>Keenan,</p>
+<p>Doreen</p>
+<p>Keenan</p>
+<p>Burford,</p>
+<p>Graham</p>
+<p>Burford,</p>
+<p>John</p>
+<p>Mitchel</p>
+<p>Street</p>
+<p>&amp;</p>
+<p>Deceased</p>
+<p>family</p>
+<p>members</p>
+<p>| Dearbhail</p>
+<p>McQuillan-Irwin,</p>
+<p>Balmoral</p>
+<p>Avenue</p>
+<p>Deacon</p>
+<p>Brendan</p>
+<p>McAllister</p>
+<p>| Mona</p>
+<p>McAteer,</p>
+<p>Drumgullion</p>
+<p>Avenue</p>
+<p>&amp; Maggie</p>
+<p>McAteer,</p>
+<p>St. Clare·s</p>
+<p>Avenue</p>
+<p>&amp; Paddy</p>
+<p>McAteer,</p>
+<p>Slievegullion</p>
+<p>Road</p>
+<p>&amp; Mary</p>
+<p>Nicolls</p>
+<p>(neé</p>
+<p>McAteer),</p>
+<p>England</p>
+<p>| Patricia</p>
+<p>Delahunt,</p>
+<p>Greenan</p>
+<p>Road</p>
+<p>| Patrick</p>
+<p>Smith,</p>
+<p>Greenlawn,</p>
+<p>Armagh</p>
+<p>Road</p>
+<p>| Lily</p>
+<p>Curran,</p>
+<p>Violet</p>
+<p>Hill</p>
+<p>Avenue</p>
+<p>5.30pm</p>
+<p>Mona</p>
+<p>McAteer,</p>
+<p>Drumgullion</p>
+<p>Avenue.</p>
+<p>St. Mary·s</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Sunday</p>
+<p>6 December</p>
+<p>10.30am</p>
+<p>George</p>
+<p>&amp; Mary</p>
+<p>Franks,</p>
+<p>Daisy</p>
+<p>Hill</p>
+<p>Gardens</p>
+<p>| Bridie</p>
+<p>&amp; Peter</p>
+<p>Woods,</p>
+<p>Ashtree</p>
+<p>Cottages</p>
+<p>&amp;</p>
+<p>Deceased</p>
+<p>family</p>
+<p>members</p>
+<p>| Kathleen,</p>
+<p>Tommy</p>
+<p>&amp; Leo</p>
+<p>McArdle,</p>
+<p>Ballyholland</p>
+<p>Gerald</p>
+<p>Woods,</p>
+<p>Mountainview</p>
+<p>Drive</p>
+<p>| Poppy</p>
+<p>&amp; Annie</p>
+<p>Rooney,</p>
+<p>Greenwood</p>
+<p>Drive</p>
+<p>Tuesday</p>
+<p>8 December</p>
+<p>7.30pm</p>
+<p>Robert</p>
+<p>&amp; Mary</p>
+<p>Loughran</p>
+<p>&amp; deceased</p>
+<p>family</p>
+<p>members,</p>
+<p>Emmet</p>
+<p>Street</p>
+<p>Sunday</p>
+<p>13</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Teresa</p>
+<p>Ryan,</p>
+<p>Greenwood</p>
+<p>Drive</p>
+<p>| James,</p>
+<p>Maeve</p>
+<p>&amp; Terry</p>
+<p>McGarry</p>
+<p>&amp; Anita</p>
+<p>McCourt</p>
+<p>Banbridge</p>
+<p>| Jim,</p>
+<p>Edward,</p>
+<p>Elizabeth</p>
+<p>&amp; Thomas</p>
+<p>Lavelle,</p>
+<p>Rostrevor</p>
+<p>| Angela</p>
+<p>&amp; Felix</p>
+<p>Gray,</p>
+<p>Darragh</p>
+<p>Park</p>
+<p>| Peter</p>
+<p>&amp; Mary</p>
+<p>Rodgers,</p>
+<p>Kiln</p>
+<p>Street</p>
+<p>| Peter</p>
+<p>&amp; Annie</p>
+<p>Durkin,</p>
+<p>Burren</p>
+<p>&amp; Peter</p>
+<p>&amp;</p>
+<p>Maggie</p>
+<p>Lynch,</p>
+<p>Dundalk</p>
+<p>| Mary</p>
+<p>Margaret</p>
+<p>&amp; Seamus</p>
+<p>Jennings,</p>
+<p>Blaney</p>
+<p>Crescent</p>
+<p>&amp; Melinda</p>
+<p>Jennings,</p>
+<p>Canada</p>
+<p>St. Catherine·s</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Saturday</p>
+<p>5 December</p>
+<p>7.30pm</p>
+<p>John</p>
+<p>Morgan</p>
+<p>Phil</p>
+<p>&amp; Patsy</p>
+<p>Downey</p>
+<p>| Rita</p>
+<p>&amp; Eamon</p>
+<p>McArdle</p>
+<p>| Deceased</p>
+<p>members</p>
+<p>of</p>
+<p>the</p>
+<p>Bannon</p>
+<p>&amp;Kearney</p>
+<p>Families</p>
+<p>| Anthony</p>
+<p>Patrick</p>
+<p>Campbell</p>
+<p>| Fionnuala</p>
+<p>Hartigan</p>
+<p>Sunday</p>
+<p>6 December</p>
+<p>9.30am</p>
+<p>Marian</p>
+<p>O·Hare|</p>
+<p>Nuala</p>
+<p>&amp; Cyril</p>
+<p>McGibbon</p>
+<p>| Frederick,</p>
+<p>Mary,</p>
+<p>Kathleen</p>
+<p>McDermott</p>
+<p>&amp; Family</p>
+<p>Paddy,</p>
+<p>Patsy,</p>
+<p>Terry</p>
+<p>&amp; Michael</p>
+<p>McKeown</p>
+<p>11.00am</p>
+<p>Susan</p>
+<p>Matthews</p>
+<p>| Patricia</p>
+<p>Kavanagh,</p>
+<p>Dave</p>
+<p>Waller,</p>
+<p>Matt,</p>
+<p>Agnes</p>
+<p>&amp; Tony</p>
+<p>Kelly</p>
+<p>Gerald,</p>
+<p>Rose</p>
+<p>&amp; Seamus</p>
+<p>Lonergan</p>
+<p>| Paddy</p>
+<p>Larkin</p>
+<p>&amp; Deceased</p>
+<p>members</p>
+<p>of</p>
+<p>the</p>
+<p>Larkin</p>
+<p>Family</p>
+<p>Josephine</p>
+<p>&amp; Denis</p>
+<p>Hagan</p>
+<p>| Des</p>
+<p>Hughes</p>
+<p>12.30pm</p>
+<p>Jim</p>
+<p>&amp; Rita</p>
+<p>Moore</p>
+<p>&amp; Deceased</p>
+<p>members</p>
+<p>of</p>
+<p>the</p>
+<p>Moore</p>
+<p>&amp; O·Meara</p>
+<p>Families</p>
+<p>| Sean</p>
+<p>O·Hanlon</p>
+<p>Eithne</p>
+<p>Flanagan</p>
+<p>&amp; Kevin</p>
+<p>Molly</p>
+<p>&amp; Gerry</p>
+<p>Fitzpatrick</p>
+<p>Monday</p>
+<p>7 December</p>
+<p>11.00am</p>
+<p>Dan</p>
+<p>&amp; Hilda</p>
+<p>McGroarty</p>
+<p>| Seamus</p>
+<p>McCormack</p>
+<p>| Kate</p>
+<p>Rice</p>
+<p>&amp; The</p>
+<p>Byrne</p>
+<p>Family</p>
+<p>7.30pm</p>
+<p>Edward</p>
+<p>&amp; Rose</p>
+<p>McAlinden</p>
+<p>&amp; deceased</p>
+<p>family</p>
+<p>members</p>
+<p>| Frederick,</p>
+<p>Mary,</p>
+<p>Kathleen</p>
+<p>&amp; Joe</p>
+<p>McDermott</p>
+<p>| Alisha</p>
+<p>&amp; Patrick</p>
+<p>McDevitt</p>
+<p>Tuesday</p>
+<p>8 December</p>
+<p>11.00am</p>
+<p>Caolan</p>
+<p>McGreevy</p>
+<p>| Al·e,</p>
+<p>Lily,</p>
+<p>Bernard,</p>
+<p>Nuala,</p>
+<p>Peter</p>
+<p>&amp; Una</p>
+<p>Smartt</p>
+<p>| Eamon</p>
+<p>&amp; Nora</p>
+<p>Farrelly</p>
+<p>Michael</p>
+<p>&amp; Cassie</p>
+<p>Magee</p>
+<p>| Arthur,</p>
+<p>Teresa</p>
+<p>&amp; Margaret</p>
+<p>King</p>
+<p>| Dan</p>
+<p>&amp; Susan</p>
+<p>Ryan</p>
+<p>&amp; deceased</p>
+<p>family</p>
+<p>7.30pm</p>
+<p>Yvonne</p>
+<p>&amp; Malachy</p>
+<p>Curtis</p>
+<p>Wednesday</p>
+<p>9 December</p>
+<p>7.30pm</p>
+<p>Anna</p>
+<p>Hannaway</p>
+<p>Thursday10</p>
+<p>December</p>
+<p>11.00am</p>
+<p>Ann</p>
+<p>McLoughlin</p>
+<p>7.30pm</p>
+<p>Edward</p>
+<p>&amp; Molly</p>
+<p>Murphy</p>
+<p>| Mary</p>
+<p>Ferguson</p>
+<p>| Owen,</p>
+<p>Kathleen,</p>
+<p>Mary</p>
+<p>&amp; James</p>
+<p>Murphy</p>
+<p>Michael,</p>
+<p>Sarah</p>
+<p>&amp; Michael</p>
+<p>Kelly</p>
+<p>(Jnr)</p>
+<p>| Peter</p>
+<p>&amp; Nora</p>
+<p>Johnston</p>
+<p>| Mary</p>
+<p>O·Hale</p>
+<p>Friday</p>
+<p>11</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>Gerald</p>
+<p>Morgan</p>
+<p>| Elizabeth</p>
+<p>&amp; Josie</p>
+<p>McStay</p>
+<p>Saturday</p>
+<p>12</p>
+<p>December</p>
+<p>11.00am</p>
+<p>James</p>
+<p>&amp; Bernadette</p>
+<p>Canavan</p>
+<p>| Kathleen</p>
+<p>Gallaher</p>
+<p>7.30pm</p>
+<p>Joanne</p>
+<p>Mallon</p>
+<p>| Dessie</p>
+<p>Jennings</p>
+<p>| The</p>
+<p>McParland</p>
+<p>&amp; Lenegan</p>
+<p>Families</p>
+<p>| Brian</p>
+<p>McGuigan</p>
+<p>Ester</p>
+<p>Maria</p>
+<p>Da</p>
+<p>Silva</p>
+<p>Carvaltto</p>
+<p>Sunday</p>
+<p>13</p>
+<p>December</p>
+<p>8.00am</p>
+<p>Jim</p>
+<p>&amp; Margaret</p>
+<p>McAuli·e</p>
+<p>9.30am</p>
+<p>Pat</p>
+<p>Smith</p>
+<p>11.00am</p>
+<p>Catherine</p>
+<p>Andrews</p>
+<p>Moore</p>
+<p>&amp; Alexander</p>
+<p>Moore</p>
+<p>| Sheila</p>
+<p>Campbell</p>
+<p>| Seab</p>
+<p>Torley</p>
+<p>Bernard,</p>
+<p>Brenda</p>
+<p>&amp; Rodney</p>
+<p>Powell</p>
+<p>12.30pm</p>
+<p>Annie</p>
+<p>Fitzpatrick</p>
+<p>| Benefactors</p>
+<p>of</p>
+<p>the</p>
+<p>Church</p>
+<p>&amp; Priory</p>
+<p>Saturday</p>
+<p>5 December</p>
+<p>7.30pm</p>
+<p>Pat</p>
+<p>&amp; Annie</p>
+<p>Ra·erty,</p>
+<p>Canal</p>
+<p>Street</p>
+<p>| Arthur</p>
+<p>&amp; Angela</p>
+<p>Bole,</p>
+<p>College</p>
+<p>Gardens</p>
+<p>Friday</p>
+<p>11</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>Angela</p>
+<p>McKay,</p>
+<p>Church</p>
+<p>Street</p>
+<p>Saturday</p>
+<p>12</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>Very</p>
+<p>Rev.</p>
+<p>Canon</p>
+<p>Desmond</p>
+<p>Knowles</p>
+<p>&amp; Kathleen</p>
+<p>Knowles,</p>
+<p>Cran·eld</p>
+<p>Patrick,</p>
+<p>Theresa</p>
+<p>&amp; Gemma</p>
+<p>Murphy,</p>
+<p>Clanrye</p>
+<p>Avenue</p>
+<p>Brigid,</p>
+<p>James,</p>
+<p>Seamus</p>
+<p>&amp; Matthew</p>
+<p>McGivern,</p>
+<p>Bessbrook</p>
+<p>| Patrick</p>
+<p>Loy,</p>
+<p>Violet</p>
+<p>Hill</p>
+<p>Avenue</p>
+<p>| Michael</p>
+<p>&amp; Alice</p>
+<p>McKeown</p>
+<p>&amp;</p>
+<p>Michael</p>
+<p>Rooney,</p>
+<p>Catherine</p>
+<p>Street</p>
+<p>St. Brigid·s</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Saval</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Saturday</p>
+<p>5 December</p>
+<p>6.00pm</p>
+<p>Adam</p>
+<p>Hegarty</p>
+<p>| Brian</p>
+<p>Tumilty</p>
+<p>Sunday</p>
+<p>6 December</p>
+<p>10.30am</p>
+<p>Teddy</p>
+<p>Yewlett</p>
+<p>Wednesday</p>
+<p>9 December</p>
+<p>7.30pm</p>
+<p>James,</p>
+<p>Elizabeth,</p>
+<p>Brigid</p>
+<p>&amp; Nellie</p>
+<p>Fearon</p>
+<p>Saturday</p>
+<p>12</p>
+<p>December</p>
+<p>6.00pm</p>
+<p>James,</p>
+<p>Mary</p>
+<p>&amp; Mary</p>
+<p>(Jnr)</p>
+<p>Digney</p>
+<p>Sunday</p>
+<p>13</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Maureen</p>
+<p>&amp; John</p>
+<p>Digney</p>
+<p>Cathedral</p>
+<h3 class="b-head">Anniversaries</h3>
 <hr></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DROMORE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="donaghmore"><a class="parish-link" href="donaghmore.html" target="_blank" rel="noopener noreferrer">Donaghmore</a></li><li class="parish-item" data-name="kilbroney (rostrevor)"><a class="parish-link" href="kilbroney.html" target="_blank" rel="noopener noreferrer">Kilbroney (Rostrevor)</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="tullylish"><a class="parish-link" href="tullylish.html" target="_blank" rel="noopener noreferrer">Tullylish</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="donaghmore"><a class="parish-link" href="donaghmore.html" target="_blank" rel="noopener noreferrer">Donaghmore</a></li><li class="parish-item" data-name="dromara"><a class="parish-link" href="dromara.html" target="_blank" rel="noopener noreferrer">Dromara</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromoreparish.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="drumgath (rathfriland)"><a class="parish-link" href="drumgath.html" target="_blank" rel="noopener noreferrer">Drumgath (Rathfriland)</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st mary’s clonallon (burren)"><a class="parish-link" href="stmarysclonallon.html" target="_blank" rel="noopener noreferrer">St Mary’s Clonallon (Burren)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -2002,6 +3759,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St Patrick and St Colman, Newry — Photo: Henry Clark / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>
