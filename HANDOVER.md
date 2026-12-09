@@ -1220,3 +1220,8 @@ Format:
 ### 08/12/2026 — Ballycastle calendar OCR
 
 08/12/2026: Shared PDF extraction rejoins detached, geometrically verified ordinal suffixes and the viewer preserves printed schedule row breaks. Ballycastle's 16th, 17th and 20th December services match its original PDF in the rendered local output; 34 focused tests passed. Verify regenerated parish and diocesan pages before closing.
+
+### 09/12/2026 00:05 UTC — final scheduled Dromore check
+
+- The [old County Down bookmark](https://www.parishpress.ie/parishes/dromore/dromore.html) redirects to [Dromore parish](https://www.parishpress.ie/parishes/dromore/dromoreparish.html); the genuine [Clogher Dromore](https://www.parishpress.ie/parishes/clogher/dromore.html) remains separate. The County Down page links out to St Colman’s original. The PDF reopened with the printed date 6 December 2026, the Dromore masthead and All Saints, Ballela; SHA-256 unchanged from the earlier check.
+- The 6 December searchable issues are still absent for Dromore, [Dromara–Drumgooland](https://www.parishpress.ie/parishes/dromore/dromara-drumgooland.html) and [Ballon–Rathoe](https://www.parishpress.ie/parishes/kildare_and_leighlin/ballonrathoe.html). Ballon–Rathoe still links to its dated original. [Late pickup 48165647767](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48165647767) was running; no duplicate harvest was started. Verify the matching parish and edition in both PDF and OCR before closing the findings.
