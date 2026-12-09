@@ -1,18 +1,18 @@
-# Run tests — run 48278637919
+# Run tests — run 48279050178
 
-- Title: Regenerate OCR unless exact source and text receipt matches
-- Event: push · branch main · commit 12509d46
-- Started: 2026-12-09T10:12:00Z · updated: 2026-12-09T10:14:38Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278637919
+- Title: Prevent Clare Kilrush source from entering Ferns discovery memory
+- Event: push · branch main · commit 8be40c05
+- Started: 2026-12-09T10:14:22Z · updated: 2026-12-09T10:18:13Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48279050178
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278637919) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48279050178) for details.
