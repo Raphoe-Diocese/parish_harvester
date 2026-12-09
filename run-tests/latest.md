@@ -1,18 +1,18 @@
-# Run tests — run 48238855567
+# Run tests — run 48239027804
 
-- Title: Restore Glenvar Christmas Eve Mass under the verified church alias
-- Event: push · branch main · commit fae5889d
-- Started: 2026-12-09T05:48:45Z · updated: 2026-12-09T05:50:23Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48238855567
+- Title: Queue verified Ardara and Lucan South newsletters from stable source …
+- Event: push · branch main · commit 7856998a
+- Started: 2026-12-09T05:50:08Z · updated: 2026-12-09T05:52:49Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48239027804
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run extension JavaScript tests': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48238855567) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48239027804) for details.
