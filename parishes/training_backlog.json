@@ -11,51 +11,12 @@
   "action_counts": {
     "ok": 585,
     "skip": 708,
-    "investigate": 22,
+    "investigate": 23,
     "retrain_image": 1,
     "mark_inactive": 11,
-    "verify_autofix": 1,
-    "retrain": 1
+    "verify_autofix": 1
   },
   "parishes": [
-    {
-      "parish_key": "millstreet",
-      "display_name": "Millstreet",
-      "diocese": "kerry",
-      "recipe_file": "parishes/recipes/kerry/millstreet.json",
-      "recipe": {
-        "start_url": "https://millstreet.ie/archives/tag/millstreet-parish-newsletter",
-        "site_type": "html_text_bulletin",
-        "playbook_type": "html_text_bulletin",
-        "status": "",
-        "skip": false,
-        "placeholder": false,
-        "step_count": 3,
-        "click_count": 1,
-        "has_terminal": true,
-        "operator_notes": [
-          "02/10/2026: newsletter PDF is on the Kerry diocese parish card. Proved GET 200 application/pdf. Do not pin the dated filename.",
-          "20/11/2026: Millstreet community site's parish-newsletter tag has 15 Nov 2026 complete Mass intentions and bulletin HTML; previous recipe pinned old October PDF on Kerry diocesan card. Follow newest matching Millstreet Parish Newsletter article and print article, never the tag archive. Verify masthead Sunday before publication.",
-          "08/12/2026: canonical tag and article use /archives/, not /blog/archives/. Verified 6 December original parish article under Ballydaly\u2013Cullen\u2013Millstreet masthead; follow only the article headline permalink (rel=bookmark), never its tag/archive link. Keep latest-numbered article capture unpinned and recheck the printed date."
-        ],
-        "do_not": [
-          "Do not pin the dated PDF.",
-          "Do not use the diocese Facebook page as this parish link.",
-          "Do not harvest Facebook.",
-          "Do not download old dated October diocesan PDF.",
-          "Do not print archive or general Millstreet community notices instead of parish newsletter."
-        ],
-        "recorded_date": "2026-12-08"
-      },
-      "bulletin_format": "html",
-      "learned_pattern": "saved_http_scrape_newest_pdf",
-      "host_profile": null,
-      "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe for Millstreet is outdated \u2014 the website may have changed. Re-train with: python main.py --train \"Millstreet\" (detail: Recipe outdated \u2014 re-train with --train (all selectors failed: a[href*='/blog/archives/']:has-text('Millstreet Par",
-      "suggested_action": "retrain",
-      "suggested_reason": "outdated selectors"
-    },
     {
       "parish_key": "abbeydorney",
       "display_name": "Abbeydorney",
@@ -30163,6 +30124,44 @@
       "last_error": "",
       "suggested_action": "skip",
       "suggested_reason": "Same weekly newsletter as Milford \u2014 one PDF from milfordrathmullanparishes.ie, harvested via milfordrathmullanparishes."
+    },
+    {
+      "parish_key": "millstreet",
+      "display_name": "Millstreet",
+      "diocese": "kerry",
+      "recipe_file": "parishes/recipes/kerry/millstreet.json",
+      "recipe": {
+        "start_url": "https://millstreet.ie/archives/tag/millstreet-parish-newsletter",
+        "site_type": "html_text_bulletin",
+        "playbook_type": "html_text_bulletin",
+        "status": "",
+        "skip": false,
+        "placeholder": false,
+        "step_count": 3,
+        "click_count": 1,
+        "has_terminal": true,
+        "operator_notes": [
+          "02/10/2026: newsletter PDF is on the Kerry diocese parish card. Proved GET 200 application/pdf. Do not pin the dated filename.",
+          "20/11/2026: Millstreet community site's parish-newsletter tag has 15 Nov 2026 complete Mass intentions and bulletin HTML; previous recipe pinned old October PDF on Kerry diocesan card. Follow newest matching Millstreet Parish Newsletter article and print article, never the tag archive. Verify masthead Sunday before publication.",
+          "08/12/2026: canonical tag and article use /archives/, not /blog/archives/. Verified 6 December original parish article under Ballydaly\u2013Cullen\u2013Millstreet masthead; follow only the article headline permalink (rel=bookmark), never its tag/archive link. Keep latest-numbered article capture unpinned and recheck the printed date."
+        ],
+        "do_not": [
+          "Do not pin the dated PDF.",
+          "Do not use the diocese Facebook page as this parish link.",
+          "Do not harvest Facebook.",
+          "Do not download old dated October diocesan PDF.",
+          "Do not print archive or general Millstreet community notices instead of parish newsletter."
+        ],
+        "recorded_date": "2026-12-08"
+      },
+      "bulletin_format": "html",
+      "learned_pattern": "saved_http_scrape_newest_pdf",
+      "host_profile": null,
+      "has_extension_diagnosis": false,
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: article .entry-title a[rel='bookmark'][href*='/archives/']:has-text('Millstreet Parish Newsletter'): only non-bulletin links matched (GDPR/Safeguarding/Privacy/DataEntry/New Parishioner etc.) \u2014 no genuine bulletin link",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: article .entry-title a[rel='bookmark'][href*='/archives/']:has-text('Millstreet Parish Newsletter'): only non-bulletin links matched (GDPR"
     },
     {
       "parish_key": "milltowndublin",
