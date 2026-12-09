@@ -1,10 +1,10 @@
-# Late pickup of scanner-found bulletins — run 48161792499
+# Late pickup of scanner-found bulletins — run 48165647767
 
-- Title: Rebuild three matching OCR editions and request verified parish pickups
-- Event: push · branch main · commit ea60c8a8
-- Started: 2026-12-08T21:08:36Z · updated: 2026-12-08T23:16:29Z
+- Title: Repair dated Dromore and Ballon harvests and verified parish links
+- Event: push · branch main · commit 394c1dcf
+- Started: 2026-12-08T21:28:51Z · updated: 2026-12-09T01:16:59Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161792499
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48165647767
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48161792499) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48165647767) for details.
