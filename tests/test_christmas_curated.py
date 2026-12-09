@@ -306,3 +306,51 @@ def test_public_gate_checks_active_services_not_held_notes(tmp_path):
     assert not any("held" in e for e in errors)
     rows["ballyroan"]["outcome"] = "failed"
     assert cc.check_file(path, site, TODAY, public_status=rows)[0] == []
+
+
+def test_stamullen_native_web_source_christmas_reader_and_broadcast(tmp_path):
+    from scripts.stamullen_reader import SOURCE, reader_page
+
+    site = tmp_path / "site"
+    folder = site / "parishes" / "meath"
+    folder.mkdir(parents=True)
+    main = folder / "stamullen.html"
+    main.write_text(reader_page(), encoding="utf-8")
+    status = {"parishes": {"stamullen": {"outcome": "failed", "diocese": "Meath Diocese"}}}
+    parts = es.christmas_entries(site, status, TODAY)
+    row = parts["by_diocese"]["Meath"][0]
+    assert row["name"] == "Stamullen & Julianstown"
+    assert row["date_uk"] == "06/12/2026"
+    assert row["times"]["eve"] == [
+        "St Mary’s, Julianstown: Family Mass, 5pm",
+        "St Patrick’s, Stamullen: Family Mass, 6:30pm",
+        "St Mary’s, Julianstown: Vigil Mass, 8pm",
+        "St Patrick’s, Stamullen: Vigil Mass, 9pm",
+    ]
+    assert row["times"]["day"] == [
+        "St Patrick’s, Stamullen: Mass, 10am",
+        "St Mary’s, Julianstown: Mass, 11:30am",
+    ]
+    assert row["extra"][0][1] == "Confessions, 19–20 December: after all Masses."
+    cites = row["time_urls"]["eve"] + row["time_urls"]["day"] + row["item_urls"]
+    assert len(set(cites)) == 7
+    assert SOURCE in main.read_text(encoding="utf-8")
+    for i, url in enumerate(cites, 1):
+        assert url.startswith("/parishes/meath/stamullen.html?find=")
+        assert url.endswith(f"#pp-source-{i}")
+    assert es.build_christmas(site, status, TODAY) == 1
+    for dest in ("christmas/meath/index.html", "christmas/meath/broadcast/index.html"):
+        rendered = (site / dest).read_text(encoding="utf-8")
+        assert "Confessions, 19–20 December: after all Masses." in rendered
+        for i in range(1, 8):
+            assert f"#pp-source-{i}" in rendered
+        assert "stamullen-ocr.html" not in rendered and "Original bulletin PDF" not in rendered
+    errors, stats = cc.check_file(es.CURATED_DIR / "meath.json", site, TODAY, public_status=status["parishes"])
+    assert not errors and stats["services"] == 6 and stats["confessions"] == 1
+    for wrong in (reader_page().replace('id="pp-source-6"', 'id="wrong"'),
+                  reader_page().replace("Vigil Mass, St Mary’s", "Mass, St Mary’s"),
+                  reader_page().replace(SOURCE, "https://example.org/")):
+        main.write_text(wrong, encoding="utf-8")
+        assert not es.christmas_entries(site, status, TODAY)["by_diocese"]
+    main.write_text(reader_page(), encoding="utf-8")
+    assert not es.christmas_entries(site, status, date(2026, 12, 20))["by_diocese"]

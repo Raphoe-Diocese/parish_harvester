@@ -252,6 +252,18 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
         if not isinstance(p, dict):
             errs.append(f"{w}: not an object")
             continue
+        if p.get("native_source_url"):
+            # Only the same exact staged main-page evidence gate used by the
+            # production renderer can select this source-only reviewed issue.
+            row = (public_status or {}).get(key, {})
+            native_page = site / "parishes" / folder / f"{key}.html"
+            if ((public_status is None or es._status_diocese_folder(row) == folder)
+                    and es._native_christmas_source(native_page, folder, key, p, today, es.christmas_year(today))):
+                stats["services"] += len(p["services"])
+                stats["confessions"] += len(p["confessions"])
+            else:
+                warns.append(f"{w}: native Christmas evidence incomplete or not current; withheld")
+            continue
         if public_status is not None:
             row = public_status.get(key, {})
             if (row.get("outcome") != "ok" or p.get("status") == "none-printed"

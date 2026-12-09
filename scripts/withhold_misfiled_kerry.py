@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from harvester.diocese_intro import public_diocese_slug
 from scripts.add_holding_pages import holding_page
+from scripts import stamullen_reader
 
 KEYS = frozenset(
     "adrigole ballylongford ballymacelligott brosna eyeries glengarriff "
@@ -117,6 +118,10 @@ def _curry_photo_header(text: str) -> bool:
 
 INCIDENTS = (
     KERRY_MILLTOWN,
+    Incident("meath", {"stamullen": stamullen_reader.NAME},
+             "a980b84a129a1b14f7cc6654b2d5f5d7194e0b13710756f6ad3ebf379c265920",
+             _signature("vision statement", "renewed personal encounter with jesus christ", "map of parishes"),
+             {"stamullen": stamullen_reader.SOURCE}, kind="stamullen_web"),
     Incident("achonry", {"curry": "Curry"},
              "009deb202761a7068ef8612ad8460703a8466720a9eae3a553389bc572d025ff",
              _curry_photo_header, {"curry": "https://achonrydiocese.org/parishes/sligo/curry/"}, kind="junk"),
@@ -280,6 +285,10 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
         readers = [p for p in (ocr, viewer) if p.is_file()]
         old_status = row.get("last_pdf_sha256") == incident.digest
         stale_body = any(incident.identifies(p.read_text(encoding="utf-8")) for p in readers)
+        if incident.kind == "stamullen_web" and viewer.is_file() and not incident.identifies(
+            viewer.read_text(encoding="utf-8")
+        ):
+            continue  # a stale receipt or alternate view must not replace a genuine new reader
         if incident.kind == "junk" and not old_status:
             continue  # known source bytes only; an unrelated genuine scan may also be textless
         if not (old_status or stale_body or key in dropped):
@@ -291,16 +300,27 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
         name = incident.names[key]
         url = incident.sources[key]
         folder.mkdir(parents=True, exist_ok=True)
-        viewer.write_text(holding_page(name, slug, url), encoding="utf-8")
         old_pdf_viewer = folder / f"{key}-pdf.html"
-        if old_pdf_viewer.is_file():
-            old_pdf_viewer.write_text(holding_page(name, slug, url), encoding="utf-8")
-        for path in (ocr, pdf):
-            path.unlink(missing_ok=True)
+        if incident.kind == "stamullen_web":
+            viewer.write_text(stamullen_reader.reader_page(), encoding="utf-8")
+            for alias in (ocr, old_pdf_viewer):
+                if alias.is_file():
+                    alias.write_text(stamullen_reader.reader_alias(), encoding="utf-8")
+            pdf.unlink(missing_ok=True)
+        else:
+            replacement = holding_page(name, slug, url)
+            viewer.write_text(replacement, encoding="utf-8")
+            if old_pdf_viewer.is_file():
+                old_pdf_viewer.write_text(replacement, encoding="utf-8")
+            for path in (ocr, pdf):
+                path.unlink(missing_ok=True)
         held.add(key)
         if row:
-            row.update(outcome="failed", url=url,
-                       last_error="Non-newsletter image withheld" if incident.kind == "junk" else "Wrong parish bulletin withheld")
+            message = {
+                "junk": "Non-newsletter image withheld",
+                "stamullen_web": "Diocesan directory capture withheld; original web newsletter linked",
+            }.get(incident.kind, "Wrong parish bulletin withheld")
+            row.update(outcome="failed", url=url, last_error=message)
     aliases = {
         key: {name, str(rows.get(key, {}).get("display_name") or name),
               str(old_layout.get(key, {}).get("display_name") or name)}

@@ -1529,11 +1529,74 @@ def _cur_date(svc: dict) -> str:
         return svc.get("date") or ""
 
 
+
+# Source-only exception for one verified native HTML bulletin. No fallback to
+# a stale/failed parish OCR, and no publishing with a partial evidence section.
+_STAMULLEN_NATIVE_SOURCE = "https://sjparish.ie/newsletter/second-sunday-of-advent-6th-december-2026/"
+
+
+def _native_christmas_source(page: Path, folder: str, key: str, cur: dict, today: date, year: int) -> dict[str, str]:
+    if (folder, key) != ("meath", "stamullen") or cur.get("native_source_url") != _STAMULLEN_NATIVE_SOURCE:
+        return {}
+    if cur.get("status") != "complete" or cur.get("newsletter_date") != "2026-12-06" or year != 2026:
+        return {}
+    issue = date(2026, 12, 6)
+    if not recent_cutoff(today) <= issue <= today:
+        return {}
+    try:
+        page_html = page.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return {}
+    sections = re.findall(r'<section\s+id="pp-native-bulletin-source"\s+data-issue="2026-12-06"\s*>(.*?)</section>',
+                          page_html, re.S)
+    if len(sections) != 1 or f'href="{_STAMULLEN_NATIVE_SOURCE}"' not in sections[0]:
+        return {}
+    source_records = [(i, body) for i, body in _SOURCE_P.findall(sections[0]) if i]
+    if len(source_records) != 7 or {i for i, _ in source_records} != set("1234567"):
+        return {}
+    paragraphs = {f"pp-source-{i}": html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
+                  for i, text in source_records}
+    services, confs = cur.get("services"), cur.get("confessions")
+    if not isinstance(services, list) or len(services) != 6 or not isinstance(confs, list) or len(confs) != 1:
+        return {}
+    links = {}
+    for i, svc in enumerate(services + confs, 1):
+        if not isinstance(svc, dict):
+            return {}
+        target = f"pp-source-{i}"
+        if (svc.get("source_anchor") != target or not svc.get("source") or
+                svc.get("source") != paragraphs[target] or page_html.count(f'id="{target}"') != 1 or
+                any(svc.get(k) for k in ("from_issue", "pdf_verified", "source_focus", "note"))):
+            return {}
+        if i <= 6:
+            day = "Christmas Eve" if i <= 4 else "Christmas Day"
+            part = r"(?P<hour>1[0-2]|[1-9])(?::(?P<minute>[0-5]\d))?(?P<ampm>am|pm)"
+            clock = re.fullmatch(part, svc.get("time") or "")
+            name = svc.get("church")
+            kind = svc.get("kind")
+            if (not clock or svc.get("day") != day or
+                    svc.get("date") != ("2026-12-24" if i <= 4 else "2026-12-25") or
+                    name not in ("St Mary’s, Julianstown", "St Patrick’s, Stamullen") or
+                    kind not in ("Family Mass", "Vigil Mass", "Mass") or
+                    svc["source"] != f"{day}, {svc['time']}: {kind}, {name}."):
+                return {}
+            hour = int(clock["hour"]) % 12 + (12 if clock["ampm"] == "pm" else 0)
+            if svc.get("time_24") != f"{hour:02d}:{clock['minute'] or '00'}":
+                return {}
+        elif (svc.get("source") != "19–20 December: Confessions after all Masses." or
+              svc.get("date") != "2026-12-19" or svc.get("end_date") != "2026-12-20" or
+              svc.get("day") != "other" or svc.get("church") != "" or svc.get("time_24") != "" or
+              svc.get("kind") != "Confession" or svc.get("time") != "after all Masses"):
+            return {}
+        links[target] = f"/parishes/{folder}/{key}.html?find={quote(svc['source'], safe='')}#{target}"
+    return links
+
+
 def _cur_sort(svc: dict) -> tuple:
     return (svc.get("time_24") or "99:99", (svc.get("church") or "").lower())
 
 
-def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "") -> dict:
+def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "", *, native_links: dict | None = None) -> dict:
     """times/time_urls/time_sources/items/extra for one curated parish (curated data only)."""
     main = f"/parishes/{folder}/{key}.html"
 
@@ -1541,6 +1604,8 @@ def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "") -> dic
         return svc.get("from_issue") or cur.get("from_issue") or ""
 
     def link(svc: dict) -> str:
+        if native_links is not None:
+            return native_links.get(svc.get("source_anchor"), "")
         if issue_of(svc):  # earlier issue: its own PDF, at the page when known
             pg = f"#page={svc['pdf_page']}" if isinstance(svc.get("pdf_page"), int) else ""
             return f"/parishes/{folder}/{key}-issue-{issue_of(svc)}.pdf{pg}"
@@ -1576,7 +1641,10 @@ def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "") -> dic
             extra.append((str(label), line, url))
     conf = sorted(cur.get("confessions") or [], key=lambda s: (s.get("date") or "", *_cur_sort(s)))
     for svc in conf:
-        line = f"Confessions, {_cur_date(svc)}: {_cur_line(svc, issue_of(svc))}"
+        if native_links is not None:
+            line = "Confessions, 19–20 December: after all Masses."
+        else:
+            line = f"Confessions, {_cur_date(svc)}: {_cur_line(svc, issue_of(svc))}"
         if url := link(svc):
             items.append(("cconf", line))
             item_urls.append(url)
@@ -1642,6 +1710,19 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
     review: list[dict] = []
     curated = load_curated(curated_dir)
     for key, row in parishes.items():
+        if key == "stamullen" and _status_diocese_folder(row) == "meath":
+            native = curated.get("meath", {}).get(key, {})
+            main = site / "parishes" / "meath" / f"{key}.html"
+            if links := _native_christmas_source(main, "meath", key, native, today, year):
+                diocese = _diocese_short(row["diocese"])
+                href = "/parishes/meath/stamullen.html"
+                slug_for[diocese] = "meath"
+                current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
+                by_diocese.setdefault(diocese, []).append({
+                    "key": key, "name": "Stamullen & Julianstown", "folder": "meath", "href": href,
+                    "ocr_href": href, "date_uk": _curated_display_issue(native), "curated": True,
+                    **curated_entry_parts(native, None, "meath", key, native_links=links)})
+                continue
         if row.get("outcome") != "ok" or key not in pages:
             continue
         ocr_page = pages[key]
@@ -1653,6 +1734,8 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
         current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
         slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
         cur = curated.get(folder, {}).get(key)
+        if cur and cur.get("native_source_url"):
+            cur = None  # native reviews cannot supply unsupported OCR or PDF citations
         if cur is not None and (problem := _curated_issue_problem(cur, row, today, year)):
             review.append({"key": key, "name": name, "diocese": diocese, "slug": slug,
                            "date_uk": _date_uk(row), "whole": problem, "held": [], "held_items": []})
