@@ -1,18 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 48278229511
+# Deploy Parish Press to GitHub Pages — run 48415351670
 
-- Title: Publish verified Stamullen and Julianstown web newsletter and Christm…
-- Event: push · branch main · commit 5ee983b9
-- Started: 2026-12-09T10:09:41Z · updated: 2026-12-09T10:14:28Z
+- Title: Correct verified Armagh and Ardagh events and report withheld Christm…
+- Event: push · branch main · commit b261c335
+- Started: 2026-12-09T22:00:00Z · updated: 2026-12-09T22:03:13Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278229511
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48415351670
 
 ## Jobs
 
 - gate: success
 - deploy: success
 
-## Warnings and errors (6)
+## Warnings and errors (9)
 
-- warning: 6
+- warning: 9
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278229511) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48415351670) for details.
