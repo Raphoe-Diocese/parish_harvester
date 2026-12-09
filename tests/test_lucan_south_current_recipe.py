@@ -1,8 +1,7 @@
+import asyncio
 import json
 from datetime import date
 from pathlib import Path
-
-import pytest
 
 from harvester import replay
 from harvester.bulletin_freshness import check_bulletin_freshness
@@ -15,8 +14,7 @@ def _recipe(diocese, parish):
     return json.loads((ROOT / "parishes" / "recipes" / diocese / f"{parish}.json").read_text())
 
 
-@pytest.mark.asyncio
-async def test_lucan_south_follows_weekly_post_to_exact_parish_pdf(monkeypatch, tmp_path):
+def test_lucan_south_follows_weekly_post_to_exact_parish_pdf(monkeypatch, tmp_path):
     recipe = _recipe("dublin", "lucansouth")
     base = "https://www.lucansouthparish.net/"
     current_post = base + "index.php/2026/12/04/parish-notices-sunday-6th-december-2026/"
@@ -46,15 +44,15 @@ async def test_lucan_south_follows_weekly_post_to_exact_parish_pdf(monkeypatch, 
         "href_patterns": [p.lower() for p in recipe["href_patterns"]],
         "post_slug_patterns": recipe["post_slug_patterns"],
     }
-    assert await replay._try_http_scrape_newest_pdf(
+    assert asyncio.run(replay._try_http_scrape_newest_pdf(
         recipe["start_url"], dest, target_date=WEEK, **opts
-    ) == (pdf_url, "pdf")
+    )) == (pdf_url, "pdf")
     assert dest.read_bytes() == pdf
     # The scraper can return the last available issue when next week's is
     # absent; the actual reported URL must carry its date for freshness.
     later = date(2026, 12, 13)
-    previous = await replay._try_http_scrape_newest_pdf(
+    previous = asyncio.run(replay._try_http_scrape_newest_pdf(
         recipe["start_url"], dest, target_date=later, **opts
-    )
+    ))
     assert previous == (pdf_url, "pdf")
     assert check_bulletin_freshness(previous[0], later).status == "stale"

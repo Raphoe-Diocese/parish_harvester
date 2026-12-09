@@ -1,3 +1,4 @@
+import asyncio
 import json
 from datetime import date
 from pathlib import Path
@@ -30,8 +31,7 @@ def test_millstreet_selects_the_exact_issue_not_first_or_newest_url():
     assert pick(LISTING + conflict, *args, WEEK) is None
 
 
-@pytest.mark.asyncio
-async def test_millstreet_recipe_uses_plain_listing_and_prints_the_article(monkeypatch, tmp_path):
+def test_millstreet_recipe_uses_plain_listing_and_prints_the_article(monkeypatch, tmp_path):
     path = ROOT / "parishes/recipes/kerry/millstreet.json"
     recipe = json.loads(path.read_text())
     assert recipe["start_url"] == ARCHIVE
@@ -46,18 +46,16 @@ async def test_millstreet_recipe_uses_plain_listing_and_prints_the_article(monke
     monkeypatch.setattr(replay, "_try_http_first_html_print", printer)
     browser = object()
     dest = tmp_path / "millstreet.pdf"
-    assert await replay.replay_recipe(path, dest, browser, target_date=WEEK) == (
+    assert asyncio.run(replay.replay_recipe(path, dest, browser, target_date=WEEK)) == (
         dest, "print_to_pdf", REAL_POST
     )
     printer.assert_awaited_once_with(REAL_POST, dest, browser, WEEK, recipe)
     with pytest.raises(replay.UnverifiedParishMediaError):
-        await replay.replay_recipe(path, dest, browser, target_date=date(2026, 12, 20))
+        asyncio.run(replay.replay_recipe(path, dest, browser, target_date=date(2026, 12, 20)))
     assert printer.await_count == 1
 
 
-
-@pytest.mark.asyncio
-async def test_millstreet_does_not_retry_unavailable_https_listing_over_http(monkeypatch, tmp_path):
+def test_millstreet_does_not_retry_unavailable_https_listing_over_http(monkeypatch, tmp_path):
     path = ROOT / "parishes/recipes/kerry/millstreet.json"
     fetched = []
 
@@ -67,5 +65,5 @@ async def test_millstreet_does_not_retry_unavailable_https_listing_over_http(mon
 
     monkeypatch.setattr(replay, "_fetch_bytes_with_retries", miss)
     with pytest.raises(replay.UnverifiedParishMediaError):
-        await replay.replay_recipe(path, tmp_path / "millstreet.pdf", object(), target_date=WEEK)
+        asyncio.run(replay.replay_recipe(path, tmp_path / "millstreet.pdf", object(), target_date=WEEK))
     assert fetched == [ARCHIVE]

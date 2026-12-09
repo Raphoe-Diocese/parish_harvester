@@ -1284,3 +1284,9 @@ Format:
 - Reviewed event matching now preserves separate performances with different printed clocks, even if the notices have nearly identical titles.
 
 - 09/12 late recheck: the live Gortahork reader explicitly has no newsletter while the page title/preview advertised 6 December. Title and share metadata now follow the unavailable reader when no PDF is present. The missing document is separate; flag it, do not invent a newsletter. Four known main CI failures reproduced before this batch (three Raphoe recall/junk checks and the generated Gortahork OCR-body assertion); do not clear them because the metadata or two events pages are fixed.
+
+### 09/12/2026 — Ballyvaughan and Fanore bulletin discovery
+
+- The [official parish site](https://ballyvaughanfanoreparish.com/index#newsletter) publishes a dated HTML bulletin. The recurring Galway recipe captures only this section and requires the exact issue date and both parish names. A real replay of 6 December yielded two pages; it refused that same page for 13 December despite seeing future Mass intentions. This is a capture from publisher HTML, not a PDF supplied by the parish. Verify the public reader and Galway combined PDF/OCR after harvest before marking it live.
+- Lucan South and Millstreet replay tests now run without the async pytest plugin, which the GitHub test workflow does not install. No test expectations were weakened.
+- Aghaviller’s 6 December text is on the Stoneyford community site, while the diocesan attachment is older. Logged as follow-up, not enabled or counted as verified ongoing official coverage.

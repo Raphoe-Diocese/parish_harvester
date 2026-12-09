@@ -2,18 +2,33 @@
   "parish_key": "ballyvaughan",
   "display_name": "Ballyvaughan / Fanore",
   "diocese": "galway",
-  "recorded_date": "2026-10-02",
-  "start_url": "https://ballyvaughanfanoreparish.com/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 Galway kitchen-sink still open. Do not invent Facebook PDFs.",
+  "recorded_date": "2026-12-09",
+  "start_url": "https://ballyvaughanfanoreparish.com/index#newsletter",
+  "site_type": "html_text_bulletin",
+  "playbook_type": "html_text_bulletin",
   "steps": [
     {
       "action": "goto",
-      "url": "https://ballyvaughanfanoreparish.com/"
+      "url": "https://ballyvaughanfanoreparish.com/index#newsletter"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "version": 2,
+  "http_first": true,
+  "max_bulletin_pages": 5,
+  "rolling_html_issue": {
+    "section_id": "newsletter",
+    "date_class": "section-description",
+    "heading": "Parish Newsletter",
+    "identity_terms": [
+      "Ballyvaughan",
+      "Fanore"
+    ]
+  },
+  "operator_notes": [
+    "Official parish website publishes the bulletin as HTML; capture only its dated newsletter section. Do not print surrounding pages or date the issue from upcoming notices."
+  ]
 }

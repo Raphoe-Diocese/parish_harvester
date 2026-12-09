@@ -1510,6 +1510,15 @@ async def _try_http_first_html_print(
             return None
         _verify_bulletin_pdf(dest, recipe.get("max_bulletin_pages"), target=target_date)
         return url, "print_to_pdf"
+    if scope := recipe.get("rolling_html_issue"):
+        from .rolling_html_issue import write_rolling_html_issue
+
+        if not target_date or not write_rolling_html_issue(
+            body.decode("utf-8", "replace"), target_date, dest, scope
+        ):
+            return None
+        _verify_bulletin_pdf(dest, recipe.get("max_bulletin_pages"), target=target_date)
+        return url, "print_to_pdf"
     html = _inject_html_base_href(body.decode("utf-8", "ignore"), url)
     context = await browser.new_context(accept_downloads=True)
     page = await context.new_page()
