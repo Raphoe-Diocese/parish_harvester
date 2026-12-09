@@ -1,10 +1,10 @@
-# Run tests — run 48279050178
+# Run tests — run 48415351811
 
-- Title: Prevent Clare Kilrush source from entering Ferns discovery memory
-- Event: push · branch main · commit 8be40c05
-- Started: 2026-12-09T10:14:22Z · updated: 2026-12-09T10:18:13Z
+- Title: Correct verified Armagh and Ardagh events and report withheld Christm…
+- Event: push · branch main · commit b261c335
+- Started: 2026-12-09T22:00:00Z · updated: 2026-12-09T22:02:55Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48279050178
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48415351811
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48279050178) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48415351811) for details.
