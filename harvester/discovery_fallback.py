@@ -13,6 +13,7 @@ from urllib.parse import urlparse
 from urllib.request import urlopen
 
 from .utils import mcn_upload_church_id
+from .discovery_identity import disproved_parish_origin
 
 _LEDGER = Path(__file__).resolve().parent.parent / "docs" / "discovery" / "batch-bulletin-probes.json"
 _SHARED_HOSTS = {
@@ -76,6 +77,9 @@ def eligible_discovery_url(
         # The scanner sometimes keeps a stray fragment from the page's HTML
         # (Newmarket 29/11/2026: '…2026.pdf#"'). The fragment is never sent.
         url = str(row.get("document_url") or "").strip().split("#", 1)[0]
+        if disproved_parish_origin(parish_key, url, str(row.get("seed") or ""),
+                                    str(row.get("fallback_website") or ""), str(row.get("found_on") or "")):
+            continue
         parsed = urlparse(url)
         host = _host(url)
         if host == "d3gxiup807zlof.cloudfront.net":

@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 from harvester import site_discovery
 from harvester.config import target_sunday
+from harvester.discovery_identity import disproved_parish_origin
 from harvester.utils import extract_date_from_string, extract_date_from_slug
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -364,6 +365,9 @@ def probe_one(item: dict, sunday: date) -> dict:
     result = {"parish": item.get("matched_parish"), "name": item.get("name"),
               "seed": initial, "status_hint": item.get("status_hint"),
               "source_type": item.get("source_type"), "verdict": "not_verified"}
+    if disproved_parish_origin(str(result["parish"] or ""), initial):
+        result["reason"] = "different_parish_origin"
+        return result
     if not allowed(initial):
         result["reason"] = "unsupported_or_social_source"
         return result
@@ -615,6 +619,9 @@ def audit_existing_candidate(row: dict) -> dict:
         body = re.sub(r"[^a-z0-9]", "", str(row.get("body_text") or "").lower())
         if not body or not any(token and token in body for token in (parish, name)):
             issue = "shared_kerry_upload_parish_identity_unverified"
+    if disproved_parish_origin(str(row.get("parish") or ""), url, str(row.get("seed") or ""),
+                                str(row.get("fallback_website") or ""), str(row.get("found_on") or "")):
+        issue = "different_parish_origin"
     if issue:
         row["previous_verdict"] = row["verdict"]
         row["verdict"] = "candidate_requires_manual_review"
@@ -743,6 +750,8 @@ def remember_wins(rows: list[dict], sunday: date, memory: Path | None = None) ->
         url = str(row.get("document_url") or "")
         page = str(row.get("found_on") or "")
         seed = str(row.get("fallback_website") or row.get("seed") or "")
+        if disproved_parish_origin(key, url, seed, page):
+            continue
         if not key or not url or not _own_parish_host(url) or host(url) != host(seed or url):
             continue
         if page and host(page) != host(url):

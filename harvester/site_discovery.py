@@ -39,6 +39,7 @@ from typing import Callable
 from urllib.parse import parse_qs, urljoin, urlparse
 
 from .utils import extract_date_from_string
+from .discovery_identity import disproved_parish_origin
 
 MAX_FOLLOW_PAGES = 6
 MAX_DOCUMENT_PROBES = 8
@@ -664,7 +665,7 @@ def found_website_for(parish_key: str, path: Path | None = None) -> str:
     except (OSError, ValueError):
         return ""
     site = str(((data.get("parishes") or {}).get(parish_key) or {}).get("website") or "")
-    return site if eligible_start_url(site) else ""
+    return site if eligible_start_url(site) and not disproved_parish_origin(parish_key, site) else ""
 
 
 def remembered_page_for(parish_key: str, patterns_path: Path) -> str:
@@ -675,7 +676,7 @@ def remembered_page_for(parish_key: str, patterns_path: Path) -> str:
     row = ((data.get("parishes") or {}).get(parish_key) or {}).get("site_discovery") or {}
     page = str(row.get("page") or "")
     # A WordPress API query is not a page to re-read.
-    return "" if "/wp-json/" in page else page
+    return "" if "/wp-json/" in page or disproved_parish_origin(parish_key, page) else page
 
 
 def remember_discovery_win(
@@ -696,6 +697,9 @@ def remember_discovery_win(
     Returns True when the file changed. One row per parish, updated each
     week it is found again, so a proved technique is never forgotten.
     """
+    if disproved_parish_origin(parish_key, start_url, str(proved.get("url") or ""),
+                                str(proved.get("page") or "")):
+        return False
     path = Path(patterns_path)
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
