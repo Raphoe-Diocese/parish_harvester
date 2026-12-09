@@ -1266,3 +1266,13 @@ Format:
 - **Next repeatable source repairs:** Mulhuddart still pins one November Wix file even though the publisher uses monthly editions. Charleville no longer pins a PDF, but its archive URL hardcodes 2026; find the actual year tab and test the rollover before enabling it. Ferns Kilrush had Clare in its learned memory despite the verified site being Kilrush–Askamore; authoritative matching must happen before a discovery win is saved.
 - Monday 14 Dec acceptance check: use Sunday’s scheduled run without rescue triggers. Check which stages finished on their own, match PDF/map/text, and report exact published coverage; don't clear the Christmas feed for outlets on the strength of regression tests alone.
 - [8be40c0](https://github.com/Raphoe-Diocese/parish_harvester/commit/8be40c0524a05c3fab325f54198d32d965a57a3f): converted the manual Ferns Kilrush rejection into a repeatable origin rule. Removed only the wrong Clare memory row; scanner, fallback and learned memory cannot bring it back. Clare’s own key and other shared-host aliases remain valid. 27 focused discovery tests passed; wait for a fresh scanner run before claiming live discovery coverage.
+
+### 09/12/2026 — Christmas source gate and Stamullen archive
+
+- Stamullen inactive recipe now identifies the parish’s [weekly HTML archive](https://sjparish.ie/newsletters/), not the diocesan directory. Unattended requests to the archive and exact issue returned the publisher’s access-check page, and no alternative publisher file was proved. Do not mark weekly pickup fixed.
+- Christmas review now records why the 6 Dec native source is withheld (unverified or outside freshness), rather than silently dropping Stamullen. No extension of the freshness gate: 19 Dec still valid, 20 Dec requires the source to be rechecked. The 14 and 21 Dec audit checks cover this. No change to the seven verified 6 Dec notes.
+- The two held Ballycastle / Culfeightrin carol quotes now match the corrected “16th” in the current OCR and the [printed newsletter, p. 1](https://parishpress-files.pages.dev/parishes/down_and_connor/ballycastleparish.pdf#page=1); this corrects a failing evidence check, not a Christmas Mass listing.
+
+### 09/12/2026 — What’s On source corrections
+
+- Armagh and Ardagh review findings: checked originals for all 14 reported problems. Issue- and PDF-hash-bound event records repair dates, titles, times and venues, merge corroborating notices without merging distinct performances, and hold replacement if sources change. Ardee’s crib is one ongoing notice, not a one-day event on its closing date; a malformed ongoing notice is held without blocking the rest. This week’s exact corrections are not a promise that future publications are automatically complete.

@@ -351,6 +351,12 @@ def test_stamullen_native_web_source_christmas_reader_and_broadcast(tmp_path):
                   reader_page().replace("Vigil Mass, St Mary’s", "Mass, St Mary’s"),
                   reader_page().replace(SOURCE, "https://example.org/")):
         main.write_text(wrong, encoding="utf-8")
-        assert not es.christmas_entries(site, status, TODAY)["by_diocese"]
+        invalid = es.christmas_entries(site, status, TODAY)
+        assert not invalid["by_diocese"]
+        assert "did not pass verification" in invalid["review"][0]["whole"]
     main.write_text(reader_page(), encoding="utf-8")
-    assert not es.christmas_entries(site, status, date(2026, 12, 20))["by_diocese"]
+    assert es.christmas_entries(site, status, date(2026, 12, 19))["by_diocese"]["Meath"]
+    expired = es.christmas_entries(site, status, date(2026, 12, 20))
+    assert not expired["by_diocese"]
+    assert expired["review"][0]["date_uk"] == "06/12/2026"
+    assert "older than the last two Sundays" in expired["review"][0]["whole"]

@@ -1723,6 +1723,21 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
                     "ocr_href": href, "date_uk": _curated_display_issue(native), "curated": True,
                     **curated_entry_parts(native, None, "meath", key, native_links=links)})
                 continue
+            if native.get("native_source_url") == _STAMULLEN_NATIVE_SOURCE and (
+                row.get("outcome") != "ok" or key not in pages
+            ):
+                issue = date(2026, 12, 6)
+                if issue < recent_cutoff(today):
+                    reason = ("original web issue is older than the last two Sundays; "
+                              "recheck the parish’s latest published Christmas schedule")
+                elif year != issue.year or today < issue:
+                    reason = "original web issue is outside the current Christmas review dates"
+                else:
+                    reason = "original web issue or its exact source notes did not pass verification"
+                review.append({"key": key, "name": "Stamullen & Julianstown",
+                               "diocese": "Meath", "slug": "meath",
+                               "date_uk": _issue_uk(issue.isoformat()),
+                               "whole": reason, "held": [], "held_items": []})
         if row.get("outcome") != "ok" or key not in pages:
             continue
         ocr_page = pages[key]
@@ -2494,6 +2509,21 @@ def _reviewed_event_rows(record: dict, today: date, cite, plain: str) -> tuple[l
     rows, held = [], []
     for event in record.get("events", []):
         day = date.fromisoformat(event["day"])
+        if "until" in event:
+            # An explicitly ongoing, reviewed event is grouped under the
+            # first day still visible in the listing, not its closing date.
+            # Do not infer inclusivity or generate daily duplicate entries.
+            try:
+                end = date.fromisoformat(event["until"])
+            except (TypeError, ValueError):
+                end = None
+            if end is None or end <= day or not re.search(r"\bdaily\b", event["text"], re.I):
+                held.append({"date": day, "text": event["text"],
+                             "reason": "ongoing notice needs a later end date and explicit daily wording"})
+                continue
+            if today >= end:
+                continue
+            day = max(day, today)
         if not today <= day <= today + timedelta(days=EVENT_WINDOW_DAYS):
             continue
         excerpt = event.get("ocr_excerpt", "")

@@ -279,3 +279,50 @@ def test_reviewed_letterkenny_pop_up_groups_both_bulletins_and_cites_its_own_clo
         assert "#pp-source-2" in page
         assert "steunanscathedral.html?find=Saturday%2012th%20December" in page
         assert "?find=5pm#" not in page and "cuppa" not in page
+
+
+def test_reviewed_ongoing_notice_is_listed_now_not_on_its_end_date():
+    raw = "Christmas Crib: open every day until 20 January from 10.30am–5.30pm."
+    record = {"events": [{
+        "day": "2026-12-06", "until": "2027-01-20",
+        "text": "Christmas Crib, open daily until 20 January, 10:30am–5:30pm.",
+        "ocr_excerpt": raw,
+    }]}
+    link = "/parishes/armagh/example.html?find=Christmas+Crib#pp-source-4"
+    for requested_day in (date(2026, 12, 9), date(2027, 1, 19)):
+        rows, held = es._reviewed_event_rows(record, requested_day, lambda _: link, raw)
+        assert len(rows) == 1 and not held and rows[0][0] == requested_day and rows[0][2] == link
+    assert es._reviewed_event_rows(record, date(2027, 1, 20), lambda _: link, raw) == ([], [])
+    rows, held = es._reviewed_event_rows(record, date(2026, 12, 9), lambda _: link, "unrelated")
+    assert not rows and len(held) == 1
+    invalid = {"events": [dict(record["events"][0], until="not a date")]}
+    rows, held = es._reviewed_event_rows(invalid, date(2026, 12, 9), lambda _: link, raw)
+    assert not rows and "later end date" in held[0]["reason"]
+
+
+def test_reviewed_distinct_concerts_share_precise_source_without_merging(tmp_path):
+    today = date(2026, 12, 15)
+    key = "dundalkstjosephs"
+    reviewed = json.loads(es.REVIEWED_EVENTS_PATH.read_text())["parishes"][key]
+    site = tmp_path / "site"
+    folder = site / "parishes" / "armagh"
+    folder.mkdir(parents=True)
+    pages = (
+        "<p>On the 20th of December the Cross-Border Orchestra will present two</p>"
+        "<p>concerts in St. Joseph’s - the first at 5pm and the second at 7.30pm.</p>"
+    )
+    (folder / f"{key}-ocr.html").write_text(pages, encoding="utf-8")
+    (folder / f"{key}.html").write_text(
+        '<div id="panel-pdf"></div><div id="ocr-panel">' + pages + '</div><div class="note-box"></div>',
+        encoding="utf-8",
+    )
+    status = {"parishes": {key: {
+        "outcome": "ok", "diocese": "Armagh Diocese", "display_name": "St Joseph’s Dundalk",
+        "last_pdf_week": reviewed["issue"], "last_pdf_sha256": reviewed["pdf_sha256"],
+    }}}
+    assert es.build_events(site, status, today) == 2
+    for name, mult in (("index.html", 1), ("broadcast/index.html", 2)):
+        rendered = (site / "events" / "armagh" / name).read_text()
+        for clock in ("5pm", "7:30pm"):
+            assert rendered.count(f"Cross-Border Orchestra concert, {clock} at St Joseph’s Church, Dundalk.") == mult
+        assert f"/parishes/armagh/{key}.html?find=" in rendered and "#pp-source-2" in rendered

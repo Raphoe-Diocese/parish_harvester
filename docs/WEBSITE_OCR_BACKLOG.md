@@ -413,3 +413,7 @@ Spot-check generated CSS for:
 - 2026-12-08: curated schema extended with pdf_verified/pdf_page/pdf_quote; curated Source text links go to main parish page or PDF page.
 - 2026-12-08: curated validator also fails parishes printing weekdays that don't match 2026 for 24-27 Dec.
 - 2026-12-08: curated from_issue support (earlier issue 22/11+; <key>-issue-<date>.pdf / -ocr.txt; robots disallow /parishes/*-issue-*).
+
+- [ ] 2026-12-09 · Stamullen native Christmas source: tested that the review names a missing or expired source without republishing it; recheck the publisher’s newer issue before the 20 December freshness rollover and confirm both public pages.
+
+- [ ] 2026-12-09 · Verify the reviewed Armagh/Ardagh events after Pages: single Athlone concert and Drumshanbo quiz, distinct Dundalk performances, and Ardee crib as an ongoing notice. Check public source links and broadcast copy before closing findings.
