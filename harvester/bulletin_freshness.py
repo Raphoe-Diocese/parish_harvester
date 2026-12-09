@@ -1807,6 +1807,34 @@ def _first_seen_late_in_prior_week(
     )
 
 
+def _publisher_scan_masthead_date(path: Path, url: str) -> date | None:
+    """Read a standalone front-page date on our stable publisher-upload URLs."""
+    source = urlparse(url)
+    if (
+        source.scheme != "https"
+        or source.hostname not in {"www.parishpress.net", "parishpress.net"}
+        or not source.path.startswith("/wp-content/uploads/parish-bulletins/")
+        or not source.path.endswith("/bulletin.pdf")
+    ):
+        return None
+    # Embedded text follows the established path. OCR is only needed for scans.
+    pages = read_pdf_page_texts(path, max_pages=1)
+    if not pages or pages[0].strip():
+        return None
+    opening = _nonempty_text_lines(_ocr_first_page_text(path))[:8]
+    found = set(_front_page_issue_dates("\n".join(opening)))
+    if len(found) != 1:
+        return None
+    printed = next(iter(found))
+    # Require the date alone on a masthead line, not an upcoming Mass notice.
+    for line in opening:
+        folded = _fold_irish(line.strip())
+        if re.fullmatch(rf"\d{{1,2}}(?:st|nd|rd|th|u)?\s+(?:{_MONTH_WORDS}|{_IRISH_MONTH_ALT})\s+20\d{{2}}", folded, re.I):
+            if _line_issue_date(line) == printed:
+                return printed
+    return None
+
+
 def freshness_verdict_for_ok_result(
     result: FetchResult,
     target: date,
@@ -1861,6 +1889,16 @@ def freshness_verdict_for_ok_result(
     previous_digest = previous.get("last_pdf_sha256")
     saved_pdf = next((path for path in candidates if path.is_file()), None)
     early_next_issue = _first_seen_late_in_prior_week(previous, previous_week, target)
+    if saved_pdf is not None:
+        scan_date = _publisher_scan_masthead_date(saved_pdf, url)
+        if scan_date == target:
+            # The same bytes may have been first seen before this Sunday.
+            return verdict_for_extracted_date(scan_date, target)
+        if (
+            scan_date == target + timedelta(days=7)
+            and ahead_grace_days() == MIDWEEK_MAX_AHEAD_DAYS
+        ):
+            return verdict_for_extracted_date(scan_date, target)
     if (
         verdict.status == "unknown"
         and not early_next_issue

@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from harvester.diocese_intro import public_diocese_slug
 from scripts.add_holding_pages import holding_page
-from scripts import stamullen_reader
+from scripts import gortahork_early_issue, stamullen_reader
 
 KEYS = frozenset(
     "adrigole ballylongford ballymacelligott brosna eyeries glengarriff "
@@ -180,6 +180,13 @@ INCIDENTS = (
 )
 
 
+EARLY_INCIDENTS = (
+    Incident("raphoe", {gortahork_early_issue.KEY: "Gortahork"}, gortahork_early_issue.SOURCE_SHA,
+             gortahork_early_issue.identifies_text, {gortahork_early_issue.KEY: gortahork_early_issue.SOURCE},
+             kind="early_gortahork"),
+)
+
+
 def strip_ocr(text: str, names: set[str], page_map: dict[int, int],
               without_pdf: set[str] = frozenset(),
               identifies: Callable[[str], bool] = milltown_copy) -> tuple[str, set[str]]:
@@ -224,6 +231,10 @@ def clean_pdf(folder: Path, incident: Incident = KERRY_MILLTOWN, rows: dict | No
     for key in incident.names.keys() & ranges.keys():
         row = ranges[key]
         pages = range(row["start_page"], row["end_page"] + 1)
+        if incident.kind == "early_gortahork":
+            if gortahork_early_issue.matches_pages([reader.pages[i - 1] for i in pages]):
+                candidates[key] = set(pages)
+            continue
         first = reader.pages[row["start_page"] - 1].extract_text() or ""
         # An old newsletter is judged on its own front page (as at harvest time).
         if incident.kind == "old":
@@ -268,13 +279,20 @@ def clean_pdf(folder: Path, incident: Incident = KERRY_MILLTOWN, rows: dict | No
 def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
     rows = status.get("parishes", {})
     map_path = site / "mega_pdf" / f"{incident.diocese}_mega_bulletin.pages.json"
-    old_layout = json.loads(map_path.read_text(encoding="utf-8"))["parishes"] if map_path.is_file() else {}
+    layout = json.loads(map_path.read_text(encoding="utf-8")) if map_path.is_file() else {}
+    if incident.kind == "early_gortahork" and layout.get("date") != ISSUE:
+        return set()
+    old_layout = layout.get("parishes") or {}
     page_map, dropped = clean_pdf(site / "mega_pdf", incident, rows)
     slug = public_diocese_slug(incident.diocese)
     folder = site / "parishes" / incident.diocese
     held = set()
     for key in incident.names:
         row = rows.get(key, {})
+        if incident.kind == "early_gortahork":
+            if row:
+                gortahork_early_issue.restamp_reader(folder, row)
+            continue
         if incident.kind == "old":
             if key in dropped:
                 _keep_with_banner(folder, key, row, OLD_DATES.get((incident.diocese, key)))
@@ -321,6 +339,8 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
                 "stamullen_web": "Diocesan directory capture withheld; original web newsletter linked",
             }.get(incident.kind, "Wrong parish bulletin withheld")
             row.update(outcome="failed", url=url, last_error=message)
+    if incident.kind == "early_gortahork" and not dropped:
+        return held
     aliases = {
         key: {name, str(rows.get(key, {}).get("display_name") or name),
               str(old_layout.get(key, {}).get("display_name") or name)}
@@ -360,9 +380,10 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
             )
         if dropped:
             # Previously cached combined downloads used the same issue date.
+            source_check = "3" if incident.kind == "early_gortahork" else "2"
             cleaned = re.sub(
                 rf'({re.escape(incident.diocese)}_mega_bulletin\.pdf\?[^"\s#]+)(?=["#])',
-                lambda m: re.sub(r"&(?:amp;)?source-check=\d+", "", m[1]) + "&amp;source-check=2",
+                lambda m: re.sub(r"&(?:amp;)?source-check=\d+", "", m[1]) + f"&amp;source-check={source_check}",
                 cleaned,
             )
         if cleaned != original:
@@ -388,7 +409,7 @@ def _keep_with_banner(folder: Path, key: str, row: dict, printed: date | None = 
 
 def apply(site: Path, status: dict) -> set[str]:
     held = set()
-    for incident in INCIDENTS + OLD_INCIDENTS:
+    for incident in INCIDENTS + OLD_INCIDENTS + EARLY_INCIDENTS:
         held |= apply_incident(site, status, incident)
     return held
 

@@ -2853,7 +2853,8 @@ def improve_pages(site: Path, status: dict) -> int:
             text = re.sub(r'<meta\s+(?:name="description"|property="og:(?:title|description|type|url)")\s+[^>]*>\s*',
                           "", text)
         current = row.get("outcome") == "ok" and not withheld
-        when = f" – {_date_uk(row)}" if current and _date_uk(row) else ""
+        early = row.get("outcome") == "upcoming" and row.get("verified_early_issue") is True and not withheld
+        when = f" – {_date_uk(row)}" if (current or early) and _date_uk(row) else ""
         where = f" | {diocese}" if diocese else ""
         kind = " (text)" if is_text else ""
         title = f"{name} Parish Newsletter{kind}{when}{where} | Parish Press"
@@ -2863,6 +2864,12 @@ def improve_pages(site: Path, status: dict) -> int:
             f"{', ' + diocese if diocese else ''}: Mass times, notices and parish news. "
             "Read the PDF or the searchable text."
         )
+        if early:
+            description = f"{name} parish newsletter dated {_date_uk(row)}, published in advance."
+            # These staged copies may already carry the wrong week's share
+            # metadata; _set_head otherwise keeps pre-existing tags.
+            text = re.sub(r'<meta\s+(?:name="description"|property="og:(?:title|description|type|url)")\s+[^>]*>\s*',
+                          "", text)
         if withheld:
             description = f"{name} parish newsletters{', ' + diocese if diocese else ''}. No newsletter is available on this page."
         url = f"{BASE}/{page.relative_to(site).as_posix()}"
