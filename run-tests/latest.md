@@ -1,10 +1,10 @@
-# Run tests — run 48278229481
+# Run tests — run 48278418642
 
-- Title: Publish verified Stamullen and Julianstown web newsletter and Christm…
-- Event: push · branch main · commit 5ee983b9
-- Started: 2026-12-09T10:09:41Z · updated: 2026-12-09T10:10:47Z
+- Title: Use church-scoped documents and bounded dated article discovery
+- Event: push · branch main · commit 8f8f2283
+- Started: 2026-12-09T10:10:44Z · updated: 2026-12-09T10:12:04Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278229481
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278418642
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278229481) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48278418642) for details.
