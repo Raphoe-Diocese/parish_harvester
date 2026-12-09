@@ -1295,3 +1295,8 @@ Format:
 
 - The original two 13 December scan images also appeared under the 6 December Raphoe combined edition. The staged correction removes only the exact two matching page-image hashes, retains the original parish PDF and Irish OCR, and labels the parish copies with the printed date. Tested with the real PDFs, map and text: 31 pages became 29 and no Gortahork section remained in the 6 December combined copy. Check live before closing the finding.
 - The harvest now checks a clear, standalone masthead date in the opening lines of image-only Parish Press publisher uploads before it considers changed URLs or previously seen hashes. Tested with the original Gortahork scan: rejected for 6 December on a midweek run and accepted on its actual 13 December Sunday. Other publishers and unclear or competing scan dates keep existing rules; a date in an upcoming notice is not enough.
+
+### 09/12/2026 — Aghaviller restores a missed bulletin source
+
+- Aghaviller's own [5–6 December newsletter](https://stoneyford.ie/2026/12/04/aghaviller-parish-newsletter-426/) explicitly directs readers to the Stoneyford website for its newsletter every week. The older diocesan attachment is not the weekly source. The new recipe follows the same-site numbered article from the archive, but uses the printed Aghaviller weekend heading and church names to decide the issue. Real fetch through the harvester returned six pages with issue date 6 December; public publication still needs verification.
+- Curraheen Road was examined as a potential recurring miss. Its rolling PDF has the parish name and Advent Sunday heading but no explicit year there. Leave the freshness rule in place until independent evidence verifies the issue.

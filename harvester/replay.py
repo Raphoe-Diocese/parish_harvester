@@ -2950,6 +2950,32 @@ def _newest_dated_post_url_from_listing(
     return max(scored)[1]
 
 
+def _same_week_numbered_post(
+    html: str, base: str, slug_prefix: str, target: date,
+) -> str | None:
+    """Same-origin WP permalinks with a publication date and numbered slug."""
+    listing = urlparse(base)
+    if listing.scheme != "https":
+        return None
+    candidates: dict[date, set[str]] = {}
+    pattern = re.compile(rf"/(20\d\d)/(\d{{2}})/(\d{{2}})/{re.escape(slug_prefix)}\d+/?")
+    for href in _extract_matching_hrefs(html, base, [slug_prefix]):
+        url = urlparse(href)
+        if url.scheme != "https" or url.netloc.casefold() != listing.netloc.casefold():
+            continue
+        match = pattern.fullmatch(url.path)
+        if not match:
+            continue
+        try:
+            posted = date(*map(int, match.groups()))
+        except ValueError:
+            continue
+        if target - timedelta(days=6) <= posted <= target:
+            candidates.setdefault(posted, set()).add(url._replace(query="", fragment="").geturl())
+    newest = candidates[max(candidates)] if candidates else set()
+    return next(iter(newest)) if len(newest) == 1 else None
+
+
 def _same_week_post_from_title(
     html: str, base_url: str, path_patterns: list[str], title_prefixes: list[str],
     target_date: date,
@@ -6447,8 +6473,9 @@ async def replay_recipe(
         listing_html = ""
         listing_fetched_from = start_url
         title_prefixes = _normalized_href_patterns(recipe.get("post_title_prefixes"))
-        # Verified title mode does not retry an HTTPS listing on plain HTTP.
-        listing_urls = [start_url] if title_prefixes else _mdocs_listing_url_candidates(start_url)
+        numbered_prefix = recipe.get("week_numbered_post_prefix")
+        # Verified archive modes do not retry an HTTPS listing on plain HTTP.
+        listing_urls = [start_url] if title_prefixes or numbered_prefix else _mdocs_listing_url_candidates(start_url)
         for candidate in listing_urls:
             listing_result = await asyncio.to_thread(
                 _fetch_bytes_with_retries,
@@ -6473,7 +6500,9 @@ async def replay_recipe(
             listing_fetched_from = candidate
             break
         post_url = None
-        if listing_html and title_prefixes:
+        if listing_html and numbered_prefix:
+            post_url = _same_week_numbered_post(listing_html, listing_fetched_from, numbered_prefix, target_date)
+        elif listing_html and title_prefixes:
             post_url = _same_week_post_from_title(
                 listing_html, listing_fetched_from, post_slug_patterns, title_prefixes, target_date
             )
@@ -6495,7 +6524,7 @@ async def replay_recipe(
                 )
             if printed:
                 return dest, printed[1], printed[0]
-        if title_prefixes or recipe.get("parish_scoped_only") is True:
+        if title_prefixes or numbered_prefix or recipe.get("parish_scoped_only") is True:
             raise UnverifiedParishMediaError("No current newsletter article from the verified parish archive")
         brain = await _try_newsletter_brain(start_url, dest, target_date, browser)
         if brain:

@@ -2,18 +2,35 @@
   "parish_key": "aghaviller",
   "display_name": "Aghaviller",
   "diocese": "ossory",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://ossory.ie/parishes/aghaviller/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No parish website on the official card, or kitchen-sink host not proved. No this-week PDF or JPEG.",
+  "recorded_date": "2026-12-09",
+  "start_url": "https://stoneyford.ie/category/parish-newsletter/",
+  "site_type": "http_scrape_newest_html",
+  "playbook_type": "html_text_bulletin",
   "steps": [
     {
       "action": "goto",
-      "url": "https://ossory.ie/parishes/aghaviller/"
+      "url": "https://stoneyford.ie/category/parish-newsletter/"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "version": 2,
+  "http_first": true,
+  "parish_scoped_only": true,
+  "week_numbered_post_prefix": "aghaviller-parish-newsletter-",
+  "max_bulletin_pages": 12,
+  "rolling_html_issue": {
+    "section_class": "entry-content",
+    "heading": "Aghaviller Parish Newsletter",
+    "date_after_heading": true,
+    "identity_terms": [
+      "Hugginstown",
+      "Stoneyford"
+    ]
+  },
+  "operator_notes": [
+    "The parish newsletter itself designates the Stoneyford website as its weekly publication point. Use only the dated Aghaviller article and check the printed Saturday–Sunday masthead; never use the WordPress posting date as the issue date."
+  ]
 }
