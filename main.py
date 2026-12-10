@@ -232,6 +232,10 @@ def main() -> int:
                 f"{', '.join(flagged)}"
             )
 
+        reactivated = dns_summary.get("reactivated") or []
+        if reactivated:
+            print(f"🏥 DNS recovered; retrying {', '.join(reactivated)}")
+
     for diocese in dioceses:
         if len(dioceses) > 1:
             print(f"\n{'═' * 58}")

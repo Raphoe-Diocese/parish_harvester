@@ -1317,3 +1317,8 @@ Format:
 
 - A live replay proved that the changed opaque-URL ranking was letting `33rd-sunday-a-2026.pdf` outrank Ashbourne’s real Advent issue and then stamping it as the target Sunday. Exact numbered Sunday/cycle/year filenames and the abbreviated Christ the King filename are now dated from their printed naming convention, not from the archive folder or the link changing. A ranking hint is no longer written as a real issue date.
 - Real [Ashbourne open archive](https://ashbourneparish.ie/2025/08/11/newsletters/) replayed: the correct [6 December original](https://ashbourneparish.ie/wp-content/uploads/2025/08/2nd-sunday-advent-b-2026.pdf) won with its own date; the 13 December rehearsal rejected the previously published material. Public pickup still needs verification.
+
+### 10/12/2026 — the source-health check must track the same parish as harvest
+
+- The DNS checker derived a key from the display name even where harvest used an explicit recipe key. It also skipped two dioceses because their filenames lacked the `_diocese` suffix. It now uses the harvest evidence parser, probes all 26 evidence sets by default and records at most one result per parish per run. Conflicting hosts cannot create a strike.
+- A DNS strike belongs to one host. An uncertain response or a move to a different host breaks the streak; missing or differently named host evidence cannot disable a recipe. A recipe paused solely by the DNS guard can retry after its exact host recovers. Manual skips stay untouched. This is a safety fix, not a claim that DNS proves a site has a newsletter.

@@ -71,6 +71,9 @@ def record_probe(
     parishes: dict = data["parishes"]
     entry = parishes.get(parish_key) if isinstance(parishes.get(parish_key), dict) else {}
     entry = dict(entry)
+    host = hostname_from_url(url)
+    if host != entry.get("hostname"):
+        entry = {}  # a strike against the old address is not a strike against this one
 
     if result == "ok":
         entry["nxdomain_strikes"] = 0
@@ -85,13 +88,11 @@ def record_probe(
         else:
             entry["status"] = "nxdomain_watch"
     else:
-        # Timeout, refused, etc. — never escalate to dead automatically.
-        entry["last_result"] = result
-        if entry.get("status") not in {"inactive_candidate", "inactive"}:
-            entry["status"] = entry.get("status") or "unknown"
+        # A transient result interrupts consecutive NXDOMAIN observations.
+        entry.update(last_result=result, nxdomain_strikes=0, status="unknown")
 
     entry["url"] = url
-    entry["hostname"] = hostname_from_url(url)
+    entry["hostname"] = host
     entry["last_checked"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     parishes[parish_key] = entry
     data["parishes"] = parishes

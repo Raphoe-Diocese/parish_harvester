@@ -32,7 +32,7 @@ def test_apply_dns_inactive_flags_checks_nested_recipes(tmp_path):
         json.dumps(
             {
                 "parishes": {
-                    "deadparish": {"nxdomain_strikes": 2, "last_result": "nxdomain"},
+                    "deadparish": {"hostname": "deadparish.example", "nxdomain_strikes": 2, "last_result": "nxdomain"},
                 }
             }
         ),

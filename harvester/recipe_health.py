@@ -41,6 +41,7 @@ def apply_dns_inactive_flags(
 
     checked = 0
     flagged: list[str] = []
+    reactivated: list[str] = []
     skipped_manual: list[str] = []
 
     for recipe_path in _recipe_paths(parishes_dir):
@@ -56,23 +57,32 @@ def apply_dns_inactive_flags(
             continue
         checked += 1
 
-        if meta.get("skip") or str(meta.get("status", "")).lower() in {
-            "inactive",
-            "dead_url",
-            "needs_retraining",
-        }:
+        status = str(meta.get("status", "")).lower()
+        auto_inactive = status == "inactive" and meta.get("inactive_reason") == "dns_nxdomain_2_strike"
+        if meta.get("skip") or (not auto_inactive and status in {"inactive", "dead_url", "needs_retraining"}):
             skipped_manual.append(key)
             continue
 
         health_entry = parishes_health.get(key)
-        if not isinstance(health_entry, dict) or not should_mark_inactive(health_entry):
+        if not isinstance(health_entry, dict):
             continue
 
-        # A site's old domain can remain DNS-dead after its recipe moves to
-        # a new host. That observation is not evidence against the new source.
+        # The record must identify the exact currently configured host.
         active_host = hostname_from_url(str(meta.get("start_url") or meta.get("url") or ""))
         checked_host = str(health_entry.get("hostname") or "").strip().lower()
-        if active_host and checked_host and active_host != checked_host:
+        if not active_host or active_host != checked_host:
+            continue
+
+        if auto_inactive:
+            if health_entry.get("last_result") == "ok" and health_entry.get("status") == "ok":
+                meta.pop("status", None)
+                meta.pop("inactive_reason", None)
+                meta.pop("inactive_at", None)
+                recipe_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                reactivated.append(key)
+            continue
+
+        if not should_mark_inactive(health_entry):
             continue
 
         meta["status"] = "inactive"
@@ -89,5 +99,6 @@ def apply_dns_inactive_flags(
     return {
         "checked": checked,
         "flagged": flagged,
+        "reactivated": reactivated,
         "skipped_manual": skipped_manual,
     }
