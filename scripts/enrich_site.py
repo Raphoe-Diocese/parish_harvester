@@ -2403,6 +2403,10 @@ def _duplicate_event_words(text: str) -> tuple[str, ...]:
                  if w not in _EVENT_COMMON_WORDS and (len(w) >= 3 or w.isalpha()))
 
 
+def _event_has_reviewed_context(url: str) -> bool:
+    return "pdf_context" in parse_qs(urlsplit(url).query)
+
+
 def _same_published_notice(a: dict, b: dict) -> bool:
     if a["date"] != b["date"]:
         return False
@@ -2416,6 +2420,11 @@ def _same_published_notice(a: dict, b: dict) -> bool:
         return False
     if _words(ta) == _words(tb):
         return True   # an identical notice may be syndicated unchanged
+    if any(p.get("reviewed") and _event_has_reviewed_context(p.get("url", ""))
+           for ev in (a, b) for p in ev.get("parishes", ())):
+        # The review gives a known event identity, not permission to merge
+        # a merely similar second venue or session with that identity.
+        return False
     aw, bw = (_duplicate_event_words(t) for t in (ta, tb))
     ax, bx = set(aw), set(bw)
     common = ax & bx
@@ -2544,7 +2553,12 @@ def _reviewed_event_rows(record: dict, today: date, cite, plain: str) -> tuple[l
         if not today <= day <= today + timedelta(days=EVENT_WINDOW_DAYS):
             continue
         excerpt = event.get("ocr_excerpt", "")
-        url = cite(excerpt) if cite and excerpt and f" {_words(excerpt)} " in f" {_words(plain)} " else ""
+        focus = event.get("source_focus")
+        url = ""
+        if cite and excerpt and f" {_words(excerpt)} " in f" {_words(plain)} ":
+            # A reviewed notice may span OCR lines after a rebuild. Match the
+            # whole exact context, but highlight only one specific excerpt.
+            url = (cite(excerpt, focus=focus) if focus else cite(excerpt))
         if re.fullmatch(r"pp-source-\d+", urlsplit(url).fragment):
             source_label = "Source text"
         else:
@@ -2558,6 +2572,23 @@ def _reviewed_event_rows(record: dict, today: date, cite, plain: str) -> tuple[l
             source_label = "Original bulletin PDF"
         rows.append((day, event["text"], url, source_label, excerpt))
     return rows, held
+
+
+def _reviewed_event_duplicate(day: date, text: str, reviewed_row: tuple) -> bool:
+    reviewed_day, reviewed_text, url, _, excerpt = reviewed_row
+    if day != reviewed_day:
+        return False
+    if not _event_has_reviewed_context(url):
+        return _same_event(text, reviewed_text)
+    # For a reviewed, context-linked notice only suppress an exact slice of
+    # that notice. A similar title at a different venue or explicit time
+    # must survive, even if the earlier fuzzy threshold would match it.
+    normalized = _words(text)
+    if not normalized or f" {normalized} " not in f" {_words(excerpt)} ":
+        return False
+    shown = set(_duplicate_event_clocks(text))
+    reviewed = set(_duplicate_event_clocks(reviewed_text))
+    return not shown or (bool(reviewed) and shown <= reviewed)
 
 
 def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
@@ -2615,7 +2646,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
             if any(f" {_words(needle)} " in f" {normal} " for needle in record.get("suppress", ())):
                 held.append({"date": d, "text": text, "reason": "superseded by the reviewed bulletin notice"})
                 continue
-            if any(d == day and _same_event(text, corrected) for day, corrected, *_ in reviewed_rows):
+            if any(_reviewed_event_duplicate(d, text, candidate) for candidate in reviewed_rows):
                 continue
             if d < today:
                 held.append({"date": d, "text": text, "reason": "event date is in the past"})

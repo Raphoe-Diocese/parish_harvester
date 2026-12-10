@@ -1322,3 +1322,8 @@ Format:
 
 - The DNS checker derived a key from the display name even where harvest used an explicit recipe key. It also skipped two dioceses because their filenames lacked the `_diocese` suffix. It now uses the harvest evidence parser, probes all 26 evidence sets by default and records at most one result per parish per run. Conflicting hosts cannot create a strike.
 - A DNS strike belongs to one host. An uncertain response or a move to a different host breaks the streak; missing or differently named host evidence cannot disable a recipe. A recipe paused solely by the DNS guard can retry after its exact host recovers. Manual skips stay untouched. This is a safety fix, not a claim that DNS proves a site has a newsletter.
+
+### 10/12/2026 — one Cursillo notice and exact Gartan–Termon citations
+
+- Rechecked the 13 December Cursillo Advent Reflection at Stranorlar against the parish bulletins. The reader and draft now build one event rather than showing full and clipped versions separately. The 9 December Donegal Town Ultreya stays a different, earlier event. The test rejects similar matches with different clocks or dates and keeps conflicting evidence out.
+- Termon, Glendowan, Kilmacrenan, Coole and Golan did not have missing Christmas Masses: all nine printed times were verified in both outputs. Their old links merely took readers to the OCR panel. The updated citations match nine specific phrases in the real PDF and keep the church name as context. Verified in the staged reader, outlet draft and copied text; verify the live transient highlights before closing the finding. The outlet package is not cleared.

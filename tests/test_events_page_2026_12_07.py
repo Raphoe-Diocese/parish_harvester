@@ -379,3 +379,59 @@ def test_reviewed_raphoe_carol_date_and_tree_citation_match_original(tmp_path):
         assert "Community Christmas Tree lighting, 6pm." in output
         assert "glenfin-parish.html?find=tree%20will%20be%20lit" in output and "#pp-source-2" in output
         assert "glenfin-parish-ocr.html" not in output and "?find=6pm" not in output
+
+
+def test_reviewed_event_cross_line_context_cites_exact_clip_and_separates_other_sessions(tmp_path):
+    from html import unescape
+    from urllib.parse import parse_qs, urlsplit
+    import re
+
+    today = date(2026, 12, 10)
+    event_day = date(2026, 12, 13)
+    key = "glenfin-parish"
+    data = json.loads(es.REVIEWED_EVENTS_PATH.read_text())["parishes"][key]
+    reviewed = next(e for e in data["events"] if "Advent Reflection" in e["text"])
+    source_lines = (
+        "Please join us at the Parish Centre, Stranorlar at 3.00pm on Sun-",
+        "day the 13th of December for a 30 min Adoration. Facilitated by",
+        "Fr Kieran McAteer followed by a talk and music. The Cursillo",
+        "Community will host a cuppa! All welcome.",
+    )
+    assert reviewed["ocr_excerpt"] == " ".join(source_lines)
+
+    site = tmp_path / "site"
+    parish = site / "parishes" / "raphoe"
+    parish.mkdir(parents=True)
+    body = _page(
+        *source_lines,
+        "Cursillo Advent Reflection at 4pm in the Parish Centre, Stranorlar on Sunday 13th December.",
+        "Cursillo Advent Reflection at 3pm in St Mary’s Church on Sunday 13th December.",
+    )
+    (parish / f"{key}-ocr.html").write_text(body, encoding="utf-8")
+    (parish / f"{key}.html").write_text(
+        '<div id="panel-pdf"></div><div id="ocr-panel">' + body + '</div><div class="note-box"></div>',
+        encoding="utf-8",
+    )
+    status = {"parishes": {key: {
+        "outcome": "ok", "diocese": "Raphoe Diocese", "display_name": "Glenfin",
+        "last_pdf_week": data["issue"], "last_pdf_sha256": data["pdf_sha256"],
+    }}}
+    emitted = es.event_entries(site, status, today)["by_slug"]["raphoe"]["events"]
+    item, = [ev for ev in emitted if ev["text"] == reviewed["text"]]
+    assert item["date"] == event_day
+    assert any("4pm" in ev["text"] for ev in emitted)
+    assert any("St Mary’s Church" in ev["text"] for ev in emitted)
+    source = urlsplit(item["parishes"][0]["url"])
+    args = parse_qs(source.query)
+    assert source.path == f"/parishes/raphoe/{key}.html" and source.fragment == "pp-source-1"
+    assert args["find"] == ["Please join us at the Parish Centre, Stranorlar at 3.00pm"]
+    assert args["pdf_context"] == [reviewed["ocr_excerpt"]]
+    assert not any(ev["text"].startswith("day the 13th of December") for ev in emitted)
+
+    es.build_events(site, status, today)
+    reader = unescape((site / "events" / "raphoe" / "index.html").read_text())
+    broadcast = (site / "events" / "raphoe" / "broadcast" / "index.html").read_text()
+    plain = unescape(re.search(r'<textarea[^>]*id="pp-plain"[^>]*>(.*?)</textarea>', broadcast, re.S)[1])
+    for output in (reader, plain):
+        assert output.count(reviewed["text"]) == 1
+        assert "Parish%20Centre%2C%20Stranorlar%20at%203.00pm&pdf_context=" in output

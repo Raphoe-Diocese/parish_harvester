@@ -66,3 +66,35 @@ class BroadcasterDraftTest(unittest.TestCase):
         plain = es._christmas_plain("Christmas", [item])
         self.assertIn(f"Source: {url}\n", plain)
         self.assertNotIn(es.BASE + url, plain)
+
+
+class GartanTermonChristmasCitationsTest(unittest.TestCase):
+    def test_each_clock_keeps_its_church_context(self):
+        import json
+
+        fixture = Path(__file__).resolve().parents[1] / "parishes/christmas_2026/raphoe.json"
+        reviewed = json.loads(fixture.read_text())["parishes"]["drive-1kna8f6t54"]
+        sections = [
+            "St Columba’s Church, Termon", "Christmas Eve: 9:00pm", "Christmas Day: 9:00am",
+            "St Colmcille’s Church, Glendowan", "Christmas Eve: 9:00pm", "Christmas Day: 10:30am",
+            "St Columba’s Church, Kilmacrenan", "Christmas Eve: 6:30pm & 10:00pm", "Christmas Day: 11:00am",
+            "Church of The Immaculate Conception, Coole", "Christmas Eve: 4:00pm",
+            "St Brigid’s Church, Golan", "Christmas Day: 9:30am",
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "raphoe"
+            folder.mkdir()
+            body = "".join(f"<p>{x}</p>" for x in sections)
+            page = folder / "drive-1kna8f6t54-ocr.html"
+            page.write_text(body)
+            page.with_name("drive-1kna8f6t54.html").write_text(
+                f'<div id="panel-pdf"></div><div id="ocr-panel">{body}</div><div class="note-box">'
+            )
+            _, cite = es._citation_source(page, body, write=False)
+            entry = es.curated_entry_parts(reviewed, cite, "raphoe", "drive-1kna8f6t54")
+            links = entry["time_urls"]["eve"] + entry["time_urls"]["day"]
+            self.assertEqual(len(set(links)), 9)
+            self.assertTrue(all("pdf_context=" in url and "#pp-source-" in url for url in links))
+            contexts = {parse_qs(urlsplit(u).query)["pdf_context"][0] for u in links}
+            self.assertTrue(any("Termon" in line for line in contexts))
+            self.assertTrue(any("Glendowan" in line for line in contexts))
