@@ -1,18 +1,18 @@
-# Run tests — run 48434986150
+# Run tests — run 48435219579
 
-- Title: Try nearby volunteer bulletin filenames without trusting guessed dates
-- Event: push · branch main · commit 5e96eb08
-- Started: 2026-12-09T23:55:18Z · updated: 2026-12-09T23:56:57Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48434986150
+- Title: Read Ashbourne archive dates instead of stamping changed links as cur…
+- Event: push · branch main · commit b4f349b7
+- Started: 2026-12-09T23:56:53Z · updated: 2026-12-10T00:00:29Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48435219579
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48434986150) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48435219579) for details.
