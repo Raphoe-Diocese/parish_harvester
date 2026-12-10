@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48439580609
+# Deploy Parish Press to GitHub Pages — run 48523391889
 
-- Title: Unify Raphoe Cursillo notices and attach exact Termon-group sources
-- Event: push · branch main · commit 519d2c5f
-- Started: 2026-12-10T00:25:20Z · updated: 2026-12-10T00:28:24Z
+- Title: Correct source-verified Elphin concert listings
+- Event: push · branch main · commit 08296df4
+- Started: 2026-12-10T10:17:11Z · updated: 2026-12-10T10:22:51Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48439580609
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48523391889
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48439580609) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48523391889) for details.
