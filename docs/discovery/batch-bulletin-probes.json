@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T14:36:59.264778+00:00",
+  "generated_at": "2026-12-10T20:34:47.227430+00:00",
   "target_date": "2026-12-06",
   "total_unresolved_leads": 706,
   "window_start": 0,
@@ -177,8 +177,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "refused"
     },
     {
       "parish": "bunninadden",
@@ -4940,8 +4940,13 @@
       "seed": "https://www.saintmalachysparish.com/documents/bulletin.pdf",
       "status_hint": "stale_rejected",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "direct_pdf_stale_or_undated"
+      "verdict": "candidate_verified_masthead",
+      "document_url": "https://www.saintmalachysparish.com/documents/bulletin.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-06",
+      "masthead_verified": true,
+      "bytes": 4100488,
+      "reason": "Direct PDF has target-Sunday masthead; parish identity still needs checking"
     },
     {
       "parish": "stoliverplunkettparish",
@@ -5329,15 +5334,9 @@
       "seed": "https://www.ballinteerparish.ie",
       "status_hint": "stale",
       "source_type": "website",
-      "verdict": "candidate_verified_masthead",
-      "found_by": "scanner",
-      "found_on": "https://www.ballinteerparish.ie/Sunday-Message.htm",
-      "document_url": "https://www.ballinteerparish.ie/Sunday_Message_20261206.pdf",
-      "file_kind": "pdf",
-      "issue_date": "2026-12-06",
-      "bytes": 468294,
-      "masthead_verified": true,
-      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "candidate_links": 0
     },
     {
       "parish": "ballybay",
@@ -5821,15 +5820,15 @@
       "seed": "https://www.churchtv.ie/crossmolina/",
       "status_hint": "stale",
       "source_type": "specialised",
-      "verdict": "candidate_verified_masthead",
+      "verdict": "candidate_verified_bytes_and_link_date",
       "found_by": "scanner",
       "found_on": "https://www.churchtv.ie/crossmolina/",
-      "document_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/6th-December-Crossmolina-Parish-Newsletter.pdf",
+      "document_url": "https://www.churchtv.ie/wp-content/uploads/2021/02/Newsletter-06th-Dec-26.pdf",
       "file_kind": "pdf",
       "issue_date": "2026-12-06",
-      "bytes": 10800959,
-      "masthead_verified": true,
-      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
+      "bytes": 149428,
+      "masthead_verified": false,
+      "reason": "Document signature and link date verified; image-only or unreadable masthead needs OCR and parish identity check"
     },
     {
       "parish": "darndalebelcamp",
@@ -5997,15 +5996,9 @@
       "seed": "https://www.drumgathparish.org",
       "status_hint": "failed",
       "source_type": "website",
-      "verdict": "candidate_verified_bytes_and_link_date",
-      "found_by": "scanner",
-      "found_on": "https://www.drumgathparish.org",
-      "document_url": "https://cdn.prod.website-files.com/611a3c259f744676accd2be9/6b131dc6c46e0f38233d5452_2026-12-06%202nd%20Sunday%20of%20Advent%20Cycle%20B.png",
-      "file_kind": "png",
-      "issue_date": "2026-12-06",
-      "bytes": 1028059,
-      "masthead_verified": false,
-      "reason": "Document signature and link date verified; image-only or unreadable masthead needs OCR and parish identity check"
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "candidate_links": 0
     },
     {
       "parish": "dunboyne",
@@ -6272,7 +6265,7 @@
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "unreachable_or_too_large",
-      "fetch_error": "other"
+      "fetch_error": "timeout"
     },
     {
       "parish": "headford",
@@ -14420,7 +14413,7 @@
       "bytes": 1180723,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://palmerstownparish.com/powerpoints-for-sunday-gospel/"
     },
     {
@@ -14550,7 +14543,7 @@
       "bytes": 1180723,
       "issue_date": "2026-12-06",
       "masthead_verified": true,
-      "found_by": "site_discovery:bulletin_page",
+      "found_by": "site_discovery:remembered_page",
       "found_on": "https://palmerstownparish.com/powerpoints-for-sunday-gospel/",
       "reason": "Harvest site search found a PDF with the target-Sunday masthead; parish identity still needs harvest check"
     },
@@ -14594,7 +14587,8 @@
       "status_hint": "stale_rejected",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "direct_pdf_stale_or_undated"
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "dns"
     },
     {
       "parish": "aghaviller",
@@ -14609,14 +14603,14 @@
   ],
   "summary": {
     "probed": 706,
-    "verified_candidate_links": 73,
-    "not_verified": 633,
+    "verified_candidate_links": 72,
+    "not_verified": 634,
     "probe_exceptions": 0,
     "requires_masthead_check": 29,
-    "masthead_verified": 44,
+    "masthead_verified": 43,
     "total_checked_this_week": 1306,
-    "total_verified_links_this_week": 267,
-    "total_masthead_verified_this_week": 179,
+    "total_verified_links_this_week": 266,
+    "total_masthead_verified_this_week": 178,
     "total_candidates_needing_identity_review": 2
   }
 }
