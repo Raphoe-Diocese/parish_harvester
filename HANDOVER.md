@@ -1332,3 +1332,8 @@ Format:
 
 - The Elphin Samaritans concert repeated independently of the already fixed Ardagh listing. Verified the Athlone and Roscommon originals: Thursday 10 December, 8pm, Church of Ss Peter and Paul, Athlone. Issue-and-hash-scoped reviewed notices merge the clipped and complete versions while retaining source links.
 - Friday 11 December’s Patrick Feeney concert was buried in OCR after a bereavement notice. The Ahamlish original, page 2, gives 7:30pm at St Patrick’s Church, Maugherow. The reviewed source points to the split OCR’s date/time and can fall back to the original page. No end time was inferred. Check public reader, broadcast draft and copied text after Pages; no media clearance.
+
+### 10/12/2026 — Palmerstown date proved by its printed schedule
+
+- The genuine St Philomena’s 6 December PDF has a filename that says November. The existing recipe finds the right download, but both fetch and publication date guards rejected it. The scoped content check now requires the exact masthead, a printed prior-Sunday collection date and the first consecutive Saturday/Sunday Mass rows. It does not trust upload dates or filenames as proof.
+- Replayed the live publisher through the real fetch and report: 6 December accepted, 29 November and 13 December rejected. Confirmed the final stitch guard and the separate Dunleer stale control. This is not yet a public reader or Christmas-table repair. The original PDF backs Christmas Day 9:30am and noon; the separate official webpage, not the PDF, backs the Christmas Eve listing.

@@ -1090,6 +1090,39 @@ def masthead_issue_date(text: str, target: date) -> date | None:
     return None
 
 
+def _palmerstown_weekend_issue(pages: list[str]) -> date | None:
+    """Read St Philomena's first schedule weekend, anchored by its dated collection."""
+    if len(pages) < 2:
+        return None
+    front = [" ".join(line.split()).casefold() for line in _nonempty_text_lines(pages[0])[:8]]
+    if front[:3] != ["parish bulletin", "the parish of st philomena", "palmerstown"]:
+        return None
+    body = pages[1]
+    collections = re.findall(
+        r"^Sunday,?[ \t]+(\d{1,2}-[A-Za-z]{3}-\d{2})[ \t]+€",
+        body, re.I | re.M,
+    )
+    if not collections or len(set(map(str.casefold, collections))) != 1:
+        return None
+    try:
+        collection = datetime.strptime(collections[0], "%d-%b-%y").date()
+    except ValueError:
+        return None
+    if collection.weekday() != 6:
+        return None
+    schedule = re.findall(
+        r"^(Saturday|Sunday),[ \t]+(\d{1,2})[ \t]+([A-Za-z]{3})"
+        r"[ \t]+\d{1,2}(?:[.:]\d{2})?[ \t]*(?:am|pm)\b",
+        body, re.I | re.M,
+    )
+    issue = collection + timedelta(days=7)
+    vigil = issue - timedelta(days=1)
+    expected = [("saturday", vigil.day, vigil.strftime("%b").lower()),
+                ("sunday", issue.day, issue.strftime("%b").lower())]
+    first = [(day.lower(), int(number), month.lower()) for day, number, month in schedule[:2]]
+    return issue if first == expected else None
+
+
 def issue_date_from_pages(
     pages: list[str],
     target: date,
@@ -1131,6 +1164,11 @@ def issue_date_from_pages(
                 item < last_sunday for item in front_dates
             ):
                 return url_in_week, "url"
+        return None, "front_outside"
+    palmerstown_issue = _palmerstown_weekend_issue(pages)
+    if palmerstown_issue is not None:
+        if _pick_in_week([palmerstown_issue], target):
+            return palmerstown_issue, "later_page"
         return None, "front_outside"
     for page in pages[1:]:
         later = _pick_in_week(_later_page_issue_dates(page), target)
@@ -2445,6 +2483,10 @@ def old_issue_from_pages(pages: list[str], target: date, report_date: date | Non
     """``old_issue_for_mega`` on already-extracted page texts."""
     start, _end = week_window(target)
     front = pages[0] if pages else ""
+    if not _front_page_issue_dates(front) and not _printed_issue_stamp_dates(front):
+        palmerstown_issue = _palmerstown_weekend_issue(pages)
+        if palmerstown_issue is not None:
+            return palmerstown_issue if palmerstown_issue < start else None
     printed = text_date_before_harvest_week(front, target) if front.strip() else None
     if printed is None and front.strip() and not _printed_issue_stamp_dates(front):
         hd = despaced_header_date(front)

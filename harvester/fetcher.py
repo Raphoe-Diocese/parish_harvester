@@ -2127,8 +2127,10 @@ def freshness_after_unknown_url(url: str, dest: Path, target: date) -> Freshness
     uploaded on a Monday.
     """
     from .bulletin_freshness import (
+        _palmerstown_weekend_issue,
         issue_date_verdict,
         pdf_body_heading_verdict,
+        read_pdf_page_texts,
         saved_bulletin_issue_date,
         verdict_for_extracted_date,
     )
@@ -2140,6 +2142,20 @@ def freshness_after_unknown_url(url: str, dest: Path, target: date) -> Freshness
     )
     if not dest.exists():
         return verdict
+    # The recurring St Philomena layout proves its own issue week, even
+    # when the WordPress filename has the wrong month. No forward grace:
+    # a proved next-Sunday issue must wait for that Sunday.
+    if urlparse(url or "").hostname in {"palmerstownparish.com", "www.palmerstownparish.com"}:
+        printed = _palmerstown_weekend_issue(read_pdf_page_texts(dest, max_pages=2))
+        if printed is not None:
+            if printed == target:
+                return verdict_for_extracted_date(printed, target)
+            return FreshnessVerdict(
+                status="stale",
+                extracted_date=printed,
+                reason="date_ahead_of_target" if printed > target else "date_behind_of_target",
+                days_from_target=(printed - target).days,
+            )
     body_verdict = pdf_body_heading_verdict(dest, target, url=url or None)
     # Image-only newsletters named page-0-1.jpg have no issue date in the
     # filename. The upload folder's first-of-month fallback is NOT the printed
