@@ -2,6 +2,10 @@
 
 ## Fix first
 
+- [ ] 10/12/2026 · https://www.parishpress.ie/events/down-and-connor/ · Ballymoney Town Hall’s Snow White listing shows Friday only; the same notice also gives two separate performances on Saturday 12 December, at 2:30pm and 7:30pm · [Ballymoney original PDF, p. 1](https://parishpress-files.pages.dev/parishes/down_and_connor/ballymoneyparish.pdf#page=1)
+- [ ] 10/12/2026 · https://www.parishpress.ie/christmas/down-and-connor/ · Tuesday 15 December at St MacNissi’s, Randalstown is shown as 7:30pm here and on What’s On; Antrim prints 7:30pm but the hosting parish prints 7pm. Do not treat either as confirmed for media without resolving the conflict · [Antrim PDF, p. 2](https://parishpress-files.pages.dev/parishes/down_and_connor/antrimparish.pdf#page=2), [Randalstown PDF, p. 1](https://parishpress-files.pages.dev/parishes/down_and_connor/stmacnissirandalstown.pdf#page=1)
+- [ ] 10/12/2026 · https://www.parishpress.ie/events/down-and-connor/ · Sunday 13 December’s 6pm Advent penitential service appears twice; the Antrim notice gives the combined evening’s 6–7:30pm window and Randalstown confirms St Joseph’s, Antrim · [Antrim PDF, p. 2](https://parishpress-files.pages.dev/parishes/down_and_connor/antrimparish.pdf#page=2), [Randalstown PDF, p. 1](https://parishpress-files.pages.dev/parishes/down_and_connor/stmacnissirandalstown.pdf#page=1)
+
 - [ ] 09/12/2026 · https://www.parishpress.ie/parishes/meath/stamullen.html · The 6 Dec web issue has a verified reader link and source notes, but the weekly recipe is still disabled; no recurring HTML pickup has been proved. Do not count the one-off as automatic coverage · [official archive](https://sjparish.ie/newsletters/), [current recipe](https://github.com/Raphoe-Diocese/parish_harvester/blob/main/parishes/recipes/meath/stamullen.json) · Canonical archive now recorded; this environment still receives the publisher's access check. The 6 December source rolls outside the Christmas freshness window on 20 December; review records the hold, not a replacement schedule.
 
 <details>
