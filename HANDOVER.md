@@ -1327,3 +1327,8 @@ Format:
 
 - Rechecked the 13 December Cursillo Advent Reflection at Stranorlar against the parish bulletins. The reader and draft now build one event rather than showing full and clipped versions separately. The 9 December Donegal Town Ultreya stays a different, earlier event. The test rejects similar matches with different clocks or dates and keeps conflicting evidence out.
 - Termon, Glendowan, Kilmacrenan, Coole and Golan did not have missing Christmas Masses: all nine printed times were verified in both outputs. Their old links merely took readers to the OCR panel. The updated citations match nine specific phrases in the real PDF and keep the church name as context. Verified in the staged reader, outlet draft and copied text; verify the live transient highlights before closing the finding. The outlet package is not cleared.
+
+### 10/12/2026 — Elphin concert notices checked against the original PDFs
+
+- The Elphin Samaritans concert repeated independently of the already fixed Ardagh listing. Verified the Athlone and Roscommon originals: Thursday 10 December, 8pm, Church of Ss Peter and Paul, Athlone. Issue-and-hash-scoped reviewed notices merge the clipped and complete versions while retaining source links.
+- Friday 11 December’s Patrick Feeney concert was buried in OCR after a bereavement notice. The Ahamlish original, page 2, gives 7:30pm at St Patrick’s Church, Maugherow. The reviewed source points to the split OCR’s date/time and can fall back to the original page. No end time was inferred. Check public reader, broadcast draft and copied text after Pages; no media clearance.
