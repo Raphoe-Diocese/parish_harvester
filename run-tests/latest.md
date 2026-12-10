@@ -1,18 +1,18 @@
-# Run tests — run 48439299353
+# Run tests — run 48439580551
 
-- Title: Align parish DNS checks with harvest identities and recover healthy h…
-- Event: push · branch main · commit 6470382d
-- Started: 2026-12-10T00:23:28Z · updated: 2026-12-10T00:25:23Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48439299353
+- Title: Unify Raphoe Cursillo notices and attach exact Termon-group sources
+- Event: push · branch main · commit 519d2c5f
+- Started: 2026-12-10T00:25:20Z · updated: 2026-12-10T00:28:27Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48439580551
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/setup-python@v6': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48439299353) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48439580551) for details.
