@@ -1,18 +1,18 @@
-# Run tests — run 48435219579
+# Run tests — run 48439299353
 
-- Title: Read Ashbourne archive dates instead of stamping changed links as cur…
-- Event: push · branch main · commit b4f349b7
-- Started: 2026-12-09T23:56:53Z · updated: 2026-12-10T00:00:29Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48435219579
+- Title: Align parish DNS checks with harvest identities and recover healthy h…
+- Event: push · branch main · commit 6470382d
+- Started: 2026-12-10T00:23:28Z · updated: 2026-12-10T00:25:23Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48439299353
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: cancelled
+    - step 'Run actions/setup-python@v6': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48435219579) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48439299353) for details.
