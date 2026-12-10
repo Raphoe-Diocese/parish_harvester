@@ -4,8 +4,13 @@
   const tokens = (s) => Array.from(s.matchAll(pattern));
   const key = (word) => word.normalize("NFC").toLowerCase();
   const prior = new Set();
+  let activeBlock;
+  let activeQuery;
 
-  function highlight() {
+  function clear() {
+    activeBlock?.classList.remove("pp-source-active");
+    activeBlock = undefined;
+    activeQuery = undefined;
     for (const mark of prior) {
       const parent = mark.parentNode;
       if (parent) {
@@ -14,11 +19,18 @@
       }
     }
     prior.clear();
+  }
+
+  function highlight() {
     const id = /^#(pp-source-\d+)$/.exec(location.hash)?.[1];
     const query = new URLSearchParams(location.search).get("find") || "";
     if (!id) return;
     const block = document.getElementById(id);
-    if (!block) return;
+    if (!block || (block === activeBlock && query === activeQuery)) return;
+    clear();
+    activeBlock = block;
+    activeQuery = query;
+    block.classList.add("pp-source-active");
     for (let parent = block.parentElement; parent; parent = parent.parentElement) {
       if (parent.tagName === "DETAILS") parent.open = true;
     }
@@ -77,5 +89,6 @@
     if (first) first.scrollIntoView({ block: "center" });
   }
   window.addEventListener("hashchange", highlight);
-  highlight();
+  window.addEventListener("pagehide", clear);
+  if (performance.getEntriesByType("navigation")[0]?.type !== "reload") highlight();
 })();

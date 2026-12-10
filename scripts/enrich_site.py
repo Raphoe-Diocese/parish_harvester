@@ -1017,6 +1017,7 @@ def jump_url(href: str, snippet: str, iso_date: str = "") -> str:
 FIND_SCRIPT_ID = "pp-find-highlight"
 FIND_SCRIPT = (
     '<script id="pp-find-highlight">(function(){try{'
+    r"if(performance.getEntriesByType('navigation')[0]?.type==='reload')return;"
     r"var q=new URLSearchParams(location.search),f=q.get('find')||'',d=q.get('d')||'';if(/^#pp-source-\d+$/.test(location.hash)||(!f&&!d))return;"
     r"var A=/[0-9a-z\u00c0-\u024f]/;"
     r"function norm(s){var o='',sp=true;s=s.toLowerCase();for(var i=0;i<s.length;i++){if(A.test(s[i])){o+=s[i];sp=false}else if(!sp){o+=' ';sp=true}}return o.replace(/ $/,'')}"
@@ -1072,10 +1073,10 @@ _SOURCE_PANEL = re.compile(
     r'(<div id="ocr-panel">)(.*?)(</div>\s*<div class="note-box">)', re.S
 )
 _SOURCE_ASSETS = (
-    '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=3">\n'
-    '<script defer src="/assets/parish-source-highlight.js?v=4"></script>\n'
+    '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=4">\n'
+    '<script defer src="/assets/parish-source-highlight.js?v=5"></script>\n'
 )
-_PDF_SOURCE_ASSET = '<script id="pp-pdf-source-script" defer src="/assets/parish-pdf-source.js?v=2"></script>\n'
+_PDF_SOURCE_ASSET = '<script id="pp-pdf-source-script" defer src="/assets/parish-pdf-source.js?v=3"></script>\n'
 
 
 
@@ -2591,6 +2592,47 @@ def _reviewed_event_duplicate(day: date, text: str, reviewed_row: tuple) -> bool
     return not shown or (bool(reviewed) and shown <= reviewed)
 
 
+REVIEWED_WEB_EVENTS_PATH = REVIEWED_EVENTS_PATH.with_name("events_reviewed_web.json")
+# An explicit publisher map, not an arbitrary URL or an extension of the OCR pipeline.
+_WEB_EVENT_PUBLISHERS = {"stamullen": ("meath", "Meath", "sjparish.ie", "/newsletter/")}
+
+
+def _add_reviewed_web_events(site: Path, parishes: dict, by_slug: dict, today: date) -> None:
+    for key, record in _load_reviewed_events(REVIEWED_WEB_EVENTS_PATH).items():
+        if key not in _WEB_EVENT_PUBLISHERS:
+            raise ValueError(f"Unverified reviewed event publisher: {key}")
+        folder, diocese_name, hostname, prefix = _WEB_EVENT_PUBLISHERS[key]
+        if _status_diocese_folder(parishes.get(key) or {}) != folder:
+            continue
+        publisher = record["article"]
+        parsed = urlsplit(publisher)
+        if (parsed.scheme != "https" or parsed.netloc != hostname or parsed.query or parsed.fragment
+                or not re.fullmatch(re.escape(prefix) + r"[a-z0-9-]+/", parsed.path)):
+            raise ValueError(f"Reviewed event needs a dated original parish article: {key}")
+        issue = date.fromisoformat(record["issue"])
+        slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
+        if EVENT_DIOCESES is not None and slug not in EVENT_DIOCESES:
+            continue
+        link = f"/parishes/{folder}/{key}.html"
+        if not (site / link.lstrip("/")).is_file():
+            link = publisher
+        for event in record["events"]:
+            day = date.fromisoformat(event["day"])
+            if not today <= day <= today + timedelta(days=EVENT_WINDOW_DAYS):
+                continue
+            excerpt = event["excerpt"]
+            if not issue <= day or day not in {d for d, *_ in _event_dates(excerpt, issue, issue.year)}:
+                raise ValueError(f"Reviewed parish article does not state the event date: {key}")
+            source = {
+                "name": record["name"], "key": key, "href": link,
+                "url": publisher + "#:~:text=" + quote(excerpt, safe=""),
+                "citation_label": "Original parish newsletter (web)",
+                "source": excerpt, "reviewed": True, "date_uk": _issue_uk(record["issue"]),
+            }
+            entry = by_slug.setdefault(slug, {"name": diocese_name, "events": []})
+            entry["events"].append({"date": day, "text": excerpt, "parishes": [source]})
+
+
 def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
                   reviewed_path: Path | None = None) -> dict:
     """{"by_slug": {slug: {"name", "events": [...]}}, "review": [...]} with the accuracy rules applied."""
@@ -2659,6 +2701,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
         if held:
             review.append({"key": key, "name": name, "diocese": diocese, "slug": slug, "date_uk": _date_uk(row),
                            "whole": "", "held": held})
+    _add_reviewed_web_events(site, parishes, by_slug, today)
     for entry in by_slug.values():
         entry["events"] = _merge_published_notices(entry["events"])
     return {"by_slug": by_slug, "review": review}

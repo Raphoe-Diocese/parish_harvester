@@ -14,10 +14,8 @@
   panel.prepend(status);
 
   let generation = 0;
-  let timer;
   function clearCue() {
     generation++;
-    clearTimeout(timer);
     panel.querySelectorAll(".pp-pdf-source-box").forEach((box) => box.remove());
     status.hidden = true;
     status.textContent = "";
@@ -106,6 +104,7 @@
 
   let stopWatching = () => {};
   const seen = new Set();
+  let currentCitation;
   const pdfBox = () => panel.querySelector(".pdf-inpage-pages");
 
   function visiblePdfArea(box) {
@@ -119,6 +118,7 @@
 
   async function showQuote(hash, snippet, automatic) {
     clearCue();
+    currentCitation = location.search + hash;
     const id = generation;
     const wanted = snippet.length <= 700 ? tokens(snippet).map((w) => token(w[0])) : [];
     const sourceBlock = new URLSearchParams(location.search).get("pdf_context") || "";
@@ -159,7 +159,6 @@
         } else if (!automatic) {
           first.scrollIntoView({ block: "center", behavior: "instant" });
         }
-        timer = setTimeout(clearCue, 6000);
         return true;
       });
     } catch (e) {
@@ -228,9 +227,12 @@
     armOnScroll(block);
   }
   original.addEventListener("click", openQuote);
-  window.addEventListener("hashchange", () => { clearCue(); bindCitation(); });
+  window.addEventListener("hashchange", () => {
+    if (/^#pp-source-\d+$/.test(location.hash) &&
+        location.search + location.hash !== currentCitation) clearCue();
+    bindCitation();
+  });
   window.addEventListener("pagehide", () => { stopWatching(); clearCue(); });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) clearCue(); });
   // The viewer builds (and replaces) its scroll box on DOMContentLoaded.
   if (document.readyState === "complete") bindCitation();
   else window.addEventListener("DOMContentLoaded", bindCitation, { once: true });

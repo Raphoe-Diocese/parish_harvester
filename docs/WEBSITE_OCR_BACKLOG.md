@@ -25,6 +25,8 @@ Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/
 
 ## Source links and service-time checks
 
+- [ ] 2026-12-10 · Verify searchable text and original PDF highlights remain visible after the former timeout and clear on reload. Check that a fresh source-link visit highlights again.
+
 - [ ] 2026-12-10 · Verify the single Athlone concert and restored Maugherow concert live in Elphin reader, draft and copied text; check the original PDF links separately. Wider outlet copy remains draft.
 
 - [ ] 2026-12-08 · Recheck Inver and Tawnawilly's temporary exact passage highlights and Cathedral's correctly labeled 29 November PDF page link after deploy. Confirm the disputed Glenvar venue is withheld and the two Raphoe carol corrections are live.

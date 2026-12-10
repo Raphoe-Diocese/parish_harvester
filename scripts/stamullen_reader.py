@@ -30,8 +30,8 @@ def reader_page() -> str:
     start = start.replace(f'<meta {MARK} content="1">', "")
     start = start.replace(
         "</head>",
-        '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=3">\n'
-        '<script defer src="/assets/parish-source-highlight.js?v=4"></script>\n</head>',
+        '<link id="pp-source-assets" rel="stylesheet" href="/assets/parish-source-highlight.css?v=4">\n'
+        '<script defer src="/assets/parish-source-highlight.js?v=5"></script>\n</head>',
         1,
     )
     notes = "\n".join(

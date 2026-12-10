@@ -1337,3 +1337,9 @@ Format:
 
 - The genuine St Philomena’s 6 December PDF has a filename that says November. The existing recipe finds the right download, but both fetch and publication date guards rejected it. The scoped content check now requires the exact masthead, a printed prior-Sunday collection date and the first consecutive Saturday/Sunday Mass rows. It does not trust upload dates or filenames as proof.
 - Replayed the live publisher through the real fetch and report: 6 December accepted, 29 November and 13 December rejected. Confirmed the final stitch guard and the separate Dunleer stale control. This is not yet a public reader or Christmas-table repair. The original PDF backs Christmas Day 9:30am and noon; the separate official webpage, not the PDF, backs the Christmas Eve listing.
+
+### 10/12/2026 — Keep source highlights until refresh and separate Clogher notices
+
+- The text and in-page PDF source cues no longer time out. A reload clears both without changing the original file; opening a source link again starts a new cue. Ordinary browsing does not mark the bulletin.
+- Castleblayney PDF page 4 separates the MMSC dance (Saturday 12 December, 8pm) from the Faith Mission carol service (Sunday 20 December, 3:30pm). The reviewed entries keep their own source lines. No venue was inferred. The broadcast draft shows only events in its date window and remains unapproved.
+- The Stamullen Community Choir event is included from the parish’s real 29 November web newsletter: Saturday 12 December, 7:30pm, St Patrick’s National School. The generated reader and draft link to the original web passage and identify it as a web source, not OCR or a PDF. The event drops out after 12 December. No outlet copy was cleared.

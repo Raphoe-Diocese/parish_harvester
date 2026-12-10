@@ -1,23 +1,17 @@
-/* Source links give a six-second reading cue without changing the bulletin. */
+/* Citation cues last for this document visit; never change the bulletin files. */
 [id^="pp-source-"] { scroll-margin-block: 4rem; }
-[id^="pp-source-"]:target:not(:has(mark.pp-source-quote)) {
-  outline: 2px solid transparent;
+.pp-source-active:not(:has(mark.pp-source-quote)) {
+  outline: 2px solid #97743c;
+  background: #fff7dc;
+  color: #281c08;
   outline-offset: 3px;
   border-radius: .2rem;
-  animation: pp-source-paragraph-cue 6s steps(1, end);
 }
 mark.pp-source-quote, #ocr-panel mark.pp-source-quote {
-  background: transparent;
-  color: inherit;
+  background: #ffdc72;
+  color: #281c08;
   padding: 0;
   border-radius: .13em;
-  animation: pp-source-quote-cue 6s steps(1, end);
-}
-@keyframes pp-source-paragraph-cue {
-  from { outline-color: #97743c; background: #fff7dc; color: #281c08; }
-}
-@keyframes pp-source-quote-cue {
-  from { background: #ffdc72; color: #281c08; }
 }
 
 .pp-pdf-source-text {
