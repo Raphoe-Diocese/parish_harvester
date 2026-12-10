@@ -1,10 +1,10 @@
-# Run tests — run 48439580551
+# Run tests — run 48523391643
 
-- Title: Unify Raphoe Cursillo notices and attach exact Termon-group sources
-- Event: push · branch main · commit 519d2c5f
-- Started: 2026-12-10T00:25:20Z · updated: 2026-12-10T00:28:27Z
+- Title: Correct source-verified Elphin concert listings
+- Event: push · branch main · commit 08296df4
+- Started: 2026-12-10T10:17:10Z · updated: 2026-12-10T10:20:24Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48439580551
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48523391643
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48439580551) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48523391643) for details.
