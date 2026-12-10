@@ -1,10 +1,10 @@
-# Run tests — run 48524041056
+# Run tests — run 48613859148
 
-- Title: Date Palmerstown from its verified first Mass schedule
-- Event: push · branch main · commit 2eb1793f
-- Started: 2026-12-10T10:20:55Z · updated: 2026-12-10T10:24:00Z
+- Title: Keep source highlights until refresh and correct two parish listings
+- Event: push · branch main · commit 36d36cff
+- Started: 2026-12-10T18:14:37Z · updated: 2026-12-10T18:18:06Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48524041056
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48613859148
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48524041056) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48613859148) for details.
