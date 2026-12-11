@@ -24,6 +24,7 @@ INCLUDE = (
     re.compile(r"^parishes/[^/]+/[^/]+\.html$"),
     re.compile(r"^bulletins/[^/]+\.html$"),
     re.compile(r"^christmas/(?:[^/]+/)?index\.html$"),
+    re.compile(r"^directory/(?:[^/]+/)?index\.html$"),
 )
 # /upload/ is the parishes' private uploader (GAMEPLAN G1): never in search.
 DISALLOW = ("/audit/", "/discovery/", "/extension/", "/upload/", "/*.md$", "/embed-examples.html")

@@ -430,7 +430,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs Bulletins
+          # Keep this week's printed contacts for the contacts directory (archive grows weekly).
+          python scripts/contact_directory.py ingest parishes/contact_directory.json docs/bulletins \
+            || echo "::warning::Contacts directory ingest failed — OCR continues."
+          git add docs Bulletins parishes/contact_directory.json
           git add -f docs/mega_pdf/*_mega_bulletin.pdf docs/mega_pdf/*_mega_bulletin_p1.jpg docs/mega_pdf/*.pages.json docs/parishes 2>/dev/null || true
           # report.json belongs to harvest runs. OCR must never commit it, or
           # an older copy wins the rebase below and rolls rows back.

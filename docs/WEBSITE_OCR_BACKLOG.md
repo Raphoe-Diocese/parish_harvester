@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Parish contacts directory (Frank 2026-12-11)
+
+- [ ] **todo (not live yet)** · 2026-12-11 · `/directory/` + `/directory/<diocese>/`: every phone/email/web contact printed in parish newsletters (current week + archive from git history), sorted by category, each listed once (national / diocese-wide / parish), web links in new tabs, "Contacts" in the menu. Built at deploy by `scripts/contact_directory.py build _site`; data `parishes/contact_directory.json` grows weekly from the OCR workflow. Live check: /directory/ and /directory/raphoe/ (Annagry: Parish Office 074-9548902, SVP 0874153727; Diocese-wide: Designated Liaison Person, Tusla).
+
 ## Plain wording, honest parish groups (Frank 2026-12-07)
 
 - [ ] 2026-12-08 · Verify status-name links and Dromore routing after Pages. The top status lists had 609 unlinked rows; 599 had an exact directory-name candidate. Only link to a unique existing same-diocese target, never use a fuzzy match or change newsletter availability.
