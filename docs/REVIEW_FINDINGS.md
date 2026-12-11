@@ -1,5 +1,13 @@
 # Review findings
 
+## 11/12/2026 · national evidence review
+
+[Full audit, evidence links and repair order](../Harvester-audit-11-Dec-2026.md). Snapshot before repairs. Keep media exports under review. No invitations authorised.
+
+- [ ] Verify all nine wrong or invalid destinations and 98 missing files on the deployed site. Check fallback destinations even when page titles are correct.
+- [ ] Check printed parish, diocese and edition independently. The 81 reviewed 06/12 issues fall outside 07–13/12.
+- [ ] Reconcile source, reader and copy for the weekly events and Christmas exceptions listed in the audit. Retain the three unresolved Raphoe qualifications.
+
 ## Fix first
 
 - [ ] 11/12/2026 · https://www.parishpress.ie/events/down-and-connor/ · The reader, broadcast draft and embedded plain-text draft truncate the NI Hospice Carol Service before its start time: Sunday 13 December at 3:30pm in St Anne’s Cathedral, Belfast · [Loughshore original, p. 2](https://www.loughshoreparishes.org/app/uploads/2026/12/2nd-Sunday-of-Advent.pdf#page=2), [organiser’s announcement](https://www.nihospice.org/get-involved/events-appeals/carol-service/)

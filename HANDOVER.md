@@ -1343,3 +1343,8 @@ Format:
 - The text and in-page PDF source cues no longer time out. A reload clears both without changing the original file; opening a source link again starts a new cue. Ordinary browsing does not mark the bulletin.
 - Castleblayney PDF page 4 separates the MMSC dance (Saturday 12 December, 8pm) from the Faith Mission carol service (Sunday 20 December, 3:30pm). The reviewed entries keep their own source lines. No venue was inferred. The broadcast draft shows only events in its date window and remains unapproved.
 - The Stamullen Community Choir event is included from the parish’s real 29 November web newsletter: Saturday 12 December, 7:30pm, St Patrick’s National School. The generated reader and draft link to the original web passage and identify it as a web source, not OCR or a PDF. The event drops out after 12 December. No outlet copy was cleared.
+
+
+### 11/12/2026 · Parish evidence
+
+National review on fix/parish-proof-dec11. See docs/REVIEW_FINDINGS.md and the linked audit for the 10–11 December baseline. Repairs in progress. No live sign-off.
