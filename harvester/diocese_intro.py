@@ -13,6 +13,7 @@ from collections.abc import Collection
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from harvester.diocese_membership import listed_keys
 from harvester.parish_aliases import (
     combined_display_name,
     is_alias_key,
@@ -309,8 +310,15 @@ def build_diocese_week_summary(
 
         arrival_log = load_log() if using_repo_recipes else {}
 
+    # Only parishes on THIS diocese's harvest list. A recipe file sitting in the
+    # folder is not proof: the trainer used to file new recipes under the last
+    # diocese picked (Foxford/Gurteen on Derry, Cloghan-Banagher on Achonry,
+    # Frank 11/12/2026). Duplicate copies (keashparish beside keash) drop too.
+    members = listed_keys(recipe_folder_name(diocese_key)) if using_repo_recipes else None
     for key, recipe in _iter_recipes(recipe_dir):
         if is_alias_key(key):
+            continue
+        if members is not None and key not in members:
             continue
         row = status_map.get(key) if isinstance(status_map.get(key), dict) else {}
         name = _recipe_display(recipe, key)

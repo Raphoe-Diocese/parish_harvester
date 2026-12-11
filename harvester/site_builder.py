@@ -14,6 +14,7 @@ from harvester.diocese_intro import (
     recipe_folder_name,
     render_diocese_intro_html,
 )
+from harvester.diocese_membership import listed_keys
 from harvester.fetcher import parse_evidence_file
 from harvester.page_renderer import (
     render_diocese_raphoe_page,
@@ -30,6 +31,7 @@ from ocr.generate_bulletin_pages import with_mega_pdf_week
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
 RECIPES_DIR = REPO_ROOT / "parishes" / "recipes"
+_REPO_RECIPES_DIR = RECIPES_DIR
 BULLETINS_DIR = DOCS_DIR / "bulletins"
 
 LIVE_DIOCESES = {
@@ -238,9 +240,20 @@ def _recipe_dirs(diocese_key: str) -> list[Path]:
 
 
 def _recipe_files(diocese_key: str) -> list[Path]:
+    """Recipes of parishes on this diocese's harvest list only.
+
+    A misfiled recipe (trainer saved it under the last diocese picked) must
+    never put another diocese's parish on this page (Frank 11/12/2026).
+    """
     files: list[Path] = []
     for recipe_dir in _recipe_dirs(diocese_key):
-        files.extend(sorted(recipe_dir.glob("*.json")))
+        # Test fixtures point RECIPES_DIR elsewhere; only the real repo
+        # folders are checked against the real evidence files.
+        real = recipe_dir.resolve().parent == _REPO_RECIPES_DIR.resolve()
+        members = listed_keys(recipe_dir.name) if real else None
+        for path in sorted(recipe_dir.glob("*.json")):
+            if members is None or path.stem in members:
+                files.append(path)
     return files
 
 
@@ -277,7 +290,8 @@ def _parish_links(diocese_key: str) -> list[dict[str, str]]:
                     if (entry.bulletin_page or entry.example_url)
                     and not is_alias_key(entry.key)
                     and entry.key not in disabled
-                ]
+                ],
+                diocese=recipe_folder_name(diocese_key),
             )
             return [{"name": name, "url": url} for name, url in collapsed]
 
@@ -304,7 +318,7 @@ def _parish_links(diocese_key: str) -> list[dict[str, str]]:
             continue
         links.append({"name": name, "url": url})
     return [{"name": name, "url": url} for name, url in collapse_named_links(
-        [(item["name"], item["url"]) for item in links]
+        [(item["name"], item["url"]) for item in links], diocese=recipe_folder_name(diocese_key)
     )]
 
 

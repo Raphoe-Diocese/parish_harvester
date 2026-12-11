@@ -17,12 +17,12 @@ class SkipDuplicatesTests(unittest.TestCase):
             keys = [Path(r["_path"]).stem for r in load_skip_recipes(root)]
             self.assertEqual(keys, ["b"])
 
-    def test_achonry_cloghan_copy_stays_skipped(self):
-        path = Path(__file__).resolve().parents[1] / "parishes/recipes/achonry/cloghanbanagherparish.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        self.assertTrue(data["skip"])
-        self.assertEqual(data["duplicate_of"], "cloghanbanagher")
-
+    def test_misfiled_cloghan_copy_is_gone_from_achonry(self):
+        # 11/12/2026: the "skipped duplicate" was still listed on the Achonry
+        # page. Cloghan-Banagher is Ardagh & Clonmacnoise; only that recipe stays.
+        root = Path(__file__).resolve().parents[1] / "parishes/recipes"
+        self.assertFalse((root / "achonry/cloghanbanagherparish.json").exists())
+        self.assertTrue((root / "ardagh/cloghanbanagher.json").exists())
 
 if __name__ == "__main__":
     unittest.main()

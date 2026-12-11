@@ -289,6 +289,28 @@
     const existingSha = located.existingSha;
     const stepsReplaced = Array.isArray(incoming.steps) && incoming.steps.length > 0;
 
+    // 11/12/2026: never start a NEW recipe file in a diocese whose harvest list
+    // does not have this parish. The trainer used to file unknown sites under
+    // the last diocese picked, which put Achonry parishes on the Derry page.
+    // (An existing recipe is found in its own folder above, whatever is picked.)
+    if (!existingSha && located.diocese && located.diocese !== "unknown") {
+      let onList = null;
+      try {
+        onList = await parishKeyInEvidence(gh_pat_clean, gh_repo, key, located.diocese);
+      } catch (_e) {
+        onList = null;
+      }
+      if (onList === false) {
+        return {
+          ok: false,
+          error:
+            `"${key}" is not on the ${located.diocese.replace(/_/g, " ")} parish list, so it was NOT saved there. ` +
+            "Check the diocese is right (tap ▼ next to the diocese line), or pick the real parish with Find parish. " +
+            "A new parish must be added in Problems → Add parish first.",
+        };
+      }
+    }
+
     // 14/09/2026: a trainer push used to spread `{}` when steps changed, so
     // site_type / harvest_note / example_post_url / post_slug_patterns / do_not
     // vanished (St Patrick's Belfast, Holywood). The harvester needs those.

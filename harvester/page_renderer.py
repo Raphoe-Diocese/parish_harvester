@@ -205,7 +205,8 @@ def render_diocese_raphoe_page(
         [
             (str(link.get("name") or "Unnamed Parish"), str(link.get("url") or ""))
             for link in parish_links
-        ]
+        ],
+        diocese=Path(out_path).parent.name,
     )
 
     from harvester.hero_images import diocese_hero
@@ -234,7 +235,7 @@ def render_diocese_raphoe_page(
             bulletin_date=week_label,
         ),
         parish_section_heading=f"{diocese_label} parishes: newsletter links",
-        parish_links_html=render_parish_link_grid(tuple_links, internal_hrefs=internal_parish_hrefs),
+        parish_links_html=render_parish_link_grid(tuple_links, internal_hrefs=internal_parish_hrefs, diocese=Path(out_path).parent.name),
         intro_html=intro_html,
         az_names=_az_names_for_mega(tuple_links, parish_page_index),
         parish_page_index=parish_page_index,

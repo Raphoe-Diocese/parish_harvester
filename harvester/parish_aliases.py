@@ -382,14 +382,33 @@ def _norm_name(value: str) -> str:
     return _NORM_RE.sub("", (value or "").lower())
 
 
-def canonical_key_for_name(display_name: str) -> str | None:
+def canonical_key_for_name(display_name: str, diocese: str | None = None) -> str | None:
+    """Canonical parish key for a display name — never another diocese's parish.
+
+    Names are not unique across Ireland: Milford is in Cloyne AND Raphoe,
+    Ballycastle in Killala AND Down & Connor, St Paul's in Down & Connor,
+    Limerick AND Waterford. Before 11/12/2026 this table was diocese-blind, so
+    Cloyne's page said "Milford & Rathmullan", Killala's "Ballycastle (Armoy &
+    Ballintoy)" and Down & Connor's / Limerick's "St Paul's (Butlerstown)".
+
+    With *diocese* the match only counts if the canonical parish is in that
+    diocese. Without it, a name that another diocese also uses is left alone.
+    """
     raw = (display_name or "").strip()
     if not raw:
         return None
-    direct = _NAME_TO_CANONICAL.get(raw.lower())
-    if direct:
-        return direct
-    return _NAME_TO_CANONICAL_NORM.get(_norm_name(raw))
+    key = _NAME_TO_CANONICAL.get(raw.lower()) or _NAME_TO_CANONICAL_NORM.get(_norm_name(raw))
+    if not key:
+        return None
+    from harvester.diocese_membership import dioceses, diocese_of, folder_for, name_dioceses
+
+    home = diocese_of(key)
+    if home is None:
+        return key
+    if diocese and folder_for(diocese) in dioceses():
+        return key if folder_for(diocese) == home else None
+    others = name_dioceses(raw) - {home}
+    return None if others else key
 
 
 def name_lookup_keys(display_name: str) -> list[str]:
@@ -427,14 +446,18 @@ def _prefer_bulletin_url(current: str, candidate: str) -> str:
     return cur
 
 
-def collapse_named_links(links: list[tuple[str, str]]) -> list[tuple[str, str]]:
-    """Merge alias rows so Ballintra is not listed beside Drumholm."""
+def collapse_named_links(links: list[tuple[str, str]], diocese: str | None = None) -> list[tuple[str, str]]:
+    """Merge alias rows so Ballintra is not listed beside Drumholm.
+
+    Pass *diocese* (recipe folder or public slug) so a name is only merged
+    with a parish of that same diocese.
+    """
     merged: dict[str, tuple[str, str]] = {}
     passthrough: list[tuple[str, str]] = []
     for name, url in links:
         display = (name or "").strip()
         href = (url or "").strip()
-        key = canonical_key_for_name(display)
+        key = canonical_key_for_name(display, diocese)
         if not key:
             passthrough.append((display, href))
             continue

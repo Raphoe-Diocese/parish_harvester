@@ -883,6 +883,7 @@ def _write_parish_reader_outputs(
 def render_parish_link_grid(
     parish_links: list[tuple[str, str]],
     internal_hrefs: dict[str, str] | None = None,
+    diocese: str | None = None,
 ) -> str:
     """Searchable A–Z parish link grid — shared by every canonical viewer page.
 
@@ -896,7 +897,7 @@ def render_parish_link_grid(
     """
     if not parish_links:
         return '<p class="empty-state">No parish newsletter links yet.</p>'
-    sorted_links = collapse_named_links(list(parish_links))
+    sorted_links = collapse_named_links(list(parish_links), diocese=diocese)
     internal_hrefs = internal_hrefs or {}
     items = []
     seen: set[str] = set()
@@ -1677,8 +1678,8 @@ def render_viewer_page(config: DioceseConfig, bulletin_date: str, page_count: in
         ocr_standalone_href=_ocr_standalone_href(config, bulletin_date),
         ocr_fragment=ocr_fragment,
         parish_section_heading=f"{diocese_label} parishes: newsletter links",
-        parish_links_html=render_parish_link_grid(parish_links),
-        az_names=[name for name, _url in collapse_named_links(list(parish_links))],
+        parish_links_html=render_parish_link_grid(parish_links, diocese=config.key),
+        az_names=[name for name, _url in collapse_named_links(list(parish_links), diocese=config.key)],
     )
 
 
