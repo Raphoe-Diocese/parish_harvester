@@ -159,7 +159,7 @@ JS = r"""
 
 def diocese_for(rel: str, text: str) -> str:
     parts = rel.split("/")
-    if len(parts) >= 2 and parts[0] in ("dioceses", "events", "christmas") and parts[1] in SLUGS:
+    if len(parts) >= 2 and parts[0] in ("dioceses", "events", "christmas", "directory") and parts[1] in SLUGS:
         return parts[1]
     if parts[0] in ("parishes", "bulletins"):
         m = re.search(r'href="(?:\.\./)*(?:/)?dioceses/([a-z0-9-]+)/', text)
@@ -198,6 +198,7 @@ def header_html(slug: str) -> str:
         f'<div class="pp-groups">{"".join(groups)}</div></div></div></li>'
         '<li><a href="/events/">What&#8217;s on</a></li>'
         '<li><a href="/christmas/">Christmas</a></li>'
+        + (f'<li><a href="/directory/{slug}/">Contacts</a></li>' if slug else '<li><a href="/directory/">Contacts</a></li>') +
         f'<li>{mail}</li>'
         '</ul></nav></div></div>\n'
         f'<script>{JS}</script>\n</div><!-- /pp-site-header -->\n')
