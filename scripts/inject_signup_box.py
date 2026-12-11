@@ -26,16 +26,16 @@ BOX = """<style>
 @media (prefers-reduced-motion:reduce){{.pp-signup-btn{{animation:none}}}}
 </style>
 <section id="pp-signup" style="background:#eef8f7;border:1px solid #cfe8e6;border-radius:10px;padding:18px 18px 14px;margin:0 0 26px;text-align:center">
-  <h2 style="margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;color:#14524f;font-size:1.3rem">Get the {name} newsletters by email</h2>
+  <h2 style="margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;color:#166678;font-size:1.3rem">Get the {name} newsletters by email</h2>
   <p style="margin:0 0 12px;color:#3a4a48">One short email every Sunday evening with a link to all this week's parish newsletters. Unsubscribe with one tap at any time.</p>
-  <p style="margin:0 0 12px;color:#14524f;font-weight:600">Two steps: after you sign up we will email you a link. Tap it to confirm, or you will not get the newsletter.</p>
+  <p style="margin:0 0 12px;color:#166678;font-weight:600">Two steps: after you sign up we will email you a link. Tap it to confirm, or you will not get the newsletter.</p>
   <form id="pp-signup-form" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px;margin:0 auto">
     <label for="pp-signup-email" style="position:absolute;left:-9999px">Email address</label>
     <input id="pp-signup-email" type="email" required autocomplete="email" placeholder="Your email address" style="flex:1 1 240px;min-height:48px;padding:8px 12px;border:2px solid #1a6b6b;border-radius:6px;font-size:1rem">
     <input id="pp-signup-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <button type="submit" class="pp-signup-btn" style="min-height:48px;padding:10px 26px;border:0;border-radius:6px;background:#14524f;color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.15)">Sign up &rarr;</button>
+    <button type="submit" class="pp-signup-btn" style="min-height:48px;padding:10px 26px;border:0;border-radius:6px;background:#166678;color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.15)">Sign up &rarr;</button>
   </form>
-  <p id="pp-signup-msg" role="status" style="margin:10px 0 0;color:#14524f;font-weight:600"></p>
+  <p id="pp-signup-msg" role="status" style="margin:10px 0 0;color:#166678;font-weight:600"></p>
   <p style="margin:8px 0 0;color:#5a6a68;font-size:.8rem">We use your email address only to send this weekly email.</p>
 </section>
 <script src="/upload/config.js"></script>
@@ -75,7 +75,7 @@ BOX = """<style>
 BUTTON_MARK = 'class="hero-signup"'
 BUTTON = (
     '<a class="hero-signup" href="{href}" style="display:inline-block;margin:12px 0 0;padding:10px 20px;'
-    'border-radius:6px;background:#f5c542;color:#14524f;font-weight:700;text-decoration:none">'
+    'border-radius:6px;background:#f5c542;color:#166678;font-weight:700;text-decoration:none">'
     '&#9993; Get the {name} newsletters by email every Sunday</a>'
 )
 

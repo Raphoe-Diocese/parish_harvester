@@ -72,27 +72,27 @@ CSS = """
 #pp-site-header a:focus-visible,#pp-site-header button:focus-visible,#pp-site-header input:focus-visible{outline:2px solid #d9a441;outline-offset:2px}
 #pp-site-header .pp-caret{font-size:.7em;margin-left:4px}
 #pp-site-header .pp-burger{display:none;font:inherit;font-size:1.5rem;line-height:1;color:#fbf6e9;background:none;border:1px solid rgba(255,255,255,.3);border-radius:6px;width:42px;height:38px;cursor:pointer}
-#pp-site-header .pp-dio{display:none;position:absolute;left:0;right:0;top:56px;background:#fff;color:#16202a;border-bottom:3px solid #14524f;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+#pp-site-header .pp-dio{display:none;position:absolute;left:0;right:0;top:56px;background:#fff;color:#16202a;border-bottom:3px solid #166678;box-shadow:0 14px 30px rgba(0,0,0,.18)}
 #pp-site-header .pp-dio.pp-open{display:block}
 #pp-site-header .pp-dio-in{max-width:1100px;margin:0 auto;padding:18px 18px 22px}
 #pp-site-header .pp-find{position:relative;max-width:520px;margin:0 0 16px}
-#pp-site-header .pp-find label{display:block;font-weight:700;font-size:.85rem;color:#14524f;margin:0 0 5px}
+#pp-site-header .pp-find label{display:block;font-weight:700;font-size:.85rem;color:#166678;margin:0 0 5px}
 #pp-site-header .pp-find input{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:1px solid #b9cfcc;border-radius:8px;background:#f7faf9;color:#16202a}
 #pp-site-header .pp-res{margin:6px 0 0;background:#fff;border:1px solid #d6e3e1;border-radius:8px;overflow:hidden}
 #pp-site-header .pp-res[hidden]{display:none}
-#pp-site-header .pp-res a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;color:#14524f;text-decoration:none;font-size:.95rem;border-top:1px solid #eef3f2}
+#pp-site-header .pp-res a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;color:#166678;text-decoration:none;font-size:.95rem;border-top:1px solid #eef3f2}
 #pp-site-header .pp-res li:first-child a{border-top:0}
 #pp-site-header .pp-res a:hover,#pp-site-header .pp-res a:focus{background:#eef8f7}
 #pp-site-header .pp-res small{color:#6b7a78;white-space:nowrap}
 #pp-site-header .pp-none{padding:9px 12px;color:#6b7a78;font-size:.92rem}
 #pp-site-header .pp-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 28px}
 #pp-site-header .pp-gh{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;padding:0 0 8px;cursor:default;pointer-events:none;color:#16202a}
-#pp-site-header .pp-gh b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;letter-spacing:.03em;color:#14524f}
+#pp-site-header .pp-gh b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;letter-spacing:.03em;color:#166678}
 #pp-site-header .pp-gh small{display:block;color:#7a8785;font-size:.78rem}
 #pp-site-header .pp-gh i{display:none}
 #pp-site-header .pp-list a{display:block;padding:4px 0;color:#16202a;text-decoration:none;font-size:.93rem}
 #pp-site-header .pp-list a:hover{color:#1a6b6b;text-decoration:underline}
-#pp-site-header .pp-hint{margin:0 0 12px;color:#14524f;font-weight:600;font-size:.9rem}
+#pp-site-header .pp-hint{margin:0 0 12px;color:#166678;font-weight:600;font-size:.9rem}
 #pp-site-header .pp-hint[hidden]{display:none}
 @media (max-width:759px){
  #pp-site-header .pp-in{padding-inline:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
@@ -107,7 +107,7 @@ CSS = """
  #pp-site-header .pp-groups{display:block}
  #pp-site-header .pp-grp{border-top:1px solid #e3ecea}
  #pp-site-header .pp-gh{padding:12px 0;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:space-between}
- #pp-site-header .pp-gh i{display:inline;font-style:normal;color:#14524f;font-size:1.1rem}
+ #pp-site-header .pp-gh i{display:inline;font-style:normal;color:#166678;font-size:1.1rem}
  #pp-site-header .pp-list{display:none;padding:0 0 10px}
  #pp-site-header .pp-grp.pp-open .pp-list{display:block}
  #pp-site-header .pp-list a{padding:9px 0}
@@ -217,7 +217,7 @@ BACK_HOME_RE = re.compile(r'\s*<a class="back-link"[^>]*>\s*&larr; Back to home\
 HOME_BANNER_RE = re.compile(r'<div id="christmas-banner" style="[^"]*">(.*?)</div>\s*', re.S)
 PURPLE = "#5b2a86"
 WELCOME = '<div class="intro pp-welcome">\n      <h1>Welcome to Parish Press</h1>\n      <p><strong>Parish Press is still a work in progress.</strong> We’re adding more parish newsletters and improving the searchable text. Some newsletters may be missing or out of date, and the searchable text and listings can contain errors. Please check the original parish newsletter for Mass and confession times and event details. If it’s not here, check with the parish directly.</p>\n      <p>Every Sunday, Parish Press gathers the parish newsletters from across Ireland&#39;s 26 dioceses and puts them in one place, free to read.</p>\n      <p><a href="#" data-pp-find><strong>Find your parish</strong></a> to see this week&#39;s newsletter: Mass times, notices, baptisms, anniversaries and parish news. Where available, you can also read a <strong>searchable text version</strong> on your phone.</p>\n      <p>Each diocese page shows <strong>all its parishes together</strong>, with <a href="/events/"><strong>What&#39;s on</strong></a> (fairs, concerts, coffee mornings and more) and, in season, <strong>Christmas and Easter times</strong>. You can also get a <a href="#" data-pp-find><strong>reminder email every Sunday evening</strong></a> when your diocese&#39;s newsletters are ready.</p>\n      <p>Ideal for parishioners, visitors, and family at home or abroad who want to keep in touch with home.</p>\n      <p class="pp-welcome-note"><em>Parish office? Email your weekly newsletter to <a href="mailto:bulletins@parishpress.ie">bulletins@parishpress.ie</a> and it will appear automatically every Sunday.</em></p>\n    </div>'
-WELCOME_CSS = '<style id="pp-welcome-css">\n    .intro { padding: 22px 20px 4px; text-align: left; }\n    .intro h1 { margin: 0 0 10px; max-width: none; font-size: clamp(1.35rem, 3vw, 1.8rem); color: #114b4b; }\n    .intro p { margin: 0 0 12px; max-width: none; color: #34464f; font-size: 1.02rem; line-height: 1.55; }\n    .intro .pp-welcome-note { font-size: .93rem; color: #5a6a68; }\n    @media (min-width: 760px) { .intro { padding: 28px 32px 6px; } }\n  </style>\n'
+WELCOME_CSS = '<style id="pp-welcome-css">\n    .intro { padding: 22px 20px 4px; text-align: left; }\n    .intro h1 { margin: 0 0 10px; max-width: none; font-size: clamp(1.35rem, 3vw, 1.8rem); color: #166678; }\n    .intro p { margin: 0 0 12px; max-width: none; color: #34464f; font-size: 1.02rem; line-height: 1.55; }\n    .intro .pp-welcome-note { font-size: .93rem; color: #5a6a68; }\n    @media (min-width: 760px) { .intro { padding: 28px 32px 6px; } }\n  </style>\n'
 INTRO_RE = re.compile(r'<div class="intro">.*?</div>\s*', re.S)
 
 

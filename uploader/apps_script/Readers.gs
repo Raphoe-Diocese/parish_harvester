@@ -308,7 +308,7 @@ function relaunchEmail_(reader, firstSunday) {
         return '<p style="margin:0 0 16px;">' + esc_(p) + '</p>';
       }).join(''),
       button: { text: 'Read this week\'s ' + L.dioceseName + ' newsletters', href: L.page },
-      afterHtml: '<p style="margin:0 0 16px;">If you would prefer not to receive these emails, please select <a href="' + esc_(L.unsub) + '" style="color:#1a6b6b;">Unsubscribe</a> and you will be removed from the list immediately.</p>' +
+      afterHtml: '<p style="margin:0 0 16px;">If you would prefer not to receive these emails, please select <a href="' + esc_(L.unsub) + '" style="color:#166678;">Unsubscribe</a> and you will be removed from the list immediately.</p>' +
         '<p style="margin:0 0 4px;">Thank you for your continued support of Parish Press.</p>' +
         '<p style="margin:16px 0 0;">Yours sincerely,<br><br>Frank Mc Neill<br>Parish Press</p>',
       links: L,
@@ -365,24 +365,24 @@ function emailHtml_(o) {
   var showPhoto = o.photo && d.photo;
   var photo = showPhoto ? '<tr><td style="padding:0;"><img src="' + esc_(d.photo) + '" width="600" alt="' + esc_(d.place) + '" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>' : '';
   var credit = showPhoto ? '<br><span style="color:#8a9796;">Photo: ' + esc_(d.place) + ' — ' + esc_(d.credit) + '</span>' : '';
-  var unsub = o.noUnsub ? '' : '<a href="' + esc_(o.links.unsub) + '" style="color:#1a6b6b;">Unsubscribe</a> · ';
+  var unsub = o.noUnsub ? '' : '<a href="' + esc_(o.links.unsub) + '" style="color:#166678;">Unsubscribe</a> · ';
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>' +
     '<body style="margin:0;padding:0;background:#eef4f3;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef4f3;"><tr><td align="center" style="padding:24px 12px;">' +
     '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #d6e3e1;">' +
-    '<tr><td style="background:#14524f;padding:22px 28px;"><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:26px;color:#ffffff;">Parish Press</div>' +
+    '<tr><td style="background:#166678;padding:22px 28px;"><div style="font-family:Georgia,\'Times New Roman\',serif;font-size:26px;color:#ffffff;">Parish Press</div>' +
     '<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#cfe8e6;letter-spacing:2px;text-transform:uppercase;margin-top:4px;">Parish newsletters for Ireland</div></td></tr>' +
     photo +
     '<tr><td style="padding:30px 28px 8px;font-family:Arial,Helvetica,sans-serif;color:#1a1a2e;font-size:16px;line-height:1.6;">' +
-    '<div style="font-size:12px;color:#1a6b6b;letter-spacing:2px;text-transform:uppercase;font-weight:bold;">' + esc_(o.eyebrow) + '</div>' +
-    '<h1 style="font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:26px;line-height:1.3;color:#14524f;margin:8px 0 18px;">' + esc_(o.title) + '</h1>' +
+    '<div style="font-size:12px;color:#166678;letter-spacing:2px;text-transform:uppercase;font-weight:bold;">' + esc_(o.eyebrow) + '</div>' +
+    '<h1 style="font-family:Georgia,\'Times New Roman\',serif;font-weight:normal;font-size:26px;line-height:1.3;color:#166678;margin:8px 0 18px;">' + esc_(o.title) + '</h1>' +
     o.bodyHtml + '</td></tr>' +
-    '<tr><td align="center" style="padding:10px 28px 30px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#1a6b6b;border-radius:4px;">' +
+    '<tr><td align="center" style="padding:10px 28px 30px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#166678;border-radius:4px;">' +
     '<a href="' + esc_(o.button.href) + '" style="display:inline-block;padding:14px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;">' + esc_(o.button.text) + '</a></td></tr></table></td></tr>' +
     (o.afterHtml ? '<tr><td style="padding:0 28px 28px;font-family:Arial,Helvetica,sans-serif;color:#1a1a2e;font-size:16px;line-height:1.6;">' + o.afterHtml + '</td></tr>' : '') +
     '<tr><td style="background:#f5f8f8;border-top:1px solid #d6e3e1;padding:20px 28px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#5a6a68;">' +
-    '<strong style="color:#14524f;">Parish Press</strong> · Falcarragh, County Donegal, F92 A4Y6<br>' +
+    '<strong style="color:#166678;">Parish Press</strong> · Falcarragh, County Donegal, F92 A4Y6<br>' +
     'You are receiving this email because you signed up on the Parish Press website.<br>' +
-    unsub + '<a href="' + esc_(o.links.home) + '" style="color:#1a6b6b;">parishpress.ie</a>' + credit +
+    unsub + '<a href="' + esc_(o.links.home) + '" style="color:#166678;">parishpress.ie</a>' + credit +
     '</td></tr></table></td></tr></table></body></html>';
 }
 

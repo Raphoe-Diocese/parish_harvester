@@ -51,7 +51,7 @@ STYLE = """<style>
 html,body{margin:0;overflow-x:hidden}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1a1a2e;background:#f7faf9;line-height:1.6}
 .page{max-width:960px;margin:0 auto;padding:0 18px}
-.header.has-hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;overflow:hidden;background-color:#14524f;background-size:cover;background-repeat:no-repeat;padding:clamp(70px,14vw,150px) 20px 26px;color:#fff;text-align:center}
+.header.has-hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;overflow:hidden;background-color:#166678;background-size:cover;background-repeat:no-repeat;padding:clamp(70px,14vw,150px) 20px 26px;color:#fff;text-align:center}
 .header.has-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,38,36,.30) 0%,rgba(8,38,36,.62) 45%,rgba(8,38,36,.86) 100%)}
 .header.has-hero>*{position:relative}
 .header.has-hero>a.back-link{position:absolute;top:14px;left:18px;z-index:1;color:#fff;text-decoration:none;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -59,7 +59,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:clamp(1.9rem,5vw,2.8rem);margin:.2em 0 .3em;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .hero-text{color:#eef8f7;font-size:1.05rem;margin:0 auto;max-width:40rem}
 .holding{background:#fff;border:1px solid #d6e3e1;border-radius:8px;padding:26px 24px;margin:28px 0}
-.holding h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#14524f;margin:0 0 10px;font-size:1.5rem}
+.holding h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#166678;margin:0 0 10px;font-size:1.5rem}
 .holding p{margin:0 0 14px}
 .holding a{color:#1a6b6b}
 .office{background:#eef4f3;border-left:4px solid #1a6b6b;padding:14px 16px;border-radius:4px;margin:18px 0 0}

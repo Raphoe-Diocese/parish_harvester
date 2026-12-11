@@ -1309,7 +1309,7 @@ def ocr_masthead_css(selector: str) -> str:
     {selector} .ocr-parish-masthead {{
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }}
     {selector} .ocr-parish-masthead:first-child {{
@@ -1321,7 +1321,7 @@ def ocr_masthead_css(selector: str) -> str:
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
