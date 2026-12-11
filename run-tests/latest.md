@@ -1,10 +1,10 @@
-# Run tests — run 48886736005
+# Run tests — run 48887168314
 
-- Title: Parish pages: plain wording + parish-website link when a newsletter cannot be shown
-- Event: pull_request · branch fix/parish-missing-wording · commit 0b1ebb9a
-- Started: 2026-12-11T22:12:24Z · updated: 2026-12-11T22:15:34Z
+- Title: Parish pages: plain wording and a parish-website link when a slice is…
+- Event: push · branch main · commit 5179ebbe
+- Started: 2026-12-11T22:15:04Z · updated: 2026-12-11T22:18:17Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48886736005
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48887168314
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48886736005) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48887168314) for details.
