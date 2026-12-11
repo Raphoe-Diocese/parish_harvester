@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48896558295
+# Deploy Parish Press to GitHub Pages — run 48897593314
 
-- Title: Every parish under its own diocese, with a guard so it stays that way…
-- Event: push · branch main · commit 12b91345
-- Started: 2026-12-11T23:17:25Z · updated: 2026-12-11T23:21:23Z
+- Title: Parish contacts directory (/directory/) (#709)
+- Event: push · branch main · commit 95075520
+- Started: 2026-12-11T23:24:41Z · updated: 2026-12-11T23:28:45Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48896558295
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48897593314
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48896558295) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48897593314) for details.
