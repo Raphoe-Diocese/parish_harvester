@@ -20,7 +20,7 @@ Collated Bulletin (mega PDF) stitching is **core production behaviour, not optio
 - No site-look / UI polish until capture, OCR, and recipes are reliable (Phase 6).
 - Live public site is **https://www.parishpress.ie/** — see [`docs/DOMAIN.md`](docs/DOMAIN.md).
 
-**Website / OCR backlog:** before any viewer, OCR, or `docs/` page work, read and update [`docs/WEBSITE_OCR_BACKLOG.md`](docs/WEBSITE_OCR_BACKLOG.md). That file is the living checklist (850px desktop / 450px mobile, parish OCR headers, new-tab links, mega PDF stays on). Do not start a second competing list.
+**Website / OCR backlog:** before any viewer, OCR, or `docs/` page work, read and update [`docs/WEBSITE_OCR_BACKLOG.md`](docs/WEBSITE_OCR_BACKLOG.md). That file is the living checklist (A4-shaped PDF/text boxes since 11/12/2026, was 850px desktop / 450px mobile, parish OCR headers, new-tab links, mega PDF stays on). Do not start a second competing list.
 
 **New here?** Read [`HANDOVER.md`](HANDOVER.md) first, and add a dated entry to its "What's happening" log whenever you work on the project.
 

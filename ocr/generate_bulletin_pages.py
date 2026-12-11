@@ -1404,6 +1404,18 @@ def desktop_viewer_height_lock_css() -> str:
       /* Nothing to enlarge — the box is already the locked 850px. */
       .az-expand { display: none; }
     }
+""" + PAGE_SHAPED_VIEWER_CSS
+
+
+# 11/12/2026 (Frank): the PDF and text boxes are as tall as a printed page
+# (A4 shape, width x 1.41) on every screen, so a bulletin page reads in
+# comfort. Comes last and beats the fixed 850px / 450px locks above.
+PAGE_SHAPED_VIEWER_CSS = """
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
 """
 
 

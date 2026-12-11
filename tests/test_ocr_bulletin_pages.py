@@ -13,6 +13,7 @@ from ocr.generate_bulletin_pages import (
     with_mega_pdf_week,
     build_az_parish_ocr_html,
     desktop_viewer_height_lock_css,
+    PAGE_SHAPED_VIEWER_CSS,
     extract_ocr_fragment,
     format_uk_date,
     parse_parish_links,
@@ -281,7 +282,7 @@ class OcrBulletinPageTests(unittest.TestCase):
             )
             self.assertNotRegex(
                 html_output,
-                r"#ocr-panel\s*\{[^}]*height:\s*auto",
+                r"#ocr-panel\s*\{(?![^}]*aspect-ratio)[^}]*height:\s*auto",
             )
             self.assertRegex(
                 html_output,
@@ -305,7 +306,7 @@ class OcrBulletinPageTests(unittest.TestCase):
             )
             self.assertNotRegex(
                 html_output,
-                r"\.pdf-inpage-pages\s*\{[^}]*height:\s*auto",
+                r"\.pdf-inpage-pages\s*\{(?![^}]*aspect-ratio)[^}]*height:\s*auto",
             )
             self.assertNotIn("85vh", html_output)
             # Tablet/phone: locked 450px visible boxes (not desktop 850px).
@@ -429,10 +430,10 @@ class OcrBulletinPageTests(unittest.TestCase):
         self.assertRegex(css, r"\.pdf-inpage-pages\s*\{[^}]*min-height:\s*850px")
         self.assertRegex(css, r"\.pdf-inpage-pages\s*\{[^}]*max-height:\s*850px")
         self.assertRegex(css, r"\.pdf-inpage-pages\s*\{[^}]*overflow:\s*auto")
-        self.assertNotRegex(css, r"\.pdf-inpage-pages\s*\{[^}]*height:\s*auto")
+        self.assertNotRegex(css, r"\.pdf-inpage-pages\s*\{(?![^}]*aspect-ratio)[^}]*height:\s*auto")
         self.assertRegex(css, r"#ocr-panel\s*\{[^}]*height:\s*850px")
         self.assertRegex(css, r"#ocr-panel\s*\{[^}]*overflow:\s*auto")
-        self.assertNotRegex(css, r"#ocr-panel\s*\{[^}]*height:\s*auto")
+        self.assertNotRegex(css, r"#ocr-panel\s*\{(?![^}]*aspect-ratio)[^}]*height:\s*auto")
         self.assertNotRegex(css, r"#ocr-panel\s*\{[^}]*overflow:\s*visible")
         self.assertRegex(css, r"\.pdf-frame-wrap[^{]*\{[^}]*overflow:\s*hidden")
         self.assertRegex(css, r"\.pdf-frame-wrap[^{]*\{[^}]*height:\s*850px")
@@ -458,9 +459,14 @@ class OcrBulletinPageTests(unittest.TestCase):
         self.assertIn("min-height: 850px !important", lock)
         self.assertIn("max-height: 850px !important", lock)
         self.assertIn("overflow: auto !important", lock)
-        self.assertNotIn("height: auto", lock)
         self.assertNotIn("85vh", lock)
-        self.assertNotIn("450px", lock)
+        media = lock.split(PAGE_SHAPED_VIEWER_CSS)[0]
+        self.assertNotIn("height: auto", media)
+        self.assertNotIn("450px", media)
+        # 11/12/2026 (Frank): A4-shaped boxes come last and win on every screen.
+        self.assertTrue(lock.endswith(PAGE_SHAPED_VIEWER_CSS))
+        self.assertIn("aspect-ratio:210/297", PAGE_SHAPED_VIEWER_CSS)
+        self.assertIn("aspect-ratio:210/305", PAGE_SHAPED_VIEWER_CSS)
 
         css = pdf_inpage_viewer_css()
         self.assertIn(lock, css)
@@ -530,7 +536,7 @@ class OcrBulletinPageTests(unittest.TestCase):
         )
         self.assertNotRegex(
             html_output,
-            r"#ocr-panel\s*\{[^}]*height:\s*auto",
+            r"#ocr-panel\s*\{(?![^}]*aspect-ratio)[^}]*height:\s*auto",
         )
         self.assertRegex(
             html_output,
@@ -554,7 +560,7 @@ class OcrBulletinPageTests(unittest.TestCase):
         )
         self.assertNotRegex(
             html_output,
-            r"\.pdf-inpage-pages\s*\{[^}]*height:\s*auto",
+            r"\.pdf-inpage-pages\s*\{(?![^}]*aspect-ratio)[^}]*height:\s*auto",
         )
         self.assertRegex(
             html_output,
@@ -801,7 +807,7 @@ class OcrBulletinPageTests(unittest.TestCase):
         )
         self.assertNotRegex(
             text,
-            r"\.pdf-inpage-pages\{[^}]*height:auto!important",
+            r"\.pdf-inpage-pages\{(?![^}]*aspect-ratio)[^}]*height:auto!important",
         )
         self.assertNotRegex(
             text,
@@ -971,7 +977,7 @@ class OcrBulletinPageTests(unittest.TestCase):
         self.assertRegex(diocese, r"\.pdf-inpage-pages\s*\{[^}]*max-height:\s*850px")
         self.assertRegex(diocese, r"#ocr-panel\s*\{[^}]*overflow:\s*auto")
         self.assertRegex(diocese, r"#ocr-panel\s*\{[^}]*overflow-y:\s*auto")
-        self.assertNotRegex(diocese, r"#ocr-panel\s*\{[^}]*height:\s*auto")
+        self.assertNotRegex(diocese, r"#ocr-panel\s*\{(?![^}]*aspect-ratio)[^}]*height:\s*auto")
         self.assertIn("ocr-sticky-chrome", diocese)
         self.assertIn(".ocr-sticky-chrome.is-searching", diocese)
         self.assertIn("syncOcrSearchSticky", diocese)

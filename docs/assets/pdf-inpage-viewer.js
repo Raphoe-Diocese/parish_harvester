@@ -12,7 +12,7 @@
  * Never pass url to getDocument (that still full-GETs).
  * Never put the mega on iframe src.
  * Pages fit the PDF box width (no 720px minimum).
- * Locked 850px desktop / 450px phone boxes. Keep fixMobilePdfLinks.
+ * Boxes are A4-shaped (as tall as a printed page) on every screen since 11/12/2026. Keep fixMobilePdfLinks.
  * Do not restore a tap-to-load button, enlarge control,
  * a same-tab native-link replacement, or a raw iPhone iframe.
  */
@@ -140,7 +140,10 @@
       "max-height:850px!important;overflow:auto!important;overflow-y:auto!important}" +
       ".pdf-inpage-pages{overflow-x:hidden!important}" +
       ".az-expand{display:none}" +
-      "}";
+      "}" +
+      /* 11/12/2026 (Frank): boxes are as tall as a printed page (A4 shape) on every
+         screen, so one bulletin page reads without a tiny scroll window. */
+      "html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}html body .az-expand{display:none!important}";
   }
 
   function syncOcrSearchSticky() {
