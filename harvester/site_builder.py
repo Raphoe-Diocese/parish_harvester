@@ -401,11 +401,17 @@ def _parish_links_with_harvest(diocese_key: str, report_path: Path) -> tuple[lis
     for link in base_links:
         name = str(link.get("name") or "").strip()
         url = str(link.get("url") or "").strip()
-        key = _slugify(name).replace("-", "")
-        for recipe_key in recipe_keys:
-            if recipe_key.replace("_", "") in _slugify(name).replace("-", ""):
-                key = recipe_key
-                break
+        compact = _slugify(name).replace("-", "")
+        key = compact
+        # Exact key first, then the longest key inside the name. A plain
+        # "first substring" match let Ballyforan take Oran's key, so Oran
+        # vanished from the Elphin list (11/12/2026).
+        matches = sorted(
+            (k for k in recipe_keys if k.replace("_", "") and k.replace("_", "") in compact),
+            key=lambda k: (k.replace("_", "") != compact, -len(k)),
+        )
+        if matches:
+            key = matches[0]
         _append(name or key, key, url)
 
     for recipe_key in sorted(recipe_keys):
