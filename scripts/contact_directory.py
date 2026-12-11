@@ -255,7 +255,7 @@ def fix_ocr(text: str) -> str:
 
 
 NAME_AFTER_VERB = re.compile(
-    r"(?:contact(?:ing)?|call(?:ing)?|phone|phoning|ring(?:ing)?|text(?:ing)?|e-?mail(?:ing)?|speak to|talk to|"
+    r"(?i:contact(?:ing)?|call(?:ing)?|phone|phoning|ring(?:ing)?|text(?:ing)?|e-?mail(?:ing)?|speak to|talk to|"
     r"tickets? (?:are )?(?:available )?from|available from|names? to|give (?:your|their) names? to|"
     r"in touch with|organiser|organizer|coordinator|co-ordinator|secretary|chairperson|treasurer)\s*:?\s+"
     r"(?:either\s+|our\s+|the\s+)?"
@@ -319,9 +319,10 @@ def _good_label(text: str) -> bool:
 def _sentence_around(line: str, s: int, e: int) -> str:
     """The sentence(s) holding a token, for the quote under each contact."""
     starts = [0] + [m.end() for m in re.finditer(r"[.!?](?=\s+[A-Z(])\s+", line) if m.end() <= s]
-    st = starts[-1]
-    if len(starts) > 1 and s - st < 25:          # "Contact Mary on 087…" — keep the sentence before
-        st = starts[-2]
+    k = len(starts) - 1
+    while k > 0 and s - starts[k] < 140 and e - starts[k - 1] < 230:   # keep earlier sentences that set the scene
+        k -= 1
+    st = starts[k]
     m = re.search(r"[.!?](?=\s+[A-Z(])", line[e:])
     en = e + m.end() if m else len(line)
     out = line[st:en].strip()
@@ -372,8 +373,8 @@ def _topic(lines: list[tuple[str, str]], i: int, label: str) -> str:
         if _is_heading(lines, j):
             t = _title_like(text)
             return t if t and _norm(t) not in _norm(label) else ""
-        if _ends_sentence(text):
-            return ""
+        if _ends_sentence(text) or EMAIL_RE.search(text) or PHONE_RE.search(text):
+            return ""                                  # the notice above ended (or was another contact)
         t = _title_like(text)
         if t and (t.isupper() or text.rstrip().endswith(":")) and _norm(t) not in _norm(label):
             return t
@@ -388,7 +389,7 @@ def _continues(prev: str, nxt: str) -> bool:
     """True when nxt carries on the same sentence as prev (OCR line breaks)."""
     if _ends_sentence(prev) or prev.rstrip().endswith(":"):
         return False
-    return bool(re.match(r"[a-z(]", nxt.lstrip())) or bool(CONNECT_END.search(prev))
+    return bool(re.match(r"[a-z(&]", nxt.lstrip())) or bool(CONNECT_END.search(prev)) or len(prev) > 70
 
 
 def _paragraph(lines: list[tuple[str, str]], i: int) -> tuple[str, int]:
@@ -432,6 +433,8 @@ def contacts_in_lines(lines: list[tuple[str, str]]) -> list[Found]:
                 before = line[max(0, m.start() - 12):m.start()].lower()
                 if re.search(r"(?:chy|rcn|cro|charity|reg(?:istered)?\.?|no\.?)\s*$", before) and "tel" not in before:
                     continue
+                if re.search(r"\b(?:iban|bic|bofi|aib|sort code|account|a/c)\b", line[max(0, m.start() - 45):m.start()], re.I):
+                    continue                                  # bank details, not a phone number
                 spans.append(("phone", m.start(), m.end(), m.group(0)))
                 taken.append((m.start(), m.end()))
         # "Facebook" heading followed by an @handle
@@ -603,11 +606,11 @@ def ingest_page(data: dict, diocese: str, issue: str, page: str) -> int:
                     row["issues"].sort()
                 if issue >= row["last"]:
                     row["last"] = issue
-                    if f.label or not row["label"]:
-                        row.update(value=f.value, href=f.href, label=f.label or row["label"], context=f.context,
-                                   about=f.about or row.get("about", ""))
+                    row.update(value=f.value, href=f.href)
+                    if f.label or not row["label"]:   # name, topic and quote always from the same sighting
+                        row.update(label=f.label, context=f.context, about=f.about)
                 elif not row["label"] and f.label:
-                    row["label"] = f.label
+                    row.update(label=f.label, context=f.context, about=f.about)
                 row["first"] = min(row["first"], issue)
             seen += 1
     return seen
