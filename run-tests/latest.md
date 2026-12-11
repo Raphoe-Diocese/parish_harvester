@@ -1,18 +1,18 @@
-# Run tests — run 48613859148
+# Run tests — run 48868386996
 
-- Title: Keep source highlights until refresh and correct two parish listings
-- Event: push · branch main · commit 36d36cff
-- Started: 2026-12-10T18:14:37Z · updated: 2026-12-10T18:18:06Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48613859148
+- Title: Repair parish bulletin publication and reserve early editions for Sunday
+- Event: pull_request · branch fix/parish-proof-dec11 · commit e4e81245
+- Started: 2026-12-11T20:24:02Z · updated: 2026-12-11T20:25:04Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48868386996
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48613859148) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48868386996) for details.
