@@ -282,3 +282,7 @@ The staged Christmas tables now withhold the three uncertain Raphoe entries and 
 Open checks include independent proof of outstanding parish identities and issue dates, replacement sources for unavailable files, Palmerstown’s printed time, and deployment verification. A holding page removes a bad destination but does not restore a bulletin. Early copies must wait until the corresponding Sunday harvest.
 
 11/12/2026 evening · The 13 December rehearsal now rejects Murragh and Templemartin’s 6 December PDF. The front page gives its volume and date and explicitly schedules the next issue for 20 December. Reproduced using the original PDF and covered by a regression test. The next Sunday mentioned in its Mass schedule cannot supersede the printed publication gap.
+
+### Weekly deployment regression checks · 11/12/2026
+
+Every Pages build now checks the fully generated parish, weekly and Christmas pages before either public upload. Empty download buttons and missing local parish PDF destinations stop the release. A regression test deliberately reintroduces a missing PDF through an event page. Another exercises current and advance mastheads over 60 consecutive harvest Sundays, across two year boundaries. The 26-diocese staging replay passed the final link check and all 271 targeted tests passed. Production verification and source-by-source identity, date and completeness checks remain open.

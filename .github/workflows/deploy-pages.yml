@@ -472,6 +472,9 @@ jobs:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: python3 scripts/build_search_files.py _site "${GOOGLE_SITE_VERIFICATION:-}"
 
+      - name: Check final parish, weekly and Christmas PDF links before upload
+        run: PYTHONPATH=/tmp/parishpress-pdf python3 -m scripts.publication_guard verify-generated _site
+
       # GAMEPLAN C2: the PDFs are served from a free Cloudflare Pages project
       # (no card, no bandwidth bill) so GitHub Pages only carries the light
       # HTML. Off until repo secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and

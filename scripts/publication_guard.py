@@ -107,7 +107,29 @@ def guard(site: Path, status: dict, rules=None):
     return problems
 
 
+def verify_generated_readers(site: Path) -> list[str]:
+    """Catch PDF links reintroduced by later generators before either upload."""
+    errors = []
+    for section in ("parishes", "events", "christmas"):
+        pages = sorted((site / section).rglob("*.html"))
+        if section == "parishes" and not pages:
+            errors.append("No parish readers in the staged site")
+        for page in pages:
+            text = page.read_text(encoding="utf-8")
+            label = page.relative_to(site)
+            if EMPTY.search(text):
+                errors.append(f"{label}: empty PDF download")
+            for url in sorted(set(missing(site, page, text))):
+                errors.append(f"{label}: missing parish PDF {url}")
+    return errors
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "verify-generated":
+        failures = verify_generated_readers(Path(sys.argv[2]))
+        for failure in failures:
+            print(failure)
+        raise SystemExit(bool(failures))
     path = Path(sys.argv[2])
     status = json.loads(path.read_text())
     problems = guard(Path(sys.argv[1]), status)

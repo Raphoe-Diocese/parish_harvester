@@ -118,3 +118,29 @@ def test_announced_gap_is_not_a_new_sunday_issue():
              "Sunday 13 December: Third Sunday of Advent")
     assert old_issue_from_pages([front], date(2026, 12, 13), TARGET) == TARGET
     assert old_issue_from_pages([front], TARGET, TARGET) is None
+
+
+def test_generated_event_cannot_reintroduce_a_missing_pdf(tmp_path):
+    from scripts.publication_guard import verify_generated_readers
+    parish = tmp_path / "parishes/example"
+    parish.mkdir(parents=True)
+    (parish / "current.html").write_text("<p>Parish newsletter</p>")
+    events = tmp_path / "events/example"
+    events.mkdir(parents=True)
+    page = events / "index.html"
+    page.write_text('<a href="/parishes/example/current.pdf#page=2">Original</a>')
+    assert verify_generated_readers(tmp_path) == [
+        "events/example/index.html: missing parish PDF /parishes/example/current.pdf"
+    ]
+    make_pdf(parish / "current.pdf", "Weekly bulletin")
+    assert verify_generated_readers(tmp_path) == []
+
+
+def test_sunday_headings_through_two_year_boundaries():
+    from datetime import timedelta
+    for week in range(60):
+        harvest = TARGET + timedelta(weeks=week)
+        following = harvest + timedelta(weeks=1)
+        for printed, early in ((harvest, False), (following, True)):
+            heading = printed.strftime("Parish Newsletter\nSunday %d %B %Y")
+            assert future_sunday_heading(heading, harvest) is early, (printed, harvest)
