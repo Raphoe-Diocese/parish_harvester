@@ -1,10 +1,10 @@
-# Run tests — run 48881150395
+# Run tests — run 48885225381
 
-- Title: Sign-up box: bolder teal button, clearer message on a repeat request …
-- Event: push · branch main · commit eaafa8bf
-- Started: 2026-12-11T21:37:56Z · updated: 2026-12-11T21:41:38Z
+- Title: Sign-up button: gentle pulse instead of glow
+- Event: pull_request · branch fix/signup-pulse · commit 8626b255
+- Started: 2026-12-11T22:03:11Z · updated: 2026-12-11T22:06:10Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48881150395
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48885225381
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48881150395) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48885225381) for details.
