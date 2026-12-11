@@ -1,5 +1,13 @@
 # Review findings
 
+## 11/12/2026 · national evidence review
+
+[Full audit, evidence links and repair order](../Harvester-audit-11-Dec-2026.md). Snapshot before repairs. Keep media exports under review. No invitations authorised.
+
+- [ ] Verify all nine wrong or invalid destinations and 98 missing files on the deployed site. Check fallback destinations even when page titles are correct.
+- [ ] Check printed parish, diocese and edition independently. The 81 reviewed 06/12 issues fall outside 07–13/12.
+- [ ] Reconcile source, reader and copy for the weekly events and Christmas exceptions listed in the audit. Retain the three unresolved Raphoe qualifications.
+
 ## Fix first
 
 - [ ] 11/12/2026 · https://www.parishpress.ie/parishes/cork_and_ross/murraghtemplemartin.html · In the dry run, the 13 December collection’s last gate still accepted the actual 6 December issue even with its issue date recorded as 6 December; the front page explicitly says the next issue is 20 December. Treat as a planned gap, not a new issue; not observed in a live 13 December collection · [original PDF, p. 1](https://parishpress-files.pages.dev/parishes/cork_and_ross/murraghtemplemartin.pdf#page=1), [final assembly check](https://github.com/Raphoe-Diocese/parish_harvester/blob/b78d9a71e6b3aebe50424c2564004e41882571cd/harvester/bulletin_freshness.py#L2252-L2302)
@@ -264,3 +272,17 @@ Add new findings at the bottom, one line per problem. Keep the source link. Tick
 - [ ] 10/12/2026 · https://www.parishpress.ie/events/clogher/ · One Aghadrumsee carol service appears as three entries in the reader and draft copy, including an incomplete Lisnaskea fragment. The originals agree on Friday 11 December, 7:30pm at St Macartan’s Church, Aghadrumsee, with doors at 7pm · [Roslea original PDF, p. 2](https://parishpress-files.pages.dev/parishes/clogher/roslea.pdf#page=2), [Newtownbutler original PDF, p. 1](https://parishpress-files.pages.dev/parishes/clogher/newtownbutler.pdf#page=1), [Lisnaskea original PDF, p. 1](https://parishpress-files.pages.dev/parishes/clogher/lisnaskeamaguiresbridge.pdf#page=1)
 - [x] 10/12/2026 · https://www.parishpress.ie/events/clogher/ · The Faith Mission carol service is grouped under Saturday 12 December at 8pm in the reader and draft copy, but that date and time belong to a separate MMSC dance. The original gives the carol service as Sunday 20 December at 3:30pm · [Castleblayney original PDF, p. 4](https://parishpress-files.pages.dev/parishes/clogher/castleblayney.pdf#page=4) · Live 10/12: two distinct events checked against PDF p. 4; the current draft and copied text correctly include only the in-window dance.
 - [ ] 10/12/2026 · https://www.parishpress.ie/events/clogher/ · Donaghmoyne’s postponed Lisdoonan cake sale is listed under Sunday 13 December in the reader and draft copy. The original says it is postponed until January and gives no replacement date; the printed December date refers to the football final, not a scheduled sale · [Donaghmoyne original PDF, p. 2](https://parishpress-files.pages.dev/parishes/clogher/donaghmoyne.pdf#page=2)
+
+## 11/12/2026 · repair branch verification
+
+A local Pages build against the 6 December harvest held the nine audited destinations and the early Gortahork and Kells editions. It removed misfiled sections from the combined PDFs and regenerated the listings for all 26 dioceses. Tourlestrane’s 8 December update was also kept out of the 6 December collection.
+
+The staged Christmas tables now withhold the three uncertain Raphoe entries and Antrim’s disputed Randalstown time. The staged weekly listings show one Athboy concert, one Aghadrumsee concert, three Ballymoney performances and both Loughshore hospice events. The postponed Lisdoonan cake sale was absent. The local pre-offload scan found zero broken local parish PDF attributes in the parish, Christmas and weekly pages. The offload simulation checked 515 files and both sets of broadcast links. 268 targeted tests passed.
+
+Open checks include independent proof of outstanding parish identities and issue dates, replacement sources for unavailable files, Palmerstown’s printed time, and deployment verification. A holding page removes a bad destination but does not restore a bulletin. Early copies must wait until the corresponding Sunday harvest.
+
+11/12/2026 evening · The 13 December rehearsal now rejects Murragh and Templemartin’s 6 December PDF. The front page gives its volume and date and explicitly schedules the next issue for 20 December. Reproduced using the original PDF and covered by a regression test. The next Sunday mentioned in its Mass schedule cannot supersede the printed publication gap.
+
+### Weekly deployment regression checks · 11/12/2026
+
+Every Pages build now checks the fully generated parish, weekly and Christmas pages before either public upload. Empty download buttons and missing local parish PDF destinations stop the release. A regression test deliberately reintroduces a missing PDF through an event page. Another exercises current and advance mastheads over 60 consecutive harvest Sundays, across two year boundaries. The 26-diocese staging replay passed the final link check and all 271 targeted tests passed. Production verification and source-by-source identity, date and completeness checks remain open.

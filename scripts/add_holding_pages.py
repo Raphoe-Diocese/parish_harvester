@@ -461,4 +461,4 @@ def main(site_dir: str, status_path: str = str(ROOT / "parishes" / "parish_statu
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "_site"))
+    sys.exit(main(*sys.argv[1:]) if len(sys.argv) > 1 else main("_site"))

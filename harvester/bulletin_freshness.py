@@ -32,22 +32,15 @@ from .utils import (
 if TYPE_CHECKING:
     from .fetcher import FetchResult, ParishEntry
 
-# Ahead grace: up to 8 calendar days after harvest target is still fresh.
-# The previous Sunday is last week's paper. 08/11/2026 Frank: a file dated
-# exactly 7 days before the target Sunday is stale, not this week.
-# Two weeks behind stays stale.
-MAX_STALE_DAYS_FROM_TARGET = 8
-# Monday-Wednesday runs (workflow sets PP_MIDWEEK_PICKUP=1) only pick up the Sunday
-# just published: a paper dated 7+ days ahead is for the COMING Sunday and is
-# rejected (08/12/2026, Frank). The Sunday harvest keeps the normal grace.
-MIDWEEK_MAX_AHEAD_DAYS = 6
+# Candidate selection may look at midweek uploads but never advance
+# to next Sunday merely because the clock or a workflow mode changed.
+MAX_STALE_DAYS_FROM_TARGET = 6
+MIDWEEK_MAX_AHEAD_DAYS = MAX_STALE_DAYS_FROM_TARGET
 
 
 def ahead_grace_days() -> int:
-    """Days after the target Sunday that still count as this week's paper."""
-    if os.environ.get("PP_MIDWEEK_PICKUP", "").strip() == "1":
-        return MIDWEEK_MAX_AHEAD_DAYS
     return MAX_STALE_DAYS_FROM_TARGET
+
 
 # Bulletin week window used by fetcher candidate scoring (Sun − 6 … target Sun).
 WEEK_LOOKBACK_DAYS = 6
@@ -1878,6 +1871,16 @@ def _publisher_scan_masthead_date(path: Path, url: str) -> date | None:
     return None
 
 
+def future_sunday_heading(text: str, target: date) -> bool:
+    """A later event in a current bulletin is not an advance issue."""
+    header = "\n".join(_nonempty_text_lines(text)[:12])
+    future = target + timedelta(days=7)
+    if front_page_issue_date(header, target) or masthead_issue_date(header, target):
+        return False
+    return (front_page_issue_date(header, future) == future
+            or masthead_issue_date(header, future) == future)
+
+
 def freshness_verdict_for_ok_result(
     result: FetchResult,
     target: date,
@@ -1934,14 +1937,14 @@ def freshness_verdict_for_ok_result(
     early_next_issue = _first_seen_late_in_prior_week(previous, previous_week, target)
     if saved_pdf is not None:
         scan_date = _publisher_scan_masthead_date(saved_pdf, url)
-        if scan_date == target:
-            # The same bytes may have been first seen before this Sunday.
+        if scan_date is not None and scan_date >= target:
             return verdict_for_extracted_date(scan_date, target)
-        if (
-            scan_date == target + timedelta(days=7)
-            and ahead_grace_days() == MIDWEEK_MAX_AHEAD_DAYS
-        ):
-            return verdict_for_extracted_date(scan_date, target)
+        # A rolling URL or a changed file size must never promote next
+        # Sunday's printed edition into the previous harvest.
+        next_sunday = target + timedelta(days=7)
+        first = read_pdf_page_texts(saved_pdf, max_pages=1)
+        if first and future_sunday_heading(first[0], target):
+            return FreshnessVerdict("stale", next_sunday, "date_ahead_of_target", 7)
     if (
         verdict.status == "unknown"
         and not early_next_issue
@@ -2483,6 +2486,19 @@ def old_issue_from_pages(pages: list[str], target: date, report_date: date | Non
     """``old_issue_for_mega`` on already-extracted page texts."""
     start, _end = week_window(target)
     front = pages[0] if pages else ""
+    # A Sunday in the Mass schedule may fall in an explicitly announced
+    # gap between editions. Use the printed masthead and publisher's notice.
+    header = _nonempty_text_lines(front)
+    for line in header:
+        next_issue = re.search(
+            r"\bnext (?:parish )?(?:newsletter|bulletin|issue) will "
+            r"(?:issue|appear|be (?:published|issued)) on (.{1,55})", line, re.I)
+        if next_issue:
+            following = _line_issue_date(next_issue[1])
+            heading = next((_line_issue_date(entry) for entry in header[:4]
+                            if re.search(r"\b(?:vol\.|volume)\s*\d", entry, re.I)), None)
+            if heading and following and heading < start <= target < following:
+                return heading
     if not _front_page_issue_dates(front) and not _printed_issue_stamp_dates(front):
         palmerstown_issue = _palmerstown_weekend_issue(pages)
         if palmerstown_issue is not None:

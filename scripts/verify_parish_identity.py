@@ -17,7 +17,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,15 +35,6 @@ from harvester.shared_bulletins import is_declared_shared  # noqa: E402
 DOCS = ROOT / "docs"
 SHINGLE = 5
 CLASSES = ["OK", "LIKELY_OK", "SHARED", "SUSPECT", "NO_TEXT", "LINK_ONLY"]
-# Fixed in main by the other agent before this check ran (07-08/12/2026).
-ALREADY_FIXED = {
-    "kerry": "Milltown/Listry copy removed from 9 parishes (d7a0945, 5c38f09); Kilgarvan quarantine (4f8be4a)",
-    "elphin": "Ahascragh/Caltra quarantine rule (0aafb21, 3e89999)",
-    "kilmore": "Dromahair Ballyovey/Caltra copies quarantined (3e89999)",
-    "down_and_connor": "Ballycastle (Loughguile copy) quarantine (0aafb21)",
-}
-
-
 strip_source_card = pid.strip_source_card
 
 
@@ -87,6 +78,8 @@ def shingles(text: str) -> set[int]:
 def _date_class(pages: list[str], target: date, pdf_path: Path | None, url: str, status_date: str | None) -> dict:
     """THIS_WEEK / OLD / UNDATED from the printed date (front page first)."""
     if pages and any(p.strip() for p in pages):
+        if bf.future_sunday_heading(pages[0], target):
+            return {"cls": "AHEAD", "date": (target + timedelta(days=7)).isoformat(), "how": "next Sunday heading"}
         found, way = bf.issue_date_from_pages(pages, target, url=None)
         if found is not None:
             return {"cls": "THIS_WEEK", "date": found.isoformat(), "how": way}
@@ -104,15 +97,6 @@ def _date_class(pages: list[str], target: date, pdf_path: Path | None, url: str,
             ds = bf._front_page_issue_dates(pages[0])
             old = max(ds) if ds else None
         if old is not None:
-            # A paper dated up to a week back can still explicitly cover the target Sunday.
-            if pdf_path is not None and (target - old).days <= 7:
-                try:
-                    if bf._issue_schedule_covers_target_sunday(pdf_path, target, old):
-                        return {"cls": "THIS_WEEK", "date": old.isoformat(), "how": "covers_target_sunday"}
-                except Exception:
-                    pass
-            if bf.range_covering_target(pages[0][:600], target):
-                return {"cls": "THIS_WEEK", "date": old.isoformat(), "how": "range_covers_target"}
             return {"cls": "OLD", "date": old.isoformat(), "how": "printed"}
     if pages and any(p.strip() for p in pages):
         hd = bf.despaced_header_date(pages[0])
@@ -120,18 +104,6 @@ def _date_class(pages: list[str], target: date, pdf_path: Path | None, url: str,
             if bf.week_window(target)[0] <= hd <= target:
                 return {"cls": "THIS_WEEK", "date": hd.isoformat(), "how": "header (letter-spaced text)"}
             return {"cls": "OLD" if hd < target else "AHEAD", "date": hd.isoformat(), "how": "header (letter-spaced text)"}
-        # No printed issue date: read the Sunday dates the Mass schedule names.
-        txt = " ".join(pages[:4])
-        sundays = set()
-        mon = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
-        for m in re.finditer(rf"\bsun(?:day)?\.?,?\s+(?:the\s+)?(\d{{1,2}})(?:st|nd|rd|th)?\s*(?:of\s+)?{mon}\b", txt, re.I):
-            try:
-                sundays.add(date(target.year, bf._MONTH_NUMBER_BY_ABBR[m.group(2)[:3].lower()], int(m.group(1))))
-            except (ValueError, KeyError):
-                pass
-        if target in sundays:
-            return {"cls": "THIS_WEEK", "date": target.isoformat(), "how": "schedule names Sunday of target date"}
-
     if status_date:
         try:
             d = date.fromisoformat(status_date)
@@ -206,8 +178,6 @@ def main() -> int:
 
     records: list[dict] = []
     for key, row in rows.items():
-        if row.get("outcome") not in ("ok", "stale"):
-            continue
         slug = slugs.get(row.get("diocese", ""))
         if not slug or (args.diocese and slug != args.diocese):
             continue
@@ -391,9 +361,6 @@ def write_markdown(records, target: date, per_dio) -> None:
          "LINK_ONLY (page is just a link to the parish's source, no newsletter text). "
          "Dates: THIS_WEEK / OLD / AHEAD (printed date later than the Sunday) / UNDATED, from the printed date on the first page "
          "(same gate the harvest now uses: `harvester.bulletin_freshness.old_issue_from_pages`).", ""]
-    L += ["## Already fixed by the other agent (07-08/12/2026)", ""]
-    L += [f"- {d}: {t}" for d, t in ALREADY_FIXED.items()] + ["",
-          "Listowel's replacement and Dromahair's restoration are not yet verified in production; both are in the tables below.", ""]
     L += ["## Summary per diocese", "", "| Diocese | Published | OK | LIKELY_OK | SHARED | SUSPECT | NO_TEXT | LINK_ONLY | OLD/AHEAD date | UNDATED |", "|---|---|---|---|---|---|---|---|---|---|"]
     tot = defaultdict(int)
     for slug in sorted(per_dio):

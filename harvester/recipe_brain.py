@@ -691,11 +691,10 @@ def brain_steps() -> tuple[dict, ...]:
 
 
 def accepted_hunt_dates(today: date | None = None) -> set[date]:
-    """This Sunday, last Sunday, and Fri–Mon around this Sunday."""
+    """Only this harvest and the two days leading into it."""
     sunday = target_sunday(today)
-    prev = sunday - timedelta(days=7)
-    days = {sunday, prev}
-    for offset in (-2, -1, 0, 1):
+    days = {sunday}
+    for offset in (-2, -1):
         days.add(sunday + timedelta(days=offset))
     return days
 
@@ -898,25 +897,11 @@ def prove_this_week_file(url: str, accepted: set[date]) -> dict[str, Any] | None
         return _prove_from_wp_json(body, url, accepted)
     if kind == "pdf" or (kind is None and "html" in ctype.lower()):
         if kind == "pdf":
-            found = _date_ok(final, accepted) or _date_ok(url, accepted)
-            blob = body
-            if found is None:
-                try:
-                    status, _ctype, blob, final = _http_get(
-                        final or url, max_bytes=1_500_000
-                    )
-                except Exception:
-                    blob = body
-                if status == 200:
-                    found = _heading_date_ok(blob, accepted)
-            if found is None:
+            if not body.startswith(b"%PDF"):
                 return None
-            return {
-                "url": final,
-                "kind": "pdf",
-                "bytes": len(blob),
-                "date": found.isoformat(),
-            }
+            if len(body) >= 256_000:
+                return _prove_pdf_url(final or url, accepted, known_date=None)
+            return _printed_pdf(body, final, accepted)
         return _prove_from_listing_html(body, final, accepted)
     if kind == "jpeg":
         found = _date_ok(final, accepted) or _date_ok(url, accepted)
@@ -961,16 +946,21 @@ def _prove_from_listing_html(body: bytes, page_url: str, accepted: set[date]) ->
 def _prove_pdf_url(
     absolute: str, accepted: set[date], *, known_date: date | None
 ) -> dict[str, Any] | None:
-    """Download a PDF and keep it when the name or the heading is this week."""
+    """Download a candidate and check the printed edition independently."""
     try:
-        status, ctype, blob, final = _http_get(absolute, max_bytes=1_500_000)
+        status, ctype, blob, final = _http_get(absolute, max_bytes=12_000_000)
     except Exception:
         return None
     if status != 200 or _magic_ok(blob, ctype) != "pdf":
         return None
     if not blob.startswith(b"%PDF"):
         return None
-    found = known_date or _heading_date_ok(blob, accepted)
+    return _printed_pdf(blob, final, accepted)
+
+
+def _printed_pdf(blob: bytes, final: str, accepted: set[date]) -> dict[str, Any] | None:
+    """Filename and media timestamps rank candidates but cannot prove an issue."""
+    found = _heading_date_ok(blob, accepted)
     if found is None:
         return None
     return {
@@ -1037,18 +1027,9 @@ def _prove_from_wp_json(body: bytes, page_url: str, accepted: set[date]) -> dict
             if media_day not in accepted:
                 continue
             found = media_day
-        try:
-            status, ctype, blob, final = _http_get(source)
-        except Exception:
-            continue
-        if status != 200 or not blob.startswith(b"%PDF"):
-            continue
-        return {
-            "url": final,
-            "kind": "pdf",
-            "bytes": len(blob),
-            "date": found.isoformat(),
-        }
+        proved = _prove_pdf_url(source, accepted, known_date=found)
+        if proved:
+            return proved
     return None
 
 
