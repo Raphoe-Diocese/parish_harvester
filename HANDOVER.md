@@ -412,7 +412,7 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ### 11/12/2026 (later) — Sign-up box: teal button, clearer "already asked" message
 
-- Frank re-tried sign-up within 10 minutes and got a bare "Please try again later." (the per-address rate limit) and could not tell if he was signed up. `Readers.gs` `readerSignup_` now answers a repeat request from a still-pending address with result `pending` (box says "You are not signed up yet. We emailed you a link a few minutes ago…"); a genuine rate limit says "Too many sign-ups just now." The button is now deep teal (site colour), larger, with a soft glow that pulses 3 times (about 6s) then stops (off for reduced-motion), "Sign up →". **Needs Frank to paste the new `Readers.gs` into Apps Script and Deploy → Manage deployments → New version**; the website part ships with the next Pages deploy.
+- Frank re-tried sign-up within 10 minutes and got a bare "Please try again later." (the per-address rate limit) and could not tell if he was signed up. `Readers.gs` `readerSignup_` now answers a repeat request from a still-pending address with result `pending` (box says "You are not signed up yet. We emailed you a link a few minutes ago…"); a genuine rate limit says "Too many sign-ups just now." The button is now deep teal (site colour), larger, with a gentle size pulse (no glow) 3 times (about 5s) then stops (off for reduced-motion), "Sign up →". **Needs Frank to paste the new `Readers.gs` into Apps Script and Deploy → Manage deployments → New version**; the website part ships with the next Pages deploy.
 
 ### 11/12/2026 — Sign-up box: make the confirm step obvious
 
