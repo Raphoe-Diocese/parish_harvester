@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48613859178
+# Deploy Parish Press to GitHub Pages — run 48869902751
 
-- Title: Keep source highlights until refresh and correct two parish listings
-- Event: push · branch main · commit 36d36cff
-- Started: 2026-12-10T18:14:37Z · updated: 2026-12-10T18:18:14Z
+- Title: Merge pull request #702 from Raphoe-Diocese/fix/parish-proof-dec11
+- Event: push · branch main · commit 4f92d087
+- Started: 2026-12-11T20:32:37Z · updated: 2026-12-11T20:36:01Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48613859178
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48869902751
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48613859178) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48869902751) for details.
