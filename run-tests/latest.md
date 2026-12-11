@@ -1,18 +1,18 @@
-# Run tests — run 48880846886
+# Run tests — run 48881045875
 
 - Title: Sign-up box: bolder teal button, clearer message on a repeat request
-- Event: pull_request · branch fix/signup-clarity · commit 07243cff
-- Started: 2026-12-11T21:36:06Z · updated: 2026-12-11T21:37:20Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48880846886
+- Event: pull_request · branch fix/signup-clarity · commit 4c06323a
+- Started: 2026-12-11T21:37:17Z · updated: 2026-12-11T21:40:27Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48881045875
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48880846886) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48881045875) for details.
