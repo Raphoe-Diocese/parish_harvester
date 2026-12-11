@@ -1,10 +1,10 @@
-# Run tests — run 48888148626
+# Run tests — run 48888169449
 
-- Title: Viewers: PDF and text boxes the shape of a printed page, site-wide
-- Event: pull_request · branch fix/page-shaped-viewers · commit 157f7f11
-- Started: 2026-12-11T22:21:11Z · updated: 2026-12-11T22:24:24Z
+- Title: Viewers: PDF and text boxes are page-shaped (A4) on every screen (#707)
+- Event: push · branch main · commit f5d098ec
+- Started: 2026-12-11T22:21:18Z · updated: 2026-12-11T22:24:38Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48888148626
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48888169449
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48888148626) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48888169449) for details.
