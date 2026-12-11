@@ -26,9 +26,9 @@ BOX = """<section id="pp-signup" style="background:#eef8f7;border:1px solid #cfe
   <p style="margin:0 0 12px;color:#14524f;font-weight:600">Two steps: after you sign up we will email you a link. Tap it to confirm, or you will not get the newsletter.</p>
   <form id="pp-signup-form" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px;margin:0 auto">
     <label for="pp-signup-email" style="position:absolute;left:-9999px">Email address</label>
-    <input id="pp-signup-email" type="email" required autocomplete="email" placeholder="Your email address" style="flex:1 1 240px;min-height:44px;padding:8px 12px;border:1px solid #b9dfd9;border-radius:6px;font-size:1rem">
+    <input id="pp-signup-email" type="email" required autocomplete="email" placeholder="Your email address" style="flex:1 1 240px;min-height:48px;padding:8px 12px;border:2px solid #1a6b6b;border-radius:6px;font-size:1rem">
     <input id="pp-signup-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <button type="submit" style="min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:#1a6b6b;color:#fff;font-weight:700;font-size:1rem;cursor:pointer">Sign up</button>
+    <button type="submit" style="min-height:48px;padding:10px 26px;border:0;border-radius:6px;background:#f5c542;color:#14524f;font-weight:800;font-size:1.1rem;cursor:pointer;box-shadow:0 2px 0 #c9a02e">Sign up &rarr;</button>
   </form>
   <p id="pp-signup-msg" role="status" style="margin:10px 0 0;color:#14524f;font-weight:600"></p>
   <p style="margin:8px 0 0;color:#5a6a68;font-size:.8rem">We use your email address only to send this weekly email.</p>
@@ -50,7 +50,11 @@ BOX = """<section id="pp-signup" style="background:#eef8f7;border:1px solid #cfe
       .then(function (res) {{
         m.style.fontSize = "1.05rem";
         if (res.status !== "success") m.textContent = res.message || "Please check the email address.";
-        else if (res.result === "already") m.textContent = "You are already on the list. Thank you.";
+        else if (res.result === "already") m.textContent = "You are already signed up. Thank you!";
+        else if (res.result === "pending") {{
+          f.style.display = "none";
+          m.textContent = "You are not signed up yet. We emailed you a link a few minutes ago. Tap it to finish (check your spam or promotions folder).";
+        }}
         else {{
           f.style.display = "none";
           m.textContent = "Almost done! We have sent an email to " + email + ". Tap the link in it to confirm, or you will not get the newsletter. Can't see it? Check your spam or promotions folder.";

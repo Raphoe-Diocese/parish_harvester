@@ -410,6 +410,10 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 11/12/2026 (later) — Sign-up box: yellow button, clearer "already asked" message
+
+- Frank re-tried sign-up within 10 minutes and got a bare "Please try again later." (the per-address rate limit) and could not tell if he was signed up. `Readers.gs` `readerSignup_` now answers a repeat request from a still-pending address with result `pending` (box says "You are not signed up yet. We emailed you a link a few minutes ago…"); a genuine rate limit says "Too many sign-ups just now." The button is now yellow, larger, "Sign up →". **Needs Frank to paste the new `Readers.gs` into Apps Script and Deploy → Manage deployments → New version**; the website part ships with the next Pages deploy.
+
 ### 11/12/2026 — Sign-up box: make the confirm step obvious
 
 - Of the first five website sign-ups (07–11/12), two had not confirmed. The diocese sign-up box (`scripts/inject_signup_box.py`) now says up front "tap the link to confirm, or you will not get the newsletter", and after sign-up hides the form and shows a larger message with the address used and a spam/promotions-folder hint. Not live until merged and the next Pages deploy; check a diocese page afterwards. The confirmation email itself (`Readers.gs`) is unchanged.
