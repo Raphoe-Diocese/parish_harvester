@@ -410,6 +410,10 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 11/12/2026 — Sign-up box: make the confirm step obvious
+
+- Of the first five website sign-ups (07–11/12), two had not confirmed. The diocese sign-up box (`scripts/inject_signup_box.py`) now says up front "tap the link to confirm, or you will not get the newsletter", and after sign-up hides the form and shows a larger message with the address used and a spam/promotions-folder hint. Not live until merged and the next Pages deploy; check a diocese page afterwards. The confirmation email itself (`Readers.gs`) is unchanged.
+
 ### 08/12/2026, 23:20 UTC — Live verification after the parish repair batch
 
 - [Pages 48182551289](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48182551289) succeeded. Live Derry, national, and broadcast/copy give the four original Coleraine Mass times under the correct parish, with a working canonical parish link and no false unlinked Coleraine row. Remaining: link each time to its exact OCR passage (current Christmas links go only to the text panel).

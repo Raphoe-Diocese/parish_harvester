@@ -23,6 +23,7 @@ MARK = 'id="pp-signup"'
 BOX = """<section id="pp-signup" style="background:#eef8f7;border:1px solid #cfe8e6;border-radius:10px;padding:18px 18px 14px;margin:0 0 26px;text-align:center">
   <h2 style="margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;color:#14524f;font-size:1.3rem">Get the {name} newsletters by email</h2>
   <p style="margin:0 0 12px;color:#3a4a48">One short email every Sunday evening with a link to all this week's parish newsletters. Unsubscribe with one tap at any time.</p>
+  <p style="margin:0 0 12px;color:#14524f;font-weight:600">Two steps: after you sign up we will email you a link. Tap it to confirm, or you will not get the newsletter.</p>
   <form id="pp-signup-form" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px;margin:0 auto">
     <label for="pp-signup-email" style="position:absolute;left:-9999px">Email address</label>
     <input id="pp-signup-email" type="email" required autocomplete="email" placeholder="Your email address" style="flex:1 1 240px;min-height:44px;padding:8px 12px;border:1px solid #b9dfd9;border-radius:6px;font-size:1rem">
@@ -30,7 +31,7 @@ BOX = """<section id="pp-signup" style="background:#eef8f7;border:1px solid #cfe
     <button type="submit" style="min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:#1a6b6b;color:#fff;font-weight:700;font-size:1rem;cursor:pointer">Sign up</button>
   </form>
   <p id="pp-signup-msg" role="status" style="margin:10px 0 0;color:#14524f;font-weight:600"></p>
-  <p style="margin:8px 0 0;color:#5a6a68;font-size:.8rem">We use your email address only to send this weekly email. We will send you a link to confirm first.</p>
+  <p style="margin:8px 0 0;color:#5a6a68;font-size:.8rem">We use your email address only to send this weekly email.</p>
 </section>
 <script src="/upload/config.js"></script>
 <script>
@@ -47,9 +48,13 @@ BOX = """<section id="pp-signup" style="background:#eef8f7;border:1px solid #cfe
       body: JSON.stringify({{ action: "signup", diocese: "{key}", email: email, hp: document.getElementById("pp-signup-hp").value }}) }})
       .then(function (r) {{ return r.json(); }})
       .then(function (res) {{
+        m.style.fontSize = "1.05rem";
         if (res.status !== "success") m.textContent = res.message || "Please check the email address.";
         else if (res.result === "already") m.textContent = "You are already on the list. Thank you.";
-        else m.textContent = "Thank you. Please check your email and tap the link to confirm.";
+        else {{
+          f.style.display = "none";
+          m.textContent = "Almost done! We have sent an email to " + email + ". Tap the link in it to confirm, or you will not get the newsletter. Can't see it? Check your spam or promotions folder.";
+        }}
       }})
       .catch(function () {{ m.textContent = "Sign-up is not available just now. Please try again later."; }});
   }});
