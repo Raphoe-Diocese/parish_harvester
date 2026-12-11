@@ -23,14 +23,14 @@ CSS = """<style id="pp-hero-css">
 html,body{overflow-x:hidden}
 .page:has(> .header.has-hero){padding-top:0}
 .header.has-hero>a.back-link{position:absolute;top:14px;left:18px;z-index:1;margin:0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.header.has-hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;overflow:hidden;border:0;background-color:#14524f;background-size:cover;background-repeat:no-repeat;padding:clamp(70px,14vw,150px) 20px 22px;color:#fff}
+.header.has-hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);position:relative;overflow:hidden;border:0;background-color:#166678;background-size:cover;background-repeat:no-repeat;padding:clamp(70px,14vw,150px) 20px 22px;color:#fff}
 .header.has-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,38,36,.30) 0%,rgba(8,38,36,.62) 45%,rgba(8,38,36,.86) 100%)}
 .header.has-hero>*{position:relative}
 .header.has-hero .diocese-label{color:#cfe8e6}
 .header.has-hero h1{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .header.has-hero .meta{color:#dcecea}
 .header.has-hero .stale-note{color:#ffd89a}
-.header.has-hero .download-link-top{background:#fff;color:#14524f;padding:8px 18px;border-radius:4px}
+.header.has-hero .download-link-top{background:#fff;color:#166678;padding:8px 18px;border-radius:4px}
 .header.has-hero .shortened-note{color:#fff;margin:8px 0 0}
 .header.has-hero .hero-full-link{display:inline-block;margin:8px 6px 0;padding:10px 20px;border-radius:6px;border:2px solid #fff;color:#fff;font-weight:700;text-decoration:none}
 .hero-text{color:#eef8f7;font-size:1.05rem;margin:0 auto 10px;max-width:40rem}

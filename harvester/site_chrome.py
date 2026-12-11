@@ -1,7 +1,7 @@
 """Shared public-site chrome: sticky OCR search and a back-to-top button."""
 
 TEAL = "#1a6b6b"
-DEEP_TEAL = "#14524f"
+DEEP_TEAL = "#166678"
 
 
 def sticky_search_css(paper: str) -> str:
@@ -202,7 +202,7 @@ def scroll_top_js() -> str:
 DONATE_URL = ""
 
 FOOTER_CSS = """
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }

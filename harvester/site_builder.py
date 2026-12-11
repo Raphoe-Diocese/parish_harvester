@@ -926,7 +926,7 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     }}
 
 .intro {{ padding: 22px 20px 4px; text-align: left; }}
-    .intro h1 {{ margin: 0 0 10px; max-width: none; font-size: clamp(1.35rem, 3vw, 1.8rem); color: #114b4b; }}
+    .intro h1 {{ margin: 0 0 10px; max-width: none; font-size: clamp(1.35rem, 3vw, 1.8rem); color: #166678; }}
     .intro p {{ margin: 0 0 12px; max-width: none; color: #34464f; font-size: 1.02rem; line-height: 1.55; }}
     .intro .pp-welcome-note {{ font-size: .93rem; color: #5a6a68; }}
     @media (min-width: 760px) {{ .intro {{ padding: 28px 32px 6px; }} }}
@@ -950,7 +950,7 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
       line-height: 1.25;
       white-space: nowrap;
     }}
-    .live-card h2 {{ margin: 0 0 2px; min-height: 2.4em; font-size: 1.02rem; color: #114b4b; white-space: nowrap; }}
+    .live-card h2 {{ margin: 0 0 2px; min-height: 2.4em; font-size: 1.02rem; color: #166678; white-space: nowrap; }}
     .live-card h2.is-long {{ font-size: 0.82rem; }}
     .live-card h2.is-very-long {{ font-size: 0.7rem; }}
     .live-card-updated {{ margin: 0 0 8px; min-height: 1.15em; color: #6b7686; font-size: 0.78rem; }}
@@ -980,7 +980,7 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     {FOOTER_CSS}
     .footer {{ border-top: 1px solid #d6ecea; margin-top: 28px; padding: 16px 16px 28px; color: #16202a; font-size: 0.92rem; line-height: 1.6; }}
     .footer .photo-credit {{ margin: 0 0 6px; color: #222; font-size: 0.65rem; font-weight: 400; line-height: 1.3; }}
-    .footer a {{ color: #14524f; text-decoration: none; }}
+    .footer a {{ color: #166678; text-decoration: none; }}
     .footer a:hover {{ text-decoration: underline; }}
     @media (max-width: 640px) {{
       .live-btn {{ flex: 1 1 auto; justify-content: center; }}

@@ -84,7 +84,7 @@
     style.textContent =
       ".az-expand{display:none!important}" +
       ".pdf-inpage-viewer{display:flex!important;flex-direction:column;height:850px!important;min-height:850px!important;max-height:850px!important;overflow:hidden!important;flex:1 1 auto;background:#3a3f42;color:#e8eeed;border:1px solid #c9d4d3;box-sizing:border-box}" +
-      ".pdf-inpage-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;padding:8px 10px;background:#14524f;color:#fff;flex:0 0 auto}" +
+      ".pdf-inpage-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;padding:8px 10px;background:#166678;color:#fff;flex:0 0 auto}" +
       ".pdf-frame-wrap .fullscreen-btn{display:none!important}" +
       ".pdf-inpage-backup{display:flex;gap:8px;flex-wrap:wrap}" +
       ".pdf-inpage-backup a{color:#fff;font-weight:700;font-size:.85rem}" +
@@ -92,7 +92,7 @@
       ".pdf-inpage-pages{box-sizing:border-box;flex:0 0 auto;height:850px!important;min-height:850px!important;max-height:850px!important;overflow:auto!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-gutter:stable;background:#525659;padding:8px 0 16px;touch-action:pan-x pan-y pinch-zoom}" +
       "#panel-pdf.az-expanded .pdf-inpage-pages{height:850px!important;min-height:850px!important;max-height:850px!important;overflow:auto!important;overflow-y:auto!important}" +
       "#ocr-panel{height:850px!important;min-height:850px!important;max-height:850px!important;overflow:auto!important;overflow-y:auto!important;scrollbar-gutter:stable}" +
-      "a.ocr-open-text{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;margin:4px 0 4px 8px;padding:8px 14px!important;background:#14524f!important;color:#fff!important;font-weight:700!important;font-size:0.95rem!important;line-height:1.2;text-decoration:none!important;border-radius:6px;white-space:nowrap}" +
+      "a.ocr-open-text{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;margin:4px 0 4px 8px;padding:8px 14px!important;background:#166678!important;color:#fff!important;font-weight:700!important;font-size:0.95rem!important;line-height:1.2;text-decoration:none!important;border-radius:6px;white-space:nowrap}" +
       ".pdf-inpage-page-slot{margin:0 auto 10px;background:#3a3f42;min-height:180px;max-width:100%;position:relative}" +
       ".pdf-inpage-page-slot canvas{display:block;width:100%;height:auto;background:#fff}" +
       ".pdf-first-preview{display:block;width:100%;height:auto;background:#fff}" +

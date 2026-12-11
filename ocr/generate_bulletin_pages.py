@@ -69,10 +69,10 @@ OCR_PANEL_PATTERN = re.compile(
 HTML_TAG_PATTERN = re.compile(r"<[^>]+>")
 WHITESPACE_PATTERN = re.compile(r"\s+")
 TEAL = "#1a6b6b"
-DEEP_TEAL = "#14524f"  # darker teal for top-level OCR headings, for visual hierarchy
+DEEP_TEAL = "#166678"  # darker teal for top-level OCR headings, for visual hierarchy
 TEXT = "#1a1a2e"
 ACCENT = "#c0392b"
-FOOTER = "#114b4b"
+FOOTER = "#166678"
 
 # Calm reading palette for OCR text (viewer pane + distraction-free page).
 # Soft cool stone paper — easier on the eye than harsh white; not cream/terracotta.
@@ -2289,7 +2289,7 @@ def render_bulletin_viewer_shell(
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -2298,7 +2298,7 @@ def render_bulletin_viewer_shell(
       border-radius: 6px;
       white-space: nowrap;
     }}
-    .ocr-open-text:hover {{ background: #0e3b39; color: #fff; }}
+    .ocr-open-text:hover {{ background: #11525f; color: #fff; }}
     .pdf-wait-note {{
       display: none;
       margin: 0 0 10px;

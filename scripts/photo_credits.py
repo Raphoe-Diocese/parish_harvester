@@ -73,7 +73,7 @@ def credits_page() -> str:
 <style>
 body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1a1a2e;background:#f7faf9;margin:0;line-height:1.6}}
 main{{max-width:760px;margin:0 auto;padding:28px 18px 40px}}
-h1{{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#14524f}}
+h1{{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#166678}}
 ul{{list-style:none;padding:0}} li{{background:#fff;border:1px solid #d6e3e1;border-radius:6px;padding:10px 14px;margin:0 0 8px;font-size:.92rem}}
 li span{{color:#6b7686}} a{{color:#1a6b6b}}
 </style>
