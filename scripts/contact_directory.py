@@ -237,9 +237,10 @@ def url_info(raw: str) -> tuple[str, str] | None:
 
 
 class Found:
-    __slots__ = ("kind", "key", "value", "href", "label", "context")
+    __slots__ = ("kind", "key", "value", "href", "label", "context", "about")
 
-    def __init__(self, kind, key, value, href, label, context):
+    def __init__(self, kind, key, value, href, label, context, about=""):
+        self.about = about
         self.kind, self.key, self.value, self.href = kind, key, value, href
         self.label, self.context = label, context
 
@@ -269,8 +270,17 @@ JUNK_HEAD = re.compile(
     r"adoration|baptisms?$|^masses?$|^weekend mass|eternal rest|sympathy|condolence|^dublin$|^belfast$|"
     r"^contact any|^the following|^addresses$|^page \d|scan to|donate$|^parish$|^confidential$|"
     r"^notices for|\bdeadline\b|^\d", re.I)
-SENTENCEY = re.compile(r"[.!?]\s|\b(?:please|will|would|for more|further|you|your|if|we|our|is|are|the|can|"
+ABBREV = re.compile(r"\b(tAth|Ath|Áth|Fr|Rev|Sr|Dr|St|Mr|Mrs|Ms|Br|No|Tel|Co|Msgr|Ph|Mob|Ext|Rd|Ave|Pl|P\.P|C\.C|Adm|Ltd|Mt|Nr)\.", re.I)
+SENTENCEY_RAW = re.compile(r"[.!?]\s|\b(?:please|will|would|for more|further|you|your|if|we|our|is|are|the|can|"
                        r"anyone|wishing|interested|like to|who|when|available|tickets?|book|booking)\b", re.I)
+
+
+class _Sentencey:
+    def search(self, text):
+        return SENTENCEY_RAW.search(ABBREV.sub(r"\1", text))
+
+
+SENTENCEY = _Sentencey()
 
 
 def _who(prefix: str) -> str:
@@ -299,6 +309,10 @@ def _clean_label(text: str) -> str:
 
 def _good_label(text: str) -> bool:
     t = text.strip(" .…")
+    if re.match(r"[a-z]", t) and not re.match(r"(?:c/o|an t|na |www\.)", t):
+        return False                                   # a sentence fragment: "to register WhatsApp"
+    if re.fullmatch(r"[A-Z]\d{2}\s?[A-Z0-9]{4}", t):  # an Eircode
+        return False
     return len(re.sub(r"[^A-Za-zÀ-ÿ]", "", t)) >= 3 and not GENERIC_LABEL.match(t)
 
 
@@ -325,6 +339,71 @@ def _name_from_line(text: str) -> str:
     if _good_label(cand) and len(cand.split()) <= 7 and not SENTENCEY.search(cand) and not JUNK_HEAD.search(cand):
         return cand
     return ""
+
+
+def _title_like(text: str) -> str:
+    """A heading-like line: what a notice is about ('Service of Remembrance', 'Ardara Bingo')."""
+    if EMAIL_RE.search(text) or URL_RE.search(text) or PHONE_RE.search(text):
+        return ""
+    t = text.split(":", 1)[0] if ":" in text and len(text.split(":", 1)[0].split()) <= 8 else text
+    t = _clean_label(t)
+    if not _good_label(t) or JUNK_HEAD.search(t) or GENERIC_LABEL.match(t) or len(t.split()) > 9:
+        return ""
+    if SENTENCEY.search(t) and not t.isupper():
+        return ""
+    return t
+
+
+def _is_heading(lines, j) -> bool:
+    return lines[j][1] == lines[j][0]
+
+
+def _ends_sentence(text: str) -> bool:
+    return bool(re.search(r"[.!?]['’\")]?\s*$", text))
+
+
+def _topic(lines: list[tuple[str, str]], i: int, label: str) -> str:
+    """What a notice is about: its heading, or a title line at the start of the same notice.
+
+    Stops at the end of the previous notice (a line ending '.') so a title is never
+    borrowed from the notice above."""
+    for j in range(i - 1, max(-1, i - 7), -1):
+        text = lines[j][1]
+        if _is_heading(lines, j):
+            t = _title_like(text)
+            return t if t and _norm(t) not in _norm(label) else ""
+        if _ends_sentence(text):
+            return ""
+        t = _title_like(text)
+        if t and (t.isupper() or text.rstrip().endswith(":")) and _norm(t) not in _norm(label):
+            return t
+    return ""
+
+
+CONNECT_END = re.compile(r"(?:,|\b(?:to|on|at|or|and|contact|contacting|call|phone|ring|text|email|the|a|of|for|"
+                         r"with|from|by|please|is|are|be|in|our|your|their|via))\s*$", re.I)
+
+
+def _continues(prev: str, nxt: str) -> bool:
+    """True when nxt carries on the same sentence as prev (OCR line breaks)."""
+    if _ends_sentence(prev) or prev.rstrip().endswith(":"):
+        return False
+    return bool(re.match(r"[a-z(]", nxt.lstrip())) or bool(CONNECT_END.search(prev))
+
+
+def _paragraph(lines: list[tuple[str, str]], i: int) -> tuple[str, int]:
+    """The sentence text around line i (OCR splits sentences over lines) and line i's offset in it."""
+    start = i
+    while start - 1 >= 0 and i - start < 3 and not _is_heading(lines, start - 1) \
+            and _continues(lines[start - 1][1], lines[start][1]):
+        start -= 1
+    end = i
+    while end + 1 < len(lines) and end - i < 2 and not _is_heading(lines, end + 1) \
+            and _continues(lines[end][1], lines[end + 1][1]):
+        end += 1
+    parts = [lines[k][1] for k in range(start, end + 1)]
+    offset = sum(len(x) + 1 for x in parts[: i - start])
+    return " ".join(parts), offset
 
 
 def contacts_in_lines(lines: list[tuple[str, str]]) -> list[Found]:
@@ -415,12 +494,21 @@ def contacts_in_lines(lines: list[tuple[str, str]]) -> list[Found]:
                         break
             if label:
                 last_label, last_i = label, i
-            window = _sentence_around(line, s, e)
+            para, off = _paragraph(lines, i)
+            window = _sentence_around(para, off + s, off + e)
             section = _clean_label(heading) if heading and heading != line else ""
             if not _good_label(section) or JUNK_HEAD.search(section) or GENERIC_LABEL.match(section):
                 section = ""
             context = fix_ocr((section + " | " if section else "") + window)[:240]
-            found.append(Found(kind, key, value, href, label, context))
+            namey = bool(re.fullmatch(r"(?:(?:Fr|Sr|Mr|Mrs|Ms|Dr)\.?\s+)?[A-ZÁÉÍÓÚ][\w'’\-]+(?:\s+[A-ZÁÉÍÓÚ][\w'’\-]+){0,2}",
+                                      label or "")) and category_for(label, "") == "other"
+            about = _topic(lines, i, label) if (namey or not label) else ""
+            if not label and about:
+                label, about = about, ""
+            if not label and not about and len(re.sub(r"[^A-Za-z]", "", window.replace(raw, ""))) < 25:
+                prev_end = e
+                continue                                  # nothing says what this number is for
+            found.append(Found(kind, key, value, href, label, context, about))
             prev_end = e
     return found
 
@@ -507,7 +595,8 @@ def ingest_page(data: dict, diocese: str, issue: str, page: str) -> int:
             row = pdata.get(f.key)
             if row is None:
                 row = pdata[f.key] = {"kind": f.kind, "value": f.value, "href": f.href, "label": f.label,
-                                      "context": f.context, "first": issue, "last": issue, "issues": [issue]}
+                                      "context": f.context, "about": f.about,
+                                      "first": issue, "last": issue, "issues": [issue]}
             else:
                 if issue not in row["issues"]:
                     row["issues"].append(issue)
@@ -515,7 +604,8 @@ def ingest_page(data: dict, diocese: str, issue: str, page: str) -> int:
                 if issue >= row["last"]:
                     row["last"] = issue
                     if f.label or not row["label"]:
-                        row.update(value=f.value, href=f.href, label=f.label or row["label"], context=f.context)
+                        row.update(value=f.value, href=f.href, label=f.label or row["label"], context=f.context,
+                                   about=f.about or row.get("about", ""))
                 elif not row["label"] and f.label:
                     row["label"] = f.label
                 row["first"] = min(row["first"], issue)
@@ -628,7 +718,7 @@ def build_model(data: dict, site: Path | None = None) -> dict:
     def finish(r, key):
         r = dict(r)
         r["key"] = key
-        r["category"] = category_for(r.get("label", ""), r.get("context", ""))
+        r["category"] = category_for((r.get("label") or "") + " " + (r.get("about") or ""), r.get("context", ""))
         return r
 
     nat_rows: dict[str, list] = defaultdict(list)
@@ -651,6 +741,10 @@ def build_model(data: dict, site: Path | None = None) -> dict:
             best = newest(rows)
             together = max((len(ps) for ps in per_file[key].values()), default=1)
             weeks = {week_of(i) for r in rows for i in r["issues"]}
+            if not any((x.get("label") or x.get("about")) for x in rows):
+                continue                                  # no name, no topic: can't say what it's for
+            if not best.get("label") and not best.get("about"):
+                best = max((x for x in rows if x.get("label") or x.get("about")), key=lambda x: x["last"])
             r = finish(best, key)
             r["weeks"] = len(weeks)
             r["first"] = min(x["first"] for x in rows)
@@ -731,7 +825,10 @@ def _group_rows(rows: list[dict]) -> list[tuple[str, list[dict], str]]:
     order = []
     for r in rows:
         lab = r.get("label") or ""
-        k = _norm(lab) or f"__{r['key']}"
+        sentence = (r.get("context") or "").split(" | ", 1)[-1]
+        listing = len(re.sub(r"[^A-Za-zÀ-ÿ]", "", sentence.replace(r["value"], "").replace(lab, ""))) < 25
+        # merge only plain listing lines ("Parish Office 074…", "Email …"); notices keep their own row
+        k = (_norm(lab) + "|" + _norm(r.get("about") or "")) if lab and listing else f"__{r['key']}"
         if k not in groups:
             groups[k] = []
             order.append(k)
@@ -759,14 +856,23 @@ def _rows_html(rows: list[dict], show_count: str = "") -> str:
         if also:
             extra.append("also printed by " + ", ".join(also))
         extra.append(f"last printed {uk(last)}")
+        about = max((r.get("about") or "" for r in g), key=len)
         snippet = ""
         ctx = max((r.get("context") or "" for r in g), key=len)
         line = ctx.split(" | ", 1)[-1]
-        if line and _norm(line) != _norm(label) and len(line) > len(label) + 8:
-            snippet = line if len(line) <= 160 else line[:157].rsplit(" ", 1)[0] + "…"
-        lab = f'<span class="c-label">{esc(label)}</span>' if label else '<span class="c-label c-none">(no name printed)</span>'
+        rest = line
+        for r in g:
+            rest = rest.replace(r["value"], "")
+        for word in (label, about):
+            rest = re.sub(re.escape(word), "", rest, flags=re.I) if word else rest
+        if len(re.sub(r"[^A-Za-zÀ-ÿ]", "", rest)) >= 12:   # the sentence says more than the name
+            snippet = line if len(line) <= 200 else line[:197].rsplit(" ", 1)[0] + "…"
+        if not label and not snippet:
+            snippet = line
+        lab = f'<span class="c-label">{esc(label)}</span>' if label else ""
+        ab = f'<span class="c-about">About: {esc(about)}</span>' if about else ""
         snip = f'<q>{esc(snippet)}</q>' if snippet else ""
-        parts.append(f'<li>{lab}<span class="c-links">{links}</span>{snip}<small>{esc(" · ".join(extra))}</small></li>')
+        parts.append(f'<li>{lab}<span class="c-links">{links}</span>{ab}{snip}<small>{esc(" · ".join(extra))}</small></li>')
     return "<ul class=\"c-list\">" + "".join(parts) + "</ul>"
 
 
@@ -813,6 +919,7 @@ section.box>h2 a{color:inherit;text-decoration:none}
 .c-links{display:flex;flex-wrap:wrap;gap:2px 14px;flex:2 1 18em}
 .c-links span{white-space:nowrap}
 .c-list small{flex-basis:100%;color:#7a8785;font-size:.78rem}
+.c-about{flex-basis:100%;color:#14524f;font-size:.88rem;font-weight:600}
 .c-list q{flex-basis:100%;color:#4b5b59;font-size:.86rem;quotes:"“" "”"}
 details.c-other{margin:12px 0 0}
 details.c-other summary{cursor:pointer;color:#166678;font-weight:600;font-size:.92rem}
