@@ -1,10 +1,10 @@
-# Run tests — run 48887168314
+# Run tests — run 48888148626
 
-- Title: Parish pages: plain wording and a parish-website link when a slice is…
-- Event: push · branch main · commit 5179ebbe
-- Started: 2026-12-11T22:15:04Z · updated: 2026-12-11T22:18:17Z
+- Title: Viewers: PDF and text boxes the shape of a printed page, site-wide
+- Event: pull_request · branch fix/page-shaped-viewers · commit 157f7f11
+- Started: 2026-12-11T22:21:11Z · updated: 2026-12-11T22:24:24Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48887168314
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48888148626
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48887168314) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48888148626) for details.
