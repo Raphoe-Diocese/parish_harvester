@@ -22,11 +22,13 @@ class ClonleighHomepageRecipeTests(unittest.TestCase):
         click = payload["steps"][1]
         self.assertIn("Strabane Pastoral Area Newsletter", click.get("selector", ""))
 
-    def test_misfiled_derry_duplicates_are_skipped(self) -> None:
+    def test_misfiled_achonry_copies_are_gone_from_derry(self) -> None:
+        # 11/12/2026: skipped copies still showed on the Derry page. Gurteen
+        # and Foxford are Achonry parishes and live only in recipes/achonry/.
         for key in ("churchtv", "foxfordparish"):
-            path = REPO_ROOT / "parishes" / "recipes" / "derry" / f"{key}.json"
-            payload = json.loads(path.read_text(encoding="utf-8"))
-            self.assertTrue(payload.get("skip"), key)
+            self.assertFalse((REPO_ROOT / "parishes" / "recipes" / "derry" / f"{key}.json").exists(), key)
+        for key in ("gurteen", "foxford"):
+            self.assertTrue((REPO_ROOT / "parishes" / "recipes" / "achonry" / f"{key}.json").exists(), key)
 
     def test_clonleigh_candidates_include_sunday_publish_folder(self) -> None:
         urls = clonleigh_candidate_urls(date(2026, 10, 25))

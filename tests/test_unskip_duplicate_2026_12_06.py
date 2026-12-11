@@ -13,8 +13,9 @@ def test_unskip_leaves_duplicate_copies_off(tmp_path):
     assert json.loads(path.read_text(encoding="utf-8"))["skip"] is True
 
 
-def test_achonry_cloghan_copy_is_off():
+def test_achonry_cloghan_copy_is_gone():
+    """11/12/2026: removed — a skipped copy still showed on the Achonry page."""
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
-    d = json.loads((root / "parishes/recipes/achonry/cloghanbanagherparish.json").read_text(encoding="utf-8"))
-    assert d["skip"] is True and d["duplicate_of"] == "cloghanbanagher"
+    assert not (root / "parishes/recipes/achonry/cloghanbanagherparish.json").exists()
+    assert (root / "parishes/recipes/ardagh/cloghanbanagher.json").exists()
