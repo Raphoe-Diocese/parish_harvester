@@ -1,18 +1,18 @@
-# Run tests — run 48868386996
+# Run tests — run 48868552654
 
 - Title: Repair parish bulletin publication and reserve early editions for Sunday
-- Event: pull_request · branch fix/parish-proof-dec11 · commit e4e81245
-- Started: 2026-12-11T20:24:02Z · updated: 2026-12-11T20:25:04Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48868386996
+- Event: pull_request · branch fix/parish-proof-dec11 · commit ed72a961
+- Started: 2026-12-11T20:25:00Z · updated: 2026-12-11T20:28:09Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48868552654
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48868386996) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48868552654) for details.
