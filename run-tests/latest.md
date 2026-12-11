@@ -1,10 +1,10 @@
-# Run tests — run 48889799567
+# Run tests — run 48890393977
 
-- Title: One teal: menu-bar teal (#166678) instead of the dark teal, site and emails
-- Event: pull_request · branch fix/header-teal · commit dff76074
-- Started: 2026-12-11T22:31:39Z · updated: 2026-12-11T22:34:50Z
+- Title: One teal: the menu-bar teal (#166678) instead of the dark teal, site …
+- Event: push · branch main · commit 25d3ec97
+- Started: 2026-12-11T22:35:26Z · updated: 2026-12-11T22:38:45Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48889799567
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48890393977
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48889799567) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48890393977) for details.
