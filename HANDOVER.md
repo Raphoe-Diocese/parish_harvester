@@ -1348,3 +1348,5 @@ Format:
 ### 11/12/2026 · Parish evidence
 
 National review on fix/parish-proof-dec11. See docs/REVIEW_FINDINGS.md and the linked audit for the 10–11 December baseline. Repairs in progress. No live sign-off.
+
+11/12/2026 · Repair branch checkpoint. The national staging replay and 268 targeted tests passed. See the latest section in docs/REVIEW_FINDINGS.md for the behaviours reproduced and outstanding checks. Verify the merge and deployment separately.

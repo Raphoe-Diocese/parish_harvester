@@ -118,6 +118,21 @@ def _curry_photo_header(text: str) -> bool:
 
 INCIDENTS = (
     KERRY_MILLTOWN,
+    # The 06/12 collection can contain stale pages even when the standalone
+    # viewer has since been replaced. Assess those surfaces independently.
+    Incident("dublin", {"ashford": "Ashford", "kilbrideandbarndarrig": "Kilbride and Barndarrig"},
+             "", _signature("parish newsletter wicklow rathnew", "20016166"), {}, kind="collection"),
+    Incident("kerry", {"killarney": "Killarney"}, "",
+             _signature("killarney parish", "all holy week ceremonies"), {}, kind="collection"),
+    Incident("tuam", {"congcrosstheneale": "Cong-Cross-The Neale"}, "",
+             _signature("christmas day thursday december 25th"), {}, kind="collection"),
+    Incident("meath", {"kells": "Kells"}, "",
+             _signature("kells pastoral area", "sunday 13th december 2026"), {}, kind="collection"),
+    Incident("achonry", {"tourlestrane": "Tourlestrane"}, "",
+             _signature("tuesday 8th december 2026 mass intentions"), {}, kind="collection"),
+    Incident("achonry", {"curry": "Curry"},
+             "76cddf6991ca31afb6b8986873230e6622152c0a8e6df9e3486ab6ce0b17130e",
+             _curry_photo_header, {"curry": "https://achonrydiocese.org/parishes/sligo/curry/"}, kind="junk"),
     Incident("meath", {"stamullen": stamullen_reader.NAME},
              "a980b84a129a1b14f7cc6654b2d5f5d7194e0b13710756f6ad3ebf379c265920",
              _signature("vision statement", "renewed personal encounter with jesus christ", "map of parishes"),
@@ -208,7 +223,7 @@ def strip_ocr(text: str, names: set[str], page_map: dict[int, int],
             removed.add(name)
     for start, end, replacement in reversed(parts):
         text = text[:start] + replacement + text[end:]
-    if page_map and removed:
+    if page_map:
         text = PAGELABEL.sub(
             lambda m: f"{m[1]}{page_map.get(int(m[2]), int(m[2]))}{m[3]}", text
         )
@@ -280,18 +295,22 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
     rows = status.get("parishes", {})
     map_path = site / "mega_pdf" / f"{incident.diocese}_mega_bulletin.pages.json"
     layout = json.loads(map_path.read_text(encoding="utf-8")) if map_path.is_file() else {}
-    if incident.kind == "early_gortahork" and layout.get("date") != ISSUE:
+    if incident.kind == "early_gortahork" and layout.get("date", status.get("target_date")) != ISSUE:
         return set()
     old_layout = layout.get("parishes") or {}
     page_map, dropped = clean_pdf(site / "mega_pdf", incident, rows)
     slug = public_diocese_slug(incident.diocese)
     folder = site / "parishes" / incident.diocese
     held = set()
+    if incident.kind == "collection" and not dropped:
+        return held
     for key in incident.names:
+        if incident.kind == "collection":
+            continue
         row = rows.get(key, {})
         if incident.kind == "early_gortahork":
-            if row:
-                gortahork_early_issue.restamp_reader(folder, row)
+            if folder.is_dir():
+                gortahork_early_issue.withhold_reader(folder, row)
             continue
         if incident.kind == "old":
             if key in dropped:

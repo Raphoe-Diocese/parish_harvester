@@ -77,9 +77,9 @@ def _fixture(tmp_path, monkeypatch, *, week="2026-12-06", matching=True):
 
 def test_early_gortahork_scan_is_dated_and_absent_from_older_collection(tmp_path, monkeypatch):
     parish, main, index, combined, readers, status = _fixture(tmp_path, monkeypatch)
-    original_pdf = parish.read_bytes()
     assert apply_incident(tmp_path, status, EARLY_INCIDENTS[0]) == set()
-    assert parish.read_bytes() == original_pdf
+    assert not parish.exists()
+    assert list(main.parent.glob("*.html")) == [main]
     assert len(PdfReader(combined).pages) == 1
     assert json.loads(index.read_text())["parishes"] == {"other": {"display_name": "Other", "start_page": 1, "end_page": 1}}
     for reader in readers:
@@ -91,9 +91,9 @@ def test_early_gortahork_scan_is_dated_and_absent_from_older_collection(tmp_path
     assert status["parishes"][early.KEY]["outcome"] == "upcoming"
     enrich.improve_pages(tmp_path, status)
     rendered = main.read_text()
-    assert '<title>Gortahork Parish Newsletter – 13/12/2026 | Raphoe | Parish Press</title>' in rendered
-    assert 'published in advance' in rendered.lower()
-    assert "13ú Nollaig 2026" in rendered
+    assert "13/12/2026" not in rendered
+    assert "published in advance" not in rendered.lower()
+    assert "13ú Nollaig 2026" not in rendered
     assert "06/12/2026" not in rendered
     assert "Also in the Raphoe Diocese" not in rendered
 

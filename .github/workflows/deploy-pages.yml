@@ -413,7 +413,7 @@ jobs:
         run: python3 scripts/reword_pages.py _site || echo "::warning::Plain wording step failed"
 
       - name: Add pages for parishes without a newsletter
-        run: python3 scripts/add_holding_pages.py _site || echo "::warning::Holding pages step failed"
+        run: python3 scripts/add_holding_pages.py _site /tmp/parishpress-public-status.json
 
       - name: Correct old Coleraine labels in the published Derry pages
         run: python3 scripts/normalize_derry_coleraine.py _site /tmp/parishpress-public-status.json
@@ -440,6 +440,7 @@ jobs:
       - name: Validate the Christmas sources selected for publication
         run: |
           python3 -m pip install --quiet --target /tmp/parishpress-pdf "pymupdf>=1.24,<2"
+          PYTHONPATH=/tmp/parishpress-pdf python3 -m scripts.publication_guard _site /tmp/parishpress-public-status.json
           PYTHONPATH=/tmp/parishpress-pdf python3 scripts/check_christmas_curated.py --site _site --public-status /tmp/parishpress-public-status.json
 
       - name: Add Christmas pages, page titles and share button
@@ -502,7 +503,7 @@ jobs:
             echo "::warning::Cloudflare upload failed: PDFs stay on GitHub Pages this time."
             exit 0
           fi
-          # Prove a file is really there before pointing links at it.
+          # Wait for propagation. The apply step verifies each body before moving its links.
           for attempt in 1 2 3 4 5 6; do
             if curl -sfI "${probe}" >/dev/null; then
               python3 scripts/offload_pdfs.py apply _site _files "${base}"

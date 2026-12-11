@@ -804,13 +804,7 @@ def pick_same_day_file(urls: list[str], patterns: list[str] | None = None) -> st
 
 
 def same_sunday_urls(scored: list[tuple[date, str]], target: date) -> list[str]:
-    """This Sunday's file wins. A file up to 8 days ahead is used when it is missing.
-
-    Castleisland lists 4 Oct, 18 Oct and 25 Oct. For harvest Sunday 18/10/2026
-    the file is 18th-October2026.pdf, not the 25 Oct file.
-    On 31/10/2026 the target is still 25/10/2026. Arklow and Baile an
-    Fheirtearaigh had only 01/11/2026. That is 7 days ahead and still fresh.
-    """
+    """Prefer the harvest issue. Reserve the next Sunday for its own run."""
     on_target = [url for found, url in scored if found == target]
     if on_target:
         return on_target

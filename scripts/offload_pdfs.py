@@ -23,6 +23,8 @@ unchanged.
 from __future__ import annotations
 
 import html
+from concurrent.futures import ThreadPoolExecutor
+from urllib.request import urlopen
 import json
 import posixpath
 import re
@@ -103,7 +105,7 @@ def _rewrite_html(text: str, page_url: str, moved: set[str], base: str) -> tuple
         nonlocal count
         url = match.group("url")
         parts = urlsplit(url)
-        if parts.scheme or parts.netloc:
+        if (parts.scheme or parts.netloc) and parts.hostname not in {"www.parishpress.ie", "parishpress.ie"}:
             return match.group(0)  # already absolute (another host)
         path = posixpath.normpath(urlsplit(urljoin(page_url, url)).path)
         if path not in moved:
@@ -140,11 +142,33 @@ def _rewrite_json(text: str, moved: set[str], base: str) -> tuple[str, int]:
     return _JSON.sub(swap, text), count
 
 
-def apply(site: Path, files: Path, base: str) -> int:
+def verified_paths(files: Path, manifest: dict, base: str) -> set[str]:
+    """Only point to a remote object after the complete body matches staging."""
+    def check(item):
+        path = item["path"]
+        if item["url"] != base + path or ".." in path.split("/"):
+            raise ValueError(f"Bad manifest entry: {path}")
+        expected = (files / path.lstrip("/")).read_bytes()
+        try:
+            with urlopen(item["url"], timeout=20) as response:
+                if (response.status == 200 and response.geturl() == item["url"]
+                        and expected.startswith(b"%PDF-")
+                        and response.read(len(expected) + 1) == expected):
+                    return path
+        except (OSError, ValueError) as exc:
+            print(f"{path}: {exc}")
+        print(f"Remote verification failed, retaining local PDF: {path}")
+        return None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        return {p for p in pool.map(check, manifest["files"]) if p}
+
+
+def apply(site: Path, files: Path, base: str, *, verify=False) -> int:
     """Point links at the Cloudflare copies and drop those PDFs from *site*."""
     base = _base(base)
     manifest = json.loads((files / "manifest.json").read_text(encoding="utf-8"))
-    moved = {item["path"] for item in manifest["files"]}
+    moved = verified_paths(files, manifest, base) if verify else {item["path"] for item in manifest["files"]}
     links = 0
     for page in site.rglob("*"):
         if page.suffix.lower() not in {".html", ".json", ".js"} or not page.is_file():
@@ -178,7 +202,8 @@ def verify_christmas_clipboards(site: Path) -> list[str]:
     origin = "https://www.parishpress.ie"
     pdf_url = re.compile(r"https?://[^\s<>]+?\.pdf(?:[?#][^\s<>;]*)?(?=$|[\s;])", re.I | re.M)
     errors = []
-    for page in sorted(site.glob("christmas/*/broadcast/index.html")):
+    for page in sorted(p for section in ("christmas", "events")
+                       for p in site.glob(f"{section}/*/broadcast/index.html")):
         text = page.read_text(encoding="utf-8")
         copy = _COPY.search(text)
         if not copy:
@@ -212,7 +237,7 @@ def main(argv: list[str]) -> int:
     if step == "stage":
         stage(Path(site), Path(files), base)
     else:
-        apply(Path(site), Path(files), base)
+        apply(Path(site), Path(files), base, verify=True)
     return 0
 
 

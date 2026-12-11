@@ -265,21 +265,19 @@ class InventTests(unittest.TestCase):
             )
         )
 
-    def test_ahead_file_is_kept_when_this_sunday_is_missing(self) -> None:
+    def test_next_sunday_never_replaces_this_sunday(self) -> None:
         scored = [
             (date(2026, 10, 18), "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/2026-10-18.pdf"),
             (date(2026, 11, 1), "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/2026-11-01.pdf"),
         ]
         kept = same_sunday_urls(scored, date(2026, 10, 25))
-        self.assertEqual(
-            kept,
-            ["https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/2026-11-01.pdf"],
-        )
+        self.assertEqual(kept, [scored[0][1]])  # previous remains stale
+        self.assertEqual(same_sunday_urls(scored, date(2026, 11, 1)), [scored[1][1]])
         only_next = same_sunday_urls(
             [(date(2026, 11, 1), "https://www.arklowparish.ie/newsletter_1st_November_2026.pdf")],
             date(2026, 10, 25),
         )
-        self.assertEqual(len(only_next), 1)
+        self.assertEqual(only_next, [])
         both = same_sunday_urls(
             [
                 (date(2026, 10, 25), "https://example.ie/25.pdf"),

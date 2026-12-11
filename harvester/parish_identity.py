@@ -370,7 +370,7 @@ def verdict_for_guard(first_page: str, full_text: str, terms, others) -> tuple[s
     """Harvest-time: ('refuse'|'warn'|'ok', evidence). Refuse only when another
     parish of the diocese is in the masthead AND the own name is nowhere in the text."""
     if len((first_page or "").strip()) < 40:
-        return "ok", {"why": "no text to judge"}
+        return "warn", {"why": "no text to judge"}
     ev = judge(first_page, full_text, terms, others)
     if ev["own_anywhere"]:
         return "ok", ev
@@ -410,6 +410,7 @@ def guard_results(results, target=None) -> tuple[dict[str, str], dict[str, str]]
             pages = [strip_source_card(p) for p in read_pdf_page_texts(Path(path), max_pages=6)]
             first = pages[0] if pages else ""
             if len(first.strip()) < 40:
+                warnings[r.key] = "Unreadable heading. Verify parish and edition visually."
                 continue
             slug = str(recipe_for(r.key).get("diocese") or "")
             row = load_status().get("parishes", {}).get(r.key, {})
@@ -421,6 +422,7 @@ def guard_results(results, target=None) -> tuple[dict[str, str], dict[str, str]]
             others = other_parish_names(r.key, diocese_name, set().union(*terms.values()))
             verdict, ev = verdict_for_guard(first, " ".join(pages), terms, others)
         except Exception as exc:  # the guard must never stop a harvest
+            warnings[r.key] = "Identity check failed. Verify the source manually."
             log.debug("identity guard skipped %s: %s", getattr(r, "key", "?"), exc)
             continue
         other = ev.get("other_in_masthead") or {}
