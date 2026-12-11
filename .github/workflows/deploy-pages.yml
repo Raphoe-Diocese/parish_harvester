@@ -443,6 +443,11 @@ jobs:
           PYTHONPATH=/tmp/parishpress-pdf python3 -m scripts.publication_guard _site /tmp/parishpress-public-status.json
           PYTHONPATH=/tmp/parishpress-pdf python3 scripts/check_christmas_curated.py --site _site --public-status /tmp/parishpress-public-status.json
 
+      # Every parish under its own diocese (Frank 11/12/2026). The page builders
+      # already leave out misfiled parishes; this names any file that is wrong.
+      - name: Check every parish is filed under its own diocese
+        run: python3 scripts/check_diocese_placement.py || echo "::warning::A parish is filed under the wrong diocese - see the MISPLACED lines above (pages leave it out)"
+
       - name: Add Christmas pages, page titles and share button
         run: python3 scripts/enrich_site.py _site /tmp/parishpress-public-status.json
 

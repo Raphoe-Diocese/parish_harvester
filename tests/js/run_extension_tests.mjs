@@ -386,12 +386,53 @@ async function testPushKeepsListingStartUrl() {
   console.log("ok: pushRecipe keeps listing start_url when the page is dated");
 }
 
+// 11/12/2026: the trainer filed unknown sites under the last diocese picked,
+// so Achonry parishes (Foxford, Gurteen) were listed on the Derry page.
+// A NEW recipe file is only written where that diocese's list has the parish.
+async function testPushRefusesNewRecipeOffTheDioceseList() {
+  const evidence = Buffer.from(
+    "# --- Foxford ---\n# key: foxford\nhttps://foxfordparish.com/newsletter-1\n",
+    "utf8"
+  ).toString("base64");
+  const puts = [];
+  const fetchImpl = async (url, init = {}) => {
+    const href = String(url);
+    const method = String(init.method || "GET").toUpperCase();
+    if (href.includes("/contents/parishes/achonry_diocese_bulletin_urls.txt")) {
+      return jsonResponse({ content: evidence, encoding: "base64" });
+    }
+    if (href.includes("/contents/parishes/derry_diocese_bulletin_urls.txt")) {
+      const derry = Buffer.from("# --- Buncrana ---\nhttps://buncranaparish.com/\n", "utf8").toString("base64");
+      return jsonResponse({ content: derry, encoding: "base64" });
+    }
+    if (href.includes("/contents/parishes/recipes/") && method === "PUT") {
+      puts.push(href);
+      return jsonResponse({ content: { html_url: "https://github.com/x/y/blob/main/r.json" } });
+    }
+    return jsonResponse({ message: "Not Found" }, 404);
+  };
+  const mod = loadGithubRecipePush(fetchImpl);
+  const recipe = { parish_key: "foxfordparish", diocese: "derry", steps: [{ action: "goto", url: "https://foxfordparish.com/" }] };
+  const res = await mod.pushRecipe({ gh_pat: "ghp_test", gh_repo: "Raphoe-Diocese/parish_harvester", parish_key: "foxfordparish", recipe });
+  assert.strictEqual(res.ok, false, "a parish off the Derry list must not be saved under Derry");
+  assert.match(res.error, /not on the derry parish list/);
+  assert.strictEqual(puts.length, 0, "no PUT expected");
+  const ok = await mod.pushRecipe({
+    gh_pat: "ghp_test", gh_repo: "Raphoe-Diocese/parish_harvester", parish_key: "foxford",
+    recipe: { parish_key: "foxford", diocese: "achonry", steps: [{ action: "goto", url: "https://foxfordparish.com/" }] },
+  });
+  assert.strictEqual(ok.ok, true, ok.error);
+  assert.ok(puts[0].includes("/recipes/achonry/foxford.json"), puts[0]);
+  console.log("ok: pushRecipe refuses a new recipe that is not on that diocese's list");
+}
+
 async function main() {
   testMessageHandlers();
   testNoPageToRuntimeRelay();
   await testPollHarvestUntilDone();
   await testPushKeepsEngineRecipe();
   await testPushKeepsListingStartUrl();
+  await testPushRefusesNewRecipeOffTheDioceseList();
   console.log("C5 extension JS tests passed");
 }
 
