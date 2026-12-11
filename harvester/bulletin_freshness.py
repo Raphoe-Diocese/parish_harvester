@@ -2486,6 +2486,19 @@ def old_issue_from_pages(pages: list[str], target: date, report_date: date | Non
     """``old_issue_for_mega`` on already-extracted page texts."""
     start, _end = week_window(target)
     front = pages[0] if pages else ""
+    # A Sunday in the Mass schedule may fall in an explicitly announced
+    # gap between editions. Use the printed masthead and publisher's notice.
+    header = _nonempty_text_lines(front)
+    for line in header:
+        next_issue = re.search(
+            r"\bnext (?:parish )?(?:newsletter|bulletin|issue) will "
+            r"(?:issue|appear|be (?:published|issued)) on (.{1,55})", line, re.I)
+        if next_issue:
+            following = _line_issue_date(next_issue[1])
+            heading = next((_line_issue_date(entry) for entry in header[:4]
+                            if re.search(r"\b(?:vol\.|volume)\s*\d", entry, re.I)), None)
+            if heading and following and heading < start <= target < following:
+                return heading
     if not _front_page_issue_dates(front) and not _printed_issue_stamp_dates(front):
         palmerstown_issue = _palmerstown_weekend_issue(pages)
         if palmerstown_issue is not None:

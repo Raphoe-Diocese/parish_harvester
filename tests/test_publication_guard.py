@@ -109,3 +109,12 @@ def test_remote_html_and_outdated_pdf_stay_local(tmp_path, monkeypatch):
     monkeypatch.setattr(offload_pdfs, "urlopen", lambda url, **kw: Response(url))
     offload_pdfs.apply(site, files, base, verify=True)
     assert sorted(p.name for p in site.glob("*.pdf")) == ["html.pdf", "stale.pdf"]
+
+
+def test_announced_gap_is_not_a_new_sunday_issue():
+    from harvester.bulletin_freshness import old_issue_from_pages
+    front = ("Sunday 6 December 2026 – Second Sunday in Advent - Vol. 14 No. 6\n"
+             "The next newsletter will issue on Sunday 20 December 2026\n"
+             "Sunday 13 December: Third Sunday of Advent")
+    assert old_issue_from_pages([front], date(2026, 12, 13), TARGET) == TARGET
+    assert old_issue_from_pages([front], TARGET, TARGET) is None
