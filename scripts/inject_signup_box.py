@@ -28,7 +28,7 @@ BOX = """<section id="pp-signup" style="background:#eef8f7;border:1px solid #cfe
     <label for="pp-signup-email" style="position:absolute;left:-9999px">Email address</label>
     <input id="pp-signup-email" type="email" required autocomplete="email" placeholder="Your email address" style="flex:1 1 240px;min-height:48px;padding:8px 12px;border:2px solid #1a6b6b;border-radius:6px;font-size:1rem">
     <input id="pp-signup-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <button type="submit" style="min-height:48px;padding:10px 26px;border:0;border-radius:6px;background:#f5c542;color:#14524f;font-weight:800;font-size:1.1rem;cursor:pointer;box-shadow:0 2px 0 #c9a02e">Sign up &rarr;</button>
+    <button type="submit" style="min-height:48px;padding:10px 26px;border:0;border-radius:6px;background:#14524f;color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;box-shadow:0 2px 6px rgba(20,82,79,.35)">Sign up &rarr;</button>
   </form>
   <p id="pp-signup-msg" role="status" style="margin:10px 0 0;color:#14524f;font-weight:600"></p>
   <p style="margin:8px 0 0;color:#5a6a68;font-size:.8rem">We use your email address only to send this weekly email.</p>
