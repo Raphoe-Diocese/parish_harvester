@@ -1,10 +1,10 @@
-# Run tests — run 48898809879
+# Run tests — run 48900334957
 
-- Title: Contacts directory: name, topic and quote from the same notice; skip …
-- Event: push · branch main · commit 97767c51
-- Started: 2026-12-11T23:33:17Z · updated: 2026-12-11T23:36:21Z
+- Title: Rebuild diocese pages from the 06/12 harvest (no new newsletters); keep Oran on the Elphin list
+- Event: pull_request · branch site/rebuild-no-new-newsletters · commit 6570ffa5
+- Started: 2026-12-11T23:44:26Z · updated: 2026-12-11T23:47:24Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48898809879
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48900334957
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48898809879) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48900334957) for details.
