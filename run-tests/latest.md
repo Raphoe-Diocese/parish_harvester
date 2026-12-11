@@ -1,10 +1,10 @@
-# Run tests — run 48888169449
+# Run tests — run 48889799567
 
-- Title: Viewers: PDF and text boxes are page-shaped (A4) on every screen (#707)
-- Event: push · branch main · commit f5d098ec
-- Started: 2026-12-11T22:21:18Z · updated: 2026-12-11T22:24:38Z
+- Title: One teal: menu-bar teal (#166678) instead of the dark teal, site and emails
+- Event: pull_request · branch fix/header-teal · commit dff76074
+- Started: 2026-12-11T22:31:39Z · updated: 2026-12-11T22:34:50Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48888169449
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48889799567
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48888169449) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48889799567) for details.
