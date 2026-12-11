@@ -21,8 +21,8 @@ SIGNUP_DIOCESES = {s.diocese_key: s.eyebrow.removesuffix(" Diocese") for s in HE
 MARK = 'id="pp-signup"'
 
 BOX = """<style>
-.pp-signup-btn{{animation:pp-glow 2s ease-in-out 1s 3}}
-@keyframes pp-glow{{0%,100%{{box-shadow:0 2px 6px rgba(20,82,79,.35),0 0 0 0 rgba(26,107,107,.45)}}50%{{box-shadow:0 2px 6px rgba(20,82,79,.35),0 0 14px 6px rgba(26,107,107,.4)}}}}
+.pp-signup-btn{{animation:pp-pulse 1.6s ease-in-out 1s 3}}
+@keyframes pp-pulse{{0%,100%{{transform:scale(1)}}50%{{transform:scale(1.05)}}}}
 @media (prefers-reduced-motion:reduce){{.pp-signup-btn{{animation:none}}}}
 </style>
 <section id="pp-signup" style="background:#eef8f7;border:1px solid #cfe8e6;border-radius:10px;padding:18px 18px 14px;margin:0 0 26px;text-align:center">
@@ -33,7 +33,7 @@ BOX = """<style>
     <label for="pp-signup-email" style="position:absolute;left:-9999px">Email address</label>
     <input id="pp-signup-email" type="email" required autocomplete="email" placeholder="Your email address" style="flex:1 1 240px;min-height:48px;padding:8px 12px;border:2px solid #1a6b6b;border-radius:6px;font-size:1rem">
     <input id="pp-signup-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <button type="submit" class="pp-signup-btn" style="min-height:48px;padding:10px 26px;border:0;border-radius:6px;background:#14524f;color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;box-shadow:0 2px 6px rgba(20,82,79,.35)">Sign up &rarr;</button>
+    <button type="submit" class="pp-signup-btn" style="min-height:48px;padding:10px 26px;border:0;border-radius:6px;background:#14524f;color:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.15)">Sign up &rarr;</button>
   </form>
   <p id="pp-signup-msg" role="status" style="margin:10px 0 0;color:#14524f;font-weight:600"></p>
   <p style="margin:8px 0 0;color:#5a6a68;font-size:.8rem">We use your email address only to send this weekly email.</p>
