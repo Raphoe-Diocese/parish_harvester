@@ -410,6 +410,10 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 11/12/2026 (late) — PDF and text boxes are now page-shaped (Frank)
+
+- Frank: the PDF box and the text box were too short to read a newsletter in comfort (fixed 850px desktop / 450px phone). **New rule, replaces the 850/450 lock:** both boxes are A4-shaped (width × 1.41; PDF box a touch taller for page gaps), at least 450px, on every screen, parish pages and the big diocese newsletters alike. Pages still scroll inside the box. Done with a last-wins `html body …` block in `docs/assets/pdf-inpage-viewer.js` (every one of the 1,368 viewer pages loads it, so it applies without regenerating) and `PAGE_SHAPED_VIEWER_CSS` at the end of `desktop_viewer_height_lock_css()` for newly generated pages. Tests that banned `height:auto` now allow it only together with `aspect-ratio`.
+
 ### 11/12/2026 (late) — Plain wording when a parish's pages can't be cut out of the diocese PDF
 
 - Frank: "This week's PDF page for X could not be separated from the diocese PDF" was jargon with no way forward. `ocr/parish_pages.py` now says "We couldn't show this week's newsletter for X here. The parish may have updated it since we last checked." plus a new-tab link "View the newsletter on the parish website →" (the recipe's `start_url`, else the bulletin URL). The 28 already-published pages (14 parishes, page + text version) were rewritten in `docs/` so it shows before Sunday's run. Sign-up button pulse (no glow) merged as #705.

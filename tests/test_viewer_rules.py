@@ -103,7 +103,7 @@ class ViewerRulesTests(unittest.TestCase):
             self.assertRegex(html, rf"{selector}\s*\{{[^}}]*min-height:\s*850px")
             self.assertRegex(html, rf"{selector}\s*\{{[^}}]*max-height:\s*850px")
         self.assertRegex(html, r"#ocr-panel\s*\{[^}]*overflow:\s*auto")
-        self.assertNotRegex(html, r"#ocr-panel\s*\{[^}]*height:\s*auto")
+        self.assertNotRegex(html, r"#ocr-panel\s*\{(?![^}]*aspect-ratio)[^}]*height:\s*auto")
 
     def _assert_locked_phone(self, media: str) -> None:
         self.assertIn("height: 450px", media)
