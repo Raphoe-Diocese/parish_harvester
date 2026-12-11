@@ -1,10 +1,10 @@
-# Run tests — run 48898764974
+# Run tests — run 48898809879
 
-- Title: Contacts directory: every row says what it is about (fix)
-- Event: pull_request · branch contacts-fix · commit a92ce1b5
-- Started: 2026-12-11T23:32:58Z · updated: 2026-12-11T23:35:48Z
+- Title: Contacts directory: name, topic and quote from the same notice; skip …
+- Event: push · branch main · commit 97767c51
+- Started: 2026-12-11T23:33:17Z · updated: 2026-12-11T23:36:21Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48898764974
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48898809879
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48898764974) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48898809879) for details.
