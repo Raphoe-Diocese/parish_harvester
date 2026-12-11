@@ -1,10 +1,10 @@
-# Run tests — run 48896558126
+# Run tests — run 48897555199
 
-- Title: Every parish under its own diocese, with a guard so it stays that way…
-- Event: push · branch main · commit 12b91345
-- Started: 2026-12-11T23:17:24Z · updated: 2026-12-11T23:20:30Z
+- Title: Parish contacts directory (/directory/)
+- Event: pull_request · branch contacts-directory · commit 0a5bfce5
+- Started: 2026-12-11T23:24:25Z · updated: 2026-12-11T23:27:16Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48896558126
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48897555199
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48896558126) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48897555199) for details.
