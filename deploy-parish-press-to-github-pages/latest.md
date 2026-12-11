@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48888169436
+# Deploy Parish Press to GitHub Pages — run 48890393945
 
-- Title: Viewers: PDF and text boxes are page-shaped (A4) on every screen (#707)
-- Event: push · branch main · commit f5d098ec
-- Started: 2026-12-11T22:21:18Z · updated: 2026-12-11T22:25:27Z
+- Title: One teal: the menu-bar teal (#166678) instead of the dark teal, site …
+- Event: push · branch main · commit 25d3ec97
+- Started: 2026-12-11T22:35:26Z · updated: 2026-12-11T22:39:17Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48888169436
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48890393945
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48888169436) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48890393945) for details.
