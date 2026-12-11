@@ -1,10 +1,10 @@
-# Run tests — run 48897555199
+# Run tests — run 48897593296
 
-- Title: Parish contacts directory (/directory/)
-- Event: pull_request · branch contacts-directory · commit 0a5bfce5
-- Started: 2026-12-11T23:24:25Z · updated: 2026-12-11T23:27:16Z
+- Title: Parish contacts directory (/directory/) (#709)
+- Event: push · branch main · commit 95075520
+- Started: 2026-12-11T23:24:41Z · updated: 2026-12-11T23:27:51Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48897555199
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48897593296
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48897555199) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48897593296) for details.
