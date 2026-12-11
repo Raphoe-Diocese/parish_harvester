@@ -1,10 +1,10 @@
-# Run tests — run 48869902713
+# Run tests — run 48879360015
 
-- Title: Merge pull request #702 from Raphoe-Diocese/fix/parish-proof-dec11
-- Event: push · branch main · commit 4f92d087
-- Started: 2026-12-11T20:32:37Z · updated: 2026-12-11T20:35:43Z
+- Title: Sign-up box: make the confirm-link step obvious
+- Event: pull_request · branch fix/signup-confirm-wording · commit 4b24f972
+- Started: 2026-12-11T21:27:22Z · updated: 2026-12-11T21:30:26Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48869902713
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48879360015
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48869902713) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48879360015) for details.
