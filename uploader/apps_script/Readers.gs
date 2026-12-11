@@ -212,10 +212,14 @@ function readerSignup_(body) {
   var diocese = String(body.diocese || '').toLowerCase();
   if (!email) return json_(fail_('email', 'Please check the email address.'));
   if (!READER_DIOCESES[diocese]) return json_(fail_('diocese', 'Email updates are not available for this diocese yet.'));
-  if (!signupAllowed_(email)) return json_(fail_('rate_limit', 'Please try again later.'));
   var book = readersBook_();
   var row = findReader_(book, email, diocese);
   if (row && row.status === 'active') return json_({ status: 'success', result: 'already' });
+  if (!signupAllowed_(email)) {
+    // Asked again within 10 minutes: tell them where they stand instead of a bare "try again".
+    if (row && row.status === 'pending') return json_({ status: 'success', result: 'pending' });
+    return json_(fail_('rate_limit', 'Too many sign-ups just now. Please try again in a few minutes.'));
+  }
   if (!row) {
     book.getSheetByName('Readers').appendRow([email, diocese, 'pending', newToken_(), stamp_(), '', '', 'website sign-up', '']);
     row = findReader_(book, email, diocese);
