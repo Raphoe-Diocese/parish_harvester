@@ -47,8 +47,35 @@ PARISHES_OUT_DIR = DOCS_DIR / "parishes"
 PARISH_STATUS_PATH = REPO_ROOT / "parishes" / "parish_status.json"
 
 SLICE_MISSING_LINE = (
-    "This week's PDF page for {name} could not be separated from the diocese PDF"
+    "We couldn't show this week's newsletter for {name} here. "
+    "The parish may have updated it since we last checked"
 )
+SLICE_MISSING_LINK_TEXT = "View the newsletter on the parish website"
+RECIPES_DIR = REPO_ROOT / "parishes" / "recipes"
+
+
+def parish_newsletter_page(diocese_key: str, parish_key: str, fallback: str = "") -> str:
+    """The parish's own newsletter page (its recipe's start_url), else *fallback*."""
+    for path in (RECIPES_DIR / diocese_key / f"{parish_key}.json", *RECIPES_DIR.glob(f"*/{parish_key}.json")):
+        try:
+            url = str(json.loads(path.read_text(encoding="utf-8")).get("start_url") or "").strip()
+        except Exception:
+            continue
+        if url.startswith(("http://", "https://")):
+            return url
+    fb = (fallback or "").strip()
+    return fb if fb.startswith(("http://", "https://")) else ""
+
+
+def slice_missing_html(name: str, link: str) -> str:
+    """The plain message plus a new-tab link to the parish's own newsletter page."""
+    text = html.escape(SLICE_MISSING_LINE.format(name=name)) + "."
+    if not link:
+        return text
+    return (
+        f'{text} <a href="{html.escape(link, quote=True)}" target="_blank" rel="noopener noreferrer">'
+        f"{SLICE_MISSING_LINK_TEXT} &rarr;</a>"
+    )
 
 # parish_status.json's `diocese` field uses the full display name; map the
 # short config keys used everywhere else in ocr/generate_bulletin_pages.py.
@@ -354,7 +381,7 @@ def write_missing_slice_pdf(parish_name: str, reason: str) -> bytes:
         if y < 80:
             break
     c.setFont("Helvetica", 10)
-    c.drawString(50, y - 12, "This is not the whole diocese PDF. This parish's pages could not be separated out.")
+    c.drawString(50, y - 12, "This is not the whole diocese newsletter. See the parish's own website for this week's copy.")
     c.save()
     return buf.getvalue()
 
@@ -609,9 +636,11 @@ def write_parish_pages_for_diocese(
                     pdf_out.write_bytes(pdf_bytes)
                 pdf_href = f"{parish.key}.pdf"
                 fail_reason = ""
+                fail_link = ""
                 sliced_keys.append(parish.key)
             else:
                 fail_reason = SLICE_MISSING_LINE.format(name=parish.display_name)
+                fail_link = parish_newsletter_page(diocese_key, parish.key, parish.url.split("?")[0])
                 stub = out_root / f"{parish.key}.pdf"
                 if stub.exists():
                     stub.unlink()
@@ -645,12 +674,16 @@ def write_parish_pages_for_diocese(
                         "<p>" + "<br>\n".join(lines) + "</p>"
                     )
                 else:
-                    why = fail_reason or (
-                        "No searchable text was found for this parish in this week's text version."
+                    why_html = (
+                        slice_missing_html(parish.display_name, fail_link)
+                        if fail_reason
+                        else html.escape(
+                            "No searchable text was found for this parish in this week's text version."
+                        )
                     )
                     ocr_fragment = (
                         '<div class="ocr-failed-banner" role="status">'
-                        f"⚠️ {html.escape(why)}</div>"
+                        f"ℹ️ {why_html}</div>"
                     )
 
             from ocr.bulletin_layout import (
@@ -735,6 +768,13 @@ def write_parish_pages_for_diocese(
                 hero_place=hero.place if hero else "",
                 hero_position=hero.position if hero else "center",
             )
+            if fail_reason and not stale_issue:
+                plain_note = f'<p class="stale-note">{html.escape(fail_reason)}</p>'
+                page_html = page_html.replace(
+                    plain_note,
+                    f'<p class="stale-note">{slice_missing_html(parish.display_name, fail_link)}</p>',
+                    1,
+                )
             if stale_issue:
                 page_html = detach_parish_pdf(page_html)
             else:

@@ -410,6 +410,10 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 11/12/2026 (late) — Plain wording when a parish's pages can't be cut out of the diocese PDF
+
+- Frank: "This week's PDF page for X could not be separated from the diocese PDF" was jargon with no way forward. `ocr/parish_pages.py` now says "We couldn't show this week's newsletter for X here. The parish may have updated it since we last checked." plus a new-tab link "View the newsletter on the parish website →" (the recipe's `start_url`, else the bulletin URL). The 28 already-published pages (14 parishes, page + text version) were rewritten in `docs/` so it shows before Sunday's run. Sign-up button pulse (no glow) merged as #705.
+
 ### 11/12/2026 (later) — Sign-up box: teal button, clearer "already asked" message
 
 - Frank re-tried sign-up within 10 minutes and got a bare "Please try again later." (the per-address rate limit) and could not tell if he was signed up. `Readers.gs` `readerSignup_` now answers a repeat request from a still-pending address with result `pending` (box says "You are not signed up yet. We emailed you a link a few minutes ago…"); a genuine rate limit says "Too many sign-ups just now." The button is now deep teal (site colour), larger, with a gentle size pulse (no glow) 3 times (about 5s) then stops (off for reduced-motion), "Sign up →". **Needs Frank to paste the new `Readers.gs` into Apps Script and Deploy → Manage deployments → New version**; the website part ships with the next Pages deploy.
