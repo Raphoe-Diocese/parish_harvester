@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48904448880
+# Deploy Parish Press to GitHub Pages — run 48962933083
 
-- Title: Rebuild diocese pages from the 06/12 harvest (no new newsletters); ke…
-- Event: push · branch main · commit 9727c0a5
-- Started: 2026-12-12T00:16:02Z · updated: 2026-12-12T00:20:00Z
+- Title: Record directory contact attribution fix and rebuild Pages
+- Event: push · branch main · commit acd45912
+- Started: 2026-12-12T10:24:08Z · updated: 2026-12-12T10:27:28Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48904448880
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962933083
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48904448880) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962933083) for details.
