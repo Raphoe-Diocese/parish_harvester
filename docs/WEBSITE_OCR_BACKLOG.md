@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Reader fixes, branch site/dec13-reader-fixes (Frank 2026-12-12)
+
+- [ ] **todo (not live yet)** · 2026-12-12 · Home intro + Find your parish button + A–Z diocese links; four unproven Christmas items held; checked Christmas times kept (labelled) when a newer newsletter arrives; What's on whole sentences only. Branch pushed, not merged: merge only after the 13/12 14:00 harvest publishes, then check the live home page, /christmas/ and /events/ pages on a phone-width screen.
+
 ## Parish contacts directory (Frank 2026-12-11)
 
 - [x] **done** · 2026-12-11 · `/directory/` + `/directory/<diocese>/`: every phone/email/web contact printed in parish newsletters (current week + archive from git history), sorted by category, each listed once (national / diocese-wide / parish), web links in new tabs, "Contacts" in the menu. Every row says what it is about (name, "About:" topic from the same notice, or the newsletter sentence quoted); contacts with none of these are dropped. Built at deploy by `scripts/contact_directory.py build _site`; data `parishes/contact_directory.json` grows weekly from the OCR workflow. **Live-proved 12/12/2026** after PR #709 (merge `95075520`, Pages run 48897593314) and fix PR #712 (merge `97767c51`, Pages run 48900206612 started by hand — `scripts/`-only merges don't trigger Pages): https://www.parishpress.ie/directory/raphoe/ — Bruckless SVP 087 3426068 with its own quote, no bank-detail rows, Annagry safeguarding liaisons with About lines, Diocese-wide Designated Liaison Person / Garda / Tusla. · `scripts/contact_directory.py`, `scripts/site_header.py`, `scripts/build_search_files.py`, `.github/workflows/deploy-pages.yml`, `.github/workflows/ocr-bulletin.yml`

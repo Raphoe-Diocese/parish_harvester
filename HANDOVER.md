@@ -420,6 +420,10 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 12/12/2026 (evening) — Branch `site/dec13-reader-fixes`: reader fixes held until after the 13/12 14:00 harvest (Frank approved)
+
+- **Not live yet. Do not merge before Sunday 13/12's 14:00 harvest has published.** Four commits on the branch: (1) home page intro + Find your parish button + A–Z diocese links (`scripts/site_header.py` WELCOME and `harvester/site_builder.py`); (2) four unproven Christmas items moved to `held` (Rathowen confession, Cookstown confessions, St Joseph's Limerick, Sutton penitential service); (3) checked Christmas times from an earlier issue of this season now stay, labelled "(from the DD/MM/YYYY newsletter)" with "This week's newsletter may have changes" (held items, hash mismatch and other-year reviews still rejected; `scripts/check_christmas_curated.py` checks carried items against the old issue's text where saved, else warns; proof link = saved issue PDF, else the parish's public Drive archive folder, else the parish page); (4) What's on shows whole sentences only (OCR lines rejoined, unfinished/cancelled/postponed/booked-out notices dropped, Source text link starts at the notice).
+
 ### 12/12/2026 (afternoon) — Contacts directory: regular, useful contacts only; basic contacts for every parish (Frank)
 
 - Frank (screenshot of Cashel & Emly contacts): parishes with no data need telling apart, but every parish should at least show its parish office, St Vincent de Paul and Facebook page; contacts were posted twice; some were for temporary projects that go stale. Then (13:23): no quoted newsletter text — just the contact and a short "Source" link to the current newsletter, more professional; regular contacts handy for people, nothing for one-off or temporary events. (13:24): links open in a new tab; counter him if he's wrong.
