@@ -1,16 +1,18 @@
-# Run tests — run 49009630560
+# Run tests — run 49011657226
 
-- Title: HANDOVER log and backlog row for site/dec13-reader-fixes (not live yet)
-- Event: push · branch main · commit d02df95a
-- Started: 2026-12-12T18:23:33Z · updated: 2026-12-12T18:26:38Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49009630560
+- Title: Home page: Find your parish and A-Z dioceses above the photo slidesho…
+- Event: push · branch main · commit 6edc0a69
+- Started: 2026-12-12T18:42:57Z · updated: 2026-12-12T18:45:23Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49011657226
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49009630560) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49011657226) for details.
