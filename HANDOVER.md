@@ -10,6 +10,16 @@ both read it to know what you have done.
 
 ---
 
+## Latest update · 12/12/2026
+
+**Checked on the live site.** On the main parish reader, a source link marks the matching searchable text and, where it can be matched uniquely, the passage in the original PDF. Both highlights stay until refresh; reopening the source link restores them. This was tested through the Elphin listing, not on every parish. The [10 December change](https://github.com/Raphoe-Diocese/parish_harvester/commit/36d36cff84f5a873b92409560b35ab0640b559b9) also separates the two Castleblayney notices and restores the Stamullen choir notice with its original parish web link (not a PDF). The Elphin concert corrections and those notices were checked on the live site. [Both Raphoe Christmas views](https://www.parishpress.ie/christmas/raphoe/) were rechecked for Kerrykeel at 9:30am Christmas Day and Donegal Town at 9pm Christmas Eve; both were present. The [national contact directory](https://www.parishpress.ie/directory/) was corrected for Al‑Anon, ALONE and Tusla, with exact contact matching, official links and a [regression test](https://github.com/Raphoe-Diocese/parish_harvester/commit/a5c28038e1c815879b882b4eb9087d368ab747e4). See the [live verification](https://github.com/Raphoe-Diocese/parish_harvester/commit/09d38dcfa30370ef46c37a6cc17a7b95474a9ffb).
+
+**Tested or checked, but not finished.** The earlier entries below record the recurring pickup and date-check changes. The latest [PR #702 verification](docs/REVIEW_FINDINGS.md#12122026--live-verification-after-pr-702) confirmed nine bad destinations were held and 98 broken PDF destinations removed, not replaced. Gortahork and Kells advance issues were not served at the tested paths; verify the correct parish, printed date, PDF and OCR after Sunday's scheduled harvest. The pre-harvest replay found the 13 December Lucan South and Aghaviller issues and rejected Murragh & Templemartin's 6 December issue for 13 December. A replay does not prove unattended publication. The full CI run linked in the findings was not green.
+
+**Still open.** The [findings](docs/REVIEW_FINDINGS.md) list what needs fixing or checking, including the Blanchardstown omissions, the clipped Ballon–Rathoe carol venue and Monaleen's conflicting date and PDF link. Some Christmas sources still point to a generic OCR panel or a PDF page rather than the exact passage. Leave uncertain entries out; do not send Christmas or events copy to local outlets this year. Keep new dated changes in the log below and close findings only with live evidence.
+
+---
+
 ## 0. START HERE — handover of 07/12/2026 (02:15 Irish time)
 
 Frank is handing day-to-day running to a colleague from 07/12/2026. This section is the current state;
