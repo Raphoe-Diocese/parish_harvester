@@ -71,6 +71,12 @@ def test_plan_reads_own_cards_and_own_sites_only():
     assert jobs["y"]["sites"] == ["https://www.yparish.ie/newsletter/"] and jobs["y"]["cards"] == []
 
 
+def test_email_label_is_not_the_number_before_it():
+    got = f.contacts_on_page("<p>Tel: 0504 22505 E-mail office: jim@gmail.com</p>", "https://x.ie/", False)
+    email = next(c for c in got["contacts"] if c["kind"] == "email")
+    assert "0504" not in email["label"]
+
+
 def test_contact_pages_found_on_own_site():
     anchors = [("https://www.yparish.ie/contact-us/", "Contact"), ("https://other.ie/contact", "Contact"),
                ("https://www.yparish.ie/news/", "News"), ("https://www.yparish.ie/parish-office", "Office")]

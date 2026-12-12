@@ -166,6 +166,8 @@ def test_junk_labels_are_not_shown():
     assert cd.tidy_label("Glaoigh nó téacsáil Mairéad ar") == "Mairéad"
     assert cd.tidy_label("Fr Joseph Ndiraba") == "Fr Joseph Ndiraba"
     assert cd.tidy_label("St Vincent De Paul Bruckless/Dunkineely") == "St Vincent De Paul Bruckless/Dunkineely"
+    assert cd.tidy_label("Ph: Mary") == "Mary"
+    assert cd.tidy_label("In case of emergency contact the Priest on Duty") == "Priest on duty (emergencies)"
     assert cd.tidy_label("Sincere thanks") == "" and cd.tidy_label("All ages welcome") == ""
     assert cd.tidy_label("Community Employment Programme Va") == "Community Employment Programme"
 
@@ -215,6 +217,24 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
     assert "checked 12/12/2026" in tipp
     assert 'href="https://www.facebook.com/TipperaryParish" target="_blank" rel="noopener">Facebook</a>' in tipp
     assert 'id="svp-offices"' in page
+
+
+def test_five_digit_local_numbers_and_office_names():
+    assert cd.phone_key("062 52727") == "+3536252727"          # Tipperary still has five-digit numbers
+    assert cd.phone_key("0749 1234") is None
+    rows = [
+        {"kind": "phone", "key": "+35350421497", "value": "0504 21497", "label": "Parish office", "raw_label": "",
+         "context": "T: 0504 21497"},
+        {"kind": "phone", "key": "+35350422505", "value": "0504 22505", "label": "Very Rev. James Purcell PP",
+         "raw_label": "Very Rev. James Purcell PP", "context": "Tel: 0504 22505 E-mail office: jim@x.ie"},
+        {"kind": "email", "key": "jim@x.ie", "value": "jim@x.ie", "label": "Parish office", "raw_label": "",
+         "context": "Tel: 0504 22505 E-mail office: jim@x.ie"},
+        {"kind": "phone", "key": "+35350422229", "value": "0504 22229", "label": "Thurles Parish Centre",
+         "raw_label": "Thurles Parish Centre", "context": "Thurles Parish Centre: Tel: 0504 22229"},
+    ]
+    got = cd.best_office(rows, phones=2)
+    assert [r["value"] for r in got] == ["0504 22229", "0504 22505", "jim@x.ie"]   # office, priest; not the stray
+    assert got[-1]["label"] == "Very Rev. James Purcell PP"                     # email printed with his number
 
 
 def test_svp_regional_office_for_every_diocese():

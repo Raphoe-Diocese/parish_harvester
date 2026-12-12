@@ -167,6 +167,10 @@ def _norm(text: str) -> str:
 
 
 # ---------------------------------------------------------------- contacts in text
+# Area codes that still have five-digit local numbers (8 digits in all).
+SHORT_AREAS = {"058", "062", "063", "067", "068", "069"}
+
+
 def phone_key(raw: str) -> str | None:
     """Digits in one international form, or None if it isn't a usable number."""
     d = re.sub(r"\D", "", raw)
@@ -198,6 +202,8 @@ def phone_key(raw: str) -> str | None:
         return "+353" + d[1:]
     if len(d) in (9, 10) and not d.startswith("08"):
         return "+353" + d[1:]                      # Irish landline (01, 021, 074 …)
+    if len(d) == 8 and d[:3] in SHORT_AREAS:
+        return "+353" + d[1:]                      # five-digit local numbers: Tipperary 062 52727, Nenagh 067 …
     return None
 
 
@@ -826,8 +832,9 @@ CROPPED_EMAIL = re.compile(r"(?:parish|office|info|admin|secretary|church|pp|mai
                            r"eircom|live|icloud)\.[a-z.]+", re.I)
 _PERSON = re.compile(r"(?:(?:Fr|Sr|Mr|Mrs|Ms|Dr|Br)\.?\s+)?[A-ZÁÉÍÓÚ][\w'’\-]+(?:\s+[A-ZÁÉÍÓÚ][\w'’\-]+){0,2}")
 _LEAD_VERB = re.compile(r"^(?:please\s+)?(?:contact|call|ring|phone|text|email|e-mail|bookings?|book with|see)\s+", re.I)
-_PARISH_OFFICE = re.compile(r"^(?:the\s+)?(?:parish\s+(?:e-?mail|phone|tel(?:ephone)?|contact|office|secretary|mobile)|"
-                            r"office)(?:\s+(?:address|number|no|details|hours|e-?mail|phone))?$", re.I)
+_PARISH_OFFICE = re.compile(r"^(?:the\s+|our\s+)?(?:parish\s+(?:e-?mail|phone|tel(?:ephone)?|contact|office|secretary|mobile)|"
+                            r"office|e-?mail|phone|tel(?:ephone)?|contact)"
+                            r"(?:\s+(?:address|number|no|details|hours|e-?mail|phone|office))?$", re.I)
 PURPOSES = [
     (r"baptism", "Baptisms"), (r"anniversary mass|mass (?:bookings?|intentions?|cards?)|book a mass", "Mass bookings"),
     (r"funeral", "Funerals"), (r"marriage|wedding", "Weddings"), (r"\blotto\b", "Parish lotto"),
@@ -847,6 +854,9 @@ def tidy_label(label: str) -> str:
     if not t:
         return ""
     t = _LEAD_VERB.sub("", t).strip()
+    t = re.sub(r"^(?:ph|tel|mob|phone|mobile|m|t|e|email|e-mail)\s*[:.]\s*(?=\S)", "", t, flags=re.I).strip()
+    if re.search(r"emergenc|urgent", t, re.I) and re.search(r"priest|call", t, re.I):
+        return "Priest on duty (emergencies)"
     t = re.sub(r"^(?:glaoigh|glaoch|téacsáil|teacsail|r-?phost)(?:\s+(?:nó|no|ar|chuig)\s+(?:glaoigh|téacsáil|teacsail))?\s+",
                "", t, flags=re.I).strip()
     t = re.sub(r"\s+(?:ar|le|do|chuig|nó|agus)$", "", t, flags=re.I).strip()
@@ -872,7 +882,7 @@ def tidy_label(label: str) -> str:
         return ""                                      # a question, a web address, or an invitation
     if re.match(r"(?:revolut|iban|bic\b|bank|donat|paypal|lodge|sort code|account|newsletter sponsor|sponsor)", t, re.I):
         return ""
-    if re.search(r",\s*co\.?\s+[a-z]+$", t, re.I) or not re.search(r"[A-Za-zÀ-ÿ]{3}", t):
+    if re.search(r",?\s*\bco\.?\s+[a-z]+$", t, re.I) or not re.search(r"[A-Za-zÀ-ÿ]{3}", t):
         return ""                                      # an address ("Donegal Town, Co. Donegal") or crumbs ("I fi")
     if t.count("(") != t.count(")") or "|" in t:
         # "Hours) for Killenaule and Majella Walsh": keep the full name at the end, if there is one
@@ -1138,6 +1148,31 @@ SVP_REGION_KEYS = {phone_key(v[2]) for v in SVP_REGIONS.values()} | {v[3] for v 
 OFFICE_PATH = ROOT / "parishes" / "parish_office_contacts.json"
 
 
+NOT_PARISH_OFFICE = re.compile(r"accord|principal|\bschool|\bn\.?\s?s\b|national school|\bscoil\b|col[aá]iste|cookie|privacy|"
+                               r"\btusla\b|garda|\bfax\b|gdpr|webmaster|web design", re.I)
+OFFICE_WORDS = re.compile(r"parish (?:office|centre|center|secretary)|secretary|parochial|presbytery|priest|"
+                          r"\bp\.?p\b|\bfr\.?\s|\brev\b|office", re.I)
+
+
+def best_office(rows: list[dict], phones: int = 3, emails: int = 2) -> list[dict]:
+    """The parish office first, then priests; a few numbers, not every one on the page."""
+    def score(r):
+        text = f'{r.get("raw_label", r.get("label")) or ""} {r.get("context") or ""}'
+        return (0 if re.search(r"parish (?:office|centre|center|secretary)|secretary", text, re.I) else
+                1 if OFFICE_WORDS.search(text) else 2)
+    # same-line email takes the name of the phone printed with it ("Fr X PP Tel … E-mail …")
+    for r in rows:
+        if r["kind"] == "email" and r["label"] == "Parish office":
+            line = re.sub(r"\D", "", r.get("context") or "")
+            for ph in rows:
+                digits = re.sub(r"\D", "", ph["value"])
+                if ph["kind"] == "phone" and ph["label"] != "Parish office" and len(digits) >= 7 and digits in line:
+                    r["label"] = ph["label"]
+                    break
+    rows = sorted(rows, key=score)                    # stable: page order within each group
+    return [r for r in rows if r["kind"] == "phone"][:phones] + [r for r in rows if r["kind"] == "email"][:emails]
+
+
 def load_office(path: Path | None = None) -> dict:
     try:
         return json.loads((path or OFFICE_PATH).read_text(encoding="utf-8"))
@@ -1331,13 +1366,24 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                     if c["key"] in news_keys or c["key"] in {o["key"] for o in official} \
                             or c["key"] in SVP_REGION_KEYS:
                         continue
+                    if NOT_PARISH_OFFICE.search(f'{c.get("label") or ""} {c.get("context") or ""}'):
+                        continue                          # a school, cookie notice or agency on the same page
                     o = dict(c)
-                    o["label"] = tidy_label(c.get("label") or "") or "Parish office"
+                    o["raw_label"] = c.get("label") or ""
+                    lab = tidy_label(c.get("label") or "")
+                    if not lab or re.match(r"(?:address|ireland|dublin|parish|contact|office hours|opening hours|"
+                                           r"please note)\b", lab, re.I) or \
+                            re.fullmatch(r"[A-ZÁÉÍÓÚ][\w'’\-]+", lab) or \
+                            ("," in lab and re.search(r"\d|\broad\b|\brd\b|street|avenue|lane|dublin|cork\b|\bco\.",
+                                                      lab, re.I)):
+                        lab = "Parish office"              # an address or a bare place name says nothing more
+                    o["label"] = lab
                     o["category"] = "office"
                     o["checked"] = row.get("checked") or ""
                     o["official"] = "diocese website" if _site_root(c.get("source") or "") in DIOCESE_HOSTS.get(dio, ()) \
                         else "parish website"
                     official.append(o)
+            official = best_office(official)
             local_svp = any(r["category"] == "svp" for r in contacts)
             if not contacts and not links and not page and not official:
                 continue

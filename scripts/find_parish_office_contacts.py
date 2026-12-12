@@ -66,7 +66,7 @@ BLOCK_TAGS = {"p", "div", "li", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5", 
               "article", "dd", "dt", "address", "table", "ul", "ol", "aside", "main", "form", "label"}
 SKIP_TAGS = {"script", "style", "noscript", "svg", "template", "select", "option"}
 FURNITURE_TAGS = {"header", "nav", "footer"}
-NOT_OFFICE = re.compile(r"\bschool\b|\bn\.?\s?s\.?\b|national school|\bscoil\b|col[aá]iste|college|secondary|"
+NOT_OFFICE = re.compile(r"principal|cookie|privacy|\btusla\b|gdpr|\bschool\b|\bn\.?\s?s\.?\b|national school|\bscoil\b|col[aá]iste|college|secondary|"
                         r"\bfax\b|hotel|creche|pre-?school|montessori|garda|hospital|surgery|pharmacy|"
                         r"undertaker|funeral director|webcam|web design|designed by|powered by", re.I)
 FB_RE = re.compile(r"^https?://(?:www\.|m\.|web\.)?(?:facebook\.com|fb\.com)/([^?#]+)", re.I)
@@ -151,6 +151,11 @@ def read_page(page_html: str, base: str, skip_furniture: bool) -> _Text:
 def _label(lines: list[str], i: int, start: int) -> str:
     """Words printed just before a number: on its own line, else the short line above."""
     prefix = lines[i][:start]
+    last_end = 0                                   # only the words after the previous number or address
+    for rx in (cd.PHONE_RE, cd.EMAIL_RE):
+        for m in rx.finditer(prefix):
+            last_end = max(last_end, m.end())
+    prefix = prefix[last_end:]
     prefix = re.split(r"(?:\s[|•·]\s|\s{2,}|[;])", prefix)[-1]
     lab = cd._clean_label(prefix)
     if len(re.sub(r"[^A-Za-zÀ-ÿ]", "", lab)) >= 3 and not cd.GENERIC_LABEL.match(lab):
