@@ -1,10 +1,10 @@
-# Run tests — run 48975638569
+# Run tests — run 48981406456
 
-- Title: Hold advance editions with saint-named parish mastheads
-- Event: pull_request · branch fix/named-parish-sunday-masthead · commit 4e075330
-- Started: 2026-12-12T12:43:27Z · updated: 2026-12-12T12:46:28Z
+- Title: Contacts directory: regular contacts only, basic parish office + SVP for every parish
+- Event: pull_request · branch feat/directory-basic-contacts · commit 6f25e4a7
+- Started: 2026-12-12T13:44:57Z · updated: 2026-12-12T13:48:08Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48975638569
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48981406456
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48975638569) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48981406456) for details.
