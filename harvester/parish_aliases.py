@@ -31,7 +31,7 @@ ALIAS_TO_CANONICAL: dict[str, str] = {
     "butlerstown": "stpaulswaterford",
     "newcastlefourmilewater": "ardfinnan",
     "touraneena": "ardfinnan",
-    "strabane": "clonleighparish",
+    "strabane": "camusparish",  # Strabane is the parish of Camus (diocese: "Strabane (Camus)")
     "strangford": "saulandballeeparish",
     "glenarm": "carnlough",
     "kilkerley": "darveranddromiskin",
@@ -75,6 +75,22 @@ ALIAS_TO_CANONICAL: dict[str, str] = {
     "slieverue": "ferrybank",
     "kilmeena": "westportaughaval",
     "duniryabbey": "tynagh",
+    # 12/12/2026 (Frank: amalgamated parishes). Same parish listed twice —
+    # the diocese's own Christmas list names them "Lifford (Clonleigh)",
+    # "Garvagh (Errigal)", "Strabane (Camus)"; Caragh has two diocese cards
+    # with the same church and parish priest.
+    "lifford": "clonleighparish",
+    "garvagh": "errigalparish",
+    "caragh": "caraghprosperous",
+    # No newsletter of their own: printed in the neighbour's weekly newsletter
+    # (each recipe says "Harvest once under ..."). Shown as one row, not as a
+    # separate parish with "no newsletter online".
+    "bohola": "straide",
+    "mourneabbey": "mallow",
+    "newtownshandrum": "charleville",
+    "parishofsionmills": "melmountparish",
+    "seagoe": "moyraverty",
+    "valleymount": "blessington",
 }
 
 # Harvest / workflow input names that are not skip-aliases. Bruckless is the
@@ -102,8 +118,23 @@ COMBINED_DISPLAY_NAMES: dict[str, str] = {
     "edenmore": "Edenmore (Grange Park)",
     "narraghmore": "Narraghmore and Moone",
     "stpaulswaterford": "St Paul's (Butlerstown)",
-    "ardfinnan": "Ardfinnan (Newcastle & Fourmilewater, Touraneena)",
-    "clonleighparish": "Clonleigh & Strabane (Strabane Pastoral Area)",
+    # Formally one "St Carlo Acutis Parish Pastoral Area" since 12/10/2025.
+    "ardfinnan": "St Carlo Acutis Parish (Ardfinnan, Newcastle & Fourmilewater, Touraneena)",
+    "clonleighparish": "Lifford (Clonleigh), Strabane Pastoral Area",
+    "camusparish": "Strabane (Camus), Strabane Pastoral Area",
+    "errigalparish": "Garvagh (Errigal)",
+    "melmountparish": "Melmount & Sion Mills",
+    # Raphoe "Areas covered": Doe/Creeslough is in Dunfanaghy (Clondahorkey);
+    # Lettermacaward is in Dungloe (Templecrone). List names only — the OCR
+    # section names stay as the newsletters print them.
+    "holy-cross-church": "Dunfanaghy & Creeslough (Clondahorkey)",
+    "drive-1hh7w-ew0v": "Dungloe (Templecrone & Lettermacaward)",
+    "caraghprosperous": "Caragh (Prosperous)",
+    "straide": "Straide & Bohola",
+    "mallow": "Mallow & Mourneabbey",
+    "charleville": "Charleville & Newtownshandrum",
+    "moyraverty": "Moyraverty & Seagoe (Craigavon, Derrymacash)",
+    "blessington": "Blessington & Valleymount",
     "saulandballeeparish": "Saul and Ballee (Strangford & Kilclief)",
     "carnlough": "Carnlough & Glenarm (Tickmacreevan)",
     "darveranddromiskin": "Darver & Dromiskin (Kilkerley, Knockbridge & Louth)",
@@ -208,8 +239,11 @@ _NAME_TO_CANONICAL: dict[str, str] = {
     "newcastle & fourmilewater (bulletin with ardfinnan)": "ardfinnan",
     "touraneena": "ardfinnan",
     "touraneena (bulletin with ardfinnan)": "ardfinnan",
-    "strabane": "clonleighparish",
-    "camus": "clonleighparish",
+    "strabane": "camusparish",
+    "camus": "camusparish",
+    "strabane (camus)": "camusparish",
+    "lifford": "clonleighparish",
+    "lifford (clonleigh)": "clonleighparish",
     "clonleigh": "clonleighparish",
     "clonleigh (strabane pastoral area)": "clonleighparish",
     "clonleigh & strabane (strabane pastoral area)": "clonleighparish",
@@ -328,6 +362,43 @@ _NAME_TO_CANONICAL: dict[str, str] = {
     "westport (aughaval & kilmeena)": "westportaughaval",
     "duniry & abbey": "tynagh",
     "tynagh & killeen (abbey & duniry)": "tynagh",
+    # 12/12/2026 amalgamated / joint-newsletter parishes (see ALIAS_TO_CANONICAL)
+    "lifford (clonleigh), strabane pastoral area": "clonleighparish",
+    "strabane (camus), strabane pastoral area": "camusparish",
+    "garvagh": "errigalparish",
+    "errigal": "errigalparish",
+    "garvagh (errigal)": "errigalparish",
+    "melmount": "melmountparish",
+    "melmount (mourne)": "melmountparish",
+    "melmount (& camus)": "melmountparish",
+    "dunfanaghy": "holy-cross-church",
+    "dunfanaghy & creeslough (clondahorkey)": "holy-cross-church",
+    "templecrone": "drive-1hh7w-ew0v",
+    "dungloe (templecrone & lettermacaward)": "drive-1hh7w-ew0v",
+    "sion mills": "melmountparish",
+    "melmount & sion mills": "melmountparish",
+    "caragh": "caraghprosperous",
+    "caragh (prosperous)": "caraghprosperous",
+    "straide": "straide",
+    "bohola": "straide",
+    "straide & bohola": "straide",
+    "mallow": "mallow",
+    "mourne abbey": "mallow",
+    "mourne abbey (bulletin with mallow)": "mallow",
+    "mallow & mourneabbey": "mallow",
+    "charleville": "charleville",
+    "newtownshandrum": "charleville",
+    "newtownshandrum (bulletin with charleville)": "charleville",
+    "charleville & newtownshandrum": "charleville",
+    "moyraverty (craigavon)": "moyraverty",
+    "seagoe (derrymacash)": "moyraverty",
+    "seagoe (bulletin with moyraverty)": "moyraverty",
+    "moyraverty & seagoe (craigavon, derrymacash)": "moyraverty",
+    "blessington": "blessington",
+    "valleymount": "blessington",
+    "valleymount (bulletin with blessington)": "blessington",
+    "blessington & valleymount": "blessington",
+    "st carlo acutis parish (ardfinnan, newcastle & fourmilewater, touraneena)": "ardfinnan",
 }
 _NAME_TO_CANONICAL_NORM: dict[str, str] = {
     re.sub(r"[^a-z0-9]+", "", key): value for key, value in _NAME_TO_CANONICAL.items()

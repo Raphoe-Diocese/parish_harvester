@@ -80,7 +80,8 @@ def test_diocese_pages_list_only_that_dioceses_parishes(tmp_path):
     names = [n.name.lower() for n in derry.never_publish + derry.missing + derry.stale]
     assert not any("foxford" in n or "churchtv" in n or "misfiled" in n for n in names)
     achonry = build_diocese_week_summary("achonry", parish_status={})
-    assert achonry.total == len(dm.listed_keys("achonry"))
+    from harvester.parish_aliases import is_alias_key
+    assert achonry.total == len([k for k in dm.listed_keys("achonry") if not is_alias_key(k)])
     assert "Cloghan-Banagher" not in [n.name for n in achonry.never_publish]
 
 
@@ -124,3 +125,46 @@ def test_a_name_containing_another_parish_key_does_not_hide_it():
     links, _ = site_builder._parish_links_with_harvest("elphin", ROOT / "Bulletins" / "report.json")
     names = [l["name"] for l in links]
     assert "Oran" in names and "Ballyforan" in names
+
+
+def test_amalgamated_parishes_are_shown_once():
+    """Frank 12/12/2026: amalgamated / joint-newsletter parishes listed separately."""
+    from harvester.parish_aliases import canonical_key, combined_display_name, is_alias_key
+
+    # Same parish under two names (Derry's own list: "Lifford (Clonleigh)",
+    # "Garvagh (Errigal)", "Strabane (Camus)"); Caragh has two diocese cards.
+    assert canonical_key("lifford") == "clonleighparish"
+    assert canonical_key("garvagh") == "errigalparish"
+    assert canonical_key("strabane") == "camusparish"
+    assert canonical_key("caragh") == "caraghprosperous"
+    # No newsletter of their own: in the neighbour's newsletter.
+    for alias, home in {"bohola": "straide", "mourneabbey": "mallow", "newtownshandrum": "charleville",
+                        "parishofsionmills": "melmountparish", "seagoe": "moyraverty",
+                        "valleymount": "blessington"}.items():
+        assert is_alias_key(alias) and canonical_key(alias) == home
+    assert combined_display_name("melmountparish") == "Melmount & Sion Mills"
+    assert combined_display_name("charleville") == "Charleville & Newtownshandrum"
+    # Raphoe: Doe is part of Dunfanaghy & Creeslough, Lettermacaward of Dungloe.
+    missing = json.loads((ROOT / "parishes" / "missing_parishes.json").read_text(encoding="utf-8"))
+    assert not {r["key"] for r in missing["parishes"]} & {"doe", "lettermacaward", "burt"}
+
+
+def test_checker_catches_an_unshown_amalgamation(tmp_path, monkeypatch):
+    import shutil
+    from harvester import parish_aliases
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_diocese_placement as check
+
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT / "parishes", repo / "parishes")
+    missing = json.loads((repo / "parishes" / "missing_parishes.json").read_text(encoding="utf-8"))
+    missing["parishes"].append({"key": "doe", "name": "Doe (Creeslough)", "diocese": "raphoe"})
+    (repo / "parishes" / "missing_parishes.json").write_text(json.dumps(missing), encoding="utf-8")
+    trimmed = {k: v for k, v in parish_aliases.ALIAS_TO_CANONICAL.items() if k not in {"newtownshandrum", "garvagh"}}
+    monkeypatch.setattr(parish_aliases, "ALIAS_TO_CANONICAL", trimmed)
+    errors = "\n".join(check.check(repo))
+    dm.clear_cache()
+    assert "'newtownshandrum' shares charleville's newsletter" in errors
+    assert "'creeslough' is already covered by the listed parish 'Dunfanaghy & Creeslough (Clondahorkey)'" in errors
+    assert "'Garvagh' [garvagh] is also named inside 'Garvagh (Errigal)'" in errors
