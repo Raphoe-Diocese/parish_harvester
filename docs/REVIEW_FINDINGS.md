@@ -303,3 +303,20 @@ Open checks include independent proof of outstanding parish identities and issue
 ### Weekly deployment regression checks · 11/12/2026
 
 Every Pages build now checks the fully generated parish, weekly and Christmas pages before either public upload. Empty download buttons and missing local parish PDF destinations stop the release. A regression test deliberately reintroduces a missing PDF through an event page. Another exercises current and advance mastheads over 60 consecutive harvest Sundays, across two year boundaries. The 26-diocese staging replay passed the final link check and all 271 targeted tests passed. Production verification and source-by-source identity, date and completeness checks remain open.
+
+### Saturday 12 December, 08:30 Irish time · pre-harvest checkpoint
+
+Gortahork and Kells both served holding pages. Their direct parish PDFs returned 404 on www.parishpress.ie. Both file-host URLs returned HTTP 200 without PDF bytes. Gortahork’s OCR and PDF viewer returned 404. Both Kells viewers served holding pages. The Raphoe and Meath collection indexes still named 6 December and excluded the respective parish keys. Neither dated collection OCR contained the respective parish section. Neither parish was cited on the corresponding event or Christmas reader or broadcast page. The live collection bytes matched the previously checked 6 December builds, SHA-256 Raphoe `721b3d7b3fa54fba3a85e6160c538f0badf6fe1451a1579dccb77424488809f3` and Meath `279ce1541213766ae7328d931f3e6a01a6726f9ecf54623da5f7ea05dafd6557`.
+
+All seven tracked public download URLs still served the previously recorded files. None matched its advance candidate. Thurles register ID 64 stays open for printed issue evidence. References to a December vigil and a concert on the 13th do not establish publication date.
+
+Two original 6 December issues independently recovered for existing register entries with missing PDF links:
+
+| Parish | Publisher and original | Printed evidence | SHA-256 of publisher PDF |
+|---|---|---|---|
+| Gurranabraher | [Parish homepage](https://www.gurranabraherparish.ie/) linked the [PDF](https://www.gurranabraherparish.ie/wp-content/uploads/2026/12/Gurranabraher-2nd-Sunday-Advent-Dec-6th-2026-A.pdf). Both returned 200. | Page 1 rendered masthead names Ascension Parish, Gurranabraher and prints Sunday, 6th December 2026. | `43e741b89e8d0f3aad4ae4a926139d8bd9e7966e1c1a48fe89459395565185f7` |
+| Tallaght St Martin | [Parish post](https://stmartinsparish.ie/?p=1817) linked the [PDF](https://stmartinsparish.ie/wp-content/uploads/2026/12/DRAFT-NEWSLETTER-EDITION-397_WEB.pdf). Both returned 200. | Page 1 identifies St Martin’s Parish, Firhouse Road West, Tallaght, edition 397, Second Sunday of Advent, 6th December 2026. The 13 December anniversary Mass is a notice inside that issue. | `2e42f7e7bbdff5eea099aeab5686dc6e5bd2b4baab38b9661ae9ee519532f215` |
+
+These rows prove publisher copies. Parish Press pickup and equality with the reader download remain open. The Rathfarnham PDF prints 6 December and names the parish, but the recorded homepage no longer linked that exact file in this check. Retain its publisher-listing gap.
+
+**Branch repair.** Current main accepted a test PDF headed Parish Newsletter / Sunday 20th December 2026 against the 6 December harvest. The branch now withholds an explicitly dated Sunday newsletter masthead even two or more weeks ahead. A previous collection date cannot override it. The tests cover one-line and two-line mastheads, a future concert notice and eligibility on the printed Sunday. The publication guard and freshness suites passed together (84 tests). This repair awaits deployment. Recheck after the actual 13 December harvest, including PDF identity and issue date before crediting recovery.

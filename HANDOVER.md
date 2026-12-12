@@ -1399,3 +1399,5 @@ Format:
 National review on fix/parish-proof-dec11. See docs/REVIEW_FINDINGS.md and the linked audit for the 10–11 December baseline. Repairs in progress. No live sign-off.
 
 11/12/2026 · Repair branch checkpoint. The national staging replay and 268 targeted tests passed. See the latest section in docs/REVIEW_FINDINGS.md for the behaviours reproduced and outstanding checks. Verify the merge and deployment separately.
+
+- 12/12/2026, 08:30 Irish time — Rechecked the Saturday hold for Gortahork and Kells through the parish and diocesan outputs. Recovered publisher and printed-date evidence for Gurranabraher and Tallaght St Martin. Fixed a separate two-Sundays-ahead masthead case on the repair branch. See the 08:30 checkpoint at the end of docs/REVIEW_FINDINGS.md for hashes, tests and remaining release checks.

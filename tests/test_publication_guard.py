@@ -144,3 +144,22 @@ def test_sunday_headings_through_two_year_boundaries():
         for printed, early in ((harvest, False), (following, True)):
             heading = printed.strftime("Parish Newsletter\nSunday %d %B %Y")
             assert future_sunday_heading(heading, harvest) is early, (printed, harvest)
+
+@pytest.mark.parametrize("heading", [
+    "Parish Newsletter\nSunday 20th December 2026",
+    "Parish Bulletin – Sunday 20 December 2026",
+])
+def test_explicit_issue_two_sundays_ahead(tmp_path, heading):
+    folder = tmp_path / "parishes/meath"
+    folder.mkdir(parents=True)
+    file = folder / "test.pdf"
+    make_pdf(file, heading + "\nPrevious collection: Sunday 6 December 2026")
+    assert guard(tmp_path, {"target_date": TARGET.isoformat()}) == {"meath/test": "Following edition"}
+    assert not file.exists()
+    assert not future_sunday_heading(heading, date(2026, 12, 20))
+
+
+def test_future_concert_is_not_a_printed_issue_date():
+    assert not future_sunday_heading(
+        "Parish Newsletter\nConcert on Sunday 20 December 2026", TARGET
+    )
