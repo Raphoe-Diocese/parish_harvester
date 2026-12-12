@@ -47,7 +47,7 @@ class ParishAliasTests(unittest.TestCase):
                 "butlerstown": "stpaulswaterford",
                 "newcastlefourmilewater": "ardfinnan",
                 "touraneena": "ardfinnan",
-                "strabane": "clonleighparish",
+                "strabane": "camusparish",
                 "strangford": "saulandballeeparish",
                 "glenarm": "carnlough",
                 "kilkerley": "darveranddromiskin",
@@ -91,6 +91,15 @@ class ParishAliasTests(unittest.TestCase):
                 "slieverue": "ferrybank",
                 "kilmeena": "westportaughaval",
                 "duniryabbey": "tynagh",
+                "lifford": "clonleighparish",
+                "garvagh": "errigalparish",
+                "caragh": "caraghprosperous",
+                "bohola": "straide",
+                "mourneabbey": "mallow",
+                "newtownshandrum": "charleville",
+                "parishofsionmills": "melmountparish",
+                "seagoe": "moyraverty",
+                "valleymount": "blessington",
             },
         )
 
@@ -360,7 +369,7 @@ class ParishAliasTests(unittest.TestCase):
             self.assertTrue(is_alias_key(key))
         self.assertEqual(
             combined_display_name("ardfinnan"),
-            "Ardfinnan (Newcastle & Fourmilewater, Touraneena)",
+            "St Carlo Acutis Parish (Ardfinnan, Newcastle & Fourmilewater, Touraneena)",
         )
         collapsed = collapse_named_links(
             [
@@ -370,7 +379,7 @@ class ParishAliasTests(unittest.TestCase):
             ]
         )
         names = [name for name, _url in collapsed]
-        self.assertEqual(names, ["Ardfinnan (Newcastle & Fourmilewater, Touraneena)"])
+        self.assertEqual(names, ["St Carlo Acutis Parish (Ardfinnan, Newcastle & Fourmilewater, Touraneena)"])
 
 
 if __name__ == "__main__":

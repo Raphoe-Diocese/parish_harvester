@@ -21,6 +21,12 @@ Checks
      parish A–Z link puts a parish in another diocese's folder.
   9. No A–Z list shows another diocese's combined parish name (Cloyne's
      Milford shown as "Milford & Rathmullan") or a "(misfiled)" copy.
+ 10. Amalgamated / joint-newsletter parishes are shown once (Frank 12/12/2026):
+     a recipe saying "same newsletter as X" (alias_of / duplicate_of) must be
+     in parish_aliases.ALIAS_TO_CANONICAL; no parish is listed twice under two
+     names ("Garvagh" and "Garvagh (Errigal)"); and missing_parishes.json may
+     not list an area that a listed parish already covers (Doe is part of
+     Dunfanaghy & Creeslough, Lettermacaward of Dungloe).
 
 Usage: python scripts/check_diocese_placement.py [--repo PATH]
 Exit 1 if anything is misplaced (tests/test_diocese_placement.py runs this).
@@ -319,7 +325,57 @@ def check(repo: Path = REPO) -> list[str]:
                     if label == combined and hs and folder not in hs:
                         errors.append(f"{page.relative_to(repo)}: A–Z list shows '{label}', "
                                       f"the {hs[0]} parish, on a {folder} page")
+    # 10. amalgamated / joint-newsletter parishes shown once
+    from harvester.parish_aliases import ALIAS_TO_CANONICAL as aliases
+    for path in sorted(recipes.glob("*/*.json")):
+        folder, key = path.parent.name, path.stem
+        if folder not in members or key not in members[folder] or key in aliases:
+            continue
+        data = _load(path, {})
+        target = str(data.get("alias_of") or data.get("duplicate_of") or "").strip() if isinstance(data, dict) else ""
+        if target and target in members[folder]:
+            errors.append(f"{path.relative_to(repo)}: '{key}' shares {target}'s newsletter / is the same parish "
+                          f"but is not in parish_aliases.ALIAS_TO_CANONICAL, so the site lists it as a separate "
+                          f"parish with no newsletter")
+    for f in folders:
+        entries = dm.parse_evidence_parishes(parishes / f"{stems[f]}_bulletin_urls.txt")
+        live = [(k, n) for k, n in entries if k not in aliases]
+        for k, n in live:
+            base = _norm(n)
+            if len(base) < 4 or (f, k) in SAME_NAME_OK:
+                continue
+            for k2, n2 in live:
+                for label in {n2, COMBINED_DISPLAY_NAMES.get(k2, n2)}:
+                    if k2 != k and re.sub(r"[^a-z]", "", n.lower()) != re.sub(r"[^a-z]", "", label.lower()) \
+                            and base in _name_tokens(label):
+                        errors.append(f"{stems[f]}_bulletin_urls.txt: '{n}' [{k}] is also named inside '{label}' "
+                                      f"[{k2}] — same parish twice? Alias one to the other (or add to "
+                                      f"SAME_NAME_OK with a reason)")
+                        break
+    for row in (_load(parishes / "missing_parishes.json", {}).get("parishes") or []):
+        folder = row.get("diocese")
+        if folder not in members:
+            continue
+        names = [n for _k, n in dm.parse_evidence_parishes(parishes / f"{stems[folder]}_bulletin_urls.txt")]
+        names += [COMBINED_DISPLAY_NAMES[k] for k in members[folder] if k in COMBINED_DISPLAY_NAMES]
+        for tok in _name_tokens(row.get("name", "")):
+            hit = next((n for n in names if tok in _name_tokens(n)), None)
+            if hit:
+                errors.append(f"missing_parishes.json: '{row.get('name')}' ({folder}) — '{tok}' is already covered by "
+                              f"the listed parish '{hit}'")
     return errors
+
+
+# Different places that happen to share a name inside another parish's name.
+SAME_NAME_OK = {
+    ("waterford_and_lismore", "ballyduff"): "Ballyduff (Upper, near Lismore) is not the Ballyduff of Portlaw & Ballyduff",
+}
+
+
+def _name_tokens(name: str) -> set[str]:
+    raw = re.sub(r"&#8217;|’", "'", (name or "").lower())
+    parts = re.split(r"[()&,/;–\-]| and | includes | with |amalgamated|bulletin", raw)
+    return {_norm(p) for p in parts if len(_norm(p)) >= 4}
 
 
 def _norm(name: str) -> str:
