@@ -1369,9 +1369,11 @@ def _christmas_source_label(url: str, *, check: bool = False) -> str:
 
 def _from_line(entry: dict) -> str:
     """'From the <Parish> newsletter dated DD/MM/YYYY' linked to that newsletter's text version."""
+    note = (f' · <a class="newer" href="{html.escape(entry.get("href") or "")}">{NEWER_NEWSLETTER_NOTE}</a>'
+            if entry.get("newer_note") else "")
     return (
         f'<span class="from">From the {html.escape(entry["name"])} newsletter dated {html.escape(entry["date_uk"])} · '
-        f'<a href="{html.escape(_text_version_url(entry))}">{_christmas_source_label(_text_version_url(entry))}</a></span>'
+        f'<a href="{html.escape(_text_version_url(entry))}">{_christmas_source_label(_text_version_url(entry))}</a>{note}</span>'
     )
 
 
@@ -1512,6 +1514,8 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
         for heading, line, url in e.get("extra", []):
             out.extend((line if heading == "Confessions" else f"{heading}: {line}", f"Source: {_broadcast_source_url(url)}"))
         out.append(f"From the {e['name']} newsletter dated {e['date_uk']}")
+        if e.get("newer_note"):
+            out.append(f"{NEWER_NEWSLETTER_NOTE}: {BASE}{e['href']}")
         out.append("")
     return "\n".join(out).strip() + "\n"
 
@@ -1658,7 +1662,8 @@ def _cur_sort(svc: dict) -> tuple:
     return (svc.get("time_24") or "99:99", (svc.get("church") or "").lower())
 
 
-def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "", *, native_links: dict | None = None) -> dict:
+def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "", *, native_links: dict | None = None,
+                        issue_available=None) -> dict:
     """times/time_urls/time_sources/items/extra for one curated parish (curated data only)."""
     main = f"/parishes/{folder}/{key}.html"
 
@@ -1669,6 +1674,8 @@ def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "", *, nat
         if native_links is not None:
             return native_links.get(svc.get("source_anchor"), "")
         if issue_of(svc):  # earlier issue: its own PDF, at the page when known
+            if issue_available is not None and not issue_available(issue_of(svc)):
+                return main  # that issue's PDF is not on the site: the parish page, never a dead link
             pg = f"#page={svc['pdf_page']}" if isinstance(svc.get("pdf_page"), int) else ""
             return f"/parishes/{folder}/{key}-issue-{issue_of(svc)}.pdf{pg}"
         if svc.get("pdf_verified") and isinstance(svc.get("pdf_page"), int):
@@ -1745,6 +1752,37 @@ def _curated_issue_problem(cur: dict, row: dict, today: date, year: int) -> str:
     return newsletter_problem(row, today)
 
 
+CARRYOVER_MIN_ISSUE = date(2026, 11, 22)  # same floor as check_christmas_curated.MIN_ISSUE
+NEWER_NEWSLETTER_NOTE = "This week's newsletter may have changes"
+
+
+def _curated_carryover(cur: dict, row: dict, today: date, year: int) -> dict | None:
+    """Checked times from an EARLIER issue of this Christmas season, labelled with that issue.
+
+    Frank 12/12/2026: "I don't want to lose times that have proof." Only when the review is for this
+    Christmas year, the published newsletter is current and strictly newer than the reviewed issue, and
+    any PDF hash pin still matches. Wrong year, a hash that no longer matches, undated reviews and
+    "none-printed" reviews are never carried over. Returns a copy whose items all name their issue.
+    """
+    try:
+        reviewed = date.fromisoformat(cur.get("newsletter_date") or "")
+    except (TypeError, ValueError):
+        return None
+    published = newsletter_date(row)
+    reviewed_hash = cur.get("source_pdf_sha256") or ""
+    if (reviewed.year != year or reviewed < CARRYOVER_MIN_ISSUE or reviewed > today
+            or published is None or published <= reviewed or newsletter_problem(row, today)
+            or cur.get("status") == "none-printed"
+            or (reviewed_hash and reviewed_hash != row.get("last_pdf_sha256"))):
+        return None
+    out = dict(cur)
+    for lst in ("services", "confessions"):
+        out[lst] = [{**it, "from_issue": it.get("from_issue") or cur.get("from_issue") or reviewed.isoformat()}
+                    for it in cur.get(lst) or []]
+    out.pop("from_issue", None)
+    return out
+
+
 def _curated_display_issue(cur: dict) -> str:
     """The date next to the link must identify the original it opens."""
     items = [*(cur.get("services") or []), *(cur.get("confessions") or [])]
@@ -1813,10 +1851,14 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
         cur = curated.get(folder, {}).get(key)
         if cur and cur.get("native_source_url"):
             cur = None  # native reviews cannot supply unsupported OCR or PDF citations
+        carried = False
         if cur is not None and (problem := _curated_issue_problem(cur, row, today, year)):
-            review.append({"key": key, "name": name, "diocese": diocese, "slug": slug,
-                           "date_uk": _date_uk(row), "whole": problem, "held": [], "held_items": []})
-            cur = None  # The older review cannot override new, conservatively checked OCR.
+            if (kept := _curated_carryover(cur, row, today, year)) is not None:
+                cur, carried = kept, True  # checked times stay, labelled with the issue they came from
+            else:
+                review.append({"key": key, "name": name, "diocese": diocese, "slug": slug,
+                               "date_uk": _date_uk(row), "whole": problem, "held": [], "held_items": []})
+                cur = None  # The older review cannot override new, conservatively checked OCR.
         if cur is not None:  # curated data replaces the regex output for the reviewed issue
             if cur.get("status") == "none-printed":
                 continue
@@ -1824,14 +1866,18 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             if link:
                 _, cite = _citation_source(ocr_page, page_html)
                 ocr_href = f"/parishes/{folder}/{key}.html"
-            parts = curated_entry_parts(cur, cite, folder, key)
+            parts = curated_entry_parts(
+                cur, cite, folder, key,
+                issue_available=(lambda iss, f=folder, k=key: (site / "parishes" / f / f"{k}-issue-{iss}.pdf").is_file())
+                if carried else None)
             if not (any(parts["times"].values()) or parts["items"]):
                 continue
             slug_for[diocese] = slug
             date_uk = _curated_display_issue(cur) or _date_uk(row)
             by_diocese.setdefault(diocese, []).append({
                 "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
-                "ocr_href": ocr_href, "date_uk": date_uk, "curated": True, **parts})
+                "ocr_href": ocr_href, "date_uk": date_uk, "curated": True,
+                **({"newer_note": True} if carried else {}), **parts})
             continue
         raw_times = christmas_mass_times(page_html, limit=RAW_LINE_LIMIT)
         items = christmas_items(page_html, today)

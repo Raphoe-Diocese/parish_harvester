@@ -239,8 +239,8 @@ def test_from_issue_conflicting_with_current_item_fails(tmp_path):
     assert any("current issue wins" in e for e in cc.check_file(cur / "achonry.json", site, TODAY)[0])
 
 
-@pytest.mark.parametrize("review_status", ["partial", "none-printed"])
-def test_older_curated_decision_cannot_override_new_issue(tmp_path, review_status):
+@pytest.mark.parametrize("review_status", ["none-printed"])
+def test_older_curated_decision_none_printed_cannot_override_new_issue(tmp_path, review_status):
     parish = _good()
     parish["status"] = review_status
     ocr = "<p>Christmas Masses 2026</p><p>Christmas Eve: St Mary's Church, 7pm Mass</p>"

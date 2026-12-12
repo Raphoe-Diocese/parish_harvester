@@ -1,0 +1,141 @@
+"""Checked Christmas times from an earlier issue stay (labelled) when a newer newsletter arrives (12/12/2026)."""
+import importlib.util
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+es = _load("enrich_site")
+NEWER = date(2026, 12, 14)
+OCR_NEW = "<p>Christmas Masses 2026</p><p>Christmas Eve: St Mary's Church, 7pm Mass</p>"
+
+
+def _svc(**kw):
+    base = {"day": "Christmas Eve", "date": "2026-12-24", "time": "6pm", "time_24": "18:00",
+            "church": "St Mary's Church", "kind": "Vigil Mass", "note": "",
+            "source": "Christmas Eve: St Mary's Church 6pm Vigil Mass"}
+    return {**base, **kw}
+
+
+def _review(**kw):
+    base = {"newsletter_date": "2026-12-06", "status": "partial", "services": [_svc()],
+            "confessions": [_svc(day="other", date="2026-12-19", time="11am", time_24="11:00",
+                                 kind="Confession", source="Confessions Saturday 19 Dec 11am")],
+            "held": [{"reason": "x", "source": "held item"}]}
+    base.update(kw)
+    return base
+
+
+def _setup(tmp_path, review, with_issue_pdf=False):
+    site = tmp_path / "docs"
+    d = site / "parishes" / "achonry"
+    d.mkdir(parents=True)
+    (d / "ballyroan-ocr.html").write_text(OCR_NEW)
+    (d / "ballyroan.html").write_text("<html><head></head><body></body></html>")
+    if with_issue_pdf:
+        (d / "ballyroan-issue-2026-12-06.pdf").write_bytes(b"%PDF-1.4")
+    cur = tmp_path / "cur"
+    cur.mkdir()
+    (cur / "achonry.json").write_text(json.dumps(
+        {"diocese": "achonry", "edition": "2026-12-06", "parishes": {"ballyroan": review}}))
+    return site, cur
+
+
+def _status(date_uk="13/12/2026", **kw):
+    return {"parishes": {"ballyroan": {"outcome": "ok", "display_name": "Ballyroan", "diocese": "Achonry Diocese",
+                                       "bulletin_date_uk": date_uk, **kw}}}
+
+
+def _entries(site, cur, status):
+    return es.christmas_entries(site, status, NEWER, link=False, curated_dir=cur)
+
+
+def test_checked_times_stay_with_issue_label_and_note(tmp_path):
+    site, cur = _setup(tmp_path, _review(), with_issue_pdf=True)
+    data = _entries(site, cur, _status())
+    e = data["by_diocese"]["Achonry"][0]
+    assert e["curated"] and e["newer_note"]
+    assert e["times"]["eve"][0].endswith("(from the 06/12/2026 newsletter)")
+    assert "7pm" not in str(e["times"])  # unchecked automatic reading is not mixed in
+    assert e["time_urls"]["eve"] == ["/parishes/achonry/ballyroan-issue-2026-12-06.pdf"]
+    assert e["date_uk"] == "06/12/2026"
+    assert not data["review"]
+    line = es._from_line(e)
+    assert "06/12/2026" in line and "This week&#x27;s newsletter may have changes" in line.replace("'", "&#x27;")
+    assert 'href="/parishes/achonry/ballyroan.html"' in line
+    assert any("(from the 06/12/2026 newsletter)" in x[1] for x in e["items"])
+
+
+def test_no_dead_link_when_issue_pdf_not_on_site(tmp_path):
+    site, cur = _setup(tmp_path, _review(), with_issue_pdf=False)
+    e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
+    assert e["time_urls"]["eve"] == ["/parishes/achonry/ballyroan.html"]
+    assert e["times"]["eve"][0].endswith("(from the 06/12/2026 newsletter)")
+
+
+def test_held_items_stay_hidden(tmp_path):
+    r = _review()
+    r["confessions"] = []
+    site, cur = _setup(tmp_path, r)
+    e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
+    assert not e["items"] and "held item" not in json.dumps(e)
+
+
+def test_current_review_has_no_note(tmp_path):
+    site, cur = _setup(tmp_path, _review())
+    e = es.christmas_entries(site, _status("06/12/2026"), date(2026, 12, 8), link=False,
+                             curated_dir=cur)["by_diocese"]["Achonry"][0]
+    assert e["curated"] and "newer_note" not in e
+    assert "may have changes" not in es._from_line(e)
+
+
+def test_hash_mismatch_stays_rejected(tmp_path):
+    site, cur = _setup(tmp_path, _review(source_pdf_sha256="a" * 64))
+    data = _entries(site, cur, _status(last_pdf_sha256="b" * 64))
+    e = data["by_diocese"]["Achonry"][0]
+    assert not e.get("curated") and "6pm" not in str(e["times"])
+    assert data["review"]
+
+
+def test_other_year_stays_rejected(tmp_path):
+    site, cur = _setup(tmp_path, _review(newsletter_date="2025-12-07"))
+    data = _entries(site, cur, _status())
+    assert not data["by_diocese"]["Achonry"][0].get("curated")
+    assert "for Christmas 2025, not 2026" in data["review"][0]["whole"]
+
+
+def test_review_not_older_than_published_is_not_carried(tmp_path):
+    site, cur = _setup(tmp_path, _review(newsletter_date="2026-12-13"))
+    data = _entries(site, cur, _status("06/12/2026"))
+    assert not data["by_diocese"]["Achonry"][0].get("curated")
+
+
+def test_none_printed_review_is_not_carried(tmp_path):
+    site, cur = _setup(tmp_path, _review(status="none-printed", services=[], confessions=[]))
+    e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
+    assert not e.get("curated")
+
+
+def test_parish_without_review_keeps_automatic_reading(tmp_path):
+    site, cur = _setup(tmp_path, _review())
+    (cur / "achonry.json").write_text(json.dumps({"diocese": "achonry", "edition": "2026-12-06", "parishes": {}}))
+    e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
+    assert not e.get("curated") and "7pm" in e["times"]["eve"][0]
+
+
+def test_plain_broadcast_text_carries_the_note(tmp_path):
+    site, cur = _setup(tmp_path, _review())
+    e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
+    txt = es._christmas_plain("H", [e])
+    assert "newsletter dated 06/12/2026" in txt and "may have changes" in txt
