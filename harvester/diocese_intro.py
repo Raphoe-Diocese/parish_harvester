@@ -463,6 +463,21 @@ def _group_html(css: str, heading: str, note: str, items: list[NamedLink], **kw)
     )
 
 
+OFFICE_EMAIL = "bulletins@parishpress.ie"
+
+
+def office_note_html() -> str:
+    """Office line with the address as a tap-to-email link (Frank 12/12/2026)."""
+    link = f'<a href="mailto:{OFFICE_EMAIL}">{OFFICE_EMAIL}</a>'
+    return _esc(OFFICE_NOTE).replace(_esc(OFFICE_EMAIL), link, 1)
+
+
+def _link_office_email(html: str) -> str:
+    """Published pages from before 12/12/2026 show the address as plain text."""
+    plain = f'<p class="intro-office">{_esc(OFFICE_NOTE)}</p>'
+    return html.replace(plain, f'<p class="intro-office">{office_note_html()}</p>')
+
+
 def render_diocese_intro_html(summary: DioceseWeekSummary) -> str:
     """Short professional intro. No bishop, phone, or email unless already supplied."""
     welcome = _esc(welcome_line(summary.diocese_display_name))
@@ -503,7 +518,7 @@ def render_diocese_intro_html(summary: DioceseWeekSummary) -> str:
         ]
         parts.append(_group_html("intro-stale", LAST_KNOWN_HEADING, LAST_KNOWN_NOTE, items))
     if groups or summary.total > 0:
-        parts.append(f'<p class="intro-office">{_esc(OFFICE_NOTE)}</p>')
+        parts.append(f'<p class="intro-office">{office_note_html()}</p>')
     parts.append("</section>")
     return "\n".join(parts)
 
@@ -610,3 +625,8 @@ def refresh_published_diocese_intros(docs_dir: Path) -> None:
         )
         if refreshed != html:
             page.write_text(refreshed, encoding="utf-8")
+    for page in sorted((docs_dir / "dioceses").glob("*/index.html")):
+        html = page.read_text(encoding="utf-8")
+        linked = _link_office_email(html)
+        if linked != html:
+            page.write_text(linked, encoding="utf-8")

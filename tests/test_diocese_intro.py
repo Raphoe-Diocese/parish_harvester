@@ -17,6 +17,7 @@ from harvester.diocese_intro import (
     NO_ONLINE_HEADING,
     NOT_POSTED_HEADING,
     OFFICE_NOTE,
+    office_note_html,
     REPO_ROOT,
     build_diocese_week_summary,
     render_diocese_intro_html,
@@ -127,7 +128,7 @@ class DioceseIntroTests(unittest.TestCase):
             self.assertIn(FACEBOOK_ONLY_NOTE, html)
             self.assertIn("their Facebook page", html)
             self.assertIn(NOT_POSTED_HEADING, html)
-            self.assertIn(OFFICE_NOTE, html)
+            self.assertIn(office_note_html(), html)
             for banned in ("stitch", "collated", "mega", "share news on Facebook", "no downloadable PDF"):
                 self.assertNotIn(banned, html.lower())
             self.assertNotIn("last known link", html)
@@ -364,7 +365,7 @@ def test_groups_each_parish_once_with_usual_day_and_last_date(tmp_path):
     assert NO_ONLINE_HEADING in html and NOT_POSTED_HEADING in html
     assert "usually online by Tuesday" in html
     assert "no newsletter online since 04/10/2026" in html
-    assert OFFICE_NOTE in html
+    assert office_note_html() in html
     assert html.count("Late Parish") == 1 and html.count("Old Parish") == 1
 
 
