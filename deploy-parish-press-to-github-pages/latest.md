@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48984022637
+# Deploy Parish Press to GitHub Pages — run 49009630500
 
-- Title: Parish office contacts: two requests per site, keep last good result …
-- Event: push · branch main · commit fc9732ba
-- Started: 2026-12-12T14:12:21Z · updated: 2026-12-12T14:16:39Z
+- Title: HANDOVER log and backlog row for site/dec13-reader-fixes (not live yet)
+- Event: push · branch main · commit d02df95a
+- Started: 2026-12-12T18:23:33Z · updated: 2026-12-12T18:26:59Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48984022637
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49009630500
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48984022637) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49009630500) for details.
