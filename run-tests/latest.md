@@ -1,10 +1,10 @@
-# Run tests — run 48981406456
+# Run tests — run 48982508669
 
 - Title: Contacts directory: regular contacts only, basic parish office + SVP for every parish
-- Event: pull_request · branch feat/directory-basic-contacts · commit 6f25e4a7
-- Started: 2026-12-12T13:44:57Z · updated: 2026-12-12T13:48:08Z
+- Event: pull_request · branch feat/directory-basic-contacts · commit 333db2ea
+- Started: 2026-12-12T13:56:42Z · updated: 2026-12-12T14:00:06Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48981406456
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48982508669
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48981406456) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48982508669) for details.
