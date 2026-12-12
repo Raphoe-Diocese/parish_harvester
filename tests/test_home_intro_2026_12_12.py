@@ -41,7 +41,8 @@ def test_new_wording_and_old_paragraph_gone():
     for intro in (_intro_of_builder(), sh.WELCOME):
         assert "This week&#39;s parish newsletters from all over Ireland" in intro
         assert "Mass times, notices and parish news from all 26 dioceses, gathered every Sunday and free to read." in intro
-        assert 'class="pp-find-btn" href="#" data-pp-find>Find your parish<' in intro
+        assert 'class="pp-find-btn" href="#" data-pp-find>' in intro and 'Find your parish</a>' in intro
+        assert 'class="pp-find-ico"' in intro  # magnifying-glass icon so it reads as a search (Frank 12/12/2026)
         assert "Or choose your diocese:" in intro
         assert "please check the newsletter or the parish before travelling" in intro
         assert "still growing" in intro
