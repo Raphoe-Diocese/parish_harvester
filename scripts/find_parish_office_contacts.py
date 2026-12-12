@@ -45,6 +45,7 @@ import argparse
 import json
 import re
 import sys
+import threading
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -253,7 +254,21 @@ def contact_pages(anchors: list[tuple[str, str]], root: str, limit: int = 2) -> 
     return out
 
 
+_HOST_SLOTS: dict[str, threading.Semaphore] = defaultdict(lambda: threading.Semaphore(2))
+_HOST_LOCK = threading.Lock()
+
+
 def fetch(url: str, timeout: int = 15) -> str:
+    """One page; at most two requests at a time to any one site (a diocese site serves dozens of cards)."""
+    with _HOST_LOCK:
+        slot = _HOST_SLOTS[host(url)]
+    with slot:
+        page = _fetch(url, timeout)
+        time.sleep(0.5)
+    return page
+
+
+def _fetch(url: str, timeout: int = 15) -> str:
     request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*",
                                     "Accept-Language": "en-IE,en;q=0.8"})
     with urlopen(request, timeout=timeout) as response:
@@ -401,6 +416,27 @@ def combine(results: list[dict], rows_by_dio: dict[str, dict], checked: str) -> 
     return out
 
 
+def merge_runs(old: dict, new: dict[str, dict], rows_by_dio: dict[str, dict], checked: str) -> dict:
+    """This run's results over the last file. A parish whose pages opened but showed nothing this
+    time (busy site, cookie wall) keeps its last good result; a parish no longer listed is dropped."""
+    merged = {"note": "Parish office phone, email and Facebook from each parish's diocese page and own website. "
+                      "Built by scripts/find_parish_office_contacts.py; shown in /directory/ as Basic contacts.",
+              "updated": checked, "dioceses": {}}
+    for dio in cd.DIOCESES:
+        prev = (old.get("dioceses") or {}).get(dio) or {}
+        cur = dict(prev)
+        for key, row in new.get(dio, {}).items():
+            last = prev.get(key) or {}
+            if not row["contacts"] and not row["facebook"] and (last.get("contacts") or last.get("facebook")):
+                continue      # page opened but showed nothing (busy site, cookie wall): keep the last good result
+            cur[key] = row
+        keys = set(rows_by_dio.get(dio, {}))
+        cur = {k: v for k, v in cur.items() if k in keys}     # parish removed from the list: drop it
+        if cur:
+            merged["dioceses"][dio] = dict(sorted(cur.items()))
+    return merged
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--minutes", type=float, default=40.0, help="stop starting new parishes after this long")
@@ -437,17 +473,7 @@ def main(argv: list[str] | None = None) -> int:
             if n % 50 == 0:
                 print(f"  {n}/{len(jobs)} parishes read", flush=True)
     new = combine(results, rows_by_dio, checked)
-    merged = {"note": "Parish office phone, email and Facebook from each parish's diocese page and own website. "
-                      "Built by scripts/find_parish_office_contacts.py; shown in /directory/ as Basic contacts.",
-              "updated": checked, "dioceses": {}}
-    for dio in cd.DIOCESES:
-        prev = (old.get("dioceses") or {}).get(dio) or {}
-        cur = dict(prev)
-        cur.update(new.get(dio, {}))
-        keys = set(rows_by_dio.get(dio, {}))
-        cur = {k: v for k, v in cur.items() if k in keys}     # parish removed from the list: drop it
-        if cur:
-            merged["dioceses"][dio] = dict(sorted(cur.items()))
+    merged = merge_runs(old, new, rows_by_dio, checked)
     args.output.write_text(json.dumps(merged, ensure_ascii=False, indent=1, sort_keys=False) + "\n", encoding="utf-8")
     opened = sum(1 for r in results if r["pages"])
     with_any = sum(1 for d in new.values() for v in d.values() if v["contacts"] or v["facebook"])
