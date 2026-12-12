@@ -1,18 +1,16 @@
-# Run tests — run 49011657226
+# Run tests — run 49011878903
 
-- Title: Home page: Find your parish and A-Z dioceses above the photo slidesho…
-- Event: push · branch main · commit 6edc0a69
-- Started: 2026-12-12T18:42:57Z · updated: 2026-12-12T18:45:23Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49011657226
+- Title: Revert "Home page: Find your parish and A-Z dioceses above the photo …
+- Event: push · branch main · commit 19769131
+- Started: 2026-12-12T18:45:08Z · updated: 2026-12-12T18:48:16Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49011878903
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49011657226) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49011878903) for details.
