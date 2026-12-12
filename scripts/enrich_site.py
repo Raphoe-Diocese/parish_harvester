@@ -2493,6 +2493,164 @@ def event_items(page_html: str, today: date, base_year: int | None = None) -> li
     return out
 
 
+# ── What's on: whole sentences only (Frank 12/12/2026) ───────────────────
+EVENT_FULL_MAX_CHARS = 300
+# A line ending in one of these is not the end of a sentence; the next line carries on.
+_EV_JOINERS = frozenset(
+    "to the for our and of with by in at on from more details will be is are a an that which who as their its "
+    "his her has have was were or but this we you your hold held take takes place starts begins commences "
+    "until between near next also not can may all any each st dr fr mr mrs please".split())
+# A line break is a sentence break only when the sentence really ended; otherwise rejoin the lines.
+_EV_ABBREV_END = re.compile(r"\b(?:St|Dr|Fr|Mr|Mrs|Ms|Rev|Sr|Br)\.$")
+_EV_DROP = re.compile(
+    r"\b(?:cancell?ed|cancellation|postpon\w*|called off|fully[- ]booked|sold[- ]out|no longer)\b", re.I)
+_EV_DROP_NEXT = re.compile(r"^(?:This|It|The|Unfortunately|Sorry)\b", re.I)
+
+
+_EV_ROW_START = re.compile(
+    rf"(?:{_WD}|{_MONTH})\b|\d|[-–•*]|(?:the\s+)?\d{{1,2}}(?:st|nd|rd|th)\b", re.I)
+
+
+# leftovers of tidied contact details, or an ALL-CAPS heading of the next notice stuck on the end
+_EV_JUNK = re.compile(r"[-–—:]\s*\.|\.\s*:|[a-z]{2,}\s+(?:[A-Z]{3,}\s+){2,}[A-Z]{3,}\W*$")
+
+
+def _line_continues(prev: str, nxt: str, wrap: int = 0) -> bool:
+    """True when ``nxt`` carries on the sentence that ``prev`` started (``wrap``: the page's usual line width)."""
+    prev, nxt = prev.rstrip(), nxt.lstrip()
+    if not prev or not nxt:
+        return False
+    if prev[-1] in ".!?":
+        return bool(_EV_ABBREV_END.search(prev))
+    if prev[-1] == ":":
+        return False
+    if nxt[0].islower() or prev[-1] in ",;-–—(":
+        return True
+    last = re.findall(r"[A-Za-zÀ-ɏ']+", prev)
+    if last and last[-1].lower() in _EV_JOINERS:
+        return True
+    if re.match(r"(?:Hall|Centre|Center|Church|Chapel|Hotel|School|Club|Rooms?|Library|Theatre|House|Grounds"
+                r"|Pavilion|Cathedral|Abbey|Community|Parish|Pastoral|Park|Bar|Inn|Arms|Lodge|Complex)\b", nxt):
+        return True  # a venue name carried onto the next line
+    # A full-width line with no full stop, followed by a capitalised word that is not a new
+    # timetable row or heading, is a wrapped line of the same sentence.
+    return bool(wrap and len(prev) >= 0.8 * wrap and nxt[0].isupper() and not prev.isupper()
+                and not nxt.isupper() and not _EV_ROW_START.match(nxt) and not _CLOCK.search(prev[-12:])
+                and not re.search(r"(?:/|\.(?:com|ie|org|tv|net|uk|live))\S*$", prev))
+
+
+def _event_sentence_map(lines: list[str]) -> tuple[str, list[int]]:
+    """(newsletter text, offsets where a sentence starts). Lines that carry on a sentence are joined."""
+    plain = " ".join(lines)
+    sizes = sorted(len(x) for x in lines if len(x) >= 20)
+    wrap = sizes[int(len(sizes) * 0.9)] if len(sizes) >= 10 else 0
+    pos = 0
+    block_starts = [0]
+    for i, line in enumerate(lines):
+        if i:
+            pos += 1  # the joining space
+            if not _line_continues(lines[i - 1], line, wrap):
+                block_starts.append(pos)
+        pos += len(line)
+    starts = set(block_starts)
+    for a, b in zip(block_starts, block_starts[1:] + [len(plain)]):
+        for m in _EVENT_SENTENCE_SPLIT.finditer(plain[a:b]):
+            starts.add(a + m.end())
+    return plain, sorted(starts)
+
+
+def _event_complete(text: str) -> bool:
+    """A whole notice: starts like a sentence and does not stop on a joining word or comma."""
+    t = text.strip()
+    if len(t) < 15 or not t[0].isupper() and not t[0].isdigit() and t[0] not in "\"'“‘(€£":
+        return False
+    if t[-1] in ".!?)\"'”’":
+        return True
+    if t[-1] in ",;:-–—…&":
+        return False
+    last = re.findall(r"[A-Za-zÀ-ɏ']+", t)
+    return not last or last[-1].lower() not in _EV_JOINERS
+
+
+def complete_event_items(items: list[tuple[date, str]], page_html: str,
+                         dropped: list | None = None) -> list[tuple[date, str, str]]:
+    """[(date, whole-sentence text, link text)]: each event widened to the full sentence(s) printed in
+    the newsletter (back to the sentence start, forward to its end, OCR line breaks joined, at most
+    ~300 characters). Anything that cannot be given as a complete sentence, and cancelled / postponed /
+    fully-booked / sold-out notices, are left out. ``link text`` is the part on the sentence's first
+    printed line, so the "Source text" link highlights where the notice starts. Left-out notices are
+    appended to ``dropped`` as (date, text, reason) when given."""
+    def drop(d, text, why):
+        if dropped is not None:
+            dropped.append((d, text, why))
+
+    lines = _paragraphs(page_html, fix=False)
+    plain, starts = _event_sentence_map(lines)
+    toks = [(m.group().lower(), m.start(), m.end()) for m in _WORD.finditer(plain)]
+    words = [t[0] for t in toks]
+    line_ends, pos = [], 0
+    for line in lines:
+        pos += len(line)
+        line_ends.append(pos)
+        pos += 1
+    out: list[tuple[date, str, str]] = []
+    seen: set[tuple[date, str]] = set()
+    for d, text in items:
+        want = [m.group().lower() for m in _WORD.finditer(text.strip("…"))]
+        span = None
+        n = len(want)
+        if n:
+            hits = [i for i in range(len(words) - n + 1) if words[i:i + n] == want]
+            if hits:
+                span = (hits[0], hits[0] + n - 1)
+            elif n >= 4:  # contact details or a hyphen join were tidied away: match both ends instead
+                k = min(6, n)
+                for i in (i for i in range(len(words) - k + 1) if words[i:i + k] == want[:k]):
+                    tail = want[-k:]
+                    j = next((j for j in range(i + n // 2, min(len(words) - k, i + n * 2 + 40) + 1)
+                              if words[j:j + k] == tail), None)
+                    if j is not None:
+                        span = (i, j + k - 1)
+                        break
+        if span:
+            a, b = toks[span[0]][1], toks[span[1]][2]
+            first = max(x for x in starts if x <= a)
+            after = [x for x in starts if x > b]
+            last = after[0] if after else len(plain)
+            full = plain[first:last].strip()
+            nxt = plain[last:after[1] if len(after) > 1 else len(plain)].strip() if after else ""
+            link = plain[first:min(last, next((e for e in line_ends if e > first), last))].strip()
+        else:
+            full, nxt, link = text, "", text
+        if full.endswith("…") or full.startswith("…"):
+            drop(d, text, "no complete sentence in the newsletter text")
+            continue
+        full = _strip_contact(full)
+        full = re.sub(r"(?<=[a-z])- (?=[a-z])", "", full)
+        full = re.sub(r"^(?:[\W_]+|(?:and|also|then|or|&)\s+)+", "", full).strip()
+        if _EV_DROP.search(full) or (nxt and _EV_DROP_NEXT.match(nxt) and _EV_DROP.search(nxt) and len(nxt) < 160):
+            drop(d, full, "cancelled, postponed, fully booked, sold out or no longer on")
+            continue
+        if len(full) > EVENT_FULL_MAX_CHARS:
+            drop(d, full[:EVENT_FULL_MAX_CHARS] + "…", "whole sentence is longer than 300 characters")
+            continue
+        if not _event_complete(full) or _EV_JUNK.search(full):
+            # contact details cut from a last sentence can leave it unfinished: keep the sentences before it
+            parts = _EVENT_SENTENCE_SPLIT.split(full)
+            full = next((c for k in range(len(parts) - 1, 0, -1)
+                         if _event_complete(c := " ".join(parts[:k])) and not _EV_JUNK.search(c)
+                         and any(rx.search(c) for rx in (_DATE_DM, _DATE_MD, _DATE_NUM, _DATE_ORD))), "")
+            if not full:
+                drop(d, text, "no complete sentence found (starts or stops mid-sentence)")
+                continue
+        key = (d, re.sub(r"\W+", " ", full.lower()).strip())
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append((d, full, link if link and link in plain else full))
+    return out
+
+
 def _tokens(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in {"the", "and", "will", "for", "this", "that", "with", "from", "all", "are"}}
 
@@ -2807,7 +2965,8 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
         week = str(row.get("last_pdf_week") or row.get("bulletin_date") or "")
         base_year = int(week[:4]) if re.match(r"\d{4}-", week) else today.year
         page_html = pages[key].read_text(encoding="utf-8", errors="replace") if key in pages else ""
-        items = event_items(page_html, today, base_year)
+        unfinished: list = []
+        items = complete_event_items(event_items(page_html, today, base_year), page_html, unfinished)
         name = html.unescape(row.get("display_name") or key)
         diocese = _diocese_short(row.get("diocese") or slug.title())
         whole = newsletter_problem(row, today)
@@ -2817,19 +2976,20 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
         if whole:
             if items:
                 review.append({"key": key, "name": name, "diocese": diocese, "slug": slug, "date_uk": _date_uk(row),
-                               "whole": whole, "held": [{"date": d, "text": t, "reason": whole} for d, t in items]})
+                               "whole": whole, "held": [{"date": d, "text": t, "reason": whole} for d, t, _ in items]})
             continue
         plain = _raw_plain(page_html)
         cite = _citation_source(pages[key], page_html, write=link)[1] if key in pages and (link or record) else None
         entry = by_slug.setdefault(slug, {"name": diocese, "events": []})
         parish = {"name": name, "key": key, "href": f"/parishes/{folder}/{key}.html", "date_uk": _date_uk(row)}
         reviewed_rows, held = _reviewed_event_rows(record, today, cite, plain)
+        held += [{"date": d, "text": t, "reason": why} for d, t, why in unfinished if d >= today]
         for day, text, url, label, excerpt in reviewed_rows:
             source = dict(parish, url=url, citation_label=label, reviewed=True,
                           source=event_source(plain, excerpt) if excerpt and label == "Source text" else url,
                           date_uk=_issue_uk(record["issue"]))
             entry["events"].append({"date": day, "text": text, "parishes": [source]})
-        for d, text in items:
+        for d, text, link_text in items:
             normal = _words(text)
             if any(f" {_words(needle)} " in f" {normal} " for needle in record.get("suppress", ())):
                 held.append({"date": d, "text": text, "reason": "superseded by the reviewed bulletin notice"})
@@ -2842,7 +3002,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
             if why := _event_problem(text, plain, today):
                 held.append({"date": d, "text": text, "reason": why})
                 continue
-            link_ = dict(parish, url=cite(text) if cite else parish["href"], source=event_source(plain, text))
+            link_ = dict(parish, url=cite(link_text) if cite else parish["href"], source=event_source(plain, text))
             entry["events"].append({"date": d, "text": text, "parishes": [link_]})
         if held:
             review.append({"key": key, "name": name, "diocese": diocese, "slug": slug, "date_uk": _date_uk(row),
