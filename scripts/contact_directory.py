@@ -101,26 +101,28 @@ CATEGORIES = [
     ("health", "Health, exercise & wellbeing", r"\byoga\b|pilates|walking group|men on the move|operation transformation|"
      r"parkrun|fitness|exercise|chair aerobics|tai chi|meditation|mindfulness|first aid|defibrillator|\baed\b"),
     ("community", "Community groups & centres", r"community (?:centre|center|group|hall|council|alert|association|"
-     r"development|games|garden|cafe|café)|parish (?:centre|hall)|tidy towns|resource centre|family resource|"
+     r"development|games|garden|cafe|café)|parish hall|tidy towns|resource centre|family resource|"
      r"credit union|macra|\bica\b|country ?women|\bgaa\b|athletic|club\b|hall\b|men'?s group|women'?s group|"
      r"knitting|craft|library|coffee morning|social services|citizens information|meitheal"),
     ("church_groups", "Church groups & ministries", r"legion of mary|pioneer|knights of|apostolic work|"
      r"prayer group|rosary|divine mercy|charismatic|alpha\b|lourdes|knock|pilgrimage|medjugorje|"
      r"ministry|ministers|eucharistic|sacristan|altar|lector|readers|pastoral (?:council|area)|"
      r"finance committee|cemetery|graveyard|trócaire|trocaire|mission|catechist|rcia|baptism|"
-     r"marriage|wedding|funeral|mass (?:card|book|intention)"),
+     r"marriage|wedding|funeral|undertaker|mass (?:card|book|intention)"),
     ("diocese", "Diocesan offices & services", r"\bdiocese\b|diocesan|bishop'?s? house|chancery|vocations|"
      r"pastoral centre|catholic communications|veritas|marriage tribunal"),
     ("priests", "Priests & religious", r"\bfr\.?\s|\bfather\b|\brev\.?\b|\bcanon\b|\bmsgr\b|monsignor|\bp\.?p\.?\b|"
      r"\bc\.?c\.?\b|\bcurate|parish priest|administrator|\bdeacon\b|\bsr\.?\s|\bsister\b|\bbrother\b|an t?áth|"
      r"sagart|\bpriest\b|chaplain|presbytery|parochial house|priests'? house"),
-    ("office", "Parish office", r"parish office|parish secretary|secretary|office|oifig|reception|"
+    ("lotto", "Parish lotto & fundraising", r"\blotto\b|weekly draw|development fund|parish fund|"
+     r"ourfundraiser|clubforce|lottery"),
+    ("office", "Parish office", r"parish office|parish secretary|parish cent(?:re|er)|secretary|office|oifig|"
      r"bookings?|mass bookings|enquir|newsletter|bulletin|parish (?:phone|tel|email|e-mail|contact)|"
      r"website|web\b|facebook|instagram|parish of\b|parish\b"),
 ]
 CATEGORY_ORDER = [c[0] for c in CATEGORIES] + ["other"]
 CATEGORY_HEAD = {c[0]: c[1] for c in CATEGORIES}
-CATEGORY_HEAD["other"] = "Other contacts printed in the newsletter"
+CATEGORY_HEAD["other"] = "Other regular contacts"
 CATEGORY_RES = [(c[0], re.compile(c[2], re.I)) for c in CATEGORIES]
 # Pages for these categories sit at diocese level when a contact is shared.
 DIOCESE_WORDS = re.compile(r"diocese|diocesan|safeguard|tusla|garda|helpline|samaritans|pieta|accord|bishop|"
@@ -637,6 +639,9 @@ def ingest_paths(data: dict, paths: list[Path]) -> tuple[int, int]:
 
 
 # ---------------------------------------------------------------- parish names / links
+NATIONAL_CATEGORIES = {"safeguarding", "svp", "helplines", "food"}
+
+
 def _parish_index(diocese: str) -> dict[str, dict]:
     """normalised display name -> {'keys': [...], 'website', 'facebook', 'card', 'name'}"""
     fname = CONTACT_FILES.get(diocese, f"{diocese}_diocese_contacts.json")
@@ -708,6 +713,18 @@ VERIFIED_PUBLIC_CONTACTS = {
     ("phone", "+353818445500"): ("Tusla Birth Information and Tracing", "Help with a birth information or tracing application", "https://www.birthinfo.ie/en/apply-for-a-tracing-service"),
     ("web", "birthinfo.ie"): ("Birth Information and Tracing", "Find out how to apply for information or tracing", "https://www.birthinfo.ie/en"),
 }
+# Well-known national lines, named here so a neighbouring heading in one newsletter
+# ("Some useful phone numbers") never becomes their name. svp.ie checked 12/12/2026.
+KNOWN_NATIONAL = {
+    ("phone", "116123"): ("Samaritans (free, 24 hours)", "116 123"),
+    ("phone", "1800303416"): ("Towards Healing confidential helpline", "1800 303 416"),
+    ("phone", "1800341900"): ("Women's Aid 24-hour helpline", "1800 341 900"),
+    ("phone", "1800677777"): ("St Vincent de Paul North East & Midlands freephone", "1800 677 777"),
+    ("phone", "818176176"): ("St Vincent de Paul donations line", "0818 176 176"),
+    ("phone", "+353818176176"): ("St Vincent de Paul donations line", "0818 176 176"),
+    ("web", "accord.ie"): ("Accord marriage and relationship counselling", ""),
+    ("email", "info@anamcara.ie"): ("Anam Cara bereaved parents support", ""),
+}
 VERIFIED_PHONE_DISPLAY = {
     "+35318732699": "01 873 2699",
     "+353818222024": "0818 222 024",
@@ -715,18 +732,440 @@ VERIFIED_PHONE_DISPLAY = {
 }
 
 
-def build_model(data: dict, site: Path | None = None) -> dict:
+# ---------------------------------------------------------------- regular contacts only (Frank 12/12/2026)
+# "We need regular contacts that are handy for people, not contacts for one-off
+# or temporary events." Core contacts may be listed after one sighting; everything
+# else must be printed in two different weeks, and nothing event-like is listed.
+CORE_CATEGORIES = {"safeguarding", "svp", "food", "helplines", "diocese", "priests", "office"}
+NEVER_TEMPORARY = {"safeguarding", "priests", "office", "diocese", "helplines"}
+STALE_WEEKS = 10            # core contact not printed for this long before the newest newsletter: dropped
+STALE_WEEKS_OTHER = 6       # any other contact
+REGULAR_WEEKS = 3           # a club, group or website must be printed in this many different weeks
+TEMPORARY_RE = re.compile(
+    r"\btickets?\b|booking essential|\braffle\b|\bconcerts?\b|\btalk\b|\bfundrais|\bappeal\b|sponsored|"
+    r"auction|\bquiz\b|cake sale|sale of work|\bfair\b|christmas|xmas|advent|\bcarols?\b|nativity|"
+    r"pantomime|\bpanto\b|\bparty\b|\bdinner\b|\bgala\b|\bball\b|\blaunch\b|exhibition|festival|fun run|"
+    r"walk for|marathon|sleep ?out|coffee morning|re-?roof|restoration|building fund|\bproject\b|"
+    r"\bcollection\b|\bdonations?\b|volunteers? (?:are )?(?:needed|wanted)|registration (?:is )?(?:now )?open|"
+    r"register (?:by|before)|closing date|\bdeadline\b|this (?:year|week|weekend|sunday|month)|"
+    r"next (?:week|weekend|sunday)|pilgrimage|\btrip\b|\btour\b|excursion|\bretreat\b|mission week|novena|"
+    r"workshop|\bcourse\b|information (?:evening|night|session)|seminar|\bevents?\b|bonanza|hamper|"
+    r"shoebox|blood donor|\bclinic\b|\bgaza\b|ukraine appeal|famine|emergency appeal|"
+    r"booking (?:is )?(?:now )?(?:open|essential)|limited (?:places|spaces)|\bday (?:in|at|on)\b|\bweekend\b|"
+    r"conference|\bconfe\b|international \w+ day|recycling day|open day|enrichment|\bhotel\b|sponsor|"
+    # small ads: lost and found, trades, things for sale
+    r"\bfound\b|\blost\b|for sale|to let|for rent|\bwanted\b|\bexpert\b|paving|plumb|electrician|roofing|"
+    r"painter|decorat|landscap|grass cutting|repairs|free quote|tuition|\bgrinds\b|childminder|cleaning services|"
+    r"cinema|show ?times", re.I)
+_MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9,
+           "oct": 10, "nov": 11, "dec": 12}
+_MONTH_WORD = r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|" \
+              r"oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?"
+_DAY_MONTH = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?(?:\s*(?:,|&|and|-|–|/)\s*\d{1,2}(?:st|nd|rd|th)?)*\s+(?:of\s+)?"
+                        + _MONTH_WORD + r"(?![a-z])", re.I)
+_MONTH_DAY = re.compile(r"(?<![a-z])" + _MONTH_WORD + r"\s+(\d{1,2})(?:st|nd|rd|th)?\b", re.I)
+_NUM_DATE = re.compile(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?:/(\d{2}|\d{4}))?(?![\d/])")
+
+
+def dates_in(text: str, issue: str) -> list[date]:
+    """Calendar dates printed in a notice ('Nov. 25th', '10th December', '27/11'), placed near the issue date."""
+    try:
+        base = date.fromisoformat(issue)
+    except ValueError:
+        return []
+    found = []
+    for m in _DAY_MONTH.finditer(text):
+        found.append((int(m.group(1)), _MONTHS[m.group(2)[:3].lower()], None))
+    for m in _MONTH_DAY.finditer(text):
+        found.append((int(m.group(2)), _MONTHS[m.group(1)[:3].lower()], None))
+    for m in _NUM_DATE.finditer(text):
+        y = int(m.group(3)) if m.group(3) else None
+        if y is not None and y < 100:
+            y += 2000
+        found.append((int(m.group(1)), int(m.group(2)), y))
+    out = []
+    for day, month, year in found:
+        if not (1 <= month <= 12 and 1 <= day <= 31):
+            continue
+        try:
+            d = date(year or base.year, month, day)
+        except ValueError:
+            continue
+        if year is None:
+            if (base - d).days > 120:
+                d = date(d.year + 1, d.month, min(d.day, 28) if d.month == 2 else d.day)
+            elif (d - base).days > 240:
+                d = date(d.year - 1, d.month, min(d.day, 28) if d.month == 2 else d.day)
+        out.append(d)
+    return out
+
+
+def is_temporary(row: dict, category: str | None = None) -> bool:
+    """A contact for a one-off event, appeal, ticket sale or project — not a regular contact.
+
+    ``category`` is what the printed name says. Event words in the notice's own sentence
+    ("Tickets from Mary on 087…") always count, even under a "Parish Office" name carried
+    over from the line above; only safeguarding contacts are never treated as temporary.
+    Event words in the heading, and printed dates, don't count against a parish office,
+    priest, diocesan or helpline contact."""
+    cat = category if category is not None else row.get("category")
+    if cat == "safeguarding":
+        return False
+    sentence = (row.get("context") or "").split(" | ", 1)[-1]
+    if TEMPORARY_RE.search(sentence) or TEMPORARY_RE.search(row.get("label") or ""):
+        return True                                   # the notice itself, or the name beside the number
+    if cat in NEVER_TEMPORARY:
+        return False
+    text = " ".join(x for x in (row.get("label"), row.get("about"), row.get("context")) if x)
+    if TEMPORARY_RE.search(text):
+        return True
+    return bool(dates_in(text, row.get("last") or ""))
+
+
+CROPPED_EMAIL = re.compile(r"(?:parish|office|info|admin|secretary|church|pp|mail)@(?:gmail|yahoo|hotmail|outlook|"
+                           r"eircom|live|icloud)\.[a-z.]+", re.I)
+_PERSON = re.compile(r"(?:(?:Fr|Sr|Mr|Mrs|Ms|Dr|Br)\.?\s+)?[A-ZÁÉÍÓÚ][\w'’\-]+(?:\s+[A-ZÁÉÍÓÚ][\w'’\-]+){0,2}")
+_LEAD_VERB = re.compile(r"^(?:please\s+)?(?:contact|call|ring|phone|text|email|e-mail|bookings?|book with|see)\s+", re.I)
+_PARISH_OFFICE = re.compile(r"^(?:the\s+)?(?:parish\s+(?:e-?mail|phone|tel(?:ephone)?|contact|office|secretary|mobile)|"
+                            r"office)(?:\s+(?:address|number|no|details|hours|e-?mail|phone))?$", re.I)
+PURPOSES = [
+    (r"baptism", "Baptisms"), (r"anniversary mass|mass (?:bookings?|intentions?|cards?)|book a mass", "Mass bookings"),
+    (r"funeral", "Funerals"), (r"marriage|wedding", "Weddings"), (r"\blotto\b", "Parish lotto"),
+    (r"\bbingo\b", "Bingo"), (r"\bchoir|singers", "Choir"), (r"men'?s shed", "Men's Shed"),
+    (r"women'?s shed", "Women's Shed"), (r"vincent de paul|\bsvp\b", "St Vincent de Paul"),
+    (r"safeguard|designated liaison", "Safeguarding"), (r"parish office|secretary", "Parish office"),
+    (r"parish cent(?:re|er)", "Parish centre"), (r"sacristan", "Sacristan"), (r"cemetery|graveyard", "Cemetery"), (r"hall\b", "Hall bookings"),
+    (r"youth|foroige|foróige|scouts", "Youth"), (r"food ?bank|meals on wheels", "Food bank"),
+    (r"bereavement", "Bereavement support"), (r"active retirement|senior citizens", "Older people"),
+]
+PURPOSE_RES = [(re.compile(rx, re.I), text) for rx, text in PURPOSES]
+
+
+def tidy_label(label: str) -> str:
+    """The stored label if it reads as a name or title, else "" ('Hours) for Killenaule and', 'Contact 0504 – 35772')."""
+    t = (label or "").strip(" .,:;-–—|")
+    if not t:
+        return ""
+    t = _LEAD_VERB.sub("", t).strip()
+    t = re.sub(r"^(?:glaoigh|glaoch|téacsáil|teacsail|r-?phost)(?:\s+(?:nó|no|ar|chuig)\s+(?:glaoigh|téacsáil|teacsail))?\s+",
+               "", t, flags=re.I).strip()
+    t = re.sub(r"\s+(?:ar|le|do|chuig|nó|agus)$", "", t, flags=re.I).strip()
+    t = re.sub(r"^names? (?:to|with)\s+", "", t, flags=re.I).strip()
+    t = re.sub(r"^(?:tuilleadh eolais|more info(?:rmation)?|further info(?:rmation)?|info|details)\s*[-–:]?\s*",
+               "", t, flags=re.I).strip()
+    m = re.match(r"(?:fr|rev|sr|canon|msgr)\.?\s+(.*)", t, re.I)
+    if m and re.search(r"(?:^|\s)(?!(?:de|van|na|an|a|ó|ní|nic|mac|and|&)\b)[a-zà-ÿ]{2,}", m.group(1)) \
+            and not re.search(r"\b(?:p\.?p|c\.?c|adm|parish|priest|curate|presbytery|house)\b", m.group(1), re.I):
+        return ""                                      # "FR. Moladh duit, a Chríost" is a prayer line, not a priest
+    if _PARISH_OFFICE.match(t):
+        return "Parish office"
+    if re.match(r"(?:to|for)\s", t, re.I):
+        return purpose_of(t)                           # "To Book A Baptism Please" -> "Baptisms"; "For more info" -> ""
+    if re.match(r"(?:sincere |many |a big )?thanks|thank you|congratulations|all (?:ages )?(?:are )?welcome|welcome\b|"
+                r"medical\b|sympathy|rip\b", t, re.I):
+        return ""
+    t = re.sub(r"\s+(?!(?:PP|CC|NS|Fr|St|Sr|Co|Rd|Dr|Mr|Ms)\b)[A-Za-z]{1,2}$", "", t).strip()   # "… Programme Va"
+    if re.match(r"parish office\b", t, re.I) and not re.search(r"\bin\b", t, re.I):
+        return "Parish office"
+    if "?" in t or re.search(r"[a-z]\.[a-z]", t, re.I) or \
+            re.match(r"(?:join|listen|speakers?|watch|tune|follow|like|share|scan|download|a\s)", t, re.I):
+        return ""                                      # a question, a web address, or an invitation
+    if re.match(r"(?:revolut|iban|bic\b|bank|donat|paypal|lodge|sort code|account|newsletter sponsor|sponsor)", t, re.I):
+        return ""
+    if re.search(r",\s*co\.?\s+[a-z]+$", t, re.I) or not re.search(r"[A-Za-zÀ-ÿ]{3}", t):
+        return ""                                      # an address ("Donegal Town, Co. Donegal") or crumbs ("I fi")
+    if t.count("(") != t.count(")") or "|" in t:
+        # "Hours) for Killenaule and Majella Walsh": keep the full name at the end, if there is one
+        m = re.search(r"(?:^|\band\b|\bor\b|,)\s*((?:(?:Fr|Sr|Mr|Mrs|Ms|Dr)\.?\s+)?[A-ZÁÉÍÓÚ][a-zà-ÿ'’]+"
+                      r"(?:\s+(?:Mc|Mac|O['’])?[A-ZÁÉÍÓÚ][a-zà-ÿ'’\-]+){1,2})\s*$", t)
+        t = m.group(1) if m else ""
+    if not t or re.search(r"\d{3}", t):
+        return ""
+    if re.search(r"\b[A-Za-z]+\d+[A-Za-z]*\b|\b\d+[A-Za-z]+\b", re.sub(r"\b\d+(?:st|nd|rd|th)\b", "", t)):
+        return ""                                      # OCR crumbs ("Pree D1 ESTE")
+    if re.search(r"/[a-z]{1,3}\b", t) or re.search(r"(?:^|\s)[.,;]\w", t) or re.search(r"[^\w\s'’&.,:()\-–—/!?…éáíóúÉÁÍÓÚ]", t):
+        return ""
+    if re.search(r"\b(?:and|or|for|to|go|the|of|at|on|with|from|by|in|is|are|we|you|this|that|these|will|"
+                 r"place|holy|our|your|their|a|an)\s*$", t, re.I) or t.startswith("…") or t.endswith("!") \
+            or re.search(r"\btoday\b|\bget in touch\b|\bclick\b|\bvisit\b", t, re.I):
+        return ""                                      # cut off mid-sentence, or a slogan
+    if re.match(r"(?:to find out|for more|for further|find out|more info|if you|you can|we are|there will)", t, re.I):
+        return ""
+    if re.fullmatch(r"(?:weekends?|weekdays?|masses?|mass times|confessions|notices|information|info|details|"
+                    r"contact|contacts|enquiries|bookings?)", t, re.I):
+        return ""
+    if re.search(r"\bmasses\b|\bmass times\b", t, re.I) and not re.search(r"booking|intention", t, re.I):
+        return ""
+    if t.isupper() and len(t) > 4:
+        t = t.title()
+    return t if _good_label(t) else ""
+
+
+def purpose_of(text: str) -> str:
+    for rx, name in PURPOSE_RES:
+        if rx.search(text or ""):
+            return name
+    return ""
+
+
+def display_label(r: dict, guess: bool = True) -> str:
+    """What the contact is for, in a few words. "" when it can't be said.
+
+    guess: allow a purpose read from the notice's sentence ("To book a Baptism … Malcolm Ryan").
+    Not for web links or national lists, where the sentence is often about something else."""
+    if r.get("kind") == "web":
+        guess = False
+    if (r.get("kind"), r.get("key")) in VERIFIED_PUBLIC_CONTACTS:
+        return r.get("label") or ""
+    if (r.get("kind"), r.get("key")) in KNOWN_NATIONAL:
+        return KNOWN_NATIONAL[(r["kind"], r["key"])][0]
+    if r.get("kind") == "email" and "newsletter" in r.get("key", "").split("@")[0]:
+        return "Parish newsletter"
+    label = tidy_label(r.get("label") or "")
+    about = tidy_label(r.get("about") or "")
+    sentence = (r.get("context") or "").split(" | ", 1)[-1]
+    if label and about and _norm(about) not in _norm(label):
+        if _PERSON.fullmatch(label) and category_for(label, "") == "other":
+            return f"{about} — {label}"
+        return label
+    if label:
+        if _PERSON.fullmatch(label) and category_for(label, "") == "other":
+            why = (purpose_of(sentence) or purpose_of(r.get("context") or "")) if guess else ""
+            return f"{label} — {why}" if why else ""   # a bare first name says nothing about what to ring for
+        return label
+    if about:
+        return about
+    if not guess:
+        return ""
+    why = purpose_of(sentence)
+    if not why and r.get("kind") == "email" and re.search(r"parish|office|secretary|admin|presbytery|^pp\b|^pp\.",
+                                                         r.get("key", "").split("@")[0]):
+        why = "Parish office"
+    return why
+
+
+_NAME_STOP = {"parish", "parishes", "church", "saint", "union", "pastoral", "area", "cathedral", "and",
+              "family", "grouping", "holy", "sacred", "heart", "mary", "marys", "patricks", "josephs"}
+
+
+def _place_words(name: str) -> set[str]:
+    return {w for w in _norm(name).split() if len(w) >= 5 and w not in _NAME_STOP}
+
+
+def _not_other_parish(r: dict, own: str, names: list[str]) -> dict | None:
+    """A label that is just another parish's name ('Killenaule …' over a Thurles number) says nothing
+    true about the contact: say what it is from the notice, or leave the contact out."""
+    if (r["kind"], r["key"]) in VERIFIED_PUBLIC_CONTACTS:
+        return r
+    words = _norm(r.get("label") or "").split()
+    if not words or len(words) > 4 or category_for(r["label"], "") != "other":
+        return r
+    mine = _place_words(own)
+    if words[0] in mine or not any(words[0] in _place_words(n) for n in names if n != own):
+        return r
+    sentence = (r.get("context") or "").split(" | ", 1)[-1]
+    r = dict(r)
+    r["label"] = purpose_of(sentence)
+    if not r["label"]:
+        return None
+    r["category"] = category_for(r["label"], sentence)
+    return r
+
+
+def _digits_apart(a: str, b: str) -> int:
+    if len(a) != len(b):
+        return 99
+    return sum(x != y for x, y in zip(a, b))
+
+
+def _sentence_key(r: dict) -> str:
+    s = (r.get("context") or "").split(" | ", 1)[-1]
+    return _norm(re.sub(r"\S*\d\S*|\S+@\S+|(?:https?://|www\.)\S+", " ", s))
+
+
+def _edits(a: str, b: str) -> int:
+    """Levenshtein distance (short strings)."""
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def _email_twins(a: str, b: str) -> bool:
+    """Two readings of one address: a letter or two misread, or the front cut off at a line break."""
+    la, _, da = a.partition("@")
+    lb, _, db = b.partition("@")
+    if da != db:
+        return False
+    if la != lb and lb.endswith(la) and len(lb) - len(la) >= 2:
+        return True                                   # "gallagher@" is "malachy.gallagher@" cut short
+    return len(la) >= 6 and _edits(la, lb) <= 2
+
+
+def drop_misreads(rows: list[dict]) -> list[dict]:
+    """One number per notice: an OCR misread of a number (one digit off, or the same notice
+    with a different number in another week) is dropped in favour of the reading printed most."""
+    keep = list(rows)
+    rank = lambda r: (r.get("weeks", 1), r["last"])   # noqa: E731
+    changed = True
+    while changed:
+        changed = False
+        for a in keep:
+            for b in keep:
+                if a is b or a["kind"] != b["kind"]:
+                    continue
+                if a["kind"] == "email" and _email_twins(a["key"], b["key"]) and (
+                        rank(a) < rank(b) or b["key"].partition("@")[0].endswith(a["key"].partition("@")[0])):
+                    keep.remove(a)              # "parisho0niskeel@" beside "parishofiniskeel@": one address
+                    changed = True
+                    break
+                if set(a.get("issues_all", [])) & set(b.get("issues_all", [])):
+                    continue
+                same_notice = len(_sentence_key(a)) >= 12 and _sentence_key(a) == _sentence_key(b) \
+                    and a["kind"] == "phone"
+                near = a["kind"] == "phone" and _digits_apart(a["key"], b["key"]) <= 1
+                if (same_notice or near) and rank(a) < rank(b):
+                    keep.remove(a)
+                    changed = True
+                    break
+            if changed:
+                break
+    return keep
+
+
+def _host_of(r: dict) -> str:
+    if r["kind"] == "email":
+        return r["key"].rsplit("@", 1)[-1].removeprefix("www.")
+    if r["kind"] == "web":
+        return r["key"].split("/")[0]
+    return ""
+
+
+_SITE_OWNERS: dict[str, set] | None = None
+
+
+def site_owners() -> dict[str, set]:
+    """Parish website host -> {(diocese, key)} across every diocese (hosts used by 3+ parishes left out)."""
+    global _SITE_OWNERS
+    if _SITE_OWNERS is None:
+        owners: dict[str, set] = defaultdict(set)
+        for dio in DIOCESES:
+            path = ROOT / "parishes" / CONTACT_FILES.get(dio, f"{dio}_diocese_contacts.json")
+            try:
+                rows = json.loads(path.read_text(encoding="utf-8-sig"))
+            except (OSError, ValueError):
+                continue
+            for key, row in rows.items():
+                if not isinstance(row, dict):
+                    continue
+                for field in ("website", "website_alt"):
+                    url = str(row.get(field) or "")
+                    if re.match(r"https?://", url):
+                        h = _site_root(url)
+                        if h and not SKIP_HOSTS.search(h) and "diocese" not in h:
+                            owners[h].add((dio, key))
+        _SITE_OWNERS = {h: ks for h, ks in owners.items() if len(ks) <= 2}
+    return _SITE_OWNERS
+
+
+def others_site(r: dict, dio: str, keys: list[str]) -> bool:
+    """True when an email or link is on another parish's own website ('www.dunmanwayparish.org' under Killenaule)."""
+    h = _host_of(r)
+    owners = site_owners().get(h)
+    return bool(owners) and not any((dio, k) in owners for k in keys)
+
+
+# ---------------------------------------------------------------- St Vincent de Paul regional offices
+# Every parish gets SVP: its own conference if its newsletter prints one, else the
+# regional office. Official sources checked 12/12/2026.
+SVP_REGIONS = {
+    "north_west": ("North West Region", "Donegal, Leitrim & Sligo", "074 917 3933", "info.northwest@svp.ie",
+                   "https://svp.ie/what-we-do/local-offices/north-west-region.aspx"),
+    "mid_west": ("Mid West Region", "Clare, Limerick, Offaly & Tipperary", "061 317 327", "info.midwest@svp.ie",
+                 "https://www.svp.ie/stores/mid-west-region-clare-limerick-offaly-tipperary/"),
+    "north_east": ("North East & Midlands Region", "Cavan, Longford, Louth, Meath, Monaghan & Westmeath",
+                   "041 987 3331", "info.northeast@svp.ie",
+                   "https://svp.ie/what-we-do/local-offices/north-east-region.aspx"),
+    "north": ("North Region", "Antrim, Armagh, Derry, Down, Fermanagh & Tyrone", "028 9035 1561",
+              "info@svpni.co.uk", "https://www.svp.ie/northern-ireland/"),
+    "west": ("West Region", "Galway, Mayo & Roscommon", "091 563 233", "info.west@svp.ie",
+             "https://www.roscommoncoco.ie/en/Services/Community/Healthy-Roscommon/Keeping-Well/Local-Resources/"
+             "Local%20Services/SVP%20Assistance.pdf"),
+    "east": ("East Region", "Dublin, Kildare & Wicklow", "01 855 0022", "info.east@svp.ie",
+             "https://www.hse.ie/eng/services/list/4/mental-health-services/connecting-for-life/strategy-implementation/"
+             "local-action-plans/numbers-when-you-need-them-july-25.pdf"),
+    "south_east": ("South East Region", "Carlow, Kilkenny, Laois, Waterford & Wexford", "051 350 725",
+                   "info.southeast@svp.ie",
+                   "https://www.roscommoncoco.ie/en/Services/Community/Healthy-Roscommon/Keeping-Well/Local-Resources/"
+                   "Local%20Services/SVP%20Assistance.pdf"),
+    "south_west": ("South West Region", "Cork & Kerry", "021 427 0444", "info.southwest@svp.ie",
+                   "https://www.roscommoncoco.ie/en/Services/Community/Healthy-Roscommon/Keeping-Well/Local-Resources/"
+                   "Local%20Services/SVP%20Assistance.pdf"),
+}
+SVP_HELP_URL = "https://www.svp.ie/get-help/"
+# Counties each diocese covers -> SVP regions (largest part first).
+DIOCESE_SVP = {
+    "achonry": ["west", "north_west"], "ardagh": ["north_east", "north_west", "west", "mid_west"],
+    "armagh": ["north", "north_east"], "cashel_and_emly": ["mid_west"],
+    "clogher": ["north_east", "north", "north_west"], "clonfert": ["west", "mid_west"],
+    "cloyne": ["south_west"], "cork_and_ross": ["south_west"], "derry": ["north", "north_west"],
+    "down_and_connor": ["north"], "dromore": ["north"], "dublin": ["east"], "elphin": ["west", "north_west"],
+    "ferns": ["south_east", "east"], "galway": ["west", "mid_west"], "kerry": ["south_west"],
+    "kildare_and_leighlin": ["east", "south_east", "mid_west"], "killala": ["west", "north_west"],
+    "killaloe": ["mid_west", "south_east"], "kilmore": ["north_east", "north_west", "north"],
+    "limerick": ["mid_west"], "meath": ["north_east", "mid_west"], "ossory": ["south_east", "mid_west"],
+    "raphoe": ["north_west"], "tuam": ["west"], "waterford_and_lismore": ["south_east", "mid_west", "south_west"],
+}
+
+
+def svp_rows(region: str) -> list[dict]:
+    name, counties, phone, email, src = SVP_REGIONS[region]
+    label = f"St Vincent de Paul {name} ({counties})"
+    pk = phone_key(phone)
+    return [{"kind": "phone", "key": pk, "value": phone, "href": tel_href(pk), "label": label, "source": src,
+             "category": "svp", "official": "svp.ie"},
+            {"kind": "email", "key": email, "value": email, "href": "mailto:" + email, "label": label,
+             "source": src, "category": "svp", "official": "svp.ie"}]
+
+
+SVP_REGION_KEYS = {phone_key(v[2]) for v in SVP_REGIONS.values()} | {v[3] for v in SVP_REGIONS.values()}
+
+
+# ---------------------------------------------------------------- official parish office contacts
+OFFICE_PATH = ROOT / "parishes" / "parish_office_contacts.json"
+
+
+def load_office(path: Path | None = None) -> dict:
+    try:
+        return json.loads((path or OFFICE_PATH).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def build_model(data: dict, site: Path | None = None, office: dict | None = None) -> dict:
     """Decide which contacts are national, diocese-wide or parish-only. Each contact listed once.
 
     Old OCR pages sometimes filed a page under the wrong parish header, so:
     * a contact is diocese-wide only if several parishes printed it in the SAME
       week's file (a misfiled page moves text, it doesn't copy it);
     * a parish-only contact goes to the parish that printed it in the most weeks.
+
+    Regular contacts only (Frank 12/12/2026): event, appeal, ticket and project
+    contacts are left out; anything but core contacts (parish office, priests,
+    SVP, safeguarding, food banks, helplines, diocese) must be printed in two
+    different weeks; nothing unprinted for STALE_WEEKS weeks; another parish's
+    website or email is never filed under a parish; OCR misreads of the same
+    number are listed once. Each parish also gets its basic contacts: parish
+    office from its diocese page / website (``office``), Facebook, and St Vincent
+    de Paul (its own conference, else the regional office).
     """
-    model = {"national": [], "dioceses": {}}
+    model = {"national": [], "dioceses": {}, "svp_regions": list(SVP_REGIONS)}
+    office = load_office() if office is None else office
     latest = max((i for p in data["dioceses"].values() for c in p.values() for r in c.values() for i in r["issues"]),
                  default=date.today().isoformat())
-    recent = date.fromordinal(date.fromisoformat(latest).toordinal() - 35).isoformat()
     in_dioceses: dict[str, set] = defaultdict(set)
     for dio, parishes in data["dioceses"].items():
         for contacts in parishes.values():
@@ -746,84 +1185,197 @@ def build_model(data: dict, site: Path | None = None) -> dict:
             if r["kind"] == "phone":
                 r["value"] = VERIFIED_PHONE_DISPLAY[key]
                 r["href"] = tel_href(key)
+        known = KNOWN_NATIONAL.get((r["kind"], key))
+        if known:
+            r["label"], r["about"] = known[0], ""
+            r["value"] = known[1] or r["value"]
         r["category"] = category_for((r.get("label") or "") + " " + (r.get("about") or ""), r.get("context", ""))
         return r
+
+    def weeks_before(ref: str, n: int) -> str:
+        return date.fromordinal(date.fromisoformat(ref).toordinal() - 7 * n).isoformat()
+
+    def regular(r, verified, printed_cat, ref) -> bool:
+        """printed_cat: category of the name printed beside the number (not the section heading).
+        ref: the newest newsletter read for the parish (or diocese) the contact is listed under."""
+        if verified:
+            return True
+        if is_temporary(r, printed_cat):
+            return False
+        lasting = {printed_cat, r["category"]} & {"safeguarding", "helplines", "svp", "food"}
+        if r["last"] <= weeks_before(ref, STALE_WEEKS if lasting else STALE_WEEKS_OTHER):
+            return False                                  # not printed for weeks: likely out of date
+        core = printed_cat in CORE_CATEGORIES or category_for(r["label"], "") in CORE_CATEGORIES
+        if r["kind"] == "web" or not core:
+            return r["weeks"] >= REGULAR_WEEKS
+        return True
 
     nat_rows: dict[str, list] = defaultdict(list)
     for dio in DIOCESES:
         parishes = data["dioceses"].get(dio, {})
         idx = _parish_index(dio)
         canon = _canonical_names(parishes, idx)
-        # key -> parish -> rows ; key -> file -> parishes
         by_key: dict[str, dict[str, list]] = defaultdict(lambda: defaultdict(list))
         per_file: dict[str, dict[str, set]] = defaultdict(lambda: defaultdict(set))
+        dio_latest = ""
+        parish_latest: dict[str, str] = defaultdict(str)
         for name, contacts in parishes.items():
             cname = canon[name]
             for key, row in contacts.items():
                 by_key[key][cname].append(row)
                 for iss in row["issues"]:
                     per_file[key][iss].add(cname)
+                    dio_latest = max(dio_latest, iss)
+                    parish_latest[cname] = max(parish_latest[cname], iss)
         dio_rows, parish_rows = {}, defaultdict(dict)
-        for key, owners in by_key.items():
-            rows = [r for rs in owners.values() for r in rs]
+        def make_row(rows, key, ref, guess=True):
+            """One listing from every sighting of a contact, or None if it isn't a regular, named contact."""
             best = newest(rows)
-            together = max((len(ps) for ps in per_file[key].values()), default=1)
-            weeks = {week_of(i) for r in rows for i in r["issues"]}
-            if (best["kind"], key) not in VERIFIED_PUBLIC_CONTACTS and not any(
-                (x.get("label") or x.get("about")) for x in rows
-            ):
-                continue                                  # no name, no topic: can't say what it's for
-            if (best["kind"], key) not in VERIFIED_PUBLIC_CONTACTS and not best.get("label") and not best.get("about"):
-                best = max((x for x in rows if x.get("label") or x.get("about")), key=lambda x: x["last"])
+            verified = (best["kind"], key) in VERIFIED_PUBLIC_CONTACTS or (best["kind"], key) in KNOWN_NATIONAL
+            if not verified and CROPPED_EMAIL.fullmatch(key):
+                return None                               # "parish@gmail.com": the front of the address was cut off
+            if not verified and not any(display_label(finish(x, key), guess) for x in rows):
+                return None                               # can't say what it's for
+            if not verified and not display_label(finish(best, key), guess):
+                best = max((x for x in rows if display_label(finish(x, key), guess)), key=lambda x: x["last"])
             r = finish(best, key)
-            r["weeks"] = len(weeks)
+            printed_cat = category_for(f'{r.get("label") or ""} {r.get("about") or ""}', "")
+            r["label"] = display_label(r, guess)
+            r["about"] = ""
+            if not verified:            # what the name and its own sentence say, not the heading above
+                r["category"] = category_for(r["label"], (r.get("context") or "").split(" | ", 1)[-1])
+            r["weeks"] = len({week_of(i) for x in rows for i in x["issues"]})
             r["first"] = min(x["first"] for x in rows)
-            if len(in_dioceses[key]) >= 3:
-                r["count"] = len(owners)
-                nat_rows[key].append(r)
-                continue
-            wide_words = DIOCESE_WORDS.search(r.get("label", "") + " " + r.get("context", ""))
-            if together >= 3 or (together >= 2 and wide_words):
-                r["count"] = together
-                dio_rows[key] = r
-                continue
-            # one-off, unnamed odds and ends from the archive are mostly noise
-            if r["category"] == "other" and len(weeks) < 2 and r["last"] < recent:
-                continue
-            owner = max(owners, key=lambda p: (len({week_of(i) for x in owners[p] for i in x["issues"]}),
-                                               max(x["last"] for x in owners[p])))
-            parish_rows[owner][key] = r
-        # parish header links from the contacts files; drop newsletter rows repeating them
+            r["last"] = max(x["last"] for x in rows)
+            r["issues_all"] = sorted({i for x in rows for i in x["issues"]})
+            return r if regular(r, verified, printed_cat, ref) else None
+
+        hosts = site_owners()
+        for key, owners in by_key.items():
+            if key in SVP_REGION_KEYS:
+                continue                                  # the SVP regional office is listed for every parish
+            rows = [r for rs in owners.values() for r in rs]
+            together = max((len(ps) for ps in per_file[key].values()), default=1)
+            if len(in_dioceses[key]) >= 3 or together >= 2:
+                national = len(in_dioceses[key]) >= 3
+                r = make_row(rows, key, latest if national else dio_latest, guess=not national)
+                if r is None:
+                    continue
+                if len(in_dioceses[key]) >= 3:
+                    if (r["kind"], key) not in VERIFIED_PUBLIC_CONTACTS and (r["kind"], key) not in KNOWN_NATIONAL and (
+                            r["kind"] == "web" or r["category"] not in NATIONAL_CATEGORIES):
+                        continue                  # national list: helplines and services only, named by the provider
+                    r["count"] = len(owners)
+                    nat_rows[key].append(r)
+                    continue
+                wide_words = DIOCESE_WORDS.search(r.get("label", "") + " " + r.get("context", ""))
+                if together >= 3 or wide_words:
+                    r["count"] = together
+                    dio_rows[key] = r
+                    continue
+            # one parish's contact: an address on a parish's own website is that parish's;
+            # otherwise the parish that printed it in the most weeks (a misfiled page is a one-off)
+            site_owner = [p for p in owners if any((dio, k) in hosts.get(_host_of({"kind": rows[0]["kind"], "key": key}), ())
+                                                   for k in (idx.get(_norm(p)) or {}).get("keys", []))]
+            owner = site_owner[0] if site_owner else max(
+                owners, key=lambda p: (len({week_of(i) for x in owners[p] for i in x["issues"]}),
+                                       max(x["last"] for x in owners[p])))
+            r = make_row(owners[owner], key, parish_latest.get(owner) or dio_latest)
+            if r is not None and r["category"] != "other":   # a parish lists what it is for, or not at all
+                parish_rows[owner][key] = r
+        # official parish office contacts (diocese page / parish website), keyed by parish key
+        off_by_key = (office.get("dioceses") or {}).get(dio) or {}
+        regions = DIOCESE_SVP.get(dio, [])
         names = set(parish_rows) | {e["name"] for e in idx.values()}
+        all_names = sorted(names)
         plist = []
         for name in sorted(names, key=_norm):
             ent = idx.get(_norm(name), {"name": name, "keys": [], "links": []})
             links, seen = [], set()
-            for label, url in ent["links"]:
+            facebook = [u for lab, u in ent["links"] if lab == "Facebook"]
+            for key in ent["keys"]:
+                facebook += (off_by_key.get(key) or {}).get("facebook") or []
+            have_fb = False
+            for label, url in ent["links"] + [("Facebook", u) for u in facebook]:
                 k = _link_key(url)
-                if k not in seen:
-                    seen.add(k)
-                    links.append((label, url))
+                if k in seen or (label == "Facebook" and have_fb):
+                    continue
+                seen.add(k)
+                have_fb = have_fb or label == "Facebook"
+                links.append((label, url))
             page = None
             for pkey in ent["keys"]:
                 rel = f"parishes/{dio}/{pkey}.html"
                 if site is None or (site / rel).exists():
                     page = "/" + rel
                     break
-            link_keys = {_link_key(u) for _, u in links}
-            contacts = [r for r in parish_rows.get(name, {}).values()
-                        if not (r["kind"] == "web" and _link_key(r["href"]) in link_keys)]
-            if not contacts and not links and not page:
+            news = list(parish_rows.get(name, {}).values())
+            if not have_fb:             # the parish Facebook page its newsletter prints goes with its links
+                fb = next((r for r in news if r["kind"] == "web" and r["key"].startswith("facebook.com/")), None)
+                if fb:
+                    links.append(("Facebook", fb["href"]))
+            link_roots = {_site_root(u) for lab, u in links if lab != "Facebook"} | \
+                         {_link_key(u) for lab, u in links if lab == "Facebook"}
+            contacts = [r for r in news
+                        if not (r["kind"] == "web" and (_site_root(r["href"]) in link_roots
+                                                        or _link_key(r["href"]) in link_roots))
+                        and not others_site(r, dio, ent["keys"])]
+            contacts = [r for r in (_not_other_parish(r, name, all_names) for r in contacts) if r]
+            contacts = drop_misreads(contacts)
+            news_keys = {r["key"] for r in contacts}
+            official, off_sources, checked = [], [], ""
+            for key in ent["keys"]:
+                row = off_by_key.get(key) or {}
+                checked = max(checked, row.get("checked") or "")
+                for c in row.get("contacts") or []:
+                    if c["key"] in news_keys or c["key"] in {o["key"] for o in official} \
+                            or c["key"] in SVP_REGION_KEYS:
+                        continue
+                    o = dict(c)
+                    o["label"] = tidy_label(c.get("label") or "") or "Parish office"
+                    o["category"] = "office"
+                    o["checked"] = row.get("checked") or ""
+                    o["official"] = "diocese website" if _site_root(c.get("source") or "") in DIOCESE_HOSTS.get(dio, ()) \
+                        else "parish website"
+                    official.append(o)
+            local_svp = any(r["category"] == "svp" for r in contacts)
+            if not contacts and not links and not page and not official:
                 continue
-            plist.append({"name": name, "page": page, "links": links, "contacts": contacts})
-        model["dioceses"][dio] = {"slug": DIOCESES[dio][0], "name": DIOCESES[dio][1],
-                                  "wide": list(dio_rows.values()), "parishes": plist}
+            plist.append({"name": name, "page": page, "links": links, "contacts": contacts,
+                          "official": official, "checked": checked,
+                          "svp": [] if local_svp else (svp_rows(regions[0]) if len(regions) == 1 else []),
+                          "svp_local": local_svp,
+                          "latest": max((r["last"] for r in contacts), default="")})
+        model["dioceses"][dio] = {"slug": DIOCESES[dio][0], "name": DIOCESES[dio][1], "latest": dio_latest,
+                                  "wide": list(dio_rows.values()), "parishes": plist, "regions": regions}
     for key, rows in nat_rows.items():
         r = dict(newest(rows))
         r["count"] = sum(x["count"] for x in rows)
         r["dioceses"] = len(in_dioceses[key])
         model["national"].append(r)
     return model
+
+
+def _diocese_hosts() -> dict[str, set]:
+    """Host(s) of each diocese's own website, from its parishes' diocese cards."""
+    out: dict[str, set] = defaultdict(set)
+    for dio in DIOCESES:
+        path = ROOT / "parishes" / CONTACT_FILES.get(dio, f"{dio}_diocese_contacts.json")
+        try:
+            rows = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            continue
+        for row in rows.values():
+            if isinstance(row, dict):
+                for field in ("diocese_card", "website"):
+                    url = str(row.get(field) or "")
+                    h = _site_root(url) if re.match(r"https?://", url) else ""
+                    if h and (field == "diocese_card" or "diocese" in h):
+                        out[dio].add(h)
+    return out
+
+
+DIOCESE_HOSTS = _diocese_hosts()
 
 
 # ---------------------------------------------------------------- HTML
@@ -849,74 +1401,72 @@ def _a(href: str, text: str, cls: str = "") -> str:
 ICON = {"phone": "☎", "email": "✉", "web": "🔗"}
 
 
-def _group_rows(rows: list[dict]) -> list[tuple[str, list[dict], str]]:
-    """Merge contacts with the same label into one line: (label, contacts, last seen)."""
+def _group_rows(rows: list[dict], by_notice: bool = False) -> list[tuple[str, list[dict], str]]:
+    """One line per name: (label, contacts, last printed). Phone, then email, then web.
+
+    by_notice: diocese-wide and national lists, where the same name ("Parochial House")
+    printed by different parishes is not the same contact — only one notice's
+    numbers share a line."""
     groups: dict[str, list[dict]] = {}
     order = []
     for r in rows:
         lab = r.get("label") or ""
-        sentence = (r.get("context") or "").split(" | ", 1)[-1]
-        listing = len(re.sub(r"[^A-Za-zÀ-ÿ]", "", sentence.replace(r["value"], "").replace(lab, ""))) < 25
-        # merge only plain listing lines ("Parish Office 074…", "Email …"); notices keep their own row
-        k = (_norm(lab) + "|" + _norm(r.get("about") or "")) if lab and listing else f"__{r['key']}"
+        k = _norm(lab) or f"__{r['key']}"
+        if by_notice and k and not r.get("official"):
+            k += "|" + (_sentence_key(r) or r["key"])
         if k not in groups:
             groups[k] = []
             order.append(k)
         groups[k].append(r)
     out = []
     for k in order:
-        g = sorted(groups[k], key=lambda r: ("phone", "email", "web").index(r["kind"]))
+        g = sorted(groups[k], key=lambda r: (("phone", "email", "web").index(r["kind"]), r["key"]))
         label = max((r.get("label") or "" for r in g), key=len)
-        out.append((label, g, max(r["last"] for r in g)))
+        out.append((label, g, max(r.get("last") or "" for r in g)))
     out.sort(key=lambda t: (_norm(t[0]) == "", _norm(t[0])))
     return out
 
 
-def _rows_html(rows: list[dict], show_count: str = "") -> str:
+def _source(g: list[dict], page: str | None, show_count: str) -> str:
+    """One short proof line: where the contact was printed and when."""
+    if any(r.get("official") for r in g):
+        r = next(r for r in g if r.get("official"))
+        text = "svp.ie" if r["official"] == "svp.ie" else r["official"]
+        when = f" · checked {uk(r['checked'])}" if r.get("checked") else ""
+        return f"Source: {_a(r['source'], text) if r.get('source') else esc(text)}{when}"
+    sources = sorted({r["provider_source"] for r in g if r.get("provider_source")})
+    last = max(r.get("last") or "" for r in g)
+    proof = " · " + _a(sources[0], "Official source") if sources else ""
+    if show_count:
+        n = max(r.get("count", 0) for r in g)
+        where = f"{n} {show_count}" if n else "parish newsletters"
+        return f"Source: {esc(where)} · last printed {uk(last)}{proof}"
+    paper = _a(page, "newsletter") if page else "newsletter"
+    return f"Source: {paper} · last printed {uk(last)}{proof}"
+
+
+def _rows_html(rows: list[dict], show_count: str = "", page: str | None = None) -> str:
     parts = []
-    for label, g, last in _group_rows(rows):
+    for label, g, last in _group_rows(rows, by_notice=bool(show_count)):
         links = " ".join(f'<span class="c-{r["kind"]}"><span aria-hidden="true">{ICON[r["kind"]]}</span> '
                          f'{_a(r["href"], r["value"])}</span>' for r in g)
-        extra = []
-        if show_count:
-            n = max(r.get("count", 0) for r in g)
-            if n:
-                extra.append(f"printed by {n} {show_count}")
-        also = sorted({p for r in g for p in r.get("also", [])})
-        if also:
-            extra.append("also printed by " + ", ".join(also))
-        extra.append(f"last printed {uk(last)}")
-        about = max((r.get("about") or "" for r in g), key=len)
-        snippet = ""
-        ctx = max((r.get("context") or "" for r in g), key=len)
-        line = ctx.split(" | ", 1)[-1]
-        rest = line
-        for r in g:
-            rest = rest.replace(r["value"], "")
-        for word in (label, about):
-            rest = re.sub(re.escape(word), "", rest, flags=re.I) if word else rest
-        if len(re.sub(r"[^A-Za-zÀ-ÿ]", "", rest)) >= 12:   # the sentence says more than the name
-            snippet = line if len(line) <= 200 else line[:197].rsplit(" ", 1)[0] + "…"
-        if not label and not snippet:
-            snippet = line
         lab = f'<span class="c-label">{esc(label)}</span>' if label else ""
-        ab = f'<span class="c-about">About: {esc(about)}</span>' if about else ""
-        snip = f'<q>{esc(snippet)}</q>' if snippet else ""
-        sources = sorted({r["provider_source"] for r in g if r.get("provider_source")})
-        proof = " " + " ".join(_a(u, "Official source") for u in sources) if sources else ""
-        parts.append(f'<li>{lab}<span class="c-links">{links}</span>{ab}{snip}<small>{esc(" · ".join(extra))}{proof}</small></li>')
+        parts.append(f'<li>{lab}<span class="c-links">{links}</span>'
+                     f'<small>{_source(g, page, show_count)}</small></li>')
     return "<ul class=\"c-list\">" + "".join(parts) + "</ul>"
 
 
-def _by_category(rows: list[dict], show_count: str = "", level: int = 3, collapse_other: bool = True) -> str:
+def _by_category(rows: list[dict], show_count: str = "", level: int = 3, collapse_other: bool = True,
+                 page: str | None = None, skip: tuple = ()) -> str:
     cats = defaultdict(list)
     for r in rows:
-        cats[r["category"]].append(r)
+        if r["category"] not in skip:
+            cats[r["category"]].append(r)
     out = []
     for c in CATEGORY_ORDER:
         if not cats.get(c):
             continue
-        body = _rows_html(cats[c], show_count)
+        body = _rows_html(cats[c], show_count, page)
         head = CATEGORY_HEAD[c]
         if c == "other" and collapse_other:
             out.append(f'<details class="c-other"><summary>{esc(head)} ({len(_group_rows(cats[c]))})</summary>{body}</details>')
@@ -947,10 +1497,17 @@ section.box>h2 a{color:inherit;text-decoration:none}
 .c-list li{padding:6px 0;border-bottom:1px dashed #e8eeed;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .c-list li:last-child{border-bottom:0}
 .c-label{font-weight:600;min-width:12em;flex:1 1 14em}
-.c-none{font-weight:400;color:#7a8785;font-style:italic}
+.c-none{font-weight:400;color:#7a8785;font-size:.9rem;margin:2px 0 4px}
+.p-status{margin:2px 0 6px;font-size:.85rem;font-weight:600}
+.p-status.ok{color:#1f6b3a}
+.p-status.basic{color:#8a6d1e}
+section.box.basic{background:#fbfbf8}
+.toc a.toc-basic{color:#7a8785;border-style:dashed}
+.c-more{margin-top:4px}
 .c-links{display:flex;flex-wrap:wrap;gap:2px 14px;flex:2 1 18em}
 .c-links span{white-space:nowrap}
-.c-list small{flex-basis:100%;color:#7a8785;font-size:.78rem}
+.c-list small{flex-basis:100%;color:#7a8785;font-size:.76rem}
+.c-list small a{color:#5d7a78}
 .c-about{flex-basis:100%;color:#14524f;font-size:.88rem;font-weight:600}
 .c-list q{flex-basis:100%;color:#4b5b59;font-size:.86rem;quotes:"“" "”"}
 details.c-other{margin:12px 0 0}
@@ -1002,44 +1559,79 @@ def _page(title: str, desc: str, body: str, canonical: str) -> str:
     )
 
 
-NOTE = ("These contacts were printed in parish newsletters and read from them automatically, "
-        "so a number may be out of date or misread. Each one shows when it was last printed. "
-        "Please check with the parish before relying on it.")
+NOTE = ("Regular contacts printed in parish newsletters, plus each parish office from its diocese page or website. "
+        "Contacts for one-off events, appeals and ticket sales are left out. Numbers can change, so each one shows "
+        "where it came from and when.")
+BASIC_CATS = ("office", "svp")
+
+
+def _basic_html(p: dict, d: dict) -> str:
+    """Parish office, St Vincent de Paul and Facebook — shown for every parish, newsletter or not."""
+    office_rows = [r for r in p["contacts"] if r["category"] == "office"] + p["official"]
+    svp_rows_ = [r for r in p["contacts"] if r["category"] == "svp"] + p["svp"]
+    parts = ['<h3 class="c-cat">Parish office</h3>']
+    if office_rows:
+        parts.append(_rows_html(office_rows, page=p["page"]))
+    else:
+        card = next((u for lab, u in p["links"] if lab == "Diocese page"), "")
+        where = f" — see its {_a(card, 'diocese page')}" if card else ""
+        parts.append(f'<p class="c-none">No parish office number found yet{where}.</p>')
+    parts.append('<h3 class="c-cat">St Vincent de Paul</h3>')
+    if svp_rows_:
+        parts.append(_rows_html(svp_rows_, page=p["page"]))
+    else:
+        parts.append('<p class="c-none">Ask your nearest SVP regional office — '
+                     '<a href="#svp-offices">see the SVP offices for this diocese</a> or '
+                     + _a(SVP_HELP_URL, "ask for help online") + ".</p>")
+    return "".join(parts)
+
+
+def _status(p: dict) -> str:
+    if p["contacts"]:
+        return (f'<p class="p-status ok">Newsletter contacts · last printed {uk(p["latest"])}</p>')
+    if p["page"]:
+        return '<p class="p-status basic">Newsletter read — no regular contacts printed in it. Basic contacts only.</p>'
+    return '<p class="p-status basic">No newsletter read yet — basic contacts only.</p>'
 
 
 def render_diocese(d: dict, today: str) -> str:
     wide = d["wide"]
     parishes = d["parishes"]
-    toc = "".join(f'<li><a href="#{esc(_slug(p["name"]))}">{esc(p["name"])}</a></li>' for p in parishes)
+    with_news = sum(1 for p in parishes if p["contacts"])
+    toc = "".join(f'<li><a href="#{esc(_slug(p["name"]))}"{"" if p["contacts"] else " class=toc-basic"}>'
+                  f'{esc(p["name"])}</a></li>' for p in parishes)
     parts = [
         '<header class="top">',
         f'<a href="/directory/">&larr; All dioceses</a>',
         f'<h1>{esc(d["name"])} contacts directory</h1>',
         f'<p class="lead">Parish offices, priests, St Vincent de Paul, food banks, clubs and groups across the '
-        f'Diocese of {esc(d["name"])} — taken from the parish newsletters. Each contact is listed once: '
-        f'numbers used by several parishes are under “Diocese-wide”.</p>',
+        f'Diocese of {esc(d["name"])}. Each contact is listed once: numbers used by several parishes are under '
+        f'“Diocese-wide”.</p>',
         f'<p class="lead"><a href="/dioceses/{d["slug"]}/" target="_blank" rel="noopener">This week’s {esc(d["name"])} newsletters</a> · '
-        '<a href="/directory/#national">National helplines</a></p>',
+        '<a href="/directory/#national" target="_blank" rel="noopener">National helplines</a></p>',
         f'<p class="note">{esc(NOTE)}</p>',
+        f'<p class="lead"><b>{len(parishes)} parishes:</b> {with_news} with contacts from their newsletters, '
+        f'{len(parishes) - with_news} with basic contacts only (shown in grey below).</p>',
         '<div class="find"><label for="c-find"><b>Search this directory</b></label><br>'
         '<input id="c-find" type="search" placeholder="Parish, group or name — e.g. Vincent, bingo, Men’s Shed" autocomplete="off"></div>',
         f'<ul class="toc"><li><a href="#diocese-wide"><b>Diocese-wide</b></a></li>{toc}</ul>',
         "</header>",
     ]
-    if wide:
-        parts.append('<section class="box" id="diocese-wide"><h2>Diocese-wide</h2>'
-                     '<p class="lead">Printed by several parishes in the diocese.</p>'
-                     + _by_category(wide, "parishes") + "</section>")
-    else:
-        parts.append('<section class="box" id="diocese-wide"><h2>Diocese-wide</h2>'
-                     '<p class="lead">No contact has been printed by several parishes yet.</p></section>')
+    svp = [r for reg in d.get("regions", []) for r in svp_rows(reg)]
+    wide_html = _by_category(wide, "parish newsletters") if wide else \
+        '<p class="c-none">No contact has been printed by several parishes yet.</p>'
+    svp_html = ('<h3 class="c-cat" id="svp-offices">St Vincent de Paul regional offices</h3>'
+                + _rows_html(svp) + '<p class="c-none">Or ' + _a(SVP_HELP_URL, "ask SVP for help online") + ".</p>"
+                if svp else "")
+    parts.append('<section class="box" id="diocese-wide"><h2>Diocese-wide</h2>' + svp_html + wide_html + "</section>")
     for p in parishes:
         links = [_a(p["page"], "This week’s newsletter")] if p["page"] else []
         links += [_a(u, lab) for lab, u in p["links"]]
-        body = _by_category(p["contacts"]) if p["contacts"] else \
-            '<p class="lead"><small>No phone numbers or emails found in its newsletters yet.</small></p>'
-        parts.append(f'<section class="box" id="{esc(_slug(p["name"]))}"><h2>{esc(p["name"])}</h2>'
-                     f'<div class="p-links">{" · ".join(links)}</div>{body}</section>')
+        more = _by_category(p["contacts"], page=p["page"], skip=BASIC_CATS)
+        more = f'<div class="c-more">{more}</div>' if more else ""
+        cls = "box" if p["contacts"] else "box basic"
+        parts.append(f'<section class="{cls}" id="{esc(_slug(p["name"]))}"><h2>{esc(p["name"])}</h2>'
+                     f'{_status(p)}<div class="p-links">{" · ".join(links)}</div>{_basic_html(p, d)}{more}</section>')
     parts.append(f'<p><small>Updated {uk(today)}. Wrong or missing? Email '
                  '<a href="mailto:bulletins@parishpress.ie">bulletins@parishpress.ie</a>.</small></p>')
     return _page(f"{d['name']} parish contacts directory",
@@ -1050,24 +1642,28 @@ def render_diocese(d: dict, today: str) -> str:
 def render_index(model: dict, today: str) -> str:
     cards = []
     for dio, d in model["dioceses"].items():
-        n = sum(len(_group_rows(p["contacts"])) for p in d["parishes"]) + len(_group_rows(d["wide"]))
-        cards.append(f'<li><a href="/directory/{d["slug"]}/"><b>{esc(d["name"])}</b>'
+        n = sum(len(_group_rows(p["contacts"] + p["official"])) for p in d["parishes"]) + len(_group_rows(d["wide"]))
+        cards.append(f'<li><a href="/directory/{d["slug"]}/" target="_blank" rel="noopener"><b>{esc(d["name"])}</b>'
                      f'<small>{len(d["parishes"])} parishes · {n} contacts</small></a></li>')
     nat = model["national"]
     parts = [
         '<header class="top">',
         '<h1>Parish contacts directory</h1>',
-        '<p class="lead">Phone numbers, emails and websites printed in parish newsletters across Ireland — '
-        'parish offices, priests, St Vincent de Paul, food banks, Men’s Sheds, bingo, bowls, choirs, '
-        'support groups and more. Pick a diocese.</p>',
+        '<p class="lead">Parish offices, priests, St Vincent de Paul, food banks, Men’s Sheds, bingo, bowls, choirs, '
+        'support groups and more, for every parish in Ireland. Pick a diocese.</p>',
         f'<p class="note">{esc(NOTE)}</p>',
         "</header>",
         f'<ul class="dio-grid">{"".join(cards)}</ul>',
     ]
+    svp = [r for reg in model.get("svp_regions", []) for r in svp_rows(reg)]
+    if svp:
+        parts.append('<section class="box" id="svp"><h2>St Vincent de Paul regional offices</h2>'
+                     + _rows_html(svp) + '<p class="c-none">Or ' + _a(SVP_HELP_URL, "ask SVP for help online")
+                     + ".</p></section>")
     if nat:
         parts.append('<section class="box" id="national"><h2>National helplines & services</h2>'
                      '<p class="lead">Printed by parishes in three or more dioceses, so listed here once.</p>'
-                     + _by_category(nat, "parishes") + "</section>")
+                     + _by_category(nat, "parish newsletters") + "</section>")
     parts.append(f'<p><small>Updated {uk(today)}.</small></p>')
     return _page("Parish contacts directory",
                  "Phone numbers, emails and websites for parishes, St Vincent de Paul, food banks, clubs and "
