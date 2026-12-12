@@ -1,0 +1,84 @@
+"""Parish office contacts from diocese pages and parish websites (Frank 12/12/2026)."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import find_parish_office_contacts as f  # noqa: E402
+
+CARD = """<html><header><a href="tel:0504 21512">050 421 512</a></header>
+<nav><a href="https://www.facebook.com/cashelemly">Facebook</a></nav>
+<main><h2>Parish of {name}</h2>
+<p>Very Rev. James O'Donnell PP<br>Tel: {tel}<br>M: 086 818 47 87<br>
+Email: <a href="mailto:{email}">{email}</a></p>
+<h3>Schools</h3><p>Ballinure NS, T: 052 9156807</p><p>Fax: 052 9100000</p>
+<a href="https://www.facebook.com/{fb}/">Our Facebook</a>
+<a href="https://www.facebook.com/sharer.php?u=x">Share</a></main>
+<footer>Archbishop's House, Thurles. Tel: 0504 21512 Email: office@cashel-emly.ie
+<a href="https://www.facebook.com/cashelemly">Facebook</a></footer></html>"""
+
+
+def _card(name, tel, email, fb):
+    return CARD.format(name=name, tel=tel, email=email, fb=fb)
+
+
+def test_card_contacts_without_header_footer_school_or_fax():
+    got = f.contacts_on_page(_card("Killenaule", "052 9156244", "jimmy@gmail.com", "KillenauleParish"),
+                             "https://cashel-emly.ie/parish/killenaule-moyglass/", skip_furniture=True)
+    keys = {c["key"]: c["label"] for c in got["contacts"]}
+    assert keys.keys() == {"+353529156244", "+353868184787", "jimmy@gmail.com"}
+    assert keys["+353529156244"] == "Very Rev. James O'Donnell PP"
+    assert got["facebook"] == ["https://www.facebook.com/KillenauleParish"]
+
+
+def test_furniture_and_other_parishes_addresses_are_dropped():
+    rows = {"cashel_and_emly": {
+        "a": {"display_name": "A", "diocese_card": "https://cashel-emly.ie/parish/a/"},
+        "b": {"display_name": "B", "diocese_card": "https://cashel-emly.ie/parish/b/"},
+        "c": {"display_name": "C", "diocese_card": "https://cashel-emly.ie/parish/c/"},
+        "thurles": {"display_name": "Thurles", "website": "http://www.thurlesparish.ie/"},
+    }}
+    shared = "Diocesan Safeguarding 0504 999999"
+    results = []
+    for key, tel in (("a", "062 511111"), ("b", "062 522222"), ("c", "062 533333")):
+        page = _card(key, tel, "parishcentre@thurlesparish.ie" if key == "a" else f"{key}parish@gmail.com", key)
+        page = page.replace("<h3>Schools</h3>", f"<p>{shared}</p>")
+        url = f"https://cashel-emly.ie/parish/{key}/"
+        job = {"diocese": "cashel_and_emly", "key": key, "name": key, "cards": [url], "sites": []}
+        results.append({"job": job, "pages": [("card", url, f.contacts_on_page(page, url, True))], "errors": []})
+    out = f.combine(results, rows, "2026-12-12")["cashel_and_emly"]
+    a = {c["key"] for c in out["a"]["contacts"]}
+    assert "+35362511111" in a                            # parish A's own office number
+    assert "+353504999999" not in a                       # on all three cards: diocese furniture
+    assert "+353868184787" not in a                       # the same mobile printed on every card: furniture
+    assert "parishcentre@thurlesparish.ie" not in a       # Thurles's own address, not parish A's
+    assert {c["key"] for c in out["b"]["contacts"]} >= {"bparish@gmail.com"}
+    assert out["a"]["facebook"] == ["https://www.facebook.com/a"]
+    assert out["a"]["checked"] == "2026-12-12"
+
+
+def test_plan_reads_own_cards_and_own_sites_only():
+    rows = {"tuam": {
+        "x": {"display_name": "X", "diocese_card": "https://tuamarchdiocese.org/parish-details/?page=p&parishID"},
+        "y": {"display_name": "Y", "diocese_card": "https://tuamarchdiocese.org/parish-details/?page=p&parishID",
+              "website": "https://www.yparish.ie/newsletter/"},
+    }}
+    jobs = {j["key"]: j for j in f.plan(rows)}
+    assert "x" not in jobs                                # a list page shared by every parish is not read
+    assert jobs["y"]["sites"] == ["https://www.yparish.ie/newsletter/"] and jobs["y"]["cards"] == []
+
+
+def test_email_label_is_not_the_number_before_it():
+    got = f.contacts_on_page("<p>Tel: 0504 22505 E-mail office: jim@gmail.com</p>", "https://x.ie/", False)
+    email = next(c for c in got["contacts"] if c["kind"] == "email")
+    assert "0504" not in email["label"]
+
+
+def test_contact_pages_found_on_own_site():
+    anchors = [("https://www.yparish.ie/contact-us/", "Contact"), ("https://other.ie/contact", "Contact"),
+               ("https://www.yparish.ie/news/", "News"), ("https://www.yparish.ie/parish-office", "Office")]
+    assert f.contact_pages(anchors, "https://www.yparish.ie/") == [
+        "https://www.yparish.ie/contact-us/", "https://www.yparish.ie/parish-office"]

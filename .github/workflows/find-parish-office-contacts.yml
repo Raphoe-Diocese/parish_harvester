@@ -1,0 +1,72 @@
+name: Find parish office contacts
+
+# Frank 12/12/2026: every parish in /directory/ should show at least its parish
+# office, Facebook page and St Vincent de Paul, even when its newsletter gives
+# no contacts. Reads each parish's diocese page and own website and saves
+# parishes/parish_office_contacts.json (see scripts/find_parish_office_contacts.py).
+# The Pages deploy builds /directory/ from it.
+on:
+  schedule:
+    - cron: '23 3 * * 2'   # Tuesday early morning, quiet hours for parish sites
+  push:
+    paths:
+      - '.github/find-office-contacts-now.txt'
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Minutes to spend reading parish pages
+        default: '40'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: find-parish-office-contacts-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Read diocese pages and parish websites
+        env:
+          MINUTES: ${{ inputs.minutes || '40' }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$MINUTES" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+            echo "::error::Minutes must be a non-negative number."
+            exit 1
+          fi
+          python -u scripts/find_parish_office_contacts.py --minutes "$MINUTES" 2>&1 | tee office-contacts.log
+
+      - name: Commit parish office contacts
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp parishes/parish_office_contacts.json /tmp/parish_office_contacts.json
+          for attempt in 1 2 3 4; do
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/$BRANCH"
+            cp /tmp/parish_office_contacts.json parishes/parish_office_contacts.json
+            git add parishes/parish_office_contacts.json
+            if git diff --cached --quiet; then echo "No change."; exit 0; fi
+            git commit -m "Parish office contacts: $(python -c "import json;d=json.load(open('parishes/parish_office_contacts.json'));print(sum(1 for x in d['dioceses'].values() for v in x.values() if v['contacts']))") parishes with a phone or email"
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+      - name: Summary
+        if: always()
+        run: |
+          { echo "### Parish office contacts"; echo '```'; tail -n 32 office-contacts.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
