@@ -425,6 +425,8 @@ workflows, leaving sign-ins and approvals to Frank.
 
 - Frank: "rerun the harvester but don't put up new newsletters". harvest.yml has no fetch-without-publish mode (a run commits and deploys whatever it finds, which mid-week can include early 13/12 issues), so instead ran `harvester.site_builder.run` on the existing `Bulletins/report.json` (target 06/12): diocese pages + home cards only, nothing fetched, no newsletter files or weeks changed. Dublin now 81 of 190 (4 same-diocese duplicate copies gone), Clogher's duplicate "Roslea (St Tierney's & St Mary's)" gone.
 - Fixed while checking it: `_parish_links_with_harvest` matched recipe keys by "first substring", so Ballyforan took Oran's key and **Oran vanished from the Elphin list**. Now exact key first, then longest. Test in `tests/test_diocese_placement.py`.
+- **Live-proved 12/12/2026 ~00:25:** PR #713 merged (9727c0a), Pages run 48904448880 green, "Diocese placement: OK". Live: Dublin page "76 of 190" (home card 81 of 190 — the page counts what is in the published diocese PDF, the card counts the harvest report; same split as before), no duplicate Baldoyle/Ballybrack-Killiney rows; Elphin lists both Oran and Ballyforan (8 of 38); home cards Clogher 19 of 35, Achonry 16 of 23, Derry 31 of 45.
+- Note for next time: there is still no harvest mode that fetches without publishing. A site-only rebuild is `python -c "from pathlib import Path; from harvester.site_builder import run; run(report_path=Path('Bulletins/report.json'), docs_dir=Path('docs'))"` then commit docs/ (push to main deploys).
 
 ### 11/12/2026 (night) — Every parish under its own diocese, and a guard so it stays that way (Frank)
 
