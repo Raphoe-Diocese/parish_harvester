@@ -1,10 +1,10 @@
-# Run tests — run 48971816828
+# Run tests — run 48971831817
 
-- Title: Integrate shared parishes and Sunday publication guards (#716–718)
-- Event: pull_request · branch integrate/dec12-parish-repairs · commit 99bf9608
-- Started: 2026-12-12T12:02:02Z · updated: 2026-12-12T12:04:50Z
+- Title: Merge pull request #719 from Raphoe-Diocese/integrate/dec12-parish-re…
+- Event: push · branch main · commit 0ded88c1
+- Started: 2026-12-12T12:02:11Z · updated: 2026-12-12T12:05:19Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48971816828
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48971831817
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48971816828) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48971831817) for details.
