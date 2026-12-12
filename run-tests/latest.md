@@ -1,10 +1,10 @@
-# Run tests — run 48962892182
+# Run tests — run 48962904096
 
-- Title: Verify national support contact labels by exact destination
-- Event: push · branch main · commit 5dc83c17
-- Started: 2026-12-12T10:23:41Z · updated: 2026-12-12T10:23:53Z
+- Title: Guard verified directory labels against unrelated OCR headings
+- Event: push · branch main · commit a5c28038
+- Started: 2026-12-12T10:23:49Z · updated: 2026-12-12T10:24:11Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962892182
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962904096
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962892182) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962904096) for details.
