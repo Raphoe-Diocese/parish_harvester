@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48971831829
+# Deploy Parish Press to GitHub Pages — run 48972196291
 
-- Title: Merge pull request #719 from Raphoe-Diocese/integrate/dec12-parish-re…
-- Event: push · branch main · commit 0ded88c1
-- Started: 2026-12-12T12:02:11Z · updated: 2026-12-12T12:05:45Z
+- Title: Merge pull request #720 from Raphoe-Diocese/fix/dec12-ocr-split-notices
+- Event: push · branch main · commit 97daaef9
+- Started: 2026-12-12T12:06:15Z · updated: 2026-12-12T12:09:34Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48971831829
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48972196291
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48971831829) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48972196291) for details.
