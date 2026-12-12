@@ -140,6 +140,10 @@ INCIDENTS = (
     Incident("achonry", {"curry": "Curry"},
              "009deb202761a7068ef8612ad8460703a8466720a9eae3a553389bc572d025ff",
              _curry_photo_header, {"curry": "https://achonrydiocese.org/parishes/sligo/curry/"}, kind="junk"),
+    # Frank 12/12/2026: the parish's 2021 Social Media Policy went out as its newsletter.
+    Incident("dublin", {"loughlinstown": "Loughlinstown"}, "",
+             _signature("social media policy", "st columbanus parish loughlinstown"),
+             {"loughlinstown": "https://loughlinstownparish.ie/"}),
     Incident("elphin", {"ahascragh": "Ahascragh"}, BALLYOVEY_DIGEST,
              _signature("ballyovey parish", "partry", "tuar mhic"),
              {"ahascragh": "https://www.churchtv.ie/caltra/"}),

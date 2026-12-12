@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from harvester.hero_images import diocese_hero  # noqa: E402
+from harvester.diocese_intro import public_diocese_slug  # noqa: E402
 from harvester.hero_slides import HERO_SLIDES  # noqa: E402
 
 EMAIL = "bulletins@parishpress.ie"
@@ -140,7 +141,7 @@ def holding_page(name: str, diocese_dir: str, external_url: str, in_collated: bo
     hero = diocese_hero(diocese_dir)
     n = html.escape(name)
     d = html.escape(diocese)
-    back = f"../../dioceses/{diocese_dir}/index.html"
+    back = f"../../dioceses/{public_diocese_slug(diocese_dir)}/index.html"  # cork_and_ross -> cork-and-ross (Frank 12/12/2026)
     style = ""
     credit = ""
     if hero:

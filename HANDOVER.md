@@ -420,6 +420,14 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 12/12/2026 (night) — Amateur-mistake sweep of the live site (Frank approved all fixes)
+- **Borrowed dates:** 9 Cashel & Emly diocese cards were dated by the diocese home page's newest news post (21/07/2026), and 6 Kildare & Leighlin cards by the diocese's Safeguarding Sunday leaflet (15/11/2026). All 15 recipes skipped with reasons; they now sit under "No newsletter online". Cause of the Cashel 9: the 13/11 Cursor "unskip missed-week" batch.
+- **Loughlinstown:** its 2021 Social Media Policy was published as the newsletter. Withheld from the 06/12 edition (`scripts/withhold_misfiled_kerry.py` incident) and recipe skipped until the real newsletter page is found.
+- **Diocese links:** parish/holding pages linked to `/dioceses/<folder>/` (e.g. `cork_and_ross`), a 404 for 7 dioceses (171 pages). Fixed in `scripts/add_holding_pages.py` and at deploy by `scripts/site_text_fixes.py`.
+- **Joined letters:** text pages read "Parish Oĸce", "ConĮrmation". `scripts/site_text_fixes.py` fixes them at deploy (ĸ/Į always; other odd letters only when the word is known from other newsletters, so names stay).
+- **Wording/email:** "We haven't found a newsletter online for these parishes yet."; bulletins@parishpress.ie is a mailto link on diocese pages.
+- Still open (next week): the other 14 wrong matches from the audit; a proper search for the Cashel & Emly / Kildare & Leighlin parishes' own newsletters; ligature fix at the text-extraction source.
+
 ### 12/12/2026 (evening) — Branch `site/dec13-reader-fixes`: reader fixes held until after the 13/12 14:00 harvest (Frank approved)
 
 - **Not live yet. Do not merge before Sunday 13/12's 14:00 harvest has published.** Four commits on the branch: (1) home page intro + Find your parish button + A–Z diocese links (`scripts/site_header.py` WELCOME and `harvester/site_builder.py`); (2) four unproven Christmas items moved to `held` (Rathowen confession, Cookstown confessions, St Joseph's Limerick, Sutton penitential service); (3) checked Christmas times from an earlier issue of this season now stay, labelled "(from the DD/MM/YYYY newsletter)" with "This week's newsletter may have changes" (held items, hash mismatch and other-year reviews still rejected; `scripts/check_christmas_curated.py` checks carried items against the old issue's text where saved, else warns; proof link = saved issue PDF, else the parish's public Drive archive folder, else the parish page); (4) What's on shows whole sentences only (OCR lines rejoined, unfinished/cancelled/postponed/booked-out notices dropped, Source text link starts at the notice).

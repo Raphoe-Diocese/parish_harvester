@@ -149,7 +149,8 @@ NEVER_PUBLISH_NOTE = "We can't collect these. Please see their Facebook page."
 FACEBOOK_ONLY_HEADING = NEVER_PUBLISH_HEADING
 FACEBOOK_ONLY_NOTE = NEVER_PUBLISH_NOTE
 NO_ONLINE_HEADING = "No newsletter online"
-NO_ONLINE_NOTE = "These parishes do not publish a newsletter online."
+NO_ONLINE_NOTE = "We haven't found a newsletter online for these parishes yet."  # Frank 12/12/2026
+OLD_NO_ONLINE_NOTE = "These parishes do not publish a newsletter online."
 NOT_POSTED_HEADING = "Not posted yet this week"
 NOT_POSTED_NOTE = "These parishes put their newsletter online, but this Sunday's is not there yet."
 LAST_KNOWN_HEADING = "No newsletter online for some weeks"
@@ -475,7 +476,9 @@ def office_note_html() -> str:
 def _link_office_email(html: str) -> str:
     """Published pages from before 12/12/2026 show the address as plain text."""
     plain = f'<p class="intro-office">{_esc(OFFICE_NOTE)}</p>'
-    return html.replace(plain, f'<p class="intro-office">{office_note_html()}</p>')
+    html = html.replace(plain, f'<p class="intro-office">{office_note_html()}</p>')
+    old_note = f'<p class="intro-never-note">{_esc(OLD_NO_ONLINE_NOTE)}</p>'
+    return html.replace(old_note, f'<p class="intro-never-note">{_esc(NO_ONLINE_NOTE)}</p>')
 
 
 def render_diocese_intro_html(summary: DioceseWeekSummary) -> str:

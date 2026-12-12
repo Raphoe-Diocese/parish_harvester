@@ -483,6 +483,9 @@ jobs:
       - name: Use the menu-bar teal on every page
         run: python3 scripts/recolour_site.py _site || echo "::warning::Recolour step failed"
 
+      - name: Fix diocese links and joined letters in newsletter text (Frank 12/12/2026)
+        run: python3 scripts/site_text_fixes.py _site || echo "::warning::Site text fixes step failed"
+
       - name: Add sitemap, robots.txt and search verification
         env:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
