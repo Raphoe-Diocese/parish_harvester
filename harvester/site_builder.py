@@ -946,10 +946,16 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
     }}
 
 .intro {{ padding: 22px 20px 4px; text-align: left; }}
-    .intro h1 {{ margin: 0 0 10px; max-width: none; font-size: clamp(1.35rem, 3vw, 1.8rem); color: #166678; }}
+    .intro h1 {{ margin: 0 0 10px; max-width: none; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.2; color: #166678; }}
     .intro p {{ margin: 0 0 12px; max-width: none; color: #34464f; font-size: 1.02rem; line-height: 1.55; }}
-    .intro .pp-welcome-note {{ font-size: .93rem; color: #5a6a68; }}
-    @media (min-width: 760px) {{ .intro {{ padding: 28px 32px 6px; }} }}
+    .intro .pp-find-btn {{ display: block; box-sizing: border-box; width: 100%; max-width: 420px; padding: 16px 22px; background: #166678; color: #fff; font-size: 1.25rem; font-weight: 700; text-align: center; text-decoration: none; border-radius: 12px; box-shadow: 0 3px 10px rgba(22, 102, 120, .3); }}
+    .intro .pp-find-btn:hover, .intro .pp-find-btn:focus {{ background: #0f4f5e; color: #fff; }}
+    .intro .pp-welcome-or {{ margin: 18px 0 8px; font-weight: 700; color: #166678; }}
+    .intro .pp-dio-list {{ list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }}
+    .intro .pp-dio-list a {{ display: block; padding: 7px 0; color: #166678; font-size: 1rem; text-decoration: underline; }}
+    .intro .pp-welcome-small {{ font-size: .9rem; color: #5a6a68; }}
+    .intro .pp-welcome-note {{ font-size: .93rem; color: #34464f; }}
+    @media (min-width: 760px) {{ .intro {{ padding: 28px 32px 6px; }} .intro .pp-find-btn {{ display: inline-block; width: auto; min-width: 280px; }} .intro .pp-dio-list {{ display: flex; flex-wrap: wrap; gap: 4px 0; }} .intro .pp-dio-list li {{ margin-right: 22px; }} .intro .pp-dio-list a {{ display: inline; padding: 0; }} }}
 
     .content {{ padding: 16px 16px 10px; }}
     .section-title {{ margin: 8px 0 12px; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #4b5563; }}
@@ -1019,14 +1025,14 @@ def _landing_page(rows: list[dict[str, str]]) -> str:
   </div>
   {_hero_slider_html()}
   <main class=\"content\">
-    <div class=\"intro pp-welcome\">
-      <h1>Welcome to Parish Press</h1>
-      <p><strong>Parish Press is still a work in progress.</strong> We’re adding more parish newsletters and improving the searchable text. Some newsletters may be missing or out of date, and the searchable text and listings can contain errors. Please check the original parish newsletter for Mass and confession times and event details. If it’s not here, check with the parish directly.</p>
-      <p>Every Sunday, Parish Press gathers the parish newsletters from across Ireland&#39;s 26 dioceses and puts them in one place, free to read.</p>
-      <p><a href=\"#\" data-pp-find><strong>Find your parish</strong></a> to see this week&#39;s newsletter: Mass times, notices, baptisms, anniversaries and parish news. Where available, you can also read a <strong>searchable text version</strong> on your phone.</p>
-      <p>Each diocese page shows <strong>all its parishes together</strong>, with <a href=\"/events/\"><strong>What&#39;s on</strong></a> (fairs, concerts, coffee mornings and more) and, in season, <strong>Christmas and Easter times</strong>. You can also get a <a href=\"#\" data-pp-find><strong>reminder email every Sunday evening</strong></a> when your diocese&#39;s newsletters are ready.</p>
-      <p>Ideal for parishioners, visitors, and family at home or abroad who want to keep in touch with home.</p>
-      <p class=\"pp-welcome-note\"><em>Parish office? Email your weekly newsletter to <a href=\"mailto:bulletins@parishpress.ie\">bulletins@parishpress.ie</a> and it will appear automatically every Sunday.</em></p>
+    <div class=\"intro pp-welcome pp-intro-v2\">
+      <h1>This week&#39;s parish newsletters from all over Ireland</h1>
+      <p class=\"pp-welcome-lead\">Mass times, notices and parish news from all 26 dioceses, gathered every Sunday and free to read.</p>
+      <p class=\"pp-welcome-find\"><a class=\"pp-find-btn\" href=\"#\" data-pp-find>Find your parish</a></p>
+      <p class=\"pp-welcome-or\">Or choose your diocese:</p>
+      <ul class=\"pp-dio-list\"><li><a href=\"/dioceses/achonry/\">Achonry</a></li><li><a href=\"/dioceses/ardagh-and-clonmacnoise/\">Ardagh &amp; Clonmacnoise</a></li><li><a href=\"/dioceses/armagh/\">Armagh</a></li><li><a href=\"/dioceses/cashel-and-emly/\">Cashel &amp; Emly</a></li><li><a href=\"/dioceses/clogher/\">Clogher</a></li><li><a href=\"/dioceses/clonfert/\">Clonfert</a></li><li><a href=\"/dioceses/cloyne/\">Cloyne</a></li><li><a href=\"/dioceses/cork-and-ross/\">Cork &amp; Ross</a></li><li><a href=\"/dioceses/derry/\">Derry</a></li><li><a href=\"/dioceses/down-and-connor/\">Down &amp; Connor</a></li><li><a href=\"/dioceses/dromore/\">Dromore</a></li><li><a href=\"/dioceses/dublin/\">Dublin</a></li><li><a href=\"/dioceses/elphin/\">Elphin</a></li><li><a href=\"/dioceses/ferns/\">Ferns</a></li><li><a href=\"/dioceses/galway-kilmacduagh-and-kilfenora/\">Galway</a></li><li><a href=\"/dioceses/kerry/\">Kerry</a></li><li><a href=\"/dioceses/kildare-and-leighlin/\">Kildare &amp; Leighlin</a></li><li><a href=\"/dioceses/killala/\">Killala</a></li><li><a href=\"/dioceses/killaloe/\">Killaloe</a></li><li><a href=\"/dioceses/kilmore/\">Kilmore</a></li><li><a href=\"/dioceses/limerick/\">Limerick</a></li><li><a href=\"/dioceses/meath/\">Meath</a></li><li><a href=\"/dioceses/ossory/\">Ossory</a></li><li><a href=\"/dioceses/raphoe/\">Raphoe</a></li><li><a href=\"/dioceses/tuam/\">Tuam</a></li><li><a href=\"/dioceses/waterford-and-lismore/\">Waterford &amp; Lismore</a></li></ul>
+      <p class=\"pp-welcome-small\">Times are copied from each parish&#39;s own newsletter, so please check the newsletter or the parish before travelling. Parish Press is a free volunteer project and still growing.</p>
+      <p class=\"pp-welcome-note\">Parish office? Email your newsletter to <a href=\"mailto:bulletins@parishpress.ie\">bulletins@parishpress.ie</a> and it will appear here every Sunday.</p>
     </div>
     <p class=\"section-title\">Dioceses on Parish Press</p>
     <section class=\"live-grid\">{live_cards_html}</section>
