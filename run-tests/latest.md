@@ -1,10 +1,10 @@
-# Run tests — run 48983667955
+# Run tests — run 48984022624
 
-- Title: Parish office contacts: polite to busy diocese sites, keep last good result
-- Event: pull_request · branch fix/office-contacts-keep-last · commit a509aeba
-- Started: 2026-12-12T14:08:44Z · updated: 2026-12-12T14:11:55Z
+- Title: Parish office contacts: two requests per site, keep last good result …
+- Event: push · branch main · commit fc9732ba
+- Started: 2026-12-12T14:12:21Z · updated: 2026-12-12T14:15:18Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48983667955
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48984022624
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48983667955) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48984022624) for details.
