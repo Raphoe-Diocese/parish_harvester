@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 48972196291
+# Deploy Parish Press to GitHub Pages — run 48982856636
 
-- Title: Merge pull request #720 from Raphoe-Diocese/fix/dec12-ocr-split-notices
-- Event: push · branch main · commit 97daaef9
-- Started: 2026-12-12T12:06:15Z · updated: 2026-12-12T12:09:34Z
+- Title: Contacts directory: regular contacts only, basic parish office + SVP …
+- Event: push · branch main · commit e1dc333a
+- Started: 2026-12-12T14:00:27Z · updated: 2026-12-12T14:04:31Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48972196291
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48982856636
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48972196291) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48982856636) for details.
