@@ -148,6 +148,7 @@ def test_sunday_headings_through_two_year_boundaries():
 @pytest.mark.parametrize("heading", [
     "Parish Newsletter\nSunday 20th December 2026",
     "Parish Bulletin – Sunday 20 December 2026",
+    "St Mary’s Parish Newsletter\nSunday 20 December 2026",
 ])
 def test_explicit_issue_two_sundays_ahead(tmp_path, heading):
     folder = tmp_path / "parishes/meath"
@@ -163,3 +164,7 @@ def test_future_concert_is_not_a_printed_issue_date():
     assert not future_sunday_heading(
         "Parish Newsletter\nConcert on Sunday 20 December 2026", TARGET
     )
+
+
+def test_note_about_next_parish_newsletter_is_not_a_masthead():
+    assert not future_sunday_heading("Next parish newsletter: Sunday 20 December 2026", TARGET)

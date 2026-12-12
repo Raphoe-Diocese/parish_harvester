@@ -1425,3 +1425,5 @@ National review on fix/parish-proof-dec11. See docs/REVIEW_FINDINGS.md and the l
 - 12/12/2026, 08:30 Irish time — Rechecked the Saturday hold for Gortahork and Kells through the parish and diocesan outputs. Recovered publisher and printed-date evidence for Gurranabraher and Tallaght St Martin. Fixed a separate two-Sundays-ahead masthead case on the repair branch. See the 08:30 checkpoint at the end of docs/REVIEW_FINDINGS.md for hashes, tests and remaining release checks.
 
 12 December 2026 · See docs/REVIEW_FINDINGS.md for #719 and the follow-up Raphoe OCR replay. Six reference events remain unmatched. Keep the Sunday release check open.
+
+12 December · Independent regression review on 34c00068. Live collection hashes and seven tracked downloads matched the earlier checks. A synthetic PDF exposed a remaining advance-edition gap for a saint-named parish masthead. The branch repair and its verification scope are recorded at the end of docs/REVIEW_FINDINGS.md.

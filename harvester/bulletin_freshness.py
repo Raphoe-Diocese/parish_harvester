@@ -1874,7 +1874,7 @@ def _publisher_scan_masthead_date(path: Path, url: str) -> date | None:
 # Require the issue label and a complete date at the top of the front page.
 # Later dates in notices, collection returns and Christmas schedules are common.
 _EXPLICIT_SUNDAY_ISSUE = re.compile(
-    rf"(?:parish\s+)?(?:newsletter|bulletin)[\s:·–—-]+"
+    rf"(?:(?:(?:St\.?|Saint)\s+(?:[^\W\d_][\w’'·.-]*\s+){{1,6}})?parish\s+)?(?:newsletter|bulletin)[\s:·–—-]+"
     rf"(Sunday,?\s+\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{_MONTH_WORDS})\.?,?\s+20\d{{2}})\.?",
     re.I,
 )
