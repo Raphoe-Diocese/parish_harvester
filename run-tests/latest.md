@@ -1,18 +1,18 @@
-# Run tests — run 48952853461
+# Run tests — run 48962892182
 
-- Title: Hold explicitly dated Sunday bulletins beyond the next harvest
-- Event: pull_request · branch fix/dec12-source-date-proof · commit 86c27855
-- Started: 2026-12-12T08:33:15Z · updated: 2026-12-12T08:35:53Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48952853461
+- Title: Verify national support contact labels by exact destination
+- Event: push · branch main · commit 5dc83c17
+- Started: 2026-12-12T10:23:41Z · updated: 2026-12-12T10:23:53Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962892182
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48952853461) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962892182) for details.
