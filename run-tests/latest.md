@@ -1,10 +1,10 @@
-# Run tests — run 48982856580
+# Run tests — run 48983667955
 
-- Title: Contacts directory: regular contacts only, basic parish office + SVP …
-- Event: push · branch main · commit e1dc333a
-- Started: 2026-12-12T14:00:27Z · updated: 2026-12-12T14:03:34Z
+- Title: Parish office contacts: polite to busy diocese sites, keep last good result
+- Event: pull_request · branch fix/office-contacts-keep-last · commit a509aeba
+- Started: 2026-12-12T14:08:44Z · updated: 2026-12-12T14:11:55Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48982856580
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48983667955
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48982856580) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48983667955) for details.
