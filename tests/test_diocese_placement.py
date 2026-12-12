@@ -115,3 +115,12 @@ def test_checker_catches_a_misfiled_recipe(tmp_path):
     assert "foxford' is a achonry parish, filed under derry" in errors
     assert "'newhost' is on no diocese list" in errors
     assert "'Fahan' is a derry parish" in errors
+
+
+def test_a_name_containing_another_parish_key_does_not_hide_it():
+    """Ballyforan contains "oran": Oran used to vanish from the Elphin list."""
+    from harvester import site_builder
+
+    links, _ = site_builder._parish_links_with_harvest("elphin", ROOT / "Bulletins" / "report.json")
+    names = [l["name"] for l in links]
+    assert "Oran" in names and "Ballyforan" in names
