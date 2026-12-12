@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 49012386470
+# Deploy Parish Press to GitHub Pages — run 49018318133
 
-- Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_dispatch · branch main · commit fa0086a5
-- Started: 2026-12-12T18:50:07Z · updated: 2026-12-12T18:54:17Z
+- Title: Site sweep (Frank 12/12/2026): Kildare & Leighlin borrowed dates, hon…
+- Event: push · branch main · commit 7601d7c2
+- Started: 2026-12-12T19:47:57Z · updated: 2026-12-12T19:52:17Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49012386470
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49018318133
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 4
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49012386470) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49018318133) for details.
