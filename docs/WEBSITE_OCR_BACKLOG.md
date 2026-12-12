@@ -437,3 +437,5 @@ Spot-check generated CSS for:
 ### 11/12/2026 · Parish evidence
 
 Open · Test the staged and deployed readers, including missing PDFs, wrong parish fallbacks, date conflicts and both copies of each listing. See REVIEW_FINDINGS.md.
+
+12 December 2026 · Split OCR timetable and event lines repaired in extraction. See docs/REVIEW_FINDINGS.md for regression counts. Public output and remaining notices still require review.
