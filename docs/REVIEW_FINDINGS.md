@@ -1,5 +1,21 @@
 # Review findings
 
+## 12 December 2026 · Deployment and live checks after PR #720
+
+[PR #719](https://github.com/Raphoe-Diocese/parish_harvester/pull/719) merged [#716](https://github.com/Raphoe-Diocese/parish_harvester/pull/716), [#717](https://github.com/Raphoe-Diocese/parish_harvester/pull/717) and [#718](https://github.com/Raphoe-Diocese/parish_harvester/pull/718) into main at `0ded88c1`. I resolved conflicts in HANDOVER.md and this log, retaining both Saturday checkpoints and the Dromore findings. The changes combined shared parish listings, aligned stale-file reporting with the harvest date rules and held explicitly dated Sunday editions even when several weeks ahead. All 120 targeted tests passed. The [first deployment](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48971831829) succeeded, but the [full run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48971831817) still had three Raphoe failures.
+
+[PR #720](https://github.com/Raphoe-Diocese/parish_harvester/pull/720) merged at [97daaef9](https://github.com/Raphoe-Diocese/parish_harvester/commit/97daaef9182e3ebf3615814d4d69aafb9fd424c8). I repaired extraction of dates, notices and Christmas timetables split across OCR lines and added tests for unrelated notices and Mass rota dates. All 251 targeted tests passed. The [full test run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48972196285) passed with 1,947 passes, seven skips, one expected failure and one warning. The [second deployment](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48972196291) succeeded.
+
+### Live checks after deployment
+
+- Confirmed 13 selected parish labels across Achonry, Cloyne, Derry, Dromore, Dublin, Kildare and Leighlin, Raphoe, and Waterford and Lismore. The five additional Raphoe links for Killymard, Aughnish, Clondavaddog, Glenswilly and Gweedore opened holding pages.
+- [Gortahork](https://www.parishpress.ie/parishes/raphoe/gort-a-choirce.html) and [Kells](https://www.parishpress.ie/parishes/meath/kells.html) showed holding pages. Both direct PDFs returned 404. The separate file host returned HTML for both. Gortahork’s OCR and PDF viewers returned 404 and Kells’ viewers showed holding pages.
+- [Raphoe Christmas listings](https://www.parishpress.ie/christmas/raphoe/) showed Kerrykeel at 09:30 on Christmas Day and Donegal Town at 21:00 on Christmas Eve. [Raphoe events](https://www.parishpress.ie/events/raphoe/) included Teelin Bay Improvements.
+
+### Remaining verification
+
+The unchanged 6 December Raphoe reference set showed 85/91 events (previously 75), 36/36 Christmas times (previously 15) and one unmatched candidate (previously four). These counts measure extraction before publication checks. Six events still need source review. Replacement PDFs remain outstanding. No early harvest was run. Verify Gortahork and Kells after the Sunday 13 December harvest, including the printed issue, live PDFs, OCR, diocesan collections and listings.
+
 ## 12/12/2026 · live verification after PR #702
 
 [Merge](https://github.com/Raphoe-Diocese/parish_harvester/pull/702) · [successful Pages deployment](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48869902751) · [full test run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48869902713) · [per-reader evidence, publisher URLs and file hashes](https://github.com/Raphoe-Diocese/parish_harvester/blob/0561880e809c841b84695b98cc9d168654e07f31/audit/2026-12-12/PR702-live-evidence.json).
