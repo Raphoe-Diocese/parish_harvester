@@ -238,6 +238,25 @@ def move_home_banner(text: str) -> str:
     return text[:end] + "\n" + bar + text[end:]
 
 
+HOME_TOP_STYLE = "max-width:1180px;margin:0 auto;padding:4px 16px 0;box-sizing:border-box"
+
+
+def move_intro_above_hero(text: str) -> str:
+    """Home page: the parish search and A-Z diocese links come first, above the photo
+    slideshow, so readers reach them on the first screen of a phone (Frank 12/12/2026)."""
+    if "pp-home-top" in text:
+        return text
+    m = INTRO_RE.search(text)
+    hero = text.find('<section class="hero-slider"')
+    if not m or hero < 0 or m.start() < hero:
+        return text
+    intro = m.group(0).rstrip()
+    text = text[:m.start()] + text[m.end():]
+    hero = text.find('<section class="hero-slider"')
+    block = f'<div class="pp-home-top" style="{HOME_TOP_STYLE}">\n    {intro}\n</div>\n'
+    return text[:hero] + block + text[hero:]
+
+
 def apply(text: str, rel: str) -> str:
     if "<body" not in text or 'http-equiv="refresh"' in text:
         return text
@@ -252,6 +271,7 @@ def apply(text: str, rel: str) -> str:
         if "pp-intro-v2" not in text and INTRO_RE.search(text):  # older intro text
             text = INTRO_RE.sub(lambda m: WELCOME + "\n    ", text, count=1)
             text = text.replace("</head>", WELCOME_CSS + "</head>", 1)
+        text = move_intro_above_hero(text)
     block = header_html(diocese_for(rel, text))
     text, n = re.subn(r"(<body[^>]*>\s*)", lambda m: m.group(1) + block, text, count=1)
     if n and "</head>" in text:

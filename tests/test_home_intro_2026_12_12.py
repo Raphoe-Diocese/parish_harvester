@@ -68,3 +68,22 @@ def test_site_header_replaces_older_intro_once():
     assert "pp-intro-v2" in once and "Welcome to Parish Press" not in once
     assert sh.apply(once, "index.html") == once
     assert once.count("pp-welcome-css") == 1
+
+
+def test_home_search_and_dioceses_come_before_the_slideshow():
+    """Frank 12/12/2026: readers reach Find your parish and the A-Z dioceses before the photos."""
+    page = ('<html><head></head><body>\n<section class="hero-slider" data-hero-slider><div>slides</div></section>\n'
+            '<div id="christmas-banner" class="pp-home-xmas" style="x">Christmas</div>\n'
+            '<main class="content">\n    ' + sh.WELCOME + '\n    <p class="section-title">Dioceses</p>\n</main></body></html>')
+    out = sh.apply(page, "index.html")
+    assert out.index("pp-intro-v2") < out.index('<section class="hero-slider"')
+    assert out.index("pp-home-top") < out.index("pp-intro-v2")
+    assert out.count("pp-intro-v2") == 1 and out.count('class="pp-find-btn"') == 1
+    assert '<p class="section-title">Dioceses</p>' in out
+    assert sh.apply(out, "index.html").count("pp-home-top") == 1  # running twice changes nothing
+
+
+def test_other_pages_keep_their_layout():
+    page = ('<html><head></head><body><section class="hero-slider" data-hero-slider></section>'
+            '<main class="content"><div class="intro">x</div></main></body></html>')
+    assert "pp-home-top" not in sh.apply(page, "dioceses/raphoe/index.html")
