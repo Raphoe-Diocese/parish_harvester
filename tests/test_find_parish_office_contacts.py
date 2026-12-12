@@ -82,3 +82,16 @@ def test_contact_pages_found_on_own_site():
                ("https://www.yparish.ie/news/", "News"), ("https://www.yparish.ie/parish-office", "Office")]
     assert f.contact_pages(anchors, "https://www.yparish.ie/") == [
         "https://www.yparish.ie/contact-us/", "https://www.yparish.ie/parish-office"]
+
+
+def test_empty_result_keeps_last_good_one_and_unlisted_parish_goes():
+    old = {"dioceses": {"dublin": {
+        "balbriggan": {"name": "Balbriggan", "checked": "2026-12-05", "sources": [], "facebook": [],
+                       "contacts": [{"kind": "phone", "key": "+35318412116", "value": "01 8412116"}]},
+        "gone": {"name": "Gone", "checked": "2026-12-05", "sources": [], "facebook": [], "contacts": []}}}}
+    new = {"dublin": {"balbriggan": {"name": "Balbriggan", "checked": "2026-12-12", "sources": ["x"],
+                                     "facebook": [], "contacts": []}}}
+    rows = {"dublin": {"balbriggan": {"display_name": "Balbriggan"}}}
+    got = f.merge_runs(old, new, rows, "2026-12-12")["dioceses"]["dublin"]
+    assert got["balbriggan"]["contacts"] and got["balbriggan"]["checked"] == "2026-12-05"
+    assert "gone" not in got
