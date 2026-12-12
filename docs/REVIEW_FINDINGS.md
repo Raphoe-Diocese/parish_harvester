@@ -1,5 +1,22 @@
 # Review findings
 
+## 12/12/2026 · live verification after PR #702
+
+[Merge](https://github.com/Raphoe-Diocese/parish_harvester/pull/702) · [successful Pages deployment](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48869902751) · [full test run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48869902713) · [per-reader evidence, publisher URLs and file hashes](https://github.com/Raphoe-Diocese/parish_harvester/blob/0561880e809c841b84695b98cc9d168654e07f31/audit/2026-12-12/PR702-live-evidence.json).
+
+**Live on Saturday at 01:47 Irish time.** All nine audited wrong or invalid destinations showed holding pages. Armagh Donaghmore, Cork Sacred Heart and Galway Sacred Heart had dropped their wrong-source links. A fresh check of the 98 formerly broken PDF links found the old destination removed from all 98 readers. Restoring a verified replacement is a separate task.
+
+**Advance editions.** Gortahork and Kells showed holding pages. Their direct site PDFs returned 404. The Gortahork OCR and PDF viewers returned 404 and the Kells viewers showed holding pages. The separate files host returned no PDF bytes at the tested paths. Before deployment both files-host paths returned PDFs. Release on Sunday 13 December still requires the corresponding harvest and another live check.
+
+**Listings.** Kerrykeel's Christmas Day Mass at 09:30 and Donegal Town's Christmas Eve vigil at 21:00 were present. Ballymoney's Saturday performances at 14:30 and 19:30 appeared on the events page and broadcast copy. The Loughshore hospice listing also appeared. Friday events had rolled off Saturday's reader, so this check cannot establish their earlier live presentation.
+
+**Fresh discovery.** The brain scanned 1,066 records and 5,377 distinct probe URLs. It returned nine 6 December candidate records including duplicate or misfiled keys. Separately, 215 Sunday filename probes returned seven PDFs. Page 1 supported the parish and 13 December weekend for Kilmovee, Cloghan and Banagher, Kilronan, Coalisland, Crossmaglen and the Darver and Dromiskin pastoral area. Thurles' issue date needs stronger evidence. In all seven cases the live Parish Press PDF matched its earlier captured file and differed from the new publisher file.
+
+**Recovery work.** For Ashbourne-Donaghmore, Kilrush and Midleton the publisher's listing linked directly to the checked 6 December PDF. Each document identifies the parish and issue on page 1. Castleisland also has a dated parish PDF, with the publisher listing still to be checked. These are recoveries for known parishes. The Adrigole candidate opens with Allihies/Cahermore and should stay under review.
+
+**Still open.** The merge's full CI run had 1,881 passes, seven skips, one expected failure and five failures before it stopped. These cover the eight-day boundary, a former expectation for early volunteer uploads, two Raphoe recall checks and one Raphoe event quality check. The earlier 271 figure covered targeted tests. Outstanding parish/edition proof, replacement PDFs, disputed service details, complete event coverage, and the actual Sunday release remain open.
+
+
 ## 11/12/2026 · national evidence review
 
 [Full audit, evidence links and repair order](../Harvester-audit-11-Dec-2026.md). Snapshot before repairs. Keep media exports under review. No invitations authorised.
