@@ -1,18 +1,18 @@
-# Run tests — run 48962904096
+# Run tests — run 48962933045
 
-- Title: Guard verified directory labels against unrelated OCR headings
-- Event: push · branch main · commit a5c28038
-- Started: 2026-12-12T10:23:49Z · updated: 2026-12-12T10:24:11Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962904096
+- Title: Record directory contact attribution fix and rebuild Pages
+- Event: push · branch main · commit acd45912
+- Started: 2026-12-12T10:24:08Z · updated: 2026-12-12T10:27:00Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962933045
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962904096) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48962933045) for details.
