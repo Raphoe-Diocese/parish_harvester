@@ -428,6 +428,37 @@ def _times_before_printed_day(paras: list[str]) -> dict[str, list[str]] | None:
     return None
 
 
+def _split_mass_table(paras: list[str]) -> dict[str, list[str]] | None:
+    """Read consecutive OCR cells only when both days have explicit headings."""
+    rows = {"eve": [], "day": []}
+    day = None
+    clock = re.compile(rf"(?:{_CLOCK.pattern})\.?", re.I)
+    venue = re.compile(rf"{_VENUE_WORD}\.?(?:(?:, ?| ){_VENUE_WORD}){{0,8}}")
+    for i, line in enumerate(paras):
+        if line.lower() in ("christmas eve", "christmas eve 24th"):
+            if not any(_MASS_SCHEDULE.search(h) for h in paras[max(0, i - 6):i]):
+                continue
+            rows = {"eve": [], "day": []}
+            day = "eve"
+        elif day == "eve" and line.lower() in ("christmas day", "christmas day 25th"):
+            day = "day"
+        elif day == "eve" and re.fullmatch(r"(?:\w+ )?25th December", line, re.I):
+            continue
+        elif day:
+            if clock.fullmatch(line) and venue.fullmatch(paras[i-1]):
+                continue
+            name, _, tm = line.rpartition(" ")
+            if venue.fullmatch(line) and i+1 < len(paras) and clock.fullmatch(paras[i+1]):
+                name, tm = line, paras[i+1]
+            if (not (venue.fullmatch(name) and clock.fullmatch(tm)) or _NOT_TIMETABLE.search(name)
+                    or _DAY_MARK.search(name)):
+                break
+            rows[day].append(f"{name}: {tm}")
+    if all(rows.values()) and len(rows["eve"]) >= 2:
+        return rows
+    return None
+
+
 def christmas_mass_times(page_html: str, limit: int = 2) -> dict[str, list[str]]:
     """{"eve": [...], "day": [...]}: the printed Christmas Eve and Christmas
     Day Mass time lines of one newsletter, as printed (churches kept).
@@ -439,6 +470,24 @@ def christmas_mass_times(page_html: str, limit: int = 2) -> dict[str, list[str]]
     out: dict[str, list[str]] = {"eve": [], "day": []}
     seen: set[str] = set()
     paras = _paragraphs(page_html)
+    if table := _split_mass_table(paras):
+        return table
+    # A church name and its day labels may each occupy a separate OCR line.
+    for i, line in enumerate(paras[:-1]):
+        if i and _VF_MARK.match(paras[i-1]):
+            continue
+        if not (re.search(r"\bchurch\b", line, re.I) and len(line) <= 70
+                and _VF_MARK.match(paras[i+1]) and not _CLOCK.search(line)):
+            continue
+        block = []
+        for j in range(i, min(i+32, len(paras))):
+            cell = paras[j]
+            if not (_VF_MARK.match(cell) or (j+1 < len(paras) and _VF_MARK.match(paras[j+1])
+                    and re.search(r"\bchurch\b", cell, re.I) and len(cell) <= 70)):
+                break
+            block.append(cell.rstrip(".:"))
+        if result := _venue_first_schedule([" ".join(block)]):
+            return result
     if labelled := _labelled_schedule(paras):
         return labelled
     if venue_first := _venue_first_schedule(paras):
@@ -2080,6 +2129,7 @@ _WDS = {w: i for i, w in enumerate(["mon", "tue", "wed", "thu", "fri", "sat", "s
 _WEEKDAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 _EV_KEEP = re.compile(
+    r"\bwill hold their AGM\b|\byoung at heart\b|"
     r"\bbingo\b|\bdances?\b|\bdancing\b|\bc[eé]il[ií]s?\b|\bfairs?\b|\bf[eê]te\b|\bmarkets?\b|\bsanta\b|\bclaus\b"
     r"|\bconcerts?\b|coffee morning|\bquiz\b|(?<!golf )\bcourses?\b|\bclasses\b|\bclass\b|\bclub\b|\bwalk\b"
     r"|fundrais|\braffles?\b|\bdraw\b|\bsocial\b|\bparty\b|\bcarols?\b|sale of work|\bsale\b|\btalk\b"
@@ -2255,6 +2305,30 @@ def _event_ok(text: str) -> bool:
     return True
 
 
+def _event_lines(lines: list[str]) -> list[str]:
+    """Rejoin split words, dates and explicit continuations within a notice."""
+    result = []
+    for line in lines:
+        if result:
+            prev = result[-1]
+            if re.search(r"[a-z]-$", prev) and line[0].islower():
+                result[-1] = prev[:-1] + line
+                continue
+            if ((re.search(r"\b\d{1,2}(?:st|nd|rd|th)(?: of)?$", prev, re.I)
+                    and re.match(rf"(?:{_MONTH})\b", line, re.I))
+                    or (re.search(r"\bwill take place in$", prev, re.I) and line.endswith(","))
+                    or (prev.endswith(",") and re.match(r"on (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)", line)
+                        and _EV_KEEP.search(prev))
+                    or (re.search(r"\bcourse$", prev, re.I) and line.startswith("starts "))
+                    or (re.search(r"\bgoing to$", prev) and re.search(r"\bon \w+day \d", line))
+                    or (re.search(r"\b\w+day \d{1,2}(?:st|nd|rd|th)$", prev) and line.startswith("for lunch"))
+                    or (re.search(r"\bAGM\b", prev) and line.startswith("Centre on "))):
+                result[-1] += " " + line
+                continue
+        result.append(line)
+    return result
+
+
 def event_items(page_html: str, today: date, base_year: int | None = None) -> list[tuple[date, str]]:
     """[(date, short text)] community events with a readable in-window date, from OCR page HTML.
 
@@ -2267,7 +2341,7 @@ def event_items(page_html: str, today: date, base_year: int | None = None) -> li
     seen: set[tuple[date, str]] = set()
     units: list[str] = []
     para_of: list[int] = []
-    for pi, para in enumerate(_paragraphs(page_html)):
+    for pi, para in enumerate(_event_lines(_paragraphs(page_html))):
         for sent in _EVENT_SENTENCE_SPLIT.split(para):
             units.append(sent)
             para_of.append(pi)
@@ -2277,6 +2351,11 @@ def event_items(page_html: str, today: date, base_year: int | None = None) -> li
             continue
         if _EV_MEETING.search(sentence) and not _EV_KEEP.search(_EV_MEETING.sub("", sentence)):
             continue
+        # A bare date followed by a Mass rota can belong to the next row.
+        if (dates[0][1] == 0 and not sentence[dates[0][2]:].strip(" .")
+                and any(re.match(r"^(?:vigil mass|mass\b|\d{1,2}[:.]\d\d\s*[ap]m$)", u, re.I)
+                        for u in units[i+1:i+3])):
+            continue
         text = sentence
         starts_with_date = dates[0][1] <= 3
         if not _EV_KEEP.search(_EV_WEAK.sub(" ", text) if starts_with_date else text):
@@ -2284,6 +2363,8 @@ def event_items(page_html: str, today: date, base_year: int | None = None) -> li
                 if i - back < 0:
                     break
                 prev = units[i - back]
+                if re.match(r"^(?:Immaculate Conception|Solemnity of|Feast of)\b", sentence, re.I):
+                    break
                 if len(prev) > 400:
                     break
                 dangling = bool(_EV_DANGLING.search(prev))

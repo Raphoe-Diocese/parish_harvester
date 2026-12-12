@@ -376,3 +376,20 @@ def test_parish_head_does_not_advertise_a_withheld_issue(tmp_path):
     mod.improve_pages(site, status)
     assert "<title>Ballyroan Parish Newsletter – 29/11/2026" in page.read_text()
     assert "No newsletter is available on this page." not in page.read_text()
+
+
+def test_split_schedule_stops_before_unrelated_notice():
+    cells = ["Christmas Mass Schedule", "Christmas Eve", "North", "6:00pm",
+             "South", "8:00pm", "Christmas Day", "South", "10:00am",
+             "Please contact the office.", "North", "11:00am"]
+    markup = "".join(f"<p>{line}</p>" for line in cells)
+    assert mod.christmas_mass_times(markup) == {
+        "eve": ["North: 6:00pm", "South: 8:00pm"], "day": ["South: 10:00am"]}
+    assert mod._split_mass_table(cells[1:]) is None
+
+
+def test_split_dates_do_not_give_a_carol_heading_the_next_mass_date():
+    source = ("<p>Christmas Hooley on 9th</p><p>December at 8pm.</p>"
+              "<p>School Carol Service</p><p>12th Dec</p><p>Saturday</p><p>Vigil Mass</p>")
+    assert mod.event_items(source, date(2026, 12, 7)) == [
+        (date(2026, 12, 9), "Christmas Hooley on 9th December at 8pm.")]
