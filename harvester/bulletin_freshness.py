@@ -1871,9 +1871,25 @@ def _publisher_scan_masthead_date(path: Path, url: str) -> date | None:
     return None
 
 
+# Require the issue label and a complete date at the top of the front page.
+# Later dates in notices, collection returns and Christmas schedules are common.
+_EXPLICIT_SUNDAY_ISSUE = re.compile(
+    rf"(?:parish\s+)?(?:newsletter|bulletin)[\s:·–—-]+"
+    rf"(Sunday,?\s+\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{_MONTH_WORDS})\.?,?\s+20\d{{2}})\.?",
+    re.I,
+)
+
+
 def future_sunday_heading(text: str, target: date) -> bool:
     """A later event in a current bulletin is not an advance issue."""
-    header = "\n".join(_nonempty_text_lines(text)[:12])
+    lines = _nonempty_text_lines(text)[:12]
+    for title in (lines[:1], lines[:2]):
+        match = _EXPLICIT_SUNDAY_ISSUE.fullmatch(" ".join(title))
+        if match:
+            printed = _line_issue_date(match[1])
+            if printed is not None and printed.weekday() == 6:
+                return printed > target
+    header = "\n".join(lines)
     future = target + timedelta(days=7)
     if front_page_issue_date(header, target) or masthead_issue_date(header, target):
         return False

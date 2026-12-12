@@ -119,23 +119,18 @@ class ConsecutiveFailuresTests(unittest.TestCase):
             self.assertEqual(payload["stale"][0]["key"], "dashparish")
             self.assertEqual(payload["stale"][0]["reason"], "date_in_url")
 
-    def test_update_stale_bulletins_uses_strictly_more_than_8_days(self) -> None:
+    def test_stale_report_matches_the_harvest_week_boundaries(self) -> None:
+        target = date(2026, 12, 6)
+        offsets = (-7, -6, -1, 0, 6, 7, 8)
+        results = [
+            FetchResult(key=f"p{offset}", display_name="Example", status="ok",
+                        url=f"https://example.org/bulletin-{target + timedelta(days=offset)}.pdf")
+            for offset in offsets
+        ]
         with tempfile.TemporaryDirectory() as tmp:
-            stale_path = Path(tmp) / "stale_bulletins.json"
-            boundary_date = (date.today() + timedelta(days=8)).strftime("%Y-%m-%d")
-            payload = update_stale_bulletins(
-                [
-                    FetchResult(
-                        key="boundaryparish",
-                        display_name="Boundary Parish",
-                        status="ok",
-                        url=f"https://example.com/bulletin-{boundary_date}.pdf",
-                    )
-                ],
-                bulletins_path=stale_path,
-            )
-            self.assertEqual(payload["stale"], [])
-            self.assertEqual(payload["unknown_date"], [])
+            report = update_stale_bulletins(results, Path(tmp) / "report.json", target=target)
+        self.assertEqual([r["days_from_target"] for r in report["stale"]], [-7, 7, 8])
+        self.assertEqual(report["unknown_date"], [])
 
 
 if __name__ == "__main__":

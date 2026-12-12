@@ -1,7 +1,7 @@
 """Regression tests for early, late and absent volunteer bulletin uploads.
 
 A previous Sunday's paper must never be labelled as this Sunday's edition.
-An early upload for the next Sunday can be accepted, but a missing date
+An early upload waits for its own Sunday harvest. A missing date
 must remain unknown rather than being invented from the harvest date.
 """
 from datetime import date, timedelta
@@ -24,10 +24,11 @@ def test_saturday_upload_for_sunday_is_fresh():
     assert result.status == "fresh"
 
 
-def test_next_sunday_early_upload_is_fresh():
+def test_next_sunday_early_upload_waits_for_its_harvest():
     target = date(2026, 11, 22)
-    result = verdict_for_extracted_date(target + timedelta(days=7), target)
-    assert result.status == "fresh"
+    following = target + timedelta(days=7)
+    assert verdict_for_extracted_date(following, target).status == "stale"
+    assert verdict_for_extracted_date(following, following).status == "fresh"
 
 
 def test_old_holiday_bulletin_remains_stale():
