@@ -697,6 +697,24 @@ def _canonical_names(names, idx: dict) -> dict[str, str]:
     return canon
 
 
+# Editorially verified public contacts. Exact kind/key only: layout and OCR
+# can place an unrelated heading above a valid number. Keep the original
+# archive untouched; label these rows from the provider, not a neighbour.
+VERIFIED_PUBLIC_CONTACTS = {
+    ("phone", "+35318732699"): ("Al-Anon Family Groups", "Confidential support for people affected by someone else's drinking", "https://al-anonuk.org.uk/getting-help/"),
+    ("phone", "+353818222024"): ("ALONE", "National Support and Referral Line for older people", "https://alone.ie/contact/"),
+    ("web", "alone.ie"): ("ALONE", "Support for older people", "https://alone.ie/"),
+    ("email", "volunteer@alone.ie"): ("ALONE volunteering", "Volunteer enquiries", "https://alone.ie/wp-content/uploads/2026/01/ALONE-Volunteer-Programme-Survey-Report-2025.pdf#page=19"),
+    ("phone", "+353818445500"): ("Tusla Birth Information and Tracing", "Help with a birth information or tracing application", "https://www.birthinfo.ie/en/apply-for-a-tracing-service"),
+    ("web", "birthinfo.ie"): ("Birth Information and Tracing", "Find out how to apply for information or tracing", "https://www.birthinfo.ie/en"),
+}
+VERIFIED_PHONE_DISPLAY = {
+    "+35318732699": "01 873 2699",
+    "+353818222024": "0818 222 024",
+    "+353818445500": "0818 44 55 00",
+}
+
+
 def build_model(data: dict, site: Path | None = None) -> dict:
     """Decide which contacts are national, diocese-wide or parish-only. Each contact listed once.
 
@@ -721,6 +739,13 @@ def build_model(data: dict, site: Path | None = None) -> dict:
     def finish(r, key):
         r = dict(r)
         r["key"] = key
+        verified = VERIFIED_PUBLIC_CONTACTS.get((r["kind"], key))
+        if verified:
+            r["label"], r["about"], r["provider_source"] = verified
+            r["context"] = ""
+            if r["kind"] == "phone":
+                r["value"] = VERIFIED_PHONE_DISPLAY[key]
+                r["href"] = tel_href(key)
         r["category"] = category_for((r.get("label") or "") + " " + (r.get("about") or ""), r.get("context", ""))
         return r
 
@@ -744,9 +769,11 @@ def build_model(data: dict, site: Path | None = None) -> dict:
             best = newest(rows)
             together = max((len(ps) for ps in per_file[key].values()), default=1)
             weeks = {week_of(i) for r in rows for i in r["issues"]}
-            if not any((x.get("label") or x.get("about")) for x in rows):
+            if (best["kind"], key) not in VERIFIED_PUBLIC_CONTACTS and not any(
+                (x.get("label") or x.get("about")) for x in rows
+            ):
                 continue                                  # no name, no topic: can't say what it's for
-            if not best.get("label") and not best.get("about"):
+            if (best["kind"], key) not in VERIFIED_PUBLIC_CONTACTS and not best.get("label") and not best.get("about"):
                 best = max((x for x in rows if x.get("label") or x.get("about")), key=lambda x: x["last"])
             r = finish(best, key)
             r["weeks"] = len(weeks)
@@ -875,7 +902,9 @@ def _rows_html(rows: list[dict], show_count: str = "") -> str:
         lab = f'<span class="c-label">{esc(label)}</span>' if label else ""
         ab = f'<span class="c-about">About: {esc(about)}</span>' if about else ""
         snip = f'<q>{esc(snippet)}</q>' if snippet else ""
-        parts.append(f'<li>{lab}<span class="c-links">{links}</span>{ab}{snip}<small>{esc(" · ".join(extra))}</small></li>')
+        sources = sorted({r["provider_source"] for r in g if r.get("provider_source")})
+        proof = " " + " ".join(_a(u, "Official source") for u in sources) if sources else ""
+        parts.append(f'<li>{lab}<span class="c-links">{links}</span>{ab}{snip}<small>{esc(" · ".join(extra))}{proof}</small></li>')
     return "<ul class=\"c-list\">" + "".join(parts) + "</ul>"
 
 
