@@ -1,10 +1,10 @@
-# Run tests — run 48904448887
+# Run tests — run 48913296362
 
-- Title: Rebuild diocese pages from the 06/12 harvest (no new newsletters); ke…
-- Event: push · branch main · commit 9727c0a5
-- Started: 2026-12-12T00:16:02Z · updated: 2026-12-12T00:19:12Z
+- Title: Show amalgamated and joint-newsletter parishes once
+- Event: pull_request · branch fix/amalgamated-parishes · commit c72c5465
+- Started: 2026-12-12T01:30:49Z · updated: 2026-12-12T01:33:54Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48904448887
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48913296362
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48904448887) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48913296362) for details.
