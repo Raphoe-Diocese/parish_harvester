@@ -1,10 +1,10 @@
-# Run tests — run 49011878903
+# Run tests — run 49012386412
 
-- Title: Revert "Home page: Find your parish and A-Z dioceses above the photo …
-- Event: push · branch main · commit 19769131
-- Started: 2026-12-12T18:45:08Z · updated: 2026-12-12T18:48:16Z
+- Title: Home page: magnifying-glass icon on the Find your parish button so it…
+- Event: push · branch main · commit fa0086a5
+- Started: 2026-12-12T18:50:07Z · updated: 2026-12-12T18:53:14Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49011878903
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49012386412
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49011878903) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49012386412) for details.
