@@ -1399,3 +1399,5 @@ Format:
 National review on fix/parish-proof-dec11. See docs/REVIEW_FINDINGS.md and the linked audit for the 10–11 December baseline. Repairs in progress. No live sign-off.
 
 11/12/2026 · Repair branch checkpoint. The national staging replay and 268 targeted tests passed. See the latest section in docs/REVIEW_FINDINGS.md for the behaviours reproduced and outstanding checks. Verify the merge and deployment separately.
+
+12/12/2026 · 04:00 Irish time. The pre-harvest live checks for Gortahork and Kells passed across standalone and diocesan outputs and the dated listings. The date-boundary branch resolves two reproduced CI failures and passes 93 targeted tests. See docs/REVIEW_FINDINGS.md for collection hashes, scope and outstanding checks.

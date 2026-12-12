@@ -303,3 +303,11 @@ Open checks include independent proof of outstanding parish identities and issue
 ### Weekly deployment regression checks · 11/12/2026
 
 Every Pages build now checks the fully generated parish, weekly and Christmas pages before either public upload. Empty download buttons and missing local parish PDF destinations stop the release. A regression test deliberately reintroduces a missing PDF through an event page. Another exercises current and advance mastheads over 60 consecutive harvest Sundays, across two year boundaries. The 26-diocese staging replay passed the final link check and all 271 targeted tests passed. Production verification and source-by-source identity, date and completeness checks remain open.
+
+### 12/12/2026 · Saturday pre-harvest check, 04:00 Irish time
+
+- Rechecked Gortahork and Kells. Main readers showed holding pages. Their direct site PDFs returned 404 and the files host returned no PDF bytes. Gortahork's separate viewers returned 404. Kells' viewers showed holding pages.
+- The Raphoe and Meath collection indexes still named 06/12/2026 and contained neither early parish key. Their searchable collections lacked the corresponding parish sections. The two diocesan PDFs exactly matched the previously checked staging copies by SHA-256. Raphoe used 721b3d7b3fa54fba3a85e6160c538f0badf6fe1451a1579dccb77424488809f3 and Meath used 279ce1541213766ae7328d931f3e6a01a6726f9ecf54623da5f7ea05dafd6557.
+- Checked source links on the events and Christmas pages and both broadcast views for each diocese. None cited the held parish reader or its corresponding PDF.
+- Reproduced two CI failures covering the stale-file report and volunteer uploads. The branch aligns the stale-file report with the harvest date rule so a Saturday issue can qualify for the next day's harvest while the following Sunday's edition waits. A fixed-date test exercises offsets of −7, −6, −1, 0, +6, +7 and +8 days. The volunteer test checks both rejection and eventual acceptance. All 93 selected tests passed locally after the change.
+- The three Raphoe recall and event quality failures from the merge run require separate investigation. Full-suite status and the actual Sunday release remain open.
