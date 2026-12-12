@@ -1362,6 +1362,8 @@ def _text_version_url(entry: dict) -> str:
 
 
 def _christmas_source_label(url: str, *, check: bool = False) -> str:
+    if urlsplit(url).netloc == "drive.google.com":
+        return "Original newsletter (archive)"
     if urlsplit(url).path.endswith(".pdf"):
         return "Original bulletin PDF"
     return "Check source text" if check else "Source text"
@@ -1662,8 +1664,22 @@ def _cur_sort(svc: dict) -> tuple:
     return (svc.get("time_24") or "99:99", (svc.get("church") or "").lower())
 
 
+_DRIVE_FOLDERS_PATH = Path(__file__).resolve().parent.parent / "parishes" / "drive_archive_folders.json"
+
+
+def drive_archive_url(folder: str, key: str, path: Path | None = None) -> str:
+    """The parish's public Google Drive archive folder (a dated copy of each issue), or ''."""
+    try:
+        data = json.loads((path or _DRIVE_FOLDERS_PATH).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    row = data.get(folder) or {}
+    fid = ((row.get("parishes") or {}).get(key) or {}).get("folder_id")
+    return f"https://drive.google.com/drive/folders/{fid}" if row.get("public") and fid else ""
+
+
 def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "", *, native_links: dict | None = None,
-                        issue_available=None) -> dict:
+                        issue_available=None, archive_url: str = "") -> dict:
     """times/time_urls/time_sources/items/extra for one curated parish (curated data only)."""
     main = f"/parishes/{folder}/{key}.html"
 
@@ -1675,7 +1691,7 @@ def curated_entry_parts(cur: dict, cite, folder: str = "", key: str = "", *, nat
             return native_links.get(svc.get("source_anchor"), "")
         if issue_of(svc):  # earlier issue: its own PDF, at the page when known
             if issue_available is not None and not issue_available(issue_of(svc)):
-                return main  # that issue's PDF is not on the site: the parish page, never a dead link
+                return archive_url or main  # not on the site: the parish's Drive archive, else its page
             pg = f"#page={svc['pdf_page']}" if isinstance(svc.get("pdf_page"), int) else ""
             return f"/parishes/{folder}/{key}-issue-{issue_of(svc)}.pdf{pg}"
         if svc.get("pdf_verified") and isinstance(svc.get("pdf_page"), int):
@@ -1869,7 +1885,8 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             parts = curated_entry_parts(
                 cur, cite, folder, key,
                 issue_available=(lambda iss, f=folder, k=key: (site / "parishes" / f / f"{k}-issue-{iss}.pdf").is_file())
-                if carried else None)
+                if carried else None,
+                archive_url=drive_archive_url(folder, key) if carried else "")
             if not (any(parts["times"].values()) or parts["items"]):
                 continue
             slug_for[diocese] = slug

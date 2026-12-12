@@ -139,3 +139,50 @@ def test_plain_broadcast_text_carries_the_note(tmp_path):
     e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
     txt = es._christmas_plain("H", [e])
     assert "newsletter dated 06/12/2026" in txt and "may have changes" in txt
+
+
+def test_missing_issue_pdf_links_to_the_parish_drive_archive(tmp_path, monkeypatch):
+    drive = tmp_path / "drive.json"
+    drive.write_text(json.dumps({"achonry": {"public": True, "folder_id": "D", "parishes": {
+        "ballyroan": {"folder_id": "PARISHFOLDER", "name": "Ballyroan"}}}}))
+    monkeypatch.setattr(es, "_DRIVE_FOLDERS_PATH", drive)
+    site, cur = _setup(tmp_path, _review(), with_issue_pdf=False)
+    e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
+    url = "https://drive.google.com/drive/folders/PARISHFOLDER"
+    assert e["time_urls"]["eve"] == [url]
+    assert url in e["item_urls"]
+    assert "Original newsletter (archive)" in es._from_line(e)
+    # a non-public diocese folder is never linked
+    drive.write_text(json.dumps({"achonry": {"public": False, "folder_id": "D", "parishes": {
+        "ballyroan": {"folder_id": "PARISHFOLDER"}}}}))
+    e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
+    assert e["time_urls"]["eve"] == ["/parishes/achonry/ballyroan.html"]
+    # the saved issue PDF still wins when it is on the site
+    site2, cur2 = _setup(tmp_path / "b", _review(), with_issue_pdf=True)
+    drive.write_text(json.dumps({"achonry": {"public": True, "parishes": {"ballyroan": {"folder_id": "X"}}, "folder_id": "D"}}))
+    e = _entries(site2, cur2, _status())["by_diocese"]["Achonry"][0]
+    assert e["time_urls"]["eve"] == ["/parishes/achonry/ballyroan-issue-2026-12-06.pdf"]
+
+
+def test_deploy_check_validates_carried_items_against_the_older_issue_text(tmp_path):
+    cc = _load("check_christmas_curated")
+    site, cur = _setup(tmp_path, _review())
+    status = _status()
+    pub = status["parishes"]
+
+    def run(issue_text):
+        f = site / "parishes" / "achonry" / "ballyroan-issue-2026-12-06-ocr.txt"
+        if issue_text is None:
+            f.unlink(missing_ok=True)
+        else:
+            f.write_text(issue_text)
+        errs, stats = cc.check_all(cur, site, NEWER, public_status=pub)
+        return errs["achonry"], stats["achonry"]["warnings"]
+
+    good = "Christmas Eve: St Mary's Church 6pm Vigil Mass. Confessions Saturday 19 Dec 11am"
+    errs, _ = run(good)
+    assert errs == []
+    errs, _ = run("Christmas Eve: St Mary's Church 7pm Vigil Mass. Confessions Saturday 19 Dec 11am")
+    assert any("not found" in e for e in errs)  # the quote must be in the OLD issue's text
+    errs, warns = run(None)  # nothing saved for the old issue: warn, do not fail or silently pass
+    assert errs == [] and any("carried-over issue 2026-12-06" in w for w in warns)

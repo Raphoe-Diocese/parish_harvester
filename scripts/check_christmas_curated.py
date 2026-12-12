@@ -264,13 +264,20 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
             else:
                 warns.append(f"{w}: native Christmas evidence incomplete or not current; withheld")
             continue
+        carried = False
         if public_status is not None:
             row = public_status.get(key, {})
             if (row.get("outcome") != "ok" or p.get("status") == "none-printed"
                     or ((row_folder := es._status_diocese_folder(row)) and row_folder != folder)
-                    or not (site / "parishes" / folder / f"{key}-ocr.html").is_file()
-                    or es._curated_issue_problem(p, row, today, es.christmas_year(today))):
+                    or not (site / "parishes" / folder / f"{key}-ocr.html").is_file()):
                 continue  # not selected by the production Christmas renderer
+            if es._curated_issue_problem(p, row, today, es.christmas_year(today)):
+                # An earlier checked issue carried over beside a newer newsletter: the renderer shows it
+                # labelled with its issue, so check it against THAT issue's text, not the new one.
+                p = es._curated_carryover(p, row, today, es.christmas_year(today))
+                if p is None:
+                    continue
+                carried = True
         text = newsletter_text(site, folder, key)
         if text is None:
             errs.append(f"{w}: no published newsletter text (docs/parishes/{folder}/{key}-ocr.html) - unknown parish key?")
@@ -282,7 +289,9 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
         else:
             try:
                 d = date.fromisoformat(nd)
-                if d < cutoff:
+                if carried:
+                    pass  # checked against its own issue below (CARRYOVER_MIN_ISSUE applies)
+                elif d < cutoff:
                     errs.append(f"{w}: newsletter_date {nd} is older than the last 2 Sundays (cutoff {cutoff})")
                 elif d > today:
                     errs.append(f"{w}: newsletter_date {nd} is in the future")
@@ -317,7 +326,10 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                     errs.append(f"{where}: from_issue {issue} is older than {MIN_ISSUE}")
                 itext = issue_text(site, folder, key, issue)
                 ipdf = _pdf_pages(site, folder, key, issue)
-                if itext is None and ipdf[0] is None:
+                if itext is None and ipdf[0] is None and carried:
+                    warns.append(f"{where}: carried-over issue {issue} has no saved text or PDF on the site; "
+                                 "it was checked when it was current, not re-checked now")
+                elif itext is None and ipdf[0] is None:
                     errs.append(f"{where}: from_issue {issue} but neither {key}-issue-{issue}-ocr.txt nor the -issue PDF exists")
             elif any(isinstance(x, dict) and x.get("pdf_verified") for x in services + confs):
                 ipdf = _pdf_pages(site, folder, key)
@@ -337,8 +349,10 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                 t_i, pdf_i = ctx_for(svc, w2)
                 if isinstance(svc, dict) and (svc.get("from_issue") or p.get("from_issue")) and t_i is None:
                     # issue has only a PDF: quotes must be verified against it
-                    if not svc.get("pdf_verified"):
+                    if not svc.get("pdf_verified") and not carried:
                         errs.append(f"{w2}: from_issue item without an issue OCR text needs pdf_verified/pdf_page/pdf_quote")
+                if carried and t_i is None and pdf_i[0] is None:
+                    continue  # nothing saved for that older issue (warned above); validated when it was current
                 _check_service(svc, w2, conf, t_i, errs, seen, pdf_i, warns)
                 if public_status is not None and isinstance(svc, dict):
                     focus, quote = svc.get("source_focus"), svc.get("source")
