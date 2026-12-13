@@ -2,18 +2,39 @@
   "parish_key": "kilmorewest",
   "display_name": "Kilmore West",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
+  "recorded_date": "2026-12-13",
   "start_url": "https://www.kilmorewestparish.ie",
-  "site_type": "link_only",
+  "site_type": "http_scrape_newest_pdf",
   "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "status": "active",
+  "skip": false,
   "steps": [
     {
       "action": "goto",
       "url": "https://www.kilmorewestparish.ie"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "Newsletter"
+  ],
+  "href_skip_patterns": [
+    "Safeguarding",
+    "Baptism",
+    "Funeral"
+  ],
+  "max_bulletin_pages": 16,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "13/12/2026: homepage links /warehouse/Newsletter/50 Newsletter 14th to 20th of December 2026 pdf.pdf (spaces in name). Date range names next week. Do not pin the filename."
+  ],
+  "do_not": [
+    "Do not pin the dated filename.",
+    "Do not harvest Facebook."
+  ]
 }

@@ -1,19 +1,33 @@
 {
+  "version": 2,
   "parish_key": "ballyboden",
   "display_name": "Ballyboden",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.ballybodenparish.ie",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "start_url": "https://www.ballybodenparish.ie/newsletter",
+  "site_type": "http_scrape_newest_images",
+  "href_patterns": [
+    "gonewsletter",
+    ".jpg"
+  ],
+  "timeout_ms": 45000,
+  "total_timeout_s": 120,
+  "recorded_date": "2026-12-13",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.ballybodenparish.ie"
+      "url": "https://www.ballybodenparish.ie/newsletter"
     }
   ],
-  "version": 1
+  "operator_notes": [
+    "13/12/2026: /newsletter lists dated weekly JPEGs in /images/gonewsletter/ (Newsletter December 13th 2026.jpg newest, then December 6th). The page heading says 16-11-2029 and the top image/PDF are 'May 24th 2026': ignore them, score the filename date. File names contain spaces."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not use the heading date or the May 24th 2026 PDF.",
+    "Do not harvest Facebook."
+  ],
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  }
 }
