@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/St_Colman%27s_Cathedral%2C_Cobh.jpg/1280px-St_Colman%27s_Cathedral%2C_Cobh.jpg');background-position:center 20%;">
+      <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne newsletters</a>
       <p class="diocese-label">CLOYNE</p>
       <h1>Charleville Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Charleville.</p>
       
-      <p class="meta">Bulletin for Charleville. Part of the Cloyne Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="charleville.pdf" download="charleville.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Charleville. Also in the Cloyne Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="charleville.pdf" download="charleville.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="charleville.pdf" title="Charleville bulletin PDF"></iframe>
@@ -986,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1015,11 +1052,15 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-charleville" data-parish-name="Charleville"><h2 class="ocr-parish-name">Charleville</h2></header>
 <p class="page-label">Page 1</p>
-<p>SECOND SUNDAY OF ADVENT 6TH DECEMBER 2026 HOLY CROSS CHURCH, CHARLEVILLE. Check out our Parish Website <a href="https://www.charlevilleparish.ie" target="_blank" rel="noopener noreferrer">www.charlevilleparish.ie</a></p>
+<p>THIRD SUNDAY OF ADVENT 13TH DECEMBER 2026 HOLY CROSS CHURCH, CHARLEVILLE</p>
+<p>.</p>
+<p>Check out our Parish Website</p>
 <p>CHARLEVILLE PARISH OFFICE</p>
-<p>Tuesday 1.30 p.m. to 5.30 p.m. Thursday &amp; Friday 9.30 a.m. to i 1.30 p.m.</p>
+<p>Tuesday 1.30 p.m. to 5.30 p.m.</p>
+<p>Thursday &amp; Friday 9.30 a.m. to i 1.30 p.m.</p>
 <h4 class="b-sub">E-mail</h4>
-<p><a href="mailto:charlevilleparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">charlevilleparishoffice@gmail.com</a> <a href="mailto:info@charlevilleparish.ie" target="_blank" rel="noopener noreferrer">info@charlevilleparish.ie</a></p>
+<p><a href="mailto:charlevilleparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">charlevilleparishoffice@gmail.com</a></p>
+<p><a href="mailto:info@charlevilleparish.ie" target="_blank" rel="noopener noreferrer">info@charlevilleparish.ie</a></p>
 <h4 class="b-sub">Parish Office</h4>
 <p><a href="tel:+3536381319" style="color:#1d4ed8;font-weight:600;">063-81319</a></p>
 <p>Fr. Pat Corkery C.C. <a href="tel:+353879601558" style="color:#1d4ed8;font-weight:600;">087-9601558</a></p>
@@ -1027,94 +1068,175 @@
 <p>Deacon Leonard Cleary c/o Parish Office</p>
 <hr>
 <p>PRIEST ON DUTY</p>
-<p>Fr. Pat Corkery <a href="tel:+353879601558" style="color:#1d4ed8;font-weight:600;">0879601558</a></p>
+<p>Canon Donal O’Mahony <a href="tel:+3536381319" style="color:#1d4ed8;font-weight:600;">063-81319</a></p>
 <p>Emergency Sick Call <a href="tel:+353876464839" style="color:#1d4ed8;font-weight:600;">087-6464839</a></p>
 <hr>
 <p>FEAST DAYS FOR THE COMING WEEK</p>
-<p>Mon Dec 7th: St. Ambrose.</p>
-<p>Tue 8th Dec: Immaculate Conception.</p>
-<p>Wed 9th Dec: St. Duan Diego.</p>
-<p>Thu 10th Dec: Our Lady of Loreto</p>
-<p>Fri 11th Dec: St. Damascus I</p>
-<p>Sat 12th Dec: Our Lady of Guadalupe. St. Finnian.</p>
+<p>Mon 14th Dec: St. John of the Cross</p>
+<p>Fri 18th Dec: St. Flannan</p>
 <hr>
 <h3 class="b-head">MASS TIMES</h3>
 <h3 class="b-head">Sunday Mass</h3>
-<p>Times: Charleville: Vigil Mass 6 p.m. (Saturday) Dromina: Vigil Mass 7.30 p.m. (Saturday) Newtownshandrum: 9.30 a.m. (Sunday) Charleville: 11 a.m. and 7 p.m. (Sunday)</p>
+<p>Times:</p>
+<p>Charleville: Vigil Mass 6 p.m. (Saturday)</p>
+<p>Dromina: Vigil Mass 7.30 p.m. (Saturday)</p>
+<p>Newtownshandrum: 9.30 a.m. (Sunday)</p>
+<p>Charleville: 11 a.m. and 7 p.m. (Sunday)</p>
 <h3 class="b-head">Weekday Masses</h3>
-<p>(Mon to Sat.) Charleville at 10 a.m. Dromina: Tuesday at 9.30 a.m.</p>
-<p>Newtownshandrum: Wednesday at 9.30 a.m. Baptisms: Charleville on the 1st and 3rd Saturday of Month.</p>
-<p>Dromina: 2nd Saturday of the month Newtownshandrum: 4th Saturday of the month All baptisms will be at 4 p.m.</p>
+<p>(Mon to Sat.) Charleville at</p>
+<p>10 a.m. Dromina: Tuesday at 9.30 a.m.</p>
+<p>Newtownshandrum: Wednesday at 9.30 a.m.</p>
+<p>Baptisms: Charleville on the 1st and 3rd Saturday of</p>
+<p>Month.</p>
+<p>Dromina: 2nd Saturday of the month</p>
+<p>Newtownshandrum: 4th Saturday of the month</p>
+<p>All baptisms will be at 4 p.m.</p>
 <p>Baptisms to be shared if required on the day.</p>
-<p>No Funeral Masses on Sundays. Confessions: Dromina before Mass on 1st Saturday of the month.</p>
-<p>Newtownshandrum: 11.30 a.m. on 1st Saturday of the month.</p>
-<p>Charleville: Every Saturday from 12.30 p.m. to 1.15 p.m. and 5.30 p.m.</p>
+<p>No Funeral Masses on Sundays.</p>
+<p>Confessions: Dromina before Mass on 1st Saturday</p>
+<p>of the month.</p>
+<p>Newtownshandrum: 11.30 a.m. on 1st Saturday of</p>
+<p>the month.</p>
+<p>Charleville: Every Saturday from 12.30 p.m. to</p>
+<p>1.15 p.m. and 5.30 p.m.</p>
 <hr>
-<p>Legion of Mary meetings every Thursday at 8:00 p.m. at the Parish Office.</p>
-<p>Contact: <a href="tel:+353860282233" style="color:#1d4ed8;font-weight:600;">086-0282233</a></p>
-<p>FEAST OF IMMACULATE CONCEPTION</p>
-<p>HOLY DAY TUESDAY 8th ECEMBER</p>
-<p>The Feast Day will be celebrated with extra Masses. CHARLEVILLE:</p>
-<p>Tuesday 11 a.m. and 7 p.m. DROMINA 7.30 vigil on Monday NEWTOWN: Mass at 9.30 a.m. on Tuesday The Immaculate Conception honours the fact that Mary the mother of Jesus came into the world free or Original Sin.</p>
-<p>She was given this grace in anticipation of the saving graces that her Son would win for humanity on the cross and in his resurrection.</p>
-<hr>
-<p>PARISH ENVELOPE SCHEME 2027</p>
-<p>We would appreciate if some more people would join the parish envelope scheme for 2027. A refund can be gained for the parish if a person contributes €250.00 or more per year and is eligible for Tax.</p>
-<p>Pick up a form at front door and. give details to the parish office.</p>
-<p>Please hand it to any priest or into the Parish Office.</p>
-<p>All people are required to do after that is to sign a form about every four years.</p>
-<p>Please fill in the form at the church or contact the parish office <a href="tel:+3536381319" style="color:#1d4ed8;font-weight:600;">063-81319</a> . If anyone is already contributing and you have changed address since last year let the parish know.</p>
+<p>LEGION OF MARY</p>
+<p>Legion of Mary meetings every Thursday at</p>
+<p>8:00 p.m. at the Parish Office. Contact:<a href="tel:+353860282233" style="color:#1d4ed8;font-weight:600;">086-0282233</a></p>
 <hr>
 <p>LECTIO DIVINA</p>
-<p>Wednesday Mornings during Advent after 10 a.m. Mass on the 9th and 16th Dec. at the</p>
-<h3 class="b-head">Parish Office</h3>
-<hr>
-<p>BERNADETTE CREAGH, SOLOIST. Several people have enquired about Bernadette and how they have missed her from church.</p>
-<p>She wishes to inform people that she has been advised to rest her voice over the past few months and for the present.</p>
-<p>She is unable to reach the high notes for the moment and looks forward to singing again when the voice improves.</p>
-<p>She has given 63years of service. She sends good wishes to all.</p>
+<p>Wednesday Mornings during Advent after 10 a.m.</p>
+<p>Mass on the 16th Dec. at the Parish Office.</p>
+<p>PARISH ENVELOPE SCHEME 2027</p>
+<p>We would appreciate if some more people</p>
+<p>would join the parish envelope scheme for 2027.</p>
+<p>A refund can be gained for the parish if a person</p>
+<p>contributes €250.00 or more per year and is</p>
+<p>eligible for Tax. Please pick up a form at front</p>
+<p>door and. give details to the parish office. Please</p>
+<p>hand it to any priest or into the Parish Office.</p>
+<p>All people are required to do after that is to sign</p>
+<p>a form about every four years.</p>
 <hr>
 <p>PRAYER OF THE CHURCH (VESPERS)</p>
-<p>AND BENEDICTION. Each Sunday of Advent at 6 p.m. in Charleville Church.</p>
-<p>Do come along and pray the Divine Office and receive the blessing of the Divine Lord from the Blessed Sacrament.</p>
-<p>ADVENT AND CHRISTMS LEAFLET</p>
-<p>Our gracious thank to all who distributed the Advent/ Christmas Letter and the Boxes of envelopes recently</p>
-<hr>
-<p>MASS LECTIONARY IN ADVENT SUNDAY</p>
-<p>READINGS</p>
-<p>Each Gospel reading has a distinctive theme: first Sunday – the Lord’s coming at the end of time: second and third Sundays – John the Baptist: and the fourth Sunday – the events preparatory to the Lord’s birth.</p>
-<p>The Old Testament readings, usually from Isaiah, are messianic prophecies.</p>
-<p>The readings from an apostle are exhortations and proclamations in keeping with the themes of Advent.</p>
-<hr>
-<p>DEATH OF THE VERY REVEREND CANON</p>
-<p>DENIS KELLEHER P.E. Canon Denis Kelleher P.E. died peacefully on the 29th of November 2026. He was ordained in 1970 and served his ministry in Innygrega, Midleton, formerly of St. Colman’s College, Fermoy and former Parish Priest of Aghada, Co. Cork.</p>
-<p>He was well known and deeply missed by his family, his friends in Midleton GAA, his former colleagues and students in St. Colman’s College, his parishioners in Aghada where he served as Parish Priest until his retirement, his fellow priests and Bishop William Crean.</p>
-<p>May he rest in peace.</p>
-<hr>
-<p>MEDJUGORJE PILGRIMAGES 2027</p>
-<p>Pilgrimage going locally to Medjugorje from Aug. 20th to 27th 2027. Seats available from Cork/Dublin.</p>
-<p>Special offer available for the next few weeks of €895. Please contact pilgrimage organizer Mary Cotton <a href="tel:+353861220850" style="color:#1d4ed8;font-weight:600;">086- 1220850</a> for more details.</p>
+<p>AND BENEDICTION.</p>
+<p>Each Sunday of Advent at 6 p.m. in Charleville</p>
+<p>Church. Do come along and pray the Divine</p>
+<p>Office and receive the blessing of the Divine</p>
+<p>Lord from the Blessed Sacrament.</p>
 <hr>
 <p>BAMBINELLI SUNDAY</p>
-<p>All children and adults are invited to bring a Figurine of the child Jesus to be blessed at the Saturday/Sunday Mass on 3rd Sunday of Advent, 12th and 13th December.</p>
-<p>It is known as Gaudete Sunday, Rejoicing Sunday because the birth of Jesus is near.</p>
-<p>The custom is to rap the figurine of the baby Jesus after being blessed and leave it under Christmas Tree until Christmas Morning.</p>
-<p>A child then unwraps it for the family and put it into crib if they have one.</p>
+<p>All children and adults are invited to bring a</p>
+<p>Figurine of the child Jesus to be blessed at the</p>
+<p>Saturday/Sunday Mass on 3rd Sunday of Advent,</p>
+<p>12th and 13th December. It is known as</p>
+<p>Gaudete Sunday, Rejoicing Sunday because</p>
+<p>the birth of Jesus is near. The custom is to rap</p>
+<p>the figurine of the baby Jesus after being blessed</p>
+<p>and leave it under Christmas Tree until</p>
+<p>Christmas Morning. A child then unwraps it for</p>
+<p>the family and puts it into crib if they have one.</p>
+<p>So the first present to be unwrapped on</p>
+<p>Christmas Day is the baby Jesus. He was the</p>
+<p>first present sent by God the Father on the first</p>
+<p>Christmas and all other presents are an extension</p>
+<p>of the present sent from heaven. Let us thank</p>
+<p>God for the gift of Jesus.</p>
+<hr>
+<p>CHARLEVILLE FOLK GROUP</p>
+<p>Sunday Dec 13th at 7:00 p.m. in church.</p>
+<p>Christmas Pageant Monday 21st December at</p>
+<p>7:00 p.m. All proceeds to charity. Folk group</p>
+<p>to sing at 5:00 p.m. Mass on Christmas Eve.</p>
+<p>New members are always welcome.</p>
+<hr>
+<p>ADORATION CHAPEL</p>
+<p>There will be no adoration on Thursday24th</p>
+<p>December, and the 31st December 2026.</p>
+<p>Adoration will resume after the Christmas</p>
+<p>period on Thursday 7th January 2027.</p>
+<p>MEDJUGORJE PILGRIMAGES 2027</p>
+<p>Pilgrimage going locally to Medjugorje from Aug. 20th</p>
+<p>to 27th 2027. Seats available from Cork/Dublin. Special</p>
+<p>offer available for the next few weeks of €895. Please</p>
+<p>contact pilgrimage organizer Mary Cotton 086-</p>
+<p>1220850 for more details.</p>
+<hr>
+<p>DEATH OF BISHOP JOHN MAGEE</p>
+<p>Bishop John Magee was a native of Newry, Co. Down.</p>
+<p>He was Bishop of Cloyne from 1987 to 2008. He began</p>
+<p>as a missionary priest with St. Patrick’s Missionary</p>
+<p>Society, Kiltegan, Co. Wicklow. He spent some time as</p>
+<p>a missionary in Africa. He was then appointed to their</p>
+<p>Missionaries House in Rome. While there, a cardinal</p>
+<p>asked him, at the request of Pope Paul V1, would he be</p>
+<p>the English Secretary to the Pope. He agreed and ended</p>
+<p>up secretary also to St. Pope John Paul 1 and to St.</p>
+<p>Pope John Paul 11 and later Master of Ceremonies. He</p>
+<p>was appointed Bishop of Cloyne in the Spring of 1987.</p>
+<p>As Bishop he spent long hours visiting parishes and</p>
+<p>making himself available to the people. He was a very</p>
+<p>devout man and very courteous to the priests and staff.</p>
+<p>The Funeral Mass of Bishop Magee too place in St.</p>
+<p>Patrick’s Chapel, Kiltegan on Friday and he was buried</p>
+<p>in Newry. May he rest in peace.</p>
+<hr>
+<p>PENITENTIAL RITE</p>
+<p>The Penitential Rite (Confessions) will take place in</p>
+<p>Holy Cross Church, Charleville on Tuesday 22nd</p>
+<p>December at 7.30 p.m. There will be several visiting</p>
+<p>priests attending.</p>
+<hr>
+<p>CHRISTMAS MASSES IN CHARLEVILLE</p>
+<p>Thursday 24th December:</p>
+<p>Vigil 5 p.m &amp; Night Mass</p>
+<p>(Christmas Eve)</p>
+<p>at 8 p.m.</p>
+<p>Friday 25th December:</p>
+<p>9 a.m. and 11 a.m.</p>
+<p>(Christmas Day)</p>
+<p>No evening Mass on Christmas Day</p>
+<p>We would encourage as many as possible if convenient</p>
+<p>to attend the 9 a.m. on Christmas Day as the 11 a.m. may</p>
+<p>be very crowded.</p>
+<hr>
+<p>CHRISTMAS ARRANGEMENTS</p>
+<p>Please use the Parish mobile phone for important calls</p>
+<p>and emergency calls over the Christmas Season.</p>
 <hr>
 <hr>
 <p>DUHALLOW CHORAL SOCIETY</p>
-<p>Fri. 11th Dec. 8St. Patrick’s Church, Ballydesmond- in aid of Ballydesmond National School- Tickets – <a href="tel:+353879933234" style="color:#1d4ed8;font-weight:600;">0879933234</a>, <a href="tel:+353879119253" style="color:#1d4ed8;font-weight:600;">0879119253</a>, <a href="tel:+353647751351" style="color:#1d4ed8;font-weight:600;">0647751351</a></p>
-<p>Tues. 15th Dec. 8St. Joseph’s Church, Meelin- in aid of Meelin Hall.</p>
-<p>Tickets from Quinlan’s Bar, P.O. &amp; Credit Union, Newmarket or <a href="tel:+353868544403" style="color:#1d4ed8;font-weight:600;">086-8544403</a> . Sun. 20th Dec. 7 Church of the Immaculate Conception, Kanturk, with special guests Kerry Scotia Ensemble.</p>
-<p>Tickets from choir members, Ticket stop or at the door.</p>
-<p>Children free.</p>
+<p>Tues. 15th Dec. 8St. Joseph’s Church, Meelin-</p>
+<p>in aid of Meelin Hall. Tickets from Quinlan’s Bar,</p>
+<p>P.O. &amp; Credit Union, Newmarket or <a href="tel:+353868544403" style="color:#1d4ed8;font-weight:600;">086-8544403</a>.</p>
+<p>Sun. 20th Dec. 7 Church of the Immaculate</p>
+<p>Conception, Kanturk, with special guests Kerry</p>
+<p>Scotia Ensemble. Tickets from choir members,</p>
+<p>Ticket stop or at the door. Children free.</p>
 <hr>
-<p>MEDGUGORJE 2027 PILGRIMAGES. 27th Dec. 2026, 24th Mar 2027, 3rd, 6th, 8th, 14th and 21st Apr. 2027, and 12th May 2027. All above flight dates available from Marian Pilgrimages, 38/39 Pearse Street, Dublin 2.</p>
+<p>MEDGUGORJE 2027 PILGRIMAGES.</p>
+<p>27th Dec. 2026, 24th Mar 2027, 3rd, 6th, 8th, 14th and</p>
+<p>21st Apr. 2027, and 12th May 2027.</p>
+<p>All above flight dates available from</p>
+<p>Marian Pilgrimages, 38/39 Pearse Street, Dublin 2.</p>
 <p>Contact 01 8788159 or <a href="mailto:Info@marian.ie" target="_blank" rel="noopener noreferrer">Info@marian.ie</a>.</p>
 <hr>
-<p>BOOK LAUNCH</p>
-<p>Martin Quinn has written a book about his experience of stroke, titled; A Stroke in Time - Recovery, Resilience and Finding My Voice Again.</p>
-<p>The book will be officially launched on Saturday, December 12th at 2:30pm at the</p>
+<p>AUTISM SUPPORT GROUP</p>
+<p>A welcoming space for parents, carers and family</p>
+<p>member of autistic individuals.</p>
+<p>Share, Connect, Support Together!</p>
+<p>On Thursday 17th December 2026 at 10.30 a.m. in</p>
+<p>the ETB College Charleville (Room 22). This is a</p>
+<p>free event. It is a safe space to share experiences,</p>
+<p>gain support and learn from others who truly</p>
+<p>understand. For more information, please contact</p>
+<p>Anita at <a href="tel:+353876369515" style="color:#1d4ed8;font-weight:600;">087-6369515</a> or</p>
+<h4 class="b-sub">email</h4>
+<p>it t</p>
+<p>@h t</p>
+<p>il</p>
+<p>All</p>
+<p>l</p>
 <p>MASS LECTORS EUCHARISTIC MINISTERS FOR DECEMBER</p>
 <p>Vigil 6 p.m. – Josie Coughlan</p>
 <p>Margaret Hannon, Veronica Slevin &amp; Eleanor Pierce</p>
@@ -1122,25 +1244,17 @@
 <p>Kathleen Gammell, Gaye Cagney &amp; Bridget Loftus</p>
 <p>7 Breda Sheridan</p>
 <p>Nora Quain &amp; Mary McCurry</p>
-<p>Charleville <a href="http://charlevilleparish.ie/" target="_blank" rel="noopener noreferrer">http://charlevilleparish.ie/</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>Charleville &amp; Newtownshandrum</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLOYNE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballyhea"><a class="parish-link" href="ballyhea.html" target="_blank" rel="noopener noreferrer">Ballyhea</a></li><li class="parish-item" data-name="carrigtwohill"><a class="parish-link" href="carrigtwohill.html" target="_blank" rel="noopener noreferrer">Carrigtwohill</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="cloyne"><a class="parish-link" href="cloyneparish.html" target="_blank" rel="noopener noreferrer">Cloyne</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="midleton"><a class="parish-link" href="midleton.html" target="_blank" rel="noopener noreferrer">Midleton</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1691,6 +1805,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Colman&#x27;s Cathedral, Cobh — Photo: DeFacto / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

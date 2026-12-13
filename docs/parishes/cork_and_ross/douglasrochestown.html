@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Douglas &amp; Rochestown Bulletin — 29/11/2026</title>
+  <title>Douglas &amp; Rochestown Bulletin — 13/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross newsletters</a>
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Douglas &amp; Rochestown Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
+      <p class="hero-text">Mass times, notices and parish news from Douglas &amp; Rochestown.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
-      <a class="download-link-top pdf-force-download" href="douglasrochestown.pdf" download="douglasrochestown.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Douglas &amp; Rochestown — 13/12/2026. Also in the Cork and Ross Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="douglasrochestown.pdf" download="douglasrochestown.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="douglasrochestown.pdf" title="Douglas &amp; Rochestown bulletin PDF"></iframe>
@@ -987,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1014,55 +1050,65 @@
         </div>
         <a class="ocr-open-text" href="douglasrochestown-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-douglas-rochestown" data-parish-name="Douglas &amp; Rochestown"><h2 class="ocr-parish-name">Douglas &amp; Rochestown</h2><p class="ocr-parish-date">29/11/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-douglas-rochestown" data-parish-name="Douglas &amp; Rochestown"><h2 class="ocr-parish-name">Douglas &amp; Rochestown</h2><p class="ocr-parish-date">13/12/2026</p></header>
 <p class="page-label">Page 1</p>
-<p>We welcome into the Christian community the following who were recently baptised: Francis Timothy Kilcoyne son of Conor &amp; Annie-Laurie, Tampa Florida; Cathal Keegan O’Connell son of Darren &amp; Aisling, The Borough Maryborough Hill; and Páidí Kenefick Hamilton son of Clare &amp; Matthew, Hollygarth, Donnybrook.</p>
-<p>The death of the following took place: Noreen Hunter (nee Aherne) (Gartan Park, Douglas) beloved wife of the late Joe and loving mother of Frank, Sharon, Pauline and Mark and beloved grandmother.</p>
-<p>Dear sister of Sheila and the late Breda, Dave and the recently deceased Kathleen.</p>
-<p>Ar dheis Dé go raibh a hanam The Offertory Collection last weekend: St. Columba’s: €2,784 and St. Patrick’s: €1,886. Many Thanks for your generosity.</p>
-<p>For the proper use of wealth - Let us pray for the proper use of wealth, that not succumbing to the temptation of selfishness, it may always be put at the service of the common good and solidarity of those who have less.</p>
-<p>The Current Parish Assembly is coming to a close, and we are actively seeking new members to continue the very essential work in the Parish.</p>
-<p>The Parish Assembly assists with Community Worship, and meets once a month to discuss parish news and organise events.</p>
-<p>If you are interested or if you know someone whom you can nominate, there will be forms in the Parish Churches over the coming weeks.</p>
-<p>Details can be sent to the Parish Offices also.</p>
-<p>CHRISTMAS TEA/COFFEE Sunday December 6th after 11am mass in St. Columba’s.</p>
-<p>Please come along and join us for mince pies and festive treats.</p>
-<p>Everyone welcome! DOUGLAS &amp; DISTRICT LIONS CLUB - Annual Christmas Food Appeal - Collectors will be outside Dunnes Stores in Douglas Court S. Cand at Ryans Supervalu in Grange from Thursday the 3rd to Sunday the 6th of December inclusive.</p>
-<p>ADVENT/CHRISTMAS CAROL SERVICE - There will be an Advent/Christmas Carol Service held in St. Columba&#x27;s Church on</p>
-<p>Sunday 6th December at 2.30pm. All are welcome to attend. Voluntary collection. Date for your Diary: 20th December Christmas Concert 7pm</p>
-<p>LECTIO DIVINA</p>
-<p>2.00pm - 3.00pm each Monday in St. Columba’s Church Room.</p>
-<p>Reflecting on next Sunday’s Gospel Letting God’s Word speak to Daily Life (Insight gained, Response evoked) Prayer Intentions; Personal and General.</p>
+<p>We welcome into the Christian community the following who were recently baptised: Indie Collins daughter of</p>
+<p>Shelly Dineen and Steve Collins, Douglas. Seán Dalton son of Mona and Ciaran Dalton, Moneygourney.</p>
+<p>Congratulations to Robert O&#x27;Halloran, Thornbury View and Jane Kelleher Willomere who married recently at the</p>
+<p>Honan Chapel.</p>
+<p>The death of the following took place: Nuala Marshall (née Jackson), (South Douglas Road) dearly loved mother of</p>
+<p>Sharon, Yvonne, Sonja, Colin and Alan and beloved grandmother. Eileen Cotter (nee Keane) (South Douglas Road)</p>
+<p>beloved wife of the late John, adored mother of Pat, Aidan, Valerie and John and dear sister of Gretta and the late</p>
+<p>Tommy, Maisie and Michael and beloved grandmother. Des (Dessie) Moynihan, (Rochestown and late of Long</p>
+<p>Lane, Cork) (Scoil Niocláis, National School, Grange, Glen Rovers/St Nick&#x27;s, Cof I Garryduff) beloved husband of</p>
+<p>Sinéad (née Foley), cherished father of Gearóid and Méabh, dear brother of Michael, Donal, James and Oonagh,</p>
+<p>loved son of the late Donal and Mary and dear son in law of Theresa and the late Jim. Edward (Eddie) Kelly</p>
+<p>(Oakview Lawn, Shamrock Lawn and late of Loretto Park, Friars Walk) beloved son of Kay(nee MacSweeney) and</p>
+<p>the late Denis, uncle of the late Laura, loving father of Dylan and dear brother of Joe.</p>
+<h3 class="b-head">Ar dheis Dé go raibh a n-anamacha</h3>
+<p>The Offertory Collection last weekend: St. Columba’s: €2,906 and St. Patrick’s: €2,085. Many Thanks for your</p>
+<p>generosity. Church Gate Collection this weekend - SVP</p>
+<p>For single-parent families – Let us pray for families experiencing the absence of a mother or father, that they may</p>
+<p>find support and accompaniment in the Church and help and strength in the Faith during difficult times.</p>
+<p>CHRISTMAS CONCERT St. Patrick’s Church, Rochestown – Tuesday, December 15th 7.30pm. Donations on the</p>
+<p>night will go to the Simon Community. Everyone welcome!</p>
+<p>Date for your Diary: Christmas Concert, St Columba’s 20th December 7pm</p>
+<p>OUTDOOR CRIB a big thank you to Ger McNamara and the boys of Douglas Community for assembling our crib.</p>
 <p>THOUGHTS FOR THE DAY</p>
-<p>It is the beautiful task of Advent to awaken in all of us memories of goodness and thus open doors of hope. (Cardinal Joseph Ratzinger – 1984) Into this world, this demented inn in which there is absolutely no room for him at all, Christ comes uninvited. (Thomas Merton) May our slowing down this Advent be our gentle protest against the violence of our rushing world.</p>
-<p>May our slowing down give quiet, steady witness to the values of attentiveness, carefulness, patience, receptivity, stillness.</p>
-<p>May our slowing down enable us to make real and meaningful connections with people, nature, work, art, and (most importantly) with God. (Melannie Svoboda, SND)</p>
+<p>Gaudete Sunday is a beacon of hope, a call to lift spirits and anticipate the joy</p>
+<p>of Christ’s birth as the Advent journey nears its end. It is a time to think about</p>
+<p>what it means to ‘rejoice in the Lord’ and how to live in the peace that guards</p>
+<p>our hearts and minds in Christ and those with whom we share that joy.</p>
+<p>Madeline Engel says it so well in this ending of one of her poems:</p>
+<p>But now is the hour</p>
+<p>When I remember</p>
+<p>An infant’s power</p>
+<p>On a cold December.</p>
+<p>Midnight is dawning</p>
+<p>And the birth of wonder.</p>
+<p>Sr Jeanne d’Arc Kernion</p>
 <p>BAPTISMS</p>
-<p>Sunday 29th November 2026</p>
-<p>First Sunday of Advent Hearing Loop System (<a href="mailto:Mic@T.coil" target="_blank" rel="noopener noreferrer">Mic@T.coil</a>) Office hours: Mon-Fri 9.00am - 1.00pm Office hours: Mon-Thurs 9.00am - 11.30am</p>
+<p>Sunday 13th December 2026</p>
+<p>Third Sunday of Advent (Gaudete Sunday)</p>
+<p>Hearing Loop System (<a href="mailto:Mic@T.coil" target="_blank" rel="noopener noreferrer">Mic@T.coil</a>)</p>
+<p>Office hours: Mon-Fri 9.00am - 1.00pm</p>
+<p>Office hours: Mon-Thurs 9.00am - 11.30am</p>
 <p>FINANCE</p>
 <p>NOTICES</p>
-<p>DEATHS</p>
+<p>WEDDING</p>
 <p>THE POPE’S MONTHLY INTENTION</p>
-<p>Douglas &amp; Rochestown <a href="http://douglasrochestownparish.ie/" target="_blank" rel="noopener noreferrer">http://douglasrochestownparish.ie/</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>DEATHS</p>
+<p>Douglas &amp; Rochestown</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="clogheen-kerry pike"><a class="parish-link" href="clogheenkerrypike.html" target="_blank" rel="noopener noreferrer">Clogheen-Kerry Pike</a></li><li class="parish-item" data-name="clontead"><a class="parish-link" href="clontead.html" target="_blank" rel="noopener noreferrer">Clontead</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="drimoleague"><a class="parish-link" href="drimoleague.html" target="_blank" rel="noopener noreferrer">Drimoleague</a></li><li class="parish-item" data-name="dunmanway"><a class="parish-link" href="dunmanway.html" target="_blank" rel="noopener noreferrer">Dunmanway</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="farranree"><a class="parish-link" href="farranree.html" target="_blank" rel="noopener noreferrer">Farranree</a></li><li class="parish-item" data-name="frankfield &amp; grange"><a class="parish-link" href="frankfieldgrange.html" target="_blank" rel="noopener noreferrer">Frankfield &amp; Grange</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="knocknaheeny-hollyhill"><a class="parish-link" href="knocknaheenyhollyhill.html" target="_blank" rel="noopener noreferrer">Knocknaheeny-Hollyhill</a></li><li class="parish-item" data-name="mahon"><a class="parish-link" href="mahon.html" target="_blank" rel="noopener noreferrer">Mahon</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="ss. peter &amp; paul&#x27;s"><a class="parish-link" href="sspeterpauls.html" target="_blank" rel="noopener noreferrer">Ss. Peter &amp; Paul&#x27;s</a></li><li class="parish-item" data-name="the cathedral"><a class="parish-link" href="thecathedral.html" target="_blank" rel="noopener noreferrer">The Cathedral</a></li><li class="parish-item" data-name="togher"><a class="parish-link" href="togher.html" target="_blank" rel="noopener noreferrer">Togher</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="uibh laoire"><a class="parish-link" href="uibhlaoire.html" target="_blank" rel="noopener noreferrer">Uibh Laoire</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1613,6 +1659,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St Mary and St Anne, Cork — Photo: William Murphy / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

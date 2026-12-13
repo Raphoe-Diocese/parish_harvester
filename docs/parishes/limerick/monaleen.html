@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Monaleen Bulletin — 29/11/2026</title>
+  <title>Monaleen Bulletin — 13/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/limerick/index.html" target="_blank" rel="noopener noreferrer">← Back to Limerick Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Limerick_-_St_Johns_Cathedral_-_20240120031001.jpg/1280px-Limerick_-_St_Johns_Cathedral_-_20240120031001.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/limerick/index.html" target="_blank" rel="noopener noreferrer">← Back to Limerick newsletters</a>
       <p class="diocese-label">LIMERICK</p>
       <h1>Monaleen Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 29/11/2026 (not this week)</p>
+      <p class="hero-text">Mass times, notices and parish news from Monaleen.</p>
       
-      <p class="meta">Latest bulletin we have: 27/09/2026 (not this week).</p>
-      <a class="download-link-top pdf-force-download" href="monaleen.pdf" download="monaleen.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Monaleen — 13/12/2026. Also in the Limerick Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="monaleen.pdf" download="monaleen.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="monaleen.pdf" title="Monaleen bulletin PDF"></iframe>
@@ -987,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1014,69 +1050,169 @@
         </div>
         <a class="ocr-open-text" href="monaleen-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-monaleen" data-parish-name="Monaleen"><h2 class="ocr-parish-name">Monaleen</h2><p class="ocr-parish-date">29/11/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-monaleen" data-parish-name="Monaleen"><h2 class="ocr-parish-name">Monaleen</h2><p class="ocr-parish-date">13/12/2026</p></header>
 <p class="page-label">Page 1</p>
-<p>Monaleen Parish Newsletter 29th November 2026 Church of St Mary Magdalene, Monaleen Road, Castletroy, V94 E3C8 ‘We seek to create an inclusive community, where all are welcome’ Priests of the Parish Canon Gerard Garrett, Fr Daniel Tomasik Fr Peter Claver Emeka Eze, Fr Robbert Coffey Parish Secretary, Mrs Brid Hession</p>
+<p>Monaleen Parish Newsletter</p>
+<p>13th December 2026</p>
+<p>Church of St Mary Magdalene,</p>
+<p>Monaleen Road, Castletroy, V94 E3C8</p>
+<p>‘We seek to create an inclusive community,</p>
+<p>where all are welcome’</p>
+<p>Priests of the Parish</p>
+<p>Canon Gerard Garrett, Fr Daniel Tomasik</p>
+<p>Fr Peter Claver Emeka Eze, Fr Robbert Coffey</p>
+<p>Parish Secretary, Mrs Brid Hession</p>
 <h3 class="b-head">Parish office</h3>
 <p>Tues, Wed &amp; Thurs 7. 45am—12.30pm</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+35361338340" style="color:#1d4ed8;font-weight:600;">061 338340</a> /</p>
 <h4 class="b-sub">Email</h4>
-<p><a href="mailto:info@monaleenparish.ie" target="_blank" rel="noopener noreferrer">info@monaleenparish.ie</a> Charity No (RCN) 20203433</p>
-<p>Sat 28th Nov 7pm John Quinn RIP(Rec Dec) Séan &amp; Derek Dawson RIP (A) Pat &amp; Larry Croke RIP (A) Darren Egan RIP (6th A) &amp; Elizabeth Constable (1st A) Louise &amp; Phonsie Kiely RIP (A)</p>
-<p>Sun 29th Nov 10am 11.30am Hughie (6th A ) &amp; Kathleen (2nd A) O’Neill RIP Ann Gleeson RIP(Rec Dec) Tómas Whelan RIP (40th) Darius helan RIP (A) Breda Whelan RIP (A) Betty (1st A) &amp; Ted (9th A) O’Connor</p>
-<p>Tue 1st Dec 9.45am Ann &amp; Suzanne Nee Holland RIP(Rec Dec) Jerry Moriarty RIP(Rec Dec) Thanksgiving Mass</p>
-<p>Wed 2nd Dec 9.45am Liam Ryan RIP(Rec Dec)</p>
-<p>Thurs 3rd Dec 9.45am Eileen Treacy RIP (A)</p>
-<p>Fri 4th Dec 9.45am Josephine Heffernan RIP(Rec Dec)</p>
-<p>Sat 5th Dec 7pm David &amp; Helen Bermingham RIP (A) Nancy O’Sullivan RIP (8th A) Helen Corcoran RIP(Rec Dec) (London) Josie O’Brien RIP(Rec Dec)</p>
-<p>Sun 29th Nov 10 am 11.30am Fr Seán Slattery RIP(Rec Dec) Noel Moynihan RIP (A) Jim Corless RIP (A) Mary Holmes RIP (1st A) Jonathan Ryan RIP(Rec Dec) Clement &amp; Nan O’Regan RIP(A) Eddie Frost RIP (M/M)</p>
-<h3 class="b-head">Mass Intentions</h3>
-<p>ReŇection In our Įrst reading, the prophet Isaiah</p>
-<p>captures the raw honesty of a people feeling the weight of darkness, struggle, and their own human frailty.</p>
-<p>Look- ing at a broken world, Isaiah cries out from the depths of his heart: &quot;Oh, that you would tear the heavens open and come down!</p>
-<p>Advent begins with that honest longing. We recognize that we cannot save ourselves.</p>
-<p>Yet, Isaiah’s cry is rooted in deep trust. He reminds God - and us - that the Lord is our Father and our Redeemer.</p>
-<p>Even when we feel scattered or hardened by daily distractions, we are the clay, and God is the potter.</p>
-<p>Advent is our invitation to soften our hearts and allow God to reshape us.</p>
-<p>Church Notices: We at Missio Ireland extend our</p>
-<p>thanks to the parishioners of Monaleen parish, for their generosity on Mission Sunday. An amount of €350 has been received, for which we are very grateful.</p>
+<p><a href="mailto:info@monaleenparish.ie" target="_blank" rel="noopener noreferrer">info@monaleenparish.ie</a></p>
+<p>Charity No (RCN) 20203433</p>
+<p>Sat 12th Dec</p>
+<p>7pm</p>
+<p>John Sheehan RIP (A)</p>
+<p>Noel &amp; Meg Clohessy RIP (A)</p>
+<p>Evan Clohessy RIP (A)</p>
+<p>Jack O’Mara RIP (A)</p>
+<p>Grace Dunphy RIP (A)</p>
+<p>Martin Corrigan RIP (A)</p>
+<p>Sun 13th Dec</p>
+<p>10am</p>
+<p>11.30am</p>
+<p>Ann Gleeson RIP(Rec Dec)</p>
+<p>Beatrice Walker RIP</p>
+<p>Iris Walters RIP (A)</p>
+<p>Patrick &amp; Catherine Condon &amp;</p>
+<p>deceased members of their</p>
+<p>Families.</p>
+<p>Denis &amp; Bridget Toomey &amp;</p>
+<p>deceased members of their</p>
+<p>Families.</p>
+<p>Tue 15th Dec</p>
+<p>9.45am</p>
+<p>Breda Burke RIP</p>
+<p>Lily Slattery RIP</p>
+<p>Wed 16th Dec</p>
+<p>9.45am</p>
+<p>Renee Hickey RIP(Rec Dec)</p>
+<p>Thur 17th Dec</p>
+<p>9.45am</p>
+<p>Rene Hurley RIP(Rec Dec)</p>
+<p>Fri 18th Dec</p>
+<p>9.45am</p>
+<p>Jonathan Ryan RIP(Rec Dec)</p>
+<p>Sat 19th Dec</p>
+<p>7pm</p>
+<p>Deceased members of the</p>
+<p>Swann &amp; Larkin Families</p>
+<p>Sun 20th Dec</p>
+<p>10 am</p>
+<p>11.30am</p>
+<p>Ann Gleeson Rip(Rec Dec)</p>
+<p>Philomena Yelverton &amp; deceased</p>
+<p>members of the Yelverton &amp;</p>
+<p>Storan families.</p>
+<p>Reflection The joy of Gaudete Sunday is different</p>
+<p>from the fleeting cheer of holiday shopping or</p>
+<p>parties. In the first reading, Isaiah speaks to a people</p>
+<p>still rebuilding after exile, surrounded by poverty and</p>
+<p>disappointment. Yet he rejoices because God has not</p>
+<p>abandoned them. Christian joy does not require our</p>
+<p>lives to be problem-free; it comes from trusting that</p>
+<p>God is actively working to heal and restore us right in</p>
+<p>the middle of our struggles.</p>
+<p>In the Gospel, John the Baptist gives us a blueprint</p>
+<p>for finding peace in a noisy, self-focused world.</p>
+<p>When priests and Levites press him for a title, John</p>
+<p>resists the temptation to claim status or draw</p>
+<p>attention to himself. He knows who he is, and just as</p>
+<p>importantly, who he is not. By stepping out of the</p>
+<p>spotlight and pointing toward Jesus, John models a</p>
+<p>liberating humility: we do not have to be the saviour</p>
+<p>of every situation; we are simply called to be</p>
+<p>witnesses to the light.</p>
+<p>John tells the crowd, &quot;There is one among you whom</p>
+<p>you do not recognize&quot;. Often, we miss God&#x27;s presence</p>
+<p>because we hold tightly to our own expectations of</p>
+<p>how He should show up. Cultivating an open heart</p>
+<p>free from rigid preconceptions allows us to be</p>
+<p>surprised by grace, especially in the quiet, ordinary</p>
+<p>moments and in the people around us.</p>
+<p>Saints of the Week</p>
+<p>Mon 13th Dec</p>
+<p>St John</p>
+<p>Fri 18th</p>
+<p>St Flannan</p>
+<p>Church Notices:</p>
+<p>You are warmly invited to pray the rosary</p>
+<p>at 9.25am each morning before mass</p>
+<p>(A plenary indulgence is obtained each</p>
+<p>time)</p>
 <hr>
-<p>The Cenacle, prayer for priests will take place on Wed, 2nd Dec after 9.45am Mass.</p>
-<p>All are welcome. Are you caring for a loved one at home with additional needs?</p>
-<p>A spouse, partner, child, close relative, or neighbour?</p>
-<p>Then you are a family carer! Become a member of Family Carers Ireland, the national charity supporting Ireland’s 624,000+ family carers na- tionwide.</p>
-<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can support you or for more info visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a>.</p>
-<p>Job Vacancies</p>
-<p>Diocese of Limerick - Oĸce Assistant We are seeking a friendly, enthusiastic and organised Assistant to join our busy reception oĸce.</p>
-<p>This is an excellent opportunity for someone looking to develop their ad- ministrative, reception and secretarial skills in a professional working environ- ment.</p>
-<p>The successful candidate should have good communication and organisational skills, a positive aƫtude and a willingness to learn.</p>
-<p>Duties will include greeting visitors, an- swering telephone calls, general admin- istration and providing day-to-day For further information and to request an application form, please email recruit- <a href="mailto:ment@limerickdiocese.org" target="_blank" rel="noopener noreferrer">ment@limerickdiocese.org</a>. **Please note: CVs will not be accepted.</p>
-<p>Only completed application forms will be considered.</p>
-<p>Sacristan St. John’s Cathedral</p>
-<p>Applications are invited for the position of Sacristan in St. John’s Cathedral.</p>
-<p>The successful candidate will be expected to open and close the Cathedral, set up for Mass and the other liturgical celebrations; Funerals, Weddings, Baptisms and the other special celebrations of Holy Week and Christmas.</p>
-<p>In addition, the duties will include keeping the Cathedral and grounds in good order.</p>
-<p>Applications with CV to the Very Reverend Administrator, Cathedral House, Cathedral Place, Limerick.</p>
-<p>V94 Y310 by 3rd Dec 2026. Monaleen <a href="https://monaleenparish.ie/" target="_blank" rel="noopener noreferrer">https://monaleenparish.ie/</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>Church gate collection Fuel for the Poor will be taken up</p>
+<p>this weekend. Thank you for your support.</p>
+<hr>
+<p>The planned giving envelopes for 2027</p>
+<p>will be available from next weekend</p>
+<p>(19th &amp; 20th Dec). When parishioners</p>
+<p>use the envelope, and contribute a</p>
+<p>minimum of €250 in the year, the</p>
+<p>parish can apply to the Revenue Com-</p>
+<p>missioners who will return to us the tax you have paid on</p>
+<p>that income, to the tune of 30%. This is a very substantial</p>
+<p>sum of money contributed to the parish each year. We</p>
+<p>encourage everyone who contributes to do so in this</p>
+<p>way, and of course, we thank you for your continued</p>
+<p>loyal and generous support of the parish.</p>
+<hr>
+<p>Castletroy College will have their</p>
+<p>annual Christmas Carol concert in</p>
+<p>Monaleen church on Monday the</p>
+<p>14th December at 7.30pm.</p>
+<p>An evening of festive cheer.</p>
+<hr>
+<p>We are looking to add new readers to proclaim the Scrip-</p>
+<p>ture readings and Prayers of the Faithful at our weekend</p>
+<p>Masses. You don’t need any prior experience—full guid-</p>
+<p>ance and a simple rota system are provid-</p>
+<p>ed. If you are interested in joining this</p>
+<p>vital ministry, please speak to the Priest</p>
+<p>after Mass or provide details to Bríd, the</p>
+<p>parish secretary, at <a href="mailto:info@monaleenparish.ie" target="_blank" rel="noopener noreferrer">info@monaleenparish.ie</a>.</p>
+<hr>
+<p>Cancelled: December Vocations Holy Hour at the</p>
+<p>Cathedral — Wednesday the 16th Dec Holy Hour at the</p>
+<p>Cathedral has been cancelled due to the many holiday</p>
+<p>activities of the season. At home, please say an extra</p>
+<p>prayer for vocations!</p>
+<p>Walk the Camino de Santiago –</p>
+<p>The English Way</p>
+<p>Take on the final 110km of the</p>
+<p>Camino de Santiago – The English Way</p>
+<p>– on a memorable six-day pilgrimage</p>
+<p>while raising vital funds for cancer</p>
+<p>research with Breakthrough Cancer</p>
+<p>Research.</p>
+<p>From 19th–27th April, begin your</p>
+<p>journey in Ferrol, Spain, following the</p>
+<p>historic pilgrim route through beauti-</p>
+<p>ful estuaries, peaceful woodlands and</p>
+<p>rolling green hills.</p>
+<p>To find out more or register your</p>
+<p>interest, email <a href="mailto:edel@breakcancer.ie" target="_blank" rel="noopener noreferrer">edel@breakcancer.ie</a></p>
+<p>or call <a href="tel:+353214226655" style="color:#1d4ed8;font-weight:600;">021 422 6655</a>.</p>
+<p>Monaleen</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other LIMERICK Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="adare"><a class="parish-link" href="adare.html" target="_blank" rel="noopener noreferrer">Adare</a></li><li class="parish-item" data-name="christ the king"><a class="parish-link" href="christtheking.html" target="_blank" rel="noopener noreferrer">Christ the King</a></li><li class="parish-item" data-name="donaghmore - knockea - roxboro"><a class="parish-link" href="donaghmoreknockearoxboro.html" target="_blank" rel="noopener noreferrer">Donaghmore - Knockea - Roxboro</a></li><li class="parish-item" data-name="our lady of the rosary"><a class="parish-link" href="ourladyoftherosary.html" target="_blank" rel="noopener noreferrer">Our Lady of the Rosary</a></li><li class="parish-item" data-name="shanagolden - robertstown - foynes"><a class="parish-link" href="shanagoldenrobertstownfoynes.html" target="_blank" rel="noopener noreferrer">Shanagolden - Robertstown - Foynes</a></li><li class="parish-item" data-name="st joseph&#x27;s"><a class="parish-link" href="stjosephs.html" target="_blank" rel="noopener noreferrer">St Joseph&#x27;s</a></li><li class="parish-item" data-name="st nicholas"><a class="parish-link" href="stnicholas.html" target="_blank" rel="noopener noreferrer">St Nicholas</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="adare"><a class="parish-link" href="adare.html" target="_blank" rel="noopener noreferrer">Adare</a></li><li class="parish-item" data-name="donaghmore - knockea - roxboro"><a class="parish-link" href="donaghmoreknockearoxboro.html" target="_blank" rel="noopener noreferrer">Donaghmore - Knockea - Roxboro</a></li><li class="parish-item" data-name="our lady of the rosary"><a class="parish-link" href="ourladyoftherosary.html" target="_blank" rel="noopener noreferrer">Our Lady of the Rosary</a></li><li class="parish-item" data-name="shanagolden - robertstown - foynes"><a class="parish-link" href="shanagoldenrobertstownfoynes.html" target="_blank" rel="noopener noreferrer">Shanagolden - Robertstown - Foynes</a></li><li class="parish-item" data-name="st john&#x27;s (cathedral)"><a class="parish-link" href="stjohnscathedral.html" target="_blank" rel="noopener noreferrer">St John&#x27;s (Cathedral)</a></li><li class="parish-item" data-name="st joseph&#x27;s"><a class="parish-link" href="stjosephs.html" target="_blank" rel="noopener noreferrer">St Joseph&#x27;s</a></li><li class="parish-item" data-name="st nicholas"><a class="parish-link" href="stnicholas.html" target="_blank" rel="noopener noreferrer">St Nicholas</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1627,6 +1763,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St John&#x27;s Cathedral, Limerick — Photo: Dieglop / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

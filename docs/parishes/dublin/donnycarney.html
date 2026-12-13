@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/dublin/index.html" target="_blank" rel="noopener noreferrer">← Back to Dublin Archdiocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/St_Mary%27s_Pro-Cathedral_Interior%2C_Dublin%2C_Ireland_-_Diliff.jpg/1280px-St_Mary%27s_Pro-Cathedral_Interior%2C_Dublin%2C_Ireland_-_Diliff.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/dublin/index.html" target="_blank" rel="noopener noreferrer">← Back to Dublin Archdiocese newsletters</a>
       <p class="diocese-label">DUBLIN ARCHDIOCESE</p>
       <h1>Donnycarney Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
+      <p class="hero-text">Mass times, notices and parish news from Donnycarney.</p>
       
-      <p class="meta">This is the newsletter from 06/09/2026 — this week&#x27;s isn&#x27;t online yet.</p>
-      <a class="download-link-top pdf-force-download" href="donnycarney.pdf" download="donnycarney.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Donnycarney. Also in the Dublin Archdiocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="donnycarney.pdf" download="donnycarney.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="donnycarney.pdf" title="Donnycarney bulletin PDF"></iframe>
@@ -987,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1016,79 +1052,95 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-donnycarney" data-parish-name="Donnycarney"><h2 class="ocr-parish-name">Donnycarney</h2></header>
 <p class="page-label">Page 1</p>
+<p>Family Offering Envelopes.</p>
+<p>Our new Family Offering Boxes are available</p>
+<p>from the back of the Church. If you are a</p>
+<p>regular contributor, please collect your new box.</p>
+<p>The Family Offering Collection is the only</p>
+<p>source of income that remains in our parish. It</p>
+<p>is vital for the upkeep of our Church. Our latest</p>
+<p>gas bill was € 6,223.41 this being for just 49</p>
+<p>days of heating! It works out at €127 a day. If</p>
+<p>you are not supporting your parish through the</p>
+<p>Family Offering you might consider it please.</p>
 <p>MASSES 10 AM MONDAY TO SATURDAY, VIGIL MASS</p>
-<p>SATURDAY 6.30 PM SUNDAY MASSES 9 AM, 10.30 AM, 12 NOON. CONFESSIONS After 10 am Mass on Saturday and on request BAPTISMS on the 2nd Saturday of each month at 2 pm. Please contact the Parish Office CONTACTS Parish Office 8316016 Fr Michael O’Grady P.P. <a href="mailto:Priest2050@gmail.com" target="_blank" rel="noopener noreferrer">Priest2050@gmail.com</a> /8316016, Fr Pat Madden/ 8316016. CHILD PROTECTION OFFICERS Marie Carthy, Mary Connolly.</p>
-<p>Diocesan Child Safeguarding and Protection, Services Phone <a href="tel:+35318360314" style="color:#1d4ed8;font-weight:600;">018360314</a></p>
+<p>SATURDAY 6.30 PM SUNDAY MASSES 9 AM, 10.30 AM, 12</p>
+<p>NOON. CONFESSIONS After 10 am Mass on Saturday and on request BAPTISMS on the 2nd Saturday of each month at 2 pm.</p>
+<p>Please contact the Parish Office CONTACTS Parish Office 8316016 Fr Michael O’Grady P.P. <a href="mailto:Priest2050@gmail.com" target="_blank" rel="noopener noreferrer">Priest2050@gmail.com</a>/8316016, Fr</p>
+<p>Pat Madden/ 8316016. CHILD PROTECTION OFFICERS Marie Carthy, Mary Connolly. Diocesan Child Safeguarding and</p>
+<p>Protection, Services Phone <a href="tel:+35318360314" style="color:#1d4ed8;font-weight:600;">018360314</a></p>
 <p>RCN 20016166.</p>
-<p>Entrance</p>
-<p>Ocome, Ocome, Emmanuel, and ransom captive Israel, That mourns in lonely exile here, until the son of God appear.</p>
-<p>Rejoice, Rejoice!Emmanuel shall come to thee, O Israel.</p>
-<p>Ocome, Thou Wis-dom from on high, Who or-der-ed all things migh-ti-ly.</p>
-<p>To us the path of know-ledge show, And teach us in her ways to go.</p>
-<p>Rejoice, Rejoice! Emmanuel shall come to thee, O Israel.</p>
-<p>Recessional</p>
-<p>As I kneel before you, as I bow my head in prayer, Take this day, make it yours and fill me with your love.</p>
-<p>Ave</p>
-<p>Maria,</p>
-<p>gratia</p>
-<p>a plena, Dominus tecum, Benedictatu. All I have I give you, every dream and wish are yours; Mother of Christ, mother of mine present them to my Lord.</p>
-<p>Ave</p>
-<p>Maria,</p>
-<p>gratia</p>
-<p>a plena, Dominus tecum, Benedictatu.</p>
-<p>The Seafield Singers will be</p>
-<p>performing their Christmas Concert</p>
-<p>on</p>
-<p>Friday 11th December 2026 at 8pm in St. John the Baptist Church of Ireland, Seafield Road West, Clontarf.</p>
-<p>Tickets can be purchased on Eventbrite or at the door for €20. The Dismissal: Go Forth, the Mass Is Ended&quot; What is Happening The word Mass itself comes from the Latin Missa derived from the dismissal formula est&quot; meaning roughly ‘go, you are sent’. The Church is telling us something: the point of everything we have just done is what happens next.</p>
-<p>The priest may choose from several dismissal forms including the beautiful: &#x27;Go and announce the Gospel of the Lord&quot; or &quot;Go in peace, glorifying the Lord by your life.</p>
-<p>Each is a commission. not a conclusion. How We Should Respond &quot;Thanks be to God&quot; - our final response - should carry the weight of everything that has occurred.</p>
-<p>We have heard God&#x27;s Word offered our gifts, received Christ himself, and been sent.</p>
-<p>Gratitude is the only adequate reply. Resist treating the final hymn as background noise for gathering coats.</p>
-<p>The procession out mirrors the procession in - the Mass began with intention and deserves to end the same way.</p>
-<p>Living This at Mass As you leave the Church this Sunday, ask yourself one question: where is God sending me this week, and to whom?</p>
-<p>The doors opening before you are not an exit- they are a beginning!</p>
-<p>Donnycarney <a href="https://www.donnycarneyparish.ie" target="_blank" rel="noopener noreferrer">https://www.donnycarneyparish.ie</a></p>
+<p>Entrance Ocome, Ocome, Emmanuel,</p>
+<p>and ransom captive Israel, That mourns in</p>
+<p>lonely exile here, until the son of God appear.</p>
+<p>Rejoice, Rejoice!Emmanuel shall come to thee,</p>
+<p>O Israel.</p>
+<p>Ocome, Thou Wis-dom from on high, Who or-</p>
+<p>der-ed all things migh-ti-ly. To us the path of</p>
+<p>know-ledge show, And teach us in her ways to</p>
+<p>go.</p>
+<p>Rejoice, Rejoice! Emmanuel shall come to thee,</p>
+<p>O Israel.</p>
+<p>Recessional As I kneel before you. As I</p>
+<p>bow my head in prayer</p>
+<p>Take this day, make it yours And fill me with</p>
+<p>your love</p>
+<p>Ave Maria Gratia plena Dominus tecum</p>
+<p>Benedicta tu</p>
+<p>All I have I give you Every dream and wish are</p>
+<p>yours</p>
+<p>Mother of Christ Mother of mine, present them</p>
+<p>to my Lord</p>
+<p>Ave Maria Gratia plena Dominus tecum</p>
+<p>Benedicta tu</p>
+<p>Donnycarney</p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>The Advent Wreath</p>
-<p>An endless circle of God&#x27;s presence, an evergreen, ever-fresh, reaches out to us and all people - a light to the world.</p>
-<p>The Circle of the Wreath represents eternity and God&#x27;s unity with humanity.</p>
-<p>The Evergreens symbolise eternal life and God&#x27;s unchanging relationship with all people.</p>
-<p>The Four Candles - each one adds more light for the four weeks of Advent, until at Christmas - a blaze of light - the birth of Jesus of Nazareth - the Light of the World.</p>
-<p>The Purple Ribbon represents Penance and calls on us to renew our hearts and prepare for the glorious moment of Christ&#x27;s second coming.</p>
-<p>A THOUGHT…….</p>
-<p>If you planted hope today in a heart</p>
-<p>that felt alone, if you caused a laugh</p>
-<p>that chased some tears away, if</p>
-<p>someone&#x27;s burden was made lighter</p>
-<p>because of your kindness, then your</p>
-<p>day was well spent. 28th/ 29th November 2026</p>
+<p>DONATIONS</p>
+<p>You can donate by</p>
+<p>cash or cheque at the second collection</p>
+<p>today</p>
+<p>cash as usual, after all weekend</p>
+<p>masses.</p>
+<p>By credit or debit card on the way out</p>
+<p>through the mortuary chapel</p>
+<p>or by taking one of the blue envelopes at</p>
+<p>the exits and posting or bringing to mass</p>
+<p>next week.</p>
+<p>All donations will be used to help people</p>
+<p>living in our parish.</p>
+<p>12th/13th December 2026</p>
 <h3 class="b-head">RECENTLY DECEASED</h3>
-<p>Ciaran Maxwell (Australia)</p>
+<p>P.J. Gallagher, Sandra Brooks.</p>
 <h3 class="b-head">MONTHS MIND</h3>
-<p>Mary Mulvaney 6.30 pm: Kathleen O’Hanlon (1st Ann), Desmond Finn (Ann), Susan Boyle (recently deceased). 9. am Baby Joanne Twohig (46th Ann). 10.30am Don O’Brien (9th Ann), Eileen Gobbett and Sean Brophy (Ann), 12.00 noon Mary Mulvaney (Months Mind) MAY THEY REST IN PEACE. Christmas Timetables.</p>
-<p>We would appreciate any help you couid give with the delivery of the Christmas timetables.</p>
-<p>Please drop into the sacristy after Mass.</p>
-<p>Thank you in anticipation.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>Phyllis (Phyllo) Burke</p>
+<p>6.30 pm:</p>
+<p>Phyllis (Phyllo) Burke (Months Mind)</p>
+<p>Franklin D O’Sullivan (12th Ann).</p>
+<p>9. am Mass for the People</p>
+<p>10.30 am Mary and Tim Culhane (Ann) and</p>
+<p>their son John and daughter Elizabeth.</p>
+<p>12 noon: Agnes O’Connor (Ann),</p>
+<p>James and Hannah Boylan and all the</p>
+<p>deceased members of the Boylan Family,</p>
+<p>Liam Kelly (15th Ann),</p>
+<p>Patrick and Ann Browne (Ann),</p>
+<p>John Browne, Thomas Landy (Ann),</p>
+<p>Pat and Anna Browne (Ann),</p>
+<p>Joseph Hanlon (1st Ann),</p>
+<p>Michael Metcalfe (Ann) and the deceased</p>
+<p>members of the Metcalfe family.</p>
+<p>MAY THEY REST IN PEACE.</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DUBLIN ARCHDIOCESE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ashford"><a class="parish-link" href="ashford.html" target="_blank" rel="noopener noreferrer">Ashford</a></li><li class="parish-item" data-name="athy"><a class="parish-link" href="athy.html" target="_blank" rel="noopener noreferrer">Athy</a></li><li class="parish-item" data-name="avoca"><a class="parish-link" href="avoca.html" target="_blank" rel="noopener noreferrer">Avoca</a></li><li class="parish-item" data-name="baldoyle"><a class="parish-link" href="baldoyle.html" target="_blank" rel="noopener noreferrer">Baldoyle</a></li><li class="parish-item" data-name="ballybrack"><a class="parish-link" href="ballybrackkilliney.html" target="_blank" rel="noopener noreferrer">Ballybrack</a></li><li class="parish-item" data-name="ballyfermot"><a class="parish-link" href="ballyfermotassumption.html" target="_blank" rel="noopener noreferrer">Ballyfermot</a></li><li class="parish-item" data-name="ballygall"><a class="parish-link" href="ballygall.html" target="_blank" rel="noopener noreferrer">Ballygall</a></li><li class="parish-item" data-name="ballymun road"><a class="parish-link" href="ballymunroad.html" target="_blank" rel="noopener noreferrer">Ballymun Road</a></li><li class="parish-item" data-name="ballymun st pappin’s"><a class="parish-link" href="ballymunstpappinsparish.html" target="_blank" rel="noopener noreferrer">Ballymun St Pappin’s</a></li><li class="parish-item" data-name="ballyroan"><a class="parish-link" href="ballyroan.html" target="_blank" rel="noopener noreferrer">Ballyroan</a></li><li class="parish-item" data-name="beaumont"><a class="parish-link" href="beaumont.html" target="_blank" rel="noopener noreferrer">Beaumont</a></li><li class="parish-item" data-name="beechwood avenue"><a class="parish-link" href="beechwoodavenue.html" target="_blank" rel="noopener noreferrer">Beechwood Avenue</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrockdublin.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blanchardstown"><a class="parish-link" href="blanchardstown.html" target="_blank" rel="noopener noreferrer">Blanchardstown</a></li><li class="parish-item" data-name="blessington"><a class="parish-link" href="blessington.html" target="_blank" rel="noopener noreferrer">Blessington</a></li><li class="parish-item" data-name="bohernabreena"><a class="parish-link" href="bohernabreena.html" target="_blank" rel="noopener noreferrer">Bohernabreena</a></li><li class="parish-item" data-name="bonnybrook"><a class="parish-link" href="bonnybrook.html" target="_blank" rel="noopener noreferrer">Bonnybrook</a></li><li class="parish-item" data-name="brackenstown"><a class="parish-link" href="brackenstown.html" target="_blank" rel="noopener noreferrer">Brackenstown</a></li><li class="parish-item" data-name="bray holy redeemer"><a class="parish-link" href="brayholyredeemer.html" target="_blank" rel="noopener noreferrer">Bray Holy Redeemer</a></li><li class="parish-item" data-name="bray queen of peace"><a class="parish-link" href="brayqueenofpeace.html" target="_blank" rel="noopener noreferrer">Bray Queen of Peace</a></li><li class="parish-item" data-name="bray st fergal&amp;#8217;s, ballywaltrim"><a class="parish-link" href="braystfergalsballywaltrim.html" target="_blank" rel="noopener noreferrer">Bray St Fergal&amp;#8217;s, Ballywaltrim</a></li><li class="parish-item" data-name="castledermot"><a class="parish-link" href="castledermot.html" target="_blank" rel="noopener noreferrer">Castledermot</a></li><li class="parish-item" data-name="castleknock"><a class="parish-link" href="castleknock.html" target="_blank" rel="noopener noreferrer">Castleknock</a></li><li class="parish-item" data-name="clondalkin"><a class="parish-link" href="clondalkin.html" target="_blank" rel="noopener noreferrer">Clondalkin</a></li><li class="parish-item" data-name="dalkey"><a class="parish-link" href="dalkey.html" target="_blank" rel="noopener noreferrer">Dalkey</a></li><li class="parish-item" data-name="donaghmede"><a class="parish-link" href="donaghmedeclongriffinbalgriffin.html" target="_blank" rel="noopener noreferrer">Donaghmede</a></li><li class="parish-item" data-name="donnybrook"><a class="parish-link" href="donnybrook.html" target="_blank" rel="noopener noreferrer">Donnybrook</a></li><li class="parish-item" data-name="donore avenue"><a class="parish-link" href="donoreavenue.html" target="_blank" rel="noopener noreferrer">Donore Avenue</a></li><li class="parish-item" data-name="dundrum"><a class="parish-link" href="dundrum.html" target="_blank" rel="noopener noreferrer">Dundrum</a></li><li class="parish-item" data-name="edenmore"><a class="parish-link" href="edenmore.html" target="_blank" rel="noopener noreferrer">Edenmore</a></li><li class="parish-item" data-name="enniskerry"><a class="parish-link" href="enniskerry.html" target="_blank" rel="noopener noreferrer">Enniskerry</a></li><li class="parish-item" data-name="fairview"><a class="parish-link" href="fairview.html" target="_blank" rel="noopener noreferrer">Fairview</a></li><li class="parish-item" data-name="firhouse"><a class="parish-link" href="firhouse.html" target="_blank" rel="noopener noreferrer">Firhouse</a></li><li class="parish-item" data-name="foxrock"><a class="parish-link" href="foxrock.html" target="_blank" rel="noopener noreferrer">Foxrock</a></li><li class="parish-item" data-name="glasnevin"><a class="parish-link" href="glasnevin.html" target="_blank" rel="noopener noreferrer">Glasnevin</a></li><li class="parish-item" data-name="harold’s cross"><a class="parish-link" href="haroldscross.html" target="_blank" rel="noopener noreferrer">Harold’s Cross</a></li><li class="parish-item" data-name="howth"><a class="parish-link" href="howth.html" target="_blank" rel="noopener noreferrer">Howth</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstownkilliney.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kilbride and barndarrig"><a class="parish-link" href="kilbrideandbarndarrig.html" target="_blank" rel="noopener noreferrer">Kilbride and Barndarrig</a></li><li class="parish-item" data-name="kill o&amp;#8217; the grange"><a class="parish-link" href="killothegrange.html" target="_blank" rel="noopener noreferrer">Kill o&amp;#8217; the Grange</a></li><li class="parish-item" data-name="killinarden"><a class="parish-link" href="killinarden.html" target="_blank" rel="noopener noreferrer">Killinarden</a></li><li class="parish-item" data-name="kimmage manor"><a class="parish-link" href="kimmagemanor.html" target="_blank" rel="noopener noreferrer">Kimmage Manor</a></li><li class="parish-item" data-name="larkhill, whitehall and santry"><a class="parish-link" href="larkhillwhitehallandsantry.html" target="_blank" rel="noopener noreferrer">Larkhill, Whitehall and Santry</a></li><li class="parish-item" data-name="laurel lodge"><a class="parish-link" href="laurellodge.html" target="_blank" rel="noopener noreferrer">Laurel Lodge</a></li><li class="parish-item" data-name="marley grange"><a class="parish-link" href="marleygrange.html" target="_blank" rel="noopener noreferrer">Marley Grange</a></li><li class="parish-item" data-name="maynooth"><a class="parish-link" href="maynooth.html" target="_blank" rel="noopener noreferrer">Maynooth</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltowndublin.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="monkstown"><a class="parish-link" href="monkstown.html" target="_blank" rel="noopener noreferrer">Monkstown</a></li><li class="parish-item" data-name="mount argus"><a class="parish-link" href="mountargus.html" target="_blank" rel="noopener noreferrer">Mount Argus</a></li><li class="parish-item" data-name="mourne road"><a class="parish-link" href="mourneroad.html" target="_blank" rel="noopener noreferrer">Mourne Road</a></li><li class="parish-item" data-name="narraghmore"><a class="parish-link" href="narraghmore.html" target="_blank" rel="noopener noreferrer">Narraghmore</a></li><li class="parish-item" data-name="navan road"><a class="parish-link" href="navanroad.html" target="_blank" rel="noopener noreferrer">Navan Road</a></li><li class="parish-item" data-name="palmerstown"><a class="parish-link" href="palmerstown.html" target="_blank" rel="noopener noreferrer">Palmerstown</a></li><li class="parish-item" data-name="porterstown"><a class="parish-link" href="porterstownclonsilla.html" target="_blank" rel="noopener noreferrer">Porterstown</a></li><li class="parish-item" data-name="portmarnock"><a class="parish-link" href="portmarnock.html" target="_blank" rel="noopener noreferrer">Portmarnock</a></li><li class="parish-item" data-name="rathmines"><a class="parish-link" href="rathmines.html" target="_blank" rel="noopener noreferrer">Rathmines</a></li><li class="parish-item" data-name="rush"><a class="parish-link" href="rush.html" target="_blank" rel="noopener noreferrer">Rush</a></li><li class="parish-item" data-name="saggart"><a class="parish-link" href="saggart.html" target="_blank" rel="noopener noreferrer">Saggart</a></li><li class="parish-item" data-name="sandymount"><a class="parish-link" href="sandymount.html" target="_blank" rel="noopener noreferrer">Sandymount</a></li><li class="parish-item" data-name="skerries"><a class="parish-link" href="skerries.html" target="_blank" rel="noopener noreferrer">Skerries</a></li><li class="parish-item" data-name="terenure"><a class="parish-link" href="terenure.html" target="_blank" rel="noopener noreferrer">Terenure</a></li><li class="parish-item" data-name="wicklow"><a class="parish-link" href="wicklow.html" target="_blank" rel="noopener noreferrer">Wicklow</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardlea"><a class="parish-link" href="ardlea.html" target="_blank" rel="noopener noreferrer">Ardlea</a></li><li class="parish-item" data-name="arklow"><a class="parish-link" href="arklow.html" target="_blank" rel="noopener noreferrer">Arklow</a></li><li class="parish-item" data-name="ashford"><a class="parish-link" href="ashford.html" target="_blank" rel="noopener noreferrer">Ashford</a></li><li class="parish-item" data-name="athy"><a class="parish-link" href="athy.html" target="_blank" rel="noopener noreferrer">Athy</a></li><li class="parish-item" data-name="aughrim street"><a class="parish-link" href="aughrimstreet.html" target="_blank" rel="noopener noreferrer">Aughrim Street</a></li><li class="parish-item" data-name="avoca"><a class="parish-link" href="avoca.html" target="_blank" rel="noopener noreferrer">Avoca</a></li><li class="parish-item" data-name="ayrfield"><a class="parish-link" href="ayrfield.html" target="_blank" rel="noopener noreferrer">Ayrfield</a></li><li class="parish-item" data-name="balally"><a class="parish-link" href="balally.html" target="_blank" rel="noopener noreferrer">Balally</a></li><li class="parish-item" data-name="ballinteer"><a class="parish-link" href="ballinteer.html" target="_blank" rel="noopener noreferrer">Ballinteer</a></li><li class="parish-item" data-name="ballyfermot"><a class="parish-link" href="ballyfermotassumption.html" target="_blank" rel="noopener noreferrer">Ballyfermot</a></li><li class="parish-item" data-name="bayside"><a class="parish-link" href="bayside.html" target="_blank" rel="noopener noreferrer">Bayside</a></li><li class="parish-item" data-name="beaumont"><a class="parish-link" href="beaumont.html" target="_blank" rel="noopener noreferrer">Beaumont</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrockdublin.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blanchardstown"><a class="parish-link" href="blanchardstown.html" target="_blank" rel="noopener noreferrer">Blanchardstown</a></li><li class="parish-item" data-name="blessington"><a class="parish-link" href="blessington.html" target="_blank" rel="noopener noreferrer">Blessington</a></li><li class="parish-item" data-name="bohernabreena"><a class="parish-link" href="bohernabreena.html" target="_blank" rel="noopener noreferrer">Bohernabreena</a></li><li class="parish-item" data-name="castledermot"><a class="parish-link" href="castledermot.html" target="_blank" rel="noopener noreferrer">Castledermot</a></li><li class="parish-item" data-name="castleknock"><a class="parish-link" href="castleknock.html" target="_blank" rel="noopener noreferrer">Castleknock</a></li><li class="parish-item" data-name="celbridge"><a class="parish-link" href="celbridge.html" target="_blank" rel="noopener noreferrer">Celbridge</a></li><li class="parish-item" data-name="city quay"><a class="parish-link" href="cityquay.html" target="_blank" rel="noopener noreferrer">City Quay</a></li><li class="parish-item" data-name="clondalkin"><a class="parish-link" href="clondalkin.html" target="_blank" rel="noopener noreferrer">Clondalkin</a></li><li class="parish-item" data-name="clontarf st john’s"><a class="parish-link" href="clontarfstjohns.html" target="_blank" rel="noopener noreferrer">Clontarf St John’s</a></li><li class="parish-item" data-name="confey"><a class="parish-link" href="confey.html" target="_blank" rel="noopener noreferrer">Confey</a></li><li class="parish-item" data-name="crumlin"><a class="parish-link" href="crumlin.html" target="_blank" rel="noopener noreferrer">Crumlin</a></li><li class="parish-item" data-name="donaghmede"><a class="parish-link" href="donaghmedeclongriffinbalgriffin.html" target="_blank" rel="noopener noreferrer">Donaghmede</a></li><li class="parish-item" data-name="donnybrook"><a class="parish-link" href="donnybrook.html" target="_blank" rel="noopener noreferrer">Donnybrook</a></li><li class="parish-item" data-name="donore avenue"><a class="parish-link" href="donoreavenue.html" target="_blank" rel="noopener noreferrer">Donore Avenue</a></li><li class="parish-item" data-name="dundrum"><a class="parish-link" href="dundrum.html" target="_blank" rel="noopener noreferrer">Dundrum</a></li><li class="parish-item" data-name="edenmore"><a class="parish-link" href="edenmore.html" target="_blank" rel="noopener noreferrer">Edenmore</a></li><li class="parish-item" data-name="firhouse"><a class="parish-link" href="firhouse.html" target="_blank" rel="noopener noreferrer">Firhouse</a></li><li class="parish-item" data-name="foxrock"><a class="parish-link" href="foxrock.html" target="_blank" rel="noopener noreferrer">Foxrock</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstownkilliney.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kill o&amp;#8217; the grange"><a class="parish-link" href="killothegrange.html" target="_blank" rel="noopener noreferrer">Kill o&amp;#8217; the Grange</a></li><li class="parish-item" data-name="killinarden"><a class="parish-link" href="killinarden.html" target="_blank" rel="noopener noreferrer">Killinarden</a></li><li class="parish-item" data-name="larkhill, whitehall and santry"><a class="parish-link" href="larkhillwhitehallandsantry.html" target="_blank" rel="noopener noreferrer">Larkhill, Whitehall and Santry</a></li><li class="parish-item" data-name="laurel lodge"><a class="parish-link" href="laurellodge.html" target="_blank" rel="noopener noreferrer">Laurel Lodge</a></li><li class="parish-item" data-name="lucan"><a class="parish-link" href="lucan.html" target="_blank" rel="noopener noreferrer">Lucan</a></li><li class="parish-item" data-name="marino"><a class="parish-link" href="marino.html" target="_blank" rel="noopener noreferrer">Marino</a></li><li class="parish-item" data-name="marley grange"><a class="parish-link" href="marleygrange.html" target="_blank" rel="noopener noreferrer">Marley Grange</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltowndublin.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="monkstown"><a class="parish-link" href="monkstown.html" target="_blank" rel="noopener noreferrer">Monkstown</a></li><li class="parish-item" data-name="narraghmore"><a class="parish-link" href="narraghmore.html" target="_blank" rel="noopener noreferrer">Narraghmore</a></li><li class="parish-item" data-name="navan road"><a class="parish-link" href="navanroad.html" target="_blank" rel="noopener noreferrer">Navan Road</a></li><li class="parish-item" data-name="palmerstown"><a class="parish-link" href="palmerstown.html" target="_blank" rel="noopener noreferrer">Palmerstown</a></li><li class="parish-item" data-name="porterstown"><a class="parish-link" href="porterstownclonsilla.html" target="_blank" rel="noopener noreferrer">Porterstown</a></li><li class="parish-item" data-name="portmarnock"><a class="parish-link" href="portmarnock.html" target="_blank" rel="noopener noreferrer">Portmarnock</a></li><li class="parish-item" data-name="rathdrum"><a class="parish-link" href="rathdrum.html" target="_blank" rel="noopener noreferrer">Rathdrum</a></li><li class="parish-item" data-name="rathmines"><a class="parish-link" href="rathmines.html" target="_blank" rel="noopener noreferrer">Rathmines</a></li><li class="parish-item" data-name="sallynoggin"><a class="parish-link" href="sallynoggin.html" target="_blank" rel="noopener noreferrer">Sallynoggin</a></li><li class="parish-item" data-name="shankill"><a class="parish-link" href="shankill.html" target="_blank" rel="noopener noreferrer">Shankill</a></li><li class="parish-item" data-name="skerries"><a class="parish-link" href="skerries.html" target="_blank" rel="noopener noreferrer">Skerries</a></li><li class="parish-item" data-name="sutton"><a class="parish-link" href="sutton.html" target="_blank" rel="noopener noreferrer">Sutton</a></li><li class="parish-item" data-name="swords"><a class="parish-link" href="swords.html" target="_blank" rel="noopener noreferrer">Swords</a></li><li class="parish-item" data-name="templeogue"><a class="parish-link" href="templeogue.html" target="_blank" rel="noopener noreferrer">Templeogue</a></li><li class="parish-item" data-name="wicklow"><a class="parish-link" href="wicklow.html" target="_blank" rel="noopener noreferrer">Wicklow</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1639,6 +1691,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Mary&#x27;s Pro-Cathedral, Dublin — Photo: Diliff / Wikimedia Commons / CC BY-SA 3.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

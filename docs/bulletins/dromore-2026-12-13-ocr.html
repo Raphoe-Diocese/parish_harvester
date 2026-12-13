@@ -1,0 +1,6106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Dromore Diocese text version — 13/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #166678; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #166678;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #166678;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #166678;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #166678;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="dromore-2026-12-13.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">DROMORE text version · 13/12/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-clonduff-hilltown" data-parish-name="Clonduff (Hilltown)"><h2 class="ocr-parish-name">Clonduff (Hilltown)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>Sunday 13th December 2026</p>
+<p>Third Sunday of Advent</p>
+<p>Chapel cleaners for Ballymaghery December 2026.</p>
+<p>Cathy Fitzpatrick, Mary Brannigan, Fionnula Rooney, Caroline Grant, Carol Magee, Josephine Fegan &amp; Lorraine O&#x27;Hare.</p>
+<p>Junior Set Dancing on Thursday from 6.30pm to 7.30pm in the GAA Clubrooms. Hilltown. Everyone is very welcome including new beginners.</p>
+<p>Adult Set Dancing every Thursday from 7.30pm to 9pm in the Parochial Hall, Hilltown. Everyone is very welcome including new beginners.</p>
+<p>&quot;When Our Lady enters a home, she brings her Son with her,&quot; The Legion of Mary invites you to welcome Our Lady of Graces Statue into your home.</p>
+<p>If you&#x27;d like to have the statue for a week, please contact Liz 07708 217549 or Bronagh 07872 694848 or Sheila <a href="tel:+3537795517503" style="color:#1d4ed8;font-weight:600;">07795517503</a></p>
+<h4 class="b-sub">RECENTLY BAPTISED</h4>
+<p>We welcome into our faith community Levi Eddie Devlin son of Edward and Justine &amp; Reva May Connell daughter of Conor &amp; Shannon</p>
+<h4 class="b-sub">CLONDUFF SVP</h4>
+<p>Due to the ongoing cost of living crisis, St Vincent de Paul, St John&#x27;s Conference, Clonduff will be supporting families in our local community who are struggling and worried this Christmas.</p>
+<p>We will be having our Annual Christmas Appeal after Mass on and December in Hilltown and Cabra.</p>
+<p>This year, McGreevy&#x27;s Spar will have a trolley accepting food donations for anyone wishing to purchase groceries for local residents who need some help.</p>
+<p>If anyone would like to donate online, we gratefully accept bank transfers.</p>
+<p>The bank details are: Ulster Bank. Name: St Vincent de St John&#x27;s Conference.</p>
+<p>Account number: 59002043 Sort Code: 98-13-60.</p>
+<p>Thank you to everyone for your continued support and generosity at this time.</p>
+<p>We really appreciate all your help and together we can ensure that local families can enjoy the simple comforts that make Christmas memorable.</p>
+<p>Support the Benedictine Community. Buy your Christmas gifts at the shop of Holy Cross Abbey,119 Kilbroney Road, Rostrevor, Co. Down BT34 3BN. Candles and Soaps made by the monks, books and a range of different gifts.</p>
+<p>Shop opens 9-11am &amp; 2.30-5pm <a href="https://www.benedictinemonks.co.uk" target="_blank" rel="noopener noreferrer">www.benedictinemonks.co.uk</a></p>
+<p>BINGO EVERY MONDAY NIGHT AT 9.00PM IN INF HALL</p>
+<p>Fr C Byrne Tel (028) 40630306 or <a href="tel:+3537764941606" style="color:#1d4ed8;font-weight:600;">07764941606</a> or email <a href="mailto:clonduffparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">clonduffparish@dromorediocese.org</a> or <a href="mailto:cbyrne26@icloud.com" target="_blank" rel="noopener noreferrer">cbyrne26@icloud.com</a></p>
+<h4 class="b-sub">DECEMBER 2026</h4>
+<h4 class="b-sub">THIRD SUNDAY OF ADVENT</h4>
+<p>(Sunday Readings Cycle B - Weekday Readings Cycle 1)</p>
+<p>You can now book your Anniversaries, Baptisms, Weddings or any other enquiries by contacting the Parish Office Monday to Thursday 9am - 3pm (028) 30850270 or leaving a message on answering machine or</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:clonduffparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">clonduffparish@dromorediocese.org</a></p>
+<h4 class="b-sub">Baptism Arrangements</h4>
+<p>First Sunday of the Month Ballymaghery 12.30pm</p>
+<p>Third Sunday of the Month Cabra 12.30pm</p>
+<p>Thanks for your generous support £1,898.03</p>
+<p>Registered with the Charity Commission for Northern Ireland NIC105046</p>
+<p>Diocese of Dromore Safeguarding of Children, young people and vulnerable adults: Dromore Designated Person Mr Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>A copy of the Dromore Diocese &quot;Safeguarding Policy and Procedures&quot; is available for reference in the Parish Rooms.</p>
+<p>ANNIVERSARIES: BALLYMAGHERY, BALLYGORIAN &amp; CABRA</p>
+<h4 class="b-sub">Sat 12 Dec 6.00pm BALLYMAGHERY:</h4>
+<p>Sally Morgan, Ballydoo</p>
+<p>Rosie McKeown, Castlewellan Road</p>
+<p>Owen &amp; Sally Lively, St Patrick&#x27;s Park</p>
+<p>James Brannigan, Fegans Gardens</p>
+<p>Sean Fegan, Main Street</p>
+<p>Joseph &amp; Mary Catherine Brannigan, Spelga Park</p>
+<p>John Maginnis, Drumlee</p>
+<p>Rose &amp; John Maginnis, Islandmoyle</p>
+<h4 class="b-sub">Sun 13 Dec 9.00am CABRA:</h4>
+<p>MM Desi McPolin, Bannview</p>
+<p>Stanley McKinstry, Ballymaghery</p>
+<p>Michael &amp; Catherine Barrett, Co Cork</p>
+<p>Jerry Quinn, Spelga Park</p>
+<h4 class="b-sub">Sun 13 Dec 11.30am BALLYMAGHERY:</h4>
+<p>John, Mary Rose &amp; Pat McCartney, Yellow Road</p>
+<p>Jim &amp; Anne McCartney, Mayobridge</p>
+<p>Hugh &amp; Sheila Bell, Castlebellingham</p>
+<h4 class="b-sub">Mon 14 Dec 9.00am BALLYMAGHERY:</h4>
+<p>St Mary&#x27;s, Rathfriland:</p>
+<h4 class="b-sub">Tue 15 Dec 7.00pm BALLYMAGHERY:</h4>
+<p>St Mary&#x27;s, Rathfriland:</p>
+<h4 class="b-sub">Wed 16 Dec 9.00am BALLYGORIAN:</h4>
+<p>John &amp; Roseann Quinn, Kennedy Drive</p>
+<h4 class="b-sub">Thu 17 Dec 9.00am BALLYMAGHERY:</h4>
+<p>St Mary&#x27;s, Rathfriland:</p>
+<h4 class="b-sub">Fri 18 Dec 9.30am BALLYMAGHERY:</h4>
+<p>St Mary&#x27;s, Rathfriland:</p>
+<h4 class="b-sub">Fri 18 Dec 7.30pm CABRA:</h4>
+<p>Brian Darby, Rathfriland Road</p>
+<p>Teenie Wilson, Ballygorian</p>
+<h4 class="b-sub">Sun 20 Dec 9.00am BALLYMAGHERY:</h4>
+<p>Paul Brannigan, Fegans Gardens</p>
+<p>Connie &amp; Patrick Gribben, Ballykeel</p>
+<p>Patrick &amp; Annie Murphy, New Line</p>
+<p>Cabria: Jim, Rose &amp; James McParlan, Lenish</p>
+<h4 class="b-sub">Sun 20 Dec 11.30am BALLYMAGHERY:</h4>
+<p>Sally, Robert &amp; Mary Anne Henning &amp; Susan Cull, Stang Road</p>
+<p>Alice Kelly, Yellow Road formerly Rostrevor</p>
+<p>Sean Lynch, Castlewellan Road</p>
+<p>Matt &amp; Ellan Murphy, Kennedy Drive &amp; Deceased Murphy Family Ballygorian</p>
+<p>Sean Lynch, Castlewellan Road</p>
+<h4 class="b-sub">Ballyfitzpatrick, Mallons Corner</h4>
+<p>Choir Practices will now take place at 5pm on Saturday. This will continue to be the case for the foreseeable future.</p>
+<h4 class="b-sub">BALLYMAGHERY ALTAR SERVERS</h4>
+<p>12 Dec:** Cora Belle Murray, Daira Gribben</p>
+<p>13 Dec:**</p>
+<p>19 Dec:** Daniel Doyle, Eibhlin McConville</p>
+<p>20 Dec:**</p>
+<h4 class="b-sub">BALLYGORIAN ALTAR SERVERS</h4>
+<p>Adoration will take place on Tuesdays evening at 8.00pm with the Rosary being recited in Ballymaghery. All welcome.</p>
+<p>Adoration in Ballygorian on Thursdays 6.45pm – 7.45pm.</p>
+<p>12 Dec 6pm:** Susie Brannigan</p>
+<p>13 Dec 11.30am:** Gérard O&#x27;Hare</p>
+<p>13 Dec:**PJ Quinn</p>
+<p>19 Dec 6pm:** Colm McGinn</p>
+<p>20 Dec 11.30am:** Mary McGreevy</p>
+<p>20 Dec:** Aoife Murray</p>
+<h4 class="b-sub">Readers</h4>
+<p>12 Dec 6pm:** Ursula Kearney</p>
+<p>13 Dec 11.30am:** Gérard O&#x27;Hare</p>
+<p>19 Dec 6pm:** Maria Murry</p>
+<p>20 Dec 11.30am:** Aoife Murray</p>
+<h4 class="b-sub">EUCHARISTIC MINISTERS</h4>
+<p>12 Dec 6pm:** Madeleine McAlinden</p>
+<p>20 Dec:** Anne McPolin</p>
+<h4 class="b-sub">CABRA READERS</h4>
+<p>13 Dec 9.00am:** School Children</p>
+<p>20 Dec 9.00am:** Anne Marie Murphy</p>
+<p>Webcam Details:- Website: <a href="https://www.clonduffparish.com" target="_blank" rel="noopener noreferrer">www.clonduffparish.com</a> Alternatively <a href="https://www.churchmedia.tv" target="_blank" rel="noopener noreferrer">www.churchmedia.tv</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-dromara" data-parish-name="Dromara"><h2 class="ocr-parish-name">Dromara</h2></header>
+<p class="page-label">Page 2</p>
+<p>Parishes of Dromara and Drumgooland</p>
+<p>Fr Peter McNeill</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+442840650207" style="color:#1d4ed8;font-weight:600;">028 4065 0207</a></p>
+<p>Emergency Mobile: <a href="tel:+3537969403762" style="color:#1d4ed8;font-weight:600;">079 6940 3762</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:dromaradrumgooland@dromorediocese.org" target="_blank" rel="noopener noreferrer">dromaradrumgooland@dromorediocese.org</a></p>
+<h4 class="b-sub">Web</h4>
+<p><a href="https://www.dromaradgooland.org" target="_blank" rel="noopener noreferrer">www.dromaradgooland.org</a></p>
+<p>Live Streaming of Masses <a href="https://www.youtube.com/channel/UCiTLQJ1tek5IHBTdkMR6ptw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/channel/UCiTLQJ1tek5IHBTdkMR6ptw</a></p>
+<p>13th December 2026 – 3rd Sunday of Advent</p>
+<p>Weekend Masses</p>
+<p>Sat 6:00pm Dechomet 7:30pm Leitrim</p>
+<p>Sun 9:00am Gargory 11:00am Dromara</p>
+<h3 class="b-head">Weekday Masses</h3>
+<p>Mon 9am Leitrim 7:30pm Dechomet</p>
+<p>Tues 9am Dromara</p>
+<p>Wed 7:30pm Leitrim</p>
+<p>Fri 7:30pm Dromara</p>
+<p>We pray for our recently deceased</p>
+<p>Joe Morgan, Ribadoo Rd, Legananny</p>
+<p>Ashes of recently deceased Nell Colgan</p>
+<p>will be buried in Ballynahinch on</p>
+<p>Thur 17th Dec after 10am mass</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>Leitrim</p>
+<p>Sat 12th James Quail</p>
+<p>Patrick Smyth</p>
+<p>Mary Teresa, Cecilia &amp; Catherine Murphy</p>
+<p>Arthur James Doyle</p>
+<p>Eamonn McAnulty</p>
+<p>Mon 14th McCartan Family (Horseshoe)</p>
+<p>Wed 16th Anne McAlarney</p>
+<p>Sat 19th Patsy Bannon</p>
+<p>Joe McCrickard</p>
+<p>Barney &amp; Agnes Morgan</p>
+<p>McMullan Family (Legananny)</p>
+<p>Dechomet</p>
+<p>Sat 19th William James Doyle</p>
+<p>Sun 13th Canon Gerry McCrory</p>
+<p>Olivia Fitzpatrick</p>
+<p>Sun 20th Chris O’Hare</p>
+<p>Mary &amp; Gerard McGrillen</p>
+<p>Liz &amp; John McKay</p>
+<p>SVDP contact numbers</p>
+<p>Dromara <a href="tel:+3537738838191" style="color:#1d4ed8;font-weight:600;">077 3883 8191</a></p>
+<p>Drumgooland <a href="tel:+3537825419067" style="color:#1d4ed8;font-weight:600;">078 2541 9067</a></p>
+<p>Collections Dromara Drumgooland</p>
+<p>Parish £917 £2,251</p>
+<p>Priest £802 £1,554</p>
+<p>Figures include monthly standing orders</p>
+<p>Thank you for your continued contributions</p>
+<p>St Michael’s Hall</p>
+<p>Irish Dancing £100</p>
+<p>Drama £80</p>
+<p>Christmas Confessions</p>
+<p>Mon 21st 6:45-7:15pm Dechomet</p>
+<p>Tue 22nd 6:45-7:15pm Finnis</p>
+<p>Wed 23rd 6:45-7:15pm Leitrim</p>
+<p>Thur 24th 10:00-10:30am Gargory</p>
+<p>If anyone wants confessions outside of</p>
+<p>these hours, please let me know and I</p>
+<p>will arrange a suitable time</p>
+<p>Dechomet Choir</p>
+<p>There will be short choir rehearsals</p>
+<p>following 6pm Sat Masses 12th &amp; 19th Dec.</p>
+<p>New members always welcome.</p>
+<p>Christmas Carol Services</p>
+<p>St Michael’s PS Mon 14th Dec at 7pm</p>
+<p>in St Michael’s Church</p>
+<p>St Mary’s PS Tues 15th Dec 10am &amp; 6pm</p>
+<p>in St Mary of the Angels Church</p>
+<p>Christmas clean &amp; decoration</p>
+<p>of Leitrim Church will take place on</p>
+<p>Tues 15th Dec at 7pm.</p>
+<p>All volunteers welcome.</p>
+<p>Dromara GAC Christmas Quiz</p>
+<p>Sun 27th Dec at 8.30pm in King&#x27;s Bar</p>
+<p>Diocesan Director of Safeguarding</p>
+<p>Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">073 0124 6329</a></p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>Dromara (Drumgooland)</p>
+<hr>
+<p class="page-label">Page 3</p>
+<h3 class="b-head">Sunday Message</h3>
+<p>THIRD SUNDAY OF ADVENT</p>
+<p>THE WORD</p>
+<p>Year B 13 December 2026 Colour: Rose or Violet Psalter Week 3</p>
+<p>JOHN THE BAPTIST DENIES BEING THE MESSIAH JOHN 1:6-8 19-28</p>
+<p>John’s Gospel introduces John the Baptist as a witness rather than the light itself. &quot;He came as a witness to testify to the light.</p>
+<p>This distinction is central to the Gospel&#x27;s message.</p>
+<p>John&#x27;s purpose is not to draw attention to himself but to direct others towards Christ, the True Light who comes into the world.</p>
+<p>When questioned by the religious leaders from Jerusalem, John is careful to define his identity by what he is not.</p>
+<p>He is not the Messiah, nor Elijah returned in person, nor the Prophet expected by many.</p>
+<p>Instead, he identifies himself with the words of Isaiah: &quot;I am the voice of one crying out in the wilderness, &#x27;Make straight the way of the Lord.&#x27;&quot; His mission is to prepare hearts to receive the One whom God has sent.</p>
+<p>John&#x27;s baptism with water is a sign of repentance and readiness.</p>
+<p>It points beyond itself to Christ, who will bring the fullness of God&#x27;s saving work.</p>
+<p>John reminds his listeners that the One they seek is already among them, though they do not yet recognise him.</p>
+<p>This is one of the great themes of John&#x27;s Gospel: God is present in their midst, yet his presence can easily go unnoticed.</p>
+<p>The passage invites us to recognise Christ in our own lives.</p>
+<p>Like John the Baptist, the Church is called to bear witness to Jesus.</p>
+<p>Every Christian shares in that mission by pointing others to Christ through faith and humility.</p>
+<p>The true light continues to shine, calling each generation to recognise the Lord who is already present among his people.</p>
+<p>SAY</p>
+<p>When I&#x27;m unsure, Lord, give me peace.</p>
+<p>When I can&#x27;t see clearly, let me still follow You.</p>
+<p>Let Your quiet grace be enough for today. Amen.</p>
+<p>REFLECT</p>
+<p>John the Baptist appears in today&#x27;s Gospel not to centre attention on himself, but to point beyond himself.</p>
+<p>When asked who he is, he is clear and direct: he is not the Christ. He is not trying to build a following or make a name for himself.</p>
+<p>He is a voice calling people to prepare for someone greater.</p>
+<p>There is something very striking about that kind of clarity.</p>
+<p>In a world where people are often defined by titles, roles, or social media presence, John reminds us that identity is not about self-promotion.</p>
+<p>It is about purpose. He knows what he is sent to do: to help people recognise Jesus when he comes.</p>
+<p>Yet the Gospel also contains a quiet challenge. &quot;There is one standing among you whom you do not know.</p>
+<p>Jesus is already present, even before he is recognised.</p>
+<p>That is still true in our lives today. Christ is not distant or absent, waiting to be discovered in some far-off moment.</p>
+<p>He is present in the ordinary: in Scripture, in the sacraments, in the people we meet, and often in the very situations we do not expect.</p>
+<p>The call, then, is to awareness. To ask ourselves where Christ is already at work in our lives, and whether we are attentive enough to recognise him.</p>
+<p>Like John, we are invited to step aside from self-centred concerns and become witnesses—people whose lives quietly point others towards God.</p>
+<p>Advent is a time for that kind of readiness: not anxious preparation, but attentive hearts.</p>
+<p>If we learn to recognise Christ&#x27;s presence now, we will also learn to trust him more deeply when life becomes uncertain.</p>
+<p>DO</p>
+<p>Take time each day to notice small signs of goodness—moments of kindness, healing or encouragement — in your home, parish, or community.</p>
+<p>At the end of each day, thank God for one way His quiet work was visible.</p>
+<p>LEARN</p>
+<p>The Catechism of the Catholic Church (CCC 548) teaches:</p>
+<p>&quot;The signs worked by Jesus attest that the Father has sent him.</p>
+<p>They invite belief in him. But for those who turn to him in faith, he grants what they ask.</p>
+<p>So miracles strengthen faith in the One who does his Father&#x27;s works.&quot;</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-dromore" data-parish-name="Dromore"><h2 class="ocr-parish-name">Dromore</h2></header>
+<p class="page-label">Page 4</p>
+<p>Rev Feidhlimidh Magennis</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+3537702665123" style="color:#1d4ed8;font-weight:600;">07702665123</a></p>
+<p>Parish website: <a href="https://www.stcolmans.org" target="_blank" rel="noopener noreferrer">www.stcolmans.org</a></p>
+<h4 class="b-sub">Facebook</h4>
+<p><a href="https://www.facebook.com/stcolmans" target="_blank" rel="noopener noreferrer">www.facebook.com/stcolmans</a></p>
+<p>St Vincent de Paul Helpline: <a href="tel:+3537738838187" style="color:#1d4ed8;font-weight:600;">07738838187</a></p>
+<h3 class="b-head">Parochial House</h3>
+<p>Dromore -</p>
+<h4 class="b-sub">Tel</h4>
+<p>02892-692218</p>
+<p>Parish email address: <a href="mailto:dromoreparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">dromoreparish@dromorediocese.org</a></p>
+<p>Diocesan Safeguarding Officer: Stephen Sherry:<a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a></p>
+<p>Third Sunday of Advent 13th December 2026</p>
+<h3 class="b-head">Sunday masses</h3>
+<p>All Saints, Ballela: 9.45am</p>
+<p>St Colman’s, Dromore: 11.00am</p>
+<p>Tues –9.30am</p>
+<p>Thurs – 7.00pm Ballela</p>
+<p>Fri – 9.30am</p>
+<p>Sat – Mass 10am, Confession &amp; Exposition</p>
+<p>Ballela Anniversaries</p>
+<p>Sun 13: Patsy McGivern</p>
+<p>Sun 20: None</p>
+<p>Dromore Anniversaries</p>
+<p>Sun 13: Hugh Bradley &amp; deceased relatives.</p>
+<p>Sun 20: John Aherne</p>
+<p>Offertory promise Collection - £1408.30</p>
+<p>“Grow in Love” Sunday 13th Dec</p>
+<p>“Grow in Love” will take place today in both</p>
+<p>Churches.</p>
+<p>Tea &amp; Chat Sun 13th December</p>
+<p>Will take place in St Colman’s hall after 11am mass.</p>
+<p>Everyone welcome,</p>
+<p>The Lourdes committee</p>
+<p>Christmas Bingo</p>
+<p>On Sunday 20th December 3pm in Annaclone hall</p>
+<p>We will also be raffling a Christmas hamper and</p>
+<p>handmaid crib tickets are available from any</p>
+<p>committee member and will be raffled on the day</p>
+<p>Next meeting is Monday 7th December 8pm in</p>
+<p>Ballela.</p>
+<p>Support the Benedictine Community</p>
+<p>Buy your Christmas gifts at the shop of Holy Cross</p>
+<p>Abbey, 119 Kilbroney Road, Rostrevor, Co. Down</p>
+<p>Candles and Soaps made by the monks. Books and a</p>
+<p>range of different gifts. Open 9-11am &amp; 2.30-5pm.</p>
+<p>Ballela G.A.C</p>
+<p>“Light Up Ballela Vehicle Run”</p>
+<p>Sun 27th Dec Registration 2pm at Ballela school, Run</p>
+<p>starts 4pm. Children’s Mini-tractor run in school</p>
+<p>playground, activities, Burgers and raffle. Trophies</p>
+<p>for best tractor and selection boxes for best kid’s</p>
+<p>tractor.</p>
+<p>Blood donation session</p>
+<p>1st Presbyterian Church Hall, Diamond Rd, Dromore.</p>
+<p>Thursday 24th December from 10am to 3pm.</p>
+<p>Please see poster in church porch to book an</p>
+<p>appoint or scan PR code.</p>
+<p>Newry Cathedral Shop</p>
+<p>We are encouraging all parishioners to support the</p>
+<p>Cathedral Shop on the Mall as that is of benefit to</p>
+<p>the parish. There is a wide selection of religious</p>
+<p>goods, Christmas Mass Bouquets, Christmas Cards,</p>
+<p>and gifts. Every pound you spend in the Cathedral</p>
+<p>Shop is of benefit to the parish.</p>
+<p>SVDP Charity Sale</p>
+<p>St Colman’s Hall Dromore Sun 13th 12pm-4pm.</p>
+<p>Selling high end goods and clothing, brand new with</p>
+<p>tags.</p>
+<p>SVDP Christmas Door Collection</p>
+<p>Sunday 20th of December in both churches, many</p>
+<p>thanks for your continuing support to help families</p>
+<p>in need.</p>
+<p>Christmas Mass Times</p>
+<p>Christmas Eve (Thurs 24th Dec)</p>
+<p>St Colman’s, Dromore – 6pm</p>
+<p>All Saints, Ballela – 8pm</p>
+<p>Christmas Day (Friday 25th Dec)</p>
+<p>All Saints, Ballela – 9.45am</p>
+<p>St Colman’s, Dromore – 11am</p>
+<p>St Stephen’s Day (Saturday 26th Dec)</p>
+<p>No mass</p>
+<p>Feast of the Holy Family (Sunday 27th Dec)</p>
+<p>All Saints, Ballela – 9.45am</p>
+<p>St Colman’s, Dromore – 11am</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-drumgath-rathfriland" data-parish-name="Drumgath (Rathfriland)"><h2 class="ocr-parish-name">Drumgath (Rathfriland)</h2></header>
+<p class="page-label">Page 5</p>
+<h4 class="b-sub">Parish Office</h4>
+<p><a href="tel:+442830850270" style="color:#1d4ed8;font-weight:600;">02830850270</a>; Mon - Thurs 9.00am-3.00pm</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:drumgathparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">drumgathparish@dromorediocese.org</a></p>
+<p>Fr Charles Byrne PP <a href="tel:+442840630306" style="color:#1d4ed8;font-weight:600;">02840630306</a>/<a href="tel:+3537764941606" style="color:#1d4ed8;font-weight:600;">07764941606</a></p>
+<p>91 Newry Road, Rathfriland, Co Down BT34 5AP</p>
+<p>Website: <a href="https://www.drumgathparish.org" target="_blank" rel="noopener noreferrer">www.drumgathparish.org</a></p>
+<p>SAFEGUARDING DIRECTOR Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a>, <a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a>; Parish Rep: Gerald Devlin</p>
+<p>13th December 2026 3rd Sunday of Advent Cycle B</p>
+<p>Masses &amp; Parish Anniversaries: Contact Parish Office at least one week before publishing</p>
+<table class="b-table">
+<tr><th>Date</th><th>Mass Details</th><th>Additional Info</th></tr>
+<tr><td>Saturday 12 December</td><td>7.30pm St Patrick's: Brendan Keenan</td><td>BAMBINELLI SUNDAY</td></tr>
+<tr><td>Sunday 13 November</td><td>10.00am St Mary's: Lily McPolin; Larry O'Neill</td><td></td></tr>
+<tr><td>Monday</td><td>7.00pm St Mary's: Paul Downey; Hugh Devlin</td><td>Friday 9.30am St Mary's</td></tr>
+<tr><td>Saturday 19 December</td><td>7.30pm St Patrick's: Joe, Mary Rose and Eugene McConville and Josephine Rooney</td><td></td></tr>
+<tr><td>Sunday 20 December</td><td>10.00am St Mary's: Pat &amp; Kathleen Rooney; Patrick Hugh Rooney; Bernard &amp; Kathleen McGinley; Philomena McGrath</td><td></td></tr>
+</table>
+<p>OFFERTORY COLLECTIONS: £1,094.59. Thank you for your generosity.</p>
+<p>SOLITARY PRAYER: St Colman&#x27;s: Sunday 1-5pm</p>
+<p>Sacrament of Reconciliation: St Mary&#x27;s - Monday 21st December before and after 7pm mass</p>
+<p>An Advent Penitential Service for all our local parishes will be held in Mary Queen of Peace, Warrenpoint on Thursday, 17th December 7.30pm</p>
+<p>MASS SCHEDULE FOR CHRISTMAS 2026</p>
+<table class="b-table">
+<tr><th>Date</th><th>Mass Details</th><th>Date</th><th>Mass Details</th></tr>
+<tr><td>Thursday 24th December</td><td>Christmas Eve Vigil Mass</td><td>7.30pm in St Colman's</td><td>Friday 25th December</td><td>Christmas Day</td><td>10.00am in St Mary's</td></tr>
+<tr><td></td><td></td><td>7.30pm in St Patrick's</td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td>8.00pm in St Mary's</td><td></td><td></td><td></td></tr>
+</table>
+<p>THE ADVENT WREATH</p>
+<p>3rd candle-(purple) Shepherd Candle or THE CANDLE OF JOY</p>
+<p>Joy</p>
+<p>This 3rd Sunday of Advent is also known as &quot;Gaudete Sunday&quot; which means rejoice. Our hope and joy come from God. Preparation means to get ready to welcome God.</p>
+<p>BAMBINELLI SUNDAY</p>
+<p>Children are invited to bring the Baby Jesus figure from their homes to be blessed at masses on Third Sunday of Advent (Gaudete Sunday) - this weekend of 12th &amp; 13th December: &quot;this helps children and young people to prepare for Jesus&quot; Children then can take their&#x27;Bambinelli&#x27; home, wrap it and open it as a family on Christmas morning where maybe the youngest member of the family can place it in the crib - a gift of the presence of Christ in your home this Christmas</p>
+<p>CHRISTMAS FLOWERS COLLECTION</p>
+<p>St Mary&#x27;s &amp; St Patrick&#x27;s - next few weekends</p>
+<p>Support the Benedictine Community</p>
+<p>119 Kilbroney Road, Rostrevor, Co. Down BT34 3BN</p>
+<p>Candles and Soaps made by the monks, Books and a range of different gifts.</p>
+<p>Shop opens 9-11am &amp; 2.30-5pm</p>
+<p>Buy your Christmas gifts at the shop of Holy Cross Abbey</p>
+<p>Pope&#x27;s Intention: December - For Single Parent Families</p>
+<p>Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
+<p>St Mary's Parish Centre: Hall Requirements - Marie McComish <a href="tel:+3537598819438" style="color:#1d4ed8;font-weight:600;">07598819438</a></p>
+<p>Archbishop Eamon Martin has launched the theme for Ireland&#x27;s 2026 digital Advent Calendar - &#x27;MAKING ROOM FOR CHRIST&#x27;.</p>
+<p>The digital doors of the calendar can be opened each day on the homepage of <a href="https://www.catholicbishops.ie" target="_blank" rel="noopener noreferrer">www.catholicbishops.ie</a></p>
+<p>&quot;Advent is a special season of preparation, penance and taking stock of our lives.</p>
+<p>We are called to slow down, reflect and prepare our hearts, our work, and our world for the coming of Jesus&quot;.</p>
+<p>SVP ANNUAL CHRISTMAS APPEAL</p>
+<p>St Vincent de Paul Society are having their Annual Christmas Church Door Appeal at all Masses this weekend.</p>
+<p>In the following weeks financial donations may also be placed in an envelope marked SVDP and put onto the collection plates at Mass.</p>
+<p>DRUMGATH LADIES GROUP</p>
+<p>Drumgath Ladies continue their annual collection for Women&#x27;s Aid; donations of new items eg pyjamas, toiletries, towels, toys, gifts for all ages and non-perishable foods/treats etc.</p>
+<p>Items can be left in the Parish Centre or given to any committee member; cheques can be made payable to Women&#x27;s Aid, placed in the post box at the Parish Centre, clearly marked Drumgath Ladies Group.</p>
+<p>Parish Centre open</p>
+<p>Tuesday 10-12 noon; Wednesday during Slimming World sessions and</p>
+<p>Thursday 17th Dec 6.30 - 7.30pm.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-kilbroney-rostrevor" data-parish-name="Kilbroney (Rostrevor)"><h2 class="ocr-parish-name">Kilbroney (Rostrevor)</h2></header>
+<p class="page-label">Page 6</p>
+<p>The Parish of Kilbroney is part of the Diocesan Trust. Registered with The Charity Commission of NI. NIC 105046</p>
+<p>KILBRONEY PARISH BULLETIN</p>
+<p>Third Sunday of Advent | 13th December 2026</p>
+<p>‘’Take up your</p>
+<p>Cross‘</p>
+<p>BLESSED CANDLES</p>
+<p>are available for purchase in</p>
+<p>the Parish Office during office</p>
+<p>hours</p>
+<p>SACRAMENT OF BAPTISM</p>
+<p>Congratulations to the Parents of</p>
+<p>Theo Alexander Kreitz (Private)</p>
+<p>Mabel Agnes O&#x27;Hare</p>
+<p>Lilly</p>
+<p>Darragh Luke O’Neill-McVeigh</p>
+<p>Gerard Fitzpatrick</p>
+<p>Eala Ann McGreary</p>
+<p>Who were recently Baptised in the Parish</p>
+<p>SACRAMENT OF MATRIMONY</p>
+<p>Congratulations to</p>
+<p>Grainne Clarke &amp; Darren Finegan</p>
+<p>Who recently celebrated their marriage.</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>CLOSED</p>
+<p>Office will be closed on Tuesday, 17th</p>
+<p>March for Admin, Reopening on Thursday,</p>
+<p>19th March 10am</p>
+<p>St Patrick’s Day Mass</p>
+<p>Monday 16th March Killowen 7pm</p>
+<p>Tuesday 17th March Rostrevor 12 noon</p>
+<p>CHRISTMAS COLLECTION</p>
+<p>We extend our sincere thanks to everyone</p>
+<p>for their generosity towards the Christmas</p>
+<p>Collection, which totaled £3839 and €40.</p>
+<p>2025 BAPTISM FAMILIES</p>
+<p>Parents/guardians of children baptised</p>
+<p>in 2025 can collect their child’s Baptism</p>
+<p>Dove from the Parish Office. It will be</p>
+<p>kept until the end of February 2026—</p>
+<p>please collect it during office hours.</p>
+<p>EASTER MASS BOUQUETS are now</p>
+<p>available from the Parish office</p>
+<p>Location Date/Time</p>
+<p>Rostrevor Tues 26th May 7.30 pm</p>
+<p>Warrenpoint Sunday 7th June</p>
+<p>Municipal 3 pm</p>
+<p>St. Peter’s 4 pm</p>
+<p>Date Time St Mary’s, Star of the Sea</p>
+<p>Saturday, 12th December</p>
+<p>6pm</p>
+<p>Ann Murney, Killowen | James &amp; Annie Rice,</p>
+<p>Knockbarragh | Barney &amp; Greta Fegan, Knockbarragh |</p>
+<p>May Fegan, St Rita&#x27;s Park | James Joseph Brown,</p>
+<p>Pinevalley |</p>
+<p>Sunday, 13th December 11.30am Decon Brendan McAlister, Newry | Maureen McAteer, St Rita&#x27;s | Tim &amp; Teresa McConville, Newtown Villas |</p>
+<p>Dermot Baxter, Pinevalley | John Doyle, St Judes |</p>
+<p>Monday, 14th December 9.30am Mass</p>
+<p>Tuesday, 15th December 9.30am Brenda Flanigan, Parklane |</p>
+<p>Thursday, 17th December 9.30am Mass</p>
+<p>Friday, 18th December 9.30am Margaret Hicks, Forestbrook Ave |</p>
+<p>Saturday, 19th December</p>
+<p>6pm</p>
+<p>Martin Rowland (1st Anniv) St Colman&#x27;s |</p>
+<p>Catherine Corrigan &amp; John Rooney, Dungannon |</p>
+<p>Philomena Tinnelly, Newtown Rd | Frank Russell,</p>
+<p>Cloughmore Pk | Danny Rooney &amp; Darren Rooney,</p>
+<p>Clougmore Pk | Patsy Morgan, Jimmy Morgan &amp;</p>
+<p>Maureen Morgan, Greenpark | Paddy Walls,</p>
+<p>Drumreagh Rd | Ellen Kelly, Cloughmore Pk | Sadie</p>
+<p>Byrne, Newtown Villas |</p>
+<p>Sunday, 20th December</p>
+<p>11.30am</p>
+<p>Brian Kelly, Warrenpoint | Peter &amp; Mamie Doyle, St</p>
+<p>Ritas Pk | William John &amp; Cathleen Rose Farrell &amp; their</p>
+<p>daughter Mary Teresa, The Crag | Yvonne Flood, Shore</p>
+<p>Rd | Austin Morgan &amp; The Deceased Members of the</p>
+<p>Morgan Family, Colman |</p>
+<p>Date Time Sacred Heart Church, Killowen</p>
+<p>Sunday, 13th December 9.30am Bill Donnelly (1st Anniv) Killowen Rd | Peter Hughes, Ballintur |</p>
+<p>Sunday, 20th December 9.30am Ena Higgins, Marian Villas | Bronagh Grant, Killowen Rd</p>
+<p>HOLY HOUR</p>
+<p>Holy Hour in honour of Jesus the Divine Mercy</p>
+<p>in Mayobridge Church at 3pm on Sunday,</p>
+<p>11th October. All are welcome.</p>
+<h4 class="b-sub">Parish Office</h4>
+<p><a href="tel:+442841739495" style="color:#1d4ed8;font-weight:600;">028 4173 9495</a> | <a href="mailto:kilbroneyparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">kilbroneyparish@dromorediocese.org</a> | <a href="https://www.kilbroneyparish.com" target="_blank" rel="noopener noreferrer">www.kilbroneyparish.com</a></p>
+<p>Office: Mon, Tue, Thu, Fri 10.00am-12.30pm Wed Closed | Bulletin Notices due by Wednesday</p>
+<p>MASS &amp; INTENTIONS</p>
+<p>For the values of sports: Let us pray that sports be an</p>
+<p>instrument of peace, encounter and dialogue among</p>
+<p>cultures and nations, and that they promote values</p>
+<p>such as respect, solidarity and personal growth.</p>
+<p>The Pope’s Monthly Intention</p>
+<p>CEMETARY SERVICE</p>
+<p>LEGION OF MARY</p>
+<p>MONTH OF MAY</p>
+<p>The Rosary will be recited after 9.30</p>
+<p>Mass during the month of May</p>
+<p>ST BRONAGH’S PRIMARY SCHOOL</p>
+<p>Friday 27th March</p>
+<p>Please note all the Children of St</p>
+<p>Bronagh&#x27;s PS will be attending 9.30am</p>
+<p>Friday Morning Mass</p>
+<p>Fri 14th Aug - 7pm - Killowen Vigil Mass</p>
+<p>Sat 15th Aug - 10.30am – Rostrevor</p>
+<p>Assumption of the Blessed Virgin Mary</p>
+<p>15th August</p>
+<h3 class="b-head">Mass Times</h3>
+<p>FORGET ME NOT CAFE</p>
+<p>IN THE WHISTLEDOWN HOTEL</p>
+<p>Due to the Halloween Seniors Tea Dance</p>
+<p>taking place in Warrenpoint Town Hall on</p>
+<p>Tuesday October 27th, there will be NO</p>
+<p>Forget-Me-Not Cafe on that day as a</p>
+<p>number of our regular attenders are</p>
+<p>planning to attend the Tea Dance. We</p>
+<p>hope that everyone who does attend has</p>
+<p>a wonderful afternoon. The next Forget-</p>
+<p>Me-Not Cafe will take place on Tuesday</p>
+<p>November 10th between 2.30-4.00pm in</p>
+<p>the Whistledown Hotel, all welcome.</p>
+<p>SAFEGUARDING of children, young people</p>
+<p>&amp; vulnerable adults – contact Stephen Sherry at</p>
+<p><a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a> or:</p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>ACTION ON ELDER ABUSE</p>
+<p>Free phone helpline at <a href="tel:+3538088088141" style="color:#1d4ed8;font-weight:600;">08088088141</a>,</p>
+<p>Monday-Friday from 9am-5pm</p>
+<p>ST. VINCENT DE PAUL</p>
+<p>For those who are lonely, in need, or just want a chat</p>
+<p>please call <a href="tel:+3537738837954" style="color:#1d4ed8;font-weight:600;">07738837954</a></p>
+<p>ADORATION CHAPEL</p>
+<p>Available when the Church is open</p>
+<p>OFFICE HOURS</p>
+<p>Mon, Tue, Thu, Fri</p>
+<p>10.00am–12.30pm</p>
+<p>Wed CLOSED</p>
+<p>Bulletin Notices due by Wednesday</p>
+<h4 class="b-sub">PARISH OFFICE</h4>
+<p><a href="tel:+442841739495" style="color:#1d4ed8;font-weight:600;">028 4173 9495</a></p>
+<p><a href="mailto:kilbroneyparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">kilbroneyparish@dromorediocese.org</a></p>
+<p>SACRAMENTS</p>
+<p>THE SACRAMENT OF BAPTISM</p>
+<p>takes place on the second Sun of</p>
+<p>the month at 12.30pm and on the</p>
+<p>following Sat at 4pm</p>
+<p>SACRAMENT OF CONFESSION</p>
+<p>before the 6pm Vigil Mass on</p>
+<p>Saturday from 5.30pm</p>
+<p>Teresa Carberry</p>
+<p>Hilltown formerly Rostrevor</p>
+<p>Virginia Lambert</p>
+<p>Carrickbawn Pk</p>
+<p>Michael Shields</p>
+<p>St Bronagh&#x27;s Flats</p>
+<p>‘May they rest in peace’</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>WEEKLY COLLECTION</p>
+<p>The collection for the upkeep of the parish</p>
+<p>was £2380 Total</p>
+<p>Weekly Envelope £989.95</p>
+<p>Monthly Envelope £575.50 (Priest</p>
+<p>Collection)</p>
+<p>Loose Plate £341.55</p>
+<p>Standing Orders £473</p>
+<p>Your ongoing generosity is deeply appreciated</p>
+<p>MONTHLY FAMILY MASS</p>
+<p>Join us for our first Monthly Family Mass</p>
+<p>on Sunday 6th September at 11.30 am</p>
+<p>in St Mary, Star of the Sea. The</p>
+<p>children’s choir will lead the music for</p>
+<p>Mass, with choir members supporting</p>
+<p>the liturgy. The Mass will aim to create a</p>
+<p>welcoming and meaningful experience</p>
+<p>for all children, young people, and</p>
+<p>families.</p>
+<p>We hope to see many of our families</p>
+<p>there, especially those whose children</p>
+<p>have recently been baptised. Everyone</p>
+<p>is welcome!</p>
+<p>Tuesday 8th DECEMBER –</p>
+<p>FEAST OF THE IMMACULATE</p>
+<p>CONCEPTION</p>
+<p>9.30am-Rostrevor</p>
+<p>7pm – Killowen</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>CLOSED</p>
+<p>Office Closed on Tuesday, 20th Oct for</p>
+<p>Office Administration</p>
+<p>Reopening Thursday, 22nd Oct@ 10am</p>
+<p>Eucharistic Ministers - new Rota&#x27;s</p>
+<p>available in the Sacristy for collection.</p>
+<p>A REMINDER OF THE SACREDNESS OF OUR</p>
+<p>PARISH &amp; MUNICIPAL CEMETERIES</p>
+<p>Our Cemeteries are Sacred &amp; Peaceful</p>
+<p>places, where our loved ones are laid to rest</p>
+<p>and where families come to remember, pray,</p>
+<p>and grieve.</p>
+<p>We kindly ask everyone who visits to treat</p>
+<p>the graves, memorials &amp; surrounding</p>
+<p>grounds and other family plots with the</p>
+<p>utmost care &amp; respect.</p>
+<p>Let us be mindful that each grave represents</p>
+<p>a person who was deeply loved and a family</p>
+<p>for whom their memory remains precious.</p>
+<p>When visiting, please pause, reflect, &amp; leave</p>
+<p>each grave and that of others exactly as you</p>
+<p>would wish your own loved one’s resting</p>
+<p>place to be treated.</p>
+<p>Please keep the grounds peaceful &amp;</p>
+<p>respectful and show consideration to those</p>
+<p>who may be mourning.</p>
+<p>Together, let us preserve the dignity, peace,</p>
+<p>&amp; sanctity of these holy places, our</p>
+<p>Cemeteries, through our Reverence,</p>
+<p>Kindness, &amp; Respect.</p>
+<p>“Eternal rest grant unto them,</p>
+<p>O Lord. May Perpetual Light shine upon</p>
+<p>them and may they now rest in peace.</p>
+<p>Amen”</p>
+<p>Fr Des</p>
+<p>ST BRONAGH’S PRIMARY SCHOOL</p>
+<p>Friday 18th September</p>
+<p>Please note all the Children of St</p>
+<p>Bronagh&#x27;s PS will be attending</p>
+<p>9.30am Friday Morning Mass</p>
+<p>!</p>
+<p>SAFEGUARDING &amp; SUPPORT</p>
+<p>SAFEGUARDING</p>
+<p>of children, young people &amp; vulnerable</p>
+<p>adults — contact: Stephen Sherry at</p>
+<p><a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a> or:</p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>ACTION ON ELDER ABUSE</p>
+<p>Freephone Helpline: 0808 808 8141</p>
+<p>ST. VINCENT DE PAUL For those who are lonely, in need, or just want a chat:</p>
+<p><a href="tel:+3537738837954" style="color:#1d4ed8;font-weight:600;">07738837954</a></p>
+<p>ADORATION CHAPEL Available when the Church is open</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-moyraverty-seagoe-craigavon-derrymacash" data-parish-name="Moyraverty &amp; Seagoe (Craigavon, Derrymacash)"><h2 class="ocr-parish-name">Moyraverty &amp; Seagoe (Craigavon, Derrymacash)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<p class="page-label">Page 7</p>
+<p>St R</p>
+<p>onan&#x27;</p>
+<p>s Past</p>
+<p>oral</p>
+<p>Area</p>
+<p>:</p>
+<h3 class="b-head">MASS SCHEDULE</h3>
+<p>St Anthony&#x27;s</p>
+<p>Sunday</p>
+<p>12:00noon</p>
+<p>Monday–Saturday</p>
+<p>9:30am</p>
+<p>Mondays</p>
+<p>6:00pm</p>
+<p>Saturday (vigil Mass for Sunday)</p>
+<p>7:30pm</p>
+<p>St John the Evangelist, Lylo</p>
+<p>Sunday</p>
+<p>10:00am</p>
+<p>CONFESSIONS THIS WEEK</p>
+<p>Saturday, St Anthony&#x27;s, 6:30pm (note earlier</p>
+<p>start time)</p>
+<p>More opportunities for Confession next week</p>
+<p>prior to Christmas.</p>
+<p>CHRISTMAS MASS TIMES</p>
+<p>Thu 24 Dec, Christmas Eve</p>
+<p>Christmas Vigil Mass: St Anthony&#x27;s at 7:30pm</p>
+<p>Christmas Midnight Mass: St John&#x27;s Lylo at</p>
+<p>11:00pm</p>
+<p>Fri 25 Dec, Christmas Day</p>
+<p>Christmas Dawn Mass, St Anthony&#x27;s at</p>
+<p>9:30am</p>
+<p>Christmas Day Mass, St Anthony&#x27;s at</p>
+<p>12:00noon</p>
+<p>CHRISTMAS CRAFT FAIR</p>
+<p>Sunday 13 December 11am–4pm</p>
+<p>Are you a crafter, maker or small business</p>
+<p>owner?</p>
+<p>We’re inviting local businesses to join us</p>
+<p>for our Christmas Craft Fair at St Anthony’s</p>
+<p>Centre. Open to the public to attend, plus get</p>
+<p>your photo with Santa!</p>
+<p>Showcase your</p>
+<p>products</p>
+<p>Sell your Christmas</p>
+<p>gifts</p>
+<p>Meet new customers</p>
+<p>Be part of a festive</p>
+<p>community event</p>
+<p>Photo with Santa</p>
+<p>Want to book a table?</p>
+<p>Simply fill out our form:</p>
+<p>COFFEE MORNING</p>
+<p>in Éire Óg. Sunday 20th December</p>
+<p>from 10am to 1pm.</p>
+<p>All proceeds will go to St Vincent De Paul.</p>
+<p>ST. STEPHEN&#x27;S DAY WALK</p>
+<p>MOYRAVERTY LOURDES</p>
+<h3 class="b-head">FUNDRAISING</h3>
+<p>COMMITTEE</p>
+<p>Are holding their annual St. Stephen&#x27;s Day</p>
+<p>walk, all welcome to meet at St. Anthonys</p>
+<p>Hall 10.15 am</p>
+<p>Light refreshments / soup will be served</p>
+<p>in the hall after the walk.</p>
+<h3 class="b-head">MASS SCHEDULE</h3>
+<p>St Mary&#x27;s Derrytrasna</p>
+<p>Saturday (vigil Mass for Sunday)</p>
+<p>6:00pm</p>
+<p>Monday</p>
+<p>10:30am</p>
+<p>Wednesday</p>
+<p>7:00pm</p>
+<p>St Patrick&#x27;s Aghacommon</p>
+<p>Sunday</p>
+<p>11:00am</p>
+<p>Tuesday</p>
+<p>10:30am</p>
+<p>Thursday</p>
+<p>10:30am</p>
+<p>Friday</p>
+<p>7:00pm</p>
+<p>CONFESSIONS THIS WEEK</p>
+<p>Wednesday, St Mary&#x27;s Derrytrasna, 6:30pm</p>
+<p>(additional time)</p>
+<p>Friday, St Patrick&#x27;s, 6:30pm</p>
+<p>More opportunities for Confession next week</p>
+<p>prior to Christmas.</p>
+<p>CHRISTMAS MASS TIMES</p>
+<p>Thu 24 Dec: Christmas Vigil Mass</p>
+<p>St Patrick&#x27;s at 7:00pm</p>
+<p>Fri 25 Dec: Christmas Dawn Mass</p>
+<p>St Mary&#x27;s at 10:30am</p>
+<h3 class="b-head">EUCHARISTIC ADORATION</h3>
+<p>This week: Adoration in St Patrick&#x27;s on</p>
+<p>Friday 18 December at 7:30pm, concluding</p>
+<p>with Benediction at 8:15pm.</p>
+<p>“The greatest suffering of St John of the Cross</p>
+<p>in the prison of Toledo was being deprived of</p>
+<p>Mass. The Blessed Sacrament was ‘all his glory,</p>
+<p>all his happiness, and for himfar surpassed all</p>
+<p>the things of the earth.’ He also showed his</p>
+<p>special charity to the sick by making them his</p>
+<p>priority for a visit when he visited a monastery</p>
+<p>after first going to the chapel and the Blessed</p>
+<p>Sacrament.</p>
+<p>In one of his famous&#x27;Song of the Soul that</p>
+<p>Rejoices in Knowing God Through Faith&#x27;, he</p>
+<p>says,</p>
+<p>This eternal spring is hidden</p>
+<p>In this living bread for our life’s sake,</p>
+<p>Although it is night.</p>
+<p>This living spring which I long for,</p>
+<p>I see in this bread of life,</p>
+<p>Although it is night.</p>
+<p>Adoration will resume in the New Year on</p>
+<p>Wednesday 6 January in St Mary&#x27;s.</p>
+<p>SVP CHRISTMAS CARDS</p>
+<p>A selection of religious-themed Christmas</p>
+<p>cards (packs of 10) will be available in both</p>
+<p>churches during times of Masses over the</p>
+<p>next few weeks.</p>
+<p>There is no charge for the cards - we simply ask</p>
+<p>that you select what packs you wish and leave</p>
+<p>a voluntary donation in the box provided.</p>
+<p>All proceeds will go to help your local SVP</p>
+<p>provide support to local individuals and</p>
+<p>families in need over the Christmas period.</p>
+<p>Thank you.</p>
+<p>PARISH OFFERTORY</p>
+<p>COLLECTION</p>
+<p>Sunday 6 December £1250.06</p>
+<p>Please make cheques payable to</p>
+<p>&#x27;Seagoe Parish&#x27;.</p>
+<p>We thank all our parishioners for their</p>
+<p>continued support and generosity.</p>
+<p>comprising the parishes of Seagoe, Moyraverty,</p>
+<p>Lurgan and Magheralin</p>
+<p>Seagoe Parish</p>
+<p>Moyraverty Parish</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>We offer our deepest sympathy and prayerful</p>
+<p>remembrance to the grieving relatives of</p>
+<p>the following parishioners and people in other</p>
+<p>parishes who died in recent days</p>
+<p>Laurence (Larry) Walsh, Lismara</p>
+<p>Barbara McGee, Garrymore</p>
+<p>Sarah Rooney, Bastrap, Texas</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>Saturday 12th December</p>
+<p>Edward Bell, Cherrytree Walk</p>
+<p>Margaret Duggen, Ardowen</p>
+<p>Eddie McStravick, Carrigart</p>
+<p>Month&#x27;s Mind, Stephen Treanor, Altmore</p>
+<p>Sunday 13th December</p>
+<p>Francis Murphy, Knocknamuckley</p>
+<p>Elizabeth (Liz) Maxwell, Manor Drive, Lurgan</p>
+<p>Kathleen (Kitty) McKeown,</p>
+<p>Drumellan Gardens</p>
+<p>Katherine Tennyson, Maghery</p>
+<p>Patrick Kearns, Drumglass</p>
+<p>Patrick, Mary and Tony Colaluca,</p>
+<p>Meadowbrook and Belfast</p>
+<p>Edward and Susan Fernon, Drumbeg</p>
+<p>Esther and Felix Headley, Drumbeg</p>
+<p>Monday 14th December</p>
+<p>Mary McGarvey, Pinebank</p>
+<p>Tuesday 15th December</p>
+<p>Michael Hamill, Dungannon</p>
+<p>Thursday 17th December</p>
+<p>John Kelly, Portadown</p>
+<p>Agnes Fitzsimmons, Belfast</p>
+<p>Margaret Hoye, Manor Drive, Lurgan</p>
+<p>Eternal rest grant unto them, O Lord,</p>
+<p>and let perpetual light shine upon them</p>
+<p>BAPTISM</p>
+<p>We rejoice with the family of</p>
+<p>Ethan Breen, Meadowbrook</p>
+<p>at their recent birth to eternal</p>
+<p>life in the sacrament of baptism.</p>
+<p>PARISH CAROL SERVICE</p>
+<p>Join us on Sunday 20th December at 7pm</p>
+<p>at St John the Evangelist Chapel, Lylo, for our</p>
+<p>parish carol service. Light refreshments will be</p>
+<p>served afterwards.</p>
+<p>HALO TEEN DISCO</p>
+<p>CHRISTMAS PARTY</p>
+<p>Friday 18 December, 8–11pm</p>
+<p>Get ready to dance the night away, and like</p>
+<p>our page Halo Teen Disco for up to date info.</p>
+<p>Calling all teenagers aged 13–16! Join us for</p>
+<p>an unforgettable Christmas disco packed</p>
+<p>with festive vibes, dance music and plenty of</p>
+<p>dancing!</p>
+<p>DJ Marko Gwill be bringing the tunes and</p>
+<p>keeping the party going.</p>
+<p>Tickets are on sale now!</p>
+<p>Book your tickets at:</p>
+<p>christmasteendisco</p>
+<h3 class="b-head">BINGO</h3>
+<p>Come and try your hand at the bingo every</p>
+<p>Tuesday night and see if you can match the</p>
+<p>numbers for a cash prize!</p>
+<p>Doors open from 7:30pm. Raffle also for £40</p>
+<p>Rushmere voucher. Good craic, good friends</p>
+<p>and lots of fun!</p>
+<p>PARISH OFFERTORY</p>
+<p>COLLECTION</p>
+<p>Sunday 6 December £1347.34</p>
+<p>Please make all cheques payable to</p>
+<p>‘Moyraverty Parish’.</p>
+<p>We thank all our parishioners for their</p>
+<p>continued support and generosity.</p>
+<p>Sunday Bulletin</p>
+<p>TELEPHONE NUMBERS</p>
+<p>Fr Brian Fitzpatrick, P.P.V.F.</p>
+<p>3834 1901</p>
+<p>Fr Shajan Panachickal Michael, CC</p>
+<p>3834 1901</p>
+<p>Rev Patrick Gallagher, permanent Deacon</p>
+<p>3834 3013</p>
+<p>Rev Gerry Heaney, Deacon Emeritus.</p>
+<p>3834 3013</p>
+<p>St Vincent de Paul Confidential Helplines</p>
+<p>Moyraverty <a href="tel:+3537919496053" style="color:#1d4ed8;font-weight:600;">079 1949 6053</a></p>
+<p>Seagoe <a href="tel:+3537827770304" style="color:#1d4ed8;font-weight:600;">078 2777 0304</a></p>
+<p>Safeguarding</p>
+<p>Children</p>
+<p>&amp;</p>
+<p>Vulnerable</p>
+<p>Adults</p>
+<p>Diocesan Designated Liaison Person</p>
+<p>Stephen Sherry</p>
+<p><a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">073 0124 6329</a></p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>Southern Health &amp; Social Care Trust</p>
+<p>0800 783 745</p>
+<p>N.I Child Line</p>
+<p>0800 1111</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>HOURS</p>
+<p>Please note changed times:</p>
+<p>Monday, Tuesday &amp; Friday this week</p>
+<p>2:00–3:30pm</p>
+<p>Last day for parish office business will be</p>
+<p>Mon 21 December.</p>
+<p>Please ensure all anniversaries for Christmas</p>
+<p>and New Year period are booked by then.</p>
+<p>Phone: <a href="tel:+442838343013" style="color:#1d4ed8;font-weight:600;">028 3834 3013</a>.</p>
+<p>Address: 10 Tullygally Road, Legahory,</p>
+<p>Craigavon, BT65 5BL.</p>
+<h4 class="b-sub">E-mail</h4>
+<p><a href="mailto:seagoeparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">seagoeparish@dromorediocese.org</a></p>
+<p>or <a href="mailto:moyravertyparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">moyravertyparish@dromorediocese.org</a></p>
+<hr>
+<p>In any emergency, please phone the</p>
+<p>parochial house 24/7 on <a href="tel:+442838341901" style="color:#1d4ed8;font-weight:600;">028 3834 1901</a></p>
+<p>ST ANTHONY&#x27;S CENTRE</p>
+<p>Manager: Micky O&#x27;Neill</p>
+<p><a href="tel:+3537531126199" style="color:#1d4ed8;font-weight:600;">075 3112 6199</a></p>
+<p><a href="mailto:stanthonyscentrecraigavon@gmail.com" target="_blank" rel="noopener noreferrer">stanthonyscentrecraigavon@gmail.com</a></p>
+<p>FEASTS OF THE WEEK</p>
+<p>Mon 14 Dec St John of the Cross, Carmelite</p>
+<p>priest, doctor of the Church for his poetic</p>
+<p>writings on spiritual growth through times of</p>
+<p>darkness to ascend to God.</p>
+<p>Fri 18 Dec</p>
+<p>St Flannan, 7th-c abbot, bishop,</p>
+<p>and powerful preacher; patron of Killaloe</p>
+<p>diocese.</p>
+<p>NEWRY CATHEDRAL SHOP</p>
+<p>Shoppers heading to Newry are encouraged</p>
+<p>to support the Cathedral Shop on the Mall</p>
+<p>(formerly Veritas).</p>
+<p>There is a wide selection of religious goods,</p>
+<p>Christmas Mass Bouquets, Christmas Cards,</p>
+<p>and gifts, with a café in-house.</p>
+<p>Every pound you spend in the Cathedral</p>
+<p>Shop is of benefit to Newry parish.</p>
+<p>SUPPORT THE BENEDICTINE</p>
+<p>COMMUNITY</p>
+<p>Buy your Christmas gifts at the shop of Holy</p>
+<p>Cross Abbey, 119 Kilbroney Road, Rostrevor,</p>
+<p>Co. Down BT34 3BN. Candles and soaps are</p>
+<p>made by the monks, plus books and a range</p>
+<p>of different gifts. Shop opens 9–11am and</p>
+<p>2:30–5:00pm <a href="https://www.benedictinemonks.co.uk" target="_blank" rel="noopener noreferrer">www.benedictinemonks.co.uk</a></p>
+<p>SUNDAY 13 DECEMBER 2026</p>
+<p>THIRD SUNDAY OF ADVENT | GAUDETE SUNDAY</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>We offer our deepest sympathy and prayerful</p>
+<p>remembrance to the grieving relatives of</p>
+<p>the following parishioners and people in other</p>
+<p>parishes who died in recent days.</p>
+<p>Kathleen Breen, McGreavy Park</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>Saturday 12th December</p>
+<p>Ita Hall, Derrytrasna</p>
+<p>Month&#x27;s Mind, Noreen Doyle, Derrytrasna</p>
+<p>Sunday 13th December</p>
+<p>James Austin, Raughlin Meadows</p>
+<p>Molly McShane, Charlestown Road</p>
+<p>Catherine Carville, Ballymoney Road</p>
+<p>Gerald Donnelly, Ballynamoney Road</p>
+<p>Seamus McCann, Villiers Avenue, formerly</p>
+<p>Ballynamoney Road</p>
+<p>Monday 14th December</p>
+<p>Patrick and Eileen Moore, Derrymacash Road</p>
+<p>Wednesday 16th Decemeber</p>
+<p>Month&#x27;s Mind, Arlene Loughran,</p>
+<p>Derrycorr Lane</p>
+<p>Friday 18th December</p>
+<p>Joseph (Joe) Fitzpatrick, Wolf Island Terrace</p>
+<p>Eileen (Ellen) McCarron, Francis Street, Lurgan</p>
+<p>Eternal rest grant unto them, O Lord,</p>
+<p>and let perpetual light shine upon them</p>
+<p>POPE&#x27;S INTENTION</p>
+<p>Each month, Pope Leo invites us to join him in</p>
+<p>his monthly prayer intention.</p>
+<p>This month of December asks us to join him in</p>
+<p>prayer for single-parent families.</p>
+<p>Let us pray for families experiencing the</p>
+<p>absence of a mother or father, that they may</p>
+<p>find support and accompaniment in the</p>
+<p>Church, and help and strength in the faith</p>
+<p>during difficult times.</p>
+<p>P.I.P.S. HOPE &amp; SUPPORT</p>
+<p>Christmas Service of Remembrance, Hope</p>
+<p>and Healing for Families and Friends</p>
+<p>Bereaved by Suicide</p>
+<p>Every year since 2003, PIPS Hope &amp; Support</p>
+<p>welcomes families and friends bereaved by</p>
+<p>suicide to an Interdenominational Christmas</p>
+<p>Service of Remembrance, Hope and Healing.</p>
+<p>It creates a tender and peaceful space to</p>
+<p>honour those we’ve lost, with moments of</p>
+<p>comfort through reflections, poems, beautiful</p>
+<p>music and singing, a candlelight procession</p>
+<p>and the Memory Tree.</p>
+<p>This year, the service will be held in St Mary&#x27;s</p>
+<p>Church of the Assumption, Drumalane, Newry,</p>
+<p>on Sunday 13 December at 4.00pm.</p>
+<p>The Christmas Service provides a peaceful</p>
+<p>moment</p>
+<p>for</p>
+<p>personal</p>
+<p>reflection</p>
+<p>and</p>
+<p>remembrance. As in previous years, Memorial</p>
+<p>Candles will be lit and Memorial Cards added</p>
+<p>to the Memory Tree. Following the service, the</p>
+<p>Memory Tree will then be placed in Newry</p>
+<p>Cathedral throughout the Christmas period</p>
+<p>for anyone who wishes to visit or add their</p>
+<p>own memorabilia. It will remain there until 6</p>
+<p>January 2027.</p>
+<p>We hope that this year’s Christmas Service</p>
+<p>brings comfort and peace to all who need it.</p>
+<p>RECONCILIATION FOR</p>
+<p>CHRISTMAS</p>
+<p>It&#x27;s time for Confession if you haven&#x27;t been</p>
+<p>in the last couple of months. Make sure to</p>
+<p>avail of God&#x27;s forgiveness for the following</p>
+<p>gifts at Christmas:</p>
+<p>1. Reconciliation with God and recovery of</p>
+<p>grace.</p>
+<p>We find ourselves reunited with God after</p>
+<p>being separated from him by sin. His life,</p>
+<p>nourished by the Eucharist, begins to flow in</p>
+<p>us freely once again.</p>
+<p>2. Reconciliation with the Church</p>
+<p>Sin causes rupture with others: family,</p>
+<p>friends, work colleagues, leading to isolation,</p>
+<p>loneliness and separation: the lost sheep.</p>
+<p>God&#x27;s forgiveness restores us to the Church</p>
+<p>and each other, with more love to give.</p>
+<p>3. Remission of punishments for sin</p>
+<p>Mortal sin results in eternal punishment</p>
+<p>in hell; less serious sin leads to disorder,</p>
+<p>unhappiness, discomfort. Coming with a</p>
+<p>humble and contrite heart, God pardons and</p>
+<p>commutes the punishment with absolution,</p>
+<p>something he delights in doing, and the</p>
+<p>angels rejoice to have us back.</p>
+<p>4. Peace and serenity of conscience and</p>
+<p>spiritual consolation</p>
+<p>Again and again, people describe leaving</p>
+<p>confession&#x27;lightened&#x27;, joyful, renewed in</p>
+<p>God&#x27;s love.the true peace of forgiveness.</p>
+<p>5. Increased strength for the Christian</p>
+<p>battle</p>
+<p>We all know the struggle that temptation</p>
+<p>puts in our way. Every day can be a battle to</p>
+<p>avoid seeking selfish pleasure, thus forgetting</p>
+<p>God and neighbour. Confession tops us up</p>
+<p>in virtues that help us to choose well, and</p>
+<p>directly counteract the vices we&#x27;ve confessed.</p>
+<p>SVP ANNUAL CHRISTMAS</p>
+<p>APPEALS</p>
+<p>The Annual SVP Christmas Collections will be</p>
+<p>held after Masses next weekend on Saturday/</p>
+<p>Sunday 12–13 December in all our churches</p>
+<p>in Seagoe and Moyraverty. Your support will</p>
+<p>be greatly appreciated as the demands on</p>
+<p>the Society continue to be onerous given</p>
+<p>the significant increase in the cost of living,</p>
+<p>particularly in the areas of heating and</p>
+<p>electricity costs.</p>
+<p>Please give as generously as you can as we</p>
+<p>seek to help those individuals and families</p>
+<p>in our parishes for whom Christmas can be a</p>
+<p>particularly difficult time.</p>
+<p>The Society would like to take this opportunity</p>
+<p>to thank everyone for their tremendous</p>
+<p>generosity and support over the past year</p>
+<p>and wish everyone a peaceful and happy</p>
+<p>Christmas season.</p>
+<p>Moyraverty &amp; Seagoe (Craigavon, Derrymacash)</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-newry" data-parish-name="Newry"><h2 class="ocr-parish-name">Newry</h2></header>
+<p class="page-label">Page 8</p>
+<p>Parishesof</p>
+<p>Newry &amp; Saval</p>
+<p>The first</p>
+<p>line of last</p>
+<p>Sunday&#x27;s</p>
+<p>gospel</p>
+<p>reading</p>
+<p>introduced</p>
+<p>&quot;Jesus</p>
+<p>Christ,</p>
+<p>Son</p>
+<p>of God.&quot;</p>
+<p>Today&#x27;s</p>
+<p>readings</p>
+<p>(particularly</p>
+<p>the first,</p>
+<p>and</p>
+<p>also</p>
+<p>the responsorial</p>
+<p>psalm)</p>
+<p>show</p>
+<p>him</p>
+<p>as &quot;Saviour&quot;.</p>
+<p>These</p>
+<p>together</p>
+<p>were</p>
+<p>the earliest</p>
+<p>affirmation</p>
+<p>of faith</p>
+<p>in Jesus:</p>
+<p>&quot;Jesus</p>
+<p>Christ,</p>
+<p>Son</p>
+<p>of God</p>
+<p>and</p>
+<p>Saviour,&quot;</p>
+<p>in</p>
+<p>Greek,</p>
+<p>- Iesous</p>
+<p>Christos</p>
+<p>Theou</p>
+<p>Uios</p>
+<p>Soter.</p>
+<p>The initial</p>
+<p>letters</p>
+<p>of these</p>
+<p>words</p>
+<p>taken</p>
+<p>together</p>
+<p>ICHTHUS</p>
+<p>happen</p>
+<p>to mean</p>
+<p>&#x27;fish&#x27;.</p>
+<p>And</p>
+<p>so the fish</p>
+<p>became</p>
+<p>the secret</p>
+<p>sign</p>
+<p>of being</p>
+<p>a Christian</p>
+<p>in the times</p>
+<p>of persecution.</p>
+<p>It can</p>
+<p>be seen</p>
+<p>scratched</p>
+<p>on the</p>
+<p>walls</p>
+<p>of the catacombs</p>
+<p>in Rome.</p>
+<p>John</p>
+<p>the Baptist</p>
+<p>was</p>
+<p>a rough-cut</p>
+<p>individual,</p>
+<p>appearing</p>
+<p>from</p>
+<p>the desert,</p>
+<p>fulminating</p>
+<p>against</p>
+<p>the people,</p>
+<p>and</p>
+<p>offering</p>
+<p>a &quot;baptism</p>
+<p>of repentance.&quot;</p>
+<p>We mustn&#x27;t</p>
+<p>think</p>
+<p>yet of Christian</p>
+<p>baptism.</p>
+<p>John&#x27;s</p>
+<p>was</p>
+<p>a kind</p>
+<p>of moral</p>
+<p>baptism.</p>
+<p>They</p>
+<p>were</p>
+<p>turbulent</p>
+<p>times,</p>
+<p>and</p>
+<p>people</p>
+<p>were</p>
+<p>looking</p>
+<p>for a</p>
+<p>powerful</p>
+<p>and</p>
+<p>charismatic</p>
+<p>leader.</p>
+<p>John</p>
+<p>could</p>
+<p>be the one.</p>
+<p>The people</p>
+<p>thronged</p>
+<p>around</p>
+<p>him,</p>
+<p>wanting</p>
+<p>to signal</p>
+<p>their</p>
+<p>identification</p>
+<p>with</p>
+<p>him</p>
+<p>through</p>
+<p>a symbolic</p>
+<p>cleansing</p>
+<p>of sin: immersion</p>
+<p>in the Jordan</p>
+<p>(the word</p>
+<p>&#x27;baptism&#x27;</p>
+<p>means</p>
+<p>&#x27;plunging&#x27;).</p>
+<p>But</p>
+<p>John</p>
+<p>was</p>
+<p>clear</p>
+<p>about</p>
+<p>the limits</p>
+<p>of his own</p>
+<p>message.</p>
+<p>He pointed</p>
+<p>to</p>
+<p>another</p>
+<p>and</p>
+<p>greater</p>
+<p>leader</p>
+<p>to come.</p>
+<p>&quot;I baptise</p>
+<p>with</p>
+<p>water·</p>
+<p>he baptises</p>
+<p>with</p>
+<p>the Holy</p>
+<p>Spirit&quot;</p>
+<p>(Jn 1:26,</p>
+<p>33).</p>
+<p>In other</p>
+<p>words,</p>
+<p>I plunge</p>
+<p>you</p>
+<p>in water,</p>
+<p>but</p>
+<p>he will plunge</p>
+<p>you</p>
+<p>in God&#x27;s</p>
+<p>Spirit.</p>
+<p>There</p>
+<p>is a world</p>
+<p>of difference</p>
+<p>between</p>
+<p>what</p>
+<p>we might</p>
+<p>call</p>
+<p>&#x27;salvation</p>
+<p>from</p>
+<p>below&#x27;</p>
+<p>and</p>
+<p>&#x27;salvation</p>
+<p>from</p>
+<p>above&#x27;.</p>
+<p>Today</p>
+<p>there</p>
+<p>is a great</p>
+<p>attraction</p>
+<p>in the</p>
+<p>first:</p>
+<p>our world</p>
+<p>has countless</p>
+<p>self-improvement</p>
+<p>programmes,</p>
+<p>and</p>
+<p>many</p>
+<p>people</p>
+<p>are greatly</p>
+<p>helped</p>
+<p>by this</p>
+<p>or that</p>
+<p>one.</p>
+<p>However,</p>
+<p>there</p>
+<p>is some</p>
+<p>built-in</p>
+<p>limitation</p>
+<p>in all of these.</p>
+<p>What</p>
+<p>if I were</p>
+<p>to succeed</p>
+<p>in improving</p>
+<p>myself,</p>
+<p>according</p>
+<p>to my own</p>
+<p>view?</p>
+<p>It is always</p>
+<p>in danger</p>
+<p>of being</p>
+<p>a</p>
+<p>Pyrrhic</p>
+<p>victory,</p>
+<p>because</p>
+<p>the that</p>
+<p>is improving</p>
+<p>itself</p>
+<p>may</p>
+<p>be entrenching</p>
+<p>itself</p>
+<p>even</p>
+<p>more</p>
+<p>deeply</p>
+<p>in itself.</p>
+<p>In Zen</p>
+<p>they</p>
+<p>call</p>
+<p>it&#x27;polishing</p>
+<p>the tile&#x27;,</p>
+<p>after</p>
+<p>an anecdote</p>
+<p>about</p>
+<p>a monk</p>
+<p>who</p>
+<p>was</p>
+<p>attempting</p>
+<p>to turn</p>
+<p>a tile into</p>
+<p>a mirror</p>
+<p>by polishing</p>
+<p>it.</p>
+<p>The best</p>
+<p>things,</p>
+<p>we discover,</p>
+<p>are given,</p>
+<p>not</p>
+<p>produced.</p>
+<p>In</p>
+<p>Christian</p>
+<p>terms</p>
+<p>we speak</p>
+<p>of the &quot;grace</p>
+<p>of God&quot;.</p>
+<p>The word</p>
+<p>&#x27;grace&#x27;</p>
+<p>means</p>
+<p>&#x27;gift&#x27;.</p>
+<p>A gift</p>
+<p>is from</p>
+<p>beyond,</p>
+<p>so I can</p>
+<p>receive</p>
+<p>it in simplicity</p>
+<p>of heart,</p>
+<p>without</p>
+<p>the ego&#x27;s</p>
+<p>double-binds.</p>
+<p>This</p>
+<p>is&#x27;salvation</p>
+<p>from</p>
+<p>above&#x27;.</p>
+<p>Far from</p>
+<p>excluding</p>
+<p>the other,</p>
+<p>it comes</p>
+<p>most</p>
+<p>often</p>
+<p>when</p>
+<p>the other</p>
+<p>has been</p>
+<p>taken</p>
+<p>to</p>
+<p>its limit</p>
+<p>and</p>
+<p>has run aground.</p>
+<p>If I improve</p>
+<p>myself</p>
+<p>I can</p>
+<p>experience</p>
+<p>a</p>
+<p>certain</p>
+<p>satisfaction,</p>
+<p>but</p>
+<p>when</p>
+<p>the grace</p>
+<p>of God</p>
+<p>floods</p>
+<p>me I know</p>
+<p>what</p>
+<p>is</p>
+<p>meant</p>
+<p>by joy.</p>
+<p>Joy</p>
+<p>is from</p>
+<p>beyond.</p>
+<p>The contrast</p>
+<p>between</p>
+<p>John</p>
+<p>the Baptist</p>
+<p>and</p>
+<p>Jesus</p>
+<p>is fascinating,</p>
+<p>and</p>
+<p>the</p>
+<p>Liturgy</p>
+<p>gives</p>
+<p>us many</p>
+<p>opportunities</p>
+<p>throughout</p>
+<p>the year</p>
+<p>to study</p>
+<p>it.</p>
+<p>Jesus</p>
+<p>once</p>
+<p>said,</p>
+<p>&quot;Truly</p>
+<p>I tell you,</p>
+<p>among</p>
+<p>those</p>
+<p>born</p>
+<p>of women</p>
+<p>no one</p>
+<p>has arisen</p>
+<p>greater</p>
+<p>than</p>
+<p>John</p>
+<p>the Baptist;</p>
+<p>yet the least</p>
+<p>in the kingdom</p>
+<p>of heaven</p>
+<p>is</p>
+<p>greater</p>
+<p>than</p>
+<p>he&quot;</p>
+<p>(John</p>
+<p>11:11;</p>
+<p>Luke</p>
+<p>7:28).</p>
+<p>Fr Donagh</p>
+<p>O·Shea,</p>
+<p>Sunday</p>
+<p>13th</p>
+<p>December</p>
+<p>2026</p>
+<p>The Third</p>
+<p>Sunday</p>
+<p>of Advent</p>
+<h3 class="b-head">Mass Times</h3>
+<p>The</p>
+<p>Cathedral</p>
+<p>of</p>
+<p>&amp; Colman,</p>
+<p>Hill</p>
+<p>Street</p>
+<p>Weekend</p>
+<p>Mass</p>
+<p>Times</p>
+<p>Saturday</p>
+<p>(vigil</p>
+<p>Mass)</p>
+<p>6.00pm</p>
+<p>Sunday:</p>
+<p>9.00am,</p>
+<p>12noon</p>
+<p>&amp; 5.30pm</p>
+<p>Weekday</p>
+<p>Mass</p>
+<p>Times</p>
+<p>Monday</p>
+<p>Saturday</p>
+<p>10.30am</p>
+<p>St.</p>
+<p>Brigid·s</p>
+<p>Church,</p>
+<p>Rooney·s</p>
+<p>Meadow</p>
+<p>Weekend</p>
+<p>Mass</p>
+<p>Times</p>
+<p>Saturday</p>
+<p>Evening</p>
+<p>(vigil</p>
+<p>Mass)</p>
+<p>7.30pm</p>
+<p>Friday:</p>
+<p>7.30pm</p>
+<p>St.</p>
+<p>Mary·s</p>
+<p>Church,</p>
+<p>Chapel</p>
+<p>Street</p>
+<p>Tuesday:</p>
+<p>7.30pm</p>
+<p>Sunday:</p>
+<p>10.30am</p>
+<p>St.</p>
+<p>Catherine·s</p>
+<p>Church,</p>
+<p>Dominican</p>
+<p>Priory,</p>
+<p>Dominic</p>
+<p>Street</p>
+<p>Mon-Sat:</p>
+<p>7.30am</p>
+<p>&amp; 11.00am</p>
+<p>&amp; 7.30pm</p>
+<p>Sunday</p>
+<p>Masses</p>
+<p>VIGIL</p>
+<p>[SAT]</p>
+<p>7.30pm</p>
+<p>8.00am,</p>
+<p>9.30am,</p>
+<p>11.00am</p>
+<p>&amp; 12.30</p>
+<p>Scan To Donate</p>
+<p>Via PayPal</p>
+<p>St.</p>
+<p>Colman·s</p>
+<p>Shinn</p>
+<p>Saturday:</p>
+<p>6.00pm</p>
+<p>St.</p>
+<p>Joseph·s</p>
+<p>Sheeptown</p>
+<p>Wednesday:</p>
+<p>7.30pm</p>
+<p>Sunday:</p>
+<p>10.30am</p>
+<p>NOURISHED</p>
+<p>BY WORD</p>
+<p>AND</p>
+<p>SACRAMENT</p>
+<p>WE SEEK</p>
+<p>TO BECOME</p>
+<p>CHRIST</p>
+<p>FOR</p>
+<p>EACH</p>
+<p>OTHER.</p>
+<hr>
+<p class="page-label">Page 9</p>
+<p>Priest:</p>
+<p>The</p>
+<p>Lord</p>
+<p>be</p>
+<p>with</p>
+<p>you.</p>
+<p>All:</p>
+<p>And</p>
+<p>with</p>
+<p>your</p>
+<p>spirit.</p>
+<p>Priest:</p>
+<p>Lift</p>
+<p>up</p>
+<p>your</p>
+<p>hearts.</p>
+<p>All:</p>
+<p>We</p>
+<p>lift</p>
+<p>them</p>
+<p>up</p>
+<p>to</p>
+<p>the</p>
+<p>Lord.</p>
+<p>Priest:</p>
+<p>Let</p>
+<p>us</p>
+<p>give</p>
+<p>thanks</p>
+<p>to</p>
+<p>the</p>
+<p>Lord</p>
+<p>our</p>
+<p>God.</p>
+<p>All:</p>
+<p>It is right</p>
+<p>and</p>
+<p>just.</p>
+<p>PREFACE</p>
+<p>(Advent</p>
+<p>II)</p>
+<p>Priest:</p>
+<p>It is truly</p>
+<p>right</p>
+<p>and</p>
+<p>just,</p>
+<p>our</p>
+<p>duty</p>
+<p>and</p>
+<p>our</p>
+<p>salvation,</p>
+<p>always</p>
+<p>and</p>
+<p>everywhere</p>
+<p>to</p>
+<p>give</p>
+<p>you</p>
+<p>thanks,</p>
+<p>Lord,</p>
+<p>holy</p>
+<p>Father,</p>
+<p>almighty</p>
+<p>and</p>
+<p>eternal</p>
+<p>God,</p>
+<p>through</p>
+<p>Christ</p>
+<p>our</p>
+<p>Lord.</p>
+<p>For</p>
+<p>all</p>
+<p>the</p>
+<p>oracles</p>
+<p>of</p>
+<p>the</p>
+<p>prophets</p>
+<p>foretold</p>
+<p>him,</p>
+<p>the</p>
+<p>Virgin</p>
+<p>Mother</p>
+<p>longed</p>
+<p>for</p>
+<p>him</p>
+<p>with</p>
+<p>love</p>
+<p>beyond</p>
+<p>all</p>
+<p>telling,</p>
+<p>John</p>
+<p>the</p>
+<p>Baptist</p>
+<p>sang</p>
+<p>of</p>
+<p>his</p>
+<p>coming</p>
+<p>and</p>
+<p>proclaimed</p>
+<p>his</p>
+<p>presence</p>
+<p>when</p>
+<p>he</p>
+<p>came.</p>
+<p>It is by</p>
+<p>his</p>
+<p>gift</p>
+<p>that</p>
+<p>already</p>
+<p>we</p>
+<p>rejoice</p>
+<p>at</p>
+<p>the</p>
+<p>mystery</p>
+<p>of</p>
+<p>his</p>
+<p>Nativity,</p>
+<p>so</p>
+<p>that</p>
+<p>he</p>
+<p>may</p>
+<p>·nd</p>
+<p>us</p>
+<p>watchful</p>
+<p>in</p>
+<p>prayer</p>
+<p>and</p>
+<p>exultant</p>
+<p>in</p>
+<p>his</p>
+<p>praise.</p>
+<p>And</p>
+<p>so,</p>
+<p>with</p>
+<p>Angels</p>
+<p>and</p>
+<p>Archangels,</p>
+<p>with</p>
+<p>Thrones</p>
+<p>and</p>
+<p>Dominions,</p>
+<p>and</p>
+<p>with</p>
+<p>all</p>
+<p>the</p>
+<p>hosts</p>
+<p>and</p>
+<p>Powers</p>
+<p>of</p>
+<p>heaven,</p>
+<p>we</p>
+<p>sing</p>
+<p>the</p>
+<p>hymn</p>
+<p>of</p>
+<p>your</p>
+<p>glory,</p>
+<p>as without</p>
+<p>end</p>
+<p>we</p>
+<p>acclaim:</p>
+<p>ACCLAMATION</p>
+<p>All:</p>
+<p>Holy,</p>
+<p>Holy,</p>
+<p>Holy</p>
+<p>Lord</p>
+<p>God</p>
+<p>of</p>
+<p>hosts.</p>
+<p>Heaven</p>
+<p>and</p>
+<p>earth</p>
+<p>are</p>
+<p>full</p>
+<p>of</p>
+<p>your</p>
+<p>glory.</p>
+<p>Hosanna</p>
+<p>in the</p>
+<p>highest.</p>
+<p>Blessed</p>
+<p>is he</p>
+<p>who</p>
+<p>comes</p>
+<p>in the</p>
+<p>name</p>
+<p>of</p>
+<p>the</p>
+<p>Lord.</p>
+<p>Hosanna</p>
+<p>in the</p>
+<p>highest.</p>
+<p>Congregation</p>
+<p>kneels</p>
+<p>Priest:</p>
+<p>You</p>
+<p>are</p>
+<p>indeed</p>
+<p>Holy,</p>
+<p>O Lord,</p>
+<p>and</p>
+<p>all</p>
+<p>you</p>
+<p>have</p>
+<p>created</p>
+<p>rightly</p>
+<p>gives</p>
+<p>you</p>
+<p>praise,</p>
+<p>for</p>
+<p>through</p>
+<p>your</p>
+<p>Son</p>
+<p>our</p>
+<p>Lord</p>
+<p>Jesus</p>
+<p>Christ,</p>
+<p>by</p>
+<p>the</p>
+<p>power</p>
+<p>and</p>
+<p>working</p>
+<p>of</p>
+<p>the</p>
+<p>Holy</p>
+<p>Spirit,</p>
+<p>you</p>
+<p>give</p>
+<p>life</p>
+<p>to</p>
+<p>all</p>
+<p>things</p>
+<p>and</p>
+<p>make</p>
+<p>them</p>
+<p>holy,</p>
+<p>and</p>
+<p>you</p>
+<p>never</p>
+<p>cease</p>
+<p>to</p>
+<p>gather</p>
+<p>a people</p>
+<p>to</p>
+<p>yourself,</p>
+<p>so</p>
+<p>that</p>
+<p>from</p>
+<p>the</p>
+<p>rising</p>
+<p>of</p>
+<p>the</p>
+<p>sun</p>
+<p>to</p>
+<p>its</p>
+<p>setting</p>
+<p>a pure</p>
+<p>sacri·ce</p>
+<p>may</p>
+<p>be</p>
+<p>o·ered</p>
+<p>to</p>
+<p>your</p>
+<p>name.</p>
+<p>Therefore,</p>
+<p>O Lord,</p>
+<p>we</p>
+<p>humbly</p>
+<p>implore</p>
+<p>you:</p>
+<p>by</p>
+<p>the</p>
+<p>same</p>
+<p>Spirit</p>
+<p>graciously</p>
+<p>make</p>
+<p>holy</p>
+<p>these</p>
+<p>gifts</p>
+<p>we</p>
+<p>have</p>
+<p>brought</p>
+<p>to</p>
+<p>you</p>
+<p>for</p>
+<p>consecration,</p>
+<p>that</p>
+<p>they</p>
+<p>may</p>
+<p>become</p>
+<p>the</p>
+<p>Body</p>
+<p>and</p>
+<p>+ Blood</p>
+<p>of</p>
+<p>your</p>
+<p>Son</p>
+<p>our</p>
+<p>Lord</p>
+<p>Jesus</p>
+<p>Christ,</p>
+<p>at</p>
+<p>whose</p>
+<p>command</p>
+<p>we</p>
+<p>celebrate</p>
+<p>these</p>
+<p>mysteries.</p>
+<p>For</p>
+<p>on</p>
+<p>the</p>
+<p>night</p>
+<p>he</p>
+<p>was</p>
+<p>betrayed</p>
+<p>he</p>
+<p>himself</p>
+<p>took</p>
+<p>bread,</p>
+<p>and,</p>
+<p>giving</p>
+<p>you</p>
+<p>thanks,</p>
+<p>he</p>
+<p>said</p>
+<p>the</p>
+<p>blessing,</p>
+<p>broke</p>
+<p>the</p>
+<p>bread</p>
+<p>and</p>
+<p>gave</p>
+<p>it to</p>
+<p>his</p>
+<p>disciples,</p>
+<p>saying:</p>
+<p>TAKE</p>
+<p>THIS,</p>
+<p>ALL</p>
+<p>OF</p>
+<p>YOU,</p>
+<p>AND</p>
+<p>EAT</p>
+<p>OF</p>
+<p>IT,</p>
+<p>FOR</p>
+<p>THIS</p>
+<p>IS MY</p>
+<p>BODY</p>
+<p>WHICH</p>
+<p>WILL</p>
+<p>BE GIVEN</p>
+<p>UP</p>
+<p>FOR</p>
+<p>YOU.</p>
+<p>In a similar</p>
+<p>way,</p>
+<p>when</p>
+<p>supper</p>
+<p>was</p>
+<p>ended,</p>
+<p>he</p>
+<p>took</p>
+<p>the</p>
+<p>chalice</p>
+<p>and,</p>
+<p>giving</p>
+<p>you</p>
+<p>thanks,</p>
+<p>he</p>
+<p>said</p>
+<p>the</p>
+<p>blessing,</p>
+<p>and</p>
+<p>gave</p>
+<p>the</p>
+<p>chalice</p>
+<p>to</p>
+<p>his</p>
+<p>disciples,</p>
+<p>saying:</p>
+<p>TAKE</p>
+<p>THIS,</p>
+<p>ALL</p>
+<p>OF</p>
+<p>YOU,</p>
+<p>AND</p>
+<p>DRINK</p>
+<p>FROM</p>
+<p>IT,</p>
+<p>FOR</p>
+<p>THIS</p>
+<p>IS THE</p>
+<p>CHALICE</p>
+<p>OF</p>
+<p>MY</p>
+<p>BLOOD,</p>
+<p>THE</p>
+<p>BLOOD</p>
+<p>OF</p>
+<p>THE</p>
+<p>NEW</p>
+<p>AND</p>
+<p>ETERNAL</p>
+<p>COVENANT,</p>
+<p>WHICH</p>
+<p>WILL</p>
+<p>BE POURED</p>
+<p>OUT</p>
+<p>FOR</p>
+<p>YOU</p>
+<p>AND</p>
+<p>FOR</p>
+<p>MANY</p>
+<p>FOR</p>
+<p>THE</p>
+<p>FORGIVENESS</p>
+<p>OF</p>
+<p>SINS.</p>
+<p>DO</p>
+<p>THIS</p>
+<p>IN MEMORY</p>
+<p>OF</p>
+<p>ME.</p>
+<p>Priest:</p>
+<p>The</p>
+<p>mystery</p>
+<p>of</p>
+<p>faith.</p>
+<p>All:</p>
+<p>We</p>
+<p>proclaim</p>
+<p>your</p>
+<p>Death,</p>
+<p>O Lord,</p>
+<p>and</p>
+<p>profess</p>
+<p>your</p>
+<p>Resurrection</p>
+<p>until</p>
+<p>you</p>
+<p>come</p>
+<p>again.</p>
+<p>Priest:</p>
+<p>Therefore,</p>
+<p>O Lord,</p>
+<p>as we</p>
+<p>celebrate</p>
+<p>the</p>
+<p>memorial</p>
+<p>of</p>
+<p>the</p>
+<p>saving</p>
+<p>Passion</p>
+<p>of</p>
+<p>your</p>
+<p>Son,</p>
+<p>his</p>
+<p>wondrous</p>
+<p>Resurrection</p>
+<p>and</p>
+<p>Ascension</p>
+<p>into</p>
+<p>heaven,</p>
+<p>and</p>
+<p>as we</p>
+<p>look</p>
+<p>forward</p>
+<p>to</p>
+<p>his</p>
+<p>second</p>
+<p>coming,</p>
+<p>we</p>
+<p>o·er</p>
+<p>you</p>
+<p>in</p>
+<p>thanksgiving</p>
+<p>this</p>
+<p>holy</p>
+<p>and</p>
+<p>living</p>
+<p>sacri·ce.</p>
+<p>Look,</p>
+<p>we</p>
+<p>pray,</p>
+<p>upon</p>
+<p>the</p>
+<p>oblation</p>
+<p>of</p>
+<p>your</p>
+<p>Church</p>
+<p>and,</p>
+<p>recognising</p>
+<p>the</p>
+<p>sacri·cial</p>
+<p>Victim</p>
+<p>by</p>
+<p>whose</p>
+<p>death</p>
+<p>you</p>
+<p>willed</p>
+<p>to</p>
+<p>reconcile</p>
+<p>us</p>
+<p>to</p>
+<p>yourself,</p>
+<p>grant</p>
+<p>that</p>
+<p>we,</p>
+<p>who</p>
+<p>are</p>
+<p>nourished</p>
+<p>by</p>
+<p>the</p>
+<p>Body</p>
+<p>and</p>
+<p>Blood</p>
+<p>of</p>
+<p>your</p>
+<p>Son</p>
+<p>and</p>
+<p>·lled</p>
+<p>with</p>
+<p>his</p>
+<p>Holy</p>
+<p>Spirit,</p>
+<p>may</p>
+<p>become</p>
+<p>one</p>
+<p>body,</p>
+<p>one</p>
+<p>spirit</p>
+<p>in</p>
+<p>Christ.</p>
+<p>May</p>
+<p>he</p>
+<p>make</p>
+<p>of</p>
+<p>us</p>
+<p>an</p>
+<p>eternal</p>
+<p>o·ering</p>
+<p>to</p>
+<p>you,</p>
+<p>so</p>
+<p>that</p>
+<p>we</p>
+<p>may</p>
+<p>obtain</p>
+<p>an</p>
+<p>inheritance</p>
+<p>with</p>
+<p>your</p>
+<p>elect,</p>
+<p>especially</p>
+<p>with</p>
+<p>the</p>
+<p>most</p>
+<p>Blessed</p>
+<p>Virgin</p>
+<p>Mary,</p>
+<p>Mother</p>
+<p>of</p>
+<p>God,</p>
+<p>with</p>
+<p>blessed</p>
+<p>Joseph,</p>
+<p>her</p>
+<p>spouse,</p>
+<p>with</p>
+<p>your</p>
+<p>blessed</p>
+<p>Apostles</p>
+<p>and</p>
+<p>glorious</p>
+<p>Martyrs</p>
+<p>with</p>
+<p>Saint</p>
+<p>Patrick</p>
+<p>and</p>
+<p>with</p>
+<p>all</p>
+<p>the</p>
+<p>Saints,</p>
+<p>on</p>
+<p>whose</p>
+<p>constant</p>
+<p>intercession</p>
+<p>in</p>
+<p>your</p>
+<p>presence</p>
+<p>we</p>
+<p>rely</p>
+<p>for</p>
+<p>unfailing</p>
+<p>help.</p>
+<p>May</p>
+<p>this</p>
+<p>Sacri·ce</p>
+<p>of</p>
+<p>our</p>
+<p>reconciliation,</p>
+<p>we</p>
+<p>pray,</p>
+<p>O Lord,</p>
+<p>advance</p>
+<p>the</p>
+<p>peace</p>
+<p>and</p>
+<p>salvation</p>
+<p>of</p>
+<p>all</p>
+<p>the</p>
+<p>world.</p>
+<p>Be</p>
+<p>pleased</p>
+<p>to</p>
+<p>con·rm</p>
+<p>in</p>
+<p>faith</p>
+<p>and</p>
+<p>charity</p>
+<p>your</p>
+<p>pilgrim</p>
+<p>Church</p>
+<p>on</p>
+<p>earth,</p>
+<p>with</p>
+<p>your</p>
+<p>servant</p>
+<p>Leo</p>
+<p>our</p>
+<p>Pope</p>
+<p>and</p>
+<p>Nour</p>
+<p>Bishop,</p>
+<p>the</p>
+<p>Order</p>
+<p>of</p>
+<p>Bishops,</p>
+<p>all</p>
+<p>the</p>
+<p>clergy,</p>
+<p>and</p>
+<p>the</p>
+<p>entire</p>
+<p>people</p>
+<p>you</p>
+<p>have</p>
+<p>gained</p>
+<p>for</p>
+<p>your</p>
+<p>own.</p>
+<p>Listen</p>
+<p>graciously</p>
+<p>to</p>
+<p>the</p>
+<p>prayers</p>
+<p>of</p>
+<p>this</p>
+<p>family,</p>
+<p>whom</p>
+<p>you</p>
+<p>have</p>
+<p>summoned</p>
+<p>before</p>
+<p>you:</p>
+<p>in</p>
+<p>your</p>
+<p>compassion,</p>
+<p>Omerciful</p>
+<p>Father,</p>
+<p>gather</p>
+<p>to</p>
+<p>yourself</p>
+<p>all</p>
+<p>your</p>
+<p>children</p>
+<p>scattered</p>
+<p>throughout</p>
+<p>the</p>
+<p>world.</p>
+<p>To</p>
+<p>our</p>
+<p>departed</p>
+<p>brothers</p>
+<p>and</p>
+<p>sisters</p>
+<p>and</p>
+<p>to</p>
+<p>all</p>
+<p>who</p>
+<p>were</p>
+<p>pleasing</p>
+<p>to</p>
+<p>you</p>
+<p>at</p>
+<p>their</p>
+<p>passing</p>
+<p>from</p>
+<p>this</p>
+<p>life,</p>
+<p>give</p>
+<p>kind</p>
+<p>admittance</p>
+<p>to</p>
+<p>your</p>
+<p>kingdom.</p>
+<p>There</p>
+<p>we</p>
+<p>hope</p>
+<p>to</p>
+<p>enjoy</p>
+<p>for</p>
+<p>ever</p>
+<p>the</p>
+<p>fullness</p>
+<p>of</p>
+<p>your</p>
+<p>glory</p>
+<p>through</p>
+<p>Christ</p>
+<p>our</p>
+<p>Lord,</p>
+<p>through</p>
+<p>whom</p>
+<p>you</p>
+<p>bestow</p>
+<p>on</p>
+<p>the</p>
+<p>world</p>
+<p>all</p>
+<p>that</p>
+<p>is good.</p>
+<p>Priest:</p>
+<p>Through</p>
+<p>him,</p>
+<p>and</p>
+<p>with</p>
+<p>him,</p>
+<p>and</p>
+<p>in</p>
+<p>him,</p>
+<p>O God,</p>
+<p>almighty</p>
+<p>Father,</p>
+<p>in</p>
+<p>the</p>
+<p>unity</p>
+<p>of</p>
+<p>the</p>
+<p>Holy</p>
+<p>Spirit,</p>
+<p>all</p>
+<p>glory</p>
+<p>and</p>
+<p>honour</p>
+<p>is yours,</p>
+<p>for</p>
+<p>ever</p>
+<p>and</p>
+<p>ever.</p>
+<p>All:</p>
+<p>Amen.</p>
+<p>Congregation</p>
+<p>stands</p>
+<p>EUCHARISTIC</p>
+<p>PRAYER</p>
+<p>III</p>
+<p>THE</p>
+<p>THIRD</p>
+<p>SUNDAY</p>
+<p>OF</p>
+<p>ADVENT</p>
+<hr>
+<p class="page-label">Page 10</p>
+<p>SEAPATRICK</p>
+<p>PARISH:</p>
+<p>Sunday</p>
+<p>17th</p>
+<p>May</p>
+<p>2015</p>
+<p>PARISHES</p>
+<p>OF</p>
+<p>AND</p>
+<p>SAVAL:</p>
+<p>Sunday</p>
+<p>13th</p>
+<p>December</p>
+<p>2026</p>
+<p>MESSAGE</p>
+<p>FROM</p>
+<p>THE</p>
+<p>ADMINISTRATOR</p>
+<p>Saint</p>
+<p>Paul</p>
+<p>VI wrote</p>
+<p>a beautiful</p>
+<p>letter</p>
+<p>on</p>
+<p>Christian</p>
+<p>Joy.</p>
+<p>He</p>
+<p>identi·ed</p>
+<p>three</p>
+<p>sources</p>
+<p>of</p>
+<p>joy:</p>
+<p>giving,</p>
+<p>seeing</p>
+<p>and</p>
+<p>believing.</p>
+<p>Giving:</p>
+<p>It is in</p>
+<p>giving</p>
+<p>that</p>
+<p>we</p>
+<p>receive.</p>
+<p>Giving</p>
+<p>involves</p>
+<p>moving</p>
+<p>out</p>
+<p>of</p>
+<p>the</p>
+<p>shell</p>
+<p>of</p>
+<p>sel·shness.</p>
+<p>Pope</p>
+<p>Francis</p>
+<p>told</p>
+<p>us that</p>
+<p>when</p>
+<p>we</p>
+<p>live</p>
+<p>out</p>
+<p>of</p>
+<p>a spirituality</p>
+<p>of</p>
+<p>drawing</p>
+<p>nearer</p>
+<p>to</p>
+<p>others</p>
+<p>and</p>
+<p>seeking</p>
+<p>their</p>
+<p>welfare,</p>
+<p>our</p>
+<p>hearts</p>
+<p>are</p>
+<p>opened</p>
+<p>to</p>
+<p>the</p>
+<p>Lord·s</p>
+<p>greatest</p>
+<p>and</p>
+<p>most</p>
+<p>beautiful</p>
+<p>gifts.</p>
+<p>Remember</p>
+<p>what</p>
+<p>the</p>
+<p>Lord</p>
+<p>said</p>
+<p>about</p>
+<p>the</p>
+<p>·nal</p>
+<p>judgement:</p>
+<p>those</p>
+<p>who</p>
+<p>give</p>
+<p>to</p>
+<p>the</p>
+<p>poor</p>
+<p>and</p>
+<p>needy</p>
+<p>will</p>
+<p>be</p>
+<p>invited</p>
+<p>to</p>
+<p>enter</p>
+<p>the</p>
+<p>joy</p>
+<p>of</p>
+<p>heaven.</p>
+<p>Seeing:</p>
+<p>It is a matter</p>
+<p>of</p>
+<p>how</p>
+<p>we</p>
+<p>see</p>
+<p>things.</p>
+<p>How</p>
+<p>can</p>
+<p>we</p>
+<p>say</p>
+<p>that</p>
+<p>we</p>
+<p>love</p>
+<p>God</p>
+<p>whom</p>
+<p>we</p>
+<p>have</p>
+<p>never</p>
+<p>seen</p>
+<p>if we</p>
+<p>do</p>
+<p>not</p>
+<p>love</p>
+<p>the</p>
+<p>people</p>
+<p>we</p>
+<p>do</p>
+<p>see?</p>
+<p>Even</p>
+<p>when</p>
+<p>someone·s</p>
+<p>life</p>
+<p>seems</p>
+<p>to</p>
+<p>be</p>
+<p>wrecked,</p>
+<p>even</p>
+<p>when</p>
+<p>we</p>
+<p>see</p>
+<p>it devastated</p>
+<p>by</p>
+<p>vices</p>
+<p>and</p>
+<p>addictions,</p>
+<p>God</p>
+<p>is present</p>
+<p>there.</p>
+<p>When</p>
+<p>Jesus</p>
+<p>urged</p>
+<p>us to</p>
+<p>be</p>
+<p>childlike,</p>
+<p>surely,</p>
+<p>He</p>
+<p>referred</p>
+<p>seeing</p>
+<p>with</p>
+<p>the</p>
+<p>child·s</p>
+<p>sense</p>
+<p>of</p>
+<p>wonder.</p>
+<p>Children</p>
+<p>love</p>
+<p>games</p>
+<p>of</p>
+<p>peeping,</p>
+<p>through</p>
+<p>their</p>
+<p>·ngers,</p>
+<p>around</p>
+<p>a corner</p>
+<p>or</p>
+<p>a door</p>
+<p>partially</p>
+<p>opened.</p>
+<p>Nowadays</p>
+<p>there</p>
+<p>is a compulsion</p>
+<p>to</p>
+<p>test</p>
+<p>and</p>
+<p>taste</p>
+<p>the</p>
+<p>latest</p>
+<p>gadgets,</p>
+<p>the</p>
+<p>excitement</p>
+<p>of</p>
+<p>travel</p>
+<p>and</p>
+<p>an</p>
+<p>endless</p>
+<p>array</p>
+<p>of</p>
+<p>consumer</p>
+<p>goods,</p>
+<p>at</p>
+<p>times</p>
+<p>leaving</p>
+<p>no</p>
+<p>room</p>
+<p>for</p>
+<p>God·s</p>
+<p>voice.</p>
+<p>The</p>
+<p>psalmist</p>
+<p>prayed:</p>
+<p>·I thank</p>
+<p>you</p>
+<p>for</p>
+<p>the</p>
+<p>wonder</p>
+<p>of</p>
+<p>my</p>
+<p>being</p>
+<p>and</p>
+<p>the</p>
+<p>wonder</p>
+<p>of</p>
+<p>all</p>
+<p>your</p>
+<p>creation·</p>
+<p>We</p>
+<p>can</p>
+<p>be</p>
+<p>so occupied</p>
+<p>with</p>
+<p>these</p>
+<p>compulsions</p>
+<p>that</p>
+<p>we</p>
+<p>lose</p>
+<p>the</p>
+<p>sense</p>
+<p>of</p>
+<p>wonder.</p>
+<p>Believing:</p>
+<p>The</p>
+<p>third</p>
+<p>step</p>
+<p>towards</p>
+<p>joy</p>
+<p>is in</p>
+<p>believing.</p>
+<p>People</p>
+<p>who</p>
+<p>encounter</p>
+<p>Jesus</p>
+<p>in</p>
+<p>faith</p>
+<p>belong</p>
+<p>to</p>
+<p>a religion</p>
+<p>of</p>
+<p>extraordinary</p>
+<p>beauty.</p>
+<p>If everybody</p>
+<p>took</p>
+<p>the</p>
+<p>ideals</p>
+<p>of</p>
+<p>the</p>
+<p>Sermon</p>
+<p>on</p>
+<p>the</p>
+<p>Mount</p>
+<p>seriously,</p>
+<p>we</p>
+<p>would</p>
+<p>have</p>
+<p>no</p>
+<p>more</p>
+<p>wars</p>
+<p>or</p>
+<p>hatred</p>
+<p>or</p>
+<p>abuse</p>
+<p>of</p>
+<p>people.</p>
+<p>His</p>
+<p>Resurrection</p>
+<p>from</p>
+<p>the</p>
+<p>dead</p>
+<p>opens</p>
+<p>up</p>
+<p>a whole</p>
+<p>new</p>
+<p>meaning</p>
+<p>and</p>
+<p>direction</p>
+<p>to</p>
+<p>our</p>
+<p>lives.</p>
+<p>Again,</p>
+<p>we</p>
+<p>quote</p>
+<p>Pope</p>
+<p>Francis:</p>
+<p>·Allow</p>
+<p>yourself</p>
+<p>to</p>
+<p>be</p>
+<p>loved</p>
+<p>and</p>
+<p>liberated·.</p>
+<p>Open</p>
+<p>your</p>
+<p>mind</p>
+<p>and</p>
+<p>heart</p>
+<p>to</p>
+<p>the</p>
+<p>Saviour.</p>
+<p>God</p>
+<p>is real,</p>
+<p>God</p>
+<p>loves</p>
+<p>us,</p>
+<p>God</p>
+<p>is with</p>
+<p>us.</p>
+<p>Come,</p>
+<p>Lord</p>
+<p>Jesus,</p>
+<p>come.</p>
+<p>Canon</p>
+<p>Francis</p>
+<p>Brown</p>
+<p>Parish</p>
+<p>Draw</p>
+<p>If all</p>
+<p>parishioners</p>
+<p>would</p>
+<p>join</p>
+<p>up,</p>
+<p>we</p>
+<p>could</p>
+<p>reduce</p>
+<p>the</p>
+<p>debt</p>
+<p>considerably</p>
+<p>in</p>
+<p>2027.</p>
+<p>The</p>
+<p>·rst</p>
+<p>draw</p>
+<p>will</p>
+<p>take</p>
+<p>place</p>
+<p>on</p>
+<p>4th</p>
+<p>January</p>
+<p>2027.</p>
+<p>New</p>
+<p>Year</p>
+<p>Bonus</p>
+<p>Draw</p>
+<p>Sign</p>
+<p>up</p>
+<p>in</p>
+<p>time</p>
+<p>for</p>
+<p>the</p>
+<p>·rst</p>
+<p>draw</p>
+<p>on</p>
+<p>4th</p>
+<p>January</p>
+<p>2027</p>
+<p>and</p>
+<p>you·ll</p>
+<p>also</p>
+<p>be</p>
+<p>entered</p>
+<p>into</p>
+<p>a</p>
+<p>special</p>
+<p>draw</p>
+<p>to</p>
+<p>win</p>
+<p>one</p>
+<p>of</p>
+<p>three</p>
+<p>additional</p>
+<p>£150</p>
+<p>cash</p>
+<p>prizes.</p>
+<p>Start</p>
+<p>your</p>
+<p>New</p>
+<p>years</p>
+<p>with</p>
+<p>a cash</p>
+<p>windfall.</p>
+<p>RECENTLY</p>
+<p>BAPTISED</p>
+<p>Éabha</p>
+<p>Cecilia</p>
+<p>McGlone,</p>
+<p>52</p>
+<p>Crieve</p>
+<p>Road</p>
+<p>Charlotte</p>
+<p>Anne</p>
+<p>McKeever,</p>
+<p>29</p>
+<p>Tamnaharry</p>
+<p>Hill</p>
+<p>Tommy</p>
+<p>Havern,</p>
+<p>40</p>
+<p>Ballyholland</p>
+<p>Road</p>
+<p>Darragh</p>
+<p>Martin</p>
+<p>Deane,</p>
+<p>8A</p>
+<p>Coalpit</p>
+<p>Road,</p>
+<p>Saval</p>
+<p>Ethan</p>
+<p>Andrew</p>
+<p>Fegan,</p>
+<p>36</p>
+<p>Cloughreagh</p>
+<p>Park</p>
+<p>Dromore</p>
+<p>Diocesan</p>
+<p>Lourdes</p>
+<p>Pilgrimage</p>
+<p>24th</p>
+<p>May</p>
+<p>29th</p>
+<p>May</p>
+<p>2027</p>
+<p>Price</p>
+<p>£930</p>
+<p>Includes</p>
+<p>Full</p>
+<p>Board,</p>
+<p>Transfers</p>
+<p>&amp; Insurance</p>
+<p>(Up</p>
+<p>to</p>
+<p>85yrs)</p>
+<p>An</p>
+<p>information</p>
+<p>evening</p>
+<p>will</p>
+<p>be</p>
+<p>held</p>
+<p>on</p>
+<p>Wednesday</p>
+<p>20th</p>
+<p>January</p>
+<p>2027</p>
+<p>7:30pm</p>
+<p>in</p>
+<p>Parish</p>
+<p>Centre.</p>
+<p>The</p>
+<p>meeting</p>
+<p>is</p>
+<p>for</p>
+<p>everyone</p>
+<p>interested</p>
+<p>in</p>
+<p>joining</p>
+<p>the</p>
+<p>pilgrimage,</p>
+<p>especially</p>
+<p>those</p>
+<p>who</p>
+<p>may</p>
+<p>require</p>
+<p>any</p>
+<p>type</p>
+<p>of</p>
+<p>assistance.</p>
+<p>Nurse</p>
+<p>/Doctor</p>
+<p>will</p>
+<p>be</p>
+<p>available</p>
+<p>at</p>
+<p>the</p>
+<p>meeting</p>
+<p>to</p>
+<p>answer</p>
+<p>any</p>
+<p>questions.</p>
+<p>Booking</p>
+<p>forms</p>
+<p>will</p>
+<p>be</p>
+<p>available</p>
+<p>on</p>
+<p>the</p>
+<p>evening.</p>
+<p>Should</p>
+<p>anyone</p>
+<p>wishing</p>
+<p>to</p>
+<p>put</p>
+<p>their</p>
+<p>name</p>
+<p>forward</p>
+<p>for</p>
+<p>consideration</p>
+<p>to</p>
+<p>travel</p>
+<p>to</p>
+<p>Lourdes</p>
+<p>as an</p>
+<p>assisted</p>
+<p>pilgrim</p>
+<p>please</p>
+<h3 class="b-head">contact</h3>
+<p>Phil:</p>
+<p>07803</p>
+<p>264298</p>
+<p>Carmel:</p>
+<p>07720</p>
+<p>291112</p>
+<p>or</p>
+<p>Philip</p>
+<p><a href="tel:+3537803019179" style="color:#1d4ed8;font-weight:600;">07803019179</a></p>
+<p>Saval</p>
+<p>Parish</p>
+<h3 class="b-head">Contact</h3>
+<p>Brendan</p>
+<p>Heaney</p>
+<p><a href="tel:+3537881818433" style="color:#1d4ed8;font-weight:600;">07881818433</a>.</p>
+<p>PIPS</p>
+<p>Hope</p>
+<p>&amp; Support,</p>
+<p>Christmas</p>
+<p>Service</p>
+<p>of</p>
+<p>Remembrance,</p>
+<p>Hope</p>
+<p>&amp; Healing</p>
+<p>for</p>
+<p>Families</p>
+<p>and</p>
+<p>Friends</p>
+<p>Bereaved</p>
+<p>by</p>
+<p>Suicide</p>
+<p>This year, the service</p>
+<p>will be held in the Church</p>
+<p>of the</p>
+<p>Assumption,</p>
+<p>(Dromalane</p>
+<p>Chapel)</p>
+<p>on Sunday</p>
+<p>13th</p>
+<p>December</p>
+<p>at 4.00pm.</p>
+<p>Next</p>
+<p>Family</p>
+<p>Mass</p>
+<p>is on</p>
+<p>Sunday</p>
+<p>13th</p>
+<p>December</p>
+<p>at</p>
+<p>12</p>
+<p>noon</p>
+<p>in</p>
+<p>the</p>
+<p>Cathedral.</p>
+<p>It will be led</p>
+<p>by St. Joseph·s</p>
+<p>Convent</p>
+<p>Primary</p>
+<p>School.</p>
+<p>Parish</p>
+<p>Carol</p>
+<p>Service</p>
+<p>Parish</p>
+<p>Carol</p>
+<p>Service</p>
+<p>will</p>
+<p>take</p>
+<p>place</p>
+<p>on</p>
+<p>the</p>
+<p>4th</p>
+<p>Sunday</p>
+<p>of</p>
+<p>Advent,</p>
+<p>the</p>
+<p>20th</p>
+<p>December</p>
+<p>at</p>
+<p>7.30pm</p>
+<p>in</p>
+<p>the</p>
+<p>Cathedral.</p>
+<p>Please</p>
+<p>come</p>
+<p>and</p>
+<p>let</p>
+<p>this</p>
+<p>be</p>
+<p>the</p>
+<p>beginning</p>
+<p>of</p>
+<p>your</p>
+<p>celebrations.</p>
+<p>PARISH</p>
+<p>COLLECTIONS</p>
+<p>Sunday</p>
+<p>29</p>
+<p>November</p>
+<p>2026</p>
+<p>Weekly</p>
+<p>£</p>
+<p>2320.90</p>
+<p>Loose</p>
+<p>Plate</p>
+<p>£</p>
+<p>2671.37</p>
+<p>Direct</p>
+<p>Debits</p>
+<p>£</p>
+<p>1723.04</p>
+<p>£</p>
+<p>6715.31</p>
+<p>Priests·</p>
+<p>Collection</p>
+<p>£</p>
+<p>61.00</p>
+<p>Sunday</p>
+<p>6 December</p>
+<p>2026</p>
+<p>Weekly</p>
+<p>£ 2344.77</p>
+<p>Loose</p>
+<p>Plate</p>
+<p>£ 2305.04</p>
+<p>Direct</p>
+<p>Debits</p>
+<p>£1723.04</p>
+<p>£ 6372.85</p>
+<p>Priests·</p>
+<p>Collection</p>
+<p>£</p>
+<p>914.19</p>
+<p>To make</p>
+<p>ends</p>
+<p>meet</p>
+<p>each</p>
+<p>week</p>
+<p>we</p>
+<p>need</p>
+<p>another</p>
+<p>£2200.00</p>
+<p>Parish</p>
+<p>is part</p>
+<p>of</p>
+<p>the</p>
+<p>Dromore</p>
+<p>Diocesan</p>
+<p>Trust.</p>
+<p>Registered</p>
+<p>with</p>
+<p>the</p>
+<p>Charity</p>
+<p>Commission</p>
+<p>for</p>
+<p>Northern</p>
+<p>Ireland.</p>
+<p>NIC105046</p>
+<p>Sincere</p>
+<p>thanks</p>
+<p>to</p>
+<p>the</p>
+<p>Group</p>
+<p>who</p>
+<p>helped</p>
+<p>with</p>
+<p>the</p>
+<p>service</p>
+<p>for</p>
+<p>the</p>
+<p>children</p>
+<p>with</p>
+<p>special</p>
+<p>needs</p>
+<p>on</p>
+<p>Saturday</p>
+<p>5th</p>
+<p>December.</p>
+<p>It</p>
+<p>was</p>
+<p>a wonderful</p>
+<p>celebration</p>
+<p>for</p>
+<p>the</p>
+<p>children</p>
+<p>and</p>
+<p>their</p>
+<p>parents.</p>
+<p>A lovely</p>
+<p>service</p>
+<p>in</p>
+<p>the</p>
+<p>Cathedral</p>
+<p>and</p>
+<p>a very</p>
+<p>relaxing</p>
+<p>time</p>
+<p>in</p>
+<p>the</p>
+<p>garden.</p>
+<p>Thank</p>
+<p>to</p>
+<p>everyone</p>
+<p>who</p>
+<p>helped</p>
+<p>make</p>
+<p>this</p>
+<p>day</p>
+<p>possible.</p>
+<p>Thanks</p>
+<p>to</p>
+<p>all</p>
+<p>who</p>
+<p>supported</p>
+<p>the</p>
+<p>concert</p>
+<p>with</p>
+<p>Margaret</p>
+<p>Keys</p>
+<p>and</p>
+<p>the</p>
+<p>Priests·.</p>
+<p>It was</p>
+<p>a wonderful</p>
+<p>concert</p>
+<p>joyful</p>
+<p>and</p>
+<p>entertaining.</p>
+<p>Thanks</p>
+<p>to</p>
+<p>St. Clare·s</p>
+<p>Abbey,</p>
+<p>St. Mary·s</p>
+<p>High</p>
+<p>School</p>
+<p>&amp; St. Joseph·s</p>
+<p>High</p>
+<p>School</p>
+<p>for</p>
+<p>their</p>
+<p>support.</p>
+<p>Thanks</p>
+<p>to</p>
+<p>the</p>
+<p>helpers</p>
+<p>from</p>
+<p>St. Brigid·s</p>
+<p>and</p>
+<p>the</p>
+<p>Cathedral</p>
+<p>in</p>
+<p>ensuring</p>
+<p>that</p>
+<p>all</p>
+<p>ran</p>
+<p>smoothly.</p>
+<p>Prepare</p>
+<p>your</p>
+<p>heart</p>
+<p>this</p>
+<p>Advent</p>
+<p>with</p>
+<p>Cathedral</p>
+<p>Shop</p>
+<p>Slow</p>
+<p>down</p>
+<p>this</p>
+<p>Christmas</p>
+<p>with</p>
+<p>quiet</p>
+<p>prayer</p>
+<p>and</p>
+<p>family</p>
+<p>re·ection.</p>
+<p>We</p>
+<p>stock</p>
+<p>candles,</p>
+<p>calendars,</p>
+<p>and</p>
+<p>devotional</p>
+<p>reading</p>
+<p>alongside</p>
+<p>Cathedral</p>
+<p>Parish</p>
+<p>Christmas</p>
+<p>Mass</p>
+<p>Bouquets,</p>
+<p>Nativity</p>
+<p>sets,</p>
+<p>Christmas</p>
+<p>cards,</p>
+<p>and</p>
+<p>thoughtful</p>
+<p>gifts·</p>
+<p>from</p>
+<p>rosaries</p>
+<p>and</p>
+<p>crosses</p>
+<p>to</p>
+<p>Bibles,</p>
+<p>statues,</p>
+<p>and</p>
+<p>keepsakes.</p>
+<p>Pop</p>
+<p>in</p>
+<p>and</p>
+<p>·nd</p>
+<p>something</p>
+<p>meaningful</p>
+<p>for</p>
+<p>your</p>
+<p>home</p>
+<p>or</p>
+<p>loved</p>
+<p>ones.</p>
+<p>de</p>
+<p>Paul</p>
+<p>Collection</p>
+<p>A Collection</p>
+<p>for</p>
+<p>the</p>
+<p>de</p>
+<p>Paul</p>
+<p>Society</p>
+<p>will</p>
+<p>be</p>
+<p>held</p>
+<p>on</p>
+<p>the</p>
+<p>12th</p>
+<p>&amp; 13th</p>
+<p>December</p>
+<p>after</p>
+<p>all</p>
+<p>Masses</p>
+<p>in</p>
+<p>the</p>
+<p>parish.</p>
+<p>Please</p>
+<p>give as generously</p>
+<p>as you can.</p>
+<p>RECENTLY</p>
+<p>DECEASED</p>
+<p>Francie</p>
+<p>Graham,</p>
+<p>Clanrye</p>
+<p>Avenue</p>
+<p>SAVAL</p>
+<p>PARISH</p>
+<p>COLLECTIONS</p>
+<p>Sunday</p>
+<p>29</p>
+<p>November</p>
+<p>2026</p>
+<p>Weekly</p>
+<p>£</p>
+<p>361.00</p>
+<p>Loose</p>
+<p>Plate</p>
+<p>£</p>
+<p>63.55</p>
+<p>Direct</p>
+<p>Debits</p>
+<p>£</p>
+<p>126.59</p>
+<p>£</p>
+<p>551.14</p>
+<p>Priests·</p>
+<p>Collection</p>
+<p>£</p>
+<p>8.00</p>
+<p>Sunday</p>
+<p>6 December</p>
+<p>2026</p>
+<p>Weekly</p>
+<p>£</p>
+<p>966.45</p>
+<p>Loose</p>
+<p>Plate</p>
+<p>£</p>
+<p>198.00</p>
+<p>Direct</p>
+<p>Debits</p>
+<p>£</p>
+<p>126.59</p>
+<p>£ 1291.04</p>
+<p>Priests·</p>
+<p>Collection</p>
+<p>£</p>
+<p>228.00</p>
+<p>Propagation</p>
+<p>of</p>
+<p>Faith</p>
+<p>£</p>
+<p>15.00</p>
+<p>Saval</p>
+<p>Parish</p>
+<p>is part</p>
+<p>of</p>
+<p>the</p>
+<p>Dromore</p>
+<p>Diocesan</p>
+<p>Trust.</p>
+<p>Registered</p>
+<p>with</p>
+<p>the</p>
+<p>Charity</p>
+<p>Commission</p>
+<p>for</p>
+<p>Northern</p>
+<p>Ireland.</p>
+<p>NIC105046</p>
+<hr>
+<p class="page-label">Page 11</p>
+<p>PARISHES</p>
+<p>OF</p>
+<p>AND</p>
+<p>SAVAL:</p>
+<p>Sunday</p>
+<p>13th</p>
+<p>December</p>
+<p>2026</p>
+<p>PARISH</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>FOR</p>
+<p>OUR</p>
+<p>DECEASED</p>
+<p>RELATIVES</p>
+<p>Saturday</p>
+<p>12</p>
+<p>December</p>
+<p>6.00pm</p>
+<p>Patrick</p>
+<p>&amp; Emily</p>
+<p>Woods,</p>
+<p>Church</p>
+<p>Street,</p>
+<p>Seamus</p>
+<p>Woods,</p>
+<p>Hillside</p>
+<p>Villas</p>
+<p>&amp; the</p>
+<p>Woods</p>
+<p>Family</p>
+<p>Templehill</p>
+<p>Road</p>
+<p>&amp; Walter,</p>
+<p>Kathleen</p>
+<p>&amp; Isaac</p>
+<p>Kay,</p>
+<p>Daisyhill</p>
+<p>Gardens</p>
+<p>| Noel,</p>
+<p>Bernard</p>
+<p>&amp; Margaret</p>
+<p>Curran,</p>
+<p>Kathleen,</p>
+<p>Joe</p>
+<p>&amp; Karl</p>
+<p>Heaney,</p>
+<p>Patricia</p>
+<p>&amp; Brendan</p>
+<p>McConville,</p>
+<p>Darren</p>
+<p>Bannon</p>
+<p>&amp; Kendra</p>
+<p>Curran</p>
+<p>|</p>
+<p>Pat</p>
+<p>Price,</p>
+<p>Hollywood</p>
+<p>Grove</p>
+<p>| Greg</p>
+<p>&amp; Geraldine</p>
+<p>Hollywood,</p>
+<p>Loughview</p>
+<p>Park</p>
+<p>| Doreen</p>
+<p>McGovern,</p>
+<p>John</p>
+<p>Mitchel</p>
+<p>Street</p>
+<p>| Edward</p>
+<p>&amp; Rose</p>
+<p>McAinden</p>
+<p>&amp; deceased</p>
+<p>family</p>
+<p>Members,</p>
+<p>James</p>
+<p>Street</p>
+<p>Sunday</p>
+<p>13</p>
+<p>December</p>
+<p>9.00am</p>
+<p>Canon</p>
+<p>Desmond</p>
+<p>Knowles</p>
+<p>12</p>
+<p>noon</p>
+<p>Jim</p>
+<p>&amp; Marguerite</p>
+<p>Keenan,</p>
+<p>Doreen</p>
+<p>Keenan</p>
+<p>Burford,</p>
+<p>Graham</p>
+<p>Burford,</p>
+<p>John</p>
+<p>Mitchel</p>
+<p>Street</p>
+<p>&amp; Deceased</p>
+<p>family</p>
+<p>members</p>
+<p>| Dearbhail</p>
+<p>McQuillan-Irwin,</p>
+<p>Balmoral</p>
+<p>Avenue</p>
+<p>| Deacon</p>
+<p>Brendan</p>
+<p>McAllister</p>
+<p>|</p>
+<p>Mona</p>
+<p>McAteer,</p>
+<p>Drumgullion</p>
+<p>Avenue</p>
+<p>&amp; Maggie</p>
+<p>McAteer,</p>
+<p>St. Clare·s</p>
+<p>Avenue</p>
+<p>&amp; Paddy</p>
+<p>McAteer,</p>
+<p>Slievegullion</p>
+<p>Road</p>
+<p>&amp; Mary</p>
+<p>Nicolls</p>
+<p>(neé</p>
+<p>McAteer),</p>
+<p>England</p>
+<p>| Patricia</p>
+<p>Delahunt,</p>
+<p>Greenan</p>
+<p>Road</p>
+<p>Patrick</p>
+<p>Smith,</p>
+<p>Greenlawn,</p>
+<p>Armagh</p>
+<p>Road</p>
+<p>| Lily</p>
+<p>Curran,</p>
+<p>Violet</p>
+<p>Hill</p>
+<p>Avenue</p>
+<p>| Siobhan</p>
+<p>Small</p>
+<p>(nee</p>
+<p>Armstrong),</p>
+<p>Carney</p>
+<p>Hall</p>
+<p>| James</p>
+<p>McClelland,</p>
+<p>&amp; Ohio,</p>
+<p>USA</p>
+<p>5.30pm</p>
+<p>Mona</p>
+<p>McAteer,</p>
+<p>Drumgullion</p>
+<p>Avenue</p>
+<p>Monday</p>
+<p>14</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Mary</p>
+<p>Rose</p>
+<p>Bannon,</p>
+<p>Armagh</p>
+<p>Road</p>
+<p>| Stanley</p>
+<p>Smyth,</p>
+<p>Glenpatrick</p>
+<p>Lawns</p>
+<p>Tuesday</p>
+<p>15</p>
+<p>December</p>
+<p>10.30am</p>
+<p>John</p>
+<p>Mallon</p>
+<p>(Jnr),</p>
+<p>Eileen,</p>
+<p>Artie,</p>
+<p>Margaret,</p>
+<p>Kathleen</p>
+<p>Mallon,</p>
+<p>John</p>
+<p>(Snr)</p>
+<p>&amp; Catherine</p>
+<p>Mallon,</p>
+<p>Blaney</p>
+<p>Crescent</p>
+<p>&amp; Mary</p>
+<p>Cannon</p>
+<p>Thursday</p>
+<p>17</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Frank</p>
+<p>Grogan,</p>
+<p>Derrybeg</p>
+<p>Cottages</p>
+<p>| Dominic</p>
+<p>(Snr)</p>
+<p>Dominic</p>
+<p>(Jnr)</p>
+<p>&amp; Clare</p>
+<p>McGrath</p>
+<p>Iveagh</p>
+<p>Crescent</p>
+<p>Friday</p>
+<p>18</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Kathleen</p>
+<p>Torley,</p>
+<p>St. Clare·s</p>
+<p>Avenue</p>
+<p>Saturday</p>
+<p>19</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Mary</p>
+<p>J McAteer</p>
+<p>&amp; deceased</p>
+<p>family</p>
+<p>members,</p>
+<p>Innisfree</p>
+<p>Park|</p>
+<p>Charlie</p>
+<p>Flynn,</p>
+<p>Dundalk</p>
+<p>&amp; Gerry</p>
+<p>Byrne</p>
+<p>High</p>
+<p>Street</p>
+<p>| Kathleen</p>
+<p>&amp; Kevin</p>
+<p>McEnteggart,</p>
+<p>Green·eld</p>
+<p>Park</p>
+<p>6.00pm</p>
+<p>Sean</p>
+<p>McParland,</p>
+<p>Plunkett</p>
+<p>Street</p>
+<p>| Stephen</p>
+<p>&amp; Philip</p>
+<p>Craven,</p>
+<p>Barcroft</p>
+<p>Park</p>
+<p>| Lou</p>
+<p>Morgan,</p>
+<p>Main</p>
+<p>Avenue,</p>
+<p>Derrybeg</p>
+<p>| Seamus</p>
+<p>McCrink</p>
+<p>&amp; Bridget</p>
+<p>O·Hare,</p>
+<p>Upper</p>
+<p>Ballyholland</p>
+<p>| Philip</p>
+<p>&amp; Kathleen</p>
+<p>Donaghy,</p>
+<p>Bessbrook</p>
+<p>&amp; deceased</p>
+<p>family</p>
+<p>members</p>
+<p>| Brendan</p>
+<p>McFee,</p>
+<p>Ballyholland</p>
+<p>Park</p>
+<p>| Pauline</p>
+<p>Dunne,</p>
+<p>Harmony</p>
+<p>Heights</p>
+<p>| Sean</p>
+<p>(Jun),</p>
+<p>Aidan,</p>
+<p>Rosena</p>
+<p>&amp; Sean</p>
+<p>(Snr)</p>
+<p>Kennedy,</p>
+<p>O·Neill</p>
+<p>Avenue</p>
+<p>&amp; deceased</p>
+<p>members</p>
+<p>of</p>
+<p>the</p>
+<p>Kennedy,</p>
+<p>Keenan</p>
+<p>&amp; McKevitt</p>
+<p>Families</p>
+<p>| Patrick</p>
+<p>&amp; Elizabeth</p>
+<p>McGivern,</p>
+<p>Nuala</p>
+<p>Larkin,</p>
+<p>Maureen</p>
+<p>Taylor</p>
+<p>&amp; Sr. Rosaleen</p>
+<p>Kimmins</p>
+<p>| Paul</p>
+<p>&amp; Patricia</p>
+<p>Murtagh,</p>
+<p>Kilmorey</p>
+<p>Street</p>
+<p>Sunday</p>
+<p>20</p>
+<p>December</p>
+<p>9.00am</p>
+<p>James</p>
+<p>&amp; Elizabeth</p>
+<p>McCreesh,</p>
+<p>Damolly</p>
+<p>Village</p>
+<p>12</p>
+<p>noon</p>
+<p>Irene</p>
+<p>Fegan,</p>
+<p>Ashgrove</p>
+<p>Avenue</p>
+<p>| Gerard</p>
+<p>Michael</p>
+<p>Bradley,</p>
+<p>Cherrywood</p>
+<p>Grove</p>
+<p>Deceased</p>
+<p>members</p>
+<p>of</p>
+<p>the</p>
+<p>Traynor</p>
+<p>Family,</p>
+<p>Corry</p>
+<p>Square</p>
+<p>| Deceased</p>
+<p>members</p>
+<p>of</p>
+<p>the</p>
+<p>McCaul</p>
+<p>Family,</p>
+<p>High</p>
+<p>Street</p>
+<p>| Patrick</p>
+<p>&amp; Kathleen</p>
+<p>McShane,</p>
+<p>Greenwood</p>
+<p>Drive</p>
+<p>&amp; Fox</p>
+<p>Family,</p>
+<p>Galway</p>
+<p>Kathleen</p>
+<p>Hughes,</p>
+<p>May</p>
+<p>Mallon,</p>
+<p>Mr</p>
+<p>Smith</p>
+<p>&amp; Charlie</p>
+<p>Jacob</p>
+<p>Jemison</p>
+<p>5.30pm</p>
+<p>Raymond</p>
+<p>Price,</p>
+<p>Ashbrook</p>
+<p>Mews</p>
+<p>St. Mary·s</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Sunday</p>
+<p>13</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Teresa</p>
+<p>Ryan,</p>
+<p>Greenwood</p>
+<p>Drive</p>
+<p>| James,</p>
+<p>Maeve</p>
+<p>&amp; Terry</p>
+<p>McGarry</p>
+<p>&amp; Anita</p>
+<p>McCourt</p>
+<p>Banbridge</p>
+<p>Jim,</p>
+<p>Edward,</p>
+<p>Elizabeth</p>
+<p>&amp; Thomas</p>
+<p>Lavelle,</p>
+<p>Rostrevor</p>
+<p>| Angela</p>
+<p>&amp; Felix</p>
+<p>Gray,</p>
+<p>Darragh</p>
+<p>Park</p>
+<p>| Peter</p>
+<p>&amp; Mary</p>
+<p>Rodgers,</p>
+<p>Kiln</p>
+<p>Street</p>
+<p>| Peter</p>
+<p>&amp; Annie</p>
+<p>Durkin,</p>
+<p>Burren</p>
+<p>&amp; Peter</p>
+<p>&amp; Maggie</p>
+<p>Lynch,</p>
+<p>Dundalk</p>
+<p>| Mary</p>
+<p>Margaret</p>
+<p>&amp; Seamus</p>
+<p>Jennings,</p>
+<p>Blaney</p>
+<p>Crescent</p>
+<p>&amp; Melinda</p>
+<p>Jennings,</p>
+<p>Canada</p>
+<p>Tuesday</p>
+<p>15</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>Kathleen</p>
+<p>&amp; Andrew</p>
+<p>McMurray,</p>
+<p>Mountpleasant</p>
+<p>&amp; Mary</p>
+<p>&amp; Elzabeth</p>
+<p>Curran,</p>
+<p>John</p>
+<p>Mitchel</p>
+<p>St</p>
+<p>Pat</p>
+<p>Carr,</p>
+<p>Hennessy</p>
+<p>Park</p>
+<p>&amp; Luke</p>
+<p>&amp; Bridget</p>
+<p>Carr</p>
+<p>&amp; deceased</p>
+<p>family</p>
+<p>members</p>
+<p>Betty</p>
+<p>McElroy,</p>
+<p>Mullavat</p>
+<p>Road</p>
+<p>| Davy</p>
+<p>Simpson,</p>
+<p>Belfast</p>
+<p>Sunday</p>
+<p>20</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Freddie</p>
+<p>Kearns,</p>
+<p>Carnagh</p>
+<p>Park</p>
+<p>| Mary</p>
+<p>&amp; Peter</p>
+<p>Connolly,</p>
+<p>Carlingford</p>
+<p>Park</p>
+<p>Sarah,</p>
+<p>John</p>
+<p>&amp; Kieran</p>
+<p>Jennings,</p>
+<p>Chapel</p>
+<p>Street</p>
+<p>| Stella</p>
+<p>Magee,</p>
+<p>Rathfriland</p>
+<p>Road</p>
+<p>&amp; James</p>
+<p>&amp;</p>
+<p>Philomena</p>
+<p>Magee,</p>
+<p>Carnagh</p>
+<p>Pk | Mary,</p>
+<p>Paddy,</p>
+<p>Catherine</p>
+<p>&amp; Jamie</p>
+<p>Murphy,</p>
+<p>Windmill</p>
+<p>Heights</p>
+<p>St. Catherine·s</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Saturday</p>
+<p>12</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>Joanne</p>
+<p>Mallon</p>
+<p>| Dessie</p>
+<p>Jennings</p>
+<p>| The</p>
+<p>McParland</p>
+<p>&amp; Leneghan</p>
+<p>Families</p>
+<p>| Brian</p>
+<p>McGuigan</p>
+<p>Ester</p>
+<p>Maria</p>
+<p>Da</p>
+<p>Silva</p>
+<p>Carvaltto</p>
+<p>Sunday</p>
+<p>13</p>
+<p>December</p>
+<p>8.00am</p>
+<p>Jim</p>
+<p>&amp; Margaret</p>
+<p>McAuli·e</p>
+<p>9.30am</p>
+<p>Pat</p>
+<p>Smith</p>
+<p>11.00am</p>
+<p>Catherine</p>
+<p>Andrews</p>
+<p>Moore</p>
+<p>&amp; Alexander</p>
+<p>Moore</p>
+<p>| Sheila</p>
+<p>Campbell</p>
+<p>| Seab</p>
+<p>Torley</p>
+<p>Bernard,</p>
+<p>Brenda</p>
+<p>&amp; Rodney</p>
+<p>Powell</p>
+<p>| Sean</p>
+<p>Torley</p>
+<p>12.30pm</p>
+<p>Annie</p>
+<p>Fitzpatrick</p>
+<p>| Benefactors</p>
+<p>of</p>
+<p>the</p>
+<p>Church</p>
+<p>&amp; Priory</p>
+<p>Monday</p>
+<p>14</p>
+<p>December</p>
+<p>11.00am</p>
+<p>Damien</p>
+<p>McLoughlin</p>
+<p>| Thomas,</p>
+<p>John</p>
+<p>&amp; Mary</p>
+<p>O·Neill</p>
+<p>| Jack</p>
+<p>&amp; Mavis</p>
+<p>Briscoe</p>
+<p>| Gervase</p>
+<p>Downey</p>
+<p>Tuesday</p>
+<p>15</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>Annie</p>
+<p>&amp; Dessie</p>
+<p>Keenan</p>
+<p>| Michael</p>
+<p>Pearce</p>
+<p>Wednesday</p>
+<p>16</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>Harry</p>
+<p>Mullan</p>
+<p>(Jnr)</p>
+<p>| Judith</p>
+<p>Flndlater</p>
+<p>(Neé</p>
+<p>Quinn)</p>
+<p>Thursday</p>
+<p>17</p>
+<p>December</p>
+<p>11.00am</p>
+<p>Christie</p>
+<p>&amp; Margaret</p>
+<p>Matthews</p>
+<p>| Bridie</p>
+<p>Pearce</p>
+<p>7.30pm</p>
+<p>Dan</p>
+<p>Vallely</p>
+<p>| Maurice</p>
+<p>Cooney</p>
+<p>Friday</p>
+<p>18</p>
+<p>December</p>
+<p>7.30am</p>
+<p>Michael</p>
+<p>&amp; Katie</p>
+<p>Morgan</p>
+<p>11.00am</p>
+<p>Robert</p>
+<p>&amp; Agnes</p>
+<p>McCrumb</p>
+<p>| Jenny,</p>
+<p>Rose,</p>
+<p>Lily,</p>
+<p>Theresa,</p>
+<p>Paddy</p>
+<p>&amp; Peter</p>
+<p>Murphy</p>
+<p>7.30pm</p>
+<p>Deceased</p>
+<p>members</p>
+<p>of</p>
+<p>the</p>
+<p>Kane</p>
+<p>Family</p>
+<p>| Loretta</p>
+<p>Hughes</p>
+<p>&amp; deceased</p>
+<p>members</p>
+<p>of</p>
+<p>Hughes</p>
+<p>Family</p>
+<p>Mary</p>
+<p>Rose</p>
+<p>&amp; William</p>
+<p>O·Hare</p>
+<p>&amp; The</p>
+<p>Carville</p>
+<p>Family</p>
+<p>| Oliver</p>
+<p>&amp; Paddy</p>
+<p>McEvoy</p>
+<p>&amp; deceased</p>
+<p>family</p>
+<p>Members</p>
+<p>| Peter</p>
+<p>Tumilty</p>
+<p>Saturday</p>
+<p>19</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>John</p>
+<p>McAlinden,</p>
+<p>Frank</p>
+<p>&amp; Kathleen</p>
+<p>Moan</p>
+<p>&amp; Catherine</p>
+<p>Blackadder</p>
+<p>| Noel</p>
+<p>&amp; Mary</p>
+<p>Teresa</p>
+<p>Mallon</p>
+<p>Pearce</p>
+<p>Gray</p>
+<p>| Michael</p>
+<p>McConville</p>
+<p>| Patrick</p>
+<p>&amp; Eileen</p>
+<p>Campbell</p>
+<p>Sunday</p>
+<p>20</p>
+<p>December</p>
+<p>11.00am</p>
+<p>Gene</p>
+<p>McKevitt</p>
+<p>| Jimmy</p>
+<p>Graham</p>
+<p>| Tom,</p>
+<p>Ciaran,</p>
+<p>Johnny</p>
+<p>&amp; Rita</p>
+<p>McKeown</p>
+<p>| Michael,</p>
+<p>Margaret,</p>
+<p>Hugh</p>
+<p>&amp; Leo</p>
+<p>Doran</p>
+<p>| Sean</p>
+<p>&amp; May</p>
+<p>Rose</p>
+<p>McDonnell</p>
+<p>| James,</p>
+<p>Connie</p>
+<p>&amp; Maureen</p>
+<p>McGovern</p>
+<p>| Rita</p>
+<p>Gri·n</p>
+<p>Paddy</p>
+<p>Shields</p>
+<p>| Thomas</p>
+<p>&amp; Kathleen</p>
+<p>McLoughlin</p>
+<p>12.30pm</p>
+<p>Sarah</p>
+<p>Boyle</p>
+<p>&amp; Molly</p>
+<p>&amp; Pat</p>
+<p>McKee</p>
+<p>| Danny,</p>
+<p>Teresa</p>
+<p>&amp; Lorraine</p>
+<p>Bennett</p>
+<p>| John</p>
+<p>McGovern,</p>
+<p>Teresa</p>
+<p>Mulholland,</p>
+<p>John,</p>
+<p>Margaret,</p>
+<p>Sean</p>
+<p>&amp; Louise</p>
+<p>Mallon</p>
+<p>Saturday</p>
+<p>12</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>Very</p>
+<p>Rev.</p>
+<p>Canon</p>
+<p>Desmond</p>
+<p>Knowles</p>
+<p>&amp; Kathleen</p>
+<p>Knowles,</p>
+<p>Cran·eld</p>
+<p>Patrick,</p>
+<p>Theresa</p>
+<p>&amp; Gemma</p>
+<p>Murphy,</p>
+<p>Clanrye</p>
+<p>Avenue</p>
+<p>| Brigid,</p>
+<p>James,</p>
+<p>Seamus</p>
+<p>&amp; Matthew</p>
+<p>McGivern,</p>
+<p>Bessbrook</p>
+<p>| Patrick</p>
+<p>Loy,</p>
+<p>Violet</p>
+<p>Hill</p>
+<p>Avenue</p>
+<p>| Michael</p>
+<p>&amp; Alice</p>
+<p>McKeown</p>
+<p>&amp;</p>
+<p>Michael</p>
+<p>Rooney,</p>
+<p>Catherine</p>
+<p>Street</p>
+<p>| Sean</p>
+<p>&amp; Marie</p>
+<p>Murtagh,</p>
+<p>Ballinlare</p>
+<p>Gardens</p>
+<p>Friday</p>
+<p>18</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>Bridie</p>
+<p>McGrath,</p>
+<p>Orior</p>
+<p>Road</p>
+<p>| Brigid,</p>
+<p>James,</p>
+<p>Matthew</p>
+<p>&amp; Eleanor</p>
+<p>McGivern,</p>
+<p>Bessbrook</p>
+<p>&amp; Newry</p>
+<p>Saturday</p>
+<p>19</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>Arthur</p>
+<p>McAvoy,</p>
+<p>Fourth</p>
+<p>Avenue,</p>
+<p>Derrybeg</p>
+<p>| Margaret</p>
+<p>Rice,</p>
+<p>Ballinlare</p>
+<p>Gardens</p>
+<p>Rita</p>
+<p>Downey,</p>
+<p>Violet</p>
+<p>Hill</p>
+<p>Avenue</p>
+<p>| Eileen</p>
+<p>Jones,</p>
+<p>Third</p>
+<p>Avenue,</p>
+<p>Derrybeg</p>
+<p>St. Brigid·s</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Saval</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Saturday</p>
+<p>12</p>
+<p>December</p>
+<p>6.00pm</p>
+<p>James,</p>
+<p>Mary</p>
+<p>&amp; Mary</p>
+<p>(Jnr)</p>
+<p>Digney</p>
+<p>Sunday</p>
+<p>13</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Maureen</p>
+<p>&amp; John</p>
+<p>Digney</p>
+<p>Wednesday</p>
+<p>16</p>
+<p>December</p>
+<p>7.30pm</p>
+<p>John</p>
+<p>Cunningham</p>
+<p>&amp; Sheila</p>
+<p>McConville</p>
+<p>Sunday</p>
+<p>20</p>
+<p>December</p>
+<p>10.30am</p>
+<p>Seamie</p>
+<p>Woods</p>
+<p>Cathedral</p>
+<h3 class="b-head">Anniversaries</h3>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-seapatrick-banbridge" data-parish-name="Seapatrick (Banbridge)"><h2 class="ocr-parish-name">Seapatrick (Banbridge)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<p class="page-label">Page 13</p>
+<p>Third Sunday of Advent</p>
+<p>ENTRANCE ANTIPHON Phil 4:4-</p>
+<p>Rejoice in the Lord always;</p>
+<p>again | say, rejoice.</p>
+<p>Indeed, the Lord is near.</p>
+<p>OPENING PRAYER</p>
+<p>O God, who see how your people</p>
+<p>faithfully await the feast of the Lord&#x27;s</p>
+<p>Nativity, enable us, we pray,</p>
+<p>to attain the joys of so great a salvation</p>
+<p>and to celebrate them always</p>
+<p>with solemn worship and glad rejoicing.</p>
+<p>Through our Lord Jesus Christ, your Son,</p>
+<p>who lives and reigns with you in the unity</p>
+<p>of the Holy Spirit,</p>
+<p>one God, for ever and ever.</p>
+<p>Amen</p>
+<p>FIRST READING Isaiah 61:1-2. 10-11</p>
+<p>A reading from the prophet Isaiah</p>
+<p>The spirit of the Lord has been given to</p>
+<p>me, for the Lord has anointed me.</p>
+<p>He has sent me to bring good news to the</p>
+<p>poor, to bind up hearts that are broken;</p>
+<p>to proclaim liberty to captives,</p>
+<p>freedom to those in prison;</p>
+<p>to proclaim a year of favour from the Lord.</p>
+<p>&#x27;l exult for joy in the Lord,</p>
+<p>my soul rejoices in my God,</p>
+<p>for he has clothed me in the garments</p>
+<p>of salvation, he has wrapped me</p>
+<p>in the cloak of integrity,</p>
+<p>like a bridegroom wearing his wreath,</p>
+<p>like a bride adorned in her jewels.</p>
+<p>| ‘For as the earth makes fresh things grow,</p>
+<p>as a garden makes seeds spring up, so will</p>
+<p>the Lord make both integrity and praise</p>
+<p>| spring up in the sight of the nations.’</p>
+<p>| The Word of the Lord</p>
+<p>Thanks be to God</p>
+<p>RESPONSORIAL PSALM Lk IRIs 61</p>
+<p>| Response:</p>
+<p>My soul rejoices in my God.</p>
+<p>1. My soul glorifies the Lord,</p>
+<p>| my spirit rejoices in God, my Saviour.</p>
+<p>He looks on his servant in her</p>
+<p>nothingness; henceforth all ages will call</p>
+<p>me blessed. (A)</p>
+<p>2. The Almighty works marvels for me.</p>
+<p>Holy his name!</p>
+<p>His mercy is from age to age,</p>
+<p>on those who fear him. (R)</p>
+<p>3. He fills the starving with good things,</p>
+<p>sends the rich away empty.</p>
+<p>He protects Israel, his servant,</p>
+<p>remembering his mercy. (R)</p>
+<p>SECOND READING Thess 5:16-24</p>
+<p>A reading from the first letter of St Paul to</p>
+<p>the Thessalonians</p>
+<p>Be happy at all times; pray constantly; and</p>
+<p>for all things give thanks to God, because</p>
+<p>this is what God expects you to do in</p>
+<p>Christ Jesus.</p>
+<p>Never try to suppress the Spirit or</p>
+<p>treat the gift of prophecy with contempt;</p>
+<p>think before you do anything — hold on</p>
+<p>to what is good and avoid every form of</p>
+<p>evil.</p>
+<p>May the God of peace make you perfect</p>
+<p>and holy; and may you all be kept safe</p>
+<p>and blameless, spirit, soul and body, for</p>
+<p>the coming of our Lord Jesus Christ. God</p>
+<p>has called you and he will not fail you.</p>
+<p>The word of the Lord.</p>
+<p>Thanks be to God</p>
+<p>GOSPEL ACCLAMATION</p>
+<p>Alleluia, alleluia!</p>
+<p>The spirit of the Lord has been given to</p>
+<p>me. He has sent me to bring good news</p>
+<p>to the poor.</p>
+<p>Alleluia!</p>
+<p>GOSPEL John 1:6-8. 19-28</p>
+<p>The Lord be with you.</p>
+<p>And with your spirit.</p>
+<p>A reading from the holy Gospel</p>
+<p>according to John</p>
+<p>Glory to you, O Lord.</p>
+<p>Aman came, sent by God. His name was</p>
+<p>John. He came as a witness, as a witness to</p>
+<p>speak for the light, so that everyone might</p>
+<p>believe through him. He was not the light,</p>
+<p>only a witness to speak for the light.</p>
+<p>This is how John appeared as a witness.</p>
+<p>When the Jews sent priests and Levites</p>
+<p>from Jerusalem to ask him,‘Who are you?’</p>
+<p>he not only declared, but he declared</p>
+<p>quite openly, ‘tam not the Christ.’ ‘Well</p>
+<p>then,’ they asked ‘are you Elijah?’ ‘I am</p>
+<p>not’ he said. ‘Are you the Prophet?’ He</p>
+<p>answered, So they said to him,‘Who</p>
+<p>are you? We must take back an answer to</p>
+<p>those who sent us. What have you to say</p>
+<p>about yourself?’ So John said, ‘I am, as</p>
+<p>Isaiah prophesied:</p>
+<p>a voice that cries in the wilderness:</p>
+<p>Make a straight way for the Lord.’</p>
+<p>Now these men had been sent by the</p>
+<p>Pharisees, and they put this further</p>
+<p>question to him,‘Why are you baptising if</p>
+<p>you are not the Christ, and not Elijah, and</p>
+<p>not the prophet?’ John replied, ‘I baptise</p>
+<p>with water; but there stands among you —</p>
+<p>unknown to you - the one who is coming</p>
+<p>after me; and | am not fit to undo his</p>
+<p>sandal-strap.’ This happened at Bethany,</p>
+<p>on the far side of the Jordan, where John</p>
+<p>was baptising.</p>
+<p>The Gospel of the Lord.</p>
+<p>Praise to you Lord Jesus Christ.</p>
+<p>PROFESSION OF FAITH</p>
+<p>I believe in one God,</p>
+<p>the Father almighty,</p>
+<p>maker of heaven and earth,</p>
+<p>Sunday 13th December 2026</p>
+<p>of all things visible and invisible.</p>
+<p>I believe in one Lord Jesus Christ,</p>
+<p>the Only Begotten Son of God,</p>
+<p>born of the Father before all ages.</p>
+<p>God from God, Light from Light,</p>
+<p>true God from true God,</p>
+<p>begotten, not made,</p>
+<p>consubstantial with the Father;</p>
+<p>through him all things were made.</p>
+<p>For us men and for our salvation</p>
+<p>he came down from heaven,</p>
+<p>and by the Holy Spirit was incarnate of</p>
+<p>the Virgin Mary, and became man.</p>
+<p>For our sake he was crucified under</p>
+<p>Pontius Pilate, he suffered death and</p>
+<p>was buried, and rose again on the third</p>
+<p>day in accordance with the Scriptures.</p>
+<p>He ascended into heaven and is seated</p>
+<p>at the right hand of the Father.</p>
+<p>He will come again in glory</p>
+<p>to judge the living and the dead</p>
+<p>and his kingdom will have no end.</p>
+<p>| believe in the Holy Spirit, the Lord,</p>
+<p>the giver of life, who proceeds from the</p>
+<p>Father and the Son, who with the Father</p>
+<p>and the Son is adored and glorified, who</p>
+<p>has spoken through the prophets.</p>
+<p>| believe in one, holy, catholic and</p>
+<p>apostolic Church. | confess one Baptism</p>
+<p>for the forgiveness of sins and | look</p>
+<p>forward to the resurrection of the dead</p>
+<p>and the life of the world to come.</p>
+<p>Amen.</p>
+<p>PRAYER OVER THE OFFERINGS</p>
+<p>May the sacrifice of our worship, Lord,</p>
+<p>we pray, be offered to you unceasingly,</p>
+<p>to complete what was begun in sacred</p>
+<p>mystery and powerfully accomplish for us</p>
+<p>your saving work.</p>
+<p>Through Christ our Lord.</p>
+<p>Amen</p>
+<p>MEMORIAL ACCLAMATION</p>
+<p>We proclaim your Death, O Lord,</p>
+<p>and profess your Resurrection</p>
+<p>until you come again.</p>
+<p>COMMUNION ANTIPHON</p>
+<p>Say to the faint of heart: Be strong and</p>
+<p>do not fear. Behold, our God will come,</p>
+<p>and he will save us.</p>
+<p>PRAYER AFTER COMMUNION</p>
+<p>We implore your mercy, Lord,</p>
+<p>that this divine sustenance may cleanse</p>
+<p>us of our faults</p>
+<p>and prepare us for the coming feasts.</p>
+<p>Through Christ our Lord.</p>
+<p>Amen</p>
+<hr>
+<p class="page-label">Page 14</p>
+<p>Living and sharing Catholic faith within the Banbridge community</p>
+<p>New website currently under construction. The new details will be available shortly</p>
+<h4 class="b-sub">Facebook</h4>
+<p><a href="https://www.facebook.com/SeapatrickParish-" target="_blank" rel="noopener noreferrer">www.facebook.com/SeapatrickParish-</a></p>
+<h4 class="b-sub">PARISH OFFICE</h4>
+<p>PARISH CENTRE, EDENDERRY ROAD, BANBRIDGE BT32 3AF</p>
+<p>Please contact the Parish Office for the arranging of Anniversary &amp; Month&#x27;s Mind Masses, applications for Baptism &amp; Marriage, bookings of the Parish Centre &amp; other Parish-related enquiries</p>
+<p>OFFICE HOURS: Monday, Tuesday &amp; Wednesday: 9am - 1pm</p>
+<h4 class="b-sub">TEL</h4>
+<p><a href="tel:+442840662136" style="color:#1d4ed8;font-weight:600;">028 406 62136</a> - Voice Messages can be left at this number outside Office Hours</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:seapatrickparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">seapatrickparish@dromorediocese.org</a></p>
+<p>Cemetery Enquiries: <a href="mailto:seapatrickcemetery@dromorediocese.org" target="_blank" rel="noopener noreferrer">seapatrickcemetery@dromorediocese.org</a></p>
+<p>PARISH PRIEST: Fr Andrew McMahon <a href="tel:+442840629551" style="color:#1d4ed8;font-weight:600;">028 406 29551</a></p>
+<p>PARISH DEACON: Rev. Michael Rooney <a href="tel:+442840671401" style="color:#1d4ed8;font-weight:600;">028 406 71401</a></p>
+<h3 class="b-head">MASS TIMES</h3>
+<table class="b-table">
+<tr><th>St Thérèse's Church, Scarva Road</th><th></th></tr>
+<tr><td>Saturday Vigil</td><td>5.30pm</td></tr>
+<tr><td>Sunday</td><td>11am</td></tr>
+<tr><td><strong>St Patrick's Church, Dromore Street</strong></td><td></td></tr>
+<tr><td>Sunday</td><td>9am</td></tr>
+<tr><td>Tues - Fri</td><td>10am</td></tr>
+<tr><td><strong>Our Lady Queen of Peace, Drumnavaddy</strong></td><td></td></tr>
+<tr><td>10am - Friday December</td><td></td></tr>
+</table>
+<p>THE ROSARY - St Patrick&#x27;s Church</p>
+<p>9.35am Tuesday - Friday</p>
+<h4 class="b-sub">St Therese&#x27;s Church - Weekday Opening</h4>
+<p>St Therese&#x27;s Church is open for individual visits and personal prayer on Tuesdays &amp; Wednesdays 10.45am - 12.45pm.</p>
+<p>Access Church by door closest to the Parish Centre</p>
+<h4 class="b-sub">SACRAMENT OF RECONCILIATION</h4>
+<p>Saturdays 4.20pm - 5.20pm in St Therese&#x27;s Church</p>
+<p>EUCHARISTIC ADORATION TIMES</p>
+<table class="b-table">
+<tr><th>St Patrick's Church</th><th></th></tr>
+<tr><td>Tuesday &amp; Friday</td><td>5 - 8pm</td></tr>
+<tr><td>Wednesday</td><td>10.30am - 12 noon</td></tr>
+<tr><td>Saturday</td><td>9 - 11am</td></tr>
+</table>
+<h4 class="b-sub">Children&#x27;s Liturgy</h4>
+<p>11am Sunday Mass</p>
+<p>for children from P1 and upwards</p>
+<p>Parents must register all children/young people who wish to take part either by scanning the QR code or emailing: <a href="mailto:seapatrickyouthministry@dromorediocese.org" target="_blank" rel="noopener noreferrer">seapatrickyouthministry@dromorediocese.org</a></p>
+<h4 class="b-sub">Safeguarding Children and Vulnerable Adults</h4>
+<p>Diocesan Designated Person:</p>
+<p>Mr Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a></p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>Local Safeguarding Contact:</p>
+<p>Mrs Cathy Devine <a href="tel:+3537714214702" style="color:#1d4ed8;font-weight:600;">07714214702</a></p>
+<p>SVd P Christmas Appeal</p>
+<p>The St Vincent de Paul Society will be holding their Annual Pre-Christmas Appeal at all Masses this Saturday &amp; Sunday December.</p>
+<p>A local Conference member will speak during Mass today about the appeal and members will be on hand to receive donations as you leave church.</p>
+<p>There will also be envelopes available, in each church, which can be used to forward donations to the Society in advance of Christmas time.</p>
+<p>PARISH CAROL SERVICE</p>
+<p>A service - with scripture readings and carols for Advent and Christmas - will be held in St Patrick&#x27;s Church on Sunday December, at 7.30pm.</p>
+<h4 class="b-sub">Parish Office Arrangements for Christmas &amp; New Year</h4>
+<p>The Parish Office will be closed from Wednesday December until Friday January.</p>
+<p>To ensure inclusion in the relevant bulletin all requests for notices to be included in the bulletins of Dec &amp; Jan (including Anniversary requests) must be received in the Parish Office no later than this coming Wednesday, December.</p>
+<h4 class="b-sub">St Therese&#x27;s Church Cleaning</h4>
+<p>Do you have a couple of hours to spare this</p>
+<p>Tuesday, December, at 11am?</p>
+<p>All volunteers welcome.</p>
+<hr>
+<p class="page-label">Page 15</p>
+<p>Pre-Christmas Confession Times</p>
+<p>St Therese&#x27;s Church</p>
+<p>Saturday 19th December</p>
+<p>3.00 - 5.00pm</p>
+<p>St Patrick&#x27;s Church</p>
+<p>Tuesday 22nd December</p>
+<p>10.30 - 11.30am &amp; 7 - 8pm</p>
+<p>Wednesday 23rd December</p>
+<p>10.30 - 11.30am &amp; 7 - 8pm</p>
+<p>Thursday 24th December</p>
+<p>10.30am - 12.30pm</p>
+<h3 class="b-head">Mass Times</h3>
+<p>for Christmas</p>
+<h4 class="b-sub">St Therese&#x27;s Church</h4>
+<p>Christmas Eve</p>
+<p>7.00pm &amp; 9.00pm</p>
+<p>Christmas Day</p>
+<p>11am</p>
+<h4 class="b-sub">St Patrick&#x27;s Church</h4>
+<p>Christmas Day</p>
+<p>9am</p>
+<h4 class="b-sub">Our Lady Queen of Peace</h4>
+<p>Christmas Day - 10am</p>
+<p>Searching for Christmas Gifts.</p>
+<p>Support the Benedictine Community</p>
+<p>Buy your Christmas gifts at the shop of Holy Cross Abbey, 119 Kilbroney Road, Rostrevor, Co. Down BT34 3BN</p>
+<p>Candles and Soaps made by the monks, Books and a range of different gifts.</p>
+<p>Shop opens 9-11am &amp; 2.30-5pm</p>
+<p>Aid to the Church in Need offers a variety of gifts and cards. Proceeds support Christians around the world.</p>
+<p>Trócaire Gifts of Change offer a variety of gifts to help those less fortunate, beginning at £5.</p>
+<p>Newry Cathedral Shop</p>
+<p>You are encouraged to support the Cathedral Shop on the Mall, Newry. There is a wide selection of religious goods, Christmas Mass Bouquets, Cards, and gifts.</p>
+<hr>
+<p>Remembering the Faithful Departed</p>
+<p>&#x27;It is a holy and wholesome thought to pray for the dead.&#x27;</p>
+<h4 class="b-sub">ANNIVERSARIES</h4>
+<p>Sunday 13th December</p>
+<p>John Smyth, Church Square</p>
+<p>Anne Gribbon, Whyte Acres</p>
+<p>Madge Scappaticci, Ballygowan Road</p>
+<p>Ailish McDermott, Osborne Gardens</p>
+<p>Ellen (Nellie) Nugent, Maryville</p>
+<p>Jim Downey, Brookfield Road</p>
+<p>Shea Leonard, Willow Avenue</p>
+<p>Sheila Rooney, née Mackin, Banbridge</p>
+<p>Vincent McCusker, Iveagh Drive</p>
+<p>John Donnelly, Grove Hill</p>
+<p>Karen Cummings, Laurel Heights</p>
+<p>Dan &amp; Mary Byrne, Reilly Place</p>
+<p>Margaret Lennon, Townsend Street</p>
+<p>Hugh Gregory, Belfast</p>
+<p>Teresa Corr, Craigavon</p>
+<p>Sr Catherine Ferguson, formerly Banbridge</p>
+<p>Tuesday 15th December</p>
+<p>Edward &amp; Brigid Stokes</p>
+<p>Amy Stokes</p>
+<p>Wednesday 16th December</p>
+<p>Pat McAnespie, Belfast</p>
+<p>Gerry McCormac, Banbridge</p>
+<p>Thursday 17th December</p>
+<p>Mary Fairfield, Killyleagh</p>
+<p>Friday 18th December</p>
+<p>Freda Graham, Newry Road</p>
+<p>Aidan Noble, Newry Road</p>
+<h4 class="b-sub">RECENTLY DECEASED</h4>
+<p>Teresa McAteer, Ballycross</p>
+<p>Michael Conlon, Scarva Road</p>
+<p>DROMORE DIOCESAN LOURDES PILGRIMAGE 2027</p>
+<h4 class="b-sub">ADVANCE NOTIFICATION</h4>
+<p>Dates: 24th May to 29th May 2027</p>
+<p>Cost: £930 pp sharing; £200 single supplement</p>
+<p>Application forms for Pilgrims and Assisted Pilgrims will be available mid-January 2027. Numbers are limited so booking will be on a first come first served basis, completed form and deposit will be required to secure your place.</p>
+<p>For further information at this stage contact John Downey on 07989 390004 or any committee member.</p>
+<p>PARISH DRAW WINNER ~ 10th December</p>
+<p>£100 Winning No: 3935</p>
+<p>Winner: Rose Graham c/o Legion Court</p>
+<hr>
+<p class="page-label">Page 16</p>
+<p>The first line of last Sunday&#x27;s gospel</p>
+<p>reading introduced &quot;Jesus Christ, Sono</p>
+<p>God.&quot; Today&#x27;s readings (particularly the</p>
+<p>first, and also the responsorial psalm)</p>
+<p>show him as &quot;Saviour&quot;. These together</p>
+<p>were the earliest affirmation of faith in</p>
+<p>Jesus: &quot;Jesus Christ, Son of God and</p>
+<p>Saviour,” in Greek, | ncouc Xo I</p>
+<p>6¢ OBYc 2 (0 Tno - lesous</p>
+<p>Christos Theou Uios Soter. The initial</p>
+<p>letters of these words taken together —</p>
+<p>| XOYZ, ICHTHUS - happen to mea</p>
+<p>fish’. And so the fish became the secre</p>
+<p>sign of being a Christian in the times of</p>
+<p>persecution. it can be seen scratched c</p>
+<p>the walls of the catacombs in Rome.</p>
+<p>fe Oe NAG</p>
+<p>nS BASSES SR go 8 oy</p>
+<p>7 Dim Osu N</p>
+<p>John the Baptist was a rough-cut</p>
+<p>individual, appearing from the desert,</p>
+<p>fulminating against the people, and</p>
+<p>offering a “baptism of repentance.&quot; W</p>
+<p>mustn&#x27;t think yet of Christian baptism.</p>
+<p>John&#x27;s was a kind of moral baptism.</p>
+<p>They were turbulent times, and people</p>
+<p>Ear Wax</p>
+<p>Removal - —</p>
+<p>as £75 NOW E55 simpy better hearing</p>
+<p>Newry, Banbridge,</p>
+<p>Lurgan &amp; Belfast</p>
+<p>Hearing Aids Wireaimair</p>
+<p>5 <a href="tel:+442830250438" style="color:#1d4ed8;font-weight:600;">028 3025 0438</a></p>
+<p>Hearing Tests</p>
+<p>CON LAVERY</p>
+<p>OFFERING SUPPORT</p>
+<p>AND EXPERIENCE TO</p>
+<p>MAKE LIFE</p>
+<p>LESS COMPLICATED.</p>
+<p>Charles Digney &amp; Sons</p>
+<p>Funcral Directors</p>
+<p>7 Old Renlis Street</p>
+<p>Banbridge</p>
+<p>O28 F066 9549</p>
+<p>Pre-Paid Funeral</p>
+<p>Plans Available,</p>
+<p>To advertise contact Ta</p>
+<p>were looking for a powerful and ‘polishing the tile, after an anecdote</p>
+<p>charismatic leader. John could be the about a monk who was attempting to</p>
+<p>one. The people thronged around him, turn a tile into a mirror by polishing it.</p>
+<p>wanting to signal their identification The best things, we discover, are given,</p>
+<p>with him through a symbolic cleansing not produced. In Christian terms we</p>
+<p>of sin: immersion in the Jordan (the word —speak of the &quot;grace of God&quot;. The word</p>
+<p>‘baptism’ means ‘grace’ means ‘gift’. A gift is from</p>
+<p>‘plunging’). beyond, so | can receive it in simplicity of</p>
+<p>heart, without the ego&#x27;s double-binds.</p>
+<p>But John was clear about the limits of his This is ‘salvation from above’. Far from</p>
+<p>own message. He pointed to another excluding the other, it comes most often</p>
+<p>and greater leader to come. &quot;I baptise when the other has been taken to its</p>
+<p>with water.he baptises with the Holy limit and has run aground. If 1 improve</p>
+<p>Spirit&quot; (Jn 1:26, 33). In other words, | myself | can experience a certain</p>
+<p>plunge you in water, but he will plunge satisfaction, but when the grace of God</p>
+<p>you in God&#x27;s Spirit. floods me | know what is meant by joy.</p>
+<p>| Joy is from beyond.</p>
+<p>There is a world of difference between</p>
+<p>, what we might call&#x27;salvation from The contrast between John the Baptist</p>
+<p>below’ and ‘salvation from above’. and Jesus is fascinating, and the Liturgy</p>
+<p>Today there is a great attraction in the gives us many opportunities throughout</p>
+<p>first: our world has countless the year to study it. Jesus once said,</p>
+<p>self-improvement programmes, and &quot;Truly | tell you, among those born of</p>
+<p>many people are greatly helped by this women no one has arisen greater than</p>
+<p>; or that one. However, there is some John the Baptist; yet the least in the</p>
+<p>built-in limitation in all of these. What if! kingdom of heaven is greater than he&quot;</p>
+<p>were to succeed in improving myself, (John 11:11; Luke 7:28).</p>
+<p>according to my own view? It is always</p>
+<p>in danger of being a Pyrrhic victory, Fr Donagh O&#x27;Shea,</p>
+<p>because the that is improving itself <a href="https://www.goodnews.ie" target="_blank" rel="noopener noreferrer">www.goodnews.ie</a></p>
+<p>may be entrenching itself even more</p>
+<p>deeply in itself. In Zen they call it</p>
+<p>WINDSOR 5 WINTER-OFFERSs= Ra a</p>
+<p>ernanare can annsna LOGS, COAL &amp; FIRELIGHTERS FOR SALE AT, Caonc | shocked by your Insurance Renewal?</p>
+<p>paora Coat || with your current Company FIL help |</p>
+<p>you find a better deal!</p>
+<p>a SÉNe Ss Capper Premium Coal 20kg - £10 i Call Peter at <a href="tel:+3537803178868" style="color:#1d4ed8;font-weight:600;">07803178868</a></p>
+<p>Capper Multi Glo20kg-£10 TERRA mz:</p>
+<p>| Imprinted Concrete</p>
+<p>(a8 | | | Tonne Bag of Logs - £70 Cn IT a len &quot;Serer fa</p>
+<p>Fá || Large Net Firelighters -£3.50 (Ri “i | Boinn</p>
+<p>||| Delivery Available NE</p>
+<p>‘THE WINDSOR EST, 1957 Concrete mprintng —F7ESEI3</p>
+<p>oce Rawit shenlioet coxien &quot;products &amp; Matorts.</p>
+<p>bunú</p>
+<p>i. NESBITT of)</p>
+<p>MEMORIALS QPLPS. Bi McEvoy</p>
+<p>Headstones Funeral Directors</p>
+<p>Additional Lettering</p>
+<p>Renovationss</p>
+<p><a href="tel:+3537833938" style="color:#1d4ed8;font-weight:600;">07833 938</a> 527</p>
+<p>Caigmas 24hr Personal</p>
+<p>Somme) Service Availdble</p>
+<p>COASTWAYS. ÁR: &quot; to all areas</p>
+<p>Storage &amp; Removals Lidfe MDN</p>
+<p>Bafa faith Saste cplt Church of the Assumption 1</p>
+<p>Geminis Murray <a href="tel:+442830160474" style="color:#1d4ed8;font-weight:600;">028 301 60474</a></p>
+<p>Bess” Siehns Removals 4 Sunday 13th December 2026 at dpm 80 Canal St</p>
+<p>P. MCCARTAN &amp; SONS LTD. i</p>
+<p>ELECTRICAL WHOLESALE | ben HH Memory Cords</p>
+<p>- Mass Booklets Sa”</p>
+<p>Monumental Sculptors - Wedding Invitations</p>
+<p>— - All printing needs</p>
+<p>New Memorials in any i-s Coll Bronagh:</p>
+<p>Shape or Colour of Granite <a href="tel:+442841753646" style="color:#1d4ed8;font-weight:600;">028 4175 3646</a></p>
+<p>Memorials Cleaned TA</p>
+<p>&amp; Renovated: q Tne</p>
+<p>Additional Inscriptions RICE S HOTEL</p>
+<p>Mite 257] [EITIC</p>
+<p>7) Open Tuesday - Sunda</p>
+<p>(028) 4377 8607 shamhail — from12zpm</p>
+<p><a href="mailto:info@pmccartanandsons.com" target="_blank" rel="noopener noreferrer">info@pmccartanandsons.com</a> — Castlewellan</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+442838318893" style="color:#1d4ed8;font-weight:600;">028 383 18893</a></p>
+<p>a on <a href="tel:+3537595221" style="color:#1d4ed8;font-weight:600;">07595 221</a> 497 or by email at <a href="mailto:tarabooklet@gmail.com" target="_blank" rel="noopener noreferrer">tarabooklet@gmail.com</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-mary-s-clonallon-burren" data-parish-name="St Mary’s Clonallon (Burren)"><h2 class="ocr-parish-name">St Mary’s Clonallon (Burren)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<p class="page-label">Page 17</p>
+<p>ST MARY’S, BURREN</p>
+<p>3rd Sunday of Advent</p>
+<p>13th December 2026</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Fri 11th 7:30pm James McPolin MM</p>
+<p>Arthur King (Bridge Rd)</p>
+<p>Margaret King (Bridge Rd)</p>
+<p>Sat 12th 7:30pm Kathleen McArdle</p>
+<p>Tue 15th 7:30pm Liturgy of the Word with Holy Communion</p>
+<p>Fri 18th 7:30pm Barney &amp; Teresa Gribben</p>
+<p>Barry Andrews (Donaguy Rd)</p>
+<p>Jim Byrne (Greenan Rd)</p>
+<p>Holy Souls</p>
+<p>Sun 20th 10am Dan McKernan MM</p>
+<p>Michael Heaney MM</p>
+<p>Michael McAteer</p>
+<p>Paddy Bradley (Milltown)</p>
+<p>Mary &amp; Tommy Heaney &amp; Deceased Members</p>
+<p>of Heaney Family</p>
+<p>Leonard Kelly</p>
+<p>Readers</p>
+<p>Sat 7:30pm Sun 10am</p>
+<p>December Rosemary Burns Bronagh Brien</p>
+<p>Eucharistic Ministers</p>
+<p>Sat 7:30pm Sun 10am</p>
+<p>December Margaret Trainor Teresa Curtis</p>
+<p>Rian Grant Des Sloane</p>
+<p>Priest on duty this week: Msgr Hugh <a href="tel:+3537990096724" style="color:#1d4ed8;font-weight:600;">079 9009 6724</a></p>
+<h3 class="b-head">PARISH CONTACT</h3>
+<p>DETAILS</p>
+<p>Office: St Peter’s Parish Centre <a href="tel:+442841759981" style="color:#1d4ed8;font-weight:600;">028 417 59981</a></p>
+<p>Opening Hours: Mon-Fri 10am–12noon</p>
+<p><a href="mailto:burrenparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">burrenparish@dromorediocese.org</a></p>
+<p>Dromore Diocese Safeguarding of Children,</p>
+<p>Young People and Vulnerable Adults</p>
+<p>Contact: Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">073 0124 6329</a></p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>A copy of the Dromore Diocese “Safeguarding Policy</p>
+<p>and Procedures” is available in the Parish Office.</p>
+<p>Safeguarding Contacts</p>
+<p>Childline: 0800 1111</p>
+<p>NSPCC: 0808 800 5000 <a href="mailto:help@nspcc.org.uk" target="_blank" rel="noopener noreferrer">help@nspcc.org.uk</a></p>
+<p>Southern Trust Social Services: (028) 3083 5000</p>
+<p>St Mary’s Services</p>
+<p>Service of the Word: Tue 7:30pm Mass: Fri 7:30pm</p>
+<p>Vigil Mass: Sat 7:30pm Mass: Sun 10am</p>
+<p>ST MARY’S PARISH BAPTISMS</p>
+<p>2</p>
+<p>nd Sunday of the Month at 12:30pm.</p>
+<p>Booking of Baptisms must be completed by attending the</p>
+<p>Priest’s Office Hour Tuesday evenings 6:45pm to 7:45pm,</p>
+<p>in the Parish Centre. No appointment necessary</p>
+<p>St Vincent De Paul</p>
+<p>Please call the following helplines and they</p>
+<p>will assist in any way possible.</p>
+<p>Burren: <a href="tel:+3537562069337" style="color:#1d4ed8;font-weight:600;">075 6206 9337</a></p>
+<p>Warrenpoint: <a href="tel:+3537561427057" style="color:#1d4ed8;font-weight:600;">075 6142 7057</a> / Rostrevor: <a href="tel:+3537738837954" style="color:#1d4ed8;font-weight:600;">077 3883 7954</a></p>
+<p>Life (Pregnancy Care Helpline): 0800 8802 5433</p>
+<p>Precious Life: (028) 903 02882</p>
+<p>Samaritans: Freephone 116123 Lifeline: 0808 808 8000</p>
+<p>Confessions Sats 7-7:20pm</p>
+<p>We Pray for our Recently Deceased</p>
+<p>Brenda Donaldson, Marie Villas</p>
+<hr>
+<p class="page-label">Page 18</p>
+<p>Thank You for your weekly Church contributions £785</p>
+<p>and standing orders of £588</p>
+<p>Baptisms &amp; Weddings must be booked at the Priest’s Office Hour</p>
+<p>Tues evenings 6:45pm to 7:45pm, no appointment necessary.</p>
+<p>in St Peter’s Parish Centre, Warrenpoint</p>
+<p>Anniversaries can be booked directly with the</p>
+<p>Warrenpoint Parish Office <a href="tel:+442841759981" style="color:#1d4ed8;font-weight:600;">02841759981</a></p>
+<p>Mon to Fri, 10am-12noon, or call in person, to the</p>
+<h3 class="b-head">Parish Office</h3>
+<p>in St Peter’s Parish Centre, Warrenpoint</p>
+<p>If you are housebound or sick and would like a Priest to visit</p>
+<p>with communion, please let the Parish Office in Warrenpoint know</p>
+<p>(<a href="tel:+442841759981" style="color:#1d4ed8;font-weight:600;">02841759981</a>) or have a relative / friend / neighbour leave your</p>
+<p>contact details with one of the Sacristans at Mass.</p>
+<p>Notices to be included in the Parish Bulletin can be</p>
+<p>emailed to <a href="mailto:burrenparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">burrenparish@dromorediocese.org</a></p>
+<p>The Bulletin is printed on a Wednesday. Please forward</p>
+<p>anniversaries and notices two weeks in advance.</p>
+<p>Divine Mercy &amp; Rosary every Sat at 3pm in Newry Cathedral</p>
+<p>Live streaming of St Mary’s Mass available on <a href="https://www.churchmedia.tv" target="_blank" rel="noopener noreferrer">www.churchmedia.tv</a></p>
+<p>St Peter’s Parish Centre Bingo Sundays at 8pm</p>
+<p>Prayer for Advent</p>
+<p>You are invited to join other parishioners before</p>
+<p>Mass for 30 minutes of contemplative, silent prayer, based</p>
+<p>on a gospel story. Guided Prayer sessions take place in the</p>
+<p>Crypt of St Peter’s Church, Warrenpoint on</p>
+<p>Wed 16th Dec at 9:45am.</p>
+<p>All welcome.</p>
+<p>An Advent Penitential Service for all our local parishes</p>
+<p>will be held in Mary Queen of Peace, Warrenpoint on</p>
+<p>Thursday December 17th at 7:30pm.</p>
+<p>An excellent and fitting way to prepare for Christmas.</p>
+<p>All are welcome.</p>
+<p>Support the Benedictine Community</p>
+<p>Buy your Christmas gifts at the shop of Holy Cross Abbey,</p>
+<p>119 Kilbroney Road, Rostrevor, Co. Down BT34 3BN</p>
+<p>Candles and Soaps made by the monks, Books and a</p>
+<p>range of different gifts. Shop opens 9-11am &amp; 2.30-5pm</p>
+<p>Holy Hour in honour of Jesus the Divine Mercy</p>
+<p>St Patrick’s Church, Mayobridge, Sun 13th Dec at 3pm.</p>
+<p>Everyone Welcome</p>
+<p>Trócaire ‘Gifts of Change’ &amp; Christmas Cards</p>
+<p>are available for sale in the Parish Office</p>
+<p>Rostrevor Light Orchestra Christmas Concert</p>
+<p>Sun 13th Dec at 4pm St Mary&#x27;s, Star of the Sea, Rostrevor</p>
+<p>Free admission - donations gratefully accepted</p>
+<p>Evora Hospice Care</p>
+<p>Evora Hospice (formerly Southern Area Hospice Services)</p>
+<p>would like to thank you for your donation of</p>
+<p>£627.86 &amp; €36</p>
+<p>which was raised by Burren parish in this</p>
+<p>year’s Hospice collection.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-patrick-s-clonallon-mayobridge" data-parish-name="St Patrick’s Clonallon (Mayobridge)"><h2 class="ocr-parish-name">St Patrick’s Clonallon (Mayobridge)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<p class="page-label">Page 19</p>
+<p>Priest on duty this week: Monsignor Hugh Connolly <a href="tel:+3537990096724" style="color:#1d4ed8;font-weight:600;">07990096724</a></p>
+<p>MAYOBRIDGE PARISH BULLETIN</p>
+<p>Sunday 13th December 2026</p>
+<p>Third Sunday of Advent Cycle B</p>
+<p>(Gaudete Sunday)</p>
+<p>There stands among you – unknown to you – the one who is coming after me.</p>
+<p>John 1:6-8, 19-28</p>
+<p>Parish Hall Bookings: Thomas Gallagher 07831 272638</p>
+<p>SAFEGUARDING: Designated person for Dromore Diocese Mr Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a></p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>PARISH SAFEGUARDING REPRESENTATIVE – Goretti Gallagher <a href="tel:+442830850270" style="color:#1d4ed8;font-weight:600;">028 30850270</a></p>
+<p>Action on Elder Abuse: Helpline <a href="tel:+353808088141" style="color:#1d4ed8;font-weight:600;">0808088141</a>. <a href="https://www.elderabuse.org/northernireland" target="_blank" rel="noopener noreferrer">www.elderabuse.org/northernireland</a></p>
+<hr>
+<p class="page-label">Page 20</p>
+<p>MAYOBRIDGE PARISH BULLETIN</p>
+<p>(Suggested donation 30p–please put your donation in the Missalette Box)</p>
+<p>Sunday 13th December Third Sunday of Advent Cycle B</p>
+<p>PARISH OFFICE - Open Monday to Thursday 9.00am to 3.00pm.</p>
+<p>Contact Brenda and Majella <a href="tel:+442830850270" style="color:#1d4ed8;font-weight:600;">028 3085 0270</a></p>
+<p>Answering Service &amp; Email available</p>
+<p>To book Anniversaries contact Parish Office or <a href="mailto:mayobridgeparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">mayobridgeparish@dromorediocese.org</a></p>
+<p>Baptisms, Marriages and Funerals phone</p>
+<p>Monsignor Hugh Connolly <a href="tel:+3537990096724" style="color:#1d4ed8;font-weight:600;">07990096724</a></p>
+<p>Fr Zeb Obasi MSP <a href="tel:+3537570342290" style="color:#1d4ed8;font-weight:600;">07570342290</a></p>
+<p>Bulletin News to Parish Office by Wednesday</p>
+<p>Parish Website: <a href="https://www.mayobridgeparish.com" target="_blank" rel="noopener noreferrer">www.mayobridgeparish.com</a> Parish Webcam available here</p>
+<p>Information for parish website</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:website@mayobridgeparish.com" target="_blank" rel="noopener noreferrer">website@mayobridgeparish.com</a></p>
+<p>Baptisms will be every 4th Sunday of the month at 12.30pm</p>
+<p>DAY/DATE</p>
+<p>Dec</p>
+<p>TIME</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>All Masses streamed live from the Church Webcam</p>
+<p>Sat 12th</p>
+<p>6.00pm Marie Clyde, St Anne’s Park</p>
+<p>Dan &amp; Bridget Doyle, Ballyvalley</p>
+<p>Peter Sands, Hilltown</p>
+<p>Kieran &amp; Margaret Sands, Derryleckagh</p>
+<p>Siobhan Bannon, St Anne’s Park</p>
+<p>Sun 13th</p>
+<p>10.30am</p>
+<p>Shaun Greeves, England</p>
+<p>Fr Francis Magee</p>
+<p>James &amp; Peggy McDonnell, Lisbane Park</p>
+<p>Majella Lynch, Kerry</p>
+<p>Francie &amp; Nuala McClorey, Ballyvalley</p>
+<p>Martina Sexton, Owen Roe</p>
+<p>Kevin Keenan, Newry</p>
+<p>Mon 14th 7.30pm</p>
+<p>Perpetual Novena Mass to St Anne</p>
+<p>Seamus &amp; Valeria Martin, Upper Damolly</p>
+<p>Pat, Nellie &amp; Lucy Garvey, Aughnagun</p>
+<p>Tues 15th 10.30am</p>
+<p>Mass</p>
+<p>Wed 16th 10.30am</p>
+<p>Mass</p>
+<p>Thur 17th</p>
+<p>10.30am</p>
+<p>7.30pm</p>
+<p>Chris Killen, Whinnbloom Villas</p>
+<p>PENITENTIAL SERVICE Mary Queen of Peace, W/point</p>
+<p>Fri 18th</p>
+<p>10.30am</p>
+<p>Michael O’Hara, Denham</p>
+<p>Sat 19th</p>
+<p>6.00pm</p>
+<p>Imelda Hughes &amp; Deceased Hughes, Aughnagun Road</p>
+<p>Jack, Agnes, Peter, Frank, Joe &amp; Sr Rita Rooney, Broxtown</p>
+<p>Kevin Kearney, Hillcrest</p>
+<p>Joe McManus, St Anne’s Park</p>
+<p>Sun 20th 10.30am</p>
+<p>Brendan McCormick, Bavan Bridge Road</p>
+<p>Seamus Gallagher, St Anne’s Terrace</p>
+<p>John &amp; Margaret Mackin, Tamnaharry</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>We pray for the happy repose of the soul of Seamus McElroy, 60 Violet Hill Avenue,</p>
+<p>husband of Marie Sawey. May he rest in peace.</p>
+<hr>
+<p class="page-label">Page 21</p>
+<p>SAINT ANNE’S OIL AND CORD</p>
+<p>can be obtained from Mrs Lily Gribben, Tel – <a href="tel:+44283085414" style="color:#1d4ed8;font-weight:600;">028 3085414</a></p>
+<p>DAY/DATE</p>
+<p>TIME</p>
+<p>READERS</p>
+<p>EUCHARISTIC MINISTERS</p>
+<p>Sat 12th</p>
+<p>6.00 pm</p>
+<p>Una Fegan</p>
+<p>Sr Rosemary, Bridghe McPolin</p>
+<p>Sun 13th</p>
+<p>10.30am</p>
+<p>Darran Rooney</p>
+<p>Niamh Canavan, Lena Smyth</p>
+<p>Sat 19th</p>
+<p>6.00 pm</p>
+<p>Martina Rooney</p>
+<p>Goretti Gallagher, Lynette Magee</p>
+<p>Sun 20th</p>
+<p>10.30am</p>
+<p>Ryan Keenan</p>
+<p>Sally Gribben, Jacqui Ward</p>
+<p>PARISH FINANCIAL SUPPORT.</p>
+<p>Thank you for your support of the Parish for last week Sunday 6th December £1075.64.</p>
+<p>The number of Envelopes and/or Direct Debits returned were 107. The number of Envelopes</p>
+<p>allocated is 310. Envelopes can be returned to Convent Front Door. Thank you sincerely for</p>
+<p>your generosity to your parish whether by weekly envelope, Direct Debit, Contactless</p>
+<p>payment or covenant.</p>
+<p>CHAPEL CLEANING ROTA</p>
+<p>Thanks to volunteers Michelle &amp; Emma McConville will clean the Church on a</p>
+<p>two-week rota beginning Sunday 13th and Sunday 20th December.</p>
+<p>ADVENT SCRIPTURE REFLECTION</p>
+<p>There will be a special Advent Scripture Reflection continuing December 16th in preparation</p>
+<p>for Christmas. It will be held in the Convent each Wednesday at 7pm and last one hour.</p>
+<p>It is very contemplative way to prepare for Christmas and all are very welcome,</p>
+<p>including new members.</p>
+<p>Fr Zeb’s Fundraiser</p>
+<p>As in former years, there will be a little community fundraiser for a mission outreach project.</p>
+<p>Fr Zeb will return to his native Nigeria as usual for his annual break in January and will use the</p>
+<p>funds raised to support a worthy cause there. Last year’s contributions supported provision of</p>
+<p>fresh water to a very deserving community. You can put your Donation in an envelope marked</p>
+<p>Fr Zeb Mission and drop it in the Collection Basket or Parochial House.</p>
+<p>WAS YOUR BABY BAPTISED IN 2026? – Dec 25 – Nov 26</p>
+<p>If you are a parent/ guardian/godparent of any of the 50 babies baptised in</p>
+<p>Mayobridge Chapel in 2026 we warmly invite you all to our Mass on</p>
+<p>Sunday 10th January 2026 (10.30am), which is the Feast of The Baptism of our Lord</p>
+<p>where you will receive a Dove with the child’s name on it.</p>
+<p>We look forward to welcoming you all then.</p>
+<p>Readers &amp; Eucharistic Ministers required. Phone Parish Office</p>
+<p>PENITENTIAL SERVICE There will be an Advent Penitential Service in Mary Queen of Peace Church,</p>
+<p>Warrenpoint, on</p>
+<p>Thursday 17th Dec at 7:30pm for our local parishes. All welcome. This is an</p>
+<p>excellent way to prepare spiritually for Christmas</p>
+<hr>
+<p class="page-label">Page 22</p>
+<p>Christmas Eve Masses in our</p>
+<p>Churches Mayobridge 6pm</p>
+<p>Mary Queen of Peace 6pm</p>
+<p>Star of the Sea, Rostrevor 7pm</p>
+<p>St Mary’s, Burren 7:30pm</p>
+<p>St Peter’s Warrenpoint 9pm</p>
+<p>Holy Hour in honour of Jesus the</p>
+<p>Divine Mercy in St Patrick’s Church,</p>
+<p>Mayobridge, Sun 13th Dec at 3pm.</p>
+<p>Everyone Welcome</p>
+<p>GRAVEYARD NOTICE</p>
+<p>Before any work may commence</p>
+<p>on any grave you are required to</p>
+<p>contact the Parish Office.</p>
+<h3 class="b-head">CONFESSIONS</h3>
+<p>Will be available on Saturdays</p>
+<p>5.30pm to 5.45pm. Confession</p>
+<p>is also available at other times by</p>
+<p>direct appointment with Fr Zeb.</p>
+<p>Newry Cathedral Shop</p>
+<p>We are encouraging all parishioners to support the Cathedral Shop on the Mall. There</p>
+<p>is a wide selection of religious goods, Christmas Mass Bouquets, Christmas Cards, and</p>
+<p>gifts. Every pound you spend in the Cathedral Shop is of benefit to the parish</p>
+<p>Support the Benedictine Community Buy your Christmas gifts at the shop of Holy Cross</p>
+<p>Abbey, Rostrevor. Candles and Soaps made by the monks, Books and a range of</p>
+<p>different gifts. Shop opens 9-11am &amp; 2.30-5pm</p>
+<p>The in the Convent, 11 Chapel Hill, Mayobridge on</p>
+<p>Monday 7.30pm – 9.00pm and Saturday 8.00am – 9.00am</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-paul-s-lurgan-shankill" data-parish-name="St Paul&#x27;s Lurgan (Shankill)"><h2 class="ocr-parish-name">St Paul&#x27;s Lurgan (Shankill)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<p class="page-label">Page 23</p>
+<p>As parishioners we offer our sincere</p>
+<p>sympathy, prayers and support to the family</p>
+<p>members of those who have died recently:</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>Larry (Laurence) Walsh, Lismara, Craigavon</p>
+<p>Lily Corey (née Burns), Clara Street</p>
+<p>Kathleen Breen, Derrymacash</p>
+<p>Sarah Rooney, Bastrop, Texas, USA</p>
+<p>SATURDAY 12 DECEMBER 2026 10.30AM</p>
+<p>Rose Skeffington, Garland Avenue</p>
+<p>Edward McCluskey, Shankill Street</p>
+<p>Seamus McCann, Villiers Avenue</p>
+<p>Gerald Lennon, Hawthorne Avenue</p>
+<p>SATURDAY 12 DECEMBER VIGIL MASS 7.00PM</p>
+<p>Lena May, Silverwood Drive</p>
+<p>Jim McAleese, Ardmore</p>
+<p>Julia Mitchell, Annaloiste Road</p>
+<p>Sam and May Coleman, Edward Street</p>
+<p>SUNDAY 13 DECEMBER 2026 9.00AM</p>
+<p>Don Lavery, Magheralin</p>
+<p>Annie Corey, O’Neill’s Terrace</p>
+<p>John Downey, Ardoyne, Belfast</p>
+<p>SUNDAY 13 DECEMBER 2026 10.30AM</p>
+<p>Linda Stevenson, Drumlin Drive</p>
+<p>Elizabeth (Liz) Maxwell, Manor Drive</p>
+<p>Cathy and David McDonald, Killough Gardens</p>
+<p>MONDAY 14 DECEMBER 2026 10.00AM</p>
+<p>Mary Smyth, Ulster Street</p>
+<p>Jerome Doran, Silverwood Drive</p>
+<p>Philomena Haddock, Cafolla Gardens</p>
+<p>TUESDAY 15 DECEMBER 2026 10.00AM</p>
+<p>Dermot McGeown, Island View, Kinnego</p>
+<p>Brian McShane, Conor Park</p>
+<p>Molly Williamson, Portadown</p>
+<p>Chris Murphy, Belfast</p>
+<p>WEDNESDAY 16 DECEMBER 2026 10.00AM</p>
+<p>Gerard Sheppard( (MM), Drumlin Drive</p>
+<p>Godfrey Martin, New Street</p>
+<p>Margaret Doran, Oakridge</p>
+<p>Teresa McDonald, Francis Street</p>
+<p>Sheila McCluskey, Woodville Street</p>
+<p>Catherine Thornbury</p>
+<p>THURSDAY 17 DECEMBER 2026 10.00AM</p>
+<p>Hugh McCorry, Glenavy</p>
+<p>Joseph Haddock, Sloan Street</p>
+<p>George Hatchell, Silverwood Drive</p>
+<p>Odhran O’Neill, Forest Glade</p>
+<p>John Jack McAvoy</p>
+<p>FRIDAY 18 DECEMBER 2026 10.00</p>
+<p>AM</p>
+<p>Brendan Maye, Elmwood Terrace</p>
+<p>Colette McMahon, Old Portadown Road</p>
+<p>Jennie Shanks, Dingwell Park</p>
+<p>SATURDAY 19 DECEMBER 2026 10.30AM</p>
+<p>Josephine and Brian Cassidy, Beaumont Square</p>
+<p>Nathan Worsford, Oakridge</p>
+<p>SATURDAY 19 DECEMBER VIGIL MASS 7.00PM</p>
+<p>Jimmy McCusker, Brownlow Terrace</p>
+<p>Gerald Gilmore, Drumbeg, Craigavon</p>
+<p>ETERNAL REST GRANT UNTO THEM, O LORD</p>
+<p>THOUGHT FOR THE DAY</p>
+<p>Third Sunday of Advent (Gaudete Sunday)</p>
+<p>Gaudete Sunday is a beacon of hope, a call to</p>
+<p>lift spirits and anticipate the joy of Christ’s birth</p>
+<p>as the Advent journey nears its end. It is a time</p>
+<p>to think about what it means to ‘rejoice in the</p>
+<p>Lord’ and how to live in the peace that guards</p>
+<p>our hearts and minds in Christ and those with</p>
+<p>whom we share that joy.</p>
+<p>Madeline Engel says it so well in this ending of</p>
+<p>one of her poems: But now is the hour When I</p>
+<p>remember An infant’s power On a cold</p>
+<p>December. Midnight is dawning And the birth of</p>
+<p>wonder.</p>
+<p>Sr Jeanne d’Arc Kernion</p>
+<p>BAPTISMS</p>
+<p>All parents wishing to have a child baptised in St</p>
+<p>Paul’s Parish, must notify the</p>
+<h3 class="b-head">Parish Office</h3>
+<p>in person.</p>
+<p>ONE MONTH’S NOTICE IS REQUIRED</p>
+<p>Baptisms take place on the second and fourth</p>
+<p>Sunday of each month.</p>
+<p>We extend a warm welcome to all who attend our church. We hope you will find</p>
+<p>our parish community a place where your life of faith will be nourished. Your</p>
+<p>prayers, your presence and your talents are most welcome!</p>
+<p>May God bless all of us.</p>
+<p>SAINT PAUL’S PARISH, SHANKILL</p>
+<p>OUR PARISH BULLETIN</p>
+<p>SUNDAY 13TH DECEMBER</p>
+<p>2026</p>
+<p>THIRD SUNDAY OF ADVENT</p>
+<p>24-HOUR NUMBER FOR ALL</p>
+<p>SICK CALLS AND</p>
+<p>EMERGENCIES</p>
+<h4 class="b-sub">TEL</h4>
+<p>(028) 3832 3161</p>
+<h4 class="b-sub">TEL</h4>
+<p>(028) 38321289</p>
+<p>Parish</p>
+<h4 class="b-sub">web</h4>
+<p><a href="https://www.lurganparish.com" target="_blank" rel="noopener noreferrer">www.lurganparish.com</a></p>
+<h4 class="b-sub">Facebook</h4>
+<p>lurganparish</p>
+<p>Parish App: Parish365</p>
+<p>Download App Store or Google Play</p>
+<p>Saint Vincent de Paul</p>
+<p>William Street:</p>
+<p>(028) 3832 5725</p>
+<p>&quot;Volunteers needed. Please give your</p>
+<p>time&quot;</p>
+<p>SAFEGUARDING CHILDREN AND</p>
+<p>ADULTS WHO REQUIRE PROTECTION:</p>
+<p>Dromore Diocesan</p>
+<p>Designated Liaison Person</p>
+<p>Mr Stephen Sherry: <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a></p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>Saint Paul’s Parish Safeguarding</p>
+<p>Representative and Parish Sacristan.</p>
+<h4 class="b-sub">Telephone</h4>
+<p>07563 293429</p>
+<p>OUR PARISH CLERGY</p>
+<p>Father Colum Murphy PP (208) 3832 3161</p>
+<p>Fr Colum Wright CC</p>
+<p>Father Kingsley Idoghor (028) 3832 3161</p>
+<p>St Paul’s Presbytery</p>
+<p>66-70 North Street, Lurgan BT67 9AH</p>
+<p>54 Francis Street</p>
+<p>Father Anthony Moffet, CC (028) 3832 3161</p>
+<p>Lurgan BT66 6DL</p>
+<p>66-70 North Street, Lurgan BT67 9AH</p>
+<p>(028) 3832 7173</p>
+<p>E: colum.wright: btinternet.com</p>
+<p>Father Maciej Zacharek, PP:</p>
+<h4 class="b-sub">Tel</h4>
+<p>0739 466 3709</p>
+<p>25 Bottier Road, Moirae: <a href="mailto:magheralinparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">magheralinparish@dromorediocese.org</a></p>
+<p>Our Parish Deacons: Rev Kevin Devine (028) 3832 3161</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:deaconkevin628@gmail.com" target="_blank" rel="noopener noreferrer">deaconkevin628@gmail.com</a></p>
+<p>Rev. Pearse Thornbury (028) 3832 3161</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:ppmtho@gmail.com" target="_blank" rel="noopener noreferrer">ppmtho@gmail.com</a></p>
+<p>ST PETER’S PARISH</p>
+<h3 class="b-head">MASS SCHEDULE</h3>
+<p>Sunday</p>
+<p>Vigil 6:00pm (Saturday)</p>
+<p>8:00am and 12 Noon</p>
+<p>Weekdays</p>
+<p>Monday to Friday: 8:00am</p>
+<p>Tuesday: and Friday 8.00 am and</p>
+<p>7:00pm</p>
+<p>Saturday 9.30am</p>
+<p>Saint Peter’s Parish Office</p>
+<p>Parish Secretary</p>
+<p>(028) 3832 3161</p>
+<p><a href="mailto:stpetersparishlurgan@dromorediocese.org" target="_blank" rel="noopener noreferrer">stpetersparishlurgan@dromorediocese.org</a></p>
+<p>Office Hours</p>
+<p>Monday 10:00am – 1:00pm and</p>
+<p>1:45pm –4.00pm</p>
+<p>Tuesday–Thursday 9.00am – 1.00pm</p>
+<p>and 1:45pm – 4.00 pm</p>
+<p>Friday 9.00am–1.00pm</p>
+<p>ST PAUL’S PARISH</p>
+<h3 class="b-head">MASS SCHEDULE</h3>
+<p>Sunday</p>
+<p>Vigil 7:00pm (Saturday)</p>
+<p>9:00am and 10:30am.</p>
+<p>Weekdays</p>
+<p>Monday to Friday: 10:00am</p>
+<p>Saturday 10.30am</p>
+<p>Saint Paul’s Parish Office</p>
+<p>Parish Secretary</p>
+<h4 class="b-sub">Telephone</h4>
+<p>(028) 3832 1289</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stpaulsparishlurgan@dromorediocese.org" target="_blank" rel="noopener noreferrer">stpaulsparishlurgan@dromorediocese.org</a></p>
+<p>Office Hours</p>
+<p>Monday to Friday 9.00am to 12.30pm</p>
+<p>Requests for Anniversaries and Month’s</p>
+<p>Mind notices must be left into the</p>
+<p>Parish Office on or before 12 noon on</p>
+<p>the Wednesday prior to the week before</p>
+<p>if they are to be included in the Bulletin.</p>
+<p>The minimum diocesan stipend is £10.</p>
+<p>ENVELOPES ARE PROVIDED AT THE</p>
+<p>BACK OF THE CHURCH WHICH WE</p>
+<p>WOULD ASK YOU TO PLEASE USE.</p>
+<p>REMEMBER THEM O LORD</p>
+<p>St Paul’s Parish now accepts ONLINE</p>
+<p>DONATIONS Just scan the QR code with</p>
+<p>your phone camera to donate</p>
+<p>Or visit <a href="https://donate.mydona.com/st-pauls-" target="_blank" rel="noopener noreferrer">https://donate.mydona.com/st-pauls-</a></p>
+<p>parish-lurgan</p>
+<p>ST VINCENT DE PAUL CHRISTMAS</p>
+<p>HAMPER AND TOY APPEAL</p>
+<p>All food donations received will go to St Vincent</p>
+<p>de Paul in preparation for the Christmas hampers.</p>
+<p>Our aim is to have the hampers completed by</p>
+<p>December 11. We will put up the Giving Tree in</p>
+<p>the back of the church during November so that</p>
+<p>the gift and toy appeal will also end by December</p>
+<p>11. This gives the volunteers time to complete all</p>
+<p>the hampers and gift/toy bags to be distributed to</p>
+<p>the families.</p>
+<p>The Annual Appeal Collection will take place the</p>
+<p>following weekend, December 12-13.</p>
+<p>At this time the St. Vincent de Paul Conference</p>
+<p>would like to thank you, on behalf of all the</p>
+<p>families in need, for your continued generosity.</p>
+<p>May God bless you and your families.</p>
+<p>FAMILY MASS</p>
+<p>On Sunday 20th December we’ll be</p>
+<p>having our Nativity Mass. We’d love to</p>
+<p>see all the children come along to Mass</p>
+<p>dressed as shepherds and angels. We</p>
+<p>will be doing a small Nativity Play at this</p>
+<p>Mass.</p>
+<p>Many thanks to all who support our</p>
+<p>Children’s Mass and Merry Christmas.</p>
+<hr>
+<p>DOWN&#x27;S &amp; PROUD CHRISTMAS</p>
+<p>SINGING SHOWCASE</p>
+<p>The children from Down&#x27;s &amp; Proud</p>
+<p>would like to invite you all to their</p>
+<p>Christmas Singing Showcase in St.</p>
+<p>Peter&#x27;s Church, Sunday 20th December</p>
+<p>at 3.00pm. Refreshments will be served</p>
+<p>afterward in the adjoining Parish Hall.</p>
+<p>All are very welcome.</p>
+<hr>
+<p>THE ULTIMATE 80’S REUNION</p>
+<p>Woodville Arms Sunday 27th December</p>
+<p>8.30 Featuring 80’s disco with DJ</p>
+<p>Corso &amp; The Band Hush, plus special</p>
+<p>guests.</p>
+<p>Proceeds in aid of MACMILLAN &amp; EVORA</p>
+<p>HOSPICE Min donation £10. 18+</p>
+<p>ST PAUL’S CAROL SERVICE</p>
+<p>Please come along and join with the Choir</p>
+<p>and the Junior Choir of St Paul’s for our</p>
+<p>ANNUAL CAROL SERVICE this</p>
+<p>Sunday 13th December at 7pm.</p>
+<p>We shall prepare for the coming of Jesus</p>
+<p>through prayers, readings &amp; Carols. A time</p>
+<p>to stop and reflect on the true meaning of</p>
+<p>Christmas. Refreshments served</p>
+<p>afterwards at the back of the Chapel.</p>
+<hr>
+<p>The HEALING MASS with anointing</p>
+<p>for Advent will take place</p>
+<p>on Tuesday 15th December 2026</p>
+<p>in St Peter’s Church commencing at</p>
+<p>6.00pm.</p>
+<p>There will be confessions, Adoration,</p>
+<p>Rosary with music, Benediction. Holy</p>
+<p>Mass and Adoration of the Blessed</p>
+<p>Sacrament.</p>
+<hr>
+<p>ST FRANCIS PRIMARY</p>
+<p>SCHOOL</p>
+<p>Carol Service in St Paul’s Church</p>
+<p>on Wednesday 16th December at</p>
+<p>1.30pm</p>
+<p>All Welcome.</p>
+<hr>
+<p>BUNSCOIL PRIMARY SCHOOL</p>
+<p>Carol Service in St Paul’s Church</p>
+<p>On Thursday 17th December at 1.30pm</p>
+<p>All Welcome.</p>
+<hr>
+<p>ANAM CARA, the organisation that</p>
+<p>supports bereaved parents, will hold</p>
+<p>its monthly Parent Support Evening</p>
+<p>on Wednesday 16th December 2026</p>
+<p>at 7.30pm in the Armagh City Hotel,</p>
+<p>Friary Road, Armagh.</p>
+<p>This event is free and open to all</p>
+<p>bereaved parents regardless of the</p>
+<p>age your child died, the</p>
+<p>circumstances of their death, or how</p>
+<p>recent their death was. You do not</p>
+<p>need to register in advance.</p>
+<p>We also offer an online support group</p>
+<p>meeting. To find out more call 01</p>
+<p>4045378 / NI <a href="tel:+442895213120" style="color:#1d4ed8;font-weight:600;">028 952 13120</a> or email</p>
+<p><a href="mailto:info@anamcara.ie" target="_blank" rel="noopener noreferrer">info@anamcara.ie</a></p>
+<hr>
+<p>FOREVER OUR CHILDREN</p>
+<p>CHRISTMAS SERVICE</p>
+<p>St Peter’s on Thursday 17th December at</p>
+<p>7:30pm, in partnership with Little Forget</p>
+<p>Me Nots Trust, a baby and child loss</p>
+<p>bereavement support charity based in</p>
+<p>Lurgan.</p>
+<p>The service is open to all families who</p>
+<p>have experienced the loss of a child, at</p>
+<p>any stage of pregnancy or childhood.</p>
+<p>It is an opportunity for families to come</p>
+<p>together, remember their children and</p>
+<p>include them in Christmas.</p>
+<hr>
+<p>EVORA HOSPICE CARE</p>
+<p>presents The Legends Show plus MADS!</p>
+<p>songs from the Musicals followed by</p>
+<p>DISCO in the Woodville Arms</p>
+<p>on Friday 18 December show starts</p>
+<p>8.30pm sharp.</p>
+<p>Tickets £12 on Sale at The Woodville</p>
+<p>Arms:</p>
+<p><a href="tel:+442838324005" style="color:#1d4ed8;font-weight:600;">028 3832 4005</a>.</p>
+<p>‘Merry Christmas’ 23 track CD &amp; Card QR</p>
+<p>Code now on Sale Tel. 07564 990140.</p>
+<p>All proceeds to Evora Hospice Care.</p>
+<p>DATES FOR YOUR DIARY</p>
+<p>TRÓCAIRE - CHRISTMAS GIFTS OF LOVE</p>
+<p>Cards available from the Parish Office from</p>
+<p>Monday 30 November. To Friday 18th</p>
+<p>December</p>
+<p>Soap £5, Chicks</p>
+<p>£10, Menstrual dignity</p>
+<p>£10, Seeds and Tools £10, Solar Lamp</p>
+<p>£15, Emergency Water £20, School</p>
+<p>Lunches £20, School Kit £20, Emergency</p>
+<p>Food £35, Food &amp; Nourishment £40, Goat</p>
+<p>£40, Health Protection £40, Mental Health</p>
+<p>Lifeline £50, New Mother’s Care Kit £50,</p>
+<p>Urgent Financial Aid £60, Honey Bees</p>
+<p>£60, Protection from Climate Change £90,</p>
+<p>Water Systems £90, Women’s</p>
+<p>Empowerment £90, A Just World £90, A</p>
+<p>Safe Home £125, Ox Plough &amp; Farming</p>
+<p>Tools £200, Fix a Well £1,000, Solar</p>
+<p>Panel Water Pump £1,400. Pkts of</p>
+<p>Christmas Cards £5.</p>
+<p>Monday</p>
+<p>21st December - St Paul’s at 7.00pm</p>
+<p>Tuesday</p>
+<p>22nd December - St Peter’s 7.30pm (following Evening Mass)</p>
+<p>Wednesday 23rd December</p>
+<p>- St Anthony’s at 7.00pm</p>
+<p>CHRISTMAS MASSES</p>
+<p>CHRISTMAS EVE MASSES</p>
+<p>Thursday 24th December 2026 at 6.00pm in both St Peter’s and St Paul’s Churches</p>
+<p>CHRISTMAS DAY MASSES</p>
+<p>8.00am and 12 Noon in St Peter’s</p>
+<p>9.00am and 10.30am in St Paul’s</p>
+<p>SATURDAY 26TH DECEMBER 2026 – TO SATURDAY 2ND JANUARY 2027</p>
+<p>St Peter’s Mass at 10.00am and St Paul’s 10.30am</p>
+<p>PLEASE NOTE: During the month of January 2027 there will be NO 8.00am Mass in</p>
+<p>St Peter’s but there will be 10.00am everyday instead.</p>
+<p>Mass on Saturday mornings during January 2027 will be at 10.00am.</p>
+<p>The 7pm Mass on Tuesday evening and Friday evening remains the same.</p>
+<p>PLEASE NOTE:</p>
+<p>ANNIVERSARIES OVER</p>
+<p>CHRISTMAS/NEW YEAR</p>
+<p>Anniversaries and Month’s Mind Notices</p>
+<p>that occur up to Saturday 9th January</p>
+<p>2026 should be left into the Parish Office</p>
+<p>on or before</p>
+<p>WEDNESDAY 16TH DECEMBER AT</p>
+<p>12.00 NOON</p>
+<p>if you wish to have them included in the</p>
+<p>Bulletin over the Christmas/New Year</p>
+<p>holiday.</p>
+<p>Please use the anniversary envelopes at</p>
+<p>the back of the Church.</p>
+<p>CONFESSIONS AND CHRISTMAS</p>
+<p>MASSES IN OUR PARISHES</p>
+<p>2026</p>
+<p>OFFERTORY COLLECTION</p>
+<p>Sunday 6 December 2026</p>
+<p>£2,537.56</p>
+<p>Thank you for your continued generosity</p>
+<p>ST JOHN OF THE CROSS’ ADVENT POEM (EXCERPT) - FEAST: 14 DECEMBER</p>
+<p>‘Now at last the destined ages Their appointed course had run, When rejoicing from His chamber</p>
+<p>Issued forth the Bridegroom Son. He embraced His bride, and held her Lovingly upon His breast,</p>
+<p>And the gracious Mother laid Him In the manger down to rest.’</p>
+<p>‘So the feast of their espousals With solemnity was kept;</p>
+<p>But Almighty God, an Infant, In the manger moaned and wept.</p>
+<p>‘The soul of the one who serves God always swims in joy, always keeps holiday, and is always in the</p>
+<p>mood for singing,’</p>
+<p>St John of the Cross</p>
+<p>KNIGHTS OF ST COLUMBANUS,</p>
+<p>LURGAN, ANNUAL COLLECTION</p>
+<p>The Council of Knights would like to thank</p>
+<p>the Parishioners of St Peter’s and St Paul’s</p>
+<p>Parish for their generosity in supporting their</p>
+<p>annual collection. The amount raised was</p>
+<p>£2,410 and this will be used to support the</p>
+<p>work and ongoing projects in the parishes.</p>
+<p>ST PAULS PARISH CHRISTMAS CARD</p>
+<p>The Parish Christmas card is now available until</p>
+<p>Monday 21st December and can be purchased</p>
+<p>from</p>
+<p>the Parish Office for £3.</p>
+<p>Thanks to parishioner who designed card.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-peter-s-lurgan-shankill" data-parish-name="St Peter&#x27;s Lurgan (Shankill)"><h2 class="ocr-parish-name">St Peter&#x27;s Lurgan (Shankill)</h2></header>
+<p class="page-label">Page 24</p>
+<p>Bulletin</p>
+<p>Fr Colum Murphy, PP</p>
+<p>Fr Colum Wright, CC</p>
+<p>Fr Anthony Moffett, CC</p>
+<p>Fr Kingsley Idoghor, SMMM</p>
+<p>Deacon Kevin Devine</p>
+<p>Deacon Pearse Thornbury</p>
+<p>St Peter’s Parish, Shankill</p>
+<p>13TH DECEMBER – THIRD SUNDAY OF ADVENT – GAUDETE SUNDAY</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>Lily Corey, Clara Street</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>Sunday 13th December</p>
+<p>Rose Toman, Inglewood</p>
+<p>Brendan Flynn, Ennis Green</p>
+<p>Brian White, Allenhill Park</p>
+<p>Sinead McNally, Dublin/Lurgan</p>
+<p>Andria Morgan, Enniskeen</p>
+<p>Annie Corey, O’Neill’s Terrace</p>
+<p>Felix Andrew (Phil) McStay, Wellington Street</p>
+<p>Monday 14th December</p>
+<p>Mary Smyth, Ulster Street</p>
+<p>James King Donnelly Gardens</p>
+<p>Patrick (Pat) McCann, Allenhill Park</p>
+<p>William Lavery, Campbell Walk</p>
+<p>Lily Murphy, Shankill</p>
+<p>Francie Nelson, Wellington Street</p>
+<p>Jerome Doran, Silverwood Drive</p>
+<p>Martin Campbell, Brett Park/Knock Eden</p>
+<p>Margaret McCann, Derrymacash</p>
+<p>Francis McKeown, Church Walk</p>
+<p>Elisa Dillion, New York</p>
+<p>Tuesday 15th December</p>
+<p>Tom McDonald, North Circular Road</p>
+<p>Dermot McGeown, Island View, Kinnego</p>
+<p>Edward Neeson, Stevenson Park</p>
+<p>Brian Griffin, Cheshire Mews/Cherrytree Walk</p>
+<p>Carmel Conlon, Blair Park</p>
+<p>Mason James Marshall, Lurgantarry</p>
+<p>Wednesday 16th December</p>
+<p>Baby Penny McKavanagh, Belvedere Manor</p>
+<p>Eileen Doherty, Antrim Road</p>
+<p>Sheila Lavery, Wellington Street</p>
+<p>Godfrey Martin, New Street</p>
+<p>Rita Mulholland, Silverwood Drive</p>
+<p>Rev Fr Joseph Carter, Stevenson Park</p>
+<p>Thursday 17th December</p>
+<p>Seamus McCorry, Oakleigh Fold/ Edward Street</p>
+<p>Mary Ellen Haughey, Kilmaine Street</p>
+<p>Anne McCarron, Forest Glade</p>
+<p>George Hatchell, Silverwood Drive</p>
+<p>Charlotte McCrory, Kilwilke Road</p>
+<p>Hugh McCorry, Glenavy</p>
+<p>Sr Laurentia Hurley, Assumption Convent,</p>
+<p>Ballynahinch</p>
+<p>Friday 18th December</p>
+<p>Elizabeth Mackle, Shore Road</p>
+<p>Mary McAlernon, Grattan Street</p>
+<p>Jane Shanks, Thornleigh</p>
+<p>Natalie McNally, Silverwood</p>
+<p>Vera McKavanagh, Castor Bay Road</p>
+<p>Mary McLaughlin, Desmond Avenue/Downpatrick</p>
+<p>Patricia McConville, Lake Street</p>
+<p>Saturday 19th December</p>
+<p>Canon Gerard McCrory, Ballynahinch</p>
+<p>Inga Benaityte, Woodville Street</p>
+<p>Felix Quinn, Rampart Street</p>
+<p>Dermot McStay, Kilmore Hill Road</p>
+<p>Nathan Worsford, Oakridge</p>
+<h3 class="b-head">Parochial House</h3>
+<p>and Parish Office - Tel. 3832 3161</p>
+<h4 class="b-sub">E-mail</h4>
+<p><a href="mailto:stpetersparishlurgan@dromorediocese.org" target="_blank" rel="noopener noreferrer">stpetersparishlurgan@dromorediocese.org</a> Website: <a href="https://www.lurganparish.com" target="_blank" rel="noopener noreferrer">www.lurganparish.com</a></p>
+<p>St Paul’s Parish Office 38321289 &amp; Parochial House, 54 Francis Street 38327173</p>
+<p>Safeguarding Children and Adults who require protection.</p>
+<p>Designated person for Dromore Diocese – Mr Stephen Sherry <a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a></p>
+<p>Or email <a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>Parish Safeguarding Representative –Tel. 0756 329 3429</p>
+<p>St Vincent De Paul, Ozanam Centre 3832 5725</p>
+<h3 class="b-head">MASS SCHEDULE</h3>
+<p>Saturday 9.30am, 6pm (Vigil)</p>
+<p>Sunday 8am, &amp;</p>
+<p>12.00 noon</p>
+<p>Monday, Wednesday &amp;</p>
+<p>Thursday 8am</p>
+<p>Tuesday &amp; Friday 8am &amp; 7pm</p>
+<p>ST PAUL’S CHURCH</p>
+<p>Sunday: 9am &amp; 10.30am,</p>
+<p>Monday–Friday: 10am</p>
+<p>Saturday: 10.30 am &amp; 7pm (Vigil)</p>
+<p>OFFERTORY COLLECTION</p>
+<p>6th December -£3414.57</p>
+<p>Plus, Standing Orders £303.60 weekly</p>
+<p>Donations – £15 loose &amp; £45 Mite Box</p>
+<p>Thank you for your continued support and</p>
+<p>generosity.</p>
+<p>We welcome the following children into</p>
+<p>the Christian Community through the</p>
+<p>Sacrament of Baptism</p>
+<p>Móra Jean Thornton, Belvedere Manor</p>
+<p>Ella Louise Toal, Ballynamoney View</p>
+<p>Maddison Follis, Belvedere Manor</p>
+<p>Our prayers and good wishes are</p>
+<p>extended to their families</p>
+<p>All parents wishing to have a child</p>
+<p>baptised in St Peter’s Parish, must</p>
+<p>notify the Parish Office in person.</p>
+<p>One month’s notice is required.</p>
+<p>Baptisms take place on the first, third &amp;</p>
+<p>Fifth Sunday of each month</p>
+<h3 class="b-head">SACRAMENT OF RECONCILIATION</h3>
+<p>Friday 6.00pm - 6.45pm</p>
+<p>CHRISTMAS CONFESSIONS</p>
+<p>St Paul’s Monday 21st Dec 7pm</p>
+<p>St Peter’s Tuesday 22nd after 7pm Mass</p>
+<p>St Anthony’s Wednesday 23rd 7pm</p>
+<p>St Peter’s Parish now accepts</p>
+<p>ONLINE DONATIONS</p>
+<p>Just scan the QR code with your</p>
+<p>phone camera to donate.</p>
+<p>Or visit</p>
+<p>peters-parish-lurgan.</p>
+<p>Scan the QR code. Enter your</p>
+<p>amount. Input your card details.</p>
+<p>Please do not forget to Gift Aid</p>
+<p>ST PETER’S CAROL SERVICE</p>
+<p>Sunday 20th December at 7.00pm</p>
+<p>The Choirs and Musicians of</p>
+<p>St Peter’s invite you to join them for</p>
+<p>our annual Carol Service.</p>
+<p>Let us join together as a community</p>
+<p>in St Peter’s as we prepare for</p>
+<p>Christmas.</p>
+<p>1. Could everyone attending please</p>
+<p>bring 1-2 items of non-perishable</p>
+<p>food. This will be presented to</p>
+<p>St Vincent De Paul during the Carol</p>
+<p>Service, so we can continue the</p>
+<p>Christmas message of giving and</p>
+<p>sharing with others in 2027.</p>
+<p>2. Everyone is invited to the church</p>
+<p>hall after the Carol Service to enjoy</p>
+<p>tea/coffee and some mince pies and</p>
+<p>shortbread.</p>
+<p>THE SVP ANNUAL CHRISTMAS</p>
+<p>APPEAL</p>
+<p>the Annual Appeal Collection will take</p>
+<p>place this weekend.</p>
+<p>Gaudete Sunday is a beacon of</p>
+<p>hope, a call to lift spirits and</p>
+<p>anticipate the joy of Christ’s birth as</p>
+<p>the Advent journey nears its end.</p>
+<p>It is a time to think about what it</p>
+<p>means to ‘rejoice in the Lord’.</p>
+<p>Thank you Parishioners</p>
+<p>The Knights of St Columbanus</p>
+<p>would like to thank their fellow</p>
+<p>parishioners in St Peter’s &amp;</p>
+<p>St Paul’s for their recent</p>
+<p>generosity at the Annual Church</p>
+<p>Gate Collection. £2410.00 was</p>
+<p>raised. This total will benefit</p>
+<p>ongoing local projects.</p>
+<p>Thank you.</p>
+<p>Evora Hospice Care presents</p>
+<p>The Legends Show plus MADS!</p>
+<p>Songs from the Musicals</p>
+<p>followed by disco in the</p>
+<p>Woodville Arms on Friday 18</p>
+<p>December at 8.30pm sharp.</p>
+<p>Tickets £12 on Sale at</p>
+<p>The Woodville <a href="tel:+442838324005" style="color:#1d4ed8;font-weight:600;">028 3832 4005</a>.</p>
+<p>‘Merry Christmas’ 23 track CD &amp;</p>
+<p>Card QR Code now on sale Tel.</p>
+<p>07564 990140. All proceeds to</p>
+<p>Evora Hospice Care.</p>
+<p>THE ULTIMATE 80’S REUNION</p>
+<p>Woodville Arms</p>
+<p>Sunday 27th December 8.30</p>
+<p>Featuring 80’s disco with DJ</p>
+<p>Corso &amp; The Band Hush, plus</p>
+<p>special guests.</p>
+<p>Proceeds in aid of</p>
+<p>MACMILLAN &amp; EVORA HOSPICE</p>
+<p>Min donation £10. 18+</p>
+<p>Everyone welcome</p>
+<p>ANNIVERSARIES OVER</p>
+<p>CHRISTMAS/NEW YEAR</p>
+<p>Anniversaries and Month’s Mind</p>
+<p>Notices that occur up to</p>
+<p>Saturday 3rd January 2027</p>
+<p>should be left into the Parish</p>
+<p>Office on or before Tuesday 22nd</p>
+<p>December 12.00 noon if they</p>
+<p>are to be included in the Bulletin</p>
+<p>over the Christmas/New Year</p>
+<p>holiday.</p>
+<p>Please use the anniversary</p>
+<p>envelopes at the back of the</p>
+<p>Church.</p>
+<p>EASTER TOUR TO ENNIS</p>
+<p>Dept Monday 29th March</p>
+<p>4nts Dinner B&amp;Bin the beautiful</p>
+<p>OLD GROUND HOTEL</p>
+<p>2nts Entertainment</p>
+<p>Local day tours. £539pp</p>
+<p>(single supp £50) contact</p>
+<p>Noel <a href="tel:+3537955475650" style="color:#1d4ed8;font-weight:600;">079 5547 5650</a></p>
+<p>or Gerard 3832 4741</p>
+<p>Heavenly Father, heal my heart</p>
+<p>during this season of Advent.</p>
+<p>Help me to love more fully. To</p>
+<p>forgive more generously. To wait</p>
+<p>more patiently for Christmas,</p>
+<p>embracing each day and hour</p>
+<p>knowing the joy that awaits.</p>
+<p>In Your name I pray. Amen</p>
+<p>Forever Our Children Christmas</p>
+<p>Service</p>
+<p>St Peter’s on Thursday 17th December</p>
+<p>at 7:30pm, in partnership with Little</p>
+<p>Forget Me Nots Trust, a baby and child</p>
+<p>loss bereavement support charity</p>
+<p>based in Lurgan.</p>
+<p>The service is open to all families who</p>
+<p>have experienced the loss of a child, at</p>
+<p>any stage of pregnancy or childhood.</p>
+<p>It is an opportunity for families to</p>
+<p>come together, remember their</p>
+<p>children and include them in</p>
+<p>Christmas.</p>
+<p>CHRISTMAS MASSES</p>
+<p>St. Peter’s:</p>
+<p>Vigil (Christmas Eve) 6:00pm</p>
+<p>Christmas Day 8:00am &amp; 12:00 noon</p>
+<p>St. Paul’s:</p>
+<p>Vigil (Christmas Eve) 6:00pm</p>
+<p>Christmas Day 9:00am, 10:30am</p>
+<p>St. Stephen’s Day</p>
+<p>St. Peter’s 10.00am</p>
+<p>St. Paul’s 10:30am</p>
+<p>Masses from 28th December to 2nd Jan</p>
+<p>St. Peter’s 10.00am</p>
+<p>St. Paul’s 10:30am</p>
+<p>In January the 8am weekday &amp;</p>
+<p>Saturday 9.30am Mass will change to</p>
+<p>10am.</p>
+<p>TRÓCAIRE CHRISTMAS GIFTS</p>
+<p>OF LOVE</p>
+<p>On sale until Fri 18th Dec only</p>
+<p>Soap £5, Chicks £10, Menstrual</p>
+<p>dignity £10, Seeds and Tools</p>
+<p>£10, Solar Lamp £15,</p>
+<p>Emergency Water £20, School</p>
+<p>Lunches £20, School Kit</p>
+<p>£20, Emergency Food £35, Food</p>
+<p>&amp; Nourishment £40, Goat £40,</p>
+<p>Health Protection £40, Mental</p>
+<p>Health Lifeline £50, New</p>
+<p>Mother’s Care Kit £50, Urgent</p>
+<p>Financial Aid £60, Honeybees</p>
+<p>£60, Protection from Climate</p>
+<p>Change £90, Water Systems</p>
+<p>£90, Women’s Empowerment</p>
+<p>£90, A Just World £90, A Safe</p>
+<p>Home £125, Christmas Cards £5</p>
+<p>for pack of 12</p>
+<p>Anam Cara, the organisation that</p>
+<p>supports bereaved parents, will hold</p>
+<p>its monthly Parent Support Evening</p>
+<p>on Wednesday 16th December 2026</p>
+<p>at 7.30pm in the Armagh City Hotel,</p>
+<p>Friary Rd, Armagh.</p>
+<p>This event is free and open to all</p>
+<p>bereaved parents regardless of the</p>
+<p>age your child died, the</p>
+<p>circumstances of their death, or how</p>
+<p>recent their death was. You do not</p>
+<p>need to register in advance.</p>
+<p>DOWN&#x27;S &amp; PROUD CHRISTMAS</p>
+<p>SINGING SHOWCASE</p>
+<p>The children from Down&#x27;s &amp; Proud</p>
+<p>would like to invite you all to their</p>
+<p>Christmas Singing Showcase in</p>
+<p>St. Peter&#x27;s Church, Sunday 20th</p>
+<p>December at 3.00pm.</p>
+<p>Refreshments will be served</p>
+<p>afterward in the adjoining Parish</p>
+<p>Hall. All are very welcome.</p>
+<p>MONTH’S MIND</p>
+<p>Tuesday 15th December</p>
+<p>Conor Lamph, Foxleigh Wood</p>
+<p>Clare Mulholland, Grattan Street</p>
+<p>Friday 18th December</p>
+<p>Marie McCavigan, Tarry Drive</p></div>
+    <p class="note-box">Made automatically from the newsletter PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

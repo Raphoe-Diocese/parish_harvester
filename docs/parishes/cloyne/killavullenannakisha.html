@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/St_Colman%27s_Cathedral%2C_Cobh.jpg/1280px-St_Colman%27s_Cathedral%2C_Cobh.jpg');background-position:center 20%;">
+      <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne newsletters</a>
       <p class="diocese-label">CLOYNE</p>
       <h1>Killavullen &amp; Annakisha Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Killavullen &amp; Annakisha.</p>
       
-      <p class="meta">Bulletin for Killavullen &amp; Annakisha. Part of the Cloyne Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="killavullenannakisha.pdf" download="killavullenannakisha.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Killavullen &amp; Annakisha. Also in the Cloyne Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="killavullenannakisha.pdf" download="killavullenannakisha.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="killavullenannakisha.pdf" title="Killavullen &amp; Annakisha bulletin PDF"></iframe>
@@ -986,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1015,65 +1052,122 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-killavullen-annakisha" data-parish-name="Killavullen &amp; Annakisha"><h2 class="ocr-parish-name">Killavullen &amp; Annakisha</h2></header>
 <p class="page-label">Page 1</p>
+<p>Fr. Gerard Condon PP. Tel.: <a href="tel:+3532246578" style="color:#1d4ed8;font-weight:600;">022-46578</a>;</p>
 <h4 class="b-sub">Email</h4>
-<p><a href="mailto:parishofkillavullen@gmail.com" target="_blank" rel="noopener noreferrer">parishofkillavullen@gmail.com</a> Please take this bulletin home Second Sunday of Advent: The Good News announced First Reading: The prophet Isaiah announces a new covenant (agreement) between God and humanity: it is joyful proclamation of God’s love for all creation.</p>
-<p>Past failings are left behind. Responsorial Psalm 84: Justice and Peace are signs of God’s presence.</p>
-<p>Second Reading: St Peter speaks about the end-times and the “Day of the Lord”: be it the end of our own mortal life or the end of created time.</p>
-<p>Gospel: John the Baptist believed in the coming Messiah whom he identified as Jesus of Nazareth: His arrival was the Good News awaited by Israel.</p>
-<p>John shows enormous respect for Jesus. The Sacrament of Reconciliation is celebrated at 6.30pm on Saturday in the Reconciliation Room at Killavullen or any time requested.</p>
-<p>This weekend at the Vigil Mass we wish Sr Lois Greene well for her return to Canada.</p>
-<p>A Children’s Liturgy of the Word will take place at the 7.00pm and 10.00am Mass next weekend.</p>
-<p>Families are invited to bring the figure of the baby Jesus from your home nativity scene for the Bambinelli Blessing.</p>
-<p>Mass-times this Week Monday - Vigil Feast of Immaculate Conception: Annakisha 7.00pm Tuesday, December 8 Immaculate Conception: Killavullen 10.00am Wednesday Killavullen 9.00am No public Mass on Thursday &amp; Friday Saturday: 3rd Sunday of Advent (Vigil) Killavullen 7.00pm Sunday Annakisha 10.00am Killavullen 11.30am</p>
+<p><a href="mailto:parishofkillavullen@gmail.com" target="_blank" rel="noopener noreferrer">parishofkillavullen@gmail.com</a></p>
+<p>Please take this bulletin home</p>
+<p>Third Sunday of Advent: Gaudete Sunday</p>
+<p>First Reading: Isaiah’s prediction of who the Messiah would be was</p>
+<p>written 700 years before Christ. Jesus would identify himself with this</p>
+<p>description at the synagogue in Nazareth (see Luke chapter 4)</p>
+<p>Responsorial Canticle: From the Magnificat of Mary (Luke 1).</p>
+<p>Second Reading: Fidelity to God is a source of true happiness and helps</p>
+<p>to bring about wholeness of body, mind and spirit.</p>
+<p>Gospel: John the Baptist prepared a way for the Lord. All that we do</p>
+<p>should in some way be directed to God, rather than our own self-</p>
+<p>importance.</p>
+<p>The Sacrament of Reconciliation is celebrated at 6.30pm on Saturday in</p>
+<p>the Reconciliation Room at Killavullen or any time requested.</p>
+<p>A Children’s Liturgy of the Word will take place at the 7.00pm and</p>
+<p>10.00am Mass this weekend. Families are invited to bring the figure of the</p>
+<p>baby Jesus from your home nativity scene to the table at the front of the</p>
+<p>Church for the Bambinelli Blessing.</p>
+<p>Mass-times this Week</p>
+<p>Monday to Thursday:</p>
+<p>Killavullen</p>
+<p>9.00am</p>
+<p>No Mass on Friday</p>
+<p>Saturday: 4th Sunday of Advent (Vigil)</p>
+<p>Killavullen</p>
+<p>7.00pm</p>
+<p>Sunday</p>
+<p>Annakisha</p>
+<p>10.00am</p>
+<p>Killavullen</p>
+<p>11.30am</p>
 <h3 class="b-head">Requiescant in Pace</h3>
-<p>Anniversaries: Kathleen O’Sullivan (1st Anniversary; Carrig Park); Mary Daly; Dan Daly (Kilcanway); Kitty O’Callaghan (Ballingurrane); Paddy Lankford (Killavullen); Deceased of Killavullen GAA.</p>
+<p>Anniversaries: Peter Rafferty (Commane); Margaret</p>
+<p>Lane (Ballinlough and Castlekevin); Michael Kenneally (Slumber Hill);</p>
+<p>Christy Bouchier (Rahan).</p>
 <h3 class="b-head">Recent Deaths</h3>
-<p>Michael Murphy (Highland View); John Scuffins (Mallow/ Dublin) Last Weekend’s Donations: Annakisha Killavullen Weekly Offering €250 €540 The Recessional collection today will be the monthly collection for Diocesan Purposes.</p>
-<p>Next weekend the annual collection for the local conference of the Saint Vincent de Paul Society will take place as a recessional collection.</p>
-<p>Advent Lectio Divina: will take place in the Parish Office on this Wednesday December 9, from 7.00-8.00pm, and on December 16 … to help us prepare spiritually for Christmas.</p>
-<p>Using a resource from the Diocese of Kildare and Leighlin the meeting will pray with the Gospel passage for next Sunday and include time for silent meditation and spoken prayer.</p>
-<p>All are welcome. Parish Registration: Registered households will receive boxes of mini- envelopes for 2027 during mid to late December.</p>
-<p>New registrations are most welcome. There is a Registration Form at church doorways.</p>
-<hr>
-<p>At the Angelus in St Peter’s Square last Sunday (Nov. 29), Pope Leo reflected on Advent as a time for a new awakening to God’s presence.</p>
-<p>Even though many people, especially young people, lie awake in bed during sleepless nights, the Gospel invitation calls us to a different sort of wakening. “It refers to a time of stillness in which, with external voices and noises silenced,” he said, “we make room for the deepest and most important questions and sharpen the hearing of our hearts to listen, in response, to the voice of God.” This listening with our inner ear is the true meaning of preparing for Christmas.</p>
-<p>Pope Leo noted that it takes practice and patience to grasp the mystery of the Son of God’s coming among us.</p>
-<p>The Lord does not shout but rather knocks, “tirelessly whispering words of truth and love to us.”“To stay awake means training ourselves to hear His voice and welcome His presence,” he said. “We can all do this through prayer, participation in the Eucharist, Confession, listening to the word of God, and works of charity.” Advent offers Catholics a precious opportunity to return to these practices, said the Pope, inviting everyone to reflect on the deeper meaning of what is happening in our lives so that we may discover the Lord in daily events.</p>
-<p>Bon Mot: Growing old is inevitable; growing up is optional.</p>
-<p>Ocome, Ocome, Emmanuel And ransom captive Israel that mourns in lonely exile here Until the Son of God appear Rejoice!</p>
-<p>Rejoice! Emmanuel shall come to thee, O Israel.</p>
-<p>Ocome, Thou Key of David, come, And open wide our heavenly home; Make safe the way that leads on high, And close the path to misery.</p>
-<p>Rejoice! Rejoice! Emmanuel shall come to thee, O Israel.</p>
+<p>Nora May Forde (Tourmore); Most Rev. John Magee (Bishop</p>
+<p>of Cloyne from 1987-2010)</p>
+<p>Last Weekend’s Donations:</p>
+<p>Annakisha</p>
+<p>Killavullen</p>
+<p>Weekly Offering</p>
+<p>€190</p>
+<p>€415</p>
+<p>Diocesan Purposes</p>
+<p>combined</p>
+<p>€185</p>
+<p>Bon Mot: The person who never made a mistake never made anything.</p>
+<p>The Recessional collection today will be the monthly collection for the</p>
+<p>Parish Building Fund. This month the fund is dedicated to the repairs to the</p>
+<p>ceiling at Annakisha Church which was recently completed</p>
+<p>The annual collection for the local conference of the Saint Vincent de Paul</p>
+<p>Society will take place as a recessional collection next weekend.</p>
+<p>Church Cleaning: A group effort will take place next Friday, December 18</p>
+<p>beginning at 7.30pm in Annakisha Church.</p>
+<p>Advent Lectio Divina: will take place in the Parish Office on this</p>
+<p>Wednesday December 16, from 7.00-8.00pm, to help us prepare spiritually</p>
+<p>for Christmas. Using a resource from the Diocese of Kildare and Leighlin the</p>
+<p>meeting will pray with the Gospel passage for next Sunday and include time</p>
+<p>for silent meditation and spoken prayer. All are welcome.</p>
+<p>The Parish Choir and Pastoral Council will host an Advent Service of</p>
+<p>Prayer and Song on December 21 at 7.30pm. If you would like to help with</p>
+<p>the refreshments (mince pies, especially) please contact a member of the</p>
+<p>Pastoral Council. Parish Registration: Registered households will receive</p>
+<p>boxes of mini-envelopes for 2027 later this month. New registrations are most</p>
+<p>welcome. There is a Registration Form at church doorways.</p>
+<p>Killavullen Community Council: The annual pre-Christmas Senior Citizens</p>
+<p>Party will take place this Sunday beginning at 3.00pm at the Arches, Mallow.</p>
+<p>Our thanks to the Community Council for organizing this highlight in the</p>
+<p>social calendar. The next community café will be on Tuesday, December 15</p>
+<p>from 10.30-12.30pm. All are welcome</p>
+<p>Carrigtwohill Parish Pilgrimage to Fatima – September 2-9, 2027:</p>
+<p>Spiritual Director-Fr. Pat Winkle PP (Carrigtwohill). Enquires to Fr. Winkle</p>
+<p><a href="tel:+353214882439" style="color:#1d4ed8;font-weight:600;">021 4882439</a> or JWT at 01-2410800.</p>
+<p>“How can we arouse ourselves from the slumber of mediocrity? With the</p>
+<p>vigilance of prayer. When we pray we light a candle in the darkness. Prayer</p>
+<p>allows God to be close to us; it frees us from our solitude and gives us hope.</p>
+<p>Praying to God – that is what it means to be watchful.” Pope Francis.</p>
+<p>Ocome, Ocome, Emmanuel</p>
+<p>And ransom captive Israel</p>
+<p>that mourns in lonely exile here</p>
+<p>Until the Son of God appear</p>
+<p>Rejoice! Rejoice! Emmanuel shall</p>
+<p>come to thee, O Israel.</p>
+<p>Ocome, Thou Key of David, come,</p>
+<p>And open wide our heavenly home;</p>
+<p>Make safe the way that leads on high,</p>
+<p>And close the path to misery. Rejoice!</p>
+<p>Rejoice! Emmanuel shall come to thee,</p>
+<p>O Israel.</p>
 <p>Parish of Killavullen and Annakisha</p>
-<p>Second Week of Advent (December 6-12, 2026) 26.48</p>
-<p>Killavullen &amp; Annakisha <a href="https://www.killavullenparish.ie/" target="_blank" rel="noopener noreferrer">https://www.killavullenparish.ie/</a></p>
+<p>Fourth Week of Advent (December 6-12, 2026) 26.49</p>
+<p>Killavullen &amp; Annakisha</p>
 <hr>
 <p class="page-label">Page 2</p>
+<p>Fr. Gerard Condon PP. Tel.: <a href="tel:+3532246578" style="color:#1d4ed8;font-weight:600;">022-46578</a>;</p>
 <h4 class="b-sub">Email</h4>
-<p><a href="mailto:parishofkillavullen@gmail.com" target="_blank" rel="noopener noreferrer">parishofkillavullen@gmail.com</a> Please take this bulletin home Killavullen Community Council: The next community café will be on Tuesday, December 15 from 10.30-12.30pm. All are welcome. “How can we arouse ourselves from the slumber of mediocrity?</p>
-<p>With the vigilance of prayer. When we pray we light a candle in the darkness.</p>
-<p>Prayer allows God to be close to us; it frees us from our solitude and gives us hope.</p>
-<p>Praying to God – that is what it means to be watchful.” Pope Francis The Way.ie is a the digital platform set up by the Irish Bishops Conference dedicated to sharing the&#x27;Good News&#x27; and the witness of the Catholic Church in Ireland.</p>
-<p>It is intended to help people discover the faith, live the faith and pass on the faith.</p>
-<p>Use this QR code to access the site.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p><a href="mailto:parishofkillavullen@gmail.com" target="_blank" rel="noopener noreferrer">parishofkillavullen@gmail.com</a></p>
+<p>Please take this bulletin home</p>
+<p>The Way.ie is a the digital platform set up by the Irish Bishops</p>
+<p>Conference dedicated to sharing the&#x27;Good News&#x27; and the</p>
+<p>witness of the Catholic Church in Ireland. It is intended to help</p>
+<p>people discover the faith, live the faith and pass on the faith. Use</p>
+<p>this QR code to access the site.</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLOYNE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballyhea"><a class="parish-link" href="ballyhea.html" target="_blank" rel="noopener noreferrer">Ballyhea</a></li><li class="parish-item" data-name="carrigtwohill"><a class="parish-link" href="carrigtwohill.html" target="_blank" rel="noopener noreferrer">Carrigtwohill</a></li><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="cloyne"><a class="parish-link" href="cloyneparish.html" target="_blank" rel="noopener noreferrer">Cloyne</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="midleton"><a class="parish-link" href="midleton.html" target="_blank" rel="noopener noreferrer">Midleton</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1624,6 +1718,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Colman&#x27;s Cathedral, Cobh — Photo: DeFacto / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Fermoy Bulletin — 06/12/2026</title>
+  <title>Fermoy Bulletin — 13/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/St_Colman%27s_Cathedral%2C_Cobh.jpg/1280px-St_Colman%27s_Cathedral%2C_Cobh.jpg');background-position:center 20%;">
+      <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne newsletters</a>
       <p class="diocese-label">CLOYNE</p>
       <h1>Fermoy Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Fermoy.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Fermoy — 06/12/2026. Part of the Cloyne Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="fermoy.pdf" download="fermoy.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Fermoy — 13/12/2026. Also in the Cloyne Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="fermoy.pdf" download="fermoy.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="fermoy.pdf" title="Fermoy bulletin PDF"></iframe>
@@ -986,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1013,66 +1050,91 @@
         </div>
         <a class="ocr-open-text" href="fermoy-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-fermoy" data-parish-name="Fermoy"><h2 class="ocr-parish-name">Fermoy</h2><p class="ocr-parish-date">06/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-fermoy" data-parish-name="Fermoy"><h2 class="ocr-parish-name">Fermoy</h2><p class="ocr-parish-date">13/12/2026</p></header>
 <p class="page-label">Page 1</p>
-<p>Fermoy Parish Newsletter – 5th &amp; 6th Dec 2026</p>
-<p>Second Sunday of Advent</p>
-<p>Collections for Weekend 28th- 29th Nov 2026 Door: € 2170 - Parish Administration: € 2367 Fermoy Parish Office - Tel <a href="tel:+3532530856" style="color:#1d4ed8;font-weight:600;">025 30856</a> – email <a href="mailto:info@fermoyparish.ie" target="_blank" rel="noopener noreferrer">info@fermoyparish.ie</a> Office hours: Monday to</p>
-<p>Thursday 9.30am to 12.30pm. Friday Closes at 12noon Priest on Sick Call Duty:</p>
+<p>Fermoy Parish Newsletter – 12th &amp; 13th Dec 2026</p>
+<p>Third Sunday of Advent</p>
+<p>Collections for Weekend 5th &amp; 6th Dec 2026</p>
+<p>Door: €2175.00 - Diocesan Purposes: €2185.00 - Holy Day: €670.00</p>
+<p>Fermoy Parish Office - Tel <a href="tel:+3532530856" style="color:#1d4ed8;font-weight:600;">025 30856</a> – email <a href="mailto:info@fermoyparish.ie" target="_blank" rel="noopener noreferrer">info@fermoyparish.ie</a></p>
+<p>Office hours: Tuesday to Thursday 9.30am to 12.30pm. Friday Closes at 12noon</p>
+<p>The Office is closed on Monday the 13th of December</p>
+<p>Priest on Sick Call Duty:</p>
 <h4 class="b-sub">Telephone</h4>
 <p><a href="tel:+353872552276" style="color:#1d4ed8;font-weight:600;">087 2552276</a></p>
-<p>Offertory Collection: Diocesan Purposes Live Crib at St. Patrick’s Church Fermoy:</p>
-<p>Friday 18th Dec- Live Crib, from 4-8pm. Come experience the wonders of Christmas at the Live Crib.</p>
-<p>You are invited to see the Holy Family, visit the Wise Men and shepherds, watch a short video, see live animals, stop into the church for Adoration, light a candle, go to confession, and of course warm up with a cup of free hot chocolate!</p>
-<p>Don’t miss out! Fermoy Parish Envelope System: The Boxes for 2027 are available for collection from the Parish Office, thank you to everyone that has collected them so far.</p>
-<p>We are giving them out at the back of the church at all masses this weekend, we also have forms for anyone interested in joining.</p>
-<p>Please let the parish office know if you cannot call or collect and we will make other arrangements.</p>
-<p>Thank you. Youth 2000 Prayer Group for young adults 16 to 35. Second and Fourth Friday of each month at 8pm. Venue: Adoration Chapel behind St Patrick’s Church, Fermoy.</p>
-<p>New members welcome. Telephone No <a href="tel:+353869972539" style="color:#1d4ed8;font-weight:600;">086 9972539</a> . Help Mary’s Meals Feed A Child This Christmas: Mary’s Meals provides life- changing school meals to more than 3 million children living in some of the world’s poorest communities.</p>
-<p>The promise of a good meal brings hungry children into the classroom, where they can gain an education and better opportunities for the future.</p>
-<p>It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
-<p>We are delighted to share that each donation will have double the impact with our Double the Love campaign.</p>
-<p>Thanks to the generosity of the Tom Cunningham Trust, donations will be doubled until 11th January 2027 or until the matched funding pot has reached its limit.</p>
-<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every donation is greatly appreciated.</p>
-<p>Thank you. A Stroke in Time - Recovery, Resilience and Finding My Voice Again: A book by Martin Quinn about his experience of stroke.</p>
-<p>The book will be officially launched on Saturday, December 12th at 2:30pm at the Tipperary Excel Centre, Tipperary Town, by Dr. Tim Cassidy, Consultant in Stroke and Elderly Medicine at St. Vincent&#x27;s University Hospital, Dublin, and Chairperson of the Irish National Audit of Stroke Governance Committee.</p>
-<p>All are welcome to attend the launch. The Divine Mercy Prayer Group; Will meet on</p>
-<p>Wednesday 9th of December in the Adoration Chapel 7.30pm to 8.30pm. All are very welcome.</p>
-<p>Advent Retreat: All are welcome to Advent Retreat on Sunday, December 13th at St. Patrick&#x27;s Church, from 12 - 4 pm. This retreat is a preparation for Christmas and will include a light lunch, talk, testimony, Adoration of the Blessed Sacrament, and confession.</p>
-<p>The sisters are available to mind children if any parents wish to attend the retreat.</p>
-<p>Hope to see you there! Lough Derg Online Shop: Poster of Lough Derg Christmas Candles, Cards and sales items is on church noticeboard.</p>
-<p>The Lough Derg Christmas Mass Bouquet Card is an ideal gift for family and friends.</p>
-<p>Mgr Joe will offer the 10:30am Mass on Christmas Morning for the intentions of all who gave and received a Lough Derg Christmas Mass Bouquet.</p>
-<p>The Mass will be live streamed on <a href="https://www.churchservices.tv/pettigo" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/pettigo</a>.</p>
-<p>Anniversary List: Jean Higgins, Anniv. Redmond Street; Pat Barry, Anniv, Strawhall; Donnie Mackessy, Anniv, Castlelyons; Pat &amp; Ann Howard, Anniv, Corrin View; Tom Burke, 1st Anniv, Castlehyde; Liam O Flynn, Anniv, Duntaheen Road; Frances Fox, Anniv, Clancy Street; Liam O&#x27;Flynn, Duntaheen Rd; Dan O&#x27;Donovan, 20th Anniv, Redmond St; Ann Costello (nee O&#x27;Regan), Fermoy &amp; New York; Thomas &amp; Mary O&#x27;Brien, Chapel Hill; Sean Ryan, Ballinahoun; Con Fitzgerald, Wolfe Tone Park;</p>
+<p>Offertory Collection:</p>
+<p>Restoration Fund</p>
+<p>Live Crib at St. Patrick’s Church Fermoy: On Friday 18th Dec- Live Crib, from 4-</p>
+<p>8pm. Come experience the wonders of Christmas at the Live Crib. You are invited</p>
+<p>to see the Holy Family, visit the Wise Men and shepherds, watch a short video,</p>
+<p>see live animals, stop into the church for Adoration, light a candle, go to</p>
+<p>confession, &amp; of course warm up with a cup of free hot chocolate! Don’t miss out!</p>
+<p>St Joseph’s Young Priests Society: The collection next weekend will be to</p>
+<p>support the St Joseph’s Young Priests Society. Please note that this is not on the</p>
+<p>envelope system. Thank you for your support.</p>
+<p>Youth 2000 Prayer Group for young adults 16 to 35. Second and Fourth Friday</p>
+<p>of each month at 8pm. Venue: Adoration Chapel behind St Patrick’s Church,</p>
+<p>Fermoy. New members welcome. Telephone No <a href="tel:+353869972539" style="color:#1d4ed8;font-weight:600;">086 9972539</a>.</p>
+<p>Trocaire: A huge thank you to all who donated to Trocaire last weekend. A total of</p>
+<p>€1,900.50 was collected and will go towards changing the lives of the poorest of</p>
+<p>the poor in our world. For more information on Trocaire&#x27;s work around the world</p>
+<p>please visit <a href="https://www.trocaire.org" target="_blank" rel="noopener noreferrer">www.trocaire.org</a></p>
+<p>Fermoy Active Retirement: Christmas party will be held on Wednesday 16th of</p>
+<p>December at 2.30pm in Fermoy Community Youth Centre. Don’t forget your party</p>
+<p>hats &amp; dancing shows. Musical entertainment with Willie Collins. Lots of festive</p>
+<p>food. All members most welcome.</p>
+<p>Fermoy Parish Envelope System: The Boxes for 2027 are available for</p>
+<p>collection from the Parish Office, thank you to everyone that has collected them</p>
+<p>so far. Please let the parish office know if you cannot call or collect and we will</p>
+<p>make other arrangements. Thank you.</p>
+<p>Rathcarrig Improvement Group: The committee and residents of the Rathcarrig</p>
+<p>Estate Fermoy would like to thank everyone who supported their recent Annual</p>
+<p>Bingo night on the 3rd of December which raised €1005.00. The members of the</p>
+<p>Rathcarrig Improvement Group would like to wish all the residents and our</p>
+<p>supports &amp; sponsors a very peaceful Christmas &amp; a happy and healthy new year.</p>
+<p>Anniversary List:</p>
+<p>Tim Guinee, 2nd. Cork Road;</p>
+<p>John Riordan, Rathcormac;</p>
+<p>Jerry O Sullivan, St Marys Tce;</p>
+<p>Denis Fenton, Sheepwalk East;</p>
+<p>Pat Barry, Strawhall;</p>
+<p>Dan &amp; Margaret O&#x27;Donovan, Redmond St;</p>
+<p>Molly Gallagher, St Bernard’s Place;</p>
+<p>Michael (Mick) Slattery, Isleclash;</p>
+<p>Pat &amp; Ann Howard, Corrin View;</p>
+<p>Bridget O&#x27;Flynn, 31st Anniv. Knockanard;</p>
+<p>Cecilia Peris, Anniv, India;</p>
+<p>Kevin O&#x27;Mahony, Ballyhindon;</p>
+<p>Joan Hogan, Barry&#x27;s Boreen;</p>
+<p>Tim Shanahan, Clancy Street;</p>
+<p>Bill Tobin, Conna;</p>
+<p>Brendan O&#x27;Callaghan, Pike Road;</p>
+<p>Denis Mulcahy, Glanworth &amp; deceased family members;</p>
+<p>Marie Kelly, Chapel Hill Fermoy, her brother Sean Kiely, Hayes, Middlesex, &amp; sister</p>
+<p>Nell Lomasney, Worcestershire. (All Siblings who grew in Grange, Fermoy);</p>
 <h3 class="b-head">Recent Deaths</h3>
-<p>Michael Murphy, Gurrane, Fermoy; Donagh Cronin, Oliver Plunkett Hill; Catherina Gerrihy, Doolin, Co. Clare, sister of Patsy Murphy &amp; Maura Roche; Anne Hartnett (nee Murphy), Charleville &amp; Templenoe, Ballyhooly.</p>
-<p>Sister of Pat Murphy, North Cregg; Rocks &amp; Rosaries.</p>
-<p>My path to peace in Medjugorje: &quot; by Fr Brian Boyle.</p>
-<p>All proceeds from the sale of this book (€15 per copy) will go to St Patrick&#x27;s Church Fermoy restoration fund.</p>
-<p>The book is available for sale from the parish office and online at <a href="https://www.fermoyparish.ie" target="_blank" rel="noopener noreferrer">www.fermoyparish.ie</a>.</p>
+<p>Patrick (Bosco) Roche, Woodlawn, Pike Road</p>
+<p>Bishop John Magee St Patricks Missionary, Kiltegan, Wicklow/Newry, Down/Cork</p>
+<p>Rocks &amp; Rosaries. My path to peace in Medjugorje: by Fr Brian Boyle. All</p>
+<p>proceeds from the sale of this book (€15 per copy) will go to St Patrick&#x27;s Church</p>
+<p>Fermoy restoration fund. The book is available for sale from the parish office and</p>
+<p>online at <a href="https://www.fermoyparish.ie" target="_blank" rel="noopener noreferrer">www.fermoyparish.ie</a>. &amp; now Shinnick Spar &amp; Birmingham’s, Patrick St.</p>
 <p>Fermoy</p>
 <h4 class="b-sub">Parish Newsletter</h4>
-<p>Please submit all items to be included in the newsletter by 12 noon Wednesday to the parish office.</p>
-<p>Thank you. Fermoy <a href="https://www.fermoyparish.ie/" target="_blank" rel="noopener noreferrer">https://www.fermoyparish.ie/</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>Please submit all items to be included in the</p>
+<p>newsletter by 12 noon Wednesday to the parish office. Thank you.</p>
+<p>Items to be on over the Christmas Season to be in by Monday 21st Dec.</p>
+<p>Fermoy</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLOYNE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballyhea"><a class="parish-link" href="ballyhea.html" target="_blank" rel="noopener noreferrer">Ballyhea</a></li><li class="parish-item" data-name="carrigtwohill"><a class="parish-link" href="carrigtwohill.html" target="_blank" rel="noopener noreferrer">Carrigtwohill</a></li><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="cloyne"><a class="parish-link" href="cloyneparish.html" target="_blank" rel="noopener noreferrer">Cloyne</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="midleton"><a class="parish-link" href="midleton.html" target="_blank" rel="noopener noreferrer">Midleton</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1623,6 +1685,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Colman&#x27;s Cathedral, Cobh — Photo: DeFacto / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -663,9 +707,21 @@
     }
     #ocr-panel strong { color: #0f2b5b; }
     #ocr-panel a {
-      color: #1a6b6b;
-      font-weight: 600;
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
       overflow-wrap: anywhere;
+    }
+    #ocr-panel a:visited { color: #6535a5; }
+    #ocr-panel a:hover, #ocr-panel a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    #ocr-panel a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
     }
     #ocr-panel mark {
       background: #fef08a;
@@ -710,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -722,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -792,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -841,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -935,53 +982,54 @@
       .ocr-search-bar .search-input { flex: 1 1 100%; }
     }
   </style>
-  <script src="/assets/pdf-inpage-viewer.js?v=20261018a" defer></script>
+  <script src="/assets/pdf-inpage-viewer.js?v=20261130a" defer></script>
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg');background-position:center;">
+      <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe newsletters</a>
       <p class="diocese-label">RAPHOE</p>
       <h1>Newtown Killea Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 25/10/2026 (not this week)</p>
+      <p class="hero-text">Mass times, notices and parish news from Newtown Killea.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
-      
+      <p class="meta">Bulletin for Newtown Killea. Also in the Raphoe Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="newtownkilleaparish.pdf" download="newtownkilleaparish.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="" title="Newtown Killea bulletin PDF"></iframe>
+        <iframe data-pdf-url="newtownkilleaparish.pdf" title="Newtown Killea bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="newtownkilleaparish.pdf">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              
-              
+              <a class="pdf-open-newtab" href="newtownkilleaparish.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="newtownkilleaparish.pdf" download="newtownkilleaparish.pdf">Download</a>
             </div>
           </div>
-          <div class="pdf-inpage-status">There is no bulletin for this Sunday.</div>
+          <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
           <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"></div>
         </div>
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1002,26 +1050,170 @@
         </div>
         <a class="ocr-open-text" href="newtownkilleaparish-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header data-issue-iso="2026-10-25" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-newtown-killea" data-parish-name="Newtown Killea"><h2 class="ocr-parish-name">Newtown Killea</h2></header>
-<p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-newtown-killea" data-parish-name="Newtown Killea"><h2 class="ocr-parish-name">Newtown Killea</h2></header>
+<p class="page-label">Page 1</p>
+<p>NEWTOWNCUNNINGHAM MASSES</p>
+<p>12th Dec Saturday</p>
+<p>7.30pm Robert Burke RIP</p>
+<p>13th Dec Sunday 11am</p>
+<p>Seán Rooney RIP</p>
+<p>15th Dec</p>
+<p>Tuesday</p>
+<p>7pm</p>
+<p>James, David &amp; Mary Gallagher RIP</p>
+<p>16th Dec Wednesday 7pm</p>
+<p>Angela Callaghan RIP (1st Anniv)</p>
+<p>17th Dec Thursday</p>
+<p>9.30am Mass</p>
+<p>19th Dec Saturday</p>
+<p>10am</p>
+<p>Damien McFadden RIP (1st Anniv)</p>
+<p>19th Dec Saturday</p>
+<p>7.30pm Margaret Baker RIP</p>
+<p>20th Dec Sunday 11am</p>
+<p>Pearse Callaghan RIP</p>
+<p>KILLEA MASSES</p>
+<p>13th Dec</p>
+<p>Sunday</p>
+<p>9.30am Charles &amp; Bridget Clarke RIP</p>
+<p>18th Dec</p>
+<p>Friday</p>
+<p>9.30am</p>
+<p>Mass</p>
+<p>20th Dec</p>
+<p>Sunday</p>
+<p>9.30am Mass</p>
+<p>Sacrament of Confession: All Saints Newtown: Saturday 10.30am – 11.30am.</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Gerald Cullen RIP. May his soul and all the souls of the</p>
+<p>faithful departed, rest in peace.</p>
+<p>Anniversaries: We pray for the soul of James McCauley RIP, Damien McFadden</p>
+<p>RIP. May their souls and the souls of all the faithful, departed rest in peace.</p>
+<p>ST. BAITHIN’S MASSES</p>
+<p>12th Dec Saturday 6pm</p>
+<p>Mass</p>
+<p>13th Dec Sunday 12.15pm Pro Populo</p>
+<p>14th Nov Monday 9.30am</p>
+<p>Mass</p>
+<p>15th Dec</p>
+<p>Tuesday 9.30am</p>
+<p>Mass</p>
+<p>17th Dec</p>
+<p>Thursday</p>
+<p>7pm Sadie Gormley RIP</p>
+<p>18th Dec</p>
+<p>Friday 7pm</p>
+<p>Mass</p>
+<p>19th Dec Saturday 6pm</p>
+<p>Mary Gallagher RIP</p>
+<p>20th Dec Sunday 12.15pm Pro Populo</p>
+<p>Sacrament of Confession: St. Baithin’s each Saturday from 4.30 – 5.30pm.</p>
+<p>Anniversaries: We pray for the soul of Mary Heron RIP. May her soul and the souls</p>
+<p>of all the faithful, departed rest in peace.</p>
+<p>WEEKLY NEWSLETTER</p>
+<p>13th December 2026 – Third Sunday of Advent</p>
+<p>Temporary Re-Deployment of Fr. Damien Nejad</p>
+<p>Due to a clergy illness elsewhere in the Diocese, Bishop Coll has decided to</p>
+<p>redeploy Fr. Damien Nejad to the Parish of Rathmullan and Milford for</p>
+<p>the next several weekends including during the Christmas period. This</p>
+<p>means that Fr. Damien will not be available to offer any of the Weekend or</p>
+<p>Christmas Masses in the coming weeks. He will, however, be available for the</p>
+<p>usual Masses and functions during weekdays.</p>
+<p>In light of the fact that Fr. Kemmy will be ministering at weekends and at Christmas across</p>
+<p>both parishes on his own, Bishop Coll has asked Fr. Philip to organise a feasible Mass</p>
+<p>schedule across both the Parish of St. Johnston-Carrigans and the Parish of</p>
+<p>Newtowncunningham-Killea for the immediate future and for Christmas Eve and</p>
+<p>Christmas Day.</p>
+<p>Fr. Oliver McCrossan has very kindly agreed to assist with those Christmas Masses; and</p>
+<p>for that we are very grateful. Without his assistance it effectively meant that there would</p>
+<p>have been less Masses available than we would have desired at Christmas and those at</p>
+<p>less-than-ideal times for parishioners in both parishes. Fr. Philip, for the time being will</p>
+<p>carry out the 5 Masses across both parishes each weekend – though parishioners are</p>
+<p>reminded that the Code of Canon Law does not foresee that this number of Masses would</p>
+<p>be the norm for a single priest on an ongoing basis. Additionally, for the foreseeable future</p>
+<p>we will not be holding any Funerals on Sundays.</p>
+<p>While this arrangement is intended to be temporary in nature, should it turn out that Fr.</p>
+<p>Nejad’s weekend absences are more long term then we may have to reassess the feasibility</p>
+<p>of the number and times of Masses across both parishes going forward in the New Year.</p>
+<p>After consultation with various committees in both parishes, and factoring in Fr.</p>
+<p>McCrossan’s willingness to assist; the following has been decided as the best options for</p>
+<p>Masses this Christmas Eve and Christmas Day:</p>
+<p>St. Baithin’s: Christmas Eve at 8pm,</p>
+<p>Christmas Morning at 11am</p>
+<p>All Saints:</p>
+<p>Christmas Eve at 6pm and Midnight Mass</p>
+<p>Christmas Morning at 11am</p>
+<p>I C, Killea:</p>
+<p>Christmas Eve at 8pm</p>
+<p>Christmas Morning at 9am</p>
+<p>Fr Philip Kemmy, PP</p>
+<p>Fr. Damien Nejad, CC</p>
+<p>Office Address: Parochial House, Main Street, Newtowncunningham</p>
+<p><a href="tel:+353749156138" style="color:#1d4ed8;font-weight:600;">074 9156138</a></p>
+<p>Emergency Number</p>
+<p><a href="tel:+353873443600" style="color:#1d4ed8;font-weight:600;">087 3443600</a></p>
+<p>Newtown Killea</p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>Parish of Newtowncunningham &amp; Killea</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:office@newtownkilleaparish.ie" target="_blank" rel="noopener noreferrer">office@newtownkilleaparish.ie</a></p>
+<p>Website:</p>
+<h3 class="b-head">Sunday Collection</h3>
+<p>s: €1480. Development Fund: €1245. Thank you for your</p>
+<p>continued generosity to your Parish.</p>
+<p>Eucharistic Adoration: takes place on Wednesday in Newtown from 11am –</p>
+<p>8pm and in Killea from 2pm – 6pm on Friday.</p>
+<p>Parish of Taughboyne, St. Baithin’s</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stbaithins@yahoo.com" target="_blank" rel="noopener noreferrer">stbaithins@yahoo.com</a></p>
+<h3 class="b-head">Sunday Collection</h3>
+<p>s: €1305; Development Fund: €415; Youth Ministry:</p>
+<p>€170, Padre Pio Statue: €780. Thank you for your continued generosity to your</p>
+<p>Parish.</p>
+<p>Adoration Holy Hour and Holy Rosary, led by Fr. Damien on Thursdays from</p>
+<p>6pm until 7pm in St Baithin’s Church. Come and pray for our community. Everyone</p>
+<p>welcome.</p>
+<p>Due to ongoing difficulties in having all hours filled, regrettably, there will be no</p>
+<p>Thursday afternoon hours of Eucharistic Adoration until the New Year when we</p>
+<p>hope to get sufficient new volunteers to cover certain hours.</p>
+<p>Items for the Parish Newsletter must be submitted to the Parish office no later</p>
+<p>than 12 Noon on a Thursday to be considered for the Newsletter</p>
+<p>Confessions before Christmas: In addition to the usual Confession times, Confessions will be available this coming Week in All Saints, Newtown on Tuesday</p>
+<p>evening from 7.30pm – 8.30pm and in St. Baithin’s St. Johnston on Thursday evening from 5pm – 6pm. On Saturday Morning in All Saints Confessions will run from 10.30am</p>
+<p>Midday. Confessions also available in St. Baithin’s next Sunday evening (20th Dec) at 7pm.</p>
+<p>2027 Parish Envelops for Both Parishes are ready this Weekend. Due to the necessary reassignment of numbers, many of you will find that you have been assigned</p>
+<p>a different number this year than last year.</p>
+<p>This reassignment of numbers was needed as there were many boxes of envelopes unused for several years that have now been</p>
+<p>eradicated from the system. As each box of envelopes costs the parish more than €6 each – having so many spare or unused box numbers is an unnecessary expense on our tight</p>
+<p>finances. If you have been inadvertently omitted from the new numbering system – then please let us know and we will remedy that.</p>
+<p>The SVP (Society of St Vincent de Paul) National Church Gate Collection Appeal will take place 12th &amp; 13th December. Donations can also be made anytime by</p>
+<p>using the following link: <a href="https://www.svp.ie/all-saints-newtowncunningham-and-killea-appeal-26/" target="_blank" rel="noopener noreferrer">https://www.svp.ie/all-saints-newtowncunningham-and-killea-appeal-26/</a> See also the QR code on the poster in the porch.</p>
+<p>Your support as always is</p>
+<p>greatly appreciated. The SVP confidential number is <a href="tel:+353871631833" style="color:#1d4ed8;font-weight:600;">0871631833</a>, and the Raphoe Regional Office is <a href="tel:+353749173933" style="color:#1d4ed8;font-weight:600;">074 9173933</a> for those who wish to contact SVP.</p>
+<p>Family Carers Ireland are running a Full Day Patient Moving and Handling Training Course for Carers on</p>
+<p>Tuesday 19th January 2027 from 9.30am – 4pm in their centre in</p>
+<p>Letterkenny. To book your place contact Deirdre via email on <a href="mailto:donegalcs@familycarers.ie" target="_blank" rel="noopener noreferrer">donegalcs@familycarers.ie</a></p>
+<p>Our 2027 Parish Pilgrimage to Medjugorje departs from Derry to Mostar on 14th April for 7 Nights. There are still some seats available. The cost for the entire</p>
+<p>trip is €995 or €945 with early booking discount of €50. Do not delay in booking your seat.</p>
+<p>Contact <a href="tel:+353879823261" style="color:#1d4ed8;font-weight:600;">0879823261</a> to get more information.</p>
+<p>Community Monuments Fund 2027 Donegal County Council and the National Monuments Service are inviting applications to the Community Monuments Fund</p>
+<p>2027. Grants of up to €130,000 (100% funding) are available for the conservation, repair, enhancement and promotion of archaeological monuments.</p>
+<p>Many historic graveyards</p>
+<p>are archaeological monuments protected under the National Monuments Acts and eligible for consideration.</p>
+<p>For further information or to discuss a potential project, contact</p>
+<p>the Donegal Heritage Office. More details: <a href="https://www.donegalcoco.ie/heritage" target="_blank" rel="noopener noreferrer">www.donegalcoco.ie/heritage</a> Closing date: 4 pm on</p>
+<p>Friday 15th January 2027.</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other RAPHOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="drumholm (ballintra)"><a class="parish-link" href="drumholm-parish.html" target="_blank" rel="noopener noreferrer">Drumholm (Ballintra)</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="glenfin"><a class="parish-link" href="glenfin-parish.html" target="_blank" rel="noopener noreferrer">Glenfin</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="gortahork"><a class="parish-link" href="gort-a-choirce.html" target="_blank" rel="noopener noreferrer">Gortahork</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford kilkeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford Kilkeel</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="drumholm (ballintra)"><a class="parish-link" href="drumholm-parish.html" target="_blank" rel="noopener noreferrer">Drumholm (Ballintra)</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="gartan/termon (kilmacrenan)"><a class="parish-link" href="drive-1kna8f6t54.html" target="_blank" rel="noopener noreferrer">Gartan/Termon (Kilmacrenan)</a></li><li class="parish-item" data-name="glencolmcille (carrick &amp; meenaneary)"><a class="parish-link" href="glencolmcille.html" target="_blank" rel="noopener noreferrer">Glencolmcille (Carrick &amp; Meenaneary)</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="gortahork"><a class="parish-link" href="gort-a-choirce.html" target="_blank" rel="noopener noreferrer">Gortahork</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford, rathmullan &amp; kerrykeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford, Rathmullan &amp; Kerrykeel</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1062,9 +1254,9 @@
         try { standalone.removeAttribute('src'); } catch (e) {}
       }
 
-      if (!document.querySelector('script[src="/assets/pdf-inpage-viewer.js?v=20261018a"]')) {
+      if (!document.querySelector('script[src="/assets/pdf-inpage-viewer.js?v=20261130a"]')) {
         var s = document.createElement('script');
-        s.src = '/assets/pdf-inpage-viewer.js?v=20261018a';
+        s.src = '/assets/pdf-inpage-viewer.js?v=20261130a';
         s.defer = true;
         document.head.appendChild(s);
       }
@@ -1572,6 +1764,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St. Eunan and St. Columba, Letterkenny — Photo: Dieglop / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

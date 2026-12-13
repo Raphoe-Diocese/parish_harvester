@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/St_Colman%27s_Cathedral%2C_Cobh.jpg/1280px-St_Colman%27s_Cathedral%2C_Cobh.jpg');background-position:center 20%;">
+      <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne newsletters</a>
       <p class="diocese-label">CLOYNE</p>
       <h1>Mallow Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Mallow.</p>
       
-      <p class="meta">Bulletin for Mallow. Part of the Cloyne Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="mallow.pdf" download="mallow.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Mallow. Also in the Cloyne Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="mallow.pdf" download="mallow.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="mallow.pdf" title="Mallow bulletin PDF"></iframe>
@@ -986,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1015,75 +1052,115 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-mallow" data-parish-name="Mallow"><h2 class="ocr-parish-name">Mallow</h2></header>
 <p class="page-label">Page 1</p>
-<p>6TH DECEMBER 2026 ~ SECOND SUNDAY OF ADVENT</p>
-<p>Sunday 13th December – Bambinelli Blessing</p>
-<p>All Children and families are invited to bring the ‘Baby Jesus’ figurine from their cribs at home to be blessed at all Masses next weekend 12th/13th December, the Third Sunday of Advent.</p>
-<p>Following the blessing, families take their ‘bambino’ home, wrap it and as a family open that parcel first on Christmas morning and the youngest member of the family would place it in the crib.</p>
-<p>A gift of the presence of Christ in the home this Christmas.</p>
-<p>Christmas Cards are for sale in the Parish Office - €7.00 for a pack of six cards.</p>
-<p>SEASON OF ADVENT</p>
-<p>Placing four candles on green fronds has become a symbol of Advent in may Christian homes, especially in Germanic countries and in North America.</p>
-<p>The Advent wreath, with the progressive lighting of its four candles, Sunday after Sunday, until the Solemnity of Christmas, is a recollection of the various stages of salvation history before Christ came and a symbol of the prophetic light gradually illuminating the long night before the rising of the Sun of justice (cf./3:20; 1:78).</p>
-<p>The Feast of the Immaculate Conception, which is profoundly influential among the faithful, is an occasion for many displays of popular piety and especially for the novena of the Immaculate Conception.</p>
-<p>There can be no doubt that the feast of the pure and sinless Conception of the Virgin Mary, which is a fundamental preparation for the Lord’s coming into the world, harmonises perfectly with many of the salient themes of Advent.</p>
-<p>This feast also makes reference to the long messianic waiting for the Saviour’s birth and recalls events and prophecies from the Old Testament, which are also used in the Liturgy of Advent.</p>
+<p>13TH DECEMBER 2026 ~ THIRD SUNDAY OF ADVENT – GAUDETE SUNDAY</p>
+<p>The Christmas Schedule of Masses and Confessions is available at</p>
+<p>the church doors. Please take one home with you.</p>
+<p>SOCIETY OF ST VINCENT DE PAUL 2026 ANNUAL APPEAL</p>
+<p>On the occasion of the St Vincent de Paul (SVP) annual appeal, we wish to extend our sincere thanks to</p>
+<p>Monsignor Anthony O’Brien, the priests of the parish, and our many members and volunteers for their</p>
+<p>continued support. As a voluntary organisation, almost all our funding relies on local donations – through</p>
+<p>church gate collections, one-off contributions, bequests, and the proceeds of our Vincent’s shop. On</p>
+<p>behalf of those we serve, we thank you for your ongoing support.</p>
+<p>Despite many parishioners being under financial pressure themselves, church gate collection receipts for</p>
+<p>2026 are projected to remain similar to last year’s – a testament to your generosity. Notwithstanding your</p>
+<p>financial support, the cost of living continues to spiral, as does related support provided by the SVP.</p>
+<p>Rent, electricity, heating, shopping, unexpected illnesses are typical examples of where our clients are</p>
+<p>struggling. We also see an unprecedented increase in requests for support from low and sometimes</p>
+<p>middle-income families, with parents often having to choose between food for themselves and providing</p>
+<p>heating or other essentials for their families.</p>
+<p>Your support is therefore needed more than ever this Christmas. Your ongoing generosity will enable us</p>
+<p>to give a precious bit of relief to those on the financial cliff edge or who are overwhelmed by stress and</p>
+<p>anxiety….and very importantly give them a sense of hope in knowing that there are people out there who</p>
+<p>care. If you could only see the smile and sense of relief on people’s faces when we visit to provide a</p>
+<p>listening ear and some material support, none of which would be possible without your support ….so on</p>
+<p>their behalf WE SINCERELY THANK YOU.</p>
+<p>Wishing you and your loved ones a very happy and blessed Christmas!</p>
+<p>If you need assistance, please contact <a href="tel:+3532250188" style="color:#1d4ed8;font-weight:600;">022-50188</a>, <a href="tel:+353862693571" style="color:#1d4ed8;font-weight:600;">086 2693571</a> or <a href="mailto:mallow@svp.ie" target="_blank" rel="noopener noreferrer">mallow@svp.ie</a>. Your request will be</p>
+<p>treated in strict confidence.</p>
 <p>NOTICES</p>
-<p>Tuesday, 8th December, is the Solemnity of the Immaculate Conception of the Blessed Virgin Mary and is a Holy Day of Obligation - Masses in Mallow – St. Mary’s Mon., Vigil of the Feast - 6.30pm., Feast Day - 10.00am. Church of the Resurrection Feast Day – 9.15am and 7.30pm. Masses in Mourneabbey – Burnfort Church Vigil of the Feast – Mon., 7.30pm. Analeentha Church Feast Day – 10.00am. Christmas Crib Blessing Mass in Burnfort Church on tomorrow, Mon., 7th Dec., at 7.30pm. Join Burnfort National School Children and Burnfort Choir singing at the Mass and at the village Crib.</p>
-<p>Everybody welcome. The 3rd Mass for the children of the 2nd classes and their families in the “Grow in Love in the Parish” programme will be at the 10.00am and 11.00am Masses next</p>
-<p>Sunday 13th December. Lectio Divina for Advent – An hour of prayerful communal reflection on the following Sunday’s Mass Readings.at 7.30pm each Thursday of Advent, continues this Thurs., 10th Dec, in the Parish Centre, 27/28 Bank Place, Mallow P51 ERK0. All welcome.</p>
-<p>St. Mary’s Tea/Coffee after Mass – everyone’s invited for a cuppa and a chat after 10am Mass on</p>
-<p>Friday 11th December (in the Hibernian Hotel)!</p>
-<p>A chance to grow our parish community spirit (from Mallow Parish Pastoral Council).</p>
-<p>The Christmas Carol Service will take place today, Sun., 6th December at 3.00pm., in the Church of the Resurrection featuring church, school and local choirs with congregational carols and Scripture readings.</p>
-<p>Shalom World - 6-week Advent and Christmas Faith Plan for families with children ages 4-13 years.</p>
-<p>Any family interested can scan the QR Code on the poster at the back of the church, to get their free family plan.</p>
-<p>Remember: “Jesus is the reason for the Christmas Season.</p>
-<p>Clyda / Mourneabbey Ladies FC Healthy Clubs will be holding a collection for St. Vincent de Paul (Mallow Branch) in the dressing rooms at Mourneabbey Community Centre on today, Sun., 6th Dec., between 12 noon and 1.30pm. Nonperishable foods, vouchers, children’s new clothes, children’s new books and cash donations are all welcome and will be distributed afterwards by the Charity for Christmas.</p>
-<p>The Annual Nativity Play will be held on Tues., 15th Dec., in St. Mary’s Church at 7pm. Remembrance Masses, reminder - please collect the name tags from St. Mary’s Church.</p>
+<p>The 3rd Mass for the children of the 2nd classes and their families in the “Grow in Love in the Parish”</p>
+<p>programme will be at the 10.00am and 11.00am Masses today Sunday, 13th December. Please continue</p>
+<p>to pray for them as they prepare to receive First Confession and First Holy Communion.</p>
+<p>Today is Bambinelli Sunday - Blessing of Infant Jesus figures from home cribs ahead of Christmas</p>
+<p>takes place today.</p>
+<p>Lectio Divina for Advent – An hour of prayerful communal reflection on the following Sunday’s Mass</p>
+<p>Readings at 7.30pm each Thursday of Advent, continues this Thurs., 17th Dec, in the Parish Centre, 27/28</p>
+<p>Bank Place, Mallow P51 ERK0. All welcome.</p>
+<p>Thanks to all who attended, organised and took part in our recent parish Carol Service.</p>
+<p>Adoration Chapel – will remain closed from 4pm on Thurs., 24th Dec., (Christmas Eve) until 10.30am</p>
+<p>on Saturday morning 26th Dec.,(St. Stephen’s Day).</p>
+<p>The Annual Nativity Play will be held on this Tues., 15th Dec., in St. Mary’s Church at 7pm.</p>
+<p>Burnfort Parents Association – Christmas Bingo fundraiser on Sun., 20th Dec., in Burnfort School hall</p>
+<p>at 12.30pm after Mass. All are welcome.</p>
+<p>FEAST DAYS THIS WEEK (Optional observance in italics)</p>
+<p>Sun 13th St Lucy, Virgin &amp; Martyr (not celebrated this year),</p>
+<p>Mon 14th St John of the Cross, Priest &amp;</p>
+<p>Doctor of the Church, Fri 18th St Flannan, Bishop</p>
 <p>THE PARISHES OF MALLOW &amp; MOURNEABBEY</p>
 <h3 class="b-head">Parish Office</h3>
-<p>St Joseph’s Parish Centre, 27/28 Bank Place, Mallow Phone: (022) 20276</p>
+<p>St Joseph’s Parish Centre, 27/28 Bank Place, Mallow</p>
+<p>Phone: (022) 20276</p>
 <h4 class="b-sub">Email</h4>
-<p><a href="mailto:parishmallow@gmail.com" target="_blank" rel="noopener noreferrer">parishmallow@gmail.com</a> Hours: Monday to Friday 9am-5pm. Closed 10am-10.30am &amp; 1pm-2pm Website mallowparish.ie Facebook @mallowparish Rt Rev. Msgr Anthony O’Brien, (087) 6834193</p>
-<p>Rev. Andrew Carvill, Adm Mourneabbey (022) 51606</p>
-<p>Rev. Anthony Sheehan, C.C. (087) 6563997</p>
-<p>Rev. Micah Kibet Kemboi, C.C. (083) 1585067</p>
-<p>Sick Calls: (022) 21251</p>
-<p>Youth Minister: Bernadette O’Connor (086) 8031126</p>
+<p><a href="mailto:parishmallow@gmail.com" target="_blank" rel="noopener noreferrer">parishmallow@gmail.com</a></p>
+<p>Hours: Monday to Friday 9am-5pm. Closed 10am-10.30am &amp; 1pm-2pm</p>
+<p>Website mallowparish.ie Facebook @mallowparish</p>
+<p>Rt Rev. Msgr Anthony O’Brien, V.G. (087) 6834193</p>
+<p>V. Rev. Andrew Carvill, Adm Mourneabbey (085) 2519384</p>
+<p>Rev. Anthony Sheehan, C.C.</p>
+<p>(087) 6563997</p>
+<p>Rev. Micah Kibet Kemboi, C.C.</p>
+<p>(083) 1585067</p>
+<p>Sick Calls:</p>
+<p>(022) 21251</p>
+<p>Youth Minister: Bernadette O’Connor</p>
+<p>(086) 8031126</p>
 <p>MASS &amp; CONFESSION TIMES</p>
-<p>St Mary’s Church, Mallow Church of the Resurrection, Mallow Saturday (vigil): 6.30pm Saturday (vigil): 7.30pm Sunday: 8.30am &amp; 11.00am Sunday: 10.00am &amp; 12.00pm Monday – Saturday: 10.00am Monday – Friday: 9.15am Confessions Saturday after 10.00am Mass Confessions Friday after 9.15am Mass Convent of Mercy:</p>
-<p>Sunday Mass 9.30am St John the Baptist, Burnfort St Michael the Archangel, Analeentha</p>
+<p>St Mary’s Church, Mallow</p>
+<p>Church of the Resurrection, Mallow</p>
+<p>Saturday (vigil): 6.30pm</p>
+<p>Saturday (vigil): 7.30pm</p>
+<p>Sunday: 8.30am &amp; 11.00am</p>
+<p>Sunday: 10.00am &amp; 12.00pm</p>
+<p>Monday – Saturday: 10.00am</p>
+<p>Monday – Friday: 9.15am</p>
+<p>Confessions Saturday after 10.00am Mass Confessions Friday after 9.15am Mass</p>
+<p>Convent of Mercy: Sunday Mass 9.30am</p>
+<p>St John the Baptist, Burnfort</p>
+<p>St Michael the Archangel, Analeentha</p>
 <p>Sunday 11.30am</p>
 <p>Sunday 10.00am</p>
 <p>Thursday 9.30am</p>
-<p>Friday 9.30am Adoration Chapel in St Mary’s Church Monday to</p>
-<p>Saturday 10.30am – 6.00pm The Sacrament of Baptism is celebrated on Saturdays &amp; Sundays.</p>
-<p>Enquiries to the Parish Office. Livestreaming from St Mary’s Church on churchservices.tv/mallow Catholic newspapers are on sale after Sunday Masses in Mallow.</p>
+<p>Friday 9.30am</p>
+<p>Adoration Chapel in St Mary’s Church Monday to Saturday 10.30am – 6.00pm</p>
+<p>The Sacrament of Baptism is celebrated on Saturdays &amp; Sundays. Enquiries to the Parish Office.</p>
+<p>Livestreaming from St Mary’s Church on churchservices.tv/mallow</p>
+<p>Catholic newspapers are on sale after Sunday Masses in Mallow.</p>
 <p>Society of St Vincent de Paul Contact (022)50188 or (086)2693571</p>
 <p>MASS INTENTIONS FOR COMING WEEK -</p>
-<p>MONDAY 7TH DECEMBER –</p>
-<p>SUNDAY 13TH DECEMBER St. Mary’s Church Mon Rita Ryan,</p>
-<p>Mon 6.30pm Vigil of the Feast Paddy Healy, Tue Feast Day Liam Blake Wed Frank and Mary Foy, Thur John Mahony, Fri Annette Hooton, Sat 10am First Anniv: Frances O’Connor Sat Vigil 6.30pm Nealie O’Brien,</p>
-<p>Sun 8.30am First Anniv: Bridie O’Driscoll Sun 11am Jim Lehane Church of the Resurrection Mon Christmas Remembrance: Agnes &amp; Dan O’Sullivan &amp; Family, Tue Feast Day Jack &amp; Mary O’Sulivan, Tue Feast Day 7.30pm First Anniv: Mary Patricia Curtin, Wed Christmas Remembrance: Mary Breen Thur Fri Daniel Murphy, Sat Vigil 7.30pm Tony Britton &amp; Remembering his parents Tom &amp; Nellie Britton Sun 10am Sheila Healy, Sun 12pm Jerry Walsh St. John the Baptist, Burnfort</p>
-<p>Sun 11.30am Patrick O’Connor &amp; his son Patrick Jnr. Mallow <a href="https://mallowparish.ie/" target="_blank" rel="noopener noreferrer">https://mallowparish.ie/</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>MONDAY 14TH DECEMBER – SUNDAY 20TH DECEMBER</p>
+<p>St. Mary’s Church Mon Elizabeth Coakley, Tue Margaret Barrett, Wed Tom O’Connell, Sat 10am</p>
+<p>Deceased Members of Lynch Family, Sat Vigil 6.30pm Jimmy O’Flynn and Lilanne O’Flynn,</p>
+<p>Sun 11am First Anniv: Ita McNulty</p>
+<p>Church of the Resurrection Mon Anne Ryan &amp; John D. Murphy, Tue Mary O’Connell, Wed Thur</p>
+<p>Fri Sat Vigil 7.30pm Tom &amp; Ber Dempsey, Sun 10am Tom Begley, Sun 12pm Peg O’Connell</p>
+<p>St. John the Baptist, Burnfort Sun 11.30am Mary Nyhan</p>
+<p>St. Michael the Archangel, Analeentha Sun 10am John O’Sullivan</p>
+<p>Christmas Offerings for the Priests of the Parish –</p>
+<p>Where possible we would appreciate if you could hand in the Christmas Offerings next</p>
+<p>weekend, the 19th/ / 20th December for security reasons. Your offerings are very much</p>
+<p>appreciated.</p>
+<p>(Please make cheques payable to Mallow Catholic Church)</p>
+<p>Mallow &amp; Mourneabbey</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLOYNE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballyhea"><a class="parish-link" href="ballyhea.html" target="_blank" rel="noopener noreferrer">Ballyhea</a></li><li class="parish-item" data-name="carrigtwohill"><a class="parish-link" href="carrigtwohill.html" target="_blank" rel="noopener noreferrer">Carrigtwohill</a></li><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="cloyne"><a class="parish-link" href="cloyneparish.html" target="_blank" rel="noopener noreferrer">Cloyne</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="midleton"><a class="parish-link" href="midleton.html" target="_blank" rel="noopener noreferrer">Midleton</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1634,6 +1711,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Colman&#x27;s Cathedral, Cobh — Photo: DeFacto / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Mitchelstown Bulletin — 06/12/2026</title>
+  <title>Mitchelstown Bulletin — 13/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,24 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/St_Colman%27s_Cathedral%2C_Cobh.jpg/1280px-St_Colman%27s_Cathedral%2C_Cobh.jpg');background-position:center 20%;">
+      <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne newsletters</a>
       <p class="diocese-label">CLOYNE</p>
       <h1>Mitchelstown Parish Bulletin</h1>
+      <p class="hero-text">Mass times, notices and parish news from Mitchelstown.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Mitchelstown — 06/12/2026. Part of the Cloyne Diocese collated bulletin.</p>
-      <a class="download-link-top pdf-force-download" href="mitchelstown.pdf" download="mitchelstown.pdf">Download PDF</a>
+      <p class="meta">This week&#x27;s bulletin for Mitchelstown — 13/12/2026. Also in the Cloyne Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="mitchelstown.pdf" download="mitchelstown.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="mitchelstown.pdf" title="Mitchelstown bulletin PDF"></iframe>
@@ -986,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1013,128 +1050,218 @@
         </div>
         <a class="ocr-open-text" href="mitchelstown-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-mitchelstown" data-parish-name="Mitchelstown"><h2 class="ocr-parish-name">Mitchelstown</h2><p class="ocr-parish-date">06/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-mitchelstown" data-parish-name="Mitchelstown"><h2 class="ocr-parish-name">Mitchelstown</h2><p class="ocr-parish-date">13/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Mitchelstown Parish &amp; Community Newsletter</p>
-<p>Volume: 16 Issue: 37 Date: 5th &amp; 6th December 2026 Second Sunday Of Advent.</p>
-<p>Thought for the Day - Prepare the way of the Lord Literally, ADVENT means&#x27;the coming&#x27; - for Christians, it is the coming of Christ. It&#x27;s a time to look back to his first coming and forward to his second.</p>
-<p>So, it&#x27;s a mixture of celebrating and getting ready.</p>
-<p>The Old Testament voice that cried &quot;Comfort, comfort my people!&quot; also cried &quot;Prepare the way for the Lord.</p>
-<p>We certainly have something to celebrate.</p>
-<p>God&#x27;s coming to our world in the person of Christ is a powerful sign that he has not given up on us.</p>
-<p>It all happened a long time ago, but it is a fact (well-documented) that is worth hanging on to in the chaotic, frightening world we live in.</p>
-<p>Shaping up for Advent – Advent is here again - nativity plays, office parties and Christmas cards.</p>
-<p>The gently rising panic about presents, food, family arguments, and the way everything seems to involve spending money.</p>
-<p>And everyone is so busy. It&#x27;s the same every year.</p>
-<p>And we are so used to it that it&#x27;s easy to let the significance of the season pass us by.</p>
-<p>Ask around and see how people answer the question, &quot;What does&#x27;Advent&#x27; actually mean?</p>
-<p>You may get some surprising answers. Literally, ADVENT means&#x27;the coming&#x27; - for Christians, it is the coming of Christ. It&#x27;s a time to look back to his first coming and forward to his second.</p>
-<p>So, it&#x27;s a mixture of celebrating and getting ready.</p>
-<p>The Old Testament voice that cried &quot;Comfort, comfort my people!&quot; also cried &quot;Prepare the way for the Lord.</p>
-<p>We certainly have something to celebrate.</p>
-<p>God&#x27;s coming to our world in the person of Christ is a powerful sign that he has not given up on us.</p>
-<p>It all happened a long time ago, but it is a fact (well-documented) that is worth hanging on to in the chaotic, frightening world we live in.</p>
-<p>Advent is the beginning of the Church&#x27;s year, so it&#x27;s a good time to be making resolutions!</p>
-<p>Advent Gospel Readings During Advent, each Sunday gospel reading has a distinctive theme: First Sunday - the Lord&#x27;s coming at the end of time, Second and Third Sundays - John the Baptist, Fourth Sunday - the events that prepared immediately for the Lord&#x27;s birth. (All on waiting for the Messiah) Aspects of the Season Flowers in Church may be used, but in moderation so as to leave a sense of abundance for the Nativity.</p>
-<p>Advent Wreath. Although originally used in home prayer, the wreath has found a place in the Advent decoration of the church building.</p>
-<p>Its evergreen circle and four candles reflect the passage of the Advent season.</p>
-<p>It is often blessed at the beginning of Mass on the First Sunday.</p>
-<p>Reconciliation. Although not a season of penance, reconciliation (through penance services and personal celebration of the sacrament) finds a special place in the season.</p>
-<p>The sacrament is celebrated as we prepare a welcome for the Lord and seek to approach his coming with hearts free of sin and filled with praise.</p>
-<p>Waiting. Advent is a time of longing and waiting for the Lord to come.</p>
-<p>Mitchelstown <a href="http://www.mitchelstownparish.ie/" target="_blank" rel="noopener noreferrer">http://www.mitchelstownparish.ie/</a></p>
+<p>Volume: 16 Issue: 38 Date: 12th &amp; 13th December 2026</p>
+<p>Third Sunday Of Advent.</p>
+<p>Thought for the Day -</p>
+<p>Mary’s Challenge</p>
+<p>Think about Mary, in the last days of pregnancy. For most mothers-to-be, it is a time of deep</p>
+<p>anxiety as well as excitement. Physically there is tiredness, heaviness and discomfort. And</p>
+<p>the awareness that life will be radically different, forever, once the baby is born.</p>
+<p>For Mary there was more to cope with, too. How had the last nine months been for her? Has</p>
+<p>she feared rejection by Joseph? How had their relationship been affected by it all? Was she</p>
+<p>socially outcast for being pregnant out of wedlock? That journey to Bethlehem, so close to the</p>
+<p>start of her labour, must have been agony for her. And then there was nowhere to stay at the</p>
+<p>end of it.</p>
+<p>We have so sanitised the story of the Nativity that there’s a tendency to think it all rather</p>
+<p>quaint. But I rather think that Mary was no stranger to pain or to fear as she gave birth to her</p>
+<p>first-born baby, a long way from home, in a dirty cave. No one made any exception for her</p>
+<p>because she was special.</p>
+<p>Or think about Joseph – what turmoils of emotion had he gone through before God sent an</p>
+<p>angel to speak to him in a dream? How would you have felt if your fiancée became pregnant,</p>
+<p>and not by you? Were there times when he questioned his sanity in believing such an incredible</p>
+<p>tale?</p>
+<p>Some Light Humour – They say every piece of chocolate you eat shortens your life by two</p>
+<p>minutes. I’ve done the maths. Seems I died in 1537!</p>
+<p>Gaudete Sunday</p>
+<p>Gaudete Sunday is the third Sunday of Advent, and is a Sunday of joyfulness in the midst of</p>
+<p>our preparations for the coming of Christ.</p>
+<p>Joy is an elusive feeling, hard to manufacture and often surprising us in unexpected</p>
+<p>situations.</p>
+<p>We are reminded in the readings at Mass on Gaudete Sunday that we have no need to</p>
+<p>worry or feel despair. Regardless of whether our efforts have proved successful or simply</p>
+<p>confirmed out inadequacies and lack of perseverance, Christ is coming to help us.</p>
+<p>We can look forward with excitement and expectancy because, &quot;People see the action</p>
+<p>but God sees the heart&quot;. We do not have to be anxious then, if we don&#x27;t seem to be getting</p>
+<p>good results from our efforts, if people misinterpret our actions or even if we grow weak in</p>
+<p>the face of temptations. Until Christ comes, we are living like John, in the wilderness.</p>
+<p>Christ&#x27;s coming is joyful news for all of us, perhaps especially for those who are</p>
+<p>trying hard to do their best but get distracted or forgetful. To those people and to all of us He</p>
+<p>comes to show his love and concern and to say &quot;Don&#x27;t be sad&quot;</p>
+<p>Christmas Home Deliveries: The boxes of Parish envelopes for the coming year will be</p>
+<p>delivered to your homes in the coming weeks. We would be most grateful for the help of the</p>
+<p>Autumn distributers. If distributors can collect the envelopes from the Parish Office, Monday</p>
+<p>to Friday, 9am to 11am only. If you are having difficulty in collecting the envelopes from the</p>
+<p>office, please contact Tricia, so that we can arrange something. This will help us greatly. Thank</p>
+<p>you.</p>
+<p>Mitchelstown</p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>Please note – The Parish Office closed</p>
-<p>Tuesday 8th &amp;</p>
-<p>Wednesday 9th December Some Light Humour – I was at lunch with an old friend and pointed at two elderly ladies across the room and said “That will be us in 10 years”. She said “That is a mirror”. The Story of Our Lady of Guadalupe – Feast Day –</p>
-<p>Saturday 12th December The feast in honour of Our Lady of Guadalupe goes back to the 16th century.</p>
-<p>Chronicles of that period tell us the story.</p>
-<p>A poor Indian named Cuauhtlatohuac was baptized and given the name Juan Diego.</p>
-<p>He was a 57-year-old widower, and lived in a small village near Mexico City.</p>
-<p>On Saturday morning December 9, 1531, he was on his way to a nearby barrio to attend Mass in honour of Our Lady.</p>
-<p>Juan was walking by a hill called Tepeyac when he heard beautiful music like the warbling of birds.</p>
-<p>A radiant cloud appeared, and within it stood an Indian maiden dressed like an Aztec princess.</p>
-<p>The lady spoke to him in his own language and sent him to the bishop of Mexico, a Franciscan named Juan de Zumarraga.</p>
-<p>The bishop was to build a chapel in the place where the lady appeared.</p>
-<p>Eventually the bishop told Juan to have the lady give him a sign.</p>
-<p>About this same time Juan’s uncle became seriously ill.</p>
-<p>This led poor Juan to try to avoid the lady.</p>
-<p>Nevertheless, the lady found Juan, assured him that his uncle would recover, and provided roses for Juan to carry to the bishop in his cape or tilma.</p>
-<p>On December 12, when Juan Diego opened his tilma in the bishop’s presence, the roses fell to the ground, and the bishop sank to his knees.</p>
-<p>On the tilma where the roses had been appeared an image of Mary exactly as she had appeared at the hill of Tepeyac.</p>
-<p>Reflection - Mary’s appearance to Juan Diego as one of his people is a powerful reminder that Mary—and the God who sent her—accept all peoples.</p>
-<p>In the context of the sometimes rude and cruel treatment of the Indians by the Spaniards, the apparition was a rebuke to the Spaniards and an event of vast significance for the indigenous population.</p>
-<p>While a number of them had converted before this incident, they now came in droves.</p>
-<p>According to a contemporary chronicler, nine million Indians became Catholic in a very short time.</p>
-<p>In these days when we hear so much about God’s preferential option for the poor, Our Lady of Guadalupe cries out to us that God’s love for and identification with the poor is an age- old truth that stems from the Gospel itself.</p>
-<p>Our Lady of Guadalupe is the Patron Saint of: The Americas and Mexico. Christmas Mass Bouquet Cards available for sale in the Parish Office – Shared Masses €6 and Full Masses €11. Cash only.</p>
-<p>Christmas Home Deliveries: The boxes of Parish envelopes for the coming year will be delivered to your homes in the coming weeks.</p>
-<p>We would be most grateful for the help of the Autumn distributers.</p>
-<p>If distributors can collect the envelopes from the Parish Office, Monday to Friday, 9am to 11am only.</p>
-<p>If you are having difficulty in collecting the envelopes from the office, please contact Tricia, so that we can arrange something.</p>
-<p>This will help us greatly. Thank you. Senior Citizen Christmas Party at the Firgrove Hotel, Mitchelstown, on</p>
-<p>Sunday 13th December at 1pm sharp, followed by Music with Michael Cahill &amp; David Lawlor.</p>
-<p>Tickets €26. To book your place please contact Diane <a href="tel:+353871478030" style="color:#1d4ed8;font-weight:600;">087-1478030</a> or Catherine <a href="tel:+353868695944" style="color:#1d4ed8;font-weight:600;">086-8695944</a> .</p>
+<p>Dates for your diaries:</p>
+<p>St. Vincent de Paul Annual Christmas Collection will be taken up at all Masses this weekend</p>
+<p>12th / 13th December. Envelopes will be available at the back of the Church this weekend. The</p>
+<p>collection makes it possible, to help the Society to carry on their great work throughout the year,</p>
+<p>we ask you to support generously.</p>
+<p>BAMBINELLI SUNDAY – The tradition, called Bambinelli Sunday, was begun by Pope John</p>
+<p>Paul to take place on the third Sunday of Advent, or Gaudete Sunday. Following the Sunday</p>
+<p>Angelus address, the Holy Father blesses all the statues and figurines of Baby Jesus held up by</p>
+<p>the children in the crowd under the Holy Father’s window, which the children then take back to</p>
+<p>their homes to be placed under their Christmas Trees, waiting for Christmas Eve, when the</p>
+<p>Bambinelli can be placed in the Manger to mark the birth of the Baby Jesus.</p>
+<p>We invite the children of the Parish to bring their Baby Jesus to Mass on the 3rd Sunday of</p>
+<p>Advent, 12th/13th December. After Mass we suggest that the Baby Jesus is wrapped up and</p>
+<p>placed under the Christmas Tree and on Christmas Day the youngest member of the Family</p>
+<p>places the Baby in the Crib.</p>
+<p>Flowers Decorate the Altar and Tabernacle: A very dedicated group of women in the Parish</p>
+<p>make sure the Altars of our three Churches are suitably decorated with flowers throughout the</p>
+<p>year and for that we sincerely thank them for their faithful devotion and decorations. The Annual</p>
+<p>Collection for flowers on the Altars will be taken up at all Masses the Weekend of, 19th/20th</p>
+<p>December.</p>
+<p>Please note the Parish Office will be closed for the Christmas Holidays from Tuesday, 22nd</p>
+<p>December to Monday, 11th January 2027.</p>
+<p>CHRISTMAS CONFESSIONS – Parish Church</p>
+<p>Saturday, 19th December</p>
+<p>12noon</p>
+<p>Monday, 21st December</p>
+<p>7:30pm – 8:30pm Confessions &amp; Exposition</p>
+<p>Tuesday, 22nd December</p>
+<p>10:30am – 11am</p>
+<p>Wednesday, 23rd December 10:30am – 11am</p>
+<p>Mitchelstown Musical Society is absolutely thrilled with patrons’ response to their recent</p>
+<h3 class="b-head">Fundraising</h3>
+<p>Event. The Society hosted Europe and the UK’s premier Abba tribute band- “The</p>
+<p>Bjorn Identity”, at The Firgrove Hotel. The 7-piece live band really lived up to these impressive</p>
+<p>credentials! This Event, along with the associated Draw, was the Society’s biggest fundraiser,</p>
+<p>towards its upcoming staging of Disney’s “The Little Mermaid “, in March 2027. This will be</p>
+<p>the Society’s 20th Anniversary Production! The success of the Fundraising Event would not</p>
+<p>have been possible without the support and help of so many, who were unstinting with their time,</p>
+<p>efforts and resources. The Society wishes to sincerely thank everyone who helped, in any way.</p>
+<p>Thanks also to those who attended the Event and who supported the Society’s Fundraising</p>
+<p>efforts, by purchasing tickets for The “Super Trouper” Draw. The Society is now looking</p>
+<p>forward to rehearsals and a wonderful Show, which will run from 10th - 13th of March 2027,</p>
+<p>including matinee, at Mitchelstown Leisure Centre. Anyone who would like to join for this</p>
+<p>production,</p>
+<p>is</p>
+<p>more</p>
+<p>than</p>
+<p>welcome,</p>
+<p>just</p>
+<h3 class="b-head">contact</h3>
+<p>any</p>
+<p>Committee</p>
+<p>member.</p>
+<p>In the meantime, the Society is grateful to everyone for the continued, unstinting support.</p>
+<p>Particular thanks, in this Newsletter, to the Priests of the Parish and Patricia, at the Parish Office,</p>
+<p>for all their help, throughout the year. The Society extends best wishes to everyone for a Happy</p>
+<p>and Holy Christmas and the very best for 2027.</p>
 <hr>
 <p class="page-label">Page 3</p>
-<p>Dates for your diaries: St. Vincent de Paul Annual Christmas Collection will be taken up at all Masses the weekend of 12th / 13th December.</p>
-<p>Envelopes will be available at the back of the Church this weekend.</p>
-<p>The collection makes it possible, to help the Society to carry on their great work throughout the year, we ask you to support generously.</p>
-<p>BAMBINELLI SUNDAY – The tradition, called Bambinelli Sunday, was begun by Pope John Paul to take place on the third Sunday of Advent, or Gaudete Sunday.</p>
-<p>Following the Sunday Angelus address, the Holy Father blesses all the statues and figurines of Baby Jesus held up by the children in the crowd under the Holy Father’s window, which the children then take back to their homes to be placed under their Christmas Trees, waiting for Christmas Eve, when the Bambinelli can be placed in the Manger to mark the birth of the Baby Jesus.</p>
-<p>We invite the children of the Parish to bring their Baby Jesus to Mass on the 3rd Sunday of Advent, 12th/13th December.</p>
-<p>After Mass we suggest that the Baby Jesus is wrapped up and placed under the Christmas Tree and on Christmas Day the youngest member of the Family places the Baby in the Crib.</p>
-<p>Flowers Decorate the Altar and Tabernacle: A very dedicated group of women in the Parish make sure the Altars of our three Churches are suitably decorated with flowers throughout the year and for that we sincerely thank them for their faithful devotion and decorations.</p>
-<p>The Annual Collection for flowers on the Altars will be taken up at all Masses the Weekend of, 19th/20th December.</p>
-<p>The Feast of The Immaculate Conception – will be celebrated on</p>
-<p>Tuesday 8th December. Masses - 8:30am, 11:30am &amp; 7:30pm in the Parish Church.</p>
-<p>Please note the Parish Office will be closed for the Christmas Holidays from Tuesday, 22nd December to Monday, 11th January 2027. CHRISTMAS CONFESSIONS – Parish Church Saturday, 19th December 12noon Monday, 21st December 7:30pm – 8:30pm Confessions &amp; Exposition Tuesday, 22nd December 10:30am – 11am Wednesday, 23rd December 10:30am – 11am CBS Primary key dates of events that we have planned in the coming weeks.</p>
-<p>Thursday, 17th December – Some of our boys will be Carol Singing outside Supervalu from 11:30am to 12:30pm. All money raised will be donated to our local St. Vincent de Paul.</p>
-<p>Monday, 21st December - We will celebrate our Annual Advent Ceremony in the Parish Church at 11:30am. You are all very welcome to join us.</p>
-<p>Everybody at CBS Primary wishes the Community a Very Happy Peaceful Christmas and the very best for 2027. Free Activities at Mitchelstown Library in December.</p>
-<p>Traditional Games Extravaganza with Seamus Fox, Saturday, 12th December at 11am. Lego Club continues |</p>
-<p>Saturday 12th December at 3pm. For age 7+ Sign in &amp; Sign out required Christmas Carol Service, performed by members of Mitchelstown Social Group, Thursday, 17th December at 11am. Christmas Storytime |</p>
-<p>Saturday 19th December at 11:30am.</p>
+<p>CHRISTMAS ARRANGEMENTS 2026</p>
+<p>CHURCH OF OUR LADY CONCEIVED WITHOUT SIN, MITCHELSTOWN</p>
+<p>Parish Masses on Sunday 20th December 2026:</p>
+<p>Parish Church – Vigil 7:30pm; 8:30am and 11:30am.</p>
+<p>Ballygiblin – 10am.</p>
+<p>Morning Masses during the week in the Parish Church - 21st to 24th December 2026</p>
+<p>Monday 21st, Tuesday 22nd, Wednesday 23rd &amp; Thursday 24th -</p>
+<p>Rosary: 9:30am Mass: 10am</p>
+<p>CHRISTMAS MASSES</p>
+<p>Thursday, 24th December - Christmas Eve.</p>
+<p>Vigil of the Nativity:</p>
+<p>6:00pm – Ballygiblin Church.</p>
+<p>Vigil of the Nativity:</p>
+<p>7:30pm – Parish Church.</p>
+<p>Night Mass of Nativity:</p>
+<p>9:00pm – Parish Church.</p>
+<p>Friday, 25th December - Christmas Day:</p>
+<p>Masses:</p>
+<p>8:30am, 10am &amp; 11:30am – Parish Church</p>
+<p>(Note the extra 10am morning Mass)</p>
+<p>Mass: 10am – Killacluig Church</p>
+<p>Saturday, 26th December - St. Stephen’s Day – Mass 11am.</p>
+<p>Parish Masses on Sunday 27th December 2026:</p>
+<p>Parish Church – Vigil 7:30pm; 8:30am and 11:30am.</p>
+<p>Killacluig – 10am.</p>
+<p>Parish Church: 28th December to 2nd January 2027 - Weekday Masses –</p>
+<p>Monday, 28th December (Bank Holiday):</p>
+<p>Mass at 11am only.</p>
+<p>Tuesday, 29th Wednesday, 30th &amp; Thursday 31st December:</p>
+<p>Mass at 10am.</p>
+<p>Friday, 1st January 2027, (New Year’s Day):</p>
+<p>Mass at 11am only.</p>
+<p>Saturday, 2nd January: Mass: 10am followed by First Saturday Devotion to the Immaculate</p>
+<p>Heart of Mary</p>
+<p>Parish Masses on Sunday 3rd January 2027:</p>
+<p>Parish Church – Vigil 7:30pm; 8:30am and 11:30am.</p>
+<p>Ballygiblin – 10am.</p>
+<p>Parish Church: 4th to 8th January 2027 - Weekday Masses –</p>
+<p>Monday, 4th &amp; Tuesday, 5th – Mass at 10am</p>
+<p>Wednesday, 6th January is the Feast of the Epiphany a Holy Day of obligation –Parish</p>
+<p>Church: Masses 8:30am, 11:30am, 7:30pm.</p>
+<p>Thursday, 7th &amp; Friday, 8th – Mass at 10am</p>
+<p>CHRISTMAS OFFERINGS FOR THE PRIESTS: will be taken up on Christmas Eve and</p>
+<p>on Christmas Day. The Priests wish to thank all the parishioners for their generosity to their</p>
+<p>collections.</p>
 <hr>
 <p class="page-label">Page 4</p>
-<p>Masses during the week in the Parish Church – 7th to 11th December 2026 Mon, Wed, Thurs &amp; Fri. Rosary: 9:30am Mass: 10am</p>
-<p>Tuesday 8th December – The Feast of the Immaculate Conception – Masses: 8:30am, 11:30am &amp; 7:30pm Please note – The Parish Office closed</p>
-<p>Tuesday 8th &amp;</p>
-<p>Wednesday 9th December Friday: Divine Mercy: 3pm. Confessions 12th December 2026 Confessions in Parish Church:</p>
-<p>Saturday 12 Noon Parish Masses on</p>
-<p>Sunday 13th December 2026 Parish Church – Vigil 7:30pm; 8:30am and 11:30am. Killacluig; – 10:00am. Please note Mass times are displayed on Church Noticeboards.</p>
-<p>Live streaming of Masses in the Parish Church, please use the following link: <a href="https://mitchelstownparish.ie/livestreamArranging" target="_blank" rel="noopener noreferrer">https://mitchelstownparish.ie/livestreamArranging</a> of Flowers in the Parish Church - We are always grateful to those who arrange the flowers in our Parish Church.</p>
-<p>If you would like to get involved and help create a welcoming and beautiful space for our celebrations, new volunteers would be most welcome.</p>
-<p>No previous experience is needed—just a willingness to be part of a team. Series of Talks for Neocatechemal way - Mondays and Thursdays at the Town Hall at 8pm. Come and listen.</p>
-<p>God does not abandon us. St. Fanahan’s Rosary Group meet every Thursday night at 6:30pm in Marian Hall.</p>
+<p>The Parish Office will be closed for the Christmas Holidays from</p>
+<p>Tuesday, 22nd December to Monday, 11th January 2027.</p>
+<p>No Newsletter the weekends of the, 26th / 27th December 2026 and 2nd / 3rd January 2027.</p>
+<p>We would like to thank everyone for supporting our Newsletter during 2026 and look forward</p>
+<p>to assisting you in 2027.</p>
+<p>Wishing you all a very Happy Peaceful Christmas and the very best for 2027.</p>
+<p>Christmas Mass Bouquet Cards available for sale in the Parish Office –</p>
+<p>Shared Masses €6 and Full Masses €11. Cash only.</p>
+<p>CBS Primary key dates of events that we have planned in the coming weeks.</p>
+<p>Thursday, 17th December – Some of our boys will be Carol Singing outside Supervalu</p>
+<p>from 11:30am to 12:30pm. All money raised will be donated to our local St. Vincent de Paul.</p>
+<p>Monday, 21st December - We will celebrate our Annual Advent Ceremony in the Parish</p>
+<p>Church at 11:30am. You are all very welcome to join us.</p>
+<p>Everybody at CBS Primary wishes the Community a Very Happy Peaceful Christmas and the</p>
+<p>very best for 2027.</p>
+<p>Free Activities at Mitchelstown Library in December.</p>
+<p>Christmas Carol Service, performed by members of Mitchelstown Social Group, Thursday,</p>
+<p>17th December at 11am.</p>
+<p>Christmas Storytime | Saturday 19th December at 11:30am.</p>
+<p>Masses during the week in the Parish Church – 14th to 18th December 2026</p>
+<p>Monday to Friday.</p>
+<p>Rosary: 9:30am Mass: 10am</p>
+<p>Friday:</p>
+<p>Divine Mercy: 3pm.</p>
+<p>Confessions 19th December 2026</p>
+<p>Confessions in Parish Church:</p>
+<p>Saturday 12 Noon</p>
+<p>Parish Masses on Sunday 20th December 2026</p>
+<p>Parish Church – Vigil 7:30pm; 8:30am and 11:30am. Ballygiblin; – 10:00am.</p>
+<p>Please note Mass times are displayed on Church Noticeboards.</p>
+<p>Live streaming of Masses in the Parish Church, please use the following link:</p>
+<p>St. Fanahan’s Rosary Group meet every Thursday night at 6:30pm in Marian Hall.</p>
 <p>All welcome.</p>
 <p>PARISH PERSONNEL:</p>
-<p>Canon Michael Leamy P.P. Phone: <a href="tel:+3532541765" style="color:#1d4ed8;font-weight:600;">025-41765</a> . Fr. Tommy Lane C.C. Phone: <a href="tel:+353870660615" style="color:#1d4ed8;font-weight:600;">087-0660615</a></p>
-<p>Parish Secretary – Patricia Dwane: Phone: <a href="tel:+3532584062" style="color:#1d4ed8;font-weight:600;">025-84062</a> . Emergency Calls only.: Phone: 087 – 2524979 Parish Office Open 9am-11.30am Monday to Friday only, (Closed Holydays and Public Holidays) Parish Office, Convent Hill, Mitchelstown, Co. Cork, P67 E303 Officee-mail: <a href="mailto:mitchelstownparishofficechurch@gmail.com" target="_blank" rel="noopener noreferrer">mitchelstownparishofficechurch@gmail.com</a> Parish Website: <a href="https://www.mitchelstownparish.ie" target="_blank" rel="noopener noreferrer">www.mitchelstownparish.ie</a></p>
-<p>FOR YOUR INFORMATION:</p>
-<p>All Anniversary/Months Mind Masses and Weddings must be booked directly with one of the Priests of the Parish; they are not booked through the Parish Office.</p>
-<p>All Baptisms must be booked directly with Patricia in the Parish Office.</p>
-<p>Signed Mass Cards for all occasions are on sale in the Parish Office (Cash only).</p>
-<p>When writing Cheques to the Parish, please issue them to ‘Mitchelstown Parish’</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>Canon Michael Leamy P.P.</p>
+<p>Phone: <a href="tel:+3532541765" style="color:#1d4ed8;font-weight:600;">025-41765</a>.</p>
+<p>Fr. Tommy Lane C.C.</p>
+<p>Phone: <a href="tel:+353870660615" style="color:#1d4ed8;font-weight:600;">087-0660615</a></p>
+<p>Parish Secretary – Patricia Dwane:</p>
+<p>Phone: <a href="tel:+3532584062" style="color:#1d4ed8;font-weight:600;">025-84062</a>.</p>
+<p>Emergency Calls only.:</p>
+<p>Phone: 087 – 2524979</p>
+<p>Parish Office Open 9am-11.30am Monday to Friday only,</p>
+<p>(Closed Holydays and Public Holidays)</p>
+<p>Parish Office, Convent Hill, Mitchelstown, Co. Cork, P67 E303</p>
+<p>Officee-mail: <a href="mailto:mitchelstownparishofficechurch@gmail.com" target="_blank" rel="noopener noreferrer">mitchelstownparishofficechurch@gmail.com</a></p>
+<p>Parish Website: <a href="https://www.mitchelstownparish.ie" target="_blank" rel="noopener noreferrer">www.mitchelstownparish.ie</a></p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLOYNE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballyhea"><a class="parish-link" href="ballyhea.html" target="_blank" rel="noopener noreferrer">Ballyhea</a></li><li class="parish-item" data-name="carrigtwohill"><a class="parish-link" href="carrigtwohill.html" target="_blank" rel="noopener noreferrer">Carrigtwohill</a></li><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="cloyne"><a class="parish-link" href="cloyneparish.html" target="_blank" rel="noopener noreferrer">Cloyne</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="midleton"><a class="parish-link" href="midleton.html" target="_blank" rel="noopener noreferrer">Midleton</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1685,6 +1812,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Colman&#x27;s Cathedral, Cobh — Photo: DeFacto / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

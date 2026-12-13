@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Dromtariffe Bulletin — 29/11/2026</title>
+  <title>Dromtariffe Bulletin — 12/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg/1280px-Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry newsletters</a>
       <p class="diocese-label">KERRY</p>
       <h1>Dromtariffe Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 29/11/2026 (not this week)</p>
+      <p class="hero-text">Mass times, notices and parish news from Dromtariffe.</p>
       
-      <p class="meta">This is the newsletter from 29/11/2026 — this week&#x27;s isn&#x27;t online yet.</p>
-      <a class="download-link-top pdf-force-download" href="dromtariffe.pdf" download="dromtariffe.pdf">Download PDF</a>
+      <p class="meta">Latest bulletin we have for Dromtariffe: 12/12/2026 (not this Sunday 13/12/2026). Also in the Kerry Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="dromtariffe.pdf" download="dromtariffe.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="dromtariffe.pdf" title="Dromtariffe bulletin PDF"></iframe>
@@ -987,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1014,63 +1050,113 @@
         </div>
         <a class="ocr-open-text" href="dromtariffe-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-dromtariffe" data-parish-name="Dromtariffe"><h2 class="ocr-parish-name">Dromtariffe</h2><p class="ocr-parish-date">29/11/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-dromtariffe" data-parish-name="Dromtariffe"><h2 class="ocr-parish-name">Dromtariffe</h2><p class="ocr-parish-date">12/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Dromtariffe Parish Newsletter</p>
-<p>Eircode: P51 W983 Eircode: P51 K316</p>
+<p>Eircode: P51 W983</p>
+<p>Eircode: P51 K316</p>
 <h3 class="b-head">Eucharistic Adoration</h3>
-<p>Monday in Derrinagree Church for one hour, 11am to 12noon and Wednesday in Dromagh Church for one hour, 11am to 12noon.</p>
+<p>Monday in Derrinagree Church for one hour, 11am to 12noon and</p>
+<p>Wednesday in Dromagh Church for one hour, 11am to 12noon.</p>
 <p>Come &amp; pray for a while. All welcome. No weekly commitment.</p>
+<h3 class="b-head">Recent Deaths</h3>
+<p>Vincent Collins, Rathcoole</p>
+<p>Richard (Dick) Pomeroy, Knockcahill</p>
+<h3 class="b-head">Anniversary</h3>
+<p>Daniel O’Connell, Clonbanin West &amp; Millstreet</p>
 <h3 class="b-head">MASS TIMES</h3>
-<p>&amp; INTENTIONS WEEK BEGINNING 28th November Day Church Time Intention Saturday Derrinagree 7.30pm Anne Marie &amp; Jerry McAuliffe, Dromskehy and for all the McAuliffe Family and Lucey Family Eileen Cronin, Gurranebawn Richard &amp; Mary Goggin and their son Martin, Millstreet, Emma O’Sullivan and the deceased members of The Dennehy Family Sunday Dromagh 10.00am James &amp; Kate O’Keeffe, their sons Donie, Richie and Jimmy, Kileenleigh Johnny &amp; Margaret O’Keeffe, Keletra, Dan, Sheila, Noreen &amp; Abina-Karen Barrett 1st Friday Derrinagree 10.00am Weekend 5th/6th Dec Saturday Derrinagree 7.30pm Paddy &amp; Hannah O’Connell, Keale, their daughters Ann &amp; Nora and Grandson Stephen Joan Kelleher, Coolclougher Matt &amp; Sheila O’Shea, The Island Dan Joe Murphy, Meenskehy Sunday Dromagh 10.00am Joan Hartnett, Derrygallon Nicholas &amp; Kitty Murphy, Fairfield 1st Holy Communion Enrolment Mass</p>
-<p>Tuesday 8th Dec Dromagh 10.00am The present and past members of our Parish Eucharistic Adorers An invitation to New Readers of the Word in Derrinagree Church If you would like to become a Reader in Derrinagree Church, please call the Parish Office or give your name to Margaret in the Sacristy.</p>
+<p>&amp; INTENTIONS WEEK BEGINNING 12th December 2026</p>
+<p>Day</p>
+<p>Church</p>
+<p>Time</p>
+<p>Intention</p>
+<p>Saturday</p>
+<p>Derrinagree</p>
+<p>7.30pm</p>
+<p>Philip O’Connor, Gurrane West – 1st Anniversary</p>
+<p>Sunday</p>
+<p>Dromagh</p>
+<p>10.00am</p>
+<p>Teresa McAuliffe, Bolomore – 1st Anniversary</p>
+<p>Friday 18th Dec</p>
+<p>Dromagh</p>
+<p>7.30pm</p>
+<p>Penitential Service</p>
+<p>Weekend 19th/20th December</p>
+<p>Saturday</p>
+<p>Derrinagree</p>
+<p>7.30pm</p>
+<p>Sharon O’Keeffe, Bolomore</p>
+<p>Joan Courtney, The Island</p>
+<p>Sunday</p>
+<p>Dromagh</p>
+<p>10.00am</p>
+<p>Charles Bradley, Ardrahan</p>
+<p>Catherine Byrnes, Knockcahill</p>
+<p>Brendan Healy, Curraraigue</p>
+<p>Paddy &amp; Josie McAuliffe, Kanturk, their son Thomas and daughter Eileen</p>
+<p>Bamford</p>
+<p>Penitential Services:</p>
+<p>Dromagh</p>
+<p>Friday 18th December at 7.30pm</p>
+<p>Ballydesmond</p>
+<p>Sunday 20th December after 11am Mass</p>
+<p>Rathmore</p>
+<p>Sunday 20th December after 11.30am Mass</p>
+<p>Millstreet</p>
+<p>Monday 21st December at 7.30pm</p>
+<p>Kiskeam</p>
+<p>Monday 21st December at 8pm</p>
+<p>Christmas</p>
+<h3 class="b-head">Mass Times</h3>
+<p>Christmas Eve: Derrinagree at 5pm</p>
+<p>Dromagh at 8pm</p>
+<p>Christmas Day: Dromagh at 10am</p>
 <p>Dromagh Church,</p>
-<p>Thursday 3rd Dec 7.30 pm. Advent a time of preparation, we hope to have a &quot;sacred hour”, on the four Thursday nights of Advent.</p>
-<p>It is chiefly anchored on the gospel readings of the coming Sunday with some variations and reflections.</p>
-<p>It is a gift to ourselves to guide, and nourish ourselves with kindness.</p>
-<p>Medjugorje evening of prayer</p>
-<p>Sunday 6th Dec 2026 in The Church of the Immaculate Conception, Currow, V93P863. Please see Notice board for schedule of events.</p>
-<p>North Cork Hamper Packers Community Christmas Appeal 2026 Local Drop off Points: Boherbue Educare Centre – Drop point, Millstreet – O’Regan’s Mill Office – Drop point, Collection Points – Millstreet West End Car Park (Carnegie side) on</p>
-<p>Saturday 12th December 11am – 12noon, Derrinagree Church Car Park on</p>
-<p>Saturday 12th December 1pm – 1.30pm. Please see noticeboard for items suitable to be donated.</p>
-<p>Items will be packed into Christmas Hamper bags and taken to Cork on</p>
-<p>Thursday 17th December. Celebrate the season with Duhallow Choral Society at 4 special performances:</p>
-<p>Tues 1 Dec, 8pm: The Cultúrlann, Newmarket. Tickets at door or ticketstop.ie.</p>
-<p>Fri 11 Dec, 8pm: St. Patrick’s Church, Ballydesmond. In aid of Ballydesmond National School. Tickets: <a href="tel:+353879933234" style="color:#1d4ed8;font-weight:600;">0879933234</a> / <a href="tel:+353879119253" style="color:#1d4ed8;font-weight:600;">0879119253</a> / <a href="tel:+353647751351" style="color:#1d4ed8;font-weight:600;">0647751351</a></p>
-<p>Tues 15 Dec, 8pm: St. Joseph’s Church, Meelin. In aid of Meelin Hall. Tickets from Quinlan&#x27;s Bar, PO &amp; Credit Union, Newmarket or <a href="tel:+353868544403" style="color:#1d4ed8;font-weight:600;">0868544403</a> .</p>
-<p>Sun 20 Dec, 7pm: Church of the Immaculate Conception, Kanturk, with special guests Kerry Scotia Ensemble.</p>
-<p>Tickets from choir members, Ticketstop or at the door.</p>
-<p>Children free. St. Vincent de Paul If you or anyone you know needs our assistance or would like to donate, please contact <a href="tel:+353879597900" style="color:#1d4ed8;font-weight:600;">087 9597900</a></p>
-<p>An Advent Prayer: Father, in the wilderness of the Jordan, you sent a messenger to prepare people’s hearts for the coming of your Son.</p>
-<p>Help me to hear his words and repent of my sins, so that I may clearly see the way to walk, the truth to speak, and the life to live for him, Our Lord Jesus Christ. AMEN Moderator: Canon John Fitzgerald (029) 70043 / 087 77 52 948</p>
+<p>Thursday 17th Dec 7.30 pm. Advent a time of preparation, we hope to have a &quot;sacred hour”, on the four</p>
+<p>Thursday nights of Advent. It is chiefly anchored on the gospel readings of the coming Sunday with some variations and</p>
+<p>reflections. It is a gift to ourselves to guide, and nourish ourselves with kindness.</p>
+<p>Dromtariffe Parish Christmas Walk will be held on Sunday, December 27th at 12 noon.</p>
+<p>Parking at Dromagh Church and walking to old Dromtariffe cemetery. Please wear a reflective jacket.</p>
+<p>Bethany Bereavement Support Group Bethany Bereavement Support groups are a voluntary community and parish-based</p>
+<p>service that aims to support bereaved adults through the grieving process. Next meeting will be held in St John&#x27;s Parish Centre,</p>
+<p>Tralee at 7.00 pm on Wednesday 16th December. All welcome.</p>
+<p>The Annual St. Vincent de Paul collection 12th/13th December. If you or anyone you know needs our assistance or would like to</p>
+<p>donate, please contact <a href="tel:+353879597900" style="color:#1d4ed8;font-weight:600;">087 9597900</a>.</p>
+<p>‘ALONE the national organisation that enables older people to age at home, are looking for Telephone Support &amp; Befriending</p>
+<p>and Visitation Support &amp; Befriending Volunteers to support older people in the community. 1 hour per week – please call 086</p>
+<p>1677512 or email <a href="mailto:volunteer@alone.ie" target="_blank" rel="noopener noreferrer">volunteer@alone.ie</a>. If you or an Older Person you know is in need of support call 0818 222 024, seven days a</p>
+<p>week 8 am to 8 pm or see ALONE.ie/Volunteer for more info.’</p>
+<p>Thought for the week: Finding Joy in the Rush. Lord Jesus, in the rush of this third week of Advent, anchor us in Your joy. Help</p>
+<p>us slow down, notice Your presence in everyday moments, and share Your warmth with everyone we meet. Amen.</p>
+<p>Moderator: Canon John Fitzgerald</p>
+<p>(029) 70043 / 087 77 52 948</p>
 <p>Secretary: Michelle O’Sullivan <a href="tel:+353857783419" style="color:#1d4ed8;font-weight:600;">085 7783419</a> / <a href="tel:+3532978096" style="color:#1d4ed8;font-weight:600;">029 78096</a></p>
 <p>Office Opening Hours: Mon &amp; Wed &amp; Fri 1pm - 4pm</p>
 <h3 class="b-head">Parish Office</h3>
-<p>Location: The Sacristy, Derrinagree Church Safeguarding Children Representatives: Marjorie Vaughan &amp; Seamus Buckley DLP Kerry Diocese: <a href="tel:+353876362780" style="color:#1d4ed8;font-weight:600;">087 6362 780</a></p>
-<p>Pastoral Area Priest on Duty</p>
-<p>Sunday 29th November Fr John Fitzgerald (029) 70043 / 087 77 52 948</p>
-<p>Priest on Duty Sunday 6th December Fr Kieran O’Brien (064) 7758026 / (086) 8248363</p>
-<p>First Sunday of Advent Year B</p>
-<p>Sunday 29th November 2026 Special Collection next Weekend for: Diocesan Youth Service Communion will be brought to the sick and housebound during the week.</p>
-<p>Dromtariffe <a href="https://www.dioceseofkerry.ie/parish/dromtariffe/" target="_blank" rel="noopener noreferrer">https://www.dioceseofkerry.ie/parish/dromtariffe/</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>Location: The Sacristy, Derrinagree Church</p>
+<p>Safeguarding Children Representatives:</p>
+<p>Marjorie Vaughan &amp; Seamus Buckley</p>
+<p>DLP Kerry Diocese: <a href="tel:+353876362780" style="color:#1d4ed8;font-weight:600;">087 6362 780</a></p>
+<p>Pastoral Area</p>
+<p>Priest on Duty Sunday 13th December</p>
+<p>Fr Joe Tarrant (064) 7751104 / <a href="tel:+353863978642" style="color:#1d4ed8;font-weight:600;">086 3978642</a></p>
+<p>Priest on Duty Sunday 20th December</p>
+<p>Fr Danny Broderick <a href="tel:+3532976151" style="color:#1d4ed8;font-weight:600;">029 76151</a> / 087 90 61 255</p>
+<p>Third Sunday of Advent</p>
+<p>Year B</p>
+<p>Sunday 13th December 2026</p>
+<p>Dromtariffe</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="allihies"><a class="parish-link" href="allihies.html" target="_blank" rel="noopener noreferrer">Allihies</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballinskelligs/prior"><a class="parish-link" href="ballinskelligs.html" target="_blank" rel="noopener noreferrer">Ballinskelligs/Prior</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="fossa"><a class="parish-link" href="fossa.html" target="_blank" rel="noopener noreferrer">Fossa</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenbeigh"><a class="parish-link" href="glenbeigh.html" target="_blank" rel="noopener noreferrer">Glenbeigh</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="millstreet"><a class="parish-link" href="millstreet.html" target="_blank" rel="noopener noreferrer">Millstreet</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltownkerry.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1621,6 +1707,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Mary&#x27;s Cathedral, Killarney — Photo: Dieglop / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

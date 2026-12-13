@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Newry_Cathedral_-_geograph.org.uk_-_1497510.jpg');background-position:center 30%;">
+      <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore newsletters</a>
       <p class="diocese-label">DROMORE</p>
       <h1>Kilbroney (Rostrevor) Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 29/11/2026 (not this week)</p>
+      <p class="hero-text">Mass times, notices and parish news from Kilbroney (Rostrevor).</p>
       
-      <p class="meta">This is the newsletter from 29/11/2026 — this week&#x27;s isn&#x27;t online yet.</p>
-      <a class="download-link-top pdf-force-download" href="kilbroney.pdf" download="kilbroney.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Kilbroney (Rostrevor). Also in the Dromore Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="kilbroney.pdf" download="kilbroney.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="kilbroney.pdf" title="Kilbroney (Rostrevor) bulletin PDF"></iframe>
@@ -987,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1018,31 +1054,253 @@
 <p class="page-label">Page 1</p>
 <p>The Parish of Kilbroney is part of the Diocesan Trust. Registered with The Charity Commission of NI. NIC 105046</p>
 <p>KILBRONEY PARISH BULLETIN</p>
-<p>First Sunday of Advent | 29th November 2026 Date Time St Mary’s, Star of the Sea Saturday, 28th November 6pm Liam Hamill, Dungannon | Peter &amp; Mary Caulfield, Park Lane | Bernard &amp; Bronagh Ward, Moygannon | Rhoda Rooney, St Judes | Sunday, 29th November 11.30am Brian Hanna (MM) Cherryhill | James McGuinness, Forestbrook Ave | Jim &amp; Nora Flynn, Bridge St &amp; Cherryhill | Eileen &amp; Patsy Magee, Knockbarragh Rd | Monday, 30th November 9.30am Mass Tuesday, 1st December 9.30am Mass Thursday, 3rd December 9.30am Rose &amp; Minnie Farrell, Kilbroney Rd | Friday, 4th December 9.30am Mass Saturday, 5th December 6pm Elizabeth Rooney, Dungannon | Greta Boylan, Pinevalley | Patrick Caulfield, Park Lane | Clare Caulfield, Parklane | Joseph Magee &amp; Edith Magee &amp; The Deceased Members of the Magee Family, Parklane | Fr Jim Kerr PP &amp; His Mother Kathleen Kerr, Leitrim | Margaret Sloan, Killowen | James &amp; Susan Quinn, Kilbroney Rd | Sunday, 6th December 11.30am Liam Byrne (1St Anniv) Kilbroney Valley | Rowan McKeown, Kilbroney Valley | Date Time Sacred Heart Church, Killowen Sunday, 29th November 9.30am Mick Campbell &amp; May Quinn &amp; The Deceased Members of the Holywood Family, Attical Sunday, 6th December 9.30am Mass</p>
+<p>Third Sunday of Advent | 13th December 2026</p>
+<p>‘’Take up your</p>
+<p>Cross‘</p>
+<p>BLESSED CANDLES</p>
+<p>are available for purchase in</p>
+<p>the Parish Office during office</p>
+<p>hours</p>
+<p>SACRAMENT OF BAPTISM</p>
+<p>Congratulations to the Parents of</p>
+<p>Theo Alexander Kreitz (Private)</p>
+<p>Mabel Agnes O&#x27;Hare</p>
+<p>Lilly</p>
+<p>Darragh Luke O’Neill-McVeigh</p>
+<p>Gerard Fitzpatrick</p>
+<p>Eala Ann McGreary</p>
+<p>Who were recently Baptised in the Parish</p>
+<p>SACRAMENT OF MATRIMONY</p>
+<p>Congratulations to</p>
+<p>Grainne Clarke &amp; Darren Finegan</p>
+<p>Who recently celebrated their marriage.</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>CLOSED</p>
+<p>Office will be closed on Tuesday, 17th</p>
+<p>March for Admin, Reopening on Thursday,</p>
+<p>19th March 10am</p>
+<p>St Patrick’s Day Mass</p>
+<p>Monday 16th March Killowen 7pm</p>
+<p>Tuesday 17th March Rostrevor 12 noon</p>
+<p>CHRISTMAS COLLECTION</p>
+<p>We extend our sincere thanks to everyone</p>
+<p>for their generosity towards the Christmas</p>
+<p>Collection, which totaled £3839 and €40.</p>
+<p>2025 BAPTISM FAMILIES</p>
+<p>Parents/guardians of children baptised</p>
+<p>in 2025 can collect their child’s Baptism</p>
+<p>Dove from the Parish Office. It will be</p>
+<p>kept until the end of February 2026—</p>
+<p>please collect it during office hours.</p>
+<p>EASTER MASS BOUQUETS are now</p>
+<p>available from the Parish office</p>
+<p>Location Date/Time</p>
+<p>Rostrevor Tues 26th May 7.30 pm</p>
+<p>Warrenpoint Sunday 7th June</p>
+<p>Municipal 3 pm</p>
+<p>St. Peter’s 4 pm</p>
+<p>Date Time St Mary’s, Star of the Sea</p>
+<p>Saturday, 12th December</p>
+<p>6pm</p>
+<p>Ann Murney, Killowen | James &amp; Annie Rice,</p>
+<p>Knockbarragh | Barney &amp; Greta Fegan, Knockbarragh |</p>
+<p>May Fegan, St Rita&#x27;s Park | James Joseph Brown,</p>
+<p>Pinevalley |</p>
+<p>Sunday, 13th December 11.30am Decon Brendan McAlister, Newry | Maureen McAteer, St Rita&#x27;s | Tim &amp; Teresa McConville, Newtown Villas |</p>
+<p>Dermot Baxter, Pinevalley | John Doyle, St Judes |</p>
+<p>Monday, 14th December 9.30am Mass</p>
+<p>Tuesday, 15th December 9.30am Brenda Flanigan, Parklane |</p>
+<p>Thursday, 17th December 9.30am Mass</p>
+<p>Friday, 18th December 9.30am Margaret Hicks, Forestbrook Ave |</p>
+<p>Saturday, 19th December</p>
+<p>6pm</p>
+<p>Martin Rowland (1st Anniv) St Colman&#x27;s |</p>
+<p>Catherine Corrigan &amp; John Rooney, Dungannon |</p>
+<p>Philomena Tinnelly, Newtown Rd | Frank Russell,</p>
+<p>Cloughmore Pk | Danny Rooney &amp; Darren Rooney,</p>
+<p>Clougmore Pk | Patsy Morgan, Jimmy Morgan &amp;</p>
+<p>Maureen Morgan, Greenpark | Paddy Walls,</p>
+<p>Drumreagh Rd | Ellen Kelly, Cloughmore Pk | Sadie</p>
+<p>Byrne, Newtown Villas |</p>
+<p>Sunday, 20th December</p>
+<p>11.30am</p>
+<p>Brian Kelly, Warrenpoint | Peter &amp; Mamie Doyle, St</p>
+<p>Ritas Pk | William John &amp; Cathleen Rose Farrell &amp; their</p>
+<p>daughter Mary Teresa, The Crag | Yvonne Flood, Shore</p>
+<p>Rd | Austin Morgan &amp; The Deceased Members of the</p>
+<p>Morgan Family, Colman |</p>
+<p>Date Time Sacred Heart Church, Killowen</p>
+<p>Sunday, 13th December 9.30am Bill Donnelly (1st Anniv) Killowen Rd | Peter Hughes, Ballintur |</p>
+<p>Sunday, 20th December 9.30am Ena Higgins, Marian Villas | Bronagh Grant, Killowen Rd</p>
+<p>HOLY HOUR</p>
+<p>Holy Hour in honour of Jesus the Divine Mercy</p>
+<p>in Mayobridge Church at 3pm on Sunday,</p>
+<p>11th October. All are welcome.</p>
+<h4 class="b-sub">Parish Office</h4>
+<p><a href="tel:+442841739495" style="color:#1d4ed8;font-weight:600;">028 4173 9495</a> | <a href="mailto:kilbroneyparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">kilbroneyparish@dromorediocese.org</a> | <a href="https://www.kilbroneyparish.com" target="_blank" rel="noopener noreferrer">www.kilbroneyparish.com</a></p>
+<p>Office: Mon, Tue, Thu, Fri 10.00am-12.30pm Wed Closed | Bulletin Notices due by Wednesday</p>
 <p>MASS &amp; INTENTIONS</p>
+<p>For the values of sports: Let us pray that sports be an</p>
+<p>instrument of peace, encounter and dialogue among</p>
+<p>cultures and nations, and that they promote values</p>
+<p>such as respect, solidarity and personal growth.</p>
+<p>The Pope’s Monthly Intention</p>
+<p>CEMETARY SERVICE</p>
+<p>LEGION OF MARY</p>
+<p>MONTH OF MAY</p>
+<p>The Rosary will be recited after 9.30</p>
+<p>Mass during the month of May</p>
+<p>ST BRONAGH’S PRIMARY SCHOOL</p>
+<p>Friday 27th March</p>
+<p>Please note all the Children of St</p>
+<p>Bronagh&#x27;s PS will be attending 9.30am</p>
+<p>Friday Morning Mass</p>
+<p>Fri 14th Aug - 7pm - Killowen Vigil Mass</p>
+<p>Sat 15th Aug - 10.30am – Rostrevor</p>
+<p>Assumption of the Blessed Virgin Mary</p>
+<p>15th August</p>
+<h3 class="b-head">Mass Times</h3>
+<p>FORGET ME NOT CAFE</p>
+<p>IN THE WHISTLEDOWN HOTEL</p>
+<p>Due to the Halloween Seniors Tea Dance</p>
+<p>taking place in Warrenpoint Town Hall on</p>
+<p>Tuesday October 27th, there will be NO</p>
+<p>Forget-Me-Not Cafe on that day as a</p>
+<p>number of our regular attenders are</p>
+<p>planning to attend the Tea Dance. We</p>
+<p>hope that everyone who does attend has</p>
+<p>a wonderful afternoon. The next Forget-</p>
+<p>Me-Not Cafe will take place on Tuesday</p>
+<p>November 10th between 2.30-4.00pm in</p>
+<p>the Whistledown Hotel, all welcome.</p>
+<p>SAFEGUARDING of children, young people</p>
+<p>&amp; vulnerable adults – contact Stephen Sherry at</p>
+<p><a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a> or:</p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>ACTION ON ELDER ABUSE</p>
+<p>Free phone helpline at <a href="tel:+3538088088141" style="color:#1d4ed8;font-weight:600;">08088088141</a>,</p>
+<p>Monday-Friday from 9am-5pm</p>
+<p>ST. VINCENT DE PAUL</p>
+<p>For those who are lonely, in need, or just want a chat</p>
+<p>please call <a href="tel:+3537738837954" style="color:#1d4ed8;font-weight:600;">07738837954</a></p>
+<p>ADORATION CHAPEL</p>
+<p>Available when the Church is open</p>
 <p>OFFICE HOURS</p>
-<p>Mon, Tue, Thu, Fri 10.00am–12.30pm Wed CLOSED Bulletin Notices due by Wednesday</p>
+<p>Mon, Tue, Thu, Fri</p>
+<p>10.00am–12.30pm</p>
+<p>Wed CLOSED</p>
+<p>Bulletin Notices due by Wednesday</p>
 <h4 class="b-sub">PARISH OFFICE</h4>
 <p><a href="tel:+442841739495" style="color:#1d4ed8;font-weight:600;">028 4173 9495</a></p>
-<p><a href="mailto:kilbroneyparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">kilbroneyparish@dromorediocese.org</a> <a href="https://www.kilbroneyparish.com" target="_blank" rel="noopener noreferrer">www.kilbroneyparish.com</a> Kilbroney (Rostrevor) <a href="https://kilbroneyparish.com" target="_blank" rel="noopener noreferrer">https://kilbroneyparish.com</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p><a href="mailto:kilbroneyparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">kilbroneyparish@dromorediocese.org</a></p>
+<p>SACRAMENTS</p>
+<p>THE SACRAMENT OF BAPTISM</p>
+<p>takes place on the second Sun of</p>
+<p>the month at 12.30pm and on the</p>
+<p>following Sat at 4pm</p>
+<p>SACRAMENT OF CONFESSION</p>
+<p>before the 6pm Vigil Mass on</p>
+<p>Saturday from 5.30pm</p>
+<p>Teresa Carberry</p>
+<p>Hilltown formerly Rostrevor</p>
+<p>Virginia Lambert</p>
+<p>Carrickbawn Pk</p>
+<p>Michael Shields</p>
+<p>St Bronagh&#x27;s Flats</p>
+<p>‘May they rest in peace’</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>WEEKLY COLLECTION</p>
+<p>The collection for the upkeep of the parish</p>
+<p>was £2380 Total</p>
+<p>Weekly Envelope £989.95</p>
+<p>Monthly Envelope £575.50 (Priest</p>
+<p>Collection)</p>
+<p>Loose Plate £341.55</p>
+<p>Standing Orders £473</p>
+<p>Your ongoing generosity is deeply appreciated</p>
+<p>MONTHLY FAMILY MASS</p>
+<p>Join us for our first Monthly Family Mass</p>
+<p>on Sunday 6th September at 11.30 am</p>
+<p>in St Mary, Star of the Sea. The</p>
+<p>children’s choir will lead the music for</p>
+<p>Mass, with choir members supporting</p>
+<p>the liturgy. The Mass will aim to create a</p>
+<p>welcoming and meaningful experience</p>
+<p>for all children, young people, and</p>
+<p>families.</p>
+<p>We hope to see many of our families</p>
+<p>there, especially those whose children</p>
+<p>have recently been baptised. Everyone</p>
+<p>is welcome!</p>
+<p>Tuesday 8th DECEMBER –</p>
+<p>FEAST OF THE IMMACULATE</p>
+<p>CONCEPTION</p>
+<p>9.30am-Rostrevor</p>
+<p>7pm – Killowen</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>CLOSED</p>
+<p>Office Closed on Tuesday, 20th Oct for</p>
+<p>Office Administration</p>
+<p>Reopening Thursday, 22nd Oct@ 10am</p>
+<p>Eucharistic Ministers - new Rota&#x27;s</p>
+<p>available in the Sacristy for collection.</p>
+<p>A REMINDER OF THE SACREDNESS OF OUR</p>
+<p>PARISH &amp; MUNICIPAL CEMETERIES</p>
+<p>Our Cemeteries are Sacred &amp; Peaceful</p>
+<p>places, where our loved ones are laid to rest</p>
+<p>and where families come to remember, pray,</p>
+<p>and grieve.</p>
+<p>We kindly ask everyone who visits to treat</p>
+<p>the graves, memorials &amp; surrounding</p>
+<p>grounds and other family plots with the</p>
+<p>utmost care &amp; respect.</p>
+<p>Let us be mindful that each grave represents</p>
+<p>a person who was deeply loved and a family</p>
+<p>for whom their memory remains precious.</p>
+<p>When visiting, please pause, reflect, &amp; leave</p>
+<p>each grave and that of others exactly as you</p>
+<p>would wish your own loved one’s resting</p>
+<p>place to be treated.</p>
+<p>Please keep the grounds peaceful &amp;</p>
+<p>respectful and show consideration to those</p>
+<p>who may be mourning.</p>
+<p>Together, let us preserve the dignity, peace,</p>
+<p>&amp; sanctity of these holy places, our</p>
+<p>Cemeteries, through our Reverence,</p>
+<p>Kindness, &amp; Respect.</p>
+<p>“Eternal rest grant unto them,</p>
+<p>O Lord. May Perpetual Light shine upon</p>
+<p>them and may they now rest in peace.</p>
+<p>Amen”</p>
+<p>Fr Des</p>
+<p>ST BRONAGH’S PRIMARY SCHOOL</p>
+<p>Friday 18th September</p>
+<p>Please note all the Children of St</p>
+<p>Bronagh&#x27;s PS will be attending</p>
+<p>9.30am Friday Morning Mass</p>
+<p>!</p>
+<p>SAFEGUARDING &amp; SUPPORT</p>
+<p>SAFEGUARDING</p>
+<p>of children, young people &amp; vulnerable</p>
+<p>adults — contact: Stephen Sherry at</p>
+<p><a href="tel:+3537301246329" style="color:#1d4ed8;font-weight:600;">07301246329</a> or:</p>
+<p><a href="mailto:safeguardingdirector@dromorediocese.org" target="_blank" rel="noopener noreferrer">safeguardingdirector@dromorediocese.org</a></p>
+<p>ACTION ON ELDER ABUSE</p>
+<p>Freephone Helpline: 0808 808 8141</p>
+<p>ST. VINCENT DE PAUL For those who are lonely, in need, or just want a chat:</p>
+<p><a href="tel:+3537738837954" style="color:#1d4ed8;font-weight:600;">07738837954</a></p>
+<p>ADORATION CHAPEL Available when the Church is open</p>
+<p>Kilbroney (Rostrevor) <a href="https://kilbroneyparish.com" target="_blank" rel="noopener noreferrer">https://kilbroneyparish.com</a></p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DROMORE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="donaghmore"><a class="parish-link" href="donaghmore.html" target="_blank" rel="noopener noreferrer">Donaghmore</a></li><li class="parish-item" data-name="newry"><a class="parish-link" href="newry.html" target="_blank" rel="noopener noreferrer">Newry</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="tullylish"><a class="parish-link" href="tullylish.html" target="_blank" rel="noopener noreferrer">Tullylish</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="dromara"><a class="parish-link" href="dromara.html" target="_blank" rel="noopener noreferrer">Dromara</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromoreparish.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="drumgath (rathfriland)"><a class="parish-link" href="drumgath.html" target="_blank" rel="noopener noreferrer">Drumgath (Rathfriland)</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="newry"><a class="parish-link" href="newry.html" target="_blank" rel="noopener noreferrer">Newry</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st mary’s clonallon (burren)"><a class="parish-link" href="stmarysclonallon.html" target="_blank" rel="noopener noreferrer">St Mary’s Clonallon (Burren)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1593,6 +1851,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St Patrick and St Colman, Newry — Photo: Henry Clark / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

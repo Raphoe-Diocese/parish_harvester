@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,33 +986,35 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ennis_-_Ennis_Cathedral_-_20180705195117.jpg/1280px-Ennis_-_Ennis_Cathedral_-_20180705195117.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe newsletters</a>
       <p class="diocese-label">KILLALOE</p>
       <h1>Roscrea (includes Bournea and Kyle &amp; Knock) Parish Bulletin</h1>
-      <p class="stale-note">This week&#x27;s PDF page for Roscrea (includes Bournea and Kyle &amp; Knock) could not be cut from the collated bulletin</p>
-      <p class="meta">This is the newsletter from 31/12/2021 — this week&#x27;s isn&#x27;t online yet.</p>
-      <a class="download-link-top pdf-force-download" href="" download="bulletin.pdf">Download PDF</a>
+      <p class="hero-text">Mass times, notices and parish news from Roscrea (includes Bournea and Kyle &amp; Knock).</p>
+      
+      <p class="meta">Bulletin for Roscrea (includes Bournea and Kyle &amp; Knock). Also in the Killaloe Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="roscrea.pdf" download="roscrea.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="" title="Roscrea (includes Bournea and Kyle &amp; Knock) bulletin PDF"></iframe>
+        <iframe data-pdf-url="roscrea.pdf" title="Roscrea (includes Bournea and Kyle &amp; Knock) bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="roscrea.pdf">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="" download="bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="roscrea.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="roscrea.pdf" download="roscrea.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
@@ -986,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1014,25 +1051,111 @@
         <a class="ocr-open-text" href="roscrea-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-roscrea-includes-bournea-and-kyle-knock" data-parish-name="Roscrea (includes Bournea and Kyle &amp; Knock)"><h2 class="ocr-parish-name">Roscrea (includes Bournea and Kyle &amp; Knock)</h2></header>
-<div class="ocr-failed-banner" role="status">⚠️ This week&#x27;s PDF page for Roscrea (includes Bournea and Kyle &amp; Knock) could not be cut from the collated bulletin</div></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p class="page-label">Page 32</p>
+<p>tAWKD</p>
+<p>2UNDAY OF ADVENT (GAUDETE) 131:</p>
+<p>ENTRANCE ANTIPHON 13th December 2026 i. “aill</p>
+<p>eicice in the Lord always; agai ihiestord an makes seeds spring up, $0 a: iad we el</p>
+<p>ay, rejoice. Indeed, th; again | i both integrity and a voice that cries in the h-é; ,</p>
+<p>, the Lordis near. °P™&quot;9 Up in the nd praise Make n the wilderness: . [éi | ag we</p>
+<p>GREET; sight of the nations.” ke a straight wayfixt PAá: eld Fas SÁ</p>
+<p>GREETING The word of the Lord. . Now these men had he deaaey SAe</p>
+<p>naoine of ales a Ceneocy Thanks as Seod Pharisees, and they put this. ferther - &amp; WAS ke</p>
+<p>andofthe Holy Spit. Amen RESPONSORIAL PSALM (Ps.zi) Youatenotthe hist and no baptising it ó | (Dís</p>
+<p>And with your spirit R.M Stites are not the Christ, and not Elijah =effahit Nil</p>
+<p>PENITENTIAL AC Tpit My soul reloices ty Goal NN othe ponte? Jon repled baois, ÍÍ ~~ ó</p>
+<p>and to You, my brothers and sisters peoes In Coen eos Oyre tioone whats coming Woon aver OVER THIRD SUNDAY OF ADVENT (GAUDETE) 13tf</p>
+<p>RSts and in my words, henceforth all ages will call me bless: Gasbfar side of the Jordan, where None May the sacrifice of our worshi The coming of Christis a eccasei Gtlesion a a</p>
+<p>and in wheel hate? s | pray, be offered to you heeoe in God’s love and care fo assage of joy: a joy founded and rootet</p>
+<p>a The Almi to co ingly, &#x27;s love and care for his people, and his promis: eapan reese i</p>
+<p>3 rade my fault, taeee hans Hey Rene works marvels for bisoe Gospel of the Lord. / slan, and what in sacred coma Mares SHEILA ”</p>
+<p>: Hise) my most grievous fault: t, His oyina Ese to you, Lord Jesus Christ your saving hae ully accomplish for us ompanionship.</p>
+<p>re | ask ageto: bheo -</p>
+<p>all the Angels Seine ever-Virgin, on those who fear him.age, (R) RICENE CREED ‘ Through Christ our Lord. , :</p>
+<p>and you, my broth 4 ci 3. He fi; believe in one God, the F EUC --.</p>
+<p>to pray for wis to the | ag Sircd Bone shaoire aile, with good things, maker of heaven and Saas SAMS Secunda ú</p>
+<p>May almigh í He protects pie Hel arf of all things visible and invisible And sree eetyou: SS</p>
+<p>ighty God have mercy o reams Israel, his servant, | believe in one Lord Jind with your spirit. “</p>
+<p>Amen. cy on embering his mercy. (R) the Only Begotten Serere he Lift up your hearts | I&#x27; ix</p>
+<p>Lord, have mer SEC born of the Feas. We lift them up totam: ‘ is;</p>
+<p>Lord SECOND READING SEALS al Piioitheilcoid,</p>
+<p>Christ, have mercy. cree ineee A reading f. DING 1 Thessalonians 5:16.24 200 from God, Light from Light, ; Let us give thanks to the Lord our God</p>
+<p>Lord, have mercy. Lord Raveena: Paul to the est letter from St.au God from true God | h. Itis right and just.</p>
+<p>! &#x27; y. ssalonians egotien, not made, Sonsun tú Ay</p>
+<p>Gloria is omitted awaiting its Christm Be happy at all times; pray constantly; the Father; through him all anes SANCTUS</p>
+<p>roclamation.) as and for all things giveth antly; —For us men and for our saligs Were made. Holy, Holy, Hol</p>
+<p>because this is ist God anks to God, he came down fone rena Heaven So Oss</p>
+<p>do i&#x27; expects you to Meosee Siallt assed nd earth are full of yoie;</p>
+<p>Srehi Ne FRAYER Friese tyoe i and tcriosriáio noe three lines: | poses Oehighest. yor goin; te:</p>
+<p>od, : suppress the Spiri 7 is he who comes i;</p>
+<p>the piritortreat —Wwas incarnate of the Virgin M&#x27;s in the name of i</p>
+<p>thovesstortne Lopeople faithfully await BS maide anyung- ste think and became este etatt Meteo Aos annain us highest</p>
+<p>enable us, we&#x27; good and avoid every form of aes crucified AFTER THE CONSECRATION</p>
+<p>to attain the so great a salvati May the God of peace make a Was el ible he suffered death and The mystery of faith. 4 go:</p>
+<p>SR to scibis et them always caaneaid alee may you all be kept safe. aerate te tena Saint third day: bedeat this Bread and drink this Cup R</p>
+<p>solemn worship and me meless, spirit, soul and SA Iraim your Death, O Liene</p>
+<p>Through our Lord etre Aes rejoicing. c Sof our Lord Jesus pe teed right hand hated andisseatedatthe | | come again. ord, until you — By OICE IN THE LORD</p>
+<p>aneeye ed you and he will not fail yo He will come again in glo ) 3</p>
+<p>TA: The word of thes to judge the ving and the ANSERI SIS See gas Es</p>
+<p>~ a | anks be to God.nd his k ngdom will have no endfu vardelaminotwortt wv avescetcesssecusecsee Baptist was a problem forth igi</p>
+<p>4 3 Ebelieve in the Holy Spirit, the Lord, the Únamár”se that you should enter believed that to discover what the religious authorities. They i</p>
+<p>. 5 GOSPEL ACCLAMATION of life, who proceeds gees rlphe i mulsoiiish all tásoy say the word and Temple and ask the priests But sis he you had to go to the:</p>
+<p>ar adored and alorified. w the Sonis jj seek out a Stra going into the</p>
+<p>cc Binbis lowe We of the Lord has been given he poahels orified, who has spoken through | COMMUNION ANTIPHON the theological tranaí He posade G</p>
+<p>3 newst anas sent me to bring good I! believe in one, ho!) | Say to the faint of heart: r religious mindset and status quo and was th ining.</p>
+<p>He posed a challenge to |</p>
+<p>2 “—- | “ o the poor. Alleluia! catholic and Soosioile Churct Be strong and do not fae esus, the simple son of a carpenter from Nerefore rejected.</p>
+<p>Then along came</p>
+<p>. 1 “ i.</p>
+<p>“ | GOSPEL Tanase nk Bail for the foralvenes | Behold, our God will come more interested in our compassion than i azareth, who declared that God was</p>
+<p>mm GOSPEL John 1:6-8. 19-28 of sins and I look forward to eformoner® á and he will save us. &#x27; dangerous teaching which contradicted in our observance of laws.</p>
+<p>This was a</p>
+<p>IHEEEIr Unc Y OF THE WORDEN i áise es ssurrecti ieisúi</p>
+<p>a LITURGY OF THE WORD | za cescrg from the holy Gospel pile dead and the life of the world to eth | PRAYER AFTER COMMUNION Send, If they allowed him to continue Miktec the religious authorities were |</p>
+<p>FIRST READING Isaiah 61: 1-2 font aaieame sent by God: | We implore your mercy, Lord by ossor: faa of Israel. He had to be gotrid of. We bo HELCER</p>
+<p>A reading from the prophet Isaiah is name was John. od á afaune ten sustenance may cleanseus Ve can always find elles not fit easily with our BEneuel |</p>
+<p>The spirit of the Lord as awit Seeh ANS Vfr faultss to reject them. Gin ehaving. |</p>
+<p>sb i Imess, is é / Fa “ the Baptis. God comes to i i i</p>
+<p>me, for the Lord has seas a to as a witness to speak for the light te -- V4 $ án AN | ang prepare us for the coming feasts aaisiedlet Gen Jesus.</p>
+<p>He communicates with us throu &quot;in &amp; disguise, like John |</p>
+<p>He has sent me to bring good news Fethat everyone might believe through a á rough Christ our Lord. are homoloss bi trying to say something to me - as TOES GIRS</p>
+<p>to the im. Sa á, refugees seekin i us - through those who Mu</p>
+<p>to bind up hearts agioe He was not the light, | o Si”á CONCLUDING RITE seeking re-integration? Or is Whateoa Ntravellers seeking dignity, Sscprigoners |</p>
+<p>to proclaí m liberty to captives; only a witness to speak for the light: . En Me Lord be with our mindsets, our comfort secs HRUHOH them so challenging to</p>
+<p>reedom to those in prison; i This is how John a; É! SÁSA, nd with your spirit arching for God. You will fi we reject it out of h a</p>
+<p>to proclaim a year of favour from the Lwitness. When the Jews Feasa A. Wissea May the blessing of almi to hear. on the margins of our society, If you hFEE</p>
+<p>I Pretee Lord. é sent priests and PNAS: pers. g of almighty Gody aveears</p>
+<p>exult for joy in the Lord, Levites from Jerusalem to ask him,’W LSeee BE the Father, and the Son,*</p>
+<p>my soul rejoices in my God, are you?’ he not only Aaciseod il Bes SA a KSEE Saoil NÓ | and the Holy Spirit, &#x27;</p>
+<p>for he has otic’ me in the garmentsne shitter quite openly,&#x27;l am not the é. come down on you and 7 | r. Peter McVerry SJGe</p>
+<p>of salvation, Tist. ‘Well then,’ the&#x27; — | remain Bee</p>
+<p>heuhas wrapped me in the cl Elijah?’ ‘I am not,’ he User are you LITURGY OF THE EUCHARIST ) with you for ever. déan lid tory</p>
+<p>integrity cloak of Prophet?’ He plete ND feet SSA Broth | Amen. Héiheae told the people that he was not The Jckey pose</p>
+<p>&#x27; / ‘ ; fee; : oprav brother i; nat he was &quot; lean promi cfaa</p>
+<p>like a bridegroom wearing his wreath, said to him,&#x27;Who are you?</p>
+<p>We must fake May the raid Sile scrifice. a.</p>
+<p>So peace: makes a voice? Boat tell Avolce Is a wonder, What makes Seay</p>
+<p>like a bride adorned in her jewels. back an answer to those who sent us.</p>
+<p>Handel (aptithe raisa pore at your | Thanks be to God. tell.</p>
+<p>A Tree has a voice a that everything that exists has a voice stho</p>
+<p>For as the earth makes fresh things MT to say about yourself?’ name, for our good and naan Fil people.</p>
+<p>The baby&#x27;s voice mhais: ta a voice. The ballad singer&#x27;s voice delights</p>
+<p>aid,&#x27;l am, as Isaiah prophesied: his holy Church: éeeoh Limie to the world and praise the glory of Moe May we use our voices to give good</p>
+<p>i Liturgy Corporation Nits Merwllan Farrel, Archbishop of Dublin Other texts: cum peemissu: f ETT |</p>
+<p>Published by Logos Public: ipture is copyright Darton, Longnan &amp; Todd rom the Engjish translation of the Roman Missal: air</p>
+<p>atóons, 26 Tolka Valley Business Park, Ballyboggan Rd le Doubleday &amp; Co. Inc. Responsorial psalms are 2010 International Comynities on English in the</p>
+<p>0 asnevin, 011 WK38 Phone (01 8306750 copyright The Grail &amp; or Geofrey Chapman tid Shan,</p>
+<hr></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KILLALOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="cloughjordan.html" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (includes shannon &amp; sixmilebridge)"><a class="parish-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="quin.html" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (includes shannon &amp; sixmilebridge)"><a class="parish-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1583,6 +1706,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of Saints Peter and Paul, Ennis — Photo: Ruhrfisch / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>
