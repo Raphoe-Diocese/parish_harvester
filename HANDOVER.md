@@ -420,6 +420,12 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 13/12/2026 (evening) — After the harvest (Frank approved)
+- **Meath not checked:** its diocese job failed at "Install Playwright browsers", so all 61 Meath parishes were `no_evidence` (27 had a newsletter on 06/12). Fixes: `harvest.yml` now tries the Playwright install three times; `scripts/late_pickup_dioceses.py` now re-harvests every `no_evidence` parish in the Sunday late pickup. Meath re-harvested by hand the same evening.
+- **Withheld from the 13/12 edition** (`scripts/withhold_misfiled_kerry.py`, incidents now carry their own `issue`): Sutton (the diocese's Child Safeguarding newsletter), Kilmore & Killyleagh (media permission form), Edenderry (parish logo, matched by file), Dromore/Clogher (June 2026 jubilee invitation picture, matched by file). Recipes left on: next week's newest file may be the real newsletter.
+- Iskaheen was a false alarm: its newsletter opens with a safeguarding notice box.
+- Red tests on main since the 13/12 data (not from these changes): `test_all_curated_files_in_repo_validate` (Clones), and three in `tests/test_raphoe_recall_2026_12_07.py`. Look at them Monday.
+
 ### 13/12/2026 (12:30, before the 14:00 harvest) — Wrong documents held (Frank approved)
 - Held 11 recipes whose link picked a non-newsletter on 06/12 (Fossa June issue, Ballyhea bishops' leaflet, Enniskillen Mass-times sheet, Eyeries blank document, Killarney Holy Week 2025, Laragh 2023 Lenten programme, Kilenummery Novena flyer, St Colmcille's (`st-colmcilles`) Holy Week, Glenariffe All Saints, Cong Christmas 2025, Curry 2013 photo). Each needs its real newsletter link plus a test harvest before switching back on.
 - Left on: Ashbourne (real newsletters, one was old), Aughadown + Castlehaven (West Cork family-of-parishes newsletter FOP-26-12-06 — check Monday whether it is theirs).

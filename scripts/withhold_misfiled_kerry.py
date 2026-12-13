@@ -53,6 +53,18 @@ class Incident:
     # "old": a genuine newsletter of the parish that is not this week's. It leaves the combined PDF
     # and text book, but the parish page keeps it under a dated banner (Frank 08/12/2026).
     kind: str = "wrong"
+    # The edition this incident is about; other weeks' combined PDFs are left alone.
+    issue: str = ISSUE
+
+
+EDENDERRY_LOGO_DIGEST = "7f6e93ab8d5bc795f4789e4ffbcaefd4fecd13ca85e14df7877c6e5268e63e2e"
+DROMORE_FLYER_DIGEST = "9ca9e3e960a405ab4103340c1e2d2aa0168350b733a46cd5c7dd5030e59a08d6"
+
+
+def _almost_no_text(text: str) -> bool:
+    """A picture with no newsletter text, such as Edenderry's logo on 13/12/2026."""
+    plain = html.unescape(re.sub(r"<[^>]+>", " ", text)).replace("[illegible]", " ")
+    return len(plain.split()) < 15
 
 
 def _signature(*markers: str) -> Callable[[str], bool]:
@@ -140,6 +152,18 @@ INCIDENTS = (
     Incident("achonry", {"curry": "Curry"},
              "009deb202761a7068ef8612ad8460703a8466720a9eae3a553389bc572d025ff",
              _curry_photo_header, {"curry": "https://achonrydiocese.org/parishes/sligo/curry/"}, kind="junk"),
+    # Frank 13/12/2026: not newsletters, but published as this parish's 13/12 newsletter.
+    Incident("dublin", {"sutton": "Sutton"}, "",
+             _signature("child safeguarding", "protection service", "newsletter december 2026"),
+             {"sutton": "https://www.stfintansparish.ie/"}, issue="2026-12-13"),
+    Incident("down_and_connor", {"kilmoreandkillyleagh": "Kilmore and Killyleagh"}, "",
+             _signature("media permission form", "consent"),
+             {"kilmoreandkillyleagh": "https://www.kilmoreandkillyleagh.com/"}, issue="2026-12-13"),
+    Incident("kildare_and_leighlin", {"edenderry": "Edenderry"}, EDENDERRY_LOGO_DIGEST,
+             _almost_no_text, {"edenderry": "https://www.edenderryparish.ie/"}, issue="2026-12-13"),
+    # Dromore's page is a picture of a June 2026 jubilee invitation: matched by its file.
+    Incident("clogher", {"dromore": "Dromore"}, DROMORE_FLYER_DIGEST, _almost_no_text,
+             {"dromore": "https://www.dromorecatholicparish.com/"}, kind="junk", issue="2026-12-13"),
     # Frank 12/12/2026: the parish's 2021 Social Media Policy went out as its newsletter.
     Incident("dublin", {"loughlinstown": "Loughlinstown"}, "",
              _signature("social media policy", "st columbanus parish loughlinstown"),
@@ -241,7 +265,7 @@ def clean_pdf(folder: Path, incident: Incident = KERRY_MILLTOWN, rows: dict | No
         return {}, {}
     layout = json.loads(index.read_text(encoding="utf-8"))
     ranges = layout["parishes"]
-    if layout.get("date") != ISSUE or not (incident.names.keys() & ranges.keys()):
+    if layout.get("date") != incident.issue or not (incident.names.keys() & ranges.keys()):
         return {}, {}
     from pypdf import PdfReader, PdfWriter
 
@@ -374,7 +398,7 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
     if dropped:
         clean_index = site / "mega_pdf" / f"{incident.diocese}_mega_bulletin.pages.json"
         published_count = len(json.loads(clean_index.read_text(encoding="utf-8"))["parishes"])
-    stem = f"{incident.diocese}-{ISSUE}"
+    stem = f"{incident.diocese}-{incident.issue}"
     for path in (site / "bulletins" / f"{stem}.html",
                  site / "bulletins" / f"{stem}-ocr.html",
                  site / "bulletins" / f"{stem}-pdf.html",

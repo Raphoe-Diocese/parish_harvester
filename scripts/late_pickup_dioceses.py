@@ -107,6 +107,22 @@ def late_pickups() -> tuple[str, list[dict]]:
             "outcome_now": (status.get(key) or {}).get("outcome") or "missing",
             "url": "forced (parishes/late_pickup_force.txt)",
         })
+    # Frank 13/12/2026: a parish the harvest never checked (its diocese batch failed to
+    # start, as all 61 of Meath's did on 13/12/2026) is always re-harvested that evening.
+    for key, row in sorted(status.items()):
+        if key in seen or key not in recipes or (row or {}).get("outcome") != "no_evidence":
+            continue
+        folder, recipe = recipes[key]
+        if _recipe_is_inactive(recipe):
+            continue
+        seen.add(key)
+        rows.append({
+            "parish": key,
+            "diocese": folder,
+            "harvest_choice": harvest_choice(folder),
+            "outcome_now": "no_evidence",
+            "url": "not checked by the harvest",
+        })
     return target.isoformat(), rows
 
 
