@@ -1,18 +1,18 @@
-# Run tests — run 49170828643
+# Run tests — run 49171326710
 
-- Title: Recipe: youghal — A, monthly Parish Newsletter PDF (Frank 13/12/2026)
-- Event: push · branch main · commit db126ef5
-- Started: 2026-12-13T22:11:40Z · updated: 2026-12-13T22:12:05Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170828643
+- Title: Recipe: caherconlishinchstlawrence — A, widen href pattern to newslet…
+- Event: push · branch main · commit f297948e
+- Started: 2026-12-13T22:16:15Z · updated: 2026-12-13T22:19:09Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49171326710
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170828643) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49171326710) for details.
