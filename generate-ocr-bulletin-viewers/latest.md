@@ -1,10 +1,10 @@
-# Generate OCR bulletin viewers — run 49172023667
+# Generate OCR bulletin viewers — run 49172792018
 
 - Title: Generate OCR bulletin viewers
-- Event: workflow_run · branch main · commit dd2b3d6e
-- Started: 2026-12-13T22:22:49Z · updated: 2026-12-13T22:25:58Z
+- Event: workflow_run · branch main · commit f8d996c6
+- Started: 2026-12-13T22:30:10Z · updated: 2026-12-13T22:32:07Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49172023667
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49172792018
 
 ## Jobs
 
@@ -14,4 +14,4 @@
 
 - notice: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49172023667) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49172792018) for details.
