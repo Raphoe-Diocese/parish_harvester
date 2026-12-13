@@ -1,20 +1,19 @@
-# Harvest stjohnsfallsroad — run 49170315344
+# Harvest stjohnsfallsroad — run 49170341351
 
 - Title: Harvest stjohnsfallsroad
-- Event: workflow_dispatch · branch main · commit 9d057ed3
-- Started: 2026-12-13T22:06:55Z · updated: 2026-12-13T22:07:06Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170315344
+- Event: workflow_dispatch · branch main · commit 8a1cf39f
+- Started: 2026-12-13T22:07:08Z · updated: 2026-12-13T22:11:54Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170341351
 
 ## Jobs
 
-- harvest: cancelled
-    - step 'Checkout repository': cancelled
-- diocese: skipped
+- harvest: success
 - stitch: skipped
+- diocese: skipped
 
-## Warnings and errors (2)
+## Warnings and errors (1)
 
-- failure: 2
+- warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170315344) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170341351) for details.
