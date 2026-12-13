@@ -1,10 +1,10 @@
-# Run tests — run 49170617700
+# Run tests — run 49170694439
 
-- Title: Recipe: magheralin — A html bulletin; saval — B stale since 2024 (Fra…
-- Event: push · branch main · commit f7710ad8
-- Started: 2026-12-13T22:09:45Z · updated: 2026-12-13T22:10:29Z
+- Title: Recipe: dominickstreet — B, no newsletter online (Frank 13/12/2026)
+- Event: push · branch main · commit 31567c5b
+- Started: 2026-12-13T22:10:26Z · updated: 2026-12-13T22:11:11Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170617700
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170694439
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170617700) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170694439) for details.
