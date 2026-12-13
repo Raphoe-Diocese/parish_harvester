@@ -25,8 +25,9 @@ def test_other_odd_letters_only_when_the_word_is_known():
     assert fixes.fix_word("reŇection", vocab) == "reflection"
     assert fixes.fix_word("diƯerence", vocab) == "difference"
     assert fixes.fix_word("Įƫng", vocab) == "fitting"
-    for name in ("Domagała", "Budău", "Trōcaire"):
+    for name in ("Domagała", "Budău", "Peńas"):
         assert fixes.fix_word(name, vocab) == name
+    assert fixes.fix_word("Trōcaire", vocab) == "Trócaire"
 
 
 def test_scripts_are_left_alone():
@@ -71,3 +72,19 @@ def test_loughlinstown_policy_is_withheld_from_the_06_12_edition():
         "Social Media Policy The St. Columbanus Parish, Loughlinstown, Co. Dublin Social Media Policy sets out"
     )
     assert not incident.identifies("Loughlinstown parish newsletter Second Sunday of Advent")
+
+
+def test_checked_leftovers_and_maths_code():
+    vocab = collections.Counter()
+    assert fixes.fix_word("RooƂng", vocab) == "Roofing"
+    assert fixes.fix_word("Máirơn", vocab) == "Máirtín"
+    text, n = fixes.fix_text("<p>the $6^{\\text{th}}$ of December</p>", vocab)
+    assert text == "<p>the 6th of December</p>" and n == 1
+
+
+def test_wrong_documents_held_before_the_13_12_harvest():
+    for path in ("kerry/fossa", "cloyne/ballyhea", "clogher/enniskillen", "kerry/eyeries", "kerry/killarney",
+                 "kilmore/laraghkilmore", "ardagh/kilenummerykillery", "down_and_connor/st-colmcilles",
+                 "down_and_connor/glenariffeparish", "tuam/congcrosstheneale", "achonry/curry"):
+        data = json.loads((Path("parishes/recipes") / f"{path}.json").read_text(encoding="utf-8-sig"))
+        assert data.get("skip") is True and _recipe_is_inactive(data), path

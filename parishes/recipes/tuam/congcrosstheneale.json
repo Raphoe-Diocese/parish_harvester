@@ -20,6 +20,9 @@
   "operator_notes": [
     "05/12/2026: the parish site's newsletter page (linked as 'Download the latest parish newsletter') lists every weekly PDF back to 2023, newest first (6th-December-2026.pdf, 29th-Nov-Adv-1.pdf). Only newsletter PDFs on the page, so href '.pdf'. Scrape; do not pin.",
     "05/12/2026 later: the newsletter page is huge (every PDF since 2023) and the harvester's plain GET timed out, so replay fell to a browser pick of 11th-October. The WordPress media library (/wp-json/wp/v2/media) lists only the weekly PDFs with upload dates (6th-December-2026.pdf uploaded 04/12). Read the media library.",
-    "06/12/2026: wp-json found no new media; the newsletters page /elementor-23901/ lists '6th-December-2026.pdf' first. fetch-check scrape proved: real scraper wrote 623,873-byte PDF for 2026-12-06."
-  ]
+    "06/12/2026: wp-json found no new media; the newsletters page /elementor-23901/ lists '6th-December-2026.pdf' first. fetch-check scrape proved: real scraper wrote 623,873-byte PDF for 2026-12-06.",
+    "13/12/2026: held before the harvest after the Christmas 2025 newsletter was published as the 06/12 newsletter (Frank 13/12/2026)."
+  ],
+  "skip": true,
+  "reason": "Held 13/12/2026: the link picked the Christmas 2025 newsletter instead of the newsletter. Fix the link, with a test harvest, before switching back on."
 }

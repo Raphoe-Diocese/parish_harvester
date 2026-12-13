@@ -420,6 +420,12 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
+### 13/12/2026 (12:30, before the 14:00 harvest) — Wrong documents held (Frank approved)
+- Held 11 recipes whose link picked a non-newsletter on 06/12 (Fossa June issue, Ballyhea bishops' leaflet, Enniskillen Mass-times sheet, Eyeries blank document, Killarney Holy Week 2025, Laragh 2023 Lenten programme, Kilenummery Novena flyer, St Colmcille's (`st-colmcilles`) Holy Week, Glenariffe All Saints, Cong Christmas 2025, Curry 2013 photo). Each needs its real newsletter link plus a test harvest before switching back on.
+- Left on: Ashbourne (real newsletters, one was old), Aughadown + Castlehaven (West Cork family-of-parishes newsletter FOP-26-12-06 — check Monday whether it is theirs).
+- `scripts/site_text_fixes.py`: checked-by-eye word list (Roofing, Máirtín, Trócaire…) and maths ordinals ("$6^{\text{th}}$" → 6th).
+- Known red test since 13/12 00:00: `test_all_curated_files_in_repo_validate` (Clones Christmas entry dated 29/11 is now older than two Sundays). Deploy mode of the check still passes; re-curate Clones from its 13/12 newsletter tonight.
+
 ### 12/12/2026 (night) — Amateur-mistake sweep of the live site (Frank approved all fixes)
 - **Borrowed dates:** 9 Cashel & Emly diocese cards were dated by the diocese home page's newest news post (21/07/2026), and 6 Kildare & Leighlin cards by the diocese's Safeguarding Sunday leaflet (15/11/2026). All 15 recipes skipped with reasons; they now sit under "No newsletter online". Cause of the Cashel 9: the 13/11 Cursor "unskip missed-week" batch.
 - **Loughlinstown:** its 2021 Social Media Policy was published as the newsletter. Withheld from the 06/12 edition (`scripts/withhold_misfiled_kerry.py` incident) and recipe skipped until the real newsletter page is found.

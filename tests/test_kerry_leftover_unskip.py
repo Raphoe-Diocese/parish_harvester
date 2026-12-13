@@ -36,7 +36,7 @@ class KerryLeftoverUnskipTests(unittest.TestCase):
             "castlemaine",
             "dromtariffe",
             "duagh",
-            "fossa",
+            # "fossa" held 13/12/2026: its link found an old June issue (Frank 13/12/2026)
             "glenbeigh",
             "kilgarvan",
             "milltownkerry",

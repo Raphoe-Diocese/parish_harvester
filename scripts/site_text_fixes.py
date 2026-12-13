@@ -31,6 +31,14 @@ CERTAIN = {
     "ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi",
     "ﬄ": "ffl", "ﬅ": "ft", "ﬆ": "st",
 }
+# Words the odd-letter rule can't settle, checked by eye (Frank 13/12/2026).
+EXACT = {
+    "RooƂng": "Roofing", "ProoƂng": "Proofing", "SofƂts": "Soffits", "Enāeld": "Enfield",
+    "Ňashings": "Flashings", "McCaƯery": "McCaffery", "Máirơn": "Máirtín",
+    "Bainisơochta": "Bainistíochta", "Trōcaire": "Trócaire", "Cafė": "Café",
+}
+# "$6^{\text{th}}$" (maths code from the text reader) -> "6th"
+MATHS_ORDINAL = re.compile(r"\$(\d{1,2})\^\{\\text\{(st|nd|rd|th)\}\}\$")
 CANDIDATES = ("fi", "fl", "ff", "ffi", "ffl", "ft", "ti", "tt", "tti", "fft")  # Calibri has "tti"
 ODD = re.compile(r"[Ā-ɏ]")
 LETTERS = "A-Za-zÀ-ɏﬀ-ﬆ"
@@ -88,6 +96,8 @@ def vocabulary(texts) -> collections.Counter:
 
 
 def fix_word(word: str, vocab: collections.Counter) -> str:
+    if word in EXACT:
+        return EXACT[word]
     fixed = "".join(CERTAIN.get(c, c) for c in word)
     odd = [i for i, c in enumerate(fixed) if ODD.match(c)]
     if not odd or len(odd) > 3:
@@ -114,7 +124,13 @@ def fix_text(text: str, vocab: collections.Counter) -> tuple[str, int]:
             count += 1
         return new
 
-    return _outside_code(text, lambda part: ODD_WORD.sub(repl, part)), count
+    def fix_part(part: str) -> str:
+        nonlocal count
+        part, n = MATHS_ORDINAL.subn(r"\1\2", part)
+        count += n
+        return ODD_WORD.sub(repl, part)
+
+    return _outside_code(text, fix_part), count
 
 
 def fix_ligatures(site: Path) -> int:
@@ -124,7 +140,7 @@ def fix_ligatures(site: Path) -> int:
     vocab = vocabulary(texts.values())
     total = 0
     for page, text in texts.items():
-        if not ODD_WORD.search(text):
+        if not ODD_WORD.search(text) and "^{" not in text:
             continue
         fixed, n = fix_text(text, vocab)
         if n:

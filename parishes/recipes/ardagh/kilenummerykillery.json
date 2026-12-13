@@ -7,7 +7,7 @@
   "site_type": "http_scrape_newest_pdf",
   "playbook_type": "direct_download",
   "status": "active",
-  "skip": false,
+  "skip": true,
   "steps": [
     {
       "action": "goto",
@@ -16,11 +16,13 @@
   ],
   "version": 1,
   "operator_notes": [
-    "22/11/2026 Parish scan: proved pdf dated 22/11/2026. Do not pin https://www.killenummery.com/wp-content/uploads/2026/11/Parish-Newsletter-Tempate-May-9th-and-10th-2026-docx.pdf."
+    "22/11/2026 Parish scan: proved pdf dated 22/11/2026. Do not pin https://www.killenummery.com/wp-content/uploads/2026/11/Parish-Newsletter-Tempate-May-9th-and-10th-2026-docx.pdf.",
+    "13/12/2026: held before the harvest after a Novena flyer was published as the 06/12 newsletter (Frank 13/12/2026)."
   ],
   "do_not": [
     "Do not pin a dated filename.",
     "Do not harvest Facebook.",
     "Do not rescrape the homepage when the permanent newsletter link is stale."
-  ]
+  ],
+  "reason": "Held 13/12/2026: the link picked a Novena flyer instead of the newsletter. Fix the link, with a test harvest, before switching back on."
 }
