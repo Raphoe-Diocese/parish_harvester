@@ -2,18 +2,34 @@
   "parish_key": "youghal",
   "display_name": "Youghal",
   "diocese": "cloyne",
-  "recorded_date": "2026-10-02",
+  "recorded_date": "2026-12-13",
   "start_url": "https://www.youghalcatholicparish.com/",
-  "site_type": "link_only",
+  "site_type": "http_scrape_newest_pdf",
   "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 official card / kitchen-sink still open. Do not invent Facebook PDFs.",
+  "status": "active",
+  "skip": false,
   "steps": [
     {
       "action": "goto",
       "url": "https://www.youghalcatholicparish.com/"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "_files/ugd"
+  ],
+  "max_bulletin_pages": 16,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "13/12/2026: homepage lists Wix _files/ugd PDFs: 'December 2026 Parish Newsletter' (monthly, wanted) plus Advent Sunday reflection guides (not wanted). Link text carries the month; the hash changes. Do not pin the hash."
+  ],
+  "do_not": [
+    "Do not pin a dated filename or Wix hash.",
+    "Do not harvest Facebook."
+  ]
 }

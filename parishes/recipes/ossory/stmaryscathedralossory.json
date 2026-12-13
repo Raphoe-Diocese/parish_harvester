@@ -2,18 +2,34 @@
   "parish_key": "stmaryscathedralossory",
   "display_name": "St Mary's Cathedral",
   "diocese": "ossory",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://stmaryscathedral.ie",
-  "site_type": "link_only",
+  "recorded_date": "2026-12-13",
+  "start_url": "https://www.stmaryscathedral.ie/index.php/newsletter/",
+  "site_type": "http_scrape_newest_pdf",
   "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "status": "active",
+  "skip": false,
   "steps": [
     {
       "action": "goto",
-      "url": "https://stmaryscathedral.ie"
+      "url": "https://www.stmaryscathedral.ie/index.php/newsletter/"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    ".docx"
+  ],
+  "max_bulletin_pages": 16,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "13/12/2026: /index.php/newsletter/ lists weekly .docx files in wp-content/uploads named like 44_1_11_26.docx (number_day_month_yy); newest is 6 December 2026 (49_6_12_26.docx). The 6 Dec list entry links wrongly to the 1 Nov file; the Current Newsletter button goes to ossory.ie. Do not pin the dated filename."
+  ],
+  "do_not": [
+    "Do not pin a dated filename or Wix hash.",
+    "Do not harvest Facebook."
+  ]
 }
