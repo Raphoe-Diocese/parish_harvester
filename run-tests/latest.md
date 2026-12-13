@@ -1,10 +1,10 @@
-# Run tests — run 49109789770
+# Run tests — run 49148345325
 
-- Title: Before the 13/12 harvest (Frank 13/12/2026): hold 11 links that picke…
-- Event: push · branch main · commit b7a0a3b3
-- Started: 2026-12-13T12:30:53Z · updated: 2026-12-13T12:34:13Z
+- Title: After the 13/12 harvest (Frank 13/12/2026): withhold 4 non-newsletter…
+- Event: push · branch main · commit 72ca989e
+- Started: 2026-12-13T18:41:00Z · updated: 2026-12-13T18:44:40Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49109789770
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49148345325
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49109789770) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49148345325) for details.
