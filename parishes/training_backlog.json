@@ -2,18 +2,18 @@
   "generated_at": "2026-12-13",
   "target_date": "2026-12-13",
   "summary": {
-    "downloaded": 458,
+    "downloaded": 461,
     "html_links": 0,
     "skipped": 385,
-    "failed": 381,
+    "failed": 378,
     "stale_rejected": 111
   },
   "action_counts": {
-    "ok": 547,
-    "skip": 731,
+    "ok": 550,
+    "skip": 730,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 42
+    "investigate": 40
   },
   "parishes": [
     {
@@ -12472,27 +12472,34 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/clonskeagh.json",
       "recipe": {
-        "start_url": "https://www.clonskeaghparish.ie",
-        "site_type": "link_only",
+        "start_url": "https://www.clonskeaghparish.ie/clonskeagh-parish-newsletter",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "13/12/2026: PDF file names are hashed (o_1k8uf92c...pdf); the Sunday is only in the link text (18 10 26, 04 10 2026, 2 Advent 2026). 'Clonskeagh Newsletter (45).pdf' is undated: do not pick it.",
+          "13/12/2026 retest: pilot picked o_1k63qfs7o1fbt1enr1enl4d524fa.pdf (the undated 'Clonskeagh Newsletter (45)', scored as this Sunday because its URL is not the last one). It is skipped; the newest dated issue is o_1k8uf92ck11mk1kfp1i2p1dek1vsua.pdf, link text '2 Advent 2026'. Do not pin either."
+        ],
+        "do_not": [
+          "Do not pin a hashed filename.",
+          "Do not pick the undated Newsletter (45).",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-13"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "clontarfstanthonys",
@@ -33786,9 +33793,9 @@
       },
       "has_extension_diagnosis": true,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/?page_id=98\nCall log:\n  - navigating to \"https://stmarysportglenone.org/?page_id=98\", waiting until \"domcontentloaded\"\n; headful fallback: Reci",
+      "last_error": "Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"; headful fallback: Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/?page_id=98\nCall log:\n  - navigating to \"https://stmarysportgle"
+      "suggested_reason": "Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"; headful fallback: Recipe replay failed: APIRequestContext"
     },
     {
       "parish_key": "portaferryparish",
@@ -37609,10 +37616,10 @@
       "learned_pattern": "saved_http_scrape_newest_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Predicted dated PDF URL(s) from https://stjohnsfallsroad.org/wp-content/uploads/2022/06/Sunday-8th-Nov-2026-ws.pdf for 2026-12-13 did not resolve to a real file (listing page was not opened)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Predicted dated PDF URL(s) from https://stjohnsfallsroad.org/wp-content/uploads/2022/06/Sunday-8th-Nov-2026-ws.pdf for 2026-12-13 did not "
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "stjosephgalway",
@@ -42136,10 +42143,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "investigate",
-      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "youghalarra",
