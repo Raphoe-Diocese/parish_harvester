@@ -1,18 +1,18 @@
-# Run tests — run 49170331522
+# Run tests — run 49170617700
 
-- Title: Recipe: stjohnsfallsroad — A, scrape newest PDF from bulletin listing…
-- Event: push · branch main · commit 8a1cf39f
-- Started: 2026-12-13T22:07:03Z · updated: 2026-12-13T22:10:02Z
+- Title: Recipe: magheralin — A html bulletin; saval — B stale since 2024 (Fra…
+- Event: push · branch main · commit f7710ad8
+- Started: 2026-12-13T22:09:45Z · updated: 2026-12-13T22:10:29Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170331522
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170617700
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170331522) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170617700) for details.
