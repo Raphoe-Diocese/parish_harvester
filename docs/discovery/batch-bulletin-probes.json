@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T11:31:08.341001+00:00",
+  "generated_at": "2026-12-13T12:40:27.901005+00:00",
   "target_date": "2026-12-13",
   "total_unresolved_leads": 707,
   "window_start": 0,
@@ -1947,7 +1947,7 @@
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "unreachable_or_too_large",
-      "fetch_error": "ssl"
+      "fetch_error": "dns"
     },
     {
       "parish": "ardcarne",
@@ -3007,8 +3007,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "timeout"
     },
     {
       "parish": "tallaghtstaengus",
@@ -4473,7 +4473,8 @@
       "status_hint": "stale_rejected",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "direct_pdf_stale_or_undated"
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "dns"
     },
     {
       "parish": "chapelizod",
@@ -4566,8 +4567,7 @@
       "status_hint": "stale_rejected",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "unreachable_or_too_large",
-      "fetch_error": "timeout"
+      "reason": "stale_pdf_and_website_unreachable"
     },
     {
       "parish": "maynooth",
@@ -5560,9 +5560,15 @@
       "seed": "https://www.durrow.ie/category/newsletter/",
       "status_hint": "stale",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "verdict": "candidate_verified_bytes_and_link_date",
+      "found_by": "scanner",
+      "found_on": "https://www.durrow.ie/category/newsletter/",
+      "document_url": "https://www.durrow.ie/wp-content/uploads/2026/12/newsletter-13-dec-2026.jpg",
+      "file_kind": "jpeg",
+      "issue_date": "2026-12-13",
+      "bytes": 321817,
+      "masthead_verified": false,
+      "reason": "Document signature and link date verified; image-only or unreadable masthead needs OCR and parish identity check"
     },
     {
       "parish": "eadestown",
@@ -7490,13 +7496,13 @@
   ],
   "summary": {
     "probed": 707,
-    "verified_candidate_links": 74,
-    "not_verified": 633,
+    "verified_candidate_links": 75,
+    "not_verified": 632,
     "probe_exceptions": 0,
-    "requires_masthead_check": 26,
+    "requires_masthead_check": 27,
     "masthead_verified": 48,
     "total_checked_this_week": 707,
-    "total_verified_links_this_week": 74,
+    "total_verified_links_this_week": 75,
     "total_masthead_verified_this_week": 48,
     "total_candidates_needing_identity_review": 0
   }
