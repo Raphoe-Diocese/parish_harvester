@@ -1,18 +1,18 @@
-# Run tests — run 49169309344
+# Run tests — run 49170331522
 
-- Title: Recipes: skipped parishes use status inactive (Frank 13/12/2026)
-- Event: push · branch main · commit 400cc517
-- Started: 2026-12-13T21:57:42Z · updated: 2026-12-13T22:01:24Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49169309344
+- Title: Recipe: stjohnsfallsroad — A, scrape newest PDF from bulletin listing…
+- Event: push · branch main · commit 8a1cf39f
+- Started: 2026-12-13T22:07:03Z · updated: 2026-12-13T22:10:02Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170331522
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49169309344) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170331522) for details.
