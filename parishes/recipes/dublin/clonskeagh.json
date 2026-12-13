@@ -1,19 +1,41 @@
 {
+  "version": 2,
   "parish_key": "clonskeagh",
   "display_name": "Clonskeagh",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.clonskeaghparish.ie",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "start_url": "https://www.clonskeaghparish.ie/clonskeagh-parish-newsletter",
+  "site_type": "http_scrape_newest_pdf",
+  "href_patterns": [
+    "su_media/documents",
+    ".pdf"
+  ],
+  "max_bulletin_pages": 8,
+  "timeout_ms": 45000,
+  "total_timeout_s": 120,
+  "recorded_date": "2026-12-13",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.clonskeaghparish.ie"
+      "url": "https://www.clonskeaghparish.ie/clonskeagh-parish-newsletter"
     }
   ],
-  "version": 1
+  "operator_notes": [
+    "13/12/2026: PDF file names are hashed (o_1k8uf92c...pdf); the Sunday is only in the link text (18 10 26, 04 10 2026, 2 Advent 2026). 'Clonskeagh Newsletter (45).pdf' is undated: do not pick it.",
+    "13/12/2026 retest: pilot picked o_1k63qfs7o1fbt1enr1enl4d524fa.pdf (the undated 'Clonskeagh Newsletter (45)', scored as this Sunday because its URL is not the last one). It is skipped; the newest dated issue is o_1k8uf92ck11mk1kfp1i2p1dek1vsua.pdf, link text '2 Advent 2026'. Do not pin either."
+  ],
+  "do_not": [
+    "Do not pin a hashed filename.",
+    "Do not pick the undated Newsletter (45).",
+    "Do not harvest Facebook."
+  ],
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "href_skip_patterns": [
+    "o_1k63qfs7o1fbt1enr1enl4d524fa"
+  ],
+  "status": "active",
+  "skip": false,
+  "playbook_type": "link_only"
 }
