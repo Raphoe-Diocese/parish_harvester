@@ -1,21 +1,19 @@
-# Harvest kilmorewest — run 49167528041
+# Harvest kilmorewest — run 49169247360
 
 - Title: Harvest kilmorewest
-- Event: workflow_dispatch · branch fix/recipes-pilot-2 · commit 739d356e
-- Started: 2026-12-13T21:40:34Z · updated: 2026-12-13T21:49:40Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49167528041
+- Event: workflow_dispatch · branch main · commit f3740360
+- Started: 2026-12-13T21:57:04Z · updated: 2026-12-13T22:01:00Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49169247360
 
 ## Jobs
 
-- harvest: failure
-    - step 'Commit bulletins back to repo': failure
+- harvest: success
 - stitch: skipped
 - diocese: skipped
 
-## Warnings and errors (3)
+## Warnings and errors (1)
 
-- failure: 2
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49167528041) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49169247360) for details.
