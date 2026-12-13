@@ -1,10 +1,10 @@
-# Harvest killala_diocese — run 49151341488
+# Harvest killala_diocese — run 49158753632
 
 - Title: Harvest killala_diocese
-- Event: workflow_dispatch · branch main · commit 02c9c8bd
-- Started: 2026-12-13T19:09:12Z · updated: 2026-12-13T19:24:25Z
+- Event: workflow_dispatch · branch main · commit 8262cd55
+- Started: 2026-12-13T20:18:48Z · updated: 2026-12-13T20:30:04Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49151341488
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49158753632
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49151341488) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49158753632) for details.
