@@ -1,10 +1,10 @@
-# Run tests — run 49170694439
+# Run tests — run 49170774635
 
-- Title: Recipe: dominickstreet — B, no newsletter online (Frank 13/12/2026)
-- Event: push · branch main · commit 31567c5b
-- Started: 2026-12-13T22:10:26Z · updated: 2026-12-13T22:11:11Z
+- Title: Recipe: meathstreet — B, newest newsletter 23/03/2025 (Frank 13/12/2026)
+- Event: push · branch main · commit aa768994
+- Started: 2026-12-13T22:11:10Z · updated: 2026-12-13T22:11:42Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170694439
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170774635
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170694439) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49170774635) for details.
