@@ -1,10 +1,10 @@
-# Run tests — run 49171326710
+# Run tests — run 49180833555
 
-- Title: Recipe: caherconlishinchstlawrence — A, widen href pattern to newslet…
-- Event: push · branch main · commit f297948e
-- Started: 2026-12-13T22:16:15Z · updated: 2026-12-13T22:19:09Z
+- Title: Restore Magheralin, Caherconlish and Clonskeagh recipes: the new ones…
+- Event: push · branch main · commit 168939e3
+- Started: 2026-12-13T23:47:16Z · updated: 2026-12-13T23:50:11Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49171326710
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49180833555
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49171326710) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49180833555) for details.
