@@ -4,16 +4,16 @@
   "summary": {
     "downloaded": 455,
     "html_links": 0,
-    "skipped": 366,
-    "failed": 404,
-    "stale_rejected": 110
+    "skipped": 372,
+    "failed": 398,
+    "stale_rejected": 111
   },
   "action_counts": {
     "ok": 543,
     "skip": 727,
+    "investigate": 44,
     "retrain_image": 1,
-    "mark_inactive": 11,
-    "investigate": 42
+    "mark_inactive": 9
   },
   "parishes": [
     {
@@ -2016,10 +2016,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 13/12/2026: site has no weekly parish newsletter, only diocesan safeguarding newsletters (Jan 2026, Sep 2023)."
     },
     {
       "parish_key": "ashbourne",
@@ -4234,18 +4234,24 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/ballyboden.json",
       "recipe": {
-        "start_url": "https://www.ballybodenparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://www.ballybodenparish.ie/newsletter",
+        "site_type": "http_scrape_newest_images",
+        "playbook_type": "",
+        "status": "",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "13/12/2026: /newsletter lists dated weekly JPEGs in /images/gonewsletter/ (Newsletter December 13th 2026.jpg newest, then December 6th). The page heading says 16-11-2029 and the top image/PDF are 'May 24th 2026': ignore them, score the filename date. File names contain spaces."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not use the heading date or the May 24th 2026 PDF.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-13"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -4253,8 +4259,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "ballybrackkilliney",
@@ -16341,10 +16347,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 13/12/2026: newsletters page lists only occasional issues, latest Dec 2023; no weekly bulletin."
     },
     {
       "parish_key": "drumconrath",
@@ -16388,8 +16394,8 @@
         "start_url": "http://www.drumcreeparish.com",
         "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
@@ -16404,10 +16410,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://www.armagharchdiocese.org/parishes/parish-details/?parishID=61",
-      "suggested_action": "mark_inactive",
-      "suggested_reason": "non-automatable source"
+      "harvest_status": "skipped",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "Checked 13/12/2026: website's newest bulletin is 19th October 2025; nothing since."
     },
     {
       "parish_key": "drumgath",
@@ -17829,10 +17835,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 13/12/2026: newest newsletter on the site is a Word (.docx) file for 7-8 February 2026."
     },
     {
       "parish_key": "edenderry",
@@ -18968,10 +18974,10 @@
       "learned_pattern": "saved_predicted_dated_pdf",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
+      "harvest_status": "failed",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "investigate",
+      "suggested_reason": ""
     },
     {
       "parish_key": "fermoy",
@@ -22473,8 +22479,8 @@
         "start_url": "https://keadyparish.net/",
         "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
@@ -22489,10 +22495,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://www.armagharchdiocese.org/parishes/parish-details/?parishID=38",
-      "suggested_action": "mark_inactive",
-      "suggested_reason": "non-automatable source"
+      "harvest_status": "skipped",
+      "last_error": "",
+      "suggested_action": "skip",
+      "suggested_reason": "Checked 13/12/2026: bulletins page stops at 21/12/2025; none listed for 2026."
     },
     {
       "parish_key": "keash",
@@ -25031,10 +25037,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
+      "suggested_reason": "Checked 13/12/2026: newsletters page only has issues from 2024."
     },
     {
       "parish_key": "st-mary-of-the-visitation-church-killybegs",
@@ -25577,26 +25583,31 @@
       "recipe_file": "parishes/recipes/dublin/kilmorewest.json",
       "recipe": {
         "start_url": "https://www.kilmorewestparish.ie",
-        "site_type": "link_only",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "13/12/2026: homepage links /warehouse/Newsletter/50 Newsletter 14th to 20th of December 2026 pdf.pdf (spaces in name). Date range names next week. Do not pin the filename."
+        ],
+        "do_not": [
+          "Do not pin the dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-13"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "kilmoremoy",
