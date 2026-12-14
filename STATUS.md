@@ -2,7 +2,7 @@
 
 One page only. Edit it in place at the end of every run and never append a log. History is in `notes/archive/`.
 
-**Updated:** 14/12/2026 18:00 UTC by Claude (overseer) · **Main:** 00e1042 · **Live site:** Pages run 49327872733 (14/12/2026 15:54, commit c8a75d5)
+**Updated:** 14/12/2026 18:20 UTC by Claude (overseer) · **Main:** 00e1042 · **Live site:** Pages run 49327872733 (14/12/2026 15:54, commit c8a75d5)
 
 ## Rules in force (Frank, 14/12/2026)
 
@@ -21,11 +21,12 @@ File: `scoreboard/live-2026-12-14_1707.json` on branch `claude/scoreboard`. To r
 ## Open work, in order
 
 1. **#735 weekly release.** Both harvest jobs deleted and recreated the release, so the 13/12 release has 26 PDFs and 0 ZIPs. Every single-diocese harvest on main still does this. The fix on e4a80e30 never deletes or recreates the release, skips bad books one at a time, uploads each book separately and keeps `continue-on-error`. Independent re-review says SAFE TO MERGE; CI is green. **Waiting for Frank's yes; it must merge before Sunday 20/12 at 14:00.** On 21/12, check the release asset list, ZIPs included.
-2. **Reader reports on every parish and diocese page** (Frank, 14/12/2026: essential, all dioceses, not a pilot). It is #726, which got fixes after review (honeypot showing as a blank box, diocese books not covered, a bad setting able to break the deploy, a weak rate limit, 365-day retention). It's on branch `claude/reader-feedback` and needs a re-review. Then:
-   - Frank sets up the Apps Script in the private Sheet "Parish Press reader reports (private)" (digitaladmin@raphoepastoral.ie, id 19hj5MNow9au2tWFbtWC5UJ0qHfQTwwsVVKyeWiFNhws) and sends the /exec URL.
-   - Put the URL in `docs/assets/feedback-endpoint.txt`, then deploy.
-   - Live check: the scoreboard form counts, plus a test report with the note "=1+1" showing as text in the Sheet.
-   - From then on, read the Sheet before each Sunday harvest and on Monday after the deploy.
+2. **Reader reports on every parish and diocese page** (Frank, 14/12/2026: essential, all dioceses, not a pilot). Draft **PR #740** (branch `claude/reader-feedback`, replaces #726). It was reviewed twice independently and fixed. It passes the full suite (2,024) plus the JS and Apps Script tests.
+   - Full local build with a dummy endpoint: diocese pages 26/27 (the other is a redirect), parish pages 2,602/2,604 (2 redirect stubs), holding pages 674/674, no page with two forms.
+   - Use Python, not grep, to check pages: the Meath diocese page contains NUL bytes, so grep treats it as binary and skips it.
+   - **Waiting for Frank**: the Apps Script setup in the private Sheet "Parish Press reader reports (private)" (digitaladmin@raphoepastoral.ie, id 19hj5MNow9au2tWFbtWC5UJ0qHfQTwwsVVKyeWiFNhws), then send the /exec URL.
+   - After that: a test report with the note "=1+1" must land as text (sent from a GitHub runner, checked through the Sheets connector). Then add `docs/assets/feedback-endpoint.txt` to #740, update the README's "off by default" line, merge (this deploys), and check the scoreboard form counts live.
+   - Read the Sheet on Saturday evening before each harvest and on Monday morning after the deploy (set these up as scheduled reviews once it's live).
 3. **#737 restore 14 unproven recipes** to their 13/12 originals (3-test rule). Two are kept as they are. Ballygall: check its printed date on 20/12. Lucan South: a test changed on 14/12 pins its new recipe and both versions failed, so review it after 20/12. Brackenstown, Clontarf St Anthony's, Haroldscross and Bekan found only older issues: give each one fresh test after 20/12. **Waiting for Frank's yes.**
 4. **#734 withhold four wrong copies** (Creggan, City Quay, Killina, Durrow). Frank chooses. Merging it rebuilds the live site at once, because it changes deploy-pages.yml. Otherwise Sunday replaces those files.
 5. **After 20/12, one fix at a time,** each with tests built from real examples and from reader reports:
@@ -53,4 +54,4 @@ File: `scoreboard/live-2026-12-14_1707.json` on branch `claude/scoreboard`. To r
 
 ## Next action
 
-Re-review the reader-reports fixes, then send Frank the Google steps. Get Frank's yes on #735 and #737 and his choice on #734, and merge #735 before Sunday.
+Frank: the Apps Script step for reader reports, a yes on #735 (before Sunday) and #737, and a choice on #734. Then switch on #740 as above.
