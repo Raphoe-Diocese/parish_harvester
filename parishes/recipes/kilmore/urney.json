@@ -2,18 +2,37 @@
   "parish_key": "urney",
   "display_name": "Urney and Annagelliff (Cavan)",
   "diocese": "kilmore",
-  "recorded_date": "2026-10-02",
-  "start_url": "https://www.cavantownparish.com/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.",
+  "recorded_date": "2026-12-14",
+  "start_url": "https://www.cavantownparish.com/news-events/categories/newsletter",
+  "site_type": "http_scrape_newest_images",
+  "playbook_type": "pdf_download_list",
+  "status": "active",
+  "skip": false,
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.cavantownparish.com/"
+      "url": "https://www.cavantownparish.com/news-events/categories/newsletter"
     }
   ],
-  "version": 1
+  "version": 2,
+  "href_patterns": [
+    "%20pg%20",
+    "pg 1.jpg",
+    "pg 2.jpg"
+  ],
+  "parish_scoped_only": true,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "14/12/2026: Wix site. /news-events/categories/newsletter lists weekly posts newest first (13th December Gaudete Sunday, 6 Dec, 29 Nov ...), each with page JPEGs on static.wixstatic.com named like '13 Dec 2026 pg 1.jpg' / 'pg 2.jpg'. Newest is 13/12/2026. Score the date in the image file name."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook.",
+    "Do not take logos or photos that are not 'pg N' newsletter pages."
+  ]
 }
