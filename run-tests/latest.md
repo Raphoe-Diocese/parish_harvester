@@ -1,10 +1,10 @@
-# Run tests — run 49374921666
+# Run tests — run 49402951060
 
-- Title: Christmas Mass times stay until a newer newsletter updates them (Frank 14/12/2026)
-- Event: pull_request · branch claude/christmas-carry · commit 45da14e3
-- Started: 2026-12-14T19:38:02Z · updated: 2026-12-14T19:42:31Z
+- Title: Remove the midweek late pickups (Mon-Wed crons)
+- Event: pull_request · branch claude/remove-midweek-pickups · commit 89bd1b07
+- Started: 2026-12-14T21:57:20Z · updated: 2026-12-14T22:01:50Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49374921666
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49402951060
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49374921666) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49402951060) for details.
