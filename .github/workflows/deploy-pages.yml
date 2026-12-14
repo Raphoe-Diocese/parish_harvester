@@ -462,6 +462,11 @@ jobs:
       - name: Parish contacts directory (Frank 11/12/2026)
         run: python3 scripts/contact_directory.py build _site parishes/contact_directory.json || echo "::warning::Contacts directory step failed; site published without it"
 
+      # The contacts directory is built after the counter step above, so it needs the
+      # counter too (its visits were missing from the weekly stats). Reuses the saved code.
+      - name: Add visitor counter to pages made since the first counter step
+        run: python3 scripts/inject_site_stats.py _site
+
       - name: One footer on every page (no GitHub or Donate link)
         run: python3 scripts/tidy_footer.py _site || echo "::warning::Footer step failed"
 
