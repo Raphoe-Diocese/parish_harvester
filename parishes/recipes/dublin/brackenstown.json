@@ -1,19 +1,37 @@
 {
+  "version": 2,
   "parish_key": "brackenstown",
   "display_name": "Brackenstown",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.brackenstown-parish.com",
-  "site_type": "link_only",
+  "recorded_date": "2026-12-14",
+  "start_url": "https://www.brackenstown-parish.com/newsletter",
+  "site_type": "http_scrape_newest_pdf",
   "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "status": "active",
+  "skip": false,
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.brackenstown-parish.com"
+      "url": "https://www.brackenstown-parish.com/newsletter"
     }
   ],
-  "version": 1
+  "href_patterns": [
+    "_files/ugd"
+  ],
+  "href_skip_patterns": [],
+  "max_bulletin_pages": 16,
+  "parish_scoped_only": true,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "14/12/2026: /newsletter lists Wix _files/ugd PDFs with the date as link text; newest linked is 29 November 2026 (1st Sunday of Advent, printed). 6, 13, 20 and 27 December entries exist but have no link yet. 26 April 2026 is a pptx."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook."
+  ]
 }
