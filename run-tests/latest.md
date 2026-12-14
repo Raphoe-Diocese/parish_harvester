@@ -1,18 +1,16 @@
-# Run tests — run 49365088407
+# Run tests — run 49365109396
 
-- Title: Merge pull request #740: reader reports on every parish and diocese p…
-- Event: push · branch main · commit cc794348
-- Started: 2026-12-14T18:50:23Z · updated: 2026-12-14T18:50:33Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49365088407
+- Title: Merge pull request #734: withhold unusable 13/12 copies by exact byte…
+- Event: push · branch main · commit 37aa2105
+- Started: 2026-12-14T18:50:30Z · updated: 2026-12-14T18:54:56Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49365109396
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49365088407) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49365109396) for details.
