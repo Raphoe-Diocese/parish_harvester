@@ -10,10 +10,10 @@
   },
   "action_counts": {
     "ok": 554,
-    "skip": 718,
+    "skip": 717,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 48
+    "investigate": 49
   },
   "parishes": [
     {
@@ -6655,8 +6655,8 @@
       "recipe_file": "parishes/recipes/tuam/bekan.json",
       "recipe": {
         "start_url": "https://bekan-parish.ie/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "wp_json_newest_media",
+        "site_type": "http_scrape_newest_images",
+        "playbook_type": "http_scrape_newest_images",
         "status": "active",
         "skip": false,
         "placeholder": false,
@@ -6664,7 +6664,7 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "14/12/2026: weekly newsletter is a PNG attached to a WordPress post; newest seen was bekanparishnewsletter06december2026.png (post 05/12/2026). Since late November files are named bekanparishnewsletter<day><month><year>.png (older was bpn8nov26.png). Media library is searched for either token; newest dated wins."
+          "14/12/2026: homepage lists weekly newsletter posts /YYYY/MM/DD/bekan-parish-newsletter-<date>/ (newest seen 06 December 2026, posted 05/12/2026); each post holds one PNG named bekanparishnewsletter<day><month><year>.png in /wp-content/uploads/YYYY/MM/. wp-json media search by 'bpn' found nothing, so images are scraped from the homepage/posts."
         ],
         "do_not": [
           "Do not pin a dated filename.",
@@ -6678,9 +6678,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bpn'] (listing page was not opened)",
+      "last_error": "Recipe replay failed: HTTP-scrape images https://bekan-parish.ie/ \u2014 no bulletin page images matching ['bekanparishnewsletter', 'bpn'] (browser was not opened)",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bpn'] (listing page was not opened)"
+      "suggested_reason": "Recipe replay failed: HTTP-scrape images https://bekan-parish.ie/ \u2014 no bulletin page images matching ['bekanparishnewsletter', 'bpn'] (browser was not opened)"
     },
     {
       "parish_key": "bellaghyparish",
@@ -15173,9 +15173,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "No current bulletin from the verified parish listing",
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
       "suggested_action": "investigate",
-      "suggested_reason": "No current bulletin from the verified parish listing"
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "donagh",
@@ -41571,18 +41571,24 @@
       "diocese": "kilmore",
       "recipe_file": "parishes/recipes/kilmore/urney.json",
       "recipe": {
-        "start_url": "https://www.cavantownparish.com/",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://www.cavantownparish.com/news-events/categories/newsletter",
+        "site_type": "http_scrape_newest_images",
+        "playbook_type": "pdf_download_list",
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-02"
+        "operator_notes": [
+          "14/12/2026: Wix site. /news-events/categories/newsletter lists weekly posts newest first (13th December Gaudete Sunday, 6 Dec, 29 Nov ...), each with page JPEGs on static.wixstatic.com named like '13 Dec 2026 pg 1.jpg' / 'pg 2.jpg'. Newest is 13/12/2026. Score the date in the image file name."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook.",
+          "Do not take logos or photos that are not 'pg N' newsletter pages."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -41590,8 +41596,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "urneyandcastlefinparish",
