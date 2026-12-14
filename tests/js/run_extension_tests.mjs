@@ -13,6 +13,7 @@ import { fileURLToPath } from "url";
 import "./send_and_test_security.mjs";
 import "./parish_pdf_source.mjs";
 import "./parish_source_highlight.mjs";
+import "./reader_feedback_honeypot.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
