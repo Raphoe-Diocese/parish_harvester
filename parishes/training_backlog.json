@@ -2,18 +2,18 @@
   "generated_at": "2026-12-14",
   "target_date": "2026-12-13",
   "summary": {
-    "downloaded": 479,
+    "downloaded": 480,
     "html_links": 0,
     "skipped": 424,
-    "failed": 326,
-    "stale_rejected": 106
+    "failed": 324,
+    "stale_rejected": 107
   },
   "action_counts": {
-    "ok": 561,
-    "skip": 715,
+    "ok": 563,
+    "skip": 716,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 44
+    "investigate": 41
   },
   "parishes": [
     {
@@ -6655,16 +6655,16 @@
       "recipe_file": "parishes/recipes/tuam/bekan.json",
       "recipe": {
         "start_url": "https://bekan-parish.ie/",
-        "site_type": "http_scrape_newest_images",
-        "playbook_type": "http_scrape_newest_images",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_text_bulletin",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
+        "has_terminal": true,
         "operator_notes": [
-          "14/12/2026: homepage lists weekly newsletter posts /YYYY/MM/DD/bekan-parish-newsletter-<date>/ (newest seen 06 December 2026, posted 05/12/2026); each post holds one PNG named bekanparishnewsletter<day><month><year>.png in /wp-content/uploads/YYYY/MM/. wp-json media search by 'bpn' found nothing, so images are scraped from the homepage/posts."
+          "14/12/2026: homepage lists weekly newsletter posts https://bekan-parish.ie/YYYY/MM/DD/bekan-parish-newsletter-<date>/ (newest seen 06 December 2026); each post shows the newsletter as one PNG image. Print the newest dated post."
         ],
         "do_not": [
           "Do not pin a dated filename.",
@@ -6673,14 +6673,14 @@
         ],
         "recorded_date": "2026-12-14"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "html",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: HTTP-scrape images https://bekan-parish.ie/ \u2014 no bulletin page images matching ['bekanparishnewsletter', 'bpn'] (browser was not opened)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: HTTP-scrape images https://bekan-parish.ie/ \u2014 no bulletin page images matching ['bekanparishnewsletter', 'bpn'] (browser was not opened)"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "bellaghyparish",
@@ -12091,9 +12091,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Total timeout exceeded",
+      "last_error": "Recipe replay failed: HTTP-scrape listing https://www.clonesparish.com/ \u2014 no dated bulletin PDF matching ['uploads/downloads'] (not a selector problem; parish may not have posted)",
       "suggested_action": "investigate",
-      "suggested_reason": "Total timeout exceeded"
+      "suggested_reason": "Recipe replay failed: HTTP-scrape listing https://www.clonesparish.com/ \u2014 no dated bulletin PDF matching ['uploads/downloads'] (not a selector problem; parish m"
     },
     {
       "parish_key": "clongeen",
@@ -15150,23 +15150,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/donabate.json",
       "recipe": {
-        "start_url": "http://www.donabateparish.ie/news/share-newsletter-2025",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "pdf_download_list",
-        "status": "active",
-        "skip": false,
+        "start_url": "https://www.donabateparish.ie",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: page /news/share-newsletter-2025 carries 'This week's newsletter' with a 'Read newsletter' link to /media/<uuid>; newest seen 29/11/2026. Do not pin the media id."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -15174,8 +15169,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No current bulletin from the verified parish listing",
-      "suggested_action": "investigate",
-      "suggested_reason": "No current bulletin from the verified parish listing"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "donagh",
@@ -15953,10 +15948,10 @@
       "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "No current bulletin from the verified parish archive",
-      "suggested_action": "investigate",
-      "suggested_reason": "No current bulletin from the verified parish archive"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "dromara",
@@ -21138,25 +21133,25 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/greystones.json",
       "recipe": {
-        "start_url": "https://gkpastoralarea.ie/newsletters/",
-        "site_type": "http_scrape_newest_html",
-        "playbook_type": "html_text_bulletin",
+        "start_url": "https://gkpastoralarea.ie/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "pdf_download_list",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "14/12/2026: /newsletters/ lists 'Calling You' e-letters (newest first) with View Online links to account.createsend.ie/t/r-...; newest #136 dated 27/11/2026. Do not pin the link."
+          "10/11/2026 One-hop: proved image dated 08/11/2026. Scrape the listing page. Do not pin the dated file or a Wix hash."
         ],
         "do_not": [
           "Do not pin a dated filename.",
-          "Do not harvest Facebook."
+          "Do not pin a Wix hash."
         ],
-        "recorded_date": "2026-12-14"
+        "recorded_date": "2026-11-10"
       },
-      "bulletin_format": "html",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
