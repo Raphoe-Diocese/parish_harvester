@@ -1,10 +1,10 @@
-# Run tests — run 49362621288
+# Run tests — run 49364117333
 
-- Title: Reader reports on every parish and diocese page (replaces #726)
-- Event: pull_request · branch claude/reader-feedback · commit 8aba8d24
-- Started: 2026-12-14T18:38:19Z · updated: 2026-12-14T18:42:41Z
+- Title: Withhold four unusable copies and label Randalstown’s older issue for 13/12
+- Event: pull_request · branch audit/live-parish-evidence · commit 326e2622
+- Started: 2026-12-14T18:45:35Z · updated: 2026-12-14T18:49:51Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49362621288
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49364117333
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49362621288) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49364117333) for details.
