@@ -1,18 +1,18 @@
-# Run tests — run 49233779412
+# Run tests — run 49233884921
 
-- Title: Recipe: bekan — A, image scrape of homepage (Frank 14/12/2026)
-- Event: push · branch main · commit 321a1285
-- Started: 2026-12-14T07:16:13Z · updated: 2026-12-14T07:16:21Z
+- Title: Recipe: kilmessan — B, newsletters stop 2021 (Frank 14/12/2026)
+- Event: push · branch main · commit 5399f38c
+- Started: 2026-12-14T07:17:00Z · updated: 2026-12-14T07:17:46Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233779412
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233884921
 
 ## Jobs
 
 - test: cancelled
-    - step 'Set up job': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233779412) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233884921) for details.
