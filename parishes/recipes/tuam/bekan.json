@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "parish_key": "bekan",
   "display_name": "Bekan",
   "diocese": "tuam",
@@ -11,7 +11,7 @@
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-12-02",
+  "recorded_date": "2026-12-14",
   "steps": [
     {
       "action": "goto",
@@ -19,17 +19,15 @@
     }
   ],
   "operator_notes": [
-    "02/12/2026: was pinned to https://bekan-parish.ie/wp-content/uploads/2026/11/bpn8nov26.png (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['bpn']; proved by single-parish test harvest or reverted.",
-    "13/11/2026 leftover FAILED: skip recipe was link_only on http://www.bekan-parish.ie and harvest saved an error page. Homepage lists Bekan Parish Newsletter 8th November 2026. Same-name .jpg is 404. The sheet is bpn8nov26.png. GET 200 image/png 507255 bytes magic PNG. Last-Modified Sun 08/11/2026 19:09:42 GMT. Freshness in_bulletin_week 08/11/2026. Pin wordpress + direct_download of the PNG. Do not open the homepage. Do not pin the 1st November PNG."
+    "14/12/2026: weekly newsletter is a PNG attached to a WordPress post; newest seen was bekanparishnewsletter06december2026.png (post 05/12/2026). Since late November files are named bekanparishnewsletter<day><month><year>.png (older was bpn8nov26.png). Media library is searched for either token; newest dated wins."
   ],
   "do_not": [
-    "Do not pin bekanparishnewsletter01nov26.png — that is 01/11.",
-    "Do not invent bpn8nov26.jpg — that path 404s.",
-    "Do not print_to_pdf the homepage. The logged-out HTML is empty of Mass text; the bulletin is the PNG.",
+    "Do not pin a dated filename.",
     "Do not harvest Facebook.",
-    "Do not pin a dated file again — the media library finds each week's issue."
+    "Do not print_to_pdf the homepage; the bulletin is the PNG."
   ],
   "href_patterns": [
+    "bekanparishnewsletter",
     "bpn"
   ],
   "bulletin_layout": {
@@ -40,5 +38,6 @@
     "funeral",
     "gdpr",
     "safeguard"
-  ]
+  ],
+  "parish_scoped_only": true
 }
