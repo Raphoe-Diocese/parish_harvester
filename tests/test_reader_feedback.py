@@ -67,7 +67,7 @@ def _site(tmp_path, endpoint=None):
     (tmp_path / "dioceses/raphoe/index.html").write_text(
         '<a href="/mega_pdf/raphoe_mega_bulletin.pdf"></a><div id="panel-pdf"></div></body>')
     (tmp_path / "dioceses/old").mkdir()
-    (tmp_path / "dioceses/old/index.html").write_text("<p>redirect</p></body>")
+    (tmp_path / "dioceses/old/index.html").write_text('<meta http-equiv="refresh" content="0;url=/x/"></head><body></body>')
     return {"target_date": "2026-12-13", "parishes": {
         "ardara": {"folder": "raphoe", "display_name": "Ardara"}}}
 
@@ -119,3 +119,17 @@ def test_diocese_page_gets_one_form_with_its_parishes(tmp_path):
 def test_honeypot_is_not_visible():
     script = Path(__file__).resolve().parents[1] / "tests/js/reader_feedback_honeypot.mjs"
     subprocess.run(["node", str(script)], check=True)
+
+
+def test_diocese_page_without_mega_link_uses_folder_name(tmp_path, capsys):
+    status = _site(tmp_path, ENDPOINT)
+    (tmp_path / "dioceses/raphoe/index.html").write_text('<div id="panel-pdf"></div></body>')
+    (tmp_path / "dioceses/nomatch").mkdir()
+    (tmp_path / "dioceses/nomatch/index.html").write_text("<div></div></body>")
+    attach(tmp_path, status, lambda row: row["folder"])
+    assert (tmp_path / "dioceses/raphoe/index.html").read_text().count('id="pp-feedback"') == 1
+    other = (tmp_path / "dioceses/nomatch/index.html").read_text()
+    assert 'id="pp-feedback"' not in other
+    out = capsys.readouterr().out
+    assert "::warning::" in out and "dioceses/nomatch/index.html" in out
+    assert "dioceses/old" not in out

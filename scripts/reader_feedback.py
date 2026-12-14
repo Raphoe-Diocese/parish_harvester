@@ -90,11 +90,13 @@ def _attach(site, status, folder_for, endpoint, week):
 
     # Diocese pages embed the same combined book; its folder is named by the page's own PDF link.
     for page in site.glob("dioceses/*/index.html"):
-        found = re.search(r"mega_pdf/([A-Za-z0-9_-]+)_mega_bulletin\.pdf",
-                          page.read_text(encoding="utf-8", errors="replace"))
-        if not found:
+        text = page.read_text(encoding="utf-8", errors="replace")
+        found = re.search(r"mega_pdf/([A-Za-z0-9_-]+)_mega_bulletin\.pdf", text)
+        folder = found[1] if found else page.parent.name.replace("-", "_")
+        if not found and not (site / "mega_pdf" / (folder + "_mega_bulletin.pages.json")).is_file():
+            if not re.search(r'http-equiv=["\']refresh', text, re.I):
+                print(f"::warning::Reader feedback: no combined book found for {page.relative_to(site).as_posix()}; no form added.")
             continue
-        folder = found[1]
         names, ranges, edition = collection(folder)
         insert(page, dict(folder=folder, week=week, edition=edition or fingerprint(page),
                           names=names, mega=True, ranges=ranges))
