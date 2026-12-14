@@ -1,10 +1,10 @@
-# Run tests — run 49411490983
+# Run tests — run 49411753562
 
-- Title: Retry failed PDF pages at lower resolution, then show a tap-to-open link
-- Event: pull_request · branch claude/pdf-draw-retry · commit dcca75bc
-- Started: 2026-12-14T22:42:12Z · updated: 2026-12-14T22:47:49Z
+- Title: Count button clicks reliably and report them in the weekly stats
+- Event: pull_request · branch claude/stats-events · commit a8f0e4b8
+- Started: 2026-12-14T22:43:40Z · updated: 2026-12-14T22:48:11Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49411490983
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49411753562
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49411490983) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49411753562) for details.
