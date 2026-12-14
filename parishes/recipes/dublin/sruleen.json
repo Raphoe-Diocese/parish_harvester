@@ -1,19 +1,44 @@
 {
-  "parish_key": "sruleen",
-  "display_name": "Sruleen",
-  "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://sruleenparish.com",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
-  "steps": [
-    {
-      "action": "goto",
-      "url": "https://sruleenparish.com"
-    }
-  ],
-  "version": 1
+ "parish_key": "sruleen",
+ "display_name": "Sruleen",
+ "diocese": "dublin",
+ "recorded_date": "2026-12-14",
+ "start_url": "https://sruleenparish.com/parish-news/",
+ "site_type": "wp_json_newest_media",
+ "status": "active",
+ "skip": false,
+ "steps": [
+  {
+   "action": "goto",
+   "url": "https://sruleenparish.com/parish-news/"
+  }
+ ],
+ "version": 2,
+ "parish_scoped_only": true,
+ "timeout_ms": 45000,
+ "total_timeout_s": 180,
+ "bulletin_layout": {
+  "strategy": "newest_dated",
+  "position": "top"
+ },
+ "operator_notes": [
+  "14/12/2026: Weekly posts '13 December 2026' etc on /parish-news/ each attach a PDF in /wp-content/uploads/YYYY/MM/ e.g. sruleen-newsletter-sunday-13th-dec-10122026-2.pdf (13/12/2026). Older ones named ...sacred-heart-parish-sruleen-26022026.pdf. Do not pin the dated filename."
+ ],
+ "do_not": [
+  "Do not pin a dated filename.",
+  "Do not use the PPPC pastoral council newsletter.",
+  "Do not harvest Facebook."
+ ],
+ "href_patterns": [
+  "sruleen-newsletter",
+  "sacred-heart-parish-sruleen"
+ ],
+ "href_skip_patterns": [
+  "pppc",
+  "jpg",
+  "jpeg",
+  "png",
+  "-300x"
+ ],
+ "max_bulletin_pages": 16
 }
