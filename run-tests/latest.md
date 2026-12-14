@@ -1,10 +1,10 @@
-# Run tests — run 49316600571
+# Run tests — run 49326114208
 
-- Title: Merge pull request #727 from Raphoe-Diocese/repair/sunday-checks
-- Event: push · branch main · commit b1d9cc06
-- Started: 2026-12-14T15:03:18Z · updated: 2026-12-14T15:06:37Z
+- Title: Request Parish Press deployment of Sunday checks and Kells correction…
+- Event: push · branch main · commit 83089f30
+- Started: 2026-12-14T15:46:49Z · updated: 2026-12-14T15:50:20Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49316600571
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49326114208
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49316600571) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49326114208) for details.
