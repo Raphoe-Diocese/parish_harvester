@@ -1,10 +1,10 @@
-# Harvest lucansouth — run 46942312257
+# Harvest lucansouth — run 49233342010
 
 - Title: Harvest lucansouth
-- Event: workflow_dispatch · branch main · commit f37c2018
-- Started: 2026-12-02T18:37:18Z · updated: 2026-12-02T18:45:19Z
+- Event: workflow_dispatch · branch main · commit c0eba600
+- Started: 2026-12-14T07:13:06Z · updated: 2026-12-14T07:17:11Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/46942312257
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233342010
 
 ## Jobs
 
@@ -14,4 +14,6 @@
 
 ## Warnings and errors (1)
 
-- **warning**: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+- warning: 1
+
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233342010) for details.
