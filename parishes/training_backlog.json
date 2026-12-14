@@ -2,18 +2,18 @@
   "generated_at": "2026-12-14",
   "target_date": "2026-12-13",
   "summary": {
-    "downloaded": 481,
+    "downloaded": 478,
     "html_links": 0,
     "skipped": 424,
-    "failed": 324,
-    "stale_rejected": 106
+    "failed": 326,
+    "stale_rejected": 107
   },
   "action_counts": {
-    "ok": 563,
-    "skip": 716,
+    "ok": 561,
+    "skip": 715,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 41
+    "investigate": 44
   },
   "parishes": [
     {
@@ -4988,10 +4988,10 @@
         "notes": "This page lists bulletin PDFs \u2014 the newest is usually at the top, but some parishes put it at the bottom. Point at this week's bulletin link (Download File / Parish News). Harvester picks the newest dated PDF each Sunday. Do not worry if the filename or date in the link text chan"
       },
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: wp-json media at https://ballygallparish.ie/ \u2014 no dated bulletin PDF matching ['newsletter', 'st-mobhi'] (listing page was not opened)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: wp-json media at https://ballygallparish.ie/ \u2014 no dated bulletin PDF matching ['newsletter', 'st-mobhi'] (listing page was not opened)"
     },
     {
       "parish_key": "ballygallparish",
@@ -12091,9 +12091,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: HTTP-scrape listing https://www.clonesparish.com/ \u2014 no dated bulletin PDF matching ['uploads/downloads'] (not a selector problem; parish may not have posted)",
+      "last_error": "Total timeout exceeded",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: HTTP-scrape listing https://www.clonesparish.com/ \u2014 no dated bulletin PDF matching ['uploads/downloads'] (not a selector problem; parish m"
+      "suggested_reason": "Total timeout exceeded"
     },
     {
       "parish_key": "clongeen",
@@ -15150,18 +15150,23 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/donabate.json",
       "recipe": {
-        "start_url": "https://www.donabateparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "http://www.donabateparish.ie/news/share-newsletter-2025",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "pdf_download_list",
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: page /news/share-newsletter-2025 carries 'This week's newsletter' with a 'Read newsletter' link to /media/<uuid>; newest seen 29/11/2026. Do not pin the media id."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -15169,8 +15174,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No current bulletin from the verified parish listing",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "No current bulletin from the verified parish listing"
     },
     {
       "parish_key": "donagh",
@@ -15948,10 +15953,10 @@
       "learned_pattern": "wp_json+direct_download",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "No current bulletin from the verified parish archive",
+      "suggested_action": "investigate",
+      "suggested_reason": "No current bulletin from the verified parish archive"
     },
     {
       "parish_key": "dromara",
@@ -21412,10 +21417,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "investigate",
-      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "harringtonstreet",
@@ -41598,10 +41603,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "urneyandcastlefinparish",
