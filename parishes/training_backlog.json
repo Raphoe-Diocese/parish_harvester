@@ -14666,10 +14666,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "danesfort",
@@ -37981,22 +37981,23 @@
         "operator_notes": [
           "08/12/2026 identity review: the old recipe pinned the 15/11 file e92d66_5b0b9ca\u2026 (hash changes when the parish re-uploads). The home page tile titled 'Bulletin Website.jpg' links this week's PDF (e92d66_c140100f\u2026, modified 04/12, Sat 5th/Sun 6th intentions). Tiles 'Mass times', 'Recently Deceased', 'Shroud of Turin' link other PDFs \u2014 do not take those.",
           "Do not pin the hash.",
-          "08/12/2026 non-browser fix: the homepage HTML (plain GET, 688k chars) holds <div id=comp-lli29y7h title=\"Bulletin Website.jpg\"><a href=\".../_files/ugd/e92d66_c140100f....pdf\">. The title is on the wrapper div, so the old :has([title]) selector on the anchor never matched. New site_type http_wrapper_title_pdf reads the wrapper title (no browser, no hash pin). The printed-date gate still decides if it is this week's."
+          "08/12/2026 non-browser fix: the homepage HTML (plain GET, 688k chars) holds <div id=comp-lli29y7h title=\"Bulletin Website.jpg\"><a href=\".../_files/ugd/e92d66_c140100f....pdf\">. The title is on the wrapper div, so the old :has([title]) selector on the anchor never matched. New site_type http_wrapper_title_pdf reads the wrapper title (no browser, no hash pin). The printed-date gate still decides if it is this week's.",
+          "14/12/2026: 13/12 run failed 'Too many pages: 5 pages (max 4)'. Home page wrapper-title picks the weekly bulletin PDF (printed 13th Dec 2026); raised max_bulletin_pages to 16."
         ],
         "do_not": [
           "Do not pin a Wix hash URL.",
           "Do not take the Mass times / Recently Deceased / Shroud PDFs."
         ],
-        "recorded_date": "2026-12-08"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Too many pages: 5 pages (max 4)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Too many pages: 5 pages (max 4)"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "stmarycladdagh",
