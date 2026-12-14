@@ -2,18 +2,18 @@
   "generated_at": "2026-12-14",
   "target_date": "2026-12-13",
   "summary": {
-    "downloaded": 472,
+    "downloaded": 473,
     "html_links": 0,
     "skipped": 385,
-    "failed": 374,
+    "failed": 373,
     "stale_rejected": 104
   },
   "action_counts": {
-    "ok": 552,
-    "skip": 732,
+    "ok": 553,
+    "skip": 729,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 36
+    "investigate": 38
   },
   "parishes": [
     {
@@ -6035,10 +6035,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: HTTP HTML failed for https://ballyvaughanfanoreparish.com/index#newsletter (browser was not opened)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: HTTP HTML failed for https://ballyvaughanfanoreparish.com/index#newsletter (browser was not opened)"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "baltinglass",
@@ -15034,27 +15034,32 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/dollymount.json",
       "recipe": {
-        "start_url": "https://www.stgabrielsparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://www.stgabrielsparish.ie/latest-news",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_text_bulletin",
+        "status": "active",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "has_terminal": true,
+        "operator_notes": [
+          "14/12/2026: /latest-news lists one post per week, slug /parish-notes-13th-december-2026 (newest 13/12/2026). Print the newest dated post."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "html",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "dolphinsbarn",
@@ -35158,18 +35163,23 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/rivermount.json",
       "recipe": {
-        "start_url": "https://greaterfinglasparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://greaterfinglasparish.ie/newsletters/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "",
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: Greater Finglas Parish (includes Rivermount) lists one file, /newsletters/weekly.pdf?t=..., overwritten each week. Printed header 'Vol.3 December 13th 2026, 3rd Sunday Advent'. The ?t= value changes; match on weekly.pdf."
+        ],
+        "do_not": [
+          "Do not pin the ?t= stamp.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -35177,8 +35187,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "riverstown",
@@ -37130,18 +37140,24 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/sruleen.json",
       "recipe": {
-        "start_url": "https://sruleenparish.com",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://sruleenparish.com/parish-news/",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "",
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: Weekly posts '13 December 2026' etc on /parish-news/ each attach a PDF in /wp-content/uploads/YYYY/MM/ e.g. sruleen-newsletter-sunday-13th-dec-10122026-2.pdf (13/12/2026). Older ones named ...sacred-heart-parish-sruleen-26022026.pdf. Do not pin the dated filename."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not use the PPPC pastoral council newsletter.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -37149,8 +37165,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "stagnesbelfast",
