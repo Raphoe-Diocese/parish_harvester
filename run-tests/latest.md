@@ -1,16 +1,18 @@
-# Run tests — run 49364117333
+# Run tests — run 49365088407
 
-- Title: Withhold four unusable copies and label Randalstown’s older issue for 13/12
-- Event: pull_request · branch audit/live-parish-evidence · commit 326e2622
-- Started: 2026-12-14T18:45:35Z · updated: 2026-12-14T18:49:51Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49364117333
+- Title: Merge pull request #740: reader reports on every parish and diocese p…
+- Event: push · branch main · commit cc794348
+- Started: 2026-12-14T18:50:23Z · updated: 2026-12-14T18:50:33Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49365088407
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49364117333) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49365088407) for details.
