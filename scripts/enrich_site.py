@@ -1813,6 +1813,81 @@ def _curated_display_issue(cur: dict) -> str:
     return _issue_uk(cur.get("newsletter_date"))
 
 
+def kept_times_entry(cur: dict, today: date, year: int) -> dict | None:
+    """The curated parish entry with every item naming its issue, or None when it may not be kept.
+
+    Frank 14/12/2026: "keep Christmas Mass times that have been published, as they will be correct unless
+    a newer newsletter updates them." A parish entry flagged ``keep_until_newer`` (with an ``evidence`` block,
+    checked by scripts/check_christmas_curated.py) stays until a newer newsletter of that parish has Christmas
+    times. A newer newsletter WITHOUT times, an older-issue label, a withheld file or a wrong/undated file
+    never removes it. Wrong Christmas year, an issue before CARRYOVER_MIN_ISSUE or after today, and
+    "none-printed" are never kept.
+    """
+    try:
+        issue = date.fromisoformat(cur.get("newsletter_date") or "")
+    except (TypeError, ValueError):
+        return None
+    ev = cur.get("evidence")
+    if (cur.get("keep_until_newer") is not True or not isinstance(ev, dict) or ev.get("issue") != issue.isoformat()
+            or cur.get("status") == "none-printed" or cur.get("native_source_url")
+            or issue.year != year or issue < CARRYOVER_MIN_ISSUE or issue > today):
+        return None
+    out = dict(cur)
+    for lst in ("services", "confessions"):
+        out[lst] = [{**it, "from_issue": issue.isoformat()} for it in cur.get(lst) or []]
+    out.pop("from_issue", None)
+    return out
+
+
+def _entry_issue_date(entry: dict) -> date | None:
+    m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", entry.get("date_uk") or "")
+    try:
+        return date(int(m[3]), int(m[2]), int(m[1])) if m else None
+    except ValueError:
+        return None
+
+
+def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict, slug_for: dict,
+                    current_by_diocese: dict, counted: set, today: date, year: int) -> None:
+    """Add kept times (see kept_times_entry) unless a newsletter as new as the kept issue has its own times."""
+    for folder, cur_parishes in curated.items():
+        for key, cur in cur_parishes.items():
+            if not (isinstance(cur, dict) and cur.get("keep_until_newer")):
+                continue
+            row = parishes.get(key)
+            kept = kept_times_entry(cur, today, year)
+            page = site / "parishes" / folder / f"{key}.html"
+            if kept is None or not row or _status_diocese_folder(row) != folder or not page.is_file():
+                continue
+            issue = date.fromisoformat(kept["newsletter_date"])
+            diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
+            existing = [(d, e) for d, entries in by_diocese.items() for e in entries if e["key"] == key]
+            if any((_entry_issue_date(e) or date.min) >= issue for _, e in existing):
+                continue  # a newsletter as new as the kept one has its own times: those replace them
+            parts = curated_entry_parts(
+                kept, lambda line, day="", **kw: f"/parishes/{folder}/{key}.html", folder, key,
+                issue_available=lambda iss, f=folder, k=key: (site / "parishes" / f / f"{k}-issue-{iss}.pdf").is_file(),
+                archive_url=drive_archive_url(folder, key))
+            if not (any(parts["times"].values()) or parts["items"]):
+                continue
+            for d, e in existing:  # times from an even earlier issue give way to the kept ones
+                by_diocese[d].remove(e)
+                if not by_diocese[d]:
+                    del by_diocese[d]
+            name = html.unescape(row.get("display_name") or key)
+            name = _CHRISTMAS_PARISH_NAMES.get((folder, key, name), name)
+            slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
+            if key not in counted:
+                current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
+            published = newsletter_date(row)
+            newer = bool(published and published > issue and row.get("outcome") == "ok"
+                         and not newsletter_problem(row, today))
+            by_diocese.setdefault(diocese, []).append({
+                "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
+                "ocr_href": f"/parishes/{folder}/{key}.html", "date_uk": _curated_display_issue(kept),
+                "curated": True, "kept": True, **({"newer_note": True} if newer else {}), **parts})
+
+
 def christmas_entries(site: Path, status: dict, today: date, *, link: bool = True,
                       curated_dir: Path | None = None) -> dict:
     """Everything the Christmas pages and the audit need, applying the accuracy rules.
@@ -1829,6 +1904,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
     slug_for: dict[str, str] = {}
     current_by_diocese: dict[str, int] = {}
     review: list[dict] = []
+    counted: set[str] = set()
     curated = load_curated(curated_dir)
     for key, row in parishes.items():
         if key == "stamullen" and _status_diocese_folder(row) == "meath":
@@ -1870,10 +1946,13 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
         name = html.unescape(row.get("display_name") or key)
         name = _CHRISTMAS_PARISH_NAMES.get((folder, key, name), name)
         current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
+        counted.add(key)
         slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
         cur = curated.get(folder, {}).get(key)
         if cur and cur.get("native_source_url"):
             cur = None  # native reviews cannot supply unsupported OCR or PDF citations
+        if cur and cur.get("keep_until_newer"):
+            cur = None  # kept times are added after this loop, only where nothing newer has times
         carried = False
         if cur is not None and (problem := _curated_issue_problem(cur, row, today, year)):
             if (kept := _curated_carryover(cur, row, today, year)) is not None:
@@ -1956,6 +2035,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             "item_urls": [cite(text) for _, text in items] if cite else [],
             "time_urls": time_urls,
         })
+    _add_kept_times(site, parishes, curated, by_diocese, slug_for, current_by_diocese, counted, today, year)
     return {"by_diocese": by_diocese, "slug_for": slug_for, "current": current_by_diocese, "review": review}
 
 

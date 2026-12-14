@@ -12,6 +12,7 @@ Exit status 1 on any error.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import importlib.util
 import json
@@ -230,6 +231,36 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
         errs.append(f"{where}: church {svc['church']!r} not in or near the source quote")
 
 
+def retained_evidence_errors(p: dict, site: Path, folder: str, key: str, where: str) -> list[str]:
+    """A parish flagged keep_until_newer must name its issue and committed copies, with matching SHA-256s.
+
+    The copies are docs/parishes/<folder>/<key>-issue-<YYYY-MM-DD>.pdf and ...-ocr.txt (dated names, so a later
+    harvest of the parish's current PDF or text cannot replace them)."""
+    errs: list[str] = []
+    ev = p.get("evidence")
+    issue = p.get("newsletter_date")
+    if not isinstance(ev, dict):
+        return [f"{where}: keep_until_newer needs an 'evidence' object"]
+    if ev.get("issue") != issue or not (isinstance(issue, str) and _ISO.fullmatch(issue)):
+        errs.append(f"{where}: evidence.issue must equal newsletter_date ({issue!r})")
+        return errs
+    if not (isinstance(ev.get("origin"), str) and ev["origin"].strip()):
+        errs.append(f"{where}: evidence.origin (where the issue came from) is required")
+    for field, name in (("source_pdf", f"{key}-issue-{issue}.pdf"), ("source_text", f"{key}-issue-{issue}-ocr.txt")):
+        want = ev.get(field + "_sha256")
+        if ev.get(field) != f"parishes/{folder}/{name}":
+            errs.append(f"{where}: evidence.{field} must be 'parishes/{folder}/{name}'")
+            continue
+        f = site / "parishes" / folder / name
+        if not f.is_file():
+            errs.append(f"{where}: evidence file {name} is missing from the site")
+        elif not (isinstance(want, str) and re.fullmatch(r"[a-f0-9]{64}", want)):
+            errs.append(f"{where}: evidence.{field}_sha256 must be a SHA-256")
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != want:
+            errs.append(f"{where}: evidence file {name} does not match its SHA-256")
+    return errs
+
+
 def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None = None, *, public_status: dict | None = None) -> tuple[list[str], dict]:
     errs: list[str] = []
     warns: list[str] = []
@@ -265,7 +296,18 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                 warns.append(f"{w}: native Christmas evidence incomplete or not current; withheld")
             continue
         carried = False
-        if public_status is not None:
+        retained = p.get("keep_until_newer") is True
+        if retained:
+            # Kept until a newer newsletter has times: shown whatever the current file is (withheld, older,
+            # wrong), so it is checked against its own committed issue, never the current page.
+            errs += retained_evidence_errors(p, site, folder, key, w)
+            kept = es.kept_times_entry(p, today, es.christmas_year(today))
+            if kept is None:
+                errs.append(f"{w}: keep_until_newer entry is not keepable (needs this Christmas year, an issue "
+                            f"from {MIN_ISSUE} to today, matching evidence, and not none-printed)")
+                continue
+            p, carried = kept, True
+        elif public_status is not None:
             row = public_status.get(key, {})
             if (row.get("outcome") != "ok" or p.get("status") == "none-printed"
                     or ((row_folder := es._status_diocese_folder(row)) and row_folder != folder)
@@ -330,7 +372,7 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                     errs.append(f"{where}: from_issue {issue} is older than {MIN_ISSUE}")
                 itext = issue_text(site, folder, key, issue)
                 ipdf = _pdf_pages(site, folder, key, issue)
-                if itext is None and ipdf[0] is None and carried:
+                if itext is None and ipdf[0] is None and carried and not retained:
                     warns.append(f"{where}: carried-over issue {issue} has no saved text or PDF on the site; "
                                  "it was checked when it was current, not re-checked now")
                 elif itext is None and ipdf[0] is None:
@@ -355,7 +397,7 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                     # issue has only a PDF: quotes must be verified against it
                     if not svc.get("pdf_verified") and not carried:
                         errs.append(f"{w2}: from_issue item without an issue OCR text needs pdf_verified/pdf_page/pdf_quote")
-                if carried and t_i is None and pdf_i[0] is None:
+                if carried and not retained and t_i is None and pdf_i[0] is None:
                     continue  # nothing saved for that older issue (warned above); validated when it was current
                 _check_service(svc, w2, conf, t_i, errs, seen, pdf_i, warns)
                 if public_status is not None and isinstance(svc, dict):
