@@ -22,7 +22,9 @@ Collated Bulletin (mega PDF) stitching is **core production behaviour, not optio
 
 **Website / OCR backlog:** before any viewer, OCR, or `docs/` page work, read and update [`docs/WEBSITE_OCR_BACKLOG.md`](docs/WEBSITE_OCR_BACKLOG.md). That file is the living checklist (A4-shaped PDF/text boxes since 11/12/2026, was 850px desktop / 450px mobile, parish OCR headers, new-tab links, mega PDF stays on). Do not start a second competing list.
 
-**New here?** Read [`HANDOVER.md`](HANDOVER.md) first, and add a dated entry to its "What's happening" log whenever you work on the project.
+**New here?** Read [`STATUS.md`](STATUS.md) first. It is one page: what's live, what's open, the rules in force and the next action. At the end of every run, edit STATUS.md in place so it stays one page. Never append a running log to it or to any other note. Old handovers and audits are in [`notes/archive/`](notes/archive/): read them only when a task needs the history.
+
+**Working rules (Frank, 14/12/2026):** one writer at a time (Claude as overseer, with its helpers). Other AIs review only. Every change goes on its own branch and PR, with the tests and the live-site scoreboard before and after. Frank says yes before anything changes the live site.
 
 **Everything else** (repo cleanup, workflow fixes, dead code) goes in [`GAMEPLAN.md`](GAMEPLAN.md). Three lists only: this file for product order, the backlog for website/OCR, `GAMEPLAN.md` for the rest.
 
