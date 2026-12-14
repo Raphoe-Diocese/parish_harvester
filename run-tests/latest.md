@@ -1,18 +1,18 @@
-# Run tests — run 49232792161
+# Run tests — run 49232807807
 
-- Title: Recipe: dollymount — A, weekly Parish Notes posts on /latest-news (Fr…
-- Event: push · branch main · commit 7b8833b3
-- Started: 2026-12-14T07:09:09Z · updated: 2026-12-14T07:09:16Z
+- Title: Recipe: sruleen — A, newest weekly PDF (Frank 14/12/2026)
+- Event: push · branch main · commit 65e45040
+- Started: 2026-12-14T07:09:16Z · updated: 2026-12-14T07:09:25Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232792161
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232807807
 
 ## Jobs
 
 - test: cancelled
-    - step 'Set up job': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232792161) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232807807) for details.
