@@ -1,10 +1,10 @@
-# Run tests — run 49405170937
+# Run tests — run 49406619373
 
-- Title: Guard: never replace a current newsletter with an older or undated file
-- Event: pull_request · branch claude/no-older-replace · commit 3d677f15
-- Started: 2026-12-14T22:08:45Z · updated: 2026-12-14T22:13:32Z
+- Title: Christmas Mass times stay until a newer newsletter updates them (Frank 14/12/2026)
+- Event: pull_request · branch claude/christmas-carry · commit f6a69224
+- Started: 2026-12-14T22:16:09Z · updated: 2026-12-14T22:20:51Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49405170937
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49406619373
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49405170937) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49406619373) for details.
