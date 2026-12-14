@@ -411,8 +411,25 @@
     );
   }
 
+  /* Open PDF (left) and Download (right) as proper 44px buttons in the PDF box
+     header. Injected once per page from here (not from the generated pages'
+     inline CSS) so a deploy alone restyles every existing page. Same teal as
+     the site's menu bar; the bar itself is left as it is. */
+  function ensureToolbarButtonStyles() {
+    if (document.getElementById("pp-pdf-toolbar-style")) return;
+    var style = document.createElement("style");
+    style.id = "pp-pdf-toolbar-style";
+    style.textContent =
+      ".pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}" +
+      "html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}" +
+      "html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}" +
+      "html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}";
+    document.head.appendChild(style);
+  }
+
   function buildViewer(host, pdfUrl) {
     var previewUrl = host.getAttribute("data-pdf-preview") || "";
+    ensureToolbarButtonStyles();
     host.classList.add("pdf-inpage-viewer");
     host.setAttribute("data-pdf-src", pdfUrl);
     if (previewUrl) host.setAttribute("data-pdf-preview", previewUrl);

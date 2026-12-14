@@ -1457,8 +1457,12 @@ def pdf_inpage_viewer_css() -> str:
       color: #fff;
       flex: 0 0 auto;
     }}
-    .pdf-inpage-backup {{ display: flex; gap: 8px; flex-wrap: wrap; }}
-    .pdf-inpage-backup a {{ color: #fff; font-weight: 700; font-size: 0.85rem; }}
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{{background:#fff;color:#166678}}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{{outline:3px solid #ffd89a;outline-offset:2px}}
     .pdf-inpage-status {{ padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }}
     .pdf-inpage-pages {{
       box-sizing: border-box;
