@@ -57,6 +57,11 @@ State at handover: A-LATE 1, A-PASS 6, A-RESTORED 3, A-TESTING 17, B 39, C 42, N
   absolute paths. `bin/reconcile.py` compares what helpers meant to save with main.
 - **Found on the way (for Job 2):** Emly's recipe is right but its 13/12 issue isn't online yet, and the status still
   says "ok" with the 06/12 file. Randalstown and Beechwood Avenue are the same: their newest issue is 06/12.
+- **Rivermount (Greater Finglas):** the recipe picks the right weekly file (13/12), but `extract_bulletin_date` in
+  `harvester/bulletin_freshness.py` reads its header "Vol.3 December 13th" as 03/12/2013 and rejects it as stale, so the
+  original recipe was put back. Fix it in the Job 2 date reader.
+- **After the 07:23 table:** Sruleen's new recipe failed 2 tests and its original was put back (13/12 issue is online,
+  weekly PDFs — needs another try).
 
 ### Job 2 (this week, after Job 1) — not started
 - Put the week's checklist at the top of GAMEPLAN.md.
