@@ -1,18 +1,15 @@
-# Run tests — run 49232807807
+# Run tests — run 49232841059
 
-- Title: Recipe: sruleen — A, newest weekly PDF (Frank 14/12/2026)
-- Event: push · branch main · commit 65e45040
-- Started: 2026-12-14T07:09:16Z · updated: 2026-12-14T07:09:25Z
+- Title: Recipe: malahide — A, weekly PDFs on /newsletters/ (Frank 14/12/2026)
+- Event: push · branch main · commit bcea522f
+- Started: 2026-12-14T07:09:31Z · updated: 2026-12-14T07:09:35Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232807807
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232841059
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232807807) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232841059) for details.
