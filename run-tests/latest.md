@@ -1,10 +1,10 @@
-# Run tests — run 49402951060
+# Run tests — run 49403747870
 
-- Title: Remove the midweek late pickups (Mon-Wed crons)
-- Event: pull_request · branch claude/remove-midweek-pickups · commit 89bd1b07
-- Started: 2026-12-14T21:57:20Z · updated: 2026-12-14T22:01:50Z
+- Title: Hold three wrong Ossory files for 13/12 (Ballyhale, Thomastown, Mooncoin)
+- Event: pull_request · branch claude/ossory-hold-1213 · commit 05730f40
+- Started: 2026-12-14T22:01:28Z · updated: 2026-12-14T22:07:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49402951060
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49403747870
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49402951060) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49403747870) for details.
