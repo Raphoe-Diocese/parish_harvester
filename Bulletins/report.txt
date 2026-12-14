@@ -1147,7 +1147,6 @@ Call log:
   ❌ St Finbarr's South — Same web page as 3 other parishes (a site page, not this parish's bulletin)
   ❌ St. Patrick's — Same web page as 3 other parishes (a site page, not this parish's bulletin)
   ❌ Clones — Total timeout exceeded
-  ❌ Port Glenone (St Mary's Portglenone) — Recipe replay failed: APIRequestContext.get: Protocol "chrome-error:" not supported. Expected "http:"; headful fallback: Recipe replay failed: APIRequestContext.get: Protocol "chrome-error:" not supported. Expected "http:"
   ❌ St Mary's on the Hill — Too many pages: 5 pages (max 4)
   ❌ St Patricks Belfast — Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins — could not fetch listing/post via plain-HTTP retries within budget (not a permanent block; retry later)
   ❌ Sacred Heart Belfast — 
@@ -1163,6 +1162,7 @@ Call log:
   ❌ Tallaght St Dominic — Parish website checked this Sunday: no file dated this week found
   ❌ Willington — Parish website checked this Sunday: no file dated this week found
   ❌ Lucan South — No current bulletin from the verified parish listing
+  ❌ Greystones — Recipe replay failed: HTTP-scrape listing https://gkpastoralarea.ie/ — no dated bulletin PDF matching ['.jpg', '.jpeg', '.png', '.webp'] (not a selector problem; parish may not have posted)
   ❌ Kilquade — Recipe replay failed: HTTP-scrape listing https://gkpastoralarea.ie/ — no dated bulletin PDF matching ['.jpg', '.jpeg', '.png', '.webp'] (not a selector problem; parish may not have posted)
   ❌ Ballyfermot Upper — Parish website checked this Sunday: no file dated this week found
   ❌ Bluebell — Parish website checked this Sunday: no file dated this week found
@@ -1256,7 +1256,13 @@ Call log:
   ❌ Ashbourne-Donaghmore — 
   ❌ Malahide — No current bulletin from the verified parish listing
   ❌ Sruleen — Recipe replay failed: wp-json media at https://sruleenparish.com/parish-news/ — no dated bulletin PDF matching ['sruleen-newsletter', 'sacred-heart-parish-sruleen'] (listing page was not opened)
-  ❌ Greystones — No current newsletter article from the verified parish archive
+  ❌ Port Glenone (St Mary's Portglenone) — Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/
+Call log:
+  - navigating to "https://stmarysportglenone.org/", waiting until "domcontentloaded"
+; headful fallback: Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/
+Call log:
+  - navigating to "https://stmarysportglenone.org/", waiting until "domcontentloaded"
+
 
 Stale bulletins rejected:
 
