@@ -1,17 +1,20 @@
-# Deploy Parish Press to GitHub Pages — run 49232255895
+# Deploy Parish Press to GitHub Pages — run 49232645291
 
 - Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_run · branch main · commit 2787704a
-- Started: 2026-12-14T07:05:14Z · updated: 2026-12-14T07:05:21Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232255895
+- Event: workflow_run · branch main · commit 179ebaae
+- Started: 2026-12-14T07:08:04Z · updated: 2026-12-14T07:09:58Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232645291
 
 ## Jobs
 
 - gate: success
-- deploy: skipped
+- deploy: failure
+    - step 'Validate the Christmas sources selected for publication': failure
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 1
+- warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232255895) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232645291) for details.
