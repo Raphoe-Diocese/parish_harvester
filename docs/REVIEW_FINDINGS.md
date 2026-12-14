@@ -1,5 +1,33 @@
 # Review findings
 
+## 14 December 2026 · Independent audit handover
+
+**First repair to reproduce: Tullylish, Diocese of Dromore.** The 6 December record attached `2006-12-26` to the URL for `bulletin%2006.12.26.doc.pdf`. The 13 December record attached `2013-12-26` to `weekly%20bulletin%2013.12.26.pdf` and classified it as stale. Page 1 of the latter names Tullylish, prints “13th December2026” and identifies the Third Sunday of Advent. This is a harvester date-parsing error. [6 December status](https://github.com/Raphoe-Diocese/parish_harvester/blob/8210536e/parishes/parish_status.json) · [13 December publisher PDF](https://www.tullylish.com/images/stories/BULLETINS/2026/December/weekly%20bulletin%2013.12.26.pdf)
+
+The original audit reviewed [8210536e](https://github.com/Raphoe-Diocese/parish_harvester/tree/8210536e). The later comparison used the [13 December status register](https://github.com/Raphoe-Diocese/parish_harvester/blob/04170f9dd74568f464ea8dca1ccd95b4b82e5d69/parishes/parish_status.json). The Clonfert replay, workflow inventory and Drive samples below are attributed to the earlier review.
+
+| Audit claim | Verdict and evidence |
+|---|---|
+| 1. Added dates can become their own proof | **Confirmed with qualification.** The parser reads the query parameter first. The audit snapshot contains 81 successful records stamped with 6 December. A stamp can also represent a date independently established by the publisher. Trace its origin before counting it. [Parser](https://github.com/Raphoe-Diocese/parish_harvester/blob/8210536e/harvester/bulletin_freshness.py#L150) · [Replay](https://github.com/Raphoe-Diocese/parish_harvester/blob/8210536e/harvester/replay.py#L3402) |
+| 2. Incorrect files counted as successful | **Confirmed.** Loughlinstown’s 6 December success links to the parish social media policy. The 13 December register marks it skipped and the reader showed a holding notice. [Historical register](https://github.com/Raphoe-Diocese/parish_harvester/blob/8210536e/parishes/parish_status.json) · [Reader](https://www.parishpress.ie/parishes/dublin/loughlinstown.html) |
+| 3. Genuine issues rejected | **Confirmed for some.** Earlier review supported Tullylish, St Mary’s Drogheda, Castleisland, Midleton and Roscrea. **Can’t tell** for Tourlestrane, Kilmacabea, Saval and St Mary’s on the Hill. The Saint Malachy’s example was contradicted. Midleton is marked successful for 13 December. [Historical harvest report](https://github.com/Raphoe-Diocese/parish_harvester/blob/8210536e/Bulletins/report.json) |
+| 4. Tullylish parser disagreement | **Confirmed.** Two consecutive editions acquired incorrect years, as documented above. |
+| 5. All 13 Clonfert files depended on URL stamps | **Wrong as stated.** Earlier replay found eight dates in the originals, four cases relying on the stamp in that test and one conflicting case. |
+| 6. Kerry collection correction is edition-specific | **Confirmed.** The script fixes the issue date at 6 December and skips the combined-PDF correction for other collection dates. [Constant](https://github.com/Raphoe-Diocese/parish_harvester/blob/8210536e/scripts/withhold_misfiled_kerry.py#L26) · [Condition](https://github.com/Raphoe-Diocese/parish_harvester/blob/8210536e/scripts/withhold_misfiled_kerry.py#L240) |
+| 7. Passing tests establish publication accuracy | **Wrong.** The Loughlinstown policy passed as a newsletter. Earlier workflow review counted ten explicit conversions to warnings against the claimed thirteen. |
+| 8. Repository maintenance burden | **Confirmed for the historical inventory.** Approximately 7.2 GB, 473 branches and 33 workflows were reported. |
+| 9. Sunday email delivery has gaps | **Confirmed in source.** Daily cap 1,400. A send exception is logged but the address is still marked done. Actual missed deliveries, subscriber totals and deployed settings need separate evidence. [Limits](https://github.com/Raphoe-Diocese/parish_harvester/blob/8210536e/uploader/apps_script/Readers.gs#L57) · [Send handling](https://github.com/Raphoe-Diocese/parish_harvester/blob/8210536e/uploader/apps_script/Readers.gs#L249) |
+| 10. All parish archives start on 29 November | **Can’t tell.** Annagry contained 29 November and 6 December in the earlier Drive sample. Other folders had naming errors. The sample cannot date the entire archive. |
+| 11. National coverage is 60% | **Can’t tell.** The status registers show 532 successes among 1,335 records for 6 December and 471 among 1,338 for 13 December. The count of parishes that actually issued a newsletter is unknown. The fall of 61 measures records marked successful. |
+
+**Recommended repair order**
+
+1. Replay both Tullylish originals through link selection, date parsing and the final publication check. Test that the 13 December run holds a genuine 20 December issue. Verify the corrected parish reader, OCR and diocesan collection after deployment.
+2. Keep the unmodified publisher URL, PDF hash, printed parish and issue wording, and reason for assigning the Sunday. A liturgical heading supported by the parish and year can resolve a volunteer’s date typo. A future event mentioned in a notice cannot establish the issue date.
+3. Report three weekly figures separately: publisher issues independently verified, matching issues available to readers and unresolved cases.
+4. Address failed-email retries and verify the subscriber privacy information before promoting sign-ups. Repository slimming ranks below faults that affect readers.
+5. Keep radio outreach paused. Assess reliability over successive Sunday harvests. The review establishes neither national accuracy nor a revenue forecast. Paid parish website work is a possible near-term income source whose demand still needs testing.
+
 ## 12 December 2026 · Deployment and live checks after PR #720
 
 [PR #719](https://github.com/Raphoe-Diocese/parish_harvester/pull/719) merged [#716](https://github.com/Raphoe-Diocese/parish_harvester/pull/716), [#717](https://github.com/Raphoe-Diocese/parish_harvester/pull/717) and [#718](https://github.com/Raphoe-Diocese/parish_harvester/pull/718) into main at `0ded88c1`. I resolved conflicts in HANDOVER.md and this log, retaining both Saturday checkpoints and the Dromore findings. The changes combined shared parish listings, aligned stale-file reporting with the harvest date rules and held explicitly dated Sunday editions even when several weeks ahead. All 120 targeted tests passed. The [first deployment](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48971831829) succeeded, but the [full run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/48971831817) still had three Raphoe failures.
