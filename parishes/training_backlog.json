@@ -2,18 +2,18 @@
   "generated_at": "2026-12-14",
   "target_date": "2026-12-13",
   "summary": {
-    "downloaded": 474,
+    "downloaded": 475,
     "html_links": 0,
     "skipped": 416,
-    "failed": 341,
+    "failed": 340,
     "stale_rejected": 104
   },
   "action_counts": {
-    "ok": 554,
+    "ok": 555,
     "skip": 717,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 49
+    "investigate": 48
   },
   "parishes": [
     {
@@ -6655,8 +6655,8 @@
       "recipe_file": "parishes/recipes/tuam/bekan.json",
       "recipe": {
         "start_url": "https://bekan-parish.ie/",
-        "site_type": "http_scrape_newest_images",
-        "playbook_type": "http_scrape_newest_images",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "active",
         "skip": false,
         "placeholder": false,
@@ -6664,7 +6664,7 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "14/12/2026: homepage lists weekly newsletter posts /YYYY/MM/DD/bekan-parish-newsletter-<date>/ (newest seen 06 December 2026, posted 05/12/2026); each post holds one PNG named bekanparishnewsletter<day><month><year>.png in /wp-content/uploads/YYYY/MM/. wp-json media search by 'bpn' found nothing, so images are scraped from the homepage/posts."
+          "14/12/2026: weekly newsletter is a PNG attached to a WordPress post; newest seen was bekanparishnewsletter06december2026.png (post 05/12/2026). Since late November files are named bekanparishnewsletter<day><month><year>.png (older was bpn8nov26.png). Media library is searched for either token; newest dated wins."
         ],
         "do_not": [
           "Do not pin a dated filename.",
@@ -6678,9 +6678,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: HTTP-scrape images https://bekan-parish.ie/ \u2014 no bulletin page images matching ['bekanparishnewsletter', 'bpn'] (browser was not opened)",
+      "last_error": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bekanparishnewsletter', 'bpn'] (listing page was not opened)",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: HTTP-scrape images https://bekan-parish.ie/ \u2014 no bulletin page images matching ['bekanparishnewsletter', 'bpn'] (browser was not opened)"
+      "suggested_reason": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bekanparishnewsletter', 'bpn'] (listing page was not opened)"
     },
     {
       "parish_key": "bellaghyparish",
@@ -41594,10 +41594,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "investigate",
-      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "urneyandcastlefinparish",
