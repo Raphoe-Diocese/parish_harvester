@@ -1,29 +1,33 @@
 {
-  "version": 5,
+  "version": 4,
   "parish_key": "lucansouth",
   "display_name": "Lucan South",
   "diocese": "dublin",
-  "start_url": "https://www.lucansouthparish.net/index.php/newsletters-2/",
+  "start_url": "https://www.lucansouthparish.net/index.php/newsletters/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "lucan-south-notices"
+    "Lucan-South-Notices"
   ],
-  "timeout_ms": 45000,
-  "total_timeout_s": 180,
-  "recorded_date": "2026-12-14",
-  "example_url": "https://www.lucansouthparish.net/wp-content/uploads/2026/12/50-Lucan-South-Notices-December-13th-2026.pdf",
+  "timeout_ms": 30000,
+  "total_timeout_s": 90,
+  "recorded_date": "2026-12-09",
+  "example_url": "https://www.lucansouthparish.net/wp-content/uploads/2026/12/49-Lucan-South-Notices-December-6th-2026.pdf",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.lucansouthparish.net/index.php/newsletters-2/"
+      "url": "https://www.lucansouthparish.net/index.php/newsletters/"
     }
   ],
   "operator_notes": [
-    "14/12/2026: /index.php/newsletters-2/ lists weekly posts 'Parish Notices - Sunday 13th December 2026' (URL /index.php/YYYY/MM/DD/parish-notices-sunday-...); each post links the PDF /wp-content/uploads/2026/12/50-Lucan-South-Notices-December-13th-2026.pdf. Newest 13/12/2026. 13/12 run failed with the old /newsletters/ listing (mixed with Child Safeguarding newsletter post), so use newsletters-2 and lower-case pattern."
+    "09/12/2026: the retry of the homepage recipe was marked failed despite a genuine current PDF. Follow the parish's newsletter index to the dated weekly Parish Notices article and resolve the published Lucan-South-Notices attachment there. Replayed the route for 6 December (79,387 bytes), with masthead verified; no filename prediction or unrelated downloads.",
+    "09/12/2026: parish homepage exposes the matching official weekly attachment. Verified PDF prints Church of Divine Mercy, Lucan South, Sunday 6 December 2026; stop predicting the date and issue number.",
+    "02/12/2026: tried wp_json_newest_media (test harvest 46942312257) — media library did not give this week's issue; kept the old recipe. Scanner fallback can still rescue it weekly.",
+    "08/11/2026: href_patterns required October, so the row stayed on 44-Lucan-South-Notices-November-1st-2026.pdf. Proved 45-Lucan-South-Notices-November-8th-2026.pdf GET 206 application/pdf magic %PDF, full size 74461 bytes. The 44 November 8th filename is 404.",
+    "Rewrite keeps issue 45 and changes 8th to 15th. Next Sunday may need 46."
   ],
   "do_not": [
     "Do not pin or predict the numbered PDF URL.",
-    "Keep the lucan-south-notices filter; the parish site also contains unrelated documents.",
+    "Keep the Lucan-South-Notices filter; the parish site also contains unrelated documents.",
     "Do not harvest Facebook."
   ],
   "bulletin_layout": {
@@ -33,11 +37,5 @@
   "post_slug_patterns": [
     "parish-notices-sunday"
   ],
-  "parish_scoped_only": true,
-  "href_skip_patterns": [
-    "safeguarding"
-  ],
-  "status": "active",
-  "skip": false,
-  "max_bulletin_pages": 16
+  "parish_scoped_only": true
 }
