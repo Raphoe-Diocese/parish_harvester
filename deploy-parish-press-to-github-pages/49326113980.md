@@ -2,7 +2,7 @@
 
 - Title: Request Parish Press deployment of Sunday checks and Kells correction…
 - Event: push · branch main · commit 83089f30
-- Started: 2026-12-14T15:46:49Z · updated: 2026-12-14T15:50:28Z
+- Started: 2026-12-14T15:50:49Z · updated: 2026-12-14T15:54:32Z
 - Result: **failure**
 - Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49326113980
 
