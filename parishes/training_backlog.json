@@ -2,18 +2,18 @@
   "generated_at": "2026-12-14",
   "target_date": "2026-12-13",
   "summary": {
-    "downloaded": 473,
+    "downloaded": 472,
     "html_links": 0,
-    "skipped": 385,
-    "failed": 373,
+    "skipped": 402,
+    "failed": 357,
     "stale_rejected": 104
   },
   "action_counts": {
-    "ok": 553,
-    "skip": 725,
+    "ok": 552,
+    "skip": 720,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 42
+    "investigate": 48
   },
   "parishes": [
     {
@@ -4844,18 +4844,23 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/ballyfermotstmatthews.json",
       "recipe": {
-        "start_url": "https://www.stmatthewsballyfermot.com",
-        "site_type": "link_only",
+        "start_url": "https://www.stmatthewsballyfermot.com/download-category/newsletters/",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: /download-category/newsletters/ lists weekly 'Parish Notes 13th December '26' etc as /download/parish-notes-13th-december-26/ posts, newest first. Date is in the title."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -4863,8 +4868,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "ballyfin",
@@ -7078,18 +7083,23 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/blakestown.json",
       "recipe": {
-        "start_url": "https://www.mountviewblakestownparish.ie",
-        "site_type": "link_only",
+        "start_url": "https://mountviewblakestownparish.ie/blog-page",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: /blog-page lists Parish Partnership (Hartstown, Huntstown/Littlepace, Mountview/Blakestown) posts; newsletter PDFs are in /admin/warehouse/documents/Partnership Newsletter/ e.g. 'Partnership Advent NewsLetter 2026 - web.pdf' (posted 28/11/2026), monthly."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -7097,8 +7107,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "blanchardstown",
@@ -7791,18 +7801,23 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/brackenstown.json",
       "recipe": {
-        "start_url": "https://www.brackenstown-parish.com",
-        "site_type": "link_only",
+        "start_url": "https://www.brackenstown-parish.com/newsletter",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: /newsletter lists Wix _files/ugd PDFs with the date as link text; newest linked is 29 November 2026 (1st Sunday of Advent, printed). 6, 13, 20 and 27 December entries exist but have no link yet. 26 April 2026 is a pptx."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -7810,8 +7825,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "brayholyredeemer",
@@ -11345,16 +11360,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-02"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 Galway kitchen-sink still open. Do not invent Facebook PDFs."
+      "suggested_reason": "Checked 14/12/2026: site has no newsletter or bulletin; only a diocesan synod summary PDF from April 2024 and static pages."
     },
     {
       "parish_key": "clashmore",
@@ -12497,18 +12512,23 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/clontarfstanthonys.json",
       "recipe": {
-        "start_url": "https://www.stanthonysclontarf.ie",
-        "site_type": "link_only",
+        "start_url": "https://stanthonysclontarf.ie/newsletter/",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: /newsletter lists weekly issues; only the newest has a View/Download PDF link: /wp-content/uploads/2026/12/Newsletter-6th-December-2026-1.pdf (printed 6th December 2026). Older entries are thumbnails without links."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -12516,8 +12536,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "clontarfstjohns",
@@ -24187,16 +24207,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-02"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 Galway kitchen-sink still open. Do not invent Facebook PDFs."
+      "suggested_reason": "Checked 14/12/2026: site publishes only Mass intentions schedules (newest 5 to 13 December 2026) and old notices (2021, 2022); no parish newsletter or bulletin online."
     },
     {
       "parish_key": "killanny",
@@ -29532,18 +29552,23 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/meadowbrook.json",
       "recipe": {
-        "start_url": "https://www.meadowbrookparish.ie",
-        "site_type": "link_only",
+        "start_url": "https://www.meadowbrookparish.ie/newsletters-2026.html",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: /newsletters-2026.html shows weekly newsletter PNG images (Weebly /uploads/1/9/4/9/19493503/6th-dec-2026_orig.png, 29-11-26_orig.png, 22-11-26_orig.png). Newest seen 06/12/2026. Filename date formats vary. Do not pin a dated filename."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -29551,8 +29576,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "meathstreet",
@@ -29748,16 +29773,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-02"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 Galway kitchen-sink still open. Do not invent Facebook PDFs."
+      "suggested_reason": "Checked 14/12/2026: homepage is only a welcome paragraph; no newsletter or bulletin page or file found."
     },
     {
       "parish_key": "carrigart",
@@ -32752,16 +32777,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: site has Mass times and three news posts from 10/08/2026 only; no newsletter or bulletin page."
     },
     {
       "parish_key": "northwilliamstreet",
@@ -33017,7 +33042,7 @@
       "diocese": "galway",
       "recipe_file": "parishes/recipes/galway/oughterard.json",
       "recipe": {
-        "start_url": "http://www.parishofoughterard.ie/",
+        "start_url": "https://parishofoughterard.ie/",
         "site_type": "link_only",
         "playbook_type": "link_only",
         "status": "inactive",
@@ -33028,16 +33053,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-02"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 Galway kitchen-sink still open. Do not invent Facebook PDFs."
+      "suggested_reason": "Checked 14/12/2026: Announcements page has only posts dated 13/05/2023 (Mass readings); no newsletter or bulletin online."
     },
     {
       "parish_key": "oulart",
@@ -33661,16 +33686,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: newsletter page lists issues only up to the October 2026 edition (27/09/2026); nothing newer online."
     },
     {
       "parish_key": "piercestown",
@@ -34216,16 +34241,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: notices page and Current Issue show the newsletter for 06/12/2025 as the newest; nothing newer online."
     },
     {
       "parish_key": "puckane",
@@ -34343,16 +34368,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: bulletin page and archive list issues only up to 12/04/2020 (Easter leaflet); nothing newer online."
     },
     {
       "parish_key": "ramsgrange",
@@ -34648,16 +34673,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: newsletter page lists only one issue, 8 November 2026 (before 15/11/2026); nothing newer online."
     },
     {
       "parish_key": "rathgormack",
@@ -34732,16 +34757,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
+      "suggested_reason": "Checked 14/12/2026: site's Parish Bulletin page only has opinion articles; the bulletin text is headed Sunday 30th August 2026 and nothing newer is online."
     },
     {
       "parish_key": "rathmines",
@@ -35102,16 +35127,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: site has news and noticeboard pages but no weekly newsletter or bulletin; nothing to harvest."
     },
     {
       "parish_key": "rivervalley",
@@ -35130,16 +35155,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: newsletter pages stop at the 2022 archive; the News page has only a Christmas 2026 schedule PDF, no weekly newsletter."
     },
     {
       "parish_key": "riverchapel",
@@ -36959,10 +36984,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "slieverue",
@@ -37140,16 +37165,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: no newsletter or bulletin file or post on the site (only a note to pick up the paper bulletin); old PDF seen is from 21/10/2018."
     },
     {
       "parish_key": "sruleen",
@@ -39511,16 +39536,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: no newsletter on the site; only a Church Notices web page (headed 06/09/2026), not a newsletter issue."
     },
     {
       "parish_key": "tallaghtstdominic",
@@ -39595,16 +39620,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: Priory Newsletter category stops at 22/09/2024; nothing newer online."
     },
     {
       "parish_key": "tallanstown",
@@ -41399,16 +41424,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: Newman University Church site has Mass times and news posts only, no weekly newsletter or bulletin."
     },
     {
       "parish_key": "uppermayfield",
@@ -41938,16 +41963,16 @@
         "has_terminal": false,
         "operator_notes": [],
         "do_not": [],
-        "recorded_date": "2026-10-03"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "harvest_status": "skipped",
+      "last_error": "",
       "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_reason": "Checked 14/12/2026: newsletter archive pages found only for 2019 and 2020; no recent newsletter online."
     },
     {
       "parish_key": "wicklow",
