@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import scoreboard as sb  # noqa: E402
+import site_scoreboard as sb  # noqa: E402
 
 
 def make_site(root: Path, *, extra_parish=True, mega_last_page=2):
