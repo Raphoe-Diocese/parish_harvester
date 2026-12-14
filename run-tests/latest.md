@@ -1,10 +1,10 @@
-# Run tests — run 49327872811
+# Run tests — run 49329494916
 
-- Title: Restart Pages with one site upload for #727
-- Event: push · branch main · commit c8a75d53
-- Started: 2026-12-14T15:54:58Z · updated: 2026-12-14T15:58:33Z
+- Title: Merge pull request #725 from Raphoe-Diocese/review/bulletin-link-checker
+- Event: push · branch main · commit ef94ae1d
+- Started: 2026-12-14T16:02:29Z · updated: 2026-12-14T16:06:53Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49327872811
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49329494916
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49327872811) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49329494916) for details.
