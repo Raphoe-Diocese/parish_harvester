@@ -1,9 +1,9 @@
 {
-  "version": 2,
+  "version": 1,
   "parish_key": "stmarysportglenone",
   "display_name": "Port Glenone (St Mary's Portglenone)",
   "diocese": "down_and_connor",
-  "start_url": "https://stmarysportglenone.org/",
+  "start_url": "https://stmarysportglenone.org/?page_id=98",
   "steps": [
     {
       "action": "click",
@@ -18,28 +18,23 @@
   "playbook_type": "weekly_bulletin_download",
   "site_type": "joomla_dropfiles",
   "operator_notes": [
-    "Joomla Dropfiles \u2014 cloud \u2193 icon (a.mod_downloadlink) serves Word .docx.",
-    "Or homepage /Newsletters/NNN/ rows \u2014 newest is usually at the top (Banagher 25 Oct id 406).",
+    "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx.",
+    "Or homepage /Newsletters/NNN/ rows — newest is usually at the top (Banagher 25 Oct id 406).",
     "Click newest_dated at the top. Do not pin a June id at the bottom.",
-    "If the pretty /files/\u2026 URL is hotlink-blocked, replay retries task=frontfile.download.",
-    "Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host.",
-    "14/12/2026: old start ?page_id=98 gave chrome-error. Home page https://stmarysportglenone.org/ lists the three newest weekly bulletins as /download/9/Bulletins/<id>/<Title> (ids 124-126; 126 = Second Sunday of Advent, highest id is newest). Links carry no dates; pick highest id."
+    "If the pretty /files/… URL is hotlink-blocked, replay retries task=frontfile.download.",
+    "Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host."
   ],
   "do_not": [
     "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
-    "Do not use Pick bulletin image \u2014 this is a file download site.",
-    "Do not set bulletin_position bottom when newest Newsletter is at the top.",
-    "Do not harvest Facebook."
+    "Do not use Pick bulletin image — this is a file download site.",
+    "Do not set bulletin_position bottom when newest Newsletter is at the top."
   ],
-  "recorded_date": "2026-12-14",
+  "recorded_date": "2026-12-07",
   "href_patterns": [
     "/download/9/Bulletins/"
   ],
   "bulletin_layout": {
     "strategy": "first_match",
     "position": "top"
-  },
-  "status": "active",
-  "skip": false,
-  "parish_scoped_only": true
+  }
 }

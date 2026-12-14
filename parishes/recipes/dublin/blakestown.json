@@ -1,40 +1,19 @@
 {
-  "version": 2,
   "parish_key": "blakestown",
   "display_name": "Blakestown",
   "diocese": "dublin",
-  "recorded_date": "2026-12-14",
-  "start_url": "https://mountviewblakestownparish.ie/blog-page",
-  "site_type": "http_scrape_newest_pdf",
+  "recorded_date": "2026-10-03",
+  "start_url": "https://www.mountviewblakestownparish.ie",
+  "site_type": "link_only",
   "playbook_type": "link_only",
-  "status": "active",
-  "skip": false,
+  "status": "inactive",
+  "skip": true,
+  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
   "steps": [
     {
       "action": "goto",
-      "url": "https://mountviewblakestownparish.ie/blog-page"
+      "url": "https://www.mountviewblakestownparish.ie"
     }
   ],
-  "href_patterns": [
-    "partnership"
-  ],
-  "href_skip_patterns": [
-    "policy",
-    "safeguarding"
-  ],
-  "max_bulletin_pages": 16,
-  "parish_scoped_only": true,
-  "timeout_ms": 45000,
-  "total_timeout_s": 180,
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "top"
-  },
-  "operator_notes": [
-    "14/12/2026: /blog-page lists Parish Partnership (Hartstown, Huntstown/Littlepace, Mountview/Blakestown) posts; newsletter PDFs are in /admin/warehouse/documents/Partnership Newsletter/ e.g. 'Partnership Advent NewsLetter 2026 - web.pdf' (posted 28/11/2026), monthly."
-  ],
-  "do_not": [
-    "Do not pin a dated filename.",
-    "Do not harvest Facebook."
-  ]
+  "version": 1
 }

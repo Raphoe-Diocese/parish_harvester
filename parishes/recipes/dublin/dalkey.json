@@ -2,42 +2,18 @@
   "parish_key": "dalkey",
   "display_name": "Dalkey",
   "diocese": "dublin",
-  "recorded_date": "2026-12-14",
-  "start_url": "https://dalkeyparish.ie/parishnewsletters",
-  "site_type": "http_scrape_newest_pdf",
-  "playbook_type": "pdf_download_list",
-  "status": "active",
-  "skip": false,
-  "parish_scoped_only": true,
+  "recorded_date": "2026-10-03",
+  "start_url": "https://www.dalkeyparish.ie",
+  "site_type": "link_only",
+  "playbook_type": "link_only",
+  "status": "inactive",
+  "skip": true,
+  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
   "steps": [
     {
       "action": "goto",
-      "url": "https://dalkeyparish.ie/parishnewsletters"
+      "url": "https://www.dalkeyparish.ie"
     }
   ],
-  "version": 3,
-  "href_patterns": [
-    "parish%20newsletter",
-    "parish newsletter"
-  ],
-  "href_skip_patterns": [
-    "christmas",
-    "safeguarding",
-    "baptism",
-    "funeral"
-  ],
-  "max_bulletin_pages": 16,
-  "timeout_ms": 45000,
-  "total_timeout_s": 180,
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "top"
-  },
-  "operator_notes": [
-    "14/12/2026: /parishnewsletters lists weekly PDFs at files.ecatholic.com/28685/documents/YYYY/M/Parish Newsletter D Month YYYY-N.pdf (spaces in name), newest first; newest seen was 06/12/2026 (13/12 not yet posted when checked). Do not pin the filename."
-  ],
-  "do_not": [
-    "Do not pin a dated filename.",
-    "Do not harvest Facebook."
-  ]
+  "version": 1
 }
