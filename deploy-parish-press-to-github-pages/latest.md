@@ -1,18 +1,20 @@
-# Deploy Parish Press to GitHub Pages — run 49327872733
+# Deploy Parish Press to GitHub Pages — run 49365088375
 
-- Title: Restart Pages with one site upload for #727
-- Event: push · branch main · commit c8a75d53
-- Started: 2026-12-14T15:54:58Z · updated: 2026-12-14T15:59:57Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49327872733
+- Title: Merge pull request #740: reader reports on every parish and diocese p…
+- Event: push · branch main · commit cc794348
+- Started: 2026-12-14T18:50:23Z · updated: 2026-12-14T18:54:22Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49365088375
 
 ## Jobs
 
 - gate: success
-- deploy: success
+- deploy: failure
+    - step 'Deploy to GitHub Pages': failure
 
-## Warnings and errors (1)
+## Warnings and errors (4)
 
+- failure: 3
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49327872733) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49365088375) for details.
