@@ -56,7 +56,8 @@ INTERNAL_PREFIXES = (
     "https://raphoe-diocese.github.io/parish_harvester",
 )
 # Metrics where a rise is the bad direction. Everything else is "higher is better".
-LOWER_IS_BETTER = {"internal_links_broken", "pdf_links_failed", "reader_unreachable", "repo_pdf_failures"}
+LOWER_IS_BETTER = {"internal_links_broken", "pdf_links_failed", "reader_unreachable", "repo_pdf_failures",
+                   "feedback_pages_duplicate_form"}
 # Recorded for information only; never compared.
 INFO_ONLY = {"mega_size_bytes"}
 
@@ -256,6 +257,24 @@ def classify_reader(page: str, target: str | None) -> str:
     if target is None or stamp == target:
         return "current"
     return "older"
+
+
+# Reader feedback form (id="pp-feedback"); counted in text already fetched, no extra requests.
+_FEEDBACK_ID = re.compile(r"""(?<![\w-])id\s*=\s*["']pp-feedback["']""", re.I)
+FEEDBACK_ENDPOINT_PATH = "/assets/feedback-endpoint.txt"
+_FEEDBACK_ENDPOINT = re.compile(r"^https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec\s*$")
+
+
+def count_feedback_forms(page: str) -> int:
+    return len(_FEEDBACK_ID.findall(page))
+
+
+def feedback_endpoint_ok(fx: "Fetcher") -> int:
+    """1 if the endpoint file is served and holds one script.google.com exec URL. Never contacts Google."""
+    st, body = fx.get(FEEDBACK_ENDPOINT_PATH)
+    if st != 200:
+        return 0
+    return int(bool(_FEEDBACK_ENDPOINT.match(text_of(body))))
 
 
 # --------------------------------------------------------------------------- measure
@@ -532,7 +551,15 @@ def measure(fx: Fetcher, *, download_mega: bool = True, repo_checks: Path | None
             "parish_links_external": external_parish.get(slug, 0),
             "reader_this_week": 0, "reader_older": 0, "reader_holding": 0,
             "reader_other": 0, "reader_unreachable": 0,
+            "feedback_parish_pages_total": 0, "feedback_parish_pages_with_form": 0,
+            "feedback_diocese_pages_total": 0, "feedback_diocese_pages_with_form": 0,
+            "feedback_pages_duplicate_form": 0,
         }
+        if m["status"] == 200:
+            n_forms = count_feedback_forms(m["html"])
+            c["feedback_diocese_pages_total"] += 1
+            c["feedback_diocese_pages_with_form"] += int(n_forms == 1)
+            c["feedback_pages_duplicate_form"] += int(n_forms > 1)
         seen_readers: set[str] = set()
         for name, u, p in per_d_readers.get(slug, []):
             if u in seen_readers:
@@ -545,6 +572,10 @@ def measure(fx: Fetcher, *, download_mega: bool = True, repo_checks: Path | None
                 c["reader_unreachable"] += 1
                 unreachable.append(f"{slug}: {name} {p} -> {st}")
                 continue
+            n_forms = count_feedback_forms(t)
+            c["feedback_parish_pages_total"] += 1
+            c["feedback_parish_pages_with_form"] += int(n_forms == 1)
+            c["feedback_pages_duplicate_form"] += int(n_forms > 1)
             kind = classify_reader(t, target_uk)
             c["reader_" + {"current": "this_week"}.get(kind, kind)] += 1
             if kind == "holding":
@@ -610,6 +641,7 @@ def measure(fx: Fetcher, *, download_mega: bool = True, repo_checks: Path | None
     tot["parish_reader_pages_site"] = sitemap_readers or 0
     tot["christmas_dioceses"] = len(xmas)
     tot["events_dioceses"] = len(events)
+    tot["feedback_endpoint_ok"] = feedback_endpoint_ok(fx)
 
     if repo_checks:
         tot.update(run_repo_checks(Path(repo_checks), det, fx.site))
@@ -676,9 +708,13 @@ def render_md(r: dict) -> str:
         f"({t.get('christmas_with_times', 0)} with times); events: {t.get('events_entries', 0)}",
         f"- Internal links: {t.get('internal_links_ok', 0)} of {t.get('internal_links_checked', 0)} ok, "
         f"{t.get('internal_links_broken', 0)} broken",
+        f"- Reader feedback form: parish pages {t.get('feedback_parish_pages_with_form', 0)} of "
+        f"{t.get('feedback_parish_pages_total', 0)}, diocese pages {t.get('feedback_diocese_pages_with_form', 0)} of "
+        f"{t.get('feedback_diocese_pages_total', 0)}, duplicate forms {t.get('feedback_pages_duplicate_form', 0)}, "
+        f"endpoint file ok: {t.get('feedback_endpoint_ok', 0)}",
         "",
-        "| Diocese | Listed | This wk | Older | Holding | PDF ok/all | Mega ok | Mega pp | Idx last | A-Z | Xmas | Events | Broken |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Diocese | Listed | This wk | Older | Holding | PDF ok/all | Mega ok | Mega pp | Idx last | A-Z | Xmas | Events | Form | Broken |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for s, c in sorted(r["dioceses"].items()):
         lines.append(
@@ -686,6 +722,7 @@ def render_md(r: dict) -> str:
             f"{c.get('reader_holding', 0)} | {c.get('pdf_links_ok', 0)}/{c.get('pdf_links', 0)} | "
             f"{c.get('mega_http_ok', 0)} | {c.get('mega_pages', 0)} | {c.get('mega_index_last_page', 0)} | "
             f"{c.get('az_entries', 0)} | {c.get('christmas_parishes', 0)} | {c.get('events_entries', 0)} | "
+            f"{c.get('feedback_parish_pages_with_form', 0)}/{c.get('feedback_parish_pages_total', 0)} | "
             f"{c.get('internal_links_broken', 0)} |"
         )
     d = r["details"]

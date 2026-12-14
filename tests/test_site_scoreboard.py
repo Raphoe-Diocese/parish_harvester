@@ -103,3 +103,78 @@ def test_measure_cli_writes_files(tmp_path):
     out = tmp_path / "x.json"
     assert sb.main(["measure", "--site-dir", str(tmp_path / "site"), "--out", str(out), "--no-mega-download"]) == 0
     assert json.loads(out.read_text())["dioceses"]["raphoe"]["parishes_listed"] == 3
+
+
+FORM = '<div id="pp-feedback"><form></form></div>'
+ENDPOINT = "https://script.google.com/macros/s/AKfycbZ-_09/exec"
+
+
+def make_feedback_site(root: Path, *, parish_pages: dict[str, str], diocese_html: str) -> None:
+    """Tiny site: one diocese page with its own HTML, and one reader page per entry in parish_pages."""
+    (root / "dioceses/raphoe").mkdir(parents=True)
+    (root / "parishes/raphoe").mkdir(parents=True)
+    (root / "index.html").write_text('<a href="/dioceses/raphoe/">Raphoe</a>')
+    items = "".join(
+        f'<li><a class="parish-link" href="../../parishes/raphoe/{name}.html">{name}</a></li>'
+        for name in parish_pages)
+    (root / "dioceses/raphoe/index.html").write_text(diocese_html + f"<ul>{items}</ul>")
+    for name, body in parish_pages.items():
+        (root / f"parishes/raphoe/{name}.html").write_text(f"<title>{name} — 13/12/2026</title>{body}")
+    (root / "manifest.json").write_text(json.dumps({"target_date": "2026-12-13"}))
+
+
+def test_feedback_forms_counted_per_page(tmp_path):
+    make_feedback_site(
+        tmp_path,
+        parish_pages={"ardara": FORM, "old": "<p>no form</p>", "hold": FORM},
+        diocese_html=FORM,
+    )
+    r = sb.measure(sb.Fetcher(site_dir=tmp_path), download_mega=False, log=lambda *_: None)
+    d = r["dioceses"]["raphoe"]
+    assert (d["feedback_parish_pages_total"], d["feedback_parish_pages_with_form"]) == (3, 2)
+    assert (d["feedback_diocese_pages_total"], d["feedback_diocese_pages_with_form"]) == (1, 1)
+    assert d["feedback_pages_duplicate_form"] == 0
+    t = r["totals"]
+    assert (t["feedback_parish_pages_total"], t["feedback_parish_pages_with_form"]) == (3, 2)
+    assert (t["feedback_diocese_pages_total"], t["feedback_diocese_pages_with_form"]) == (1, 1)
+    assert t["feedback_endpoint_ok"] == 0  # no endpoint file in this site
+    assert "Reader feedback form: parish pages 2 of 3" in sb.render_md(r)
+
+
+def test_duplicate_feedback_form_is_counted_separately(tmp_path):
+    make_feedback_site(
+        tmp_path,
+        parish_pages={"ardara": FORM + FORM, "old": FORM},
+        diocese_html=FORM + FORM,
+    )
+    r = sb.measure(sb.Fetcher(site_dir=tmp_path), download_mega=False, log=lambda *_: None)
+    d = r["dioceses"]["raphoe"]
+    assert d["feedback_pages_duplicate_form"] == 2  # ardara and the diocese page
+    assert d["feedback_parish_pages_with_form"] == 1  # only "old" has exactly one
+    assert d["feedback_diocese_pages_with_form"] == 0
+    assert r["totals"]["feedback_pages_duplicate_form"] == 2
+
+
+def test_feedback_endpoint_file_checks(tmp_path):
+    fx = sb.Fetcher(site_dir=tmp_path)
+    assert sb.feedback_endpoint_ok(fx) == 0  # missing
+    (tmp_path / "assets").mkdir()
+    f = tmp_path / "assets/feedback-endpoint.txt"
+    f.write_text(ENDPOINT + "\n")
+    assert sb.feedback_endpoint_ok(fx) == 1  # good, with trailing newline
+    f.write_text("https://example.com/macros/s/AKfycb/exec\n")
+    assert sb.feedback_endpoint_ok(fx) == 0  # wrong host
+    f.write_text(ENDPOINT + "\nhttps://script.google.com/macros/s/other/exec\n")
+    assert sb.feedback_endpoint_ok(fx) == 0  # more than one line
+    f.write_text("https://script.google.com/macros/s/AKfycb/dev\n")
+    assert sb.feedback_endpoint_ok(fx) == 0  # not an exec URL
+
+
+def test_compare_flags_rise_in_duplicate_forms():
+    def with_dups(n):
+        c = {"parishes_listed": 10, "feedback_pages_duplicate_form": n}
+        return {"totals": dict(c), "dioceses": {"raphoe": dict(c)}}
+
+    bad, _ = sb.compare(with_dups(0), with_dups(1), {})
+    assert any(b.startswith("UP") and "feedback_pages_duplicate_form" in b for b in bad)
+    assert sb.compare(with_dups(1), with_dups(0), {}) == ([], [])  # fewer duplicates is fine
