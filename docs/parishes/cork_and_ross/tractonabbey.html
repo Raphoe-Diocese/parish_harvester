@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +986,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross newsletters</a>
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Tracton Abbey Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
+      <p class="hero-text">Mass times, notices and parish news from Tracton Abbey.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
-      <a class="download-link-top pdf-force-download" href="tractonabbey.pdf" download="tractonabbey.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Tracton Abbey. Also in the Cork and Ross Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="tractonabbey.pdf" download="tractonabbey.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="tractonabbey.pdf" title="Tracton Abbey bulletin PDF"></iframe>
@@ -987,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1016,71 +1052,111 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-tracton-abbey" data-parish-name="Tracton Abbey"><h2 class="ocr-parish-name">Tracton Abbey</h2></header>
 <p class="page-label">Page 1</p>
-<p>View Usua l Mass Times Subscribe f or News</p>
-<p>Newsletter: 29 November</p>
-<p>2026 Family of Parishes New slet 1st Sunday of Adve nt View the Newsletter Family of Parishes Newsletter</p>
-<p>Receive news and</p>
-<p>announcements direct to</p>
-<p>your email</p>
-<p>Search L a test Notices Ma y 2026 Watch the Liv estrea mLa unch of the 100th Eucha ristic Procession February 2026 Grief Support Progra mme January 2026 Confirma tion Dates 2026 f or Search … <a href="tel:+353214371109" style="color:#1d4ed8;font-weight:600;">021 437 1109</a></p>
-<p>We use cookies to improve your experience on our website. By browsing this website, you agree to our use of cookies.</p>
-<p>Allow All Cookies</p>
-<p>Allow All Cookies</p>
-<p>Manage Cookies</p>
-<p>Manage Cookies</p>
-<p>More Info</p>
-<p>Tracton Abbey</p>
-<hr>
-<p class="page-label">Page 2</p>
-<p>Our Parish.ie Mailing List Did you know you can now receive website news and announcements from this website direct to your email?</p>
-<p>How does it work? A nyne w ar ticles that ar on the home page of this we bsite will be compiled and sent to in a singlee mail ar ound 11:00am no more than once a day.</p>
-<p>Subscr ibe to the Family of Par ishes Mailing List Rece ivene the Family of Par ishes we bsite Little Lambs Bookshelf Launch Childrens Bookshelf &amp; Activities for use during Mass is now live in Carrigaline! lping our little par ishione to grow in f aith with Catholic the me d books and colouring shee or use during Mass.</p>
-<p>Please all books and colouring supplies to the bookshe lf be f or le aving Mass.</p>
-<p>The Little Lambs Bookshe lf is available at the Satur day Vigil and Sunday Masses in Car r iglaine.</p>
-<p>Har bour Par ishes For mation in Faith Progr amme Young A dults December 2025 Week Comme ncing 28th Dec Mass Sche dule Car r igaline Receive news and announce me nts dire ct to youre mail Dioce san News Fune Ministry Teams thanked ande ncour aged Par ishione from three dioce se s discuss are sponse to the <a href="tel:+353214371109" style="color:#1d4ed8;font-weight:600;">021 437 1109</a></p>
-<p>We use cookies to improve your experience on our website. By browsing this website, you agree to our use of cookies. Allow All Cookies Manage Cookies More Info</p>
-<hr>
-<p class="page-label">Page 3</p>
-<p>Little lambs bookshelf in Carriga line Church</p>
-<p>Daily Bible Readings</p>
-<p>clima te crisis Diocesa n Gathering of Religious Educa tion Tea chers in Cork a nd Ross The Under the Ambo Book by Fr Berna rd Cotter L a unched in Cork Listen to the first&#x27;Gentle Mass&#x27; workshop <a href="tel:+353214371109" style="color:#1d4ed8;font-weight:600;">021 437 1109</a></p>
-<p>We use cookies to improve your experience on our website. By browsing this website, you agree to our use of cookies.</p>
-<p>Allow All Cookies</p>
-<p>Allow All Cookies</p>
-<p>Manage Cookies</p>
-<p>Manage Cookies</p>
-<p>More Info</p>
-<hr>
-<p class="page-label">Page 4</p>
-<p>/ Home Safe guarding Privacy Cook Policy Copyright 2026 Family of Paris he s.</p>
-<p>All Rights Rese rved. Carrigaline Cross have n Monks tow n Pass age West Tracton Abbey and hosting by faithful.ie Did you know t he bible re adings for t oday are updated every day on t his Parish</p>
-<p>we bsite?</p>
-<p>Daily Bible Rea dings Just Select this Button Tip: Why not bookma rkit?</p>
-<p>Fr Aida n Cremen Fr James McS weeney Fr David O’Connell Fr Micha el O’Connell Msgr Aida n O’Driscoll Deacon John Guirey <a href="tel:+353214371109" style="color:#1d4ed8;font-weight:600;">021 437 1109</a></p>
-<p>We use cookies to improve your experience on our website. By browsing this website, you agree to our use of cookies.</p>
-<p>Allow All Cookies</p>
-<p>Allow All Cookies</p>
-<p>Manage Cookies</p>
-<p>Manage Cookies</p>
-<p>More Info</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>Reconciliation Service Tuesday 22nd December at</p>
+<p>7pm in Carrigaline Church.</p>
+<p>Priests from our Family of Parishes will be there to</p>
+<p>hear confessions of those in attendance.</p>
+<p>Carrigaline Parish</p>
+<p>Weekend Masses: Saturday Vigil 6pm. Sunday 8.30/10/11.15/12.30</p>
+<p>Harbour Parishes</p>
+<p>FOLLOW US ONLINE &amp; ON SOCIAL MEDIA</p>
+<p>OUR FAMILY OF PARISHES</p>
+<p>NEWS</p>
+<p>Carrigaline, Crosshaven, Monkstown, Passage West, Tracton Abbey</p>
+<h4 class="b-sub">Facebook</h4>
+<p>@harbourparishchurches @carrigalineparish @stbrigid’schurch</p>
+<h4 class="b-sub">Instagram</h4>
+<p>@carrigalineparish</p>
+<p>13. Dec.26</p>
+<p>h</p>
+<p>Triduum Mass Cards Available in the Parish Office and Sacristy.</p>
+<p>Tracton Abbey Parish</p>
+<p>Crosshaven Parish</p>
+<p>FAMILY OF PARISHES – CHRISTMAS CONFESSIONS</p>
+<p>Can you help distribute the Christmas Newsletter in your</p>
+<p>park/area? Please let us know in the Sacristy.</p>
+<p>Church Cleaning – Volunteers Needed</p>
+<p>We are looking for volunteers to join</p>
+<p>our church cleaning group. If you would be willing to give a</p>
+<p>little of your time to help keep our church clean, beautiful and</p>
+<p>welcoming for all, please leave your contact details with the</p>
+<p>sacristan. Many hands make light work!</p>
+<p>After the professional deep clean,</p>
+<p>our church is looking spick and span</p>
+<p>for Christmas and we would love to</p>
+<p>maintain it like this.!</p>
+<p>Weekend Masses 7.00pm – Shanbally</p>
+<p>1st and 3rd Sundays of the Month – The Oratory 8.45am</p>
+<p>Monkstown – 10.00am / Passage West – 11.30am</p>
+<p>10.00am Tuesday – The Oratory</p>
+<p>10.00am Wednesday - Shanbally</p>
+<p>10.00am Thursday - Monkstown</p>
+<p>10.00am Friday - Passage West</p>
+<p>Holy Hour in Shanbally – Every Wednesday</p>
+<p>from 10.30am – 11.30am. Passage West – Every Friday 6pm – 7pm</p>
+<p>The Annual Christmas Churchgate Collection for SVP takes place</p>
+<p>this weekend, Sat &amp; Sun 12/13.</p>
+<p>Christmas in harmony across the Harbour</p>
+<p>A Family Celebration of Christmas</p>
+<p>Friday 18th December 7.30 pm Church of Our Lady &amp; St John,</p>
+<p>Carrigaline. An ecumenial evening of traditional carols, a</p>
+<p>Christmas Nativity presentation and beautiful music. All are</p>
+<p>warmly welcome.</p>
+<p>Carols by Candlelight will be this</p>
+<p>Thursday December 17th at 7pm Sacred</p>
+<p>Heart Monkstown. See Posters for</p>
+<p>more info.</p>
+<p>Carol Service in St Mary’s Church,</p>
+<p>Passage West on Saturday December</p>
+<p>19th at 6pm.</p>
+<p>All welcome for Nine Lessons and</p>
+<p>Carols in St John’s Church, Monkstown,</p>
+<p>on Sunday December 20th at 4pm</p>
+<p>Gaudete Sunday - we rejoice!</p>
+<p>On this day we light our rose-coloured candle, the candle of joy.</p>
+<p>Lord Jesus, fill our hearts with joy as we await your birth. May we</p>
+<p>share your joy with everyone, especially those in need.</p>
+<p>Tues. Dec. 15th. Scoil Bhríde presents &quot;Christmas Carols&quot; after</p>
+<p>10.00am Mass. All welcome.</p>
+<p>Christmas Mass Times</p>
+<p>Tues. Dec. 22nd no 10am Mass as church is reserved for Scoil</p>
+<p>Chros tSeáin.</p>
+<p>Christmas Eve: 6.00pm and 7.30pm.</p>
+<p>Christmas Day: 10.00am.</p>
+<p>St. Stephen&#x27;s Day: 6.00pm.</p>
+<p>The Parish Pastoral Council will lead a Church ceremony in the</p>
+<p>Sacred Heart Church, Minane Bridge on Tuesday next 15th</p>
+<p>December at 11.00 a.m.</p>
+<p>Having celebrated the 3rd Sunday of Advent with the lighting of</p>
+<p>the pink candle, it was a day of JOY and celebration as Christmas</p>
+<p>draws near. There will be another ceremony at the same time on</p>
+<p>Tuesday 22nd, to continue our prayer. All are welcome.</p>
+<p>The Christmas School Concerts take place on Wednesday next,</p>
+<p>16th in Scoil Naomh Fionain, Rennies, Nohoval.</p>
+<p>On Friday the 18th at 11.a.m. The children from Knocknamanagh</p>
+<p>School, Minane Bridge will have their Concert in the Sacred Heart</p>
+<p>Church, Minane Bridge. We wish all the children every success and</p>
+<p>we thank their teachers, Fr. James and their parents for preparing</p>
+<p>them for this special day.</p>
+<p>Charity Harvest</p>
+<p>Thank you so much to everyone who made the total of €21,518</p>
+<p>possible from our charity harvest! It was very much a team effort</p>
+<p>and thanks to Carrigaline Utd for the use of their fields. The</p>
+<p>Charties receiving the money are Marymount Hospice, Shine</p>
+<p>Centre for autism and Local Schools Special Projects.</p>
+<p>Fr James has received requests for Local Carrigaline Honey. It</p>
+<p>will be on sale in the sacristy and Parish office until Christmas.</p>
+<p>Tracton Abbey</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="clogheen-kerry pike"><a class="parish-link" href="clogheenkerrypike.html" target="_blank" rel="noopener noreferrer">Clogheen-Kerry Pike</a></li><li class="parish-item" data-name="clontead"><a class="parish-link" href="clontead.html" target="_blank" rel="noopener noreferrer">Clontead</a></li><li class="parish-item" data-name="crosshaven"><a class="parish-link" href="crosshaven.html" target="_blank" rel="noopener noreferrer">Crosshaven</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="drimoleague"><a class="parish-link" href="drimoleague.html" target="_blank" rel="noopener noreferrer">Drimoleague</a></li><li class="parish-item" data-name="dunmanway"><a class="parish-link" href="dunmanway.html" target="_blank" rel="noopener noreferrer">Dunmanway</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="farranree"><a class="parish-link" href="farranree.html" target="_blank" rel="noopener noreferrer">Farranree</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="knocknaheeny-hollyhill"><a class="parish-link" href="knocknaheenyhollyhill.html" target="_blank" rel="noopener noreferrer">Knocknaheeny-Hollyhill</a></li><li class="parish-item" data-name="mahon"><a class="parish-link" href="mahon.html" target="_blank" rel="noopener noreferrer">Mahon</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="rath &amp; the islands"><a class="parish-link" href="raththeislands.html" target="_blank" rel="noopener noreferrer">Rath &amp; The Islands</a></li><li class="parish-item" data-name="the cathedral"><a class="parish-link" href="thecathedral.html" target="_blank" rel="noopener noreferrer">The Cathedral</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="uibh laoire"><a class="parish-link" href="uibhlaoire.html" target="_blank" rel="noopener noreferrer">Uibh Laoire</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="douglas &amp; rochestown"><a class="parish-link" href="douglasrochestown.html" target="_blank" rel="noopener noreferrer">Douglas &amp; Rochestown</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1631,6 +1707,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of St Mary and St Anne, Cork — Photo: William Murphy / Wikimedia Commons / CC BY-SA 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>
