@@ -1,20 +1,20 @@
-# Deploy Parish Press to GitHub Pages — run 49235621971
+# Deploy Parish Press to GitHub Pages — run 49326113980
 
-- Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_run · branch main · commit ee8ba27c
-- Started: 2026-12-14T07:29:22Z · updated: 2026-12-14T07:31:59Z
+- Title: Request Parish Press deployment of Sunday checks and Kells correction…
+- Event: push · branch main · commit 83089f30
+- Started: 2026-12-14T15:46:49Z · updated: 2026-12-14T15:50:28Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49235621971
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49326113980
 
 ## Jobs
 
 - gate: success
 - deploy: failure
-    - step 'Validate the Christmas sources selected for publication': failure
+    - step 'Deploy to GitHub Pages': failure
 
-## Warnings and errors (2)
+## Warnings and errors (4)
 
-- failure: 1
+- failure: 3
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49235621971) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49326113980) for details.
