@@ -3430,6 +3430,10 @@ def main(argv: list[str]) -> int:
     stats = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(stats)
     stats.inject_remembered(site)
+    if (site / "assets" / "feedback-endpoint.txt").exists():
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from scripts.reader_feedback import attach
+        attach(site, status, _status_diocese_folder)
     return 0
 
 
