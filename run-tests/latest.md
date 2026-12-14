@@ -1,10 +1,10 @@
-# Run tests — run 49240649850
+# Run tests — run 49241438249
 
-- Title: Check parish reader links, PDF files and parish matches
-- Event: pull_request · branch review/bulletin-link-checker · commit 03f5d129
-- Started: 2026-12-14T08:04:05Z · updated: 2026-12-14T08:07:17Z
+- Title: Prepare private reader feedback for parish pages and diocesan collections
+- Event: pull_request · branch review/reader-feedback · commit d34426d0
+- Started: 2026-12-14T08:09:18Z · updated: 2026-12-14T08:12:08Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49240649850
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49241438249
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49240649850) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49241438249) for details.
