@@ -541,7 +541,8 @@ Harvest and recipes
    one-diocese run. Cashel now 6.5%, Tuam 19.6%. Ardagh's contacts file had
    a byte-order mark (counted as 0 parishes) — fixed, test added.
 6. Retry stale/failed parishes Monday 09:00 as well as Sunday evening.
-   **Done 02/12**: the scanner already rescans every stale/failed parish
+   **Removed 14/12/2026 (Frank): the Monday-Wednesday late pickups were deleted (wasted resources, unread, and one run replaced correct newsletters with older or wrong files); Sunday-evening pickups remain.**
+   Was done 02/12: the scanner already rescans every stale/failed parish
    every 6 hours; late pickup now re-harvests its proved finds on Monday at
    09:30 and 15:30 (was one run at 08:40, often before the 08:15 UTC scan had
    finished). A full Monday re-harvest was ruled out: a one-diocese run does

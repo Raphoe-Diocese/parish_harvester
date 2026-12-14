@@ -58,7 +58,7 @@ Do not create all of them in one push: each new or changed file starts its job.
 | Cleanup stale copilot branches (`cleanup_branches.yml`) | Deletes branches (dry run is the default). |
 | Retention, purge old PDFs (`retention.yml`) | Deletes files (dry run is the default). |
 
-## Late pickup on Monday to Wednesday, and uploads
+## Late pickup (Sunday evening only), and uploads
 
 **Rule (Frank, 08/12/2026): midweek pickups are only for the week just past.** Monday, Tuesday and
 Wednesday runs target the Sunday already published. From Thursday, parishes start posting NEXT Sunday's
@@ -69,8 +69,8 @@ newsletter dated 7 or more days after the target Sunday, so a paper for the comi
 into this week's parish page or combined PDF. The late-pickup scanner list is already exact-date only
 (`issue_date == target Sunday`). Sunday's own harvest keeps the normal rule.
 
-- Late pickup now also runs Mon, Tue and Wed at 19:10, on top of its Sunday and 09:30 / 15:30 runs. The
-  target week is the Sunday just gone (`harvester.config.target_sunday`; the scanner ledger carries the
+- Late pickup runs on Sunday evening only (18:40 and 21:40 Dublin). The Monday-Wednesday runs (09:30, 15:30,
+  19:10) were removed on 14/12/2026 (Frank); a midweek pickup now needs a manual dispatch. The target week is the Sunday just gone (`harvester.config.target_sunday`; the scanner ledger carries the
   same date). A pick-up is a one-diocese harvest, which rebuilds that parish's page and the diocese
   combined PDF (`docs/mega_pdf/<diocese>_mega_bulletin.pdf` and its `.pages.json`), then the OCR queue
   re-reads those pages for the text version. That is the same path as the Sunday pickup (and as
