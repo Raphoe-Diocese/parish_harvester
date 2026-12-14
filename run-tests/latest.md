@@ -1,10 +1,10 @@
-# Run tests — run 49329494916
+# Run tests — run 49332717954
 
-- Title: Merge pull request #725 from Raphoe-Diocese/review/bulletin-link-checker
-- Event: push · branch main · commit ef94ae1d
-- Started: 2026-12-14T16:02:29Z · updated: 2026-12-14T16:06:53Z
+- Title: Withhold four unusable copies and label Randalstown’s older issue for 13/12
+- Event: pull_request · branch audit/live-parish-evidence · commit 66993710
+- Started: 2026-12-14T16:17:11Z · updated: 2026-12-14T16:21:31Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49329494916
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49332717954
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49329494916) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49332717954) for details.
