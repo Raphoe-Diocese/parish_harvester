@@ -1,98 +1,99 @@
-# Parish Press — week 01/12/2026 to 07/12/2026
+# Parish Press — week 07/12/2026 to 13/12/2026
 
 ## Advertising numbers
-_Last 30 days (08/11/2026 to 07/12/2026)_
+_Last 30 days (14/11/2026 to 13/12/2026)_
 
-- Unique visitors: **1,414**
-- Pageviews: **3,588**
-- Visits staying 30 seconds or more: **0%**
-- Phone share of visits: **81.5%** (from operating systems (Android, iOS))
-- Top 5 dioceses by visitors: Clogher Diocese (184), Raphoe Diocese (112), Kerry Diocese (109), Dublin Diocese (103), Down & Connor Diocese (93)
+- Unique visitors: **10,722**
+- Pageviews: **24,997**
+- Visits staying 30 seconds or more: **21.3%**
+- Phone share of visits: **82.8%** (from operating systems (Android, iOS))
+- Top 5 dioceses by visitors: Clogher Diocese (356), Raphoe Diocese (273), Dublin Diocese (260), Kerry Diocese (183), Derry Diocese (133)
+- Visits from the Sunday email: 45
 
-## This week, 7 days (01/12/2026 to 07/12/2026)
+## This week, 7 days (07/12/2026 to 13/12/2026)
 
-**Visitors: 1,414** (last week: GoatCounter recorded no pageviews in any of the 6 weeks before this one) · PDF opens 31 · shares 0
-Pageviews in the weeks before (oldest first): 20/10 0, 27/10 0, 03/11 0, 10/11 0, 17/11 0, 24/11 0
-Pageviews: 3,588 (last week 0, new)
-Actions: PDF downloads 0 · text-version opens 0 · sign-ups 0 · Find-your-parish uses 0 · parish outreach clicks 0
+**Visitors: 10,041** (last week 1,056, +851%) · PDF opens 0 · shares 0
+Pageviews in the weeks before (oldest first): 26/10 0, 02/11 0, 09/11 0, 16/11 0, 23/11 0, 30/11 2,479
+Pageviews: 22,539 (last week 2,479, +809%)
+Actions: PDF downloads 21 · text-version opens 0 · sign-ups 0 · Find-your-parish uses 29 · parish outreach clicks 0
 
 Top 20 pages (visitors):
-1. /parishes/dromore/seapatrick.html — 53
-2. /dioceses/raphoe — 41
-3. /dioceses/clogher — 38
-4. /dioceses/killaloe — 36
-5. /dioceses/dublin — 34
-6. / — 32
-7. /parishes/clogher/magheracloone.html — 31
-8. /parishes/down_and_connor/saulandballeeparish-ocr.html — 31
-9. /parishes/down_and_connor/portaferryparish.html — 30
-10. /parishes/clogher/ballybay.html — 27
-11. /parishes/cork_and_ross/dunmanway.html — 24
-12. /parishes/achonry/bonniconlon.html — 24
-13. /parishes/raphoe/tawnawillyparish.html — 22
-14. /parishes/clogher/clones.html — 22
-15. /parishes/tuam/tuamparish-ocr.html — 21
-16. /parishes/kerry/stjohnskerry.html — 21
-17. /dioceses/kilmore — 20
-18. /parishes/dublin/shankill.html — 17
-19. /dioceses/elphin — 17
-20. /parishes/clogher/corcaghanthreemilehouse.html — 17
+1. /christmas — 338
+2. /christmas/dublin — 147
+3. / — 91
+4. /dioceses/raphoe — 82
+5. /christmas/cork-and-ross — 62
+6. /christmas/limerick — 53
+7. /dioceses/clogher — 47
+8. /parishes/clogher/magheracloone.html — 43
+9. /christmas/kerry — 37
+10. /parishes/tuam/annaghdowncorrandulla.html — 35
+11. /dioceses/killaloe — 34
+12. /parishes/raphoe/tawnawillyparish.html — 32
+13. /parishes/clogher/clones.html — 32
+14. /parishes/raphoe/gort-a-choirce.html — 30
+15. /parishes/kerry/castleisland.html — 28
+16. /parishes/tuam/tuamparish-ocr.html — 28
+17. /dioceses/dublin — 28
+18. /dioceses/limerick — 27
+19. /parishes/kerry/stjohnskerry.html — 26
+20. /parishes/clogher/donagh.html — 26
 
 ## By diocese (visitors per page, added up; a visitor who reads two pages counts twice)
 
 | Diocese | Visitors |
 |---|---|
-| Clogher Diocese | 184 |
-| Raphoe Diocese | 112 |
-| Kerry Diocese | 109 |
-| Dublin Diocese | 103 |
-| Down & Connor Diocese | 93 |
-| Derry Diocese | 83 |
-| Dromore Diocese | 72 |
-| Tuam Diocese | 58 |
-| Meath Diocese | 52 |
-| Killaloe Diocese | 45 |
-| Cork and Ross Diocese | 43 |
-| Kilmore Diocese | 41 |
-| Clonfert Diocese | 29 |
-| Achonry Diocese | 24 |
-| Galway | 20 |
+| Dublin Diocese | 214 |
+| Clogher Diocese | 207 |
+| Raphoe Diocese | 202 |
+| Kerry Diocese | 108 |
+| Tuam Diocese | 89 |
+| Derry Diocese | 82 |
+| Limerick Diocese | 80 |
+| Cork and Ross Diocese | 64 |
+| Cork and Ross Diocese | 62 |
+| Meath Diocese | 56 |
+| Killaloe Diocese | 51 |
+| Kilmore Diocese | 47 |
+| Galway | 40 |
+| Ardagh | 40 |
+| Down & Connor Diocese | 37 |
 
 Top parish pages:
-1. Seapatrick (Banbridge) Parish Newsletter – 29/11/2026 | Dromore | Parish Press — 53
-2. Magheracloone Parish Newsletter – 29/11/2026 | Clogher | Parish Press — 31
-3. Saul and Ballee Parish Newsletter (text) – 29/11/2026 | Down & Connor | Parish Press — 31
-4. Portaferry Parish Newsletter – 29/11/2026 | Down & Connor | Parish Press — 30
-5. Ballybay (Tullycorbet) Bulletin — 29/11/2026 — 27
-6. Dunmanway Parish Newsletter – 29/11/2026 | Cork and Ross | Parish Press — 24
-7. Bonniconlon Parish Newsletter | Achonry | Parish Press — 24
-8. Tawnawilly Parish Newsletter – 29/11/2026 | Raphoe | Parish Press — 22
-9. Clones Parish Newsletter – 29/11/2026 | Clogher | Parish Press — 22
-10. Tuam (Cathedral Parish) Parish Newsletter (text) – 29/11/2026 | Tuam | Parish Press — 21
+1. Magheracloone Parish Newsletter – 29/11/2026 | Clogher | Parish Press — 43
+2. Annaghdown/Corrandulla Parish Newsletter | Tuam | Parish Press — 35
+3. Tawnawilly Parish Newsletter – 29/11/2026 | Raphoe | Parish Press — 32
+4. Clones Parish Newsletter – 29/11/2026 | Clogher | Parish Press — 32
+5. Gortahork Parish Newsletter | Raphoe | Parish Press — 30
+6. Castleisland Parish Newsletter – 06/12/2026 | Kerry | Parish Press — 28
+7. Tuam (Cathedral Parish) Parish Newsletter (text) – 29/11/2026 | Tuam | Parish Press — 28
+8. St John's Parish Newsletter – 29/11/2026 | Kerry | Parish Press — 26
+9. Donagh Parish Newsletter – 29/11/2026 | Clogher | Parish Press — 26
+10. Dunmanway Parish Newsletter – 29/11/2026 | Cork and Ross | Parish Press — 26
 
-Top referrers (pageviews, not visitors): Google (2739), www.bing.com (99), chatgpt.com (82), duckduckgo.com (28), Yahoo (21), www.parishpress.net (20), newtownkilleaparish.ie (10), parishofraphoe.ie (6), annagryparish.ie (5), parishpress-files.pages.dev (4), www.qwant.com (2), perplexity (2), Slack Chat (1), www.ecosia.org (1), www4.bing.com (1)
+Top referrers (pageviews, not visitors): Google (16364), www.bing.com (557), duckduckgo.com (226), Yahoo (177), chatgpt.com (149), Email (56), email (40), parishofraphoe.ie (39), chatgpt.com (32), newtownkilleaparish.ie (31), www.parishpress.net (30), www.qwant.com (20), parishpress-files.pages.dev (15), annagryparish.ie (12), outlook.live.com (11)
 
-Countries (hits): Ireland (2773), United Kingdom (956), United States (44), Australia (9), Spain (8), Canada (5), India (5), Brazil (4), Germany (4), France (4)
-Browsers (hits): Chrome (2293), Safari (1497), Firefox (39)
-Systems (hits): Android (1847), iOS (1269), Windows (398), macOS (245), Chrome OS (36), Linux (33), KaiOS (1)
+Countries (hits): Ireland (18252), United Kingdom (4000), United States (287), Spain (90), Australia (80), Canada (59), France (35), Ukraine (13), Poland (10), Netherlands (8)
+Browsers (hits): Chrome (13516), Safari (9228), Firefox (146)
+Systems (hits): Android (10906), iOS (8091), Windows (2194), macOS (1303), Linux (278), Chrome OS (115), Tizen (2), KaiOS (1)
 
 ## Visits from the Sunday email
 
-None recorded in this period.
+45 visits: raphoe-relaunch (42), clogher-2026-12-13 (2), clonfert-2026-12-13 (1)
 
 ## Engagement (share of visitors; GoatCounter gives buckets, not exact time on page)
 
 | Stayed / scrolled | Visitors | Share |
 |---|---|---|
-| 30 seconds | 0 | 0% |
-| 2 minutes | 0 | 0% |
-| 5 minutes | 0 | 0% |
-| Scrolled to 50% of page | 0 | 0% |
-| Scrolled to 90% of page | 0 | 0% |
+| 30 seconds | 2,283 | 22.7% |
+| 2 minutes | 609 | 6.1% |
+| 5 minutes | 123 | 1.2% |
+| Scrolled to 50% of page | 2,345 | 23.4% |
+| Scrolled to 90% of page | 1,337 | 13.3% |
 
 _How to read GoatCounter: it counts only people whose browser runs the page's counter script, so it misses visitors with ad or tracker blockers, people who leave before the page loads, and PDFs opened directly from Google or from the files site (those never run a page script). Google Search Console counts every click, so its number is always higher. Referrer, country, browser and system lists count pageviews, not visitors._
 
-**Google search, same period (01/12/2026 to 07/12/2026): 2,244 clicks, 78,536 impressions**
-Top queries: magheracloone parish bulletin (15/30), killaloe parish newsletter (14/45), portaferry parish bulletin (11/40), seapatrick parish bulletin (11/34), tuam parish newsletter (11/72), donagh parish bulletin (10/45), firies parish newsletter (10/30), st therese banbridge parish bulletin (10/31), ballybay parish bulletin (8/54), parish of saul and ballee bulletin (8/25), bonniconlon newsletter (7/88), cloughjordan parish newsletter (7/22), loughgiel parish bulletin (7/20), st john's church tralee newsletter (7/23), st paul's lurgan parish bulletin (7/44)
+**Google search, same period (07/12/2026 to 13/12/2026): 4,514 clicks, 113,849 impressions**
+Top queries: killaloe parish newsletter (24/60), magheracloone parish bulletin (18/24), dunmanway parish newsletter (15/22), clones parish bulletin (14/218), donagh parish bulletin (13/67), tuam parish newsletter (13/115), castleisland parish newsletter (12/52), crosserlough parish newsletter (12/52), firies parish newsletter (12/29), corrandulla church newsletter (11/141), mount temple parish newsletter (11/31), bruckless church newsletter (9/15), corrandulla newsletter (9/54), fossa parish newsletter (9/29), marley grange parish newsletter (9/20)
 
 _GoatCounter's screen-size list was empty, so phone share counts Android and iOS hits_
