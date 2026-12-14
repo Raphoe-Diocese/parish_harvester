@@ -44,3 +44,78 @@ def test_scoped_context(tmp_path):
     assert context(reader)["missing"]
     assert context(reader)["names"] == {"example": "Example"}
     assert context(collection)["ranges"] == {}
+
+
+ENDPOINT = "https://script.google.com/macros/s/TESTONLY/exec"
+
+
+def _site(tmp_path, endpoint=None):
+    (tmp_path / "assets").mkdir()
+    if endpoint is not None:
+        (tmp_path / "assets/feedback-endpoint.txt").write_text(endpoint)
+    (tmp_path / "parishes/raphoe").mkdir(parents=True)
+    (tmp_path / "parishes/raphoe/ardara.html").write_text("<main></main></body>")
+    (tmp_path / "mega_pdf").mkdir()
+    (tmp_path / "mega_pdf/raphoe_mega_bulletin.pdf").write_bytes(b"x")
+    (tmp_path / "mega_pdf/raphoe_mega_bulletin.pages.json").write_text(json.dumps({
+        "date": "2026-12-13", "pdf": "raphoe_mega_bulletin.pdf",
+        "parishes": {"ardara": {"display_name": "Ardara", "start_page": 1, "end_page": 2},
+                     "bruckless": {"display_name": "Bruckless", "start_page": 3, "end_page": 3}}}))
+    (tmp_path / "bulletins").mkdir()
+    (tmp_path / "bulletins/raphoe-2026-12-13.html").write_text("</body>")
+    (tmp_path / "dioceses/raphoe").mkdir(parents=True)
+    (tmp_path / "dioceses/raphoe/index.html").write_text(
+        '<a href="/mega_pdf/raphoe_mega_bulletin.pdf"></a><div id="panel-pdf"></div></body>')
+    (tmp_path / "dioceses/old").mkdir()
+    (tmp_path / "dioceses/old/index.html").write_text("<p>redirect</p></body>")
+    return {"target_date": "2026-12-13", "parishes": {
+        "ardara": {"folder": "raphoe", "display_name": "Ardara"}}}
+
+
+def _snapshot(root):
+    return {str(p): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def test_feature_off_changes_nothing(tmp_path, capsys):
+    status = _site(tmp_path)
+    before = _snapshot(tmp_path)
+    assert attach(tmp_path, status, lambda row: row["folder"]) is False
+    assert _snapshot(tmp_path) == before
+
+
+def test_bad_endpoint_warns_without_raising(tmp_path, capsys):
+    for bad in ("", "http://script.google.com/macros/s/x/exec", "https://evil.example/macros/s/x/exec",
+                "https://script.google.com/macros/s/x/exec\nmore"):
+        root = tmp_path / str(abs(hash(bad)))
+        root.mkdir()
+        status = _site(root, bad)
+        before = _snapshot(root)
+        assert attach(root, status, lambda row: row["folder"]) is False
+        assert _snapshot(root) == before
+        assert "::warning::" in capsys.readouterr().out
+
+
+def test_missing_target_date_warns(tmp_path, capsys):
+    _site(tmp_path, ENDPOINT)
+    before = _snapshot(tmp_path)
+    assert attach(tmp_path, {"parishes": {}}, lambda row: row["folder"]) is False
+    assert _snapshot(tmp_path) == before
+    assert "::warning::" in capsys.readouterr().out
+
+
+def test_diocese_page_gets_one_form_with_its_parishes(tmp_path):
+    status = _site(tmp_path, ENDPOINT)
+    for _ in range(2):
+        assert attach(tmp_path, status, lambda row: row["folder"]) is True
+    page = tmp_path / "dioceses/raphoe/index.html"
+    text = page.read_text()
+    assert text.count('id="pp-feedback"') == 1
+    ctx = json.loads(html.unescape(re.search('data-context="([^"]+)"', text)[1]))
+    assert ctx["mega"] and ctx["names"] == {"ardara": "Ardara", "bruckless": "Bruckless"}
+    assert ctx["ranges"] == {"ardara": [1, 2], "bruckless": [3, 3]}
+    assert 'id="pp-feedback"' not in (tmp_path / "dioceses/old/index.html").read_text()
+
+
+def test_honeypot_is_not_visible():
+    script = Path(__file__).resolve().parents[1] / "tests/js/reader_feedback_honeypot.mjs"
+    subprocess.run(["node", str(script)], check=True)

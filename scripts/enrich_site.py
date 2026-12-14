@@ -3432,8 +3432,11 @@ def main(argv: list[str]) -> int:
     stats.inject_remembered(site)
     if (site / "assets" / "feedback-endpoint.txt").exists():
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-        from scripts.reader_feedback import attach
-        attach(site, status, _status_diocese_folder)
+        try:
+            from scripts.reader_feedback import attach
+            attach(site, status, _status_diocese_folder)
+        except Exception as error:  # optional pilot: never fail the deploy
+            print(f"::warning::Reader feedback skipped: {type(error).__name__}: {error}")
     return 0
 
 

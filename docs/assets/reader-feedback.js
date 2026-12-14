@@ -36,7 +36,7 @@
       <label>Public link (optional)<input name="link" type="url" pattern="https?://.+" maxlength="500" placeholder="https://"></label>
       <label>Details (optional)<textarea name="note" rows="2" maxlength="300"></textarea></label>
       <small>Private review by Parish Press via Google. Please leave out personal details. A new tab will confirm receipt.</small>
-      <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
       <button type="submit">Send feedback</button><button type="button">Cancel</button>
     </form>`;
   document.body.append(dialog);
@@ -52,7 +52,7 @@
     const ambiguous = names.some(([k, n]) => k !== key && n === name);
     fields.parish.add(new Option(ambiguous ? name + " (" + key + ")" : name, key));
   }
-  for (const control of form.querySelectorAll("select, input, textarea, button")) {
+  for (const control of form.querySelectorAll("select, input:not([name=website]), textarea, button")) {
     control.style.cssText = "display:block;width:100%;min-height:44px;font:inherit;box-sizing:border-box";
   }
   const metadata = {};
@@ -63,7 +63,12 @@
     form.append(input);
     metadata[name] = input;
   }
-  let token = crypto.randomUUID();
+  let token;
+  try { token = crypto.randomUUID(); } catch { /* Older browsers. */ }
+  if (!token) {
+    const hex = n => Array.from({length: n}, () => Math.floor(Math.random() * 16).toString(16)).join("");
+    token = [hex(8), hex(4), "4" + hex(3), "8" + hex(3), hex(12)].join("-");
+  }
   try {
     token = sessionStorage.getItem("pp-feedback-token") || token;
     sessionStorage.setItem("pp-feedback-token", token);

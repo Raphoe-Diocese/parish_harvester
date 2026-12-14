@@ -13,11 +13,30 @@ def fingerprint(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()[:20]
 
 
-def attach(site: Path, status, folder_for):
-    endpoint = (site / "assets/feedback-endpoint.txt").read_text().strip()
-    if not re.fullmatch(r"https://script\.google\.com/macros/s/[\w-]+/exec", endpoint):
-        raise ValueError("Check feedback endpoint")
-    week = status["target_date"]
+ENDPOINT = re.compile(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec")
+
+
+def attach(site: Path, status, folder_for) -> bool:
+    """Add the feedback form; never raise. Any problem means publishing without it."""
+    path = site / "assets/feedback-endpoint.txt"
+    if not path.is_file():
+        return False
+    try:
+        endpoint = path.read_text(encoding="utf-8").strip()
+        if not ENDPOINT.fullmatch(endpoint):
+            print("::warning::Reader feedback skipped: assets/feedback-endpoint.txt is empty or not a valid Apps Script /exec URL.")
+            return False
+        week = status["target_date"]
+        if not isinstance(week, str) or not re.fullmatch(r"\d{4}-\d\d-\d\d", week):
+            raise ValueError("status has no valid target_date")
+        _attach(site, status, folder_for, endpoint, week)
+        return True
+    except Exception as error:  # the Monday deploy must never fail because of this pilot
+        print(f"::warning::Reader feedback skipped: {type(error).__name__}: {error}")
+        return False
+
+
+def _attach(site, status, folder_for, endpoint, week):
     folders = {}
     for key, row in status["parishes"].items():
         folders.setdefault(folder_for(row), {})[key] = row.get("display_name") or key
@@ -46,8 +65,7 @@ def attach(site: Path, status, folder_for):
             insert(page.with_name(page.stem + suffix + ".html"),
                    dict(folder=folder, week=week, edition=edition, names={key: name}, mega=False))
 
-    for page in (site / "bulletins").glob(f"*-{week}.html"):
-        folder = page.stem.removesuffix("-" + week)
+    def collection(folder):
         pdf = site / "mega_pdf" / (folder + "_mega_bulletin.pdf")
         names = dict(folders.get(folder, {}))
         ranges = {}
@@ -59,7 +77,24 @@ def attach(site: Path, status, folder_for):
             for key, row in index["parishes"].items():
                 names[key] = row.get("display_name") or key
                 ranges[key] = [row["start_page"], row["end_page"]]
-        edition = fingerprint(pdf) or fingerprint(page)
+        edition = fingerprint(pdf) or None
+        return names, ranges, edition
+
+    for page in (site / "bulletins").glob(f"*-{week}.html"):
+        folder = page.stem.removesuffix("-" + week)
+        names, ranges, edition = collection(folder)
+        edition = edition or fingerprint(page)
         for suffix in ("", "-ocr", "-pdf"):
             insert(page.with_name(page.stem + suffix + ".html"),
                    dict(folder=folder, week=week, edition=edition, names=names, mega=True, ranges=ranges))
+
+    # Diocese pages embed the same combined book; its folder is named by the page's own PDF link.
+    for page in site.glob("dioceses/*/index.html"):
+        found = re.search(r"mega_pdf/([A-Za-z0-9_-]+)_mega_bulletin\.pdf",
+                          page.read_text(encoding="utf-8", errors="replace"))
+        if not found:
+            continue
+        folder = found[1]
+        names, ranges, edition = collection(folder)
+        insert(page, dict(folder=folder, week=week, edition=edition or fingerprint(page),
+                          names=names, mega=True, ranges=ranges))

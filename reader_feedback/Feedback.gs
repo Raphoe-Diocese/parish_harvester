@@ -2,6 +2,7 @@
 const kinds = ['correct','parish','week','broken','pages','text','event','source','other'];
 const columns = ['Received','Week','Diocese','Parish','Edition','Report','View','Page',
                  'Source','Frequency','Link','Note','Resolved'];
+const RETENTION_DAYS = 365;
 
 function initialise() {
   const book = SpreadsheetApp.getActiveSpreadsheet();
@@ -10,9 +11,28 @@ function initialise() {
     const sheet = book.insertSheet('Inbox');
     sheet.appendRow(columns);
     sheet.setFrozenRows(1);
-    sheet.getRange('B:B').setNumberFormat('@');
+    sheet.getRange('B:E').setNumberFormat('@');
+  }
+  const installed = ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'purgeOld');
+  if (!installed) ScriptApp.newTrigger('purgeOld').timeBased().everyWeeks(1).onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(3).create();
+  refreshSummary();
+}
+
+// Deletes Inbox rows older than RETENTION_DAYS. Runs weekly from the trigger made by initialise().
+function purgeOld() {
+  const book = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('book'));
+  const sheet = book.getSheetByName('Inbox');
+  const cutoff = Date.now() - RETENTION_DAYS * 86400000;
+  const dates = sheet.getRange(1, 1, sheet.getLastRow(), 1).getValues();
+  for (let i = dates.length - 1; i >= 1; i--) {
+    const when = dates[i][0];
+    if (when && typeof when.getTime === 'function' && when.getTime() < cutoff) sheet.deleteRow(i + 1);
   }
   refreshSummary();
+}
+
+function digest(text) {
+  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text));
 }
 
 function onOpen() {
@@ -34,18 +54,21 @@ function validate(p) {
 function saveFeedback(p, sheet, cache) {
   if (!validate(p)) return 'Please check the form and try again.';
   const group = [p.week,p.folder,p.parish,p.edition,p.kind].join('/');
-  const key = p.token + '/' + group;
+  const key = 'dup:' + digest(p.token + '/' + group);
   if (cache.get(key)) return 'Thank you. This report has already been received.';
-  const attempts = Number(cache.get(p.token) || 0);
-  const total = Number(cache.get('total') || 0);
+  const tokenKey = 'tok:' + digest(p.token);
+  const minuteKey = 'min:' + Math.floor(Date.now() / 60000);
+  const attempts = Number(cache.get(tokenKey) || 0);
+  const total = Number(cache.get(minuteKey) || 0);
   if (attempts >= 10 || total >= 120) return 'Too many reports. Please try again later.';
   const note = (p.note || '').trim();
   sheet.appendRow([new Date(), p.week, p.folder, p.parish, p.edition, p.kind, p.view, p.page || '',
     p.kind === 'source' ? p.source : '', p.kind === 'source' ? p.frequency : '',
     p.link || '', note ? "'" + note : '', false]);
   cache.put(key, '1', 21600);
-  cache.put(p.token, String(attempts + 1), 600);
-  cache.put('total', String(total + 1), 60);
+  cache.put(tokenKey, String(attempts + 1), 600);
+  // Fixed per-minute window: the key changes each minute, so writes never extend it.
+  cache.put(minuteKey, String(total + 1), 120);
   return 'Thank you. Your feedback has been recorded for review.';
 }
 
