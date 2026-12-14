@@ -1,4 +1,4 @@
-"""Offline tests for scripts/scoreboard.py (tiny fake site in tmp dirs)."""
+"""Offline tests for scripts/site_scoreboard.py (tiny fake site in tmp dirs)."""
 import json
 import sys
 from pathlib import Path

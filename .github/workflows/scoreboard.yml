@@ -35,7 +35,7 @@ jobs:
         run: |
           stamp="$(date -u +%Y-%m-%d_%H%M)"
           mkdir -p scoreboard
-          python scripts/scoreboard.py measure \
+          python scripts/site_scoreboard.py measure \
             --base-url https://www.parishpress.ie \
             --out "scoreboard/live-${stamp}.json"
           cat "scoreboard/live-${stamp}.md" >> "$GITHUB_STEP_SUMMARY"

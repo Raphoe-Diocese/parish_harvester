@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Scoreboard: prove that a change does not lose parishes.
 
-    python scripts/scoreboard.py measure --base-url https://www.parishpress.ie --out scoreboard/live-X.json
-    python scripts/scoreboard.py measure --site-dir docs --out scoreboard/local-docs-sample.json
-    python scripts/scoreboard.py compare OLD.json NEW.json [--allow allow.json]
+    python scripts/site_scoreboard.py measure --base-url https://www.parishpress.ie --out scoreboard/live-X.json
+    python scripts/site_scoreboard.py measure --site-dir docs --out scoreboard/local-docs-sample.json
+    python scripts/site_scoreboard.py compare OLD.json NEW.json [--allow allow.json]
 
 ``measure`` reads the generated site (live over HTTP, or a local folder such as ``docs/``
 or a built ``_site``) and writes FILE.json plus a short FILE.md. Everything in the JSON
