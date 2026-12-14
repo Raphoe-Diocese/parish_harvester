@@ -45,9 +45,22 @@ class PdfBoxButtonTests(unittest.TestCase):
         self.assertIn("focus-visible", block)
         # Every rule is scoped to the toolbar so nothing else on the page changes.
         for sel in re.findall(r'"([^"{]+)\{', block):
-            self.assertIn(".pdf-inpage-toolbar", sel)
+            self.assertTrue(".pdf-inpage-toolbar" in sel or ".pdf-inpage-viewer .pdf-inpage-status" in sel, sel)
         # Wins over the generated pages' inline `.pdf-inpage-backup a` rule.
         self.assertIn("html body .pdf-inpage-toolbar", block)
+
+    def test_status_strip_is_menu_teal_with_amber_error(self) -> None:
+        css = pdf_inpage_viewer_css()
+        block = JS.split("function ensureToolbarButtonStyles", 1)[1].split("function buildViewer", 1)[0]
+        for text in (css, block):
+            self.assertIn(".pdf-inpage-status{background:#166678", text.replace(" {{", "{").replace(": ", ":"))
+            self.assertIn("is-error", text)
+            self.assertIn("#ffd89a", text)
+        self.assertNotIn("#1f3d3c", css)
+        self.assertNotIn("#1f3d3c", JS)
+        set_status = JS.split("function setStatus", 1)[1].split("function pdfFilename", 1)[0]
+        self.assertIn('classList.toggle("is-error"', set_status)
+        self.assertNotIn("#7f1d1d", set_status)
 
     def test_js_markup_keeps_hooks(self) -> None:
         build = JS.split("function buildViewer", 1)[1].split("function unloadIframe", 1)[0]
