@@ -1,10 +1,10 @@
-# Run tests — run 49362279020
+# Run tests — run 49362621288
 
-- Title: Merge pull request #737: restore 14 unproven recipes to their 13/12 o…
-- Event: push · branch main · commit bbbec8f8
-- Started: 2026-12-14T18:36:38Z · updated: 2026-12-14T18:40:28Z
+- Title: Reader reports on every parish and diocese page (replaces #726)
+- Event: pull_request · branch claude/reader-feedback · commit 8aba8d24
+- Started: 2026-12-14T18:38:19Z · updated: 2026-12-14T18:42:41Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49362279020
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49362621288
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49362279020) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49362621288) for details.
