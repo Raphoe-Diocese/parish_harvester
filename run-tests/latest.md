@@ -1,10 +1,10 @@
-# Run tests — run 49235341369
+# Run tests — run 49240649850
 
-- Title: Handover 14/12/2026: Rivermount date-reader bug and Sruleen update (F…
-- Event: push · branch main · commit ee8ba27c
-- Started: 2026-12-14T07:27:24Z · updated: 2026-12-14T07:30:19Z
+- Title: Check parish reader links, PDF files and parish matches
+- Event: pull_request · branch review/bulletin-link-checker · commit 03f5d129
+- Started: 2026-12-14T08:04:05Z · updated: 2026-12-14T08:07:17Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49235341369
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49240649850
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49235341369) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49240649850) for details.
