@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,7 +223,7 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
@@ -336,6 +374,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +399,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +494,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +518,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +565,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +611,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +619,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +642,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +766,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +778,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +848,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +897,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,33 +986,35 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg/1280px-Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath newsletters</a>
       <p class="diocese-label">MEATH</p>
       <h1>Slane Parish Bulletin</h1>
-      <p class="stale-note">This week&#x27;s PDF page for Slane could not be cut from the collated bulletin</p>
-      <p class="meta">Latest bulletin we have is not from this week.</p>
-      <a class="download-link-top pdf-force-download" href="" download="bulletin.pdf">Download PDF</a>
+      <p class="hero-text">Mass times, notices and parish news from Slane.</p>
+      
+      <p class="meta">Bulletin for Slane. Also in the Meath Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="slane.pdf" download="slane.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="" title="Slane bulletin PDF"></iframe>
+        <iframe data-pdf-url="slane.pdf" title="Slane bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="slane.pdf">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="" download="bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="slane.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="slane.pdf" download="slane.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
@@ -986,13 +1023,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1014,25 +1051,136 @@
         <a class="ocr-open-text" href="slane-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-slane" data-parish-name="Slane"><h2 class="ocr-parish-name">Slane</h2></header>
-<div class="ocr-failed-banner" role="status">⚠️ This week&#x27;s PDF page for Slane could not be cut from the collated bulletin</div></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p class="page-label">Page 1</p>
+<p>3rd Sunday of Advent 12th &amp; 13th December.</p>
+<p>St. Patrick’s Pastoral area, Parish of Slane &amp; Monknewtown</p>
+<p>Fr. Richard Matthews P.P <a href="tel:+353876829849" style="color:#1d4ed8;font-weight:600;">087-6829849</a></p>
+<h3 class="b-head">Mass Times</h3>
+<p>&amp; Intentions</p>
+<p>This weekend</p>
+<p>Saturday Vigil 7.15pm</p>
+<p>Brian Wogan. Tom &amp; Nancy Concannon.</p>
+<p>Tessie Dooner. Adrian Meade.</p>
+<p>Sunday</p>
+<p>9.00am Monknewtown</p>
+<p>Noel, Larry &amp; Peggy McGrane. George</p>
+<p>Devin.</p>
+<p>Sunday</p>
+<p>11am Slane</p>
+<p>Deceased members of the McKeown,</p>
+<p>O’Connor &amp; Murray families. Colm Clarke.</p>
+<p>Harry Woodward. James, Eileen, Gerard &amp;</p>
+<p>Michele Lynch. Luke Buenaventura.</p>
+<p>1pm Slane</p>
+<p>Mass in Latin.</p>
+<p>Weekday schedule</p>
+<p>Monday</p>
+<p>Adoration 10am – 12pm &amp;</p>
+<p>7pm – 9pm</p>
+<p>Tuesday</p>
+<p>Mass 7pm</p>
+<p>Maureen, Jimmy &amp; Ruth Dunne. Deceased</p>
+<p>members of the Dunne &amp; Owens families.</p>
+<p>Patrick &amp; Katherine Horgan. Fr. Joe</p>
+<p>Noonan.</p>
+<p>Wednesday</p>
+<p>Mass 9am</p>
+<p>Thursday</p>
+<p>Mass 9am</p>
+<p>Friday</p>
+<p>Mass 9am Adoration 7pm –</p>
+<p>8pm</p>
+<p>4th Sunday of Advent 19th &amp; 20th</p>
+<p>December</p>
+<p>Saturday Vigil 7.15pm</p>
+<p>Ann Marie Owens Marion Hickey.</p>
+<p>May Smith &amp; her grandsons Matthew &amp;</p>
+<p>James. Jim &amp; Kathleen White. Baby’s Paric</p>
+<p>&amp; Frank. John &amp; Nan White. Mary</p>
+<p>Dundon. Tommy &amp; Mary Wall. Frank &amp;</p>
+<p>May Rooney. Pat &amp; Mary Crinion. Annie &amp;</p>
+<p>Kathleen Wogan.</p>
+<p>Sunday</p>
+<p>9.00am Monknewtown</p>
+<p>Sunday</p>
+<p>11am Slane</p>
+<p>Christy &amp; Bridget Mongey. Kathleen &amp;</p>
+<p>Nicholas Roche. Mary Reilly. Frances</p>
+<p>Kelly. Tony &amp; Bernie Coyle. Anne</p>
+<p>Cunnane.</p>
+<p>1pm Slane</p>
+<p>Mass in Latin.</p>
+<p>St. Patrick’s Pastoral Area Mass Times</p>
+<p>Slane</p>
+<p>Rathkenny</p>
+<p>Saturday Vigil 7.15pm</p>
+<p>in Slane</p>
+<p>Rushwee Saturday</p>
+<p>Vigil 6.15pm</p>
+<p>Monknewtown Sunday</p>
+<p>9am.</p>
+<p>Grangegeeth Sunday</p>
+<p>10am.</p>
+<p>Slane 11am.</p>
+<p>Rathkenny Sunday</p>
+<p>12pm.</p>
+<h3 class="b-head">Parish Notices</h3>
+<p>Welcome to the 3rd week of Advent.</p>
+<p>As we light the candle of Joy for the 3rd week of Advent.</p>
+<p>“Joy to the World, the Lord has Come!</p>
+<p>“Let every heart prepare Him room”.</p>
+<p>Let’s all prepare room in our hearts for Jesus this Christmas.</p>
+<p>He is the reason for the season!</p>
+<p>A Big Thank You to all that contributed so generously to the 24-hour</p>
+<p>roller cycle event at St Erc’s Terrace. The amount raised was over</p>
+<p>€1,500 that will be of great benefit to the ARC Cancer Support Centre.</p>
+<p>Well done to all involved.</p>
+<p>Weekly Collections:</p>
+<p>Baskets: €820, White Envelopes: €1195, Blue Envelopes: €1385. Many</p>
+<p>thanks for your continued support.</p>
+<p>Please pray for Hugh Daly, Stackallen, recently deceased. R.I.P.</p>
+<p>“Blessed are those who mourn, for they will be comforted.’ –Matthew</p>
+<p>5:4</p>
+<p>The Singing Group will resume practice on Wednesday 7th October</p>
+<p>2026 from 8pm to 9pm in St. Erc’s Oratory. We practice most</p>
+<p>Wednesday evenings (but not on 14th October) and generally sing at</p>
+<p>the 11am Mass in Slane on a fortnightly basis, starting on Sunday 11th</p>
+<p>October.</p>
+<p>Thinking of getting married this year? ‍Congratulations! Please</p>
+<p>check Fr. Richard &amp; the church are both available. Before booking the</p>
+<p>venue. To avoid disappointment.</p>
+<p>Confessions before Vigil Mass &amp; upon request.</p>
+<p>Sick &amp; housebound will be attended the First Friday each month.</p>
+<p>Parish Envelops – Please contact <a href="mailto:slaneparish@gmail.com" target="_blank" rel="noopener noreferrer">slaneparish@gmail.com</a> if you have</p>
+<p>any inquiries.</p>
+<p>Note Please check with the priest before booking a wedding venue to</p>
+<p>make sure the priest &amp; church are available before committing to your</p>
+<p>choice of place for your reception.</p>
+<p>Graves; – Please take whatever is taken of your graves home with you.</p>
+<p>The Holy Rosary will take place after 9am mass on weekdays.</p>
+<p>Alone aims to help reduce loneliness and isolation through a weekly</p>
+<p>home visit from a Befriender, To avail of this service or make a referral</p>
+<p>contact Francis at <a href="tel:+353861085965" style="color:#1d4ed8;font-weight:600;">086-1085965</a>, or email <a href="mailto:volunteer@alone.ie" target="_blank" rel="noopener noreferrer">volunteer@alone.ie</a></p>
+<p>Finance</p>
+<p>Thanks to those who continue to contribute &amp; support our parish by</p>
+<p>baskets, weekly envelopes, direct debit &amp; our new “Click &amp; Donate”</p>
+<p>facility currently available online at <a href="https://www.dioceseofmeath.ie" target="_blank" rel="noopener noreferrer">www.dioceseofmeath.ie</a>. It is</p>
+<p>hoped to provide this on our own Website ASAP</p>
+<p>Your financial support is vital to the maintenance and ongoing presence</p>
+<p>of the church in our community.</p>
+<p>Please make cheques payable to Slane Parish</p>
+<p>Standing order forms are available upon request and in the sacristy.</p>
+<p>Slane</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other MEATH Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballinabrackey"><a class="parish-link" href="ballinabrackey.html" target="_blank" rel="noopener noreferrer">Ballinabrackey</a></li><li class="parish-item" data-name="ballivor"><a class="parish-link" href="ballivor.html" target="_blank" rel="noopener noreferrer">Ballivor</a></li><li class="parish-item" data-name="ballymore"><a class="parish-link" href="ballymore.html" target="_blank" rel="noopener noreferrer">Ballymore</a></li><li class="parish-item" data-name="ballynacargy"><a class="parish-link" href="ballynacargy.html" target="_blank" rel="noopener noreferrer">Ballynacargy</a></li><li class="parish-item" data-name="beauparc"><a class="parish-link" href="beauparc.html" target="_blank" rel="noopener noreferrer">Beauparc</a></li><li class="parish-item" data-name="bohermeen"><a class="parish-link" href="bohermeen.html" target="_blank" rel="noopener noreferrer">Bohermeen</a></li><li class="parish-item" data-name="carnaross"><a class="parish-link" href="carnaross.html" target="_blank" rel="noopener noreferrer">Carnaross</a></li><li class="parish-item" data-name="castlepollard"><a class="parish-link" href="castlepollard.html" target="_blank" rel="noopener noreferrer">Castlepollard</a></li><li class="parish-item" data-name="castletown-geoghegan"><a class="parish-link" href="castletowngeoghegan.html" target="_blank" rel="noopener noreferrer">Castletown-Geoghegan</a></li><li class="parish-item" data-name="castletown-kilpatrick"><a class="parish-link" href="castletownkilpatrick.html" target="_blank" rel="noopener noreferrer">Castletown-Kilpatrick</a></li><li class="parish-item" data-name="clara"><a class="parish-link" href="clara.html" target="_blank" rel="noopener noreferrer">Clara</a></li><li class="parish-item" data-name="clonmellon"><a class="parish-link" href="clonmellon.html" target="_blank" rel="noopener noreferrer">Clonmellon</a></li><li class="parish-item" data-name="collinstown"><a class="parish-link" href="collinstown.html" target="_blank" rel="noopener noreferrer">Collinstown</a></li><li class="parish-item" data-name="coole"><a class="parish-link" href="coole.html" target="_blank" rel="noopener noreferrer">Coole</a></li><li class="parish-item" data-name="curraha"><a class="parish-link" href="curraha.html" target="_blank" rel="noopener noreferrer">Curraha</a></li><li class="parish-item" data-name="dangan"><a class="parish-link" href="dangan.html" target="_blank" rel="noopener noreferrer">Dangan</a></li><li class="parish-item" data-name="donore"><a class="parish-link" href="donore.html" target="_blank" rel="noopener noreferrer">Donore</a></li><li class="parish-item" data-name="drogheda (st mary&#x27;s)"><a class="parish-link" href="stmarysdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda (St Mary&#x27;s)</a></li><li class="parish-item" data-name="drumraney"><a class="parish-link" href="drumraney.html" target="_blank" rel="noopener noreferrer">Drumraney</a></li><li class="parish-item" data-name="duleek"><a class="parish-link" href="duleek.html" target="_blank" rel="noopener noreferrer">Duleek</a></li><li class="parish-item" data-name="dunderry"><a class="parish-link" href="dunderry.html" target="_blank" rel="noopener noreferrer">Dunderry</a></li><li class="parish-item" data-name="dunshaughlin &amp; culmullen"><a class="parish-link" href="dunshaughlin.html" target="_blank" rel="noopener noreferrer">Dunshaughlin &amp; Culmullen</a></li><li class="parish-item" data-name="dysart"><a class="parish-link" href="dysart.html" target="_blank" rel="noopener noreferrer">Dysart</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstown.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kilbeg"><a class="parish-link" href="kilbeg.html" target="_blank" rel="noopener noreferrer">Kilbeg</a></li><li class="parish-item" data-name="kilbeggan"><a class="parish-link" href="kilbeggan.html" target="_blank" rel="noopener noreferrer">Kilbeggan</a></li><li class="parish-item" data-name="kilcloon"><a class="parish-link" href="kilcloon.html" target="_blank" rel="noopener noreferrer">Kilcloon</a></li><li class="parish-item" data-name="kilcormac"><a class="parish-link" href="kilcormac.html" target="_blank" rel="noopener noreferrer">Kilcormac</a></li><li class="parish-item" data-name="killina"><a class="parish-link" href="killina.html" target="_blank" rel="noopener noreferrer">Killina</a></li><li class="parish-item" data-name="killucan-raharney"><a class="parish-link" href="killucan.html" target="_blank" rel="noopener noreferrer">Killucan-Raharney</a></li><li class="parish-item" data-name="lobinstown"><a class="parish-link" href="lobinstown.html" target="_blank" rel="noopener noreferrer">Lobinstown</a></li><li class="parish-item" data-name="longwood"><a class="parish-link" href="longwood.html" target="_blank" rel="noopener noreferrer">Longwood</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltown.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="mountnugent"><a class="parish-link" href="mountnugent.html" target="_blank" rel="noopener noreferrer">Mountnugent</a></li><li class="parish-item" data-name="moynalty"><a class="parish-link" href="moynalty.html" target="_blank" rel="noopener noreferrer">Moynalty</a></li><li class="parish-item" data-name="moynalvey"><a class="parish-link" href="moynalvey.html" target="_blank" rel="noopener noreferrer">Moynalvey</a></li><li class="parish-item" data-name="mullingar (cathedral of christ the king)"><a class="parish-link" href="mullingar.html" target="_blank" rel="noopener noreferrer">Mullingar (Cathedral of Christ the King)</a></li><li class="parish-item" data-name="multyfarnham"><a class="parish-link" href="multyfarnham.html" target="_blank" rel="noopener noreferrer">Multyfarnham</a></li><li class="parish-item" data-name="navan (st mary&#x27;s)"><a class="parish-link" href="navan.html" target="_blank" rel="noopener noreferrer">Navan (St Mary&#x27;s)</a></li><li class="parish-item" data-name="nobber"><a class="parish-link" href="nobber.html" target="_blank" rel="noopener noreferrer">Nobber</a></li><li class="parish-item" data-name="oristown"><a class="parish-link" href="oristown.html" target="_blank" rel="noopener noreferrer">Oristown</a></li><li class="parish-item" data-name="rathkenny"><a class="parish-link" href="rathkenny.html" target="_blank" rel="noopener noreferrer">Rathkenny</a></li><li class="parish-item" data-name="rathmolyon"><a class="parish-link" href="rathmolyon.html" target="_blank" rel="noopener noreferrer">Rathmolyon</a></li><li class="parish-item" data-name="rochfortbridge"><a class="parish-link" href="rochfortbridge.html" target="_blank" rel="noopener noreferrer">Rochfortbridge</a></li><li class="parish-item" data-name="skryne"><a class="parish-link" href="skryne.html" target="_blank" rel="noopener noreferrer">Skryne</a></li><li class="parish-item" data-name="stamullen"><a class="parish-link" href="stamullen.html" target="_blank" rel="noopener noreferrer">Stamullen</a></li><li class="parish-item" data-name="trim &amp; boardsmill"><a class="parish-link" href="trim.html" target="_blank" rel="noopener noreferrer">Trim &amp; Boardsmill</a></li><li class="parish-item" data-name="tubber - rosemount"><a class="parish-link" href="tubber.html" target="_blank" rel="noopener noreferrer">Tubber - Rosemount</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ashbourne-donaghmore"><a class="parish-link" href="ashbourne.html" target="_blank" rel="noopener noreferrer">Ashbourne-Donaghmore</a></li><li class="parish-item" data-name="athboy"><a class="parish-link" href="athboy.html" target="_blank" rel="noopener noreferrer">Athboy</a></li><li class="parish-item" data-name="ballivor"><a class="parish-link" href="ballivor.html" target="_blank" rel="noopener noreferrer">Ballivor</a></li><li class="parish-item" data-name="beauparc"><a class="parish-link" href="beauparc.html" target="_blank" rel="noopener noreferrer">Beauparc</a></li><li class="parish-item" data-name="bohermeen"><a class="parish-link" href="bohermeen.html" target="_blank" rel="noopener noreferrer">Bohermeen</a></li><li class="parish-item" data-name="castletown-geoghegan"><a class="parish-link" href="castletowngeoghegan.html" target="_blank" rel="noopener noreferrer">Castletown-Geoghegan</a></li><li class="parish-item" data-name="clara"><a class="parish-link" href="clara.html" target="_blank" rel="noopener noreferrer">Clara</a></li><li class="parish-item" data-name="clonmellon"><a class="parish-link" href="clonmellon.html" target="_blank" rel="noopener noreferrer">Clonmellon</a></li><li class="parish-item" data-name="curraha"><a class="parish-link" href="curraha.html" target="_blank" rel="noopener noreferrer">Curraha</a></li><li class="parish-item" data-name="donore"><a class="parish-link" href="donore.html" target="_blank" rel="noopener noreferrer">Donore</a></li><li class="parish-item" data-name="drumconrath"><a class="parish-link" href="drumconrath.html" target="_blank" rel="noopener noreferrer">Drumconrath</a></li><li class="parish-item" data-name="duleek"><a class="parish-link" href="duleek.html" target="_blank" rel="noopener noreferrer">Duleek</a></li><li class="parish-item" data-name="dunboyne &amp; kilbride"><a class="parish-link" href="dunboyne.html" target="_blank" rel="noopener noreferrer">Dunboyne &amp; Kilbride</a></li><li class="parish-item" data-name="dunshaughlin &amp; culmullen"><a class="parish-link" href="dunshaughlin.html" target="_blank" rel="noopener noreferrer">Dunshaughlin &amp; Culmullen</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstown.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kells"><a class="parish-link" href="kells.html" target="_blank" rel="noopener noreferrer">Kells</a></li><li class="parish-item" data-name="kilbeggan"><a class="parish-link" href="kilbeggan.html" target="_blank" rel="noopener noreferrer">Kilbeggan</a></li><li class="parish-item" data-name="kilcloon"><a class="parish-link" href="kilcloon.html" target="_blank" rel="noopener noreferrer">Kilcloon</a></li><li class="parish-item" data-name="killina"><a class="parish-link" href="killina.html" target="_blank" rel="noopener noreferrer">Killina</a></li><li class="parish-item" data-name="kingscourt-corlea-muff"><a class="parish-link" href="kingscourt.html" target="_blank" rel="noopener noreferrer">Kingscourt-Corlea-Muff</a></li><li class="parish-item" data-name="moynalvey"><a class="parish-link" href="moynalvey.html" target="_blank" rel="noopener noreferrer">Moynalvey</a></li><li class="parish-item" data-name="mullingar (cathedral of christ the king)"><a class="parish-link" href="mullingar.html" target="_blank" rel="noopener noreferrer">Mullingar (Cathedral of Christ the King)</a></li><li class="parish-item" data-name="navan (st mary&#x27;s)"><a class="parish-link" href="navan.html" target="_blank" rel="noopener noreferrer">Navan (St Mary&#x27;s)</a></li><li class="parish-item" data-name="rathmolyon"><a class="parish-link" href="rathmolyon.html" target="_blank" rel="noopener noreferrer">Rathmolyon</a></li><li class="parish-item" data-name="ratoath"><a class="parish-link" href="ratoath.html" target="_blank" rel="noopener noreferrer">Ratoath</a></li><li class="parish-item" data-name="trim &amp; boardsmill"><a class="parish-link" href="trim.html" target="_blank" rel="noopener noreferrer">Trim &amp; Boardsmill</a></li><li class="parish-item" data-name="tullamore - durrow"><a class="parish-link" href="tullamore.html" target="_blank" rel="noopener noreferrer">Tullamore - Durrow</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1583,6 +1731,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of Christ the King, Mullingar — Photo: Scaramanga731 / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>
