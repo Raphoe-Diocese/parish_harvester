@@ -1,10 +1,10 @@
-# Run tests — run 49409924984
+# Run tests — run 49410579813
 
-- Title: PDF box header: Open PDF / Download as proper 44px buttons
-- Event: pull_request · branch claude/pdf-box-buttons · commit 1827610c
-- Started: 2026-12-14T22:33:41Z · updated: 2026-12-14T22:37:43Z
+- Title: Guard: never replace a current newsletter with an older or undated file
+- Event: pull_request · branch claude/no-older-replace · commit 9b4bf454
+- Started: 2026-12-14T22:37:10Z · updated: 2026-12-14T22:40:58Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49409924984
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49410579813
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49409924984) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49410579813) for details.
