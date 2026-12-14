@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13",
+  "generated_at": "2026-12-14",
   "target_date": "2026-12-13",
   "summary": {
     "downloaded": 472,
@@ -9,11 +9,11 @@
     "stale_rejected": 104
   },
   "action_counts": {
-    "ok": 553,
-    "skip": 730,
+    "ok": 552,
+    "skip": 732,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 37
+    "investigate": 36
   },
   "parishes": [
     {
@@ -8534,8 +8534,7 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "04/12/2026: own website ccpp.ie found. Weekly parish_notes_wkNN_-_DD.MM.YY.pdf; the date is the Thursday before the Sunday.",
-          "13/12/2026: Sunday harvest found no listing match with '/content/newsletters/' (ledger candidate_links 0) though ccpp.ie/newsletter/ lists parish_notes_wk50_-_10.12.26.pdf. Widened href pattern to 'newsletters/parish_notes' (works for relative hrefs too)."
+          "04/12/2026: own website ccpp.ie found. Weekly parish_notes_wkNN_-_DD.MM.YY.pdf; the date is the Thursday before the Sunday."
         ],
         "do_not": [],
         "recorded_date": "2026-12-04"
@@ -12473,25 +12472,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/clonskeagh.json",
       "recipe": {
-        "start_url": "https://www.clonskeaghparish.ie/clonskeagh-parish-newsletter",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.clonskeaghparish.ie",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "13/12/2026: PDF file names are hashed (o_1k8uf92c...pdf); the Sunday is only in the link text (18 10 26, 04 10 2026, 2 Advent 2026). 'Clonskeagh Newsletter (45).pdf' is undated: do not pick it.",
-          "13/12/2026 retest: pilot picked o_1k63qfs7o1fbt1enr1enl4d524fa.pdf (the undated 'Clonskeagh Newsletter (45)', scored as this Sunday because its URL is not the last one). It is skipped; the newest dated issue is o_1k8uf92ck11mk1kfp1i2p1dek1vsua.pdf, link text '2 Advent 2026'. Do not pin either."
-        ],
-        "do_not": [
-          "Do not pin a hashed filename.",
-          "Do not pick the undated Newsletter (45).",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-13"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -12499,8 +12491,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "clontarfstanthonys",
@@ -29143,32 +29135,27 @@
       "diocese": "dromore",
       "recipe_file": "parishes/recipes/dromore/magheralin.json",
       "recipe": {
-        "start_url": "https://www.magheralinparish.com/current.html",
-        "site_type": "html_text_bulletin",
-        "playbook_type": "html_text_bulletin",
-        "status": "active",
-        "skip": false,
+        "start_url": "http://www.magheralinparish.com",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
-        "operator_notes": [
-          "13/12/2026: current.html is the parish's weekly bulletin as an HTML page, headed Sunday 13 December 2026 (3rd Sunday of Advent), Mass times, collections, events. Overwritten weekly; print it to PDF. bulletinindex.html has no dated files."
-        ],
-        "do_not": [
-          "Do not harvest Facebook.",
-          "Do not remove skip_listing_nav."
-        ],
-        "recorded_date": "2026-12-13"
+        "has_terminal": false,
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-02"
       },
-      "bulletin_format": "html",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No valid content found",
-      "suggested_action": "investigate",
-      "suggested_reason": "No valid content found"
+      "suggested_action": "skip",
+      "suggested_reason": "No this-week (27/09/2026) bulletin file proved yet on 02/10/2026 \u2014 official table / kitchen-sink still open. Do not invent Facebook PDFs."
     },
     {
       "parish_key": "mahon",
