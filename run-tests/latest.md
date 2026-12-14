@@ -1,10 +1,10 @@
-# Run tests — run 49233180063
+# Run tests — run 49233205860
 
-- Title: Recipe: tallaghtstaengus — B, no recent newsletter online (Frank 14/1…
-- Event: push · branch main · commit 63f20192
-- Started: 2026-12-14T07:11:54Z · updated: 2026-12-14T07:11:58Z
+- Title: Recipe: rathkenny — B, no newsletter online (Frank 14/12/2026)
+- Event: push · branch main · commit 4d5cb432
+- Started: 2026-12-14T07:12:05Z · updated: 2026-12-14T07:12:10Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233180063
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233205860
 
 ## Jobs
 
@@ -12,4 +12,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233180063) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233205860) for details.
