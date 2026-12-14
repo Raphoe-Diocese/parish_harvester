@@ -1,10 +1,10 @@
-# Run tests — run 49370531357
+# Run tests — run 49371600996
 
-- Title: STATUS.md: live after #740/#734; Ossory regression found
-- Event: pull_request · branch claude/status-1925 · commit 55973ac4
-- Started: 2026-12-14T19:16:41Z · updated: 2026-12-14T19:20:32Z
+- Title: Merge pull request #742: STATUS.md checkpoint after reader reports we…
+- Event: push · branch main · commit 4ebcca12
+- Started: 2026-12-14T19:21:51Z · updated: 2026-12-14T19:26:40Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49370531357
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49371600996
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49370531357) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49371600996) for details.
