@@ -1,18 +1,18 @@
-# Run tests — run 49180833555
+# Run tests — run 49232191542
 
-- Title: Restore Magheralin, Caherconlish and Clonskeagh recipes: the new ones…
-- Event: push · branch main · commit 168939e3
-- Started: 2026-12-13T23:47:16Z · updated: 2026-12-13T23:50:11Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49180833555
+- Title: Recipe: clones — A, raise timeouts so 13/12 PDF downloads (Frank 14/1…
+- Event: push · branch main · commit 7a8de350
+- Started: 2026-12-14T07:04:47Z · updated: 2026-12-14T07:05:04Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232191542
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49180833555) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232191542) for details.
