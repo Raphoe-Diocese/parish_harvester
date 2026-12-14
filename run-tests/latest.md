@@ -1,10 +1,10 @@
-# Run tests — run 49344460707
+# Run tests — run 49344620146
 
-- Title: Keep parish ZIPs and other dioceses intact when refreshing a weekly release
-- Event: pull_request · branch repair/dec14-follow-up · commit e4a80e30
-- Started: 2026-12-14T17:11:21Z · updated: 2026-12-14T17:16:05Z
+- Title: Replace the 186 KB HANDOVER.md log with a one-page STATUS.md
+- Event: pull_request · branch claude/notes-slim · commit 1511920b
+- Started: 2026-12-14T17:12:06Z · updated: 2026-12-14T17:16:58Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49344460707
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49344620146
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49344460707) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49344620146) for details.
