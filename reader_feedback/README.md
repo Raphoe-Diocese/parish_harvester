@@ -1,6 +1,6 @@
 # Reader feedback pilot · 14/12/2026
 
-**Off by default.** Do not enable until Frank approves the pilot after the reliability review. This is separate from office outreach and reader subscriptions. No mail, automatic corrections or new harvest sources.
+**Live on every parish and diocese page since 14/12/2026** (Frank's decision, all dioceses). The switch is `docs/assets/feedback-endpoint.txt`; deleting it turns the form off at the next build. This is separate from office outreach and reader subscriptions. No mail, automatic corrections or new harvest sources.
 
 ## Setup (Frank's clicks)
 
