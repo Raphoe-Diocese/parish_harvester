@@ -2,18 +2,39 @@
   "parish_key": "slane",
   "display_name": "Slane",
   "diocese": "meath",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://www.slaneparish.ie/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+  "recorded_date": "2026-12-14",
+  "start_url": "https://slaneparish.ie/",
+  "site_type": "http_scrape_newest_html",
+  "playbook_type": "html_text_bulletin",
+  "status": "active",
+  "skip": false,
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.slaneparish.ie/"
+      "url": "https://slaneparish.ie/"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "version": 2,
+  "parish_scoped_only": true,
+  "post_slug_patterns": [
+    "/newsletters/"
+  ],
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "max_bulletin_pages": 8,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "14/12/2026: homepage slaneparish.ie links the newest weekly newsletter post, https://slaneparish.ie/newsletters/<slug>/ (newest seen: '3rd Sunday of Advent 12th & 13th December', posted 11/12/2026; text is on the post page, no PDF). Archive at /parish-newsletter/. Old www.slaneparish.ie/newsletter (Squarespace) is dead."
+  ],
+  "do_not": [
+    "Do not pin a dated post.",
+    "Do not harvest Facebook."
+  ]
 }
