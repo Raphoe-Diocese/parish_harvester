@@ -1,10 +1,10 @@
-# Run tests — run 49365109396
+# Run tests — run 49370531357
 
-- Title: Merge pull request #734: withhold unusable 13/12 copies by exact byte…
-- Event: push · branch main · commit 37aa2105
-- Started: 2026-12-14T18:50:30Z · updated: 2026-12-14T18:54:56Z
+- Title: STATUS.md: live after #740/#734; Ossory regression found
+- Event: pull_request · branch claude/status-1925 · commit 55973ac4
+- Started: 2026-12-14T19:16:41Z · updated: 2026-12-14T19:20:32Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49365109396
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49370531357
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49365109396) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49370531357) for details.
