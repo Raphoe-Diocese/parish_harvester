@@ -10,10 +10,10 @@
   },
   "action_counts": {
     "ok": 552,
-    "skip": 728,
+    "skip": 729,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 40
+    "investigate": 39
   },
   "parishes": [
     {
@@ -29230,32 +29230,27 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/malahide.json",
       "recipe": {
-        "start_url": "https://www.malahideparish.ie/newsletters/",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.malahideparish.ie",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: /newsletters/ lists weekly PDFs under /_webedit/uploaded-files/All Files/Newsletters/<Month>/Newsletter 13th December 2026 - v2.pdf (spaces in name). Listing is not strictly in date order; newest seen 13/12/2026. Do not pin a dated filename."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "No current bulletin from the verified parish listing",
-      "suggested_action": "investigate",
-      "suggested_reason": "No current bulletin from the verified parish listing"
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "malinparish",
@@ -37169,9 +37164,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "last_error": "Recipe replay failed: wp-json media at https://sruleenparish.com/parish-news/ \u2014 no dated bulletin PDF matching ['sruleen-newsletter', 'sacred-heart-parish-sruleen'] (listing page was not opened)",
       "suggested_action": "investigate",
-      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
+      "suggested_reason": "Recipe replay failed: wp-json media at https://sruleenparish.com/parish-news/ \u2014 no dated bulletin PDF matching ['sruleen-newsletter', 'sacred-heart-parish-srule"
     },
     {
       "parish_key": "stagnesbelfast",
