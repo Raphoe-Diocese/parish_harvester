@@ -488,10 +488,6 @@ workflows, leaving sign-ins and approvals to Frank.
 
 ## What's happening — keep this log going
 
-### 14/12/2026 — Preserve weekly files during a single-diocese harvest
-
-[Release and 26 live collection checks](audit/2026-12-14/Weekly-release.md). The branch repair/dec14-follow-up scopes uploads and preserves unrelated assets. Review only. Verify ZIP retention and updated Randalstown after the next authorised build.
-
 ### 14/12/2026 — Sunday check repairs for review, not live
 
 - Branch `repair/sunday-checks` starts at aa321968. The original eight local failures concern weekly data replacing test inputs and changed recipe decisions. No recipe reactivated. Lucan South uses the new listing. St John's Falls Road and Dromahair tests exercise actual link selection. Eight Armagh source holds are tested alongside eight active recipes.

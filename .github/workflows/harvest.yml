@@ -565,6 +565,7 @@ jobs:
 
       - name: Publish week bulletin Release
         if: steps.harvest_run.outcome == 'success' && github.event.inputs.target_parish == ''
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           HARVEST_DIOCESE: ${{ github.event.inputs.diocese }}
@@ -890,6 +891,7 @@ jobs:
           python scripts/push_harvest_results.py --remote origin --branch main --target-parish ""
 
       - name: Publish week bulletin Release
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m scripts.publish_weekly_release --stitch
