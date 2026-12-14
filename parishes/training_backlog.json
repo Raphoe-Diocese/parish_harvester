@@ -10,10 +10,10 @@
   },
   "action_counts": {
     "ok": 554,
-    "skip": 719,
+    "skip": 718,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 47
+    "investigate": 48
   },
   "parishes": [
     {
@@ -15150,27 +15150,32 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/donabate.json",
       "recipe": {
-        "start_url": "https://www.donabateparish.ie",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "http://www.donabateparish.ie/news/share-newsletter-2025",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "pdf_download_list",
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: page /news/share-newsletter-2025 carries 'This week's newsletter' with a 'Read newsletter' link to /media/<uuid>; newest seen 29/11/2026. Do not pin the media id."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "last_error": "No current bulletin from the verified parish listing",
+      "suggested_action": "investigate",
+      "suggested_reason": "No current bulletin from the verified parish listing"
     },
     {
       "parish_key": "donagh",
@@ -21130,25 +21135,25 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/greystones.json",
       "recipe": {
-        "start_url": "https://gkpastoralarea.ie/",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "pdf_download_list",
+        "start_url": "https://gkpastoralarea.ie/newsletters/",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_text_bulletin",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
+        "has_terminal": true,
         "operator_notes": [
-          "10/11/2026 One-hop: proved image dated 08/11/2026. Scrape the listing page. Do not pin the dated file or a Wix hash."
+          "14/12/2026: /newsletters/ lists 'Calling You' e-letters (newest first) with View Online links to account.createsend.ie/t/r-...; newest #136 dated 27/11/2026. Do not pin the link."
         ],
         "do_not": [
           "Do not pin a dated filename.",
-          "Do not pin a Wix hash."
+          "Do not harvest Facebook."
         ],
-        "recorded_date": "2026-11-10"
+        "recorded_date": "2026-12-14"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "html",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -33831,9 +33836,9 @@
       },
       "has_extension_diagnosis": true,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/\nCall log:\n  - navigating to \"https://stmarysportglenone.org/\", waiting until \"domcontentloaded\"\n; headful fallback: Recipe replay failed: Page",
+      "last_error": "Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"; headful fallback: Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/\nCall log:\n  - navigating to \"https://stmarysportglenone.org/\","
+      "suggested_reason": "Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"; headful fallback: Recipe replay failed: APIRequestContext"
     },
     {
       "parish_key": "portaferryparish",
