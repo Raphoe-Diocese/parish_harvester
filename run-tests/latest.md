@@ -1,10 +1,10 @@
-# Run tests — run 49410579813
+# Run tests — run 49410789802
 
-- Title: Guard: never replace a current newsletter with an older or undated file
-- Event: pull_request · branch claude/no-older-replace · commit 9b4bf454
-- Started: 2026-12-14T22:37:10Z · updated: 2026-12-14T22:40:58Z
+- Title: Reader feedback: "Report a problem" button, second one above the PDF box
+- Event: pull_request · branch claude/report-a-problem · commit 5311081e
+- Started: 2026-12-14T22:38:20Z · updated: 2026-12-14T22:43:05Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49410579813
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49410789802
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49410579813) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49410789802) for details.
