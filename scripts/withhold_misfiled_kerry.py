@@ -252,6 +252,21 @@ REVIEWED = (
              "762834521d03e6bc03b6b5c4b85f757c657d8fa320f552a7c8025c770b5075b2",
              lambda _: False, {"durrow": "https://www.durrow.ie/category/newsletter/"},
              kind="reviewed", issue="2026-12-13"),
+    # 14/12/2026 (Frank yes): the 18:14 midweek pickup replaced the correct 13/12 files with these.
+    # Ballyhale: a January 2025 issue. Thomastown: its St Patrick's Day issue (17/03/2026).
+    # Mooncoin: a parish accounts page. All three get the holding page, not an old-issue banner.
+    Incident("ossory", {"ballyhale": "Ballyhale"},
+             "b79f583d8bceaf86fec4e1244273b629153901134f6b766863fac2a7b20c8a33",
+             lambda _: False, {"ballyhale": "https://ballyhaleparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
+    Incident("ossory", {"thomastown": "Thomastown"},
+             "73125452b5c3a40a0debc8aa28bf080015115a58f967e12ab318dd510bbf9267",
+             lambda _: False, {"thomastown": "https://thomastownparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
+    Incident("ossory", {"mooncoin": "Mooncoin"},
+             "102fb50a6e0e34685234ad953c1a97cd788238a26f27b08e6b31ac7b3021bd15",
+             lambda _: False, {"mooncoin": "https://www.mooncoinparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
     Incident("derry", {"iskaheenparish": "Iskaheen"},
              "3c14fd07054e642bedb04e681a107597450573b1b69afd64d040339987810f69",
              lambda _: False, {"iskaheenparish": "https://www.iskaheenparish.com/bulletin.html"},
