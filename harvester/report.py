@@ -742,6 +742,10 @@ def _result_to_report_entry(
             **_file_evidence(dest or r.file_path, target),
         }
         diag = r.diagnosis if isinstance(getattr(r, "diagnosis", None), dict) else {}
+        if isinstance(diag.get("kept_current_guard"), dict):
+            # harvester/current_guard.py: this run's file was older, undated or
+            # not a newsletter, so the current-week file was kept. Not silent.
+            entry["kept_current"] = dict(diag["kept_current_guard"])
         if diag.get("recovery") == "site_discovery":
             # Stitch writes this into parishes/site_patterns.json so the Brain
             # remembers how the bulletin was found (scripts/remember_discoveries.py).

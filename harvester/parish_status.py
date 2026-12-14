@@ -512,6 +512,11 @@ def build_parish_status(
                         else (len(recipe_meta.get("steps") or []) if recipe_meta else None)
                     ),
                     **({"file_bytes": file_bytes} if file_bytes is not None else {}),
+                    **(
+                        {"kept_current": item["kept_current"]}
+                        if outcome == "ok" and isinstance(item.get("kept_current"), dict)
+                        else {}
+                    ),
                     **{
                         field: pdf_evidence[field]
                         for field in ("last_pdf_sha256", "last_pdf_text_sha256", "last_pdf_week")
@@ -608,6 +613,9 @@ def build_parish_status(
     actionable_keys = sorted(
         key for key, row in parishes.items() if row.get("actionable") is True
     )
+    kept_current_keys = sorted(
+        key for key, row in parishes.items() if isinstance(row.get("kept_current"), dict)
+    )
     summary = {
         "total": len(parishes),
         "ok": sum(1 for row in parishes.values() if row.get("outcome") == "ok"),
@@ -623,6 +631,9 @@ def build_parish_status(
         "summary": summary,
         "parishes": parishes,
         "actionable_keys": actionable_keys,
+        # Parishes whose newer file was refused by harvester/current_guard.py
+        # (older, undated or not a newsletter) so the current-week file stayed.
+        "kept_current_keys": kept_current_keys,
     }
 
 
@@ -700,6 +711,9 @@ def merge_parish_status_rows(base: dict, mine: dict, parish_keys) -> dict:
         k for k, row in parishes.items() if isinstance(row, dict) and row.get("actionable") is True
     )
     out["actionable_keys"] = actionable_keys
+    out["kept_current_keys"] = sorted(
+        k for k, row in parishes.items() if isinstance(row, dict) and isinstance(row.get("kept_current"), dict)
+    )
     out["summary"] = {
         "total": len(parishes),
         "ok": sum(1 for row in parishes.values() if isinstance(row, dict) and row.get("outcome") == "ok"),

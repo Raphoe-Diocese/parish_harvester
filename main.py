@@ -341,6 +341,19 @@ def main() -> int:
             if kept:
                 print(f"  📌 Kept this week's newsletter for {len(kept)} parish(es) whose re-run failed: {', '.join(kept)}")
 
+        # No job may replace a parish's current-week newsletter with an older,
+        # undated or non-newsletter file (14/12/2026 Ballyhale/Thomastown/Mooncoin).
+        # Runs for single-parish test runs too: a retrain never silently
+        # swaps in an older or undated file.
+        from harvester.current_guard import guard_current_newsletters
+
+        guarded = guard_current_newsletters(results, target, RAW_DIR)
+        for item in guarded:
+            print(
+                f"  🛡️  Kept current newsletter for {item['key']}: "
+                f"new file refused ({item['reason']}: {item['detail']})"
+            )
+
         ok_count = sum(1 for r in results if r.status == "ok")
         html_count = sum(1 for r in results if r.status == "html_link")
         skipped_count = sum(1 for r in results if r.status == "skipped")
