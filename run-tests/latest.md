@@ -1,10 +1,10 @@
-# Run tests — run 49232841059
+# Run tests — run 49232891092
 
-- Title: Recipe: malahide — A, weekly PDFs on /newsletters/ (Frank 14/12/2026)
-- Event: push · branch main · commit bcea522f
-- Started: 2026-12-14T07:09:31Z · updated: 2026-12-14T07:09:35Z
+- Title: Recipe: bekan — A, media token bekanparishnewsletter added (Frank 14/…
+- Event: push · branch main · commit c1c382e0
+- Started: 2026-12-14T07:09:53Z · updated: 2026-12-14T07:10:01Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232841059
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232891092
 
 ## Jobs
 
@@ -12,4 +12,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232841059) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49232891092) for details.
