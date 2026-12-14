@@ -186,3 +186,16 @@ def test_deploy_check_validates_carried_items_against_the_older_issue_text(tmp_p
     assert any("not found" in e for e in errs)  # the quote must be in the OLD issue's text
     errs, warns = run(None)  # nothing saved for the old issue: warn, do not fail or silently pass
     assert errs == [] and any("carried-over issue 2026-12-06" in w for w in warns)
+
+
+def test_carried_focus_must_be_unique_in_its_own_issue(tmp_path):
+    cc = _load("check_christmas_curated")
+    item = _svc(source_focus="6pm Vigil Mass")
+    site, cur = _setup(tmp_path, _review(services=[item], confessions=[]))
+    archive = site / "parishes/achonry/ballyroan-issue-2026-12-06-ocr.txt"
+    archive.write_text(item["source"])
+    rows = _status()["parishes"]
+    assert not cc.check_all(cur, site, NEWER, public_status=rows)[0]["achonry"]
+    archive.write_text((item["source"] + "\n") * 2)
+    errors = cc.check_all(cur, site, NEWER, public_status=rows)[0]["achonry"]
+    assert any("no unique reviewed source line in the archived newsletter" in e for e in errors)

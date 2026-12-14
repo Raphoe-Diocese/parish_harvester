@@ -2616,7 +2616,9 @@ class HarvestMissRecipeTests(unittest.TestCase):
             Path("parishes/recipes/dublin/lucansouth.json").read_text(encoding="utf-8")
         )
         self.assertEqual(lucan["site_type"], "http_scrape_newest_pdf")
-        self.assertEqual(lucan["start_url"], "https://www.lucansouthparish.net/index.php/newsletters/")
+        self.assertEqual(lucan["start_url"], "https://www.lucansouthparish.net/index.php/newsletters-2/")
+        self.assertTrue(lucan["parish_scoped_only"])
+        self.assertIn("safeguarding", lucan["href_skip_patterns"])
         self.assertEqual([value.lower() for value in lucan["href_patterns"]], ["lucan-south-notices"])
         self.assertEqual(lucan["post_slug_patterns"], ["parish-notices-sunday"])
 

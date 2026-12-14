@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from harvester.bulletin_freshness import check_bulletin_freshness
+from harvester.replay import _extract_matching_hrefs, _score_http_scrape_pdf_hrefs
 
 
 def _recipe(path: str) -> dict:
@@ -34,14 +35,16 @@ class Leftover0811PinTests(unittest.TestCase):
             recipe["start_url"].rstrip("/"), "https://www.stlukesparishd15.com"
         )
 
-    def test_stjohnsfallsroad_predicts_week_from_old_wp_upload_folder(self) -> None:
+    def test_stjohnsfallsroad_reads_irregular_filenames_from_the_listing(self) -> None:
         recipe = _recipe("parishes/recipes/down_and_connor/stjohnsfallsroad.json")
-        self.assertEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertEqual(recipe["playbook_type"], "predicted_dated_pdf")
-        self.assertIn("Sunday-8th-Nov-2026-ws.pdf", recipe["start_url"])
-        self.assertIn("/2022/06/", recipe["start_url"])
-        self.assertGreaterEqual(int(recipe["weeks_ahead"]), 1)
-        self.assertNotIn("index.php/bulletin", recipe["start_url"])
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
+        self.assertEqual(recipe["start_url"], "https://stjohnsfallsroad.org/index.php/bulletin/")
+        self.assertFalse(recipe.get("skip"))
+        listing = ('<a href="/wp-content/uploads/2022/06/Sunday-13th-Dec-ws.pdf">Read</a>'
+                   '<a href="/wp-content/uploads/2022/06/Jobin.pdf">Other</a>')
+        links = _extract_matching_hrefs(listing, recipe["start_url"], recipe["href_patterns"])
+        self.assertEqual(len(links), 1)
+        self.assertEqual(_score_http_scrape_pdf_hrefs(links, date(2026, 12, 13))[0][0], date(2026, 12, 13))
 
     def test_gurranabraher_has_dynamic_sunday_pdf_archive_not_eighth_nov_pin(self) -> None:
         recipe = _recipe("parishes/recipes/cork_and_ross/gurranabraher.json")
@@ -228,12 +231,16 @@ class Leftover0811PinTests(unittest.TestCase):
     def test_dromahair_uses_its_own_dated_churchtv_archive(self) -> None:
         recipe = _recipe("parishes/recipes/kilmore/dromahair.json")
         self.assertEqual(recipe["start_url"], "https://www.churchtv.ie/dromahair/")
-        self.assertEqual(recipe["site_type"], "archive_pdf_with_printed_date")
+        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
         self.assertTrue(recipe["parish_scoped_only"])
-        self.assertEqual(recipe["href_patterns"], ["Dromahair-Newsletter"])
+        url = "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-13-12-2026.pdf"
+        listing = f'<a href="{url}">Read</a><a href="/Partry-Newsletter-13-12-2026.pdf">Other</a>'
+        links = _extract_matching_hrefs(listing, recipe["start_url"], recipe["href_patterns"])
+        self.assertEqual(links, [url])
+        self.assertEqual(_score_http_scrape_pdf_hrefs(links, date(2026, 12, 13))[0][0], date(2026, 12, 13))
         self.assertFalse(recipe.get("skip"))
         self.assertFalse(recipe["start_url"].endswith(".pdf"))
-        self.assertNotIn("Partry", recipe["example_url"])
+        self.assertEqual(recipe["steps"], [{"action": "goto", "url": recipe["start_url"]}])
 
     def test_dromara_discovers_each_issue_from_its_official_archive(self) -> None:
         recipe = _recipe("parishes/recipes/dromore/dromara.json")

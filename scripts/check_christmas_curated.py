@@ -271,6 +271,10 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                     or ((row_folder := es._status_diocese_folder(row)) and row_folder != folder)
                     or not (site / "parishes" / folder / f"{key}-ocr.html").is_file()):
                 continue  # not selected by the production Christmas renderer
+            page = site / "parishes" / folder / f"{key}-ocr.html"
+            if es.bulletin_withheld(page.read_text(encoding="utf-8", errors="replace")):
+                warns.append(f"{w}: no bulletin on the reader, Christmas entries withheld")
+                continue
             if es._curated_issue_problem(p, row, today, es.christmas_year(today)):
                 # An earlier checked issue carried over beside a newer newsletter: the renderer shows it
                 # labelled with its issue, so check it against THAT issue's text, not the new one.
@@ -356,10 +360,15 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                 _check_service(svc, w2, conf, t_i, errs, seen, pdf_i, warns)
                 if public_status is not None and isinstance(svc, dict):
                     focus, quote = svc.get("source_focus"), svc.get("source")
-                    if isinstance(focus, str) and isinstance(quote, str) and focus and not (
-                        es._contextual_source_focus(embedded, quote, focus)
-                    ):
-                        errs.append(f"{w2}: no unique reviewed source line in the main parish viewer")
+                    if isinstance(focus, str) and isinstance(quote, str) and focus:
+                        # Older citations open a separate issue. The current
+                        # reader can neither prove nor disprove their focus.
+                        records, location = embedded, "main parish viewer"
+                        if svc.get("from_issue") or p.get("from_issue"):
+                            records = [(str(n), line) for n, line in enumerate((t_i or "").splitlines())]
+                            location = "archived newsletter"
+                        if not es._contextual_source_focus(records, quote, focus):
+                            errs.append(f"{w2}: no unique reviewed source line in the {location}")
         # a back-dated item must not conflict with a current-issue item for the same church/day
         cur_items = [x for x in services if isinstance(x, dict) and not (x.get("from_issue") or p.get("from_issue"))]
         for i, x in enumerate(services):

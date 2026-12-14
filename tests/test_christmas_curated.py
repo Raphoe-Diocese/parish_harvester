@@ -1,4 +1,5 @@
 """Curated Christmas data: validator, pipeline preference over regex, and a repo-wide check."""
+import hashlib
 import importlib.util
 import json
 import sys
@@ -136,9 +137,49 @@ def test_pages_render_curated(tmp_path, monkeypatch):
     assert "?find=" in (site / "christmas" / "achonry" / "index.html").read_text()
 
 
+def _review_digest(row):
+    return hashlib.sha256(json.dumps(row, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def test_new_or_changed_christmas_reviews_have_source_evidence(tmp_path):
+    # The strict validator ran against the matching archives listed in the receipt.
+    # Require the full check again for every changed row, even held notes
+    # and inactive parishes which are deliberately outside the public gate.
+    archive = json.loads((ROOT / "tests/fixtures/christmas_review_receipts.json").read_text())
+    target = date.fromisoformat(json.loads((ROOT / "parishes/parish_status.json").read_text())["target_date"])
+    for path in sorted((ROOT / "parishes/christmas_2026").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["parishes"] = {
+            key: row for key, row in data["parishes"].items()
+            if archive["rows"].get(f"{path.stem}/{key}") != _review_digest(row)
+        }
+        if data["parishes"]:
+            changed = tmp_path / path.name
+            changed.write_text(json.dumps(data), encoding="utf-8")
+            errors, _ = cc.check_file(changed, ROOT / "docs", target)
+            assert not errors, errors
+
+
 def test_all_curated_files_in_repo_validate():
-    errors, stats = cc.check_all(ROOT / "parishes" / "christmas_2026", ROOT / "docs", date.today())
+    # Current readers rotate every week. Check the same rows the renderer
+    # will select at this harvest, including its carried-issue handling.
+    status = json.loads((ROOT / "parishes/parish_status.json").read_text(encoding="utf-8"))
+    target = date.fromisoformat(status["target_date"])
+    assert status["parishes"] and target.weekday() == 6
+    curated = ROOT / "parishes/christmas_2026"
+    errors, stats = cc.check_all(curated, ROOT / "docs", target, public_status=status["parishes"])
+    assert stats and set(stats) == {path.stem for path in curated.glob("*.json")}
     assert not any(errors.values()), cc.report(errors, stats)
+
+
+def test_no_bulletin_marker_overrides_success_for_both_lists(tmp_path):
+    text = '<header data-no-bulletin="1">No bulletin</header>' + OCR
+    site, cur = _setup(tmp_path, _good(), ocr=text)
+    status = _status()
+    assert not es.christmas_entries(site, status, TODAY, link=False, curated_dir=cur)["by_diocese"]
+    assert not es.event_entries(site, status, TODAY, link=False)["by_slug"]
+    errors, stats = cc.check_file(cur / "achonry.json", site, TODAY, public_status=status["parishes"])
+    assert not errors and stats["services"] == 0
 
 
 def _pdf(site, pages=2, text="Christmas Eve Cill Chartha Church 7.30pm Mass " * 3):
