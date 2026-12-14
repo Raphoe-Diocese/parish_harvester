@@ -6655,16 +6655,16 @@
       "recipe_file": "parishes/recipes/tuam/bekan.json",
       "recipe": {
         "start_url": "https://bekan-parish.ie/",
-        "site_type": "http_scrape_newest_images",
-        "playbook_type": "http_scrape_newest_images",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_text_bulletin",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
+        "has_terminal": true,
         "operator_notes": [
-          "14/12/2026: homepage lists weekly newsletter posts /YYYY/MM/DD/bekan-parish-newsletter-<date>/ (newest seen 06 December 2026, posted 05/12/2026); each post holds one PNG named bekanparishnewsletter<day><month><year>.png in /wp-content/uploads/YYYY/MM/. wp-json media search by 'bpn' found nothing, so images are scraped from the homepage/posts."
+          "14/12/2026: homepage lists weekly newsletter posts https://bekan-parish.ie/YYYY/MM/DD/bekan-parish-newsletter-<date>/ (newest seen 06 December 2026); each post shows the newsletter as one PNG image. Print the newest dated post."
         ],
         "do_not": [
           "Do not pin a dated filename.",
@@ -6673,7 +6673,7 @@
         ],
         "recorded_date": "2026-12-14"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "html",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
