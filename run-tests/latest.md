@@ -1,10 +1,10 @@
-# Run tests — run 49349896987
+# Run tests — run 49351020224
 
-- Title: Referees: five checks decide when a change is done
-- Event: pull_request · branch claude/referees · commit 86b8ace2
-- Started: 2026-12-14T17:36:57Z · updated: 2026-12-14T17:41:58Z
+- Title: Merge pull request #739: five referees decide when a change is done
+- Event: push · branch main · commit abea475b
+- Started: 2026-12-14T17:42:22Z · updated: 2026-12-14T17:47:25Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49349896987
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49351020224
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49349896987) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49351020224) for details.
