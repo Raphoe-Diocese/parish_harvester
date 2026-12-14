@@ -932,6 +932,11 @@ def _status_diocese_folder(row: dict) -> str:
                 slug.replace("-", "_"))
 
 
+def bulletin_withheld(page_html: str) -> bool:
+    """A generated no-bulletin page overrides stale success metadata."""
+    return bool(re.search(r"""<[^>]+\sdata-no-bulletin\s*=\s*["']1["']""", page_html, re.I))
+
+
 def _scoped_ocr_pages(site: Path, parishes: dict) -> dict[str, Path]:
     """Never take another diocese's OCR just because its filename matches."""
     by_key: dict[str, list[Path]] = {}
@@ -1858,6 +1863,8 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             continue
         ocr_page = pages[key]
         page_html = ocr_page.read_text(encoding="utf-8", errors="replace")
+        if bulletin_withheld(page_html):
+            continue
         folder = ocr_page.parent.name
         diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
         name = html.unescape(row.get("display_name") or key)
@@ -2965,6 +2972,8 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
         week = str(row.get("last_pdf_week") or row.get("bulletin_date") or "")
         base_year = int(week[:4]) if re.match(r"\d{4}-", week) else today.year
         page_html = pages[key].read_text(encoding="utf-8", errors="replace") if key in pages else ""
+        if bulletin_withheld(page_html):
+            continue
         unfinished: list = []
         items = complete_event_items(event_items(page_html, today, base_year), page_html, unfinished)
         name = html.unescape(row.get("display_name") or key)

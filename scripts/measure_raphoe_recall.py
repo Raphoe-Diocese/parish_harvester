@@ -5,6 +5,7 @@ Used by tests/test_raphoe_recall_2026_12_07.py and by hand:
 """
 from __future__ import annotations
 
+import html
 import importlib.util
 import json
 import re
@@ -42,15 +43,16 @@ def _times(text: str) -> set[tuple[int, int, str]]:
 def measure(verbose: bool = False) -> dict:
     enrich = _enrich()
     truth = json.loads(TRUTH.read_text(encoding="utf-8"))["parishes"]
-    status = json.loads((REPO / "parishes" / "parish_status.json").read_text(encoding="utf-8"))["parishes"]
+    # Same edition as the hand-read key. Plain paragraphs from 8210536e,
+    # extracted with _paragraphs(fix=False), before time corrections.
+    source = json.loads(TRUTH.with_name("raphoe_paragraphs_2026_12_06.json").read_text(encoding="utf-8"))
+    if source.keys() != truth.keys():
+        raise ValueError("Raphoe reference pages and answer key cover different parishes")
     res = {"ev_found": 0, "ev_total": 0, "xm_found": 0, "xm_total": 0, "junk": [], "missed": [], "per": {},
            "xmas_parishes_missing": [], "xmas_page_parishes": 0}
     for key, t in truth.items():
-        page = (REPO / "docs" / "parishes" / "raphoe" / f"{key}-ocr.html").read_text(encoding="utf-8")
-        row = status.get(key, {})
-        week = str(row.get("last_pdf_week") or row.get("bulletin_date") or "")
-        base_year = int(week[:4]) if re.match(r"\d{4}-", week) else TODAY.year
-        got = enrich.event_items(page, TODAY, base_year)
+        page = "".join(f"<p>{html.escape(line)}</p>" for line in source[key])
+        got = enrich.event_items(page, TODAY, TODAY.year)
         used: set[int] = set()
         ef = 0
         for ev in t["events"]:

@@ -375,6 +375,17 @@ def verdict_for_guard(first_page: str, full_text: str, terms, others) -> tuple[s
     if ev["own_anywhere"]:
         return "ok", ev
     if ev["other_in_masthead"]:
+        # Church title and town can be separated by the schedule. A
+        # neighbour in that schedule is inconclusive, never positive proof.
+        heading = normalize(first_page.strip().splitlines()[0])
+        page = normalize(first_page)
+        for name in terms["name"]:
+            parts = name.split()
+            if (len(parts) == 3 and parts[0] == "st"
+                    and heading == "church of " + " ".join(parts[:2])
+                    and is_distinctive(parts[2]) and _word_hit(page, parts[2])
+                    and not _word_hit(heading, ev["other_in_masthead"]["term"])):
+                return "warn", {**ev, "why": "church title and town printed separately"}
         return "refuse", ev
     return "warn", ev
 

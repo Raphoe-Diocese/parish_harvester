@@ -1,4 +1,4 @@
-"""Step 4 batch 1: missed-week recipes are active again (16 after 12/12/2026)."""
+"""Step 4 batch 1: preserve the eight source holds reviewed on 13/12/2026."""
 from __future__ import annotations
 
 import json
@@ -27,11 +27,15 @@ KEYS = [
 ]
 
 
+HELD = {"bessbrook", "coagh", "dromintee", "drumcree", "dundalkstpatricks",
+        "eglish", "keadyderrynooseandmadden", "lordship"}
+
+
 class UnskipMissedWeekBatch1Tests(unittest.TestCase):
-    def test_batch_is_active_and_runnable(self) -> None:
-        root = Path("parishes/recipes")
+    def test_batch_and_reviewed_holds(self) -> None:
+        root = Path("parishes/recipes/armagh")
         by_key: dict[str, Path] = {}
-        for path in root.glob("*/*.json"):
+        for path in root.glob("*.json"):
             data = json.loads(path.read_text(encoding="utf-8-sig"))
             key = str(data.get("parish_key") or path.stem)
             if key in KEYS:
@@ -39,6 +43,12 @@ class UnskipMissedWeekBatch1Tests(unittest.TestCase):
         self.assertEqual(sorted(by_key), sorted(KEYS))
         for key, path in by_key.items():
             data = json.loads(path.read_text(encoding="utf-8-sig"))
+            if key in HELD:
+                self.assertTrue(data.get("skip"), key)
+                self.assertEqual(data.get("status"), "inactive", key)
+                self.assertTrue(_recipe_is_inactive(data), key)
+                self.assertTrue(data.get("reason"), key)
+                continue
             self.assertFalse(data.get("skip"), key)
             self.assertEqual(data.get("status"), "active", key)
             self.assertFalse(_recipe_is_inactive(data), key)

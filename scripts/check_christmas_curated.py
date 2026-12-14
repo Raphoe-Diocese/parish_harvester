@@ -271,6 +271,10 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                     or ((row_folder := es._status_diocese_folder(row)) and row_folder != folder)
                     or not (site / "parishes" / folder / f"{key}-ocr.html").is_file()):
                 continue  # not selected by the production Christmas renderer
+            page = site / "parishes" / folder / f"{key}-ocr.html"
+            if es.bulletin_withheld(page.read_text(encoding="utf-8", errors="replace")):
+                warns.append(f"{w}: no bulletin on the reader, Christmas entries withheld")
+                continue
             if es._curated_issue_problem(p, row, today, es.christmas_year(today)):
                 # An earlier checked issue carried over beside a newer newsletter: the renderer shows it
                 # labelled with its issue, so check it against THAT issue's text, not the new one.

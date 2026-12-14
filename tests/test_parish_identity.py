@@ -104,3 +104,14 @@ def test_stitch_keeps_old_newsletter_out_of_collated_pdf_even_if_schedule_mentio
     assert stubs == []
     assert report["stale_rejected"][0]["parish"] == "ardara"
     assert report["stale_rejected"][0]["bulletin_date_uk"] == "29/11/2026"
+
+
+def test_split_church_heading_needs_town_and_still_requires_review():
+    others = {"antrim": {"antrim"}}
+    terms = _terms("st macnissi randalstown")
+    page = "Church of St. MacNissi\nPenitential Service for Advent at St Joseph’s Antrim"
+    assert pid.verdict_for_guard(page, page, terms, others)[0] == "refuse"
+    page += "\nTuesday 15th Randalstown 7.00pm"
+    assert pid.verdict_for_guard(page, page, terms, others)[0] == "warn"
+    wrong = "Antrim Parish Newsletter\n" + page
+    assert pid.verdict_for_guard(wrong, wrong, terms, others)[0] == "refuse"
