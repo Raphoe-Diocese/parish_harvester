@@ -410,6 +410,7 @@ jobs:
       # Covers verified cross-diocese copies too; keep the canonical parish untouched.
       - name: Withhold verified wrong-parish copies
         run: |
+          python3 -m pip install --quiet --target /tmp/parishpress-pdf "pymupdf>=1.24,<2"
           PYTHONPATH=/tmp/parishpress-pdf python3 scripts/withhold_misfiled_kerry.py _site parishes/parish_status.json /tmp/parishpress-public-status.json
 
       - name: Plain wording on published pages
@@ -442,7 +443,6 @@ jobs:
       # search-friendly titles/descriptions/share previews, Share button.
       - name: Validate the Christmas sources selected for publication
         run: |
-          python3 -m pip install --quiet --target /tmp/parishpress-pdf "pymupdf>=1.24,<2"
           PYTHONPATH=/tmp/parishpress-pdf python3 -m scripts.publication_guard _site /tmp/parishpress-public-status.json
           PYTHONPATH=/tmp/parishpress-pdf python3 scripts/check_christmas_curated.py --site _site --public-status /tmp/parishpress-public-status.json
 

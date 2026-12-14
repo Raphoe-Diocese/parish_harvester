@@ -5,6 +5,7 @@ harvester: GitHub Pages can rebuild from a previously generated artifact.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 from datetime import date
 import json
@@ -230,6 +231,47 @@ EARLY_INCIDENTS = (
 )
 
 
+
+# Only the exact public files reviewed on 14/12. The harvest receipt can
+# describe a different format (HTML, JPEG or the unstamped original).
+REVIEWED = (
+    Incident("derry", {"stmarysparishcreggan": "St Mary's Parish Creggan"},
+             "b8b1470b5f33a1dbe3cf8a03e9b2eb2500bcd1e901d1a792cb62758ebc15a719",
+             lambda _: False, {"stmarysparishcreggan": "https://www.stmarysparishcreggan.com/bulletins"},
+             kind="reviewed", issue="2026-12-13"),
+    Incident("dublin", {"cityquay": "City Quay"},
+             "68d5c7865ad4b10d89acedded9bcf6f156f4f0761b01e52618dc7316c16ef608",
+             lambda _: False, {"cityquay": "https://cityquayparish.com/newsletter/newsletter-3rd-sunday-of-advent"},
+             kind="reviewed", issue="2026-12-13"),
+    Incident("meath", {"killina": "Killina"},
+             "43acf02bac22ec4cffa143ff1a28adbac69a238f71d4cd66d7486d7b523f96aa",
+             lambda _: False, {"killina": "https://rahanparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
+    Incident("ossory", {"durrow": "Durrow"},
+             "762834521d03e6bc03b6b5c4b85f757c657d8fa320f552a7c8025c770b5075b2",
+             lambda _: False, {"durrow": "https://www.durrow.ie/category/newsletter/"},
+             kind="reviewed", issue="2026-12-13"),
+    Incident("down_and_connor", {"stmacnissirandalstown": "St MacNissi Randalstown"},
+             "2900665f8e73bd3fd55d7f30e7daf37f964de3370278853d7cde7c19371c72f9",
+             lambda _: False, {"stmacnissirandalstown": "https://www.stmacnissirandalstown.com/"},
+             kind="previous", issue="2026-12-13"),
+)
+
+
+def _same_pages(single: Path, combined: Path, pages: range) -> bool:
+    """Compare every rendered page because stitching changes the PDF bytes."""
+    import fitz
+
+    with fitz.open(single) as source, fitz.open(combined) as book:
+        if len(source) != len(pages) or not pages or pages.start < 1 or pages.stop - 1 > len(book):
+            return False
+        for index, number in enumerate(pages):
+            left, right = source[index], book[number - 1]
+            if left.rect != right.rect or left.get_pixmap().digest != right.get_pixmap().digest:
+                return False
+        return True
+
+
 def strip_ocr(text: str, names: set[str], page_map: dict[int, int],
               without_pdf: set[str] = frozenset(),
               identifies: Callable[[str], bool] = milltown_copy) -> tuple[str, set[str]]:
@@ -276,6 +318,11 @@ def clean_pdf(folder: Path, incident: Incident = KERRY_MILLTOWN, rows: dict | No
         pages = range(row["start_page"], row["end_page"] + 1)
         if incident.kind == "early_gortahork":
             if gortahork_early_issue.matches_pages([reader.pages[i - 1] for i in pages]):
+                candidates[key] = set(pages)
+            continue
+        if incident.kind in {"reviewed", "previous"}:
+            single = folder.parent / "parishes" / incident.diocese / f"{key}.pdf"
+            if _same_pages(single, pdf, pages):
                 candidates[key] = set(pages)
             continue
         first = reader.pages[row["start_page"] - 1].extract_text() or ""
@@ -325,6 +372,13 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
     layout = json.loads(map_path.read_text(encoding="utf-8")) if map_path.is_file() else {}
     if incident.kind == "early_gortahork" and layout.get("date", status.get("target_date")) != ISSUE:
         return set()
+    reviewed = incident.kind in {"reviewed", "previous"}
+    if reviewed:
+        key, = incident.names
+        single = site / "parishes" / incident.diocese / f"{key}.pdf"
+        if (status.get("target_date") != incident.issue or not single.is_file()
+                or hashlib.sha256(single.read_bytes()).hexdigest() != incident.digest):
+            return set()
     old_layout = layout.get("parishes") or {}
     page_map, dropped = clean_pdf(site / "mega_pdf", incident, rows)
     slug = public_diocese_slug(incident.diocese)
@@ -340,6 +394,18 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
             if folder.is_dir():
                 gortahork_early_issue.withhold_reader(folder, row)
             continue
+        if incident.kind == "previous":
+            printed = date(2026, 12, 6)
+            _keep_with_banner(folder, key, row, printed)
+            for view in ("ocr", "pdf"):
+                path = folder / f"{key}-{view}.html"
+                if path.is_file():
+                    title = '<span class="title-line">'
+                    label = f"Older issue {printed:%d/%m/%Y} — "
+                    body = path.read_text(encoding="utf-8")
+                    if title + label not in body and 'class="stale-note"' not in body:
+                        path.write_text(body.replace(title, title + label, 1), encoding="utf-8")
+            continue
         if incident.kind == "old":
             if key in dropped:
                 _keep_with_banner(folder, key, row, OLD_DATES.get((incident.diocese, key)))
@@ -348,7 +414,7 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
         viewer = folder / f"{key}.html"
         pdf = folder / f"{key}.pdf"
         readers = [p for p in (ocr, viewer) if p.is_file()]
-        old_status = row.get("last_pdf_sha256") == incident.digest
+        old_status = reviewed or row.get("last_pdf_sha256") == incident.digest
         stale_body = any(incident.identifies(p.read_text(encoding="utf-8")) for p in readers)
         if incident.kind == "stamullen_web" and viewer.is_file() and not incident.identifies(
             viewer.read_text(encoding="utf-8")
@@ -382,6 +448,7 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
         held.add(key)
         if row:
             message = {
+                "reviewed": "Reviewed file contained no usable weekly bulletin",
                 "junk": "Non-newsletter image withheld",
                 "stamullen_web": "Diocesan directory capture withheld; original web newsletter linked",
             }.get(incident.kind, "Wrong parish bulletin withheld")
@@ -428,6 +495,8 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
         if dropped:
             # Previously cached combined downloads used the same issue date.
             source_check = "3" if incident.kind == "early_gortahork" else "2"
+            if reviewed:
+                source_check = "4"
             cleaned = re.sub(
                 rf'({re.escape(incident.diocese)}_mega_bulletin\.pdf\?[^"\s#]+)(?=["#])',
                 lambda m: re.sub(r"&(?:amp;)?source-check=\d+", "", m[1]) + f"&amp;source-check={source_check}",
@@ -456,7 +525,7 @@ def _keep_with_banner(folder: Path, key: str, row: dict, printed: date | None = 
 
 def apply(site: Path, status: dict) -> set[str]:
     held = set()
-    for incident in INCIDENTS + OLD_INCIDENTS + EARLY_INCIDENTS:
+    for incident in INCIDENTS + OLD_INCIDENTS + EARLY_INCIDENTS + REVIEWED:
         held |= apply_incident(site, status, incident)
     return held
 
