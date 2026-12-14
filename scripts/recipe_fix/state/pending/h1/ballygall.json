@@ -1,0 +1,43 @@
+{
+  "version": 3,
+  "parish_key": "ballygall",
+  "display_name": "Ballygall",
+  "diocese": "dublin",
+  "recorded_date": "2026-12-14",
+  "start_url": "https://ballygallparish.ie/index.php/2026-newsletters/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "link_only",
+  "status": "active",
+  "skip": false,
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://ballygallparish.ie/index.php/2026-newsletters/"
+    }
+  ],
+  "href_patterns": [
+    "newsletter-for-"
+  ],
+  "href_skip_patterns": [
+    "finance",
+    "gdpr",
+    "privacy",
+    "roster"
+  ],
+  "max_bulletin_pages": 16,
+  "parish_scoped_only": true,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "14/12/2026: /index.php/2026-newsletters/ lists weekly PDFs /wp-content/uploads/2026/12/Newsletter-for-December-13th.pdf (newest, printed 3rd Sunday in Advent 12th/13th December 2026). JANUARY 2027: the page will be /2027-newsletters/ - update start_url."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook.",
+    "Do not use the undated St-Mobhi review file."
+  ]
+}

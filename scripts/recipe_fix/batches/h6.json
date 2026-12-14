@@ -1,0 +1,282 @@
+[
+ {
+  "folder": "armagh",
+  "key": "ardboe",
+  "display_name": "Ardboe",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/armagh/ardboe.json",
+  "original_copy": "/home/claude/job1/originals/armagh__ardboe.json",
+  "start_url": "https://ardboeparish.com/",
+  "site_type": "canva_site_bulletin_image",
+  "skip": null,
+  "old_reason": "",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "recipe replay failed",
+   "bulletin_date_uk": null,
+   "url": "https://ardboeparish.com/",
+   "error": "Recipe replay failed: Recipe image_stack found 0 bulletin image(s) but expected 1",
+   "last_tested_at": "2026-12-07T02:49:01+00:00"
+  },
+  "note": "Moved to ardboeparish.com (a Canva site): the newsletter is the biggest portrait picture with a hashed name that changes weekly. No existing recipe type picks that reliably; if no other source (PDF, Drive, MCN) exists, treat as C and leave unchanged, saying why."
+ },
+ {
+  "folder": "armagh",
+  "key": "kilmore",
+  "display_name": "Kilmore",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/armagh/kilmore.json",
+  "original_copy": "/home/claude/job1/originals/armagh__kilmore.json",
+  "start_url": "http://www.parishofkilmore.com",
+  "site_type": "link_only",
+  "skip": false,
+  "old_reason": "Website found (http://www.parishofkilmore.com) but no this-week PDF proved on 29/09/2026 kitchen-sink \u2014 link only until bulletin URL proved.",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "wrong file scraped",
+   "bulletin_date_uk": null,
+   "url": "http://www.parishofkilmore.com",
+   "error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://www.armagharchdiocese.org/parishes/parish-details/?parishID=43",
+   "last_tested_at": "2026-12-07T02:49:01+00:00"
+  },
+  "note": ""
+ },
+ {
+  "folder": "armagh",
+  "key": "middletown",
+  "display_name": "Middletown (Tynan)",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/armagh/middletown.json",
+  "original_copy": "/home/claude/job1/originals/armagh__middletown.json",
+  "start_url": "http://www.tynanmiddletownparish.com",
+  "site_type": "link_only",
+  "skip": false,
+  "old_reason": "Website found (http://www.tynanmiddletownparish.com) but no this-week PDF proved on 29/09/2026 kitchen-sink \u2014 link only until bulletin URL proved.",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "wrong file scraped",
+   "bulletin_date_uk": null,
+   "url": "http://www.tynanmiddletownparish.com",
+   "error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://www.armagharchdiocese.org/parishes/parish-details/?parishID=53",
+   "last_tested_at": "2026-12-07T02:49:01+00:00"
+  },
+  "note": ""
+ },
+ {
+  "folder": "armagh",
+  "key": "pomeroy",
+  "display_name": "Pomeroy (Cabh\u00e1n a'Chaorthainn)",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/armagh/pomeroy.json",
+  "original_copy": "/home/claude/job1/originals/armagh__pomeroy.json",
+  "start_url": "http://www.pomeroyparish.com",
+  "site_type": "link_only",
+  "skip": false,
+  "old_reason": "Website found (http://www.pomeroyparish.com) but no this-week PDF proved on 29/09/2026 kitchen-sink \u2014 link only until bulletin URL proved.",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "wrong file scraped",
+   "bulletin_date_uk": null,
+   "url": "http://www.pomeroyparish.com",
+   "error": "Downloaded admin/non-bulletin document \u2014 not a weekly bulletin: https://www.armagharchdiocese.org/parishes/parish-details/?parishID=60",
+   "last_tested_at": "2026-12-07T02:49:01+00:00"
+  },
+  "note": ""
+ },
+ {
+  "folder": "clogher",
+  "key": "clones",
+  "display_name": "Clones",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/clogher/clones.json",
+  "original_copy": "/home/claude/job1/originals/clogher__clones.json",
+  "start_url": "https://www.clonesparish.com/",
+  "site_type": "http_scrape_newest_pdf",
+  "skip": null,
+  "old_reason": "",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "timeout",
+   "bulletin_date_uk": "13/12/2026",
+   "url": "https://www.clonesparish.com/uploads/downloads/Sunday 13th December 2026.pdf",
+   "error": "Total timeout exceeded",
+   "last_tested_at": "2026-12-13T22:28:14+00:00"
+  },
+  "note": "Recipe already finds \"Sunday 13th December 2026.pdf\" but the download timed out (\"Total timeout exceeded\"). Likely fix: raise timeout_ms / total_timeout_s (e.g. 90000 / 300). Do not touch any Christmas data (separate job)."
+ },
+ {
+  "folder": "down_and_connor",
+  "key": "stmacnissirandalstown",
+  "display_name": "St MacNissi Randalstown",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/down_and_connor/stmacnissirandalstown.json",
+  "original_copy": "/home/claude/job1/originals/down_and_connor__stmacnissirandalstown.json",
+  "start_url": "https://www.stmacnissirandalstown.com/bulletin",
+  "site_type": "http_scrape_newest_pdf",
+  "skip": null,
+  "old_reason": "",
+  "status_13_12": {
+   "outcome": "ok",
+   "category": "ok",
+   "bulletin_date_uk": "06/12/2026",
+   "url": "https://www.stmacnissirandalstown.com/_files/ugd/60a4f5_9c99dd4f17e04bb8997f83178b6d844d.pdf?bulletin_date=2026-12-06",
+   "error": null,
+   "last_tested_at": "2026-12-13T22:40:32+00:00"
+  },
+  "note": "Status says ok but with a 06/12 issue (Wix _files/ugd PDF). Find whether a 13/12 issue exists and whether the recipe picks the newest. Do not trust the ?bulletin_date= stamp on the URL."
+ },
+ {
+  "folder": "down_and_connor",
+  "key": "stmarysonthehill",
+  "display_name": "St Mary's on the Hill",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/down_and_connor/stmarysonthehill.json",
+  "original_copy": "/home/claude/job1/originals/down_and_connor__stmarysonthehill.json",
+  "start_url": "https://www.stmarysonthehill.online/",
+  "site_type": "http_wrapper_title_pdf",
+  "skip": null,
+  "old_reason": "",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "other",
+   "bulletin_date_uk": null,
+   "url": "https://www.stmarysonthehill.online/",
+   "error": "Too many pages: 5 pages (max 4)",
+   "last_tested_at": "2026-12-13T22:40:32+00:00"
+  },
+  "note": ""
+ },
+ {
+  "folder": "down_and_connor",
+  "key": "stmarysportglenone",
+  "display_name": "Port Glenone (St Mary's Portglenone)",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/down_and_connor/stmarysportglenone.json",
+  "original_copy": "/home/claude/job1/originals/down_and_connor__stmarysportglenone.json",
+  "start_url": "https://stmarysportglenone.org/?page_id=98",
+  "site_type": "joomla_dropfiles",
+  "skip": null,
+  "old_reason": "",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "recipe replay failed",
+   "bulletin_date_uk": null,
+   "url": "https://stmarysportglenone.org/?page_id=98",
+   "error": "Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"; headful fallback: Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"",
+   "last_tested_at": "2026-12-13T22:40:32+00:00"
+  },
+  "note": ""
+ },
+ {
+  "folder": "dromore",
+  "key": "magheradroll",
+  "display_name": "Magheradroll (Ballynahinch)",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/dromore/magheradroll.json",
+  "original_copy": "/home/claude/job1/originals/dromore__magheradroll.json",
+  "start_url": "https://magheradrollparish.wordpress.com",
+  "site_type": "link_only",
+  "skip": true,
+  "old_reason": "No this-week (27/09/2026) bulletin file proved yet on 02/10/2026 \u2014 official table / kitchen-sink still open. Do not invent Facebook PDFs.",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "other",
+   "bulletin_date_uk": null,
+   "url": "https://magheradrollparish.wordpress.com",
+   "error": "Parish website checked this Sunday: no file dated this week found",
+   "last_tested_at": "2026-12-09T19:44:13+00:00"
+  },
+  "note": ""
+ },
+ {
+  "folder": "kilmore",
+  "key": "dromahair",
+  "display_name": "Dromahair",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/kilmore/dromahair.json",
+  "original_copy": "/home/claude/job1/originals/kilmore__dromahair.json",
+  "start_url": "https://www.churchtv.ie/dromahair/",
+  "site_type": "archive_pdf_with_printed_date",
+  "skip": false,
+  "old_reason": "",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "other",
+   "bulletin_date_uk": null,
+   "url": "http://drumlease-killargue.com/index.htm",
+   "error": "No current bulletin from the verified parish archive",
+   "last_tested_at": "2026-12-09T21:07:42+00:00"
+  },
+  "note": ""
+ },
+ {
+  "folder": "kilmore",
+  "key": "kinawley",
+  "display_name": "Kinawley (Swanlinbar)",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/kilmore/kinawley.json",
+  "original_copy": "/home/claude/job1/originals/kilmore__kinawley.json",
+  "start_url": "http://www.kinawleykillesherparish.com",
+  "site_type": "link_only",
+  "skip": true,
+  "old_reason": "No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "other",
+   "bulletin_date_uk": null,
+   "url": "http://www.kinawleykillesherparish.com",
+   "error": "Parish website checked this Sunday: no file dated this week found",
+   "last_tested_at": "2026-12-09T21:07:42+00:00"
+  },
+  "note": ""
+ },
+ {
+  "folder": "kilmore",
+  "key": "urney",
+  "display_name": "Urney and Annagelliff (Cavan)",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/kilmore/urney.json",
+  "original_copy": "/home/claude/job1/originals/kilmore__urney.json",
+  "start_url": "https://www.cavantownparish.com/",
+  "site_type": "link_only",
+  "skip": true,
+  "old_reason": "No this-week bulletin file proved yet on 02/10/2026. Do not invent a Facebook PDF.",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "other",
+   "bulletin_date_uk": null,
+   "url": "https://www.cavantownparish.com/",
+   "error": "Parish website checked this Sunday: no file dated this week found",
+   "last_tested_at": "2026-12-09T21:07:42+00:00"
+  },
+  "note": ""
+ },
+ {
+  "folder": "meath",
+  "key": "delvin",
+  "display_name": "Delvin",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/meath/delvin.json",
+  "original_copy": "/home/claude/job1/originals/meath__delvin.json",
+  "start_url": "http://www.delvinparish.ie/",
+  "site_type": "link_only",
+  "skip": true,
+  "old_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "other",
+   "bulletin_date_uk": null,
+   "url": "http://www.delvinparish.ie/",
+   "error": "Parish website checked this Sunday: no file dated this week found",
+   "last_tested_at": "2026-12-13T23:52:59+00:00"
+  },
+  "note": ""
+ },
+ {
+  "folder": "meath",
+  "key": "kilmessan",
+  "display_name": "Kilmessan-Dunsany",
+  "recipe_file": "/home/claude/parish_harvester/parishes/recipes/meath/kilmessan.json",
+  "original_copy": "/home/claude/job1/originals/meath__kilmessan.json",
+  "start_url": "https://www.kilmessanparish.ie/",
+  "site_type": "link_only",
+  "skip": true,
+  "old_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF.",
+  "status_13_12": {
+   "outcome": "failed",
+   "category": "other",
+   "bulletin_date_uk": null,
+   "url": "https://www.kilmessanparish.ie/",
+   "error": "Parish website checked this Sunday: no file dated this week found",
+   "last_tested_at": "2026-12-13T23:52:59+00:00"
+  },
+  "note": ""
+ }
+]

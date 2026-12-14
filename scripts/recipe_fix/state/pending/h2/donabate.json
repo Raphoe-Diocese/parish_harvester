@@ -1,0 +1,41 @@
+{
+  "parish_key": "donabate",
+  "display_name": "Donabate",
+  "diocese": "dublin",
+  "recorded_date": "2026-12-14",
+  "start_url": "http://www.donabateparish.ie/news/share-newsletter-2025",
+  "steps": [
+    {
+      "action": "goto",
+      "url": "http://www.donabateparish.ie/news/share-newsletter-2025"
+    }
+  ],
+  "version": 2,
+  "status": "active",
+  "skip": false,
+  "parish_scoped_only": true,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "14/12/2026: page /news/share-newsletter-2025 carries 'This week's newsletter' with a 'Read newsletter' link to /media/<uuid>; newest seen 29/11/2026. Do not pin the media id."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook."
+  ],
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "pdf_download_list",
+  "href_patterns": [
+    "/media/"
+  ],
+  "href_skip_patterns": [
+    "safeguarding",
+    "baptism",
+    "funeral"
+  ],
+  "max_bulletin_pages": 16
+}

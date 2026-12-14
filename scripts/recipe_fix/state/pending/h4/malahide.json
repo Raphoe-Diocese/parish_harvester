@@ -1,0 +1,43 @@
+{
+  "parish_key": "malahide",
+  "display_name": "Malahide",
+  "diocese": "dublin",
+  "recorded_date": "2026-12-14",
+  "start_url": "https://www.malahideparish.ie/newsletters/",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "link_only",
+  "status": "active",
+  "skip": false,
+  "parish_scoped_only": false,
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://www.malahideparish.ie/newsletters/"
+    }
+  ],
+  "version": 2,
+  "href_patterns": [
+    "newsletters/",
+    "_webedit/uploaded-files"
+  ],
+  "href_skip_patterns": [
+    "safeguarding",
+    "policy",
+    "baptism",
+    "funeral"
+  ],
+  "max_bulletin_pages": 16,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "14/12/2026: /newsletters/ lists weekly PDFs under /_webedit/uploaded-files/All Files/Newsletters/<Month>/Newsletter 13th December 2026 - v2.pdf (spaces in name). Listing is not strictly in date order; newest seen 13/12/2026. Do not pin a dated filename."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+ "parish_key": "rivermount",
+ "display_name": "Rivermount",
+ "diocese": "dublin",
+ "recorded_date": "2026-12-14",
+ "start_url": "https://greaterfinglasparish.ie/newsletters/",
+ "site_type": "http_scrape_newest_pdf",
+ "status": "active",
+ "skip": false,
+ "steps": [
+  {
+   "action": "goto",
+   "url": "https://greaterfinglasparish.ie/newsletters/"
+  }
+ ],
+ "version": 2,
+ "parish_scoped_only": true,
+ "timeout_ms": 45000,
+ "total_timeout_s": 180,
+ "bulletin_layout": {
+  "strategy": "newest_dated",
+  "position": "top"
+ },
+ "operator_notes": [
+  "14/12/2026: Greater Finglas Parish (includes Rivermount) lists one file, /newsletters/weekly.pdf?t=..., overwritten each week. Printed header 'Vol.3 December 13th 2026, 3rd Sunday Advent'. The ?t= value changes; match on weekly.pdf."
+ ],
+ "do_not": [
+  "Do not pin the ?t= stamp.",
+  "Do not harvest Facebook."
+ ],
+ "href_patterns": [
+  "newsletters/weekly.pdf"
+ ],
+ "href_skip_patterns": [
+  "forms/",
+  "readings"
+ ],
+ "max_bulletin_pages": 16
+}

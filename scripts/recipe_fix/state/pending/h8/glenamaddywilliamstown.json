@@ -1,0 +1,37 @@
+{
+  "parish_key": "glenamaddywilliamstown",
+  "display_name": "Glenamaddy-Williamstown",
+  "diocese": "tuam",
+  "recorded_date": "2026-12-14",
+  "start_url": "https://www.glenamaddychurch.ie/noflash/news.shtml",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "link_only",
+  "status": "active",
+  "skip": false,
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://www.glenamaddychurch.ie/noflash/news.shtml"
+    }
+  ],
+  "version": 2,
+  "parish_scoped_only": true,
+  "href_patterns": [
+    "/newsletters/2026/"
+  ],
+  "href_skip_patterns": [],
+  "max_bulletin_pages": 16,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "14/12/2026: /noflash/news.shtml lists one table per year of weekly PDFs named /newsletters/YYYY/DDMMYY.pdf (link text DD/MM/YY). The 2026 table already links dates up to 27/12/26, so the newest linked file may not exist yet; the live Sunday issue is the one dated on or just before today."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "parish_key": "haroldscross",
+  "display_name": "Harold’s Cross",
+  "diocese": "dublin",
+  "recorded_date": "2026-12-14",
+  "start_url": "https://www.hxparish.ie/parish-news",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "link_only",
+  "status": "active",
+  "skip": false,
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://www.hxparish.ie/parish-news"
+    }
+  ],
+  "version": 2,
+  "parish_scoped_only": true,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "operator_notes": [
+    "14/12/2026: /parish-news lists weekly PDFs in /images/stories/Haroldsx/Newsletters/ named NewsletterDMonthYYYY.pdf plus older 'Parish Newsletter 29th November 2026' style names; newest listed 06/12/2026 (13/12 not posted yet when checked). Newest first at top, Current Newsletter link at top."
+  ],
+  "do_not": [
+    "Do not pin a dated filename.",
+    "Do not harvest Facebook."
+  ],
+  "href_patterns": [
+    "images/stories/haroldsx/newsletters/"
+  ],
+  "href_skip_patterns": [
+    "safeguarding"
+  ],
+  "max_bulletin_pages": 16
+}

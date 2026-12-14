@@ -1,0 +1,43 @@
+{
+  "version": 5,
+  "parish_key": "lucansouth",
+  "display_name": "Lucan South",
+  "diocese": "dublin",
+  "start_url": "https://www.lucansouthparish.net/index.php/newsletters-2/",
+  "site_type": "http_scrape_newest_pdf",
+  "href_patterns": [
+    "lucan-south-notices"
+  ],
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "recorded_date": "2026-12-14",
+  "example_url": "https://www.lucansouthparish.net/wp-content/uploads/2026/12/50-Lucan-South-Notices-December-13th-2026.pdf",
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://www.lucansouthparish.net/index.php/newsletters-2/"
+    }
+  ],
+  "operator_notes": [
+    "14/12/2026: /index.php/newsletters-2/ lists weekly posts 'Parish Notices - Sunday 13th December 2026' (URL /index.php/YYYY/MM/DD/parish-notices-sunday-...); each post links the PDF /wp-content/uploads/2026/12/50-Lucan-South-Notices-December-13th-2026.pdf. Newest 13/12/2026. 13/12 run failed with the old /newsletters/ listing (mixed with Child Safeguarding newsletter post), so use newsletters-2 and lower-case pattern."
+  ],
+  "do_not": [
+    "Do not pin or predict the numbered PDF URL.",
+    "Keep the lucan-south-notices filter; the parish site also contains unrelated documents.",
+    "Do not harvest Facebook."
+  ],
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "post_slug_patterns": [
+    "parish-notices-sunday"
+  ],
+  "parish_scoped_only": true,
+  "href_skip_patterns": [
+    "safeguarding"
+  ],
+  "status": "active",
+  "skip": false,
+  "max_bulletin_pages": 16
+}

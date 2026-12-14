@@ -10,6 +10,69 @@ both read it to know what you have done.
 
 ---
 
+## START HERE — handover of 14/12/2026 (Claude; Frank ran out of credits): Job 1 part-done, Job 2 not started
+
+Frank asked for this work on Monday 14/12 morning. Job 1 was started, using Sonnet helpers; Job 2 has not been started.
+Everything for Job 1 is in **`scripts/recipe_fix/`**: `STATUS_14-12-2026.md` (one row per parish), `README.md`
+(setup + method), `BRIEF.md` (the full helper brief), the scripts in `bin/`, the helpers' raw notes in `state/`,
+and the 13/12 original recipes in `originals_13-12-2026.json` (to restore any of them exactly).
+
+### Frank's rules for this work
+Free tiers only. No emails or messages to parishes, dioceses or media without Frank's yes. Never scrape Facebook.
+Never enter passwords or approve permission screens. Show dates as DD/MM/YYYY. Keep messages to Frank short and
+plain. Be careful with his usage (he hits the 5-hour and weekly limits). Start agreed work straight away and size it
+at agent speed, not human speed.
+
+### Job 1 — fix the weekly-newsletter recipes of the 117 parishes that failed on Sunday 13/12/2026
+State at handover: A-LATE 1, A-PASS 6, A-RESTORED 3, A-TESTING 17, B 39, C 42, NO-CHANGE 8, OPEN 1. Every change was saved to `main` as its own commit
+("Recipe: <key> — A/B …", 14/12/2026). Check later commits with `git log origin/main --grep='Recipe: <key>'`.
+- **Already came in on Sunday evening (no change):** Keash, Ferbane, Howth, Kilmoremoy (Ballina).
+- **Method** (A = write a recipe that picks the newest issue; B = `"skip": true`, `"status": "inactive"`,
+  `"reason": "Checked DD/MM/YYYY: <what you found, newest issue date>"`; C = site down/blocked → leave unchanged):
+  `scripts/recipe_fix/BRIEF.md`. PASS = the parish's own newsletter, 13/12 issue or newer, date printed in the file.
+  Max 3 tests per parish, then restore the original. Test on main with `run_tests=false`
+  (4 unrelated tests are red since the 13/12 data). Never write "no this-week" / "not proved yet" in a reason.
+- **To finish Job 1:**
+  1. Check every **A-TESTING** run in the STATUS table: `scripts/recipe_fix/bin/check_run.sh <run> <key>`, then
+     PASS / fix / restore. Notes: **Haroldscross, Hartstown, Huntstown, Lucan South** — their recipes are on main
+     but their first tests ran the OLD recipe (a save mix-up), so test them from scratch. **Ballyfermot St Matthew's,
+     Ballygall, Blakestown, Brackenstown, Clontarf St Anthony's, Coolock** were re-tested about 07:21 UTC, unchecked.
+     **Malahide, Meadowbrook**: test 2 (with `parish_scoped_only` off) unchecked. **Bekan**: test 3 (prints the
+     newest post) unchecked — if it fails, restore the original. **Clones**: v3 (longer timeouts) failed because the
+     listing scrape found no PDF matching "uploads/downloads" — fix the pattern (files are
+     `/uploads/downloads/Sunday 13th December 2026.pdf`). **St Mary's Portglenone**: v2 failed with
+     ERR_HTTP2_PROTOCOL_ERROR. **Ballygall**'s start_url has 2026 in it (`/index.php/2026-newsletters/`) — add to the
+     January year-in-URL list.
+  2. Do the parishes marked **OPEN** (not checked yet).
+  3. Re-check **Merrion Road** (marked B, but its home page shows "Weekly Parish Notices" as text for 13/12/2026 —
+     consider an HTML recipe) and the **C** list (most were unreadable to WebFetch: http↔https redirect loops,
+     robots.txt unreachable, Wix pages with empty bodies, Google Drive folders). The `fetch-check` workflow
+     (`.github/fetch-check.txt`, see `docs/RUN_NOW.md`) reads sites from GitHub's runners and may get through.
+  4. Report to Frank: newsletters found, parishes marked none online, how many still fail.
+- **Two lessons from 14/12 (read before starting):** (1) WebFetch only opens a URL that came from your own
+  WebSearch or WebFetch result. A typed URL sends Frank a permission request he can't answer, then fails with
+  PROVENANCE_REQUIRED. So search first with the parish domain (`allowed_domains`), then fetch the result URLs.
+  (2) Helpers that ran several saves at once got their commits mixed up. `bin/save_recipe.sh` now takes a lock,
+  snapshots the file and checks the commit changes exactly that one recipe. Still run saves one at a time, with
+  absolute paths. `bin/reconcile.py` compares what helpers meant to save with main.
+- **Found on the way (for Job 2):** Emly's recipe is right but its 13/12 issue isn't online yet, and the status still
+  says "ok" with the 06/12 file. Randalstown and Beechwood Avenue are the same: their newest issue is 06/12.
+
+### Job 2 (this week, after Job 1) — not started
+- Put the week's checklist at the top of GAMEPLAN.md.
+- Fix the 4 red tests: `test_all_curated_files_in_repo_validate` (Clones' Christmas entry dates from 29/11) and
+  three in `tests/test_raphoe_recall_2026_12_07.py`.
+- Check Emly: it shows "ok" with its 06/12 file (see above).
+- Teach the harvester to refuse leaflets, policies, forms, photos and diocese pages. Build one date reader that
+  handles Tullylish's "%20" date and doesn't trust the `?bulletin_date=` stamp.
+- Find real newsletter links for the 11 parishes held on 13/12 (Fossa, Ballyhea, Enniskillen, Eyeries, Killarney,
+  Laragh, Kilenummery, St Colmcille's, Glenariffe, Cong, Curry) and for Loughlinstown.
+- Smaller jobs: the Raphoe page whose address is a Google Drive code (drive-1m6sogz3de); sitemap.html linking a
+  missing /search/ page; a privacy page (covering, or self-hosting, the Google fonts); the Readers.gs fixes; lazy
+  loading for the diocese PDFs; the 4 Dependabot alerts.
+
+---
+
 ## Latest update · 12/12/2026
 
 **Checked on the live site.** On the main parish reader, a source link marks the matching searchable text and, where it can be matched uniquely, the passage in the original PDF. Both highlights stay until refresh; reopening the source link restores them. This was tested through the Elphin listing, not on every parish. The [10 December change](https://github.com/Raphoe-Diocese/parish_harvester/commit/36d36cff84f5a873b92409560b35ab0640b559b9) also separates the two Castleblayney notices and restores the Stamullen choir notice with its original parish web link (not a PDF). The Elphin concert corrections and those notices were checked on the live site. [Both Raphoe Christmas views](https://www.parishpress.ie/christmas/raphoe/) were rechecked for Kerrykeel at 9:30am Christmas Day and Donegal Town at 9pm Christmas Eve; both were present. The [national contact directory](https://www.parishpress.ie/directory/) was corrected for Al‑Anon, ALONE and Tusla, with exact contact matching, official links and a [regression test](https://github.com/Raphoe-Diocese/parish_harvester/commit/a5c28038e1c815879b882b4eb9087d368ab747e4). See the [live verification](https://github.com/Raphoe-Diocese/parish_harvester/commit/09d38dcfa30370ef46c37a6cc17a7b95474a9ffb).
@@ -419,6 +482,11 @@ workflows, leaving sign-ins and approvals to Frank.
 ---
 
 ## What's happening — keep this log going
+
+### 14/12/2026 (morning) — Job 1 recipe fixes part-done; handover (Frank approved, Frank out of credits)
+- Claude worked the 117 parishes that failed on 13/12 with Sonnet helpers: each parish saved to main as its own
+  "Recipe: <key> — A/B …" commit; A recipes test-harvested on main. State, method and scripts: `scripts/recipe_fix/`.
+  What's left is in the START HERE section at the top of this file.
 
 ### 13/12/2026 (evening) — After the harvest (Frank approved)
 - **Meath not checked:** its diocese job failed at "Install Playwright browsers", so all 61 Meath parishes were `no_evidence` (27 had a newsletter on 06/12). Fixes: `harvest.yml` now tries the Playwright install three times; `scripts/late_pickup_dioceses.py` now re-harvests every `no_evidence` parish in the Sunday late pickup. Meath re-harvested by hand the same evening.
