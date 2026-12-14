@@ -9,7 +9,7 @@ KEYS = ["ballyhale", "thomastown", "mooncoin"]
 OLDREV = "d68f35b"
 
 def load_old(k):
-    return json.loads(subprocess.check_output(["git", "show", f"{OLDREV}:parishes/recipes/ossory/{k}.json"]))
+    return json.loads(Path(f"scripts/probe_old/{k}.json").read_text())
 
 def load_new(k):
     return json.loads(Path(f"parishes/recipes/ossory/{k}.json").read_text())
