@@ -1,10 +1,10 @@
-# Run tests — run 49234271605
+# Run tests — run 49234490525
 
-- Title: Recipe: meadowbrook — A, retry without scoped-only so fallback can re…
-- Event: push · branch main · commit 66b410a8
-- Started: 2026-12-14T07:19:50Z · updated: 2026-12-14T07:21:08Z
+- Title: Recipe: donabate — restored original after failed test (Frank 14/12/2…
+- Event: push · branch main · commit 9415c451
+- Started: 2026-12-14T07:21:21Z · updated: 2026-12-14T07:21:29Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49234271605
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49234490525
 
 ## Jobs
 
@@ -12,4 +12,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49234271605) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49234490525) for details.
