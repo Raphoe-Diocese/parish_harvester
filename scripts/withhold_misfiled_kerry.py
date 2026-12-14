@@ -56,6 +56,7 @@ class Incident:
     kind: str = "wrong"
     # The edition this incident is about; other weeks' combined PDFs are left alone.
     issue: str = ISSUE
+    printed: date | None = None
 
 
 EDENDERRY_LOGO_DIGEST = "7f6e93ab8d5bc795f4789e4ffbcaefd4fecd13ca85e14df7877c6e5268e63e2e"
@@ -251,10 +252,14 @@ REVIEWED = (
              "762834521d03e6bc03b6b5c4b85f757c657d8fa320f552a7c8025c770b5075b2",
              lambda _: False, {"durrow": "https://www.durrow.ie/category/newsletter/"},
              kind="reviewed", issue="2026-12-13"),
+    Incident("derry", {"iskaheenparish": "Iskaheen"},
+             "3c14fd07054e642bedb04e681a107597450573b1b69afd64d040339987810f69",
+             lambda _: False, {"iskaheenparish": "https://www.iskaheenparish.com/bulletin.html"},
+             kind="previous", issue="2026-12-13", printed=date(2026, 12, 6)),
     Incident("down_and_connor", {"stmacnissirandalstown": "St MacNissi Randalstown"},
              "2900665f8e73bd3fd55d7f30e7daf37f964de3370278853d7cde7c19371c72f9",
              lambda _: False, {"stmacnissirandalstown": "https://www.stmacnissirandalstown.com/"},
-             kind="previous", issue="2026-12-13"),
+             kind="previous", issue="2026-12-13", printed=date(2026, 12, 6)),
 )
 
 
@@ -395,7 +400,9 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
                 gortahork_early_issue.withhold_reader(folder, row)
             continue
         if incident.kind == "previous":
-            printed = date(2026, 12, 6)
+            printed = incident.printed
+            if printed is None:
+                raise ValueError(f"No reviewed issue date for {key}")
             _keep_with_banner(folder, key, row, printed)
             for view in ("ocr", "pdf"):
                 path = folder / f"{key}-{view}.html"
@@ -514,6 +521,9 @@ def _keep_with_banner(folder: Path, key: str, row: dict, printed: date | None = 
 
     iso = printed.isoformat() if printed else ""
     meta, note = stale_parish_caption(iso)
+    if printed and str(row.get("bulletin_date") or "") > iso:
+        # A newer source can have arrived before the standalone reader rebuild.
+        note = f"This copy is from {printed:%d/%m/%Y}. Check the parish website for the latest issue."
     for name in (f"{key}.html", f"{key}-pdf.html"):
         page = folder / name
         if page.is_file():

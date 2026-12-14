@@ -56,3 +56,21 @@ def test_reviewed_copies(tmp_path, case):
         assert reader.read_text() == viewer.read_text() and row["outcome"] == "failed"
     else:
         assert single.exists() and text.exists() and row["outcome"] == "ok"
+
+
+def test_new_source_does_not_make_an_old_reader_current(tmp_path):
+    rule = next(r for r in REVIEWED if "iskaheenparish" in r.names)
+    folder = tmp_path / "parishes" / rule.diocese
+    folder.mkdir(parents=True)
+    single = folder / "iskaheenparish.pdf"
+    make_pdf(single, ["Second Sunday of Advent"])
+    rule = replace(rule, digest=hashlib.sha256(single.read_bytes()).hexdigest())
+    reader = single.with_suffix(".html")
+    reader.write_text("<h1>Iskaheen</h1>")
+    row = {"outcome": "ok", "bulletin_date": "2026-12-13"}
+    status = {"target_date": rule.issue, "parishes": {"iskaheenparish": row}}
+    apply_incident(tmp_path, status, rule)
+    assert "This copy is from 06/12/2026" in reader.read_text()
+    assert "online yet" not in reader.read_text()
+    assert row["outcome"] == "stale"
+    assert row["bulletin_date"] == "2026-12-13"
