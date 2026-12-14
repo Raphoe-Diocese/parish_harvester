@@ -1,10 +1,10 @@
-# Run tests — run 49233550027
+# Run tests — run 49233589481
 
-- Title: Recipe: eadestown — B, no recent newsletter online (Frank 14/12/2026)
-- Event: push · branch main · commit a305a747
-- Started: 2026-12-14T07:14:38Z · updated: 2026-12-14T07:14:53Z
+- Title: Recipe: francisstreet — B, no recent newsletter online (Frank 14/12/2…
+- Event: push · branch main · commit 049f8d5c
+- Started: 2026-12-14T07:14:55Z · updated: 2026-12-14T07:15:00Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233550027
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233589481
 
 ## Jobs
 
@@ -12,4 +12,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233550027) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233589481) for details.
