@@ -5,14 +5,14 @@
     "downloaded": 498,
     "html_links": 0,
     "skipped": 424,
-    "failed": 315,
-    "stale_rejected": 98
+    "failed": 316,
+    "stale_rejected": 97
   },
   "action_counts": {
-    "ok": 571,
-    "skip": 717,
+    "ok": 566,
+    "skip": 728,
     "retrain_image": 1,
-    "investigate": 32,
+    "investigate": 26,
     "mark_inactive": 3
   },
   "parishes": [
@@ -4844,23 +4844,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/ballyfermotstmatthews.json",
       "recipe": {
-        "start_url": "https://www.stmatthewsballyfermot.com/download-category/newsletters/",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.stmatthewsballyfermot.com",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: /download-category/newsletters/ lists weekly 'Parish Notes 13th December '26' etc as /download/parish-notes-13th-december-26/ posts, newest first. Date is in the title."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -4868,8 +4863,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No current bulletin from the verified parish listing",
-      "suggested_action": "investigate",
-      "suggested_reason": "No current bulletin from the verified parish listing"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "ballyfin",
@@ -6655,25 +6650,28 @@
       "recipe_file": "parishes/recipes/tuam/bekan.json",
       "recipe": {
         "start_url": "https://bekan-parish.ie/",
-        "site_type": "http_scrape_newest_html",
-        "playbook_type": "html_text_bulletin",
+        "site_type": "wp_json_newest_media",
+        "playbook_type": "wp_json_newest_media",
         "status": "active",
         "skip": false,
         "placeholder": false,
-        "step_count": 2,
+        "step_count": 1,
         "click_count": 0,
-        "has_terminal": true,
+        "has_terminal": false,
         "operator_notes": [
-          "14/12/2026: homepage lists weekly newsletter posts https://bekan-parish.ie/YYYY/MM/DD/bekan-parish-newsletter-<date>/ (newest seen 06 December 2026); each post shows the newsletter as one PNG image. Print the newest dated post."
+          "02/12/2026: was pinned to https://bekan-parish.ie/wp-content/uploads/2026/11/bpn8nov26.png (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['bpn']; proved by single-parish test harvest or reverted.",
+          "13/11/2026 leftover FAILED: skip recipe was link_only on http://www.bekan-parish.ie and harvest saved an error page. Homepage lists Bekan Parish Newsletter 8th November 2026. Same-name .jpg is 404. The sheet is bpn8nov26.png. GET 200 image/png 507255 bytes magic PNG. Last-Modified Sun 08/11/2026 19:09:42 GMT. Freshness in_bulletin_week 08/11/2026. Pin wordpress + direct_download of the PNG. Do not open the homepage. Do not pin the 1st November PNG."
         ],
         "do_not": [
-          "Do not pin a dated filename.",
+          "Do not pin bekanparishnewsletter01nov26.png \u2014 that is 01/11.",
+          "Do not invent bpn8nov26.jpg \u2014 that path 404s.",
+          "Do not print_to_pdf the homepage. The logged-out HTML is empty of Mass text; the bulletin is the PNG.",
           "Do not harvest Facebook.",
-          "Do not print_to_pdf the homepage; the bulletin is the PNG."
+          "Do not pin a dated file again \u2014 the media library finds each week's issue."
         ],
-        "recorded_date": "2026-12-14"
+        "recorded_date": "2026-12-02"
       },
-      "bulletin_format": "html",
+      "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
@@ -7083,23 +7081,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/blakestown.json",
       "recipe": {
-        "start_url": "https://mountviewblakestownparish.ie/blog-page",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.mountviewblakestownparish.ie",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: /blog-page lists Parish Partnership (Hartstown, Huntstown/Littlepace, Mountview/Blakestown) posts; newsletter PDFs are in /admin/warehouse/documents/Partnership Newsletter/ e.g. 'Partnership Advent NewsLetter 2026 - web.pdf' (posted 28/11/2026), monthly."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -7107,8 +7100,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No current bulletin from the verified parish listing",
-      "suggested_action": "investigate",
-      "suggested_reason": "No current bulletin from the verified parish listing"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "blanchardstown",
@@ -7801,23 +7794,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/brackenstown.json",
       "recipe": {
-        "start_url": "https://www.brackenstown-parish.com/newsletter",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.brackenstown-parish.com",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: /newsletter lists Wix _files/ugd PDFs with the date as link text; newest linked is 29 November 2026 (1st Sunday of Advent, printed). 6, 13, 20 and 27 December entries exist but have no link yet. 26 April 2026 is a pptx."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -7825,8 +7813,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "brayholyredeemer",
@@ -12076,15 +12064,14 @@
         "operator_notes": [
           "Official clonesparish.ie is dead DNS. Live site is clonesparish.com.",
           "Homepage lists /uploads/downloads/Sunday <day> <Month> <year>.pdf with a raw space. HTTP-scrape encodes spaces (%20) before urllib fetch.",
-          "site_type:http_scrape_newest_pdf. Do not pin a dated filename.",
-          "14/12/2026: 13/12 harvest found Sunday 13th December 2026.pdf but hit 'Total timeout exceeded'; raised timeout_ms to 90000 and total_timeout_s to 300."
+          "site_type:http_scrape_newest_pdf. Do not pin a dated filename."
         ],
         "do_not": [
           "Do not use clonesparish.ie \u2014 that hostname does not resolve.",
           "Do not pin a dated filename.",
           "Do not download gallery photos or standing-order forms."
         ],
-        "recorded_date": "2026-12-14"
+        "recorded_date": "2026-08-22"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -12512,23 +12499,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/clontarfstanthonys.json",
       "recipe": {
-        "start_url": "https://stanthonysclontarf.ie/newsletter/",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.stanthonysclontarf.ie",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: /newsletter lists weekly issues; only the newest has a View/Download PDF link: /wp-content/uploads/2026/12/Newsletter-6th-December-2026-1.pdf (printed 6th December 2026). Older entries are thumbnails without links."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -12536,8 +12518,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "clontarfstjohns",
@@ -13485,24 +13467,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/coolock.json",
       "recipe": {
-        "start_url": "https://stbrendanscoolock.org/downloads/newsletter/",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.stbrendanscoolock.org",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: /downloads/newsletter/ lists weekly posts /download/newsletter-13th-december-2026-third-sunday-of-advent/ (newest, 13/12/2026); each post has a ?wpdmdl=<id> PDF button (Newsletter-13th-December-2026.pdf). Do not pin the id."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook.",
-          "Do not take Synod newsletters."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -13510,8 +13486,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No current bulletin from the verified parish listing",
-      "suggested_action": "investigate",
-      "suggested_reason": "No current bulletin from the verified parish listing"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "cooraclare",
@@ -14644,23 +14620,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/dalkey.json",
       "recipe": {
-        "start_url": "https://dalkeyparish.ie/parishnewsletters",
-        "site_type": "http_scrape_newest_pdf",
-        "playbook_type": "pdf_download_list",
-        "status": "active",
-        "skip": false,
+        "start_url": "https://www.dalkeyparish.ie",
+        "site_type": "link_only",
+        "playbook_type": "link_only",
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: /parishnewsletters lists weekly PDFs at files.ecatholic.com/28685/documents/YYYY/M/Parish Newsletter D Month YYYY-N.pdf (spaces in name), newest first; newest seen was 06/12/2026 (13/12 not yet posted when checked). Do not pin the filename."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -14668,8 +14639,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No current bulletin from the verified parish listing",
-      "suggested_action": "investigate",
-      "suggested_reason": "No current bulletin from the verified parish listing"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "danesfort",
@@ -21390,23 +21361,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/haroldscross.json",
       "recipe": {
-        "start_url": "https://www.hxparish.ie/parish-news",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.hxparish.ie",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: /parish-news lists weekly PDFs in /images/stories/Haroldsx/Newsletters/ named NewsletterDMonthYYYY.pdf plus older 'Parish Newsletter 29th November 2026' style names; newest listed 06/12/2026 (13/12 not posted yet when checked). Newest first at top, Current Newsletter link at top."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -21414,8 +21380,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "harringtonstreet",
@@ -21451,23 +21417,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/hartstown.json",
       "recipe": {
-        "start_url": "https://mountviewblakestownparish.ie/",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.hartstownparish.ie",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: Hartstown, Huntstown/Littlepace and Mountview/Blakestown share one Partnership newsletter (periodic, not weekly), published on mountviewblakestownparish.ie as blog posts (?permalink=advent-newsletter-2026) linking a PDF in /admin/warehouse/documents/Partnership Newsletter/. Newest: Advent 2026, printed 29 November 2026 (post dated 28/11/2026)."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -21475,8 +21436,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No current bulletin from the verified parish listing",
-      "suggested_action": "investigate",
-      "suggested_reason": "No current bulletin from the verified parish listing"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "headford",
@@ -21875,23 +21836,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/huntstown.json",
       "recipe": {
-        "start_url": "https://mountviewblakestownparish.ie/",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.huntstownparish.ie",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: Hartstown, Huntstown/Littlepace and Mountview/Blakestown share one Partnership newsletter (periodic, not weekly), published on mountviewblakestownparish.ie as blog posts (?permalink=advent-newsletter-2026) linking a PDF in /admin/warehouse/documents/Partnership Newsletter/. Newest: Advent 2026, printed 29 November 2026 (post dated 28/11/2026)."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -21899,8 +21855,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "No current bulletin from the verified parish listing",
-      "suggested_action": "investigate",
-      "suggested_reason": "No current bulletin from the verified parish listing"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "imogeelcastlemartyr",
@@ -29276,23 +29232,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/malahide.json",
       "recipe": {
-        "start_url": "https://www.malahideparish.ie/newsletters/",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.malahideparish.ie",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: /newsletters/ lists weekly PDFs under /_webedit/uploaded-files/All Files/Newsletters/<Month>/Newsletter 13th December 2026 - v2.pdf (spaces in name). Listing is not strictly in date order; newest seen 13/12/2026. Do not pin a dated filename."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -29300,8 +29251,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Recipe replay failed: HTTP-scrape listing https://www.malahideparish.ie/newsletters/ \u2014 no dated bulletin PDF matching ['newsletters/', '_webedit/uploaded-files'] (not a selector problem; parish may not have posted)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: HTTP-scrape listing https://www.malahideparish.ie/newsletters/ \u2014 no dated bulletin PDF matching ['newsletters/', '_webedit/uploaded-files'"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "malinparish",
@@ -29571,23 +29522,18 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/meadowbrook.json",
       "recipe": {
-        "start_url": "https://www.meadowbrookparish.ie/newsletters-2026.html",
-        "site_type": "http_scrape_newest_pdf",
+        "start_url": "https://www.meadowbrookparish.ie",
+        "site_type": "link_only",
         "playbook_type": "link_only",
-        "status": "active",
-        "skip": false,
+        "status": "inactive",
+        "skip": true,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [
-          "14/12/2026: /newsletters-2026.html shows weekly newsletter PNG images (Weebly /uploads/1/9/4/9/19493503/6th-dec-2026_orig.png, 29-11-26_orig.png, 22-11-26_orig.png). Newest seen 06/12/2026. Filename date formats vary. Do not pin a dated filename."
-        ],
-        "do_not": [
-          "Do not pin a dated filename.",
-          "Do not harvest Facebook."
-        ],
-        "recorded_date": "2026-12-14"
+        "operator_notes": [],
+        "do_not": [],
+        "recorded_date": "2026-10-03"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -29595,8 +29541,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "unknown",
       "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "suggested_action": "skip",
+      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
     },
     {
       "parish_key": "meathstreet",
@@ -33808,10 +33754,10 @@
       "diocese": "down_and_connor",
       "recipe_file": "parishes/recipes/down_and_connor/stmarysportglenone.json",
       "recipe": {
-        "start_url": "https://stmarysportglenone.org/",
+        "start_url": "https://stmarysportglenone.org/?page_id=98",
         "site_type": "joomla_dropfiles",
         "playbook_type": "weekly_bulletin_download",
-        "status": "active",
+        "status": "",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
@@ -33822,16 +33768,14 @@
           "Or homepage /Newsletters/NNN/ rows \u2014 newest is usually at the top (Banagher 25 Oct id 406).",
           "Click newest_dated at the top. Do not pin a June id at the bottom.",
           "If the pretty /files/\u2026 URL is hotlink-blocked, replay retries task=frontfile.download.",
-          "Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host.",
-          "14/12/2026: old start ?page_id=98 gave chrome-error. Home page https://stmarysportglenone.org/ lists the three newest weekly bulletins as /download/9/Bulletins/<id>/<Title> (ids 124-126; 126 = Second Sunday of Advent, highest id is newest). Links carry no dates; pick highest id."
+          "Do not record diocese GDPR/Privacy PDFs \u2014 only mod_downloadlink on the parish host."
         ],
         "do_not": [
           "Do not save a download URL from downandconnor.org or other diocese admin PDFs.",
           "Do not use Pick bulletin image \u2014 this is a file download site.",
-          "Do not set bulletin_position bottom when newest Newsletter is at the top.",
-          "Do not harvest Facebook."
+          "Do not set bulletin_position bottom when newest Newsletter is at the top."
         ],
-        "recorded_date": "2026-12-14"
+        "recorded_date": "2026-12-07"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "Joomla Dropfiles cloud download (.docx \u2192 PDF)",
@@ -36086,10 +36030,10 @@
         "max_retries": 3
       },
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Recipe replay failed: wp-json media at https://saintanthonys.uk/parish-bulletin/ \u2014 no dated bulletin PDF matching ['bulletin'] (listing page was not opened)",
+      "suggested_action": "investigate",
+      "suggested_reason": "Recipe replay failed: wp-json media at https://saintanthonys.uk/parish-bulletin/ \u2014 no dated bulletin PDF matching ['bulletin'] (listing page was not opened)"
     },
     {
       "parish_key": "saintmalachysparish",
