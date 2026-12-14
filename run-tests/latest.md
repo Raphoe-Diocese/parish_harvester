@@ -1,18 +1,18 @@
-# Run tests — run 49241438249
+# Run tests — run 49243950699
 
-- Title: Prepare private reader feedback for parish pages and diocesan collections
-- Event: pull_request · branch review/reader-feedback · commit d34426d0
-- Started: 2026-12-14T08:09:18Z · updated: 2026-12-14T08:12:08Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49241438249
+- Title: Repair eight Sunday checks and prevent listings from withheld newsletters
+- Event: pull_request · branch repair/sunday-checks · commit a4351e20
+- Started: 2026-12-14T08:25:16Z · updated: 2026-12-14T08:27:34Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49243950699
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49241438249) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49243950699) for details.
