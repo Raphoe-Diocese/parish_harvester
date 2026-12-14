@@ -1,10 +1,10 @@
-# Run tests — run 49337137220
+# Run tests — run 49343451845
 
-- Title: Withhold four unusable copies and label Randalstown’s older issue for 13/12
-- Event: pull_request · branch audit/live-parish-evidence · commit 1b9343ce
-- Started: 2026-12-14T16:37:19Z · updated: 2026-12-14T16:41:49Z
+- Title: Replace the 186 KB HANDOVER.md log with a one-page STATUS.md
+- Event: pull_request · branch claude/notes-slim · commit 3c540aa3
+- Started: 2026-12-14T17:06:42Z · updated: 2026-12-14T17:11:36Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49337137220
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49343451845
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49337137220) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49343451845) for details.
