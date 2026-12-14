@@ -10,10 +10,10 @@
   },
   "action_counts": {
     "ok": 552,
-    "skip": 729,
+    "skip": 728,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 39
+    "investigate": 40
   },
   "parishes": [
     {
@@ -6660,26 +6660,23 @@
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "02/12/2026: was pinned to https://bekan-parish.ie/wp-content/uploads/2026/11/bpn8nov26.png (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['bpn']; proved by single-parish test harvest or reverted.",
-          "13/11/2026 leftover FAILED: skip recipe was link_only on http://www.bekan-parish.ie and harvest saved an error page. Homepage lists Bekan Parish Newsletter 8th November 2026. Same-name .jpg is 404. The sheet is bpn8nov26.png. GET 200 image/png 507255 bytes magic PNG. Last-Modified Sun 08/11/2026 19:09:42 GMT. Freshness in_bulletin_week 08/11/2026. Pin wordpress + direct_download of the PNG. Do not open the homepage. Do not pin the 1st November PNG."
+          "14/12/2026: weekly newsletter is a PNG attached to a WordPress post; newest seen was bekanparishnewsletter06december2026.png (post 05/12/2026). Since late November files are named bekanparishnewsletter<day><month><year>.png (older was bpn8nov26.png). Media library is searched for either token; newest dated wins."
         ],
         "do_not": [
-          "Do not pin bekanparishnewsletter01nov26.png \u2014 that is 01/11.",
-          "Do not invent bpn8nov26.jpg \u2014 that path 404s.",
-          "Do not print_to_pdf the homepage. The logged-out HTML is empty of Mass text; the bulletin is the PNG.",
+          "Do not pin a dated filename.",
           "Do not harvest Facebook.",
-          "Do not pin a dated file again \u2014 the media library finds each week's issue."
+          "Do not print_to_pdf the homepage; the bulletin is the PNG."
         ],
-        "recorded_date": "2026-12-02"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bpn'] (listing page was not opened)",
+      "last_error": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bekanparishnewsletter', 'bpn'] (listing page was not opened)",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bpn'] (listing page was not opened)"
+      "suggested_reason": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bekanparishnewsletter', 'bpn'] (listing page was not opened)"
     },
     {
       "parish_key": "bellaghyparish",
@@ -29230,18 +29227,23 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/malahide.json",
       "recipe": {
-        "start_url": "https://www.malahideparish.ie",
-        "site_type": "link_only",
+        "start_url": "https://www.malahideparish.ie/newsletters/",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: /newsletters/ lists weekly PDFs under /_webedit/uploaded-files/All Files/Newsletters/<Month>/Newsletter 13th December 2026 - v2.pdf (spaces in name). Listing is not strictly in date order; newest seen 13/12/2026. Do not pin a dated filename."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -29249,8 +29251,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "malinparish",
@@ -37164,9 +37166,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: wp-json media at https://sruleenparish.com/parish-news/ \u2014 no dated bulletin PDF matching ['sruleen-newsletter', 'sacred-heart-parish-sruleen'] (listing page was not opened)",
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: wp-json media at https://sruleenparish.com/parish-news/ \u2014 no dated bulletin PDF matching ['sruleen-newsletter', 'sacred-heart-parish-srule"
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "stagnesbelfast",
