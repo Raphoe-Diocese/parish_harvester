@@ -20,7 +20,7 @@ File: `scoreboard/live-2026-12-14_1707.json` on branch `claude/scoreboard`. To r
 ## Open work, in order
 
 1. **#735 weekly release.** Both harvest jobs deleted and recreated the release, so the 13/12 release has 26 PDFs and 0 ZIPs. The fix on e4a80e30 never deletes or recreates the release, skips bad books one at a time, uploads each book separately and keeps `continue-on-error`. Independent re-review says SAFE TO MERGE; 40 targeted tests pass. **Waiting for Frank's yes; it must merge before Sunday 20/12 at 14:00.** On 21/12, check the release asset list, ZIPs included.
-2. **#737 restore 15 unproven recipes** to their 13/12 originals (3-test rule). Ballygall is kept; check its printed date on 20/12. Dolphin's Barn and Abbeyknockmoy were never changed. Brackenstown, Clontarf St Anthony's, Haroldscross and Bekan found only older issues: give each one fresh test after 20/12. **Waiting for Frank's yes.**
+2. **#737 restore 14 unproven recipes** to their 13/12 originals (3-test rule). Two are kept as they are. Ballygall: check its printed date on 20/12. Lucan South: a test changed on 14/12 pins its new recipe and both versions failed, so review it after 20/12. Dolphin's Barn and Abbeyknockmoy were never changed. Brackenstown, Clontarf St Anthony's, Haroldscross and Bekan found only older issues: give each one fresh test after 20/12. **Waiting for Frank's yes.**
 3. **#734 withhold four wrong copies** (Creggan, City Quay, Killina, Durrow). Frank chooses. Merging it rebuilds the live site at once, because it changes deploy-pages.yml. Otherwise Sunday replaces those files.
 4. **After 20/12, one fix at a time,** each with tests built from real examples:
    - Refuse leaflets, posters, prayer cards and archives.
