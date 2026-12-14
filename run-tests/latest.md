@@ -1,17 +1,15 @@
-# Run tests — run 49234091787
+# Run tests — run 49234116531
 
-- Title: Recipe: harringtonstreet — B, re-saved after a mixed-up save (Frank 1…
-- Event: push · branch main · commit e6eea4f7
-- Started: 2026-12-14T07:18:29Z · updated: 2026-12-14T07:18:33Z
+- Title: Recipe: kilbarrackfoxfield — B, re-saved after a mixed-up save (Frank…
+- Event: push · branch main · commit 63c74f33
+- Started: 2026-12-14T07:18:40Z · updated: 2026-12-14T07:18:44Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49234091787
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49234116531
 
 ## Jobs
 
-- test: cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49234091787) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49234116531) for details.
