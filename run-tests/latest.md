@@ -1,17 +1,18 @@
-# Run tests — run 49233037916
+# Run tests — run 49233779412
 
-- Title: Recipe: clontarfstanthonys — A, newest-issue scrape from listing (Fra…
-- Event: push · branch main · commit 6e698bb8
-- Started: 2026-12-14T07:10:53Z · updated: 2026-12-14T07:15:57Z
+- Title: Recipe: bekan — A, image scrape of homepage (Frank 14/12/2026)
+- Event: push · branch main · commit 321a1285
+- Started: 2026-12-14T07:16:13Z · updated: 2026-12-14T07:16:21Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233037916
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233779412
 
 ## Jobs
 
 - test: cancelled
+    - step 'Set up job': cancelled
 
-## Warnings and errors (1)
+## Warnings and errors (2)
 
-- failure: 1
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233037916) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49233779412) for details.
