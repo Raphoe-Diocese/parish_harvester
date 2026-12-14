@@ -2,18 +2,18 @@
   "generated_at": "2026-12-14",
   "target_date": "2026-12-13",
   "summary": {
-    "downloaded": 473,
+    "downloaded": 472,
     "html_links": 0,
     "skipped": 385,
-    "failed": 373,
+    "failed": 374,
     "stale_rejected": 104
   },
   "action_counts": {
-    "ok": 553,
-    "skip": 729,
+    "ok": 552,
+    "skip": 728,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 38
+    "investigate": 40
   },
   "parishes": [
     {
@@ -15056,10 +15056,10 @@
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "unknown",
-      "last_error": "",
-      "suggested_action": "ok",
-      "suggested_reason": "downloaded or not in failure list"
+      "harvest_status": "failed",
+      "last_error": "Parish website checked this Sunday: no file dated this week found",
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "dolphinsbarn",
@@ -29230,27 +29230,32 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/malahide.json",
       "recipe": {
-        "start_url": "https://www.malahideparish.ie",
-        "site_type": "link_only",
+        "start_url": "https://www.malahideparish.ie/newsletters/",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: /newsletters/ lists weekly PDFs under /_webedit/uploaded-files/All Files/Newsletters/<Month>/Newsletter 13th December 2026 - v2.pdf (spaces in name). Listing is not strictly in date order; newest seen 13/12/2026. Do not pin a dated filename."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "last_error": "No current bulletin from the verified parish listing",
+      "suggested_action": "investigate",
+      "suggested_reason": "No current bulletin from the verified parish listing"
     },
     {
       "parish_key": "malinparish",
