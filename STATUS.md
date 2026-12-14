@@ -2,7 +2,7 @@
 
 One page only. Edit it in place at the end of every run and never append a log. History is in `notes/archive/`.
 
-**Updated:** 14/12/2026 18:20 UTC by Claude (overseer) · **Main:** 00e1042 · **Live site:** Pages run 49327872733 (14/12/2026 15:54, commit c8a75d5)
+**Updated:** 14/12/2026 19:30 UTC by Claude (overseer) · **Main:** 37aa210+ · **Live site:** Pages run 49365109383 (14/12/2026 18:50, commit 37aa210)
 
 ## Rules in force (Frank, 14/12/2026)
 
@@ -13,22 +13,25 @@ One page only. Edit it in place at the end of every run and never append a log. 
 - No emails, parish outreach, radio invitations or public reports. Show dates as DD/MM/YYYY.
 - Feature freeze until three clean Sundays, except reader reports (Frank, 14/12/2026).
 
-## Live-site baseline (scoreboard, 14/12/2026 17:07 UTC, week 13/12)
+## Live-site scoreboard (14/12/2026 19:02 UTC, after #740 and #734 went live)
 
-26 dioceses · 1,283 parishes listed · 463 this week · 11 older notices · 649 holding pages · 480/480 parish PDFs OK · 26/26 mega PDFs OK, all indexes match · A–Z 477 · Christmas 207 (172 with times) · events 572 · 2,633 internal links, 0 broken.
-File: `scoreboard/live-2026-12-14_1707.json` on branch `claude/scoreboard`. To re-run, push to that branch or dispatch the Scoreboard workflow on it. To compare, run `python scripts/site_scoreboard.py compare OLD.json NEW.json`.
+470 this week · 649 holding · 488/488 parish PDFs OK · 26/26 mega PDFs OK, indexes match · 2,640 internal links, 0 broken · **reader form on 1,281/1,281 parish pages and 26/26 diocese pages, none doubled** · endpoint OK.
+Files: `scoreboard/live-2026-12-14_1839.json` (before) and `_1902.json` (after) on branch `claude/scoreboard`. All 19 drops were traced. Derry is #734 as intended (Creggan withheld, Iskaheen older, book 106 to 101 pages). Dublin's "not posted yet" fell by 3 because #737 made those parishes inactive again. **Ossory Ballyhale lost its Christmas times: a REGRESSION** (see 1).
 
 ## Open work, in order
 
-1. **#735 weekly release.** Both harvest jobs deleted and recreated the release, so the 13/12 release has 26 PDFs and 0 ZIPs. Every single-diocese harvest on main still does this. The fix on e4a80e30 never deletes or recreates the release, skips bad books one at a time, uploads each book separately and keeps `continue-on-error`. Independent re-review says SAFE TO MERGE; CI is green. **Waiting for Frank's yes; it must merge before Sunday 20/12 at 14:00.** On 21/12, check the release asset list, ZIPs included.
-2. **Reader reports on every parish and diocese page** (Frank, 14/12/2026: essential, all dioceses, not a pilot). Draft **PR #740** (branch `claude/reader-feedback`, replaces #726). It was reviewed twice independently and fixed. It passes the full suite (2,024) plus the JS and Apps Script tests.
-   - Full local build with a dummy endpoint: diocese pages 26/27 (the other is a redirect), parish pages 2,602/2,604 (2 redirect stubs), holding pages 674/674, no page with two forms.
-   - Use Python, not grep, to check pages: the Meath diocese page contains NUL bytes, so grep treats it as binary and skips it.
-   - **Waiting for Frank**: the Apps Script setup in the private Sheet "Parish Press reader reports (private)" (digitaladmin@raphoepastoral.ie, id 19hj5MNow9au2tWFbtWC5UJ0qHfQTwwsVVKyeWiFNhws), then send the /exec URL.
-   - After that: a test report with the note "=1+1" must land as text (sent from a GitHub runner, checked through the Sheets connector). Then add `docs/assets/feedback-endpoint.txt` to #740, update the README's "off by default" line, merge (this deploys), and check the scoreboard form counts live.
-   - Read the Sheet on Saturday evening before each harvest and on Monday morning after the deploy (set these up as scheduled reviews once it's live).
-3. **#737 restore 14 unproven recipes** to their 13/12 originals (3-test rule). Two are kept as they are. Ballygall: check its printed date on 20/12. Lucan South: a test changed on 14/12 pins its new recipe and both versions failed, so review it after 20/12. Brackenstown, Clontarf St Anthony's, Haroldscross and Bekan found only older issues: give each one fresh test after 20/12. **Waiting for Frank's yes.**
-4. **#734 withhold four wrong copies** (Creggan, City Quay, Killina, Durrow). Frank chooses. Merging it rebuilds the live site at once, because it changes deploy-pages.yml. Otherwise Sunday replaces those files.
+1. **REGRESSION, live since 18:50: three wrong Ossory files.** A midweek Ossory pickup (about 17:50) and the bot commit 0c418da (18:14) replaced correct 13/12 newsletters. The 18:15 deploy failed, so they went live with the 18:50 deploy. Ballyhale now shows its January 2025 issue, Thomastown the 17/03/2026 St Patrick's Day issue, and Mooncoin an accounts document. Status shows "ok" with bulletin_date null, so no date guard fired. Proposed, waiting for Frank's yes:
+   - Hold the three wrong files by exact bytes tonight (the #734 mechanism), so readers see "help us find it" instead of a wrong newsletter.
+   - Pause the midweek late pickups until a guard stops any job replacing a current newsletter with an older or undated file.
+   - Fix the three recipes before Sunday, or Sunday's harvest will pick the same wrong files.
+2. **Done 14/12** (all through the referees):
+   - #735: the release no longer deletes ZIPs. Prove it on 21/12 from the asset list.
+   - #737: 14 recipes restored.
+   - #734: withheld by exact bytes. Only Creggan matched; City Quay, Killina, Durrow and Randalstown had new bytes and are unchanged. Durrow is still a concert poster.
+   - #740: reader reports live. Sheet "Parish Press reader reports (private)" (digitaladmin, id 19hj5MNow9au2tWFbtWC5UJ0qHfQTwwsVVKyeWiFNhws). Test rows 2 and 3 are marked resolved.
+   - Scheduled checks: Saturday 17:54 and Monday 08:56, Irish time.
+3. **Iskaheen's Christmas times** (from its 06/12 issue) are hidden by the older-issue rule. They are probably still valid. Frank to decide whether to show them marked "from the 06/12 newsletter".
+4. **Deploy flakiness:** "Deploy to GitHub Pages" failed with "No artifacts named github-pages" at 11:28, 15:46, 18:15 and 18:50 on 14/12. The next run usually works. Find the cause.
 5. **After 20/12, one fix at a time,** each with tests built from real examples and from reader reports:
    - Refuse leaflets, posters, prayer cards and archives.
    - One date reader that handles Rivermount's "Vol.3 December 13th", Tullylish's "%20" and image-stack first-page dates, and doesn't trust `?bulletin_date=`.
@@ -43,6 +46,8 @@ File: `scoreboard/live-2026-12-14_1707.json` on branch `claude/scoreboard`. To r
 
 ## Parked
 
+- Durrow (concert poster), Rathdowney (5/6 Dec issue) and Mooncoin need proper sources; readers can now report them.
+
 - **Raphoe scroll-loading trial:** not started.
 
 ## Facts worth knowing
@@ -54,4 +59,4 @@ File: `scoreboard/live-2026-12-14_1707.json` on branch `claude/scoreboard`. To r
 
 ## Next action
 
-Frank: the Apps Script step for reader reports, a yes on #735 (before Sunday) and #737, and a choice on #734. Then switch on #740 as above.
+Get Frank's yes on the Ossory plan (1). Then: the hold rule, the pause, the recipe fixes and the older-file guard, each through the referees, before Sunday 20/12 at 14:00.
