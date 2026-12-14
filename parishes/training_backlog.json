@@ -2,18 +2,18 @@
   "generated_at": "2026-12-14",
   "target_date": "2026-12-13",
   "summary": {
-    "downloaded": 472,
+    "downloaded": 473,
     "html_links": 0,
     "skipped": 385,
-    "failed": 374,
+    "failed": 373,
     "stale_rejected": 104
   },
   "action_counts": {
-    "ok": 552,
-    "skip": 728,
+    "ok": 553,
+    "skip": 725,
     "retrain_image": 1,
     "mark_inactive": 3,
-    "investigate": 40
+    "investigate": 42
   },
   "parishes": [
     {
@@ -4956,25 +4956,24 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/ballygall.json",
       "recipe": {
-        "start_url": "https://ballygallparish.ie/",
-        "site_type": "wp_json_newest_media",
-        "playbook_type": "wp_json_newest_media",
-        "status": "",
+        "start_url": "https://ballygallparish.ie/index.php/2026-newsletters/",
+        "site_type": "http_scrape_newest_pdf",
+        "playbook_type": "link_only",
+        "status": "active",
         "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
         "operator_notes": [
-          "02/12/2026: home page lists post https://ballygallparish.ie/index.php/2026/11/28/advent-and-christmas-newsletter/ (28/11/2026), which links https://ballygallparish.ie/wp-content/uploads/2026/11/St-Mobhi-V6-review-A4.pdf - 'our first Advent and Christmas newsletter as the St Mobhi Partnership of Parishes'.",
-          "Earlier weekly files were Newsletter-for-November-8th.pdf (old recipe ballygallparish pinned it). Filenames change, so pick the newest WordPress media PDF matching Newsletter or St-Mobhi; the undated St-Mobhi file falls back to its WP media date."
+          "14/12/2026: /index.php/2026-newsletters/ lists weekly PDFs /wp-content/uploads/2026/12/Newsletter-for-December-13th.pdf (newest, printed 3rd Sunday in Advent 12th/13th December 2026). JANUARY 2027: the page will be /2027-newsletters/ - update start_url."
         ],
         "do_not": [
           "Do not pin a dated filename.",
-          "Do not pick finance briefing, GDPR or roster PDFs.",
-          "Do not take the page-0001 preview JPEG instead of the PDF."
+          "Do not harvest Facebook.",
+          "Do not use the undated St-Mobhi review file."
         ],
-        "recorded_date": "2026-12-02"
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -6674,9 +6673,9 @@
       "host_profile": null,
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bekanparishnewsletter', 'bpn'] (listing page was not opened)",
+      "last_error": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bpn'] (listing page was not opened)",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bekanparishnewsletter', 'bpn'] (listing page was not opened)"
+      "suggested_reason": "Recipe replay failed: wp-json media at https://bekan-parish.ie/ \u2014 no dated bulletin PDF matching ['bpn'] (listing page was not opened)"
     },
     {
       "parish_key": "bellaghyparish",
@@ -13466,18 +13465,24 @@
       "diocese": "dublin",
       "recipe_file": "parishes/recipes/dublin/coolock.json",
       "recipe": {
-        "start_url": "https://www.stbrendanscoolock.org",
-        "site_type": "link_only",
+        "start_url": "https://stbrendanscoolock.org/downloads/newsletter/",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: /downloads/newsletter/ lists weekly posts /download/newsletter-13th-december-2026-third-sunday-of-advent/ (newest, 13/12/2026); each post has a ?wpdmdl=<id> PDF button (Newsletter-13th-December-2026.pdf). Do not pin the id."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook.",
+          "Do not take Synod newsletters."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -13485,8 +13490,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "cooraclare",
@@ -19950,18 +19955,23 @@
       "diocese": "tuam",
       "recipe_file": "parishes/recipes/tuam/glenamaddywilliamstown.json",
       "recipe": {
-        "start_url": "http://www.glenamaddychurch.ie",
-        "site_type": "link_only",
+        "start_url": "https://www.glenamaddychurch.ie/noflash/news.shtml",
+        "site_type": "http_scrape_newest_pdf",
         "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "status": "active",
+        "skip": false,
         "placeholder": false,
         "step_count": 1,
         "click_count": 0,
         "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "operator_notes": [
+          "14/12/2026: /noflash/news.shtml lists one table per year of weekly PDFs named /newsletters/YYYY/DDMMYY.pdf (link text DD/MM/YY). The 2026 table already links dates up to 27/12/26, so the newest linked file may not exist yet; the live Sunday issue is the one dated on or just before today."
+        ],
+        "do_not": [
+          "Do not pin a dated filename.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
       "bulletin_format": "pdf_download",
       "learned_pattern": "",
@@ -19969,8 +19979,8 @@
       "has_extension_diagnosis": false,
       "harvest_status": "failed",
       "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file."
+      "suggested_action": "investigate",
+      "suggested_reason": "Parish website checked this Sunday: no file dated this week found"
     },
     {
       "parish_key": "glenariffeparish",
@@ -36927,27 +36937,32 @@
       "diocese": "meath",
       "recipe_file": "parishes/recipes/meath/slane.json",
       "recipe": {
-        "start_url": "https://www.slaneparish.ie/",
-        "site_type": "link_only",
-        "playbook_type": "link_only",
-        "status": "inactive",
-        "skip": true,
+        "start_url": "https://slaneparish.ie/",
+        "site_type": "http_scrape_newest_html",
+        "playbook_type": "html_text_bulletin",
+        "status": "active",
+        "skip": false,
         "placeholder": false,
-        "step_count": 1,
+        "step_count": 2,
         "click_count": 0,
-        "has_terminal": false,
-        "operator_notes": [],
-        "do_not": [],
-        "recorded_date": "2026-10-03"
+        "has_terminal": true,
+        "operator_notes": [
+          "14/12/2026: homepage slaneparish.ie links the newest weekly newsletter post, https://slaneparish.ie/newsletters/<slug>/ (newest seen: '3rd Sunday of Advent 12th & 13th December', posted 11/12/2026; text is on the post page, no PDF). Archive at /parish-newsletter/. Old www.slaneparish.ie/newsletter (Squarespace) is dead."
+        ],
+        "do_not": [
+          "Do not pin a dated post.",
+          "Do not harvest Facebook."
+        ],
+        "recorded_date": "2026-12-14"
       },
-      "bulletin_format": "pdf_download",
+      "bulletin_format": "html",
       "learned_pattern": "",
       "host_profile": null,
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Parish website checked this Sunday: no file dated this week found",
-      "suggested_action": "skip",
-      "suggested_reason": "No this-week PDF or JPEG proved on 03/10/2026. Do not invent a Facebook PDF."
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "slieverue",
