@@ -347,8 +347,14 @@ def main() -> int:
         # swaps in an older or undated file.
         from harvester.current_guard import guard_current_newsletters
 
-        guarded = guard_current_newsletters(results, target, RAW_DIR)
+        try:
+            guarded = guard_current_newsletters(results, target, RAW_DIR)
+        except Exception as exc:  # noqa: BLE001 - the guard must never crash a harvest
+            print(f"  ⚠️  Current-newsletter guard failed, harvest continues unguarded: {exc}", file=sys.stderr)
+            guarded = []
         for item in guarded:
+            if item["reason"] == "guard_error":
+                print(f"  ⚠️  Guard could not assess the new file for {item['key']}: {item['detail']}", file=sys.stderr)
             print(
                 f"  🛡️  Kept current newsletter for {item['key']}: "
                 f"new file refused ({item['reason']}: {item['detail']})"
