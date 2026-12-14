@@ -565,21 +565,10 @@ jobs:
 
       - name: Publish week bulletin Release
         if: steps.harvest_run.outcome == 'success' && github.event.inputs.target_parish == ''
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          DATE=$(python -c "import json; print(json.load(open('Bulletins/report.json')).get('target_date','unknown'))")
-          TAG="bulletins-${DATE}"
-          shopt -s nullglob
-          files=(mega_pdf/*_mega_bulletin.pdf)
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "No mega PDFs to release"
-            exit 0
-          fi
-          gh release delete "${TAG}" -y || true
-          gh release create "${TAG}" "${files[@]}" --title "Bulletins ${DATE}" --notes "Mega PDFs for harvest week ${DATE}. Generated on, not committed to git (S2)."
+          HARVEST_DIOCESE: ${{ github.event.inputs.diocese }}
+        run: python -m scripts.publish_weekly_release --diocese "${HARVEST_DIOCESE}"
 
       - name: Warn if git commit failed
         if: failure() && steps.harvest_run.outcome == 'success' && steps.commit_harvest.outcome == 'failure'
@@ -901,18 +890,6 @@ jobs:
           python scripts/push_harvest_results.py --remote origin --branch main --target-parish ""
 
       - name: Publish week bulletin Release
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          DATE=$(python -c "import json; print(json.load(open('Bulletins/report.json')).get('target_date','unknown'))")
-          TAG="bulletins-${DATE}"
-          shopt -s nullglob
-          files=(_approved_mega/*_mega_bulletin.pdf)
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "No mega PDFs to release"
-            exit 0
-          fi
-          gh release delete "${TAG}" -y || true
-          gh release create "${TAG}" "${files[@]}" --title "Bulletins ${DATE}" --notes "Mega PDFs for harvest week ${DATE}. Generated on, not committed to git (S2)."
+        run: python -m scripts.publish_weekly_release --stitch

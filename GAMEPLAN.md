@@ -1,5 +1,9 @@
 # Game plan
 
+### 14/12/2026 — Preserve weekly files during a single-diocese harvest
+
+[Release and 26 live collection checks](audit/2026-12-14/Weekly-release.md). The branch repair/dec14-follow-up scopes uploads and preserves unrelated assets. Review only. Verify ZIP retention and updated Randalstown after the next authorised build.
+
 ## Handover 07/12/2026 — a colleague runs this from today
 
 **Current state, rules, daily tools and what's in flight: HANDOVER.md section 0.** Order of work there:
