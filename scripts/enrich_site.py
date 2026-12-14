@@ -1849,7 +1849,10 @@ def _entry_issue_date(entry: dict) -> date | None:
 
 def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict, slug_for: dict,
                     current_by_diocese: dict, counted: set, today: date, year: int) -> None:
-    """Add kept times (see kept_times_entry) unless a newsletter as new as the kept issue has its own times."""
+    """Add kept times (see kept_times_entry) unless a newsletter as new as the kept issue has its own Mass times.
+
+    A newer or same-date entry made only of notices (carol service, confessions) does not replace them: both are
+    shown, each block labelled with its own newsletter date. Entries from an older issue give way to the kept ones."""
     for folder, cur_parishes in curated.items():
         for key, cur in cur_parishes.items():
             if not (isinstance(cur, dict) and cur.get("keep_until_newer")):
@@ -1862,15 +1865,17 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
             issue = date.fromisoformat(kept["newsletter_date"])
             diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
             existing = [(d, e) for d, entries in by_diocese.items() for e in entries if e["key"] == key]
-            if any((_entry_issue_date(e) or date.min) >= issue for _, e in existing):
-                continue  # a newsletter as new as the kept one has its own times: those replace them
+            if any((_entry_issue_date(e) or date.min) >= issue and any(e["times"].values()) for _, e in existing):
+                continue  # a newsletter as new as the kept one has its own Mass times: those replace them
             parts = curated_entry_parts(
                 kept, lambda line, day="", **kw: f"/parishes/{folder}/{key}.html", folder, key,
                 issue_available=lambda iss, f=folder, k=key: (site / "parishes" / f / f"{k}-issue-{iss}.pdf").is_file(),
                 archive_url=drive_archive_url(folder, key))
             if not (any(parts["times"].values()) or parts["items"]):
                 continue
-            for d, e in existing:  # times from an even earlier issue give way to the kept ones
+            for d, e in existing:  # an even earlier issue gives way; newer notices-only entries stay beside the kept times
+                if (_entry_issue_date(e) or date.min) >= issue:
+                    continue
                 by_diocese[d].remove(e)
                 if not by_diocese[d]:
                     del by_diocese[d]

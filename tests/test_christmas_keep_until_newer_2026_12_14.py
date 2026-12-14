@@ -192,3 +192,43 @@ def test_committed_seed_for_iskaheen_and_ballyhale():
         kept = es.kept_times_entry(cur, TODAY, 2026)
         assert kept and any(s["time"] == eve for s in kept["services"])
         assert {s["from_issue"] for s in kept["services"]} == {issue}
+
+
+CAROL_ONLY = "<p>Third Sunday of Advent</p><p>Christmas Carol Service: Sunday 20th December at 7pm</p>"
+
+
+def test_notices_only_newer_issue_keeps_the_mass_times_and_shows_the_notice(tmp_path):
+    site, cur = _setup(tmp_path, CAROL_ONLY)
+    entries = _entries(site, cur, _status("13/12/2026"))
+    kept = [e for e in entries if e.get("kept")]
+    assert len(kept) == 1 and "6pm" in kept[0]["times"]["eve"][0] and kept[0]["date_uk"] == "06/12/2026"
+    assert "(from the 06/12/2026 newsletter)" in kept[0]["times"]["eve"][0]
+    notices = [e for e in entries if not e.get("kept")]
+    assert len(notices) == 1 and notices[0]["date_uk"] == "13/12/2026"
+    assert not any(notices[0]["times"].values()) and "Carol Service" in str(notices[0]["items"])
+    assert "7pm" not in str(kept[0]["times"])
+
+
+def test_same_date_notices_only_entry_sits_beside_the_kept_times(tmp_path):
+    site, cur = _setup(tmp_path, CAROL_ONLY)
+    entries = _entries(site, cur, _status("06/12/2026"))
+    assert sorted(bool(e.get("kept")) for e in entries) == [False, True]
+    assert all(e["date_uk"] == "06/12/2026" for e in entries)
+
+
+def test_same_date_entry_with_times_is_not_duplicated_by_the_kept_ones(tmp_path):
+    site, cur = _setup(tmp_path, NEW_WITH_TIMES)
+    (e,) = _entries(site, cur, _status("06/12/2026"))
+    assert not e.get("kept") and "7pm" in e["times"]["eve"][0] and "6pm" not in str(e["times"])
+
+
+@pytest.mark.parametrize("date_uk", ["13/12/2026", "06/12/2026"])
+def test_a_newer_or_same_date_entry_with_mass_times_replaces_the_kept_times(tmp_path, date_uk):
+    """Stand-in for a carried-over curated or regex-found entry that has Mass times."""
+    site, cur = _setup(tmp_path, CAROL_ONLY)
+    kept_entry = json.loads((cur / "achonry.json").read_text())["parishes"]["ballyroan"]
+    other = {"key": "ballyroan", "date_uk": date_uk, "times": {"eve": ["8pm"], "day": []}}
+    by_diocese = {"Achonry": [other]}
+    es._add_kept_times(site, _status()["parishes"], {"achonry": {"ballyroan": kept_entry}}, by_diocese, {}, {},
+                       set(), TODAY, 2026)
+    assert by_diocese["Achonry"] == [other]
