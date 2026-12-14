@@ -1,43 +1,19 @@
 {
-  "version": 2,
   "parish_key": "coolock",
   "display_name": "Coolock",
   "diocese": "dublin",
-  "recorded_date": "2026-12-14",
-  "start_url": "https://stbrendanscoolock.org/downloads/newsletter/",
-  "site_type": "http_scrape_newest_pdf",
+  "recorded_date": "2026-10-03",
+  "start_url": "https://www.stbrendanscoolock.org",
+  "site_type": "link_only",
   "playbook_type": "link_only",
-  "status": "active",
-  "skip": false,
+  "status": "inactive",
+  "skip": true,
+  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
   "steps": [
     {
       "action": "goto",
-      "url": "https://stbrendanscoolock.org/downloads/newsletter/"
+      "url": "https://www.stbrendanscoolock.org"
     }
   ],
-  "href_patterns": [
-    "wpdmdl",
-    "/download/newsletter-"
-  ],
-  "href_skip_patterns": [
-    "synod",
-    "missalette",
-    "rotas"
-  ],
-  "max_bulletin_pages": 16,
-  "parish_scoped_only": true,
-  "timeout_ms": 45000,
-  "total_timeout_s": 180,
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "top"
-  },
-  "operator_notes": [
-    "14/12/2026: /downloads/newsletter/ lists weekly posts /download/newsletter-13th-december-2026-third-sunday-of-advent/ (newest, 13/12/2026); each post has a ?wpdmdl=<id> PDF button (Newsletter-13th-December-2026.pdf). Do not pin the id."
-  ],
-  "do_not": [
-    "Do not pin a dated filename.",
-    "Do not harvest Facebook.",
-    "Do not take Synod newsletters."
-  ]
+  "version": 1
 }

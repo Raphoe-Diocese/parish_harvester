@@ -1,39 +1,19 @@
 {
-  "version": 2,
   "parish_key": "clontarfstanthonys",
   "display_name": "Clontarf St Anthony\u2019s",
   "diocese": "dublin",
-  "recorded_date": "2026-12-14",
-  "start_url": "https://stanthonysclontarf.ie/newsletter/",
-  "site_type": "http_scrape_newest_pdf",
+  "recorded_date": "2026-10-03",
+  "start_url": "https://www.stanthonysclontarf.ie",
+  "site_type": "link_only",
   "playbook_type": "link_only",
-  "status": "active",
-  "skip": false,
+  "status": "inactive",
+  "skip": true,
+  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
   "steps": [
     {
       "action": "goto",
-      "url": "https://stanthonysclontarf.ie/newsletter/"
+      "url": "https://www.stanthonysclontarf.ie"
     }
   ],
-  "href_patterns": [
-    "newsletter-"
-  ],
-  "href_skip_patterns": [
-    "archive"
-  ],
-  "max_bulletin_pages": 16,
-  "parish_scoped_only": true,
-  "timeout_ms": 45000,
-  "total_timeout_s": 180,
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "top"
-  },
-  "operator_notes": [
-    "14/12/2026: /newsletter lists weekly issues; only the newest has a View/Download PDF link: /wp-content/uploads/2026/12/Newsletter-6th-December-2026-1.pdf (printed 6th December 2026). Older entries are thumbnails without links."
-  ],
-  "do_not": [
-    "Do not pin a dated filename.",
-    "Do not harvest Facebook."
-  ]
+  "version": 1
 }

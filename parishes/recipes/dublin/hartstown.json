@@ -2,40 +2,18 @@
   "parish_key": "hartstown",
   "display_name": "Hartstown",
   "diocese": "dublin",
-  "recorded_date": "2026-12-14",
-  "start_url": "https://mountviewblakestownparish.ie/",
-  "site_type": "http_scrape_newest_pdf",
+  "recorded_date": "2026-10-03",
+  "start_url": "https://www.hartstownparish.ie",
+  "site_type": "link_only",
   "playbook_type": "link_only",
-  "status": "active",
-  "skip": false,
+  "status": "inactive",
+  "skip": true,
+  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
   "steps": [
     {
       "action": "goto",
-      "url": "https://mountviewblakestownparish.ie/"
+      "url": "https://www.hartstownparish.ie"
     }
   ],
-  "version": 2,
-  "parish_scoped_only": true,
-  "timeout_ms": 45000,
-  "total_timeout_s": 180,
-  "bulletin_layout": {
-    "strategy": "newest_dated",
-    "position": "top"
-  },
-  "operator_notes": [
-    "14/12/2026: Hartstown, Huntstown/Littlepace and Mountview/Blakestown share one Partnership newsletter (periodic, not weekly), published on mountviewblakestownparish.ie as blog posts (?permalink=advent-newsletter-2026) linking a PDF in /admin/warehouse/documents/Partnership Newsletter/. Newest: Advent 2026, printed 29 November 2026 (post dated 28/11/2026)."
-  ],
-  "do_not": [
-    "Do not pin a dated filename.",
-    "Do not harvest Facebook."
-  ],
-  "href_patterns": [
-    "partnership%20newsletter",
-    "partnership newsletter",
-    "partnership-newsletter"
-  ],
-  "post_slug_patterns": [
-    "newsletter"
-  ],
-  "max_bulletin_pages": 16
+  "version": 1
 }

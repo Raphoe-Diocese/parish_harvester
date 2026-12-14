@@ -1,41 +1,44 @@
 {
-  "version": 6,
+  "version": 3,
   "parish_key": "bekan",
   "display_name": "Bekan",
   "diocese": "tuam",
   "start_url": "https://bekan-parish.ie/",
-  "site_type": "http_scrape_newest_html",
-  "playbook_type": "html_text_bulletin",
+  "site_type": "wp_json_newest_media",
+  "playbook_type": "wp_json_newest_media",
   "status": "active",
   "skip": false,
   "timeout_ms": 45000,
   "total_timeout_s": 120,
   "max_bulletin_pages": 8,
-  "recorded_date": "2026-12-14",
+  "recorded_date": "2026-12-02",
   "steps": [
     {
       "action": "goto",
       "url": "https://bekan-parish.ie/"
-    },
-    {
-      "action": "print_to_pdf",
-      "skip_listing_nav": true
     }
   ],
   "operator_notes": [
-    "14/12/2026: homepage lists weekly newsletter posts https://bekan-parish.ie/YYYY/MM/DD/bekan-parish-newsletter-<date>/ (newest seen 06 December 2026); each post shows the newsletter as one PNG image. Print the newest dated post."
+    "02/12/2026: was pinned to https://bekan-parish.ie/wp-content/uploads/2026/11/bpn8nov26.png (one week's file, never updates). Switched to wp_json_newest_media on the parish's own WordPress media library with stable token ['bpn']; proved by single-parish test harvest or reverted.",
+    "13/11/2026 leftover FAILED: skip recipe was link_only on http://www.bekan-parish.ie and harvest saved an error page. Homepage lists Bekan Parish Newsletter 8th November 2026. Same-name .jpg is 404. The sheet is bpn8nov26.png. GET 200 image/png 507255 bytes magic PNG. Last-Modified Sun 08/11/2026 19:09:42 GMT. Freshness in_bulletin_week 08/11/2026. Pin wordpress + direct_download of the PNG. Do not open the homepage. Do not pin the 1st November PNG."
   ],
   "do_not": [
-    "Do not pin a dated filename.",
+    "Do not pin bekanparishnewsletter01nov26.png — that is 01/11.",
+    "Do not invent bpn8nov26.jpg — that path 404s.",
+    "Do not print_to_pdf the homepage. The logged-out HTML is empty of Mass text; the bulletin is the PNG.",
     "Do not harvest Facebook.",
-    "Do not print_to_pdf the homepage; the bulletin is the PNG."
+    "Do not pin a dated file again — the media library finds each week's issue."
+  ],
+  "href_patterns": [
+    "bpn"
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
   },
-  "parish_scoped_only": true,
-  "post_slug_patterns": [
-    "bekan-parish-newsletter"
+  "href_skip_patterns": [
+    "funeral",
+    "gdpr",
+    "safeguard"
   ]
 }
