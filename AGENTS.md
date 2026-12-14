@@ -26,6 +26,15 @@ Collated Bulletin (mega PDF) stitching is **core production behaviour, not optio
 
 **Working rules (Frank, 14/12/2026):** one writer at a time (Claude as overseer, with its helpers). Other AIs review only. Every change goes on its own branch and PR, with the tests and the live-site scoreboard before and after. Frank says yes before anything changes the live site.
 
+**Referees: when a change counts as done (Frank, 14/12/2026).** Readers must get the right newsletter, on time, every time. A change is done only when every referee below has passed. Report each one with its evidence (run ID, numbers, link). If a referee hasn't run, the change is "not done yet", never "done".
+1. **Tests:** the full Python suite and the extension JS tests pass on the PR in CI.
+2. **Independent review:** a helper that did not write the change reviews the diff, including every workflow or page it can reach, and re-reviews the fixes.
+3. **Scoreboard:** `scripts/site_scoreboard.py compare` of the live site before and after shows no drop, unless Frank agreed the reason first. Until the scoreboard reaches main it lives on branch `claude/scoreboard`.
+4. **Live check:** after the deploy, the live URL shows the change (see "Do not lie about done" below).
+5. **Readers:** the private reader-reports Google Sheet is read before each Sunday harvest and again on Monday after the deploy. Every "wrong parish", "wrong week" or "missing pages" report is fixed or explained.
+
+Never change a test just so an unproven change passes. Never call something fixed on the strength of a commit message or a headline. Never leave half a fix on main.
+
 **Everything else** (repo cleanup, workflow fixes, dead code) goes in [`GAMEPLAN.md`](GAMEPLAN.md). Three lists only: this file for product order, the backlog for website/OCR, `GAMEPLAN.md` for the rest.
 
 **Do not lie about done.** Never tell Frank a website/OCR/viewer job is finished unless you have checked the **generated files that GitHub Pages deploys** (`docs/index.html`, `docs/dioceses/`, `docs/parishes/`) AND, after merge+Pages, the **live URL** (e.g. https://www.parishpress.ie/). Tests or Python-only edits are not enough. If it is not on the live page, say “not live yet”. Do not tick backlog items done without the live check.
