@@ -1,10 +1,10 @@
-# Run tests — run 49403747870
+# Run tests — run 49405170937
 
-- Title: Hold three wrong Ossory files for 13/12 (Ballyhale, Thomastown, Mooncoin)
-- Event: pull_request · branch claude/ossory-hold-1213 · commit 05730f40
-- Started: 2026-12-14T22:01:28Z · updated: 2026-12-14T22:07:19Z
+- Title: Guard: never replace a current newsletter with an older or undated file
+- Event: pull_request · branch claude/no-older-replace · commit 3d677f15
+- Started: 2026-12-14T22:08:45Z · updated: 2026-12-14T22:13:32Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49403747870
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49405170937
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49403747870) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49405170937) for details.
