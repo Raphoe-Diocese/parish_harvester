@@ -27,6 +27,9 @@ Overseer rule: when Frank asks for something, add a row the same day. A row leav
 | 15/12 | Massively improve email sign-ups (industry standards) | Live 15/12: #769 and #770 (parish box "with Annagry first", gentle bar, typo check, check-your-inbox panel, form on /email/). The reminder and the parish-named confirm email start when Frank pastes the new Readers.gs. |
 | 15/12 | Scan the website for rookie mistakes | Done, live 15/12: #768 (deploy 49645288962; two Opus reviews; scoreboard no drops; live 404 page, one h1, "and" names, no dead PDF buttons checked). Left: heavy diocese pages (load in parts), small tap targets and small print. |
 | 15/12 | More newsletters, fewer wrongly rejected; a "watcher" that notices when a parish page changes | Frank said go ahead 15/12. Hunt: 2 new recipes merged (#767 Sruleen, Rathfarnham); 113 finds mostly already published or false; Merrion Road is the only text-only candidate. Watcher: build after 20/12, log-only 27/12. |
+| 15/12 | Parish sign-ups get only their parish's newsletter, whenever available; Claude to paste the script | Done, live 15/12 22:49: #772 (reviewed twice); Readers.gs pasted, web app Version 8, setupReaders run, reminders sent 22:51. |
+| 15/12 | Diocese page: this week's links at the top, "No newsletter this week" at the bottom; parish pages: links to other parishes | Done, live 15/12 22:49: #773 (Opus review and re-review; scoreboard identical; live-checked Raphoe). |
+| 15/12 | Advice on diocese and parish page layout from a reader's view | Advice given 15/12; no changes until Frank discusses it. |
 | 07/12 | Outreach emails to parishes from 04/01/2027 | Fable advises 11/01 at the earliest; "clean Sunday" to be defined (suspected wrong 5 or fewer, no open reader reports). |
 | 07/12 | Church-year pages, community events page per diocese, ads (stats first) | In GAMEPLAN sections below. |
 

@@ -2,7 +2,7 @@
 
 One page only. Edit it in place at the end of every run and never append a log. History is in `notes/archive/`.
 
-**Updated:** 15/12/2026 late by Claude (overseer, live conversation) · **Main:** 281d0a9e · **Live site:** Pages run 49655539941 (15/12/2026 21:47)
+**Updated:** 15/12/2026 night by Claude (overseer, live conversation) · **Main:** 1e021e7c · **Live site:** Pages run 49667315882 (15/12/2026 22:49)
 
 ## Rules in force (Frank, 14/12/2026)
 
@@ -17,12 +17,13 @@ One page only. Edit it in place at the end of every run and never append a log. 
 ## Live-site scoreboard (15/12/2026 21:54 UTC, after today's merges)
 
 Deployed 15/12 with referees passed (tests, independent review, scoreboard before/after, live check): #754 Ossory holds and #744 no midweek pickups (15:52); #768 site fixes: no dead PDF buttons, same-tab Back links, branded 404, "and" in diocese names, one h1, Clontarf date, PDF page titles, counting-safe short links (20:55); #769 email sign-ups: parish box, gentle bar, typo check, check-your-inbox panel, sign-up form on /email/ (21:17) and #770 parish name in the box ("with Annagry first", 21:32); #765 Christmas 13/12 times (21:47): with times 179 -> 205, parishes 212 -> 213. No unexplained drops in any compare. Dublin "no newsletter listed" 91 -> 89 at the 20:55 deploy came from newer data, not #768 (trial build 91 both sides); Monday check to name the 2 parishes.
+22:49: #772 parish-only email (parish sign-ups get only their parish's newsletter, once a week, when it is available) and #773 diocese pages: this week's list at the top, 'No newsletter this week' at the bottom, greyed A-Z, other newsletters on holding pages (Opus review x2; scoreboard 2154 -> 2300 identical; live-checked on Raphoe and Annagry). Apps Script Readers.gs pasted from e57e3d0 and web app Version 8 deployed 22:44; setupReaders ran (headers J-M present); 4 reminders went at 22:51.
 Merged, live at Sunday's harvest: #762 Ossory recipes (Ballyhale, Thomastown, Mooncoin), #767 Sruleen and Rathfarnham (Rathfarnham's pattern is Advent-only: widen before 27/12).
 
 ## Waiting for Frank
 
-1. Paste the new `uploader/apps_script/Readers.gs` into the Apps Script project and deploy a new version (steps in `uploader/READER_EMAIL_SETUP.md`). Until then the reminder and the parish-named confirm email are not running; the site box already works with the old script.
-2. Yes for the weekend watcher (build after 20/12, log-only on 27/12) and Merrion Road as a print-to-PDF recipe.
+1. Yes for the weekend watcher (build after 20/12, log-only on 27/12) and Merrion Road as a print-to-PDF recipe.
+2. Layout advice for diocese and parish pages (given 15/12): discuss later, no changes yet.
 
 ## Open work, in order
 
