@@ -17,7 +17,7 @@ Watch a run: `env -u GH_TOKEN gh run list -R Raphoe-Diocese/parish_harvester -L 
 | Workflow | Runs on its own | AI session starts it by changing | File format |
 |---|---|---|---|
 | Harvest Parish Bulletins (`harvest.yml`) | Sun 14:00 | `.github/harvest-now.txt` | any text (runs all dioceses) |
-| Late pickup of scanner-found bulletins (`late-pickup.yml`) | Sun 18:40 and 21:40; Mon 09:30 and 15:30; Tue-Fri 09:30 and 15:30; **Mon, Tue, Wed 19:10 (added 08/12/2026)** | `.github/late-pickup-now.txt` | any text |
+| Late pickup of scanner-found bulletins (`late-pickup.yml`) | Sun 18:40 and 21:40 (Irish time); Mon-Wed midweek runs removed 14/12/2026 | `.github/late-pickup-now.txt` | any text |
 | Pick up parish uploads (`parish-uploads.yml`) | every 30 min | `.github/parish-uploads-now.txt` (create it) | any text |
 | Generate OCR bulletin viewers (`ocr-bulletin.yml`) | after each harvest; Sun 22:00 | `.github/ocr-now.txt` | optional `force: yes`, `skip_providers: a b` |
 | OCR queue (`ocr-queue.yml`) | started by late pickup / uploads | `.github/ocr-queue.txt` | one harvest run id per line, `#` comments |
