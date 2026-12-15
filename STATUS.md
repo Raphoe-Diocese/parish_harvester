@@ -20,7 +20,6 @@ Files: `scoreboard/live-2026-12-14_1839.json` (before) and `_1902.json` (after) 
 
 ## Open work, in order
 
-0. **The one gate (15/12, API worker, branch api/gate, not merged, no referee has passed yet).** `harvester/gate.py` (was current_guard.py) judges every file on date, parish and newsletter-or-not. Harvest holds on positive proof only; deploy (inside `scripts/withhold_misfiled_kerry.py`) also holds files that cannot prove a date or text, set by `gate.UNDATED_POLICY` (default "hold"). Frank must choose hold or publish, using the dry-run counts in the PR before Sunday 20/12 at 14:00.
 1. **REGRESSION, live since 18:50: three wrong Ossory files.** A midweek Ossory pickup (about 17:50) and the bot commit 0c418da (18:14) replaced correct 13/12 newsletters. The 18:15 deploy failed, so they went live with the 18:50 deploy. Ballyhale now shows its January 2025 issue, Thomastown the 17/03/2026 St Patrick's Day issue, and Mooncoin an accounts document. Status shows "ok" with bulletin_date null, so no date guard fired. Proposed, waiting for Frank's yes:
    - Hold the three wrong files by exact bytes tonight (the #734 mechanism), so readers see "help us find it" instead of a wrong newsletter.
    - Pause the midweek late pickups until a guard stops any job replacing a current newsletter with an older or undated file.
@@ -60,4 +59,4 @@ Files: `scoreboard/live-2026-12-14_1839.json` (before) and `_1902.json` (after) 
 
 ## Next action
 
-Frank chooses the undated policy (0), then review the gate with a fresh-context run. Get Frank's yes on the Ossory plan (1). Then: the hold rule, the pause, the recipe fixes and the older-file guard, each through the referees, before Sunday 20/12 at 14:00.
+Get Frank's yes on the Ossory plan (1). Then: the hold rule, the pause, the recipe fixes and the older-file guard, each through the referees, before Sunday 20/12 at 14:00.
