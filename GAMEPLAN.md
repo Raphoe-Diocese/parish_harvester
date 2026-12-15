@@ -19,6 +19,8 @@ Overseer rule: when Frank asks for something, add a row the same day. A row leav
 | 15/12 | Drive archive easy to browse (not hundreds of files in one folder) | To do: per-parish year folders, text files in their own folder. |
 | 15/12 | New Year and Epiphany Mass times page (next holy days after Christmas) | To do: same method as Christmas; build from 28/12, live before 01/01/2027. |
 | 15/12 | Weekly events page good enough to offer local news | Not ready: 107 date mismatches found 15/12. Needs a weekly accuracy check under 2% for 2 to 3 weeks. Sending to outlets is Frank's call. |
+| 15/12 | Activate the pending website sign-ups that look genuine | Waiting for Frank: 4 genuine (1 pending row is the admin test address; 1 typo address bounced). Their confirm email promised "nothing more will be sent" if they don't click, so: activate anyway, or send one reminder. |
+| 15/12 | Massively improve email sign-ups (industry standards) | Proposals sent 15/12: a parish-level sign-up on every parish page, one field, typo check, "check your junk folder" page with resend, one reminder after 24 hours, then measure each step. Now 8 sign-ups from 10,041 visitors (0.08%); the usual average is about 2%. |
 | 07/12 | Outreach emails to parishes from 04/01/2027 | Fable advises 11/01 at the earliest; "clean Sunday" to be defined (suspected wrong 5 or fewer, no open reader reports). |
 | 07/12 | Church-year pages, community events page per diocese, ads (stats first) | In GAMEPLAN sections below. |
 
