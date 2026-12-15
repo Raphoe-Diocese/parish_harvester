@@ -459,6 +459,12 @@ jobs:
       - name: Add Christmas pages, page titles and share button
         run: python3 scripts/enrich_site.py _site /tmp/parishpress-public-status.json
 
+      # Diocese page <-> parish page links (Frank 15/12/2026): "This week's newsletters"
+      # at the top of each diocese page, "No newsletter this week" at the bottom,
+      # greyed A-Z entries, and "Other newsletters in <diocese> this week" on parish pages.
+      - name: Link diocese pages and parish pages
+        run: python3 scripts/diocese_links.py _site /tmp/parishpress-public-status.json || echo "::warning::Diocese links step failed; pages published without them"
+
       # Parish uploader page (GAMEPLAN G1): this week's parish list, so the
       # page can greet the parish by name and link its newsletter page.
       - name: Refresh the uploader's parish list

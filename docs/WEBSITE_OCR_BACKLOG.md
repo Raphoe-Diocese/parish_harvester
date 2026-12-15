@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Diocese page links to parishes, branch claude/diocese-page-links (Frank 2026-12-15)
+
+- [ ] **done, pending live check** · 2026-12-15 · **Not live yet.** Deploy step `scripts/diocese_links.py` (after enrich_site): diocese page gets "This week's newsletters" at the top (each parish's own page and PDF), "No newsletter this week" at the bottom, grey tags in the A-Z ("no newsletter this week" / "older issue, DD/MM/YYYY"); every holding page gets "Other newsletters in <diocese> this week" (alphabetical neighbours first, diocese page link); full parish pages keep their own "Other parishes" list, now with the grey marks. Uses the page's own state (holding / stale-note / this week); intro lists and `class="parish-link"` anchors are untouched, so the scoreboard parser needs no change. Not ticked until the live URL shows it. · `scripts/diocese_links.py`, `.github/workflows/deploy-pages.yml`, `tests/test_diocese_links_2026_12_15.py`
+
 ## Site fixes, branch claude/site-fixes (PR #768, 2026-12-15)
 
 - [ ] **done, pending live check** · 2026-12-15 · **Not live yet.** Eight page fixes, mostly deploy-time in `scripts/site_polish.py`: no empty-href PDF buttons; internal Back links same tab; branded `404.html`; "and" in diocese names (contacts-directory organisation names and newsletter text untouched); one h1 per page; Cloudflare error-page timestamp as DD/MM/YYYY; distinct `-pdf` titles; redirect stubs (county short links keep a 3 s fallback and wait for the visitor counter). Not ticked until the live URL shows each change after the deploy. · `scripts/site_polish.py`, `scripts/build_404.py`, `scripts/build_short_links.py`, `ocr/generate_bulletin_pages.py`, `.github/workflows/deploy-pages.yml`
