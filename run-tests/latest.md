@@ -1,10 +1,10 @@
-# Run tests — run 49599681155
+# Run tests — run 49599706524
 
-- Title: Recipes: Sruleen and Rathfarnham pick the newest dated newsletter (from the 15/12 hunt)
-- Event: pull_request · branch claude/hunt-promote · commit eaa300a5
-- Started: 2026-12-15T17:14:06Z · updated: 2026-12-15T17:18:03Z
+- Title: Email sign-ups: parish-level box, gentle bar, typo check, check-your-inbox panel, one reminder, funnel counts
+- Event: pull_request · branch claude/signups · commit 7a33aaa2
+- Started: 2026-12-15T17:14:12Z · updated: 2026-12-15T17:18:57Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49599681155
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49599706524
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49599681155) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49599706524) for details.
