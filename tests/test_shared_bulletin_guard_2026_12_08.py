@@ -80,3 +80,25 @@ def test_deploy_pages_monday_schedule_keeps_triggers():
     on = wf.get("on") or wf.get(True)
     assert {"workflow_run", "push", "workflow_dispatch", "schedule"} <= set(on)
     assert all(c["cron"].endswith("* * 1") for c in on["schedule"])
+
+
+def test_url_path_case_is_kept_so_different_kerry_files_are_not_one_source():
+    """Allihies and Ballinskelligs (Kerry, 13/12/2026) have two different PDFs whose names differ only by case."""
+    a = sb.normalized_source_url("https://www.dioceseofkerry.ie/wp-content/uploads/2026/12/Newsletter-13th-Dec-2026.pdf")
+    b = sb.normalized_source_url("https://WWW.dioceseofkerry.ie/wp-content/uploads/2026/12/newsletter-13th-Dec-2026.pdf")
+    assert a != b
+    same = sb.normalized_source_url("https://WWW.example.ie/x/File.pdf?bulletin_date=2026-12-13")
+    assert same == sb.normalized_source_url("https://www.example.ie/x/File.pdf")
+
+
+def test_kerry_allihies_ballinskelligs_different_files_both_kept(tmp_path, monkeypatch):
+    monkeypatch.setattr(sb, "load_partners", lambda d=None: {})
+    _patch(monkeypatch, {"allihies": "x", "ballinskelligs": "y"})
+    res = [
+        _res(tmp_path, "allihies", "Allihies", b"%PDF", "https://www.dioceseofkerry.ie/wp-content/uploads/2026/12/Newsletter-13th-Dec-2026.pdf"),
+        _res(tmp_path, "ballinskelligs", "Ballinskelligs/Prior", b"%PDF", "https://www.dioceseofkerry.ie/wp-content/uploads/2026/12/newsletter-13th-Dec-2026.pdf"),
+    ]
+    assert sb.reject_wrong_copies(res, date(2026, 12, 13)) == {}
+    # The same exact file under two undeclared parishes is still held back.
+    res[1].url = res[0].url
+    assert set(sb.reject_wrong_copies(res, date(2026, 12, 13))) == {"allihies", "ballinskelligs"}

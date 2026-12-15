@@ -82,7 +82,12 @@ def normalized_source_url(url: str) -> str:
         return ""
     parsed = urlparse(url)
     query = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k != "bulletin_date"]
-    return urlunparse(parsed._replace(query=urlencode(query), fragment="")).lower()
+    # Only scheme and host are case-insensitive. The path is case-sensitive: Kerry's
+    # Allihies ``Newsletter-13th-Dec-2026.pdf`` and Ballinskelligs ``newsletter-13th-Dec-2026.pdf``
+    # are two different files (15/12/2026), so lower-casing it held both back as "same source file".
+    return urlunparse(parsed._replace(
+        scheme=parsed.scheme.lower(), netloc=parsed.netloc.lower(), query=urlencode(query), fragment="",
+    ))
 
 
 def _name_in_text(display_name: str, text: str) -> bool:
