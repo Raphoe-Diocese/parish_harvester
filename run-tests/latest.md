@@ -1,10 +1,10 @@
-# Run tests — run 49598066988
+# Run tests — run 49599681155
 
-- Title: Website fixes from the 15/12 scan: dead PDF buttons, same-tab Back links, 404 page, diocese names, one h1, timestamp, titles, redirect stubs
-- Event: pull_request · branch claude/site-fixes · commit 83ee5626
-- Started: 2026-12-15T17:06:39Z · updated: 2026-12-15T17:11:15Z
+- Title: Recipes: Sruleen and Rathfarnham pick the newest dated newsletter (from the 15/12 hunt)
+- Event: pull_request · branch claude/hunt-promote · commit eaa300a5
+- Started: 2026-12-15T17:14:06Z · updated: 2026-12-15T17:18:03Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49598066988
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49599681155
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49598066988) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49599681155) for details.
