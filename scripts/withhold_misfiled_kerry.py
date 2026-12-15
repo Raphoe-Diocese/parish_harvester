@@ -285,6 +285,49 @@ REVIEWED = (
              "c336dd49d221518c32d01211d109ad284419a307c5a77ab227d3c353fd50c36c",
              lambda _: False, {"killina": "https://rahanparish.ie/current-newsletter/"},
              kind="reviewed", issue="2026-12-13"),
+    # 15/12/2026 review of the audit's candidates (audit/2026-12-15). Held: not this parish's newsletter.
+    # Carrickfergus: the 15/12 09:30 pickup swapped its 13/12 newsletter for the undated Mass Times sheet.
+    # Restoring is unsafe: the parish PDF is sliced from the Down and Connor combined PDF, which
+    # (28 MB) now has the sheet on p.19 and cannot be rebuilt here, so a restored slice would be
+    # overwritten by the next OCR run and its page links would point at the wrong pages.
+    Incident("down_and_connor", {"carrickparish": "Carrickfergus"},
+             "16900cf972856661183cc7d2048d0047420b0f8949dbca1cef005186108410a6",
+             lambda _: False, {"carrickparish": "https://www.carrickparish.org/info"},
+             kind="reviewed", issue="2026-12-13"),
+    # Kilbride and Barndarrig: the Wicklow & Rathnew newsletter (ww-news-13.12.26.pdf), as its own recipe warns.
+    Incident("dublin", {"kilbrideandbarndarrig": "Kilbride and Barndarrig"},
+             "f48812ebdf5326060c818b2b59c47792d7f9260c670e4680027d82a3860c2098",
+             lambda _: False, {"kilbrideandbarndarrig": "https://www.stmantan.ie/newsletters/parish/kbb/"},
+             kind="reviewed", issue="2026-12-13"),
+    # Ratoath: a one-page donation appeal with bank details. Sacred Heart: the website's welcome page.
+    Incident("meath", {"ratoath": "Ratoath"},
+             "84caf88c6f380d8d9dccb9473a84c5c27ccc1dd6f1b8cac0c2e55895f067044b",
+             lambda _: False, {"ratoath": "https://www.ratoathparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
+    Incident("waterford_and_lismore", {"sacredheart": "Sacred Heart"},
+             "0707a603903c8e32830804cfbfaa2bc911942ed19b4a99d7545c0faae2fec1fc",
+             lambda _: False, {"sacredheart": "http://www.sacredheartparishwaterford.com"},
+             kind="reviewed", issue="2026-12-13"),
+    # Each parish's own older issue, kept under the older-issue banner (printed date read from the file).
+    # Killanny: "Sunday 16th May ... Ascension ... Pentecost 23rd May" (2021). Nenagh: "Divine Mercy Sunday 2026",
+    # "12th APRIL". Clonskeagh: "Sunday 18th October, 29th Sunday in Ordinary Time" (2026).
+    # Maghera (Derry): "today (Sunday) 29 November" (live file 131226.pdf, created 27/11/2026).
+    Incident("clogher", {"killanny": "Killanny"},
+             "976ff35fb6f813b18254dbb0a5269cd17953e5a98c098c62fa3cfe4e3ca1b8c3",
+             lambda _: False, {"killanny": "https://www.killannyparish.ie/parish-bulletin"},
+             kind="previous", issue="2026-12-13", printed=date(2021, 5, 16)),
+    Incident("killaloe", {"nenagh": "Nenagh"},
+             "08237b0298a415e13383b1d7a9909c94dfb353af740b0ba93dc204cb898fbda4",
+             lambda _: False, {"nenagh": "https://nenaghparish.ie/newsletter/"},
+             kind="previous", issue="2026-12-13", printed=date(2026, 4, 12)),
+    Incident("dublin", {"clonskeagh": "Clonskeagh"},
+             "106cd5b2e7b09b84c5640a710b5e2132d2e06b09a00e42add3fd4e0f94013a89",
+             lambda _: False, {"clonskeagh": "https://www.clonskeaghparish.ie"},
+             kind="previous", issue="2026-12-13", printed=date(2026, 10, 18)),
+    Incident("derry", {"magheraparishderry": "Maghera (Derry)"},
+             "17cb6e92da96ff7b0bf40baf2d682e8b86be23e100c58902832d4e29915d825a",
+             lambda _: False, {"magheraparishderry": "http://www.magheraparishderry.com/parishnews.php"},
+             kind="previous", issue="2026-12-13", printed=date(2026, 11, 29)),
     Incident("down_and_connor", {"stmacnissirandalstown": "St MacNissi Randalstown"},
              "2900665f8e73bd3fd55d7f30e7daf37f964de3370278853d7cde7c19371c72f9",
              lambda _: False, {"stmacnissirandalstown": "https://www.stmacnissirandalstown.com/"},
