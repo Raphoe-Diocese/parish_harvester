@@ -1,10 +1,10 @@
-# Run tests — run 49579024466
+# Run tests — run 49581247893
 
-- Title: Merge pull request #744 from Raphoe-Diocese/claude/remove-midweek-pic…
-- Event: push · branch main · commit 97221e5f
-- Started: 2026-12-15T15:40:37Z · updated: 2026-12-15T15:45:04Z
+- Title: Ossory recipes: Ballyhale, Thomastown and Mooncoin pick the current newsletter (Frank 14/12/2026)
+- Event: pull_request · branch claude/ossory-recipes · commit 206b2a5c
+- Started: 2026-12-15T15:50:39Z · updated: 2026-12-15T15:55:26Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49579024466
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49581247893
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49579024466) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49581247893) for details.
