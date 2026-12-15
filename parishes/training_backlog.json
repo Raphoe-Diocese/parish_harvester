@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-14",
+  "generated_at": "2026-12-15",
   "target_date": "2026-12-13",
   "summary": {
-    "downloaded": 499,
+    "downloaded": 500,
     "html_links": 0,
-    "skipped": 424,
-    "failed": 317,
-    "stale_rejected": 95
+    "skipped": 423,
+    "failed": 315,
+    "stale_rejected": 97
   },
   "action_counts": {
-    "ok": 567,
+    "ok": 569,
     "skip": 728,
     "retrain_image": 1,
-    "investigate": 25,
+    "investigate": 23,
     "mark_inactive": 3
   },
   "parishes": [
@@ -33789,9 +33789,9 @@
       },
       "has_extension_diagnosis": true,
       "harvest_status": "failed",
-      "last_error": "Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"; headful fallback: Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"",
+      "last_error": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/?page_id=98\nCall log:\n  - navigating to \"https://stmarysportglenone.org/?page_id=98\", waiting until \"domcontentloaded\"\n; headful fallback: Reci",
       "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: APIRequestContext.get: Protocol \"chrome-error:\" not supported. Expected \"http:\"; headful fallback: Recipe replay failed: APIRequestContext"
+      "suggested_reason": "Recipe replay failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://stmarysportglenone.org/?page_id=98\nCall log:\n  - navigating to \"https://stmarysportgle"
     },
     {
       "parish_key": "portaferryparish",
@@ -36030,10 +36030,10 @@
         "max_retries": 3
       },
       "has_extension_diagnosis": false,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: wp-json media at https://saintanthonys.uk/parish-bulletin/ \u2014 no dated bulletin PDF matching ['bulletin'] (listing page was not opened)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: wp-json media at https://saintanthonys.uk/parish-bulletin/ \u2014 no dated bulletin PDF matching ['bulletin'] (listing page was not opened)"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "saintmalachysparish",
@@ -37429,7 +37429,7 @@
         "notes": "Permanent /parish-bulletin/ URL \u2014 PDF filename changes weekly under /wp-content/uploads/YYYY/MM/. On the bulletin page: tap the green Save bulletin PDF (from embed) button. Use url_pattern *bulletin*.pdf \u2014 never pin a dated filename."
       },
       "has_extension_diagnosis": false,
-      "harvest_status": "skipped",
+      "harvest_status": "unknown",
       "last_error": "",
       "suggested_action": "skip",
       "suggested_reason": "Held 13/12/2026: the link picked the Holy Week sheet instead of the newsletter. Fix the link, with a test harvest, before switching back on."
@@ -38425,10 +38425,10 @@
       "learned_pattern": "iframe_viewer",
       "host_profile": null,
       "has_extension_diagnosis": true,
-      "harvest_status": "failed",
-      "last_error": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within budget (not a permanent block; retry later)",
-      "suggested_action": "investigate",
-      "suggested_reason": "Recipe replay failed: WAF-flaky site https://www.stpatricksbelfast.org/category/weekly-bulletins \u2014 could not fetch listing/post via plain-HTTP retries within bu"
+      "harvest_status": "unknown",
+      "last_error": "",
+      "suggested_action": "ok",
+      "suggested_reason": "downloaded or not in failure list"
     },
     {
       "parish_key": "mayobridge",
