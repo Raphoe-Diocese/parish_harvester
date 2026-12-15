@@ -1,16 +1,18 @@
-# Run tests — run 49666479633
+# Run tests — run 49667291124
 
-- Title: Diocese pages: this week's newsletters at the top, 'No newsletter this week' at the bottom, greyed A-Z; parish pages: other newsletters this week
-- Event: pull_request · branch claude/diocese-page-links · commit 41b1b356
-- Started: 2026-12-15T22:45:02Z · updated: 2026-12-15T22:49:17Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49666479633
+- Title: Merge pull request #772 from Raphoe-Diocese/claude/parish-only-email
+- Event: push · branch main · commit ba0c8df1
+- Started: 2026-12-15T22:49:33Z · updated: 2026-12-15T22:49:45Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49667291124
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49666479633) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49667291124) for details.
