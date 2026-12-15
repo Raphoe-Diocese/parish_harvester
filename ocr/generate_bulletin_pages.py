@@ -1067,7 +1067,7 @@ def render_ocr_standalone_page(
   <div class="page">
     <div class="top" id="ocr-top">
       <div class="top-left">
-        <a class="back-link" href="{html.escape(viewer_href, quote=True)}" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <a class="back-link" href="{html.escape(viewer_href, quote=True)}">← Viewer</a>
         <span class="title-line">{html.escape(diocese_label)} text version{line_date}</span>
       </div>
     </div>
@@ -1599,13 +1599,18 @@ def pdf_inpage_viewer_html(pdf_href: str) -> str:
             f'<img class="pdf-first-preview" src="{safe_preview}" alt="" style="display:block;width:100%;height:auto">'
             f"</div>"
         )
+    backup_buttons = ""
+    if str(pdf_href or "").strip():  # no PDF, no buttons (never href="")
+        backup_buttons = (
+            '<div class="pdf-inpage-backup">\n'
+            f'              <a class="pdf-open-newtab" href="{safe}" target="_blank" rel="noopener noreferrer">Open PDF</a>\n'
+            f'              <a class="pdf-force-download" href="{safe}" download="{html.escape(pdf_download_filename(pdf_href), quote=True)}">Download</a>\n'
+            '            </div>'
+        )
     return f"""
         <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="{safe}"{preview_attr}>
           <div class="pdf-inpage-toolbar">
-            <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="{safe}" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="{safe}" download="{html.escape(pdf_download_filename(pdf_href), quote=True)}">Download</a>
-            </div>
+            {backup_buttons}
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
           <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages">{preview_img}</div>
@@ -1696,6 +1701,7 @@ def render_pdf_standalone_page(config: DioceseConfig, bulletin_date: str, pdf_hr
     title_date = f" — {uk_bulletin_date}" if uk_bulletin_date else ""
     line_date = f" · {uk_bulletin_date}" if uk_bulletin_date else ""
     safe_pdf = html.escape(pdf_href, quote=True)
+    open_pdf_link = f'<a class="download-link" href="{safe_pdf}">Open PDF</a>' if str(pdf_href or "").strip() else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1746,10 +1752,10 @@ def render_pdf_standalone_page(config: DioceseConfig, bulletin_date: str, pdf_hr
 <body>
   <div class="top" id="pdf-top">
     <div class="top-left">
-      <a class="back-link" href="{html.escape(viewer_href, quote=True)}" target="_blank" rel="noopener noreferrer">← Viewer</a>
+      <a class="back-link" href="{html.escape(viewer_href, quote=True)}">← Viewer</a>
       <span class="title-line">{html.escape(diocese_label)}{line_date}</span>
     </div>
-    <a class="download-link" href="{safe_pdf}">Open PDF</a>
+    {open_pdf_link}
   </div>
   <div class="pdf-standalone-shell">
     {pdf_iframe_tag(pdf_href, title=config.display_name, css_class="pdf-frame")}
@@ -2115,6 +2121,12 @@ def render_bulletin_viewer_shell(
     """
     blank = 'target="_blank" rel="noopener noreferrer"'
     names = list(az_names or [])
+    top_download_html = ""
+    if str(pdf_download_href or "").strip():  # no PDF, no button (never href="")
+        top_download_html = (
+            f'<a class="download-link-top pdf-force-download" href="{html.escape(pdf_download_href, quote=True)}" '
+            f'download="{html.escape(pdf_download_filename(pdf_download_href), quote=True)}">{html.escape(download_label)}</a>'
+        )
     hero_url = str(hero_image or "").strip()
     if hero_url and not hero_url.startswith(("https://", "/", "assets/")):
         hero_url = ""
@@ -2122,7 +2134,7 @@ def render_bulletin_viewer_shell(
         hero_url = ""  # licensed photos are only shown with their credit
     header_class = "header has-hero" if hero_url else "header"
     # With a photo, "Back" sits on the photo in white and the white strip above goes (Frank 07/12/2026).
-    back_link_html = f'<a class="back-link" href="{html.escape(back_href, quote=True)}" {blank}>{html.escape(back_label)}</a>'
+    back_link_html = f'<a class="back-link" href="{html.escape(back_href, quote=True)}">{html.escape(back_label)}</a>'
     header_style = ""
     if hero_url:
         safe_url = hero_url.replace("'", "%27").replace('"', "%22").replace(")", "%29").replace("(", "%28")
@@ -2645,7 +2657,7 @@ def render_bulletin_viewer_shell(
       {hero_text_html}
       {f'<p class="stale-note">{html.escape(stale_note)}</p>' if stale_note else ""}
       <p class="meta">{html.escape(meta_line)}</p>
-      <a class="download-link-top pdf-force-download" href="{html.escape(pdf_download_href, quote=True)}" download="{html.escape(pdf_download_filename(pdf_download_href), quote=True)}">{html.escape(download_label)}</a>
+      {top_download_html}
     </header>
     {intro_html}
 

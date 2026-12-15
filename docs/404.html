@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Parish Press</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1a1a2e;background:#f7faf9;margin:0;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px 18px 40px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#166678;margin:.2em 0 .3em}
+p.lead{font-size:1.08rem}
+.nf-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.nf-actions a,.nf-actions button{font:inherit;font-weight:700;display:inline-block;padding:10px 18px;border-radius:8px;border:2px solid #166678;background:#166678;color:#fff;text-decoration:none;cursor:pointer}
+.nf-actions a.nf-alt,.nf-actions button{background:#fff;color:#166678}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:#166678;font-size:1.3rem}
+ul.nf-dioceses{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px}
+ul.nf-dioceses a{color:#1a6b6b}
+
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+</style>
+<script src="/assets/season.js" defer></script>
+</head>
+<body>
+<main>
+<h1>We couldn&#x27;t find that page</h1>
+<p class="lead">The address may have changed, or the newsletter may no longer be online. Try one of these.</p>
+<div class="nf-actions">
+<a href="/">Go to the home page</a>
+<a class="nf-alt" href="#dioceses">See the list of dioceses</a>
+<button type="button" id="nf-search" hidden>Search for your parish</button>
+</div>
+<h2 id="dioceses">All dioceses</h2>
+<ul class="nf-dioceses">
+<li><a href="/dioceses/armagh/">Armagh</a></li>
+<li><a href="/dioceses/ardagh-and-clonmacnoise/">Ardagh &amp; Clonmacnoise</a></li>
+<li><a href="/dioceses/clogher/">Clogher</a></li>
+<li><a href="/dioceses/derry/">Derry</a></li>
+<li><a href="/dioceses/down-and-connor/">Down &amp; Connor</a></li>
+<li><a href="/dioceses/dromore/">Dromore</a></li>
+<li><a href="/dioceses/kilmore/">Kilmore</a></li>
+<li><a href="/dioceses/meath/">Meath</a></li>
+<li><a href="/dioceses/raphoe/">Raphoe</a></li>
+<li><a href="/dioceses/dublin/">Dublin</a></li>
+<li><a href="/dioceses/ferns/">Ferns</a></li>
+<li><a href="/dioceses/kildare-and-leighlin/">Kildare &amp; Leighlin</a></li>
+<li><a href="/dioceses/ossory/">Ossory</a></li>
+<li><a href="/dioceses/cashel-and-emly/">Cashel &amp; Emly</a></li>
+<li><a href="/dioceses/cloyne/">Cloyne</a></li>
+<li><a href="/dioceses/cork-and-ross/">Cork &amp; Ross</a></li>
+<li><a href="/dioceses/kerry/">Kerry</a></li>
+<li><a href="/dioceses/killaloe/">Killaloe</a></li>
+<li><a href="/dioceses/limerick/">Limerick</a></li>
+<li><a href="/dioceses/waterford-and-lismore/">Waterford &amp; Lismore</a></li>
+<li><a href="/dioceses/tuam/">Tuam</a></li>
+<li><a href="/dioceses/achonry/">Achonry</a></li>
+<li><a href="/dioceses/clonfert/">Clonfert</a></li>
+<li><a href="/dioceses/elphin/">Elphin</a></li>
+<li><a href="/dioceses/galway-kilmacduagh-and-kilfenora/">Galway, Kilmacduagh &amp; Kilfenora</a></li>
+<li><a href="/dioceses/killala/">Killala</a></li>
+</ul>
+</main>
+<footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
+<script>
+(function(){
+ var b=document.getElementById('nf-search'); if(!b) return;
+ b.hidden=false;
+ b.addEventListener('click',function(){
+  var top=document.querySelector('#pp-site-header .pp-top');
+  var input=document.getElementById('pp-find-in');
+  if(top && top.getAttribute('aria-expanded')!=='true') top.click();
+  if(input){ input.focus(); window.scrollTo(0,0); }
+ });
+})();
+</script>
+</body>
+</html>

@@ -6,6 +6,10 @@ Overseer rule: when Frank asks for something, add a row the same day. A row leav
 
 | Asked | Request | Status (15/12/2026) |
 |---|---|---|
+| 14/12 | Keep published Christmas Mass times until a newer newsletter updates them | Partly done. #743 is live 15/12: Iskaheen from 06/12 and Ballyhale from 13/12 (live probe run 49583773913). Not done: 12 parishes' times are hidden on older-issue or failed rows, and an older checked entry beats a newer newsletter's times; fix both in the gate's Christmas step (STATUS item 2). The 13/12 times for 29 parishes are in review (`api/christmas-1312`). |
+| 14/12 | Fix the Ballyhale, Thomastown and Mooncoin recipes before 20/12, with proof packs | PR #762: proof packs; Opus review, fix and re-review approve. Waiting for CI and Frank's merge, then single-parish test runs. |
+| 14/12 | Guard: no job replaces a current newsletter with an older or undated file | Folded into the one gate (`api/gate`). #746 is superseded. |
+| 14/12 | Stats: subscribers, site views, reader reports | Delivered 15/12 (aggregates only). Email open rates and daily trends are not collected. |
 | 14/12 | Midweek late pickups off for good | Done: workflow switched off 15/12, #744 merged. Sunday-evening pickups stay off until one-diocese runs use the same checks as Sunday (Fable plan, 28/12). |
 | 14/12 | Hide the wrong Ossory files (Ballyhale, Thomastown, Mooncoin) | Done, live 15/12: #754, deploy 49580825109, scoreboard 1537 to 1558 (Ossory this week 14 to 11, holding 26 to 29). |
 | 14/12 | Forensic audit, slim-down plan, Fable second opinion | Done 15/12 (api/audit, api/slim, api/fable). Acting on Fable's two-week plan. |
