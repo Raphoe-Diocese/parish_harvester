@@ -1,16 +1,18 @@
-# Run tests — run 49648982100
+# Run tests — run 49650960575
 
-- Title: Merge pull request #769 from Raphoe-Diocese/claude/signups
-- Event: push · branch main · commit c65e7e47
-- Started: 2026-12-15T21:14:16Z · updated: 2026-12-15T21:18:37Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49648982100
+- Title: Sign-up box: name the parish, not the page heading
+- Event: pull_request · branch claude/signup-parish-name · commit 14e729c2
+- Started: 2026-12-15T21:24:10Z · updated: 2026-12-15T21:26:43Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49650960575
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Install dependencies': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49648982100) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49650960575) for details.
