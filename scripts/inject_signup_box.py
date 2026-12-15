@@ -136,6 +136,15 @@ def email_page_box() -> str:
                       chooser=chooser_html(), fallback=EMAIL_FALLBACK, version=_version())
 
 
+def parish_display_name(h1_html: str) -> str:
+    """The parish's own name from its page heading: "Annagry Parish Newsletter - 13/12/2026" -> "Annagry"."""
+    name = html.unescape(re.sub(r"<[^>]+>", "", h1_html)).strip()
+    full = name
+    name = re.sub(r"\s+[\u2013\u2014-]\s+[^\u2013\u2014]*\d[^\u2013\u2014]*$", "", name).strip()  # a dash then a date
+    name = re.sub(r"\s+(Parish\s+)?(Bulletin|Newsletter)s?$", "", name, flags=re.I).strip()
+    return name if name and name.lower() != "parish" else full
+
+
 def add_box(page: str, key: str, name: str, parish: tuple[str, str] | None = None) -> str:
     """parish = (page path "<folder>/<file>", parish name) on a parish page; None on a diocese page."""
     if MARK in page or "</header>" not in page:
@@ -178,7 +187,7 @@ def run(site: Path) -> int:
         h1 = re.search(r"<h1>(.*?)</h1>", text, re.S)
         if not key or not h1:
             continue
-        pname = re.sub(r"\s+(Parish )?Bulletin$", "", html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip())
+        pname = parish_display_name(h1.group(1))
         if not pname:
             continue
         new = add_box(text, key, SIGNUP_DIOCESES[key], (f"{path.parent.name}/{path.stem}", pname))
