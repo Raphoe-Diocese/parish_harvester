@@ -1,10 +1,10 @@
-# Run tests — run 49510240668
+# Run tests — run 49518074242
 
-- Title: API worker: run agents on the API credit, not Frank's plan
-- Event: pull_request · branch claude/api-worker · commit ac554716
-- Started: 2026-12-15T09:40:47Z · updated: 2026-12-15T09:45:04Z
+- Title: Hold the wrong Ossory and Sutton files for 13/12 (supersedes #745)
+- Event: pull_request · branch claude/holds-1213 · commit 84a159d0
+- Started: 2026-12-15T10:24:01Z · updated: 2026-12-15T10:27:49Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49510240668
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49518074242
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49510240668) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49518074242) for details.
