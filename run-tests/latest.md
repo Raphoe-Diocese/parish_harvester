@@ -1,10 +1,10 @@
-# Run tests — run 49524963973
+# Run tests — run 49525876883
 
-- Title: API worker: run agents on the API credit, not Frank's plan
-- Event: pull_request · branch claude/api-worker · commit 55ed0f0e
-- Started: 2026-12-15T11:02:25Z · updated: 2026-12-15T11:06:53Z
+- Title: Release 15/12/2026: Sutton and Killina Christmas times and hold, Report a problem, PDF box buttons, phone draw retry
+- Event: pull_request · branch claude/release-1215 · commit 98f88597
+- Started: 2026-12-15T11:07:27Z · updated: 2026-12-15T11:11:24Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49524963973
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49525876883
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49524963973) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49525876883) for details.
