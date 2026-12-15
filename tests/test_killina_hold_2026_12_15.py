@@ -110,3 +110,21 @@ def test_christmas_times_from_the_06_12_issue_are_kept_while_the_picture_is_held
     lines = e["times"]["eve"] + e["times"]["day"]
     assert any("5.15pm" in x for x in lines) and any("10.30am" in x for x in lines)
     assert all("(from the 06/12/2026 newsletter)" in x for x in lines)
+
+
+def test_deploy_check_skips_a_kept_parish_the_renderer_would_not_select(tmp_path):
+    """With the staged public status, a kept entry is only checked when the page would be published
+    (es._add_kept_times needs a status row in the same diocese and the parish page)."""
+    site = tmp_path / "site"
+    (site / "parishes" / "meath").mkdir(parents=True)
+    path = ROOT / "parishes" / "christmas_2026" / "meath.json"
+    row = {"outcome": "failed", "diocese": "Meath Diocese"}
+    only = {"killina": {"diocese": "Meath Diocese"}}
+    kw = dict(public_status={"stamullen": row})
+    errors, stats = cc.check_file(path, site, TODAY, **kw)
+    assert not [e for e in errors if "killina" in e]            # no status row: not published, not checked
+    (site / "parishes" / "meath" / "killina.html").write_text("<html></html>")
+    errors, _ = cc.check_file(path, site, TODAY, public_status=only)
+    assert any("killina" in e and "evidence file" in e for e in errors)  # published: evidence is required
+    errors, _ = cc.check_file(path, site, TODAY, public_status={"killina": {"diocese": "Ossory Diocese"}})
+    assert not [e for e in errors if "killina" in e]            # filed under another diocese: not selected

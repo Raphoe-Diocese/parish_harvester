@@ -298,6 +298,11 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
         carried = False
         retained = p.get("keep_until_newer") is True
         if retained:
+            if public_status is not None:
+                row = public_status.get(key)
+                if (not row or es._status_diocese_folder(row) != folder
+                        or not (site / "parishes" / folder / f"{key}.html").is_file()):
+                    continue  # es._add_kept_times would not select it either: nothing is published, nothing to check
             # Kept until a newer newsletter has times: shown whatever the current file is (withheld, older,
             # wrong), so it is checked against its own committed issue, never the current page.
             errs += retained_evidence_errors(p, site, folder, key, w)
