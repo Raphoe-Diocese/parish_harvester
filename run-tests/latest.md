@@ -1,10 +1,10 @@
-# Run tests — run 49658723717
+# Run tests — run 49661045030
 
-- Title: Merge pull request #771 from Raphoe-Diocese/claude/status-1215-late
-- Event: push · branch main · commit df59531f
-- Started: 2026-12-15T22:03:45Z · updated: 2026-12-15T22:08:33Z
+- Title: Parish sign-ups get only their parish's newsletter, once a week, when it is available
+- Event: pull_request · branch claude/parish-only-email · commit d39abde3
+- Started: 2026-12-15T22:15:36Z · updated: 2026-12-15T22:20:25Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49658723717
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49661045030
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49658723717) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49661045030) for details.
