@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Site fixes, branch claude/site-fixes (PR #768, 2026-12-15)
+
+- [ ] **done, pending live check** · 2026-12-15 · **Not live yet.** Eight page fixes, mostly deploy-time in `scripts/site_polish.py`: no empty-href PDF buttons; internal Back links same tab; branded `404.html`; "and" in diocese names (contacts-directory organisation names and newsletter text untouched); one h1 per page; Cloudflare error-page timestamp as DD/MM/YYYY; distinct `-pdf` titles; redirect stubs (county short links keep a 3 s fallback and wait for the visitor counter). Not ticked until the live URL shows each change after the deploy. · `scripts/site_polish.py`, `scripts/build_404.py`, `scripts/build_short_links.py`, `ocr/generate_bulletin_pages.py`, `.github/workflows/deploy-pages.yml`
+
 ## Reader fixes, branch site/dec13-reader-fixes (Frank 2026-12-12)
 
 - [ ] **todo (not live yet)** · 2026-12-12 · Home intro + Find your parish button + A–Z diocese links; four unproven Christmas items held; checked Christmas times kept (labelled) when a newer newsletter arrives; What's on whole sentences only. Branch pushed, not merged: merge only after the 13/12 14:00 harvest publishes, then check the live home page, /christmas/ and /events/ pages on a phone-width screen.

@@ -6,12 +6,9 @@
   "start_url": "https://www.mooncoinparish.ie/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "Grapevine",
-    ".pdf",
-    "October",
-    "September",
-    "2026"
+    "Grapevine"
   ],
+  "parish_scoped_only": true,
   "max_bulletin_pages": 16,
   "timeout_ms": 45000,
   "total_timeout_s": 180,
@@ -23,11 +20,13 @@
     }
   ],
   "operator_notes": [
-    "05/10/2026 Ossory leftover hunt: mooncoinparish.ie Grapevine. Proved GET 200 application/pdf 420918 bytes magic %PDF. Filename Grapevine - October 4th 2026.pdf. CreationDate 20261002. Do not pin the dated filename."
+    "05/10/2026 Ossory leftover hunt: mooncoinparish.ie Grapevine. Proved GET 200 application/pdf 420918 bytes magic %PDF. Filename Grapevine - October 4th 2026.pdf. CreationDate 20261002. Do not pin the dated filename.",
+    "15/12/2026 fix (Frank 14/12): midweek re-harvest 14/12 picked cms-images/doc01097620250227122229.pdf (parish accounts, year to 31/12/2024). Cause: href_patterns '.pdf' matched the six financial statement PDFs linked from the same home page, and the undated one counted as this Sunday. Pattern is now Grapevine, which matches only grapevine/Grapevine <Month> <day>th 2026.pdf; the home page link 'Current Parish Newsletter' points at it."
   ],
   "do_not": [
     "Do not pin a dated Grapevine filename.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not widen href_patterns to .pdf or Newsletter: undated side files (accounts, St Patrick, old Christmas issues) would count as this Sunday."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
