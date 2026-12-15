@@ -28,6 +28,9 @@ site to bring the pages already published into line. Safe to run again.
    DD/MM/YYYY. (It comes from a Cloudflare "Error 525" page that was captured
    and read as if it were a newsletter, e.g. Clontarf St Anthony's page 48.)
 
+6. Redirect stubs (<meta http-equiv="refresh">): 0-second refresh, a viewport
+   meta, a favicon, and a visible link to the target in the body.
+
 Usage: python3 scripts/site_polish.py _site
 """
 from __future__ import annotations
@@ -159,7 +162,36 @@ def raw_timestamps_as_dates(text: str) -> str:
     return "".join(out)
 
 
-FIXES = (remove_empty_pdf_buttons, back_links_same_tab, diocese_names_and, raw_timestamps_as_dates)
+_REFRESH = re.compile(
+    r'(<meta\b[^>]*\bhttp-equiv\s*=\s*["\']refresh["\'][^>]*\bcontent\s*=\s*")\s*\d+(\s*;\s*url\s*=\s*)([^"]*)(")',
+    re.I,
+)
+_VIEWPORT = '<meta name="viewport" content="width=device-width,initial-scale=1">'
+_FAVICON = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png">'
+
+
+def fix_redirect_stub(text: str) -> str:
+    m = _REFRESH.search(text)
+    if not m or "</head>" not in text:
+        return text
+    target = m.group(3).strip()
+    text = _REFRESH.sub(lambda x: f"{x.group(1)}0{x.group(2)}{x.group(3)}{x.group(4)}", text, count=1)
+    add = ""
+    if not re.search(r'<meta\b[^>]*name=["\']viewport["\']', text, re.I):
+        add += _VIEWPORT + "\n"
+    if not re.search(r'<link\b[^>]*rel=["\'](?:shortcut )?icon["\']', text, re.I):
+        add += _FAVICON + "\n"
+    if add:
+        text = text.replace("</head>", add + "</head>", 1)
+    body = text.split("<body", 1)[1] if "<body" in text else ""
+    has_link = re.search(r'<a\b[^>]*\bhref=["\']' + re.escape(target) + r'["\']', body)
+    if not has_link and target and "</body>" in text:
+        link = f'<p><a href="{target}">Continue to the new page</a></p>\n'
+        text = text.replace("</body>", link + "</body>", 1)
+    return text
+
+
+FIXES = (remove_empty_pdf_buttons, back_links_same_tab, diocese_names_and, raw_timestamps_as_dates, fix_redirect_stub)
 
 
 def apply(text: str, rel: str) -> str:

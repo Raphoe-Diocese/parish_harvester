@@ -71,15 +71,16 @@ _STYLE = ("body{font-family:system-ui,Arial,sans-serif;max-width:34rem;margin:3r
 def page(slug: str, name: str, dioceses: list[str]) -> str:
     head = ('<!DOCTYPE html>\n<html lang="en-IE"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<meta name="robots" content="noindex, follow">\n')
+            '<meta name="robots" content="noindex, follow">\n'
+            '<link rel="icon" href="/favicon.ico" sizes="any">\n')
     if len(dioceses) == 1:
         url = f"/dioceses/{dioceses[0]}/"
         dname = DIOCESES[dioceses[0]]
         return (head
                 + f'<title>Parish newsletters for {html.escape(name)} - Parish Press</title>\n'
                 + f'<link rel="canonical" href="https://www.parishpress.ie{url}">\n'
-                # JS waits briefly so the visitor counter can register the hit; the meta refresh is the fallback.
-                + f'<meta http-equiv="refresh" content="3;url={url}">\n'
+                # 0-second refresh (site fix 8); the script below is a backup.
+                + f'<meta http-equiv="refresh" content="0;url={url}">\n'
                 + f'<style>{_STYLE}</style></head><body>\n'
                 + f'<h1>Parish Press</h1>\n<p>Taking you to the <a href="{url}">{html.escape(dname)} parish newsletters</a>...</p>\n'
                 + f'<script>setTimeout(function(){{location.replace("{url}");}},400);</script>\n'
