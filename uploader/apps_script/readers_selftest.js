@@ -279,7 +279,9 @@ assert.strictEqual(ctx.readerSignup_({ email: 'nobody@example.ie', diocese: 'rap
   let shows = '13/12/2026';          // what the live parish page says, per test step
   let fetches = 0;
   ctx.parishAvailability_ = (page, sunday) => { fetches++; return ctx.parishPageInfo_(pageHtml(shows, true), page, sunday); };
-  const at = (y, m, d, h, mi) => new RealDate(Date.UTC(y, m - 1, d, h, mi || 0));
+  let cacheNow = 0, cacheStore = {};
+  ctx.CacheService = { getScriptCache: () => ({ get: (k) => (cacheStore[k] && cacheStore[k].exp > cacheNow ? cacheStore[k].v : null), put: (k, v, ttl) => { cacheStore[k] = { v, exp: cacheNow + ttl * 1000 }; } }) };
+  const at = (y, m, d, h, mi) => { const t = new RealDate(Date.UTC(y, m - 1, d, h, mi || 0)); cacheNow = t.getTime(); return t; };
   const f = mkRows();
 
   // Sunday evening, page still last week's: nothing sent, nothing stamped
@@ -302,22 +304,46 @@ assert.strictEqual(ctx.readerSignup_({ email: 'nobody@example.ie', diocese: 'rap
   ctx.sendParishNewsletters_(f.book, at(2026, 12, 27, 19)); ctx.sendParishNewsletters_(f.book, at(2026, 12, 27, 19, 15));
   assert.deepStrictEqual(sentMail.slice(1).map((m) => m.to), ['par@x.ie', 'got@x.ie'], 'once each in the new week (got@ had its 20/12 email already, so skipped then)'); assert.strictEqual(sentMail[1].subject, 'Annagry parish newsletter \u2013 27/12/2026');
   // available on Sunday evening: sent straight away
-  const f2 = mkRows(); sentMail.length = 0; shows = '20/12/2026';
+  cacheStore = {}; const f2 = mkRows(); sentMail.length = 0; shows = '20/12/2026';
   ctx.sendParishNewsletters_(f2.book, at(2026, 12, 20, 17, 0));
   assert.deepStrictEqual(sentMail.map((m) => m.to), ['par@x.ie'], 'Sunday evening, available: sent; pending, bad page, diocese-only and already-sent readers are not');
   // sending switched off: nothing
-  const f3 = mkRows(); sentMail.length = 0; delete store.READER_SENDING;
+  cacheStore = {}; const f3 = mkRows(); sentMail.length = 0; delete store.READER_SENDING;
   ctx.sendParishNewsletters_(f3.book, at(2026, 12, 21, 10)); assert.strictEqual(sentMail.length, 0, 'READER_SENDING off sends nothing');
   store.READER_SENDING = 'on';
   // stamped BEFORE sending, and a failed send is never retried
-  const f4 = mkRows(); let stampedAtSend = null, tries = 0;
+  cacheStore = {}; const f4 = mkRows(); let stampedAtSend = null, tries = 0;
   ctx.sendOne_ = () => { tries++; stampedAtSend = f4.data[1][12]; throw new Error('boom'); };
   ctx.sendParishNewsletters_(f4.book, at(2026, 12, 21, 10)); ctx.sendParishNewsletters_(f4.book, at(2026, 12, 21, 10, 15));
   assert.strictEqual(stampedAtSend, '20/12/2026', 'stamped before the send'); assert.strictEqual(tries, 1, 'a failed send is not retried');
   // the parish page is fetched once per parish per run, not once per reader
   ctx.sendOne_ = (r, msg) => { sentMail.push({ to: r.email }); };
   const f5 = fakeBook([1, 2, 3].map((n) => ['r' + n + '@x.ie', 'raphoe', 'active', 'tok_' + n + 'BBBBBBBBBBBBBBBBBBBBB', '10/12/2026 09:00', '', '', W, '', 'Annagry', '', 'raphoe/annagryparish']));
-  fetches = 0; ctx.sendParishNewsletters_(f5.book, at(2026, 12, 21, 10)); assert.strictEqual(fetches, 1);
+  cacheStore = {}; fetches = 0; ctx.sendParishNewsletters_(f5.book, at(2026, 12, 21, 10)); assert.strictEqual(fetches, 1);
+
+  // fetch cap, hourly cache of "not available", rotation, and exactly one send when a page appears
+  {
+    cacheStore = {}; for (const k of Object.keys(store)) if (k !== 'READER_SENDING') delete store[k];
+    const many = []; for (let n = 0; n < 150; n++) many.push(['q' + n + '@x.ie', 'raphoe', 'active', 'tok_' + String(n).padStart(3, '0') + 'CCCCCCCCCCCCCCCCCCC', '10/12/2026 09:00', '', '', W, '', 'P' + n, '', 'raphoe/parish' + n]);
+    const f7 = fakeBook(many); const asked = []; sentMail.length = 0; let live = {};
+    ctx.sendOne_ = (r) => { sentMail.push({ to: r.email }); };
+    ctx.parishAvailability_ = (page, sunday) => { asked.push(page); return { available: !!live[page], pdf: '' }; };
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 10, 0));
+    assert.strictEqual(asked.length, ctx.PARISH_FETCHES_PER_RUN, 'cap holds'); assert.strictEqual(ctx.PARISH_FETCHES_PER_RUN, 60);
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 10, 15));
+    assert.strictEqual(asked.length, 120, 'next run picks up the next pages, cached ones are not re-fetched');
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 10, 30));
+    assert.strictEqual(asked.length, 150); assert.strictEqual(new Set(asked).size, 150, 'every page asked once inside the hour');
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 10, 45));
+    assert.strictEqual(asked.length, 150, 'all cached as not available: no fetches at all');
+    assert.strictEqual(sentMail.length, 0);
+    live['raphoe/parish7'] = true;                                 // appears; cache entries run out after an hour
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 11, 30));
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 11, 45)); ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 12, 0));
+    assert.deepStrictEqual(sentMail.map((m) => m.to), ['q7@x.ie'], 'available: exactly one send');
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 12, 15)); ctx.sendParishNewsletters_(f7.book, at(2026, 12, 22, 12, 15));
+    assert.strictEqual(sentMail.length, 1, 'never twice');
+  }
 
   // the diocese email is unchanged for readers without a parish, and skips parish readers
   const f6 = mkRows(); ctx.readersBook_ = () => f6.book; sentMail.length = 0;

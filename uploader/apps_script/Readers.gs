@@ -31,6 +31,7 @@ var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwXlNQQiaey6t9q6Auppb
 var UNSUB_MAILTO = 'bulletins+unsubscribe@parishpress.ie';
 var READER_HEADERS = ['Email', 'Diocese', 'Status', 'Token', 'Added', 'Confirmed', 'Unsubscribed', 'Source', 'Last sent',
   'Parish', 'Reminded', 'Parish page', 'Parish week sent'];   // 16/12/2026: new columns are only ever added AFTER 'Last sent'
+var PARISH_FETCHES_PER_RUN = 60;   // distinct parish pages fetched per run (UrlFetch quota)
 var PARISH_SENDS_PER_RUN = 150;    // parish emails per 15-minute run; the rest go in the next run
 var REMINDER_AFTER_HOURS = 24;     // one reminder to a pending website sign-up, at least this long after it
 var REMINDER_MAX_AGE_DAYS = 14;     // ...and never to an old pending row (nobody gets a surprise months later)
@@ -376,16 +377,38 @@ function sendParishNewsletters_(book, now) {
   var p = sunday.split('/');
   var weekStart = Date.UTC(+p[2], +p[1] - 1, +p[0], 16, 0);       // Sunday 17:00 Irish time, read as UTC (at most 1 hour out)
   var tab = book.getSheetByName('Readers');
-  var seen = {}, sent = 0;
-  readAll_(book).forEach(function (r) {
-    if (r.status !== 'active' || !hasParish_(r) || r.parishWeek === sunday) return;
-    if (parseAdded_(r.lastSent) >= weekStart) return;
+  var waiting = readAll_(book).filter(function (r) {
+    return r.status === 'active' && hasParish_(r) && r.parishWeek !== sunday && parseAdded_(r.lastSent) < weekStart;
+  });
+  // Which pages say "this week is here"? Not-available answers are remembered for an hour, and at most
+  // PARISH_FETCHES_PER_RUN pages are fetched per run, starting where the last run stopped, so nobody is starved.
+  var pages = [];
+  waiting.forEach(function (r) { if (pages.indexOf(r.parishPage) < 0) pages.push(r.parishPage); });
+  var info = {}, fetched = 0;
+  if (pages.length) {
+    var props = PropertiesService.getScriptProperties();
+    var start = (Number(props.getProperty('PARISH_CURSOR') || 0) || 0) % pages.length;
+    var cache = CacheService.getScriptCache();
+    for (var i = 0; i < pages.length; i++) {
+      var page = pages[(start + i) % pages.length];
+      var ckey = 'pn|' + sunday + '|' + page;
+      var cached = null;
+      try { cached = cache.get(ckey); } catch (e) { cached = null; }
+      if (cached === '0') { info[page] = { available: false, pdf: '' }; continue; }
+      if (fetched >= PARISH_FETCHES_PER_RUN) break;
+      fetched++;
+      info[page] = parishAvailability_(page, sunday);
+      if (!info[page].available) { try { cache.put(ckey, '0', 3600); } catch (e) { /* fetch again next time */ } }
+    }
+    props.setProperty('PARISH_CURSOR', String((start + i) % pages.length));
+  }
+  var sent = 0;
+  waiting.forEach(function (r) {
     if (sent >= PARISH_SENDS_PER_RUN || sentToday_() >= MAX_SENDS_PER_DAY) return;
-    var info = seen[r.parishPage] || (seen[r.parishPage] = parishAvailability_(r.parishPage, sunday));
-    if (!info.available) return;
+    if (!info[r.parishPage] || !info[r.parishPage].available) return;
     tab.getRange(r.row, 13).setValue(sunday);                      // before sending
     try {
-      sendOne_(r, parishEmail_(r, sunday, info));
+      sendOne_(r, parishEmail_(r, sunday, info[r.parishPage]));
       tab.getRange(r.row, 9).setValue(stamp_());
       sent++;
     } catch (err) {
