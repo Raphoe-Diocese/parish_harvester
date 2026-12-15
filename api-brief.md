@@ -1,12 +1,12 @@
 ---
-title: Fable second opinion (retry with thinking disabled; the first call spent all 16,000 output tokens thinking)
+title: Fable second opinion (final attempt: adaptive thinking at medium effort, room for 32,000 output tokens)
 model: claude-fable-5-2
-effort: high
+effort: medium
 mode: single
-thinking: off
+thinking: adaptive
 max_input_tokens: 400000
-max_output_tokens: 16000
-max_usd: 5.00
+max_output_tokens: 32000
+max_usd: 4.20
 sparse: harvester .github fable-inputs
 inputs: STATUS.md AGENTS.md fable-inputs/*.md fable-inputs/*.txt fable-inputs/*.csv main.py harvester/gate.py harvester/bulletin_freshness.py harvester/fetcher.py harvester/keep_this_week.py harvester/report.py harvester/parish_status.py harvester/parish_identity.py scripts/withhold_misfiled_kerry.py scripts/publication_guard.py scripts/add_holding_pages.py .github/workflows/harvest.yml .github/workflows/deploy-pages.yml .github/workflows/late-pickup.yml .github/workflows/ocr-bulletin.yml
 output: notes/fable-review-2026-12-15.md
@@ -32,7 +32,7 @@ PLEASE ANSWER, in plain English, with dates as DD/MM/YYYY, citing the file (and 
 3. The simplest target design with the fewest moving parts. Name what to delete or merge to get there: workflows, scripts, modules, state files, and patch layers.
 4. A step-by-step plan for the next two weeks (16/12 to 31/12/2026). Each step needs the proof check that shows it worked, and the step must not put the Sunday harvests on 20/12 and 27/12 at risk.
 5. Anything we are missing.
-Be concrete and blunt. Where the evidence is thin or you are guessing, say so. Where you disagree with the audit, the slim plan or the proposed gate, say why. Keep the answer under about 3,500 words.
+Be concrete and blunt. Where the evidence is thin or you are guessing, say so. Where you disagree with the audit, the slim plan or the proposed gate, say why. Keep the answer under about 3,500 words, and think efficiently: your thinking and the answer share one output budget, and an earlier attempt ran out before it wrote anything.
 
 Note on the gate: harvester/gate.py is the version under review on 15/12/2026. A follow-up run is switching UNDATED_POLICY to "publish" (holding undated files would hide 32 likely-correct newsletters, because the date reader misses formats such as "12th/13th December") and making held parishes keep Christmas times from earlier newsletters.
 Left out for size: the full audit summary (the by-diocese file has the counts, the worst cases and every flagged file) and harvester/replay.py, the recipe replay engine (7,446 lines in one file; replay_recipe alone is about 1,217 lines). Its line count is in the repo tree.
