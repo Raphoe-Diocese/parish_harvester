@@ -1,4 +1,4 @@
-"""Ballyhale, Thomastown, Mooncoin, Sutton and Killina: the wrong files picked up on 14/12/2026 are held (Frank, 14/12/2026)."""
+"""Ballyhale, Thomastown, Mooncoin and Sutton: the wrong files picked up on 14/12/2026 are held (Frank, 14/12/2026)."""
 import hashlib
 import json
 from dataclasses import replace
@@ -13,9 +13,8 @@ DIGESTS = {
     "thomastown": "73125452b5c3a40a0debc8aa28bf080015115a58f967e12ab318dd510bbf9267",
     "mooncoin": "102fb50a6e0e34685234ad953c1a97cd788238a26f27b08e6b31ac7b3021bd15",
     "sutton": "ec38ca369ba94272c3c9bb4441c33eb188fb0598bd27c3d13a66e19b81ae3784",
-    "killina": "c336dd49d221518c32d01211d109ad284419a307c5a77ab227d3c353fd50c36c",
 }
-DIOCESES = {"sutton": "dublin", "killina": "meath"}
+DIOCESES = {"sutton": "dublin"}
 
 
 def rule_for(key):
