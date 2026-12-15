@@ -19,6 +19,11 @@ site to bring the pages already published into line. Safe to run again.
    are never touched. The "&" spelling is also a data key (parish_status.json,
    tests), so it is changed here, at deploy, not in the data.
 
+4. One <h1> per page. Home: the slideshow titles become <h2> (same class, so
+   the look is unchanged; the page keeps its own welcome <h1>). Viewer
+   -pdf / -ocr pages had no <h1>: their title line (<span class="title-line">)
+   becomes the <h1>, with margin 0 so nothing moves.
+
 Usage: python3 scripts/site_polish.py _site
 """
 from __future__ import annotations
@@ -110,13 +115,28 @@ def diocese_names_and(text: str) -> str:
     return "".join(out)
 
 
+_HERO_H1 = re.compile(r'<h1 class="hero-slide-title">(.*?)</h1>', re.S)
+_TITLE_LINE = re.compile(r'<span class="title-line">(.*?)</span>', re.S)
+_H1_FIX_CSS = '<style id="pp-h1-fix">h1.title-line{margin:0}</style>\n'
+
+
+def one_h1(text: str, rel: str = "") -> str:
+    if rel in ("", "index.html"):
+        text = _HERO_H1.sub(r'<h2 class="hero-slide-title">\1</h2>', text)
+    if (rel == "" or rel.endswith(("-pdf.html", "-ocr.html"))) and "<h1" not in text:
+        new = _TITLE_LINE.sub(lambda m: f'<h1 class="title-line">{m.group(1)}</h1>', text, count=1)
+        if new != text:
+            text = new.replace("</head>", _H1_FIX_CSS + "</head>", 1) if "</head>" in new else new
+    return text
+
+
 FIXES = (remove_empty_pdf_buttons, back_links_same_tab, diocese_names_and)
 
 
 def apply(text: str, rel: str) -> str:
     for fix in FIXES:
         text = fix(text)
-    return text
+    return one_h1(text, rel)
 
 
 def main(site: Path) -> int:
