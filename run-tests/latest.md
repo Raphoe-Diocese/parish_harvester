@@ -1,10 +1,10 @@
-# Run tests — run 49528511990
+# Run tests — run 49577799522
 
-- Title: Merge pull request #759: STATUS.md 15/12 checkpoint (notes only)
-- Event: push · branch main · commit 7d0d4f19
-- Started: 2026-12-15T11:22:23Z · updated: 2026-12-15T11:26:25Z
+- Title: Hold the wrong Ossory and Sutton files for 13/12 (supersedes #745)
+- Event: pull_request · branch claude/holds-1213 · commit b70163ff
+- Started: 2026-12-15T15:35:04Z · updated: 2026-12-15T15:39:10Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49528511990
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49577799522
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49528511990) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49577799522) for details.
