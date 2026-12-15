@@ -1,28 +1,45 @@
 ---
-title: Independent Opus review of the one gate (harvest and deploy)
-model: claude-opus-5-5
+title: The one gate, step 4 - fix the Opus review blockers and adopt Fable's points
+model: claude-sonnet-5-5
 effort: high
-max_turns: 60
+max_turns: 75
 max_usd: 2.00
 tests: true
 ---
-You are the independent reviewer of this branch. You did not write it. Read-only: change no repo files (scratch work under api-data/ only). Read AGENTS.md first, especially the five referees and "never change a test just so an unproven change passes".
+Read AGENTS.md first. Never edit STATUS.md. Never weaken or delete a test. An independent Opus review of this branch (run 49523914743, 15/12/2026) approved with fixes, and a Fable second opinion added design points. Make these changes, smallest first, with a test for each. Your FINAL MESSAGE is the report; by turn 65, stop and write it.
 
-WHAT IT MUST DO (Frank, 14/12/2026): every harvested file proves three things before it is published: (1) its printed date is in the target week, (2) it belongs to the right parish, (3) it is a parish newsletter, not a poster, prayer card, accounts page, safeguarding newsletter or archive. A file that fails is held (the holding page), never published, and never put over a newer file. Readers must keep getting correct newsletters. Frank's Christmas rule: published Christmas times stay until a newer newsletter updates them, and a withheld or wrong file never removes them. It must be live before the Sunday harvest on 20/12/2026 at 14:00 Irish time.
+BLOCKERS
+B1. Donore Avenue (Dublin) is held wrongly. Its 13/12/2026 newsletter says "Collections for Sunday 6 December 2026" near the top, and old_issue_from_pages / text_date_before_harvest_week (harvester/bulletin_freshness.py, around line 2520) takes that as the issue date.
+  - Skip dates inside "collection(s) for/from/last Sunday ..." phrases.
+  - Never hold on date when the front page names the target Sunday's own title (13/12/2026 is "Third Sunday of Advent" / "Gaudete").
+  - Add Donore Avenue's real text (docs/parishes/dublin/donoreavenue-ocr.html) to tests/fixtures/gate_texts.json as a GOOD case.
+  - Fix gate.py's comment that says all 5 extra holds are wrong files.
+B2. An error inside the gate at deploy stops the whole deploy (`apply_gate` → `gate_verdicts` → `judge()` has no try/except).
+  - Catch errors per parish: print `::warning::` and publish that parish.
+  - Wrap apply_gate in apply() so the reviewed-incident holds still apply.
+  - Add a deploy-time test with the date reader forced to raise.
 
-THE CHANGE (`git fetch --depth 1 origin main`, then `git diff origin/main -- harvester main.py scripts tests`; ignore scripts/api_worker.py, the worker workflow, AGENTS.md and data files that differ only because main moved):
-- harvester/gate.py (new; it replaces PR #746's current_guard.py).
-- Harvest time: main.py calls the guard straight after fetch. It holds only on positive evidence, and never replaces a current-week file with an older or undated one.
-- Deploy time: scripts/withhold_misfiled_kerry.py `apply_gate` judges every current-week parish PDF and withholds failures. UNDATED_POLICY defaults to "publish", with "hold" available.
-- scripts/enrich_site.py: held parishes keep earlier Christmas times.
-- Tests: tests/test_gate*.py, tests/fixtures/gate_texts.json, and any changed existing test.
+SHOULD FIX
+S1. Circuit breaker. With the status target week one week ahead of the files (as can happen mid-way through a Sunday diocese-by-diocese harvest), the gate held 270 of 473 parishes.
+  - Judge only rows whose last_pdf_week equals target_date (the test test_only_ok_parishes_for_the_target_week_are_judged claims this; make the code do it).
+  - Add a cap: if the gate would hold more than 15 parishes in one run, hold only the positive non-date reasons (not a newsletter, wrong parish, error page), raise `::error::` with the count, and publish the rest.
+  - Test both.
+S2. Old undated files such as Ballyhale's January 2025 issue pass under "publish".
+  - Add cheap positive evidence: an upload path date in the file's source URL (for example /wp-content/uploads/2025/01/) more than 60 days before the target Sunday is "date outside week".
+  - Fable also found that old_issue_from_pages ignores printed dates more than 400 days old (bulletin_freshness.py:2536, `(target - printed).days > 400`). Make a clearly printed date with a year, outside the week, positive evidence however old.
+  - Test with Ballyhale's real URL from parishes/parish_status.json and with an Antrim-style 2017 date.
+S4. Harvest time: refusal_for_candidate re-reads the date next to judge(). Use judge(...).printed_date for both, so there is one date decision.
 
-CHECK, with file:line evidence, and test locally where you can:
-1. Correctness of the three proofs. Run the real cases: Ballyhale (January 2025 issue), Thomastown (17/03/2026), Mooncoin (accounts), Sutton (diocesan safeguarding newsletter). Their files are in docs/parishes/. Also run five correct current-week newsletters of your choice. Which are held, and why? Note that with "publish" an undated wrong file such as Ballyhale's is NOT held by the gate: say what still protects readers (the exact-bytes holds in PR #754, the never-replace rule).
-2. Failure safety. If the gate raises an exception, cannot read a PDF, or the status file is missing, does the deploy or harvest crash, hold everything, or fail open? It must never hold every parish because of a bug or a missing input. Is there a cap or circuit breaker, and should there be?
-3. Never-replace. Trace the harvest path: can a current-week file still be replaced by an older, undated or non-newsletter file, by the main harvest, the late pickup or uploads? What about a file arriving by an OCR or other bot commit, which never passes through main.py?
-4. The Christmas change. Is it minimal? Does it show only times from an EARLIER correct newsletter, never from the held file? Does it conflict with PR #743 (branch claude/christmas-carry)?
-5. Tests. Are they real, built from the real cases, and do they fail without the change? Was any existing test weakened? Compare every changed test with origin/main.
-6. Blast radius. Run the deploy-time gate yourself on a copy of docs/ (target week 2026-12-13, default policy) and list exactly which parishes it holds. Are any of them correct newsletters that should stay?
-7. Size and simplicity. Is this ONE gate, or another layer on top of the others? What should be deleted once it is live (reviewed incidents, other guards)?
-Final message: findings ranked blocker / should fix / nit, each with a concrete fix, the list of parishes held with your verdict on each, and approve, approve with fixes, or reject. By turn 50, stop and write it.
+FABLE'S POINTS (adopted by the overseer)
+F1. Lock-in: an incumbent current-week file is protected from replacement only if it has itself proved an in-week date. An undated incumbent must not block a candidate that proves an in-week date.
+F2. For Sunday 20/12, make the harvest-time "held, no incumbent" rule LOG-ONLY behind one named constant (default log-only): record the reason in the report and parish_status, but don't hold. Keep the never-replace rule enforced. Deploy-time holds stay enforced: they are reversible by re-running the deploy.
+F3. The held refused file is copied to Bulletins/raw/_rejected_by_guard/ as the kept-current branch already does (_held_result discards it now).
+F4. Gold set. From the audit on branch api/audit (`git fetch --depth 1 origin api/audit`, then `git show origin/api/audit:audit/2026-12-15/final.csv`), build tests/fixtures/gate_gold.json: up to 40 "must pass" parishes from the CLEAN class and 10 from RULES_ONLY, plus the must-hold files (thomastown, mooncoin, killeeshil, newtownforbes). Store only keys and short page-1 text excerpts taken from docs/ (no PDFs). Add one test that runs judge() on every gold case: 0 false holds on must-pass, and every must-hold held.
+
+LEAVE FOR LATER (do not do now): moving the incident digests to a JSON file (S5), the Christmas overlap with PR #743 (S3), and the date reader's "12th/13th December" format.
+
+PROVE IT
+- Dry run of the deploy-time gate on docs/ for target week 2026-12-13 (default policy): the parishes held, each with its reason. Donore Avenue must NOT be held.
+- The mixed-week simulation (target 2026-12-20) must hold at most the cap, and only for positive non-date reasons.
+- The deploy chain (see deploy-pages.yml) on two temp copies of docs/: origin/main's scripts against this branch's. Characterise the differences, including the Christmas entries before and after (zero lost).
+- Run the full Python suite yourself. The workflow reruns it, plus the JS tests.
