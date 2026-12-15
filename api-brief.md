@@ -1,5 +1,5 @@
 ---
-title: Hold the wrong Ossory and Sutton files by exact bytes (finish PR #745)
+title: Hold the wrong Ossory and Sutton files by exact bytes (finish PR #745), retry
 model: claude-sonnet-5-5
 effort: high
 max_turns: 60
@@ -18,5 +18,5 @@ This branch is current main plus PR #745 (scripts/withhold_misfiled_kerry.py: th
 4. Proof: two deploy builds. Read .github/workflows/deploy-pages.yml to see how the deploy runs scripts/withhold_misfiled_kerry.py, then scripts/add_holding_pages.py, then scripts/enrich_site.py, and with which arguments. Run that chain on two temp copies of docs/ under api-data/: one using the scripts as they are on main (`git show origin/main:<path>` gives main's copies; HEAD^1 history is not available, so use origin/main), one using this branch. Skip any network step.
    - Diff the two outputs and list every differing file. Only the held parishes may change, plus the pages that list them: their diocese page, the collated PDF's page index, the bulletins/ diocese pages and the Christmas "no times" counts.
    - Give the holding-page count and each affected diocese's "this week" count, before and after.
-5. Run the tests you touched with pytest. The workflow runs the full suite and the JS tests after you finish.
+5. Keep command output short (pipe long output to files under api-data/ and read only what you need). Run the tests you touched with pytest. The workflow runs the full suite and the JS tests after you finish.
 Your final message gives each hold with its sha256 and evidence, the build diff summary, the counts before and after, the test results, and anything that needs Frank.
