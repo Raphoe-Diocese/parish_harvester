@@ -1,5 +1,31 @@
 # Game plan
 
+## Frank's requests: every one is tracked here until it is done (started 15/12/2026)
+
+Overseer rule: when Frank asks for something, add a row the same day. A row leaves this table only when the referees in AGENTS.md have passed (say where the proof is) or Frank drops it. Ideas are never just "noted".
+
+| Asked | Request | Status (15/12/2026) |
+|---|---|---|
+| 14/12 | Keep published Christmas Mass times until a newer newsletter updates them | Partly done. #743 is live 15/12: Iskaheen from 06/12 and Ballyhale from 13/12 (live probe run 49583773913). Not done: 12 parishes' times are hidden on older-issue or failed rows, and an older checked entry beats a newer newsletter's times; fix both in the gate's Christmas step (STATUS item 2). The 13/12 times for 29 parishes are in review (`api/christmas-1312`). |
+| 14/12 | Fix the Ballyhale, Thomastown and Mooncoin recipes before 20/12, with proof packs | PR #762: proof packs; Opus review, fix and re-review approve. Waiting for CI and Frank's merge, then single-parish test runs. |
+| 14/12 | Guard: no job replaces a current newsletter with an older or undated file | Folded into the one gate (`api/gate`). #746 is superseded. |
+| 14/12 | Stats: subscribers, site views, reader reports | Delivered 15/12 (aggregates only). Email open rates and daily trends are not collected. |
+| 14/12 | Midweek late pickups off for good | Done: workflow switched off 15/12, #744 merged. Sunday-evening pickups stay off until one-diocese runs use the same checks as Sunday (Fable plan, 28/12). |
+| 14/12 | Hide the wrong Ossory files (Ballyhale, Thomastown, Mooncoin) | Done, live 15/12: #754, deploy 49580825109, scoreboard 1537 to 1558 (Ossory this week 14 to 11, holding 26 to 29). |
+| 14/12 | Forensic audit, slim-down plan, Fable second opinion | Done 15/12 (api/audit, api/slim, api/fable). Acting on Fable's two-week plan. |
+| 14/12 | One gate (right date, right parish, real newsletter) before 20/12 14:00 | In review (api/gate). Deploy-side only for 20/12. |
+| 15/12 | Reader form reworded and redesigned, plus a triage rule per report type | Draft on api/reader-form; Frank sees the wording before it goes live. |
+| 15/12 | Why far fewer newsletters this week; fix the wrongly missing | Diagnosis done (api/missing-1213): 5 probable, 14 uncertain. Fix run api/missing-fix-1215. |
+| 15/12 | Precise count of right, current newsletters this week vs last | Running: api/count-1213 (rules plus Haiku). |
+| 15/12 | Count shares by type, sign-ups and PDF opens | PR #752 in independent review (api/review-752), then merge with scoreboard. |
+| 15/12 | Email visitors: how long they stay | Not measured yet: GoatCounter gives time buckets for all visitors only. Needs the email visits tagged in the engagement events. |
+| 15/12 | PDFs out of git: archive older ones, delete the rest | Planned: Release and Drive hold every PDF; the harvest must fetch last week's PDF from the Release first (the guards read it from git today); then stop committing PDFs; history clean-up after a full backup. |
+| 15/12 | Drive archive easy to browse (not hundreds of files in one folder) | To do: per-parish year folders, text files in their own folder. |
+| 15/12 | New Year and Epiphany Mass times page (next holy days after Christmas) | To do: same method as Christmas; build from 28/12, live before 01/01/2027. |
+| 15/12 | Weekly events page good enough to offer local news | Not ready: 107 date mismatches found 15/12. Needs a weekly accuracy check under 2% for 2 to 3 weeks. Sending to outlets is Frank's call. |
+| 07/12 | Outreach emails to parishes from 04/01/2027 | Fable advises 11/01 at the earliest; "clean Sunday" to be defined (suspected wrong 5 or fewer, no open reader reports). |
+| 07/12 | Church-year pages, community events page per diocese, ads (stats first) | In GAMEPLAN sections below. |
+
 ## Handover 07/12/2026 — a colleague runs this from today
 
 **Current state, rules, daily tools and what's in flight: HANDOVER.md section 0.** Order of work there:

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:37:56.828704+00:00",
+  "generated_at": "2026-12-15T20:35:24.041188+00:00",
   "target_date": "2026-12-13",
   "total_unresolved_leads": 721,
   "window_start": 0,
@@ -177,8 +177,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "refused"
     },
     {
       "parish": "bunninadden",
@@ -765,7 +765,7 @@
       "verdict": "not_verified",
       "reason": "no_current_dated_file_with_valid_bytes",
       "fallback_website": "https://www.castlecomerparish.ie/",
-      "candidate_links": 34
+      "candidate_links": 35
     },
     {
       "parish": "mulhuddart",
@@ -1131,8 +1131,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "timeout"
     },
     {
       "parish": "sallins",
@@ -3847,10 +3847,8 @@
       "name": "Delvin",
       "seed": "http://www.delvinparish.ie/",
       "status_hint": "found_website",
-      "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "verdict": "probe_exception",
+      "reason": "IncompleteRead"
     },
     {
       "parish": "stamullen",
@@ -5284,8 +5282,8 @@
       "status_hint": "stale",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "ssl"
     },
     {
       "parish": "coagh",
@@ -5788,7 +5786,7 @@
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "unreachable_or_too_large",
-      "fetch_error": "other"
+      "fetch_error": "timeout"
     },
     {
       "parish": "headford",
@@ -7729,9 +7727,8 @@
       "status_hint": "failed",
       "source_type": "website",
       "verdict": "not_verified",
-      "fallback_website": "https://www.clonesparish.com/",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "http_503"
     },
     {
       "parish": "crosshaven",
@@ -8900,9 +8897,15 @@
       "seed": "https://ballyheaparish.com/",
       "status_hint": "skipped",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 64
+      "verdict": "candidate_verified_masthead",
+      "found_by": "scanner",
+      "found_on": "https://ballyheaparish.com/",
+      "document_url": "https://ballyheaparish.com/resources/Newsletter-26/Newsletter-2026-12-13.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-13",
+      "bytes": 120321,
+      "masthead_verified": true,
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
     },
     {
       "parish": "st-colmcilles",
@@ -9167,7 +9170,7 @@
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "candidate_links": 1
     },
     {
       "parish": "ballonrathoe",
@@ -9196,19 +9199,20 @@
       "status_hint": "stale_rejected",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "direct_pdf_stale_or_undated"
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "dns"
     }
   ],
   "summary": {
     "probed": 721,
-    "verified_candidate_links": 82,
-    "not_verified": 639,
-    "probe_exceptions": 0,
+    "verified_candidate_links": 83,
+    "not_verified": 638,
+    "probe_exceptions": 1,
     "requires_masthead_check": 32,
-    "masthead_verified": 50,
+    "masthead_verified": 51,
     "total_checked_this_week": 852,
-    "total_verified_links_this_week": 113,
-    "total_masthead_verified_this_week": 70,
+    "total_verified_links_this_week": 114,
+    "total_masthead_verified_this_week": 71,
     "total_candidates_needing_identity_review": 5
   }
 }

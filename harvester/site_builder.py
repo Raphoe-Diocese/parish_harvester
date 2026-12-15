@@ -160,7 +160,7 @@ def _hero_slider_html() -> str:
             f'role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(HERO_SLIDES)}" '
             f'aria-hidden="{"false" if i == 0 else "true"}">'
             f'<p class="hero-slide-eyebrow">{html.escape(slide.eyebrow)}</p>'
-            f'<h1 class="hero-slide-title">{html.escape(slide.title)}</h1>'
+            f'<h2 class="hero-slide-title">{html.escape(slide.title)}</h2>'
             f'<p class="hero-slide-subtitle">{html.escape(slide.subtitle)}</p>'
             "</div>"
         )
