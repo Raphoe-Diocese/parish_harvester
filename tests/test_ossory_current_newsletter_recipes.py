@@ -120,3 +120,27 @@ def test_patterns_do_not_match_side_files(key):
         "mooncoin": MOON + "cms-images/doc01097620250227122229.pdf",
     }[key]
     assert not replay._href_matches_patterns(side, patterns)
+
+
+@pytest.mark.parametrize("key", sorted(LISTINGS))
+def test_no_match_raises_and_never_falls_back(monkeypatch, tmp_path, key):
+    """No listing match must raise, not reach the accounts-prone fallbacks."""
+    recipe_path = ROOT / "parishes/recipes/ossory" / f"{key}.json"
+    assert _recipe(key)["parish_scoped_only"] is True
+    called = []
+
+    async def no_match(*a, **k):
+        return None
+
+    async def spy(*a, **k):
+        called.append(1)
+        return ("https://example.invalid/accounts.pdf", "pdf")
+
+    monkeypatch.setattr(replay, "_try_http_scrape_newest_pdf", no_match)
+    monkeypatch.setattr(replay, "_try_http_recipe_document_fallbacks", spy)
+    monkeypatch.setattr(replay, "_try_newsletter_brain", spy)
+    with pytest.raises(replay.UnverifiedParishMediaError):
+        asyncio.run(replay.replay_recipe(
+            recipe_path, tmp_path / f"{key}.pdf", None, target_date=date(2026, 12, 20)
+        ))
+    assert called == []
