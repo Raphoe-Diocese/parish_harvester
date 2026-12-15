@@ -33,26 +33,18 @@ def around(t, word, width=420):
 
 
 for path, words in [
-    ("/christmas/derry/", ["Iskaheen"]),
-    ("/christmas/ossory/", ["Ballyhale", "Thomastown", "Mooncoin"]),
-    ("/christmas/dublin/", ["Sutton"]),
-    ("/christmas/meath/", ["Killina"]),
+    ("/christmas/raphoe/", ["Coole"]),
+    ("/christmas/derry/", ["Castlederg", "Iskaheen"]),
+    ("/christmas/tuam/", ["Ballyhaunis"]),
+    ("/christmas/ossory/", ["Kilmacow", "Ballyhale"]),
+    ("/christmas/killaloe/", ["Miltown"]),
 ]:
     st, ct, body = get(path)
     t = text(body)
     print(f"PAGE {path} HTTP {st} {len(body)} bytes")
     for w in words:
-        hits = around(t, w)
+        hits = around(t, w, 520)
         print(f"  [{w}] {len(hits)} hit(s)")
-        for h in hits:
-            print("    ...", h.strip()[:480])
+        for h in hits[:1]:
+            print("    ...", h.strip()[:600])
 
-for d, key in [("ossory", "ballyhale"), ("ossory", "thomastown"), ("ossory", "mooncoin")]:
-    st, ct, body = get(f"/parishes/{d}/{key}.html")
-    t = text(body)
-    hold = "Help us find this newsletter" in t
-    pdfs = sorted(set(re.findall(r'href="([^"]+\.pdf[^"]*)"', body.decode("utf-8", "replace"))))
-    print(f"PARISH {d}/{key}.html HTTP {st} holding_text={hold} pdf_links={pdfs[:4]}")
-    print("    ...", t[:300].strip())
-    st2, ct2, b2 = get(f"/parishes/{d}/{key}.pdf", limit=8)
-    print(f"  PDF {d}/{key}.pdf HTTP {st2} {ct2} magic={b2[:5]!r}")
