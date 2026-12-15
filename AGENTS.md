@@ -35,6 +35,12 @@ Collated Bulletin (mega PDF) stitching is **core production behaviour, not optio
 
 Never change a test just so an unproven change passes. Never call something fixed on the strength of a commit message or a headline. Never leave half a fix on main.
 
+**API first: in-session helpers bill Frank's plan (Frank, 14/12/2026: "agents from now on should be from the api").** Any work that can run in GitHub Actions goes through the API worker, which spends the `ANTHROPIC_API_KEY` credit. Never use the Claude Code GitHub Action: it bills as Claude Code.
+- **Brief it:** on a new branch `api/<task>`, commit `api-brief.md` (front matter `model`, `effort`, `max_turns`, `max_usd`, and optionally `mode` agent/single/batch, `tests`, `sparse`, `prefetch`; the full list is at the top of `scripts/api_worker.py`) and push. `.github/workflows/api-worker.yml` runs it and commits the model's changes back to that branch only: never main, never workflows.
+- **Models:** Haiku 5.5 to crawl, count and list (Message Batches for per-file checks); Sonnet 5.5 for code; a separate run with a fresh context for every review (Opus 5.5 for the gate, the harvest or the deploy). Effort medium for bulk work, high for code and reviews. $2 a run unless Frank agrees more; the script refuses anything over $8, and xhigh or max effort.
+- **Proof:** each run appends a row to `api-spend.csv` and writes `api-runs/<date>_<branch>_<run>.md` on branch `ops-reports`. A failed run goes red and is never reported as passed.
+- **Before a merge:** remove `api-brief.md` in your own commit and open the PR yourself, so the real CI runs on it.
+
 **Everything else** (repo cleanup, workflow fixes, dead code) goes in [`GAMEPLAN.md`](GAMEPLAN.md). Three lists only: this file for product order, the backlog for website/OCR, `GAMEPLAN.md` for the rest.
 
 **Do not lie about done.** Never tell Frank a website/OCR/viewer job is finished unless you have checked the **generated files that GitHub Pages deploys** (`docs/index.html`, `docs/dioceses/`, `docs/parishes/`) AND, after merge+Pages, the **live URL** (e.g. https://www.parishpress.ie/). Tests or Python-only edits are not enough. If it is not on the live page, say “not live yet”. Do not tick backlog items done without the live check.
