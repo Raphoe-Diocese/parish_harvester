@@ -1,0 +1,184 @@
+<!doctype html><html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reader report form: preview for Frank</title><style>
+body{margin:0;padding:1rem;background:#eef3f3;font:16px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#153837}
+h1{font-size:1.3rem;color:#166678} p.note{max-width:44rem}
+.row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start}
+section{flex:0 0 auto} section h2{font-size:1rem;max-width:390px}
+.phone{width:390px;max-width:100%;box-sizing:border-box;padding:.75rem;background:#6b7b7b;border-radius:22px}
+.phone dialog.pp-fb{position:static;display:block;margin:0 auto;width:100%;max-height:none;overflow:visible}
+/* Reader report form. Teal is the site menu-header teal (#166678), not the dark teal. */
+.pp-fb-open{display:block;min-height:44px;margin:.4rem;padding:.5rem 1rem;background:#fff;color:#166678;border:2px solid #166678;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.pp-fb-open:hover{background:#166678;color:#fff}
+.pp-fb-open:focus-visible,.pp-fb button:focus-visible,.pp-fb input:focus-visible,.pp-fb select:focus-visible,.pp-fb textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.pp-fb-fixed{position:fixed;bottom:6px;left:8px;z-index:5;font:15px sans-serif}
+dialog.pp-fb{width:min(26rem,calc(100vw - 1.5rem));max-height:calc(100vh - 1.5rem);overflow:auto;padding:0;border:0;border-radius:12px;box-sizing:border-box;color:#153837;background:#fff;font:1rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+dialog.pp-fb::backdrop{background:rgba(10,25,25,.55)}
+.pp-fb form{display:grid;gap:.9rem;margin:0;padding:0 1rem 1rem}
+.pp-fb-head{background:#166678;color:#fbf6e9;margin:0 -1rem;padding:.9rem 1rem}
+.pp-fb-head strong{display:block;font-size:1.15rem;line-height:1.25}
+.pp-fb-head span{display:block;margin-top:.2rem;font-size:.9rem;opacity:.92}
+.pp-fb fieldset{margin:0;padding:0;border:0;min-width:0}
+.pp-fb legend,.pp-fb label.pp-q{display:block;margin:0 0 .35rem;padding:0;font-weight:700;color:#166678}
+.pp-fb [hidden]{display:none!important}
+.pp-fb .pp-opt{display:flex;align-items:center;gap:.7rem;min-height:44px;padding:.35rem .6rem;margin:0 0 .3rem;border:1px solid #c9dad8;border-radius:8px;font-weight:400;color:#153837;cursor:pointer}
+.pp-fb .pp-opt input{flex:none;width:22px;height:22px;margin:0;accent-color:#166678}
+.pp-fb .pp-opt:has(input:checked){border-color:#166678;background:#e8f2f2}
+.pp-fb .pp-sep{margin:.2rem 0 .3rem;font-size:.85rem;color:#4b5563}
+.pp-fb select,.pp-fb input[type=url],.pp-fb input[type=email],.pp-fb textarea{display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.5rem .6rem;font:inherit;font-weight:400;color:#153837;background:#fff;border:1px solid #8aa5a3;border-radius:8px}
+.pp-fb textarea{min-height:5.5rem;resize:vertical}
+.pp-fb small{display:block;font-size:.85rem;color:#4b5563}
+.pp-fb small:empty{display:none}
+.pp-fb .pp-actions{display:grid;gap:.5rem}
+.pp-fb .pp-send,.pp-fb .pp-cancel{display:block;width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-weight:600;border-radius:8px;cursor:pointer}
+.pp-fb .pp-send{background:#166678;color:#fff;border:2px solid #166678}
+.pp-fb .pp-cancel{background:#fff;color:#166678;border:2px solid #166678}
+@media(min-width:30rem){.pp-fb .pp-actions{grid-auto-flow:column;grid-auto-columns:1fr}}
+
+</style></head><body>
+<h1>Reader report form: preview (mobile width, 390px)</h1>
+<p class="note">Draft for Frank, made on 15/12/2026. This is the real form code, drawn with example data (Ardara, week of 13/12/2026). Nothing here sends anything. The email box shows only after the Apps Script is updated. See notes/reader-form-proposal.md.</p>
+<div class="row"><section><h2>1. When the reader first presses “Report a problem”</h2><div class="phone"><dialog class="pp-fb" open="">
+    <form method="post" target="_blank" rel="noopener noreferrer" action="https://script.google.com/macros/s/EXAMPLE/exec">
+      <div class="pp-fb-head"><strong data-title="">Report a problem with this newsletter</strong><span data-sub="">Ardara · Week of 13/12/2026</span></div>
+      <small data-intro=""></small>
+      <label class="pp-q" data-parish-row="" hidden="">Which parish is this about?
+        <select name="parish" required=""><option value="">Choose a parish</option><option value="ardara" selected="">Ardara</option></select></label>
+      <fieldset data-kinds=""><legend>What is the problem?</legend>
+        <label class="pp-opt"><input type="radio" name="kind" value="parish" required=""> <span>This is the wrong parish</span></label><label class="pp-opt"><input type="radio" name="kind" value="week" required=""> <span>This is the wrong week</span></label><label class="pp-opt"><input type="radio" name="kind" value="pages" required=""> <span>Pages are missing</span></label><label class="pp-opt"><input type="radio" name="kind" value="broken" required=""> <span>It will not open</span></label><label class="pp-opt"><input type="radio" name="kind" value="event" required=""> <span>A Mass time or event is wrong</span></label><label class="pp-opt"><input type="radio" name="kind" value="text" required=""> <span>The text version has mistakes</span></label><label class="pp-opt"><input type="radio" name="kind" value="source" required=""> <span>I know where it is published</span></label><label class="pp-opt"><input type="radio" name="kind" value="other" required=""> <span>Something else</span></label>
+        <p class="pp-sep">Or, if nothing is wrong:</p>
+        <label class="pp-opt"><input type="radio" name="kind" value="correct" required=""> <span>This is the right newsletter</span></label>
+      </fieldset>
+      <fieldset data-for="source" hidden="" disabled=""><legend>Where is it published?</legend>
+        <select name="source" required="" aria-label="Where is it published?">
+          <option value="" selected="">Choose one</option>
+          <option>Parish website</option><option>Facebook</option><option>PDF</option>
+          <option>Photo</option><option>In church only</option><option>Other</option>
+        </select>
+        <label class="pp-q" style="margin-top:.6rem">How often is it published?
+          <select name="frequency"><option selected="">Unsure</option><option>Weekly</option>
+          <option>Occasionally</option><option>Christmas or Easter</option></select>
+        </label>
+      </fieldset>
+      <fieldset data-for="source event other" hidden="" disabled="">
+        <label class="pp-q">Link (optional)
+          <input name="link" type="url" pattern="https?://.+" maxlength="500" placeholder="https://" value=""></label>
+      </fieldset>
+      <label class="pp-q"><span data-note-label="">Please tell us more</span> (optional)
+        <textarea name="note" rows="3" maxlength="300" value=""></textarea></label>
+      <fieldset data-reply="">
+        <label class="pp-q">Your email, only if you would like a reply (optional)
+          <input name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" value=""></label>
+        <small>We use your email only to reply about this report. We delete it within a year.</small>
+      </fieldset>
+      <small>Only the Parish Press team sees your report. Please do not include personal details. A new tab will confirm that we have received it.</small>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" value=""></div>
+      <div class="pp-actions"><button type="submit" class="pp-send">Send report</button><button type="button" class="pp-cancel">Cancel</button></div>
+    <input type="hidden" name="folder" value="raphoe"><input type="hidden" name="week" value="2026-12-13"><input type="hidden" name="edition" value="0123456789abcdef0123"><input type="hidden" name="view" value="pdf"><input type="hidden" name="page" value=""><input type="hidden" name="token" value="92665d7c-1a0d-4983-8195-3f13ce60b64d"><input type="hidden" name="pageurl" value="nullblank"></form></dialog></div></section><section><h2>2. After choosing “I know where it is published”</h2><div class="phone"><dialog class="pp-fb" open="">
+    <form method="post" target="_blank" rel="noopener noreferrer" action="https://script.google.com/macros/s/EXAMPLE/exec">
+      <div class="pp-fb-head"><strong data-title="">Report a problem with this newsletter</strong><span data-sub="">Ardara · Week of 13/12/2026</span></div>
+      <small data-intro=""></small>
+      <label class="pp-q" data-parish-row="" hidden="">Which parish is this about?
+        <select name="parish" required=""><option value="">Choose a parish</option><option value="ardara" selected="">Ardara</option></select></label>
+      <fieldset data-kinds=""><legend>What is the problem?</legend>
+        <label class="pp-opt"><input type="radio" name="kind" value="parish" required=""> <span>This is the wrong parish</span></label><label class="pp-opt"><input type="radio" name="kind" value="week" required=""> <span>This is the wrong week</span></label><label class="pp-opt"><input type="radio" name="kind" value="pages" required=""> <span>Pages are missing</span></label><label class="pp-opt"><input type="radio" name="kind" value="broken" required=""> <span>It will not open</span></label><label class="pp-opt"><input type="radio" name="kind" value="event" required=""> <span>A Mass time or event is wrong</span></label><label class="pp-opt"><input type="radio" name="kind" value="text" required=""> <span>The text version has mistakes</span></label><label class="pp-opt"><input type="radio" name="kind" value="source" required="" checked=""> <span>I know where it is published</span></label><label class="pp-opt"><input type="radio" name="kind" value="other" required=""> <span>Something else</span></label>
+        <p class="pp-sep">Or, if nothing is wrong:</p>
+        <label class="pp-opt"><input type="radio" name="kind" value="correct" required=""> <span>This is the right newsletter</span></label>
+      </fieldset>
+      <fieldset data-for="source"><legend>Where is it published?</legend>
+        <select name="source" required="" aria-label="Where is it published?">
+          <option value="">Choose one</option>
+          <option>Parish website</option><option selected="">Facebook</option><option>PDF</option>
+          <option>Photo</option><option>In church only</option><option>Other</option>
+        </select>
+        <label class="pp-q" style="margin-top:.6rem">How often is it published?
+          <select name="frequency"><option selected="">Unsure</option><option>Weekly</option>
+          <option>Occasionally</option><option>Christmas or Easter</option></select>
+        </label>
+      </fieldset>
+      <fieldset data-for="source event other">
+        <label class="pp-q">Link (optional)
+          <input name="link" type="url" pattern="https?://.+" maxlength="500" placeholder="https://" value=""></label>
+      </fieldset>
+      <label class="pp-q"><span data-note-label="">Anything else we should know?</span> (optional)
+        <textarea name="note" rows="3" maxlength="300" value="Posted on the parish Facebook page on Fridays.">Posted on the parish Facebook page on Fridays.</textarea></label>
+      <fieldset data-reply="">
+        <label class="pp-q">Your email, only if you would like a reply (optional)
+          <input name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" value="reader@example.ie"></label>
+        <small>We use your email only to reply about this report. We delete it within a year.</small>
+      </fieldset>
+      <small>Only the Parish Press team sees your report. Please do not include personal details. A new tab will confirm that we have received it.</small>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" value=""></div>
+      <div class="pp-actions"><button type="submit" class="pp-send">Send report</button><button type="button" class="pp-cancel">Cancel</button></div>
+    <input type="hidden" name="folder" value="raphoe"><input type="hidden" name="week" value="2026-12-13"><input type="hidden" name="edition" value="0123456789abcdef0123"><input type="hidden" name="view" value="pdf"><input type="hidden" name="page" value=""><input type="hidden" name="token" value="94b83e60-d355-4aa5-81ee-7504731ded9c"><input type="hidden" name="pageurl" value="nullblank"></form></dialog></div></section><section><h2>3. After choosing “A Mass time or event is wrong”</h2><div class="phone"><dialog class="pp-fb" open="">
+    <form method="post" target="_blank" rel="noopener noreferrer" action="https://script.google.com/macros/s/EXAMPLE/exec">
+      <div class="pp-fb-head"><strong data-title="">Report a problem with this newsletter</strong><span data-sub="">Ardara · Week of 13/12/2026</span></div>
+      <small data-intro=""></small>
+      <label class="pp-q" data-parish-row="" hidden="">Which parish is this about?
+        <select name="parish" required=""><option value="">Choose a parish</option><option value="ardara" selected="">Ardara</option></select></label>
+      <fieldset data-kinds=""><legend>What is the problem?</legend>
+        <label class="pp-opt"><input type="radio" name="kind" value="parish" required=""> <span>This is the wrong parish</span></label><label class="pp-opt"><input type="radio" name="kind" value="week" required=""> <span>This is the wrong week</span></label><label class="pp-opt"><input type="radio" name="kind" value="pages" required=""> <span>Pages are missing</span></label><label class="pp-opt"><input type="radio" name="kind" value="broken" required=""> <span>It will not open</span></label><label class="pp-opt"><input type="radio" name="kind" value="event" required="" checked=""> <span>A Mass time or event is wrong</span></label><label class="pp-opt"><input type="radio" name="kind" value="text" required=""> <span>The text version has mistakes</span></label><label class="pp-opt"><input type="radio" name="kind" value="source" required=""> <span>I know where it is published</span></label><label class="pp-opt"><input type="radio" name="kind" value="other" required=""> <span>Something else</span></label>
+        <p class="pp-sep">Or, if nothing is wrong:</p>
+        <label class="pp-opt"><input type="radio" name="kind" value="correct" required=""> <span>This is the right newsletter</span></label>
+      </fieldset>
+      <fieldset data-for="source" hidden="" disabled=""><legend>Where is it published?</legend>
+        <select name="source" required="" aria-label="Where is it published?">
+          <option value="" selected="">Choose one</option>
+          <option>Parish website</option><option>Facebook</option><option>PDF</option>
+          <option>Photo</option><option>In church only</option><option>Other</option>
+        </select>
+        <label class="pp-q" style="margin-top:.6rem">How often is it published?
+          <select name="frequency"><option selected="">Unsure</option><option>Weekly</option>
+          <option>Occasionally</option><option>Christmas or Easter</option></select>
+        </label>
+      </fieldset>
+      <fieldset data-for="source event other">
+        <label class="pp-q">Link (optional)
+          <input name="link" type="url" pattern="https?://.+" maxlength="500" placeholder="https://" value=""></label>
+      </fieldset>
+      <label class="pp-q"><span data-note-label="">What should it say?</span> (optional)
+        <textarea name="note" rows="3" maxlength="300" value="Vigil Mass is at 7.30pm, not 7pm.">Vigil Mass is at 7.30pm, not 7pm.</textarea></label>
+      <fieldset data-reply="">
+        <label class="pp-q">Your email, only if you would like a reply (optional)
+          <input name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" value=""></label>
+        <small>We use your email only to reply about this report. We delete it within a year.</small>
+      </fieldset>
+      <small>Only the Parish Press team sees your report. Please do not include personal details. A new tab will confirm that we have received it.</small>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" value=""></div>
+      <div class="pp-actions"><button type="submit" class="pp-send">Send report</button><button type="button" class="pp-cancel">Cancel</button></div>
+    <input type="hidden" name="folder" value="raphoe"><input type="hidden" name="week" value="2026-12-13"><input type="hidden" name="edition" value="0123456789abcdef0123"><input type="hidden" name="view" value="pdf"><input type="hidden" name="page" value=""><input type="hidden" name="token" value="83245468-7706-4faa-85b7-fd2cf0456128"><input type="hidden" name="pageurl" value="nullblank"></form></dialog></div></section><section><h2>4. Page with no newsletter: “Help us find this newsletter”</h2><div class="phone"><dialog class="pp-fb" open="">
+    <form method="post" target="_blank" rel="noopener noreferrer" action="https://script.google.com/macros/s/EXAMPLE/exec">
+      <div class="pp-fb-head"><strong data-title="">Help us find this newsletter</strong><span data-sub="">Ardara · Week of 13/12/2026</span></div>
+      <small data-intro="">If you know where this newsletter is published, please tell us. We will check it before we use it.</small>
+      <label class="pp-q" data-parish-row="" hidden="">Which parish is this about?
+        <select name="parish" required=""><option value="">Choose a parish</option><option value="ardara" selected="">Ardara</option></select></label>
+      <fieldset data-kinds="" hidden=""><legend>What is the problem?</legend>
+        <label class="pp-opt"><input type="radio" name="kind" value="parish" required=""> <span>This is the wrong parish</span></label><label class="pp-opt"><input type="radio" name="kind" value="week" required=""> <span>This is the wrong week</span></label><label class="pp-opt"><input type="radio" name="kind" value="pages" required=""> <span>Pages are missing</span></label><label class="pp-opt"><input type="radio" name="kind" value="broken" required=""> <span>It will not open</span></label><label class="pp-opt"><input type="radio" name="kind" value="event" required=""> <span>A Mass time or event is wrong</span></label><label class="pp-opt"><input type="radio" name="kind" value="text" required=""> <span>The text version has mistakes</span></label><label class="pp-opt"><input type="radio" name="kind" value="source" required="" checked=""> <span>I know where it is published</span></label><label class="pp-opt"><input type="radio" name="kind" value="other" required=""> <span>Something else</span></label>
+        <p class="pp-sep">Or, if nothing is wrong:</p>
+        <label class="pp-opt"><input type="radio" name="kind" value="correct" required=""> <span>This is the right newsletter</span></label>
+      </fieldset>
+      <fieldset data-for="source"><legend>Where is it published?</legend>
+        <select name="source" required="" aria-label="Where is it published?">
+          <option value="" selected="">Choose one</option>
+          <option>Parish website</option><option>Facebook</option><option>PDF</option>
+          <option>Photo</option><option>In church only</option><option>Other</option>
+        </select>
+        <label class="pp-q" style="margin-top:.6rem">How often is it published?
+          <select name="frequency"><option selected="">Unsure</option><option>Weekly</option>
+          <option>Occasionally</option><option>Christmas or Easter</option></select>
+        </label>
+      </fieldset>
+      <fieldset data-for="source event other">
+        <label class="pp-q">Link (optional)
+          <input name="link" type="url" pattern="https?://.+" maxlength="500" placeholder="https://" value=""></label>
+      </fieldset>
+      <label class="pp-q"><span data-note-label="">Anything else we should know?</span> (optional)
+        <textarea name="note" rows="3" maxlength="300" value=""></textarea></label>
+      <fieldset data-reply="">
+        <label class="pp-q">Your email, only if you would like a reply (optional)
+          <input name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" value=""></label>
+        <small>We use your email only to reply about this report. We delete it within a year.</small>
+      </fieldset>
+      <small>Only the Parish Press team sees your report. Please do not include personal details. A new tab will confirm that we have received it.</small>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" value=""></div>
+      <div class="pp-actions"><button type="submit" class="pp-send">Send report</button><button type="button" class="pp-cancel">Cancel</button></div>
+    <input type="hidden" name="folder" value="raphoe"><input type="hidden" name="week" value="2026-12-13"><input type="hidden" name="edition" value="0123456789abcdef0123"><input type="hidden" name="view" value="pdf"><input type="hidden" name="page" value=""><input type="hidden" name="token" value="940de275-cb40-42e7-888e-ecdcbb61cadc"><input type="hidden" name="pageurl" value="nullblank"></form></dialog></div></section></div></body></html>

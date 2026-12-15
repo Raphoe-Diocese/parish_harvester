@@ -14,9 +14,9 @@ const ctx = {
   PropertiesService:{getScriptProperties:()=>({setProperty(){},getProperty:()=>"id"})},
   SpreadsheetApp:{getActiveSpreadsheet:()=>book,openById:()=>book},
 };
-const formats = [];
+const formats = [], headers = [];
 const inbox = {data:[["Received"]],appendRow(r){this.data.push(r)},setFrozenRows(){},
-  getRange:a=>({setNumberFormat:f=>formats.push([a,f]),getValues:()=>inbox.data.map(r=>[r[0]])}),
+  getRange:a=>({setNumberFormat:f=>formats.push([a,f]),setValues:v=>headers.push(v[0]),getValues:()=>inbox.data.map(r=>[r[0]])}),
   getLastRow(){return this.data.length},deleteRow(n){this.data.splice(n-1,1)},
   getDataRange:()=>({getValues:()=>inbox.data})};
 const summarySheet = {clearContents(){},getRange:()=>({setValues(){}}),setFrozenRows(){}};
@@ -77,3 +77,24 @@ inbox.data = [["Received"],[new Date(Date.now()-400*86400000),"old"],[new Date()
 ctx.purgeOld();
 assert.equal(inbox.data.length,2);
 assert.equal(inbox.data[1][1],"new");
+
+// Reader form v2: the first 13 columns are unchanged; new optional fields land in new columns after them.
+{
+  const out = [], c = new Map(); c.put = c.set;
+  const save = edits => ctx.saveFeedback({...p, token: "6".repeat(36), ...edits}, {appendRow: r => out.push(r)}, c);
+  assert.match(save({}), /recorded/);
+  assert.equal(out[0].length, 18);
+  assert.equal(out[0].slice(13, 16).join("|"), "||");
+  assert.equal(out[0][16], "");
+  assert.equal(out[0][17], "");
+  assert.match(save({token: "7".repeat(36), pageurl: "https://www.parishpress.ie/parishes/raphoe/ardara.html", email: "a@b.ie"}), /recorded/);
+  assert.equal(out[1][16], "https://www.parishpress.ie/parishes/raphoe/ardara.html");
+  assert.equal(out[1][17], "'a@b.ie");
+  for (const bad of [{email: "not-an-email"}, {email: "=1+1@x.ie\n"}, {pageurl: "javascript:alert(1)"}, {pageurl: "http://x.ie/"}]) {
+    assert.match(save({token: "8".repeat(36), ...bad}), /check/);
+  }
+  assert.equal(out.length, 2);
+  assert.equal(headers.at(-1).slice(13).join("|"), "Resolution|Resolved by|Resolved on|Page URL|Reply email");
+  assert.equal(headers.at(-1)[12], "Resolved");
+}
+console.log("reader feedback script v2 tests passed");

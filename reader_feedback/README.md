@@ -20,6 +20,10 @@ If the endpoint file is empty or not a valid https://script.google.com/macros/s/
 
 Reports can be made from every parish page, every diocese page and the combined bulletins (PDF and text views).
 
+## Form v2 (draft 15/12/2026, not deployed until Frank approves `notes/reader-form-proposal.md`)
+
+The new form still posts every old field name, so the old script keeps working. The new script adds five columns after Resolved (Resolution, Resolved by, Resolved on, Page URL, Reply email) and keeps the first 13 columns where they are. To switch it on: paste the new `Feedback.gs`, run `initialise` once (it only rewrites the header row), then Deploy > Manage deployments > New version. Only after that, add a file `docs/assets/feedback-reply-enabled.txt` (any text) so the optional email box appears. Without the file the form never asks for an email, because the old script would drop it.
+
 ## Retention
 
 Reports older than 365 days are deleted automatically. initialise installs a weekly trigger (Mondays, early morning) that runs purgeOld; running initialise again does not add a second one.
@@ -30,6 +34,6 @@ Use Parish Press → Refresh summary in the sheet. The harvest week is the batch
 
 Treat every submission as unverified. Confirm the publisher, parish and printed Sunday before changing a source. Never publish advance copies early. Facebook pages may require a login. Avoid private groups. Never follow untrusted links automatically.
 
-The form requests no name or email. Google handles the submission. Review the privacy notice before enabling. Retention is 365 days. The random tab token is used in a short-lived cache for duplicate and volume control. Counts are reports, not verified people. Cache limits are best effort and a public endpoint can attract spam. Monitor the pilot and close access if abused.
+The form requests no name. An email is asked for only when the reply switch above is on, is optional, and is used only to reply to that report. Google handles the submission. Review the privacy notice before enabling. Retention is 365 days. The random tab token is used in a short-lived cache for duplicate and volume control. Counts are reports, not verified people. Cache limits are best effort and a public endpoint can attract spam. Monitor the pilot and close access if abused.
 
 Run the local tests with python -m pytest tests/test_reader_feedback.py and node --check docs/assets/reader-feedback.js. The tests use fake storage. A real submission and review on Google still need proof.

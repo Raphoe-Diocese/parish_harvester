@@ -1,0 +1,27 @@
+/* Reader report form. Teal is the site menu-header teal (#166678), not the dark teal. */
+.pp-fb-open{display:block;min-height:44px;margin:.4rem;padding:.5rem 1rem;background:#fff;color:#166678;border:2px solid #166678;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.pp-fb-open:hover{background:#166678;color:#fff}
+.pp-fb-open:focus-visible,.pp-fb button:focus-visible,.pp-fb input:focus-visible,.pp-fb select:focus-visible,.pp-fb textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.pp-fb-fixed{position:fixed;bottom:6px;left:8px;z-index:5;font:15px sans-serif}
+dialog.pp-fb{width:min(26rem,calc(100vw - 1.5rem));max-height:calc(100vh - 1.5rem);overflow:auto;padding:0;border:0;border-radius:12px;box-sizing:border-box;color:#153837;background:#fff;font:1rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+dialog.pp-fb::backdrop{background:rgba(10,25,25,.55)}
+.pp-fb form{display:grid;gap:.9rem;margin:0;padding:0 1rem 1rem}
+.pp-fb-head{background:#166678;color:#fbf6e9;margin:0 -1rem;padding:.9rem 1rem}
+.pp-fb-head strong{display:block;font-size:1.15rem;line-height:1.25}
+.pp-fb-head span{display:block;margin-top:.2rem;font-size:.9rem;opacity:.92}
+.pp-fb fieldset{margin:0;padding:0;border:0;min-width:0}
+.pp-fb legend,.pp-fb label.pp-q{display:block;margin:0 0 .35rem;padding:0;font-weight:700;color:#166678}
+.pp-fb [hidden]{display:none!important}
+.pp-fb .pp-opt{display:flex;align-items:center;gap:.7rem;min-height:44px;padding:.35rem .6rem;margin:0 0 .3rem;border:1px solid #c9dad8;border-radius:8px;font-weight:400;color:#153837;cursor:pointer}
+.pp-fb .pp-opt input{flex:none;width:22px;height:22px;margin:0;accent-color:#166678}
+.pp-fb .pp-opt:has(input:checked){border-color:#166678;background:#e8f2f2}
+.pp-fb .pp-sep{margin:.2rem 0 .3rem;font-size:.85rem;color:#4b5563}
+.pp-fb select,.pp-fb input[type=url],.pp-fb input[type=email],.pp-fb textarea{display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.5rem .6rem;font:inherit;font-weight:400;color:#153837;background:#fff;border:1px solid #8aa5a3;border-radius:8px}
+.pp-fb textarea{min-height:5.5rem;resize:vertical}
+.pp-fb small{display:block;font-size:.85rem;color:#4b5563}
+.pp-fb small:empty{display:none}
+.pp-fb .pp-actions{display:grid;gap:.5rem}
+.pp-fb .pp-send,.pp-fb .pp-cancel{display:block;width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-weight:600;border-radius:8px;cursor:pointer}
+.pp-fb .pp-send{background:#166678;color:#fff;border:2px solid #166678}
+.pp-fb .pp-cancel{background:#fff;color:#166678;border:2px solid #166678}
+@media(min-width:30rem){.pp-fb .pp-actions{grid-auto-flow:column;grid-auto-columns:1fr}}

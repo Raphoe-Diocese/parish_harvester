@@ -37,6 +37,8 @@ def attach(site: Path, status, folder_for) -> bool:
 
 
 def _attach(site, status, folder_for, endpoint, week):
+    # The email box appears only once the Apps Script stores it (reader_feedback/README.md): Frank adds this file.
+    reply = (site / "assets/feedback-reply-enabled.txt").is_file()
     folders = {}
     for key, row in status["parishes"].items():
         folders.setdefault(folder_for(row), {})[key] = row.get("display_name") or key
@@ -48,11 +50,13 @@ def _attach(site, status, folder_for, endpoint, week):
         if "</body>" not in text or 'id="pp-feedback"' in text:
             return
         context["endpoint"] = endpoint
+        context["reply"] = reply
         context["missing"] = any(marker in text for marker in (
             'class="holding"', 'class="stale-note"', 'class="pdf-unavailable"'
         ))
         data = html.escape(json.dumps(context), quote=True)
-        tag = f'<script defer id="pp-feedback" src="/assets/reader-feedback.js" data-context="{data}"></script>'
+        tag = ('<link rel="stylesheet" href="/assets/reader-feedback.css">'
+               f'<script defer id="pp-feedback" src="/assets/reader-feedback.js" data-context="{data}"></script>')
         page.write_text(text.replace("</body>", tag + "</body>", 1), encoding="utf-8")
 
     for page in (site / "parishes").glob("*/*.html"):

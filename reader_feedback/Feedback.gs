@@ -1,7 +1,8 @@
 // Standalone web app bound to a dedicated private spreadsheet. No mail or URL fetching.
 const kinds = ['correct','parish','week','broken','pages','text','event','source','other'];
 const columns = ['Received','Week','Diocese','Parish','Edition','Report','View','Page',
-                 'Source','Frequency','Link','Note','Resolved'];
+                 'Source','Frequency','Link','Note','Resolved',
+                 'Resolution','Resolved by','Resolved on','Page URL','Reply email'];
 const RETENTION_DAYS = 365;
 
 function initialise() {
@@ -13,6 +14,8 @@ function initialise() {
     sheet.setFrozenRows(1);
     sheet.getRange('B:E').setNumberFormat('@');
   }
+  // Older Inbox tabs have 13 columns: write the full header row so the new columns are named. Never touches data rows.
+  book.getSheetByName('Inbox').getRange(1, 1, 1, columns.length).setValues([columns]);
   const installed = ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'purgeOld');
   if (!installed) ScriptApp.newTrigger('purgeOld').timeBased().everyWeeks(1).onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(3).create();
   refreshSummary();
@@ -45,36 +48,39 @@ function validate(p) {
       !/^[a-f0-9-]{36}$/.test(p.token || '') || !/^\d{0,4}$/.test(p.page || '') ||
       ![p.folder,p.parish].every(x => x && /^[a-z0-9][a-z0-9_-]{0,119}$/i.test(x)) ||
       (p.link && !/^https?:\/\/[^\s/@]+(?:[/?#][^\s]*)?$/i.test(p.link)) ||
-      (p.link || '').length > 500 || (p.note || '').length > 300) return false;
+      (p.link || '').length > 500 || (p.note || '').length > 300 ||
+      (p.pageurl && !/^https:\/\/[^\s/@]+(?:[/?#][^\s]*)?$/i.test(p.pageurl)) || (p.pageurl || '').length > 300 ||
+      (p.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) || (p.email || '').length > 120) return false;
   return p.kind !== 'source' ||
     (['Facebook','Photo','PDF','Parish website','Other','In church only'].includes(p.source) &&
      ['Unsure','Weekly','Occasionally','Christmas or Easter'].includes(p.frequency));
 }
 
 function saveFeedback(p, sheet, cache) {
-  if (!validate(p)) return 'Please check the form and try again.';
+  if (!validate(p)) return 'Sorry, we could not send that. Please check the form and try again.';
   const group = [p.week,p.folder,p.parish,p.edition,p.kind].join('/');
   const key = 'dup:' + digest(p.token + '/' + group);
-  if (cache.get(key)) return 'Thank you. This report has already been received.';
+  if (cache.get(key)) return 'Thank you. We already have this report.';
   const tokenKey = 'tok:' + digest(p.token);
   const minuteKey = 'min:' + Math.floor(Date.now() / 60000);
   const attempts = Number(cache.get(tokenKey) || 0);
   const total = Number(cache.get(minuteKey) || 0);
-  if (attempts >= 10 || total >= 120) return 'Too many reports. Please try again later.';
+  if (attempts >= 10 || total >= 120) return 'Too many reports just now. Please try again later.';
   const note = (p.note || '').trim();
   sheet.appendRow([new Date(), p.week, p.folder, p.parish, p.edition, p.kind, p.view, p.page || '',
     p.kind === 'source' ? p.source : '', p.kind === 'source' ? p.frequency : '',
-    p.link || '', note ? "'" + note : '', false]);
+    p.link || '', note ? "'" + note : '', false,
+    '', '', '', p.pageurl || '', p.email ? "'" + p.email : '']);
   cache.put(key, '1', 21600);
   cache.put(tokenKey, String(attempts + 1), 600);
   // Fixed per-minute window: the key changes each minute, so writes never extend it.
   cache.put(minuteKey, String(total + 1), 120);
-  return 'Thank you. Your feedback has been recorded for review.';
+  return 'Thank you. Your report has been recorded and we will check it.';
 }
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  let reply = 'Could not confirm receipt. Please try again later.';
+  let reply = 'Sorry, we could not confirm receipt. Please try again later.';
   try {
     lock.waitLock(5000);
     const book = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('book'));
