@@ -78,7 +78,7 @@ class GartanTermonChristmasCitationsTest(unittest.TestCase):
             "St Columba’s Church, Termon", "Christmas Eve: 9:00pm", "Christmas Day: 9:00am",
             "St Colmcille’s Church, Glendowan", "Christmas Eve: 9:00pm", "Christmas Day: 10:30am",
             "St Columba’s Church, Kilmacrenan", "Christmas Eve: 6:30pm & 10:00pm", "Christmas Day: 11:00am",
-            "Church of The Immaculate Conception, Coole", "Christmas Eve: 4:00pm",
+            "Church of The Immaculate Conception, Coole", "Christmas Eve: 4:30pm",
             "St Brigid’s Church, Golan", "Christmas Day: 9:30am",
         ]
         with tempfile.TemporaryDirectory() as tmp:
