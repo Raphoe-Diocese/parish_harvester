@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -1051,7 +1057,7 @@
         <a class="ocr-open-text" href="wicklow-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-wicklow" data-parish-name="Wicklow"><h2 class="ocr-parish-name">Wicklow</h2><p class="ocr-parish-date">13/12/2026</p></header>
-<p class="page-label">Page 152</p>
+<p class="page-label">Page 149</p>
 <p>PARISH NEWSLETTER</p>
 <p>Wicklow &amp; Rathnew</p>
 <p>RCN 20016166</p>
@@ -1088,8 +1094,9 @@
 <p>Joan Johnston (née Duffy) Merrymeeting, Rathnew,</p>
 <p>Kevin Desmond, Church Hill Wicklow</p>
 <p>Wicklow</p>
+<p>Wicklow</p>
 <hr>
-<p class="page-label">Page 153</p>
+<p class="page-label">Page 150</p>
 <p>Mass Intention List</p>
 <p>This Weekend ~ 12th &amp; 13th December</p>
 <p>6.00pm Michael Doyle M.M, Paddy Kavanagh 40th Anniv.</p>
@@ -1128,7 +1135,7 @@
 <p>John &amp; Jack Crennan &amp; Deceased members of Crennan</p>
 <p>Families</p>
 <hr>
-<p class="page-label">Page 154</p>
+<p class="page-label">Page 151</p>
 <p>FIRST READING: Samuel 7:1-5.8-12.14.16.</p>
 <p>PSALM: (Ps. 88)</p>
 <p>SECOND READING: Romans 16:25-27</p>
@@ -1138,7 +1145,7 @@
 <p>Penitential service at 7:30pm on Monday 14th December in</p>
 <p>St Patricks Church.</p>
 <hr>
-<p class="page-label">Page 155</p>
+<p class="page-label">Page 152</p>
 <p>WEEKLY COLLECTIONS FOR WICKLOW &amp; RATHNEW</p>
 <p>6th December 2026</p>
 <p>Here is where your donations go to.</p>
@@ -1214,7 +1221,7 @@
 <p>Christmas deliveries will finish on Dec 17th and resume on Tuesday</p>
 <p>5th January 2027. And wishing everyone a very Happy Christmas.</p>
 <hr>
-<p class="page-label">Page 156</p>
+<p class="page-label">Page 153</p>
 <p>Bo, mli; VVédnesdav 16. December</p>
 <p>: 4 - 6:30pm toil i</p>
 <p>Making room for Christ. As</p>
@@ -1250,9 +1257,9 @@
 <p>TA Sry goes Entry Jor Under 12 Sg</p>
 <p><a href="mailto:Wicklib@wicklowcoco.ie" target="_blank" rel="noopener noreferrer">Wicklib@wicklowcoco.ie</a> or scan QR Code: 4 Neeaot Dacneetl onl Sita cian CC i</p>
 <hr>
-<p class="page-label">Page 157</p>
+<p class="page-label">Page 154</p>
 <hr>
-<p class="page-label">Page 158</p>
+<p class="page-label">Page 155</p>
 <p>St. Vincent de Paul Collection:</p>
 <p>The Annual Church collection</p>
 <p>will be held this weekend, the</p>
@@ -1267,7 +1274,7 @@
 <p>purchase at the door for each</p>
 <p>of the shows.</p>
 <hr>
-<p class="page-label">Page 159</p>
+<p class="page-label">Page 156</p>
 <p>Many thanks to the sponsor of our newsletter</p>
 <p>McCrea’s Funeral Home, Dublin Road,</p>
 <p>Phone 0404 69000, 24 hours</p>
