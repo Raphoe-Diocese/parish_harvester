@@ -1,18 +1,16 @@
-# Run tests — run 49592291156
+# Run tests — run 49592409997
 
-- Title: GAMEPLAN: track the sign-up requests
-- Event: pull_request · branch claude/requests-signups · commit 5eebc0c4
-- Started: 2026-12-15T16:40:29Z · updated: 2026-12-15T16:43:16Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49592291156
+- Title: STATUS.md: 15/12 evening checkpoint (notes only)
+- Event: pull_request · branch claude/status-1512-evening · commit 3a433298
+- Started: 2026-12-15T16:41:01Z · updated: 2026-12-15T16:46:03Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49592409997
 
 ## Jobs
 
-- test: cancelled
-    - step 'Install dependencies': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49592291156) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49592409997) for details.
