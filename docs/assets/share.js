@@ -5,9 +5,12 @@
   "use strict";
   if (document.getElementById("pp-share")) return;
 
+  // site-stats.js provides window.ppCount, a queue that waits for GoatCounter
+  // and never drops an event. Names: share/whatsapp|facebook|copy-link|email|phone.
   function count(how) {
     try {
-      if (window.goatcounter && window.goatcounter.count) {
+      if (window.ppCount) window.ppCount("share/" + how, "Share: " + how);
+      else if (window.goatcounter && window.goatcounter.count) {
         window.goatcounter.count({ path: "share/" + how, title: "Share: " + how, event: true });
       }
     } catch (e) { /* never break the page */ }
@@ -50,7 +53,8 @@
   var btn = box.querySelector("button");
   btn.addEventListener("click", function () {
     if (navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
-      navigator.share({ title: title, url: url }).then(function () { count("phone"); }, function () {});
+      // site-stats.js wraps navigator.share and counts share/phone itself; count here only without it.
+      navigator.share({ title: title, url: url }).then(function () { if (!navigator.share.__pp) count("phone"); }, function () {});
       return;
     }
     var open = box.classList.toggle("open");
@@ -60,7 +64,7 @@
     var item = ev.target.closest("[data-how]");
     if (!item) return;
     var how = item.getAttribute("data-how");
-    count(how);
+    count(how === "copy" ? "copy-link" : how);
     if (how === "copy") {
       var done = function () { item.lastChild.textContent = "Link copied ✓"; };
       if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, done); } else { done(); }

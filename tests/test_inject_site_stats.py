@@ -48,3 +48,13 @@ def test_later_pages_get_the_counter_from_the_remembered_code(tmp_path):
     assert mod.inject_remembered(site) == 1
     assert "data-goatcounter=" in (site / "christmas" / "index.html").read_text()
     assert mod.inject_remembered(tmp_path / "nowhere") == 0
+
+
+def test_saved_code_is_reused_for_pages_made_later(tmp_path):
+    site = _site(tmp_path)
+    mod.inject(site, "parishpress")
+    (site / "directory").mkdir()
+    (site / "directory" / "index.html").write_text("<html><head></head><body></body></html>")
+    assert mod.saved_code(site) == "parishpress"
+    assert mod.inject(site, mod.saved_code(site)) == 1
+    assert "/assets/site-stats.js" in (site / "directory" / "index.html").read_text()

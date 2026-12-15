@@ -5,6 +5,8 @@ or hand-written — gets it, without touching the generators. Cookie-free, so
 no consent banner. Does nothing when no GoatCounter code is set.
 
 Usage: python scripts/inject_site_stats.py _site <goatcounter-code>
+       python scripts/inject_site_stats.py _site          (reuse the code the first run saved;
+                                                          for pages made by later deploy steps)
 """
 from __future__ import annotations
 
@@ -67,5 +69,13 @@ def inject_remembered(site: Path) -> int:
     return inject(site, code)
 
 
+def saved_code(site: Path) -> str:
+    try:
+        return (site / "assets" / CODE_FILE).read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
 if __name__ == "__main__":
-    inject(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "")
+    _site = Path(sys.argv[1])
+    inject(_site, (sys.argv[2] if len(sys.argv) > 2 else "") or saved_code(_site))

@@ -93,6 +93,86 @@ SCROLL = (("scroll-50", "50% of page"), ("scroll-90", "90% of page"))
 EVENT_NAMES = [n for n, _ in ENGAGE + SCROLL] + ["find-parish", "outreach-click", "share/native"]
 
 
+# ---- Button clicks (events). One naming scheme since 14/12/2026 (docs/assets/site-stats.js);
+# older names stay readable. GoatCounter's hit list is cut off at 100 paths, and small events
+# rank far below the pages, so events are asked for by exact name / prefix filter, never taken
+# from the top of the list.
+SHARE_BUTTONS = (
+    ("WhatsApp", ("share/whatsapp",)),
+    ("Facebook", ("share/facebook",)),
+    ("Copy link", ("share/copy-link", "share/copy")),
+    ("Email", ("share/email",)),
+    ("Phone share sheet", ("share/phone", "share/native")),
+)
+REPORT_KINDS = (
+    ("parish", "Wrong parish"), ("week", "Wrong week"), ("pages", "Missing pages"),
+    ("broken", "Won't open"), ("text", "Text is wrong"), ("event", "Mass time or event is wrong"),
+    ("source", "Reader knows where to find it"), ("other", "Something else"),
+    ("correct", "Right parish and week (confirmation)"),
+)
+SIGNUP_EVENT = "signup/website"
+PDF_OPEN, PDF_DOWNLOAD = "pdf/open", "pdf/download"
+EXACT_EVENT_NAMES = (
+    [n for _l, names in SHARE_BUTTONS for n in names] + [SIGNUP_EVENT, PDF_OPEN, PDF_DOWNLOAD, "report/sent"]
+    + [f"report/{k}" for k, _l in REPORT_KINDS]
+)
+# Older, open-ended names: found with GoatCounter's path filter.
+EVENT_FILTERS = ("share/", "signup", "report/", "pdf-open/", "pdf-download/")
+# Pages that are always listed, whatever their rank (real paths: see docs/ and scripts/enrich_site.py,
+# scripts/contact_directory.py). Home is "/", the others are folders with one page per diocese.
+KEY_PAGE_GROUPS = (
+    ("Contacts directory", "/directory"),
+    ("What's on (events)", "/events"),
+    ("Christmas", "/christmas"),
+)
+
+
+def norm_event(path: object) -> str:
+    return re.split(r"[?#]", str(path or ""), maxsplit=1)[0].strip().lstrip("/").lower()
+
+
+def button_clicks(ev: dict[str, int], unread: set[str] | None = None) -> dict:
+    """The "Button clicks" numbers from {event name: count}; every row is present, zeros included.
+
+    *unread* names what could not be read: exact event names whose call failed, and "filter:<text>" for a
+    failed path-filter call. A row that depends on any of them is None (shown as "not read"), never 0.
+    """
+    unread = unread or set()
+
+    def bad(*names: str, filters: tuple[str, ...] = ()) -> bool:
+        return any(x in unread for x in names) or any(f"filter:{f}" in unread for f in filters)
+
+    def tot(rows: list) -> int | None:
+        return None if any(c is None for _l, c in rows) else sum(c for _l, c in rows)
+
+    def n(name: str) -> int:
+        return int(ev.get(name, 0))
+
+    def prefix(pre: str, skip: tuple[str, ...] = ()) -> int:
+        return sum(v for k, v in ev.items() if k.startswith(pre) and k not in skip)
+
+    known_share = {name for _l, names in SHARE_BUTTONS for name in names}
+    shares = [(label, None if bad(*names) else sum(n(x) for x in names)) for label, names in SHARE_BUTTONS]
+    shares.append(("Other share buttons", None if bad(filters=("share/",)) else prefix("share/", tuple(known_share))))
+    reports = [(label, None if bad(f"report/{k}") else n(f"report/{k}")) for k, label in REPORT_KINDS]
+    known_report = {f"report/{k}" for k, _l in REPORT_KINDS}
+    reports.append(("Other or not recorded", None if bad(filters=("report/",)) else prefix("report/", tuple(known_report))))
+    # "correct" is a confirmation, not a problem report: it stays out of the problem total.
+    problems = [(label, c) for (label, c), (k, _l) in zip(reports, REPORT_KINDS + (("", ""),)) if k != "correct"]
+    correct = dict(reports).get(dict(REPORT_KINDS)["correct"])
+    legacy_opens = max(prefix("pdf-open/"), prefix("pdf/", (PDF_OPEN, PDF_DOWNLOAD)))
+    return {
+        "shares": shares,
+        "shares_total": tot(shares),
+        "signups": None if bad(SIGNUP_EVENT, filters=("signup",)) else n(SIGNUP_EVENT) + prefix("signup-submit/"),
+        "reports": reports,
+        "reports_total": tot(problems),
+        "reports_correct": correct,
+        "pdf_opens": None if bad(PDF_OPEN, filters=("pdf-open/",)) else n(PDF_OPEN) + legacy_opens,
+        "pdf_downloads": None if bad(PDF_DOWNLOAD, filters=("pdf-download/",)) else n(PDF_DOWNLOAD) + prefix("pdf-download/"),
+    }
+
+
 def _count(item: object) -> int:
     try:
         return int(item.get("count") or 0)  # type: ignore[union-attr]
@@ -216,6 +296,88 @@ def _count_daily(row: dict) -> int:
         return 0
 
 
+def _event_rows(payload: object) -> list[dict]:
+    return [h for h in (payload.get("hits", []) if isinstance(payload, dict) else [])
+            if isinstance(h, dict) and h.get("event")]
+
+
+def read_event_counts(rd: "Reader", span: str, listed_events: list[dict], notes: list[str],
+                      unread: set[str] | None = None) -> dict[str, int]:
+    """{event name: visitors} that does not depend on the event ranking in the top 100 paths.
+
+    Sources, combined with max() per name (they cover the same period): the events that were in the
+    main list; exact names asked for with include_paths; and path filters for the older open-ended names.
+    A failed call is recorded in *unread* (if given) so a missing count is not shown as 0: exact names whose
+    batch failed (unless a working filter also covers the name), and "filter:<text>" for a failed filter.
+    """
+    failed_names: set[str] = set()
+    failed_filters: set[str] = set()
+    good_filters: list[str] = []
+    out: dict[str, int] = {}
+
+    def take(rows: list[dict]) -> None:
+        for h in rows:
+            name = norm_event(h.get("path"))
+            if name:
+                out[name] = max(out.get(name, 0), _count(h))
+
+    take(listed_events)
+    names = list(dict.fromkeys(EXACT_EVENT_NAMES))
+    for i in range(0, len(names), 25):
+        q = f"{span}&limit=100&path_by_name=true&" + "&".join(f"include_paths={quote(n, safe='')}" for n in names[i:i + 25])
+        payload = rd.call("stats/hits", q)
+        if isinstance(payload, dict):
+            take(_event_rows(payload))
+        else:
+            failed_names.update(names[i:i + 25])
+    for f in EVENT_FILTERS:
+        payload = rd.call("stats/hits", f"{span}&limit=100&filter={quote(f, safe='')}")
+        if isinstance(payload, dict):
+            good_filters.append(f)
+        else:
+            failed_filters.add(f)
+        rows = _event_rows(payload)
+        take(rows)
+        if isinstance(payload, dict) and payload.get("more") and len(rows) >= 100:
+            note = f"More than 100 event paths matched '{f}': the smallest are not counted"
+            if note not in notes:
+                notes.append(note)
+    if unread is not None:
+        unread.update(x for x in failed_names if not any(f in x for f in good_filters))
+        unread.update(f"filter:{f}" for f in failed_filters)
+    return out
+
+
+def read_key_pages(rd: "Reader", span: str, listed_pages: list[dict]) -> dict:
+    """Visitors for the home page and the contacts, What's on and Christmas pages, whatever their rank.
+
+    {"home": int, "groups": [{"label", "root", "rows": [(path, n)], "total", "read": bool}]}
+    """
+    counts: dict[str, int] = {}
+
+    def take(rows: list[dict]) -> None:
+        for h in merge_pages([r for r in rows if isinstance(r, dict) and not r.get("event")]):
+            counts[h["path"]] = max(counts.get(h["path"], 0), _count(h))
+
+    take(listed_pages)
+    home_payload = rd.call("stats/hits", f"{span}&limit=100&path_by_name=true&include_paths=%2F&include_paths=%2Findex.html")
+    home_ok = isinstance(home_payload, dict)
+    if home_ok:
+        take(home_payload.get("hits", []))
+    groups = []
+    for label, root in KEY_PAGE_GROUPS:
+        payload = rd.call("stats/hits", f"{span}&limit=100&filter={quote(root, safe='')}")
+        ok = isinstance(payload, dict)
+        if ok:
+            take(payload.get("hits", []))
+        rows = sorted(((p, n) for p, n in counts.items() if p == root or p.startswith(root + "/")),
+                      key=lambda kv: (kv[0] != root, -kv[1], kv[0]))
+        if not any(p == root for p, _n in rows):
+            rows.insert(0, (root, 0))
+        groups.append({"label": label, "root": root, "rows": rows, "total": sum(n for _p, n in rows), "read": ok})
+    return {"home": counts.get("/", 0), "home_read": home_ok, "groups": groups}
+
+
 def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson, notes: list[str] | None = None) -> dict:
     """All GoatCounter numbers for start..end (any length of period)."""
     notes = notes if notes is not None else []
@@ -247,6 +409,10 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
         if isinstance(h, dict) and str(h.get("path")) in EVENT_NAMES:
             fixed[str(h.get("path"))] = max(fixed.get(str(h.get("path")), 0), _count(h))
 
+    unread_events: set[str] = set()
+    event_counts = read_event_counts(rd, span, events, notes, unread_events)
+    key_pages = read_key_pages(rd, span, pages)
+
     pageviews = None
     total = rd.call("stats/total", span)
     if isinstance(total, dict) and total.get("total") is not None:
@@ -265,6 +431,7 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
     def ev_sum(prefix: str) -> int:
         return sum(_count(h) for h in events if str(h.get("path") or "").startswith(prefix))
 
+    buttons = button_clicks(event_counts, unread_events)
     top_pages = sorted(pages, key=_count, reverse=True)
     visitors = hits_payload.get("total") if isinstance(hits_payload, dict) else None
     if visitors is None:  # older payloads: fall back to the sum over paths
@@ -304,11 +471,13 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
         "pageviews": pageviews,
         "top_pages": title_pairs(top_pages, 20),
         "top_refs": top_refs[:15],
-        "pdf_opens": ev_sum("pdf/") + ev_sum("pdf-open/"),
-        "pdf_downloads": ev_sum("pdf-download/"),
+        "pdf_opens": buttons["pdf_opens"],
+        "pdf_downloads": buttons["pdf_downloads"],
         "text_versions": ev_sum("text-version/"),
-        "shares": ev_sum("share/"),
-        "signups": ev_sum("signup-submit/"),
+        "shares": buttons["shares_total"],
+        "signups": buttons["signups"],
+        "buttons": buttons,
+        "key_pages": key_pages,
         "find_parish": fixed.get("find-parish", 0),
         "outreach_clicks": fixed.get("outreach-click", 0),
         "top_parishes": title_pairs(ranked("/parishes/"), 10),
@@ -391,6 +560,45 @@ def _since(first: str | None, start: date, end: date) -> str:
     return ""
 
 
+def _nr(n: int | None) -> str:
+    """A count for the text, or "not read" when its GoatCounter call failed (never 0)."""
+    return "not read" if n is None else f"{n:,}"
+
+
+def button_section(b: dict | None) -> list[str]:
+    if not b:
+        return []
+    correct_label = dict(REPORT_KINDS)["correct"]
+    rows: list[list[object]] = [[f"Share: {label}", _nr(n)] for label, n in b["shares"]]
+    rows.append(["**Shares, all buttons**", _nr(b["shares_total"])])
+    rows.append(["**Sign-ups on the website**", _nr(b["signups"])])
+    rows += [[f"Reader report: {label}", _nr(n)] for label, n in b["reports"] if label != correct_label]
+    rows.append(["**Problem reports sent from the site, all types (excludes confirmations)**", _nr(b["reports_total"])])
+    rows.append([f"Reader report: {correct_label}, sent from the site (not a problem)", _nr(b["reports_correct"])])
+    rows.append(["PDF: Open PDF", _nr(b["pdf_opens"])])
+    rows.append(["PDF: Download", _nr(b["pdf_downloads"])])
+    return ["", "## Button clicks", "",
+            "_Visitors who used each button this period (GoatCounter counts a visitor once per button per day, "
+            "so this is a little under the raw clicks). 0 means none recorded; \"not read\" means the GoatCounter "
+            "call failed (see Notes). Sign-ups are sign-up forms sent from the site, including any not yet confirmed. "
+            "Reader reports are reports sent from the site, counted when the reader submits, before the server answers._", "",
+            *_table(["Button", "Visitors"], rows)]
+
+
+def key_pages_section(k: dict | None) -> list[str]:
+    if not k:
+        return []
+    rows: list[list[object]] = [["Home page (/)", k["home"] if k.get("home_read", True) else "not read"]]
+    for g in k["groups"]:
+        if not g["read"]:
+            rows.append([f"{g['label']} ({g['root']})", "not read"])
+            continue
+        rows += [[path, n] for path, n in g["rows"]]
+        if len(g["rows"]) > 1:
+            rows.append([f"**All {g['label']} pages, added up**", g["total"]])
+    return ["", "## Key pages (always listed, even outside the top 20)", "", *_table(["Page", "Visitors"], rows)]
+
+
 def advertising_section(ads: dict | None, label: str, note: str = "") -> list[str]:
     if not ads:
         return []
@@ -443,7 +651,7 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
         lines.append("")
         lines.append(
             f"**Visitors: {gc_now['visitors']:,}** ({prev_text}) · "
-            f"PDF opens {gc_now['pdf_opens']:,} · shares {gc_now['shares']:,}"
+            f"PDF opens {_nr(gc_now['pdf_opens'])} · shares {_nr(gc_now['shares'])}"
         )
         if weeks:
             lines.append("Pageviews in the weeks before (oldest first): " + ", ".join(
@@ -452,12 +660,14 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
             pb = (gc_before or {}).get("pageviews")
             lines.append(f"Pageviews: {gc_now['pageviews']:,}" + (f" ({prev} {pb:,}, {_pct(gc_now['pageviews'], pb)})" if pb is not None else ""))
         lines.append(
-            f"Actions: PDF downloads {gc_now.get('pdf_downloads', 0):,} · text-version opens {gc_now.get('text_versions', 0):,} · "
-            f"sign-ups {gc_now.get('signups', 0):,} · Find-your-parish uses {gc_now.get('find_parish', 0):,} · "
+            f"Actions: PDF downloads {_nr(gc_now.get('pdf_downloads', 0))} · text-version opens {gc_now.get('text_versions', 0):,} · "
+            f"sign-ups {_nr(gc_now.get('signups', 0))} · Find-your-parish uses {gc_now.get('find_parish', 0):,} · "
             f"parish outreach clicks {gc_now.get('outreach_clicks', 0):,}")
+        lines += button_section(gc_now.get("buttons"))
         if gc_now.get("top_pages"):
             lines += ["", "Top 20 pages (visitors):"]
             lines += [f"{i}. {path} — {n:,}" for i, (_t, path, n) in enumerate(gc_now["top_pages"], 1)]
+        lines += key_pages_section(gc_now.get("key_pages"))
         if gc_now.get("dioceses"):
             lines += ["", "## By diocese (visitors per page, added up; a visitor who reads two pages counts twice)", ""]
             lines += _table(["Diocese", "Visitors"], [[diocese_name(d), n] for d, n in gc_now["dioceses"][:15]])
@@ -517,6 +727,8 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
     parser.add_argument("--end", default="", help="Last day of the period (default: yesterday)")
     parser.add_argument("--out", default="", help="Markdown file; the JSON goes next to it")
     parser.add_argument("--period", choices=["week", "month"], default="week")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Print the report to the screen only: write no files (--out is ignored)")
     args = parser.parse_args(argv)
     end = date.fromisoformat(args.end) if args.end else date.today() - timedelta(days=1)
     if args.period == "month":
@@ -567,7 +779,9 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
         notes.append("Search Console not read: no service account set")
 
     report = render(end, gc_now, gc_before, gsc, notes, args.period, ads)
-    if args.out:
+    if args.out and args.dry_run:
+        sys.stderr.write("--dry-run: nothing written (--out ignored)\n")
+    elif args.out:
         out = Path(args.out)
         out.write_text(report, encoding="utf-8")
         out.with_suffix(".json").write_text(json.dumps({
