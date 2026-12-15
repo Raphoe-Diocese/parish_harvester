@@ -87,6 +87,26 @@ def test_undated_policy_is_one_named_constant(tmp_path, monkeypatch):
     assert v.held
 
 
+def test_default_undated_policy_is_publish():
+    """15/12/2026: "hold" hid 44 current-week files, 32 of them correct (see gate.py)."""
+    assert gate.UNDATED_POLICY == "publish"
+
+
+@pytest.mark.parametrize("policy,expect_held", [("publish", False), ("hold", True)])
+@pytest.mark.parametrize("name", ["ballyhale_jan2025"])
+def test_undated_policy_both_settings(tmp_path, monkeypatch, policy, name, expect_held):
+    monkeypatch.setattr(gate, "UNDATED_POLICY", policy)
+    v = _judge(tmp_path, BAD[name], deploy=True)
+    assert v.held is expect_held and v.held_under(policy) is expect_held
+    assert _judge(tmp_path, BAD[name], deploy=False).held is False  # harvest time ignores the policy
+
+
+@pytest.mark.parametrize("policy", ["publish", "hold"])
+def test_positive_proof_is_held_under_either_policy(tmp_path, monkeypatch, policy):
+    monkeypatch.setattr(gate, "UNDATED_POLICY", policy)
+    assert _judge(tmp_path, BAD["thomastown_march"], deploy=True).held
+
+
 def test_no_readable_text_is_unproven_not_positive(tmp_path):
     fx = GOOD["haroldscross_good"]
     blank = fitz.open()

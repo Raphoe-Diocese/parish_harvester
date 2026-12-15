@@ -1796,12 +1796,35 @@ def _curated_carryover(cur: dict, row: dict, today: date, year: int) -> dict | N
             or cur.get("status") == "none-printed"
             or (reviewed_hash and reviewed_hash != row.get("last_pdf_sha256"))):
         return None
+    return _label_carried(cur, reviewed)
+
+
+def _label_carried(cur: dict, reviewed: date) -> dict:
     out = dict(cur)
     for lst in ("services", "confessions"):
         out[lst] = [{**it, "from_issue": it.get("from_issue") or cur.get("from_issue") or reviewed.isoformat()}
                     for it in cur.get(lst) or []]
     out.pop("from_issue", None)
     return out
+
+
+def _held_carryover(cur: dict, row: dict, week: date | None, today: date, year: int) -> dict | None:
+    """Earlier checked times for a parish whose newest file was withheld at deploy (gate or reviewed incident).
+
+    Frank 14/12/2026: "keep Christmas Mass times that have been published until a newer newsletter updates
+    them ... a withheld file or a wrong file never removes them." Only a review of an issue strictly before the
+    harvest week is used, and never one read from the withheld file itself (same PDF hash).
+    """
+    try:
+        reviewed = date.fromisoformat(cur.get("newsletter_date") or "")
+    except (TypeError, ValueError):
+        return None
+    pinned = cur.get("source_pdf_sha256") or ""
+    if (week is None or reviewed.year != year or reviewed < CARRYOVER_MIN_ISSUE or reviewed > today
+            or reviewed >= week or cur.get("status") == "none-printed"
+            or (pinned and pinned == row.get("last_pdf_sha256"))):
+        return None
+    return _label_carried(cur, reviewed)
 
 
 def _curated_display_issue(cur: dict) -> str:
@@ -1859,6 +1882,32 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
                                "diocese": "Meath", "slug": "meath",
                                "date_uk": _issue_uk(issue.isoformat()),
                                "whole": reason, "held": [], "held_items": []})
+        if row.get("withheld_at_deploy") and row.get("outcome") != "ok":
+            # Held by the gate or a reviewed incident: never read the held file, but keep the checked times
+            # from the earlier newsletter, labelled with it (Frank 14/12/2026).
+            folder = _status_diocese_folder(row)
+            cur = curated.get(folder, {}).get(key)
+            try:
+                week = date.fromisoformat(str(status.get("target_date") or ""))
+            except ValueError:
+                week = None
+            kept = (_held_carryover(cur, row, week, today, year)
+                    if cur and not cur.get("native_source_url") else None)
+            parts = curated_entry_parts(
+                kept, lambda *a, **k: f"/parishes/{folder}/{key}.html", folder, key,
+                issue_available=lambda iss, f=folder, k=key: (site / "parishes" / f / f"{k}-issue-{iss}.pdf").is_file(),
+                archive_url=drive_archive_url(folder, key)) if kept else {}
+            if parts and (any(parts["times"].values()) or parts["items"]):
+                diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
+                name = html.unescape(row.get("display_name") or key)
+                name = _CHRISTMAS_PARISH_NAMES.get((folder, key, name), name)
+                href = f"/parishes/{folder}/{key}.html"
+                current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
+                slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
+                by_diocese.setdefault(diocese, []).append({
+                    "key": key, "name": name, "folder": folder, "href": href, "ocr_href": href,
+                    "date_uk": _curated_display_issue(kept), "curated": True, "newer_note": True, **parts})
+            continue
         if row.get("outcome") != "ok" or key not in pages:
             continue
         ocr_page = pages[key]

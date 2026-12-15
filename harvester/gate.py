@@ -58,10 +58,17 @@ from harvester.keep_this_week import (
 
 REJECT_DIRNAME = "_rejected_by_guard"
 
-# DEPLOY-TIME POLICY (Frank to choose, 15/12/2026). A parish PDF with no readable printed
-# date, or no readable text at all, has not proved its week. "hold": it gets the holding
-# page. "publish": it is published as before. Harvest time ignores this (OCR not run yet).
-UNDATED_POLICY = "hold"
+# DEPLOY-TIME POLICY. A parish PDF with no readable printed date, or no readable text at all,
+# has not proved its week. "hold": it gets the holding page. "publish": it is published as
+# before. Harvest time ignores this (OCR not run yet).
+# Default "publish" (15/12/2026, Frank's brief). Numbers from the 15/12/2026 dry run on the
+# live docs/: "hold" hid 44 current-week files that only failed to PROVE a date or text, and
+# 32 of those look like correct newsletters, because the date reader does not understand
+# "12th/13th December" or "13 - 19 December". "publish" holds 5 more files than the named
+# incidents and all 5 are wrong (thomastown, mooncoin, donoreavenue, killeeshil,
+# newtownforbes). Flip this to "hold" once the date reader is fixed; both settings are tested
+# (tests/test_gate.py, tests/test_gate_deploy.py).
+UNDATED_POLICY = "publish"
 HOLD_RULES = BASE_DIR / "scripts" / "withhold_misfiled_kerry.py"
 
 

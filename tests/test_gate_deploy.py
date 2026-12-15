@@ -59,6 +59,18 @@ def test_undated_policy_decides_files_that_cannot_prove_their_date(tmp_path, mon
     assert status["parishes"]["ballyhale"]["held_by_gate"]["reasons"][0]["code"] == "no_readable_date"
 
 
+@pytest.mark.parametrize("policy,expect_held", [("publish", set()), ("hold", {"ballyhale"})])
+def test_deploy_gate_with_each_undated_policy(tmp_path, monkeypatch, policy, expect_held):
+    monkeypatch.setattr(gate, "UNDATED_POLICY", policy)
+    site, status = _site(tmp_path, {
+        "ballyhale": ("ossory", BAD["ballyhale_jan2025"]),
+        "thomastown": ("ossory", BAD["thomastown_march"]),
+        "rathdowney": ("ossory", GOOD["rathdowney_good"]),
+    })
+    assert w.apply_gate(site, status) == expect_held | {"thomastown"}
+    assert (site / "parishes" / "ossory" / "rathdowney.pdf").is_file()
+
+
 def test_only_ok_parishes_for_the_target_week_are_judged(tmp_path):
     site, status = _site(tmp_path, {"thomastown": ("ossory", BAD["thomastown_march"])})
     status["parishes"]["thomastown"]["outcome"] = "stale"  # already labelled old: not the gate's job

@@ -459,7 +459,7 @@ def apply_incident(site: Path, status: dict, incident: Incident) -> set[str]:
                 "junk": "Non-newsletter image withheld",
                 "stamullen_web": "Diocesan directory capture withheld; original web newsletter linked",
             }.get(incident.kind, "Wrong parish bulletin withheld")
-            row.update(outcome="failed", url=url, last_error=message)
+            row.update(outcome="failed", url=url, last_error=message, withheld_at_deploy=True)
     if incident.kind == "early_gortahork" and not dropped:
         return held
     aliases = {
