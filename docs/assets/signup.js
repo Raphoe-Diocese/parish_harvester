@@ -104,7 +104,7 @@
     if (sending) return;
     sending = true;
     lastEmail = email;
-    var body = { action: cfg.action || "signup", diocese: cfg.diocese, email: email, hp: $("pp-signup-hp").value };
+    var body = { action: cfg.action || "signup", diocese: cfg.chooser ? $("pp-signup-diocese").value : cfg.diocese, email: email, hp: $("pp-signup-hp").value };
     if (cfg.parish) { body.parish = cfg.parish; body.parish_name = cfg.parish_name; }
     count(isResend ? "resend" : "submit", isResend ? "Sign-up: send again" : "Sign-up: submitted");
     (isResend ? note : msg).textContent = "Sending…";
@@ -144,6 +144,7 @@
     ev.preventDefault();
     var email = input.value.trim();
     msg.textContent = "";
+    if (cfg.chooser && !$("pp-signup-diocese").value) { msg.textContent = "Please choose your diocese."; $("pp-signup-diocese").focus(); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { msg.textContent = "Please check the email address."; input.focus(); return; }
     var fix = suggestEmail(email);
     if (fix) {                              // ask first; nothing is sent or changed yet

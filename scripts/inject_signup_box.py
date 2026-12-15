@@ -53,12 +53,12 @@ BOX = """<style>
   <p id="pp-signup-season" class="pp-su-two" hidden>Includes New Year and Epiphany Mass times.</p>
   <p class="pp-su-two">Two steps: after you sign up we will email you a link. Tap it to confirm, or you will not get the newsletter.</p>
   <form id="pp-signup-form" method="post" action="/email/" novalidate>
-    <label for="pp-signup-email" style="position:absolute;left:-9999px">Email address</label>
+{chooser}    <label for="pp-signup-email" style="position:absolute;left:-9999px">Email address</label>
     <input id="pp-signup-email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Your email address">
     <input id="pp-signup-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <button type="submit" class="pp-su-btn">Sign up &rarr;</button>
   </form>
-  <p class="pp-su-fallback pp-su-two">Sign up on our <a href="/email/">email page</a>.</p>
+  <p class="pp-su-fallback pp-su-two">{fallback}</p>
   <noscript><p class="pp-su-two">To get the email, please turn on JavaScript, or sign up on our <a href="/email/">email page</a>.</p></noscript>
   <div id="pp-signup-typo" class="pp-su-box" role="alert" hidden>
     <p style="margin:0 0 8px">Did you mean <strong id="pp-signup-typo-addr"></strong>?</p>
@@ -75,7 +75,7 @@ BOX = """<style>
   <p class="pp-su-note">We use your email address only to send this weekly email.</p>
 </section>
 <script src="/upload/config.js"></script>
-<script>window.PP_SIGNUP = {{ action: "signup", diocese: {key_js}{parish_js} }};</script>
+<script>window.PP_SIGNUP = {{ action: "signup", diocese: {key_js}{parish_js}{chooser_js} }};</script>
 <script src="/assets/signup.js?v={version}" defer></script>
 """
 
@@ -114,6 +114,28 @@ def _version() -> str:
         return "1"
 
 
+FALLBACK = 'Sign up on our <a href="/email/">email page</a>.'
+EMAIL_FALLBACK = "If the form doesn't appear, please try again later or use the sign-up box on your diocese page."
+
+
+def diocese_choices() -> list[tuple[str, str]]:
+    """(key, display name) for every diocese, with "and" spelled out (never "&")."""
+    return [(k, n.replace("&", "and")) for k, n in SIGNUP_DIOCESES.items()]
+
+
+def chooser_html() -> str:
+    opts = "".join(f'<option value="{html.escape(k, quote=True)}">{html.escape(n)}</option>' for k, n in sorted(diocese_choices(), key=lambda x: x[1]))
+    return ('    <label for="pp-signup-diocese" style="position:absolute;left:-9999px">Diocese</label>\n'
+            '    <select id="pp-signup-diocese" required style="flex:1 1 100%;min-height:48px;padding:8px 12px;border:2px solid #166678;border-radius:6px;font-size:1rem;background:#fff">'
+            '<option value="">Choose your diocese</option>' + opts + '</select>\n')
+
+
+def email_page_box() -> str:
+    """The box for /email/ (no page context): same component and signup.js, with a diocese chooser."""
+    return BOX.format(name="", heading="Get the parish newsletters by email", key_js=_js(""), parish_js="", chooser_js=", chooser: true",
+                      chooser=chooser_html(), fallback=EMAIL_FALLBACK, version=_version())
+
+
 def add_box(page: str, key: str, name: str, parish: tuple[str, str] | None = None) -> str:
     """parish = (page path "<folder>/<file>", parish name) on a parish page; None on a diocese page."""
     if MARK in page or "</header>" not in page:
@@ -124,7 +146,7 @@ def add_box(page: str, key: str, name: str, parish: tuple[str, str] | None = Non
     else:
         heading = f"Get the {html.escape(name)} newsletters by email"
         parish_js = ""
-    box = BOX.format(name=html.escape(name, quote=True), heading=heading, key_js=_js(key), parish_js=parish_js, version=_version())
+    box = BOX.format(name=html.escape(name, quote=True), heading=heading, key_js=_js(key), parish_js=parish_js, chooser_js="", chooser="", fallback=FALLBACK, version=_version())
     return page.replace("</header>", "</header>\n" + box, 1)
 
 

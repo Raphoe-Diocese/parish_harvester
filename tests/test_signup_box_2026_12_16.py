@@ -145,3 +145,28 @@ def test_fallback_line_is_visible_until_the_script_runs(tmp_path):
     text = page.read_text(encoding="utf-8")
     assert re.search(r'<p class="pp-su-fallback[^"]*">[^<]*<a href="/email/">', text)
     assert "#pp-signup.pp-su-js .pp-su-fallback{display:none}" in text
+
+
+EMAIL_PAGE = (REPO / "docs" / "email" / "index.html").read_text(encoding="utf-8")
+
+
+def test_email_page_has_one_signup_form_with_26_dioceses_and_its_own_fallback():
+    assert EMAIL_PAGE.count("<form") == 1 and EMAIL_PAGE.count('id="pp-signup-form"') == 1
+    form = re.search(r"<form[^>]*>", EMAIL_PAGE).group(0)
+    assert 'method="post"' in form and 'action="/email/"' in form
+    select = EMAIL_PAGE.split('id="pp-signup-diocese"')[1].split("</select>")[0]
+    values = re.findall(r'<option value="([^"]+)"', select)
+    assert len(values) == 26 and set(values) == set(box.SIGNUP_DIOCESES) and len(box.diocese_choices()) == 26
+    assert "Down and Connor" in select and "&amp;" not in select and "Down &" not in select
+    assert "chooser: true" in EMAIL_PAGE and "#pp-signup.pp-su-js .pp-su-fallback{display:none}" in EMAIL_PAGE
+    assert "If the form doesn't appear, please try again later or use the sign-up box on your diocese page." in EMAIL_PAGE
+    assert box.email_page_box() in EMAIL_PAGE
+
+
+def test_email_page_confirm_and_unsubscribe_code_is_unchanged():
+    for needle in ['var action = hash.get("unsub") ? "unsub" : hash.get("confirm") ? "confirm" : "";',
+                   'fetch(endpoint + "?action=" + action + "&t=" + encodeURIComponent(token))',
+                   'history.replaceState(null, "", location.pathname);',
+                   'show("You have been unsubscribed"', 'show("This link has expired"', "your email is confirmed"]:
+        assert needle in EMAIL_PAGE
+    assert 'cfg.chooser ? $("pp-signup-diocese").value : cfg.diocese' in JS
