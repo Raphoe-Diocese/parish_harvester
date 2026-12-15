@@ -1,10 +1,10 @@
-# Run tests — run 49667315902
+# Run tests — run 49669570682
 
-- Title: Merge pull request #773 from Raphoe-Diocese/claude/diocese-page-links
-- Event: push · branch main · commit 1e021e7c
-- Started: 2026-12-15T22:49:41Z · updated: 2026-12-15T22:53:29Z
+- Title: STATUS.md and requests: 15/12 night
+- Event: pull_request · branch claude/status-1215-night · commit 4a78b474
+- Started: 2026-12-15T23:02:27Z · updated: 2026-12-15T23:07:01Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49667315902
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49669570682
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49667315902) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49669570682) for details.
