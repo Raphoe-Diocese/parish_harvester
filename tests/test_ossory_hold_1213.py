@@ -1,4 +1,4 @@
-"""Ballyhale, Thomastown and Mooncoin: the wrong files picked up on 14/12/2026 are held (Frank, 14/12/2026)."""
+"""Ballyhale, Thomastown, Mooncoin, Sutton and Killina: the wrong files picked up on 14/12/2026 are held (Frank, 14/12/2026)."""
 import hashlib
 import json
 from dataclasses import replace
@@ -12,11 +12,14 @@ DIGESTS = {
     "ballyhale": "b79f583d8bceaf86fec4e1244273b629153901134f6b766863fac2a7b20c8a33",
     "thomastown": "73125452b5c3a40a0debc8aa28bf080015115a58f967e12ab318dd510bbf9267",
     "mooncoin": "102fb50a6e0e34685234ad953c1a97cd788238a26f27b08e6b31ac7b3021bd15",
+    "sutton": "ec38ca369ba94272c3c9bb4441c33eb188fb0598bd27c3d13a66e19b81ae3784",
+    "killina": "c336dd49d221518c32d01211d109ad284419a307c5a77ab227d3c353fd50c36c",
 }
+DIOCESES = {"sutton": "dublin", "killina": "meath"}
 
 
 def rule_for(key):
-    rules = [r for r in REVIEWED if key in r.names]
+    rules = [r for r in REVIEWED if key in r.names and r.digest == DIGESTS[key]]
     assert len(rules) == 1
     return rules[0]
 
@@ -31,7 +34,7 @@ def make_pdf(path, labels):
 @pytest.mark.parametrize("key", DIGESTS)
 def test_rule_uses_real_digest_and_holds_the_13_12_week(key):
     rule = rule_for(key)
-    assert rule.diocese == "ossory"
+    assert rule.diocese == DIOCESES.get(key, "ossory")
     assert rule.digest == DIGESTS[key]
     assert rule.kind == "reviewed"
     assert rule.issue == "2026-12-13"
@@ -39,7 +42,7 @@ def test_rule_uses_real_digest_and_holds_the_13_12_week(key):
 
 def build_site(tmp_path, key, other_bytes):
     rule = rule_for(key)
-    folder = tmp_path / "parishes" / "ossory"
+    folder = tmp_path / "parishes" / rule.diocese
     folder.mkdir(parents=True)
     single = folder / f"{key}.pdf"
     make_pdf(single, ["wrong one", "wrong two"])
@@ -47,7 +50,7 @@ def build_site(tmp_path, key, other_bytes):
         make_pdf(single, ["the real newsletter"])
     for suffix in ("", "-ocr", "-pdf"):
         (folder / f"{key}{suffix}.html").write_text('<h1>Test</h1><span class="title-line">Test</span>')
-    book = tmp_path / "mega_pdf" / "ossory_mega_bulletin.pdf"
+    book = tmp_path / "mega_pdf" / f"{rule.diocese}_mega_bulletin.pdf"
     book.parent.mkdir()
     make_pdf(book, ["wrong one", "wrong two", "neighbour"])
     index = book.with_suffix(".pages.json")

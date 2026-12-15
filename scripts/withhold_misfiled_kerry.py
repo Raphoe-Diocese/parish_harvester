@@ -267,6 +267,18 @@ REVIEWED = (
              "102fb50a6e0e34685234ad953c1a97cd788238a26f27b08e6b31ac7b3021bd15",
              lambda _: False, {"mooncoin": "https://www.mooncoinparish.ie/"},
              kind="reviewed", issue="2026-12-13"),
+    # 15/12/2026 (Frank yes): the 20:53 pickup on 14/12 replaced Sutton's file with the diocesan
+    # Child Safeguarding & Protection Service newsletter (December 2026), which is not Sutton's.
+    Incident("dublin", {"sutton": "Sutton"},
+             "ec38ca369ba94272c3c9bb4441c33eb188fb0598bd27c3d13a66e19b81ae3784",
+             lambda _: False, {"sutton": "https://www.stfintansparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
+    # Killina's second file: a one-page "3rd Sunday of Advent, the Candle of Joy" prayer picture, not a
+    # newsletter (no Mass times or notices). Its only text is the parish stamp, hence "Killina" repeated.
+    Incident("meath", {"killina": "Killina"},
+             "c336dd49d221518c32d01211d109ad284419a307c5a77ab227d3c353fd50c36c",
+             lambda _: False, {"killina": "https://rahanparish.ie/current-newsletter/"},
+             kind="reviewed", issue="2026-12-13"),
     Incident("derry", {"iskaheenparish": "Iskaheen"},
              "3c14fd07054e642bedb04e681a107597450573b1b69afd64d040339987810f69",
              lambda _: False, {"iskaheenparish": "https://www.iskaheenparish.com/bulletin.html"},
