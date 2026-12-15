@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -1051,20 +1057,21 @@
         <a class="ocr-open-text" href="portarlington-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-portarlington" data-parish-name="Portarlington"><h2 class="ocr-parish-name">Portarlington</h2></header>
-<p class="page-label">Page 68</p>
-<p>Ab: Parishes of Portarlingto</p>
-<p>‘as? —Portarlington &amp; Emo Parishes are part of the Pastoral Area along with Killei</p>
+<p class="page-label">Page 92</p>
+<p>Parishes of Portarlingtc</p>
+<p>— Portarlington &amp; Emo Parishes are part of the Pastoral Area along with Killei</p>
+<p>Aes</p>
 <p>PRIESTS CONTACT NUMBERS</p>
 <p>| Fr. Patrick Hughes P.P. ~ Presbytery, Patrick Street, Portarlington. PI</p>
-<p>i Fr. Piotr Jakubiak C.C. — Parochial House, Emo. Phone 087</p>
-<p>| Fr. Michael Noonan Parochial House, Portarlingt</p>
-<p>| PARISH OFFICE</p>
+<p>I Fr. Piotr Jakubiak C.C. — Parochial House, Emo. Phone 087</p>
+<p>i Fr. Michael Noonan Parochial House, Portarlingt</p>
+<p>I PARISH OFFICE</p>
 <p>i</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353578643004" style="color:#1d4ed8;font-weight:600;">057 8643004</a> -</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:portarlingtonparishoffice@eircom.net" target="_blank" rel="noopener noreferrer">portarlingtonparishoffice@eircom.net</a> / Parish Office Hou</p>
-<p>Anniversary Masses, Baptisms and Weddings can be booked by contacting the Pat</p>
+<p>Anniversary Masses, Baptisms and Weddings can be booked by contacting the Pai</p>
 <p>DIOCESE <a href="https://www.kandie.ie" target="_blank" rel="noopener noreferrer">www.kandie.ie</a> SAMARITANS 24-hour helpline: 116 123</p>
 <p>ST. VINCENT DE PAUL <a href="tel:+35351350725" style="color:#1d4ed8;font-weight:600;">051-350725</a></p>
 <p>AWARE Lo-call Helpline 1890 303302 G.R</p>
@@ -1074,217 +1081,151 @@
 <p><a href="tel:+353858021633" style="color:#1d4ed8;font-weight:600;">085-8021633</a> <a href="mailto:dip@kandle.ie" target="_blank" rel="noopener noreferrer">dip@kandle.ie</a></p>
 <p>13th December 2026 Third Sunday of Advent (Gaude</p>
 <h3 class="b-head">MASS TIMES</h3>
-<p>St. Michael’s Church, Portarlington a S</p>
-<p>40am Daily Mass (Monday ~ Friday) / 6.15pm 2 | a 4</p>
-<p>(Vigil Saturday) 9am &amp; 12.15pm Sunday R- &amp;</p>
-<p>St. John’s Church, Killenard 10.30am Sunday Mm.aim -</p>
-<p>St. Paul&#x27;s Church, Emo 7.30pm Sat. /11am Sun. Mach eran ps</p>
-<p>Sacred Heart Church, Rath 9am Sunday WELL a i:</p>
-<p>Sat. 12th December 6.15pm Sun. 13th December 10.30am</p>
+<p>St. Michael’s Church, Portarlington a 8</p>
+<p>40am Daily Mass (Monday ~ Friday) / 6.15pm i |</p>
+<p>(Vigil Saturday) 9am &amp; 12.15pm Sunday</p>
+<p>St. John&#x27;s Church, Killenard 10.30am Sunday at á&lt;i Ss</p>
+<p>St. Paul&#x27;s Church, Emo 7.30pm Sat. /11am Sun.ig frame</p>
+<p>Sacred Heart Church, Rath 9am Sunday et am Os</p>
+<p>Sat. 12 December 6.15pm Sun. 13th December 10.30am</p>
 <p>Sean Egan, Cushina (2 Anniv.), John Maher, Edward Tynan, formerly Springfield (MM)</p>
 <p>Treascon (2nd Anniv.); John &amp; Ida Maher, Tom Landy, Whitefields (4th Anniv.)</p>
-<p>Treascon; Lily Tinkler, Assumpta Tce.(5th Anniv ); Celine Knight; Annie Phillips, Seskin;</p>
+<p>Treascon; Lily Tinkler, Assumpta Tce.(5th Anniv. h Celine Knight; Annie Phillips, Seskin;</p>
 <p>Denise Geoghegan, Cathair Na gCapaill (4 Mary &amp; Pat Flanagan; John Maher, Treascon;</p>
-<p>Anniv.); Gary Lanigan, Lansdowne (6th Anniv.); John &amp; Ida Maher, Treascon, Martin Terrett,</p>
+<p>Anniv.), Gary Lanigan, Lansdowne (6th Anniv.); John &amp; Ida Maher, Treascon, Martin Terrett,</p>
 <p>Margaret Kennedy, Gracefieid; Bernie Nolan, St. Derrymore,</p>
 <p>Joseph&#x27;s Tce.; Tony Keenan, Gracefield; Michael Sun. 20th December 10.30am</p>
 <p>Ward, St. Michael&#x27;s Park (6th Anniv.) Stephen Kealy, Kitlenard</p>
-<p>- Sun. 13 December 12.15pm Deirdre Quinn, Killenard &amp; Dublin (2nd Anniv.)</p>
-<p>Michael (Mick) Finlay, Bracklone St. Elizabeth (Lily) O&#x27;Neill, Rosecourt (7th Anniv.)</p>
+<p>Sun. 13 December 12.15pm Deirdre Quinn, Killenard &amp; Dublin (2 Anniv.)</p>
+<p>Michael (Mick) Finlay, Bracklone St. Elizabeth (Lily) O&#x27;Neill, Rosecourt (7 Anniv.)</p>
 <p>Ray McEvoy, Garryhinch Cross (1st Anniv.) Una O&#x27;Leary, Killenard; Caroline McGrath, Brad</p>
 <p>John Maher, Treascon (2nd Anniv.); John &amp; ida</p>
 <p>Maher, Treascon, Clare O&#x27;Byrne, Station Road;</p>
-<p>Ann McDonald, Doolagh; Cyril &amp; Marie O’Brien, Sat. 12th December 7.30pm</p>
-<p>Kilmalogue Garden &amp; the Hawthorn; Dec. Darren Langford, Carn; Grandparents, Christina</p>
+<p>Ann McDonald, Doolagh; Cyril &amp; Marie O&#x27;Brien, Sat. 12th December 7.30pm</p>
+<p>Kilmalogue Garden &amp; the Hawthorn; Dec. Darren Langford, Carn; Grandparents, Christine</p>
 <p>members of the Keenan Family, Patrick Street; &amp; Michael Maher; John &amp; Eileen Maher; Bernie</p>
 <p>Darren O&#x27;Neill, St. Brigid&#x27;s Square Behan (nee Langford); Dec. members of the</p>
 <p>Sat. 19th December 6.15pm Langford &amp; Travers Family; Dec. members of the</p>
 <p>Margaret Colbert, St. Brigid’s Square Maher Family; Willie Gleeson; Mary Commins,</p>
-<p>John Lynch, Kilbride; Mary &amp; Frank Ward, New inn; Bridie (Bridget) Carroll, New Inn;</p>
+<p>John Lynch, Kilbride; Mary &amp; Frank Ward, New Inn; Bridie (Bridget) Carroll, New Inn;</p>
 <p>Bracknagh; Anne Ward; Sunny Kennedy, Robert Pigott, Woodbrook (26th Anniv.);</p>
-<p>Gracefield; Paul Nolan, Gracefield; Josephíne Jack &amp; Nellie Pigott</p>
+<p>Gracefield; Paul Nolan, Gracefield; Josephine Jack &amp; Nellie Pigott</p>
 <p>&amp; James Nolan &amp; dec. members of the Nolan Sun. 13th December 11am</p>
 <p>Family, Walsh Island; Peter (Dick) Murphy, St. Patrick Mangan, Caron; Dec. members of the</p>
-<p>Joseph&#x27;s Terrace; Niall Cox; Ger Knight; Marty Emo Choir; Brigid Delaney, Killeen; Michael!</p>
-<p>Flanagan; Dec. members of the Broughall, Keegan (11th Anniv.) &amp; Maisie Keegan (7&quot;</p>
+<p>Joseph&#x27;s Terrace; Niall Cox; Ger Knight; Marty Emo Choir; Brigid Delaney, Killeen; Michael</p>
+<p>Flanagan; Dec. members of the Broughall, Keegan (11th Anniv.) &amp; Maisie Keegan (7</p>
 <p>McCormack, Power &amp; Delaney Families; Anniv.), Botley Court &amp; Emo; Noel Davis, Emo</p>
-<p>Eileen Hurley, Cloneyquinn Park (6th</p>
+<p>Eileen Hurley, Cloneyquinn Park (6th Anniv.)</p>
 <p>Sun. 20th December 12.15pm Sat. 19th December 7.30pm</p>
 <p>Margaret Byrne, Shandra &amp; Dublin Bridie Kavanagh, The Commons,</p>
 <p>Tommy Garry, Patrick St. (1 Donal Fenion, Ballybrittas,</p>
-<p>Danny Gallagher, Treascon (1 Anniv.)</p>
+<p>Danny Gallagher, Treascon (1st Anniv.)</p>
 <p>Sean Shortall, Bracklone St. (2nd Anniv)</p>
 <p>Elizabeth (Lily) O&#x27;Neill, Rosecourt (7th Anniv.) Sun. 13th December 9am</p>
 <p>Michael, Margaret &amp; Liam Lawlor, Garryhinch Jim Murphy, Beligrove</p>
-<p>Eileen Nolan, Congress Tce. (9th Anniv.) Chrissy Fenton, Rath (1st Anniv.)</p>
+<p>Eileen Nolan, Congress Tce. (9th Anniv.) Chrissy Fenton, Rath (1 Anniv.)</p>
 <p>Margaret Weldon, Patrick Avenue; Eddie &amp;</p>
 <p>Josephine Fitzpatrick, Benfield; Liz Hyiand</p>
 <p>Ned &amp; Mindy Kelly, St Michael&#x27;s Park, their Mon 14” Thomas Kennedy, St Michaels Park</p>
-<p>Daughter Frances Michaels Fa</p>
+<p>Daughter Frances etal alot ta</p>
 <p>Tues. 15&quot; Paddy Young, Bracklone Street (20&quot;</p>
-<p>ma Wed. 16&quot;&quot; Marie Kilmartin</p>
-<p>CS Thurs. 17&quot; Deceased members of the Keegan</p>
+<p>amas Wed. 16&quot; Marie Kilmartin</p>
+<p>La Thurs. 17&quot; Deceased members of the Keegan</p>
 <p>Anne (Nancy) Shortall (nee Bracken), Family, Bishopswood</p>
-<p>St. Brigid&#x27;s Square Fri. 18 John Lynch, Kilbride; Kathleen</p>
-<p>Ann Burke (nee Walsh), New Mill Court i ‘ .</p>
-<p>Patricia (Pat) Carroll, Main Street, Portarlington Mangan, (B/Day, Rem.); Dan &amp; Joe McCann;</p>
-<p>Bios. as CHRISTMAS STATIONS i COMMUNION CALLS DECEMBER 2026</p>
-<p>&amp; Emopee THANK YOU | Communion cails to the sick and house bound</p>
-<p>Sincere ‘Thank You’ to all who contributed so will take place next week as follows:-</p>
-<p>slee, Rosenallis &amp; Mountmellick sb generously to our recent Christmas Station Tues. 15th December</p>
-<p>Collection. As always, your donations and Derrymore; Crowe Lane;</p>
-<p>support to the Church are greatly appreciated. St. Brigid&#x27;s Sq; Lea; Tierhogar; Killenard;</p>
-<p>Ia!fi]St. Michael&#x27;s Park; Portlaoise Rd; Deerpark;</p>
+<p>St. Brigid&#x27;s Square Fri. 18&quot; John Lynch, Kilbride; Kathleen</p>
+<p>Ann Burke (nee Walsh), New Mill Court é ‘</p>
+<p>Patricia (Pat) Carroll, Main Street, Portarlington Mangan. (6/Day., Roma; Den: doe Me Cann,</p>
+<p>Mae CHRISTMAS STATIONS ERIN | —MPORTARLINGTORNLIBR&amp;RY |</p>
+<p>&amp; Emoha THANK YOU Communion cails to the sick and house bound Sige autál |</p>
+<p>Sincere ‘Thank You’ to all who contributed so will take place next week as follows:- Eait: Li</p>
+<p>slee, Rosenallis &amp; Mountmellick ‘i generously to our recent Christmas Station Tues. 15th December aeed</p>
+<p>Collection. As always, your donations and Derrymore; Crowe Lane; L IBRARY i</p>
+<p>support to the Church are greatly appreciated. Baiste Teponsdes a Deora To book call in to Library, Ph: <a href="tel:+353578643751" style="color:#1d4ed8;font-weight:600;">057 8643751</a> |</p>
 <p><a href="tel:+353578643004" style="color:#1d4ed8;font-weight:600;">057 8643004</a></p>
-<p>PORTARLINGTON PARISH Corrig; Clanmalire; Station Rd, Castle Gate</p>
-<p>3976 &amp; - ENVELOPES Wed. 16th December</p>
-<p>Ashgrove; Tullegan; Bellgrove; Fisherstown;</p>
-<p>i Ballittogher: Tinnakill; Killimy, Coolbanagher</p>
-<p>The envelope boxes are available at the Thur. 17th December</p>
-<p>3.30am — 1.30pm Mon. — Fri. Church porches this weekend. The boxes Church View; St. Joseph&#x27;s Tce; St. Patrick&#x27;s Tce;</p>
-<p>fice during opening hours. contain weekly collection envelopes &amp; special St. Joseph&#x27;s Tce; Shandra; Garryhinch; Sweep</p>
-<p>collection envelopes. To register write your Rd; Patrick St; French Church St; Rosecourt;</p>
-<p>ail: <a href="mailto:jo@samaritans.org" target="_blank" rel="noopener noreferrer">jo@samaritans.org</a> name &amp; address on 1" envelope. This Droughill; Clondoolusk; Sli na Mona; Cushina</p>
-<p>V. <a href="https://www.grow.ie" target="_blank" rel="noopener noreferrer">www.grow.ie</a> info:1890 474 contribution goes towards the upkeep of' ' '</p>
-<p>er; Mary Joyce; Clare Nerney schools, churches &amp; parish buildings. Sincere PORTARLINGTON COMMUNITY CHOIR</p>
-<p>=-mail <a href="mailto:safequarding@kandle.ie" target="_blank" rel="noopener noreferrer">safequarding@kandle.ie</a> thanks for continued contributions. CHRISTMAS CONCERT (Tonight)</p>
-<p>PARISH CALENDAR FOR 2027 3 par</p>
-<p>Sunday) Year Available at the Church Porch to take away Sun. 13 Dec. 7.30pm. (tonight) Doors open 7pm</p>
-<p>Venue: St. Paul&#x27;s Church, Portarlington R32DP20</p>
-<p>CEE A enca MIv With guest performer. Tickets €20 each available</p>
-<p>. . i i, COMMUNITY THROUGH BAPTISM from Pat Cooper Florists or phone <a href="tel:+353876715668" style="color:#1d4ed8;font-weight:600;">087 6715668</a>.</p>
-<p>Link to live streaming from St. Michael&#x27;s Laura McCarthy, Riverside, Kilmalogue</p>
-<p>Church, Portarlington Kayleigh Mia Flynn, Whitefields EMO / RATH PARISH LOTTO</p>
-<p>portarlington Leo James O&#x27;Reilly, Crann Nua 18, 23 — No jackpot winner. €25 each to: Hilary</p>
-<p>Portarlington &amp; Emo Parish Lawior c/o Hilary; Angela Kane c/o Rose Foy;</p>
-<p>Cás @EmoParish CHRISTMAS CHOIR Marian Alcock c/o Bernie Gorman; Mena</p>
-<p>ADVENT O&#x27;Connell c/o Mena Connell; Catherine Murphy o/c</p>
-<p>Exposition of the Blessed Sacrament will Maeve Ryan. Next draw takes place 14</p>
-<p>take place each Sunday in Advent in St. December with a Jackpot of €6,600.</p>
-<p>Michael&#x27;s Church from 5pm concluding St. Michael&#x27;s Parish, Portarlington ais wigs</p>
-<p>with the Rosary. Christmas Choir — practice continues mm Sa</p>
-<p>Saturday&#x27;s at 11am and Wednesday&#x27;s at Lotto.</p>
-<p>CHRISTMAS SCHEDULE 2026 7.30pm in St. Michael&#x27;s Church. GRACEFIELD GAA CLUB</p>
-<p>CHRISTMAS EVE MASSES ECUMENICAL CAROL SERVICE 7 Dec. 2026 Week No. 50 - Numbers 15, 12, 24,</p>
-<p>i 1 in Church of the Ascension, Rathdaire R32 20 — No jackpot winner. €50 each to the following</p>
-<p>Aí Sons sexÉisaf H395 today, Sun. 13 Dec. at 3pm. Quentin Fanning; Cathy Murphy; Fiona Cooper;</p>
-<p>we.ia teaf. — All welcome. Christina Duffy; Molly Kavanagh. Promoter prize:</p>
-<p>jo Secaiei. Anthony Earley. Christmas Bonus prize of €30</p>
-<p>Sam Ce 8 aeeaectean ART each to: Mary Keogh; Robyn Hackett; Clare Drea:</p>
-<p>Pa Aíelcs Marre John &amp; Fiona Kelly.</p>
-<p>Thursday 24th December 2026 The Carol Service will take place tomorrow Next week&#x27;s Jackpot is €14,400</p>
-<p>evening, Mon. 14th December commencing</p>
-<p>St. Michael’s Church, Portarlington 7.30pm. Donations on the night to the NOTICE</p>
-<p>6.15pm Mass &amp; 9pm Vigil Mass Oesophageal Cancer Fund. All very welcome. Are you caring for a loved one at home with</p>
-<p>, - additional needs? A spouse, partner, child, close</p>
-<p>St- John&#x27;s Church, Killenard — 7pm ST. PAULS GAELIC FOOTBALL FOR relative or neighbour? Then you are a family</p>
-<p>St. Paul’s Church, Emo - 8.30pm si moruene carer! Become a member of Family Carers</p>
-<p>incere thanks to all who attended our recen Ireland, the national charity supporting Ireland&#x27;s</p>
-<p>Sacred Heart Church, Rath — 7pm Health 7 Weilness event, to all who purchased 624,000+ family carers nationwide.</p>
-<p>Contact 057</p>
-<p>taffie tickets &amp; all our sponsors — It was grea!</p>
-<p>CHRISTMAS DAY MASSES appreciated. Amount raised. €1,405 for the st 937020&quot; and feaait wvew farnineorer or for</p>
-<p>Friday 25th December, 2026 Pauls All Stars children in Emo. Special thanks</p>
-<p>i, i to all working behind the scenes to make it ST VINCENT DE PAUL COLLECTION</p>
-<p>st. Michael&#x27;s chur h ‘son rlington such a fantastic ladies’ day out in Emo Village. Sincere Thank You to everyone who contributed</p>
-<p>“ If anyone would like to join the St. Pauls so generously to the recent Church Gate</p>
-<p>St. John’s Church, Killenard - 10.30am G4M&amp;Oteam, you are very welcome to join Collections in aid of St. Vincent de Paul. Thank</p>
-<p>. anytime! Contact us on Instagram you to all our collectors. Your donations and help</p>
-<p>St. Paul's Church, Emo - 14am @ST_PAULS_EMO_G4MO or <a href="tel:+353874150456" style="color:#1d4ed8;font-weight:600;">087 415 0456</a> are always appreciated. You can contact St.</p>
-<p>Sacred Heart Church, Rath - 9am for details. Great way to mest people &amp; Vincent de Paul on <a href="tel:+35351350725" style="color:#1d4ed8;font-weight:600;">051-350725</a></p>
-<p>socialise. Final word of thanks to John</p>
-<p>i i iní ST. BRIGID&#x27;S SOCIAL CLUB CLONEYHURKE</p>
-<p>SERVICE OF RECONCILIATION Langford fons oer 6 Support training &amp; The next Social Dance will take place Sat.19&quot;”</p>
-<p>(Penitential Seryice for Christmas) Movember Men&#x27;s challenge Event &amp; i Dec.- Music by Pat Daly. Adm €10.</p>
-<p>Thurs. 17 December Fundraiser held by Sonya R i raised atotat | Enjoy a friendly 25 Christmas Card Game</p>
-<p>7pm in Sacred Heart Church, Rath €980 for Men&#x27;s Health &amp; Mens Mental Health. | Fri: 18 Dec. commencing 8.00pm. Lots of prizes</p>
-<p>8pm in St. Paul’s Church Emo Well done to all involved i Adm: €10. Refreshments served</p>
-<p>Tues. 22nd December Mixed Boot camp Classes; Keep Fit Classes: with Eimear finish on Weds</p>
-<p>7.30pm in St. Michael&#x27;s Church, Continue Monday nights at Emo Community | 16 December until New Year.</p>
-<p>Portarlington Hall 7pm ~ 8pm. Cost €10 (pay-as-you-go). | Dancing Lessons: recommence in January</p>
-<p>rá P | Irish Speaking: Monday 14th December is the</p>
-<p>Wed. 23rd December Spaces limited - Contact Sonya at 085730 | last night of th 7-8</p>
-<p>7.30pm in St. Joseph&#x27;s Church, 9397. Details for Jan. 2027 classes soon! | ast night o Fthe year at /-spm.</p>
-<p>Mountmellick Yoga Classes with Louise Gorman | BLOOD DONATION CLINIC</p>
-<p>CONFESSION Continue on Wednesday&#x27;s 7.30-8.30pm in the | Give the gift of life this Christmas. In Portarlingto:</p>
-<p>. CONFESSION. Old Schoo! House, Emo. Classes open to both | Community Centre on Wed. 16 Dec. from3.45pn</p>
-<p>In St. Michael&#x27;s Church, Portarlington on men &amp; women. Spaces limited — Contact | — 8pm. To book an appointment contact</p>
-<p>Christmas Eve from 10.30am ~ 11.30am Louise to book - <a href="tel:+353838124758" style="color:#1d4ed8;font-weight:600;">083 8124758</a>. | 1800222111 or contact giveblood</p>
-<p>PORTARLINGTON LIBRARY</p>
-<p>fae ES</p>
-<p>Ba Jim</p>
-<p>LIBRARY</p>
-<p>To book call in to Library, Ph: <a href="tel:+353578643757" style="color:#1d4ed8;font-weight:600;">057 8643757</a></p>
-<p>Email <a href="mailto:portarlingtonlibrary@laoiscoco.ie" target="_blank" rel="noopener noreferrer">portarlingtonlibrary@laoiscoco.ie</a></p>
-<p>Sat, 19th Dec. 10:30am. Join Edel for this festive</p>
-<p>story-time &amp; colouring session. No need to book.</p>
-<p>Christmas Coffee Morning</p>
-<p>Tues. 22 Dec. Drop in &amp; celebrate the season</p>
-<p>with a cuppa and a mince pie.</p>
-<p>Ciorcal Comhra: Every Tuesday 11am.</p>
-<p>Digital Support Drop In Sessions:</p>
-<p>An LOETB tutor will be available Friday 18 Dec.</p>
-<p>10:30-12:30pm for 1-1 support sessions.</p>
-<p>Knitting Club / Lego Free Play / Social Chess</p>
-<p>Adults only) / Portarlington Junior Book Club</p>
-<p>J Adult Book Club / Baby Book Club:</p>
-<p>COURTWOOD COMBINED LOTTO.</p>
-<p>Courtwood Combined Lotto €20,000! Tickets</p>
-<p>available from: The Clubforce App. Bae</p>
-<p>The attached QR Code. Ballybrittas</p>
-<p>Service Station, Final Furlong. &amp;</p>
-<p>Courtwood AGM one</p>
-<p>AGM will take place on Wed. 9th December at</p>
-<p>8pm in Courtwood GAA Club Hall</p>
-<p>HAPPY HEARTS ACTIVE</p>
-<p>RETIREMENT</p>
-<p>Weekly meet up dance, fitness, bingo, art and</p>
-<p>crafts. Venue: Sandra’s Studio — Port.</p>
-<p>Community Centre. Thursday from 2-4pm.</p>
-<p>Phone <a href="tel:+353878061567" style="color:#1d4ed8;font-weight:600;">087 8061567</a></p>
-<p>ARLINGTON SOCCER CLUB LOTTO</p>
-<p>RESULTS</p>
-<p>Draw held 1st Dec. Letters No Jackpot</p>
-<p>winner. €25 to each of the following:-</p>
-<p>Stephen Pierce; Jim Kauffman; Paul Dempsey</p>
-<p>Next draw is 15 Dec. with a Jackpot of €10,000</p>
-<p>Many thanks for your support!</p>
-<p>ST. MICHAEL&#x27;S ATHLETIC CLUB</p>
-<p>Would you like to be able to run Skm by March?</p>
-<p>St. Michael’s A.C. are launching a new Fit4Life</p>
-<p>programme this January! Whether you are a</p>
-<p>complete beginner, returning to fitness after a</p>
-<p>break, or looking for a fun, social way to stay</p>
-<p>active, our Fit4Life program is open to ail adults &amp;</p>
-<p>fitness levels. No need to pre-book — Just turn</p>
-<p>up. Commences Mon. 4 Jan. For an 8 week</p>
-<p>duration. Location: Running Track at Scoil</p>
-<p>Padraig. Cost €60 (includes membership of St.</p>
-<p>Michael&#x27;s AC &amp; Athletics Ireland for 1 year).</p>
-<p>Further details on Facebook &amp; Instagram</p>
-<p>GRACEFIELD</p>
-<p>CHRISTMAS 50/50 DRAW</p>
-<p>Extra Draws every Monday up till Christmas.</p>
-<p>Mon 7 Dec. 50/50 Draw &amp; Voucher (sponsored</p>
-<p>by Railway View Valeting</p>
-<p>Vion. 14th Dec. 50/50 Draw &amp; Voucher (sponsored</p>
-<p>by Eddie Hot Pot). Mon. 21 Dec. 50/50 Draw &amp;</p>
-<p>€100 Christmas Hamper + Car service voucher.</p>
-<p>(Sponsored by Nofan &amp; Son Mechanic). Tickets</p>
-<p>available on the Gracefield FC App or via the link</p>
-<p>on the Gracefield FC Facebook page.</p>
-<p>MARYS MEALS - FEED A CHILD!</p>
-<p>Mary’s Meals provides life-changing school meals</p>
-<p>to more than 3 million children living in some of</p>
-<p>‘he world’s poorest communities. It costs just €22</p>
-<p>to feed a child with Mary&#x27;s Meals every day for a</p>
-<p>school year. To donate: <a href="https://www.marysmeais.ie" target="_blank" rel="noopener noreferrer">www.marysmeais.ie</a> or</p>
-<p>phone 01 8535163.</p>
-<p>CLEANERS WANTED</p>
-<p>New local company looking for house cleaners</p>
-<p>around the areas of Kildare &amp; Laois. You pick</p>
-<p>your days and towns. If interested WhatsApp</p>
-<p>Andy at <a href="tel:+353858543200" style="color:#1d4ed8;font-weight:600;">085 8543200</a>.</p>
+<p>Gaal PORTARLINGTON PARISH Corrig: Clanmalire; Station Rd, Castle Gate Eira Por iafingonliorely Gaieorscocode</p>
+<p>“a ENVELOPES Wed. 16th December Sat. 19 Dec. 10:30am. Join Edel for this festive</p>
+<p>3976 prhay ENVELOPES Wed. 16 December i story-time &amp; colouring session. No need to book. |</p>
+<p>Ashgrove; Tullegan; Bellgrove; Fisherstown; Christmas Coffee Morning |</p>
+<p>Thin Ballintogher; Tinnakill: Killimy,; Coolbanagher Tues. 22nd Dec. Drop in &amp; celebrate the season i</p>
+<p>boxes are available at the Thur. 17th December i:</p>
+<p>3.30am — 1.30pm Mon. — Fri. Church porches this weekend. The boxes Church View; St. Joseph&#x27;s Tce: St. Patrick&#x27;s Tce; i Ais capper i</p>
+<p>fice during opening hours. contain weekly collection envelopes &amp; special | St. Joseph&#x27;s Tce: Shandra; Garryhinch; Sweep Digital psi sa bron ih Aaia eer</p>
+<p>ail: <a href="mailto:jo@samaritans.org" target="_blank" rel="noopener noreferrer">jo@samaritans.org</a> collection envelopes. To register write your | Rd; Patrick St; French Church St; Rosecourt an LOETB tutor will be available</p>
+<p>Friday 18 Dec.</p>
+<p>name &amp; address on 1&quot; envelope. This Droughill: Clondoolusk: Sli na Mona; Cushy</p>
+<p>V. <a href="https://www.grow.ie" target="_blank" rel="noopener noreferrer">www.grow.ie</a> info:1890 474 contribution i roughill; Grondoolusk; oll na Mona; Cushing 10:30-12:30pm for 1-1 support sessions.</p>
+<p>goes towards the upkeep of itting C Social C</p>
+<p>er, Mary Joyce; Clare Nerney schools, churches &amp; parish buildings. Sincere PORTARLINGTON COMMUNITY CHOIR (atte ir?Potiriainhaa beet</p>
+<p>=-mail <a href="mailto:safequarding@kandle.ie" target="_blank" rel="noopener noreferrer">safequarding@kandle.ie</a> fe i ibutions. CHRISTMAS CONCERT ht</p>
+<p>il <a href="mailto:safequardina@kandle.ie" target="_blank" rel="noopener noreferrer">safequardina@kandle.ie</a> thanks for continued contributions. Adult Book Club / Baby Book Club:</p>
+<p>PARISH CALENDAR FOR 2027 a Fad</p>
+<p>Sunda Year Papacar area a T, I COURTWOOD COMBINED LOTTO.</p>
+<p>y) Available at the Church Porch to take away</p>
+<p>Sun 7 esise Korat Popeal Courtwood Combined Lotto €20,000! Tickets</p>
+<p>enue: St. Paul&#x27;s Church, Portarlington i’ eurra</p>
+<p>CELEBRATION OF MASS VIA PLEASE WELCOME INTO THE CHRISTIAN With guest performer. Tickets eotteech available from: The Clubforce App. Beil</p>
+<p>TIR, ago COMMUNITY THROUGH BAPTISM from Pat Cooper Florists or phone <a href="tel:+353876715668" style="color:#1d4ed8;font-weight:600;">087 6715668</a>. | gstacrec ct Code. Balybitias</p>
+<p>Link to live streaming from St. Michael&#x27;s Laura McCarthy, Riverside, Kilmalogue. Service Station, Final Furlong. is)</p>
+<p>Church, Portarlington Kayleigh Mia Flynn, Whitefields EMO / RATH PARISH LOTTO Courtwood AG Mime</p>
+<p>portarlington Leo James O&#x27;Reilly, Crann Nua 18, 23 - No jackpot winner. €25 each to: Hilary | 8pm in Courtwood GAA Club Hall</p>
+<p>NX Portarlington &amp; Emo Parish Lawlor c/o Hilary; Angela Kane c/o Rose Foy; |</p>
+<p>k E4- @EmoParish CHRISTMAS CHOIR Marian Alcock c/o Bernie Gorman; Mena | a rnin an</p>
+<p>ADVENT o Sonnet gio Mena Connels sainerine Murphy cio | Weekly meet up dance. fitness, bingo, art and</p>
+<p>Exposition of the Blessed Sacrament will aeve Ryan. Next draw takes place | crafts. Venue: Sandra&#x27;s Studio — Port.</p>
+<p>take place each Sunday in Advent in St. , December with a Jackpot of €6,600. Community Centre. Thursday from 2-4pm.</p>
+<p>Michael's Church from 5pm concluding St. Michael's Parish, Portarlington mm 22 AS Phone <a href="tel:+353878061567" style="color:#1d4ed8;font-weight:600;">087 8061567</a></p>
+<p>with the Rosary. Christmas Choir — practice continues. |</p>
+<p>Saturday&#x27;s at 11am and Wednesday&#x27;s at Lotto: | ARLINGTON SOCCER CLUB LOTTO</p>
+<p>CHRISTMAS SCHEDULE 2026 Gober inst: Mctiagts Church: GRACEFIELD GAA CLUB | Draw held 4th Dec. Letters DJU—No Jackpot</p>
+<p>CHRISTMAS EVE MASSES ECUMENICAL CAROL SERVICE 7th Dec. 2026 Week No. 50-Numbers 15, 12,24, | winner. €25 to each of the following:</p>
+<p>Fr in Shu atthe Sscaneen. Ratidele R32 20 — No jackpot winner. €50 each to the following: | Stephen Pierce; Jim Kauffman; Paul Dempsey</p>
+<p>á. Sona be’ae a today, Sun. 13th Dec. at 3pm. Quentin Fanning; Cathy Murphy; Fiona Cooper; | Next draw is 15th Dec. with a Jackpot of €10,000</p>
+<p>we. a € of, ies All welcome. cenro Mal Kavanagh: Promos: pice Many thanks for your support! |</p>
+<p>‘ oejisgeeid nthony Earley. ristmas Bonus prize o! |</p>
+<p>Sumabe a a CAROL SERVICE - SACRED HEART each to: Mary Keogh; Robyn Hackett; Clare Drea: ST. MICHAEL&#x27;S ATHLETIC CLUB i</p>
+<p>SEee The Carol Sica wil take placed John &amp; Fiona Kelly. Would you like to be able to run Skm by March? |</p>
+<p>Thursday 24th December 2026 svening, Man.fás Decanibor commencing Next week&#x27;s Jackpot is €14,400 St. Michael&#x27;s A.C. are launching a new Fit4Life |</p>
+<p>St. Michael’s Church, Portarlington 7.30pm. Donations on the night to the NOTICE List rh abies ogo |</p>
+<p>6.15pm Mass &amp; 9pm Vigil Mass Oesophageal Cancer Fund.</p>
+<p>All very welcome. Are you caring for a loved one at home with break, or looking for a fun, social wayfo stay |</p>
+<p>St. John&#x27;s Church, Killenard — 7pm ST: PAULSOANLIC FOOT - elaacas Coehcn ancose active, our Fit4Life program is open to ail adults &amp;</p>
+<p>mm IVrur?Il | —</p>
+<p>St. Paul&#x27;s Church, Emo - 8.30pm ESeeemhi carer! Become a member oh Family Carers. baisc saliehh Mcmieeeyi</p>
+<p>incere thanks to all who attended our recen Ireland, the national charity supporting Ireland&#x27;s i ion: i</p>
+<p>Sacred Heart Church; Fathipm Health &amp; Wellness event, to all who purchased | 624,000: family carers nationwide.</p>
+<p>Contact 057 Be slrigl copii haibeh Rural</p>
+<p>faille tickets &amp; all our sponsors — it was greatly | 9370221 and hear how we can support you or for Michael&#x27;s AC &amp; Athletics Ireland for 1 year)</p>
+<p>CHRISTMAS DAY MASSES appreciated. Amount raised: €1,105 for the St. further info. visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a> i this</p>
+<p>Friday 25th December, 2026 Pauls All Stars children in Emo. Special thanks Further detalls on Facebook &amp; Instagram.</p>
+<p>. Michael&#x27;s Church, Portarli to all working behind the scenes to make it ST VINCENT DE PAUL COLLECTION GRACEFIELD</p>
+<p>sume éissth 2 Pitts nator such a fantastic ladies’ day out in Emo Village. | Sincere Thank You to everyone who contributed CHRISTMAS 50/50 DRAW</p>
+<p>: If anyone would like to join the St. Pauls $0 generously to the recent Church Gate Extra Draws every Monday up till Christmas. I</p>
+<p>St. John&#x27;s Church, Killenard - 10.30am G4M&amp;Oteam, you are very welcome to join Collections in aid of St. Vincent de Paul. Thank</p>
+<p>Mon 7 Dec. 50/50 Draw &amp; Voucher (sponsored |</p>
+<p>: anytime!</p>
+<p>Contact us on Instagram you to all our collectors. Your donations and help. by Railway View Valeting Services’ |</p>
+<p>St Paul&#x27;s: Church, Emo- tiem @ST_PAULS_EMO_G4MO or <a href="tel:+353874150456" style="color:#1d4ed8;font-weight:600;">087 415 0456</a> | — are always appreciated.</p>
+<p>You can contact St. | Mon, 14th Dec. 50/50 Draw &amp; Voucher (sponsored |</p>
+<p>Sacred Heart Church, Rath - 9am for cis, Sieway phar eons &amp; Vincent de Paul on <a href="tel:+35351350725" style="color:#1d4ed8;font-weight:600;">051-350725</a> by Eddie Hot Pot). Mon. 21st Dec, 50/50 Draw &amp; |</p>
+<p>socialise. Final word of thanks to John €100 Christmas Hamper + Car service voucher, |</p>
+<p>ocaae ST. BRIGID’S SOCIAL CLUB CLONEYHURKE cevou |</p>
+<p>SERVICE OF RECONCILIATION Hangrord Hee Seadh talning a The next Social Dance will take place Sat.19&quot; (Sponsored by Nolan &amp; Son Mechanic). Tickets |</p>
+<p>(Penitential Service for Christmas) fiovemiver Monte chaltenne Bad &amp; | Dec - Music by Pat Daly. Adm €10, available on the Gracefield FC App orvia the link Í</p>
+<p>Thurs. 17th December Figs | Enjoy a friendly 25 Christmas Card Game on the Gracefield FC Facebook page. i</p>
+<p>7pm in Sacred Heart Church, Rath undraiser held by Sonya Ryan raised a total | Fri. 18 Dec. commencing 8.00pm. Lots of prizes</p>
+<p>8pm in St. Paul’s Church Emo €980 for Men&#x27;s Health &amp; Men&#x27;s Mental Heath, | be 9 8. PIRES: MARYS MEALS - FEED A CHILD!</p>
+<p>iú Well done to all involved. | Adm: €10. Refreshments served Mary&#x27;s Meals provides life-changing school meals</p>
+<p>Tues. 22nd December Mixed Boot camp Classes | Keep Fit Classes: with Eimear finish on Weds to more than 3 million children living in some of</p>
+<p>7.30pm in St. Michael’s Church, Continue Monday nights at Emo Community | 16 December until New Year. the world’s poorest communities. It costs just €22</p>
+<p>Portarlington Hall 7pm ~ 8pm. Cost €10 (pay-as-you-go). | i Dancing Lessons: feces in eat to feed a child with Mary&#x27;s Meals every day for a</p>
+<p>Wed. 23rd December Spaces limited - Contact Sonya at 085730 | Mis Speal bhésllay aril er is the school year. To donate: <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or</p>
+<p>7.30pm in St. Joseph&#x27;s Church, 9397. Details for Jan. 2027 classes soon! | last night of the year at 7-8pm. phone 01 8535163.</p>
+<p>Mountmellick Yoga Classes with Louise Gorman i BLOOD DONATION CLINIC</p>
+<p>Continue on Wednesday&#x27;s 7.30-8.30pm in the | Give the gift of life this Christmas. In Portarlington | New iocal orsisigaiey rpgfe</p>
+<p>CONFESSION Old Schoo! House, Emo. Classes open to both | Community Centre on Wed. 16 Dec. from 3.45pm ewen oul Mao He</p>
+<p>In St. Michael&#x27;s Church, Portarlington on men &amp; women.</p>
+<p>Spaces limited — Contact i - 8pm. To book an appointment contact Your days and towns “I interested WhatsApp</p>
+<p>Christmas Eve from 10.30am — 11.30am Louise to aervee 8124758. | 1800222111 or contact giveblood.ie | Andy at <a href="tel:+353858543200" style="color:#1d4ed8;font-weight:600;">085 8543200</a>.</p>
 <hr></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1292,7 +1233,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KILDARE AND LEIGHLIN Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="edenderry"><a class="parish-link" href="edenderry.html" target="_blank" rel="noopener noreferrer">Edenderry</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portlaoise"><a class="parish-link" href="portlaoise.html" target="_blank" rel="noopener noreferrer">Portlaoise</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li><li class="parish-item" data-name="tullow"><a class="parish-link" href="tullow.html" target="_blank" rel="noopener noreferrer">Tullow</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonegal"><a class="parish-link" href="clonegal.html" target="_blank" rel="noopener noreferrer">Clonegal</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="edenderry"><a class="parish-link" href="edenderry.html" target="_blank" rel="noopener noreferrer">Edenderry</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kildare"><a class="parish-link" href="kildareparish.html" target="_blank" rel="noopener noreferrer">Kildare</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portlaoise"><a class="parish-link" href="portlaoise.html" target="_blank" rel="noopener noreferrer">Portlaoise</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li><li class="parish-item" data-name="tullow"><a class="parish-link" href="tullow.html" target="_blank" rel="noopener noreferrer">Tullow</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

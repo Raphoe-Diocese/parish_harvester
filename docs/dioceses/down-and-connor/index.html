@@ -6,7 +6,7 @@
   <title>Down &amp; Connor parish newsletters – 13/12/2026 | Parish Press</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" href="/mega_pdf/down_and_connor_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261214T2037" as="image">
+  <link rel="preload" href="/mega_pdf/down_and_connor_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261215T1230" as="image">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -994,15 +1000,15 @@
       <p class="hero-text">Every parish newsletter in the diocese, gathered each Sunday in one place.</p>
       
       <p class="meta">This week&#x27;s newsletters — 13/12/2026.</p>
-      <a class="download-link-top pdf-force-download" href="/mega_pdf/down_and_connor_mega_bulletin.pdf?d=2026-12-13&amp;h=20261214T2037" download="down_and_connor_mega_bulletin.pdf">Download all (PDF)</a>
+      <a class="download-link-top pdf-force-download" href="/mega_pdf/down_and_connor_mega_bulletin.pdf?d=2026-12-13&amp;h=20261215T1230" download="down_and_connor_mega_bulletin.pdf">Download all (PDF)</a>
     </header>
     <section class="diocese-intro" aria-label="This week's newsletters">
 <p class="intro-welcome">Welcome to the Diocese of Down &amp; Connor.</p>
-<p class="intro-count">42 of 78 parishes have a newsletter here this week.</p>
+<p class="intro-count">43 of 78 parishes have a newsletter here this week.</p>
 <div class="intro-never"><h3>Newsletter on Facebook only</h3><p class="intro-never-note">We can't collect these. Please see their Facebook page.</p><ul class="intro-names"><li><a href="https://www.christtheredeemer.net/" target="_blank" rel="noopener noreferrer">Christ the Redeemer</a> — <a href="https://www.christtheredeemer.net/" target="_blank" rel="noopener noreferrer">their Facebook page</a></li><li><a href="http://www.facebook.com/Loughinislandparish/" target="_blank" rel="noopener noreferrer">Loughinisland</a> — <a href="http://www.facebook.com/Loughinislandparish/" target="_blank" rel="noopener noreferrer">their Facebook page</a></li></ul></div>
-<div class="intro-never"><h3>No newsletter online</h3><p class="intro-never-note">We haven't found a newsletter online for these parishes yet.</p><ul class="intro-names"><li>Ahoghill</li><li>Ballygalget</li><li>Castlewellan (Kilmegan) and Kilcoo</li><li>Cathedral (St Peter's)</li><li>Coleraine</li><li>Corpus Christi Belfast</li><li>Cushendall (Layde)</li><li>Cushendun</li><li>Drumaroad &amp; Clanvaraghen</li><li>Drumbo and Carryduff</li><li>Duneane (Moneyglass and Toome)</li><li>Dunloy and Cloughmills</li><li>Glenariffe</li><li>Glenravel (Skerry) &amp; The Braid</li><li>Holy Trinity Belfast</li><li>Larne</li><li>Lower Mourne (Glassdrumman &amp; Ballymartin)</li><li>Nativity</li><li>Rasharkin</li><li>St Colmcilles</li><li>St Luke's Belfast</li><li>St Mary's Belfast</li><li>St Matthew's</li><li>St Vincent de Paul Belfast</li><li>St. Luke's Twinbrook</li><li>St. Paul's</li><li>Upper Mourne (Kilkeel)</li></ul></div>
+<div class="intro-never"><h3>No newsletter online</h3><p class="intro-never-note">We haven't found a newsletter online for these parishes yet.</p><ul class="intro-names"><li>Ahoghill</li><li>Ballygalget</li><li>Castlewellan (Kilmegan) and Kilcoo</li><li>Cathedral (St Peter's)</li><li>Coleraine</li><li>Corpus Christi Belfast</li><li>Cushendall (Layde)</li><li>Cushendun</li><li>Drumaroad &amp; Clanvaraghen</li><li>Drumbo and Carryduff</li><li>Duneane (Moneyglass and Toome)</li><li>Dunloy and Cloughmills</li><li>Glenariffe</li><li>Glenravel (Skerry) &amp; The Braid</li><li>Holy Trinity Belfast</li><li>Larne</li><li>Lower Mourne (Glassdrumman &amp; Ballymartin)</li><li>Nativity</li><li>Rasharkin</li><li>St Luke's Belfast</li><li>St Mary's Belfast</li><li>St Matthew's</li><li>St Vincent de Paul Belfast</li><li>St. Luke's Twinbrook</li><li>St. Paul's</li><li>Upper Mourne (Kilkeel)</li></ul></div>
 <div class="intro-stale"><h3>Not posted yet this week</h3><p class="intro-stale-note">These parishes put their newsletter online, but this Sunday's is not there yet.</p><ul class="intro-names"><li><a href="https://derriaghycatholicparish.com/?page_id=262" target="_blank" rel="noopener noreferrer">Derriaghy</a></li><li><a href="https://mcn.live/Camera/dundrum-and-tyrella-parish-dundrum" target="_blank" rel="noopener noreferrer">Dundrum and Tyrella</a></li><li><a href="https://www.sacredheartparishbelfast.com/bulletins/" target="_blank" rel="noopener noreferrer">Sacred Heart Belfast</a> — usually online by Tuesday</li><li><a href="https://www.stpatricksbelfast.org/category/weekly-bulletins" target="_blank" rel="noopener noreferrer">St Patricks Belfast</a></li></ul></div>
-<div class="intro-stale"><h3>No newsletter online for some weeks</h3><p class="intro-stale-note">These parishes have not put a newsletter online since the date shown.</p><ul class="intro-names"><li><a href="https://www.parishofhannahstown.com/weekly-bulletins" target="_blank" rel="noopener noreferrer">Hannahstown</a> — no newsletter online since 01/11/2026</li><li><a href="https://stmarysportglenone.org/?page_id=98" target="_blank" rel="noopener noreferrer">Port Glenone (St Mary's Portglenone)</a></li><li><a href="https://saintanthonys.uk/parish-bulletin/" target="_blank" rel="noopener noreferrer">Saint Anthony</a></li></ul></div>
+<div class="intro-stale"><h3>No newsletter online for some weeks</h3><p class="intro-stale-note">These parishes have not put a newsletter online since the date shown.</p><ul class="intro-names"><li><a href="https://www.parishofhannahstown.com/weekly-bulletins" target="_blank" rel="noopener noreferrer">Hannahstown</a> — no newsletter online since 01/11/2026</li><li><a href="https://stmarysportglenone.org/?page_id=98" target="_blank" rel="noopener noreferrer">Port Glenone (St Mary's Portglenone)</a></li><li><a href="https://saintanthonys.uk/parish-bulletin/" target="_blank" rel="noopener noreferrer">Saint Anthony</a> — no newsletter online since 09/08/2026</li></ul></div>
 <p class="intro-office">Parish office? Email your newsletter to <a href="mailto:bulletins@parishpress.ie">bulletins@parishpress.ie</a> and it will appear here every week.</p>
 </section>
 
@@ -1012,21 +1018,21 @@
 
     <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
-      <nav class="az-row" aria-label="Jump to a parish in the pdf viewer"><span class="az-row-label">Jump to</span><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Aghagallon and Ballinderry|Antrim|Ardkeen" title="Aghagallon and Ballinderry, Antrim, Ardkeen" aria-label="Jump to Aghagallon and Ballinderry">A</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ballycastle (Armoy &amp; Ballintoy)|Ballyclare and Ballygowan|Ballymena|Ballymoney|Bangor|Blaris (Lisburn)|Bright" title="Ballycastle (Armoy &amp; Ballintoy), Ballyclare and Ballygowan, Ballymena, Ballymoney, Bangor, Blaris (Lisburn), Bright" aria-label="Jump to Ballycastle (Armoy &amp; Ballintoy)">B</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Carnlough &amp; Glenarm (Tickmacreevan)|Carrickfergus|Carryduff and Saintfield|Culfeightrin" title="Carnlough &amp; Glenarm (Tickmacreevan), Carrickfergus, Carryduff and Saintfield, Culfeightrin" aria-label="Jump to Carnlough &amp; Glenarm (Tickmacreevan)">C</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Dunsford and Ardglass" title="Dunsford and Ardglass" aria-label="Jump to Dunsford and Ardglass">D</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Glenavy and Killead" title="Glenavy and Killead" aria-label="Jump to Glenavy and Killead">G</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Holy Cross Belfast|Holy Family|Holy Rosary Belfast" title="Holy Cross Belfast, Holy Family, Holy Rosary Belfast" aria-label="Jump to Holy Cross Belfast">H</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Kilmore and Killyleagh" title="Kilmore and Killyleagh" aria-label="Jump to Kilmore and Killyleagh">K</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Loughshore" title="Loughshore" aria-label="Jump to Loughshore">L</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Maghera" title="Maghera" aria-label="Jump to Maghera">M</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Newtownards and Comber" title="Newtownards and Comber" aria-label="Jump to Newtownards and Comber">N</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Our Lady Queen of Peace" title="Our Lady Queen of Peace" aria-label="Jump to Our Lady Queen of Peace">O</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Portaferry|Portstewart (Portrush &amp; Bushmills)" title="Portaferry, Portstewart (Portrush &amp; Bushmills)" aria-label="Jump to Portaferry">P</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Saint Annes|Saint Malachy&#x27;s|Saul and Ballee (Strangford &amp; Kilclief)|St Bernadettes|St Brigids Belfast|St Colmcille&#x27;s Holywood|St Gerards|St John&#x27;s (Falls Road)|St MacNissi Randalstown|St Mary&#x27;s on the Hill|St Michael the Archangel|St Oliver Plunkett|St Patrick&#x27;s Downpatrick|St Patrick&#x27;s Loughguile|St Teresas" title="Saint Annes, Saint Malachy&#x27;s, Saul and Ballee (Strangford &amp; Kilclief), St Bernadettes, St Brigids Belfast, St Colmcille&#x27;s Holywood, St Gerards, St John&#x27;s (Falls Road), St MacNissi Randalstown, St Mary&#x27;s on the Hill, St Michael the Archangel, St Oliver Plunkett, St Patrick&#x27;s Downpatrick, St Patrick&#x27;s Loughguile, St Teresas" aria-label="Jump to Saint Annes">S</button></nav>
+      <nav class="az-row" aria-label="Jump to a parish in the pdf viewer"><span class="az-row-label">Jump to</span><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Aghagallon and Ballinderry|Antrim|Ardkeen" title="Aghagallon and Ballinderry, Antrim, Ardkeen" aria-label="Jump to Aghagallon and Ballinderry">A</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Ballycastle (Armoy &amp; Ballintoy)|Ballyclare and Ballygowan|Ballymena|Ballymoney|Bangor|Blaris (Lisburn)|Bright" title="Ballycastle (Armoy &amp; Ballintoy), Ballyclare and Ballygowan, Ballymena, Ballymoney, Bangor, Blaris (Lisburn), Bright" aria-label="Jump to Ballycastle (Armoy &amp; Ballintoy)">B</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Carnlough &amp; Glenarm (Tickmacreevan)|Carrickfergus|Carryduff and Saintfield|Culfeightrin" title="Carnlough &amp; Glenarm (Tickmacreevan), Carrickfergus, Carryduff and Saintfield, Culfeightrin" aria-label="Jump to Carnlough &amp; Glenarm (Tickmacreevan)">C</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Dunsford and Ardglass" title="Dunsford and Ardglass" aria-label="Jump to Dunsford and Ardglass">D</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Glenavy and Killead" title="Glenavy and Killead" aria-label="Jump to Glenavy and Killead">G</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Holy Cross Belfast|Holy Family|Holy Rosary Belfast" title="Holy Cross Belfast, Holy Family, Holy Rosary Belfast" aria-label="Jump to Holy Cross Belfast">H</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Kilmore and Killyleagh" title="Kilmore and Killyleagh" aria-label="Jump to Kilmore and Killyleagh">K</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Loughshore" title="Loughshore" aria-label="Jump to Loughshore">L</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Maghera" title="Maghera" aria-label="Jump to Maghera">M</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Newtownards and Comber" title="Newtownards and Comber" aria-label="Jump to Newtownards and Comber">N</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Our Lady Queen of Peace" title="Our Lady Queen of Peace" aria-label="Jump to Our Lady Queen of Peace">O</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Portaferry|Portstewart (Portrush &amp; Bushmills)" title="Portaferry, Portstewart (Portrush &amp; Bushmills)" aria-label="Jump to Portaferry">P</button><button type="button" class="az-letter" data-az-target="pdf" data-az-names="Saint Annes|Saint Malachy&#x27;s|Saul and Ballee (Strangford &amp; Kilclief)|St Bernadettes|St Brigids Belfast|St Colmcille&#x27;s Holywood|St Colmcilles|St Gerards|St John&#x27;s (Falls Road)|St MacNissi Randalstown|St Mary&#x27;s on the Hill|St Michael the Archangel|St Oliver Plunkett|St Patrick&#x27;s Downpatrick|St Patrick&#x27;s Loughguile|St Teresas" title="Saint Annes, Saint Malachy&#x27;s, Saul and Ballee (Strangford &amp; Kilclief), St Bernadettes, St Brigids Belfast, St Colmcille&#x27;s Holywood, St Colmcilles, St Gerards, St John&#x27;s (Falls Road), St MacNissi Randalstown, St Mary&#x27;s on the Hill, St Michael the Archangel, St Oliver Plunkett, St Patrick&#x27;s Downpatrick, St Patrick&#x27;s Loughguile, St Teresas" aria-label="Jump to Saint Annes">S</button></nav>
       <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="/mega_pdf/down_and_connor_mega_bulletin.pdf?d=2026-12-13&amp;h=20261214T2037" title="Down and Connor bulletin PDF"></iframe>
+        <iframe data-pdf-url="/mega_pdf/down_and_connor_mega_bulletin.pdf?d=2026-12-13&amp;h=20261215T1230" title="Down and Connor bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="/mega_pdf/down_and_connor_mega_bulletin.pdf?d=2026-12-13&amp;h=20261214T2037" data-pdf-preview="/mega_pdf/down_and_connor_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261214T2037">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="/mega_pdf/down_and_connor_mega_bulletin.pdf?d=2026-12-13&amp;h=20261215T1230" data-pdf-preview="/mega_pdf/down_and_connor_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261215T1230">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="/mega_pdf/down_and_connor_mega_bulletin.pdf?d=2026-12-13&amp;h=20261214T2037" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="/mega_pdf/down_and_connor_mega_bulletin.pdf?d=2026-12-13&amp;h=20261214T2037" download="down_and_connor_mega_bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="/mega_pdf/down_and_connor_mega_bulletin.pdf?d=2026-12-13&amp;h=20261215T1230" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="/mega_pdf/down_and_connor_mega_bulletin.pdf?d=2026-12-13&amp;h=20261215T1230" download="down_and_connor_mega_bulletin.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
-          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="/mega_pdf/down_and_connor_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261214T2037" alt="" style="display:block;width:100%;height:auto"></div></div>
+          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="/mega_pdf/down_and_connor_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261215T1230" alt="" style="display:block;width:100%;height:auto"></div></div>
         </div>
       </div>
     </div>
@@ -1048,7 +1054,7 @@
       </div>
       </div>
       <div class="ocr-controls-row">
-        <nav class="az-row" aria-label="Jump to a parish in the ocr viewer"><span class="az-row-label">Jump to</span><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Aghagallon and Ballinderry|Antrim|Ardkeen" title="Aghagallon and Ballinderry, Antrim, Ardkeen" aria-label="Jump to Aghagallon and Ballinderry">A</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Ballycastle (Armoy &amp; Ballintoy)|Ballyclare and Ballygowan|Ballymena|Ballymoney|Bangor|Blaris (Lisburn)|Bright" title="Ballycastle (Armoy &amp; Ballintoy), Ballyclare and Ballygowan, Ballymena, Ballymoney, Bangor, Blaris (Lisburn), Bright" aria-label="Jump to Ballycastle (Armoy &amp; Ballintoy)">B</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Carnlough &amp; Glenarm (Tickmacreevan)|Carrickfergus|Carryduff and Saintfield|Culfeightrin" title="Carnlough &amp; Glenarm (Tickmacreevan), Carrickfergus, Carryduff and Saintfield, Culfeightrin" aria-label="Jump to Carnlough &amp; Glenarm (Tickmacreevan)">C</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Dunsford and Ardglass" title="Dunsford and Ardglass" aria-label="Jump to Dunsford and Ardglass">D</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Glenavy and Killead" title="Glenavy and Killead" aria-label="Jump to Glenavy and Killead">G</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Holy Cross Belfast|Holy Family|Holy Rosary Belfast" title="Holy Cross Belfast, Holy Family, Holy Rosary Belfast" aria-label="Jump to Holy Cross Belfast">H</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Kilmore and Killyleagh" title="Kilmore and Killyleagh" aria-label="Jump to Kilmore and Killyleagh">K</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Loughshore" title="Loughshore" aria-label="Jump to Loughshore">L</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Maghera" title="Maghera" aria-label="Jump to Maghera">M</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Newtownards and Comber" title="Newtownards and Comber" aria-label="Jump to Newtownards and Comber">N</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Our Lady Queen of Peace" title="Our Lady Queen of Peace" aria-label="Jump to Our Lady Queen of Peace">O</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Portaferry|Portstewart (Portrush &amp; Bushmills)" title="Portaferry, Portstewart (Portrush &amp; Bushmills)" aria-label="Jump to Portaferry">P</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Saint Annes|Saint Malachy&#x27;s|Saul and Ballee (Strangford &amp; Kilclief)|St Bernadettes|St Brigids Belfast|St Colmcille&#x27;s Holywood|St Gerards|St John&#x27;s (Falls Road)|St MacNissi Randalstown|St Mary&#x27;s on the Hill|St Michael the Archangel|St Oliver Plunkett|St Patrick&#x27;s Downpatrick|St Patrick&#x27;s Loughguile|St Teresas" title="Saint Annes, Saint Malachy&#x27;s, Saul and Ballee (Strangford &amp; Kilclief), St Bernadettes, St Brigids Belfast, St Colmcille&#x27;s Holywood, St Gerards, St John&#x27;s (Falls Road), St MacNissi Randalstown, St Mary&#x27;s on the Hill, St Michael the Archangel, St Oliver Plunkett, St Patrick&#x27;s Downpatrick, St Patrick&#x27;s Loughguile, St Teresas" aria-label="Jump to Saint Annes">S</button></nav>
+        <nav class="az-row" aria-label="Jump to a parish in the ocr viewer"><span class="az-row-label">Jump to</span><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Aghagallon and Ballinderry|Antrim|Ardkeen" title="Aghagallon and Ballinderry, Antrim, Ardkeen" aria-label="Jump to Aghagallon and Ballinderry">A</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Ballycastle (Armoy &amp; Ballintoy)|Ballyclare and Ballygowan|Ballymena|Ballymoney|Bangor|Blaris (Lisburn)|Bright" title="Ballycastle (Armoy &amp; Ballintoy), Ballyclare and Ballygowan, Ballymena, Ballymoney, Bangor, Blaris (Lisburn), Bright" aria-label="Jump to Ballycastle (Armoy &amp; Ballintoy)">B</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Carnlough &amp; Glenarm (Tickmacreevan)|Carrickfergus|Carryduff and Saintfield|Culfeightrin" title="Carnlough &amp; Glenarm (Tickmacreevan), Carrickfergus, Carryduff and Saintfield, Culfeightrin" aria-label="Jump to Carnlough &amp; Glenarm (Tickmacreevan)">C</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Dunsford and Ardglass" title="Dunsford and Ardglass" aria-label="Jump to Dunsford and Ardglass">D</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Glenavy and Killead" title="Glenavy and Killead" aria-label="Jump to Glenavy and Killead">G</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Holy Cross Belfast|Holy Family|Holy Rosary Belfast" title="Holy Cross Belfast, Holy Family, Holy Rosary Belfast" aria-label="Jump to Holy Cross Belfast">H</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Kilmore and Killyleagh" title="Kilmore and Killyleagh" aria-label="Jump to Kilmore and Killyleagh">K</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Loughshore" title="Loughshore" aria-label="Jump to Loughshore">L</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Maghera" title="Maghera" aria-label="Jump to Maghera">M</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Newtownards and Comber" title="Newtownards and Comber" aria-label="Jump to Newtownards and Comber">N</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Our Lady Queen of Peace" title="Our Lady Queen of Peace" aria-label="Jump to Our Lady Queen of Peace">O</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Portaferry|Portstewart (Portrush &amp; Bushmills)" title="Portaferry, Portstewart (Portrush &amp; Bushmills)" aria-label="Jump to Portaferry">P</button><button type="button" class="az-letter" data-az-target="ocr" data-az-names="Saint Annes|Saint Malachy&#x27;s|Saul and Ballee (Strangford &amp; Kilclief)|St Bernadettes|St Brigids Belfast|St Colmcille&#x27;s Holywood|St Colmcilles|St Gerards|St John&#x27;s (Falls Road)|St MacNissi Randalstown|St Mary&#x27;s on the Hill|St Michael the Archangel|St Oliver Plunkett|St Patrick&#x27;s Downpatrick|St Patrick&#x27;s Loughguile|St Teresas" title="Saint Annes, Saint Malachy&#x27;s, Saul and Ballee (Strangford &amp; Kilclief), St Bernadettes, St Brigids Belfast, St Colmcille&#x27;s Holywood, St Colmcilles, St Gerards, St John&#x27;s (Falls Road), St MacNissi Randalstown, St Mary&#x27;s on the Hill, St Michael the Archangel, St Oliver Plunkett, St Patrick&#x27;s Downpatrick, St Patrick&#x27;s Loughguile, St Teresas" aria-label="Jump to Saint Annes">S</button></nav>
         <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
           <span class="ocr-zoom-label">Text size</span>
           <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
@@ -2343,218 +2349,68 @@
 <p>All notices for bulletin must be in by Wednesday at Noon</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-carrickfergus" data-parish-name="Carrickfergus"><h2 class="ocr-parish-name">Carrickfergus</h2></header>
-<p>Saint Nicholas’</p>
-<p>13th Dec 2026 3rd Sunday of Advent Cycle B Week 3</p>
-<p>&amp; Whitehead</p>
-<p>Our Lady of Lourdes</p>
-<p>Follow us on-line at</p>
-<p>Fr. Joe Davis</p>
-<h4 class="b-sub">Telephone</h4>
-<p><a href="tel:+442893363269" style="color:#1d4ed8;font-weight:600;">028 9336 3269</a></p>
-<p>Parochial House, 8 Minorca Place,</p>
-<p>Mount St. Nicholas, Carrickfergus,</p>
-<p>Co. Antrim, BT38 8AU</p>
-<p>Parish</p>
-<h4 class="b-sub">Email</h4>
-<p><a href="mailto:carrickfergus@downandconnor.org" target="_blank" rel="noopener noreferrer">carrickfergus@downandconnor.org</a></p>
-<p>Website: <a href="https://www.carrickparish.org" target="_blank" rel="noopener noreferrer">www.carrickparish.org</a></p>
-<p>Office Hours</p>
-<p>Mon to Wed (1pm to 4.30pm)</p>
-<p>Baptisms</p>
-<p>(one month’s notice)</p>
-<p>Whitehead - 1st Sun of the month</p>
-<p>Carrickfergus - 2nd Sun of the month</p>
-<p>Contact the Parish Office</p>
 <h3 class="b-head">Mass Times</h3>
-<p>&amp; Confessions this coming week</p>
-<p>Streamed Mass - see parish website for link)</p>
-<p>Weddings</p>
-<p>(three month’s notice)</p>
-<p>By arrangement</p>
-<p>Funerals</p>
-<p>By arrangement</p>
-<h3 class="b-head">Rest In Peace</h3>
-<h3 class="b-head">Recently Deceased</h3>
-<p>Paddy Cannon (California)</p>
-<h3 class="b-head">Anniversaries</h3>
-<p>Edda Sofia McKenzie</p>
-<p>Julia Degnan</p>
-<p>Maura Best</p>
-<p>Christina Mullan</p>
-<p>Patsy Neeson</p>
-<p>James Coogan Jnr</p>
-<p>Gerard McAllister</p>
-<p>Bernard McAllister</p>
-<p>Con O’Donnell (40th)</p>
-<p>Eternal rest grant unto them, O Lord,</p>
-<p>and let perpetual light shine upon</p>
-<p>them. May they rest in peace. Amen</p>
-<p>Rosary</p>
-<p>St. Nicholas’</p>
-<p>Tuesday 9.30am</p>
-<p>St. Nicholas’ Carrickfergus</p>
+<p>Day</p>
+<p>Mass Time</p>
+<p>Location</p>
+<p>Sunday</p>
+<p>9.30am</p>
 <p>Our Lady of Lourdes Whitehead</p>
-<p>Sun 11.30am</p>
-<p>(with confessions 11.00 am to 11.20am)</p>
-<p>Sun 9.30am</p>
-<p>(with confessions 9.00am to 9.20am)</p>
-<p>Mon 7.00pm Penitential</p>
-<p>Mon 10.00am</p>
-<p>Tues 10.00am</p>
-<p>Thurs 7.00pm</p>
-<p>(with confessions 6.15pm to 6.50pm)</p>
-<p>Fri 10.00am</p>
-<p>Christmas Flowers - Carrickfergus and Whitehead</p>
-<p>If you would like to donate towards flowers for Christmas in our</p>
-<p>churches, please see Anne Quinn in Carrickfergus or</p>
-<p>Margaret O&#x27;Neill in Whitehead. Alternatively, leave your offering</p>
-<p>in the boxes provided in the church porches. Thank you.</p>
-<p>Preparing for Christmas: Advent.</p>
-<p>During this season of Advent, join us for brief reflections and talks offered during</p>
-<p>weekday evening Masses at 7:00pm as we prepare our hearts for Christmas:</p>
-<p>Mondays at 10:00am – Our Lady of Lourdes, Whitehead:</p>
-<p>14 December (at 10am), and 21 December (at 7pm)</p>
-<p>Thursdays at 7:00pm – St Nicholas, Carrickfergus:</p>
-<p>17 December.</p>
-<p>All are very welcome to come along, pray, and share in these reflections as we</p>
-<p>journey through Advent together.</p>
-<h3 class="b-head">Eucharistic Adoration</h3>
-<p>Our Lady of Lourdes - Monday 6.15pm - 6.50pm.</p>
-<p>St. Nicholas&#x27; Church - Thursday 6.15pm - 6.50pm.</p>
-<p>St. Nicholas&#x27; Church - Saturday 11.00am - 12.00 noon</p>
-<p>Advent Penitential Services</p>
-<p>Monday, 14th December at 7:00pm St. Nicholas’ Church,</p>
-<p>Tuesday, 15th December at 7:00pm St. Bernard’s Church, Glengormley</p>
-<p>Mass Intentions this week</p>
-<p>Sun 9.30am</p>
-<p>Whitehead</p>
-<p>Sun 11.30am</p>
-<p>Carrick</p>
-<p>Edda Sofia</p>
-<p>McKenzie</p>
-<p>(7th Anniversary)</p>
-<p>Mon 7.00pm</p>
-<p>Whitehead</p>
-<p>Tues 10.00am</p>
-<p>Carrick</p>
-<p>Thur 7.00pm</p>
-<p>Carrick</p>
-<p>Fri 10.00am</p>
-<p>Whitehead</p>
-<p>To book a Mass Intention, please</p>
-<p>contact the Parish Office between</p>
-<p>Monday and Wednesday.</p>
-<p>Masses for Christmas</p>
-<p>Christmas Eve Christmas Day</p>
-<p>Thursday 24th December Friday 25th December</p>
-<p>Vigil Mass at 5.00pm in Whitehead Mass at 9.30am in Whitehead</p>
-<p>Vigil Mass at 7.00pm in Carrickfergus Mass at 11.00am in</p>
+<p>Sunday</p>
+<p>11.30am</p>
+<p>St Nicholas Carrick</p>
+<p>Monday</p>
+<p>7pm</p>
+<p>Our Lady of Lourdes Whitehead</p>
+<p>Tuesday</p>
+<p>10am</p>
+<p>St Nicholas Carrick</p>
+<p>Thursday</p>
+<p>7pm</p>
+<p>St Nicholas Carrick</p>
+<p>Friday</p>
+<p>10am</p>
+<p>Our Lady of Lourdes Whitehead</p>
 <hr>
-<p>Bambinelli Sunday – Blessing of the Baby</p>
-<p>Jesus. Today, Sunday, 13th December (Gaudete</p>
-<p>Sunday), we will celebrate the wonderful tradition of</p>
-<p>Bambinelli Sunday, first begun by Pope St. John Paul</p>
-<p>During both Sunday Masses in Carrickfergus and</p>
-<p>Whitehead, there will be a special blessing of the figures</p>
-<p>of the Baby Jesus from our family nativity scenes.</p>
-<p>Contact details for the ‘Stella Maris’ Family of Parishes</p>
-<p>Parish</p>
-<p>Website</p>
-<p>Priests</p>
-<p>Telephone No.</p>
-<p>Rev Joe Davis Adm</p>
-<p>(028) 9336 3269</p>
-<p>Glengormley</p>
-<p>Very Rev. Pat Sheehan PP</p>
-<p>Very Rev. Canon Aidan Kerr PEPM</p>
-<p>(028) 9083 2979</p>
-<p>(028) 9083 2488</p>
-<header class="ocr-parish-masthead" id="ocr-parish-loughshore" data-parish-name="Loughshore"><h2 class="ocr-parish-name">Loughshore</h2></header>
-<p>Very Rev. David Delargy PP</p>
-<p>(028) 9037 0845</p>
-<p>Readings for 20th Dec</p>
-<p>2 Samuel 7:1-5; 8-11,16</p>
-<p>Romans 16:25-27</p>
-<p>Luke 1:26-38</p>
-<p>November Offerings</p>
-<p>Weekly Collections amounted to £6,800.11</p>
-<p>Monthly Stipend Collection £1,457.35</p>
-<p>Bishops Collection £433.70</p>
-<p>Many thanks for your generosity.</p>
-<p>Parish Shop</p>
-<p>Bringing the Christmas</p>
-<p>Story into your Home</p>
-<p>Christmas Cards, Christmas Candles</p>
-<p>Nativity Sets &amp; Gifts for Christmas,</p>
-<p>2027 Calendars</p>
-<p>Open before and after Sunday Mass</p>
-<p>(also Thursday’s during December)</p>
-<p>See parish website</p>
-<p>for more information</p>
-<p>SVP Christmas Appeal</p>
-<p>The ongoing cost of living crisis is putting a lot of</p>
-<p>pressure on the people Saint Vincent de Paul help</p>
-<p>throughout the year. This Christmas we are asking for</p>
-<p>cash, vouchers or gift cards through our ‘Gift of</p>
-<p>Choice’ appeal. Gift of Choice allows families and</p>
-<p>individuals the flexibility, dignity, and independence to</p>
-<p>choose what they need most during the festive season.</p>
-<p>To support our Christmas Appeal this year, please leave</p>
-<p>donations of cash, vouchers or gift cards in the Red</p>
-<p>Box. Closing date today Sun 13th December.</p>
-<p>Thank you for your generous support.</p>
-<p>Have a peaceful Christmas and a happy New Year.</p>
-<p>This Coming Week</p>
-<p>14th Dec - 20th Dec</p>
-<p>Mon</p>
-<p>St John of the Cross</p>
-<p>Fri</p>
-<p>St Flannan</p>
-<p>Sun</p>
-<p>4th Sunday of Advent</p>
-<p>Trócaire Gifts of Change</p>
-<p>Bring real hope and opportunity to at risk families and communities around the world</p>
-<p>with a Trócaire Gift of Change. There’s a gift for everyone such as:</p>
-<p>Seeds &amp; Tools, Emergency Water and Solar Lamps, etc. Prices start from £5.</p>
-<p>For more info contact Patrick Quinn,</p>
-<p>see the Trocaire noticeboard in the church or look on the parish website for Trocaire</p>
-<p>Gifts under <a href="https://www.carrickparish.org/shop" target="_blank" rel="noopener noreferrer">www.carrickparish.org/shop</a></p>
-<p>On sale today 13th December</p>
-<p>Family Advent Carol Service</p>
-<p>The annual Family Carol Service will take place next</p>
-<p>week Sunday 20th December at 4.00 p.m.</p>
-<p>The Carol Service, featuring St. Nicholas&#x27; Primary</p>
-<p>School choir will be in Our Lady of Lourdes Church,</p>
-<p>Whitehead, followed by Christmas treats in the</p>
-<p>Pastoral Centre and a visit from a very special guest.</p>
-<p>Everyone is welcome.</p>
-<p>The Fifth</p>
-<p>Do this in Memory</p>
-<p>programme takes place</p>
-<p>next Sunday</p>
-<p>20th Dec.</p>
-<p>at the 11.30am Mass.</p>
-<p>Refreshments afterwards.</p>
-<p>Donations welcome.</p>
-<p>Link to Parish Facebook page or visit the Homepage on the Parish Website</p>
-<p>Parish Cells will recommence on</p>
-<p>Tuesday, 5th and Wednesday, 6th January.</p>
-<p>Down and Connor Signing the White Ribbon Charter</p>
-<p>On Tuesday 8th December Feast of the Immaculate Conception, Bishop Alan McGuckian SJ</p>
-<p>signed the White Ribbon Charter with Tahnee McCorry the CEO of White Ribbon NI. This is a</p>
-<p>call to action for the Diocese of Down and Connor and every individual in our Diocese be it</p>
-<p>clergy, church personnel, parish volunteers or each individual in our Parish communities never</p>
-<p>to commit, condone or remain silent about violence against women and girls. Signing the</p>
-<p>Charter is only the beginning. To action this commitment by the Diocese, White Ribbon NI in</p>
-<p>conjunction with the Diocese have arranged three awareness/training events across the Diocese</p>
-<p>in Ballymena, Belfast and Newcastle. Further details will available through the local</p>
-<p>Safeguarding Committees in the New Year. Vision “A changed society where women and girls</p>
-<p>are free from all forms of gender-based violence, abuse and harm, including the attitudes and</p>
-<p>structural inequalities that cause them”</p>
-<p>IT TAKES ALL OF US.</p>
-<p>Blood Donations</p>
-<p>Carrickfergus Town Hall Wed 16th Dec 1pm to 8pm</p>
-<p>See Poster in Church Hallway for Booking Code</p>
+<h3 class="b-head">Confessions</h3>
+<p>Day</p>
+<p>Time</p>
+<p>Location</p>
+<p>Sunday</p>
+<p>9.00am – 9.20am</p>
+<p>Our Lady of Lourdes Whitehead</p>
+<p>Sunday</p>
+<p>11.00am - 11.20am</p>
+<p>St Nicholas Carrick</p>
+<p>Monday</p>
+<p>6.15pm – 6.50pm</p>
+<p>Our Lady of Lourdes Whitehead</p>
+<p>Thursday</p>
+<p>6.15pm – 6.50pm</p>
+<p>St Nicholas Carrick</p>
+<hr>
+<p>Adoration</p>
+<p>Day</p>
+<p>Time</p>
+<p>Location</p>
+<p>Monday</p>
+<p>6.15pm – 6.50pm</p>
+<p>Our Lady of Lourdes Whitehead</p>
+<p>Thursday</p>
+<p>6.15pm – 6.50pm</p>
+<p>St Nicholas Carrick</p>
+<p>Saturday</p>
+<p>11.00am – 12noon</p>
+<p>St Nicholas Carrick</p>
+<hr>
+<p>Rosary</p>
+<p>Day</p>
+<p>Time</p>
+<p>Location</p>
+<p>Tuesday</p>
+<p>9.30am</p>
+<p>St Nicholas Carrick</p>
+<p>Please check latest Bulletin for any changes to Mass Times.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-carryduff-and-saintfield" data-parish-name="Carryduff and Saintfield"><h2 class="ocr-parish-name">Carryduff and Saintfield</h2><p class="ocr-parish-date">16/01/2027</p></header>
 <p>Mary, Mother of the Church</p>
@@ -5227,7 +5083,7 @@
 <p>MASSES</p>
 <p>ST. PATRICK·S</p>
 <p>CHURCH,</p>
-<header class="ocr-parish-masthead" id="ocr-parish-lisburn" data-parish-name="Lisburn"><h2 class="ocr-parish-name">Lisburn</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<header class="ocr-parish-masthead" id="ocr-parish-lisburn" data-parish-name="Lisburn"><h2 class="ocr-parish-name">Lisburn</h2></header>
 <p>Children·s</p>
 <p>Mass</p>
 <p>(with</p>
@@ -5967,6 +5823,7 @@
 <p>St Aloysius</p>
 <p>family!</p>
 <hr>
+<header class="ocr-parish-masthead" id="ocr-parish-loughshore" data-parish-name="Loughshore"><h2 class="ocr-parish-name">Loughshore</h2><p class="ocr-parish-date">13/12/2026</p></header>
 <p>The Loughshore Parishes</p>
 <p>St Mary’s, Greencastle; St Mary, Star of the Sea, Whitehouse;</p>
 <p>St James’, Whiteabbey &amp; St Colman’s, Greenisland</p>
@@ -8079,7 +7936,7 @@ commitment to life that is absolute. Since 1990, the</p>
 <p>parish community throughout the week.</p>
 <p>Find us on</p>
 <h4 class="b-sub">Facebook</h4>
-<header class="ocr-parish-masthead" id="ocr-parish-st-colmcilles" data-parish-name="St Colmcilles"><h2 class="ocr-parish-name">St Colmcilles</h2></header>
+<header class="ocr-parish-masthead" id="ocr-parish-st-colmcilles" data-parish-name="St Colmcilles"><h2 class="ocr-parish-name">St Colmcilles</h2><p class="ocr-parish-date">16/01/2027</p></header>
 <p>Join us online. Stay connected. Be part of our parish</p>
 <p>community!</p>
 <p>Community Set Dancing Classes in Holywood</p>
@@ -8149,6 +8006,119 @@ commitment to life that is absolute. Since 1990, the</p>
 <p>402311or</p>
 <h4 class="b-sub">email</h4>
 <p><a href="mailto:jeanreynolds@hotmail.co.uk" target="_blank" rel="noopener noreferrer">jeanreynolds@hotmail.co.uk</a></p>
+<hr>
+<p>GAUDETE SUNDAY</p>
+<p>THIRD Sunday of Advent Time (B)</p>
+<p>PARISH OF</p>
+<p>ST COLMCILLE’S</p>
+<p>BALLYHACKAMORE</p>
+<p>12/13 DEC 2026</p>
+<p>Missal Pg 702</p>
+<h3 class="b-head">Sunday Mass</h3>
+<p>Readings</p>
+<p>First Reading: Jonah 3:1-5, 10</p>
+<p>Responsorial Psalm:</p>
+<p>Lord make me know your ways</p>
+<p>Second Reading: 1 Corinthians</p>
+<p>7:29-31</p>
+<p>Gospel Acclamation:</p>
+<p>Alleluia, alleluia! The kingdom</p>
+<p>of God is close, at hand; believe</p>
+<p>the good news</p>
+<p>Alleluia!</p>
+<p>Gospel: Mark 1:14-20</p>
+<hr>
+<p>Weekly collection -</p>
+<p>£1044.73</p>
+<p>colmcilles-parish-belfast</p>
+<p>DONATIONS</p>
+<p>SUN</p>
+<p>Mass: 9.30am &amp; 11.30am</p>
+<p>MON</p>
+<p>Morning Prayer: 9am</p>
+<p>TUE</p>
+<p>Confessions and Adoration: 6pm Mass: 7pm</p>
+<p>WED</p>
+<p>Mass: 9.30am</p>
+<p>THU</p>
+<p>Mass: 9.30am</p>
+<p>FRI</p>
+<p>Morning Prayer: 9.00am, Mass: 9.30am</p>
+<p>SAT</p>
+<p>Confession: 5.00pm –5.20pm, Mass: 5.30pm</p>
+<p>The Divine Mercy Chaplet</p>
+<p>Fridays 3pm</p>
+<p>Rosary</p>
+<p>Wednesday, Thursday, and Friday after Mass and before the Saturday night Vigil Mass</p>
+<p>THIS WEEK AT ST COLMCILLE’S</p>
+<h3 class="b-head">PARISH NEWS</h3>
+<p>AND NOTICES</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>Mark McNulty</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>Veronica McCabe</p>
+<p>Catherine (Kay ) O&#x27;Neill and Tommy O&#x27;Neill</p>
+<p>Jim McMurray</p>
+<p>Francis Irvine</p>
+<p>Gertrudes Ruales and Nathaniel Tio</p>
+<p>Eternal rest grant unto them, O Lord</p>
+<p>,</p>
+<p>Children’s Liturgy</p>
+<p>If your child would like to take part in the nativity at mass on Christmas Eve,</p>
+<p>please come along to Children’s Liturgy next Sunday to practice.</p>
+<hr>
+<h3 class="b-head">PARISH NEWS</h3>
+<p>AND NOTICES</p>
+<p>ADVENT NIGHT PRAYER</p>
+<p>The Clergy of the Vicariate are gathering on the four Sundays of Advent for Night Prayer in</p>
+<p>our Churches across the Vicariate at 7.00pm. We invite parishioners to join us if they can:</p>
+<p>St Colmcille’s Church 3rd Sunday 13th Dec</p>
+<p>St Brigid’s Church 4th Sunday 20th Dec</p>
+<p>ADVENT SCRIPTURE TALKS</p>
+<p>A series of three online Advent Scripture presentations by Tarsus Scripture School will be held in the Iona</p>
+<p>Room, between 10 and 11am, on Thursday mornings, the 3rd, 10th and 17th December. The series is</p>
+<p>entitled “This is the Way, Walk in It”, and it will reflect the liturgical readings, exploring how we might</p>
+<p>journey in Advent through the lens of Isaiah, the Psalms, and Mark. One of the speakers is Sean Goan,</p>
+<p>who’s spoke to a very appreciative audience in St Colmcille’s back in January. Please come, and bring a</p>
+<p>friend. Tea and coffee will be available to aid concentration!</p>
+<p>Tuesday’s Child - Following Yonder Star Christmas Appeal 2026</p>
+<p>For children exhausted by war, famine and extreme hardship in: Gaza, Syria, Ukraine, Ethiopia, Uganda,</p>
+<p>Kenya, Tanzania, Brazil and Pakistan. All donations received go to Christmas gifts or essentials for daily life</p>
+<p>provided by catholic missionary priests and sisters and local diocesan priests caring for children.</p>
+<p>Christmas gift prices vary in each country. Tuesday’s Child <a href="https://www.tuesdayschild.org.uk" target="_blank" rel="noopener noreferrer">www.tuesdayschild.org.uk</a></p>
+<p><a href="mailto:info@tuesdayschild.org.uk" target="_blank" rel="noopener noreferrer">info@tuesdayschild.org.uk</a> M <a href="tel:+3537828149005" style="color:#1d4ed8;font-weight:600;">07828149005</a> (NIC 105091)</p>
+<p>JOB VACANCY – St Colmcilles Preschool Cleaner</p>
+<p>We are looking for a reliable and hardworking cleaner to join our preschool team.</p>
+<p>●Hours: 1.5 hours per day</p>
+<p>●Days: 5 days per week (Monday–Friday)</p>
+<p>●Start date: Immediate start</p>
+<p>If you are interested in this position, please contact Lucia Murphy on <a href="tel:+3537519906080" style="color:#1d4ed8;font-weight:600;">07519906080</a> for further</p>
+<p>information. We look forward to hearing from you!</p>
+<p>Down and Connor Signing the White Ribbon Charter</p>
+<p>On Tuesday 8th December Feast of the Immaculate Conception, Bishop Alan McGuckian SJ</p>
+<p>signed the White Ribbon Charter with Tahnee McCorry the CEO of White Ribbon NI.</p>
+<p>This is a call to action for the Diocese of Down and Connor and every individual in our Diocese</p>
+<p>be it clergy, church personnel, parish volunteers or each individual in our Parish communities</p>
+<p>never to commit, condone or remain silent about violence against women and girls. Signing the</p>
+<p>Charter is only the beginning. To action this commitment by the Diocese, White Ribbon NI in</p>
+<p>conjunction with the Diocese have arranged three awareness/training events across the</p>
+<p>Diocese - Ballymena, All Saints Parish Centre 16th January 2027 - Belfast, 120 Cliftonville Road</p>
+<p>20th February 2027 - Newcastle Parish Centre 13th March 2027 - Further details will available</p>
+<p>through the local Safeguarding Committees in the New Year. Vision “A changed society where</p>
+<p>women and girls are free from all forms of gender-based violence, abuse and harm, including</p>
+<p>the attitudes and structural inequalities that cause them” IT TAKES ALL OF US.</p>
+<p>Trussell Food Bank</p>
+<p>We are happy to accept donations of non-perishable food items for the Trussell Food Bank.</p>
+<p>Any donations from parishioners would be very much appreciated and can be left at the</p>
+<p>designated collection point at the back of the church( under table. Thank you for your</p>
+<p>kindness, generosity and continued support in helping those in need within our community.</p>
+<hr>
+<p>St Colmcille’s Parish, 191 Upper Newtownards Road, Belfast, BT4 3JB</p>
+<p>Parish Priest: Fr Conor McGrath PP, Fr Anthony Curran PE</p>
+<p>Website: <a href="https://www.st-colmcilles.net" target="_blank" rel="noopener noreferrer">www.st-colmcilles.net</a></p>
+<p>Phone: 02890 654157</p>
+<h4 class="b-sub">Email</h4>
+<p>stcolmcilles@</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-st-gerards" data-parish-name="St Gerards"><h2 class="ocr-parish-name">St Gerards</h2></header>
 <p>THE WORD Year B- 13 Deo</p>
@@ -9415,7 +9385,7 @@ commitment to life that is absolute. Since 1990, the</p>
     <section class="parish-section">
       <h2 class="section-heading">DOWN &amp; CONNOR parishes: newsletter links</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghagallon and ballinderry"><a class="parish-link" href="../../parishes/down_and_connor/aghagallonandballinderryparish.html" target="_blank" rel="noopener noreferrer">Aghagallon and Ballinderry</a></li><li class="parish-item" data-name="ahoghill"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=22" target="_blank" rel="noopener noreferrer">Ahoghill</a></li><li class="parish-item" data-name="antrim"><a class="parish-link" href="../../parishes/down_and_connor/antrimparish.html" target="_blank" rel="noopener noreferrer">Antrim</a></li><li class="parish-item" data-name="ardkeen"><a class="parish-link" href="../../parishes/down_and_connor/parishofardkeen.html" target="_blank" rel="noopener noreferrer">Ardkeen</a></li><li class="parish-item" data-name="ballycastle (armoy &amp; ballintoy)"><a class="parish-link" href="../../parishes/down_and_connor/ballycastleparish.html" target="_blank" rel="noopener noreferrer">Ballycastle (Armoy &amp; Ballintoy)</a></li><li class="parish-item" data-name="ballyclare and ballygowan"><a class="parish-link" href="../../parishes/down_and_connor/ballyclareballygowan.html" target="_blank" rel="noopener noreferrer">Ballyclare and Ballygowan</a></li><li class="parish-item" data-name="ballygalget"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=43" target="_blank" rel="noopener noreferrer">Ballygalget</a></li><li class="parish-item" data-name="ballymena"><a class="parish-link" href="../../parishes/down_and_connor/ballymenaparish.html" target="_blank" rel="noopener noreferrer">Ballymena</a></li><li class="parish-item" data-name="ballymoney"><a class="parish-link" href="../../parishes/down_and_connor/ballymoneyparish.html" target="_blank" rel="noopener noreferrer">Ballymoney</a></li><li class="parish-item" data-name="bangor"><a class="parish-link" href="../../parishes/down_and_connor/bangorparish.html" target="_blank" rel="noopener noreferrer">Bangor</a></li><li class="parish-item" data-name="blaris (lisburn)"><a class="parish-link" href="../../parishes/down_and_connor/parishoflisburn.html" target="_blank" rel="noopener noreferrer">Blaris (Lisburn)</a></li><li class="parish-item" data-name="bright"><a class="parish-link" href="../../parishes/down_and_connor/parishofbright.html" target="_blank" rel="noopener noreferrer">Bright</a></li><li class="parish-item" data-name="carnlough &amp; glenarm (tickmacreevan)"><a class="parish-link" href="../../parishes/down_and_connor/carnlough.html" target="_blank" rel="noopener noreferrer">Carnlough &amp; Glenarm (Tickmacreevan)</a></li><li class="parish-item" data-name="carrickfergus"><a class="parish-link" href="../../parishes/down_and_connor/carrickparish.html" target="_blank" rel="noopener noreferrer">Carrickfergus</a></li><li class="parish-item" data-name="carryduff and saintfield"><a class="parish-link" href="../../parishes/down_and_connor/carryduffsaintfield.html" target="_blank" rel="noopener noreferrer">Carryduff and Saintfield</a></li><li class="parish-item" data-name="castlewellan (kilmegan) and kilcoo"><a class="parish-link" href="https://kilmegankilcoo.org/newsletter/" target="_blank" rel="noopener noreferrer">Castlewellan (Kilmegan) and Kilcoo</a></li><li class="parish-item" data-name="cathedral (st peter&#x27;s)"><a class="parish-link" href="https://www.stpetersbelfast.ie/news-events" target="_blank" rel="noopener noreferrer">Cathedral (St Peter&#x27;s)</a></li><li class="parish-item" data-name="christ the redeemer"><a class="parish-link" href="https://www.christtheredeemer.co.uk/parish-bulletin" target="_blank" rel="noopener noreferrer">Christ the Redeemer</a></li><li class="parish-item" data-name="coleraine"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=51" target="_blank" rel="noopener noreferrer">Coleraine</a></li><li class="parish-item" data-name="corpus christi belfast"><a class="parish-link" href="https://www.corpuschristiparishbelfast.com/news" target="_blank" rel="noopener noreferrer">Corpus Christi Belfast</a></li><li class="parish-item" data-name="culfeightrin"><a class="parish-link" href="../../parishes/down_and_connor/culfeightrin.html" target="_blank" rel="noopener noreferrer">Culfeightrin</a></li><li class="parish-item" data-name="cushendall (layde)"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=54" target="_blank" rel="noopener noreferrer">Cushendall (Layde)</a></li><li class="parish-item" data-name="cushendun"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=55" target="_blank" rel="noopener noreferrer">Cushendun</a></li><li class="parish-item" data-name="derriaghy"><a class="parish-link" href="https://derriaghycatholicparish.com/?page_id=262" target="_blank" rel="noopener noreferrer">Derriaghy</a></li><li class="parish-item" data-name="drumaroad &amp; clanvaraghen"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=57" target="_blank" rel="noopener noreferrer">Drumaroad &amp; Clanvaraghen</a></li><li class="parish-item" data-name="drumbo and carryduff"><a class="parish-link" href="https://www.drumbocarryduff.ie/#sbp-bulletin" target="_blank" rel="noopener noreferrer">Drumbo and Carryduff</a></li><li class="parish-item" data-name="dundrum and tyrella"><a class="parish-link" href="https://mcn.live/Camera/dundrum-and-tyrella-parish-dundrum" target="_blank" rel="noopener noreferrer">Dundrum and Tyrella</a></li><li class="parish-item" data-name="duneane (moneyglass and toome)"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=59" target="_blank" rel="noopener noreferrer">Duneane (Moneyglass and Toome)</a></li><li class="parish-item" data-name="dunloy and cloughmills"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=60" target="_blank" rel="noopener noreferrer">Dunloy and Cloughmills</a></li><li class="parish-item" data-name="dunsford and ardglass"><a class="parish-link" href="../../parishes/down_and_connor/dunsfordandardglassparish.html" target="_blank" rel="noopener noreferrer">Dunsford and Ardglass</a></li><li class="parish-item" data-name="glenariffe"><a class="parish-link" href="https://glenariffeparish.org/whats-on" target="_blank" rel="noopener noreferrer">Glenariffe</a></li><li class="parish-item" data-name="glenavy and killead"><a class="parish-link" href="../../parishes/down_and_connor/glenavyandkilleadparish.html" target="_blank" rel="noopener noreferrer">Glenavy and Killead</a></li><li class="parish-item" data-name="glenravel (skerry) &amp; the braid"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=65" target="_blank" rel="noopener noreferrer">Glenravel (Skerry) &amp; The Braid</a></li><li class="parish-item" data-name="hannahstown"><a class="parish-link" href="https://www.parishofhannahstown.com/weekly-bulletins" target="_blank" rel="noopener noreferrer">Hannahstown</a></li><li class="parish-item" data-name="holy cross belfast"><a class="parish-link" href="../../parishes/down_and_connor/holycrossparishbelfast.html" target="_blank" rel="noopener noreferrer">Holy Cross Belfast</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="../../parishes/down_and_connor/holy-familyparish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="holy rosary belfast"><a class="parish-link" href="../../parishes/down_and_connor/holyrosaryparishbelfast.html" target="_blank" rel="noopener noreferrer">Holy Rosary Belfast</a></li><li class="parish-item" data-name="holy trinity belfast"><a class="parish-link" href="https://holytrinityparishbelfast.com/newsletters/" target="_blank" rel="noopener noreferrer">Holy Trinity Belfast</a></li><li class="parish-item" data-name="kilmore and killyleagh"><a class="parish-link" href="../../parishes/down_and_connor/kilmoreandkillyleagh.html" target="_blank" rel="noopener noreferrer">Kilmore and Killyleagh</a></li><li class="parish-item" data-name="larne"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=71" target="_blank" rel="noopener noreferrer">Larne</a></li><li class="parish-item" data-name="lisburn"><a class="parish-link" href="../../parishes/down_and_connor/parishoflisburn.html" target="_blank" rel="noopener noreferrer">Lisburn</a></li><li class="parish-item" data-name="loughinisland"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=74" target="_blank" rel="noopener noreferrer">Loughinisland</a></li><li class="parish-item" data-name="loughshore"><a class="parish-link" href="../../parishes/down_and_connor/loughshoreparishes.html" target="_blank" rel="noopener noreferrer">Loughshore</a></li><li class="parish-item" data-name="lower mourne (glassdrumman &amp; ballymartin)"><a class="parish-link" href="https://www.lowermourneparish.com/information/weekly-bulletins" target="_blank" rel="noopener noreferrer">Lower Mourne (Glassdrumman &amp; Ballymartin)</a></li><li class="parish-item" data-name="maghera"><a class="parish-link" href="../../parishes/down_and_connor/parishofmaghera.html" target="_blank" rel="noopener noreferrer">Maghera</a></li><li class="parish-item" data-name="newtownards and comber"><a class="parish-link" href="../../parishes/down_and_connor/newtownardsandcomber.html" target="_blank" rel="noopener noreferrer">Newtownards and Comber</a></li><li class="parish-item" data-name="our lady queen of peace"><a class="parish-link" href="../../parishes/down_and_connor/ourladyqueenofpeacekilwee.html" target="_blank" rel="noopener noreferrer">Our Lady Queen of Peace</a></li><li class="parish-item" data-name="port glenone (st mary&#x27;s portglenone)"><a class="parish-link" href="https://stmarysportglenone.org/?page_id=40" target="_blank" rel="noopener noreferrer">Port Glenone (St Mary&#x27;s Portglenone)</a></li><li class="parish-item" data-name="portaferry"><a class="parish-link" href="../../parishes/down_and_connor/portaferryparish.html" target="_blank" rel="noopener noreferrer">Portaferry</a></li><li class="parish-item" data-name="portstewart (portrush &amp; bushmills)"><a class="parish-link" href="../../parishes/down_and_connor/portstewartparish.html" target="_blank" rel="noopener noreferrer">Portstewart (Portrush &amp; Bushmills)</a></li><li class="parish-item" data-name="rasharkin"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=83" target="_blank" rel="noopener noreferrer">Rasharkin</a></li><li class="parish-item" data-name="sacred heart belfast"><a class="parish-link" href="https://www.sacredheartparishbelfast.com/Parish-Bulletins/" target="_blank" rel="noopener noreferrer">Sacred Heart Belfast</a></li><li class="parish-item" data-name="saint annes"><a class="parish-link" href="../../parishes/down_and_connor/saintannesparish.html" target="_blank" rel="noopener noreferrer">Saint Annes</a></li><li class="parish-item" data-name="saint anthony"><a class="parish-link" href="https://saintanthonys.uk/parish-bulletin/" target="_blank" rel="noopener noreferrer">Saint Anthony</a></li><li class="parish-item" data-name="saint malachy&#x27;s"><a class="parish-link" href="../../parishes/down_and_connor/saintmalachysparish.html" target="_blank" rel="noopener noreferrer">Saint Malachy&#x27;s</a></li><li class="parish-item" data-name="saintfield and carrickmannon"><a class="parish-link" href="https://www.carryduffsaintfield.co.uk/app/uploads/2026/12/2026-No-50-13th-December-2026-.pdf" target="_blank" rel="noopener noreferrer">Saintfield and Carrickmannon</a></li><li class="parish-item" data-name="saul and ballee (strangford &amp; kilclief)"><a class="parish-link" href="../../parishes/down_and_connor/saulandballeeparish.html" target="_blank" rel="noopener noreferrer">Saul and Ballee (Strangford &amp; Kilclief)</a></li><li class="parish-item" data-name="st bernadettes"><a class="parish-link" href="../../parishes/down_and_connor/stbernadettesparish.html" target="_blank" rel="noopener noreferrer">St Bernadettes</a></li><li class="parish-item" data-name="st brigids belfast"><a class="parish-link" href="../../parishes/down_and_connor/stbrigidsparishbelfast.html" target="_blank" rel="noopener noreferrer">St Brigids Belfast</a></li><li class="parish-item" data-name="st colmcille&#x27;s holywood"><a class="parish-link" href="../../parishes/down_and_connor/stcolmcillesholywood.html" target="_blank" rel="noopener noreferrer">St Colmcille&#x27;s Holywood</a></li><li class="parish-item" data-name="st colmcilles"><a class="parish-link" href="https://st-colmcilles.net/weekly-bulletins/past-weeks-bulletins/" target="_blank" rel="noopener noreferrer">St Colmcilles</a></li><li class="parish-item" data-name="st gerards"><a class="parish-link" href="../../parishes/down_and_connor/stgerardsparish.html" target="_blank" rel="noopener noreferrer">St Gerards</a></li><li class="parish-item" data-name="st john&#x27;s (falls road)"><a class="parish-link" href="../../parishes/down_and_connor/stjohnsfallsroad.html" target="_blank" rel="noopener noreferrer">St John&#x27;s (Falls Road)</a></li><li class="parish-item" data-name="st luke&#x27;s belfast"><a class="parish-link" href="https://www.stlukesparishbelfast.com/news" target="_blank" rel="noopener noreferrer">St Luke&#x27;s Belfast</a></li><li class="parish-item" data-name="st macnissi randalstown"><a class="parish-link" href="../../parishes/down_and_connor/stmacnissirandalstown.html" target="_blank" rel="noopener noreferrer">St MacNissi Randalstown</a></li><li class="parish-item" data-name="st mary&#x27;s belfast"><a class="parish-link" href="https://www.stmarysbelfast.org/news" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Belfast</a></li><li class="parish-item" data-name="st mary&#x27;s on the hill"><a class="parish-link" href="../../parishes/down_and_connor/stmarysonthehill.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s on the Hill</a></li><li class="parish-item" data-name="st matthew&#x27;s"><a class="parish-link" href="https://www.stmatthewsparish.com/news" target="_blank" rel="noopener noreferrer">St Matthew&#x27;s</a></li><li class="parish-item" data-name="st michael the archangel"><a class="parish-link" href="../../parishes/down_and_connor/saintmichaelthearchangel.html" target="_blank" rel="noopener noreferrer">St Michael the Archangel</a></li><li class="parish-item" data-name="st oliver plunkett"><a class="parish-link" href="../../parishes/down_and_connor/stoliverplunkettparish.html" target="_blank" rel="noopener noreferrer">St Oliver Plunkett</a></li><li class="parish-item" data-name="st patrick&#x27;s downpatrick"><a class="parish-link" href="../../parishes/down_and_connor/stpatricksdownpatrick.html" target="_blank" rel="noopener noreferrer">St Patrick&#x27;s Downpatrick</a></li><li class="parish-item" data-name="st patrick&#x27;s loughguile"><a class="parish-link" href="../../parishes/down_and_connor/st-patricks-loughguile.html" target="_blank" rel="noopener noreferrer">St Patrick&#x27;s Loughguile</a></li><li class="parish-item" data-name="st patricks belfast"><a class="parish-link" href="https://www.stpatricksbelfast.org/category/weekly-bulletins/" target="_blank" rel="noopener noreferrer">St Patricks Belfast</a></li><li class="parish-item" data-name="st teresas"><a class="parish-link" href="../../parishes/down_and_connor/stteresasparish.html" target="_blank" rel="noopener noreferrer">St Teresas</a></li><li class="parish-item" data-name="st vincent de paul belfast"><a class="parish-link" href="https://www.stvincentdepaulparishbelfast.com/news" target="_blank" rel="noopener noreferrer">St Vincent de Paul Belfast</a></li><li class="parish-item" data-name="st. luke&#x27;s twinbrook"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=26" target="_blank" rel="noopener noreferrer">St. Luke&#x27;s Twinbrook</a></li><li class="parish-item" data-name="st. paul&#x27;s"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=34" target="_blank" rel="noopener noreferrer">St. Paul&#x27;s</a></li><li class="parish-item" data-name="upper mourne (kilkeel)"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=96" target="_blank" rel="noopener noreferrer">Upper Mourne (Kilkeel)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghagallon and ballinderry"><a class="parish-link" href="../../parishes/down_and_connor/aghagallonandballinderryparish.html" target="_blank" rel="noopener noreferrer">Aghagallon and Ballinderry</a></li><li class="parish-item" data-name="ahoghill"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=22" target="_blank" rel="noopener noreferrer">Ahoghill</a></li><li class="parish-item" data-name="antrim"><a class="parish-link" href="../../parishes/down_and_connor/antrimparish.html" target="_blank" rel="noopener noreferrer">Antrim</a></li><li class="parish-item" data-name="ardkeen"><a class="parish-link" href="../../parishes/down_and_connor/parishofardkeen.html" target="_blank" rel="noopener noreferrer">Ardkeen</a></li><li class="parish-item" data-name="ballycastle (armoy &amp; ballintoy)"><a class="parish-link" href="../../parishes/down_and_connor/ballycastleparish.html" target="_blank" rel="noopener noreferrer">Ballycastle (Armoy &amp; Ballintoy)</a></li><li class="parish-item" data-name="ballyclare and ballygowan"><a class="parish-link" href="../../parishes/down_and_connor/ballyclareballygowan.html" target="_blank" rel="noopener noreferrer">Ballyclare and Ballygowan</a></li><li class="parish-item" data-name="ballygalget"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=43" target="_blank" rel="noopener noreferrer">Ballygalget</a></li><li class="parish-item" data-name="ballymena"><a class="parish-link" href="../../parishes/down_and_connor/ballymenaparish.html" target="_blank" rel="noopener noreferrer">Ballymena</a></li><li class="parish-item" data-name="ballymoney"><a class="parish-link" href="../../parishes/down_and_connor/ballymoneyparish.html" target="_blank" rel="noopener noreferrer">Ballymoney</a></li><li class="parish-item" data-name="bangor"><a class="parish-link" href="../../parishes/down_and_connor/bangorparish.html" target="_blank" rel="noopener noreferrer">Bangor</a></li><li class="parish-item" data-name="blaris (lisburn)"><a class="parish-link" href="../../parishes/down_and_connor/parishoflisburn.html" target="_blank" rel="noopener noreferrer">Blaris (Lisburn)</a></li><li class="parish-item" data-name="bright"><a class="parish-link" href="../../parishes/down_and_connor/parishofbright.html" target="_blank" rel="noopener noreferrer">Bright</a></li><li class="parish-item" data-name="carnlough &amp; glenarm (tickmacreevan)"><a class="parish-link" href="../../parishes/down_and_connor/carnlough.html" target="_blank" rel="noopener noreferrer">Carnlough &amp; Glenarm (Tickmacreevan)</a></li><li class="parish-item" data-name="carrickfergus"><a class="parish-link" href="../../parishes/down_and_connor/carrickparish.html" target="_blank" rel="noopener noreferrer">Carrickfergus</a></li><li class="parish-item" data-name="carryduff and saintfield"><a class="parish-link" href="../../parishes/down_and_connor/carryduffsaintfield.html" target="_blank" rel="noopener noreferrer">Carryduff and Saintfield</a></li><li class="parish-item" data-name="castlewellan (kilmegan) and kilcoo"><a class="parish-link" href="https://kilmegankilcoo.org/newsletter/" target="_blank" rel="noopener noreferrer">Castlewellan (Kilmegan) and Kilcoo</a></li><li class="parish-item" data-name="cathedral (st peter&#x27;s)"><a class="parish-link" href="https://www.stpetersbelfast.ie/news-events" target="_blank" rel="noopener noreferrer">Cathedral (St Peter&#x27;s)</a></li><li class="parish-item" data-name="christ the redeemer"><a class="parish-link" href="https://www.christtheredeemer.co.uk/parish-bulletin" target="_blank" rel="noopener noreferrer">Christ the Redeemer</a></li><li class="parish-item" data-name="coleraine"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=51" target="_blank" rel="noopener noreferrer">Coleraine</a></li><li class="parish-item" data-name="corpus christi belfast"><a class="parish-link" href="https://www.corpuschristiparishbelfast.com/news" target="_blank" rel="noopener noreferrer">Corpus Christi Belfast</a></li><li class="parish-item" data-name="culfeightrin"><a class="parish-link" href="../../parishes/down_and_connor/culfeightrin.html" target="_blank" rel="noopener noreferrer">Culfeightrin</a></li><li class="parish-item" data-name="cushendall (layde)"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=54" target="_blank" rel="noopener noreferrer">Cushendall (Layde)</a></li><li class="parish-item" data-name="cushendun"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=55" target="_blank" rel="noopener noreferrer">Cushendun</a></li><li class="parish-item" data-name="derriaghy"><a class="parish-link" href="https://derriaghycatholicparish.com/?page_id=262" target="_blank" rel="noopener noreferrer">Derriaghy</a></li><li class="parish-item" data-name="drumaroad &amp; clanvaraghen"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=57" target="_blank" rel="noopener noreferrer">Drumaroad &amp; Clanvaraghen</a></li><li class="parish-item" data-name="drumbo and carryduff"><a class="parish-link" href="https://www.drumbocarryduff.ie/#sbp-bulletin" target="_blank" rel="noopener noreferrer">Drumbo and Carryduff</a></li><li class="parish-item" data-name="dundrum and tyrella"><a class="parish-link" href="https://mcn.live/Camera/dundrum-and-tyrella-parish-dundrum" target="_blank" rel="noopener noreferrer">Dundrum and Tyrella</a></li><li class="parish-item" data-name="duneane (moneyglass and toome)"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=59" target="_blank" rel="noopener noreferrer">Duneane (Moneyglass and Toome)</a></li><li class="parish-item" data-name="dunloy and cloughmills"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=60" target="_blank" rel="noopener noreferrer">Dunloy and Cloughmills</a></li><li class="parish-item" data-name="dunsford and ardglass"><a class="parish-link" href="../../parishes/down_and_connor/dunsfordandardglassparish.html" target="_blank" rel="noopener noreferrer">Dunsford and Ardglass</a></li><li class="parish-item" data-name="glenariffe"><a class="parish-link" href="https://glenariffeparish.org/whats-on" target="_blank" rel="noopener noreferrer">Glenariffe</a></li><li class="parish-item" data-name="glenavy and killead"><a class="parish-link" href="../../parishes/down_and_connor/glenavyandkilleadparish.html" target="_blank" rel="noopener noreferrer">Glenavy and Killead</a></li><li class="parish-item" data-name="glenravel (skerry) &amp; the braid"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=65" target="_blank" rel="noopener noreferrer">Glenravel (Skerry) &amp; The Braid</a></li><li class="parish-item" data-name="hannahstown"><a class="parish-link" href="https://www.parishofhannahstown.com/weekly-bulletins" target="_blank" rel="noopener noreferrer">Hannahstown</a></li><li class="parish-item" data-name="holy cross belfast"><a class="parish-link" href="../../parishes/down_and_connor/holycrossparishbelfast.html" target="_blank" rel="noopener noreferrer">Holy Cross Belfast</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="../../parishes/down_and_connor/holy-familyparish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="holy rosary belfast"><a class="parish-link" href="../../parishes/down_and_connor/holyrosaryparishbelfast.html" target="_blank" rel="noopener noreferrer">Holy Rosary Belfast</a></li><li class="parish-item" data-name="holy trinity belfast"><a class="parish-link" href="https://holytrinityparishbelfast.com/newsletters/" target="_blank" rel="noopener noreferrer">Holy Trinity Belfast</a></li><li class="parish-item" data-name="kilmore and killyleagh"><a class="parish-link" href="../../parishes/down_and_connor/kilmoreandkillyleagh.html" target="_blank" rel="noopener noreferrer">Kilmore and Killyleagh</a></li><li class="parish-item" data-name="larne"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=71" target="_blank" rel="noopener noreferrer">Larne</a></li><li class="parish-item" data-name="lisburn"><a class="parish-link" href="../../parishes/down_and_connor/parishoflisburn.html" target="_blank" rel="noopener noreferrer">Lisburn</a></li><li class="parish-item" data-name="loughinisland"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=74" target="_blank" rel="noopener noreferrer">Loughinisland</a></li><li class="parish-item" data-name="loughshore"><a class="parish-link" href="../../parishes/down_and_connor/loughshoreparishes.html" target="_blank" rel="noopener noreferrer">Loughshore</a></li><li class="parish-item" data-name="lower mourne (glassdrumman &amp; ballymartin)"><a class="parish-link" href="https://www.lowermourneparish.com/information/weekly-bulletins" target="_blank" rel="noopener noreferrer">Lower Mourne (Glassdrumman &amp; Ballymartin)</a></li><li class="parish-item" data-name="maghera"><a class="parish-link" href="../../parishes/down_and_connor/parishofmaghera.html" target="_blank" rel="noopener noreferrer">Maghera</a></li><li class="parish-item" data-name="newtownards and comber"><a class="parish-link" href="../../parishes/down_and_connor/newtownardsandcomber.html" target="_blank" rel="noopener noreferrer">Newtownards and Comber</a></li><li class="parish-item" data-name="our lady queen of peace"><a class="parish-link" href="../../parishes/down_and_connor/ourladyqueenofpeacekilwee.html" target="_blank" rel="noopener noreferrer">Our Lady Queen of Peace</a></li><li class="parish-item" data-name="port glenone (st mary&#x27;s portglenone)"><a class="parish-link" href="https://stmarysportglenone.org/?page_id=40" target="_blank" rel="noopener noreferrer">Port Glenone (St Mary&#x27;s Portglenone)</a></li><li class="parish-item" data-name="portaferry"><a class="parish-link" href="../../parishes/down_and_connor/portaferryparish.html" target="_blank" rel="noopener noreferrer">Portaferry</a></li><li class="parish-item" data-name="portstewart (portrush &amp; bushmills)"><a class="parish-link" href="../../parishes/down_and_connor/portstewartparish.html" target="_blank" rel="noopener noreferrer">Portstewart (Portrush &amp; Bushmills)</a></li><li class="parish-item" data-name="rasharkin"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=83" target="_blank" rel="noopener noreferrer">Rasharkin</a></li><li class="parish-item" data-name="sacred heart belfast"><a class="parish-link" href="https://www.sacredheartparishbelfast.com/Parish-Bulletins/" target="_blank" rel="noopener noreferrer">Sacred Heart Belfast</a></li><li class="parish-item" data-name="saint annes"><a class="parish-link" href="../../parishes/down_and_connor/saintannesparish.html" target="_blank" rel="noopener noreferrer">Saint Annes</a></li><li class="parish-item" data-name="saint anthony"><a class="parish-link" href="https://saintanthonys.uk/parish-bulletin/" target="_blank" rel="noopener noreferrer">Saint Anthony</a></li><li class="parish-item" data-name="saint malachy&#x27;s"><a class="parish-link" href="../../parishes/down_and_connor/saintmalachysparish.html" target="_blank" rel="noopener noreferrer">Saint Malachy&#x27;s</a></li><li class="parish-item" data-name="saintfield and carrickmannon"><a class="parish-link" href="https://www.carryduffsaintfield.co.uk/app/uploads/2026/12/2026-No-50-13th-December-2026-.pdf" target="_blank" rel="noopener noreferrer">Saintfield and Carrickmannon</a></li><li class="parish-item" data-name="saul and ballee (strangford &amp; kilclief)"><a class="parish-link" href="../../parishes/down_and_connor/saulandballeeparish.html" target="_blank" rel="noopener noreferrer">Saul and Ballee (Strangford &amp; Kilclief)</a></li><li class="parish-item" data-name="st bernadettes"><a class="parish-link" href="../../parishes/down_and_connor/stbernadettesparish.html" target="_blank" rel="noopener noreferrer">St Bernadettes</a></li><li class="parish-item" data-name="st brigids belfast"><a class="parish-link" href="../../parishes/down_and_connor/stbrigidsparishbelfast.html" target="_blank" rel="noopener noreferrer">St Brigids Belfast</a></li><li class="parish-item" data-name="st colmcille&#x27;s holywood"><a class="parish-link" href="../../parishes/down_and_connor/stcolmcillesholywood.html" target="_blank" rel="noopener noreferrer">St Colmcille&#x27;s Holywood</a></li><li class="parish-item" data-name="st colmcilles"><a class="parish-link" href="../../parishes/down_and_connor/st-colmcilles.html" target="_blank" rel="noopener noreferrer">St Colmcilles</a></li><li class="parish-item" data-name="st gerards"><a class="parish-link" href="../../parishes/down_and_connor/stgerardsparish.html" target="_blank" rel="noopener noreferrer">St Gerards</a></li><li class="parish-item" data-name="st john&#x27;s (falls road)"><a class="parish-link" href="../../parishes/down_and_connor/stjohnsfallsroad.html" target="_blank" rel="noopener noreferrer">St John&#x27;s (Falls Road)</a></li><li class="parish-item" data-name="st luke&#x27;s belfast"><a class="parish-link" href="https://www.stlukesparishbelfast.com/news" target="_blank" rel="noopener noreferrer">St Luke&#x27;s Belfast</a></li><li class="parish-item" data-name="st macnissi randalstown"><a class="parish-link" href="../../parishes/down_and_connor/stmacnissirandalstown.html" target="_blank" rel="noopener noreferrer">St MacNissi Randalstown</a></li><li class="parish-item" data-name="st mary&#x27;s belfast"><a class="parish-link" href="https://www.stmarysbelfast.org/news" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Belfast</a></li><li class="parish-item" data-name="st mary&#x27;s on the hill"><a class="parish-link" href="../../parishes/down_and_connor/stmarysonthehill.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s on the Hill</a></li><li class="parish-item" data-name="st matthew&#x27;s"><a class="parish-link" href="https://www.stmatthewsparish.com/news" target="_blank" rel="noopener noreferrer">St Matthew&#x27;s</a></li><li class="parish-item" data-name="st michael the archangel"><a class="parish-link" href="../../parishes/down_and_connor/saintmichaelthearchangel.html" target="_blank" rel="noopener noreferrer">St Michael the Archangel</a></li><li class="parish-item" data-name="st oliver plunkett"><a class="parish-link" href="../../parishes/down_and_connor/stoliverplunkettparish.html" target="_blank" rel="noopener noreferrer">St Oliver Plunkett</a></li><li class="parish-item" data-name="st patrick&#x27;s downpatrick"><a class="parish-link" href="../../parishes/down_and_connor/stpatricksdownpatrick.html" target="_blank" rel="noopener noreferrer">St Patrick&#x27;s Downpatrick</a></li><li class="parish-item" data-name="st patrick&#x27;s loughguile"><a class="parish-link" href="../../parishes/down_and_connor/st-patricks-loughguile.html" target="_blank" rel="noopener noreferrer">St Patrick&#x27;s Loughguile</a></li><li class="parish-item" data-name="st patricks belfast"><a class="parish-link" href="https://www.stpatricksbelfast.org/category/weekly-bulletins/" target="_blank" rel="noopener noreferrer">St Patricks Belfast</a></li><li class="parish-item" data-name="st teresas"><a class="parish-link" href="../../parishes/down_and_connor/stteresasparish.html" target="_blank" rel="noopener noreferrer">St Teresas</a></li><li class="parish-item" data-name="st vincent de paul belfast"><a class="parish-link" href="https://www.stvincentdepaulparishbelfast.com/news" target="_blank" rel="noopener noreferrer">St Vincent de Paul Belfast</a></li><li class="parish-item" data-name="st. luke&#x27;s twinbrook"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=26" target="_blank" rel="noopener noreferrer">St. Luke&#x27;s Twinbrook</a></li><li class="parish-item" data-name="st. paul&#x27;s"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=34" target="_blank" rel="noopener noreferrer">St. Paul&#x27;s</a></li><li class="parish-item" data-name="upper mourne (kilkeel)"><a class="parish-link" href="https://www.downandconnor.org/parish-details/?page=ddb_parish_details&amp;parishID=96" target="_blank" rel="noopener noreferrer">Upper Mourne (Kilkeel)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
@@ -9968,7 +9938,7 @@ commitment to life that is absolute. Since 1990, the</p>
     })();
     
   </script>
-  <script type="application/json" id="parish-page-index">{"Aghagallon and Ballinderry":1,"aghagallonandballinderryparish":1,"Antrim":2,"antrimparish":2,"Ardkeen":5,"parishofardkeen":5,"Ballycastle (Armoy &amp; Ballintoy)":6,"ballycastleparish":6,"Ballyclare and Ballygowan":8,"ballyclareballygowan":8,"Ballymena":10,"ballymenaparish":10,"Ballymoney":12,"ballymoneyparish":12,"Bangor":13,"bangorparish":13,"Bright":16,"parishofbright":16,"Carnlough &amp; Glenarm (Tickmacreevan)":17,"carnlough":17,"Carrickfergus":19,"carrickparish":19,"Carryduff and Saintfield":21,"carryduffsaintfield":21,"Culfeightrin":23,"culfeightrin":23,"Dunsford and Ardglass":25,"dunsfordandardglassparish":25,"Glenavy and Killead":27,"glenavyandkilleadparish":27,"Holy Cross Belfast":31,"holycrossparishbelfast":31,"Holy Family":33,"holy-familyparish":33,"Holy Rosary Belfast":34,"holyrosaryparishbelfast":34,"Kilmore and Killyleagh":35,"kilmoreandkillyleagh":35,"Blaris (Lisburn)":36,"parishoflisburn":36,"Loughshore":41,"loughshoreparishes":41,"Maghera":45,"parishofmaghera":45,"Newtownards and Comber":47,"newtownardsandcomber":47,"Our Lady Queen of Peace":49,"ourladyqueenofpeacekilwee":49,"Portaferry":50,"portaferryparish":50,"Portstewart (Portrush &amp; Bushmills)":54,"portstewartparish":54,"Saint Annes":55,"saintannesparish":55,"Saint Malachy's":57,"saintmalachysparish":57,"Saul and Ballee (Strangford &amp; Kilclief)":59,"saulandballeeparish":59,"St Agnes Belfast":63,"stagnesbelfast":63,"St Bernadettes":69,"stbernadettesparish":69,"St Brigids Belfast":70,"stbrigidsparishbelfast":70,"St Colmcille's Holywood":72,"stcolmcillesholywood":72,"St Gerards":77,"stgerardsparish":77,"St John's (Falls Road)":78,"stjohnsfallsroad":78,"St MacNissi Randalstown":79,"stmacnissirandalstown":79,"St Mary's on the Hill":81,"stmarysonthehill":81,"St Michael the Archangel":85,"saintmichaelthearchangel":85,"St Oliver Plunkett":89,"stoliverplunkettparish":89,"St Patrick's Downpatrick":93,"stpatricksdownpatrick":93,"St Patrick's Loughguile":94,"st-patricks-loughguile":94,"St Teresas":96,"stteresasparish":96}</script>
+  <script type="application/json" id="parish-page-index">{"Aghagallon and Ballinderry":1,"aghagallonandballinderryparish":1,"Antrim":2,"antrimparish":2,"Ardkeen":5,"parishofardkeen":5,"Ballycastle (Armoy &amp; Ballintoy)":6,"ballycastleparish":6,"Ballyclare and Ballygowan":8,"ballyclareballygowan":8,"Ballymena":10,"ballymenaparish":10,"Ballymoney":12,"ballymoneyparish":12,"Bangor":13,"bangorparish":13,"Bright":16,"parishofbright":16,"Carnlough &amp; Glenarm (Tickmacreevan)":17,"carnlough":17,"Carrickfergus":19,"carrickparish":19,"Carryduff and Saintfield":20,"carryduffsaintfield":20,"Culfeightrin":22,"culfeightrin":22,"Dunsford and Ardglass":24,"dunsfordandardglassparish":24,"Glenavy and Killead":26,"glenavyandkilleadparish":26,"Holy Cross Belfast":30,"holycrossparishbelfast":30,"Holy Family":32,"holy-familyparish":32,"Holy Rosary Belfast":33,"holyrosaryparishbelfast":33,"Kilmore and Killyleagh":34,"kilmoreandkillyleagh":34,"Blaris (Lisburn)":35,"parishoflisburn":35,"Loughshore":40,"loughshoreparishes":40,"Maghera":44,"parishofmaghera":44,"Newtownards and Comber":46,"newtownardsandcomber":46,"Our Lady Queen of Peace":48,"ourladyqueenofpeacekilwee":48,"Portaferry":49,"portaferryparish":49,"Portstewart (Portrush &amp; Bushmills)":53,"portstewartparish":53,"Saint Annes":54,"saintannesparish":54,"Saint Malachy's":56,"saintmalachysparish":56,"Saul and Ballee (Strangford &amp; Kilclief)":58,"saulandballeeparish":58,"St Agnes Belfast":62,"stagnesbelfast":62,"St Bernadettes":68,"stbernadettesparish":68,"St Brigids Belfast":69,"stbrigidsparishbelfast":69,"St Colmcille's Holywood":71,"stcolmcillesholywood":71,"St Colmcilles":76,"st-colmcilles":76,"St Gerards":80,"stgerardsparish":80,"St John's (Falls Road)":81,"stjohnsfallsroad":81,"St MacNissi Randalstown":82,"stmacnissirandalstown":82,"St Mary's on the Hill":84,"stmarysonthehill":84,"St Michael the Archangel":88,"saintmichaelthearchangel":88,"St Oliver Plunkett":92,"stoliverplunkettparish":92,"St Patrick's Downpatrick":96,"stpatricksdownpatrick":96,"St Patrick's Loughguile":97,"st-patricks-loughguile":97,"St Teresas":99,"stteresasparish":99}</script>
   <p class="hero-credit">St Peter&#x27;s Cathedral, Belfast — Photo: The National Churches Trust / Wikimedia Commons / CC BY 2.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
