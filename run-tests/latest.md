@@ -1,10 +1,10 @@
-# Run tests — run 49592409997
+# Run tests — run 49592872836
 
-- Title: STATUS.md: 15/12 evening checkpoint (notes only)
-- Event: pull_request · branch claude/status-1512-evening · commit 3a433298
-- Started: 2026-12-15T16:41:01Z · updated: 2026-12-15T16:46:03Z
+- Title: GAMEPLAN: track the sign-up requests
+- Event: pull_request · branch claude/requests-signups · commit af98edd5
+- Started: 2026-12-15T16:43:11Z · updated: 2026-12-15T16:47:51Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49592409997
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49592872836
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49592409997) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49592872836) for details.
