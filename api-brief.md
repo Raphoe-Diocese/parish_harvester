@@ -1,45 +1,30 @@
 ---
-title: The one gate, step 4 - fix the Opus review blockers and adopt Fable's points
-model: claude-sonnet-5-5
+title: Opus re-review of the gate fixes (step 4), after merging main
+model: claude-opus-5-5
 effort: high
-max_turns: 75
+max_turns: 60
 max_usd: 2.00
 tests: true
 ---
-Read AGENTS.md first. Never edit STATUS.md. Never weaken or delete a test. An independent Opus review of this branch (run 49523914743, 15/12/2026) approved with fixes, and a Fable second opinion added design points. Make these changes, smallest first, with a test for each. Your FINAL MESSAGE is the report; by turn 65, stop and write it.
+You are the independent reviewer of this branch (the one gate). You did not write it. Read-only: change no repo files; scratch work goes under api-data/ only. Read AGENTS.md first: never change a test just so an unproven change passes. By turn 50, stop and write your report.
 
-BLOCKERS
-B1. Donore Avenue (Dublin) is held wrongly. Its 13/12/2026 newsletter says "Collections for Sunday 6 December 2026" near the top, and old_issue_from_pages / text_date_before_harvest_week (harvester/bulletin_freshness.py, around line 2520) takes that as the issue date.
-  - Skip dates inside "collection(s) for/from/last Sunday ..." phrases.
-  - Never hold on date when the front page names the target Sunday's own title (13/12/2026 is "Third Sunday of Advent" / "Gaudete").
-  - Add Donore Avenue's real text (docs/parishes/dublin/donoreavenue-ocr.html) to tests/fixtures/gate_texts.json as a GOOD case.
-  - Fix gate.py's comment that says all 5 extra holds are wrong files.
-B2. An error inside the gate at deploy stops the whole deploy (`apply_gate` → `gate_verdicts` → `judge()` has no try/except).
-  - Catch errors per parish: print `::warning::` and publish that parish.
-  - Wrap apply_gate in apply() so the reviewed-incident holds still apply.
-  - Add a deploy-time test with the date reader forced to raise.
+Your previous review (run 49523914743, 15/12/2026) approved with fixes. A Sonnet run (49527517946) then made these changes, and main was merged in afterwards (main brought a Killina hold, commit 10f5c1f, and other merged work):
+- B1: Donore Avenue. `strip_collection_phrases` removes "collection(s) for/from/of/on/last ..." dates, and `front_names_target_sunday` stops a date hold when the front page names the target Sunday's title. The exception: a full printed date before the week wins (kept for Newtownforbes).
+- B2: per-parish try/except in `gate_verdicts` (warn and publish); `apply()` wraps `apply_gate` so the incident holds still apply.
+- S1: only rows with last_pdf_week == target_date are judged. `MAX_DEPLOY_HOLDS = 15` caps holds to positive non-date reasons, with `::error::`.
+- S2: an /uploads/YYYY/MM/ folder in the source URL ending more than 60 days before the target is "date outside week". A printed date with a year outside the week is proof however old; the 400-day cap is kept only for harvest-recorded dates.
+- S4: `refusal_for_candidate` uses `judge()`'s verdict.
+- F1: an undated incumbent no longer blocks a candidate that proves an in-week date.
+- F2: `HARVEST_HOLD_NO_INCUMBENT = False` (log-only at harvest, as gate_would_hold); never-replace still enforced.
+- F3: the refused file is copied to _rejected_by_guard when the hold rule is on.
+- F4: gold set (tests/fixtures/gate_gold.json): 40 CLEAN and 10 RULES_ONLY must-pass parishes, and 4 must-hold.
+- EXISTING TESTS EDITED: Ballyhale's never-replace test now expects `older_issue` instead of `no_issue_date`. The undated-policy tests use a new `undated_example` fixture instead of Ballyhale. Two harvest-hold tests set HARVEST_HOLD_NO_INCUMBENT = True. The deploy `_site` helper sets last_pdf_week.
+The writer reports: full suite 2,138 passed; the deploy dry run holds 10 (ballyhale, dromore, killeeshil, kilmoreandkillyleagh, mooncoin, nenagh, newtownforbes, staroftheseacatholic, sutton, thomastown), with Donore Avenue not held; the mixed-week simulation was cut from 278 to 4; zero Christmas entries lost.
 
-SHOULD FIX
-S1. Circuit breaker. With the status target week one week ahead of the files (as can happen mid-way through a Sunday diocese-by-diocese harvest), the gate held 270 of 473 parishes.
-  - Judge only rows whose last_pdf_week equals target_date (the test test_only_ok_parishes_for_the_target_week_are_judged claims this; make the code do it).
-  - Add a cap: if the gate would hold more than 15 parishes in one run, hold only the positive non-date reasons (not a newsletter, wrong parish, error page), raise `::error::` with the count, and publish the rest.
-  - Test both.
-S2. Old undated files such as Ballyhale's January 2025 issue pass under "publish".
-  - Add cheap positive evidence: an upload path date in the file's source URL (for example /wp-content/uploads/2025/01/) more than 60 days before the target Sunday is "date outside week".
-  - Fable also found that old_issue_from_pages ignores printed dates more than 400 days old (bulletin_freshness.py:2536, `(target - printed).days > 400`). Make a clearly printed date with a year, outside the week, positive evidence however old.
-  - Test with Ballyhale's real URL from parishes/parish_status.json and with an Antrim-style 2017 date.
-S4. Harvest time: refusal_for_candidate re-reads the date next to judge(). Use judge(...).printed_date for both, so there is one date decision.
-
-FABLE'S POINTS (adopted by the overseer)
-F1. Lock-in: an incumbent current-week file is protected from replacement only if it has itself proved an in-week date. An undated incumbent must not block a candidate that proves an in-week date.
-F2. For Sunday 20/12, make the harvest-time "held, no incumbent" rule LOG-ONLY behind one named constant (default log-only): record the reason in the report and parish_status, but don't hold. Keep the never-replace rule enforced. Deploy-time holds stay enforced: they are reversible by re-running the deploy.
-F3. The held refused file is copied to Bulletins/raw/_rejected_by_guard/ as the kept-current branch already does (_held_result discards it now).
-F4. Gold set. From the audit on branch api/audit (`git fetch --depth 1 origin api/audit`, then `git show origin/api/audit:audit/2026-12-15/final.csv`), build tests/fixtures/gate_gold.json: up to 40 "must pass" parishes from the CLEAN class and 10 from RULES_ONLY, plus the must-hold files (thomastown, mooncoin, killeeshil, newtownforbes). Store only keys and short page-1 text excerpts taken from docs/ (no PDFs). Add one test that runs judge() on every gold case: 0 false holds on must-pass, and every must-hold held.
-
-LEAVE FOR LATER (do not do now): moving the incident digests to a JSON file (S5), the Christmas overlap with PR #743 (S3), and the date reader's "12th/13th December" format.
-
-PROVE IT
-- Dry run of the deploy-time gate on docs/ for target week 2026-12-13 (default policy): the parishes held, each with its reason. Donore Avenue must NOT be held.
-- The mixed-week simulation (target 2026-12-20) must hold at most the cap, and only for positive non-date reasons.
-- The deploy chain (see deploy-pages.yml) on two temp copies of docs/: origin/main's scripts against this branch's. Characterise the differences, including the Christmas entries before and after (zero lost).
-- Run the full Python suite yourself. The workflow reruns it, plus the JS tests.
+CHECK, with file:line evidence and your own runs:
+1. Each fix above: FIXED, PARTLY or NOT, with a local test where you can.
+2. The edited tests: does each edit keep or strengthen what the test proved? Is any weakened just to pass?
+3. Re-run the deploy-time dry run on docs/ (now with main's newer data) and give your verdict on each held parish. Look hard for false holds among correct newsletters. Pay special attention to the uploads-folder rule: can a correct current newsletter sit in an old uploads folder (a reused file name, or a site that files by first upload), and how many of today's published files have an uploads path more than 60 days old?
+4. The merge with main: does withhold_misfiled_kerry.py still apply main's incidents (Killina 10f5c1f, Sutton and the others) and the gate, in the right order, with no double holds or lost Christmas times? Run `python -m pytest -q -p no:cacheprovider` yourself.
+5. Anything new that could stop the Sunday 20/12 harvest or deploy, or hold many parishes.
+Final message: the fix table, the test-edit verdicts, the held-parish verdicts, any new findings ranked blocker / should fix / nit, and approve, approve with fixes, or reject.
