@@ -80,6 +80,7 @@
   var typo = $("pp-signup-typo"), done = $("pp-signup-done"), note = $("pp-signup-done-note");
   var sending = false, lastEmail = "";
   if (!form || !input) return;
+  box.className += (box.className ? " " : "") + "pp-su-js";   // reveals the form (hidden by default for no-JS readers)
 
   // Seasonal line: only until Epiphany has passed (07/01/2027).
   if (Date.now() < Date.UTC(2027, 0, 7)) { var season = $("pp-signup-season"); if (season) season.hidden = false; }

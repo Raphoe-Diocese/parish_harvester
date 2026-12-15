@@ -124,3 +124,16 @@ def test_slide_in_rules_are_in_the_script():
 def test_signup_js_logic_passes_in_node():
     out = subprocess.run(["node", str(REPO / "tests" / "js" / "signup_box.mjs")], capture_output=True, text=True, timeout=60)
     assert out.returncode == 0, out.stderr
+
+
+def test_no_javascript_markup_is_safe(tmp_path):
+    """Without JS the form is hidden, cannot GET the email into the URL, and a noscript line points to /email/."""
+    page = _site(tmp_path)
+    box.run(tmp_path)
+    text = page.read_text(encoding="utf-8")
+    form = re.search(r"<form[^>]*>", text).group(0)
+    assert 'method="post"' in form and 'action="/email/"' in form
+    assert "<noscript>" in text and 'href="/email/"' in text.split("<noscript>")[1].split("</noscript>")[0]
+    assert "#pp-signup form#pp-signup-form{display:none}" in text            # hidden by default
+    assert "#pp-signup.pp-su-js form#pp-signup-form{display:flex}" in text   # revealed only by the script's class
+    assert "pp-su-js" in JS and text.count("<form") == 1

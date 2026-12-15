@@ -38,6 +38,8 @@ BOX = """<style>
 #pp-signup button.pp-su-link{{background:none;color:#166678;border:0;min-height:44px;text-decoration:underline;font-weight:600;padding:8px 12px}}
 #pp-signup button:focus-visible,#pp-signup input:focus-visible{{outline:3px solid #d9a441;outline-offset:2px}}
 #pp-signup .pp-su-btn{{animation:pp-pulse 1.6s ease-in-out 1s 3}}
+#pp-signup form#pp-signup-form{{display:none}}
+#pp-signup.pp-su-js form#pp-signup-form{{display:flex}}
 #pp-signup [hidden]{{display:none!important}}
 #pp-signup .pp-su-box{{max-width:520px;margin:10px auto 0;padding:12px;background:#fff;border:2px solid #166678;border-radius:8px}}
 #pp-signup .pp-su-note{{margin:8px 0 0;color:#5a6a68;font-size:.8rem}}
@@ -49,12 +51,13 @@ BOX = """<style>
   <p>One short email every Sunday evening with a link to all this week's parish newsletters. Unsubscribe with one tap at any time.</p>
   <p id="pp-signup-season" class="pp-su-two" hidden>Includes New Year and Epiphany Mass times.</p>
   <p class="pp-su-two">Two steps: after you sign up we will email you a link. Tap it to confirm, or you will not get the newsletter.</p>
-  <form id="pp-signup-form" novalidate>
+  <form id="pp-signup-form" method="post" action="/email/" novalidate>
     <label for="pp-signup-email" style="position:absolute;left:-9999px">Email address</label>
     <input id="pp-signup-email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Your email address">
     <input id="pp-signup-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <button type="submit" class="pp-su-btn">Sign up &rarr;</button>
   </form>
+  <noscript><p class="pp-su-two">To get the email, please turn on JavaScript, or sign up on our <a href="/email/">email page</a>.</p></noscript>
   <div id="pp-signup-typo" class="pp-su-box" role="alert" hidden>
     <p style="margin:0 0 8px">Did you mean <strong id="pp-signup-typo-addr"></strong>?</p>
     <button type="button" id="pp-signup-typo-yes"></button>

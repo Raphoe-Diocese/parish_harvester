@@ -22,7 +22,7 @@ readers (private)" in Frank's Drive, never in this repository.
   page the box also saves the parish: the confirm email names it, and the weekly
   email puts that parish's link first (the email is still one per diocese).
 - **One reminder** (every 15 minutes, in `readerMailJob`): a *pending* reader who
-  signed up on the website 24 hours to 7 days ago and was never reminded gets the
+  signed up on the website 24 hours to 14 days ago and was never reminded gets the
   confirm email once more ("Reminder: please confirm your … parish newsletters
   email"). It says it is the only reminder and that ignoring it sends nothing
   more. The **Reminded** column is stamped first, so it can never go twice;
@@ -67,6 +67,22 @@ right), but do all four.
 4. Check: on a parish page on parishpress.ie sign up with your own address. The
    email should be titled "Please confirm: <Parish> parish newsletters by email",
    and the new row should show the parish in **Parish**. Then delete that row.
+
+**What happens on the first run after pasting (read before step 1).** The
+reminder job runs every 15 minutes, so within about 15 minutes of pasting it
+sends **one reminder to every pending website sign-up from the last 14 days**
+who has not been reminded. Today that is about 5 rows, one of them the admin's
+own test address. Each gets it once only. If you would rather not send them,
+turn reminders off **before** pasting: Project Settings → Script properties →
+add `READER_REMINDERS` = `off`. Delete that property later to turn them on.
+
+**Google's re-authorisation prompt.** After you paste and save, the next time
+you run a function or deploy, Google may show "Authorization required" (the
+script now needs a permission it did not ask for before). Click **Review
+permissions** → choose the digitaladmin@ account → if it says "Google hasn't
+verified this app", click **Advanced** → **Go to (project name) (unsafe)** →
+**Allow**. It is your own script, so this is expected. Then deploy the new
+version as in step 2.
 
 Test without sending anything: `node uploader/apps_script/readers_selftest.js`
 (prints "Readers self-test: all passed").

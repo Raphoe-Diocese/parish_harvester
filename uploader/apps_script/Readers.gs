@@ -28,7 +28,7 @@ var UNSUB_MAILTO = 'bulletins+unsubscribe@parishpress.ie';
 var READER_HEADERS = ['Email', 'Diocese', 'Status', 'Token', 'Added', 'Confirmed', 'Unsubscribed', 'Source', 'Last sent',
   'Parish', 'Reminded', 'Parish page'];   // 16/12/2026: new columns are only ever added AFTER 'Last sent'
 var REMINDER_AFTER_HOURS = 24;     // one reminder to a pending website sign-up, at least this long after it
-var REMINDER_MAX_AGE_DAYS = 7;     // ...and never to an old pending row (nobody gets a surprise months later)
+var REMINDER_MAX_AGE_DAYS = 14;     // ...and never to an old pending row (nobody gets a surprise months later)
 var REMINDERS_PER_RUN = 40;
 var READER_DIOCESES = {  // every diocese page has a sign-up box (07/12/2026); generated from harvester/hero_slides.py
   "achonry": {"name": "Achonry", "page": "dioceses/achonry/", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/BallaghaderreenCathedral.jpg/1280px-BallaghaderreenCathedral.jpg", "place": "Cathedral of the Annunciation and St Nathy, Ballaghaderreen", "credit": "JohnArmagh / Wikimedia Commons / CC BY-SA 3.0"},
@@ -242,7 +242,7 @@ function readerSignup_(body) {
   return json_({ status: 'success', result: 'check_email' });
 }
 
-/** ONE reminder: pending website sign-ups, 24 hours to 7 days old, never reminded. Stamps first, so never twice. */
+/** ONE reminder: pending website sign-ups, 24 hours to 14 days old, never reminded. Stamps first, so never twice. */
 function sendReminders_(book) {
   if (PropertiesService.getScriptProperties().getProperty('READER_REMINDERS') === 'off') return;
   var now = Date.now(), sent = 0;
@@ -261,7 +261,7 @@ function sendReminders_(book) {
   if (sent) log_('reminder', '', sent + ' sent');
 }
 
-/** True only for: status pending, source "website sign-up", never reminded, added 24 hours to 7 days ago. */
+/** True only for: status pending, source "website sign-up", never reminded, added 24 hours to 14 days ago. */
 function reminderDue_(r, nowMs) {
   if (r.status !== 'pending' || r.source !== 'website sign-up' || r.reminded) return false;
   var added = parseAdded_(r.added);
@@ -409,7 +409,7 @@ function confirmEmail_(reader, reminder) {
   var what = reader.parish || L.dioceseName;            // "Annagry" or "Raphoe"
   var ask = 'Please confirm that you would like a weekly email with the parish newsletters from the Diocese of ' + L.dioceseName +
     (reader.parish ? ', with ' + reader.parish + ' first' : '') + '.';
-  var lead = reminder ? 'A few days ago you asked for this email, but we have not had your confirmation yet. This is the only reminder we will send.' : '';
+  var lead = reminder ? 'Recently you asked for this email, but we have not had your confirmation yet. This is the only reminder we will send.' : '';
   var ignore = 'If you did not ask for this, or you ignore this email, nothing more will be sent.';
   return {
     transactional: true,
