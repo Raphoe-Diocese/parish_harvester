@@ -5,9 +5,10 @@ effort: high
 max_turns: 70
 max_usd: 2.00
 sparse: harvester scripts tests parishes
-pip: pymupdf requests
 ---
 Frank wants a forensic look at the live site, https://www.parishpress.ie. Readers in every diocese must get the right newsletter for their parish, for this week, with no missing pages. This run is READ-ONLY on the site: you only fetch pages and files. Do not change any repo code outside audit/.
+
+First run `pip install -q pymupdf requests` (they are not preinstalled).
 
 Reuse what exists rather than writing new logic. Read only the parts you need:
 - scripts/site_scoreboard.py: it already crawls the live site (its Fetcher, parse_diocese and measure functions know the page structure, the "this week" and holding states, the PDFs and the mega PDF page indexes).
