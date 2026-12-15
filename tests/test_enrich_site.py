@@ -393,3 +393,15 @@ def test_split_dates_do_not_give_a_carol_heading_the_next_mass_date():
               "<p>School Carol Service</p><p>12th Dec</p><p>Saturday</p><p>Vigil Mass</p>")
     assert mod.event_items(source, date(2026, 12, 7)) == [
         (date(2026, 12, 9), "Christmas Hooley on 9th December at 8pm.")]
+
+
+def test_pdf_viewer_title_differs_from_parish_page_title(tmp_path):
+    """Site fix 7: a parish page and its -pdf viewer never share one title."""
+    site, status = _site(tmp_path)
+    folder = site / "parishes" / "achonry"
+    (folder / "ballyroan-pdf.html").write_text("<html><head><title>Ballyroan PDF</title></head><body></body></html>")
+    mod.improve_pages(site, status)
+    main = (folder / "ballyroan.html").read_text()
+    pdf = (folder / "ballyroan-pdf.html").read_text()
+    assert "<title>Ballyroan Parish Newsletter – 29/11/2026 | Achonry | Parish Press</title>" in main
+    assert "<title>Ballyroan Parish Newsletter (PDF) – 29/11/2026 | Achonry | Parish Press</title>" in pdf

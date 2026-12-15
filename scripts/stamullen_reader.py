@@ -55,6 +55,8 @@ def reader_page() -> str:
 def reader_alias() -> str:
     return (
         '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<link rel="icon" href="/favicon.ico" sizes="any">'
         '<title>Stamullen &amp; Julianstown newsletter</title>'
         '<meta http-equiv="refresh" content="0; url=stamullen.html">'
         '<p><a href="stamullen.html">Open the parish newsletter source</a>.</p></html>\n'
