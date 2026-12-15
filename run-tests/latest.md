@@ -1,10 +1,10 @@
-# Run tests — run 49523879580
+# Run tests — run 49524963973
 
-- Title: Count button clicks reliably and report them in the weekly stats
-- Event: pull_request · branch claude/stats-events · commit f5396785
-- Started: 2026-12-15T10:56:20Z · updated: 2026-12-15T11:00:14Z
+- Title: API worker: run agents on the API credit, not Frank's plan
+- Event: pull_request · branch claude/api-worker · commit 55ed0f0e
+- Started: 2026-12-15T11:02:25Z · updated: 2026-12-15T11:06:53Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49523879580
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49524963973
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49523879580) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49524963973) for details.
