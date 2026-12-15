@@ -3341,7 +3341,7 @@ def improve_pages(site: Path, status: dict) -> int:
         current = row.get("outcome") == "ok" and not withheld
         when = f" – {_date_uk(row)}" if current and _date_uk(row) else ""
         where = f" | {diocese}" if diocese else ""
-        kind = " (text)" if is_text else ""
+        kind = " (text)" if is_text else " (PDF)" if is_pdf else ""
         title = f"{name} Parish Newsletter{kind}{when}{where} | Parish Press"
         description = (
             f"{'This week' if current else 'The latest'}'s {name} parish newsletter"
