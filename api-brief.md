@@ -1,11 +1,13 @@
 ---
-title: Independent Opus review of the exact-bytes holds (Ossory, Sutton, Killina)
+title: Independent Opus review of the exact-bytes holds (Ossory, Sutton, Killina), retry with more turns
 model: claude-opus-5-5
 effort: high
-max_turns: 30
-max_usd: 1.20
+max_turns: 55
+max_usd: 1.60
 ---
 You are the independent reviewer of this branch. You did not write it. Read-only: change no repo files. Read AGENTS.md first (the five referees).
+
+BUDGET: a first attempt ran out of turns before reporting. You have at most 55 turns. Keep every command's output short (write long output to api-data/ and grep it). By your 45th turn, stop investigating and write the final report with what you have, marking anything unchecked.
 
 The change (compare with origin/main: `git diff origin/main -- scripts/withhold_misfiled_kerry.py tests/test_ossory_hold_1213.py`) adds exact-bytes "reviewed" holds for issue 2026-12-13, so these parishes show the holding page instead of a wrong newsletter. Frank said yes to the Ossory and Sutton holds on 14/12/2026. Killina was added by the writer's own judgment.
 - Ballyhale, Thomastown, Mooncoin (Ossory): a January 2025 issue, a 17/03/2026 St Patrick's Day issue, a church accounts page.
