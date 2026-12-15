@@ -154,13 +154,8 @@ INCIDENTS = (
     Incident("achonry", {"curry": "Curry"},
              "009deb202761a7068ef8612ad8460703a8466720a9eae3a553389bc572d025ff",
              _curry_photo_header, {"curry": "https://achonrydiocese.org/parishes/sligo/curry/"}, kind="junk"),
-    # Frank 13/12/2026: not newsletters, but published as this parish's 13/12 newsletter.
-    Incident("dublin", {"sutton": "Sutton"}, "",
-             _signature("child safeguarding", "protection service", "newsletter december 2026"),
-             {"sutton": "https://www.stfintansparish.ie/"}, issue="2026-12-13"),
-    Incident("down_and_connor", {"kilmoreandkillyleagh": "Kilmore and Killyleagh"}, "",
-             _signature("media permission form", "consent"),
-             {"kilmoreandkillyleagh": "https://www.kilmoreandkillyleagh.com/"}, issue="2026-12-13"),
+    # Sutton's diocesan safeguarding newsletter and Kilmore & Killyleagh's media permission form
+    # (13/12/2026) are now held by harvester/gate.py (NOT_A_NEWSLETTER), not by named incidents.
     Incident("kildare_and_leighlin", {"edenderry": "Edenderry"}, EDENDERRY_LOGO_DIGEST,
              _almost_no_text, {"edenderry": "https://www.edenderryparish.ie/"}, issue="2026-12-13"),
     # Dromore's page is a picture of a June 2026 jubilee invitation: matched by its file.
@@ -533,10 +528,63 @@ def _keep_with_banner(folder: Path, key: str, row: dict, printed: date | None = 
     print(f"{folder.name}/{key}: old newsletter ({iso or 'date unknown'}) kept on the parish page with a dated banner.")
 
 
+def gate_verdicts(site: Path, status: dict, skip: set[str] = frozenset()) -> dict[str, tuple[str, object]]:
+    """{parish key: (diocese folder, gate Verdict)} for every ok parish PDF in *site* for the
+    status' target week. The PDF text is read; when it has no text layer the parish -ocr.html
+    text is used. This is harvester/gate.py, the same gate the harvest runs."""
+    from harvester import gate, parish_identity as pid
+    from scripts.verify_parish_identity import ocr_html_text
+
+    target = date.fromisoformat(str(status.get("target_date") or ""))
+    slugs = pid.diocese_slugs()
+    out: dict[str, tuple[str, object]] = {}
+    for key, row in status.get("parishes", {}).items():
+        folder_name = slugs.get(str(row.get("diocese") or ""))
+        if row.get("outcome") != "ok" or key in skip or not folder_name:
+            continue
+        folder = site / "parishes" / folder_name
+        if not (folder / f"{key}.pdf").is_file():
+            continue
+        out[key] = (folder_name, gate.judge(
+            key=key, target=target, pdf=folder / f"{key}.pdf", text=ocr_html_text(folder / f"{key}-ocr.html"),
+            name=str(row.get("display_name") or key), diocese_name=str(row.get("diocese") or ""),
+            diocese_slug=folder_name, url=str(row.get("url") or ""), deploy=True,
+        ))
+    return out
+
+
+def apply_gate(site: Path, status: dict, skip: set[str] = frozenset()) -> set[str]:
+    """Deploy-time gate: withhold every current-week parish PDF that fails a proof (or, under
+    gate.UNDATED_POLICY == "hold", cannot prove its date or text), through the same withhold
+    path as the reviewed incidents: parish page, text page, diocese page and collated PDF."""
+    from harvester import parish_identity as pid
+
+    held: set[str] = set()
+    for key, (folder_name, verdict) in gate_verdicts(site, status, skip).items():
+        if not verdict.held:
+            continue
+        row = status["parishes"][key]
+        pdf = site / "parishes" / folder_name / f"{key}.pdf"
+        name = str(row.get("display_name") or key)
+        # The holding page links the parish's own website, never the file that was refused.
+        source = str(pid.contacts_for(folder_name).get(key, {}).get("website") or pid.recipe_for(key, folder_name).get("start_url") or "")
+        incident = Incident(folder_name, {key: name}, hashlib.sha256(pdf.read_bytes()).hexdigest(),
+                            lambda _text: True, {key: source}, issue=str(status["target_date"]))
+        if apply_incident(site, status, incident):
+            first = verdict.reasons[0]
+            row["held_by_gate"] = verdict.as_record()
+            row["last_error"] = f"Held by the gate ({first['code']}): {first['detail']}"[:300]
+            held.add(key)
+    print(f"gate: withheld {len(held)} parish files that failed a proof for {status.get('target_date')}.")
+    return held
+
+
 def apply(site: Path, status: dict) -> set[str]:
     held = set()
     for incident in INCIDENTS + OLD_INCIDENTS + EARLY_INCIDENTS + REVIEWED:
         held |= apply_incident(site, status, incident)
+    if status.get("target_date"):
+        held |= apply_gate(site, status, held)
     return held
 
 

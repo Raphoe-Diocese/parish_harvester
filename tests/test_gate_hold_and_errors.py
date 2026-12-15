@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from harvester import current_guard
-from harvester.current_guard import guard_current_newsletters, held_digests
-from tests.test_current_guard_2026_12_14 import BAD, CURRENT, TARGET, WEEK, _pdf, _run, _setup
+from harvester import gate as current_guard
+from harvester.gate import guard_current_newsletters, held_digests
+from tests.test_gate_never_replace_current import BAD, CURRENT, TARGET, WEEK, _pdf, _run, _setup
 
 BALLYHALE_WRONG = "b79f583d8bceaf86fec4e1244273b629153901134f6b766863fac2a7b20c8a33"
 REPO = Path(__file__).resolve().parent.parent
@@ -103,13 +103,13 @@ def test_copy_failure_still_keeps_current_file_in_place(tmp_path, monkeypatch):
 
 
 def test_unreadable_current_file_behaves_as_before_and_never_raises(tmp_path, monkeypatch):
-    results, raw, status, current, pub, _ = _setup(tmp_path, "thomastown", CURRENT["thomastown"], BAD["thomastown"])
+    results, raw, status, current, pub, _ = _setup(tmp_path, "thomastown", CURRENT["thomastown"], DATED_NEW)
     monkeypatch.setattr(current_guard, "_existing_current_file", lambda *a, **k: (_ for _ in ()).throw(OSError("unreadable")))
     assert guard_current_newsletters(results, TARGET, raw, status, current, pub) == []
     assert results[0].url.endswith("thomastown-new.pdf")
 
 
 def test_broken_status_file_never_raises(tmp_path):
-    results, raw, status, current, pub, _ = _setup(tmp_path, "thomastown", CURRENT["thomastown"], BAD["thomastown"])
+    results, raw, status, current, pub, _ = _setup(tmp_path, "thomastown", CURRENT["thomastown"], DATED_NEW)
     status.write_text("{not json")
     assert guard_current_newsletters(results, TARGET, raw, status, current, pub) == []

@@ -37,14 +37,15 @@ _ERROR_PAGE_PATTERN = re.compile(
 _ERROR_PAGE_MAX_CHARS = 1500
 
 
-def _pdf_error_page_reason(path: Path) -> str | None:
+def _pdf_error_page_reason(path: Path, pages: list[str] | None = None) -> str | None:
     """Return a reason string if *path* is a scraped error/security page saved
-    as a PDF, else ``None``. Only matches on explicit junk phrases."""
+    as a PDF, else ``None``. Only matches on explicit junk phrases. *pages* are the
+    already-read page texts (the gate reads each file once)."""
     try:
-        from pypdf import PdfReader
-        reader = PdfReader(str(path))
-        for page in reader.pages:
-            text = page.extract_text() or ""
+        if pages is None:
+            from pypdf import PdfReader
+            pages = [page.extract_text() or "" for page in PdfReader(str(path)).pages]
+        for text in pages:
             if len(text) <= _ERROR_PAGE_MAX_CHARS and (
                 text.strip().casefold() == "forbidden" or _ERROR_PAGE_PATTERN.search(text)
             ):

@@ -345,7 +345,7 @@ def main() -> int:
         # undated or non-newsletter file (14/12/2026 Ballyhale/Thomastown/Mooncoin).
         # Runs for single-parish test runs too: a retrain never silently
         # swaps in an older or undated file.
-        from harvester.current_guard import guard_current_newsletters
+        from harvester.gate import guard_current_newsletters
 
         try:
             guarded = guard_current_newsletters(results, target, RAW_DIR)
@@ -355,6 +355,9 @@ def main() -> int:
         for item in guarded:
             if item["reason"] == "guard_error":
                 print(f"  ⚠️  Guard could not assess the new file for {item['key']}: {item['detail']}", file=sys.stderr)
+            if item.get("action") == "held":
+                print(f"  🛡️  Held {item['key']}: new file failed the gate ({item['reason']}: {item['detail']})")
+                continue
             print(
                 f"  🛡️  Kept current newsletter for {item['key']}: "
                 f"new file refused ({item['reason']}: {item['detail']})"

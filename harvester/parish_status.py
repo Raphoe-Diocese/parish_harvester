@@ -616,6 +616,7 @@ def build_parish_status(
     kept_current_keys = sorted(
         key for key, row in parishes.items() if isinstance(row.get("kept_current"), dict)
     )
+    gate_held_keys = _gate_held_keys(parishes)
     summary = {
         "total": len(parishes),
         "ok": sum(1 for row in parishes.values() if row.get("outcome") == "ok"),
@@ -634,7 +635,17 @@ def build_parish_status(
         # Parishes whose newer file was refused by harvester/current_guard.py
         # (older, undated or not a newsletter) so the current-week file stayed.
         "kept_current_keys": kept_current_keys,
+        # Parishes whose new file failed a proof in harvester/gate.py and was held;
+        # the reasons are in each row's diagnosis["gate_held"].
+        "gate_held_keys": gate_held_keys,
     }
+
+
+def _gate_held_keys(parishes: dict) -> list[str]:
+    return sorted(
+        key for key, row in parishes.items()
+        if isinstance(row, dict) and isinstance(row.get("diagnosis"), dict) and isinstance(row["diagnosis"].get("gate_held"), dict)
+    )
 
 
 def load_needs_frank(parishes_dir: Path) -> dict[str, str] | None:
@@ -714,6 +725,7 @@ def merge_parish_status_rows(base: dict, mine: dict, parish_keys) -> dict:
     out["kept_current_keys"] = sorted(
         k for k, row in parishes.items() if isinstance(row, dict) and isinstance(row.get("kept_current"), dict)
     )
+    out["gate_held_keys"] = _gate_held_keys(parishes)
     out["summary"] = {
         "total": len(parishes),
         "ok": sum(1 for row in parishes.values() if isinstance(row, dict) and row.get("outcome") == "ok"),

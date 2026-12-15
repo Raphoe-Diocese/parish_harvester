@@ -7,7 +7,7 @@ from pathlib import Path
 
 import fitz
 
-from harvester.current_guard import guard_current_newsletters
+from harvester.gate import guard_current_newsletters
 from harvester.fetcher import FetchResult
 from harvester.parish_status import build_parish_status
 from harvester.report import _result_to_report_entry
@@ -115,11 +115,12 @@ def test_same_issue_redownload_is_not_a_rejection(tmp_path):
 
 
 def test_no_current_week_file_yet_behaves_as_before(tmp_path):
-    # Last week's row (Sunday first harvest): the new file is not judged by the guard.
-    result, kept, _ = _run(tmp_path, "thomastown", CURRENT["thomastown"], BAD["thomastown"], week="2026-12-06")
+    # Last week's row (Sunday first harvest): a good new file is not judged against any current one.
+    good = CURRENT["thomastown"]
+    result, kept, _ = _run(tmp_path, "thomastown", CURRENT["thomastown"], good, week="2026-12-06")
     assert kept == [] and result.url.endswith("thomastown-new.pdf")
     # No status row at all.
-    results, raw, status, current, pub_root, _ = _setup(tmp_path / "b", "thomastown", CURRENT["thomastown"], BAD["thomastown"])
+    results, raw, status, current, pub_root, _ = _setup(tmp_path / "b", "thomastown", CURRENT["thomastown"], good)
     status.write_text(json.dumps({"parishes": {}}))
     assert guard_current_newsletters(results, TARGET, raw, status, current, pub_root) == []
 
@@ -142,3 +143,31 @@ def test_kept_file_is_visible_in_report_and_parish_status(tmp_path):
     assert row["outcome"] == "ok" and row["kept_current"]["reason"] == "older_issue"
     assert status["kept_current_keys"] == ["thomastown"]
     assert "thomastown" not in status["actionable_keys"]
+
+
+def test_wrong_file_with_no_current_week_file_is_held_not_accepted(tmp_path):
+    """Gate (15/12/2026): with nothing current to fall back on, a file that fails a proof is
+    never accepted. It becomes a failure (holding page) and the reason is in the diagnosis."""
+    result, kept, _ = _run(tmp_path, "thomastown", CURRENT["thomastown"], BAD["thomastown"], week="2026-12-06")
+    assert result.status == "error" and "date_outside_week" in result.error
+    assert kept[0]["action"] == "held"
+    assert result.diagnosis["gate_held"]["reasons"][0]["code"] == "date_outside_week"
+
+
+def test_kept_current_record_carries_the_gate_reasons(tmp_path):
+    """#746's kept_current is extended, not duplicated: it now lists the gate's evidence."""
+    _result, kept, _ = _run(tmp_path, "thomastown", CURRENT["thomastown"], BAD["thomastown"])
+    assert kept[0]["reason"] == "older_issue"
+    assert kept[0]["reasons"][0]["code"] == "date_outside_week" and "2026-03-17" in kept[0]["reasons"][0]["detail"]
+
+
+def test_held_file_is_visible_in_report_and_parish_status(tmp_path):
+    result, _kept, _ = _run(tmp_path, "thomastown", CURRENT["thomastown"], BAD["thomastown"], week="2026-12-06")
+    # The same row generate_report writes for a failed result (harvester/report.py, "failed").
+    entry = {"parish": result.key, "display_name": result.display_name, "url": result.url,
+             "error": result.error, "diagnosis": result.diagnosis}
+    report = {"target_date": WEEK, "downloaded": [], "failed": [entry], "html_links": [], "skipped": [], "stale_rejected": []}
+    status = build_parish_status(report, parishes_dir=tmp_path / "parishes", consecutive_failures={}, disabled_keys=set())
+    row = status["parishes"]["thomastown"]
+    assert row["outcome"] == "failed" and row["diagnosis"]["gate_held"]["reasons"][0]["code"] == "date_outside_week"
+    assert status["gate_held_keys"] == ["thomastown"]

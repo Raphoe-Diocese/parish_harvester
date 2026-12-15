@@ -51,7 +51,7 @@ _DATE_TITLE_RE = re.compile(
 )
 
 
-def is_archive_landing_page(pdf: Path) -> bool:
+def is_archive_landing_page(pdf: Path, pages: list[str] | None = None) -> bool:
     """True when a PDF is a printed web page listing many dated issues.
 
     08/12/2026 Glencolmcille: the website's landing page (church photo, the
@@ -62,7 +62,7 @@ def is_archive_landing_page(pdf: Path) -> bool:
     try:
         from harvester.bulletin_freshness import read_pdf_page_texts
 
-        text = " ".join(read_pdf_page_texts(Path(pdf), max_pages=3))
+        text = " ".join(pages[:3] if pages is not None else read_pdf_page_texts(Path(pdf), max_pages=3))
     except Exception:
         return False
     return len(set(m.group(0).lower() for m in _DATE_TITLE_RE.finditer(text))) >= 3
