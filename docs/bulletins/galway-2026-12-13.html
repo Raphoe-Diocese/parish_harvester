@@ -6,7 +6,7 @@
   <title>Galway parish newsletters – 13/12/2026 | Parish Press</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preload" href="../mega_pdf/galway_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261213T1513" as="image">
+  <link rel="preload" href="../mega_pdf/galway_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261215T1230" as="image">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -994,7 +1000,7 @@
       
       
       <p class="meta">Generated for 13/12/2026.</p>
-      <a class="download-link-top pdf-force-download" href="../mega_pdf/galway_mega_bulletin.pdf?d=2026-12-13&amp;h=20261213T1513" download="galway_mega_bulletin.pdf">Download all (PDF)</a>
+      <a class="download-link-top pdf-force-download" href="../mega_pdf/galway_mega_bulletin.pdf?d=2026-12-13&amp;h=20261215T1230" download="galway_mega_bulletin.pdf">Download all (PDF)</a>
     </header>
     
 
@@ -1008,17 +1014,17 @@
       <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="../mega_pdf/galway_mega_bulletin.pdf?d=2026-12-13&amp;h=20261213T1513" title="Galway Diocese bulletin PDF"></iframe>
+        <iframe data-pdf-url="../mega_pdf/galway_mega_bulletin.pdf?d=2026-12-13&amp;h=20261215T1230" title="Galway Diocese bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/galway_mega_bulletin.pdf?d=2026-12-13&amp;h=20261213T1513" data-pdf-preview="../mega_pdf/galway_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261213T1513">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="../mega_pdf/galway_mega_bulletin.pdf?d=2026-12-13&amp;h=20261215T1230" data-pdf-preview="../mega_pdf/galway_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261215T1230">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="../mega_pdf/galway_mega_bulletin.pdf?d=2026-12-13&amp;h=20261213T1513" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="../mega_pdf/galway_mega_bulletin.pdf?d=2026-12-13&amp;h=20261213T1513" download="galway_mega_bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="../mega_pdf/galway_mega_bulletin.pdf?d=2026-12-13&amp;h=20261215T1230" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="../mega_pdf/galway_mega_bulletin.pdf?d=2026-12-13&amp;h=20261215T1230" download="galway_mega_bulletin.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
-          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/galway_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261213T1513" alt="" style="display:block;width:100%;height:auto"></div></div>
+          <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"><div class="pdf-inpage-page-slot" data-page="1"><img class="pdf-first-preview" src="../mega_pdf/galway_mega_bulletin_p1.jpg?d=2026-12-13&amp;h=20261215T1230" alt="" style="display:block;width:100%;height:auto"></div></div>
         </div>
       </div>
     </div>
@@ -1056,7 +1062,7 @@
 <p>An Triú Domhnach den Aidbhint B</p>
 <p>12ú &amp; 13ú Nollaig 2026</p>
 <p>An tAthair Daniel Gallagher S.P. <a href="https://www.cilleinde.ie" target="_blank" rel="noopener noreferrer">www.cilleinde.ie</a></p>
-<p>Oifig: <a href="tel:+353838126745" style="color:#1d4ed8;font-weight:600;">083 8126745</a></p>
+<p>Oi¿g: <a href="tel:+353838126745" style="color:#1d4ed8;font-weight:600;">083 8126745</a></p>
 <p>Ríomhphost: <a href="mailto:cilleinde@outlook.ie" target="_blank" rel="noopener noreferrer">cilleinde@outlook.ie</a></p>
 <p>Uaireanta Oscailte: Dé Máirt, Déardaoin,</p>
 <p>Dé hAoine 10.00-2.00</p>
@@ -1382,8 +1388,48 @@
 <p>san Oifig nó ríomhphoist a sheoladh chuig cil-</p>
 <p><a href="mailto:leinde@outlook.ie" target="_blank" rel="noopener noreferrer">leinde@outlook.ie</a>.</p>
 <hr>
-<header class="ocr-parish-masthead" id="ocr-parish-bearna-na-forbacha" data-parish-name="Bearna / na Forbacha"><h2 class="ocr-parish-name">Bearna / na Forbacha</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<header class="ocr-parish-masthead" id="ocr-parish-ballyvaughan-fanore" data-parish-name="Ballyvaughan / Fanore"><h2 class="ocr-parish-name">Ballyvaughan / Fanore</h2></header>
 <p class="page-label">Page 3</p>
+<p>Parish Newsletter</p>
+<p>13th December 2026 – Third Sunday of Advent</p>
+<p>Gospel Reflection</p>
+<p>A Voice for the Word</p>
+<p>John the Baptist offers us a simple but profound lesson in humility and purpose. When</p>
+<p>asked who he is, he does not draw attention to himself or claim any importance. Instead,</p>
+<p>he describes himself simply as “a voice crying out in the wilderness”. He knows that his</p>
+<p>task is not to be the centre of attention, but to prepare the way for someone greater: Christ</p>
+<p>himself.</p>
+<p>There is an important distinction here between the voice and the word. As St Augustine</p>
+<p>reminds us, the voice exists to serve the word. It gives the word expression, but once the</p>
+<p>message has been heard, the voice must fall silent. John understands this perfectly. His</p>
+<p>mission is not to gather admiration or followers for himself, but to point beyond himself</p>
+<p>towards Jesus.</p>
+<p>Perhaps this is a question worth asking ourselves: what do our lives point towards? Are we</p>
+<p>so concerned with our own importance, recognition or reputation that we lose sight of the</p>
+<p>purpose for which God calls us? Like John, we are not asked to be the light, but to help</p>
+<p>others recognise it.</p>
+<p>As we continue our Advent journey, we are reminded that Christ is already among us,</p>
+<p>although we do not always recognise his presence. There is still darkness in our world and,</p>
+<p>at times, in our own hearts. John invites us to become aware of that darkness, to recognise</p>
+<p>our need for Christ, and to make room for his light.</p>
+<p>Our calling, like John’s, is ultimately a humble one: to let our words and actions point</p>
+<p>beyond ourselves, so that others might encounter the living Word, Jesus Christ.</p>
+<h3 class="b-head">Mass Intentions</h3>
+<p>Saturday 12th December 7.00pm Fanore</p>
+<p>Joe and Mary Casey; Margaret Commane and Cathleen O’Loughlin.</p>
+<p>Sunday 13th December 11.30am Ballyvaughan</p>
+<p>Lily and Kevin O’Loughlin; Mick Carrucan and Vincent, Eileen and Patricia Driscoll.</p>
+<p>Saturday 19th December 7.00pm Fanore</p>
+<p>People of the Parish and our visitors.</p>
+<p>Sunday 20th December 11.30am Ballyvaughan</p>
+<p>Bernie and Doreen Comyn; Mort O’Loughlin; Helen McDonnell.</p>
+<p>Penitential Service Monday 21st December, 7.00pm Ballyvaughan.</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>Collection Ballyvaughan and Fanore 6th December: €565</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-bearna-na-forbacha" data-parish-name="Bearna / na Forbacha"><h2 class="ocr-parish-name">Bearna / na Forbacha</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<p class="page-label">Page 5</p>
 <p>2s</p>
 <p>PARISH PRIEST: An tAth. Micheál Ó Braonáin – ‘phone <a href="tel:+353868338878" style="color:#1d4ed8;font-weight:600;">086 8338878</a></p>
 <h4 class="b-sub">Email</h4>
@@ -1524,7 +1570,7 @@
 <p>for contact persons. Live Streaming in Church: Masses and Communion Services are live streamed on the Webcam in both Churches.</p>
 <p>When giving an envelope for a Mass Intention, please write the name and the date of the Intention on the outside of the envelope. Thank You!</p>
 <hr>
-<p class="page-label">Page 4</p>
+<p class="page-label">Page 6</p>
 <p>Yet what I can I give Him, Give my heart…</p>
 <p>Last Tuesday we celebrated the lovely feast day known in the West of Ireland as ‘Lá Mhuire’, ‘Mary’s Day;’ officially known within the</p>
 <p>Catholic Church as Giniúint gan Smál na Maighdine Beannaithe Muire – The Feast of the Immaculate Conception. We read in the second</p>
@@ -1598,7 +1644,7 @@
 <p>&amp; O</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-castlegar-coolough" data-parish-name="Castlegar / Coolough"><h2 class="ocr-parish-name">Castlegar / Coolough</h2></header>
-<p class="page-label">Page 5</p>
+<p class="page-label">Page 7</p>
 <p>Supporting your</p>
 <p>Parish Church</p>
 <p>for last week</p>
@@ -1678,124 +1724,79 @@
 <p>David King, Tom Connell, Bridget Leader (cork), Willie Keane,</p>
 <p>Baby Niland, Ellen Fallon, Peter Small, Margaret Kelly, Martin Molloy.</p>
 <p>Christmas Liturgies and Confession in Castlegar &amp; Coolough</p>
-<p>Penitential (Confession) Service in Mervue Church at 7.00 pm on Monday 21st Dec.</p>
+<p>Penitenal (Confession) Service in Mervue Church at 7.00 pm on Monday 21st Dec.</p>
 <p>Confessions on request.</p>
 <p>Christmas Eve—Mass at 7.00 pm in Castlegar.</p>
 <p>Christmas Day—Mass in Coolough at 9.00 am, in Castlegar at 10.00 am.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-claregalway" data-parish-name="Claregalway"><h2 class="ocr-parish-name">Claregalway</h2><p class="ocr-parish-date">13/12/2026</p></header>
-<p class="page-label">Page 6</p>
-<p>Bambinelli</p>
-<p>Sunday 13th December - Gaudete Sunday. This tradition has taken place in Rome for decades.</p>
-<p>This is a wonderful way to encourage families to have Nativity Cribs at home, at school and helps children</p>
-<p>focus onthe real, true reason for Christmas, the birth of our Lord Jesus Christ. In Rome the baby Jesus is</p>
-<p>blessed and put into a gift box &amp; left under the tree to be opened by the family on Christmas morning. A</p>
-<p>prayer of blessing will be said at all Masses. Please bring your Infant Jesus for the Blessing.</p>
-<p>Sacrament of Confirmation Preparation Mass takes place on Saturday night next 19th</p>
-<p>December at 7.30pm. The candidates will participate in the mass. Céad mile failte to the</p>
-<p>candidates, their parents/quardians and families. Please keep the young people in your</p>
-<p>prayers in the coming months.</p>
-<p>Welcome into our Christian community Sophie, Grace, &amp; Harper.</p>
-<p>Congratulations to their parents, godparents and extended family.</p>
-<p>Galway Cathedral Live Crib takes place on Wednesday, December 16th 2026 from 11:30</p>
-<p>AMto 4:00PM in the cathedral grounds. Admission is free.</p>
-<p>Congratulations to Caitlin &amp; Liam who were married in the Church this week, we</p>
-<p>We wish them every blessing for the future. bieee</p>
-<p>The annual Mass in remembrance of babies who have died through miscarriage,</p>
-<p>stillbirth or neonatal death takes place this Sunday 13 December 2026 at 5.00pm in the</p>
-<p>Church of the Immaculate Conception, Oranmore.</p>
-<p>Vocations. Diocese of Clonfert andthe Diocese of Galway, Kilmacduagh and</p>
-<p>Kilfenora. Vocations Director Frlan O'Neill. <a href="tel:+353872048497" style="color:#1d4ed8;font-weight:600;">0872048497</a></p>
-<h4 class="b-sub">email</h4>
-<p><a href="mailto:priesthood@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">priesthood@clonfertgalway.ie</a></p>
-<p>Volunteers always welcome. Basket Collectors /stewards/ cleaning of Cairdeas/</p>
-<p>Altar Society, baptismal team. Please contact the parish office you can help. All help</p>
-<p>appreciated.</p>
-<p>Car Parking. Please adhere to parking regulations around the Church grounds. Please leave</p>
-<p>the designated parking space for those who need disabled parking &amp; have disabled parking</p>
-<p>permits. Please don NOT park on the double yellow line or the footpaths. Thank You.</p>
-<p>Claregalway Cammore Senior Citizens Monday nights continue in Anam Croí 8pm-10pm.</p>
-<p>Claregalway Active Retirement in the SMA House every Tuesday from 1lam.</p>
-<p>Defibrillator Life saving Cardiac Equipment located in the box outside Cairdeas meeting room.</p>
-<p>Claregalway Parish Facebook. Thanks to all of you who have liked the page, more likes n</p>
-<p>welcome. Please let your family &amp; friend abroad know about our facebook page.</p>
-<p>The Assumption &amp; St James Church is committed to the Safeguarding of children &amp; young peoplein the</p>
-<p>parish. Names of parish representatives on church noticeboard. Diocesan Designated Liaison Person</p>
-<p>Ms. Aileen Cawley</p>
-<h4 class="b-sub">Tel</h4>
-<p><a href="tel:+353852288047" style="color:#1d4ed8;font-weight:600;">0852288047</a> . Local Safeguarding representative Mr. Joe Cormican</p>
-<h4 class="b-sub">Tel</h4>
-<p><a href="tel:+35391798741" style="color:#1d4ed8;font-weight:600;">091-798741</a></p>
-<p>Claregalway Parish respects &amp; protects the Sacramental records, financial</p>
-<p>contributions, contact information, booking forms etc it holds in respect of the services it</p>
-<p>provides to parishioners &amp; others. Recent Civil legislation 2018) on data retention and</p>
-<p>protection now require the parish to implement some new procedures on how we collect, utilise</p>
-<p>and retain this personal data. We now require explicit written permission from all volunteers to</p>
-<p>hold their contact details &amp; to make contact with.</p>
+<p class="page-label">Page 8</p>
 <p>Church of The Assumption &amp; St James Lakeview, Claregalway, Co. Galway</p>
-<p>H91 YHOS</p>
-<p>Séipéal na Deastogala agus Naomh Séamas</p>
-<p>Droim na Gaoithe, Baile Chlair na Gaillimhe</p>
-<p>Contae na Gaillimhe H91 YHO5 |</p>
+<p>H91 YH05</p>
+<p>Séipéal na Deastóigala agus Naomh Séamas</p>
+<p>Droim na Gaotíne, Baile an Chláir na Gaillimhe</p>
+<p>Contae na Gaillimhe</p>
 <h3 class="b-head">Sunday Masses</h3>
-<p>Saturday: 7.30 p.m.“ii. -.</p>
-<p>Sunday: 9 a.m. &amp; 11 a.m.sai imme</p>
-<p>Weekdays: Monday: 7.30 p.m.</p>
-<p>Tuesday, Friday &amp; Saturday: acai sat</p>
-<p>9.30 am. Thursday 7.30 p.m</p>
-<p>Cat Dayo: 7.30 p.m. (Vigil) &amp; lla.m.</p>
-<p>Confessiane: 1” Saturday of the month 6.45 p.m —7.00 p.m.</p>
-<p>Baptiome: 1“ Sunday of the month &amp; 3&quot; Saturday of the month</p>
-<p>- Contact parish office.</p>
-<p>Baptismal preparation meeting: 1st Tuesday of the month-Contact parish office</p>
-<p>Fr.lan O’Neill P.P.</p>
+<p>Saturday: 7.30 p.m.</p>
+<p>Sunday: 9 a.m. &amp; 11 a.m.</p>
+<p>Weekdays:</p>
+<p>Monday: 7.30 p.m.</p>
+<p>Tuesday, Friday: 9.30 a.m.</p>
+<p>Thursday: 7.30 p.m. (Vigil)</p>
+<p>Holy Days:</p>
+<p>1st Saturday of the month 6.45 p.m – 7.00 p.m.</p>
+<p>1st Sunday of the month &amp; 3rd Saturday of the month 7.30 p.m.</p>
+<h3 class="b-head">Confession</h3>
+<p>Tuesday of the month-Contact parish office</p>
+<p>Baptisms:</p>
+<p>Monday to Friday (10 a.m. – 1</p>
+<p>Baptismal preparation meeting: 1st Tuesday of the month</p>
+<p>Fr. Ian O’Neill P.P.</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+35391798104" style="color:#1d4ed8;font-weight:600;">091-798104</a></p>
 <h3 class="b-head">Parish Office</h3>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+35391798741" style="color:#1d4ed8;font-weight:600;">091-798741</a></p>
-<p>Monday to Friday (10 a.m. - 1</p>
 <h4 class="b-sub">Email</h4>
-<p>claregalway@galway diocese.ie H -</p>
-<p>Website: clare galwayparish.ie A, i</p>
-<p>Radio Mass: 106.4 &#x27;Clx</p>
+<p><a href="mailto:claregalway@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">claregalway@galwaydiocese.ie</a></p>
+<p>Website: <a href="https://www.claregalwayparish.ie" target="_blank" rel="noopener noreferrer">www.claregalwayparish.ie</a></p>
+<p>Radio Mass: FM 106.4</p>
 <h4 class="b-sub">Facebook</h4>
-<p>claregalwayparish.</p>
-<p>Live broadcast www .churchtv.ie/claregalway ahhaos</p>
+<p>claregalwayparish</p>
+<p>Live broadcast: <a href="https://www.church.ie" target="_blank" rel="noopener noreferrer">www.church.ie</a></p>
 <h4 class="b-sub">Instagram</h4>
-<p>claregalwaychurch né</p>
-<p>Sunday 13th December 2026 o</p>
-<p>3rd Sunday in Advent (Gaudete Sunday) i</p>
-<p>This Sunday&#x27;s Gospel invites us to continue our reflection on the person and |</p>
-<p>mission of John the Baptist. Today we depart from the Gospel of Mark and</p>
-<p>read a selection from the Gospel of John. a Jes</p>
-<p>The Gospel for today combines a brief passage from the prologue to John’s sá if</p>
-<p>Gospel with a report about John the Baptist. As in Mark’s Gospel, the Gospel “RAJe</p>
-<p>of John contains no birth narrative. Instead, John’s Gospel begins with a theo</p>
-<p>logical reflection that has come to be called the “prologue.” This prologue places the story of</p>
-<p>Jesus in its cosmological framework. It speaks of Jesus’ existence with God since the beginning of</p>
-<p>time. In John’s Gospel, Jesus is presented as the fulfilment of the Old Testament and the</p>
-<p>culmination of the Word, the light that is coming into the world’s darkness.</p>
-<p>Following this prologue, John reports on the ministry of John the Baptist. We learn about the</p>
-<p>attention that John the Baptist received from the Jewish authorities. Messengers from the Jewish</p>
-<p>priests, the Levites and the Pharisees question John about his identity and the meaning of the</p>
-<p>baptisms that he is performing. John’s Gospel uses these questions to establish the relationship</p>
-<p>between Jesus and John the Baptist. John the Baptist is not the Messiah, nor is he Elijah or the</p>
-<p>Prophet. In John’s denials, we hear echoes of the kind of messianic expectations that were com</p>
-<p>mon in first-century Palestine.</p>
-<p>The only affirmative response that John the Baptist gives is when he quotes the prophet Isaiah.</p>
-<p>Upon answering the next question, John announces that the saviour they seek is already among</p>
-<p>them, but as yet unrecognized. John’s response highlights for us an important Advent theme:</p>
-<p>Jesus has already come into the world as our saviour. During Advent, we pray that we will be</p>
-<p>able to recognize Jesus’ presence in our midst. Advent also reminds us that Jesus will come again</p>
-<p>to fulfill the promise of salvation. We pray that we will continue to be watchful as we anticipate</p>
-<p>that great day.</p>
-<p>The third Sunday of Advent is also called Gaudete Sunday. Gaudete, a Latin word which</p>
-<p>means “rejoice,” is taken from the entrance antiphon for Sunday’s Mass. This theme is echoed in</p>
-<p>today’s second reading from the first Letter to the Thessalonians. It is a reminder that Advent is</p>
-<p>a season of joy because our salvation is already at hand.</p>
+<p>claregalwaychurch</p>
+<p>Sunday 13th December 2026</p>
+<p>3rd Sunday of Advent (Gaudete Sunday)</p>
+<p>This Sunday’s Gospel invites us to continue our reflection on the person and mission of John the Baptist. Today we can read a selection from the Gospel of John.</p>
+<p>The Gospel for today combines a brief passage from Mark’s Gospel, the Gospel of John contains no birth narrative.</p>
+<p>Instead, John’s Gospel begins with a theological reflection that has come to be called the “prologue.” This prologue places the story of Jesus’ existence with God since the beginning of time.</p>
+<p>In John’s Gospel, Jesus is presented as the fulfillment of the Old Testament and the coming into the world’s darkness.</p>
+<p>The ministry of John the Baptist. We learn about the ministry of John the Baptist. Messengers from the Jewish authorities.</p>
+<p>Messengers from the Jewish authorities question John about his identity and the meaning of his ministry.</p>
+<p>The Gospel uses these questions to establish the relationship between Jesus and John the Baptist. John the Baptist is not the Messiah, nor is he Elijah or the Prophet.</p>
+<p>In John’s denials, we hear echoes of the first-century Palestine.</p>
+<p>The only affirmative response that John gives is when he quotes the prophet Isaiah.</p>
+<p>John announces that the saviour they seek is already among them, but as yet unrecognized.</p>
+<p>John’s response highlights for us an important Advent theme: our saviour.</p>
+<p>During Advent, we pray that we will be able to recognize Jesus’ presence in our midst. Advent also reminds us that Jesus will come again to fulfill the promise of salvation.</p>
+<p>We pray that we will continue to be watchful as we anticipate that great day.</p>
+<p>The third Sunday of Advent is also called Gaudete Sunday.</p>
+<p>Gaudete, a Latin word which means “rejoice,” is taken from the extra text for today’s second reading from the first letter to the Thessalonians.</p>
+<p>It is a reminder that Advent is a season of joy because our salvation is already at hand.</p>
+<p>Sacrament of Confirmation Preparation Mass</p>
+<p>Sacrament of Confirmation Preparation Mass takes place on Saturday night next 19th December 2026 from 11:30AM to 1:00PM in the cathedral grounds.</p>
+<p>Admission is free.</p>
+<p>Welcome into our Christian community Sophie, Grace, &amp; Callum</p>
+<p>Congratulations to their parents, godparents and extended family.</p>
+<p>Galway Cathedral</p>
+<p>Galway Cathedral Live Crib takes place on Wednesday, December 17th 2026 from 11:30AM to 4:00PM in the cathedral grounds. Admission is free.</p>
+<p>Congratulations</p>
+<p>Congratulations to Caitlín &amp; Liam who were married in the Church. We wish them every blessing for the future.</p>
+<p>The annual Mass in remembrance of babies who have died through stillbirth or neonatal death</p>
+<p>The annual</p>
 <hr>
-<p class="page-label">Page 7</p>
+<p class="page-label">Page 9</p>
 <p>Please pray for Tom Flanagan, Roscommon, brother of Seán Flanagan, Lakeview and the following for whom Mass will be offered during the coming week:</p>
 <p>Sat 12th 7.30pm. (Vigil) First Communion Preparation Mass.</p>
 <p>Eddie Donovan, Cahergowan.</p>
@@ -1821,15 +1822,15 @@
 <p>Sun 20th 9.00am. Peter &amp; Jimmy Donoghue, Kiniska.</p>
 <p>11.00am. Padraic O&#x27;Connell, Cloonbiggen.</p>
 <p>Dermot McLoughlin, Roscam.</p>
-<p>Adhradh na Sacraiminte Ró-Naofa (Adoration of the Most Blessed Sacrament) Tuesday from after 11am Mass for this week and Thursday from 6pm-7.15pm.</p>
+<p>Adhradh na Sacraiminte Ró-Naofa (Adoration of the Most Blessed Sacrament) Tuesday from after 11am Mass for this week and Thursday from 6pm - 7.15pm.</p>
 <p>The Sacred Heart of Jesus and The Immaculate Heart of Mary Prayer Meeting Wednesday&#x27;s at 7pm. in Cairdeas.</p>
-<p>ALTAR SOCIETY</p>
-<h4 class="b-sub">GROUP B</h4>
-<p>Church Choir practice Every Wednesday at 8.00pm in the Church.</p>
-<p>Church Folk Choir practice every Thursday at 8.00pm in the Church.</p>
+<table class="b-table">
+<tr><th>ALTAR SOCIETY GROUP B</th><th>Church Choir practice Every Wednesday at 8.00pm in the Church.</th></tr>
+<tr><td></td><td>Church Folk Choir practice every Thursday at 8.00pm in the Church.</td></tr>
+</table>
 <p>Thank you to all who return their Weekly envelopes.</p>
 <p>If you are new to our parish we welcome you, if you would like to be included in our weekly/dues envelopes, please contact the parish office or collect a box from the table at church door and complete the enclosed form and return to parish office.</p>
-<p>Envelopes can be dropped into parish office/parochial house or Sacristy letterbox or secure safe near Statue of the Sacred Heart.</p>
+<p>Envelopes can be dropped into parish office/parish house or Sacristy letterbox or secure safe near Statue of the Sacred Heart.</p>
 <p>Your support is very much appreciated. If you would like to, or are in a position to give your contributions re electronic transfer please use the following accounts: New tap/donation machines are now available in the Church.</p>
 <p>One located near the donations box at the top of the Church, one at the side entrance inside the front door of Church.</p>
 <p>Claregalway Church Parish Maintenance Weekly Offerings: Claregalway Church A/C Current Account 1 IBAN: IE64BOFI 9040 4281 5728 35</p>
@@ -1858,34 +1859,6 @@
 <p>Sincere thanks to all who deliver them and I know it is an extra burden with the weekly boxes of envelopes for this I am very grateful.</p>
 <p>Many thanks also to those who contribute.</p>
 <p>If you would like to be included in the weekly envelopes/dues or have any queries, please contact the parish office.</p>
-<p>Novena prayers for Christmas begins on Thursday 17th December.</p>
-<p>Confessions for Christmas 2026</p>
-<p>Saturday December 19th after 7.30pm Vigil Mass</p>
-<p>Sunday December 20th after 11am Mass</p>
-<p>Monday December 21st after 7.30pm Mass</p>
-<p>Christmas Eve Thursday 24th December 12 noon - 1pm</p>
-<p>Church of the Assumption &amp; St James Claregalway</p>
-<p>Church of the Assumption &amp; St James Claregalway Christmas Mass Times 2026</p>
-<p>Thursday 24th December (Christmas Eve)</p>
-<p>5.00pm. (Family Mass)</p>
-<p>7.30pm. (Nativity of the Lord)</p>
-<p>Friday 25th December (Christmas Day)</p>
-<p>9.00am., 10.00am., 11.00am.</p>
-<p>Saturday 26th December (St. Stephen&#x27;s Day)</p>
-<p>11.00am. &amp; 7.30pm. Vigil</p>
-<p>Sunday 27th December</p>
-<p>(The Holy Family of Jesus, Mary &amp; Joseph)</p>
-<p>9.00am. &amp; 11.00am.</p>
-<p>Monday 28th December (The Holy Innocents, Martyrs)</p>
-<p>7.30pm.</p>
-<p>Tuesday 29th December</p>
-<p>11.00am.</p>
-<p>Thursday 31st December</p>
-<p>7.30pm.</p>
-<p>Friday 1st January 2027</p>
-<p>(Mary, the Holy Mother of God)</p>
-<p>World Day of Peace</p>
-<p>11.00am.</p>
 <p>Childrens Christmas Colouring Project 2026 for all Primary School Children.</p>
 <p>Colouring sheets available at the Children&#x27;s prayer space.</p>
 <p>Ensure that your artwork is fully dry so that the work of others will not be damaged.</p>
@@ -1893,15 +1866,42 @@
 <p>First &amp; Second Class. Third &amp; Fourth Class.</p>
 <p>Fifth &amp; Sixth Class All entries will be displayed at the &quot;CHILDRENS PRAYER SPACE&quot; and on our Parish Facebook Page.</p>
 <p>Please return your completed artwork (without folding) to the BIGBOX at the &quot;CHILDRENS PRAYER SPACE&quot; before 5pm on Sunday, December 20th.</p>
+<p>Novena prayers for Christmas begins on Thursday 17th December.</p>
 <p>SVP(St Vincent de Paul) envelopes are available at the Church doors.</p>
 <p>If you can donate in this way it would be very much appreciated.</p>
 <p>Money contributed is used for local people who are struggling with bills, heat/food and more.</p>
 <p>Thank you for your support.</p>
+<h3 class="b-head">Confessions for Christmas 2026</h3>
+<p>Saturday December 19th after 7.30pm Vigil Mass</p>
+<p>Sunday December 20th after 11am Mass</p>
+<p>Monday December 21st after 7.30pm Mass</p>
+<p>Christmas Eve</p>
+<p>Thursday 24th December 12 noon - 1pm</p>
+<p>Church of the Assumption &amp; St James Claregalway</p>
+<h3 class="b-head">Christmas Mass Times 2026</h3>
+<p>Thursday 24th December (Christmas Eve)</p>
+<p>5.00pm. (Family Mass)</p>
+<p>7.30pm. (Nativity of the Lord)</p>
+<p>Friday 25th December (Christmas Day)</p>
+<p>9.00am., 10.00am., 11.00am.</p>
+<p>Saturday 26th December (St. Stephen&#x27;s Day)</p>
+<p>11.00am. &amp; 7.30pm. Vigil</p>
+<p>Sunday 27th December (The Holy Family of Jesus, Mary &amp; Joseph)</p>
+<p>9.00am. &amp; 11.00am.</p>
+<p>Monday 28th December (The Holy Innocents, Martyrs)</p>
+<p>7.30pm.</p>
+<p>Tuesday 29th December</p>
+<p>11.00am.</p>
+<p>Thursday 31st December</p>
+<p>7.30pm.</p>
+<p>Friday 1st January 2027 (Mary, the Holy Mother of God)</p>
+<p>World Day of Peace</p>
+<p>11.00am.</p>
 <p>The Jesse Tree is in place and gifts /non perishable food can be left for those in need this Christmas and will be distributed before Christmas.</p>
 <p>Alternatively please drop goods to parish office.</p>
 <p>Thank you for your support.</p>
 <hr>
-<p class="page-label">Page 8</p>
+<p class="page-label">Page 10</p>
 <p>Please pray for Tom Flanagan, Roscommon, brother of Seán Flanagan, Lakeview and the following for whom Mass will be offered during the coming week:</p>
 <p>Sat 12th 7.30pm. (Vigil) First Communion Preparation Mass.</p>
 <p>Eddie Donovan, Cahergowan.</p>
@@ -1927,15 +1927,15 @@
 <p>Sun 20th 9.00am. Peter &amp; Jimmy Donoghue, Kiniska.</p>
 <p>11.00am. Padraic O&#x27;Connell, Cloonbiggen.</p>
 <p>Dermot McLoughlin, Roscam.</p>
-<p>Adhradh na Sacraiminte Ró-Naofa (Adoration of the Most Blessed Sacrament) Tuesday from after 11am Mass for this week and Thursday from 6pm-7.15pm.</p>
+<p>Adhradh na Sacraiminte Ró-Naofa (Adoration of the Most Blessed Sacrament) Tuesday from after 11am Mass for this week and Thursday from 6pm - 7.15pm.</p>
 <p>The Sacred Heart of Jesus and The Immaculate Heart of Mary Prayer Meeting Wednesday&#x27;s at 7pm. in Cairdeas.</p>
-<p>ALTAR SOCIETY</p>
-<h4 class="b-sub">GROUP B</h4>
-<p>Church Choir practice Every Wednesday at 8.00pm in the Church.</p>
-<p>Church Folk Choir practice every Thursday at 8.00pm in the Church.</p>
+<table class="b-table">
+<tr><th>ALTAR SOCIETY GROUP B</th><th>Church Choir practice Every Wednesday at 8.00pm in the Church.</th></tr>
+<tr><td></td><td>Church Folk Choir practice every Thursday at 8.00pm in the Church.</td></tr>
+</table>
 <p>Thank you to all who return their Weekly envelopes.</p>
 <p>If you are new to our parish we welcome you, if you would like to be included in our weekly/dues envelopes, please contact the parish office or collect a box from the table at church door and complete the enclosed form and return to parish office.</p>
-<p>Envelopes can be dropped into parish office/parochial house or Sacristy letterbox or secure safe near Statue of the Sacred Heart.</p>
+<p>Envelopes can be dropped into parish office/parish house or Sacristy letterbox or secure safe near Statue of the Sacred Heart.</p>
 <p>Your support is very much appreciated. If you would like to, or are in a position to give your contributions re electronic transfer please use the following accounts: New tap/donation machines are now available in the Church.</p>
 <p>One located near the donations box at the top of the Church, one at the side entrance inside the front door of Church.</p>
 <p>Claregalway Church Parish Maintenance Weekly Offerings: Claregalway Church A/C Current Account 1 IBAN: IE64BOFI 9040 4281 5728 35</p>
@@ -1964,34 +1964,6 @@
 <p>Sincere thanks to all who deliver them and I know it is an extra burden with the weekly boxes of envelopes for this I am very grateful.</p>
 <p>Many thanks also to those who contribute.</p>
 <p>If you would like to be included in the weekly envelopes/dues or have any queries, please contact the parish office.</p>
-<p>Novena prayers for Christmas begins on Thursday 17th December.</p>
-<p>Confessions for Christmas 2026</p>
-<p>Saturday December 19th after 7.30pm Vigil Mass</p>
-<p>Sunday December 20th after 11am Mass</p>
-<p>Monday December 21st after 7.30pm Mass</p>
-<p>Christmas Eve Thursday 24th December 12 noon - 1pm</p>
-<p>Church of the Assumption &amp; St James Claregalway</p>
-<p>Church of the Assumption &amp; St James Claregalway Christmas Mass Times 2026</p>
-<p>Thursday 24th December (Christmas Eve)</p>
-<p>5.00pm. (Family Mass)</p>
-<p>7.30pm. (Nativity of the Lord)</p>
-<p>Friday 25th December (Christmas Day)</p>
-<p>9.00am., 10.00am., 11.00am.</p>
-<p>Saturday 26th December (St. Stephen&#x27;s Day)</p>
-<p>11.00am. &amp; 7.30pm. Vigil</p>
-<p>Sunday 27th December</p>
-<p>(The Holy Family of Jesus, Mary &amp; Joseph)</p>
-<p>9.00am. &amp; 11.00am.</p>
-<p>Monday 28th December (The Holy Innocents, Martyrs)</p>
-<p>7.30pm.</p>
-<p>Tuesday 29th December</p>
-<p>11.00am.</p>
-<p>Thursday 31st December</p>
-<p>7.30pm.</p>
-<p>Friday 1st January 2027</p>
-<p>(Mary, the Holy Mother of God)</p>
-<p>World Day of Peace</p>
-<p>11.00am.</p>
 <p>Childrens Christmas Colouring Project 2026 for all Primary School Children.</p>
 <p>Colouring sheets available at the Children&#x27;s prayer space.</p>
 <p>Ensure that your artwork is fully dry so that the work of others will not be damaged.</p>
@@ -1999,16 +1971,43 @@
 <p>First &amp; Second Class. Third &amp; Fourth Class.</p>
 <p>Fifth &amp; Sixth Class All entries will be displayed at the &quot;CHILDRENS PRAYER SPACE&quot; and on our Parish Facebook Page.</p>
 <p>Please return your completed artwork (without folding) to the BIGBOX at the &quot;CHILDRENS PRAYER SPACE&quot; before 5pm on Sunday, December 20th.</p>
+<p>Novena prayers for Christmas begins on Thursday 17th December.</p>
 <p>SVP(St Vincent de Paul) envelopes are available at the Church doors.</p>
 <p>If you can donate in this way it would be very much appreciated.</p>
 <p>Money contributed is used for local people who are struggling with bills, heat/food and more.</p>
 <p>Thank you for your support.</p>
+<h3 class="b-head">Confessions for Christmas 2026</h3>
+<p>Saturday December 19th after 7.30pm Vigil Mass</p>
+<p>Sunday December 20th after 11am Mass</p>
+<p>Monday December 21st after 7.30pm Mass</p>
+<p>Christmas Eve</p>
+<p>Thursday 24th December 12 noon - 1pm</p>
+<p>Church of the Assumption &amp; St James Claregalway</p>
+<h3 class="b-head">Christmas Mass Times 2026</h3>
+<p>Thursday 24th December (Christmas Eve)</p>
+<p>5.00pm. (Family Mass)</p>
+<p>7.30pm. (Nativity of the Lord)</p>
+<p>Friday 25th December (Christmas Day)</p>
+<p>9.00am., 10.00am., 11.00am.</p>
+<p>Saturday 26th December (St. Stephen&#x27;s Day)</p>
+<p>11.00am. &amp; 7.30pm. Vigil</p>
+<p>Sunday 27th December (The Holy Family of Jesus, Mary &amp; Joseph)</p>
+<p>9.00am. &amp; 11.00am.</p>
+<p>Monday 28th December (The Holy Innocents, Martyrs)</p>
+<p>7.30pm.</p>
+<p>Tuesday 29th December</p>
+<p>11.00am.</p>
+<p>Thursday 31st December</p>
+<p>7.30pm.</p>
+<p>Friday 1st January 2027 (Mary, the Holy Mother of God)</p>
+<p>World Day of Peace</p>
+<p>11.00am.</p>
 <p>The Jesse Tree is in place and gifts /non perishable food can be left for those in need this Christmas and will be distributed before Christmas.</p>
 <p>Alternatively please drop goods to parish office.</p>
 <p>Thank you for your support.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-galway-cathedral" data-parish-name="Galway Cathedral"><h2 class="ocr-parish-name">Galway Cathedral</h2><p class="ocr-parish-date">13/12/2026</p></header>
-<p class="page-label">Page 9</p>
+<p class="page-label">Page 11</p>
 <p>13 December 2026</p>
 <p>Third Sunday of Advent</p>
 <p>Galway Cathedral Galway, H91 A780</p>
@@ -2055,7 +2054,7 @@
 <p>earth be opened and blossom forth with</p>
 <p>heavenly fruit, a Saviour.</p>
 <p>Magnificat (O’Donnell)</p>
-<p>My soul now glorifies the Lord, and my spirit</p>
+<p>My soul now gloriĮes the Lord, and my spirit</p>
 <p>rejoices in God my saviour. He looks on his</p>
 <p>servant in her lowliness: henceforth all ages</p>
 <p>will call me blessed. The almighty works</p>
@@ -2074,7 +2073,7 @@
 <p>December at 7:30pm.</p>
 <p>Guided Holy Hour on Monday next at 8:00pm.</p>
 <p>Youth 2000 Gathering on Wednesday at 7:00pm.</p>
-<p>Christmas Poinsettias may be sponsored in memory of deceased loved ones:</p>
+<p>Christmas Poinseƫas may be sponsored in memory of deceased loved ones:</p>
 <p>envelopes are available across from the mortuary chapel. Those remembered in this</p>
 <p>way are included in the Cathedral Christmas Novena, which begins on 16 December.</p>
 <p>The Offertory Collection last Sunday came to €2,839.60: our sincere thanks to all who</p>
@@ -2088,7 +2087,7 @@
 <p>Advent Talks conclude on Wednesday 16 December at 8:00pm in the Padre Pio Room,</p>
 <p>Sacred Heart Church, Westside (H91 E781), with a talk by Bishop Michael Duignan.</p>
 <p>Admission is free but a donation is appreciated.</p>
-<p>Blue Christmas is a quiet and reflective cendlelit service for those suffering the pain</p>
+<p>Blue Christmas is a quiet and reŇective cendlelit service for those suffering the pain</p>
 <p>of bereavement and loss, taking place in St Nicholas’Collegiate Church on Thursday 17</p>
 <p>December at 8:00pm.</p>
 <p>Breakthrough Cancer Research is inviting people to raise funds by walking the final</p>
@@ -2105,7 +2104,7 @@
 <p>Mon 11:00 Mary Kate Slattery</p>
 <p>Tue</p>
 <p>6:00</p>
-<p>John Joe &amp; Maureen Griffin</p>
+<p>John Joe &amp; Maureen Griĸn</p>
 <p>Wed 11:00 Christmas Novena</p>
 <p>6:00</p>
 <p>Michael, Ethna &amp; Micheál</p>
@@ -2134,16 +2133,17 @@
 <p>his most intimate hopes and fears, questions and struggles.</p>
 <hr>
 <header class="ocr-parish-masthead" id="ocr-parish-kinvara" data-parish-name="Kinvara"><h2 class="ocr-parish-name">Kinvara</h2><p class="ocr-parish-date">13/12/2026</p></header>
-<p class="page-label">Page 10</p>
+<p class="page-label">Page 12</p>
 <h3 class="b-head">BALLINDERREEN AND KINVARA PARISHES</h3>
 <p>DIOCESE OF GALWAY, KILMACDUAGH &amp; KILFENORA</p>
 <p>Newsletter</p>
 <p>Sunday, 13th December 2026</p>
+<p>Parish Information</p>
 <p>Parish Priest: Fr Hugh Clifford</p>
 <p>Phone no. <a href="tel:+35391637154" style="color:#1d4ed8;font-weight:600;">091-637154</a></p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:bkpp@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">bkpp@galwaydiocese.ie</a></p>
-<p>Parish Secretary: Orla Vesey:</p>
+<p>Parish Secretary: Orla Vesey</p>
 <h3 class="b-head">Parish Office</h3>
 <p>Phone No. <a href="tel:+353868577644" style="color:#1d4ed8;font-weight:600;">086-8577644</a> (office hours only).</p>
 <p>Office Opening Hours: Tuesday—Friday (inclusive) 9.30am—12.30pm</p>
@@ -2155,101 +2155,20 @@
 <p>Website: ballinderreenandkinvaraparishes.ie</p>
 <h4 class="b-sub">Facebook</h4>
 <p>Ballinderreen and Kinvara Parishes</p>
-<p>Galway Diocesan Designated Liaison Person for Safeguarding Children:</p>
-<p>Aileen Cawley <a href="tel:+353852288047" style="color:#1d4ed8;font-weight:600;">085 2288047</a></p>
-<p><a href="mailto:acawley@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">acawley@galwaydiocese.ie</a></p>
-<p>Exposition of the Blessed Sacrament:</p>
-<p>Ballinderreen—Tuesdays 6pm until before 7pm Mass.</p>
-<p>Kinvara—Thursday from after 10am Mass until 7.30pm in Adoration Chapel (except July &amp; August), Friday until 11.00am on main altar.</p>
-<p>Monthly Communion&#x27;First Friday&#x27; Calls:</p>
-<p>First Friday of the month and the day before it.</p>
-<p>Confessions: Every Saturday 6pm—6.45pm in St Joseph&#x27;s Church, Kinvara. Every Tuesday 6pm—6.45pm in Ballinderreen</p>
-<p>Baptisms: Saturdays at 12 noon.</p>
-<p>Please contact the parish office to book.</p>
-<p>Marriages:</p>
-<p>All couples must give at least 6 months notice and meet Parish Priest for pre-nuptial enquiry forms and to discuss date, in order to book.</p>
-<p>Last week&#x27;s parish offertory collections</p>
-<p>Kinvara: €1945.02</p>
-<p>Ballinderreen: €530.00</p>
-<p>Thank you for your contributions.</p>
-<p>Coeliac Hosts:</p>
-<p>Please indicate to the Priest as you receive.</p>
-<h3 class="b-head">Mass Times</h3>
-<p>&amp; Intentions for the week ahead</p>
-<h4 class="b-sub">Ballinderreen</h4>
-<p>Sunday 13th December—10:30am</p>
-<p>Billy Carr, Keamsella, anniversary.</p>
-<p>Tuesday 15th December—7:00pm</p>
-<p>Mark Fordham, Keamsella, anniversary.</p>
-<p>Wednesday 16th December—9:15am</p>
-<p>Parish Mass cards for the deceased.</p>
-<p>Sunday 20th December—10:30am</p>
-<p>John Martyn Senior, Mulrook, anniversary and his sister Della Leonard, Mulrook and Dundalk, anniversary.</p>
-<p>Saturday 12th December—St Joseph&#x27;s—7:00pm</p>
-<p>Michael &amp; Kathleen Staunton, Loughcurra, anniversary; Patrick &amp; Mary Kate Nolan, Moy, anniversary; Martin Joyce, Moy &amp; deceased members of the Nolan &amp; Joyce family;</p>
-<p>Joe Corless and his son Kieran Corless, Main Street, anniversary and deceased members of the Corless family.</p>
-<p>Sunday 13th December—Doorus—9:00am</p>
-<p>Bridget Costello, Aughinish South, anniversary and deceased members of the Costello and Mogan family;</p>
-<p>Delia Mahon, Geeha, anniversary;</p>
-<p>St Colman&#x27;s Church—12:00 noon</p>
-<p>John Connole, Main Street, Kinvara, anniversary, and his wife Martina Connole, anniversary;</p>
-<p>Drahoslav Janku, Czech Republic, anniversary.</p>
-<p>Frances Keane, The Cottage, Cartron, Kinvara, anniv.</p>
-<p>Thursday 17th December—St Joseph&#x27;s—10:00am</p>
-<p>People of Kinvara and Ballinderreen Parishes.</p>
-<p>Friday 18th December—St Joseph&#x27;s—10.00am</p>
-<p>People of Kinvara and Ballinderreen Parishes.</p>
-<p>Saturday 19th December—St Joseph&#x27;s—7:00pm</p>
-<p>Patrick and Ellen Lee, Funshin, anniversary and deceased members of the Lee and Joyce family;</p>
-<p>Jack Quinn and Mary Kate Gorman Quinn, Moy, anniversary and deceased members of the Quinn and Gorman family;</p>
-<p>Tom Burke, Moy, anniversary.</p>
-<p>Sunday 20th December—Doorus—9:00am</p>
-<p>Mass.</p>
-<p>St Colman&#x27;s, Kinvara—12:00 noon</p>
-<p>Dr. Francis Greene, Kinvara, anniversary;</p>
-<p>Jack and Nora Conole, Crushoa, anniversary.</p>
-<hr>
-<p class="page-label">Page 11</p>
-<h3 class="b-head">BALLINDERREEN AND KINVARA PARISHES</h3>
-<p>DIOCESE OF GALWAY, KILMACDUAGH &amp; KILFENORA</p>
-<p>Newsletter</p>
-<p>Sunday, December 2026</p>
-<p>Parish Priest: Fr Hugh Clifford</p>
-<p>Phone no. <a href="tel:+35391637154" style="color:#1d4ed8;font-weight:600;">091-637154</a></p>
-<h4 class="b-sub">Email</h4>
-<p><a href="mailto:bkpp@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">bkpp@galwaydiocese.ie</a></p>
-<p>Parish Secretary: Orla Vesey:</p>
-<h3 class="b-head">Parish Office</h3>
-<p>Phone No. <a href="tel:+353868577644" style="color:#1d4ed8;font-weight:600;">086-8577644</a> (office hours only).</p>
-<p>Office Opening Hours: Tuesday—Friday (inclusive) 9.30am—12.30pm</p>
-<p>Ballinderreen: Tuesday &amp; Wednesday</p>
-<p>Kinvara: Thursday &amp; Friday</p>
-<h3 class="b-head">Parish Office</h3>
-<h4 class="b-sub">email</h4>
-<p><a href="mailto:bkoffice@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">bkoffice@galwaydiocese.ie</a></p>
-<p>Website: ballinderreenandkinvaraparishe.ie</p>
-<h4 class="b-sub">Facebook</h4>
-<p>Ballinderreen and Kinvara Parishes</p>
-<p>Galway Diocesan Designated Liaison Person for Safeguarding Children:</p>
-<p>Aileen Cawley <a href="tel:+353852288047" style="color:#1d4ed8;font-weight:600;">085 2288047</a></p>
-<p><a href="mailto:acawley@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">acawley@galwaydiocese.ie</a></p>
+<p>Galway Diocesan Designated Liaison Person for Safeguarding Children: Aileen Cawley <a href="tel:+353852288047" style="color:#1d4ed8;font-weight:600;">085 2288047</a> <a href="mailto:acawley@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">acawley@galwaydiocese.ie</a></p>
 <p>Exposition of the Blessed Sacrament:</p>
 <p>Ballinderreen—Tuesdays 6pm until before 7pm Mass.</p>
 <p>Kinvara— Thursday from after 10am Mass until 7.30pm in Adoration Chapel (except July &amp; August), Friday until 11.00am on main altar.</p>
-<p>Monthly Communion&#x27;First Friday&#x27; Calls:</p>
-<p>First Friday of the month and the day before it.</p>
-<p>Confessions: Every Saturday in St. Joseph&#x27;s Church, Kinvara. Every Tuesday in Ballinderreen</p>
-<p>Baptisms: Saturdays at 12 noon.</p>
-<p>Please contact the parish office to book.</p>
-<p>Marriages:</p>
-<p>All couples must give at least 6 months notice and meet Parish Priest for pre-nuptial enquiry forms and to discuss date, in order to book.</p>
+<p>Monthly Communion&#x27;First Friday&#x27; Calls: First Friday of the month and the day before it.</p>
+<p>Confessions: Every Saturday 6pm—6.45pm in St. Joseph&#x27;s Church, Kinvara. Every Tuesday 6pm—6.45pm in Ballinderreen</p>
+<p>Baptisms: Saturdays at 12 noon. Please contact the parish office to book.</p>
+<p>Marriages: All couples must give at least 6 months notice and meet Parish Priest for pre-nuptial enquiry forms and to discuss date, in order to book.</p>
 <p>Last week&#x27;s parish offertory collections</p>
 <p>Kinvara: €1945.02</p>
 <p>Ballinderreen: €530.00</p>
 <p>Thank you for your contributions.</p>
-<p>Coeliac Hosts:</p>
+<p>Coeliac Hosts</p>
 <p>Please indicate to the Priest as you receive.</p>
-<hr>
 <h3 class="b-head">Mass Times</h3>
 <p>&amp; Intentions for the week ahead</p>
 <h4 class="b-sub">Ballinderreen</h4>
@@ -2262,7 +2181,9 @@
 <p>Sunday $20^{\text{th}}$ December—10:30am</p>
 <p>John Martyn Senior, Mulrook, anniversary and his sister Della Leonard, Mulrook and Dundalk, anniversary.</p>
 <p>Saturday December— St Joseph&#x27;s—7:00pm</p>
-<p>Michael &amp; Kathleen Staunton, Loughcurra, anniversary; Patrick &amp; Mary Kate Nolan, Moy, anniversary; Martin Joyce, Moy &amp; deceased members of the Nolan &amp; Joyce family;</p>
+<p>Michael &amp; Kathleen Staunton, Loughcurra, anniversary;</p>
+<p>Patrick &amp; Mary Kate Nolan, Moy, anniversary;</p>
+<p>Martin Joyce, Moy &amp; deceased members of the Nolan &amp; Joyce family;</p>
 <p>Joe Corless and his son Kieran Corless, Main Street, anniversary and deceased members of the Corless family.</p>
 <p>Sunday $13^{\text{th}}$ December—Doorus—9:00am</p>
 <p>Bridget Costello, Aughinish South, anniversary and deceased members of the Costello and Mogan family;</p>
@@ -2285,8 +2206,78 @@
 <p>Dr. Francis Greene, Kinvara, anniversary;</p>
 <p>Jack and Nora Conole, Crushoa, anniversary.</p>
 <hr>
+<p class="page-label">Page 13</p>
+<h3 class="b-head">BALLINDERREEN AND KINVARA PARISHES</h3>
+<p>DIOCESE OF GALWAY, KILMACDUAGH &amp; KILFENORA</p>
+<h3 class="b-head">Newsletter</h3>
+<p>Sunday, December 2026</p>
+<p>Parish Priest: Fr Hugh Clifford</p>
+<p>Phone no. <a href="tel:+35391637154" style="color:#1d4ed8;font-weight:600;">091-637154</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:bkpp@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">bkpp@galwaydiocese.ie</a></p>
+<p>Parish Secretary: Orla Vesey</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Phone No. <a href="tel:+353868577644" style="color:#1d4ed8;font-weight:600;">086-8577644</a> (office hours only).</p>
+<p>Office Opening Hours: Tuesday—Friday (inclusive) 9.30am—12.30pm</p>
+<p>*Ballinderreen: Tuesday &amp; Wednesday*</p>
+<p>*Kinvara: Thursday &amp; Friday*</p>
+<h3 class="b-head">Parish Office</h3>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:bkoffice@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">bkoffice@galwaydiocese.ie</a></p>
+<p>Website: ballinderreenandkinvaraparishes.ie</p>
+<h4 class="b-sub">Facebook</h4>
+<p>Ballinderreen and Kinvara Parishes</p>
+<p>Galway Diocesan Designated Liaison Person for Safeguarding Children:</p>
+<p>Aileen Cawley <a href="tel:+353852288047" style="color:#1d4ed8;font-weight:600;">085 2288047</a></p>
+<p><a href="mailto:acawley@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">acawley@galwaydiocese.ie</a></p>
+<p>Exposition of the Blessed Sacrament:</p>
+<p>*Ballinderreen*—Tuesdays 6pm until before 7pm Mass.</p>
+<p>*Kinvara*— Thursday from after 10am Mass until 7.30pm in Adoration Chapel (except July &amp; August), Friday until 11.00am on main altar.</p>
+<p>Monthly Communion&#x27;First Friday&#x27; Calls:</p>
+<p>First Friday of the month and the day before it.</p>
+<p>Confessions: Every Saturday 6pm—6.45pm in St. Joseph&#x27;s Church, Kinvara. Every Tuesday 6pm—6.45pm in Ballinderreen</p>
+<p>Baptisms: Saturdays at 12 noon.</p>
+<p>Please contact the parish office to book.</p>
+<p>Marriages:</p>
+<p>*All couples must give at least 6 months notice and meet Parish Priest for pre-nuptial enquiry forms and to discuss date, in order to book.*</p>
+<p>Last week&#x27;s parish offertory collections</p>
+<p>Kinvara: €1945.02</p>
+<p>Ballinderreen: €530.00</p>
+<p>*Thank you for your contributions.*</p>
+<p>Coeliac Hosts:</p>
+<p>Please indicate to the Priest as you receive.</p>
+<hr>
+<h3 class="b-head">Mass Times</h3>
+<p>&amp; Intentions for the week ahead</p>
+<h4 class="b-sub">Ballinderreen</h4>
+<p>Sunday 13 December—10:30am</p>
+<p>Billy Carr, Keamsella, anniversary.</p>
+<p>Tuesday December—7:00pm</p>
+<p>Mark Fordham, Keamsella, anniversary.</p>
+<p>Wednesday $16^{\texttext{th}}$ December—9:15am</p>
+<p>Parish Mass cards for the deceased.</p>
+<p>Sunday 20 December—10:30am</p>
+<p>John Martyn Senior, Mulrook, anniversary and his sister Della Leonard, Mulrook and Dundalk, anniversary.</p>
+<p>Saturday 12 December—St Joseph&#x27;s—7:00pm</p>
+<p>Michael &amp; Kathleen Staunton, Loughcurra, anniversary; Patrick &amp; Mary Kate Nolan, Moy, anniversary; Martin Joyce, Moy &amp; deceased members of the Nolan &amp; Joyce family; Joe Corless and his son Kieran Corless, Main Street, anniversary and deceased members of the Corless family.</p>
+<p>Sunday 13 December—Doorus—9:00am</p>
+<p>Bridget Costello, Aughinish South, anniversary and deceased members of the Costello and Mogan family; Delia Mahon, Geeha, anniversary;</p>
+<p>St Colman&#x27;s Church—12:00 noon</p>
+<p>John Connole, Main Street, Kinvara, anniversary, and his wife Martina Connole, anniversary; Drahoslav Janku, Czech Republic, anniversary.</p>
+<p>Frances Keane, The Cottage, Cartron, Kinvara, anniv.</p>
+<p>Thursday December—St Joseph&#x27;s—10:00am</p>
+<p>People of Kinvara and Ballinderreen Parishes.</p>
+<p>Friday December—St Joseph&#x27;s—10.00am</p>
+<p>People of Kinvara and Ballinderreen Parishes.</p>
+<p>Saturday 19 December—St Joseph&#x27;s—7:00pm</p>
+<p>Patrick and Ellen Lee, Funshin, anniversary and deceased members of the Lee and Joyce family; Jack Quinn and Mary Kate Gorman Quinn, Moy, anniversary and deceased members of the Quinn and Gorman family; Tom Burke, Moy, anniversary.</p>
+<p>Sunday December— Doorus—9:00am</p>
+<p>Mass.</p>
+<p>St Colman&#x27;s, Kinvara—12:00 noon</p>
+<p>Dr. Francis Greene, Kinvara, anniversary; Jack and Nora Conole, Crushoa, anniversary.</p>
+<hr>
 <header class="ocr-parish-masthead" id="ocr-parish-knocknacarra" data-parish-name="Knocknacarra"><h2 class="ocr-parish-name">Knocknacarra</h2></header>
-<p class="page-label">Page 12</p>
+<p class="page-label">Page 14</p>
 <p>13th December, 2026</p>
 <p>Paróiste</p>
 <p>Naomh Eoin,</p>
@@ -2431,163 +2422,85 @@
 <p>9pm Christmas Eve Masses or at the 9.30am, 10.45am &amp; 12 noon Christmas</p>
 <p>Day Masses - please give your name to Eileen or Julie in the Sacristy.</p>
 <hr>
-<header class="ocr-parish-masthead" id="ocr-parish-moycullen" data-parish-name="Moycullen"><h2 class="ocr-parish-name">Moycullen</h2><p class="ocr-parish-date">13/12/2026</p></header>
-<p class="page-label">Page 13</p>
-<p>Church of The Immaculate Conception</p>
-<p>Muire gan Smál, Maigh Cuilinn</p>
-<p>Fr. Martin Whelan PP <a href="tel:+35391555106" style="color:#1d4ed8;font-weight:600;">091-555106</a> / <a href="tel:+353858253379" style="color:#1d4ed8;font-weight:600;">085-8253379</a> (text/Whats App ONLY)</p>
+<header class="ocr-parish-masthead" id="ocr-parish-moycullen" data-parish-name="Moycullen"><h2 class="ocr-parish-name">Moycullen</h2></header>
+<p class="page-label">Page 15</p>
+<p>Church of The 371mmarculate Concey</p>
+<p>Muire gan Smal, “Maigh Cuilinn</p>
+<p>HMopcullen Parish Newsletter</p>
+<p>Fr. Martin Whelan PP <a href="tel:+35391555106" style="color:#1d4ed8;font-weight:600;">091-555106</a> / <a href="tel:+353858253379" style="color:#1d4ed8;font-weight:600;">085-8253379</a> (text/Whats App (</p>
+<p>(</p>
 <h4 class="b-sub">E-mail</h4>
-<p><a href="mailto:moycullen@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">moycullen@galwaydiocese.ie</a> URL: <a href="https://www.moycullenparish.com" target="_blank" rel="noopener noreferrer">www.moycullenparish.com</a></p>
-<h3 class="b-head">Mass Times</h3>
-<p>Saturday Eve: 7pm</p>
-<p>(Vigil Mass)</p>
-<p>Sunday Morning:</p>
-<p>10am &amp; 12 noon</p>
+<p><a href="mailto:moycullen@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">moycullen@galwaydiocese.ie</a> URL: <a href="https://www.moycullenparis" target="_blank" rel="noopener noreferrer">www.moycullenparis</a></p>
+<h4 class="b-sub">Mass Times</h4>
+<p>MASS INTENTION:</p>
+<p>Saturday Eve:7pm [i sat12 7pm John Hand Jr, Clydagh (3rd A)</p>
+<p>(isis a S) in Thomas Lydon, Gortahochree (5th A)</p>
+<p>Tom 4 42 noe, Peggy Lydon, Ballyquirke (A)</p>
 <h3 class="b-head">Weekday Mass</h3>
-<p>9.30am Tue—Fri.</p>
-<p>Holy Days:</p>
-<p>7pm (Vigil Mass)</p>
-<p>&amp; 12 noon</p>
-<p>Fr Martin avail-</p>
-<p>able after wknd</p>
-<p>Masses, for 10</p>
-<p>min in Sacristy.</p>
-<p>Coeliacs:</p>
-<p>Gluten Free host</p>
-<p>available from the</p>
-<p>priest at the Altar.</p>
-<p>Baptisms:</p>
-<p>1st &amp; 3rd Sundays,</p>
-<p>each month</p>
-<p>1pm. 2 wks notice.</p>
-<p>Pastoral Council</p>
-<p>Caifé &amp; Dónuts</p>
-<p>1st Sun of Month</p>
-<p>after 10am Mass</p>
-<p>Marriages:</p>
-<p>3 months notice for</p>
-<p>Church &amp; State</p>
-<p>Pre-Marriage</p>
-<p>Course:</p>
-<p>Book 1 year in</p>
-<p>advance</p>
-<h3 class="b-head">Confession</h3>
-<p>Sateve 6-6:45pm</p>
-<p>and by Request</p>
-<p>Communion</p>
-<p>Calls: 1st Fri, of</p>
-<p>Mth &amp; on request.</p>
-<p>Adoration:</p>
-<p>Tue 10-10:30am</p>
-<p>Wed 8 - 9pm,</p>
-<p>Fri 10am-11am &amp;</p>
-<p>Suneve, 7pm</p>
-<h3 class="b-head">Parish Office</h3>
-<p><a href="tel:+35391555106" style="color:#1d4ed8;font-weight:600;">091-555106</a>/085-</p>
-<p>8253379. Open:</p>
-<p>9:30am-1:30pm,</p>
-<p>Mon—Fri.</p>
-<p>St Vincent de</p>
-<p>Paul: <a href="tel:+35391563233" style="color:#1d4ed8;font-weight:600;">091-563233</a>.</p>
-<h3 class="b-head">MASS INTENTION</h3>
-<p>Sat 12 7pm</p>
-<p>John Hand Jr, Clydagh (3rd A)</p>
-<p>Thomas Lydon, Gortahochree (5th A)</p>
-<p>Peggy Lydon, Ballyquirke (A)</p>
 <p>Benny Golding, Claregalway / Slieveaneena</p>
-<p>Sun 13 10am</p>
-<p>Maut Mulvoy, Cluain na Binne (A)</p>
-<p>Teresa Rabbitte, Poulnaclough (100th B’day</p>
-<p>Rem)</p>
-<p>Dec’d Connor &amp; Carr Fams, Gortachalla &amp;</p>
-<p>Cartoor (Remb)</p>
-<p>Peter, Margaret &amp; Baby, John Melia, Cartoor</p>
-<p>12 noon</p>
-<p>People of the Parish</p>
-<p>Mon 14</p>
-<p>No Mass</p>
-<p>Tue 15 9:30am</p>
-<p>Frank Hayden, Salthill (3rd A)</p>
-<p>Wed 16 9:30am</p>
-<p>Private Intention</p>
-<p>Thu 17 9:30am</p>
-<p>Fri 18 9:30am</p>
-<p>Annie &amp; Jim Monaghan, Cavan (A)</p>
-<p>7:30pm</p>
-<p>BETHLEM PEACE LIGHT Service</p>
-<p>Sat 19 7pm</p>
-<p>Paddy &amp; Mary-Margaret Grant,</p>
-<p>Drimavoughane</p>
-<p>Martin &amp; Nora Lydon, son, Thomas &amp;</p>
-<p>daughter, Philomena Joyce, Gortahokera (A)</p>
-<p>Bernice Madden-Kenny &amp; Julie Lydon-</p>
-<p>Farrell, Tullokyne (A)</p>
-<p>Eoghan &amp; Olive Maguire, Mountain Rd, (A)</p>
-<p>Sun 20 10am</p>
-<p>John, Kate &amp; John-Joe Morrow, Rinneen (A)</p>
-<p>William &amp; Tom O’Connor, Thounaghabegga</p>
-<p>Timothy, Nora &amp; Mary-Ellen Keady,</p>
-<p>Lissagurrane</p>
-<p>Barbara, Tom &amp; son, Martin Davoren,</p>
-<p>Corcullen (A)</p>
-<p>12 noon</p>
-<p>People of the Parish</p>
-<h3 class="b-head">Please pray for</h3>
-<h3 class="b-head">recently deceased</h3>
-<p>Helena O’Toole, Oughterard sister of Kathy Kyne &amp; Bríd D’arcy,</p>
-<p>Sr Alfonsus (Margaret Daly), La Sainte Union Bath, sister of</p>
-<p>Bernadette Faherty, Newtown</p>
-<p>Church Cleaning: Drumaveg</p>
-<p>Counters:</p>
-<p>This week: Team 6</p>
-<p>Next week: Team 7</p>
-<p>Readers: This Week</p>
-<p>Next Week</p>
-<p>7pm Mary Duffy</p>
-<p>Mary Anne Feeney</p>
-<p>10am Peter Tobin</p>
-<p>Ann Marie Walsh</p>
-<p>12 noon Maura Thornton</p>
-<p>Kate Rodgers</p>
-<p>Eucharistic Ministers for Dec:</p>
-<p>7pm: Maureen Acton, Ann Kelly-Clancy &amp; Olivia King</p>
-<p>10am: Tom Duffy, Nicholas Barrett &amp; Brenda Monaghan</p>
-<p>12 noon: Maureen Brown &amp; Phil Harte</p>
+<p>9.30am Tue—Fri. Sun 13 10am Maut Mulvoy, Cluain na Binne (A),</p>
+<p>Holy Days: Teresa Rabbitte, Poulnaclough (100th B&#x27;day</p>
+<p>7pm (Vigil Mass) Rem)</p>
+<p>&amp; 12 noone Dec&#x27;d Connor &amp; Carr Fams, Gortachalla &amp;</p>
+<p>Fr Martin avail- Cartoor (Remb)</p>
+<p>able after wknde Peter, Margaret &amp; Baby, John Melia, Cartoor</p>
+<p>Masses, for 10 12 noon People of the Parish</p>
+<p>min in Sacristy. Mon 14 No Mass</p>
+<p>Goeliacs: host Tue 15 9:30am. Frank Hayden, Salthill (3rd A)</p>
+<p>: rivate Intention</p>
+<p>available from the Tha 17 g-30am. : &quot;</p>
+<p>priest at the Altar. ff Fri 18 9:30am Annie &amp; Jim Monaghan, Cavan (A)</p>
+<p>Baptisms: 7:30pm BETHLEM PEACE LIGHT Service</p>
+<p>1st &amp; 3rd Sundays, W Sat 19 7pm Paddy &amp; Mary-Margaret Grant,</p>
+<p>gach mone Drimavoughane</p>
+<p>pm. 2 wks notice. Martin &amp; Nora Lydon, son, Thomas &amp;</p>
+<p>Pastoral Council daughter, Philomena Joyce, Gortahokera (A)</p>
+<p>gai &amp; Pontse Bernice Madden-Kenny &amp; Julie Lydon-</p>
+<p>after 10am Mass Farrell, Tullokyne (A)</p>
+<p>. . Eoghan &amp; Olive Maguire, Mountain Rd, (A)</p>
+<p>Marriages: - Sun 20 10am John, Kate &amp; John-Joe Morrow, Rinneen (A)</p>
+<p>3 months notice for William &amp; Tom O’Connor, Thounaghabegga</p>
+<p>Church &amp; State 4</p>
+<p>Pre-Marriagee Timothy, Nora &amp; Mary-Ellen Keady,</p>
+<p>Course: 9 Lissagurrane</p>
+<p>Book 1 year in Barbara, Tom &amp; son, Martin Davoren,</p>
+<p>advance Corcullen (A)</p>
+<p>Confession: PI 12 noon. . People of the Parish</p>
+<p>Sateve 6-6-4 eve 6-6:45pm lease pray or recently leceaset: . ,</p>
+<p>and by Requeste Helena O&#x27;Toole, Oughterard sister of Kathy Kyne &amp; Bríd D’arcy,</p>
+<p>Communion Moycullen. . 5</p>
+<p>Calls: 1st Fri, of Alfonsus (Margaret Daly), La Sainte Union Bath, sister of</p>
+<p>Mth &amp; on request. Bernadette Faherty, Newtown</p>
+<p>Adoration: Church Cleaning: Drumaveg</p>
+<p>Tue 10-10:30am Counters: This week: Team 6</p>
+<p>Wed 8 - 9pm, Next week: Team 7</p>
+<p>Fri 10am-11am &amp; [i Readers: This Week Next Week</p>
+<p>Suneve, 7pm Mary Duffy Mary Anne Feeney</p>
+<h4 class="b-sub">Parish Office</h4>
+<p>10am Peter Tobin Ann Marie Walsh</p>
+<p><a href="tel:+35391555106" style="color:#1d4ed8;font-weight:600;">091-555106</a>/085- 12 noon Maura Thornton Kate Rodgers</p>
+<p>8253379. Open: Eucharistic Ministers for Dec:</p>
+<p>9:30am-1:30pm, 7pm: Maureen Acton, Ann Kelly-Clancy &amp; Olivia King</p>
+<p>Mon—Fri. 10am: Tom Duffy, Nicholas Barrett &amp; Brenda Monaghan</p>
+<p>St Vincent de 12 noon: Maureen Brown &amp; Phil Harte</p>
+<p>Paul: <a href="tel:+35391563233" style="color:#1d4ed8;font-weight:600;">091-563233</a>.</p>
 <p>Offertory: €1575. Online: €45. DFS: €5. DYFS: €20.</p>
-<p>3rd Sunday of Advent</p>
-<p>3rd Sunday of Advent</p>
-<p>3rd Sunday of Advent</p>
-<p>3rd Sunday of Advent</p>
-<p>13th December 2026</p>
-<p>Items for the Newsletter should be delivered,</p>
-<p>in writing or e-mail, by 1pm Thursday evening.</p>
-<p>Please note: Items are included based on</p>
-<p>availability of space, and should be brief and to the point.</p>
-<p>Mass Theme</p>
-<p>Mass Theme</p>
-<p>Mass Theme</p>
-<p>Mass Theme— Téama Aifrinn</p>
-<p>Téama Aifrinn</p>
-<p>Téama Aifrinn</p>
-<p>Téama Aifrinn</p>
+<p>ion 4</p>
+<p>le, 3rd Sund</p>
+<p>13th De</p>
+<p>S]Uasig Theme— Téama Aifrinn</p>
 <p>In the works of John’s Gospel, John the Baptist came as</p>
 <p>a witness, to speak for the light, the true light who was</p>
 <p>coming into the world. In this season of Advent, he</p>
 <p>points us towards, the coming one and he invites us to</p>
 <p>reflect on our need of the light of Jesus in the darkness</p>
 <p>of our lives. Darkness means many things: a sense of</p>
-<p>being lost, a lack of direction, helplessness, sin or indeed</p>
+<p>being lost, a lack of direction, helplessness, sin or indeec</p>
 <p>lack of faith. This Christmas, may the God who said: “</p>
 <p>Let light shine in our hearts to give the light of the know-</p>
 <p>ledge of the glory of God in the face of Jesus Christ (2</p>
 <p>Cor 4:6).</p>
-<p>Reflection</p>
-<p>Reflection</p>
-<p>Reflection</p>
 <p>Reflection-Machnamh</p>
-<p>Machnamh</p>
-<p>Machnamh</p>
-<p>Machnamh</p>
 <p>A Prayer for Advent</p>
 <p>As we prepare in these days for the birth of Jesus,</p>
 <p>your son, we surrender to you the darkness in our lives</p>
@@ -2604,14 +2517,7 @@
 <p>hearts, in our families and friends, and in our homes.</p>
 <p>This Christmastime may Jesus, your son,</p>
 <p>be born anew in our hearts. Amen.</p>
-<p>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</p>
-<p>Notice Board</p>
-<p>Notice Board</p>
-<p>Notice Board</p>
-<p>Notice Board-Clár Fógra</p>
-<p>Clár Fógra</p>
-<p>Clár Fógra</p>
-<p>Clár Fógra</p>
+<p>Potice Board-Clir fúgra</p>
 <p>Children&#x27;s Christmas Eve Mass Pageant- practices</p>
 <p>THIS Sun 13th &amp; NEXT Sun 20th Dec following</p>
 <p>10am Mass. All singers, musicians, actors &amp; readers</p>
@@ -2624,266 +2530,745 @@
 <p>Communion in May 2027. Please attend 15 mins</p>
 <p>before Mass is due to start &amp; bring your Sacrament</p>
 <p>Candle to the Mass.</p>
+<p>Child Protection Policy available in Sacristy</p>
+<p>2026</p>
+<p>a fh sett Chany</p>
+<p>dáia?ACvel</p>
+<p>) of Advent An &amp; - Sa 8</p>
+<p>bró ceall o</p>
+<p>mber 2026 a STIg</p>
 <p>Annual Mass of Remembrance-for all babies who</p>
-<p>have died through miscarriage, stillbirth or neonatal</p>
+<p>rave died through miscarriage, stillbirth or neonatal</p>
 <p>death, takes place THIS Sun, 13 Dec&#x27;26 5pm in the</p>
 <p>Church of the Immaculate Conception, Oranmore.</p>
-<p>Parents, grandparents, siblings, family members &amp;</p>
-<p>friends are warmly invited to attend this special Mass.</p>
+<p>-arents, grandparents, siblings, family members &amp;</p>
+<p>riends are warmly invited to attend this special Mass.</p>
 <p>The Peace Light from Bethlehem is brought to</p>
 <p>Galway each December by local Scout Groups, and will</p>
-<p>visit Moycullen Church on NEXT Fri 18th Dec 7:30pm.</p>
+<p>Jisit Moycullen Church on NEXT Fri 18th Dec 7:30pm.</p>
 <p>All Welcome!</p>
 <p>2nd Confirmation Preparation Mass will take place</p>
 <p>NEXT Sat 19th Dec 7pm, for all the Children &amp;</p>
-<p>their families preparing to be Confirmed in April 2027.</p>
-<p>Please attend 15 mins before Mass is due to start &amp;</p>
-<p>bring your Sacrament Candle to the Mass.</p>
+<p>heir families preparing to be Confirmed in April 2027.</p>
+<p>lease attend 15 mins before Mass is due to start &amp;</p>
+<p>oring your Sacrament Candle to the Mass.</p>
 <p>Parish Christmas Carol Service—Will take place on</p>
 <p>Mon 21st Dec 7pm in Moycullen Church.</p>
 <p>NB: Change to St Stephen’s Day Masses. There will</p>
-<p>be NO Morning Mass on Sat 26th, only 7pm Sat Vigil.</p>
-<p>Child Protection Policy available in Sacristy</p>
-<p>Items for the Newsletter should be delivered,</p>
-<p>in writing or e-mail, by 1pm Thursday evening.</p>
-<p>Please note: Items are included based on</p>
-<p>availability of space, and should be brief and to the point.</p>
-<p>Christmas Mass Bouquets &amp; Candles</p>
-<p>*Mass Bouquets, €2. each &amp; Blessed Candles, €5.</p>
-<p>each are both available from the Parish Office.</p>
-<p>*Masses will be said 24th, 25th &amp; 26th Dec.</p>
-<p>Church of the Immaculate Conception, Moycullen</p>
-<p>Church of the Immaculate Conception, Moycullen</p>
-<p>Church of the Immaculate Conception, Moycullen</p>
-<p>Church of the Immaculate Conception, Moycullen</p>
-<p>Christmas Arrangements</p>
-<p>Christmas Eve (Thur):</p>
-<p>Mass 5:30pm (family Mass)</p>
-<p>Vigil Mass 9 pm</p>
-<p>Christmas Day (Fri):</p>
+<p>se NO Morning Mass on Sat 26th, only 7pm Sat Vigil.</p>
+<p>Christmas Mass Bouquets &amp; Candles B</p>
+<p>“Mass Bouquets, €2. each &amp; Blessed Candles, €5.</p>
+<p>each are both available from the Parish Office. &amp;</p>
+<p>-*Masses will be said 24th, 25th &amp; 26th Dec. By</p>
+<p>Church of the Immaculate Conception, Mopycullen i</p>
+<p>Christmas Arrangements si</p>
+<p>Christmas Eve (Thur) i Nsi</p>
+<p>Mass 5:30pm (family Mass) f4 y si</p>
+<p>Vigil Mass 9 pmxsl</p>
+<p>Christmas Day (Fri): i) “i</p>
 <p>10 am &amp; 12 noon</p>
-<p>St. Stephen’s Day: 7 pm Vigil (only)</p>
-<p>Sun 27th Dec: 10 am &amp; 12 noon</p>
-<p>Christmas Octave Masses</p>
-<p>Dec 27th - 1st Jan (daily) 9:30am</p>
-<p>with Mass for Peace</p>
-<p>Sat 2nd &amp; Sun 3rd Jan - normal Wknd Masses</p>
-<p>Feast of the Epiphany- Holy Day</p>
-<p>Vigil Tue 5th 7 pm &amp; Wed 6th 12 noon</p>
-<p>Week day Mass resumes</p>
+<p>St. Stephen&#x27;s Day: 7 pm Vigil (only) AY a</p>
+<p>Sun 27th Dec: 10 am &amp; 12 noon ( il</p>
+<p>Christmas Octave Masses a</p>
+<p>Dec 27th - 1st Jan (daily) 9:30am Christmas Carol Service</p>
+<p>with Mass for Peace Mon 21st Dec 7pm a Kl</p>
+<p>Sat 2nd &amp; Sun 3rd Jan - normal Wknd Masses Confessions i</p>
+<p>Feast of the Epiphany- Holy Day Sat 19th Dec.,6-6:45pm&amp; &amp; s</p>
+<p>Vigil Tue 5th 7 pm &amp; Wed 6th 12 noon Christmas Eve (Thur 24th) &amp;| P</p>
+<p>Week day Mass resumes 9:30- 10:30am &amp;3-4pm a</p>
 <p>Thur 7th Jan 9:30am.</p>
-<p>Christmas Carol Service</p>
-<p>Mon 21st Dec 7pm</p>
-<h3 class="b-head">Confessions</h3>
-<p>Sat 19th Dec., 6 – 6:45pm &amp;</p>
-<p>Christmas Eve (Thur 24th)</p>
-<p>9:30 – 10:30am &amp; 3 – 4 pm</p>
+<p>Items for the Newsletter should be delivered, 3</p>
+<p>in writing or e-mail, by 1pm Thursday evening. 2</p>
+<p>Please note: Items are included based on g</p>
+<p>availability of space, and should be brief and to the point. 8</p>
 <hr>
-<header class="ocr-parish-masthead" id="ocr-parish-salthill" data-parish-name="Salthill"><h2 class="ocr-parish-name">Salthill</h2><p class="ocr-parish-date">13/12/2026</p></header>
-<p class="page-label">Page 14</p>
-<p>Sat 12th 5.30pm Brenda Small (A); Joe Lally (3rd A)</p>
-<p>Jimmy Ward Snr &amp; Jimmy Ward Jnr (A)</p>
-<p>Baby Rory Ward (A) &amp; Bea Ward R.I.P.</p>
-<p>Mary &amp; Michael Byrne (A) &amp; decd members of the</p>
-<p>Brennan &amp; McDonnell Families</p>
-<p>Martin Garvey, Catherine &amp; Joe Mitchell, Ann Mitchell</p>
-<p>&amp; Fr Max Mitchell (Remb)</p>
-<p>MML</p>
-<p>Sun 13th 9.30am Jack, Maureen, Harry &amp; Liam Bailey (A</p>
-<p>Kate O’Neill (A); Margaret &amp; Tom Gaffney (A</p>
-<p>MML</p>
-<p>11am</p>
-<p>Michael, Maura &amp; Peter McLoughlin;</p>
-<p>Vinny Byrne (19th Joe Caffrey (A); Martin Scully (A)</p>
-<p>Jane &amp; Patrick Molloy (A); Jeannette McCarthy (A)</p>
-<p>Brian McKenna (15th Maura &amp; Brian Tonge (A);</p>
-<p>Frank Hayden (A) Mary Ellen &amp; Leo Murphy (A</p>
-<p>John &amp; Bridie Collins (A) &amp; decd family members</p>
-<p>MML</p>
-<p>Mon 14th 10am</p>
-<p>People of the Parish</p>
-<p>MML</p>
-<p>Wed 16th 10am</p>
-<p>Denis Carey (A) &amp; his wife Kathleen; Peter O Beirn (A)</p>
-<p>Decd members of the Dolan, Corless &amp; Bruzzi families</p>
-<p>Pat Mullen (B’day Remb); Bríd O’Loughlin (A)</p>
-<p>Michael McDonagh (B’day Remb); Special Inten on</p>
-<p>MML</p>
-<p>Thur 17th 10am</p>
-<p>Mairéad, Sorcha &amp; Murt Folan (A)</p>
-<p>Deirdre Melvin (6th Michael Morris (A)</p>
-<p>MML</p>
-<p>Fri 18th 10am</p>
-<p>Special Intention</p>
-<p>MML</p>
-<p>Mass Intentions This Week</p>
-<p>We pray for those who died recently Siobhán McCurtin, Hazel Park;</p>
-<p>Dermot Houlihan, Upr Salthill and for Anniversaries and Birthday Remembrances</p>
-<p>at this time of the year who have gone to God.</p>
-<p>Mass Intentions next week</p>
-<p>Sat 19th 5.30pm Seán Hosty, Rockbarton Green (Months Mind)</p>
-<p>Pat &amp; Peggy Stack (A); &amp; Evelyn Finan (A); Austin Keogh (A)</p>
-<p>Padraic, Bridie &amp; Ann Gill (A); Hugh &amp; Angela Berry (A)</p>
-<p>Pat McDonagh (A); Kevin &amp; Phyllis Treston (A)</p>
-<p>Sun 20th 9.30am Sheila Guerin (1st Jim Fives (6th Sarah Burke (A)</p>
-<p>Margaret Kyne (A) &amp; decd members of the Kyne &amp; Doyle families;</p>
-<p>11am Jim Sugrue (1st Mary Fahy (1st Paddy Whelan (7th A)</p>
-<p>Jim &amp; Peggy Kearney (A); Tommy &amp; Kay Nevin (A)</p>
-<p>Nellie Browne (3rd Paddy Folan (80th B’day Remb)</p>
-<p>Margaret Smyth (Remb); Kieran Boran (A)</p>
-<p>Christy Fitzgerald (B’day Remb) &amp; his parents;</p>
-<p>SUNDAY 13th December 2026</p>
-<p>Salthill Parish is committed to the protection of all</p>
-<p>children and young people in our Church.</p>
-<p>See notice boards for contact persons.</p>
-<p>Children’s Christmas Tree lighting on today at 3 pm. This</p>
-<p>annual event allows the children to connect with the true sto-</p>
-<p>ry of Christmas.</p>
-<p>——–——————————</p>
-<p>Christmas Dues; Many thanks for your continued support</p>
-<p>to the Parish. There are Dues envelopes at front and back of</p>
-<p>church.</p>
-<p>Christmas Tridium of Masses Bouquets available Parish Office</p>
-<p>€2.50 each.</p>
-<p>Parish in Action</p>
-<p>Lunch Club: Friday 1pm in Galilee House.</p>
-<p>Ark Café: Every Monday after 10am Mass in Conference Room. All Wel-</p>
-<p>come</p>
-<p>Mens’s Shed: Tuesdays in Galilee House 10.30am</p>
-<p>Gentle Excercises: 12.30pm Wed and 11.45am on Friday in Conference</p>
-<p>Room</p>
-<p>Crochet: Finished until after Christmas</p>
-<p>———————————————————————–—————————--</p>
-<p>Parish New</p>
-<p>Parish New</p>
-<p>Parish New</p>
-<h3 class="b-head">Parish News</h3>
-<p>“CHRIST THE KING PARISH — A FAMILY OF FAMILIES”</p>
-<p>Holy Communion Rota for December</p>
-<p>5:30pm 9.30am 11am</p>
-<p>Frank Phelan Margaret Quigley Mary Comer</p>
-<p>Michael McCann Tom Quigley Catherine Quinlan</p>
-<p>Sheila Garvey Mary O’Mahoney Evangeline Cummins</p>
-<p>Renee de Souza Mary O’Hara Ann Flanagan</p>
-<p>Mary McDonnell Fiona Jackson</p>
-<p>Mary Bleeker</p>
-<hr>
-<p class="page-label">Page 15</p>
-<p>Let Your Light Shine</p>
-<p>| Third Sunday of Advent John 1:6–8, 19–28</p>
-<p>A little girl was helping her grandmother put a candle in</p>
-<p>the front window.</p>
-<p>“Why do we put a candle there, Granny?” she asked.</p>
-<p>“It’s an old Christmas tradition,” Granny replied. “It’s a</p>
-<p>sign of welcome to those who might be passing by.”</p>
-<p>“But what if nobody comes?”</p>
-<p>“Well,” smiled Granny, “sometimes it’s enough for some-</p>
-<p>one to know that there is a light shining and that they</p>
-<p>would be welcome.”</p>
-<p>———————————————</p>
-<p>In today’s Gospel, John the Baptist comes to bear witness</p>
-<p>to the light. He points beyond himself to Jesus, the true</p>
-<p>light of the world.</p>
-<p>As Christmas approaches, we are reminded that we too</p>
-<p>can bear witness to that light through the way we live.</p>
-<p>For some, Christmas is a time of great joy. For others, it</p>
-<p>can be a time of loneliness, sadness or difficult memories.</p>
-<p>A telephone call, an invitation, a visit or a simple word of</p>
-<p>encouragement can bring light into someone’s darkness.</p>
-<p>We may never fully appreciate the difference our kindness</p>
-<p>makes in another person’s life.</p>
-<p>WE CANNOT REMOVE ALL THE DARKNESS IN THE</p>
-<p>WORLD,</p>
-<p>BUT WE CAN EACH LIGHT A CANDLE.</p>
-<p>Something to ponder: Whose Christmas could I brighten</p>
-<p>through a small act of kindness?</p>
-<p>Prayer:</p>
-<p>Lord, help us to recognise your light within us and to</p>
-<p>share it generously with others. May our parish always</p>
-<p>be a place of welcome, friendship and hope. Amen.</p>
-<p>———————————————————————-</p>
-<p>Annual Mass remembering all babies who have died on</p>
-<p>or around the time of birth (stillbirth, neonatal, miscar-</p>
-<p>will be held on the 13th December at 5 O Clock</p>
-<p>in the church of the Immaculate Conception,</p>
-<p>Oranmore. Parents, Grandparents, Siblings, family and</p>
-<p>friends are all warmly invited to this special mass. Con-</p>
-<p>tact Róisín <a href="tel:+353830322262" style="color:#1d4ed8;font-weight:600;">083 0322262</a></p>
-<p>———————————————————————-</p>
-<p>Christmas Fayre at Salerno on Wednesday the 16th of</p>
-<p>December anytime from</p>
-<p>11.30 am. All Welcome.</p>
-<hr>
-<p>St Nicholas’ Collegiate Church - A quiet and reflective</p>
-<p>Candlelit service. All are very welcome to attend the Blue</p>
-<p>Christmas— an ecumenical service for those who find this</p>
-<p>time of year particularly difficult. 17th December 8pm</p>
-<p>See Notice Board.</p>
-<p>———————————————————————-</p>
-<p>St. Vincent De Paul Annual Appeal. There will be no</p>
-<p>door-to-door collection this year. However, the Society</p>
-<p>needs your help more than ever. We thank you for your</p>
-<p>generous contributions in the past. Envelopes are being</p>
-<p>delivered by An Post, through National and Local newspa-</p>
-<p>pers and are available at the Church. Please put your dona-</p>
-<p>tion in an envelope and hand in to the Parish Office or de-</p>
-<p>liver or post to Ozanam House, St. Augustine St., Galway.</p>
-<p>Thank you.</p>
-<p>The Salthill Conference of St Vincent De Paul is looking</p>
-<p>for new members to continue our work in helping people</p>
-<p>in need in our Parish. If you have an interest in helping,</p>
-<p>can you please call <a href="tel:+353872582768" style="color:#1d4ed8;font-weight:600;">087 2582768</a>.</p>
-<hr>
-<p>Prophets of Advent: Unveiling the Mystery of the In-</p>
-<p>carnation Join Emmaus Scripture School this Advent for</p>
-<p>a free three-part series exploring how the first Christmas</p>
-<p>fulfilled Old Testament prophetic promises. Tuesdays: 15th</p>
-<p>Dec, 6:00–7:30pm. More info and registration at https://</p>
-<p>Prophets Of Advent.eventbrite.ie</p>
-<hr>
-<h3 class="b-head">MASS TIMES</h3>
-<p>WEEKENDS</p>
-<p>Saturday: 5:30pm (Vigil)</p>
-<p>Sunday: 9:30am,</p>
-<p>11 am,</p>
-<p>WEEKDAYS:</p>
-<p>Mon, Wed, Thurs, Fri. 10am</p>
-<p>Confessions: Any time on</p>
-<p>request</p>
-<p>Adoration: Rosary</p>
-<p>followed by Adoration until</p>
-<p>6pm. Every day Mon, Wed</p>
-<p>Thurs Fri after 10am mass</p>
-<p>Tues 11am to 6pm</p>
-<p>The Parish Office;</p>
-<p>Hours: Mon-Fri: 9:30—1pm</p>
-<p>2pm –4.pm</p>
-<p>Orna Hosty {Mon–Wed}</p>
-<p>Rhona Bolger [Thurs-Fri]</p>
-<p>Phone: (091) 523413</p>
-<h4 class="b-sub">E-mail</h4>
-<p><a href="mailto:Salthill@galwaydiocese.ie" target="_blank" rel="noopener noreferrer">Salthill@galwaydiocese.ie</a></p>
-<p>Priests of the Parish:</p>
-<p>Fr. Michael McLoughlin</p>
-<p>523413</p>
-<p>Parish Co-Ordinator:</p>
-<p>Frank Keane.</p>
-<p>Parish Sister: Sr Breege</p>
-<p>Flowers</p>
-<p>Weekend Reader</p>
-<p>5.30pm Seamus Hynes</p>
-<p>9.30am</p>
-<p>11am Emer O’Byrne</p>
-<p>Linens</p>
-<p>Maura Connolly</p>
-<p>Huge “Thank You” to all</p>
-<p>our Volunteers and</p>
-<p>Helpers.</p>
-<hr>
-<header class="ocr-parish-masthead" id="ocr-parish-st-joseph" data-parish-name="St Joseph"><h2 class="ocr-parish-name">St Joseph</h2></header>
+<header class="ocr-parish-masthead" id="ocr-parish-salthill" data-parish-name="Salthill"><h2 class="ocr-parish-name">Salthill</h2></header>
 <p class="page-label">Page 16</p>
+<p>! &quot;</p>
+<p>/ $0+#.+1</p>
+<p>2345 #6 7</p>
+<h3 class="b-head">&quot;#$.6</h3>
+<p>8</p>
+<p>$0##$,</p>
+<p>#$2#. 76</p>
+<p>(01#9</p>
+<p>&amp;2&quot;3</p>
+<p>&quot;#.4 &gt;34.6</p>
+<p>$#$&#x27;64</p>
+<p>7.?</p>
+<p>1=&quot;0</p>
+<p>C1%+ $0</p>
+<p>&quot;66$0&#x27;, 9*( 26</p>
+<p>1.6 6</p>
+<p>&quot;#$&#x27;62*</p>
+<p>#62</p>
+<p>&quot;6627 25*</p>
+<p>5 4</p>
+<p>#6 2</p>
+<p>=64</p>
+<p>( 7</p>
+<p>——–——————————</p>
+<p>$0&amp;</p>
+<p>&amp;</p>
+<p>F</p>
+<p>*0/9*#&amp;</p>
+<p>1.%E</p>
+<p>12</p>
+<p>———————————————————————–—————————--</p>
 <hr>
 <p class="page-label">Page 17</p>
+<p>(</p>
+<p>3 &amp;&amp;4 &amp;5!/%–6!7–#6</p>
+<p>6 66</p>
+<p>H .$+)IJ%%0</p>
+<p>H!4%, H!4%</p>
+<p>6 6 J</p>
+<p>%IJ</p>
+<p>H 4%.6&amp;% D</p>
+<p>6</p>
+<p>J</p>
+<p>———————————————</p>
+<p>6 1</p>
+<p>6.6&lt;&lt;</p>
+<p>&amp;6K</p>
+<p>&amp;&amp;</p>
+<p>$.6 6 6 4%0%%</p>
+<p>&amp;&amp;$.0</p>
+<p>2 8 928:2 2 9; 2 2</p>
+<p>89.</p>
+<p>+ 2 2 .1</p>
+<p>6</p>
+<p>$&amp;0</p>
+<p>-4/</p>
+<p>———————————————————————-</p>
+<p>6L&lt; =8</p>
+<p>8</p>
+<p>M A</p>
+<p>———————————————————————-</p>
+<p>?4</p>
+<hr>
+<p>&amp;&amp;</p>
+<p>5</p>
+<p>———————————————————————-</p>
+<p>4 4</p>
+<p>6</p>
+<p>&quot;%+.65 D</p>
+<p>70.</p>
+<p>7</p>
+<p>6</p>
+<p>6+</p>
+<hr>
+<p>&amp;5/ 5 44</p>
+<p>9</p>
+<p>37% 7.%%G</p>
+<p>&amp;6 %GOO</p>
+<hr>
+<p>-</p>
+<p>-</p>
+<p>00/</p>
+<p>-</p>
+<p>/1 /20)</p>
+<p>3 4 5&quot;</p>
+<p>6*2 /1</p>
+<p>3 0)</p>
+<p>00 6*</p>
+<p>77777777777</p>
+<p>77</p>
+<p>#&quot;0</p>
+<p>8&amp;.&amp;()90*</p>
+<p>;1</p>
+<p>&amp;+).0-&#x27;:(&lt;0(</p>
+<p>8</p>
+<p>7777777777777777777777777777777777777777</p>
+<p>/</p>
+<p>2</p>
+<p>-8&amp;</p>
+<p>2</p>
+<p>&amp;9&amp;</p>
+<p>/</p>
+<p>9 34</p>
+<p>.</p>
+<p>1.6H70P.</p>
+<p>1</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-shrule-glencorrib" data-parish-name="Shrule / Glencorrib"><h2 class="ocr-parish-name">Shrule / Glencorrib</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<p class="page-label">Page 18</p>
+<p>SHRULE &amp; GLENCORRIB PARISH NEWSLETTER - SUNDAY 13TH DECEMBER 2026</p>
+<p>Parish</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:parishofshrule3@gmail.com" target="_blank" rel="noopener noreferrer">parishofshrule3@gmail.com</a> Parish</p>
+<h4 class="b-sub">Web</h4>
+<p><a href="https://www.shruleglencorrib.com" target="_blank" rel="noopener noreferrer">www.shruleglencorrib.com</a></p>
+<p>Fr. Vivian Loughrey PP, Parochial House, Ramolin, Shrule, Co. Mayo H91 V2FK <a href="tel:+3539331262" style="color:#1d4ed8;font-weight:600;">093 31262</a>)</p>
+<p>Newsletter 1,622– Newsletter submissions: <a href="mailto:newsletter@shruleglencorrib.com" target="_blank" rel="noopener noreferrer">newsletter@shruleglencorrib.com</a></p>
+<p>Extended Newsletter Available at <a href="https://www.shruleglencorrib.com/newsletter" target="_blank" rel="noopener noreferrer">www.shruleglencorrib.com/newsletter</a></p>
+<p>All Masses available on: Radio:101.4 FM –</p>
+<h4 class="b-sub">Facebook</h4>
+<p>Shrule Parish –</p>
+<h4 class="b-sub">Web</h4>
+<p>churchtv.ie</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>OPENING HOURS</p>
+<p>Shrule - Parochial House, Tuesdays 10.30am to 12-noon</p>
+<p>Glencorrib - Curates House (Sunny Days), Wednesdays 10.30am to 12-noon</p>
+<p>THIRD SUNDAY OF ADVENT - (YEAR A) MASS DATES, TIMES &amp; INTENTIONS</p>
+<p>ST. JOSEPH’S CHURCH, SHRULE - Dedicated 1832</p>
+<p>Sat</p>
+<p>12th Dec</p>
+<p>8:00pm</p>
+<p>Patty Heneghan</p>
+<p>Sun</p>
+<p>13th Dec</p>
+<p>11.00 am</p>
+<p>Mary Langan &amp; parents John &amp; Julia Langan, &amp; son Pat Langan</p>
+<p>Jarlath Grimes</p>
+<p>Tue</p>
+<p>15th Dec</p>
+<p>9:30am</p>
+<p>Mass</p>
+<p>Wed</p>
+<p>16th Dec</p>
+<p>9:30am</p>
+<p>Jarlath Grimes</p>
+<p>Thu</p>
+<p>17th Dec</p>
+<p>9:30am</p>
+<p>Martha Burke Rathgranagher</p>
+<p>Fri</p>
+<p>18th Dec</p>
+<p>7:00pm</p>
+<p>Adoration of the Blessed Sacrament – 7pm to 7.55pm</p>
+<p>8:00pm</p>
+<p>Paddy &amp; Bridget Naughton; Ronan Gibbons</p>
+<p>Sat</p>
+<p>19th Dec</p>
+<p>8:00pm</p>
+<p>Maggie &amp; Anthony Hyland &amp; son Michael Hyland</p>
+<p>Michael &amp; Nora Monaghan &amp; son Leo Monoghan</p>
+<p>Sun</p>
+<p>20th Dec</p>
+<p>11.00 am</p>
+<p>Deceased of Parish Community 2026</p>
+<p>CHURCH OF THE IMMACULATE CONCEPTION, GLENCORRIB - Dedicated 1876</p>
+<p>Sat</p>
+<p>12th Dec</p>
+<p>6:30pm</p>
+<p>Bridget &amp; Michael Holland, daughters Marie &amp; Anne</p>
+<p>&amp; sons Michael &amp; PJ</p>
+<p>Dell Maye</p>
+<p>Sun</p>
+<p>13th Dec</p>
+<p>9.30 am</p>
+<p>Ned Morrin</p>
+<p>Wed</p>
+<p>16th Dec</p>
+<p>10:10am</p>
+<p>Sonnie Waldron</p>
+<p>Fri</p>
+<p>18th Dec</p>
+<p>6:00pm</p>
+<p>Adoration of the Blessed Sacrament – 6pm to 6.55pm</p>
+<p>7:00pm</p>
+<p>John &amp; Teresa Hyland, sons Michael, &amp; Paddy Hyland &amp; DM</p>
+<p>Hyland Family</p>
+<p>Sat</p>
+<p>19th Dec</p>
+<p>6:30pm</p>
+<p>Mary Newell</p>
+<p>Mai &amp; Jack Moran &amp; DM Moran Family</p>
+<p>Martha Hennelly &amp; DM Hennelly Family</p>
+<p>Sun</p>
+<p>20th Dec</p>
+<p>9.30 am</p>
+<p>John Mellette &amp; DM Mellette Family; Kathleen Carr</p>
+<p>CHURCH ROTAS FOR DECEMBER</p>
+<p>SHRULE</p>
+<p>GLENCORRIB</p>
+<p>LAY READERS – Vigil</p>
+<p>Donagh Greaney</p>
+<p>Bridie Biggins</p>
+<p>LAY READERS – Morning</p>
+<p>Carmel Heneghan</p>
+<p>Mary Garvey</p>
+<p>EUCHARISTIC MINISTERS-Vigil</p>
+<p>Rita Davin</p>
+<p>Nellie Hogan</p>
+<p>EUCHARISTIC MINISTERS - Morning</p>
+<p>Carmel Forde</p>
+<p>Dan Shaughnessy</p>
+<p>ALTAR SOCIETY</p>
+<p>Largan, Joyce &amp; Shrule Grove</p>
+<p>Glencorrib A</p>
+<p>Weekly Offertory Collection: Many thanks to those who donate to the weekly offering,</p>
+<p>which goes towards the maintenance and works being carried out in the churches.</p>
+<p>Last week’s Offertory Collections: Shrule: €1795.15 / Glencorrib: €1573.05</p>
+<p>Thank you to all who return their Weekly Envelopes. If you are new to the parish, we</p>
+<p>welcome you, and if you would like to be included in our weekly dues/envelopes, please</p>
+<p>contact the parish office. Your support is very much appreciated. If you would like to give</p>
+<p>your contributions via electronic transfer, please use the following accounts (Please include</p>
+<p>your name and envelope number in the transaction):</p>
+<p>Shrule Church Account:</p>
+<p>Name: Shrule/Glencorrib Church 1</p>
+<p>IBAN: IE04 BOFI 9037 6089 6363 11</p>
+<p>BIC: BOFI IE2D</p>
+<p>Glencorrib Church Account:</p>
+<p>Name: Shrule/Glencorrib Church 2</p>
+<p>IBAN: IE51 BOFI 9037 6089 6363 38</p>
+<p>BIC: BOFI IE2D</p>
+<hr>
+<p class="page-label">Page 19</p>
+<p>A joyful heart. A light to share.</p>
+<p>As we light the third Advent candle, we rejoice that Christmas is</p>
+<p>drawing near. The rose-coloured candle reminds us of the joy Christ</p>
+<p>brings—a joy that can sustain us even when life is difficult.</p>
+<p>Joy grows in simple moments: a warm welcome, shared laughter or</p>
+<p>time spent with someone who feels alone. As we prepare to welcome</p>
+<p>Jesus, we can help others discover the goodness and love already</p>
+<p>around them. This week, whose day could we brighten with a little joy?</p>
+<p>The Rose Light of Gaudete</p>
+<p>Midway through the winter dark,</p>
+<p>a softer candle glows,</p>
+<p>a quiet shift from purple shade</p>
+<p>to a warm and gentle rose.</p>
+<p>Not loud, not forced, not born of ease,</p>
+<p>but steady, deep, and true—</p>
+<p>a sudden spark of waking joy</p>
+<p>that meets us where we are.</p>
+<p>In crowded days and hurried plans,</p>
+<p>we chase what fades away,</p>
+<p>yet grace is moving quietly</p>
+<p>to meet us in the fray.</p>
+<p>So breathe, look up, let hope take root,</p>
+<p>and carry light to others too;</p>
+<p>the nearness of the coming dawn</p>
+<p>is making all things new.</p>
+<p>The next Latin Mass will take place</p>
+<p>this Sunday December 13 at 6pm, in</p>
+<p>the Blessed Sacrament Chapel Knock.</p>
+<p>World Youth Day 2027 – Seoul:</p>
+<p>Expressions of interest are invited</p>
+<p>from those aged 19–30 for World</p>
+<p>Youth Day in Seoul, 27 July–12</p>
+<p>August 2027 approx.</p>
+<p>Email your and parish to</p>
+<p><a href="mailto:dlohan@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">dlohan@clonfertgalway.ie</a>.</p>
+<p>Local Wildlife Photographic</p>
+<p>Exhibition along with a photographic</p>
+<p>book showcasing our local wildlife at</p>
+<p>St Fursa’s Community Centre on</p>
+<p>Saturday and Sunday 12/13th of</p>
+<p>December from 4pm - 9pm with Local</p>
+<p>Wildlife Photographer - Shay Doran.</p>
+<p>PARISH CHRISTMAS CARDS: Christmas cards will be available at all</p>
+<p>weekend masses in Shrule Church, Glencorrib Church and Shrule Post Office</p>
+<p>in the coming weeks. All proceeds will go towards the renovations of our</p>
+<p>churches. Thank you for your continued support.</p>
+<p>Christmas Card Game:</p>
+<p>Wednesday, 16th December at</p>
+<p>8:30pm in Glencorrib Community</p>
+<p>Centre. Lots of prizes and tea and</p>
+<p>goodies at the interval. All Welcome!</p>
+<p>Family Carers Ireland:</p>
+<p>Are you caring for a loved one at</p>
+<p>home with additional needs? A</p>
+<p>spouse, partner, child, close relative,</p>
+<p>or neighbour? Then you are a family carer! Become a</p>
+<p>member of Family Carers Ireland, the national charity</p>
+<p>supporting Ireland’s 624,000+ family carers</p>
+<p>nationwide.</p>
+<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can support</p>
+<p>you or visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a>.</p>
+<hr>
+<p class="page-label">Page 20</p>
+<p>Shrule Community Partnership- A Night Of Musical Magic!</p>
+<p>What a fantastic night of musical talent in St. Joseph&#x27;s Church,</p>
+<p>Shrule last Friday evening in aid of Shrule Community</p>
+<p>Partnership&#x27;s Astro and Sensory Garden Fundraiser! Artists from</p>
+<p>our local community and neighbouring parishes came out to delight a packed venue. There</p>
+<p>was a great variety of performances and it was a very successful night.</p>
+<p>A huge thank you to all the performers who came to play, sing and support our cause. We</p>
+<p>also extend our heartfelt thanks to the sponsors of the project and to the sponsors of our</p>
+<p>raffle on the night. We are grateful to all who sold and bought tickets for the event and to</p>
+<p>those who supported in any way.</p>
+<p>We&#x27;re delighted to share that work has started and is now underway on the project with</p>
+<p>our contractor, Karol Curran, Plant Hire Limited. It&#x27;s great to see it get underway with the</p>
+<p>help and support of our community and we will keep you updated as the work progresses.</p>
+<p>A recording of the event is available at the following link.</p>
+<p>Walk the Camino de Santiago – The English Way</p>
+<p>Take on the final 110km of the Camino de Santiago – The English Way – on a memorable</p>
+<p>six-day pilgrimage while raising vital funds for cancer research with Breakthrough Cancer</p>
+<p>Research.</p>
+<p>From 19th–27th April, begin your journey in Ferrol, Spain, following the historic pilgrim</p>
+<p>route through beautiful estuaries, peaceful woodlands and rolling green hills.</p>
+<p>To find out more or register your interest, email <a href="mailto:edel@breakcancer.ie" target="_blank" rel="noopener noreferrer">edel@breakcancer.ie</a> or call <a href="tel:+353214226655" style="color:#1d4ed8;font-weight:600;">021 422 6655</a>.</p>
+<p>Kilmaine Community Centre Christmas Market</p>
+<p>Join us for a festive day out at the Kilmaine Community Centre on Sunday, 13th</p>
+<p>December, from 11:00am to 4:00pm</p>
+<p>Browse over 40 tables packed with unique local crafts, giftware, homemade goods, artisan</p>
+<p>soaps, delicious cakes, and sweet treats.</p>
+<p>Visit Santa! Santa will be waiting in our magical Christmas Room to</p>
+<p>meet all the boys and girls (€10 per family).</p>
+<p>Entry to the Christmas Market is completely FREE!</p>
+<p>CHRISTMAS MASS TIMES</p>
+<p>All are warmly welcome to join us as we</p>
+<p>celebrate the birth of Christ.</p>
+<p>Christmas Eve — 24th December</p>
+<p>Glencorrib</p>
+<p>Children’s Mass: 4.30pm</p>
+<p>Vigil Mass: 8.00pm</p>
+<p>Shrule</p>
+<p>Children’s Mass: 6.30pm</p>
+<p>Vigil Mass: 10.00pm</p>
+<p>Christmas Day — 25th December</p>
+<p>Glencorrib: 9.30am</p>
+<p>Shrule: 11.00am</p>
+<p>Weekend Masses (as usual)</p>
+<p>Saturday 26th December</p>
+<p>Glencorrib: 6.30pm Shrule: 8.00pm</p>
+<p>Sunday 27th December</p>
+<p>Glencorrib: 9.30am Shrule: 11.00am</p>
+<hr>
+<p class="page-label">Page 21</p>
+<p>PLEASE REMEMBER WITH A PRAYER THOSE WHO DIED ON THIS WEEK IN FORMER YEARS</p>
+<p>Surname</p>
+<p>Christian</p>
+<p>Village</p>
+<p>Date Died</p>
+<p>Age</p>
+<p>Cemetery</p>
+<p>Carroll</p>
+<p>Pat</p>
+<p>Longhill</p>
+<p>12/12/1963</p>
+<p>91</p>
+<p>Shrule</p>
+<p>Monaghan</p>
+<p>John</p>
+<p>Ballycurrin</p>
+<p>12/12/1979</p>
+<p>63</p>
+<p>Killursa</p>
+<p>O&#x27;Dowd</p>
+<p>Thomas</p>
+<p>Shrule</p>
+<p>12/12/1995</p>
+<p>79</p>
+<p>Shrule</p>
+<p>Meeneghan</p>
+<p>Cahernabruck</p>
+<p>12/12/2017</p>
+<p>97</p>
+<p>California</p>
+<p>Carey</p>
+<p>Patrick</p>
+<p>Shrule</p>
+<p>13/12/1917</p>
+<p>68</p>
+<p>Shrule</p>
+<p>O&#x27;Brien</p>
+<p>Kate</p>
+<p>Cahernabruck</p>
+<p>13/12/1934</p>
+<p>84</p>
+<p>Shrule</p>
+<p>Langan</p>
+<p>Mary Gertrude</p>
+<p>Shrule</p>
+<p>13/12/1946</p>
+<p>Madden</p>
+<p>Raphael</p>
+<p>Brodella</p>
+<p>13/12/2011</p>
+<p>66</p>
+<p>Shrule</p>
+<p>Flood</p>
+<p>Brigid</p>
+<p>New Ballynalty</p>
+<p>14/12/1917</p>
+<p>83</p>
+<p>Cross</p>
+<p>Carroll</p>
+<p>John</p>
+<p>Cruchfadha</p>
+<p>14/12/1923</p>
+<p>84</p>
+<p>Shrule</p>
+<p>Naughton</p>
+<p>Martin</p>
+<p>Rostaff</p>
+<p>14/12/1976</p>
+<p>74</p>
+<p>Moyne</p>
+<p>Joyce</p>
+<p>Martin</p>
+<p>Ballisnahina</p>
+<p>14/12/1992</p>
+<p>71</p>
+<p>Shrule</p>
+<p>McCamley</p>
+<p>Evelyn</p>
+<p>London/Kille</p>
+<p>14/12/2010</p>
+<p>64</p>
+<p>Crossboyne</p>
+<p>Bailey</p>
+<p>Stephen</p>
+<p>14/12/2024</p>
+<p>Shrule</p>
+<p>Murphy</p>
+<p>Julia</p>
+<p>Shrule</p>
+<p>15/12/1924</p>
+<p>38</p>
+<p>Shrule</p>
+<p>Hyland</p>
+<p>Anthony</p>
+<p>Brodella</p>
+<p>15/12/1989</p>
+<p>80</p>
+<p>Shrule</p>
+<p>Garvey</p>
+<p>Augustine</p>
+<p>Shrule</p>
+<p>16/12/1949</p>
+<p>27</p>
+<p>Shrule</p>
+<p>McGath</p>
+<p>Richard</p>
+<p>Lakefield</p>
+<p>16/12/1983</p>
+<p>72</p>
+<p>Donaghpatrick</p>
+<p>Martyn</p>
+<p>John</p>
+<p>Ballisnahina</p>
+<p>16/12/1999</p>
+<p>78</p>
+<p>Moyne</p>
+<p>Kelleghan</p>
+<p>Maisie</p>
+<p>Carramore</p>
+<p>16/12/2022</p>
+<p>65</p>
+<p>Shrule</p>
+<p>McHugh</p>
+<p>Thomas</p>
+<p>Cahernabruck</p>
+<p>17/12/1927</p>
+<p>44</p>
+<p>Shrule</p>
+<p>Martyn</p>
+<p>Julia</p>
+<p>Ballynalty</p>
+<p>17/12/1969</p>
+<p>80</p>
+<p>Moyne</p>
+<p>Murphy</p>
+<p>Mary</p>
+<p>Cahernabruck</p>
+<p>17/12/1977</p>
+<p>85</p>
+<p>Shrule</p>
+<p>Lawless</p>
+<p>Katie</p>
+<p>Gortlagga</p>
+<p>18/12/1907</p>
+<p>34</p>
+<p>shrule</p>
+<p>Mongan</p>
+<p>Catherine</p>
+<p>Boherbee</p>
+<p>18/12/1920</p>
+<p>71</p>
+<p>Shrule</p>
+<p>Nolan</p>
+<p>Martin</p>
+<p>Cloonbanane</p>
+<p>18/12/1930</p>
+<p>30</p>
+<p>Shrule</p>
+<p>Murphy</p>
+<p>Mrs.</p>
+<p>Brodella</p>
+<p>18/12/1943</p>
+<p>82</p>
+<p>Shrule</p>
+<p>Duddy</p>
+<p>Thomas</p>
+<p>Shrule</p>
+<p>18/12/1944</p>
+<p>65</p>
+<p>Kilconly</p>
+<p>Sweeney</p>
+<p>Mary</p>
+<p>Brodella</p>
+<p>18/12/1950</p>
+<p>84</p>
+<p>Shrule</p>
+<p>Keady</p>
+<p>Michael</p>
+<p>Boula</p>
+<p>18/12/1968</p>
+<p>75</p>
+<p>Killursa</p>
+<p>Corbett</p>
+<p>Annie</p>
+<p>Anlacca</p>
+<p>18/12/1978</p>
+<p>72</p>
+<p>Shrule</p>
+<p>Keville</p>
+<p>James</p>
+<p>Moyne</p>
+<p>18/12/1979</p>
+<p>62</p>
+<p>Shrule</p>
+<p>Carey</p>
+<p>Marie</p>
+<p>Ballycurrin</p>
+<p>18/12/1991</p>
+<p>78</p>
+<p>Killursa</p>
+<p>Toher</p>
+<p>Jim</p>
+<p>Glencorrib</p>
+<p>18/12/1993</p>
+<p>65</p>
+<p>Killursa</p>
+<p>Hennelly</p>
+<p>Mary</p>
+<p>Glencorrib</p>
+<p>19/12/1950</p>
+<p>26</p>
+<p>Killursa</p>
+<p>Carey</p>
+<p>Thomas</p>
+<p>Ballycurrin</p>
+<p>19/12/1970</p>
+<p>74</p>
+<p>Killursa</p>
+<p>Moughan</p>
+<p>David</p>
+<p>Cahernabruck</p>
+<p>19/12/2003</p>
+<p>79</p>
+<p>Shrule</p>
+<p>Hennelly</p>
+<p>Martha</p>
+<p>Toorard</p>
+<p>19/12/2020</p>
+<p>75</p>
+<p>Moyne</p>
+<p>Mellet</p>
+<p>Patrick</p>
+<p>Cloonbanane</p>
+<p>20/12/1916</p>
+<p>85</p>
+<p>Shrule</p>
+<p>Davin</p>
+<p>James</p>
+<p>Brackloon</p>
+<p>20/12/1943</p>
+<p>93</p>
+<p>Shrule</p>
+<p>Garvey</p>
+<p>John</p>
+<p>Gortbrack</p>
+<p>20/12/1975</p>
+<p>66</p>
+<p>Killursa</p>
+<p>Dooley</p>
+<p>Maimie</p>
+<p>Ramolin</p>
+<p>20/12/1995</p>
+<p>86</p>
+<p>Shrule</p>
+<p>Carr</p>
+<p>Kathleen</p>
+<p>Ballisnahina</p>
+<p>20/12/2025</p>
+<p>88</p>
+<p>Shrule</p>
+<p>PLEASE REMEMBER WITH A PRAYER</p>
+<p>THE RECENTLY DECEASED</p>
+<p>Bereavement Support Group</p>
+<p>A Bereavement Support Group meets</p>
+<p>at the Family Centre, Knock Shrine</p>
+<p>each Wednesday morning at 11am.</p>
+<p>Trained facilitators conduct the</p>
+<p>meetings, which provide guidance and</p>
+<p>support to all who find loss difficult. All</p>
+<p>are welcome.</p>
+<p>Further information from Monica</p>
+<p>Morley on <a href="tel:+353949375320" style="color:#1d4ed8;font-weight:600;">094-9375320</a>.</p>
+<p>Kathleen McGUINNESS (née Flood)</p>
+<p>Ardaghy, Omeath, Louth /</p>
+<p>Glencorrib, Mayo</p>
+<p>Funeral Mass for Kathleen takes</p>
+<p>place in St. Laurence&#x27;s Church,</p>
+<p>Omeath, this Saturday, 11th</p>
+<p>December 2026. RIP.</p>
+<p>Shrule Sunday Adoration continues during Advent 3pm to 4pm</p>
+<hr>
+<p class="page-label">Page 22</p>
+<p>WAS THIS AREA LOCATED, MILLIONS OF YEARS AGO, CLOSE TO THE EQUATOR?</p>
+<p>Fossils found in this area may unlock the answer to this question. However, we need your help to find more fossils!</p>
+<p>Please join us in the fossil search of the Townlands of Shrule, Glencorrib, Kilroe and Headford.</p>
+<p>So, if you find something unusual in a rock when out for a walk, or on your garden wall, school grounds, on your farm or when fishing.</p>
+<p>Send us a photo of your fossil find and the townland where it is located, to email <a href="mailto:sgkhfossilproject@gmail.com" target="_blank" rel="noopener noreferrer">sgkhfossilproject@gmail.com</a></p>
+<p>An Environment Group project.</p>
+<p>In celebration of our region&#x27;s inclusion in the UNESCO Joyce Country and Western Lakes Geopark.</p>
+<p>SHRULE Community Partnership FUNDRAISING RAFFLE</p>
+<p>1st Prize €1000</p>
+<p>2nd Prize €300</p>
+<p>3rd Prize €200</p>
+<p>TICKETS 1 TICKET FOR €5 OR 3 TICKETS FOR €10</p>
+<p>DRAW TAKES PLACE IN CRADDOCK&#x27;S SHRULE</p>
+<p>24TH DECEMBER 2026 8PM</p>
+<h4 class="b-sub">FUNDS RAISED WILL GO TOWARDS</h4>
+<p>SENSORY GARDEN</p>
+<p>- A CALM, INCLUSIVE SPACE FOR EXPLORATION, LEARNING AND WELLBEING</p>
+<p>ASTRO PITCH</p>
+<p>- A SAFE, ALL-WEATHER SPORTS FACILITY FOR OUR SCHOOL AND COMMUNITY</p>
+<p>CAR PARK ADJACENT TO SHRULE NS</p>
+<p>- IMPROVING SAFETY, ACCESSIBILITY AND EASE FOR PUPILS, PARENTS AND VISITORS</p>
+<p>SCAN TO BUY TICKETS ONLINE</p>
+<p>OR BUY LOCALLY AT:</p>
+<p>Shrule Post Office</p>
+<p>Headlines Hair Salon</p>
+<p>Hair by Kevin</p>
+<p>Mullin&#x27;s Londis Supermarket</p>
+<p>GARDA PERMIT OBTAINED</p>
+<p>Permit No. CS DO_L26_0016</p>
+<p>THANK YOU FOR SUPPORTING OUR COMMUNITY</p>
+<p>FOLLOW US</p>
+<p>PCH presents Carols by Candlelight</p>
+<p>Monday, 21st December</p>
+<p>St. Mary&#x27;s Church, Headford</p>
+<p>7:30PM</p>
+<p>Donations to Solas Family Resource Centre</p>
+<p>Family Carers Ireland</p>
+<p>No one should have to care alone</p>
+<p>Are you caring for a loved one at home?</p>
+<p>Caring for a loved one can be rewarding, but it can also be difficult, frightening and isolating. It shouldn&#x27;t be.</p>
+<p>Family Carers Ireland is the national charity providing free supports and services to the 624,000+ family carers and young carers across the country.</p>
+<p>We want carers to know they have the support they need to care safely, to make it less of a battle and to know they are not alone.</p>
+<h4 class="b-sub">Membership Discounts</h4>
+<p>Membership gives family carers over 100 discounts: free venue entry, fuel discounts, Three mobile and broadband deals and much more. €20 a year, and free for young carers.</p>
+<p>Apply online at familycarers.ie or call <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a>.</p>
+<p>Local centre support</p>
+<p>Freephone national careline</p>
+<p>Rights and entitlements guidance</p>
+<p>One to one advocacy</p>
+<p>Learning and training</p>
+<p>Crisis support and counselling</p>
+<p>Family carer support groups are also organised locally across all our centres nationwide.</p>
+<p>Freephone Careline 1800 24 07 24</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-joseph" data-parish-name="St Joseph"><h2 class="ocr-parish-name">St Joseph</h2></header>
+<p class="page-label">Page 23</p>
+<hr>
+<p class="page-label">Page 24</p>
 <p>St. Joseph’s Church.</p>
 <p>13th December 2026.</p>
 <p>Third Sunday of Advent.</p>
