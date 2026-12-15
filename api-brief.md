@@ -1,23 +1,18 @@
 ---
-title: Christmas 13/12 - Castlederg's two reconciliation services, checked against the PDF
+title: Re-review of the Castlederg fix on the Christmas 13/12 branch
 model: claude-sonnet-5-5
 effort: medium
-max_turns: 30
-max_usd: 0.80
-tests: true
+max_turns: 20
+max_usd: 0.50
 ---
-Read AGENTS.md first. Never edit STATUS.md. Never weaken a check or a test assertion. Your FINAL MESSAGE is the report; by turn 25, stop and write it.
+You are an independent re-reviewer. You did not write this fix. Read-only: change no repo files; put scratch files under api-data/. By turn 16, stop and write the report.
 
-This branch is main plus PRs #747 and #748: the 13/12/2026 Christmas times. The last commit (b042494) put Castlederg's two reconciliation services back in parishes/christmas_2026/derry.json: castledergparish `confessions[1]` (Drumquin, Friday 18 December, 7.30pm) and `confessions[2]` (Aghyaran, Saturday 19 December, 7.30pm). The curated check rejects them, and that commit's run had 3 failing tests: "church 'Drumquin' not in or near the source quote". In the 13/12 issue's "SCHEDULE FOR THIS WEEK" table, the church name sits more than 400 characters from the line in the OCR text.
+The earlier review of this branch (main plus #747 and #748, the 13/12/2026 Christmas times; API run 49583445337) approved it with one should-fix. Castlederg (parishes/christmas_2026/derry.json, key castledergparish) had lost two reconciliation services that the 13/12 issue still prints: Friday 18 December 7.30pm at Drumquin, and Saturday 19 December 7.30pm at Aghyaran. Two commits fix this: b042494 adds the two `confessions` back, and b997658 makes them `pdf_verified` with `pdf_page` 1 and a `pdf_quote`, because the OCR text puts the church header more than 400 characters from the line. Run `git fetch --depth=10 origin api/christmas-1312` if you need history, then `git diff 4a4ba1e b997658` to see the change; it should touch only derry.json.
 
-For layouts like this, the checker uses `pdf_verified`. See scripts/check_christmas_curated.py, `_check_pdf_item` and `_check_service`: `"pdf_verified": true`, `"pdf_page"` (1-based) and `"pdf_quote"`. The quote must contain both the church name and the time, and should be text from that PDF page.
+Check, with evidence:
+1. The diff touches only castledergparish's `confessions` in derry.json, and every other parish is untouched.
+2. Open docs/parishes/derry/castledergparish.pdf page 1 with PyMuPDF and use `get_text("words")`. Confirm independently that the Friday 18 Dec 7.30pm reconciliation line sits under the DRUMQUIN column and the Saturday 19 Dec one under AGHYARAN. Give the coordinates.
+3. Run the deploy-style check as .github/workflows/deploy-pages.yml does it: `check_christmas_curated.py --site <built site> --public-status`, after the steps that precede it. Run it on this branch and confirm 0 errors and no new warnings except the two soft `pdf_quote` warnings. If the full site build is too heavy, run `python scripts/check_christmas_curated.py derry` and compare its error list with main's (`git show FETCH_HEAD:parishes/christmas_2026/derry.json` into a temp copy). Castlederg must add no error.
+4. Run `python -m pytest -q tests/test_christmas_additions_2026_12_14.py tests/test_christmas_1312_conflicts.py tests/test_contextual_christmas_sources.py`.
 
-1. Open docs/parishes/derry/castledergparish.pdf with PyMuPDF and find the page with the schedule table. Work out which church each 7.30pm reconciliation line (Friday 18 Dec and Saturday 19 Dec) belongs to. Use word positions (`page.get_text("words")`: column headers above the rows, row labels to the left), and if needed render the page to PNG under api-data/ and look at it. Quote the evidence.
-2. What you do depends on what the PDF shows:
-   - If it shows Drumquin for Friday and Aghyaran for Saturday, make those two entries pdf_verified, with `pdf_page` and a `pdf_quote` holding the church name and the time as printed on that page. Keep `source` as the OCR line.
-   - If it shows other churches, correct `church`, then do the same.
-   - If the church can't be determined, move both to `held` with the reason "church not determinable from the 13/12 schedule table".
-3. Run the 3 tests that failed in run 49586447808 (find them by running the full Christmas test files). If a test applies its own church-proximity rule that ignores `pdf_verified`, you may make it honour `pdf_verified` items by calling the checker's own function. Do not copy the rule, and change nothing else in the test. Explain any such change exactly. Do not loosen anything else.
-4. Run `python -m pytest -q tests/test_christmas_additions_2026_12_14.py tests/test_christmas_1312_conflicts.py tests/test_contextual_christmas_sources.py` and `python scripts/check_christmas_curated.py derry`, and report the castledergparish lines.
-
-Report: the PDF evidence, castledergparish's `confessions` (or `held`) as JSON, any test change line by line, and the results.
+Report: the verdict (APPROVE, APPROVE WITH FIXES, or REJECT), with the evidence.
