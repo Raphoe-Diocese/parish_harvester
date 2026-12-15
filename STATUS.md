@@ -20,7 +20,7 @@ One page only. Edit it in place at the end of every run and never append a log. 
 ## Waiting for Frank
 
 1. **#762 Ossory recipes** (Ballyhale, Thomastown, Mooncoin pick the current newsletter; `parish_scoped_only` so a failed fetch never falls back to accounts or old issues). Proof packs in the PR. CI green. Opus review approve-with-fixes (49582860898), fix, Opus re-review **approve** (49588899421). After merge, a single-parish test run each brings their 13/12 newsletters back before Sunday (needs Frank's yes).
-2. **#765 Christmas 13/12 times** (supersedes #747 and #748). It shows the 13/12 newsletters' times for 29 parishes (6 new). The build has 295 → 301 entries, none removed, and the kept entries are unchanged. Sonnet review: approve with fixes (49583445337). Fixed: Castlederg's two reconciliation services (18/12 and 19/12) are kept, checked against the PDF's word positions. Re-review **approve** (49590877907). The deploy's Christmas check on the PR head gives 0 errors. CI is running.
+2. **#765 Christmas 13/12 times** (supersedes #747 and #748). It shows the 13/12 newsletters' times for 29 parishes (6 new). The build has 295 → 301 entries, none removed, and the kept entries are unchanged. Sonnet review: approve with fixes (49583445337). Fixed: Castlederg's two reconciliation services (18/12 and 19/12) are kept, checked against the PDF's word positions. Re-review **approve** (49590877907). The deploy's Christmas check on the PR head gives 0 errors. CI green.
 3. Close #745 (superseded by #754), #747 and #748 (superseded by #765), and #746 (superseded by the gate).
 
 ## Open work, in order
