@@ -2,61 +2,46 @@
 
 One page only. Edit it in place at the end of every run and never append a log. History is in `notes/archive/`.
 
-**Updated:** 14/12/2026 19:30 UTC by Claude (overseer) · **Main:** 37aa210+ · **Live site:** Pages run 49365109383 (14/12/2026 18:50, commit 37aa210)
+**Updated:** 15/12/2026 by Claude (overseer, scheduled run) · **Main:** e240f556 · **Live site:** deploys follow main (scoreboard 15/12/2026 09:19 UTC)
 
 ## Rules in force (Frank, 14/12/2026)
 
-- One writer: Claude as overseer, with cheaper helpers (Haiku runs checks, Sonnet writes code and reviews). ChatGPT and other AIs review only and do not push.
+- One writer: Claude as overseer. ChatGPT and other AIs review only and do not push.
+- **API first:** work that can run in GitHub Actions goes through the API worker (AGENTS.md); in-session helpers bill Frank's plan. Haiku counts and checks, Sonnet writes code, a separate run reviews (Opus for gate, harvest or deploy).
 - Every change goes on its own branch and PR, with tests passing and the live-site scoreboard taken before and after. If any number drops, it needs a reason Frank has agreed or it doesn't merge.
-- A helper that didn't write a change reviews it, then Claude signs off. Frank says yes before anything changes the live site or the Sunday harvest. Claude may merge changes that only touch notes or tests.
 - **Referees (AGENTS.md):** tests, independent review, scoreboard compare, live check, reader reports. A change is "done" only when all five have passed, with evidence.
-- No emails, parish outreach, radio invitations or public reports. Show dates as DD/MM/YYYY.
-- Feature freeze until three clean Sundays, except reader reports (Frank, 14/12/2026).
+- Frank says yes before anything changes the live site or the Sunday harvest. In auto mode the overseer cannot merge to main or change scheduled tasks: Frank merges.
+- No emails, parish outreach, radio invitations or public reports. Show dates as DD/MM/YYYY. Feature freeze until three clean Sundays, except reader reports.
 
-## Live-site scoreboard (14/12/2026 19:02 UTC, after #740 and #734 went live)
+## Live-site scoreboard (15/12/2026 09:19 UTC)
 
-470 this week · 649 holding · 488/488 parish PDFs OK · 26/26 mega PDFs OK, indexes match · 2,640 internal links, 0 broken · **reader form on 1,281/1,281 parish pages and 26/26 diocese pages, none doubled** · endpoint OK.
-Files: `scoreboard/live-2026-12-14_1839.json` (before) and `_1902.json` (after) on branch `claude/scoreboard`. All 19 drops were traced. Derry is #734 as intended (Creggan withheld, Iskaheen older, book 106 to 101 pages). Dublin's "not posted yet" fell by 3 because #737 made those parishes inactive again. **Ossory Ballyhale lost its Christmas times: a REGRESSION** (see 1).
+470 this week · 650 holding · 488/488 parish PDFs OK · 26/26 mega PDFs OK · 2,639 internal links, 0 broken · reader form 1,281/1,281 and 26/26. File: `scoreboard/live-2026-12-15_0919.json` on `claude/scoreboard`.
+
+## Waiting for Frank's merge (all reviewed; CI green)
+
+1. **#744 remove the midweek pickups. URGENT:** the 09:30 pickup on 15/12 replaced Carrickfergus's 13/12 newsletter with a Mass-times sheet (`audit/2026-12-15/pickup-0930-check.md` on `api/pickup-check`). It runs again at 15:30 and 19:10, and three times on 16/12.
+2. **#754 hold the wrong Ossory files** (Ballyhale, Thomastown, Mooncoin) and a Sutton backstop. Opus review approved after fixes (Killina dropped: it would remove its Christmas times). Expect Ossory this week 14 → 11.
+3. **#753 the API worker.** Proved (run 49505118059, $0.0031), reviewed by six worker runs (two Opus rejections and re-checks, all fixed), CI green.
+4. **#755 first safe cuts** (four dead scripts; byte-identical build; reviewed).
 
 ## Open work, in order
 
-1. **REGRESSION, live since 18:50: three wrong Ossory files.** A midweek Ossory pickup (about 17:50) and the bot commit 0c418da (18:14) replaced correct 13/12 newsletters. The 18:15 deploy failed, so they went live with the 18:50 deploy. Ballyhale now shows its January 2025 issue, Thomastown the 17/03/2026 St Patrick's Day issue, and Mooncoin an accounts document. Status shows "ok" with bulletin_date null, so no date guard fired. Proposed, waiting for Frank's yes:
-   - Hold the three wrong files by exact bytes tonight (the #734 mechanism), so readers see "help us find it" instead of a wrong newsletter.
-   - Pause the midweek late pickups until a guard stops any job replacing a current newsletter with an older or undated file.
-   - Fix the three recipes before Sunday, or Sunday's harvest will pick the same wrong files.
-2. **Done 14/12** (all through the referees):
-   - #735: the release no longer deletes ZIPs. Prove it on 21/12 from the asset list.
-   - #737: 14 recipes restored.
-   - #734: withheld by exact bytes. Only Creggan matched; City Quay, Killina, Durrow and Randalstown had new bytes and are unchanged. Durrow is still a concert poster.
-   - #740: reader reports live. Sheet "Parish Press reader reports (private)" (digitaladmin, id 19hj5MNow9au2tWFbtWC5UJ0qHfQTwwsVVKyeWiFNhws). Test rows 2 and 3 are marked resolved.
-   - Scheduled checks: Saturday 17:54 and Monday 08:56, Irish time.
-3. **Iskaheen's Christmas times** (from its 06/12 issue) are hidden by the older-issue rule. They are probably still valid. Frank to decide whether to show them marked "from the 06/12 newsletter".
-4. **Deploy flakiness:** "Deploy to GitHub Pages" failed with "No artifacts named github-pages" at 11:28, 15:46, 18:15 and 18:50 on 14/12. The next run usually works. Find the cause.
-5. **After 20/12, one fix at a time,** each with tests built from real examples and from reader reports:
-   - Refuse leaflets, posters, prayer cards and archives.
-   - One date reader that handles Rivermount's "Vol.3 December 13th", Tullylish's "%20" and image-stack first-page dates, and doesn't trust `?bulletin_date=`.
-   - Emly, Randalstown and Beechwood Avenue show older issues as "ok".
-   - 62 identity warnings need independent sign-off.
-6. **Christmas week:** close stale PRs (back to #263) and 100+ old branches. Frank sees the list first.
-7. **After Christmas, repo size** (7.65 GB, nearly all of it old PDFs in git history):
-   - Prove that the Release and the Drive archive hold every PDF for two Sundays.
-   - Stop committing PDFs to git.
-   - Do a one-off history clean-up after a full backup, with Frank's separate yes.
-   - Mega PDF generation stays on.
-
-## Parked
-
-- Durrow (concert poster), Rathdowney (5/6 Dec issue) and Mooncoin need proper sources; readers can now report them.
-
-- **Raphoe scroll-loading trial:** not started.
+1. **The one gate before 20/12 14:00** (branch `api/gate`): three proofs, harvest and deploy time, held parishes keep earlier Christmas times. Undated files are published by default (holding them hid 32 likely-correct newsletters). Opus review (run 49523914743): approve with fixes. B1: Donore Avenue's correct issue is held (a "collections for Sunday 6 December" line). B2: a gate error would stop the whole deploy. S1: no circuit breaker (a mixed-week status held 270 of 473). S2: old undated files such as Ballyhale's still pass. Step 4 (Sonnet) is fixing these plus Fable's points: protect only incumbents that proved their date, treat dates over 400 days old as old, harvest holds log-only for 20/12, gold-set test. Then an Opus re-review, a PR and Frank's yes.
+2. **One harvest path:** one-diocese runs (every late pickup) use `patch_report_for_parishes`, which skips the wrong-copy and identity guards that full runs apply (`report.py`). Root cause of the midweek regressions. Keep Sunday-evening pickups off until fixed.
+3. **Audit findings 15/12** (`audit/2026-12-15/` on `api/audit`): 21 of 476 published files wrong parish, old week or not a newsletter (rules plus Haiku), 4 garbled texts, 107 Christmas/events date mismatches, 55 diocese count mismatches. Some "wrong parish" flags are alias gaps (Kilmoremoy is Ballina): fix the alias table before any identity hold.
+4. **Fix before Sunday:** Carrickfergus (restore), Durrow (poster; real newsletter is the durrow.ie post text), Killina (source now has the real 13/12 issue), Ballyhale/Thomastown/Mooncoin recipes.
+5. **Slim-down** (`slim/plan.md` on `api/slim`): workflows 34 → about 17 (Fable says 10), pushers 14 → 8; deploy "52% success" is mostly queue cancellations (98 real failures of 1,002); run-reports needs a branch filter; 438 branches to delete in 3 tiers after Frank approves the list. The 13/12 Release had no parish ZIPs: prove #735 on 21/12.
+6. **PDFs out of git:** the guards read incumbents from committed PDFs, so the harvest must fetch them from the Release before PDF commits stop. History clean-up only after that has run on two Sundays.
+7. **Christmas weeks:** many parishes print a double issue; show a genuine own-parish issue up to 21 days old with a banner, not a holding page (Frank to decide).
 
 ## Facts worth knowing
 
-- Tests on main are green: 2,016 passed, 0 failed, plus the extension JS tests (14/12).
-- A push to main that touches `docs/**`, `mega_pdf/**`, `extension/**` or `deploy-pages.yml` deploys the live site immediately. The harvest runs only on Sunday at 14:00 Irish time, on dispatch, or on a push to `.github/harvest-now.txt`.
-- This sandbox can't reach www.parishpress.ie or the storage behind Actions artifacts. Live checks run on GitHub runners (the Scoreboard workflow). The Google Sheets connector can read the reader-reports Sheet.
-- 14 workflows push to the repo. Three of them (harvest, parish-scan and reconcile-saved-parish-status) all save `parishes/parish_status.json`.
+- API worker: briefs on `api/**` branches; reports in `ops-reports/api-runs/`, spend in `ops-reports/api-spend.csv`. $19.25 of the $40 December credit used on 15/12 (32 runs); keep $5 for the weekend checks.
+- Fable second opinion: `notes/fable-review-2026-12-15.md` on `api/fable`.
+- Tests on main are green (2,049+ passed, plus the extension JS tests).
+- A push to main that touches `docs/**`, `mega_pdf/**`, `extension/**` or `deploy-pages.yml` deploys the live site.
+- 14 workflows push to the repo; bot pushes get no CI.
 
 ## Next action
 
-Get Frank's yes on the Ossory plan (1). Then: the hold rule, the pause, the recipe fixes and the older-file guard, each through the referees, before Sunday 20/12 at 14:00.
+Frank: merge #744 now, then #754. Reply in the 15/12 overseer conversation to approve the gate work and to switch the Saturday and Monday checks to the API worker.
