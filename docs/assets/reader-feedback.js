@@ -6,7 +6,7 @@
   dialog.style.cssText = "width:min(24rem,90vw);padding:1rem;border:1px solid #166678;border-radius:12px;box-sizing:border-box;color:#153837;background:white";
   dialog.innerHTML = `
     <form method="post" target="_blank" rel="noopener noreferrer" style="display:grid;gap:.7rem">
-      <strong>Help us check this newsletter</strong>
+      <strong data-title></strong>
       <label>Parish <select name="parish" required></select></label>
       <label>What would you like to tell us?
         <select required name="kind">
@@ -41,6 +41,8 @@
     </form>`;
   document.body.append(dialog);
   const form = dialog.querySelector("form");
+  const title = dialog.querySelector("[data-title]");
+  if (title) title.textContent = ctx.missing ? "Help us find this newsletter" : "Report a problem with this newsletter";
   form.action = ctx.endpoint;
   const fields = form.elements;
   const source = form.querySelector("fieldset");
@@ -108,13 +110,19 @@
     dialog.showModal();
     dialog.scrollTop = 0;
   }
-  function button(panel, view) {
+  function button(panel, view, top) {
     const el = document.createElement("button");
     el.type = "button";
-    el.textContent = ctx.missing ? "Help us find this newsletter" : "Is this newsletter right?";
+    el.textContent = ctx.missing ? "Help us find this newsletter" : "Report a problem";
     el.style.cssText = "min-height:44px;margin:.4rem;padding:.5rem .9rem;background:white;color:#14606b;border:1px solid;border-radius:8px;font:inherit;cursor:pointer";
     el.onclick = () => open(view, panel);
-    if (ctx.mega && panel.id === "ocr-text") {
+    if (top) {
+      // Second trigger just above the PDF box (outside the viewer host, which the viewer script rebuilds).
+      el.dataset.ppFeedbackTop = "1";
+      el.style.display = "block";
+      const box = panel.querySelector(".pdf-frame-wrap");
+      (box || panel).before(el);
+    } else if (ctx.mega && panel.id === "ocr-text") {
       el.style.cssText += ";position:fixed;bottom:6px;left:8px;z-index:5;display:block;font:15px sans-serif";
       document.body.append(el);
       document.body.style.paddingBottom = "70px";
@@ -123,6 +131,7 @@
   const pdf = document.querySelector("#panel-pdf, .pdf-standalone-shell");
   const ocr = document.querySelector("#ocr-panel, #ocr-text");
   if (pdf) button(pdf, "pdf");
+  if (pdf && !ctx.mega) button(pdf, "pdf", true);
   if (ocr) button(ocr, "text");
   if (!pdf && !ocr) button(document.querySelector("main, h1") || dialog, "reader");
 })();

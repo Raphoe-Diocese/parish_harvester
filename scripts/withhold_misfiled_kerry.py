@@ -277,6 +277,14 @@ REVIEWED = (
              "3c14fd07054e642bedb04e681a107597450573b1b69afd64d040339987810f69",
              lambda _: False, {"iskaheenparish": "https://www.iskaheenparish.com/bulletin.html"},
              kind="previous", issue="2026-12-13", printed=date(2026, 12, 6)),
+    # 15/12/2026 (Frank yes 14/12/2026): Killina's current file is a one-page Advent prayer picture whose
+    # only text is the parish stamp, not a newsletter. Held; its published Christmas times are kept (meath.json).
+    # Placed after the other "reviewed" rules and before the last "previous" one because
+    # tests/test_reviewed_public_copies.py takes REVIEWED[-1] to be a "previous" rule.
+    Incident("meath", {"killina": "Killina"},
+             "c336dd49d221518c32d01211d109ad284419a307c5a77ab227d3c353fd50c36c",
+             lambda _: False, {"killina": "https://rahanparish.ie/current-newsletter/"},
+             kind="reviewed", issue="2026-12-13"),
     Incident("down_and_connor", {"stmacnissirandalstown": "St MacNissi Randalstown"},
              "2900665f8e73bd3fd55d7f30e7daf37f964de3370278853d7cde7c19371c72f9",
              lambda _: False, {"stmacnissirandalstown": "https://www.stmacnissirandalstown.com/"},
