@@ -3,6 +3,10 @@
  *
  * One weekly email per diocese, sent as "Parish Press <bulletins@parishpress.ie>"
  * on Sunday evening once that diocese's page shows this Sunday's date.
+ * Readers who signed up on a parish page (a Parish is stored) get ONLY that
+ * parish's newsletter instead (Frank, 15/12/2026): sent once a week, on Sunday
+ * evening if the parish page already shows this week's newsletter, otherwise by
+ * the 15-minute job as soon as it does, until the week ends (next Sunday 17:00).
  * Every email is sent to one reader at a time, so it carries that reader's own
  * one-tap unsubscribe link and the List-Unsubscribe headers that make Gmail and
  * Outlook show their own "Unsubscribe" button (people leave instead of
@@ -26,7 +30,8 @@ var READER_PAGE = SITE + '/email/';
 var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwXlNQQiaey6t9q6AuppbUVilWBMBSJsb5DX4LjFeSQYgrHKF7XYeKQTAPp4NoE_EtEFQ/exec';
 var UNSUB_MAILTO = 'bulletins+unsubscribe@parishpress.ie';
 var READER_HEADERS = ['Email', 'Diocese', 'Status', 'Token', 'Added', 'Confirmed', 'Unsubscribed', 'Source', 'Last sent',
-  'Parish', 'Reminded', 'Parish page'];   // 16/12/2026: new columns are only ever added AFTER 'Last sent'
+  'Parish', 'Reminded', 'Parish page', 'Parish week sent'];   // 16/12/2026: new columns are only ever added AFTER 'Last sent'
+var PARISH_SENDS_PER_RUN = 150;    // parish emails per 15-minute run; the rest go in the next run
 var REMINDER_AFTER_HOURS = 24;     // one reminder to a pending website sign-up, at least this long after it
 var REMINDER_MAX_AGE_DAYS = 14;     // ...and never to an old pending row (nobody gets a surprise months later)
 var REMINDERS_PER_RUN = 40;
@@ -144,7 +149,7 @@ function sendRelaunch() {
 
 // ── Jobs (triggers) ─────────────────────────────────────────────────────
 
-/** Every 15 minutes: unsubscribe emails, bounces, and the one confirm reminder. */
+/** Every 15 minutes: unsubscribe emails, bounces, the one confirm reminder, and parish newsletters that have just appeared. */
 function readerMailJob() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return;
@@ -153,6 +158,7 @@ function readerMailJob() {
     handleUnsubscribeEmails_(book);
     handleBounces_(book);
     sendReminders_(book);
+    sendParishNewsletters_(book, new Date());
   } finally {
     lock.releaseLock();
   }
@@ -177,7 +183,7 @@ function sundaySendJob() {
     var relaunch = RELAUNCH_DATES[key] === sunday && !props.getProperty('RELAUNCH_SENT|' + key);
     var result = relaunch
       ? sendToDiocese_(key, function (r) { return relaunchEmail_(r, sunday); }, 'relaunch')
-      : sendToDiocese_(key, function (r) { return weeklyEmail_(r, sunday); }, 'weekly ' + sunday);
+      : sendToDiocese_(key, function (r) { return weeklyEmail_(r, sunday); }, 'weekly ' + sunday, true);   // parish readers get their parish email instead
     if (result.done) {
       props.setProperty(flag, stamp_());
       if (relaunch) props.setProperty('RELAUNCH_SENT|' + key, stamp_());
@@ -287,9 +293,11 @@ function cleanParish_(page, name) {
 
 // ── Sending ─────────────────────────────────────────────────────────────
 
-function sendToDiocese_(key, build, what) {
+function sendToDiocese_(key, build, what, skipParishReaders) {
   var book = readersBook_();
-  var readers = readAll_(book).filter(function (r) { return r.diocese === key && r.status === 'active'; });
+  var readers = readAll_(book).filter(function (r) {
+    return r.diocese === key && r.status === 'active' && !(skipParishReaders && hasParish_(r));
+  });
   var props = PropertiesService.getScriptProperties();
   var doneKey = 'SENDING|' + key + '|' + what;
   var done = JSON.parse(props.getProperty(doneKey) || '{}');   // resume after the 6-minute limit
@@ -315,6 +323,76 @@ function sendToDiocese_(key, build, what) {
   props.deleteProperty(doneKey);
   log_(what, key, sent + ' sent');
   return { sent: sent, done: true };
+}
+
+/** A reader signed up on a parish page: a name and a valid "<folder>/<file>" page are both stored. */
+function hasParish_(r) {
+  return !!(r.parish && /^[a-z0-9_]{2,60}\/[a-z0-9_-]{2,80}$/.test(r.parishPage || ''));
+}
+
+/** The Sunday (DD/MM/YYYY, Irish time) of the week we are in: a week runs from Sunday 17:00 to the next Sunday 17:00. */
+function parishWeekSunday_(now) {
+  var d = new Date(now.getTime() - 17 * 3600000);
+  while (Utilities.formatDate(d, 'Europe/Dublin', 'u') !== '7') d = new Date(d.getTime() - 86400000);
+  return Utilities.formatDate(d, 'Europe/Dublin', 'dd/MM/yyyy');
+}
+
+/**
+ * Pure: is this the parish page showing THIS week's newsletter? Same test as the site: the page's own
+ * "This week's bulletin for <Parish> — DD/MM/YYYY" line (ocr/parish_pages.py) with the week's Sunday.
+ * A stale page says "This is the newsletter from ... — this week's isn't online yet" instead.
+ * Returns {available, pdf} where pdf is the page's own PDF link if it has one.
+ */
+function parishPageInfo_(htmlText, page, sunday) {
+  var out = { available: false, pdf: '' };
+  var m = /<p class="meta">\s*This week(?:&#x27;|'|&apos;)s bulletin for [^<]*?(\d{2}\/\d{2}\/\d{4})[^<]*<\/p>/i.exec(String(htmlText || ''));
+  if (!m || m[1] !== sunday) return out;
+  out.available = true;
+  var stem = String(page).split('/')[1];
+  if (String(htmlText).indexOf('href="' + stem + '.pdf"') !== -1) out.pdf = SITE + '/parishes/' + page + '.pdf';
+  return out;
+}
+
+/** Fetches the live parish page (the data the site itself shows). Any error means "not available yet". */
+function parishAvailability_(page, sunday) {
+  try {
+    var res = UrlFetchApp.fetch(SITE + '/parishes/' + page + '.html?t=' + Date.now(), { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) return { available: false, pdf: '' };
+    return parishPageInfo_(res.getContentText(), page, sunday);
+  } catch (err) {
+    return { available: false, pdf: '' };
+  }
+}
+
+/**
+ * Parish readers: ONE email a week, only when that parish's page shows this week's newsletter.
+ * Runs every 15 minutes (Sunday 17:00 to the next Sunday 17:00 is "this week"). The week is stamped on the
+ * row BEFORE sending, so a failure loses an email and never repeats one. A reader already sent anything
+ * this week (Last sent) is skipped, so nobody gets the diocese email and this one for the same week.
+ */
+function sendParishNewsletters_(book, now) {
+  if (!sendingOn_()) return;
+  var sunday = parishWeekSunday_(now);
+  var p = sunday.split('/');
+  var weekStart = Date.UTC(+p[2], +p[1] - 1, +p[0], 16, 0);       // Sunday 17:00 Irish time, read as UTC (at most 1 hour out)
+  var tab = book.getSheetByName('Readers');
+  var seen = {}, sent = 0;
+  readAll_(book).forEach(function (r) {
+    if (r.status !== 'active' || !hasParish_(r) || r.parishWeek === sunday) return;
+    if (parseAdded_(r.lastSent) >= weekStart) return;
+    if (sent >= PARISH_SENDS_PER_RUN || sentToday_() >= MAX_SENDS_PER_DAY) return;
+    var info = seen[r.parishPage] || (seen[r.parishPage] = parishAvailability_(r.parishPage, sunday));
+    if (!info.available) return;
+    tab.getRange(r.row, 13).setValue(sunday);                      // before sending
+    try {
+      sendOne_(r, parishEmail_(r, sunday, info));
+      tab.getRange(r.row, 9).setValue(stamp_());
+      sent++;
+    } catch (err) {
+      log_('parish', r.diocese, 'failed for ' + r.email + ': ' + (err && err.message || err));
+    }
+  });
+  if (sent) log_('parish ' + sunday, '', sent + ' sent');
 }
 
 function sendOne_(reader, msg) {
@@ -402,19 +480,44 @@ function weeklyEmail_(reader, sunday) {
   };
 }
 
+/** The parish-only weekly email: one link to the reader's parish page (and its PDF), the unsubscribe line, nothing else. */
+function parishEmail_(reader, sunday, info) {
+  var campaign = reader.diocese + '-' + sunday.split('/').reverse().join('-');
+  var L = readerLinks_(reader, campaign);
+  var mine = parishPageUrl_(reader, campaign);
+  var pdf = info && info.pdf ? info.pdf : '';
+  var line = reader.parish + '\'s newsletter for Sunday ' + sunday + ' is now available.';
+  return {
+    subject: reader.parish + ' parish newsletter \u2013 ' + sunday,
+    text: line + '\n\nRead it here: ' + mine + (pdf ? '\n\nPDF: ' + pdf : '') + '\n\nUnsubscribe: ' + L.unsub + '\n\n' + footerText_(),
+    html: emailHtml_({
+      eyebrow: reader.parish + ' \u00b7 ' + sunday,
+      title: reader.parish + ' parish newsletter',
+      bodyHtml: '<p style="margin:0 0 16px;">' + esc_(line) + '</p>' +
+        (pdf ? '<p style="margin:0 0 16px;"><a href="' + esc_(pdf) + '" style="color:#166678;">Open the PDF</a></p>' : ''),
+      button: { text: 'Read ' + reader.parish + '\'s newsletter', href: mine },
+      afterHtml: '',
+      links: L,
+      photo: false
+    })
+  };
+}
+
 /** The confirm email. reminder=true: the one reminder, same link, says it is the only one. */
 function confirmEmail_(reader, reminder) {
   var L = readerLinks_(reader, reader.diocese + (reminder ? '-reminder' : '-signup'));
   var confirm = READER_PAGE + '#confirm=' + encodeURIComponent(reader.token);
   var what = reader.parish || L.dioceseName;            // "Annagry" or "Raphoe"
-  var ask = 'Please confirm that you would like a weekly email with the parish newsletters from the Diocese of ' + L.dioceseName +
-    (reader.parish ? ', with ' + reader.parish + ' first' : '') + '.';
+  var ask = reader.parish
+    ? 'Please confirm that you would like ' + reader.parish + '\'s newsletter by email every Sunday, as soon as it is available. It is the only email you will get.'
+    : 'Please confirm that you would like a weekly email with the parish newsletters from the Diocese of ' + L.dioceseName + '.';
   var lead = reminder ? 'Recently you asked for this email, but we have not had your confirmation yet. This is the only reminder we will send.' : '';
   var ignore = 'If you did not ask for this, or you ignore this email, nothing more will be sent.';
   return {
     transactional: true,
-    subject: reminder ? 'Reminder: please confirm your ' + what + ' parish newsletters email'
-                      : 'Please confirm: ' + what + ' parish newsletters by email',
+    subject: reader.parish
+      ? (reminder ? 'Reminder: please confirm your ' + reader.parish + ' newsletter by email' : 'Please confirm: ' + reader.parish + ' newsletter by email')
+      : (reminder ? 'Reminder: please confirm your ' + what + ' parish newsletters email' : 'Please confirm: ' + what + ' parish newsletters by email'),
     text: (lead ? lead + '\n\n' : '') + ask + ':\n\n' + confirm + '\n\n' + ignore + '\n\n' + footerText_(),
     html: emailHtml_({
       eyebrow: 'Diocese of ' + L.dioceseName,
@@ -540,7 +643,7 @@ function readAll_(book) {
     var v = values[i];
     if (!v[0]) continue;
     out.push({ row: i + 1, email: String(v[0]).toLowerCase(), diocese: String(v[1]), status: String(v[2]), token: String(v[3]),
-      added: v[4], source: String(v[7] || ''), parish: String(v[9] || ''), reminded: String(v[10] || ''), parishPage: String(v[11] || '') });
+      added: v[4], source: String(v[7] || ''), parish: String(v[9] || ''), reminded: String(v[10] || ''), parishPage: String(v[11] || ''), lastSent: v[8], parishWeek: String(v[12] || '') });
   }
   return out;
 }

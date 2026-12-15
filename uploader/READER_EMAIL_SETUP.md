@@ -19,8 +19,30 @@ readers (private)" in Frank's Drive, never in this repository.
 - **Sign-up box** on every diocese page and every parish page (deploy step
   `scripts/inject_signup_box.py`; behaviour in `docs/assets/signup.js`) →
   confirmation email → the reader is active only after clicking it. On a parish
-  page the box also saves the parish: the confirm email names it, and the weekly
-  email puts that parish's link first (the email is still one per diocese).
+  page the box also saves the parish (see "Parish readers" below).
+- **Parish readers (Frank, 15/12/2026: "that's all they'll get is the parish
+  newsletter, whenever that's available").** A reader who signed up on a parish page
+  has a Parish and a Parish page stored. They get **only** that parish's email, never
+  the diocese one: subject "<Parish> parish newsletter – DD/MM/YYYY", one link to the
+  parish page (and its PDF link if the page has one) and the usual Unsubscribe line.
+  The confirm email is "Please confirm: <Parish> newsletter by email".
+  - *Available* = the live parish page shows its own line "This week's bulletin for
+    <Parish> — DD/MM/YYYY" with this week's Sunday (the same line the site writes;
+    a stale page says "This is the newsletter from … — this week's isn't online yet").
+    The page is fetched, nothing new is stored in the repo.
+  - *This week* runs from Sunday 17:00 (Irish time) to the next Sunday 17:00.
+    The 15-minute `readerMailJob` checks every active parish reader: if the page shows
+    this week's newsletter and the reader has not been sent one this week, it sends
+    it. So it goes out on Sunday evening if the page is ready, otherwise the first run
+    after it appears (Monday, Tuesday, ... Saturday), once. If it never appears that
+    week, nothing is sent.
+  - *Never twice:* the week's Sunday is written to the **Parish week sent** column
+    (column M, after "Parish page") **before** sending, like the reminder; a failed send
+    is not retried. A reader who already got an email this week (Last sent) is skipped.
+  - Nothing is sent unless `READER_SENDING` is on. Readers with no parish (the
+    MailerLite import and /email/ sign-ups) still get the diocese email exactly as
+    before; the Sunday diocese job skips parish readers. Add the header **Parish week
+    sent** in M1 (or run **setupReaders**); the sheet works without it.
 - **One reminder** (every 15 minutes, in `readerMailJob`): a *pending* reader who
   signed up on the website 24 hours to 14 days ago and was never reminded gets the
   confirm email once more ("Reminder: please confirm your … parish newsletters
@@ -59,13 +81,13 @@ right), but do all four.
    new `uploader/apps_script/Readers.gs` over it → **Save**.
 2. **Deploy → Manage deployments → pencil → Version: New version → Deploy**
    (the web app address stays the same; the sign-up box needs this version).
-3. Add the three new column headers **after "Last sent"** (cells J1, K1, L1 of the
+3. Add the four new column headers **after "Last sent"** (cells J1 to M1 of the
    *Readers* tab of "Parish Press readers (private)"), spelled exactly:
-   `Parish`   `Reminded`   `Parish page`
+   `Parish`   `Reminded`   `Parish page`   `Parish week sent`
    (Or run **setupReaders** once: it writes any missing headers and refreshes the
    triggers; it sends nothing.) Never insert columns before "Last sent".
 4. Check: on a parish page on parishpress.ie sign up with your own address. The
-   email should be titled "Please confirm: <Parish> parish newsletters by email",
+   email should be titled "Please confirm: <Parish> newsletter by email",
    and the new row should show the parish in **Parish**. Then delete that row.
 
 **What happens on the first run after pasting (read before step 1).** The

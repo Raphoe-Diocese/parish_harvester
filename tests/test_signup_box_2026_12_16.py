@@ -25,7 +25,7 @@ def test_parish_page_gets_one_box_with_diocese_and_parish_filled_in(tmp_path):
     page = _site(tmp_path)
     assert box.run(tmp_path) == 1 and box.run(tmp_path) == 0          # safe to run again
     text = page.read_text(encoding="utf-8")
-    assert "Get the Raphoe parish newsletters by email every Sunday, with Annagry first" in text
+    assert "Get Annagry's newsletter by email every Sunday" in text and "first" not in text.split("<h2>")[1].split("</h2>")[0]
     assert 'diocese: "raphoe"' in text and 'parish: "raphoe/annagryparish"' in text and 'parish_name: "Annagry"' in text
     assert text.count("<form") == 1 and text.count('id="pp-signup"') == 1 and text.count('id="pp-signup-form"') == 1
     assert text.index('id="pp-signup"') > text.index("</header>") and text.index('id="pp-signup"') < text.index("Original PDF")
@@ -74,7 +74,7 @@ def test_short_folder_names_map_to_their_diocese(tmp_path):
     assert 'diocese: "ardagh-and-clonmacnoise"' in a.read_text()
     assert 'diocese: "galway-kilmacduagh-and-kilfenora"' in g.read_text()
     assert 'diocese: "cashel-and-emly"' in c.read_text()
-    assert "with Emly &amp; Co first" in c.read_text()
+    assert "Get Emly &amp; Co's newsletter by email every Sunday" in c.read_text()
 
 
 def test_names_cannot_break_out_of_the_page_script(tmp_path):
@@ -170,3 +170,19 @@ def test_email_page_confirm_and_unsubscribe_code_is_unchanged():
                    'show("You have been unsubscribed"', 'show("This link has expired"', "your email is confirmed"]:
         assert needle in EMAIL_PAGE
     assert 'cfg.chooser ? $("pp-signup-diocese").value : cfg.diocese' in JS
+
+
+def test_parish_box_wording_is_parish_only_and_diocese_box_is_unchanged(tmp_path):
+    page = _site(tmp_path)
+    d = tmp_path / "dioceses" / "raphoe" / "index.html"
+    d.parent.mkdir(parents=True)
+    d.write_text('<html><body><header class="header has-hero"><h1>Raphoe</h1></header></body></html>', encoding="utf-8")
+    box.run(tmp_path)
+    p = page.read_text(encoding="utf-8")
+    assert "<h2>Get Annagry's newsletter by email every Sunday</h2>" in p
+    assert "Annagry's newsletter. Nothing else." in p and 'data-parish-name="Annagry"' in p
+    assert "all this week's parish newsletters" not in p and "parish newsletters by email" not in p
+    dt = d.read_text(encoding="utf-8")
+    assert "<h2>Get the Raphoe newsletters by email</h2>" in dt and "all this week's parish newsletters" in dt and "data-parish-name" not in dt
+    assert "Get the parish newsletters by email" in box.email_page_box() and "data-parish-name" not in box.email_page_box()
+    assert "data-parish-name" in JS and "'s newsletter by email every Sunday" in JS
