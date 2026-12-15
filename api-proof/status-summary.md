@@ -1,0 +1,3 @@
+Live on www.parishpress.ie (Pages run 49365109383, 14/12/2026, commit 37aa210): 470 parishes this week, 649 holding, 488/488 parish PDFs OK, 26/26 mega PDFs OK, reader-report form on all parish and diocese pages, 0 broken internal links.
+Most urgent: three wrong Ossory files live since 14/12/2026 18:50 (Ballyhale shows a January 2025 issue, Thomastown a St Patrick's Day issue, Mooncoin an accounts document), still reported as "ok" with no bulletin date, so no guard fired.
+Next action: get Frank's yes on the Ossory plan (hold the three wrong files by exact bytes, pause midweek late pickups, fix the three recipes), then run each change through the referees before Sunday 20/12/2026 14:00 Irish time.
