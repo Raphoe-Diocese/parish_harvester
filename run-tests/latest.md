@@ -1,10 +1,10 @@
-# Run tests — run 49577799522
+# Run tests — run 49577783003
 
-- Title: Hold the wrong Ossory and Sutton files for 13/12 (supersedes #745)
-- Event: pull_request · branch claude/holds-1213 · commit b70163ff
-- Started: 2026-12-15T15:35:04Z · updated: 2026-12-15T15:39:10Z
+- Title: Remove the midweek late pickups (Mon-Wed crons)
+- Event: pull_request · branch claude/remove-midweek-pickups · commit 4ffecee0
+- Started: 2026-12-15T15:34:59Z · updated: 2026-12-15T15:39:12Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49577799522
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49577783003
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49577799522) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49577783003) for details.
