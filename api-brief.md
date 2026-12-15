@@ -1,25 +1,37 @@
 ---
-title: The one gate, step 3 - undated policy default and Frank's Christmas rule for held parishes
-model: claude-sonnet-5-5
+title: Fable second opinion (one call)
+model: claude-fable-5-2
 effort: high
-max_turns: 60
-max_usd: 2.00
-tests: true
+mode: single
+thinking: off
+max_input_tokens: 400000
+max_output_tokens: 16000
+max_usd: 5.00
+sparse: harvester .github fable-inputs
+inputs: STATUS.md AGENTS.md fable-inputs/*.md fable-inputs/*.txt fable-inputs/*.csv main.py harvester/gate.py harvester/bulletin_freshness.py harvester/fetcher.py harvester/replay.py harvester/keep_this_week.py harvester/report.py harvester/parish_status.py harvester/parish_identity.py scripts/withhold_misfiled_kerry.py scripts/publication_guard.py scripts/add_holding_pages.py .github/workflows/harvest.yml .github/workflows/deploy-pages.yml .github/workflows/late-pickup.yml .github/workflows/ocr-bulletin.yml
+output: notes/fable-review-2026-12-15.md
 ---
-Read AGENTS.md first. This branch holds "the one gate" (harvester/gate.py, hooked at harvest time in main.py and at deploy time in scripts/withhold_misfiled_kerry.py). The last run's report (15/12/2026) found two things to fix before review:
+You are giving an independent, senior second opinion on the Parish Press project: the GitHub repo Raphoe-Diocese/parish_harvester, which harvests Irish Catholic parish newsletters every Sunday and publishes them at https://www.parishpress.ie. Frank owns it and is a demanding lead who knows what he wants. An AI overseer (Claude) runs the work through cheaper AI workers. The files above are the evidence: STATUS.md and AGENTS.md (the rules and the current state); a forensic audit of the live site from 15/12/2026; the slim-down inventory and plan; the repo tree with line counts; the core decision code (how a file is found, chosen, dated, held and published: main.py, harvester/*, the proposed one gate in harvester/gate.py, scripts/withhold_misfiled_kerry.py, scripts/publication_guard.py, scripts/add_holding_pages.py, and the harvest, deploy, late-pickup and OCR workflows); the latest live-site scoreboard; and the weekly visitor stats.
 
-1. UNDATED POLICY. With UNDATED_POLICY = "hold", the deploy-time gate hides 44 current-week files that only fail to PROVE a date or text. 32 of them look like correct newsletters, because the date reader doesn't understand "12th/13th December" or "13 – 19 December". With "publish", it holds 5 more files than the named incidents, and all 5 are wrong (thomastown, mooncoin, donoreavenue, killeeshil, newtownforbes).
-   - Set the default to "publish".
-   - Keep "hold" fully working and tested: parametrise the policy tests so both settings stay covered. Never delete or weaken a test.
-   - Write the reason and today's numbers in a comment next to the constant, so Frank can flip it once the date reader is fixed.
-   - Do NOT change the date reader in this run.
-2. FRANK'S CHRISTMAS RULE (14/12/2026): "keep Christmas Mass times that have been published until a newer newsletter updates them. A newer issue without times, an older-issue label, a withheld file or a wrong file never removes them." Today, scripts/enrich_site.py skips any parish whose outcome is not "ok" before it reaches `_curated_carryover`, and a gate hold (or a reviewed incident) rewrites the row to "failed". So a held parish loses its earlier, correct Christmas times. In the last build, 13 entries carried over from the 06/12/2026 newsletters were lost, among them newtownforbes, donoreavenue, magheracloone, laveyparish, enniskerry, baltinglass, clanerathcoffey, mullagh and kilcloon.
-   - Make the smallest change so that a parish held by the gate or by a reviewed incident still shows its previously published Christmas times, from the carry-over data that already exists, labelled with the newsletter they came from ("from the DD/MM/YYYY newsletter").
-   - It must never show times from the held (wrong) file itself.
-   - Open PR #743 (branch claude/christmas-carry) adds `kept_times_entry` and `_add_kept_times` for SEEDED withheld parishes. Keep your change separate and small so both can merge. Do not copy #743.
-   - Add tests from the real cases above.
-3. PROVE IT:
-   - Rerun the dry run (default policy) and the deploy-chain build on two temp copies of docs/ under api-data/: origin/main's scripts and harvester/ against this branch's (see deploy-pages.yml for the order and arguments; skip network steps).
-   - Report the held parishes; the Christmas entries before and after (site-wide and per diocese), with zero lost entries carried over from earlier newsletters; and every other difference, characterised.
-   - Run the full Python suite yourself. The workflow reruns it, plus the JS tests.
-Never edit STATUS.md. Your FINAL MESSAGE is the report. By turn 50, stop and write it with what is done.
+FRANK'S GOALS (14/12/2026)
+- Readers in every diocese get the right newsletter for their parish, on time, every Sunday: no wrong parish, no old week, no missing pages.
+- The site and repo run smoothly on their own, with no amateur mistakes and no fixing one thing while breaking another.
+- The repo and the code are cut down hard: 7.57 GiB today, 34 workflows (14 push to the repo), scripts/enrich_site.py over 3,400 lines, patch-on-patch scripts (withhold_misfiled_kerry.py now holds files for every diocese), date-stamped one-off tests, 505 branches.
+- Later plans: parish outreach emails from 04/01/2027, church-year pages, a community events page per diocese, and possibly selling ads, so visitor stats matter.
+- Nothing is deferred to January without a reason. Nothing is called done without proof.
+Today is Tuesday 15/12/2026. The next Sunday harvests are on 20/12 and 27/12, at 14:00 Irish time. Christmas Mass times matter most to readers this fortnight.
+
+WHAT HAPPENED RECENTLY (context)
+- A midweek "late pickup" on 14/12 replaced correct 13/12 newsletters with an older issue, a St Patrick's Day issue and an accounts page (Ballyhale, Thomastown, Mooncoin), and another pickup published a diocesan safeguarding newsletter as Sutton's. Exact-bytes holds and a proposed "one gate" (date in week, right parish, is a newsletter) are in review. Removing the midweek pickups is approved but not merged.
+- About half the deploy runs show as failed. The slim plan finds most were queue cancellations rather than real failures.
+- The weekly GitHub Release for 13/12 held the collated PDFs but no parish ZIPs.
+
+PLEASE ANSWER, in plain English, with dates as DD/MM/YYYY, citing the file (and line or section, where you can) for every factual claim:
+1. An honest assessment of where the project stands: what is solid, what is fragile, and what is over-built.
+2. The five biggest risks to "the right newsletter, on time, every time", ranked, each with the evidence and how likely and how bad it is.
+3. The simplest target design with the fewest moving parts. Name what to delete or merge to get there: workflows, scripts, modules, state files, and patch layers.
+4. A step-by-step plan for the next two weeks (16/12 to 31/12/2026). Each step needs the proof check that shows it worked, and the step must not put the Sunday harvests on 20/12 and 27/12 at risk.
+5. Anything we are missing.
+Be concrete and blunt. Where the evidence is thin or you are guessing, say so. Where you disagree with the audit, the slim plan or the proposed gate, say why. Keep the answer under about 3,500 words.
+
+Note on the gate: harvester/gate.py is the version under review on 15/12/2026. A follow-up run is switching UNDATED_POLICY to "publish" (holding undated files would hide 32 likely-correct newsletters, because the date reader misses formats such as "12th/13th December") and making held parishes keep Christmas times from earlier newsletters.
