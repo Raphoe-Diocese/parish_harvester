@@ -59,7 +59,7 @@ assert.ok(!confirm.html.includes('#unsub='));
 // ── 16/12/2026: parish sign-ups, new confirm subjects, ONE reminder, parish first ──
 const plain = (x) => JSON.parse(JSON.stringify(x));
 assert.deepStrictEqual(plain(ctx.READER_HEADERS.slice(0, 9)), ['Email', 'Diocese', 'Status', 'Token', 'Added', 'Confirmed', 'Unsubscribed', 'Source', 'Last sent']);
-assert.deepStrictEqual(plain(ctx.READER_HEADERS.slice(9)), ['Parish', 'Reminded', 'Parish page'], 'new columns only after Last sent');
+assert.deepStrictEqual(plain(ctx.READER_HEADERS.slice(9)), ['Parish', 'Reminded', 'Parish page', 'Parish week sent'], 'new columns only after Last sent');
 
 // Parish from the page: odd values mean no parish; the name can never carry a link or markup
 assert.deepStrictEqual(JSON.parse(JSON.stringify(ctx.cleanParish_('raphoe/annagryparish', 'Annagry'))), { name: 'Annagry', page: 'raphoe/annagryparish' });
@@ -71,11 +71,11 @@ assert.strictEqual(ctx.cleanParish_('raphoe/ardara', 'Ard an Rátha').name, 'Ard
 
 // Confirm email names the parish, or the diocese when there is none
 const pr = { email: 'mary@example.ie', diocese: 'raphoe', token: 'tok_ABCDEFGHIJKLMNOPQRSTUV', parish: 'Annagry', parishPage: 'raphoe/annagryparish' };
-assert.strictEqual(ctx.confirmEmail_(pr).subject, 'Please confirm: Annagry parish newsletters by email');
+assert.strictEqual(ctx.confirmEmail_(pr).subject, 'Please confirm: Annagry newsletter by email');
 assert.strictEqual(ctx.confirmEmail_(reader).subject, 'Please confirm: Raphoe parish newsletters by email');
-assert.ok(ctx.confirmEmail_(pr).text.includes('with Annagry first') && ctx.confirmEmail_(pr).text.includes('nothing more will be sent'));
+assert.ok(ctx.confirmEmail_(pr).text.includes('Annagry\'s newsletter by email every Sunday') && !ctx.confirmEmail_(pr).text.includes('first') && ctx.confirmEmail_(pr).text.includes('nothing more will be sent'));
 const rem = ctx.confirmEmail_(pr, true), rem2 = ctx.confirmEmail_(reader, true);
-assert.strictEqual(rem.subject, 'Reminder: please confirm your Annagry parish newsletters email');
+assert.strictEqual(rem.subject, 'Reminder: please confirm your Annagry newsletter by email');
 assert.strictEqual(rem2.subject, 'Reminder: please confirm your Raphoe parish newsletters email');
 assert.ok(rem.text.includes('nothing more will be sent') && rem.html.includes('nothing more will be sent'), 'reminder still says that ignoring it stops everything');
 assert.ok(rem.text.startsWith('Recently you asked') && rem.html.includes('Recently you asked') && !/few days ago/.test(rem.text + rem.html), 'reminder wording');
@@ -131,7 +131,7 @@ ctx.log_ = () => {};
 const RealDate = Date; ctx.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [NOW + 3 * 3600000])); } static now() { return NOW + 3 * 3600000; } };
 ctx.sendReminders_(fb.book);
 ctx.sendReminders_(fb.book);
-assert.deepStrictEqual(mails, [{ to: 'new@example.ie', subject: 'Reminder: please confirm your Annagry parish newsletters email' }], 'one reminder, once, to the right row only');
+assert.deepStrictEqual(mails, [{ to: 'new@example.ie', subject: 'Reminder: please confirm your Annagry newsletter by email' }], 'one reminder, once, to the right row only');
 assert.ok(fb.data[1][10], 'Reminded is stamped');
 props.READER_REMINDERS = 'off'; fb.data[1][10] = '';
 ctx.sendReminders_(fb.book);
@@ -146,7 +146,7 @@ let res = ctx.readerSignup_({ email: 'Kate@Example.ie', diocese: 'raphoe', paris
 assert.strictEqual(res.result, 'check_email');
 assert.deepStrictEqual(plain(fs2.data[1].slice(0, 3)), ['kate@example.ie', 'raphoe', 'pending']);
 assert.strictEqual(fs2.data[1][7], 'website sign-up'); assert.strictEqual(fs2.data[1][9], 'Ardara'); assert.strictEqual(fs2.data[1][11], 'raphoe/ardara');
-assert.strictEqual(mails[0].subject, 'Please confirm: Ardara parish newsletters by email');
+assert.strictEqual(mails[0].subject, 'Please confirm: Ardara newsletter by email');
 res = ctx.readerSignup_({ email: 'joe@example.ie', diocese: 'raphoe', hp: '' });
 assert.strictEqual(res.result, 'check_email'); assert.strictEqual(fs2.data[2].length, 12); assert.strictEqual(fs2.data[2][9], '');
 assert.strictEqual(mails[1].subject, 'Please confirm: Raphoe parish newsletters by email');
@@ -217,6 +217,149 @@ assert.strictEqual(ctx.readerSignup_({ email: 'nobody@example.ie', diocese: 'rap
   const r = ctx.readerSignup_({ email: 'live@x.ie', diocese: 'raphoe', parish: 'raphoe/annagryparish', parish_name: 'Annagry', hp: '' });
   assert.strictEqual(r.result, 'already'); assert.strictEqual(f.data[3][9], 'Annagry', 'active reader also gets the parish filled in');
   assert.strictEqual(m.filter((e) => e === 'live@x.ie').length, 0, 'no email to an active reader');
+}
+
+// ── 15/12/2026: parish readers get ONLY their parish's newsletter, whenever it is available ──
+{
+  // a real Irish-time clock for this block (Irish time is UTC in winter)
+  const irish = (d, tz, pat) => {
+    const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short' })
+      .formatToParts(d).forEach((x) => { p[x.type] = x.value; });
+    if (pat === 'u') return String({ Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[p.weekday]);
+    if (pat === 'dd/MM/yyyy') return p.day + '/' + p.month + '/' + p.year;
+    if (pat === 'dd/MM/yyyy HH:mm') return p.day + '/' + p.month + '/' + p.year + ' ' + p.hour + ':' + p.minute;
+    if (pat === 'H') return String(Number(p.hour));
+    return d.toISOString();
+  };
+  const savedFormat = ctx.Utilities.formatDate, savedDate = ctx.Date, savedSend = ctx.sendOne_, savedBook = ctx.readersBook_;
+  ctx.Date = RealDate; ctx.Utilities.formatDate = irish;
+  const store = { READER_SENDING: 'on' };
+  ctx.PropertiesService = { getScriptProperties: () => ({ getProperty: (k) => store[k] || null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: (k) => { delete store[k]; } }) };
+  assert.strictEqual(ctx.parishWeekSunday_(new RealDate(Date.UTC(2026, 11, 20, 18, 0))), '20/12/2026', 'Sunday evening: this Sunday');
+  assert.strictEqual(ctx.parishWeekSunday_(new RealDate(Date.UTC(2026, 11, 22, 9, 0))), '20/12/2026', 'Tuesday: last Sunday');
+  assert.strictEqual(ctx.parishWeekSunday_(new RealDate(Date.UTC(2026, 11, 27, 16, 59))), '20/12/2026', 'next Sunday before 17:00 is still the old week');
+  assert.strictEqual(ctx.parishWeekSunday_(new RealDate(Date.UTC(2026, 11, 27, 17, 0))), '27/12/2026');
+
+  // the site's own "this week" line, pure test of the page
+  const pageHtml = (date, pdf) => '<p class="meta">This week&#x27;s bulletin for Annagry — ' + date + '. Also in the Raphoe Diocese newsletters.</p>' + (pdf ? '<a href="annagryparish.pdf">Download (PDF)</a>' : '');
+  const stale = '<p class="stale-note">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet</p><p class="meta">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>';
+  assert.deepStrictEqual(plain(ctx.parishPageInfo_(pageHtml('20/12/2026', true), 'raphoe/annagryparish', '20/12/2026')), { available: true, pdf: 'https://www.parishpress.ie/parishes/raphoe/annagryparish.pdf' });
+  assert.deepStrictEqual(plain(ctx.parishPageInfo_(pageHtml('20/12/2026', false), 'raphoe/annagryparish', '20/12/2026')), { available: true, pdf: '' });
+  assert.strictEqual(ctx.parishPageInfo_(pageHtml('13/12/2026', true), 'raphoe/annagryparish', '20/12/2026').available, false, 'last week\'s page');
+  assert.strictEqual(ctx.parishPageInfo_(stale, 'raphoe/annagryparish', '13/12/2026').available, false, 'stale banner');
+  assert.strictEqual(ctx.parishPageInfo_('<p class="meta">There is no bulletin for this Sunday.</p>', 'raphoe/annagryparish', '20/12/2026').available, false);
+
+  // the email itself: parish-only, one link, PDF if there, unsubscribe line
+  const tokP = 'tok_PPPPPPPPPPPPPPPPPPPPPP';
+  const prd = { email: 'p@example.ie', diocese: 'raphoe', token: tokP, parish: 'Annagry', parishPage: 'raphoe/annagryparish' };
+  const pe = ctx.parishEmail_(prd, '20/12/2026', { available: true, pdf: 'https://www.parishpress.ie/parishes/raphoe/annagryparish.pdf' });
+  assert.strictEqual(pe.subject, 'Annagry parish newsletter – 20/12/2026');
+  assert.ok(!pe.transactional, 'carries the List-Unsubscribe headers');
+  for (const body of [pe.text, pe.html]) {
+    assert.ok(body.includes('https://www.parishpress.ie/parishes/raphoe/annagryparish.html?utm_source=email'));
+    assert.ok(body.includes('annagryparish.pdf'));
+    assert.ok(body.includes('https://www.parishpress.ie/email/#unsub=' + tokP), 'unsubscribe link with the reader\'s token');
+    assert.ok(!body.includes('/dioceses/'), 'no diocese link');
+  }
+  assert.ok(pe.text.includes('Unsubscribe: ') && pe.html.includes('>Unsubscribe</a>'));
+  assert.ok(!ctx.parishEmail_(prd, '20/12/2026', { available: true, pdf: '' }).text.includes('.pdf'), 'no PDF link when the page has none');
+
+  // the weekly job
+  const W = 'website sign-up';
+  const mkRows = () => fakeBook([
+    ['par@x.ie', 'raphoe', 'active', 'tok_1AAAAAAAAAAAAAAAAAAAAA', '10/12/2026 09:00', '', '', W, '', 'Annagry', '', 'raphoe/annagryparish'],
+    ['dio@x.ie', 'raphoe', 'active', 'tok_2AAAAAAAAAAAAAAAAAAAAA', '10/12/2026 09:00', '', '', 'MailerLite list (2026)', ''],
+    ['pen@x.ie', 'raphoe', 'pending', 'tok_3AAAAAAAAAAAAAAAAAAAAA', '10/12/2026 09:00', '', '', W, '', 'Annagry', '', 'raphoe/annagryparish'],
+    ['bad@x.ie', 'raphoe', 'active', 'tok_4AAAAAAAAAAAAAAAAAAAAA', '10/12/2026 09:00', '', '', W, '', 'Annagry', '', '../x'],
+    ['got@x.ie', 'raphoe', 'active', 'tok_5AAAAAAAAAAAAAAAAAAAAA', '10/12/2026 09:00', '', '', W, '20/12/2026 17:05', 'Annagry', '', 'raphoe/annagryparish'],
+  ]);
+  const sentMail = [];
+  ctx.sendOne_ = (r, msg) => { sentMail.push({ to: r.email, subject: msg.subject }); };
+  ctx.sentToday_ = () => 0; ctx.log_ = () => {};
+  let shows = '13/12/2026';          // what the live parish page says, per test step
+  let fetches = 0;
+  ctx.parishAvailability_ = (page, sunday) => { fetches++; return ctx.parishPageInfo_(pageHtml(shows, true), page, sunday); };
+  let cacheNow = 0, cacheStore = {};
+  ctx.CacheService = { getScriptCache: () => ({ get: (k) => (cacheStore[k] && cacheStore[k].exp > cacheNow ? cacheStore[k].v : null), put: (k, v, ttl) => { cacheStore[k] = { v, exp: cacheNow + ttl * 1000 }; } }) };
+  const at = (y, m, d, h, mi) => { const t = new RealDate(Date.UTC(y, m - 1, d, h, mi || 0)); cacheNow = t.getTime(); return t; };
+  const f = mkRows();
+
+  // Sunday evening, page still last week's: nothing sent, nothing stamped
+  ctx.sendParishNewsletters_(f.book, at(2026, 12, 20, 18)); ctx.sendParishNewsletters_(f.book, at(2026, 12, 20, 21, 45));
+  assert.strictEqual(sentMail.length, 0, 'not available on Sunday: nothing');
+  assert.ok(!f.data[1][12], 'and not stamped, so it can still go');
+  // Monday: the page now shows this week's: ONE email to the parish reader only
+  shows = '20/12/2026';
+  ctx.sendParishNewsletters_(f.book, at(2026, 12, 21, 10, 15));
+  assert.deepStrictEqual(sentMail, [{ to: 'par@x.ie', subject: 'Annagry parish newsletter – 20/12/2026' }], 'becomes available Monday: one email, to the parish reader only');
+  assert.strictEqual(f.data[1][12], '20/12/2026'); assert.ok(f.data[1][8], 'Last sent stamped');
+  // never twice: every later run that week, and a failing fetch cannot reset it
+  fetches = 0;
+  for (const t of [at(2026, 12, 21, 10, 30), at(2026, 12, 22, 12), at(2026, 12, 26, 23, 45), at(2026, 12, 27, 16, 45)]) ctx.sendParishNewsletters_(f.book, t);
+  assert.strictEqual(sentMail.length, 1, 'never twice in a week');
+  // next week, page unchanged (last week's): nothing; once it shows the new date: one more
+  ctx.sendParishNewsletters_(f.book, at(2026, 12, 27, 18));
+  assert.strictEqual(sentMail.length, 1, 'new week, not available yet');
+  shows = '27/12/2026';
+  ctx.sendParishNewsletters_(f.book, at(2026, 12, 27, 19)); ctx.sendParishNewsletters_(f.book, at(2026, 12, 27, 19, 15));
+  assert.deepStrictEqual(sentMail.slice(1).map((m) => m.to), ['par@x.ie', 'got@x.ie'], 'once each in the new week (got@ had its 20/12 email already, so skipped then)'); assert.strictEqual(sentMail[1].subject, 'Annagry parish newsletter \u2013 27/12/2026');
+  // available on Sunday evening: sent straight away
+  cacheStore = {}; const f2 = mkRows(); sentMail.length = 0; shows = '20/12/2026';
+  ctx.sendParishNewsletters_(f2.book, at(2026, 12, 20, 17, 0));
+  assert.deepStrictEqual(sentMail.map((m) => m.to), ['par@x.ie'], 'Sunday evening, available: sent; pending, bad page, diocese-only and already-sent readers are not');
+  // sending switched off: nothing
+  cacheStore = {}; const f3 = mkRows(); sentMail.length = 0; delete store.READER_SENDING;
+  ctx.sendParishNewsletters_(f3.book, at(2026, 12, 21, 10)); assert.strictEqual(sentMail.length, 0, 'READER_SENDING off sends nothing');
+  store.READER_SENDING = 'on';
+  // stamped BEFORE sending, and a failed send is never retried
+  cacheStore = {}; const f4 = mkRows(); let stampedAtSend = null, tries = 0;
+  ctx.sendOne_ = () => { tries++; stampedAtSend = f4.data[1][12]; throw new Error('boom'); };
+  ctx.sendParishNewsletters_(f4.book, at(2026, 12, 21, 10)); ctx.sendParishNewsletters_(f4.book, at(2026, 12, 21, 10, 15));
+  assert.strictEqual(stampedAtSend, '20/12/2026', 'stamped before the send'); assert.strictEqual(tries, 1, 'a failed send is not retried');
+  // the parish page is fetched once per parish per run, not once per reader
+  ctx.sendOne_ = (r, msg) => { sentMail.push({ to: r.email }); };
+  const f5 = fakeBook([1, 2, 3].map((n) => ['r' + n + '@x.ie', 'raphoe', 'active', 'tok_' + n + 'BBBBBBBBBBBBBBBBBBBBB', '10/12/2026 09:00', '', '', W, '', 'Annagry', '', 'raphoe/annagryparish']));
+  cacheStore = {}; fetches = 0; ctx.sendParishNewsletters_(f5.book, at(2026, 12, 21, 10)); assert.strictEqual(fetches, 1);
+
+  // fetch cap, hourly cache of "not available", rotation, and exactly one send when a page appears
+  {
+    cacheStore = {}; for (const k of Object.keys(store)) if (k !== 'READER_SENDING') delete store[k];
+    const many = []; for (let n = 0; n < 150; n++) many.push(['q' + n + '@x.ie', 'raphoe', 'active', 'tok_' + String(n).padStart(3, '0') + 'CCCCCCCCCCCCCCCCCCC', '10/12/2026 09:00', '', '', W, '', 'P' + n, '', 'raphoe/parish' + n]);
+    const f7 = fakeBook(many); const asked = []; sentMail.length = 0; let live = {};
+    ctx.sendOne_ = (r) => { sentMail.push({ to: r.email }); };
+    ctx.parishAvailability_ = (page, sunday) => { asked.push(page); return { available: !!live[page], pdf: '' }; };
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 10, 0));
+    assert.strictEqual(asked.length, ctx.PARISH_FETCHES_PER_RUN, 'cap holds'); assert.strictEqual(ctx.PARISH_FETCHES_PER_RUN, 60);
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 10, 15));
+    assert.strictEqual(asked.length, 120, 'next run picks up the next pages, cached ones are not re-fetched');
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 10, 30));
+    assert.strictEqual(asked.length, 150); assert.strictEqual(new Set(asked).size, 150, 'every page asked once inside the hour');
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 10, 45));
+    assert.strictEqual(asked.length, 150, 'all cached as not available: no fetches at all');
+    assert.strictEqual(sentMail.length, 0);
+    live['raphoe/parish7'] = true;                                 // appears; cache entries run out after an hour
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 11, 30));
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 11, 45)); ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 12, 0));
+    assert.deepStrictEqual(sentMail.map((m) => m.to), ['q7@x.ie'], 'available: exactly one send');
+    ctx.sendParishNewsletters_(f7.book, at(2026, 12, 21, 12, 15)); ctx.sendParishNewsletters_(f7.book, at(2026, 12, 22, 12, 15));
+    assert.strictEqual(sentMail.length, 1, 'never twice');
+  }
+
+  // the diocese email is unchanged for readers without a parish, and skips parish readers
+  const f6 = mkRows(); ctx.readersBook_ = () => f6.book; sentMail.length = 0;
+  ctx.sendOne_ = (r, msg) => { sentMail.push({ to: r.email, subject: msg.subject }); };
+  const res = ctx.sendToDiocese_('raphoe', (r) => ctx.weeklyEmail_(r, '20/12/2026'), 'weekly 20/12/2026', true);
+  assert.ok(res.done);
+  assert.deepStrictEqual(sentMail.map((m) => m.to).sort(), ['bad@x.ie', 'dio@x.ie'], 'diocese readers (and a reader whose stored parish page is invalid) get the diocese email');
+  assert.strictEqual(sentMail[0].subject, 'This week\'s Raphoe parish newsletters – 20/12/2026');
+  const dioMail = ctx.weeklyEmail_({ email: 'dio@x.ie', diocese: 'raphoe', token: 'tok_2AAAAAAAAAAAAAAAAAAAAA' }, '20/12/2026');
+  assert.ok(dioMail.text.startsWith('This week\'s parish newsletters from the Diocese of Raphoe are now available.\n\nRead them here: https://www.parishpress.ie/dioceses/raphoe/?utm_source=email'));
+  assert.ok(dioMail.text.includes('#unsub=tok_2AAAAAAAAAAAAAAAAAAAAA') && !dioMail.text.includes('/parishes/'));
+  // relaunch (not weekly) still goes to every active reader
+  sentMail.length = 0; ctx.sendToDiocese_('raphoe', (r) => ctx.relaunchEmail_(r, '20/12/2026'), 'relaunch');
+  assert.ok(sentMail.map((m) => m.to).includes('par@x.ie'));
+
+  ctx.Utilities.formatDate = savedFormat; ctx.Date = savedDate; ctx.sendOne_ = savedSend; ctx.readersBook_ = savedBook;
 }
 
 console.log('Readers self-test: all passed');

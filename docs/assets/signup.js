@@ -208,7 +208,8 @@
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Weekly email");
     var text = document.createElement("span");
-    text.textContent = "Get the " + name + " parish newsletters by email every Sunday";
+    var parishName = box.getAttribute("data-parish-name");
+    text.textContent = parishName ? "Get " + parishName + "'s newsletter by email every Sunday" : "Get the " + name + " parish newsletters by email every Sunday";
     var go = document.createElement("button");
     go.type = "button"; go.className = "go"; go.textContent = "Sign up";
     var x = document.createElement("button");

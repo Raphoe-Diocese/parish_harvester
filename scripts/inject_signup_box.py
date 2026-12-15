@@ -47,9 +47,9 @@ BOX = """<style>
 @keyframes pp-pulse{{0%,100%{{transform:scale(1)}}50%{{transform:scale(1.05)}}}}
 @media (prefers-reduced-motion:reduce){{#pp-signup .pp-su-btn{{animation:none}}}}
 </style>
-<section id="pp-signup" data-diocese-name="{name}">
+<section id="pp-signup" data-diocese-name="{name}"{parish_attr}>
   <h2>{heading}</h2>
-  <p>One short email every Sunday evening with a link to all this week's parish newsletters. Unsubscribe with one tap at any time.</p>
+  <p>{intro}</p>
   <p id="pp-signup-season" class="pp-su-two" hidden>Includes New Year and Epiphany Mass times.</p>
   <p class="pp-su-two">Two steps: after you sign up we will email you a link. Tap it to confirm, or you will not get the newsletter.</p>
   <form id="pp-signup-form" method="post" action="/email/" novalidate>
@@ -114,6 +114,9 @@ def _version() -> str:
         return "1"
 
 
+DIOCESE_INTRO = "One short email every Sunday evening with a link to all this week's parish newsletters. Unsubscribe with one tap at any time."
+# Parish readers get only their own parish's newsletter, as soon as it is available (Frank 15/12/2026).
+PARISH_INTRO = "One short email every Sunday evening, or as soon as it is available, with a link to {parish}'s newsletter. Nothing else. Unsubscribe with one tap at any time."
 FALLBACK = 'Sign up on our <a href="/email/">email page</a>.'
 EMAIL_FALLBACK = "If the form doesn't appear, please try again later or use the sign-up box on your diocese page."
 
@@ -132,7 +135,7 @@ def chooser_html() -> str:
 
 def email_page_box() -> str:
     """The box for /email/ (no page context): same component and signup.js, with a diocese chooser."""
-    return BOX.format(name="", heading="Get the parish newsletters by email", key_js=_js(""), parish_js="", chooser_js=", chooser: true",
+    return BOX.format(name="", heading="Get the parish newsletters by email", intro=DIOCESE_INTRO, parish_attr="", key_js=_js(""), parish_js="", chooser_js=", chooser: true",
                       chooser=chooser_html(), fallback=EMAIL_FALLBACK, version=_version())
 
 
@@ -150,12 +153,17 @@ def add_box(page: str, key: str, name: str, parish: tuple[str, str] | None = Non
     if MARK in page or "</header>" not in page:
         return page
     if parish:
-        heading = f"Get the {html.escape(name)} parish newsletters by email every Sunday, with {html.escape(parish[1])} first"
+        pn = html.escape(parish[1], quote=False)
+        heading = f"Get {pn}'s newsletter by email every Sunday"
+        intro = PARISH_INTRO.format(parish=pn)
+        parish_attr = f' data-parish-name="{html.escape(parish[1], quote=True)}"'
         parish_js = f", parish: {_js(parish[0])}, parish_name: {_js(parish[1])}"
     else:
         heading = f"Get the {html.escape(name)} newsletters by email"
+        intro = DIOCESE_INTRO
+        parish_attr = ""
         parish_js = ""
-    box = BOX.format(name=html.escape(name, quote=True), heading=heading, key_js=_js(key), parish_js=parish_js, chooser_js="", chooser="", fallback=FALLBACK, version=_version())
+    box = BOX.format(name=html.escape(name, quote=True), heading=heading, intro=intro, parish_attr=parish_attr, key_js=_js(key), parish_js=parish_js, chooser_js="", chooser="", fallback=FALLBACK, version=_version())
     return page.replace("</header>", "</header>\n" + box, 1)
 
 
