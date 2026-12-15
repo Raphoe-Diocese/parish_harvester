@@ -6,12 +6,10 @@
   "start_url": "https://ballyhaleparish.ie/parish-newsletter/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "Newsletter",
-    ".pdf",
-    "Sunday",
-    "Ordinary",
-    "2026"
+    "-2026",
+    "-2027"
   ],
+  "parish_scoped_only": true,
   "max_bulletin_pages": 16,
   "timeout_ms": 45000,
   "total_timeout_s": 180,
@@ -23,11 +21,13 @@
     }
   ],
   "operator_notes": [
-    "05/10/2026 Ossory leftover hunt: ballyhaleparish.ie/parish-newsletter/. Proved GET 200 application/pdf 92999 bytes magic %PDF. Filename Ballyhale-Parish-Newsletter-27th-Sunday-in-Ordinary-Time-2026.pdf. Listing text October 4, 2026. CreationDate 20261002. Score liturgical Sunday in the filename. Do not pin the dated filename."
+    "05/10/2026 Ossory leftover hunt: ballyhaleparish.ie/parish-newsletter/. Proved GET 200 application/pdf 92999 bytes magic %PDF. Filename Ballyhale-Parish-Newsletter-27th-Sunday-in-Ordinary-Time-2026.pdf. Listing text October 4, 2026. CreationDate 20261002. Score liturgical Sunday in the filename. Do not pin the dated filename.",
+    "15/12/2026 fix (Frank 14/12): midweek re-harvest 14/12 picked uploads/2025/01/...Second-Sunday-of-Christmas-2025.pdf. Cause: href_patterns 'Newsletter' and '.pdf' matched every file; an undated file whose URL differs from last harvest is scored as this Sunday, and last harvest's own URL no longer counts as changed. Patterns now only match file names carrying the year (-2026, -2027). Listing: /parish-newsletter/ lists 3rd-Sunday-of-Advent-2026.pdf (13/12/2026) newest first."
   ],
   "do_not": [
     "Do not pin a dated or liturgical filename.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not widen href_patterns to .pdf or Newsletter: undated side files (accounts, St Patrick, old Christmas issues) would count as this Sunday."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",

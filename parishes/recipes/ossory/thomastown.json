@@ -6,9 +6,9 @@
   "start_url": "https://thomastownparish.ie/newsletter/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    "Newsletter",
-    ".pdf"
+    "Newsletter-20"
   ],
+  "parish_scoped_only": true,
   "max_bulletin_pages": 16,
   "timeout_ms": 45000,
   "total_timeout_s": 180,
@@ -20,11 +20,13 @@
     }
   ],
   "operator_notes": [
-    "03/10/2026 cloud hunt: proved GET 200 pdf 1026201 bytes magic %PDF. File date 04/10/2026. Do not pin the dated filename."
+    "03/10/2026 cloud hunt: proved GET 200 pdf 1026201 bytes magic %PDF. File date 04/10/2026. Do not pin the dated filename.",
+    "15/12/2026 fix (Frank 14/12): midweek re-harvest 14/12 picked uploads/2026/03/Newsletter-St.-Patricks-Day.pdf. Cause: href_patterns 'Newsletter' and '.pdf' matched the undated St Patrick file, which counts as this Sunday when its URL differs from last harvest. Pattern is now Newsletter-20, which matches only the dated Newsletter-YYYY-MM-DD.pdf names (Newsletter-2026-12-13.pdf is 13/12/2026)."
   ],
   "do_not": [
     "Do not pin a dated filename or Wix hash.",
-    "Do not harvest Facebook."
+    "Do not harvest Facebook.",
+    "Do not widen href_patterns to .pdf or Newsletter: undated side files (accounts, St Patrick, old Christmas issues) would count as this Sunday."
   ],
   "bulletin_layout": {
     "strategy": "newest_dated",
