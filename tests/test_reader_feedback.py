@@ -133,3 +133,36 @@ def test_diocese_page_without_mega_link_uses_folder_name(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "::warning::" in out and "dioceses/nomatch/index.html" in out
     assert "dioceses/old" not in out
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_wording_and_dialog_title():
+    js = (ROOT / "docs/assets/reader-feedback.js").read_text(encoding="utf-8")
+    assert '"Report a problem"' in js
+    assert "Report a problem with this newsletter" in js
+    assert "Help us find this newsletter" in js
+    assert "Is this newsletter right" not in js
+    assert "Help us check this newsletter" not in js
+
+
+def test_top_button_is_placed_outside_the_viewer_host():
+    js = (ROOT / "docs/assets/reader-feedback.js").read_text(encoding="utf-8")
+    assert "ppFeedbackTop" in js and ".pdf-frame-wrap" in js and "!ctx.mega" in js
+    # The trigger never carries the id, so there is only ever one id="pp-feedback".
+    assert not re.search(r"\bel\.id\s*=", js)
+
+
+def test_exactly_one_id_on_parish_diocese_and_holding_pages(tmp_path):
+    status = _site(tmp_path, ENDPOINT)
+    (tmp_path / "parishes/raphoe/ardara.html").write_text(
+        '<div id="panel-pdf"><div class="pdf-frame-wrap"></div></div></body>')
+    (tmp_path / "parishes/raphoe/holdy.html").write_text('<main class="holding"></main></body>')
+    for _ in range(2):
+        attach(tmp_path, status, lambda row: row["folder"])
+    for rel in ("parishes/raphoe/ardara.html", "parishes/raphoe/holdy.html",
+                "dioceses/raphoe/index.html"):
+        text = (tmp_path / rel).read_text()
+        assert text.count('id="pp-feedback"') == 1, rel
+        assert "Is this newsletter right" not in text

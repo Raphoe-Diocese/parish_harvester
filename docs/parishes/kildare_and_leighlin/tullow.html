@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -1062,46 +1068,45 @@
 <p>Holy Communion monthly, please contact Fr. Ger or the Parish Office.</p>
 <p>ST. VINCENT de PAUL ANNUAL CHRISTMAS COLLECTION 2026</p>
 <p>Weekend of 12/13th December. You can donate by using SVP Blue</p>
-<p>envelopes at the back of the Church, Parish Centre and the Post Office.</p>
+<p>envelopes at the back of the Church, Parish Centre and the Post O%ce.</p>
 <p>Help Mary’s Meals Feed A Child This Christmas</p>
 <p>Mary’s Meals provides life-changing school meals to more than 3 million children living in some</p>
-<p>of the world’s poorest communities. The promise of a good meal brings hungry children into the</p>
-<p>classroom, where they can gain an education and better opportunities for the future. It costs</p>
+<p>of the world’s poorest communi*es. The promise of a good meal brings hungry children into the</p>
+<p>classroom, where they can gain an educa*on and be, er opportuni*es for the future. It costs</p>
 <p>just €22 to feed a child with Mary&#x27;s Meals every day for a school year. To donate, go to</p>
 <p>PARISH ENVELOPES 2027</p>
 <p>We would appreciate it if Distributors could collect their envelopes for</p>
-<p>distribution at the Parish Office. Thank you to all distributors for your help.</p>
+<p>distribu3on at the Parish O4ce. Thank you to all distributors for your help.</p>
 <p>MASSES FOR CHRISTMAS DAY</p>
 <p>Masses will be celebrated in the parish as follows:</p>
-<p>Christmas Eve: Tullow 6pm &amp; Ardattin 8pm</p>
+<p>Christmas Eve: Tullow 6pm &amp; Arda9n 8pm</p>
 <p>Christmas Day: Grange 9am &amp; Tullow 11am</p>
 <p>Lough Derg Christmas Gifts</p>
-<p>The Lough Derg Christmas Mass Bouquet Card is an ideal gift for family and friends.</p>
-<p>Mgr Joe will offer the 10:30am Mass on Christmas Morning for the intentions of all</p>
+<p>The Lough Derg Christmas Mass Bouquet Card is an ideal gi6 for family and friends.</p>
+<p>Mgr Joe will o8er the 10:30am Mass on Christmas Morning for the inten*ons of all</p>
 <p>who gave and received a Lough Derg Christmas Mass Bouquet. The Special Mass will</p>
-<p>be live streamed on <a href="https://www.churchservices.tv/pettigo" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/pettigo</a></p>
+<p>be live streamed on h, ps://<a href="https://www.churchservices.tv/pe;go" target="_blank" rel="noopener noreferrer">www.churchservices.tv/pe;go</a></p>
 <p>Book Launch – ‘The Chronicles of Kinneagh’</p>
-<p>A history of Kinneagh Church, its churchyard and the people of its parish, written by</p>
-<p>local author Luke Doogue in conversation with the parishioners of Kinneagh.</p>
+<p>A history of Kinneagh Church, its churchyard and the people of its parish, wrien by</p>
+<p>local author Luke Doogue in conversa on with the parishioners of Kinneagh.</p>
 <p>Wednesday, 16 December, at 7.30 pm in O’Neill’s Bar, Castledermot.</p>
 <p>The evening will include a special guest address by Dr Sharon Greene,</p>
-<p>with refreshments served afterwards. All are warmly welcome!</p>
+<p>with refreshments served a6erwards. All are warmly welcome!</p>
 <p>CREDIT UNION</p>
 <p>The Tullow Branch of St. Canice’s Credit Union will re-open on Tuesday 15th December.</p>
-<p>Pick up an information booklet in branch for full details.</p>
+<p>Pick up an informa*on booklet in branch for full details.</p>
 <p>BOOK CLEARANCE SALE - REDUCED PRICE: €5</p>
-<p>A number of copies of the following books are still available from the</p>
-<h3 class="b-head">Parish Office</h3>
+<p>A number of copies of the following books are s3ll available from the Parish O4ce:</p>
 <p>‘The Bicentenary of Grange Church’ by Michael O’Toole</p>
 <p>‘The Churches of Kildare &amp; Leighlin’</p>
 <p>CHRISTMAS CARDS FOR SALE</p>
-<p>A selection of religious Christmas is on sale in the Parish Office.</p>
+<p>A selec*on of religious Christmas is on sale in the Parish O%ce.</p>
 <p>Boxes of 18 cards are €8. Christmas Mass bouquet cards also available.</p>
 <p>A Daily Prayer for Advent</p>
 <p>Loving God, your light grows in the dark of winter,</p>
-<p>bringing its gifts of hope, peace, joy and love to our world.</p>
+<p>bringing its gi?s of hope, peace, joy and love to our world.</p>
 <p>Just as you sent the star of Bethlehem to lead the way to your Son,</p>
-<p>guide and lead us to follow your ways of justice and peace.</p>
+<p>guide and lead us to follow your ways of jus3ce and peace.</p>
 <p>As we remember the journey of Mary and Joseph, may the Holy Family</p>
 <p>be a source of courage for our family, inspiring us to reach out in friendship</p>
 <p>to all those in need. Help us to see in the Christ child the one who came to end all divisions,</p>
@@ -1113,14 +1118,14 @@
 <p>St. Columba’s Church, Tullow on Sunday, 20th December at 7pm.</p>
 <p>MICHAEL ENGLISH CHURCH CHRISTMAS CONCERT</p>
 <p>This Sunday (13th) at 8pm in Church of The Most Holy Rosary, Tullow.</p>
-<p>Tickets €30 available at the door. In aid of Ardattin School Playground Fund.</p>
+<p>Tickets €30 available at the door. In aid of Arda9n School Playground Fund.</p>
 <p>Christmas Flower Appeal</p>
-<p>Help Us Prepare our Churches for Christmas! The Flower Committee in Tullow, Grange</p>
-<p>and Ardattin would be very grateful for donations of Flowers, Greenery or Monetary</p>
-<p>Contributions. Red and White Floral theme throughout our churches. Flowers</p>
-<p>and greenery may be left at any of the Churches before 20th December.</p>
+<p>Help Us Prepare our Churches for Christmas! The Flower Commi Dee in Tullow, Grange</p>
+<p>and Arda9n would be very grateful for dona3ons of Flowers, Greenery or Monetary</p>
+<p>Contribu3ons. Red and White Floral theme throughout our churches. Flowers</p>
+<p>and greenery may be le? at any of the Churches before 20th December.</p>
 <p>Your generosity and support are greatly appreciated and will help create a</p>
-<p>welcoming, festive and prayerful atmosphere as we celebrate the Birth of Christ.</p>
+<p>welcoming, fes3ve and prayerful atmosphere as we celebrate the Birth of Christ.</p>
 <p>Tullow</p>
 <hr>
 <p class="page-label">Page 2</p>
@@ -1181,11 +1186,11 @@
 <p>FIRST ANNIVERSARY: T.J. Murphy, Ardattin.</p>
 <p>GAUDATE SUNDAY – Advent Joy</p>
 <p>On this Advent Rejoice Sunday the words of the Catholic Priest and writer Henri</p>
-<p>Nouwen give us a good insight into what we mean by Christian joy. He writes</p>
-<p>that ‘Joy is the experience of knowing that you are unconditionally loved [by</p>
-<p>God] and that nothing—sickness, failure, emotional distress, oppression, war,</p>
+<p>Nouwen give us a good insight into what we mean by Chris3an joy. He writes</p>
+<p>that ‘Joy is the experience of knowing that you are uncondi3onally loved [by</p>
+<p>God] and that nothing—sickness, failure, emo3onal distress, oppression, war,</p>
 <p>or even death—can take that love away. Joy is not the same as happiness. We</p>
-<p>can be unhappy about many things, but joy can still be there because it comes</p>
+<p>can be unhappy about many things, but joy can s3ll be there because it comes</p>
 <p>from the knowledge of God’s love for us. . . .’</p>
 <p>He goes on to write: ‘Joy does not simply happen to us. We have to choose joy</p>
 <p>and keep choosing it every day. It is a choice based on the knowledge that we</p>
@@ -1193,14 +1198,14 @@
 <p>nothing, not even death, can take God away from us.’</p>
 <p>As we ready ourselves to celebrate the coming of Christ, may these words of</p>
 <p>wisdom speak to us today. May we remember that joy does not simply happen</p>
-<p>to us. We have to choose joy and keep choosing it every day, firm in the</p>
+<p>to us. We have to choose joy and keep choosing it every day, Nrm in the</p>
 <p>knowledge of God’s love for us.</p>
-<p>Today’s antiphon at the beginning of the Mass proclaims: ‘Rejoice in the Lord</p>
+<p>Today’s an3phon at the beginning of the Mass proclaims: ‘Rejoice in the Lord</p>
 <p>always; again, I say, rejoice. Indeed, the Lord is near.’ Let us hear the advent call</p>
 <p>to rejoice, let’s choose joy. (Julie Kavanagh)</p>
 <p>ADVENT PENITENTIAL SERVICE</p>
-<p>Give yourself a gift by opening your heart to God’s love and forgiveness in</p>
-<p>the Sacrament of Reconciliation. Penance Service in TULLOW on Monday 21st</p>
+<p>Give yourself a gi? by opening your heart to God’s love and forgiveness in</p>
+<p>the Sacrament of Reconcilia3on. Penance Service in TULLOW on Monday 21st</p>
 <p>at 7.30pm and in RATHVILLY on Tuesday 22nd at 7.30pm.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1208,7 +1213,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KILDARE AND LEIGHLIN Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="edenderry"><a class="parish-link" href="edenderry.html" target="_blank" rel="noopener noreferrer">Edenderry</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portarlington"><a class="parish-link" href="portarlington.html" target="_blank" rel="noopener noreferrer">Portarlington</a></li><li class="parish-item" data-name="portlaoise"><a class="parish-link" href="portlaoise.html" target="_blank" rel="noopener noreferrer">Portlaoise</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonegal"><a class="parish-link" href="clonegal.html" target="_blank" rel="noopener noreferrer">Clonegal</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="edenderry"><a class="parish-link" href="edenderry.html" target="_blank" rel="noopener noreferrer">Edenderry</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kildare"><a class="parish-link" href="kildareparish.html" target="_blank" rel="noopener noreferrer">Kildare</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portarlington"><a class="parish-link" href="portarlington.html" target="_blank" rel="noopener noreferrer">Portarlington</a></li><li class="parish-item" data-name="portlaoise"><a class="parish-link" href="portlaoise.html" target="_blank" rel="noopener noreferrer">Portlaoise</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
