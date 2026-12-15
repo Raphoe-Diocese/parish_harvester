@@ -1,5 +1,5 @@
 ---
-title: Fable second opinion (one call)
+title: Fable second opinion (one call, replay.py left out for size)
 model: claude-fable-5-2
 effort: high
 mode: single
@@ -8,7 +8,7 @@ max_input_tokens: 400000
 max_output_tokens: 16000
 max_usd: 5.00
 sparse: harvester .github fable-inputs
-inputs: STATUS.md AGENTS.md fable-inputs/*.md fable-inputs/*.txt fable-inputs/*.csv main.py harvester/gate.py harvester/bulletin_freshness.py harvester/fetcher.py harvester/replay.py harvester/keep_this_week.py harvester/report.py harvester/parish_status.py harvester/parish_identity.py scripts/withhold_misfiled_kerry.py scripts/publication_guard.py scripts/add_holding_pages.py .github/workflows/harvest.yml .github/workflows/deploy-pages.yml .github/workflows/late-pickup.yml .github/workflows/ocr-bulletin.yml
+inputs: STATUS.md AGENTS.md fable-inputs/*.md fable-inputs/*.txt fable-inputs/*.csv main.py harvester/gate.py harvester/bulletin_freshness.py harvester/fetcher.py harvester/keep_this_week.py harvester/report.py harvester/parish_status.py harvester/parish_identity.py scripts/withhold_misfiled_kerry.py scripts/publication_guard.py scripts/add_holding_pages.py .github/workflows/harvest.yml .github/workflows/deploy-pages.yml .github/workflows/late-pickup.yml .github/workflows/ocr-bulletin.yml
 output: notes/fable-review-2026-12-15.md
 ---
 You are giving an independent, senior second opinion on the Parish Press project: the GitHub repo Raphoe-Diocese/parish_harvester, which harvests Irish Catholic parish newsletters every Sunday and publishes them at https://www.parishpress.ie. Frank owns it and is a demanding lead who knows what he wants. An AI overseer (Claude) runs the work through cheaper AI workers. The files above are the evidence: STATUS.md and AGENTS.md (the rules and the current state); a forensic audit of the live site from 15/12/2026; the slim-down inventory and plan; the repo tree with line counts; the core decision code (how a file is found, chosen, dated, held and published: main.py, harvester/*, the proposed one gate in harvester/gate.py, scripts/withhold_misfiled_kerry.py, scripts/publication_guard.py, scripts/add_holding_pages.py, and the harvest, deploy, late-pickup and OCR workflows); the latest live-site scoreboard; and the weekly visitor stats.
@@ -35,3 +35,4 @@ PLEASE ANSWER, in plain English, with dates as DD/MM/YYYY, citing the file (and 
 Be concrete and blunt. Where the evidence is thin or you are guessing, say so. Where you disagree with the audit, the slim plan or the proposed gate, say why. Keep the answer under about 3,500 words.
 
 Note on the gate: harvester/gate.py is the version under review on 15/12/2026. A follow-up run is switching UNDATED_POLICY to "publish" (holding undated files would hide 32 likely-correct newsletters, because the date reader misses formats such as "12th/13th December") and making held parishes keep Christmas times from earlier newsletters.
+Left out for size: harvester/replay.py, the recipe replay engine (7,446 lines in one file; replay_recipe alone is about 1,217 lines). Its line count is in the repo tree.
