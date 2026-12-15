@@ -49,43 +49,43 @@ SHOW_ALL_UP_TO = 12
 CSS_ID = "pp-dl-css"
 CSS = (
     f'<style id="{CSS_ID}">'
-    ".pp-wk,.pp-none,.pp-oth{box-sizing:border-box;margin:20px 0;padding:14px 16px;background:#fff;"
+    ".pp-dl-wk,.pp-dl-none,.pp-dl-oth{box-sizing:border-box;margin:20px 0;padding:14px 16px;background:#fff;"
     "border:1px solid #d6e3e1;border-radius:8px;font-size:1rem}"
-    ".pp-wk{border-top:4px solid #166678}.pp-oth{border-top:4px solid #166678}"
-    ".pp-none{border-top:4px solid #9aa5b1}"
-    ".pp-wk h2,.pp-none h2,.pp-oth h2{margin:0 0 6px;font-size:1.25rem;line-height:1.3;color:#166678}"
-    ".pp-none h2{color:#4f5b69}"
-    ".pp-sub{margin:0 0 8px;color:#4a5566;font-size:.95rem}"
-    ".pp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px}"
-    ".pp-list li{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;"
+    ".pp-dl-wk{border-top:4px solid #166678}.pp-dl-oth{border-top:4px solid #166678}"
+    ".pp-dl-none{border-top:4px solid #9aa5b1}"
+    ".pp-dl-wk h2,.pp-dl-none h2,.pp-dl-oth h2{margin:0 0 6px;font-size:1.25rem;line-height:1.3;color:#166678}"
+    ".pp-dl-none h2{color:#4f5b69}"
+    ".pp-dl-sub{margin:0 0 8px;color:#4a5566;font-size:.95rem}"
+    ".pp-dl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px}"
+    ".pp-dl-list li{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;"
     "border-bottom:1px solid #eef2f1}"
-    ".pp-list a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;"
+    ".pp-dl-list a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;"
     "color:#166678;font-weight:600;text-decoration:none}"
-    ".pp-list a.pp-n{flex:1 1 0;min-width:0}"
-    ".pp-list a.pp-pdf{flex:none;min-width:56px;justify-content:center;padding:0 10px;font-size:.85rem;"
+    ".pp-dl-list a.pp-dl-n{flex:1 1 0;min-width:0}"
+    ".pp-dl-list a.pp-dl-pdf{flex:none;min-width:56px;justify-content:center;padding:0 10px;font-size:.85rem;"
     "border:1px solid #166678;border-radius:6px}"
-    ".pp-none .pp-list a{color:#4f5b69;font-weight:500}"
-    ".pp-note{color:#5d6878;font-size:.85rem}"
-    ".pp-more{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:0 18px}"
-    ".pp-more a{display:inline-flex;align-items:center;min-height:44px;color:#166678;font-weight:600}"
-    ".pp-st a.parish-link{display:inline-block}"
-    ".pp-st-no a.parish-link,.pp-st-old a.parish-link{color:#5d6878;font-weight:500}"
-    ".pp-tag{margin-left:6px;color:#5d6878;font-size:.82rem;font-weight:400}"
-    "@media(min-width:640px){.pp-list{grid-template-columns:repeat(2,minmax(0,1fr))}}"
-    "@media(min-width:960px){.pp-wk .pp-list{grid-template-columns:repeat(3,minmax(0,1fr))}}"
-    "@media(max-width:640px){.parish-item{display:flex;align-items:center;min-height:44px}"
-    ".parish-item::before{top:50%!important;transform:translateY(-50%)}"
-    ".pp-st{display:flex;flex-wrap:wrap;align-items:center}"
-    ".pp-st a.parish-link{padding:10px 0!important}}"
+    ".pp-dl-none .pp-dl-list a{color:#4f5b69;font-weight:500}"
+    ".pp-dl-note{color:#5d6878;font-size:.85rem}"
+    ".pp-dl-more{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:0 18px}"
+    ".pp-dl-more a{display:inline-flex;align-items:center;min-height:44px;color:#166678;font-weight:600}"
+    ".pp-dl-st a.parish-link{display:inline-block}"
+    ".pp-dl-st-no a.parish-link,.pp-dl-st-old a.parish-link{color:#5d6878;font-weight:500}"
+    ".pp-dl-tag{margin-left:6px;color:#5d6878;font-size:.82rem;font-weight:400}"
+    "@media(min-width:640px){.pp-dl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}"
+    "@media(min-width:960px){.pp-dl-wk .pp-dl-list{grid-template-columns:repeat(3,minmax(0,1fr))}}"
+    "@media(max-width:640px){ul.parish-grid .parish-item{display:flex;align-items:center;min-height:44px}"
+    "ul.parish-grid .parish-item::before{top:50%!important;transform:translateY(-50%)}"
+    ".pp-dl-st{display:flex;flex-wrap:wrap;align-items:center}"
+    ".pp-dl-st a.parish-link{padding:10px 0!important}}"
     "</style>"
 )
 
 _GRID = re.compile(r'(<ul id="parish-grid" class="parish-grid">)(.*?)(</ul>)', re.S)
 _ITEM = re.compile(
     r'<li class="parish-item" data-name="([^"]*)">'
-    r'(?:<span class="pp-st[^"]*">)?'
+    r'(?:<span class="pp-dl-st[^"]*">)?'
     r'(<a class="parish-link" href="([^"]*)"([^>]*)>(.*?)</a>)'
-    r'(?: <small class="pp-tag">[^<]*</small>)?(?:</span>)?</li>',
+    r'(?: <small class="pp-dl-tag">[^<]*</small>)?(?:</span>)?</li>',
     re.S,
 )
 _BLOCK = re.compile(r"<!--pp-dl:(\w+)-->.*?<!--/pp-dl:\1-->\n?", re.S)
@@ -153,14 +153,19 @@ def classify(path: Path, week_iso: str, status_rows: dict) -> Page:
         return Page("none")
     pdf = path.with_suffix(".pdf")
     has_pdf = pdf.is_file()
-    stale = re.search(r'class="stale-note">(.*?)</p>', text, re.S)
-    issue = re.search(r'data-issue="(\d{4}-\d{2}-\d{2})"', text)
-    older = bool(stale) or (not has_pdf and bool(issue) and issue.group(1) < week_iso)
+    stale = re.search(
+        r'<(\w+)\b[^>]*\bclass="[^"]*\bstale-note\b[^"]*"[^>]*>(.*?)</\1>', text, re.S
+    )
+    no_bulletin = re.search(r"""<[^>]+\sdata-no-bulletin\s*=\s*["']1["']""", text, re.I)
+    issue = re.search(r'data-issue(?:-iso)?="(\d{4}-\d{2}-\d{2})"', text)
+    older = bool(stale) or bool(no_bulletin) or (
+        not has_pdf and bool(issue) and issue.group(1) < week_iso
+    )
     if not older:
         return Page("week", pdf=pdf.name) if has_pdf else Page("none")
     date = ""
     if stale:
-        m = _DATE.search(html.unescape(stale.group(1)))
+        m = _DATE.search(html.unescape(stale.group(2)))
         date = m.group(0) if m else ""
     if not date and issue and issue.group(1) < week_iso:
         date = _uk(issue.group(1))
@@ -179,6 +184,8 @@ def classify(path: Path, week_iso: str, status_rows: dict) -> Page:
         m = _DATE.search(html.unescape(title.group(1))) if title else None
         if m and _iso(m.group(0)) != week_iso:
             date = m.group(0)
+    if date and week_iso and _iso(date) >= week_iso:
+        date = ""  # never print this week's date next to "older issue"
     return Page("older", date=date)
 
 
@@ -269,15 +276,15 @@ def _top_html(index: Path, items: list[Item], week: str) -> str:
     wk = [i for i in _unique(items) if i.page.kind == "week"]
     parts = [
         "<!--pp-dl:top-->",
-        '<section class="pp-wk" id="pp-this-week" aria-labelledby="pp-wk-h">',
+        '<section class="pp-dl-wk" id="pp-this-week" aria-labelledby="pp-wk-h">',
         '<h2 id="pp-wk-h">This week\'s newsletters</h2>',
     ]
     if not wk:
-        parts.append('<p class="pp-sub">No parish newsletter is in yet this week. Please check back later.</p>')
+        parts.append('<p class="pp-dl-sub">No parish newsletter is in yet this week. Please check back later.</p>')
     else:
         when = f" Newsletters for {week}." if week else ""
         parts.append(
-            f'<p class="pp-sub">Tap your parish to read its own newsletter, or PDF to open the original.{when}</p>'
+            f'<p class="pp-dl-sub">Tap your parish to read its own newsletter, or PDF to open the original.{when}</p>'
         )
         lis = []
         for i in wk:
@@ -285,13 +292,13 @@ def _top_html(index: Path, items: list[Item], week: str) -> str:
             pdf_href = _esc(_rel(index, i.file.with_name(i.page.pdf)))
             label = _esc(i.name)
             lis.append(
-                f'<li><a class="pp-n" href="{page_href}">{i.name_html}</a>'
-                f'<a class="pp-pdf" href="{pdf_href}" target="_blank" rel="noopener noreferrer" '
+                f'<li><a class="pp-dl-n" href="{page_href}">{i.name_html}</a>'
+                f'<a class="pp-dl-pdf" href="{pdf_href}" target="_blank" rel="noopener noreferrer" '
                 f'aria-label="{label} newsletter (PDF)">PDF</a></li>'
             )
-        parts.append(f'<ul class="pp-list">{"".join(lis)}</ul>')
+        parts.append(f'<ul class="pp-dl-list">{"".join(lis)}</ul>')
     if any(i.page.kind != "week" for i in _unique(items)):
-        parts.append('<p class="pp-more"><a href="#pp-no-newsletter">Parishes with no newsletter this week &darr;</a></p>')
+        parts.append('<p class="pp-dl-more"><a href="#pp-no-newsletter">Parishes with no newsletter this week &darr;</a></p>')
     parts.append("</section>")
     parts.append("<!--/pp-dl:top-->")
     return "\n".join(parts) + "\n"
@@ -310,18 +317,18 @@ def _bottom_html(index: Path, items: list[Item]) -> str:
     lis = []
     for i in rest:
         note = _note(i)
-        tail = f'<span class="pp-note">{_esc(note)}</span>' if note else ""
+        tail = f'<span class="pp-dl-note">{_esc(note)}</span>' if note else ""
         if i.file is None:
-            lis.append(f'<li><span class="pp-n">{i.name_html}</span>{tail}</li>')
+            lis.append(f'<li><span class="pp-dl-n">{i.name_html}</span>{tail}</li>')
         else:
-            lis.append(f'<li><a class="pp-n" href="{_esc(_rel(index, i.file))}">{i.name_html}</a>{tail}</li>')
+            lis.append(f'<li><a class="pp-dl-n" href="{_esc(_rel(index, i.file))}">{i.name_html}</a>{tail}</li>')
     return (
         "<!--pp-dl:bottom-->\n"
-        '<section class="pp-none" id="pp-no-newsletter" aria-labelledby="pp-none-h">\n'
+        '<section class="pp-dl-none" id="pp-no-newsletter" aria-labelledby="pp-none-h">\n'
         '<h2 id="pp-none-h">No newsletter this week</h2>\n'
-        '<p class="pp-sub">These parishes have no newsletter here this week, so there is nothing new to read yet.</p>\n'
-        f'<ul class="pp-list">{"".join(lis)}</ul>\n'
-        '<p class="pp-more"><a href="#pp-this-week">&uarr; This week\'s newsletters</a></p>\n'
+        '<p class="pp-dl-sub">These parishes have no newsletter here this week, so there is nothing new to read yet.</p>\n'
+        f'<ul class="pp-dl-list">{"".join(lis)}</ul>\n'
+        '<p class="pp-dl-more"><a href="#pp-this-week">&uarr; This week\'s newsletters</a></p>\n'
         "</section>\n"
         "<!--/pp-dl:bottom-->\n"
     )
@@ -341,12 +348,12 @@ def mark_grid(grid_html: str, page_file: Path, site: Path, cache: dict, week_iso
         if kind == "week":
             return m.group(0)
         if kind == "older":
-            cls, tag = "pp-st pp-st-old", f"older issue, {date}" if date else "older issue"
+            cls, tag = "pp-dl-st pp-dl-st-old", f"older issue, {date}" if date else "older issue"
         else:
-            cls, tag = "pp-st pp-st-no", "no newsletter this week"
+            cls, tag = "pp-dl-st pp-dl-st-no", "no newsletter this week"
         return (
             f'<li class="parish-item" data-name="{m.group(1)}"><span class="{cls}">{m.group(2)} '
-            f'<small class="pp-tag">{_esc(tag)}</small></span></li>'
+            f'<small class="pp-dl-tag">{_esc(tag)}</small></span></li>'
         )
 
     return _ITEM.sub(one, grid_html)
@@ -409,60 +416,74 @@ def _parish_html(page_file: Path, slug: str, dio_name: str, order: list[Item], t
     dio_name_h = _esc(dio_name)
     parts = [
         "<!--pp-dl:other-->",
-        '<section class="pp-oth" id="pp-other-newsletters" aria-labelledby="pp-oth-h">',
+        '<section class="pp-dl-oth" id="pp-other-newsletters" aria-labelledby="pp-oth-h">',
         f'<h2 id="pp-oth-h">Other newsletters in {dio_name_h} this week</h2>',
     ]
     if near:
         lis = "".join(
-            f'<li><a class="pp-n" href="{_esc(_rel(page_file, i.file))}">{i.name_html}</a></li>' for i in near
+            f'<li><a class="pp-dl-n" href="{_esc(_rel(page_file, i.file))}">{i.name_html}</a></li>' for i in near
         )
-        parts.append(f'<ul class="pp-list">{lis}</ul>')
+        parts.append(f'<ul class="pp-dl-list">{lis}</ul>')
     else:
-        parts.append('<p class="pp-sub">No other parish newsletter is in yet this week.</p>')
+        parts.append('<p class="pp-dl-sub">No other parish newsletter is in yet this week.</p>')
     back = _esc(_rel(page_file, dio_index))
     more = f"See all {total} newsletters in {dio_name_h} this week" if total > len(near) else ""
     links = []
     if more:
         links.append(f'<a href="{back}#pp-this-week">{more}</a>')
     links.append(f'<a href="{back}">{dio_name_h} diocese page</a>')
-    parts.append(f'<p class="pp-more">{"".join(links)}</p>')
+    parts.append(f'<p class="pp-dl-more">{"".join(links)}</p>')
     parts.append("</section>")
     parts.append("<!--/pp-dl:other-->")
     return "\n".join(parts) + "\n"
 
 
 def _insert_parish(page: str, block: str) -> str | None:
-    grid = _GRID.search(page)
-    if grid:
-        start = page.rfind('<section class="parish-section"', 0, grid.start())
-        if start != -1:
-            return page[:start] + block + page[start:]
-    if 'class="holding"' in page:
-        i = page.find("</main>")
-        if i != -1:
-            i += len("</main>")
-            return page[:i] + block + page[i:]
+    i = page.find("</main>")
+    if 'class="holding"' in page and i != -1:
+        i += len("</main>")
+        return page[:i] + block + page[i:]
     return None
 
 
+def _page_diocese(page: str, f: Path, data: dict) -> str:
+    """Diocese slug of a parish page: its Back link, else its folder. Never the first diocese link
+    on the page (the site header lists every diocese)."""
+    for tag in re.findall(r"<a\b[^>]*>", page):
+        if not re.search(r'\bclass="[^"]*\bback-link\b', tag):
+            continue
+        m = re.search(r'\bhref="(?:\.\./)*/?dioceses/([^/"]+)/', tag)
+        if m:
+            raw = m.group(1)
+            # Pages built before 12/12/2026 say /dioceses/cork_and_ross/ (fixed later in the deploy).
+            for c in (raw, raw.replace("_", "-"), public_diocese_slug(raw)):
+                if c in data:
+                    return c
+    for c in (f.parent.name, f.parent.name.replace("_", "-"), public_diocese_slug(f.parent.name)):
+        if c in data:
+            return c
+    return ""
+
+
 def process_parish(site: Path, f: Path, data: dict, week_cache: dict, rows: dict, status_week: str):
+    """Pages with the site's own "Other X Parishes" list keep it (grey marks only).
+    Pages without one (holding pages) get "Other newsletters in <diocese> this week"."""
     page = strip_marks(_read(f))
-    back = re.search(r'href="(?:\.\./)*/?dioceses/([^/"]+)/(?:index\.html)?"', page)
-    if not back:
-        return "skip"
-    # Pages built before 12/12/2026 point at /dioceses/cork_and_ross/ (fixed later in the deploy).
-    raw = back.group(1)
-    slug = next((c for c in (raw, raw.replace("_", "-"), public_diocese_slug(raw)) if c in data), "")
+    slug = _page_diocese(page, f, data)
     if not slug:
         return "skip"
     order, dio_name = data[slug]
-    total = sum(1 for i in _unique(order) if i.page.kind == "week")
-    h1 = re.search(r"<h1>(.*?)</h1>", page, re.S)
-    my_name = _plain(h1.group(1)) if h1 else f.stem
     grid = _GRID.search(page)
     if grid:
         marked = mark_grid(grid.group(2), f, site, week_cache, status_week, rows)
-        page = page[: grid.start(2)] + marked + page[grid.end(2) :]
+        out = page[: grid.start(2)] + marked + page[grid.end(2) :]
+        _write(f, _put_css(out))
+        return "marked"
+    if 'class="holding"' not in page:
+        return "skip"
+    total = sum(1 for i in _unique(order) if i.page.kind == "week")
+    h1 = re.search(r"<h1>(.*?)</h1>", page, re.S)
+    my_name = _plain(h1.group(1)) if h1 else f.stem
     block = _parish_html(f, slug, dio_name, _unique(order), total, my_name, site)
     out = _insert_parish(page, block)
     if out is None:
@@ -482,20 +503,28 @@ def main(site_dir: str, status_path: str = "") -> int:
             status_week = str(payload.get("target_date") or "")[:10]
         except (OSError, ValueError):
             pass
+    if not status_week:
+        dates = []
+        for index in (site / "dioceses").glob("*/index.html"):
+            m = _week_label(_read(index), "")
+            if m:
+                dates.append(_iso(m))
+        status_week = max(set(dates), key=dates.count) if dates else ""
     cache: dict = {}
     data: dict = {}
     for index in sorted((site / "dioceses").glob("*/index.html")):
         got = process_diocese(site, index, rows, status_week, cache)
         if got:
             data[index.parent.name] = got
-    done = skipped = 0
+    done = marked = skipped = 0
     for f in sorted((site / "parishes").glob("*/*.html")):
         if f.stem.endswith(("-ocr", "-pdf")):
             continue
         result = process_parish(site, f, data, cache, rows, status_week)
         done += result == "ok"
+        marked += result == "marked"
         skipped += result == "skip"
-    print(f"Diocese links: {len(data)} diocese pages, {done} parish pages ({skipped} left as they were).")
+    print(f"Diocese links: {len(data)} diocese pages, {done} holding pages with the list, {marked} parish lists marked, {skipped} left as they were.")
     return 0
 
 
