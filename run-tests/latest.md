@@ -1,10 +1,10 @@
-# Run tests — run 49643101090
+# Run tests — run 49645288855
 
-- Title: Email sign-ups: parish-level box, gentle bar, typo check, check-your-inbox panel, one reminder, funnel counts
-- Event: pull_request · branch claude/signups · commit bfae1e2a
-- Started: 2026-12-15T20:44:38Z · updated: 2026-12-15T20:49:22Z
+- Title: Merge pull request #768 from Raphoe-Diocese/claude/site-fixes
+- Event: push · branch main · commit f7882d97
+- Started: 2026-12-15T20:55:41Z · updated: 2026-12-15T21:00:13Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49643101090
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49645288855
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49643101090) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49645288855) for details.
