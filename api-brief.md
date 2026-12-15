@@ -1,5 +1,5 @@
 ---
-title: Slim-down inventory (facts only)
+title: Slim-down inventory (facts only, retry after prefetch fix)
 model: claude-haiku-5-5
 effort: medium
 max_turns: 45
