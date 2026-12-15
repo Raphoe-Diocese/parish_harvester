@@ -513,6 +513,11 @@ def build_parish_status(
                     ),
                     **({"file_bytes": file_bytes} if file_bytes is not None else {}),
                     **(
+                        {"gate_would_hold": item["gate_would_hold"]}
+                        if outcome == "ok" and isinstance(item.get("gate_would_hold"), dict)
+                        else {}
+                    ),
+                    **(
                         {"kept_current": item["kept_current"]}
                         if outcome == "ok" and isinstance(item.get("kept_current"), dict)
                         else {}

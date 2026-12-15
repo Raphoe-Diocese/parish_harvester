@@ -2498,10 +2498,55 @@ def old_issue_for_mega(path: Path, target: date, report_date: date | None = None
     return old_issue_from_pages(pages, target, report_date)
 
 
+# "Collections for Sunday 6 December 2026" reports LAST week's takings: it is not the issue date.
+_COLLECTION_PHRASE_RE = re.compile(
+    r"(?i)\b(?:collections?\s+(?:for|from|of|on|last)\b|last\s+(?:sunday|weekend)(?:'|\u2019)?s?\s+collections?\b).*$",
+    re.M,
+)
+
+
+def strip_collection_phrases(text: str) -> str:
+    """*text* without the rest of any line that reports a collection ("Collections for
+    Sunday 6 December 2026"), so its date is never read as the issue date."""
+    return _COLLECTION_PHRASE_RE.sub("", text or "")
+
+
+def _prints_a_date_before_week(front: str, target: date) -> bool:
+    """True when the front page prints a full date (day month year) before the target week.
+    A paper that does is not rescued by a liturgical title: a 6 December paper lists next
+    Sunday's ("Third Sunday of Advent") intentions, and a 2025 paper repeats the title."""
+    start, _end = week_window(target)
+    for m in re.finditer(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?\s*(?:of\s+)?{_MONTHS_RE}\.?,?\s*(20\d\d)\b", front or "", re.I):
+        parsed = _safe_date(int(m.group(3)), _MONTH_NUMBER_BY_ABBR[m.group(2).lower()], int(m.group(1)))
+        if parsed is not None and parsed < start:
+            return True
+    return False
+
+
+def front_names_target_sunday(front: str, target: date) -> bool:
+    """True when the front page carries the target Sunday's own liturgical title
+    ("Third Sunday of Advent", "32nd Sunday in Ordinary Time"). Lines that talk about
+    another Sunday ("next Sunday", "last Sunday") do not count."""
+    from .liturgical import get_liturgical_name, normalize_liturgical_phrase
+
+    name = get_liturgical_name(target)
+    if not name:
+        return False
+    want = normalize_liturgical_phrase(name)
+    for line in (front or "").splitlines():
+        if re.search(r"(?i)\b(?:next|last|previous|following)\b", line):
+            continue
+        if re.search(rf"(?<![0-9a-z]){re.escape(want)}(?![0-9a-z])", normalize_liturgical_phrase(line)):
+            return True
+    return False
+
+
 def old_issue_from_pages(pages: list[str], target: date, report_date: date | None = None) -> date | None:
     """``old_issue_for_mega`` on already-extracted page texts."""
     start, _end = week_window(target)
-    front = pages[0] if pages else ""
+    front = strip_collection_phrases(pages[0]) if pages else ""
+    if front_names_target_sunday(front, target) and not _prints_a_date_before_week(front, target):
+        return None  # the paper is titled for this Sunday: never "old" on a stray date
     # A Sunday in the Mass schedule may fall in an explicitly announced
     # gap between editions. Use the printed masthead and publisher's notice.
     header = _nonempty_text_lines(front)
@@ -2533,7 +2578,11 @@ def old_issue_from_pages(pages: list[str], target: date, report_date: date | Non
             printed = max(dates)
     if printed is None and report_date is not None and report_date < start and not _printed_issue_stamp_dates(front):
         printed = report_date
-    if printed is None or (target - printed).days > 400 or printed >= start:
+    if printed is None or printed >= start:
+        return None
+    # A date PRINTED on the paper, with its year, is proof however old (an Antrim 2017
+    # issue). Only a date recorded at harvest (no printed date) must be recent.
+    if printed == report_date and (target - printed).days > 400:
         return None
     if header_names_target(front, target):
         return None

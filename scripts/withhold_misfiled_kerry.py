@@ -534,9 +534,11 @@ def _keep_with_banner(folder: Path, key: str, row: dict, printed: date | None = 
 
 
 def gate_verdicts(site: Path, status: dict, skip: set[str] = frozenset()) -> dict[str, tuple[str, object]]:
-    """{parish key: (diocese folder, gate Verdict)} for every ok parish PDF in *site* for the
-    status' target week. The PDF text is read; when it has no text layer the parish -ocr.html
-    text is used. This is harvester/gate.py, the same gate the harvest runs."""
+    """{parish key: (diocese folder, gate Verdict)} for every ok parish PDF in *site* whose
+    ``last_pdf_week`` is the status' target week (a row for another week is not this week's
+    file: not judged). The PDF text is read; when it has no text layer the parish -ocr.html
+    text is used. This is harvester/gate.py, the same gate the harvest runs. An error judging
+    one parish prints ``::warning::`` and publishes that parish: it never stops the deploy."""
     from harvester import gate, parish_identity as pid
     from scripts.verify_parish_identity import ocr_html_text
 
@@ -547,14 +549,19 @@ def gate_verdicts(site: Path, status: dict, skip: set[str] = frozenset()) -> dic
         folder_name = slugs.get(str(row.get("diocese") or ""))
         if row.get("outcome") != "ok" or key in skip or not folder_name:
             continue
+        if str(row.get("last_pdf_week") or "") != target.isoformat():
+            continue
         folder = site / "parishes" / folder_name
         if not (folder / f"{key}.pdf").is_file():
             continue
-        out[key] = (folder_name, gate.judge(
-            key=key, target=target, pdf=folder / f"{key}.pdf", text=ocr_html_text(folder / f"{key}-ocr.html"),
-            name=str(row.get("display_name") or key), diocese_name=str(row.get("diocese") or ""),
-            diocese_slug=folder_name, url=str(row.get("url") or ""), deploy=True,
-        ))
+        try:
+            out[key] = (folder_name, gate.judge(
+                key=key, target=target, pdf=folder / f"{key}.pdf", text=ocr_html_text(folder / f"{key}-ocr.html"),
+                name=str(row.get("display_name") or key), diocese_name=str(row.get("diocese") or ""),
+                diocese_slug=folder_name, url=str(row.get("url") or ""), deploy=True,
+            ))
+        except Exception as exc:  # noqa: BLE001 - a gate error must never stop the deploy
+            print(f"::warning::gate could not judge {key} ({type(exc).__name__}: {exc}); published as before")
     return out
 
 
@@ -564,10 +571,19 @@ def apply_gate(site: Path, status: dict, skip: set[str] = frozenset()) -> set[st
     path as the reviewed incidents: parish page, text page, diocese page and collated PDF."""
     from harvester import parish_identity as pid
 
+    from harvester import gate
+
+    verdicts = {k: v for k, v in gate_verdicts(site, status, skip).items() if v[1].held}
+    capped = len(verdicts) > gate.MAX_DEPLOY_HOLDS
+    if capped:
+        # Circuit breaker: this many holds means the gate itself is probably wrong (a week
+        # mismatch, a reader bug). Hold only POSITIVE non-date reasons (not a newsletter,
+        # wrong parish, error page); publish the rest.
+        print(f"::error::gate would hold {len(verdicts)} parish files (more than {gate.MAX_DEPLOY_HOLDS}) for "
+              f"{status.get('target_date')}: holding only the positive non-date reasons, publishing the rest. Check the date reader and the status week.")
+        verdicts = {k: v for k, v in verdicts.items() if any(r["proof"] != "date" for r in v[1].positive)}
     held: set[str] = set()
-    for key, (folder_name, verdict) in gate_verdicts(site, status, skip).items():
-        if not verdict.held:
-            continue
+    for key, (folder_name, verdict) in verdicts.items():
         row = status["parishes"][key]
         pdf = site / "parishes" / folder_name / f"{key}.pdf"
         name = str(row.get("display_name") or key)
@@ -576,7 +592,7 @@ def apply_gate(site: Path, status: dict, skip: set[str] = frozenset()) -> set[st
         incident = Incident(folder_name, {key: name}, hashlib.sha256(pdf.read_bytes()).hexdigest(),
                             lambda _text: True, {key: source}, issue=str(status["target_date"]))
         if apply_incident(site, status, incident):
-            first = verdict.reasons[0]
+            first = next((r for r in verdict.positive if r["proof"] != "date"), verdict.reasons[0]) if capped else verdict.reasons[0]
             row["held_by_gate"] = verdict.as_record()
             row["last_error"] = f"Held by the gate ({first['code']}): {first['detail']}"[:300]
             held.add(key)
@@ -589,7 +605,10 @@ def apply(site: Path, status: dict) -> set[str]:
     for incident in INCIDENTS + OLD_INCIDENTS + EARLY_INCIDENTS + REVIEWED:
         held |= apply_incident(site, status, incident)
     if status.get("target_date"):
-        held |= apply_gate(site, status, held)
+        try:
+            held |= apply_gate(site, status, held)
+        except Exception as exc:  # noqa: BLE001 - the reviewed-incident holds above still apply
+            print(f"::warning::the gate failed ({type(exc).__name__}: {exc}); only the reviewed-incident holds apply")
     return held
 
 

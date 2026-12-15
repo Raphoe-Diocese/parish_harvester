@@ -747,6 +747,9 @@ def _result_to_report_entry(
             # harvester/current_guard.py: this run's file was older, undated or
             # not a newsletter, so the current-week file was kept. Not silent.
             entry["kept_current"] = dict(diag["kept_current_guard"])
+        if isinstance(diag.get("gate_would_hold"), dict):
+            # harvester/gate.py HARVEST_HOLD_NO_INCUMBENT is False: log only, file accepted.
+            entry["gate_would_hold"] = dict(diag["gate_would_hold"])
         if diag.get("recovery") == "site_discovery":
             # Stitch writes this into parishes/site_patterns.json so the Brain
             # remembers how the bulletin was found (scripts/remember_discoveries.py).

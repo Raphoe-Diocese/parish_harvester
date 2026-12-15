@@ -355,6 +355,9 @@ def main() -> int:
         for item in guarded:
             if item["reason"] == "guard_error":
                 print(f"  ⚠️  Guard could not assess the new file for {item['key']}: {item['detail']}", file=sys.stderr)
+            if item.get("action") == "would_hold_log_only":
+                print(f"  🛡️  Gate would hold {item['key']} ({item['reason']}: {item['detail']}); log only, file accepted")
+                continue
             if item.get("action") == "held":
                 print(f"  🛡️  Held {item['key']}: new file failed the gate ({item['reason']}: {item['detail']})")
                 continue

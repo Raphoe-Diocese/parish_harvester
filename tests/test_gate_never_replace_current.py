@@ -79,8 +79,10 @@ def test_thomastown_march_issue_does_not_replace_13_dec(tmp_path):
 
 def test_ballyhale_january_2025_issue_does_not_replace_13_dec(tmp_path):
     result, kept, existing = _run(tmp_path, "ballyhale", CURRENT["ballyhale"], BAD["ballyhale"])
-    # The reader finds no issue-stamp date in that issue (as in the live file), which is refused too.
-    _assert_kept(result, kept, existing, "no_issue_date")
+    # Its printed "Sunday 5th January 2025" is a dated issue outside the week: positive evidence
+    # however old (was "no_issue_date" while the reader ignored dates over 400 days old).
+    _assert_kept(result, kept, existing, "older_issue")
+    assert kept[0]["rejected_issue_date"] == "2025-01-05"
 
 
 def test_mooncoin_accounts_page_without_issue_date_does_not_replace(tmp_path):
@@ -145,9 +147,11 @@ def test_kept_file_is_visible_in_report_and_parish_status(tmp_path):
     assert "thomastown" not in status["actionable_keys"]
 
 
-def test_wrong_file_with_no_current_week_file_is_held_not_accepted(tmp_path):
+def test_wrong_file_with_no_current_week_file_is_held_not_accepted(tmp_path, monkeypatch):
     """Gate (15/12/2026): with nothing current to fall back on, a file that fails a proof is
-    never accepted. It becomes a failure (holding page) and the reason is in the diagnosis."""
+    never accepted. It becomes a failure (holding page) and the reason is in the diagnosis.
+    (With HARVEST_HOLD_NO_INCUMBENT on; the default is log only, see test_gate_review_fixes.py.)"""
+    monkeypatch.setattr("harvester.gate.HARVEST_HOLD_NO_INCUMBENT", True)
     result, kept, _ = _run(tmp_path, "thomastown", CURRENT["thomastown"], BAD["thomastown"], week="2026-12-06")
     assert result.status == "error" and "date_outside_week" in result.error
     assert kept[0]["action"] == "held"
@@ -161,7 +165,8 @@ def test_kept_current_record_carries_the_gate_reasons(tmp_path):
     assert kept[0]["reasons"][0]["code"] == "date_outside_week" and "2026-03-17" in kept[0]["reasons"][0]["detail"]
 
 
-def test_held_file_is_visible_in_report_and_parish_status(tmp_path):
+def test_held_file_is_visible_in_report_and_parish_status(tmp_path, monkeypatch):
+    monkeypatch.setattr("harvester.gate.HARVEST_HOLD_NO_INCUMBENT", True)
     result, _kept, _ = _run(tmp_path, "thomastown", CURRENT["thomastown"], BAD["thomastown"], week="2026-12-06")
     # The same row generate_report writes for a failed result (harvester/report.py, "failed").
     entry = {"parish": result.key, "display_name": result.display_name, "url": result.url,

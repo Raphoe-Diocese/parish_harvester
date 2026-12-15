@@ -65,10 +65,28 @@ REJECT_DIRNAME = "_rejected_by_guard"
 # live docs/: "hold" hid 44 current-week files that only failed to PROVE a date or text, and
 # 32 of those look like correct newsletters, because the date reader does not understand
 # "12th/13th December" or "13 - 19 December". "publish" holds 5 more files than the named
-# incidents and all 5 are wrong (thomastown, mooncoin, donoreavenue, killeeshil,
-# newtownforbes). Flip this to "hold" once the date reader is fixed; both settings are tested
-# (tests/test_gate.py, tests/test_gate_deploy.py).
+# incidents: four are wrong files (thomastown, mooncoin, killeeshil, newtownforbes) and one
+# was a FALSE hold (donoreavenue, whose "Collections for Sunday 6 December" line was read as
+# the issue date; fixed 15/12/2026, see tests/fixtures/gate_texts.json). Flip this to "hold"
+# once the date reader is fixed; both settings are tested (tests/test_gate.py,
+# tests/test_gate_deploy.py).
 UNDATED_POLICY = "publish"
+
+# HARVEST-TIME "held, no incumbent" rule (a bad new file and no current-week file to fall
+# back on). False (default, Sunday 20/12/2026 trial): LOG ONLY. The reason is written to the
+# report row and parish_status ("gate_would_hold") and the file is accepted as before. True:
+# the parish is held (status error, holding page). The never-replace-current rule is
+# always enforced. Deploy-time holds are always enforced: re-running the deploy undoes them.
+HARVEST_HOLD_NO_INCUMBENT = False
+
+# Deploy-time circuit breaker: more holds than this in one run means the gate itself is
+# probably wrong (a week mismatch, a reader bug). Only positive NON-date reasons then hold.
+MAX_DEPLOY_HOLDS = 15
+
+# S2: a file whose source URL sits in an upload folder dated this many days before the
+# target Sunday is positive evidence of an old issue.
+UPLOAD_PATH_MAX_AGE_DAYS = 60
+_UPLOAD_PATH_RE = re.compile(r"/uploads/(20\d\d)/(0[1-9]|1[0-2])(?=/)", re.I)
 HOLD_RULES = BASE_DIR / "scripts" / "withhold_misfiled_kerry.py"
 
 
@@ -114,6 +132,18 @@ class Verdict:
 
 def _reason(proof: str, code: str, detail: str, evidence: str = "") -> dict:
     return {"proof": proof, "code": code, "detail": detail, "evidence": " ".join(evidence.split())[:200]}
+
+
+def upload_path_date(url: str, target: date) -> date | None:
+    """Last day of the month named by a ``/uploads/YYYY/MM/`` folder in *url* when that is
+    more than ``UPLOAD_PATH_MAX_AGE_DAYS`` before *target*; else None."""
+    m = _UPLOAD_PATH_RE.search(url or "")
+    if not m:
+        return None
+    year, month = int(m.group(1)), int(m.group(2))
+    nxt = date(year + (month == 12), month % 12 + 1, 1)
+    end = date.fromordinal(nxt.toordinal() - 1)
+    return end if (target - end).days > UPLOAD_PATH_MAX_AGE_DAYS else None
 
 
 def judge(
@@ -168,7 +198,11 @@ def judge(
             break
 
     if not has_text:
-        if deploy:
+        old_month = upload_path_date(url, target)
+        if old_month is not None:
+            v.positive.append(_reason("date", "date_outside_week", f"the file's web address is in the {old_month:%m/%Y} uploads folder, "
+                                      f"more than {UPLOAD_PATH_MAX_AGE_DAYS} days before the week of {target.isoformat()}", url))
+        elif deploy:
             v.unproven.append(_reason("text", "no_readable_text", "no text layer and no OCR text to read"))
         return v
 
@@ -189,6 +223,9 @@ def judge(
         pass
 
     # 1. is the printed date in the target week? (the ONE date reader: bulletin_freshness)
+    # A collection report ("Collections for Sunday 6 December 2026") is not an issue date.
+    if pages:
+        pages = [bf.strip_collection_phrases(pages[0])] + list(pages[1:])
     if pdf is not None and not pages:
         found, way = bf.saved_bulletin_issue_date(pdf, target=target, url=url or None)  # image-only: may OCR page 1
     else:
@@ -202,6 +239,10 @@ def judge(
         v.positive.append(_reason("date", "date_outside_week", f"printed issue date {old.isoformat()} is before the week of {target.isoformat()}", front))
     elif bf.future_sunday_heading(front, target):
         v.positive.append(_reason("date", "date_outside_week", f"front page names a Sunday after {target.isoformat()}", front))
+    elif upload_path_date(url, target) is not None:
+        old_month = upload_path_date(url, target)
+        v.positive.append(_reason("date", "date_outside_week", f"the file's web address is in the {old_month:%m/%Y} uploads folder, "
+                                  f"more than {UPLOAD_PATH_MAX_AGE_DAYS} days before the week of {target.isoformat()}", url))
     elif deploy and way == "front_outside":
         # Some date on the front page is outside the week (a collection, an event, a
         # "published" stamp) but no issue date is printed: not proof of a wrong week.
@@ -281,12 +322,24 @@ def _same_issue(candidate: Path, row: dict, existing: Path) -> bool:
     return False
 
 
+def _verdict_date(verdict: Verdict) -> tuple[date | None, date | None]:
+    """(in-week printed date, out-of-week printed date) from a verdict: the one date decision."""
+    if not verdict.printed_date:
+        return None, None
+    printed = date.fromisoformat(verdict.printed_date)
+    if any(r.get("code") == "date_outside_week" for r in verdict.positive):
+        return None, printed
+    return printed, None
+
+
 def refusal_for_candidate(
-    candidate: Path, existing: Path, row: dict, target: date, url: str | None
+    candidate: Path, existing: Path, row: dict, target: date, url: str | None,
+    verdict: Verdict | None = None,
 ) -> tuple[str, str, date | None] | None:
     """(reason_code, human detail, printed issue date) when *candidate* must not
-    replace *existing*; None when it may."""
-    from harvester.bulletin_freshness import old_issue_for_mega, saved_bulletin_issue_date
+    replace *existing*; None when it may. The candidate's date comes from *verdict*
+    (``judge``, run once by the caller; run here when not given), never read a second time."""
+    from harvester.bulletin_freshness import saved_bulletin_issue_date
     from harvester.report import _pdf_error_page_reason
 
     if _same_issue(candidate, row, existing):
@@ -296,9 +349,10 @@ def refusal_for_candidate(
         return "not_a_newsletter", error, None
     if is_archive_landing_page(candidate):
         return "not_a_newsletter", "a website page listing many dated issues, not one newsletter", None
-    found, _way = saved_bulletin_issue_date(candidate, target=target, url=url or None)
+    if verdict is None:
+        verdict = judge(key=str(row.get("key") or ""), target=target, pdf=candidate, url=url or "")
+    found, old = _verdict_date(verdict)
     if found is None:
-        old = old_issue_for_mega(candidate, target)
         if old is not None:
             return "older_issue", f"printed issue date {old.isoformat()} is before this week", old
         return "no_issue_date", "no readable printed issue date", None
@@ -324,6 +378,16 @@ def _kept_record(result, existing: Path, week: str, reason: str, detail: str, pr
     if verdict is not None and verdict.positive:
         record["reasons"] = verdict.positive  # the gate's evidence (extends kept_current)
     return record
+
+
+def _copy_rejected(path: Path, raw_dir: Path, key: str) -> None:
+    """Proof copy of a refused file under raw/_rejected_by_guard/ (never published)."""
+    try:
+        reject_dir = Path(raw_dir) / REJECT_DIRNAME
+        reject_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, reject_dir / f"{key}.pdf")
+    except OSError:
+        pass  # proof copy only
 
 
 def _held_result(result, week: str, verdict: Verdict):
@@ -416,14 +480,34 @@ def guard_current_newsletters(
             if existing is not None and _same_issue(path, row, existing):
                 continue  # the same issue again: nothing to judge
             verdict = _harvest_verdict(result, path, row, target)
+            if existing is not None and verdict is not None and not verdict.positive:
+                # An incumbent is protected only if it has itself proved an in-week date: an
+                # undated one does not block a candidate that proves one.
+                cand_found, _old = _verdict_date(verdict)
+                if cand_found is not None:
+                    try:
+                        from harvester.bulletin_freshness import saved_bulletin_issue_date
+
+                        if saved_bulletin_issue_date(existing, target=target)[0] is None:
+                            existing = None
+                    except Exception:  # noqa: BLE001 - cannot read the incumbent: it stays protected
+                        pass
             if existing is None:
                 if verdict is not None and verdict.positive:
-                    results[i] = _held_result(result, week, verdict)
-                    kept.append({"key": result.key, "reason": verdict.positive[0]["code"],
-                                 "detail": verdict.positive[0]["detail"], "action": "held"})
+                    first = verdict.positive[0]
+                    entry = {"key": result.key, "reason": first["code"], "detail": first["detail"]}
+                    if HARVEST_HOLD_NO_INCUMBENT:
+                        _copy_rejected(path, raw_dir, result.key)
+                        results[i] = _held_result(result, week, verdict)
+                        kept.append({**entry, "action": "held"})
+                    else:  # log only: the report row and parish_status say what the gate would have done
+                        record = {**entry, "week": week, "reasons": verdict.positive, "log_only": True}
+                        result.diagnosis = {**(result.diagnosis if isinstance(result.diagnosis, dict) else {}), "gate_would_hold": record}
+                        kept.append({**entry, "action": "would_hold_log_only"})
                 continue
             try:
-                refusal = refusal_for_candidate(path, existing, row, target, getattr(result, "url", "") or "")
+                refusal = refusal_for_candidate(path, existing, row, target, getattr(result, "url", "") or "", verdict) if verdict is not None \
+                    else refusal_for_candidate(path, existing, row, target, getattr(result, "url", "") or "")
                 if refusal is None and verdict is not None and verdict.positive:
                     first = verdict.positive[0]
                     refusal = (first["code"], first["detail"], None)
@@ -433,12 +517,7 @@ def guard_current_newsletters(
                 continue
             code, detail, printed = refusal
             raw_dir = Path(raw_dir)
-            try:
-                reject_dir = raw_dir / REJECT_DIRNAME
-                reject_dir.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(path, reject_dir / f"{result.key}.pdf")
-            except OSError:
-                pass  # proof copy only
+            _copy_rejected(path, raw_dir, result.key)
             try:
                 dest = raw_dir / f"{result.key}.pdf"
                 shutil.copyfile(existing, dest)

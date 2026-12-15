@@ -68,11 +68,12 @@ def test_mooncoin_is_an_accounts_page(tmp_path):
     assert "accounts_page" in {r["code"] for r in v.positive}
 
 
-def test_ballyhale_january_issue_has_no_in_week_date_so_it_is_held_by_policy_only(tmp_path):
-    """Its printed text has no year ("Second Sunday Of Christmas"). At harvest there is no
+def test_undated_issue_has_no_in_week_date_so_it_is_held_by_policy_only(tmp_path):
+    """Ballyhale's January text with no dated web address (its real URL is positive evidence now,
+    see tests/test_gate_review_fixes.py). Its printed text has no year ("Second Sunday Of Christmas"). At harvest there is no
     positive proof (the never-replace-current rule keeps the 13/12 file, see
     test_gate_never_replace_current). At deploy it cannot prove its week: held under HOLD."""
-    fx = BAD["ballyhale_jan2025"]
+    fx = BAD["undated_example"]
     assert _judge(tmp_path, fx, deploy=False).reasons == []
     v = _judge(tmp_path, fx, deploy=True)
     assert [r["code"] for r in v.unproven] == ["no_readable_date"] and not v.positive
@@ -80,7 +81,7 @@ def test_ballyhale_january_issue_has_no_in_week_date_so_it_is_held_by_policy_onl
 
 
 def test_undated_policy_is_one_named_constant(tmp_path, monkeypatch):
-    v = _judge(tmp_path, BAD["ballyhale_jan2025"], deploy=True)
+    v = _judge(tmp_path, BAD["undated_example"], deploy=True)
     monkeypatch.setattr(gate, "UNDATED_POLICY", "publish")
     assert not v.held
     monkeypatch.setattr(gate, "UNDATED_POLICY", "hold")
@@ -93,7 +94,7 @@ def test_default_undated_policy_is_publish():
 
 
 @pytest.mark.parametrize("policy,expect_held", [("publish", False), ("hold", True)])
-@pytest.mark.parametrize("name", ["ballyhale_jan2025"])
+@pytest.mark.parametrize("name", ["undated_example"])
 def test_undated_policy_both_settings(tmp_path, monkeypatch, policy, name, expect_held):
     monkeypatch.setattr(gate, "UNDATED_POLICY", policy)
     v = _judge(tmp_path, BAD[name], deploy=True)

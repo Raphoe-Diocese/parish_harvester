@@ -22,7 +22,7 @@ def _site(tmp_path: Path, files: dict[str, tuple[str, str]]):
         _pdf(d, fx["text"]).rename(d / f"{key}.pdf")
         (d / f"{key}.html").write_text("<html>viewer</html>", encoding="utf-8")
         (d / f"{key}-ocr.html").write_text("<html>ocr</html>", encoding="utf-8")
-        rows[key] = {"outcome": "ok", "display_name": fx["name"], "diocese": fx["diocese_name"], "url": fx["url"]}
+        rows[key] = {"outcome": "ok", "last_pdf_week": WEEK, "display_name": fx["name"], "diocese": fx["diocese_name"], "url": fx["url"]}
     return site, {"target_date": WEEK, "parishes": rows}
 
 
@@ -48,7 +48,7 @@ def test_failing_files_are_withheld_and_good_files_are_untouched(tmp_path):
 
 
 def test_undated_policy_decides_files_that_cannot_prove_their_date(tmp_path, monkeypatch):
-    files = {"ballyhale": ("ossory", BAD["ballyhale_jan2025"])}
+    files = {"ballyhale": ("ossory", BAD["undated_example"])}
     monkeypatch.setattr(gate, "UNDATED_POLICY", "publish")
     site, status = _site(tmp_path / "pub", files)
     assert w.apply_gate(site, status) == set()
@@ -63,7 +63,7 @@ def test_undated_policy_decides_files_that_cannot_prove_their_date(tmp_path, mon
 def test_deploy_gate_with_each_undated_policy(tmp_path, monkeypatch, policy, expect_held):
     monkeypatch.setattr(gate, "UNDATED_POLICY", policy)
     site, status = _site(tmp_path, {
-        "ballyhale": ("ossory", BAD["ballyhale_jan2025"]),
+        "ballyhale": ("ossory", BAD["undated_example"]),
         "thomastown": ("ossory", BAD["thomastown_march"]),
         "rathdowney": ("ossory", GOOD["rathdowney_good"]),
     })
@@ -75,3 +75,7 @@ def test_only_ok_parishes_for_the_target_week_are_judged(tmp_path):
     site, status = _site(tmp_path, {"thomastown": ("ossory", BAD["thomastown_march"])})
     status["parishes"]["thomastown"]["outcome"] = "stale"  # already labelled old: not the gate's job
     assert w.apply_gate(site, status) == set()
+    status["parishes"]["thomastown"].update(outcome="ok", last_pdf_week="2026-12-20")  # another week's file
+    assert w.apply_gate(site, status) == set()
+    status["parishes"]["thomastown"]["last_pdf_week"] = WEEK
+    assert w.apply_gate(site, status) == {"thomastown"}
