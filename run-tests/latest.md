@@ -1,10 +1,10 @@
-# Run tests — run 49601488549
+# Run tests — run 49643101090
 
-- Title: Website fixes from the 15/12 scan: dead PDF buttons, same-tab Back links, 404 page, diocese names, one h1, timestamp, titles, redirect stubs
-- Event: pull_request · branch claude/site-fixes · commit 768a6ffd
-- Started: 2026-12-15T17:22:31Z · updated: 2026-12-15T17:27:02Z
+- Title: Email sign-ups: parish-level box, gentle bar, typo check, check-your-inbox panel, one reminder, funnel counts
+- Event: pull_request · branch claude/signups · commit bfae1e2a
+- Started: 2026-12-15T20:44:38Z · updated: 2026-12-15T20:49:22Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49601488549
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49643101090
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49601488549) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49643101090) for details.
