@@ -1,18 +1,20 @@
-# Deploy Parish Press to GitHub Pages — run 49526951968
+# Deploy Parish Press to GitHub Pages — run 49579024507
 
-- Title: Merge pull request #758: release 15/12/2026 (items 1-4: Sutton and Ki…
-- Event: push · branch main · commit 6f55d02d
-- Started: 2026-12-15T11:13:31Z · updated: 2026-12-15T11:17:23Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49526951968
+- Title: Merge pull request #744 from Raphoe-Diocese/claude/remove-midweek-pic…
+- Event: push · branch main · commit 97221e5f
+- Started: 2026-12-15T15:40:37Z · updated: 2026-12-15T15:44:17Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49579024507
 
 ## Jobs
 
 - gate: success
-- deploy: success
+- deploy: failure
+    - step 'Deploy to GitHub Pages': failure
 
-## Warnings and errors (2)
+## Warnings and errors (4)
 
-- warning: 2
+- failure: 3
+- warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49526951968) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49579024507) for details.
