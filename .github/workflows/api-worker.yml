@@ -1,0 +1,105 @@
+name: API worker
+
+# Runs api-brief.md from an api/** branch on the Anthropic API credit (Agent SDK,
+# one Messages call, or a Message Batch). Not the Claude Code action: that bills
+# as Claude Code. Brief format: scripts/api_worker.py. How to use: AGENTS.md.
+on:
+  push:
+    branches: ['api/**']
+    paths: ['api-brief.md']
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Work branch (must start with api/)
+        required: true
+
+permissions:
+  contents: write   # commit to the api/** branch; ledger on ops-reports
+  actions: read     # prefetch of workflow run stats
+
+concurrency:
+  group: api-worker-${{ inputs.branch || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      BRANCH: ${{ inputs.branch || github.ref_name }}
+    steps:
+      - name: Check out the work branch (shallow, no credentials; sparse if the brief says so)
+        id: co
+        run: |
+          set -euo pipefail
+          case "$BRANCH" in api/*) ;; *) echo "::error::Work branch must start with api/ (got $BRANCH)"; exit 1;; esac
+          git init -q . && git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 --filter=blob:none origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+          brief=$(git show "origin/${BRANCH}:api-brief.md" 2>/dev/null || true)
+          if [ -z "$brief" ]; then echo "No api-brief.md on ${BRANCH}: nothing to do."; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          sparse=$(printf '%s\n' "$brief" | sed -n 's/^sparse:[[:space:]]*//p' | head -n 1)
+          if [ -n "$sparse" ]; then
+            [ "$sparse" = none ] && sparse=""
+            git sparse-checkout set --cone scripts $sparse
+          fi
+          git checkout -q -B "$BRANCH" "origin/${BRANCH}"
+          mkdir -p api-data && echo "api-data/" >> .git/info/exclude
+          echo "pip=$(printf '%s\n' "$brief" | sed -n 's/^pip:[[:space:]]*//p' | head -n 1)" >> "$GITHUB_OUTPUT"
+          if printf '%s\n' "$brief" | grep -qE '^tests:[[:space:]]*true'; then echo "tests=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-python@v6
+        if: steps.co.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v5
+        if: steps.co.outputs.tests == 'true'
+        with:
+          node-version: "20"
+
+      - name: Install the SDKs (and the test requirements when the brief runs tests)
+        if: steps.co.outputs.skip != 'true'
+        env:
+          EXTRA: ${{ steps.co.outputs.pip }}
+          TESTS: ${{ steps.co.outputs.tests }}
+        run: |
+          pip install -q claude-agent-sdk==0.2.194 anthropic==2.21.0 $EXTRA
+          if [ "$TESTS" = true ]; then pip install -q -r requirements.txt pytest "pymupdf>=1.24.0"; fi
+
+      - name: Prefetch read-only GitHub data for the brief
+        if: steps.co.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/api_worker.py prefetch
+
+      - name: Run the brief (API key only, no GitHub token in this step)
+        id: run
+        if: steps.co.outputs.skip != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/api_worker.py run
+
+      - name: Full Python and extension JS tests (when the brief asks)
+        if: steps.co.outputs.tests == 'true' && steps.run.outcome == 'success'
+        run: |
+          set +e
+          node tests/js/run_extension_tests.mjs > api-data/node-tests.log 2>&1; n=$?
+          python -m pytest -q --tb=short -p no:cacheprovider > api-data/py-tests.log 2>&1; p=$?
+          {
+            echo "extension JS tests exit $n: $(tail -n 2 api-data/node-tests.log | tr '\n' ' ')"
+            echo "Python tests exit $p: $(tail -n 1 api-data/py-tests.log)"
+          } > api-data/tests.txt
+          cat api-data/tests.txt
+          exit $(( n || p ))
+
+      - name: Commit and push the model's changes to the work branch only
+        if: always() && steps.co.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/api_worker.py push
+
+      - name: Ledger (ops-reports/api-spend.csv) and run report
+        if: always() && steps.co.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/api_worker.py ledger
