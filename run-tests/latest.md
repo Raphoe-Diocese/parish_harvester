@@ -1,10 +1,10 @@
-# Run tests — run 49589998209
+# Run tests — run 49590975029
 
-- Title: Ossory recipes: Ballyhale, Thomastown and Mooncoin pick the current newsletter (Frank 14/12/2026)
-- Event: pull_request · branch claude/ossory-recipes · commit 5074dc21
-- Started: 2026-12-15T16:30:04Z · updated: 2026-12-15T16:34:27Z
+- Title: Christmas: the 13/12 newsletters' times for 29 parishes (supersedes #747 and #748)
+- Event: pull_request · branch claude/christmas-1312 · commit 5ea8250b
+- Started: 2026-12-15T16:34:30Z · updated: 2026-12-15T16:38:50Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49589998209
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49590975029
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49589998209) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49590975029) for details.
