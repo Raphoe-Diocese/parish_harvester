@@ -1,16 +1,17 @@
-# Run tests — run 49507903914
+# Run tests — run 49509481239
 
 - Title: API worker: run agents on the API credit, not Frank's plan
-- Event: pull_request · branch claude/api-worker · commit 9dd9b80f
-- Started: 2026-12-15T09:27:44Z · updated: 2026-12-15T09:32:40Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49507903914
+- Event: pull_request · branch claude/api-worker · commit ca02e912
+- Started: 2026-12-15T09:36:30Z · updated: 2026-12-15T09:40:51Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49509481239
 
 ## Jobs
 
-- test: success
+- test: cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (1)
 
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49507903914) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49509481239) for details.
