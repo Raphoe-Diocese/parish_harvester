@@ -40,6 +40,7 @@ BOX = """<style>
 #pp-signup .pp-su-btn{{animation:pp-pulse 1.6s ease-in-out 1s 3}}
 #pp-signup form#pp-signup-form{{display:none}}
 #pp-signup.pp-su-js form#pp-signup-form{{display:flex}}
+#pp-signup.pp-su-js .pp-su-fallback{{display:none}}
 #pp-signup [hidden]{{display:none!important}}
 #pp-signup .pp-su-box{{max-width:520px;margin:10px auto 0;padding:12px;background:#fff;border:2px solid #166678;border-radius:8px}}
 #pp-signup .pp-su-note{{margin:8px 0 0;color:#5a6a68;font-size:.8rem}}
@@ -57,6 +58,7 @@ BOX = """<style>
     <input id="pp-signup-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <button type="submit" class="pp-su-btn">Sign up &rarr;</button>
   </form>
+  <p class="pp-su-fallback pp-su-two">Sign up on our <a href="/email/">email page</a>.</p>
   <noscript><p class="pp-su-two">To get the email, please turn on JavaScript, or sign up on our <a href="/email/">email page</a>.</p></noscript>
   <div id="pp-signup-typo" class="pp-su-box" role="alert" hidden>
     <p style="margin:0 0 8px">Did you mean <strong id="pp-signup-typo-addr"></strong>?</p>

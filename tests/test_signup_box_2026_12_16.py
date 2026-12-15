@@ -137,3 +137,11 @@ def test_no_javascript_markup_is_safe(tmp_path):
     assert "#pp-signup form#pp-signup-form{display:none}" in text            # hidden by default
     assert "#pp-signup.pp-su-js form#pp-signup-form{display:flex}" in text   # revealed only by the script's class
     assert "pp-su-js" in JS and text.count("<form") == 1
+
+
+def test_fallback_line_is_visible_until_the_script_runs(tmp_path):
+    page = _site(tmp_path)
+    box.run(tmp_path)
+    text = page.read_text(encoding="utf-8")
+    assert re.search(r'<p class="pp-su-fallback[^"]*">[^<]*<a href="/email/">', text)
+    assert "#pp-signup.pp-su-js .pp-su-fallback{display:none}" in text
