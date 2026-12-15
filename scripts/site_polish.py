@@ -24,6 +24,10 @@ site to bring the pages already published into line. Safe to run again.
    -pdf / -ocr pages had no <h1>: their title line (<span class="title-line">)
    becomes the <h1>, with margin 0 so nothing moves.
 
+5. A raw timestamp such as "2026-11-29 23:01:22 UTC" in page text is shown as
+   DD/MM/YYYY. (It comes from a Cloudflare "Error 525" page that was captured
+   and read as if it were a newsletter, e.g. Clontarf St Anthony's page 48.)
+
 Usage: python3 scripts/site_polish.py _site
 """
 from __future__ import annotations
@@ -130,7 +134,32 @@ def one_h1(text: str, rel: str = "") -> str:
     return text
 
 
-FIXES = (remove_empty_pdf_buttons, back_links_same_tab, diocese_names_and)
+_RAW_STAMP = re.compile(r"\b(\d{4})-(\d{2})-(\d{2}) \d{2}:\d{2}:\d{2}(?: UTC)?(?![\d:])")
+
+
+def raw_timestamps_as_dates(text: str) -> str:
+    if not _RAW_STAMP.search(text):
+        return text
+    out: list[str] = []
+    protect = ""
+    for tok in _TOKEN.split(text):
+        if tok.startswith("<") and not tok.startswith("<!--"):
+            name = re.match(r"</?\s*([a-zA-Z0-9]+)", tok)
+            tag = name.group(1).lower() if name else ""
+            if protect:
+                if tag == protect and tok.startswith("</"):
+                    protect = ""
+            elif tag in _SKIP_TAGS and not tok.startswith("</"):
+                protect = tag
+            out.append(tok)
+        elif protect or tok.startswith("<!--"):
+            out.append(tok)
+        else:
+            out.append(_RAW_STAMP.sub(lambda m: f"{m.group(3)}/{m.group(2)}/{m.group(1)}", tok))
+    return "".join(out)
+
+
+FIXES = (remove_empty_pdf_buttons, back_links_same_tab, diocese_names_and, raw_timestamps_as_dates)
 
 
 def apply(text: str, rel: str) -> str:
