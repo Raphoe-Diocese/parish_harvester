@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -985,10 +997,9 @@
       <a class="back-link" href="../../dioceses/down_and_connor/index.html" target="_blank" rel="noopener noreferrer">← Back to Down &amp; Connor newsletters</a>
       <p class="diocese-label">DOWN &amp; CONNOR</p>
       <h1>St Colmcilles Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
       <p class="hero-text">Mass times, notices and parish news from St Colmcilles.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
+      <p class="meta">Bulletin for St Colmcilles. Also in the Down &amp; Connor Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="st-colmcilles.pdf" download="st-colmcilles.pdf">Download (PDF)</a>
     </header>
     
@@ -1047,49 +1058,129 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-st-colmcilles" data-parish-name="St Colmcilles"><h2 class="ocr-parish-name">St Colmcilles</h2></header>
 <p class="page-label">Page 1</p>
-<p>Holy Week</p>
-<p>At St Colmcille’s, Ballyhackamore 2026</p>
-<p>PALM SUNDAY</p>
-<p>Saturday, 28th March</p>
-<p>5:30 Procession &amp; Mass</p>
-<p>Sunday, 29th March</p>
-<p>9:30 Blessing of Palms</p>
-<p>9:30 a.m. &amp; 11:30 Procession &amp; Mass</p>
-<p>4:00 Penitential Service (St. Brigid’s Parish)</p>
-<p>7:30 Evening Prayer (St. Colmcille’s)</p>
-<p>TUESDAY</p>
-<p>7:30 a.m. and 7.00 Mass</p>
-<p>7:30 Parish Penitential Service</p>
-<p>Priests available for Confession</p>
-<p>SPY WEDNESDAY</p>
-<p>7.30 Mass</p>
-<p>12:00 Noon- Chrism Mass (Cathedral)</p>
-<p>7:00 Penitential Service (St. Colmcille’s, Holywood)</p>
-<p>9:00 Office of Tenebrae (The Office of Darkness)</p>
-<p>HOLY THURSDAY</p>
-<p>GOOD FRIDAY</p>
-<p>9:30 a.m. - Morning Prayer</p>
-<p>7:00 p.m. - Mass of the Lord’s Supper</p>
-<p>9:30 Morning Prayer</p>
-<p>3:00 The Passion of the Lord</p>
-<p>7:00 Way of the Cross</p>
-<p>(led by our young people)</p>
-<p>HOLY SATURDAY</p>
-<p>9:30 Morning Prayer</p>
-<p>9:00 Solemn Easter Vigil</p>
-<p>EASTER SUNDAY–</p>
-<p>9:30 Mass of the Resurrection</p>
-<p>11:30 Mass of the Resurrection</p>
-<p>The Resurrection of the Lord</p>
-<p>Both Masses followed by Easter Egg Hunt</p>
-<p>St Colmcilles</p></div>
+<p>GAUDETE SUNDAY</p>
+<p>THIRD Sunday of Advent Time (B)</p>
+<p>PARISH OF</p>
+<p>ST COLMCILLE’S</p>
+<p>BALLYHACKAMORE</p>
+<p>12/13 DEC 2026</p>
+<p>Missal Pg 702</p>
+<h3 class="b-head">Sunday Mass</h3>
+<p>Readings</p>
+<p>First Reading: Jonah 3:1-5, 10</p>
+<p>Responsorial Psalm:</p>
+<p>Lord make me know your ways</p>
+<p>Second Reading: 1 Corinthians</p>
+<p>7:29-31</p>
+<p>Gospel Acclamation:</p>
+<p>Alleluia, alleluia! The kingdom</p>
+<p>of God is close, at hand; believe</p>
+<p>the good news</p>
+<p>Alleluia!</p>
+<p>Gospel: Mark 1:14-20</p>
+<p>St Colmcilles</p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>Weekly collection -</p>
+<p>£1044.73</p>
+<p>colmcilles-parish-belfast</p>
+<p>DONATIONS</p>
+<p>SUN</p>
+<p>Mass: 9.30am &amp; 11.30am</p>
+<p>MON</p>
+<p>Morning Prayer: 9am</p>
+<p>TUE</p>
+<p>Confessions and Adoration: 6pm Mass: 7pm</p>
+<p>WED</p>
+<p>Mass: 9.30am</p>
+<p>THU</p>
+<p>Mass: 9.30am</p>
+<p>FRI</p>
+<p>Morning Prayer: 9.00am, Mass: 9.30am</p>
+<p>SAT</p>
+<p>Confession: 5.00pm –5.20pm, Mass: 5.30pm</p>
+<p>The Divine Mercy Chaplet</p>
+<p>Fridays 3pm</p>
+<p>Rosary</p>
+<p>Wednesday, Thursday, and Friday after Mass and before the Saturday night Vigil Mass</p>
+<p>THIS WEEK AT ST COLMCILLE’S</p>
+<h3 class="b-head">PARISH NEWS</h3>
+<p>AND NOTICES</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>Mark McNulty</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>Veronica McCabe</p>
+<p>Catherine (Kay ) O&#x27;Neill and Tommy O&#x27;Neill</p>
+<p>Jim McMurray</p>
+<p>Francis Irvine</p>
+<p>Gertrudes Ruales and Nathaniel Tio</p>
+<p>Eternal rest grant unto them, O Lord</p>
+<p>,</p>
+<p>Children’s Liturgy</p>
+<p>If your child would like to take part in the nativity at mass on Christmas Eve,</p>
+<p>please come along to Children’s Liturgy next Sunday to practice.</p>
+<hr>
+<p class="page-label">Page 3</p>
+<h3 class="b-head">PARISH NEWS</h3>
+<p>AND NOTICES</p>
+<p>ADVENT NIGHT PRAYER</p>
+<p>The Clergy of the Vicariate are gathering on the four Sundays of Advent for Night Prayer in</p>
+<p>our Churches across the Vicariate at 7.00pm. We invite parishioners to join us if they can:</p>
+<p>St Colmcille’s Church 3rd Sunday 13th Dec</p>
+<p>St Brigid’s Church 4th Sunday 20th Dec</p>
+<p>ADVENT SCRIPTURE TALKS</p>
+<p>A series of three online Advent Scripture presentations by Tarsus Scripture School will be held in the Iona</p>
+<p>Room, between 10 and 11am, on Thursday mornings, the 3rd, 10th and 17th December. The series is</p>
+<p>entitled “This is the Way, Walk in It”, and it will reflect the liturgical readings, exploring how we might</p>
+<p>journey in Advent through the lens of Isaiah, the Psalms, and Mark. One of the speakers is Sean Goan,</p>
+<p>who’s spoke to a very appreciative audience in St Colmcille’s back in January. Please come, and bring a</p>
+<p>friend. Tea and coffee will be available to aid concentration!</p>
+<p>Tuesday’s Child - Following Yonder Star Christmas Appeal 2026</p>
+<p>For children exhausted by war, famine and extreme hardship in: Gaza, Syria, Ukraine, Ethiopia, Uganda,</p>
+<p>Kenya, Tanzania, Brazil and Pakistan. All donations received go to Christmas gifts or essentials for daily life</p>
+<p>provided by catholic missionary priests and sisters and local diocesan priests caring for children.</p>
+<p>Christmas gift prices vary in each country. Tuesday’s Child <a href="https://www.tuesdayschild.org.uk" target="_blank" rel="noopener noreferrer">www.tuesdayschild.org.uk</a></p>
+<p><a href="mailto:info@tuesdayschild.org.uk" target="_blank" rel="noopener noreferrer">info@tuesdayschild.org.uk</a> M <a href="tel:+3537828149005" style="color:#1d4ed8;font-weight:600;">07828149005</a> (NIC 105091)</p>
+<p>JOB VACANCY – St Colmcilles Preschool Cleaner</p>
+<p>We are looking for a reliable and hardworking cleaner to join our preschool team.</p>
+<p>●Hours: 1.5 hours per day</p>
+<p>●Days: 5 days per week (Monday–Friday)</p>
+<p>●Start date: Immediate start</p>
+<p>If you are interested in this position, please contact Lucia Murphy on <a href="tel:+3537519906080" style="color:#1d4ed8;font-weight:600;">07519906080</a> for further</p>
+<p>information. We look forward to hearing from you!</p>
+<p>Down and Connor Signing the White Ribbon Charter</p>
+<p>On Tuesday 8th December Feast of the Immaculate Conception, Bishop Alan McGuckian SJ</p>
+<p>signed the White Ribbon Charter with Tahnee McCorry the CEO of White Ribbon NI.</p>
+<p>This is a call to action for the Diocese of Down and Connor and every individual in our Diocese</p>
+<p>be it clergy, church personnel, parish volunteers or each individual in our Parish communities</p>
+<p>never to commit, condone or remain silent about violence against women and girls. Signing the</p>
+<p>Charter is only the beginning. To action this commitment by the Diocese, White Ribbon NI in</p>
+<p>conjunction with the Diocese have arranged three awareness/training events across the</p>
+<p>Diocese - Ballymena, All Saints Parish Centre 16th January 2027 - Belfast, 120 Cliftonville Road</p>
+<p>20th February 2027 - Newcastle Parish Centre 13th March 2027 - Further details will available</p>
+<p>through the local Safeguarding Committees in the New Year. Vision “A changed society where</p>
+<p>women and girls are free from all forms of gender-based violence, abuse and harm, including</p>
+<p>the attitudes and structural inequalities that cause them” IT TAKES ALL OF US.</p>
+<p>Trussell Food Bank</p>
+<p>We are happy to accept donations of non-perishable food items for the Trussell Food Bank.</p>
+<p>Any donations from parishioners would be very much appreciated and can be left at the</p>
+<p>designated collection point at the back of the church( under table. Thank you for your</p>
+<p>kindness, generosity and continued support in helping those in need within our community.</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>St Colmcille’s Parish, 191 Upper Newtownards Road, Belfast, BT4 3JB</p>
+<p>Parish Priest: Fr Conor McGrath PP, Fr Anthony Curran PE</p>
+<p>Website: <a href="https://www.st-colmcilles.net" target="_blank" rel="noopener noreferrer">www.st-colmcilles.net</a></p>
+<p>Phone: 02890 654157</p>
+<h4 class="b-sub">Email</h4>
+<p>stcolmcilles@</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DOWN &amp; CONNOR Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghagallon and ballinderry"><a class="parish-link" href="aghagallonandballinderryparish.html" target="_blank" rel="noopener noreferrer">Aghagallon and Ballinderry</a></li><li class="parish-item" data-name="antrim"><a class="parish-link" href="antrimparish.html" target="_blank" rel="noopener noreferrer">Antrim</a></li><li class="parish-item" data-name="ardkeen"><a class="parish-link" href="parishofardkeen.html" target="_blank" rel="noopener noreferrer">Ardkeen</a></li><li class="parish-item" data-name="ballycastle"><a class="parish-link" href="ballycastleparish.html" target="_blank" rel="noopener noreferrer">Ballycastle</a></li><li class="parish-item" data-name="ballyclare and ballygowan"><a class="parish-link" href="ballyclareballygowan.html" target="_blank" rel="noopener noreferrer">Ballyclare and Ballygowan</a></li><li class="parish-item" data-name="ballymena"><a class="parish-link" href="ballymenaparish.html" target="_blank" rel="noopener noreferrer">Ballymena</a></li><li class="parish-item" data-name="ballymoney"><a class="parish-link" href="ballymoneyparish.html" target="_blank" rel="noopener noreferrer">Ballymoney</a></li><li class="parish-item" data-name="bangor"><a class="parish-link" href="bangorparish.html" target="_blank" rel="noopener noreferrer">Bangor</a></li><li class="parish-item" data-name="bright"><a class="parish-link" href="parishofbright.html" target="_blank" rel="noopener noreferrer">Bright</a></li><li class="parish-item" data-name="carnlough"><a class="parish-link" href="carnlough.html" target="_blank" rel="noopener noreferrer">Carnlough</a></li><li class="parish-item" data-name="carrickfergus"><a class="parish-link" href="carrickparish.html" target="_blank" rel="noopener noreferrer">Carrickfergus</a></li><li class="parish-item" data-name="carryduff and saintfield"><a class="parish-link" href="carryduffsaintfield.html" target="_blank" rel="noopener noreferrer">Carryduff and Saintfield</a></li><li class="parish-item" data-name="culfeightrin"><a class="parish-link" href="culfeightrin.html" target="_blank" rel="noopener noreferrer">Culfeightrin</a></li><li class="parish-item" data-name="derriaghy"><a class="parish-link" href="derriaghycatholicparish.html" target="_blank" rel="noopener noreferrer">Derriaghy</a></li><li class="parish-item" data-name="dundrum and tyrella"><a class="parish-link" href="dundrum-and-tyrella-parish-dundrum.html" target="_blank" rel="noopener noreferrer">Dundrum and Tyrella</a></li><li class="parish-item" data-name="dunsford and ardglass"><a class="parish-link" href="dunsfordandardglassparish.html" target="_blank" rel="noopener noreferrer">Dunsford and Ardglass</a></li><li class="parish-item" data-name="glenariffe"><a class="parish-link" href="glenariffeparish.html" target="_blank" rel="noopener noreferrer">Glenariffe</a></li><li class="parish-item" data-name="glenavy and killead"><a class="parish-link" href="glenavyandkilleadparish.html" target="_blank" rel="noopener noreferrer">Glenavy and Killead</a></li><li class="parish-item" data-name="holy cross belfast"><a class="parish-link" href="holycrossparishbelfast.html" target="_blank" rel="noopener noreferrer">Holy Cross Belfast</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holy-familyparish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="holy rosary belfast"><a class="parish-link" href="holyrosaryparishbelfast.html" target="_blank" rel="noopener noreferrer">Holy Rosary Belfast</a></li><li class="parish-item" data-name="kilmore and killyleagh"><a class="parish-link" href="kilmoreandkillyleagh.html" target="_blank" rel="noopener noreferrer">Kilmore and Killyleagh</a></li><li class="parish-item" data-name="lisburn"><a class="parish-link" href="parishoflisburn.html" target="_blank" rel="noopener noreferrer">Lisburn</a></li><li class="parish-item" data-name="loughshore"><a class="parish-link" href="loughshoreparishes.html" target="_blank" rel="noopener noreferrer">Loughshore</a></li><li class="parish-item" data-name="maghera"><a class="parish-link" href="parishofmaghera.html" target="_blank" rel="noopener noreferrer">Maghera</a></li><li class="parish-item" data-name="newtownards and comber"><a class="parish-link" href="newtownardsandcomber.html" target="_blank" rel="noopener noreferrer">Newtownards and Comber</a></li><li class="parish-item" data-name="our lady queen of peace"><a class="parish-link" href="ourladyqueenofpeacekilwee.html" target="_blank" rel="noopener noreferrer">Our Lady Queen of Peace</a></li><li class="parish-item" data-name="portaferry"><a class="parish-link" href="portaferryparish.html" target="_blank" rel="noopener noreferrer">Portaferry</a></li><li class="parish-item" data-name="sacred heart belfast"><a class="parish-link" href="sacredheartparishbelfast.html" target="_blank" rel="noopener noreferrer">Sacred Heart Belfast</a></li><li class="parish-item" data-name="saint annes"><a class="parish-link" href="saintannesparish.html" target="_blank" rel="noopener noreferrer">Saint Annes</a></li><li class="parish-item" data-name="saul and ballee"><a class="parish-link" href="saulandballeeparish.html" target="_blank" rel="noopener noreferrer">Saul and Ballee</a></li><li class="parish-item" data-name="st bernadettes"><a class="parish-link" href="stbernadettesparish.html" target="_blank" rel="noopener noreferrer">St Bernadettes</a></li><li class="parish-item" data-name="st brigids belfast"><a class="parish-link" href="stbrigidsparishbelfast.html" target="_blank" rel="noopener noreferrer">St Brigids Belfast</a></li><li class="parish-item" data-name="st colmcille&#x27;s holywood"><a class="parish-link" href="stcolmcillesholywood.html" target="_blank" rel="noopener noreferrer">St Colmcille&#x27;s Holywood</a></li><li class="parish-item" data-name="st gerards"><a class="parish-link" href="stgerardsparish.html" target="_blank" rel="noopener noreferrer">St Gerards</a></li><li class="parish-item" data-name="st john&#x27;s (falls road)"><a class="parish-link" href="stjohnsfallsroad.html" target="_blank" rel="noopener noreferrer">St John&#x27;s (Falls Road)</a></li><li class="parish-item" data-name="st macnissi randalstown"><a class="parish-link" href="stmacnissirandalstown.html" target="_blank" rel="noopener noreferrer">St MacNissi Randalstown</a></li><li class="parish-item" data-name="st michael the archangel"><a class="parish-link" href="saintmichaelthearchangel.html" target="_blank" rel="noopener noreferrer">St Michael the Archangel</a></li><li class="parish-item" data-name="st patrick&#x27;s downpatrick"><a class="parish-link" href="stpatricksdownpatrick.html" target="_blank" rel="noopener noreferrer">St Patrick&#x27;s Downpatrick</a></li><li class="parish-item" data-name="st patrick&#x27;s loughguile"><a class="parish-link" href="st-patricks-loughguile.html" target="_blank" rel="noopener noreferrer">St Patrick&#x27;s Loughguile</a></li><li class="parish-item" data-name="st patricks belfast"><a class="parish-link" href="stpatricksbelfast.html" target="_blank" rel="noopener noreferrer">St Patricks Belfast</a></li><li class="parish-item" data-name="st teresas"><a class="parish-link" href="stteresasparish.html" target="_blank" rel="noopener noreferrer">St Teresas</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghagallon and ballinderry"><a class="parish-link" href="aghagallonandballinderryparish.html" target="_blank" rel="noopener noreferrer">Aghagallon and Ballinderry</a></li><li class="parish-item" data-name="antrim"><a class="parish-link" href="antrimparish.html" target="_blank" rel="noopener noreferrer">Antrim</a></li><li class="parish-item" data-name="ardkeen"><a class="parish-link" href="parishofardkeen.html" target="_blank" rel="noopener noreferrer">Ardkeen</a></li><li class="parish-item" data-name="ballycastle"><a class="parish-link" href="ballycastleparish.html" target="_blank" rel="noopener noreferrer">Ballycastle</a></li><li class="parish-item" data-name="ballyclare and ballygowan"><a class="parish-link" href="ballyclareballygowan.html" target="_blank" rel="noopener noreferrer">Ballyclare and Ballygowan</a></li><li class="parish-item" data-name="ballymena"><a class="parish-link" href="ballymenaparish.html" target="_blank" rel="noopener noreferrer">Ballymena</a></li><li class="parish-item" data-name="ballymoney"><a class="parish-link" href="ballymoneyparish.html" target="_blank" rel="noopener noreferrer">Ballymoney</a></li><li class="parish-item" data-name="bangor"><a class="parish-link" href="bangorparish.html" target="_blank" rel="noopener noreferrer">Bangor</a></li><li class="parish-item" data-name="bright"><a class="parish-link" href="parishofbright.html" target="_blank" rel="noopener noreferrer">Bright</a></li><li class="parish-item" data-name="carnlough"><a class="parish-link" href="carnlough.html" target="_blank" rel="noopener noreferrer">Carnlough</a></li><li class="parish-item" data-name="carrickfergus"><a class="parish-link" href="carrickparish.html" target="_blank" rel="noopener noreferrer">Carrickfergus</a></li><li class="parish-item" data-name="carryduff and saintfield"><a class="parish-link" href="carryduffsaintfield.html" target="_blank" rel="noopener noreferrer">Carryduff and Saintfield</a></li><li class="parish-item" data-name="culfeightrin"><a class="parish-link" href="culfeightrin.html" target="_blank" rel="noopener noreferrer">Culfeightrin</a></li><li class="parish-item" data-name="dunsford and ardglass"><a class="parish-link" href="dunsfordandardglassparish.html" target="_blank" rel="noopener noreferrer">Dunsford and Ardglass</a></li><li class="parish-item" data-name="glenavy and killead"><a class="parish-link" href="glenavyandkilleadparish.html" target="_blank" rel="noopener noreferrer">Glenavy and Killead</a></li><li class="parish-item" data-name="holy cross belfast"><a class="parish-link" href="holycrossparishbelfast.html" target="_blank" rel="noopener noreferrer">Holy Cross Belfast</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holy-familyparish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="holy rosary belfast"><a class="parish-link" href="holyrosaryparishbelfast.html" target="_blank" rel="noopener noreferrer">Holy Rosary Belfast</a></li><li class="parish-item" data-name="kilmore and killyleagh"><a class="parish-link" href="kilmoreandkillyleagh.html" target="_blank" rel="noopener noreferrer">Kilmore and Killyleagh</a></li><li class="parish-item" data-name="lisburn"><a class="parish-link" href="parishoflisburn.html" target="_blank" rel="noopener noreferrer">Lisburn</a></li><li class="parish-item" data-name="loughshore"><a class="parish-link" href="loughshoreparishes.html" target="_blank" rel="noopener noreferrer">Loughshore</a></li><li class="parish-item" data-name="maghera"><a class="parish-link" href="parishofmaghera.html" target="_blank" rel="noopener noreferrer">Maghera</a></li><li class="parish-item" data-name="newtownards and comber"><a class="parish-link" href="newtownardsandcomber.html" target="_blank" rel="noopener noreferrer">Newtownards and Comber</a></li><li class="parish-item" data-name="our lady queen of peace"><a class="parish-link" href="ourladyqueenofpeacekilwee.html" target="_blank" rel="noopener noreferrer">Our Lady Queen of Peace</a></li><li class="parish-item" data-name="portaferry"><a class="parish-link" href="portaferryparish.html" target="_blank" rel="noopener noreferrer">Portaferry</a></li><li class="parish-item" data-name="portstewart"><a class="parish-link" href="portstewartparish.html" target="_blank" rel="noopener noreferrer">Portstewart</a></li><li class="parish-item" data-name="saint annes"><a class="parish-link" href="saintannesparish.html" target="_blank" rel="noopener noreferrer">Saint Annes</a></li><li class="parish-item" data-name="saint malachy&#x27;s"><a class="parish-link" href="saintmalachysparish.html" target="_blank" rel="noopener noreferrer">Saint Malachy&#x27;s</a></li><li class="parish-item" data-name="saul and ballee"><a class="parish-link" href="saulandballeeparish.html" target="_blank" rel="noopener noreferrer">Saul and Ballee</a></li><li class="parish-item" data-name="st bernadettes"><a class="parish-link" href="stbernadettesparish.html" target="_blank" rel="noopener noreferrer">St Bernadettes</a></li><li class="parish-item" data-name="st brigids belfast"><a class="parish-link" href="stbrigidsparishbelfast.html" target="_blank" rel="noopener noreferrer">St Brigids Belfast</a></li><li class="parish-item" data-name="st colmcille&#x27;s holywood"><a class="parish-link" href="stcolmcillesholywood.html" target="_blank" rel="noopener noreferrer">St Colmcille&#x27;s Holywood</a></li><li class="parish-item" data-name="st gerards"><a class="parish-link" href="stgerardsparish.html" target="_blank" rel="noopener noreferrer">St Gerards</a></li><li class="parish-item" data-name="st john&#x27;s (falls road)"><a class="parish-link" href="stjohnsfallsroad.html" target="_blank" rel="noopener noreferrer">St John&#x27;s (Falls Road)</a></li><li class="parish-item" data-name="st macnissi randalstown"><a class="parish-link" href="stmacnissirandalstown.html" target="_blank" rel="noopener noreferrer">St MacNissi Randalstown</a></li><li class="parish-item" data-name="st mary&#x27;s on the hill"><a class="parish-link" href="stmarysonthehill.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s on the Hill</a></li><li class="parish-item" data-name="st michael the archangel"><a class="parish-link" href="saintmichaelthearchangel.html" target="_blank" rel="noopener noreferrer">St Michael the Archangel</a></li><li class="parish-item" data-name="st oliver plunkett"><a class="parish-link" href="stoliverplunkettparish.html" target="_blank" rel="noopener noreferrer">St Oliver Plunkett</a></li><li class="parish-item" data-name="st patrick&#x27;s downpatrick"><a class="parish-link" href="stpatricksdownpatrick.html" target="_blank" rel="noopener noreferrer">St Patrick&#x27;s Downpatrick</a></li><li class="parish-item" data-name="st patrick&#x27;s loughguile"><a class="parish-link" href="st-patricks-loughguile.html" target="_blank" rel="noopener noreferrer">St Patrick&#x27;s Loughguile</a></li><li class="parish-item" data-name="st teresas"><a class="parish-link" href="stteresasparish.html" target="_blank" rel="noopener noreferrer">St Teresas</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
