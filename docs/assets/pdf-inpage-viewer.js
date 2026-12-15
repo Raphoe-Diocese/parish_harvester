@@ -529,38 +529,128 @@
     });
   }
 
-  function renderPageToSlot(page, slot, width) {
+  /* ---- Drawing a page: sizes, retry, tap-to-open fallback -------------
+     Kerry (49 pages, 14/12/2026): an Android phone showed an error line
+     for page 2 while the status said "PDF fully loaded".
+     Every painted page keeps its own canvas, and nothing limited how many
+     pages were drawing at once, so a phone's canvas memory could run out
+     part-way through the book. A failed page is now released, retried once
+     at about 1x, and if that also fails the reader gets a "Tap to open
+     this page" button instead of an error. */
+  var DESKTOP_MAX_PIXELS = 16000000;
+  var PHONE_MAX_PIXELS = 6000000;
+  var RETRY_MAX_PIXELS = 1500000;
+  /* Phones keep only this many drawn canvases; the rest are freed and
+     redrawn when scrolled back into view. */
+  var PHONE_KEEP_CANVASES = 10;
+  var PHONE_MAX_CONCURRENT = 2;
+
+  function releaseCanvas(slot) {
+    var canvases = slot.querySelectorAll("canvas");
+    Array.prototype.forEach.call(canvases, function (c) {
+      /* Zero size frees the bitmap now, not whenever GC gets round to it. */
+      try {
+        c.width = 0;
+        c.height = 0;
+      } catch (e) {}
+      if (c.parentNode) c.parentNode.removeChild(c);
+    });
+  }
+
+  function renderPageToSlot(page, slot, width, opts) {
+    var lowRes = !!(opts && opts.lowRes);
     var unscaled = page.getViewport({ scale: 1 });
     var cssWidth = Math.max(240, width || slot.clientWidth || 320);
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     /* Draw at least 2x (max 3x) the box width so text stays sharp on
        ordinary screens and when someone zooms in. At 1x a born-digital
        bulletin (Beragh, 29/11/2026) looked hazy. Cap the canvas so a big
-       page cannot exhaust phone memory. */
-    var sharp = Math.min(Math.max(dpr, 2), 3);
-    var maxPixels = 16000000;
+       page cannot exhaust phone memory. The retry draws at about 1x with
+       a much smaller cap. */
+    var sharp = lowRes ? 1 : Math.min(Math.max(dpr, 2), 3);
+    var maxPixels = lowRes ? RETRY_MAX_PIXELS : isMobileView() ? PHONE_MAX_PIXELS : DESKTOP_MAX_PIXELS;
     var area = (cssWidth * sharp) * (cssWidth * sharp * unscaled.height / unscaled.width);
-    if (area > maxPixels) sharp = Math.max(1, sharp * Math.sqrt(maxPixels / area));
+    if (area > maxPixels) sharp = Math.max(0.5, sharp * Math.sqrt(maxPixels / area));
     var scale = (cssWidth / unscaled.width) * sharp;
     var viewport = page.getViewport({ scale: scale });
+    /* A retry starts from a released slot (see drawPageWithRetry), so this
+       only reuses a canvas on a normal redraw such as a window resize. */
     var canvas = slot.querySelector("canvas") || document.createElement("canvas");
     canvas.width = Math.floor(viewport.width);
     canvas.height = Math.floor(viewport.height);
     canvas.style.width = "100%";
     canvas.style.height = "auto";
+    var ctx2d = canvas.getContext("2d", { alpha: false });
+    if (!ctx2d) {
+      return Promise.reject(new Error("canvas 2d context unavailable"));
+    }
     if (!canvas.parentNode) slot.appendChild(canvas);
     slot.style.position = "relative";
     slot.style.width = cssWidth + "px";
     slot.style.maxWidth = "100%";
     slot.style.minHeight = Math.floor(unscaled.height * (cssWidth / unscaled.width)) + "px";
     return page
-      .render({ canvasContext: canvas.getContext("2d", { alpha: false }), viewport: viewport })
+      .render({ canvasContext: ctx2d, viewport: viewport })
       .promise.then(function () {
         var preview = slot.querySelector(".pdf-first-preview");
         if (preview) preview.remove();
         return overlayPageLinks(page, slot, cssWidth);
       });
   }
+
+  function pdfPageHref(pdfUrl, num) {
+    return String(pdfUrl || "").split("#")[0] + "#page=" + num;
+  }
+
+  function showTapToOpen(slot, pdfUrl, num) {
+    releaseCanvas(slot);
+    var layer = slot.querySelector(".pdf-link-layer");
+    if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
+    var old = slot.querySelector(".pdf-tap-open");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var a = document.createElement("a");
+    a.className = "pdf-tap-open";
+    a.href = pdfPageHref(pdfUrl, num);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Tap to open this page";
+    a.setAttribute("aria-label", "Tap to open page " + num + " of the PDF in a new tab");
+    a.style.cssText =
+      "display:flex;align-items:center;justify-content:center;box-sizing:border-box;" +
+      "min-height:48px;margin:16px auto;padding:12px 20px;max-width:90%;" +
+      "background:#1a6b6b;color:#fff;font:600 16px/1.2 system-ui,sans-serif;" +
+      "text-decoration:none;border-radius:8px;text-align:center";
+    slot.textContent = "";
+    slot.appendChild(a);
+    return a;
+  }
+
+  /* Draw one page. On failure: free the canvas, retry once at about 1x,
+     and if that fails too show a "Tap to open this page" link. Never
+     rejects and never leaves an error message in the slot. */
+  function drawPageWithRetry(page, slot, width, pdfUrl, num) {
+    return renderPageToSlot(page, slot, width)
+      .catch(function (err) {
+        console.warn("PDF page render failed, retrying at lower resolution", num, err);
+        releaseCanvas(slot);
+        return renderPageToSlot(page, slot, width, { lowRes: true });
+      })
+      .then(function () {
+        return true;
+      })
+      .catch(function (err) {
+        console.warn("PDF page retry failed, showing tap-to-open link", num, err);
+        showTapToOpen(slot, pdfUrl, num);
+        return false;
+      });
+  }
+
+  window.__parishPressPdfDraw = {
+    renderPageToSlot: renderPageToSlot,
+    drawPageWithRetry: drawPageWithRetry,
+    showTapToOpen: showTapToOpen,
+    releaseCanvas: releaseCanvas,
+  };
 
   function pdfByteLength(pdfUrl) {
     return fetch(pdfUrl, { method: "HEAD", credentials: "same-origin" }).then(function (res) {
@@ -739,17 +829,96 @@
       return slot;
     }
 
+    /* On phones at most a couple of pages draw at once. */
+    var activeDraws = 0;
+    var drawQueue = [];
+    function limitedDraw(fn) {
+      if (!isMobileView()) return fn();
+      return new Promise(function (resolve, reject) {
+        function go() {
+          activeDraws++;
+          var p;
+          try {
+            p = fn();
+          } catch (e) {
+            p = Promise.reject(e);
+          }
+          p.then(resolve, reject).then(function () {
+            activeDraws--;
+            var next = drawQueue.shift();
+            if (next) next();
+          });
+        }
+        if (activeDraws < PHONE_MAX_CONCURRENT) go();
+        else drawQueue.push(go);
+      });
+    }
+
+    /* Phones: free the canvases of pages far from the reader's view so
+       memory stays bounded however long the book is. A freed page is
+       redrawn when it scrolls back in (the slot keeps its height). */
+    function trimFarCanvases() {
+      if (!isMobileView() || !pagesEl) return;
+      var drawn = Array.prototype.filter.call(
+        pagesEl.querySelectorAll("[data-page]"),
+        function (s) {
+          return s.querySelector("canvas");
+        }
+      );
+      if (drawn.length <= PHONE_KEEP_CANVASES) return;
+      var mid = pagesEl.scrollTop + (pagesEl.clientHeight || 0) / 2;
+      var keepTop = pagesEl.scrollTop - 200;
+      var keepBottom = pagesEl.scrollTop + (pagesEl.clientHeight || 0) + 200;
+      drawn.sort(function (x, y) {
+        return (
+          Math.abs(y.offsetTop + (y.offsetHeight || 0) / 2 - mid) -
+          Math.abs(x.offsetTop + (x.offsetHeight || 0) / 2 - mid)
+        );
+      });
+      var excess = drawn.length - PHONE_KEEP_CANVASES;
+      for (var i = 0; i < drawn.length && excess > 0; i++) {
+        var s = drawn[i];
+        var top = s.offsetTop;
+        var bottom = top + (s.offsetHeight || 0);
+        if (bottom >= keepTop && top <= keepBottom) continue;
+        var n = parseInt(s.getAttribute("data-page"), 10);
+        if (!n || n === 1 && s.querySelector(".pdf-first-preview")) continue;
+        releaseCanvas(s);
+        var layer = s.querySelector(".pdf-link-layer");
+        if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
+        delete rendering[n];
+        excess--;
+      }
+    }
+    if (pagesEl && pagesEl.addEventListener) {
+      pagesEl.addEventListener(
+        "scroll",
+        function () {
+          if (trimTimer) return;
+          trimTimer = window.setTimeout(function () {
+            trimTimer = null;
+            trimFarCanvases();
+          }, 300);
+        },
+        { passive: true }
+      );
+    }
+    var trimTimer = null;
+
     function paint(num) {
       if (!pdfDoc || rendering[num]) return rendering[num];
       var slot = ensureSlot(num);
       rendering[num] = pdfDoc
         .getPage(num)
         .then(function (page) {
-          return renderPageToSlot(page, slot, pageWidth());
+          return limitedDraw(function () {
+            return drawPageWithRetry(page, slot, pageWidth(), pdfUrl, num);
+          });
         })
         .catch(function (err) {
-          slot.textContent = "Could not draw page " + num + ".";
-          console.warn("PDF page render failed", num, err);
+          /* getPage itself failed: nothing to retry, so offer the link. */
+          console.warn("PDF page load failed", num, err);
+          showTapToOpen(slot, pdfUrl, num);
         });
       return rendering[num];
     }
