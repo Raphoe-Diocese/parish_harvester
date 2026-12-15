@@ -154,8 +154,13 @@ INCIDENTS = (
     Incident("achonry", {"curry": "Curry"},
              "009deb202761a7068ef8612ad8460703a8466720a9eae3a553389bc572d025ff",
              _curry_photo_header, {"curry": "https://achonrydiocese.org/parishes/sligo/curry/"}, kind="junk"),
-    # Sutton's diocesan safeguarding newsletter and Kilmore & Killyleagh's media permission form
-    # (13/12/2026) are now held by harvester/gate.py (NOT_A_NEWSLETTER), not by named incidents.
+    # Frank 13/12/2026: not newsletters, but published as this parish's 13/12 newsletter.
+    Incident("dublin", {"sutton": "Sutton"}, "",
+             _signature("child safeguarding", "protection service", "newsletter december 2026"),
+             {"sutton": "https://www.stfintansparish.ie/"}, issue="2026-12-13"),
+    Incident("down_and_connor", {"kilmoreandkillyleagh": "Kilmore and Killyleagh"}, "",
+             _signature("media permission form", "consent"),
+             {"kilmoreandkillyleagh": "https://www.kilmoreandkillyleagh.com/"}, issue="2026-12-13"),
     Incident("kildare_and_leighlin", {"edenderry": "Edenderry"}, EDENDERRY_LOGO_DIGEST,
              _almost_no_text, {"edenderry": "https://www.edenderryparish.ie/"}, issue="2026-12-13"),
     # Dromore's page is a picture of a June 2026 jubilee invitation: matched by its file.
