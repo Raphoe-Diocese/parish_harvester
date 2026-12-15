@@ -1,10 +1,10 @@
-# Run tests — run 49526951924
+# Run tests — run 49527593090
 
-- Title: Merge pull request #758: release 15/12/2026 (items 1-4: Sutton and Ki…
-- Event: push · branch main · commit 6f55d02d
-- Started: 2026-12-15T11:13:31Z · updated: 2026-12-15T11:17:37Z
+- Title: STATUS.md: 15/12 checkpoint
+- Event: pull_request · branch claude/status-1512 · commit 9b2263a7
+- Started: 2026-12-15T11:17:07Z · updated: 2026-12-15T11:21:11Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49526951924
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49527593090
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49526951924) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49527593090) for details.
