@@ -11,6 +11,14 @@ site to bring the pages already published into line. Safe to run again.
    target="_blank" rel="noopener noreferrer" is dropped. Off-site Back links
    keep it.
 
+3. Diocese names read "and", not "&" (Down and Connor, Cork and Ross, Kildare
+   and Leighlin, Galway, Kilmacduagh and Kilfenora, plus Waterford and
+   Lismore, Cashel and Emly, Ardagh and Clonmacnoise) in visible text:
+   page text, titles and descriptions, and the parish find box list. Newsletter
+   text (the text-version panel), scripts, styles, URLs and data-* attributes
+   are never touched. The "&" spelling is also a data key (parish_status.json,
+   tests), so it is changed here, at deploy, not in the data.
+
 Usage: python3 scripts/site_polish.py _site
 """
 from __future__ import annotations
@@ -53,7 +61,56 @@ def back_links_same_tab(text: str) -> str:
     return _BACK_LINK.sub(_same_tab, text)
 
 
-FIXES = (remove_empty_pdf_buttons, back_links_same_tab)
+_DIOCESE_AMP = re.compile(
+    r"\b(Down|Cork|Kildare|Waterford|Cashel|Ardagh) (?:&amp;|&) (Connor|Ross|Leighlin|Lismore|Emly|Clonmacnoise)\b"
+    r"|\b(Galway,?) (Kilmacduagh) (?:&amp;|&) (Kilfenora)\b"
+)
+_TOKEN = re.compile(r"(<!--.*?-->|<[^>]+>)", re.S)
+_VISIBLE_ATTR = re.compile(r'((?<![-\w])(?:aria-label|title|alt|placeholder)=")([^"]*)(")', re.I)
+_META = re.compile(r'(<meta\b[^>]*\b(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)"[^>]*\bcontent=")([^"]*)(")', re.I)
+_SKIP_TAGS = ("script", "style")
+
+
+def _diocese_and(text: str) -> str:
+    def sub(m: re.Match) -> str:
+        if m.group(1):
+            return f"{m.group(1)} and {m.group(2)}"
+        return f"{m.group(3)} {m.group(4)} and {m.group(5)}"
+    return _DIOCESE_AMP.sub(sub, text)
+
+
+def diocese_names_and(text: str) -> str:
+    if "&" not in text:
+        return text
+    out: list[str] = []
+    skip_until: str | None = None  # closing tag that ends a protected region
+    depth = 0  # nesting of the protected element's own tag name
+    protect_tag = ""
+    for tok in _TOKEN.split(text):
+        if tok.startswith("<") and not tok.startswith("<!--"):
+            name = re.match(r"</?\s*([a-zA-Z0-9]+)", tok)
+            tag = name.group(1).lower() if name else ""
+            closing = tok.startswith("</")
+            if protect_tag:
+                if tag == protect_tag:
+                    depth += -1 if closing else (0 if tok.endswith("/>") else 1)
+                    if depth <= 0:
+                        protect_tag = ""
+                out.append(tok)
+                continue
+            if not closing and (tag in _SKIP_TAGS or re.search(r'\bid="(?:ocr-panel|ocr-text)"', tok)):
+                protect_tag, depth = tag, 1
+                out.append(tok)
+                continue
+            tok = _META.sub(lambda m: m.group(1) + _diocese_and(m.group(2)) + m.group(3), tok)
+            tok = _VISIBLE_ATTR.sub(lambda m: m.group(1) + _diocese_and(m.group(2)) + m.group(3), tok)
+            out.append(tok)
+        else:
+            out.append(tok if protect_tag else _diocese_and(tok))
+    return "".join(out)
+
+
+FIXES = (remove_empty_pdf_buttons, back_links_same_tab, diocese_names_and)
 
 
 def apply(text: str, rel: str) -> str:
@@ -72,6 +129,13 @@ def main(site: Path) -> int:
         new = apply(text, page.relative_to(site).as_posix())
         if new != text:
             page.write_text(new, encoding="utf-8")
+            changed += 1
+    find = site / "assets" / "parish-find.json"
+    if find.is_file():
+        old = find.read_text(encoding="utf-8")
+        new = _diocese_and(old)
+        if new != old:
+            find.write_text(new, encoding="utf-8")
             changed += 1
     print(f"Site polish applied on {changed} pages.")
     return changed
