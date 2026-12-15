@@ -17,7 +17,7 @@ Watch a run: `env -u GH_TOKEN gh run list -R Raphoe-Diocese/parish_harvester -L 
 | Workflow | Runs on its own | AI session starts it by changing | File format |
 |---|---|---|---|
 | Harvest Parish Bulletins (`harvest.yml`) | Sun 14:00 | `.github/harvest-now.txt` | any text (runs all dioceses) |
-| Late pickup of scanner-found bulletins (`late-pickup.yml`) | Sun 18:40 and 21:40; Mon 09:30 and 15:30; Tue-Fri 09:30 and 15:30; **Mon, Tue, Wed 19:10 (added 08/12/2026)** | `.github/late-pickup-now.txt` | any text |
+| Late pickup of scanner-found bulletins (`late-pickup.yml`) | Sun 18:40 and 21:40 (Irish time); Mon-Wed midweek runs removed 14/12/2026 | `.github/late-pickup-now.txt` | any text |
 | Pick up parish uploads (`parish-uploads.yml`) | every 30 min | `.github/parish-uploads-now.txt` (create it) | any text |
 | Generate OCR bulletin viewers (`ocr-bulletin.yml`) | after each harvest; Sun 22:00 | `.github/ocr-now.txt` | optional `force: yes`, `skip_providers: a b` |
 | OCR queue (`ocr-queue.yml`) | started by late pickup / uploads | `.github/ocr-queue.txt` | one harvest run id per line, `#` comments |
@@ -58,7 +58,7 @@ Do not create all of them in one push: each new or changed file starts its job.
 | Cleanup stale copilot branches (`cleanup_branches.yml`) | Deletes branches (dry run is the default). |
 | Retention, purge old PDFs (`retention.yml`) | Deletes files (dry run is the default). |
 
-## Late pickup on Monday to Wednesday, and uploads
+## Late pickup (Sunday evening only), and uploads
 
 **Rule (Frank, 08/12/2026): midweek pickups are only for the week just past.** Monday, Tuesday and
 Wednesday runs target the Sunday already published. From Thursday, parishes start posting NEXT Sunday's
@@ -69,8 +69,8 @@ newsletter dated 7 or more days after the target Sunday, so a paper for the comi
 into this week's parish page or combined PDF. The late-pickup scanner list is already exact-date only
 (`issue_date == target Sunday`). Sunday's own harvest keeps the normal rule.
 
-- Late pickup now also runs Mon, Tue and Wed at 19:10, on top of its Sunday and 09:30 / 15:30 runs. The
-  target week is the Sunday just gone (`harvester.config.target_sunday`; the scanner ledger carries the
+- Late pickup runs on Sunday evening only (18:40 and 21:40 Dublin). The Monday-Wednesday runs (09:30, 15:30,
+  19:10) were removed on 14/12/2026 (Frank); a midweek pickup now needs a manual dispatch. The target week is the Sunday just gone (`harvester.config.target_sunday`; the scanner ledger carries the
   same date). A pick-up is a one-diocese harvest, which rebuilds that parish's page and the diocese
   combined PDF (`docs/mega_pdf/<diocese>_mega_bulletin.pdf` and its `.pages.json`), then the OCR queue
   re-reads those pages for the text version. That is the same path as the Sunday pickup (and as
