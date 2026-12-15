@@ -55,4 +55,102 @@ const confirm = ctx.confirmEmail_(reader);
 assert.ok(confirm.transactional && confirm.html.includes('/email/#confirm=tok_'));
 assert.ok(!confirm.html.includes('#unsub='));
 
+
+// ── 16/12/2026: parish sign-ups, new confirm subjects, ONE reminder, parish first ──
+const plain = (x) => JSON.parse(JSON.stringify(x));
+assert.deepStrictEqual(plain(ctx.READER_HEADERS.slice(0, 9)), ['Email', 'Diocese', 'Status', 'Token', 'Added', 'Confirmed', 'Unsubscribed', 'Source', 'Last sent']);
+assert.deepStrictEqual(plain(ctx.READER_HEADERS.slice(9)), ['Parish', 'Reminded', 'Parish page'], 'new columns only after Last sent');
+
+// Parish from the page: odd values mean no parish; the name can never carry a link or markup
+assert.deepStrictEqual(JSON.parse(JSON.stringify(ctx.cleanParish_('raphoe/annagryparish', 'Annagry'))), { name: 'Annagry', page: 'raphoe/annagryparish' });
+assert.strictEqual(ctx.cleanParish_('../../etc/passwd', 'X'), null);
+assert.strictEqual(ctx.cleanParish_('raphoe/annagryparish', ''), null);
+assert.strictEqual(ctx.cleanParish_('', 'Annagry'), null);
+assert.strictEqual(ctx.cleanParish_('raphoe/annagryparish', '<b>Visit http://evil.example/x</b>').name, 'bVisit httpevilexamplexb');
+assert.strictEqual(ctx.cleanParish_('raphoe/ardara', 'Ard an Rátha').name, 'Ard an Rátha');
+
+// Confirm email names the parish, or the diocese when there is none
+const pr = { email: 'mary@example.ie', diocese: 'raphoe', token: 'tok_ABCDEFGHIJKLMNOPQRSTUV', parish: 'Annagry', parishPage: 'raphoe/annagryparish' };
+assert.strictEqual(ctx.confirmEmail_(pr).subject, 'Please confirm: Annagry parish newsletters by email');
+assert.strictEqual(ctx.confirmEmail_(reader).subject, 'Please confirm: Raphoe parish newsletters by email');
+assert.ok(ctx.confirmEmail_(pr).text.includes('with Annagry first') && ctx.confirmEmail_(pr).text.includes('nothing more will be sent'));
+const rem = ctx.confirmEmail_(pr, true), rem2 = ctx.confirmEmail_(reader, true);
+assert.strictEqual(rem.subject, 'Reminder: please confirm your Annagry parish newsletters email');
+assert.strictEqual(rem2.subject, 'Reminder: please confirm your Raphoe parish newsletters email');
+assert.ok(rem.text.includes('nothing more will be sent') && rem.html.includes('nothing more will be sent'), 'reminder still says that ignoring it stops everything');
+assert.ok(rem.text.includes('only reminder') && rem.transactional && rem.html.includes('/email/#confirm=tok_') && !rem.html.includes('#unsub='));
+
+// Weekly email: the reader's own parish first (text and html), nothing extra without a parish
+const wp = ctx.weeklyEmail_(pr, '13/12/2026');
+assert.ok(wp.text.startsWith('Annagry newsletter: https://www.parishpress.ie/parishes/raphoe/annagryparish.html?utm_source=email&utm_campaign=raphoe-2026-12-13'));
+assert.ok(wp.html.indexOf('annagryparish.html') > 0 && wp.html.indexOf('annagryparish.html') < wp.html.indexOf('/dioceses/raphoe/'));
+assert.ok(!weekly.text.includes('/parishes/'), 'no parish, no parish line');
+assert.ok(ctx.weeklyEmail_({ ...pr, parishPage: '../x' }, '13/12/2026').text.indexOf('/parishes/') < 0, 'a bad stored page is ignored');
+
+// Who gets the ONE reminder: pending + website sign-up + never reminded + 24 hours to 7 days old
+const NOW = Date.UTC(2026, 11, 15, 12, 0);
+const base = { status: 'pending', source: 'website sign-up', reminded: '', added: '14/12/2026 09:00' };
+assert.strictEqual(ctx.parseAdded_('14/12/2026 09:00'), Date.UTC(2026, 11, 14, 9, 0));
+assert.strictEqual(ctx.parseAdded_(new Date(NOW)), NOW);
+assert.strictEqual(ctx.parseAdded_('junk'), 0);
+assert.strictEqual(ctx.reminderDue_(base, NOW), true);
+assert.strictEqual(ctx.reminderDue_({ ...base, added: '15/12/2026 09:00' }, NOW), false, 'under 24 hours');
+assert.strictEqual(ctx.reminderDue_({ ...base, added: '01/12/2026 09:00' }, NOW), false, 'older than 7 days');
+assert.strictEqual(ctx.reminderDue_({ ...base, reminded: '15/12/2026 11:00' }, NOW), false, 'never a second reminder');
+for (const st of ['active', 'unsubscribed', 'bounced']) assert.strictEqual(ctx.reminderDue_({ ...base, status: st }, NOW), false, st);
+assert.strictEqual(ctx.reminderDue_({ ...base, source: 'MailerLite list (2026)' }, NOW), false, 'imported readers');
+assert.strictEqual(ctx.reminderDue_({ ...base, added: '' }, NOW), false);
+
+// A tiny fake sheet: sign-up stores the parish, reminder goes out once and is stamped
+function fakeBook(rows) {
+  const data = [ctx.READER_HEADERS.slice()].concat(rows);
+  const tab = {
+    getDataRange: () => ({ getValues: () => data.map((r) => r.slice()) }),
+    getRange: (r, c) => ({ setValue: (v) => { while (data[r - 1].length < c) data[r - 1].push(''); data[r - 1][c - 1] = v; return { setFontWeight() {} }; } }),
+    appendRow: (r) => { data.push(r); },
+  };
+  return { data, book: { getSheetByName: (n) => (n === 'Readers' ? tab : { appendRow() {} }) } };
+}
+const props = {};
+ctx.PropertiesService = { getScriptProperties: () => ({ getProperty: (k) => props[k] || null, setProperty: (k, v) => { props[k] = v; } }) };
+ctx.Utilities.formatDate = () => '15/12/2026 12:00';
+ctx.json_ = (o) => o;
+ctx.fail_ = (code, message) => ({ status: 'error', code, message });
+ctx.signupAllowed_ = () => true;
+const mails = [];
+ctx.sendOne_ = (r, msg) => { mails.push({ to: r.email, subject: msg.subject }); };
+const fb = fakeBook([['new@example.ie', 'raphoe', 'pending', 'tok_AAAAAAAAAAAAAAAAAAAAAA', '14/12/2026 09:00', '', '', 'website sign-up', '', 'Annagry', '', 'raphoe/annagryparish'],
+  ['done@example.ie', 'raphoe', 'pending', 'tok_BBBBBBBBBBBBBBBBBBBBBB', '14/12/2026 09:00', '', '', 'website sign-up', '', '', '15/12/2026 01:00'],
+  ['live@example.ie', 'raphoe', 'active', 'tok_CCCCCCCCCCCCCCCCCCCCCC', '14/12/2026 09:00', '15/12/2026 09:00', '', 'website sign-up', ''],
+  ['old@example.ie', 'raphoe', 'pending', 'tok_DDDDDDDDDDDDDDDDDDDDDD', '14/12/2026 09:00', '', '', 'MailerLite list (2026)', '']]);
+ctx.sentToday_ = () => 0;
+ctx.log_ = () => {};
+// run on a clock where the first row is 27 hours old
+const RealDate = Date; ctx.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [NOW + 3 * 3600000])); } static now() { return NOW + 3 * 3600000; } };
+ctx.sendReminders_(fb.book);
+ctx.sendReminders_(fb.book);
+assert.deepStrictEqual(mails, [{ to: 'new@example.ie', subject: 'Reminder: please confirm your Annagry parish newsletters email' }], 'one reminder, once, to the right row only');
+assert.ok(fb.data[1][10], 'Reminded is stamped');
+props.READER_REMINDERS = 'off'; fb.data[1][10] = '';
+ctx.sendReminders_(fb.book);
+assert.strictEqual(mails.length, 1, 'switch off stops reminders');
+delete props.READER_REMINDERS;
+
+// Sign-up from a parish page: parish saved after Last sent, confirm email names it; diocese-only still works
+const fs2 = fakeBook([]);
+ctx.readersBook_ = () => fs2.book;
+mails.length = 0;
+let res = ctx.readerSignup_({ email: 'Kate@Example.ie', diocese: 'raphoe', parish: 'raphoe/ardara', parish_name: 'Ardara', hp: '' });
+assert.strictEqual(res.result, 'check_email');
+assert.deepStrictEqual(plain(fs2.data[1].slice(0, 3)), ['kate@example.ie', 'raphoe', 'pending']);
+assert.strictEqual(fs2.data[1][7], 'website sign-up'); assert.strictEqual(fs2.data[1][9], 'Ardara'); assert.strictEqual(fs2.data[1][11], 'raphoe/ardara');
+assert.strictEqual(mails[0].subject, 'Please confirm: Ardara parish newsletters by email');
+res = ctx.readerSignup_({ email: 'joe@example.ie', diocese: 'raphoe', hp: '' });
+assert.strictEqual(res.result, 'check_email'); assert.strictEqual(fs2.data[2].length, 12); assert.strictEqual(fs2.data[2][9], '');
+assert.strictEqual(mails[1].subject, 'Please confirm: Raphoe parish newsletters by email');
+ctx.signupAllowed_ = () => false;                       // asked again inside 10 minutes
+assert.strictEqual(ctx.readerSignup_({ email: 'kate@example.ie', diocese: 'raphoe', hp: '' }).result, 'pending');
+assert.strictEqual(mails.length, 2, 'no second email inside 10 minutes');
+assert.strictEqual(ctx.readerSignup_({ email: 'nobody@example.ie', diocese: 'raphoe', hp: '' }).code, 'rate_limit');
+
 console.log('Readers self-test: all passed');

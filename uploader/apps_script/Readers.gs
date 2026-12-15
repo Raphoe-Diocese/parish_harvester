@@ -25,7 +25,11 @@ var READER_PAGE = SITE + '/email/';
 // The uploader web app (same deployment as the upload page; docs/upload/config.js).
 var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwXlNQQiaey6t9q6AuppbUVilWBMBSJsb5DX4LjFeSQYgrHKF7XYeKQTAPp4NoE_EtEFQ/exec';
 var UNSUB_MAILTO = 'bulletins+unsubscribe@parishpress.ie';
-var READER_HEADERS = ['Email', 'Diocese', 'Status', 'Token', 'Added', 'Confirmed', 'Unsubscribed', 'Source', 'Last sent'];
+var READER_HEADERS = ['Email', 'Diocese', 'Status', 'Token', 'Added', 'Confirmed', 'Unsubscribed', 'Source', 'Last sent',
+  'Parish', 'Reminded', 'Parish page'];   // 16/12/2026: new columns are only ever added AFTER 'Last sent'
+var REMINDER_AFTER_HOURS = 24;     // one reminder to a pending website sign-up, at least this long after it
+var REMINDER_MAX_AGE_DAYS = 7;     // ...and never to an old pending row (nobody gets a surprise months later)
+var REMINDERS_PER_RUN = 40;
 var READER_DIOCESES = {  // every diocese page has a sign-up box (07/12/2026); generated from harvester/hero_slides.py
   "achonry": {"name": "Achonry", "page": "dioceses/achonry/", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/BallaghaderreenCathedral.jpg/1280px-BallaghaderreenCathedral.jpg", "place": "Cathedral of the Annunciation and St Nathy, Ballaghaderreen", "credit": "JohnArmagh / Wikimedia Commons / CC BY-SA 3.0"},
   "ardagh-and-clonmacnoise": {"name": "Ardagh and Clonmacnoise", "page": "dioceses/ardagh-and-clonmacnoise/", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/St_Mel%27s_Cathedral%2C_Longford_%2816168208807%29.jpg/1280px-St_Mel%27s_Cathedral%2C_Longford_%2816168208807%29.jpg", "place": "St Mel's Cathedral, Longford", "credit": "J.W Photographic Collection / Wikimedia Commons / CC BY 2.0"},
@@ -63,6 +67,7 @@ var SIGNUPS_PER_HOUR = 60;
 /** Run once (safe to run again): the private sheet and the hourly/Sunday jobs. Sends nothing. */
 function setupReaders() {
   var book = readersBook_();
+  ensureHeaders_(book);
   ScriptApp.getProjectTriggers().forEach(function (t) {
     var f = t.getHandlerFunction();
     if (f === 'readerMailJob' || f === 'sundaySendJob') ScriptApp.deleteTrigger(t);
@@ -139,7 +144,7 @@ function sendRelaunch() {
 
 // ── Jobs (triggers) ─────────────────────────────────────────────────────
 
-/** Every 15 minutes: unsubscribe emails and bounces. */
+/** Every 15 minutes: unsubscribe emails, bounces, and the one confirm reminder. */
 function readerMailJob() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return;
@@ -147,6 +152,7 @@ function readerMailJob() {
     var book = readersBook_();
     handleUnsubscribeEmails_(book);
     handleBounces_(book);
+    sendReminders_(book);
   } finally {
     lock.releaseLock();
   }
@@ -205,15 +211,22 @@ function readerOneClick_(e) {
   return ContentService.createTextOutput('Unsubscribed');
 }
 
-/** POST {"action":"signup","email":..,"diocese":..,"hp":""} from a diocese page. */
+/** POST {"action":"signup","email":..,"diocese":..,"parish":"<dir>/<key>"?,"parish_name":..?,"hp":""} from a diocese or parish page. */
 function readerSignup_(body) {
   if (body.hp) return json_({ status: 'success', result: 'check_email' });     // bot: pretend
   var email = cleanEmail_(body.email);
   var diocese = String(body.diocese || '').toLowerCase();
   if (!email) return json_(fail_('email', 'Please check the email address.'));
   if (!READER_DIOCESES[diocese]) return json_(fail_('diocese', 'Email updates are not available for this diocese yet.'));
+  var parish = cleanParish_(body.parish, body.parish_name);   // optional: {name, page} or null
   var book = readersBook_();
   var row = findReader_(book, email, diocese);
+  if (row && parish && !row.parishPage) {                       // fill in a missing parish, never overwrite one
+    var tab = book.getSheetByName('Readers');
+    tab.getRange(row.row, 10).setValue(parish.name);
+    tab.getRange(row.row, 12).setValue(parish.page);
+    row.parish = parish.name; row.parishPage = parish.page;
+  }
   if (row && row.status === 'active') return json_({ status: 'success', result: 'already' });
   if (!signupAllowed_(email)) {
     // Asked again within 10 minutes: tell them where they stand instead of a bare "try again".
@@ -221,11 +234,55 @@ function readerSignup_(body) {
     return json_(fail_('rate_limit', 'Too many sign-ups just now. Please try again in a few minutes.'));
   }
   if (!row) {
-    book.getSheetByName('Readers').appendRow([email, diocese, 'pending', newToken_(), stamp_(), '', '', 'website sign-up', '']);
+    book.getSheetByName('Readers').appendRow([email, diocese, 'pending', newToken_(), stamp_(), '', '', 'website sign-up', '',
+      parish ? parish.name : '', '', parish ? parish.page : '']);
     row = findReader_(book, email, diocese);
   }
   sendOne_(row, confirmEmail_(row));
   return json_({ status: 'success', result: 'check_email' });
+}
+
+/** ONE reminder: pending website sign-ups, 24 hours to 7 days old, never reminded. Stamps first, so never twice. */
+function sendReminders_(book) {
+  if (PropertiesService.getScriptProperties().getProperty('READER_REMINDERS') === 'off') return;
+  var now = Date.now(), sent = 0;
+  var tab = book.getSheetByName('Readers');
+  readAll_(book).forEach(function (r) {
+    if (sent >= REMINDERS_PER_RUN || sentToday_() >= MAX_SENDS_PER_DAY) return;
+    if (!reminderDue_(r, now)) return;
+    tab.getRange(r.row, 11).setValue(stamp_());               // before sending: a failure loses a reminder, never repeats one
+    try {
+      sendOne_(r, confirmEmail_(r, true));
+      sent++;
+    } catch (err) {
+      log_('reminder', r.diocese, 'failed for ' + r.email + ': ' + (err && err.message || err));
+    }
+  });
+  if (sent) log_('reminder', '', sent + ' sent');
+}
+
+/** True only for: status pending, source "website sign-up", never reminded, added 24 hours to 7 days ago. */
+function reminderDue_(r, nowMs) {
+  if (r.status !== 'pending' || r.source !== 'website sign-up' || r.reminded) return false;
+  var added = parseAdded_(r.added);
+  if (!added) return false;
+  var age = nowMs - added;
+  return age >= REMINDER_AFTER_HOURS * 3600000 && age <= REMINDER_MAX_AGE_DAYS * 86400000;
+}
+
+/** The "Added" cell: text "dd/MM/yyyy HH:mm" (Irish time) or a Date the sheet made from it. Milliseconds, or 0. */
+function parseAdded_(v) {
+  if (Object.prototype.toString.call(v) === '[object Date]') return v.getTime() || 0;
+  var m = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/.exec(String(v || ''));
+  return m ? Date.UTC(+m[3], +m[2] - 1, +m[1], +m[4], +m[5]) : 0;   // Irish time read as UTC: at most 1 hour out, harmless for a 24-hour gate
+}
+
+/** Optional parish from the page: {name, page:"<folder>/<file>"}; anything odd means no parish. Name is letters/digits/space/'&,()- only. */
+function cleanParish_(page, name) {
+  page = String(page || '').trim();
+  if (!/^[a-z0-9_]{2,60}\/[a-z0-9_-]{2,80}$/.test(page)) return null;
+  name = String(name || '').replace(/[^A-Za-z0-9\u00C0-\u017F '&,()-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  return name ? { name: name, page: page } : null;
 }
 
 // ── Sending ─────────────────────────────────────────────────────────────
@@ -285,8 +342,15 @@ function readerLinks_(reader, campaign) {
     home: SITE + '/?' + utm,
     unsub: READER_PAGE + '#unsub=' + encodeURIComponent(reader.token),
     dioceseName: d.name,
-    diocese: d
+    diocese: d,
+    parishPage: reader.parishPage || ''
   };
+}
+
+/** Link to the reader's own parish page (folder/file saved at sign-up; checked again here). */
+function parishPageUrl_(reader, campaign) {
+  if (!/^[a-z0-9_]{2,60}\/[a-z0-9_-]{2,80}$/.test(reader.parishPage || '')) return '';
+  return SITE + '/parishes/' + reader.parishPage + '.html?utm_source=email&utm_campaign=' + encodeURIComponent(campaign);
 }
 
 function relaunchEmail_(reader, firstSunday) {
@@ -320,13 +384,16 @@ function relaunchEmail_(reader, firstSunday) {
 function weeklyEmail_(reader, sunday) {
   var L = readerLinks_(reader, reader.diocese + '-' + sunday.split('/').reverse().join('-'));
   var line = 'This week\'s parish newsletters from the Diocese of ' + L.dioceseName + ' are now available.';
+  var mine = L.parishPage ? parishPageUrl_(reader, reader.diocese + '-' + sunday.split('/').reverse().join('-')) : '';   // their parish comes first
+  var first = mine ? reader.parish + ' newsletter: ' + mine + '\n\n' : '';
   return {
     subject: 'This week\'s ' + L.dioceseName + ' parish newsletters – ' + sunday,
-    text: line + '\n\nRead them here: ' + L.page + '\n\nUnsubscribe: ' + L.unsub + '\n\n' + footerText_(),
+    text: first + line + '\n\nRead them here: ' + L.page + '\n\nUnsubscribe: ' + L.unsub + '\n\n' + footerText_(),
     html: emailHtml_({
       eyebrow: 'Diocese of ' + L.dioceseName + ' · ' + sunday,
       title: 'This week\'s parish newsletters',
-      bodyHtml: '<p style="margin:0 0 16px;">' + esc_(line) + '</p>',
+      bodyHtml: (mine ? '<p style="margin:0 0 16px;font-weight:bold;"><a href="' + esc_(mine) + '" style="color:#166678;">' + esc_(reader.parish) + ': read this week\'s newsletter</a></p>' : '') +
+        '<p style="margin:0 0 16px;">' + esc_(line) + '</p>',
       button: { text: 'Read this week\'s newsletters', href: L.page },
       afterHtml: '',
       links: L,
@@ -335,20 +402,26 @@ function weeklyEmail_(reader, sunday) {
   };
 }
 
-function confirmEmail_(reader) {
-  var L = readerLinks_(reader, reader.diocese + '-signup');
+/** The confirm email. reminder=true: the one reminder, same link, says it is the only one. */
+function confirmEmail_(reader, reminder) {
+  var L = readerLinks_(reader, reader.diocese + (reminder ? '-reminder' : '-signup'));
   var confirm = READER_PAGE + '#confirm=' + encodeURIComponent(reader.token);
+  var what = reader.parish || L.dioceseName;            // "Annagry" or "Raphoe"
+  var ask = 'Please confirm that you would like a weekly email with the parish newsletters from the Diocese of ' + L.dioceseName +
+    (reader.parish ? ', with ' + reader.parish + ' first' : '') + '.';
+  var lead = reminder ? 'A few days ago you asked for this email, but we have not had your confirmation yet. This is the only reminder we will send.' : '';
+  var ignore = 'If you did not ask for this, or you ignore this email, nothing more will be sent.';
   return {
     transactional: true,
-    subject: 'Please confirm your Parish Press weekly email',
-    text: 'Please confirm that you would like a weekly email with the parish newsletters from the Diocese of ' + L.dioceseName +
-      ':\n\n' + confirm + '\n\nIf you did not ask for this, you can ignore this email and nothing more will be sent.\n\n' + footerText_(),
+    subject: reminder ? 'Reminder: please confirm your ' + what + ' parish newsletters email'
+                      : 'Please confirm: ' + what + ' parish newsletters by email',
+    text: (lead ? lead + '\n\n' : '') + ask + ':\n\n' + confirm + '\n\n' + ignore + '\n\n' + footerText_(),
     html: emailHtml_({
       eyebrow: 'Diocese of ' + L.dioceseName,
       title: 'Please confirm your email',
-      bodyHtml: '<p style="margin:0 0 16px;">Please confirm that you would like a weekly email with the parish newsletters from the Diocese of ' + esc_(L.dioceseName) + '.</p>',
+      bodyHtml: (lead ? '<p style="margin:0 0 16px;">' + esc_(lead) + '</p>' : '') + '<p style="margin:0 0 16px;">' + esc_(ask) + '</p>',
       button: { text: 'Confirm my email', href: confirm },
-      afterHtml: '<p style="margin:0;">If you did not ask for this, you can ignore this email and nothing more will be sent.</p>',
+      afterHtml: '<p style="margin:0;">' + esc_(ignore) + '</p>',
       links: L,
       photo: false,
       noUnsub: true
@@ -451,13 +524,23 @@ function readersBook_() {
   return book;
 }
 
+/** Write any missing column headers (only ever after 'Last sent'); safe to run again. */
+function ensureHeaders_(book) {
+  var tab = book.getSheetByName('Readers');
+  for (var c = 10; c <= READER_HEADERS.length; c++) {
+    var cell = tab.getRange(1, c);
+    if (!cell.getValue()) cell.setValue(READER_HEADERS[c - 1]).setFontWeight('bold');
+  }
+}
+
 function readAll_(book) {
   var values = book.getSheetByName('Readers').getDataRange().getValues();
   var out = [];
   for (var i = 1; i < values.length; i++) {
     var v = values[i];
     if (!v[0]) continue;
-    out.push({ row: i + 1, email: String(v[0]).toLowerCase(), diocese: String(v[1]), status: String(v[2]), token: String(v[3]) });
+    out.push({ row: i + 1, email: String(v[0]).toLowerCase(), diocese: String(v[1]), status: String(v[2]), token: String(v[3]),
+      added: v[4], source: String(v[7] || ''), parish: String(v[9] || ''), reminded: String(v[10] || ''), parishPage: String(v[11] || '') });
   }
   return out;
 }

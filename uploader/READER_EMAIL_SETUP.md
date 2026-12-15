@@ -16,8 +16,19 @@ readers (private)" in Frank's Drive, never in this repository.
   so Gmail/Outlook show their own Unsubscribe button. Unsubscribes take effect
   at once. Bounces (mailer-daemon) mark the reader *bounced*. Both are checked
   every 15 minutes.
-- **Sign-up box** on the diocese page (deploy step `scripts/inject_signup_box.py`)
-  → confirmation email → the reader is active only after clicking it.
+- **Sign-up box** on every diocese page and every parish page (deploy step
+  `scripts/inject_signup_box.py`; behaviour in `docs/assets/signup.js`) →
+  confirmation email → the reader is active only after clicking it. On a parish
+  page the box also saves the parish: the confirm email names it, and the weekly
+  email puts that parish's link first (the email is still one per diocese).
+- **One reminder** (every 15 minutes, in `readerMailJob`): a *pending* reader who
+  signed up on the website 24 hours to 7 days ago and was never reminded gets the
+  confirm email once more ("Reminder: please confirm your … parish newsletters
+  email"). It says it is the only reminder and that ignoring it sends nothing
+  more. The **Reminded** column is stamped first, so it can never go twice;
+  active, unsubscribed, bounced and imported readers never get one.
+  To stop reminders: Project Settings → Script properties → add
+  `READER_REMINDERS` = `off` (delete it to turn them back on).
 - **Clicks**: links carry `utm_source=email&utm_campaign=<diocese>-<date>`;
   see them in GoatCounter (parishpress.goatcounter.com). No open tracking.
 - **Limits**: stops at 1,400 a day (Workspace allows 2,000); resumes later.
@@ -38,3 +49,24 @@ readers (private)" in Frank's Drive, never in this repository.
 
 To add a diocese: add it to `READER_DIOCESES` in Readers.gs **and**
 `SIGNUP_DIOCESES` in `scripts/inject_signup_box.py`, redeploy.
+
+## Updating Readers.gs for parish sign-ups and the reminder (Frank, once)
+
+The sheet keeps working if you skip step 3 (new columns just fill in from the
+right), but do all four.
+
+1. Open the Apps Script project → file **Readers** → select all → paste the whole
+   new `uploader/apps_script/Readers.gs` over it → **Save**.
+2. **Deploy → Manage deployments → pencil → Version: New version → Deploy**
+   (the web app address stays the same; the sign-up box needs this version).
+3. Add the three new column headers **after "Last sent"** (cells J1, K1, L1 of the
+   *Readers* tab of "Parish Press readers (private)"), spelled exactly:
+   `Parish`   `Reminded`   `Parish page`
+   (Or run **setupReaders** once: it writes any missing headers and refreshes the
+   triggers; it sends nothing.) Never insert columns before "Last sent".
+4. Check: on a parish page on parishpress.ie sign up with your own address. The
+   email should be titled "Please confirm: <Parish> parish newsletters by email",
+   and the new row should show the parish in **Parish**. Then delete that row.
+
+Test without sending anything: `node uploader/apps_script/readers_selftest.js`
+(prints "Readers self-test: all passed").
