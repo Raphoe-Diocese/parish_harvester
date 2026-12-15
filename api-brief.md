@@ -1,21 +1,13 @@
 ---
-title: Short re-check of the API worker re-review fixes (PR #753)
-model: claude-opus-5-5
+title: Final re-check of the API worker S1 fix (PR #753)
+model: claude-sonnet-5-5
 effort: high
-max_turns: 20
-max_usd: 0.80
+max_turns: 12
+max_usd: 0.40
 sparse: .github
 ---
-You are the independent reviewer of PR #753 (the API worker). You did not write it. Read-only: change no repo files. Make no network calls at all (a previous review run pushed by accident to github.com/o/r while testing commit_and_push: replace git push and the GitHub API with local stubs, for example by testing in a throwaway repo whose remote is a local bare repo, and set GH_TOKEN to a dummy).
+You are an independent reviewer of PR #753 (the API worker). You did not write it. Read-only: change no repo files, and make no network calls.
 
-The last re-review (15/12/2026) approved with fixes and asked for a short re-check of commit_and_push() and publish() after these fixes:
-- N1 blocker: deleting a protected file (.github/, scripts/api_worker.py, api-brief.md) slipped past the filter. The protected check should now see every change, including deletions.
-- N2: the secret scan should read binary diffs too (git diff -a).
-- N3: a cancelled run should push nothing, but still write the ledger.
-- N4: any crash in commit/push should be recorded, not just SystemExit.
-- N5/N6: tests step 20 minutes, run step 70; publish needs the fetch step to succeed.
-- N7: sparse and tests should come from the front matter only.
-- N9: push auth by an HTTP header, not a token in the URL.
-- Also new: a 64 MB SDK buffer, and a cost estimated from per-message usage (spent()) when the CLI dies without a result.
+The last Opus re-check (15/12/2026) approved with one should-fix, S1: the model could write api-data/tests.txt itself, and the packaging step copied it, so the ledger's "Tests" line could be faked. The asked fix: the tests step writes straight to $RUNNER_TEMP/out/tests.txt, and packaging stops copying tests.txt. The nits were: CRLF in the brief front matter; `tests: true` without an end anchor; glob expansion of the unquoted $sparse.
 
-For each item say FIXED, PARTLY FIXED or NOT FIXED, with file:line evidence and, where you can, a local test. Then look briefly for anything new these edits broke. Final message: the table, any new findings ranked blocker / should fix / nit, and a verdict: approve, approve with fixes, or reject.
+Check .github/workflows/api-worker.yml (and scripts/api_worker.py publish() where it reads tests.txt). For S1 and each nit, say FIXED or NOT FIXED with file:line, and check nothing else broke. You can test the front-matter shell lines locally with bash on sample briefs in api-data/. Final message: the table and a verdict, approve or not.
