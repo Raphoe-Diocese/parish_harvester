@@ -44,7 +44,8 @@ jobs:
           git fetch -q --depth 1 --filter=blob:none origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
           brief=$(git show "origin/${BRANCH}:api-brief.md" 2>/dev/null || true)
           if [ -z "$brief" ]; then echo "No api-brief.md on ${BRANCH}: nothing to do."; exit 0; fi
-          sparse=$(printf '%s\n' "$brief" | sed -n 's/^sparse:[[:space:]]*//p' | head -n 1)
+          head=$(printf '%s\n' "$brief" | awk 'NR==1 && /^---/ {f=1; next} f && /^---/ {exit} f')
+          sparse=$(printf '%s\n' "$head" | sed -n 's/^sparse:[[:space:]]*//p' | head -n 1)
           if [ -n "$sparse" ]; then
             [ "$sparse" = none ] && sparse=""
             git sparse-checkout set --cone scripts $sparse
@@ -52,7 +53,7 @@ jobs:
           git checkout -q -B "$BRANCH" "origin/${BRANCH}"
           mkdir -p api-data "$RUNNER_TEMP/out" && echo "api-data/" >> .git/info/exclude
           echo "started=true" >> "$GITHUB_OUTPUT"
-          if printf '%s\n' "$brief" | grep -qE '^tests:[[:space:]]*true'; then echo "tests=true" >> "$GITHUB_OUTPUT"; fi
+          if printf '%s\n' "$head" | grep -qE '^tests:[[:space:]]*true'; then echo "tests=true" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/setup-python@v6
         if: steps.co.outputs.started == 'true'
@@ -81,13 +82,14 @@ jobs:
       - name: Run the brief (API key; read-only job)
         id: run
         if: steps.co.outputs.started == 'true'
-        timeout-minutes: 85
+        timeout-minutes: 70
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/api_worker.py run
 
       - name: Full Python and extension JS tests (when the brief asks)
         if: steps.co.outputs.tests == 'true' && steps.run.outcome == 'success'
+        timeout-minutes: 20
         run: |
           set +e
           node tests/js/run_extension_tests.mjs > api-data/node-tests.log 2>&1; n=$?
@@ -128,6 +130,7 @@ jobs:
           python-version: "3.12"
 
       - name: Fetch the work branch and the trusted worker script (triggering commit)
+        id: fetch
         run: |
           set -euo pipefail
           git init -q . && git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
@@ -140,7 +143,7 @@ jobs:
           path: ${{ runner.temp }}/out
 
       - name: Commit the model's changes to the api/** branch only; ledger and report
-        if: always()
+        if: always() && steps.fetch.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_JOB: ${{ needs.run.result }}
