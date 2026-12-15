@@ -1,19 +1,21 @@
 ---
-title: PR #762 review fix - Mooncoin falls back to nothing (parish_scoped_only)
-model: claude-sonnet-5-5
-effort: medium
-max_turns: 30
+title: Re-review of the PR #762 fix (parish_scoped_only on three Ossory recipes)
+model: claude-opus-5-5
+effort: high
+max_turns: 20
 max_usd: 0.80
-tests: true
 ---
-Read AGENTS.md first. Never edit STATUS.md. Never weaken or delete a test. Your FINAL MESSAGE is the report; by turn 25, stop and write it.
+You are an independent re-reviewer. You did not write this fix. Read-only: change no repo files; put scratch files under api-data/. By turn 16, stop and write the report.
 
-PR #762 narrows href_patterns in three Ossory recipes (parishes/recipes/ossory/{ballyhale,thomastown,mooncoin}.json) and adds tests/test_ossory_current_newsletter_recipes.py. An independent Opus review approved it with fixes. Do only this one:
+PR #762 narrows href_patterns in parishes/recipes/ossory/{ballyhale,thomastown,mooncoin}.json. An earlier Opus review (API run 49582860898) approved it with fixes. Its should-fix 3: when the http-scrape finds nothing, replay_recipe falls back to document fallbacks and the newsletter brain, so Mooncoin (whose home page links seven church-accounts PDFs, on a site that often times out) could publish a wrong file. Suggested fix: `"parish_scoped_only": true`.
 
-When the http-scrape finds no match, `replay_recipe` falls back to `_try_http_recipe_document_fallbacks` and then `_try_newsletter_brain` (harvester/replay.py, about lines 6545-6560). Mooncoin's home page links seven church-accounts PDFs. mooncoinparish.ie often times out or answers 403 to repeat requests, so a fallback could publish an accounts file; on 14/12 one went live. The reviewer says the recipe flag `"parish_scoped_only": true` makes the engine raise an error instead of falling back (replay.py, about line 6553).
+The fix is the last commit on this branch's parent: `git show HEAD~1 --stat` and `git show HEAD~1`. It adds the flag to all three recipes (the writer's call: Ballyhale and Thomastown list undated side files too) and adds `test_no_match_raises_and_never_falls_back`, parametrised over the three recipes, to tests/test_ossory_current_newsletter_recipes.py.
 
-1. Read that code and confirm the flag's exact name and behaviour, with file:line. Run `grep -rl parish_scoped_only parishes/recipes | head` to see how other recipes use it, then add the flag to mooncoin.json. Decide from the code and the recipes whether Ballyhale and Thomastown need it too: could their fallbacks reach an older issue or a non-newsletter? Add it only where it protects readers, and say why.
-2. Add a test to tests/test_ossory_current_newsletter_recipes.py that proves it. With the http-scrape returning no match (stub it as the existing tests in that file do), replaying Mooncoin's recipe must raise and must call no fallback. If a generic test of the flag already exists in tests/, it is enough to assert that the flag is set and to cite that test.
-3. Run `python -m pytest -q tests/test_ossory_current_newsletter_recipes.py` and report the result.
+Check, with evidence:
+1. harvester/replay.py (about line 6554) raises before any fallback when the flag is the boolean true. Quote the lines.
+2. harvester/fetcher.py reads the flag too (about lines 2302, 2434, 2562 and 2638). Does that change anything else for these three parishes in a full harvest? For example, does it block a legitimate path such as parish uploads, keep_this_weeks_good or the late pickup, or change how a failure is reported?
+3. Is setting it on Ballyhale and Thomastown right, or does it risk losing a correct newsletter that only a fallback would find? Use each recipe's start_url and site_type, and their operator_notes.
+4. The new test is real: it would fail without the flag. Remove the flag from a copy of the recipe under api-data/, point the test at it or reason from the code, and show the result.
+5. Run `python -m pytest -q tests/test_ossory_current_newsletter_recipes.py`.
 
-Report: the change, the evidence for the flag's behaviour (file:line), and the test results.
+Report: the verdict (APPROVE, APPROVE WITH FIXES, or REJECT) and each finding with its severity and evidence.
