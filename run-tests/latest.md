@@ -1,18 +1,16 @@
-# Run tests — run 49667291124
+# Run tests — run 49667315902
 
-- Title: Merge pull request #772 from Raphoe-Diocese/claude/parish-only-email
-- Event: push · branch main · commit ba0c8df1
-- Started: 2026-12-15T22:49:33Z · updated: 2026-12-15T22:49:45Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49667291124
+- Title: Merge pull request #773 from Raphoe-Diocese/claude/diocese-page-links
+- Event: push · branch main · commit 1e021e7c
+- Started: 2026-12-15T22:49:41Z · updated: 2026-12-15T22:53:29Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49667315902
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49667291124) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49667315902) for details.
