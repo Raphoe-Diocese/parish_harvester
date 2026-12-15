@@ -7,6 +7,10 @@ site to bring the pages already published into line. Safe to run again.
 1. A PDF button ("Open PDF", "Download") with an empty href is removed: with
    no PDF there is nothing to open.
 
+2. Internal "Back" links (class="back-link") open in the same tab: the
+   target="_blank" rel="noopener noreferrer" is dropped. Off-site Back links
+   keep it.
+
 Usage: python3 scripts/site_polish.py _site
 """
 from __future__ import annotations
@@ -31,7 +35,25 @@ def remove_empty_pdf_buttons(text: str) -> str:
     return _EMPTY_BACKUP_DIV.sub("", text)
 
 
-FIXES = (remove_empty_pdf_buttons,)
+_BACK_LINK = re.compile(r'<a\b[^>]*\bclass="back-link"[^>]*>')
+
+
+def _same_tab(m: re.Match) -> str:
+    tag = m.group(0)
+    href = re.search(r'\bhref="([^"]*)"', tag)
+    if not href or re.match(r"(?:[a-z][a-z0-9+.-]*:)?//", href.group(1), re.I) or href.group(1).lower().startswith(("http:", "https:", "mailto:")):
+        return tag
+    tag = re.sub(r'\s+target="_blank"', "", tag)
+    return re.sub(r'\s+rel="noopener noreferrer"', "", tag)
+
+
+def back_links_same_tab(text: str) -> str:
+    if 'back-link' not in text or '_blank' not in text:
+        return text
+    return _BACK_LINK.sub(_same_tab, text)
+
+
+FIXES = (remove_empty_pdf_buttons, back_links_same_tab)
 
 
 def apply(text: str, rel: str) -> str:

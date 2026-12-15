@@ -1067,7 +1067,7 @@ def render_ocr_standalone_page(
   <div class="page">
     <div class="top" id="ocr-top">
       <div class="top-left">
-        <a class="back-link" href="{html.escape(viewer_href, quote=True)}" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <a class="back-link" href="{html.escape(viewer_href, quote=True)}">← Viewer</a>
         <span class="title-line">{html.escape(diocese_label)} text version{line_date}</span>
       </div>
     </div>
@@ -1752,7 +1752,7 @@ def render_pdf_standalone_page(config: DioceseConfig, bulletin_date: str, pdf_hr
 <body>
   <div class="top" id="pdf-top">
     <div class="top-left">
-      <a class="back-link" href="{html.escape(viewer_href, quote=True)}" target="_blank" rel="noopener noreferrer">← Viewer</a>
+      <a class="back-link" href="{html.escape(viewer_href, quote=True)}">← Viewer</a>
       <span class="title-line">{html.escape(diocese_label)}{line_date}</span>
     </div>
     {open_pdf_link}
@@ -2134,7 +2134,7 @@ def render_bulletin_viewer_shell(
         hero_url = ""  # licensed photos are only shown with their credit
     header_class = "header has-hero" if hero_url else "header"
     # With a photo, "Back" sits on the photo in white and the white strip above goes (Frank 07/12/2026).
-    back_link_html = f'<a class="back-link" href="{html.escape(back_href, quote=True)}" {blank}>{html.escape(back_label)}</a>'
+    back_link_html = f'<a class="back-link" href="{html.escape(back_href, quote=True)}">{html.escape(back_label)}</a>'
     header_style = ""
     if hero_url:
         safe_url = hero_url.replace("'", "%27").replace('"', "%22").replace(")", "%29").replace("(", "%28")
