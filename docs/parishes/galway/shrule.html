@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Shrule / Glencorrib Bulletin — 06/12/2026</title>
+  <title>Shrule / Glencorrib Bulletin — 13/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -985,10 +997,9 @@
       <a class="back-link" href="../../dioceses/galway/index.html" target="_blank" rel="noopener noreferrer">← Back to Galway newsletters</a>
       <p class="diocese-label">GALWAY</p>
       <h1>Shrule / Glencorrib Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Shrule / Glencorrib.</p>
       
-      <p class="meta">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">This week&#x27;s bulletin for Shrule / Glencorrib — 13/12/2026. Also in the Galway Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="shrule.pdf" download="shrule.pdf">Download (PDF)</a>
     </header>
     
@@ -1045,16 +1056,16 @@
         </div>
         <a class="ocr-open-text" href="shrule-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-shrule-glencorrib" data-parish-name="Shrule / Glencorrib"><h2 class="ocr-parish-name">Shrule / Glencorrib</h2><p class="ocr-parish-date">06/12/2026</p></header>
-<p class="page-label">Page 13</p>
-<p>SHRULE &amp; GLENCORRIB PARISH NEWSLETTER - SUNDAY 6TH DECEMBER 2026</p>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-shrule-glencorrib" data-parish-name="Shrule / Glencorrib"><h2 class="ocr-parish-name">Shrule / Glencorrib</h2><p class="ocr-parish-date">13/12/2026</p></header>
+<p class="page-label">Page 18</p>
+<p>SHRULE &amp; GLENCORRIB PARISH NEWSLETTER - SUNDAY 13TH DECEMBER 2026</p>
 <p>Parish</p>
 <h4 class="b-sub">email</h4>
 <p><a href="mailto:parishofshrule3@gmail.com" target="_blank" rel="noopener noreferrer">parishofshrule3@gmail.com</a> Parish</p>
 <h4 class="b-sub">Web</h4>
 <p><a href="https://www.shruleglencorrib.com" target="_blank" rel="noopener noreferrer">www.shruleglencorrib.com</a></p>
 <p>Fr. Vivian Loughrey PP, Parochial House, Ramolin, Shrule, Co. Mayo H91 V2FK <a href="tel:+3539331262" style="color:#1d4ed8;font-weight:600;">093 31262</a>)</p>
-<p>Newsletter 1,621– Newsletter submissions: <a href="mailto:newsletter@shruleglencorrib.com" target="_blank" rel="noopener noreferrer">newsletter@shruleglencorrib.com</a></p>
+<p>Newsletter 1,622– Newsletter submissions: <a href="mailto:newsletter@shruleglencorrib.com" target="_blank" rel="noopener noreferrer">newsletter@shruleglencorrib.com</a></p>
 <p>Extended Newsletter Available at <a href="https://www.shruleglencorrib.com/newsletter" target="_blank" rel="noopener noreferrer">www.shruleglencorrib.com/newsletter</a></p>
 <p>All Masses available on: Radio:101.4 FM –</p>
 <h4 class="b-sub">Facebook</h4>
@@ -1065,36 +1076,8 @@
 <p>OPENING HOURS</p>
 <p>Shrule - Parochial House, Tuesdays 10.30am to 12-noon</p>
 <p>Glencorrib - Curates House (Sunny Days), Wednesdays 10.30am to 12-noon</p>
-<p>SECOND SUNDAY OF ADVENT - (YEAR A) MASS DATES, TIMES &amp; INTENTIONS</p>
+<p>THIRD SUNDAY OF ADVENT - (YEAR A) MASS DATES, TIMES &amp; INTENTIONS</p>
 <p>ST. JOSEPH’S CHURCH, SHRULE - Dedicated 1832</p>
-<p>Sat</p>
-<p>5th Dec</p>
-<p>8:00pm</p>
-<p>John McEvaddy (Brodella)</p>
-<p>Sun</p>
-<p>6th Dec</p>
-<p>11.00 am</p>
-<p>Conor &amp; Kathleen Bohan &amp; DM Bohan &amp; Curry Family</p>
-<p>Ronan Holloran</p>
-<p>Tue</p>
-<p>8th Dec</p>
-<p>8:00pm</p>
-<p>Feast of the Immaculate Conception</p>
-<p>Wed</p>
-<p>9th Dec</p>
-<p>9:30am</p>
-<p>Mass</p>
-<p>Thu</p>
-<p>10th Dec</p>
-<p>9:30am</p>
-<p>No Mass</p>
-<p>Fri</p>
-<p>11th Dec</p>
-<p>7:00pm</p>
-<p>Adoration of the Blessed Sacrament – 7pm to 7.55pm</p>
-<p>8:00pm</p>
-<p>Tim &amp; Nellie Gavin &amp; DM Gavin Family (Longhill)</p>
-<p>Bill &amp; Teresa Staunton; John Joe &amp; Margaret Murphy</p>
 <p>Sat</p>
 <p>12th Dec</p>
 <p>8:00pm</p>
@@ -1103,40 +1086,66 @@
 <p>13th Dec</p>
 <p>11.00 am</p>
 <p>Mary Langan &amp; parents John &amp; Julia Langan, &amp; son Pat Langan</p>
-<p>CHURCH OF THE IMMACULATE CONCEPTION, GLENCORRIB - Dedicated 1876</p>
-<p>Sat</p>
-<p>5th Dec</p>
-<p>6:30pm</p>
-<p>John and Magaret Monaghan &amp; grandson Kenneth Monaghan</p>
-<p>Theresa Mullholland nee Gannon (USA/Cross)</p>
-<p>Sun</p>
-<p>6th Dec</p>
-<p>9.30 am</p>
-<p>Ina Petty (1st Ann)</p>
+<p>Jarlath Grimes</p>
 <p>Tue</p>
-<p>8th Dec</p>
-<p>7:00pm</p>
-<p>Feast of the Immaculate Conception</p>
+<p>15th Dec</p>
+<p>9:30am</p>
+<p>Mass</p>
 <p>Wed</p>
-<p>9th Dec</p>
-<p>10:10am</p>
-<p>Patrick Guionneay</p>
+<p>16th Dec</p>
+<p>9:30am</p>
+<p>Jarlath Grimes</p>
+<p>Thu</p>
+<p>17th Dec</p>
+<p>9:30am</p>
+<p>Martha Burke Rathgranagher</p>
 <p>Fri</p>
-<p>11th Dec</p>
-<p>6:00pm</p>
-<p>Adoration of the Blessed Sacrament – 6pm to 6.55pm</p>
+<p>18th Dec</p>
 <p>7:00pm</p>
-<p>Peter Hyland; Tommy Joe &amp; Mary Donoghue &amp; DM Donoghue &amp;</p>
-<p>Garvey Families (Gortatober)</p>
+<p>Adoration of the Blessed Sacrament – 7pm to 7.55pm</p>
+<p>8:00pm</p>
+<p>Paddy &amp; Bridget Naughton; Ronan Gibbons</p>
+<p>Sat</p>
+<p>19th Dec</p>
+<p>8:00pm</p>
+<p>Maggie &amp; Anthony Hyland &amp; son Michael Hyland</p>
+<p>Michael &amp; Nora Monaghan &amp; son Leo Monoghan</p>
+<p>Sun</p>
+<p>20th Dec</p>
+<p>11.00 am</p>
+<p>Deceased of Parish Community 2026</p>
+<p>CHURCH OF THE IMMACULATE CONCEPTION, GLENCORRIB - Dedicated 1876</p>
 <p>Sat</p>
 <p>12th Dec</p>
 <p>6:30pm</p>
 <p>Bridget &amp; Michael Holland, daughters Marie &amp; Anne</p>
-<p>&amp; sons Michael &amp; PJ; Dell Maye</p>
+<p>&amp; sons Michael &amp; PJ</p>
+<p>Dell Maye</p>
 <p>Sun</p>
 <p>13th Dec</p>
 <p>9.30 am</p>
 <p>Ned Morrin</p>
+<p>Wed</p>
+<p>16th Dec</p>
+<p>10:10am</p>
+<p>Sonnie Waldron</p>
+<p>Fri</p>
+<p>18th Dec</p>
+<p>6:00pm</p>
+<p>Adoration of the Blessed Sacrament – 6pm to 6.55pm</p>
+<p>7:00pm</p>
+<p>John &amp; Teresa Hyland, sons Michael, &amp; Paddy Hyland &amp; DM</p>
+<p>Hyland Family</p>
+<p>Sat</p>
+<p>19th Dec</p>
+<p>6:30pm</p>
+<p>Mary Newell</p>
+<p>Mai &amp; Jack Moran &amp; DM Moran Family</p>
+<p>Martha Hennelly &amp; DM Hennelly Family</p>
+<p>Sun</p>
+<p>20th Dec</p>
+<p>9.30 am</p>
+<p>John Mellette &amp; DM Mellette Family; Kathleen Carr</p>
 <p>CHURCH ROTAS FOR DECEMBER</p>
 <p>SHRULE</p>
 <p>GLENCORRIB</p>
@@ -1157,7 +1166,7 @@
 <p>Glencorrib A</p>
 <p>Weekly Offertory Collection: Many thanks to those who donate to the weekly offering,</p>
 <p>which goes towards the maintenance and works being carried out in the churches.</p>
-<p>Last week’s Offertory Collections: Shrule: €835.25 / Glencorrib: €390.20</p>
+<p>Last week’s Offertory Collections: Shrule: €1795.15 / Glencorrib: €1573.05</p>
 <p>Thank you to all who return their Weekly Envelopes. If you are new to the parish, we</p>
 <p>welcome you, and if you would like to be included in our weekly dues/envelopes, please</p>
 <p>contact the parish office. Your support is very much appreciated. If you would like to give</p>
@@ -1173,124 +1182,119 @@
 <p>BIC: BOFI IE2D</p>
 <p>Shrule / Glencorrib</p>
 <hr>
-<p class="page-label">Page 14</p>
-<p>A quiet heart. A gift of peace.</p>
-<p>As we light the second Advent candle, we welcome the peace Christ</p>
-<p>brings. Amid busy days and a troubled world, he invites us to pause</p>
-<p>and make room for his presence.</p>
-<p>Peace begins in small moments: listening with patience, choosing a</p>
-<p>gentle word or offering forgiveness. Through these simple acts, we can</p>
-<p>make our homes and community places where others feel valued and</p>
-<p>welcome. This week, where could we sow a little peace?</p>
-<p>Whisper</p>
-<p>Hush</p>
-<p>to the worried restlessness of not-enough</p>
-<p>to the hurried rushing of not-yet</p>
-<p>to the wound-tight storm and its unalterable course of collision.</p>
-<p>Ohlisten, soft and low it comes</p>
-<p>— a whisper —</p>
-<p>It is the lung-warmed vibration</p>
-<p>of presence near and intimate,</p>
-<p>the sweet everything in the ear.</p>
-<p>And when I am sounded in the timeless space between these lips</p>
-<p>I become still,</p>
-<p>still,</p>
-<p>still,</p>
-<p>at peace.</p>
-<p>Lindsey Gallant</p>
-<p>From Small: An Advent Poetry Sequence</p>
-<p>Composed for the caregivers of The Good Samaritan Society (<a href="https://www.gss.org" target="_blank" rel="noopener noreferrer">www.gss.org</a>)</p>
-<p>SPECIAL MASS FOR DELL MAYE</p>
-<p>SATURDAY 12th DECEMBER</p>
-<p>6.30PM IN GLENCORRIB CHURCH</p>
-<p>Glencorrib Kilroe Community Centre has</p>
-<p>organised a special Thank You Mass</p>
-<p>for the late Dell Maye RIP.</p>
-<p>Dell had been the treasurer for the</p>
-<p>community centre for many decades and</p>
-<p>right up to her passing.</p>
-<p>There will be a plaque unveiling outside the</p>
-<p>community centre after the Mass and tea</p>
-<p>and refreshments will be served in the</p>
-<p>community centre afterwards.</p>
-<p>All are welcome</p>
-<p>Kilmaine Community Centre – Upcoming Play-The Curse Be Damned:</p>
-<p>A lively evening of local theatre by the Kilmeena Drama Group charting Mayo’s</p>
-<p>unforgettable All-Ireland journey will take place in Kilmaine Community Centre on</p>
-<p>Friday, 11th December at 8:00PM. Admission is €15, with tickets available on the door.</p>
-<p>All are very welcome to come along and enjoy a great night.</p>
+<p class="page-label">Page 19</p>
+<p>A joyful heart. A light to share.</p>
+<p>As we light the third Advent candle, we rejoice that Christmas is</p>
+<p>drawing near. The rose-coloured candle reminds us of the joy Christ</p>
+<p>brings—a joy that can sustain us even when life is difficult.</p>
+<p>Joy grows in simple moments: a warm welcome, shared laughter or</p>
+<p>time spent with someone who feels alone. As we prepare to welcome</p>
+<p>Jesus, we can help others discover the goodness and love already</p>
+<p>around them. This week, whose day could we brighten with a little joy?</p>
+<p>The Rose Light of Gaudete</p>
+<p>Midway through the winter dark,</p>
+<p>a softer candle glows,</p>
+<p>a quiet shift from purple shade</p>
+<p>to a warm and gentle rose.</p>
+<p>Not loud, not forced, not born of ease,</p>
+<p>but steady, deep, and true—</p>
+<p>a sudden spark of waking joy</p>
+<p>that meets us where we are.</p>
+<p>In crowded days and hurried plans,</p>
+<p>we chase what fades away,</p>
+<p>yet grace is moving quietly</p>
+<p>to meet us in the fray.</p>
+<p>So breathe, look up, let hope take root,</p>
+<p>and carry light to others too;</p>
+<p>the nearness of the coming dawn</p>
+<p>is making all things new.</p>
+<p>The next Latin Mass will take place</p>
+<p>this Sunday December 13 at 6pm, in</p>
+<p>the Blessed Sacrament Chapel Knock.</p>
+<p>World Youth Day 2027 – Seoul:</p>
+<p>Expressions of interest are invited</p>
+<p>from those aged 19–30 for World</p>
+<p>Youth Day in Seoul, 27 July–12</p>
+<p>August 2027 approx.</p>
+<p>Email your and parish to</p>
+<p><a href="mailto:dlohan@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">dlohan@clonfertgalway.ie</a>.</p>
+<p>Local Wildlife Photographic</p>
+<p>Exhibition along with a photographic</p>
+<p>book showcasing our local wildlife at</p>
+<p>St Fursa’s Community Centre on</p>
+<p>Saturday and Sunday 12/13th of</p>
+<p>December from 4pm - 9pm with Local</p>
+<p>Wildlife Photographer - Shay Doran.</p>
 <p>PARISH CHRISTMAS CARDS: Christmas cards will be available at all</p>
 <p>weekend masses in Shrule Church, Glencorrib Church and Shrule Post Office</p>
 <p>in the coming weeks. All proceeds will go towards the renovations of our</p>
 <p>churches. Thank you for your continued support.</p>
-<hr>
-<p class="page-label">Page 15</p>
-<p>The Feast of the Immaculate Conception:</p>
-<p>Tuesday 8th December is the Feast of the Immaculate Conception</p>
-<p>and celebrates that Mary was free from original sin from the</p>
-<p>moment she was conceived. God chose her and prepared her to be</p>
-<p>the mother of Jesus. Her purity shows God’s mercy and plan for</p>
-<p>salvation. This feast reminds us that God’s grace can make us new</p>
-<p>and ready to follow His will.</p>
-<p>Mary’s example teaches us to sayyes to God with faith and trust.</p>
-<p>Her humility, obedience, and faith guide us in our own lives. She is the new Eve whose yes</p>
-<p>brought hope to the world. On this day, we honor Mary and thank God for choosing her to</p>
-<p>bring Jesus into the world.</p>
-<p>Youth 2000 Christmas Retreat</p>
-<p>11th-13th December 2026</p>
-<p>Calling all young people aged 16–35! Join</p>
-<p>us at the Youth 2000 Christmas Retreat in</p>
-<p>Newbridge College, Co. Kildare. This is a</p>
-<p>donation-only event, with free buses</p>
-<p>available across the country and all meals</p>
-<p>included. Expect inspiring talks and</p>
-<p>workshops, Mass, music, prayer, and</p>
-<p>plenty of opportunities to chill out and</p>
-<p>meet other young Catholics. Whether you</p>
-<p>are new to the faith or looking to be</p>
-<p>refreshed, all are welcome. To register or</p>
-<p>find out more, visit youth2000.ie or follow</p>
-<p>@Youth2000Ireland.</p>
-<p>The next Latin Mass will take place on</p>
-<p>Sunday December 13 at 6pm, in the</p>
-<p>Blessed Sacrament Chapel Knock.</p>
-<p>Epilepsy Ireland Annual</p>
-<p>Church Gate collection is this</p>
-<p>weekend 5th &amp; 6th December.</p>
-<p>World Youth Day 2027 – Seoul:</p>
-<p>Expressions of interest are invited from</p>
-<p>those aged 19–30 for World Youth Day in</p>
-<p>Seoul, 27 July–12 August 2027 approx.</p>
-<p>Email your and parish to</p>
-<p><a href="mailto:dlohan@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">dlohan@clonfertgalway.ie</a>.</p>
-<p>Dementia Memory Cafe continues the</p>
-<p>2nd Thursday of every month, Parish</p>
-<p>Centre, Ballinrobe from 11.00am to</p>
-<p>12.30pm. The next one is on Thursday</p>
-<p>the 10th of December. All welcome and</p>
-<p>refreshments supplied. Contact Marie on</p>
-<p><a href="tel:+353871708706" style="color:#1d4ed8;font-weight:600;">087 170 8706</a> for further details.</p>
-<p>Weekly Card Game Continues Wednesday,</p>
-<p>9th December at 8:30pm in</p>
-<p>Glencorrib Community Centre. Lots</p>
-<p>of prizes and tea and goodies at</p>
-<p>the interval. All Welcome!</p>
-<p>Don’t Forget - Our Christmas Card</p>
-<p>Game takes place on</p>
-<p>Wednesday, 16th December</p>
-<p>at 8.30pm. All are welcome!</p>
+<p>Christmas Card Game:</p>
+<p>Wednesday, 16th December at</p>
+<p>8:30pm in Glencorrib Community</p>
+<p>Centre. Lots of prizes and tea and</p>
+<p>goodies at the interval. All Welcome!</p>
 <p>Family Carers Ireland:</p>
-<p>Are you caring for a loved one</p>
-<p>at home with additional needs?</p>
-<p>A spouse, partner, child, close</p>
-<p>relative, or neighbour? Then you are a family</p>
-<p>carer! Become a member of Family Carers</p>
-<p>Ireland, the national charity supporting</p>
-<p>Ireland’s 624,000+ family carers nationwide.</p>
-<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can</p>
-<p>support you or visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a>.</p>
+<p>Are you caring for a loved one at</p>
+<p>home with additional needs? A</p>
+<p>spouse, partner, child, close relative,</p>
+<p>or neighbour? Then you are a family carer! Become a</p>
+<p>member of Family Carers Ireland, the national charity</p>
+<p>supporting Ireland’s 624,000+ family carers</p>
+<p>nationwide.</p>
+<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can support</p>
+<p>you or visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a>.</p>
 <hr>
-<p class="page-label">Page 16</p>
+<p class="page-label">Page 20</p>
+<p>Shrule Community Partnership- A Night Of Musical Magic!</p>
+<p>What a fantastic night of musical talent in St. Joseph&#x27;s Church,</p>
+<p>Shrule last Friday evening in aid of Shrule Community</p>
+<p>Partnership&#x27;s Astro and Sensory Garden Fundraiser! Artists from</p>
+<p>our local community and neighbouring parishes came out to delight a packed venue. There</p>
+<p>was a great variety of performances and it was a very successful night.</p>
+<p>A huge thank you to all the performers who came to play, sing and support our cause. We</p>
+<p>also extend our heartfelt thanks to the sponsors of the project and to the sponsors of our</p>
+<p>raffle on the night. We are grateful to all who sold and bought tickets for the event and to</p>
+<p>those who supported in any way.</p>
+<p>We&#x27;re delighted to share that work has started and is now underway on the project with</p>
+<p>our contractor, Karol Curran, Plant Hire Limited. It&#x27;s great to see it get underway with the</p>
+<p>help and support of our community and we will keep you updated as the work progresses.</p>
+<p>A recording of the event is available at the following link.</p>
+<p>Walk the Camino de Santiago – The English Way</p>
+<p>Take on the final 110km of the Camino de Santiago – The English Way – on a memorable</p>
+<p>six-day pilgrimage while raising vital funds for cancer research with Breakthrough Cancer</p>
+<p>Research.</p>
+<p>From 19th–27th April, begin your journey in Ferrol, Spain, following the historic pilgrim</p>
+<p>route through beautiful estuaries, peaceful woodlands and rolling green hills.</p>
+<p>To find out more or register your interest, email <a href="mailto:edel@breakcancer.ie" target="_blank" rel="noopener noreferrer">edel@breakcancer.ie</a> or call <a href="tel:+353214226655" style="color:#1d4ed8;font-weight:600;">021 422 6655</a>.</p>
+<p>Kilmaine Community Centre Christmas Market</p>
+<p>Join us for a festive day out at the Kilmaine Community Centre on Sunday, 13th</p>
+<p>December, from 11:00am to 4:00pm</p>
+<p>Browse over 40 tables packed with unique local crafts, giftware, homemade goods, artisan</p>
+<p>soaps, delicious cakes, and sweet treats.</p>
+<p>Visit Santa! Santa will be waiting in our magical Christmas Room to</p>
+<p>meet all the boys and girls (€10 per family).</p>
+<p>Entry to the Christmas Market is completely FREE!</p>
+<p>CHRISTMAS MASS TIMES</p>
+<p>All are warmly welcome to join us as we</p>
+<p>celebrate the birth of Christ.</p>
+<p>Christmas Eve — 24th December</p>
+<p>Glencorrib</p>
+<p>Children’s Mass: 4.30pm</p>
+<p>Vigil Mass: 8.00pm</p>
+<p>Shrule</p>
+<p>Children’s Mass: 6.30pm</p>
+<p>Vigil Mass: 10.00pm</p>
+<p>Christmas Day — 25th December</p>
+<p>Glencorrib: 9.30am</p>
+<p>Shrule: 11.00am</p>
+<p>Weekend Masses (as usual)</p>
+<p>Saturday 26th December</p>
+<p>Glencorrib: 6.30pm Shrule: 8.00pm</p>
+<p>Sunday 27th December</p>
+<p>Glencorrib: 9.30am Shrule: 11.00am</p>
+<hr>
+<p class="page-label">Page 21</p>
 <p>PLEASE REMEMBER WITH A PRAYER THOSE WHO DIED ON THIS WEEK IN FORMER YEARS</p>
 <p>Surname</p>
 <p>Christian</p>
@@ -1298,161 +1302,6 @@
 <p>Date Died</p>
 <p>Age</p>
 <p>Cemetery</p>
-<p>Toher</p>
-<p>Denis</p>
-<p>Old Ballynalty</p>
-<p>05/12/1918</p>
-<p>22</p>
-<p>Moyne</p>
-<p>Harte</p>
-<p>William</p>
-<p>Rosdaff</p>
-<p>05/12/1936</p>
-<p>76</p>
-<p>Moyne</p>
-<p>Murphy</p>
-<p>Michael</p>
-<p>Ballynalty</p>
-<p>05/12/1938</p>
-<p>37</p>
-<p>Cross</p>
-<p>Morris</p>
-<p>Patrick</p>
-<p>Brodella</p>
-<p>05/12/1981</p>
-<p>84</p>
-<p>Shrule</p>
-<p>O&#x27;Halloran</p>
-<p>Canon Colman</p>
-<p>Shrule</p>
-<p>05/12/1992</p>
-<p>78</p>
-<p>Galway</p>
-<p>Concannon</p>
-<p>Joseph</p>
-<p>Deerpark / Gortbrack</p>
-<p>05/12/2021</p>
-<p>62</p>
-<p>Killursa</p>
-<p>McGath</p>
-<p>Nina</p>
-<p>Lakefield</p>
-<p>06/12/1898</p>
-<p>Shrule</p>
-<p>Moughan</p>
-<p>Catherine</p>
-<p>Tubberkeerane</p>
-<p>07/12/1916</p>
-<p>76</p>
-<p>Shrule</p>
-<p>Greally</p>
-<p>Thomas</p>
-<p>Cloonbanane</p>
-<p>07/12/1950</p>
-<p>77</p>
-<p>Shrule</p>
-<p>Raftery</p>
-<p>Mary Carina</p>
-<p>Shrule</p>
-<p>07/12/1985</p>
-<p>78</p>
-<p>Shrule</p>
-<p>Naughton</p>
-<p>Paddy</p>
-<p>Mocollogan</p>
-<p>07/12/1994</p>
-<p>73</p>
-<p>Shrule</p>
-<p>Newell</p>
-<p>Catherine</p>
-<p>Mount Henry</p>
-<p>08/12/1918</p>
-<p>16</p>
-<p>Killursa</p>
-<p>O&#x27;Brien</p>
-<p>Michael</p>
-<p>Cahernabruck</p>
-<p>08/12/1923</p>
-<p>75</p>
-<p>Shrule</p>
-<p>Gavin</p>
-<p>Timothy</p>
-<p>Longhill</p>
-<p>08/12/1981</p>
-<p>81</p>
-<p>Shrule</p>
-<p>Golding</p>
-<p>Helen</p>
-<p>Shrule</p>
-<p>09/12/1923</p>
-<p>87</p>
-<p>Shrule</p>
-<p>Lydon</p>
-<p>Nora</p>
-<p>Dalgan Park</p>
-<p>09/12/1951</p>
-<p>72</p>
-<p>Shrule</p>
-<p>O&#x27;Neill</p>
-<p>Patrick</p>
-<p>Dalgan Park</p>
-<p>09/12/1963</p>
-<p>76</p>
-<p>Shrule</p>
-<p>Ryan</p>
-<p>Ellen</p>
-<p>Dalgan</p>
-<p>09/12/1987</p>
-<p>92</p>
-<p>Shrule</p>
-<p>Robinson</p>
-<p>Kathleen</p>
-<p>Ramolin</p>
-<p>09/12/2020</p>
-<p>94</p>
-<p>Shrule</p>
-<p>Moughan</p>
-<p>David</p>
-<p>Cahernabruck</p>
-<p>10/12/1927</p>
-<p>80</p>
-<p>Shrule</p>
-<p>Dooley</p>
-<p>Michael</p>
-<p>Cullagh</p>
-<p>10/12/1939</p>
-<p>64</p>
-<p>Donaghpatrick</p>
-<p>Nalty</p>
-<p>Martin</p>
-<p>Carraun</p>
-<p>10/12/1971</p>
-<p>80</p>
-<p>Shrule</p>
-<p>Holleran</p>
-<p>Ronan</p>
-<p>Joyce Park</p>
-<p>10/12/2006</p>
-<p>18</p>
-<p>Shrule</p>
-<p>Nolan</p>
-<p>Matthew</p>
-<p>Cloonbanane</p>
-<p>11/12/1933</p>
-<p>65</p>
-<p>Shrule</p>
-<p>Molloy</p>
-<p>Catherine</p>
-<p>Ballisnahina</p>
-<p>11/12/1943</p>
-<p>9</p>
-<p>Shrule</p>
-<p>O&#x27;Neill</p>
-<p>Carmel Teresa</p>
-<p>Dalgan</p>
-<p>11/12/1980</p>
-<p>20</p>
-<p>Shrule</p>
 <p>Carroll</p>
 <p>Pat</p>
 <p>Longhill</p>
@@ -1498,67 +1347,236 @@
 <p>13/12/2011</p>
 <p>66</p>
 <p>Shrule</p>
-<p>PLEASE REMEMBER WITH A PRAYER THE RECENTLY DECEASED</p>
-<p>Ann McCarthy (nee Ryan)</p>
-<p>Boston / Dalgan, Shrule</p>
-<p>Sister to Eddie Ryan, Dalgan</p>
-<p>Ann passed away on 28th</p>
-<p>November 2026. RIP.</p>
-<p>Bridget Ward (née McDonagh)</p>
-<p>Headford, Galway</p>
-<p>Funeral Mass for Bridget takes</p>
-<p>place in Headford Church, this</p>
-<p>Sunday, 6th December 2026. RIP.</p>
-<p>All-Night Vigil at Knock Basilica</p>
-<p>The annual All-Night Vigil for the Feast of the Immaculate Conception takes</p>
-<p>place in Knock Basilica on Monday night, 7th December, continuing</p>
-<p>into Tuesday morning.</p>
-<p>Confessions will be available from 10pm to midnight in the Chapel of Reconciliation. The</p>
-<p>programme includes the Rosary at midnight; guest speaker Brian McKee, Director of</p>
-<p>Drumalis Retreat and Conference Centre, at 12.45am; Stations of the Cross at 1.30am, led</p>
-<p>by students from Mount Saint Michael and St. Colman’s College, Claremorris; Holy Hour</p>
-<p>from 2.30am to 3.30am; and Mass at 4am.</p>
-<p>St. John’s Centre will serve light refreshments from 8pm to 3am. The Mass Enrolment</p>
-<p>Office will open from 8pm to 11.45pm, and Knock Bookshop will remain open until</p>
-<p>midnight.</p>
-<hr>
-<p class="page-label">Page 17</p>
-<p>Shrule Weekend Masses Review: Dear parishioners, over the last number of years there</p>
-<p>has been a noticeable decline in Mass attendance. Based on parish records, over the last</p>
-<p>10 years the decline has been about 30 people/households on average per year, totaling</p>
-<p>300 people/households. In review of this number, it would be necessary to take account of</p>
-<p>parish deaths, people moving, growing elderly population, impact of COVID and people no</p>
-<p>longer attending. However, in the last number of weeks, there has been a noticeable</p>
-<p>decline at weekend Masses in Shrule. The pastoral council would like to establish if this</p>
-<p>is something temporary due to people being away, flus etc or more permanent, and</p>
-<p>would like to hear from you. If it is temporary, then it can be expected that the</p>
-<p>attendance would recover but if something more permanent, then it will be</p>
-<p>necessary to review the current schedule. For example, a single Mass would create a</p>
-<p>fuller assembly that would be a more positive and prayerful experience, as well as reducing</p>
-<p>costs such as heating and lighting on a smaller congregation. The pastoral council are</p>
-<p>looking for YOUR feedback, so we may be better equipped to make a decision. Please</p>
-<p>email us at <a href="mailto:shruleglencorribpastoral@gmail.com" target="_blank" rel="noopener noreferrer">shruleglencorribpastoral@gmail.com</a> or use the suggestion box provided in</p>
-<p>the church. Closing date for submissions is December 20th, 2026.</p>
-<p>Thank you, Parish Pastoral Council.</p>
+<p>Flood</p>
+<p>Brigid</p>
+<p>New Ballynalty</p>
+<p>14/12/1917</p>
+<p>83</p>
+<p>Cross</p>
+<p>Carroll</p>
+<p>John</p>
+<p>Cruchfadha</p>
+<p>14/12/1923</p>
+<p>84</p>
+<p>Shrule</p>
+<p>Naughton</p>
+<p>Martin</p>
+<p>Rostaff</p>
+<p>14/12/1976</p>
+<p>74</p>
+<p>Moyne</p>
+<p>Joyce</p>
+<p>Martin</p>
+<p>Ballisnahina</p>
+<p>14/12/1992</p>
+<p>71</p>
+<p>Shrule</p>
+<p>McCamley</p>
+<p>Evelyn</p>
+<p>London/Kille</p>
+<p>14/12/2010</p>
+<p>64</p>
+<p>Crossboyne</p>
+<p>Bailey</p>
+<p>Stephen</p>
+<p>14/12/2024</p>
+<p>Shrule</p>
+<p>Murphy</p>
+<p>Julia</p>
+<p>Shrule</p>
+<p>15/12/1924</p>
+<p>38</p>
+<p>Shrule</p>
+<p>Hyland</p>
+<p>Anthony</p>
+<p>Brodella</p>
+<p>15/12/1989</p>
+<p>80</p>
+<p>Shrule</p>
+<p>Garvey</p>
+<p>Augustine</p>
+<p>Shrule</p>
+<p>16/12/1949</p>
+<p>27</p>
+<p>Shrule</p>
+<p>McGath</p>
+<p>Richard</p>
+<p>Lakefield</p>
+<p>16/12/1983</p>
+<p>72</p>
+<p>Donaghpatrick</p>
+<p>Martyn</p>
+<p>John</p>
+<p>Ballisnahina</p>
+<p>16/12/1999</p>
+<p>78</p>
+<p>Moyne</p>
+<p>Kelleghan</p>
+<p>Maisie</p>
+<p>Carramore</p>
+<p>16/12/2022</p>
+<p>65</p>
+<p>Shrule</p>
+<p>McHugh</p>
+<p>Thomas</p>
+<p>Cahernabruck</p>
+<p>17/12/1927</p>
+<p>44</p>
+<p>Shrule</p>
+<p>Martyn</p>
+<p>Julia</p>
+<p>Ballynalty</p>
+<p>17/12/1969</p>
+<p>80</p>
+<p>Moyne</p>
+<p>Murphy</p>
+<p>Mary</p>
+<p>Cahernabruck</p>
+<p>17/12/1977</p>
+<p>85</p>
+<p>Shrule</p>
+<p>Lawless</p>
+<p>Katie</p>
+<p>Gortlagga</p>
+<p>18/12/1907</p>
+<p>34</p>
+<p>shrule</p>
+<p>Mongan</p>
+<p>Catherine</p>
+<p>Boherbee</p>
+<p>18/12/1920</p>
+<p>71</p>
+<p>Shrule</p>
+<p>Nolan</p>
+<p>Martin</p>
+<p>Cloonbanane</p>
+<p>18/12/1930</p>
+<p>30</p>
+<p>Shrule</p>
+<p>Murphy</p>
+<p>Mrs.</p>
+<p>Brodella</p>
+<p>18/12/1943</p>
+<p>82</p>
+<p>Shrule</p>
+<p>Duddy</p>
+<p>Thomas</p>
+<p>Shrule</p>
+<p>18/12/1944</p>
+<p>65</p>
+<p>Kilconly</p>
+<p>Sweeney</p>
+<p>Mary</p>
+<p>Brodella</p>
+<p>18/12/1950</p>
+<p>84</p>
+<p>Shrule</p>
+<p>Keady</p>
+<p>Michael</p>
+<p>Boula</p>
+<p>18/12/1968</p>
+<p>75</p>
+<p>Killursa</p>
+<p>Corbett</p>
+<p>Annie</p>
+<p>Anlacca</p>
+<p>18/12/1978</p>
+<p>72</p>
+<p>Shrule</p>
+<p>Keville</p>
+<p>James</p>
+<p>Moyne</p>
+<p>18/12/1979</p>
+<p>62</p>
+<p>Shrule</p>
+<p>Carey</p>
+<p>Marie</p>
+<p>Ballycurrin</p>
+<p>18/12/1991</p>
+<p>78</p>
+<p>Killursa</p>
+<p>Toher</p>
+<p>Jim</p>
+<p>Glencorrib</p>
+<p>18/12/1993</p>
+<p>65</p>
+<p>Killursa</p>
+<p>Hennelly</p>
+<p>Mary</p>
+<p>Glencorrib</p>
+<p>19/12/1950</p>
+<p>26</p>
+<p>Killursa</p>
+<p>Carey</p>
+<p>Thomas</p>
+<p>Ballycurrin</p>
+<p>19/12/1970</p>
+<p>74</p>
+<p>Killursa</p>
+<p>Moughan</p>
+<p>David</p>
+<p>Cahernabruck</p>
+<p>19/12/2003</p>
+<p>79</p>
+<p>Shrule</p>
+<p>Hennelly</p>
+<p>Martha</p>
+<p>Toorard</p>
+<p>19/12/2020</p>
+<p>75</p>
+<p>Moyne</p>
+<p>Mellet</p>
+<p>Patrick</p>
+<p>Cloonbanane</p>
+<p>20/12/1916</p>
+<p>85</p>
+<p>Shrule</p>
+<p>Davin</p>
+<p>James</p>
+<p>Brackloon</p>
+<p>20/12/1943</p>
+<p>93</p>
+<p>Shrule</p>
+<p>Garvey</p>
+<p>John</p>
+<p>Gortbrack</p>
+<p>20/12/1975</p>
+<p>66</p>
+<p>Killursa</p>
+<p>Dooley</p>
+<p>Maimie</p>
+<p>Ramolin</p>
+<p>20/12/1995</p>
+<p>86</p>
+<p>Shrule</p>
+<p>Carr</p>
+<p>Kathleen</p>
+<p>Ballisnahina</p>
+<p>20/12/2025</p>
+<p>88</p>
+<p>Shrule</p>
+<p>PLEASE REMEMBER WITH A PRAYER</p>
+<p>THE RECENTLY DECEASED</p>
 <p>Bereavement Support Group</p>
-<p>A Bereavement Support Group meets at the Family Centre, Knock Shrine each Wednesday</p>
-<p>morning at 11am. Trained facilitators conduct the meetings, which provide guidance and</p>
-<p>support to all who find loss difficult. All are welcome. Further information from Monica</p>
+<p>A Bereavement Support Group meets</p>
+<p>at the Family Centre, Knock Shrine</p>
+<p>each Wednesday morning at 11am.</p>
+<p>Trained facilitators conduct the</p>
+<p>meetings, which provide guidance and</p>
+<p>support to all who find loss difficult. All</p>
+<p>are welcome.</p>
+<p>Further information from Monica</p>
 <p>Morley on <a href="tel:+353949375320" style="color:#1d4ed8;font-weight:600;">094-9375320</a>.</p>
-<p>Join the Local Fossil Search: Could local fossils reveal whether our area</p>
-<p>was once near the Equator? Look out for possible fossils in rocks and walls</p>
-<p>around Shrule, Glencorrib, Kilroe and Headford.</p>
-<p>Email a photo and the townland name to <a href="mailto:sgkhfossilproject@gmail.com" target="_blank" rel="noopener noreferrer">sgkhfossilproject@gmail.com</a>.</p>
-<p>An Environment Group project celebrating our region’s inclusion in the</p>
-<p>UNESCO Joyce Country and Western Lakes Geopark.</p>
-<p>Family Carers Ireland:</p>
-<p>Are you caring for a loved one at home with additional needs? A spouse,</p>
-<p>partner, child, close relative, or neighbour?</p>
-<p>Then you are a family carer! Become a member of Family Carers Ireland,</p>
-<p>the national charity supporting Ireland’s 624,000+ family carers nationwide.</p>
-<p>Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can support you or visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a>.</p>
+<p>Kathleen McGUINNESS (née Flood)</p>
+<p>Ardaghy, Omeath, Louth /</p>
+<p>Glencorrib, Mayo</p>
+<p>Funeral Mass for Kathleen takes</p>
+<p>place in St. Laurence&#x27;s Church,</p>
+<p>Omeath, this Saturday, 11th</p>
+<p>December 2026. RIP.</p>
+<p>Shrule Sunday Adoration continues during Advent 3pm to 4pm</p>
 <hr>
-<p class="page-label">Page 18</p>
+<p class="page-label">Page 22</p>
 <p>WAS THIS AREA LOCATED, MILLIONS OF YEARS AGO, CLOSE TO THE EQUATOR?</p>
 <p>Fossils found in this area may unlock the answer to this question. However, we need your help to find more fossils!</p>
 <p>Please join us in the fossil search of the Townlands of Shrule, Glencorrib, Kilroe and Headford.</p>
@@ -1566,32 +1584,36 @@
 <p>Send us a photo of your fossil find and the townland where it is located, to email <a href="mailto:sgkhfossilproject@gmail.com" target="_blank" rel="noopener noreferrer">sgkhfossilproject@gmail.com</a></p>
 <p>An Environment Group project.</p>
 <p>In celebration of our region&#x27;s inclusion in the UNESCO Joyce Country and Western Lakes Geopark.</p>
-<h3 class="b-head">Carols by Candlelight</h3>
-<p>Glencorrib Church</p>
-<h4 class="b-sub">Sunday, 13th December 7.00 pm</h4>
-<p>Donations in aid of our Senior Citizens Christmas Party</p>
-<p>All welcome for a festive evening of music, song &amp; cheer</p>
-<h3 class="b-head">SHRULE Community Partnership FUNDRAISING RAFFLE</h3>
-<p>- 1st Prize: €1000</p>
-<p>- 2nd Prize: €300</p>
-<p>- 3rd Prize: €200</p>
-<p>Tickets: 1 Ticket for €5 OR 3 Tickets for €10</p>
-<p>- DRAW TAKES PLACE IN CRADDOCK&#x27;S SHRULE</p>
-<p>- 24TH DECEMBER 2026 8PM</p>
+<p>SHRULE Community Partnership FUNDRAISING RAFFLE</p>
+<p>1st Prize €1000</p>
+<p>2nd Prize €300</p>
+<p>3rd Prize €200</p>
+<p>TICKETS 1 TICKET FOR €5 OR 3 TICKETS FOR €10</p>
+<p>DRAW TAKES PLACE IN CRADDOCK&#x27;S SHRULE</p>
+<p>24TH DECEMBER 2026 8PM</p>
 <h4 class="b-sub">FUNDS RAISED WILL GO TOWARDS</h4>
-<p>- SENSORY GARDEN: A calm, inclusive space for exploration, learning and wellbeing.</p>
-<p>- ASTRO PITCH: A safe, all-weather sports facility for our school and community.</p>
-<p>CAR PARK ADJACENT TO SHRULE NS: Improving safety, accessibility and ease for pupils, parents and visitors.</p>
+<p>SENSORY GARDEN</p>
+<p>- A CALM, INCLUSIVE SPACE FOR EXPLORATION, LEARNING AND WELLBEING</p>
+<p>ASTRO PITCH</p>
+<p>- A SAFE, ALL-WEATHER SPORTS FACILITY FOR OUR SCHOOL AND COMMUNITY</p>
+<p>CAR PARK ADJACENT TO SHRULE NS</p>
+<p>- IMPROVING SAFETY, ACCESSIBILITY AND EASE FOR PUPILS, PARENTS AND VISITORS</p>
 <p>SCAN TO BUY TICKETS ONLINE</p>
 <p>OR BUY LOCALLY AT:</p>
-<p>- Shrule Post Office</p>
-<p>- Headlines Hair Salon</p>
-<p>- Hair by Kevin</p>
-<p>- Mullin&#x27;s Londis Supermarket</p>
-<p>GARDA PERMIT OBTAINED Permit No. CS DO_L26_0016</p>
+<p>Shrule Post Office</p>
+<p>Headlines Hair Salon</p>
+<p>Hair by Kevin</p>
+<p>Mullin&#x27;s Londis Supermarket</p>
+<p>GARDA PERMIT OBTAINED</p>
+<p>Permit No. CS DO_L26_0016</p>
 <p>THANK YOU FOR SUPPORTING OUR COMMUNITY</p>
 <p>FOLLOW US</p>
-<h3 class="b-head">Family Carers Ireland</h3>
+<p>PCH presents Carols by Candlelight</p>
+<p>Monday, 21st December</p>
+<p>St. Mary&#x27;s Church, Headford</p>
+<p>7:30PM</p>
+<p>Donations to Solas Family Resource Centre</p>
+<p>Family Carers Ireland</p>
 <p>No one should have to care alone</p>
 <p>Are you caring for a loved one at home?</p>
 <p>Caring for a loved one can be rewarding, but it can also be difficult, frightening and isolating. It shouldn&#x27;t be.</p>
@@ -1600,12 +1622,12 @@
 <h4 class="b-sub">Membership Discounts</h4>
 <p>Membership gives family carers over 100 discounts: free venue entry, fuel discounts, Three mobile and broadband deals and much more. €20 a year, and free for young carers.</p>
 <p>Apply online at familycarers.ie or call <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a>.</p>
-<p>- Local centre support</p>
-<p>- Freephone national careline</p>
-<p>- Rights and entitlements guidance</p>
-<p>- One to one advocacy</p>
-<p>- Learning and training</p>
-<p>- Crisis support and counselling</p>
+<p>Local centre support</p>
+<p>Freephone national careline</p>
+<p>Rights and entitlements guidance</p>
+<p>One to one advocacy</p>
+<p>Learning and training</p>
+<p>Crisis support and counselling</p>
 <p>Family carer support groups are also organised locally across all our centres nationwide.</p>
 <p>Freephone Careline 1800 24 07 24</p>
 <hr></div>
@@ -1615,7 +1637,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other GALWAY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="an spidéal"><a class="parish-link" href="anspideal.html" target="_blank" rel="noopener noreferrer">An Spidéal</a></li><li class="parish-item" data-name="bearna / na forbacha"><a class="parish-link" href="bearna.html" target="_blank" rel="noopener noreferrer">Bearna / na Forbacha</a></li><li class="parish-item" data-name="castlegar / coolough"><a class="parish-link" href="castlegar.html" target="_blank" rel="noopener noreferrer">Castlegar / Coolough</a></li><li class="parish-item" data-name="claregalway"><a class="parish-link" href="claregalway.html" target="_blank" rel="noopener noreferrer">Claregalway</a></li><li class="parish-item" data-name="galway cathedral"><a class="parish-link" href="galwaycathedral.html" target="_blank" rel="noopener noreferrer">Galway Cathedral</a></li><li class="parish-item" data-name="kinvara"><a class="parish-link" href="kinvara.html" target="_blank" rel="noopener noreferrer">Kinvara</a></li><li class="parish-item" data-name="knocknacarra"><a class="parish-link" href="knocknacarra.html" target="_blank" rel="noopener noreferrer">Knocknacarra</a></li><li class="parish-item" data-name="moycullen"><a class="parish-link" href="moycullen.html" target="_blank" rel="noopener noreferrer">Moycullen</a></li><li class="parish-item" data-name="st joseph"><a class="parish-link" href="stjosephgalway.html" target="_blank" rel="noopener noreferrer">St Joseph</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="an spidéal"><a class="parish-link" href="anspideal.html" target="_blank" rel="noopener noreferrer">An Spidéal</a></li><li class="parish-item" data-name="ballyvaughan / fanore"><a class="parish-link" href="ballyvaughan.html" target="_blank" rel="noopener noreferrer">Ballyvaughan / Fanore</a></li><li class="parish-item" data-name="bearna / na forbacha"><a class="parish-link" href="bearna.html" target="_blank" rel="noopener noreferrer">Bearna / na Forbacha</a></li><li class="parish-item" data-name="castlegar / coolough"><a class="parish-link" href="castlegar.html" target="_blank" rel="noopener noreferrer">Castlegar / Coolough</a></li><li class="parish-item" data-name="claregalway"><a class="parish-link" href="claregalway.html" target="_blank" rel="noopener noreferrer">Claregalway</a></li><li class="parish-item" data-name="galway cathedral"><a class="parish-link" href="galwaycathedral.html" target="_blank" rel="noopener noreferrer">Galway Cathedral</a></li><li class="parish-item" data-name="kinvara"><a class="parish-link" href="kinvara.html" target="_blank" rel="noopener noreferrer">Kinvara</a></li><li class="parish-item" data-name="knocknacarra"><a class="parish-link" href="knocknacarra.html" target="_blank" rel="noopener noreferrer">Knocknacarra</a></li><li class="parish-item" data-name="moycullen"><a class="parish-link" href="moycullen.html" target="_blank" rel="noopener noreferrer">Moycullen</a></li><li class="parish-item" data-name="salthill"><a class="parish-link" href="salthill.html" target="_blank" rel="noopener noreferrer">Salthill</a></li><li class="parish-item" data-name="st joseph"><a class="parish-link" href="stjosephgalway.html" target="_blank" rel="noopener noreferrer">St Joseph</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

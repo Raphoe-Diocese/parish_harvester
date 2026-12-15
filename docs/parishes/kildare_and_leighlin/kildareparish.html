@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -985,10 +997,9 @@
       <a class="back-link" href="../../dioceses/kildare_and_leighlin/index.html" target="_blank" rel="noopener noreferrer">← Back to Kildare and Leighlin newsletters</a>
       <p class="diocese-label">KILDARE AND LEIGHLIN</p>
       <h1>Kildare Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Kildare.</p>
       
-      <p class="meta">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">Bulletin for Kildare. Also in the Kildare and Leighlin Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="kildareparish.pdf" download="kildareparish.pdf">Download (PDF)</a>
     </header>
     
@@ -1046,7 +1057,7 @@
         <a class="ocr-open-text" href="kildareparish-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-kildare" data-parish-name="Kildare"><h2 class="ocr-parish-name">Kildare</h2></header>
-<p class="page-label">Page 43</p>
+<p class="page-label">Page 45</p>
 <p>Kildare (Nurney/Kildangan) | <a href="https://kildareparish.ie/" target="_blank" rel="noopener noreferrer">https://kildareparish.ie/</a></p>
 <h3 class="b-head">Sunday December 2026</h3>
 <p>Sunday of Advent</p>
@@ -1060,7 +1071,7 @@
 <p>Safeguarding Officers: Fiona Reid c/o Kildare Parish Office</p>
 <p>Bernadette Madigan c/o Nurney/ Kildangan Parish Office</p>
 <hr>
-<p class="page-label">Page 44</p>
+<p class="page-label">Page 46</p>
 <p>A Daily Prayer for Advent</p>
 <p>Loving God,</p>
 <p>on this Advent night we</p>
@@ -1078,7 +1089,7 @@
 <p>We ask this through Christ our Lord. Amen.</p>
 <p>Together we pray: Come, Lord Jesus.</p>
 <hr>
-<p class="page-label">Page 45</p>
+<p class="page-label">Page 47</p>
 <p>Prayer to St. Brigid</p>
 <p>You were a woman of peace,</p>
 <p>You brought harmony</p>
@@ -1100,7 +1111,7 @@
 <p>wholeness in mind</p>
 <p>body and spirit.</p>
 <hr>
-<p class="page-label">Page 46</p>
+<p class="page-label">Page 48</p>
 <p>Amen</p>
 <p>Anniversary Masses</p>
 <p>Saturday 5th – Sunday 13th December 2026</p>
@@ -1135,7 +1146,7 @@
 <hr>
 <p>THU 10 9.30am</p>
 <hr>
-<p class="page-label">Page 47</p>
+<p class="page-label">Page 49</p>
 <hr>
 <p>FRI 11 9.30am PAT FLAVIN, Melitta Tce. 7th Anniversary.</p>
 <hr>
@@ -1165,7 +1176,7 @@
 <p>Instead, it will be replaced by the Funeral Mass</p>
 <p>on that day.</p>
 <hr>
-<p class="page-label">Page 48</p>
+<p class="page-label">Page 50</p>
 <p>Weekend Mass Times</p>
 <p>Confessions available before mass from 10.30am</p>
 <p>Saturday: 11.00am</p>
@@ -1196,7 +1207,7 @@
 <p>The group formed are as follows: Marie Watson, Marcella Fullam,</p>
 <p>Alan O’Braoin, Mary Lennon and Ber Madigan</p>
 <hr>
-<p class="page-label">Page 49</p>
+<p class="page-label">Page 51</p>
 <p>House Visits</p>
 <p>Fr. Adrian visits the housebound and sick once a month.</p>
 <p>If you would like to be included in the visits,</p>
@@ -1228,7 +1239,7 @@
 <p>of Baptism, Communion and Confirmation</p>
 <p>Communication:</p>
 <hr>
-<p class="page-label">Page 50</p>
+<p class="page-label">Page 52</p>
 <p>Maintenance of Property:</p>
 <p>Care of the Environment:</p>
 <p>Would you like to reflect on what the call of the Gospel may be</p>
@@ -1254,7 +1265,7 @@
 <p>To book your week TEXT (only) Eilis at <a href="tel:+353863329876" style="color:#1d4ed8;font-weight:600;">086 3329876</a></p>
 <hr>
 <hr>
-<p class="page-label">Page 51</p>
+<p class="page-label">Page 53</p>
 <p>The 5 First Saturday Devotions in honour of Our Lady of Fatima,</p>
 <p>take place on 1st Saturday of every month in</p>
 <p>St. Brigid’s Prish Church, Kildare.</p>
@@ -1285,7 +1296,7 @@
 <p>support workers.</p>
 <hr>
 <hr>
-<p class="page-label">Page 52</p>
+<p class="page-label">Page 54</p>
 <p>SANTA arrives to turn on the lights</p>
 <p>in Kildare Town Square,</p>
 <p>Sunday 6th December at 5.30pm.</p>
@@ -1319,7 +1330,7 @@
 <p>Embodied Yoga with Laura,</p>
 <p>Aluna Yoga, Kildare Town,</p>
 <hr>
-<p class="page-label">Page 53</p>
+<p class="page-label">Page 55</p>
 <p>Thursday mornings 9.30am – 10.30am.</p>
 <p>Block bookings &amp; Drop-in classes available.</p>
 <p>Contact Laura <a href="tel:+353879430970" style="color:#1d4ed8;font-weight:600;">087 943 0970</a></p>
@@ -1360,7 +1371,7 @@
 <p>Line Dancing - come learn…laugh and have fun. Class each Tuesday evening in</p>
 <p>Aras Bhride, 6.45pm – 9.30pm. Beginners welcome.</p>
 <hr>
-<p class="page-label">Page 54</p>
+<p class="page-label">Page 56</p>
 <p>For more info Contact Mag on <a href="tel:+353876344736" style="color:#1d4ed8;font-weight:600;">087 6344736</a></p>
 <p>Kildare Country Market</p>
 <p>temporarily relocated to Aras Bhride, Parish Centre</p>
@@ -1396,7 +1407,7 @@
 <p>EVSESENQ?SETLVL=&amp;RNI=28768214</p>
 <p>Family Christmas Craft Workshop</p>
 <hr>
-<p class="page-label">Page 55</p>
+<p class="page-label">Page 57</p>
 <p>Saturday, 5th December, 2.30pm – 3.30pm</p>
 <p>Join Georgina Kemmy of Wild Kids Forest School and help celebrate ‘Library</p>
 <p>Ireland Week 2026’ with a special family workshop! - We will be making Christmas</p>
@@ -1429,7 +1440,7 @@
 <p>‘Family Time at your Library 2026’</p>
 <p>- Children’s Christmas Decorations Workshop!</p>
 <hr>
-<p class="page-label">Page 56</p>
+<p class="page-label">Page 58</p>
 <p>Saturday 12th December, 2.30pm – 4.00pm</p>
 <p>Join Sarah Higgins and help celebrate ‘Family Time at your Library 2026’! by</p>
 <p>creating some wool pom poms, garlands and paper snowflakes to bring home! Please</p>
@@ -1467,7 +1478,7 @@
 <p>Here - <a href="https://kildare.spydus.ie/cgi-bin/spydus.exe/ENQ/WPAC/EVSESENQ" target="_blank" rel="noopener noreferrer">https://kildare.spydus.ie/cgi-bin/spydus.exe/ENQ/WPAC/EVSESENQ</a>?</p>
 <p>SETLVL=&amp;RNI=28890172</p>
 <hr>
-<p class="page-label">Page 57</p>
+<p class="page-label">Page 59</p>
 <p>Library Talk – ‘Our European Connections to St. Brigid’</p>
 <p>Thursday, 3rd December,7.00pm</p>
 <p>Kildare Town Library welcomes Mario Corrigan to help us celebrate Ireland’s</p>
@@ -1506,7 +1517,7 @@
 <p>– Thursdays 6.30pm – Take some time-out for yourself to knit, sew, crochet, quilt</p>
 <p>– whatever your passion! Everyone welcome.</p>
 <hr>
-<p class="page-label">Page 58</p>
+<p class="page-label">Page 60</p>
 <p>Age Friendly Events</p>
 <p>25s for the over 55s!</p>
 <p>Tuesdays 8th &amp; 22nd December, 11.30am</p>
@@ -1542,7 +1553,7 @@
 <p>available to download <a href="https://www.scoilbhridelackagh.ie" target="_blank" rel="noopener noreferrer">www.scoilbhridelackagh.ie</a> or email the school office:</p>
 <p><a href="mailto:info@scoilbhridelackagh.ie" target="_blank" rel="noopener noreferrer">info@scoilbhridelackagh.ie</a>).</p>
 <hr>
-<p class="page-label">Page 59</p>
+<p class="page-label">Page 61</p>
 <p>We are a small rural co-educational school close to Monasterevin, Kildare and</p>
 <p>Rathangan. Afterschool available from 2pm-3pm. Monasterevin, W34VW50</p>
 <p>Cill Dara Wranglers</p>
@@ -1578,7 +1589,7 @@
 <p>Employ Ability Kildare will help you find and support you in Employment.</p>
 <p>For further information, contact Liam Walsh on <a href="tel:+353876145356" style="color:#1d4ed8;font-weight:600;">087 614 5356</a>.</p>
 <hr>
-<p class="page-label">Page 60</p>
+<p class="page-label">Page 62</p>
 <p>The Legion of Mary</p>
 <p>meet in the Kildare Parish Centre- Aras Bhride, Kildare Town each Monday night</p>
 <p>8pm. New Members welcome.</p>
@@ -1614,7 +1625,7 @@
 <p>Kildare Town First Responders</p>
 <p>Why not join Kildare Community First Responders!</p>
 <hr>
-<p class="page-label">Page 61</p>
+<p class="page-label">Page 63</p>
 <p>New and past members always welcome</p>
 <p>Do you live in Kildare Town?</p>
 <p>Do you have a few hours every month to volunteer in your community?</p>
@@ -1656,7 +1667,7 @@
 <p>We welcome donations of Bric-a-brac, homewares, etc for their shop, at Station</p>
 <p>Road, Kildare Town. The shop is open Monday – Saturday, 9am – 5pm.</p>
 <hr>
-<p class="page-label">Page 62</p>
+<p class="page-label">Page 64</p>
 <p>Ph <a href="tel:+353871394325" style="color:#1d4ed8;font-weight:600;">087 1394325</a>.</p>
 <p>Family Carers Ireland</p>
 <p>Are you caring for a loved one at home with additional needs? A spouse, partner,</p>
@@ -1693,7 +1704,7 @@
 <p>New members welcome. Contact Jimmy on <a href="tel:+353860655728" style="color:#1d4ed8;font-weight:600;">086 0655728</a></p>
 <p>Mortgage Arrears / Abhaile Scheme</p>
 <hr>
-<p class="page-label">Page 63</p>
+<p class="page-label">Page 65</p>
 <p>Is your mortgage in arrears? Are you worried about losing your home? If so, you</p>
 <p>may be entitled to FREE Financial advice. This is a state funded service. For more</p>
 <p>information contact Financial Solutions Ireland on <a href="tel:+353858674883" style="color:#1d4ed8;font-weight:600;">085 8674883</a> or <a href="https://www.fsireland.ie" target="_blank" rel="noopener noreferrer">www.fsireland.ie</a></p>
@@ -1734,7 +1745,7 @@
 <p>on <a href="tel:+353857872730" style="color:#1d4ed8;font-weight:600;">085-7872730</a> for a confidential and non-judgemental service.</p>
 <p>Little Way Cancer Support Centre</p>
 <hr>
-<p class="page-label">Page 64</p>
+<p class="page-label">Page 66</p>
 <p>in Clane, Co. Kildare is here to help anybody in our parish who is affected by</p>
 <p>cancer.</p>
 <p>Our services are free of charge for people affected by cancer (Patients and carers)</p>
@@ -1765,7 +1776,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KILDARE AND LEIGHLIN Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="ballon rathoe"><a class="parish-link" href="ballonrathoe.html" target="_blank" rel="noopener noreferrer">Ballon Rathoe</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonaslee"><a class="parish-link" href="clonaslee.html" target="_blank" rel="noopener noreferrer">Clonaslee</a></li><li class="parish-item" data-name="clonegal"><a class="parish-link" href="clonegal.html" target="_blank" rel="noopener noreferrer">Clonegal</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portarlington"><a class="parish-link" href="portarlington.html" target="_blank" rel="noopener noreferrer">Portarlington</a></li><li class="parish-item" data-name="portlaoise"><a class="parish-link" href="portlaoise.html" target="_blank" rel="noopener noreferrer">Portlaoise</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li><li class="parish-item" data-name="tullow"><a class="parish-link" href="tullow.html" target="_blank" rel="noopener noreferrer">Tullow</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonegal"><a class="parish-link" href="clonegal.html" target="_blank" rel="noopener noreferrer">Clonegal</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="edenderry"><a class="parish-link" href="edenderry.html" target="_blank" rel="noopener noreferrer">Edenderry</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portarlington"><a class="parish-link" href="portarlington.html" target="_blank" rel="noopener noreferrer">Portarlington</a></li><li class="parish-item" data-name="portlaoise"><a class="parish-link" href="portlaoise.html" target="_blank" rel="noopener noreferrer">Portlaoise</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li><li class="parish-item" data-name="tullow"><a class="parish-link" href="tullow.html" target="_blank" rel="noopener noreferrer">Tullow</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

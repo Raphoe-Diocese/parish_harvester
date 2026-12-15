@@ -77,4 +77,52 @@ function run({ uuid }) {
   const r = run({ uuid: null });
   assert.ok(r.honeypot);
 }
+
+// 4. Wording, dialog title and trigger placement (parish pages get a second button above the PDF box).
+function placement({ mega = false, missing = false, withWrap = true }) {
+  const events = [];
+  const mk = (id, cls) => ({
+    id, style: {}, dataset: {}, children: [], classList: cls,
+    after(n) { events.push(["after", id, n.textContent, !!n.dataset.ppFeedbackTop]); },
+    before(n) { events.push(["before", id, n.textContent, !!n.dataset.ppFeedbackTop]); },
+    querySelector(sel) { return sel === ".pdf-frame-wrap" && withWrap ? wrap : null; },
+  });
+  const wrap = mk("wrap");
+  const panel = mk("panel-pdf");
+  let titleNode = null;
+  const dialogEl = {
+    style: {}, append() {}, close() {}, showModal() {}, scrollTop: 0,
+    querySelector(sel) {
+      if (sel === "[data-title]") return (titleNode = { textContent: "" });
+      return { elements: new Proxy({}, { get: (t, n) => (t[n] ??= { add() {}, style: {} }) }),
+        querySelector: () => ({ style: {} }), querySelectorAll: () => [], append() {}, reset() {} };
+    },
+  };
+  const ctxData = { names: { a: "A" }, endpoint: "https://x/exec", ranges: {}, mega, missing };
+  const sb = {
+    document: {
+      createElement: t => (t === "dialog" ? dialogEl : { style: {}, dataset: {}, tag: t }),
+      getElementById: () => ({ dataset: { context: JSON.stringify(ctxData) } }),
+      querySelector: sel => (/panel-pdf/.test(sel) ? panel : null), body: { append() {}, style: {} },
+    },
+    Option: class {}, sessionStorage: { getItem() { return null; }, setItem() {} },
+    crypto: { randomUUID: () => "11111111-1111-4111-8111-111111111111" },
+    JSON, Object, Math, Array, Number, Error,
+  };
+  vm.runInNewContext(code, sb);
+  return { events, title: titleNode && titleNode.textContent };
+}
+{
+  const r = placement({});
+  assert.equal(r.title, "Report a problem with this newsletter");
+  assert.deepEqual(r.events, [["after", "panel-pdf", "Report a problem", false],
+                              ["before", "wrap", "Report a problem", true]]);
+  const noWrap = placement({ withWrap: false });
+  assert.deepEqual(noWrap.events[1], ["before", "panel-pdf", "Report a problem", true]);
+  const diocese = placement({ mega: true });
+  assert.deepEqual(diocese.events, [["after", "panel-pdf", "Report a problem", false]]);
+  const missing = placement({ missing: true });
+  assert.equal(missing.title, "Help us find this newsletter");
+  assert.ok(missing.events.every(e => e[2] === "Help us find this newsletter"));
+}
 console.log("reader feedback honeypot tests passed");

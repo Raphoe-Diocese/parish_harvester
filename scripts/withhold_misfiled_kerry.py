@@ -252,10 +252,39 @@ REVIEWED = (
              "762834521d03e6bc03b6b5c4b85f757c657d8fa320f552a7c8025c770b5075b2",
              lambda _: False, {"durrow": "https://www.durrow.ie/category/newsletter/"},
              kind="reviewed", issue="2026-12-13"),
+    # 14/12/2026 (Frank yes): the 18:14 midweek pickup replaced the correct 13/12 files with these.
+    # Ballyhale: a January 2025 issue. Thomastown: its St Patrick's Day issue (17/03/2026).
+    # Mooncoin: a parish accounts page. All three get the holding page, not an old-issue banner.
+    Incident("ossory", {"ballyhale": "Ballyhale"},
+             "b79f583d8bceaf86fec4e1244273b629153901134f6b766863fac2a7b20c8a33",
+             lambda _: False, {"ballyhale": "https://ballyhaleparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
+    Incident("ossory", {"thomastown": "Thomastown"},
+             "73125452b5c3a40a0debc8aa28bf080015115a58f967e12ab318dd510bbf9267",
+             lambda _: False, {"thomastown": "https://thomastownparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
+    Incident("ossory", {"mooncoin": "Mooncoin"},
+             "102fb50a6e0e34685234ad953c1a97cd788238a26f27b08e6b31ac7b3021bd15",
+             lambda _: False, {"mooncoin": "https://www.mooncoinparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
+    # 14/12/2026 (Frank yes): the 20:53 pickup on 14/12 replaced Sutton's file with the diocesan
+    # Child Safeguarding & Protection Service newsletter (December 2026), which is not Sutton's.
+    Incident("dublin", {"sutton": "Sutton"},
+             "ec38ca369ba94272c3c9bb4441c33eb188fb0598bd27c3d13a66e19b81ae3784",
+             lambda _: False, {"sutton": "https://www.stfintansparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
     Incident("derry", {"iskaheenparish": "Iskaheen"},
              "3c14fd07054e642bedb04e681a107597450573b1b69afd64d040339987810f69",
              lambda _: False, {"iskaheenparish": "https://www.iskaheenparish.com/bulletin.html"},
              kind="previous", issue="2026-12-13", printed=date(2026, 12, 6)),
+    # 15/12/2026 (Frank yes 14/12/2026): Killina's current file is a one-page Advent prayer picture whose
+    # only text is the parish stamp, not a newsletter. Held; its published Christmas times are kept (meath.json).
+    # Placed after the other "reviewed" rules and before the last "previous" one because
+    # tests/test_reviewed_public_copies.py takes REVIEWED[-1] to be a "previous" rule.
+    Incident("meath", {"killina": "Killina"},
+             "c336dd49d221518c32d01211d109ad284419a307c5a77ab227d3c353fd50c36c",
+             lambda _: False, {"killina": "https://rahanparish.ie/current-newsletter/"},
+             kind="reviewed", issue="2026-12-13"),
     Incident("down_and_connor", {"stmacnissirandalstown": "St MacNissi Randalstown"},
              "2900665f8e73bd3fd55d7f30e7daf37f964de3370278853d7cde7c19371c72f9",
              lambda _: False, {"stmacnissirandalstown": "https://www.stmacnissirandalstown.com/"},

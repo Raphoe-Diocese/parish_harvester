@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -1052,355 +1058,62 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-sutton" data-parish-name="Sutton"><h2 class="ocr-parish-name">Sutton</h2></header>
 <p class="page-label">Page 1</p>
-<p>Child Safeguarding &amp; Protection Service</p>
-<p>NEWSLETTER</p>
-<p>DECEMBER</p>
-<p>2026</p>
-<p>A Moment of Solidarity with</p>
-<p>Victims and Survivors of Abuse</p>
-<p>Child Safeguarding</p>
-<p>&amp; Protection Service</p>
-<p>TOWARDS PEACE, the spiritu-</p>
-<p>al support service for victims and</p>
-<p>survivors of abuse, recently organ-</p>
-<p>ised A Moment of Solidarity with</p>
-<p>Victims and Survivors of Abuse</p>
-<p>in the Church of the Irish Martyrs</p>
-<p>in Naas. It was attended by victims</p>
-<p>and survivors and those who wish</p>
-<p>to journey with them. It took place</p>
-<p>on September 5, on a bright sunny</p>
-<p>morning, and was attended by be-</p>
-<p>tween 80 and 100 people. People</p>
-<p>came from all around the country,</p>
-<p>and some came from the UK.</p>
-<p>The event commenced with a</p>
-<p>walk around the area surrounding</p>
-<p>the church. The participants were</p>
-<p>invited to accompany someone</p>
-<p>they had not met before, and to</p>
-<p>share with their companion their</p>
-<p>reasons for attending the event and</p>
-<p>what it meant for them to be there.</p>
-<p>During the ceremony in the</p>
-<p>church that followed the walk, six</p>
-<p>survivors of abuse perpetrated by</p>
-<p>priests and religious, or that took</p>
-<p>place in Church-run institutions,</p>
-<p>offered personal reÁections on</p>
-<p>their experiences. All of those who</p>
-<p>participated spoke their truth with</p>
-<p>courage and generosity. Those who</p>
-<p>heard their reÁections were pro-</p>
-<p>foundly moved by them. Some of</p>
-<p>those who participated made it clear</p>
-<p>in advance that they do not identify</p>
-<p>with the Church or consider them-</p>
-<p>selves a part of it. Nonetheless they</p>
-<p>agreed to participate in the hope</p>
-<p>that their experiences may help oth-</p>
-<p>ers on their journey towards peace.</p>
-<p>Each reÁection was followed by a</p>
-<p>moment of silence, then a piece of</p>
-<p>music or a song. It concluded with</p>
-<p>all of those present singing Bridge</p>
-<p>Over Troubled Waters together.</p>
-<p>The event concluded with the</p>
-<p>planting of a tree to commemo-</p>
-<p>rate the event in the grounds of</p>
-<p>the church. The tree was planted</p>
-<p>adjacent to another tree, planted 15</p>
-<p>years earlier, to mark a similar event,</p>
-<p>Church of</p>
-<p>the Irish</p>
-<p>Martyrs,</p>
-<p>Naas</p>
-<p>CONTINUED ON PAGE 2</p>
-<p>Sutton</p>
+<p>St. Fintan’s Church, Sutton</p>
+<p>Christmas 2026</p>
 <hr>
-<p class="page-label">Page 2</p>
-<p>Child Safeguarding &amp; Protection Service</p>
-<p class="page-label">Page 2</p>
-<p>‘Solidarity’ theme expressed wish to</p>
-<p>stand with those who were abused</p>
-<p>Commission on allegation handling</p>
-<p>a Walk of Solidarity with Victims</p>
-<p>and Survivors of Abuse, that was</p>
-<p>organised by Naas parishioners in</p>
-<p>2011. An important difference be-</p>
-<p>tween the two events was that in</p>
-<p>2011 an event was organised</p>
-<p>for victims and survi-</p>
-<p>vors and in 2026 the</p>
-<p>event was organised</p>
-<p>with victims and</p>
-<p>survivors. This re-</p>
-<p>flects the journey</p>
-<p>the</p>
-<p>Church</p>
-<p>has</p>
-<p>been on over the past</p>
-<p>15 years. We have come</p>
-<p>to a realisation that coming</p>
-<p>to terms with our painful past is</p>
-<p>something we have to do together.</p>
-<p>The Oversight Committee of</p>
-<p>Towards Peace, some of whose</p>
-<p>members are survivors of abuse,</p>
-<p>came up with the idea of the event.</p>
-<p>The Church of the Irish Martyrs</p>
-<p>was chosen as the venue by the</p>
-<p>committee for three reasons: it is</p>
-<p>a beautiful church; in it the people</p>
-<p>gather around the altar, as shown in</p>
-<p>the photograph on page 1, and be-</p>
-<p>cause of the warm welcome from</p>
-<p>the parish priest, Fr Liam Morgan,</p>
-<p>and the parish team. The parish did</p>
-<p>far more than simply provide a ven-</p>
-<p>Members of the team</p>
-<p>prepared the church</p>
-<p>the night before.</p>
-<p>Bernard</p>
-<p>Hen-</p>
-<p>nessy, the choir</p>
-<p>director, organ-</p>
-<p>ised the music,</p>
-<p>which was beau-</p>
-<p>tiful. John Waters,</p>
-<p>the sacristan, helped</p>
-<p>prepare the ground for the</p>
-<p>planting of the tree (and promised</p>
-<p>to look after The parish hospi-</p>
-<p>tality team served refreshments.</p>
-<p>Friends and family members</p>
-<p>helped out too, including members</p>
-<p>of the CSPS team, who were on</p>
-<p>hand to meet and greet those who</p>
-<p>attended.</p>
-<p>Towards Peace’s mission is to</p>
-<p>help people Ànd their own inner</p>
-<p>peace, which may (or may not) in-</p>
-<p>volve connecting or re-connecting</p>
-<p>with God, however God is under-</p>
-<p>stood or experienced, and with the</p>
-<p>Church. At the same time Towards</p>
-<p>Peace shares the synodal goal of</p>
-<p>‘widening the tent’ and creating a</p>
-<p>place of welcome for all of God’s</p>
-<p>children within the Church. To-</p>
-<p>wards Peace understands that this</p>
-<p>has to mean listening to the voices</p>
-<p>of those who have been ignored,</p>
-<p>marginalised and abused. Every</p>
-<p>voice counts. Every life matters. Ev-</p>
-<p>ery wrong done diminishes us all.</p>
-<p>The theme of the event was</p>
-<p>‘solidarity’. It expresses a wish to</p>
-<p>stand with those who were abused,</p>
-<p>to help to bear the burden of their</p>
-<p>pain, and to assist them on their</p>
-<p>journey towards peace. The par-</p>
-<p>ish of Naas expressed its solidarity</p>
-<p>with victims and survivors on Sep-</p>
-<p>tember 5 and all of us who attend-</p>
-<p>ed the event on that day are grateful</p>
-<p>for the welcome we received and</p>
-<p>the kindness we experienced.</p>
-<p>THE GOVERNMENT has established a Commis-</p>
-<p>sion of Investigation to examine how allegations of</p>
-<p>historical child sexual abuse in schools in Ireland were</p>
-<p>handled. The Commission is inviting survivors and</p>
-<p>others with relevant information to share their experi-</p>
-<p>ences through an initial participant survey.</p>
-<p>An independent and conÀdential support service</p>
-<p>is available through One in Four to assist anyone con-</p>
-<p>sidering taking part, One in Four can be contacted at</p>
-<p><a href="tel:+35316114654" style="color:#1d4ed8;font-weight:600;">016114654</a> or <a href="mailto:coi@oneinfour.ie" target="_blank" rel="noopener noreferrer">coi@oneinfour.ie</a>. We would encour-</p>
-<p>working in parishes, and other relevant set-</p>
-<p>tings, to share this information with any individuals or</p>
-<p>groups who may Ànd it helpful, so that survivors are</p>
-<p>aware of the survey and the supports available.</p>
-<p>Further information and access to the participant</p>
-<p>survey are available on the Commission’s website.</p>
-<p>CONTINUED FROM PAGE 1</p>
+<h3 class="b-head">CONFESSIONS</h3>
+<p>Monday 21st Dec. - Penitential Service 7.30pm</p>
+<p>Friday 18th Dec.</p>
+<p>- After the 10.00am Mass</p>
+<p>Saturday 19th Dec. - 10.30am to 12.00 noon</p>
 <hr>
-<p class="page-label">Page 3</p>
-<p>Child Safeguarding &amp; Protection Service</p>
-<p class="page-label">Page 3</p>
-<p>Communication highlighted by</p>
-<p>England &amp; Wales church report</p>
-<p>SURVIVORS’ Experience of the</p>
-<p>Catholic Church: A thematic review of</p>
-<p>safeguarding in England and Wales, a</p>
-<p>report by the Catholic Safeguard-</p>
-<p>ing Standards Agency of England</p>
-<p>and Wales, was published in July of</p>
-<p>this year. It reports on how church</p>
-<p>bodies in England and Wales en-</p>
-<p>gage with and support survivors</p>
-<p>of abuse in the Catholic Church.</p>
-<p>Practice, it found, was not consis-</p>
-<p>tent across church bodies. Policies</p>
-<p>and practices varied across differ-</p>
-<p>ent dioceses and religious orders,</p>
-<p>undermining any sense of a ‘One</p>
-<p>Church’ approach. Many survivors,</p>
-<p>for example, found it hard to access</p>
-<p>information about how their com-</p>
-<p>plaints were being dealt with.</p>
-<p>Unsurprisingly, communication</p>
-<p>is a key theme running through</p>
-<p>the report. The authors make the</p>
-<p>point that survivors do not experi-</p>
-<p>ence safeguarding through policies</p>
-<p>and procedures. They experience</p>
-<p>it through people, and they need</p>
-<p>people who can explain policies</p>
-<p>to them and keep them informed</p>
-<p>of what is happening. The experi-</p>
-<p>ence of the survivors was gener-</p>
-<p>ally better when they were dealing</p>
-<p>with someone with a survivor-</p>
-<p>focused role.</p>
-<p>Interestingly, survivors reported</p>
-<p>that the initial response to disclo-</p>
-<p>sures of abuse by those represent-</p>
-<p>ing the church was often positive</p>
-<p>and compassionate, but sometimes</p>
-<p>the communication was not sus-</p>
-<p>tained leading survivors to believe</p>
-<p>that they had been dropped. This</p>
-<p>may have something to do with</p>
-<p>the slow progress of cases through</p>
-<p>the civil and canonical processes.</p>
-<p>There may be little communication</p>
-<p>between the church’s representative</p>
-<p>and a survivor during this stage of</p>
-<p>the process because the church’s</p>
-<p>representative has nothing to re-</p>
-<p>port, no update or new develop-</p>
-<p>ment to share with the survivor.</p>
-<p>Lack of contact is, however, expe-</p>
-<p>rienced by the survivor as lack of</p>
-<p>interest or concern. An important</p>
-<p>learning point here is about the sig-</p>
-<p>niÀcance of continuing the contact</p>
-<p>with the survivor, even a simple</p>
-<p>‘checking in’ by the church’s repre-</p>
-<p>sentative, even when she or he has</p>
-<p>no new information to impart to</p>
-<p>the survivor.</p>
-<p>Two years ago, RSM an inter-</p>
-<p>national consultancy Àrm, pub-</p>
-<p>lished a report of its “Review of</p>
-<p>Child Safeguarding in the Catholic</p>
-<p>Church in Ireland”. As part of this</p>
-<p>review, the views of survivors were</p>
-<p>sought. Ninety-six survivors com-</p>
-<p>pleted a survey. Not all of those</p>
-<p>who participated responded to all</p>
-<p>of the questions on the survey. The</p>
-<p>lowest number of responses (52)</p>
-<p>were received on the survivors’ ex-</p>
-<p>perience of the response of church</p>
-<p>bodies. Those who did respond</p>
-<p>made some positive comments</p>
-<p>about their experience, stating that</p>
-<p>they were listened to and treated</p>
-<p>with compassion. We cannot know</p>
-<p>why so few people answered the</p>
-<p>questions on this part of the survey,</p>
-<p>but we do know from other sourc-</p>
-<p>es that some survivors had very bad</p>
-<p>experiences of dealing with repre-</p>
-<p>sentatives of church bodies. Some</p>
-<p>of these are detailed in the report</p>
-<p>on a consultation with a group</p>
-<p>of Irish survivors that took place</p>
-<p>as part of the Universal Synod. It</p>
-<p>Andrew Fagan</p>
-<p>Director</p>
-<p><a href="mailto:andrew.fagan@dublindiocese.ie" target="_blank" rel="noopener noreferrer">andrew.fagan@dublindiocese.ie</a></p>
-<p>Deirdre Donnelly</p>
-<p>Safeguarding and Support Officer</p>
-<p><a href="mailto:deirdre.donnelly@dublindiocese.ie" target="_blank" rel="noopener noreferrer">deirdre.donnelly@dublindiocese.ie</a></p>
-<p>Garry Kehoe</p>
-<p>Training and Compliance Manager</p>
-<p><a href="mailto:garry.kehoe@dublindiocese.ie" target="_blank" rel="noopener noreferrer">garry.kehoe@dublindiocese.ie</a> / <a href="tel:+353860841734" style="color:#1d4ed8;font-weight:600;">086 0841734</a></p>
-<p>Vivienne Knight</p>
-<p>Garda Vetting Co-ordinator</p>
-<p><a href="mailto:vivienne.knight@dublindiocese.ie" target="_blank" rel="noopener noreferrer">vivienne.knight@dublindiocese.ie</a> / <a href="tel:+353860679428" style="color:#1d4ed8;font-weight:600;">086 0679428</a></p>
-<p>Sarah Healy</p>
-<p>Administrator</p>
-<p><a href="mailto:sarah.healy@dublindiocese.ie" target="_blank" rel="noopener noreferrer">sarah.healy@dublindiocese.ie</a></p>
-<p>Renata Góes</p>
-<p>Vetting Assistant, Temporary</p>
-<p><a href="mailto:renata.goes@dublindiocese.ie" target="_blank" rel="noopener noreferrer">renata.goes@dublindiocese.ie</a></p>
-<p>You can call the CSPS</p>
-<p>team at 01 8360314</p>
-<p>Vetting enquiries and applications should be</p>
-<p>submitted to <a href="mailto:garda.vetting@dublindiocese.ie" target="_blank" rel="noopener noreferrer">garda.vetting@dublindiocese.ie</a></p>
-<p>How to get in touch</p>
-<p>with the CSPS team</p>
-<p>CONTINUED ON PAGE 4</p>
+<p>MASSES ON CHRISTMAS EVE - Thursday 24th December</p>
+<p>10.00am Mass as normal</p>
+<p>6.00pm</p>
+<p>Vigil Mass for Families</p>
+<p>9.00pm</p>
+<p>Carols (Adult Choir)</p>
+<p>9.30pm</p>
+<p>Vigil Mass (Adult Choir)</p>
+<p>MASSES ON CHRISTMAS DAY – Friday 25th December</p>
+<p>10.00am</p>
+<p>Christmas Day Mass</p>
+<p>12.30pm</p>
+<p>Christmas Day Mass (Adult Choir)</p>
+<p>Note: No evening Mass on Christmas Day</p>
 <hr>
-<p class="page-label">Page 4</p>
-<p>Child Safeguarding &amp; Protection Service</p>
-<p>Healing a central part of Synod</p>
-<p class="page-label">Page 4</p>
-<p>seems likely that the experiences of</p>
-<p>survivors in Ireland are similar to</p>
-<p>those in England and Wales.</p>
-<p>Reports such as those pub-</p>
-<p>lished by the Catholic Standards</p>
-<p>Advisory Agency and RSM tells</p>
-<p>us at least two things. Firstly, the</p>
-<p>Church in Ireland and in England</p>
-<p>and Wales wants to hear from sur-</p>
-<p>vivors, which is very much to be</p>
-<p>welcomed. Secondly, survivors</p>
-<p>appreciate our attempts to reach</p>
-<p>out to them but want us to do it</p>
-<p>better. There are reasons to be</p>
-<p>hopeful about the future. Work is</p>
-<p>currently being undertaken on the</p>
-<p>implementation of recommenda-</p>
-<p>tions contained in the RSM report.</p>
-<p>Delegates at the recent synodal</p>
-<p>gathering in Gormanston voted</p>
-<p>in favour of the theme of healing</p>
-<p>to continue to be a central part of</p>
-<p>the Irish Synodal Pathway.</p>
-<p>UNRECONCILED is a one-person play</p>
-<p>performed by its co-author, Jay Sefton, and</p>
-<p>it was recently performed in several places in</p>
-<p>Ireland, including Bray and Dún Laoghaire.</p>
-<p>Jay is a survivor of childhood abuse,</p>
-<p>perpetrated by a local priest in his home-</p>
-<p>town of Philadelphia. Unreconciled is his sto-</p>
-<p>ry, brilliantly acted with Jay playing multiple</p>
-<p>parts, including that of his mother and fa-</p>
-<p>ther, his abuser and his own childhood self.</p>
-<p>It is a spellbinding performance, lasting 80</p>
-<p>minutes without a break. It is not an easy</p>
-<p>watch, and given the theme, it ought not</p>
-<p>to be. However, along with all the anguish</p>
-<p>and the trauma, there is a lot of tenderness,</p>
-<p>compassion and, perhaps more surpris-</p>
-<p>ingly, humour.</p>
-<p>Jay Sefton is not just a brilliant actor and</p>
-<p>playwright; he is also a mental health prac-</p>
-<p>titioner and an advocate for survivors. Jay</p>
-<p>has been in contact with people working</p>
-<p>in safeguarding in Ireland, and it is hoped</p>
-<p>that he may bring Unreconciled back to</p>
-<p>Ireland soon.</p>
-<p>Brilliantly acted play</p>
-<p>tells Jay Sefton’s story</p>
-<p>CONTINUED FROM PAGE 3</p>
-<p>Jay Sefton in</p>
-<p>‘Unreconciled’</p></div>
+<p>HOLIDAY MASS SCHEDULE</p>
+<p>Saturday 26th December</p>
+<p>10.00am (Feast of St. Stephen)</p>
+<p>Streamed from Howth</p>
+<p>(with distribution of Holy Communion)</p>
+<p>6.30pm Vigil Mass</p>
+<p>Sunday 27th December</p>
+<p>10.00am and 12.30pm</p>
+<p>Monday 28th December</p>
+<p>10.00am</p>
+<p>Tuesday 29th December</p>
+<p>10.00am</p>
+<p>Wednesday 30th December</p>
+<p>Prayer Service with Holy Communion</p>
+<p>Thursday 31st December</p>
+<p>10.00am</p>
+<p>Friday 1st January 2027</p>
+<p>10.00am</p>
+<p>Saturday 2nd January 2027</p>
+<p>10.00am Streamed from Howth</p>
+<p>(with distribution of Holy Communion)</p>
+<p>6.30pm Vigil Mass</p>
+<p>Sunday 3rd January</p>
+<p>10.00am and 12.30pm</p>
+<p>Tuesday 5th January</p>
+<p>7.30pm Vigil Mass</p>
+<p>From Monday 4th January the normal weekly schedule resumes.</p>
+<p>Please note Mass for the Feast of the Epiphany on Wednesday 6th January is</p>
+<p>at 10.00am only.</p>
+<p>The Parish Office will close at 12noon on Wednesday 23rd December and will</p>
+<p>re-open on Monday 4th January at 9.30am.</p>
+<p>Sutton</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 

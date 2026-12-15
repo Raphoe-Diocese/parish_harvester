@@ -1,0 +1,151 @@
+name: API worker
+
+# Runs api-brief.md from an api/** branch on the Anthropic API credit (Agent SDK,
+# one Messages call, or a Message Batch). Not the Claude Code action: that bills as
+# Claude Code. Brief format: scripts/api_worker.py. How to use: AGENTS.md.
+# Two jobs: "run" gives the model a read-only token; "publish" applies its changes
+# with the worker script from the triggering commit, pushes to the api/** branch
+# only, and writes the ledger.
+on:
+  push:
+    branches: ['api/**']
+    paths: ['api-brief.md']
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Work branch (must start with api/)
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: api-worker-${{ inputs.branch || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  BRANCH: ${{ inputs.branch || github.ref_name }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      started: ${{ steps.co.outputs.started }}
+    steps:
+      - name: Check out the work branch (shallow, no credentials; sparse if the brief says so)
+        id: co
+        run: |
+          set -euo pipefail
+          case "$BRANCH" in api/*) ;; *) echo "::error::Work branch must start with api/ (got $BRANCH)"; exit 1;; esac
+          git init -q . && git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 --filter=blob:none origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+          brief=$(git show "origin/${BRANCH}:api-brief.md" 2>/dev/null | tr -d '\r' || true)
+          if [ -z "$brief" ]; then echo "No api-brief.md on ${BRANCH}: nothing to do."; exit 0; fi
+          head=$(printf '%s\n' "$brief" | awk 'NR==1 && /^---/ {f=1; next} f && /^---/ {exit} f')
+          sparse=$(printf '%s\n' "$head" | sed -n 's/^sparse:[[:space:]]*//p' | head -n 1)
+          if [ -n "$sparse" ]; then
+            [ "$sparse" = none ] && sparse=""
+            set -f; git sparse-checkout set --cone scripts $sparse; set +f
+          fi
+          git checkout -q -B "$BRANCH" "origin/${BRANCH}"
+          mkdir -p api-data "$RUNNER_TEMP/out" && echo "api-data/" >> .git/info/exclude
+          echo "started=true" >> "$GITHUB_OUTPUT"
+          if printf '%s\n' "$head" | grep -qE '^tests:[[:space:]]*true[[:space:]]*$'; then echo "tests=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-python@v6
+        if: steps.co.outputs.started == 'true'
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v5
+        if: steps.co.outputs.tests == 'true'
+        with:
+          node-version: "20"
+
+      - name: Install the SDKs (and the test requirements when the brief runs tests)
+        if: steps.co.outputs.started == 'true'
+        env:
+          TESTS: ${{ steps.co.outputs.tests }}
+        run: |
+          pip install -q claude-agent-sdk==0.2.194 anthropic==2.21.0
+          if [ "$TESTS" = true ]; then pip install -q -r requirements.txt pytest "pymupdf>=1.24.0"; fi
+
+      - name: Prefetch read-only GitHub data for the brief
+        if: steps.co.outputs.started == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/api_worker.py prefetch
+
+      - name: Run the brief (API key; read-only job)
+        id: run
+        if: steps.co.outputs.started == 'true'
+        timeout-minutes: 70
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/api_worker.py run
+
+      - name: Full Python and extension JS tests (when the brief asks)
+        if: steps.co.outputs.tests == 'true' && steps.run.outcome == 'success'
+        timeout-minutes: 20
+        run: |
+          set +e
+          node tests/js/run_extension_tests.mjs > api-data/node-tests.log 2>&1; n=$?
+          python -m pytest -q --tb=short -p no:cacheprovider > api-data/py-tests.log 2>&1; p=$?
+          {
+            echo "extension JS tests exit $n: $(tail -n 2 api-data/node-tests.log | tr '\n' ' ')"
+            echo "Python tests exit $p: $(tail -n 1 api-data/py-tests.log)"
+          } > "$RUNNER_TEMP/out/tests.txt"   # written here, after the model, never by it
+          cat "$RUNNER_TEMP/out/tests.txt"
+          exit $(( n || p ))
+
+      - name: Package the changes for the publish job
+        if: always() && steps.co.outputs.started == 'true'
+        run: |
+          git -c core.hooksPath=/dev/null add -A --sparse .
+          git -c core.hooksPath=/dev/null diff --cached --binary --no-ext-diff --no-textconv --no-renames \
+            "origin/${BRANCH}" > "$RUNNER_TEMP/out/changes.patch"
+          cp api-data/result.json "$RUNNER_TEMP/out/" 2>/dev/null || true
+          ls -l "$RUNNER_TEMP/out"
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.co.outputs.started == 'true'
+        with:
+          name: api-worker-out
+          path: ${{ runner.temp }}/out
+          retention-days: 3
+
+  publish:
+    needs: run
+    if: always() && needs.run.outputs.started == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # the api/** branch, and the ledger on ops-reports
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the work branch and the trusted worker script (triggering commit)
+        id: fetch
+        run: |
+          set -euo pipefail
+          git init -q . && git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 --filter=blob:none origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" "$GITHUB_SHA"
+          git show "${GITHUB_SHA}:scripts/api_worker.py" > "$RUNNER_TEMP/api_worker.py"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: api-worker-out
+          path: ${{ runner.temp }}/out
+
+      - name: Commit the model's changes to the api/** branch only; ledger and report
+        if: always() && steps.fetch.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_JOB: ${{ needs.run.result }}
+          OUT: ${{ runner.temp }}/out
+        run: python "$RUNNER_TEMP/api_worker.py" publish
