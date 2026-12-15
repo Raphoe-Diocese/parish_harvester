@@ -1,16 +1,18 @@
-# Run tests — run 49590975029
+# Run tests — run 49591793223
 
-- Title: Christmas: the 13/12 newsletters' times for 29 parishes (supersedes #747 and #748)
-- Event: pull_request · branch claude/christmas-1312 · commit 5ea8250b
-- Started: 2026-12-15T16:34:30Z · updated: 2026-12-15T16:38:50Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49590975029
+- Title: STATUS.md: 15/12 evening checkpoint (notes only)
+- Event: pull_request · branch claude/status-1512-evening · commit c17b932f
+- Started: 2026-12-15T16:38:14Z · updated: 2026-12-15T16:41:16Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49591793223
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49590975029) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49591793223) for details.
