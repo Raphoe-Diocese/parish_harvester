@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -1051,7 +1057,7 @@
         <a class="ocr-open-text" href="portlaoise-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-portlaoise" data-parish-name="Portlaoise"><h2 class="ocr-parish-name">Portlaoise</h2></header>
-<p class="page-label">Page 69</p>
+<p class="page-label">Page 93</p>
 <p>PORTLAO</p>
 <p>PARIS</p>
 <p>13% naean</p>
@@ -1083,7 +1089,7 @@
 <p>parish.ie bike and gharel 4. onpetiakeekay</p>
 <p>tes: <a href="https://www.portlaociseparish.ie" target="_blank" rel="noopener noreferrer">www.portlaociseparish.ie</a> <a href="https://www.kandle.ie" target="_blank" rel="noopener noreferrer">www.kandle.ie</a></p>
 <hr>
-<p class="page-label">Page 70</p>
+<p class="page-label">Page 94</p>
 <p>wp. Come, Lord Jesus</p>
 <p>Lord of Joy</p>
 <p>Gaudete&#x27; I MASS TIMES FOR THE COMING WEEK</p>
@@ -1130,7 +1136,7 @@
 <p>Wednesday 23rd December mfb The King of Love,</p>
 <p>730pm Came down and crept in beside us.</p>
 <hr>
-<p class="page-label">Page 71</p>
+<p class="page-label">Page 95</p>
 <p>3</p>
 <p>WEEKLY</p>
 <p>SPECIAL</p>
@@ -1166,7 +1172,7 @@
 <p><a href="mailto:patriciakilmartin@kilmartinaudiology.ie" target="_blank" rel="noopener noreferrer">patriciakilmartin@kilmartinaudiology.ie</a></p>
 <p>Website: <a href="https://www.kilmartinaudiology.ie" target="_blank" rel="noopener noreferrer">www.kilmartinaudiology.ie</a></p>
 <hr>
-<p class="page-label">Page 72</p>
+<p class="page-label">Page 96</p>
 <p>4</p>
 <p>Specialist Foot Care Services</p>
 <h4 class="b-sub">Tel</h4>
@@ -1174,7 +1180,7 @@
 <p>Professional foot care in the comfort of your home</p>
 <p>Nail Cutting &amp; Treatment</p>
 <p>Corns, Callus and Hard Skin Removal</p>
-<p>Ingrown &amp; Thickened Toenail Care</p>
+<p>Ingrown &amp; Tickened Toenail Care</p>
 <p>Fungal Nail &amp; Skin Infection Management</p>
 <p>House Visits Only</p>
 <p>Registered &amp; Insured Practitioner</p>
@@ -1194,7 +1200,7 @@
 <p>SUNDAY, 3RD JANUARY 2027</p>
 <p>(057) 863 1213 | <a href="mailto:sales@thekilleshin.com" target="_blank" rel="noopener noreferrer">sales@thekilleshin.com</a></p>
 <hr>
-<p class="page-label">Page 73</p>
+<p class="page-label">Page 97</p>
 <p>5</p>
 <p>From business cards to history books,</p>
 <p>to signage, vehicle graphics,</p>
@@ -1215,7 +1221,7 @@
 <p>R32 EH11</p>
 <p>057 8634</p>
 <hr>
-<p class="page-label">Page 74</p>
+<p class="page-label">Page 98</p>
 <p>6</p>
 <p>Ozanam House, No 1 Dublin Road Portlaoise.</p>
 <p>St Vincent de Paul Portlaoise are preparing for an extremely busy period in the run up to Christmas 2026, Christmas is a special time of year but</p>
@@ -1235,7 +1241,7 @@
 <p>You can donate online (AIB Portlaoise) using our IBAN number: IE73AIBK93327917987070</p>
 <p>You can tap a donation on the credit card machine in our SVP shop.</p>
 <hr>
-<p class="page-label">Page 75</p>
+<p class="page-label">Page 99</p>
 <p>THE PORTLAOISE SINGERS &amp;</p>
 <p>515 Christmas Concert er</p>
 <p>ST. PETER&#x27;S CHURCH of IRELAND ab a</p>
@@ -1272,26 +1278,26 @@
 <p>3rands Make a</p>
 <p>TACT</p>
 <hr>
-<p class="page-label">Page 77</p>
+<p class="page-label">Page 101</p>
 <p>9</p>
 <p>PMC HOME</p>
 <p>IMPROVEMENTS</p>
 <p>CALL <a href="tel:+353851134470" style="color:#1d4ed8;font-weight:600;">085 113 4470</a></p>
-<p>Roofing</p>
+<p>RooƂng</p>
 <p>Guttering</p>
 <p>Gutter Cleaning</p>
 <p>Replacement Tiles</p>
 <p>Roof Cleaning</p>
 <p>Roof leak &amp; repairs</p>
 <p>Steam Cleaning</p>
-<p>Soffits Repair &amp; Replacement</p>
+<p>SofƂts Repair &amp; Replacement</p>
 <p>Painting &amp; Decorating</p>
 <p>Home Renovations</p>
 <p>WINDOW &amp; DOOR REPAIRS</p>
 <p>Hinges &amp; Handles</p>
 <p>Letterboxes</p>
 <p>Sliding Patio Door Rollers</p>
-<p>Window &amp; Door Draught Proofing</p>
+<p>Window &amp; Door Draught ProoƂng</p>
 <p>Fully Insured</p>
 <p><a href="tel:+353833153211" style="color:#1d4ed8;font-weight:600;">083 315 3211</a></p>
 <p>ACCOUNTS</p>
@@ -1318,7 +1324,7 @@
 <p>please contact Podiatry Ireland</p>
 <p><a href="tel:+353864672046" style="color:#1d4ed8;font-weight:600;">086 467 2046</a></p>
 <p>or Corú check the register for</p>
-<p>qualified Podiatrist /Chiropodist.</p>
+<p>qualiƂed Podiatrist /Chiropodist.</p>
 <p>LOST</p>
 <p>SET OF CAR KEYS</p>
 <p>Between Mulhall’s &amp; Bank of Ireland</p>
@@ -1351,7 +1357,7 @@
 <p>PORTLAOISE</p>
 <p>PARISH</p>
 <hr>
-<p class="page-label">Page 78</p>
+<p class="page-label">Page 102</p>
 <p>10</p>
 <p>EUCHARISTIC</p>
 <p>ADORATION SIGN-UP</p>
@@ -1379,7 +1385,7 @@
 <p>SUNDAY 20 DECEMBER</p>
 <p>7.30PM</p>
 <hr>
-<p class="page-label">Page 79</p>
+<p class="page-label">Page 103</p>
 <p>11</p>
 <p>ARCHITECTURAL SERVICES</p>
 <p>Portlaoise, Co. Laois</p>
@@ -1396,36 +1402,38 @@
 <p><a href="tel:+353578681705" style="color:#1d4ed8;font-weight:600;">057 868 1705</a></p>
 <p>20 Church Street, Portlaoise, Co. Laois</p>
 <hr>
-<p class="page-label">Page 80</p>
+<p class="page-label">Page 104</p>
 <p>12</p>
 <hr>
-<p class="page-label">Page 81</p>
-<p>gm Mexycnill.1e AN</p>
-<p>x Geeea]</p>
-<p>“is WEXY CHILL Jel</p>
-<p>Pu. WIN A DINNER FOR TWO!Jas 2)</p>
-<p>£45 HOW TO ENTER: é)</p>
-<p>‘ORDER A MINIMUM OF ¢1s Sua</p>
-<p>Á 2. ORDER MUST BE PLACED VIA mexychillie.</p>
-<p>ve 3. OR VIA THE MEXY CHILL AP Pve</p>
-<p>atlas DRAW DATE: rroháairme”</p>
-<p>( corti, December 26th | Kildare |</p>
-<p>Day) ——— i</p>
+<p class="page-label">Page 105</p>
+<p>gm Mexycnill.1e “sn</p>
+<p>. x Ge“sl</p>
+<p>“is WEXY CHILL Jellá</p>
+<p>“a VEINEIDIIAGRTEKEWEYg &amp; i</p>
+<p>Pu. WIN A DINNER FOR TWO!Jag 2)</p>
+<p>£45 HOW T0 ENTER: fós)</p>
+<p>‘ORDER A MINIMUM OF ¢15 Sa</p>
+<p>2. ORDER MUST BE PLACED VIA mexychill.ie .;</p>
+<p>ve 3, OR VIA THE MEXY CHILL APP we</p>
+<p>Deribiaica DRAW DATE: ‘Mamnooth.</p>
+<p>ba December 26th Co. Kildare |</p>
+<p>Day) —— if ke</p>
+<p>a an iú</p>
 <p>~~ <a href="tel:+353876238268" style="color:#1d4ed8;font-weight:600;">087623 8268</a></p>
 <p><a href="mailto:pbuggy@laciscouncillors.ie" target="_blank" rel="noopener noreferrer">pbuggy@laciscouncillors.ie</a> Laois Cou</p>
 <p>Portlaoise</p>
-<p>Feb BTi; :</p>
-<p>a Le A € An Fam</p>
+<p>are 5,</p>
+<p>Fine Geng ET. ;</p>
+<p>SUehé AA. —</p>
 <p>voucher validity of 14 days after</p>
 <p>the first purchase</p>
-<p>/ouch er aval able in any Mexy Chil</p>
-<p><a href="tel:+35319101181" style="color:#1d4ed8;font-weight:600;">019101 181</a> eee</p>
-<p>eves!</p>
-<p>— my FINE</p>
-<p>— GAEL</p>
-<p>addy rá</p>
+<p><a href="tel:+35319101181" style="color:#1d4ed8;font-weight:600;">019101181</a> eee</p>
+<p>wena</p>
+<p>CVCB FINE</p>
+<p>GAEL</p>
+<p>addy</p>
 <hr>
-<p class="page-label">Page 82</p>
+<p class="page-label">Page 106</p>
 <p>HANDING ON</p>
 <p>; | pte</p>
 <p>Portlaoise Parish <a href="https://www.portlaoiseparish.ie" target="_blank" rel="noopener noreferrer">www.portlaoiseparish.ie</a> éis Ein ON</p>
@@ -1461,7 +1469,7 @@
 <p>so that | may do all that God wants me to do.</p>
 <p>Amen.</p>
 <hr>
-<p class="page-label">Page 83</p>
+<p class="page-label">Page 107</p>
 <p>The Light of the World aig</p>
 <p>There was a man sent from God whose name was John. He came as a witness to</p>
 <p>testify concerning that light, so that through him all might believe. John 1:6-7</p>
@@ -1491,7 +1499,7 @@
 <p>hi Rose vestments can be worn to emphasize our joy that Ge</p>
 <p>aica: ristmas is near, and we also light the rose candle on our ey is</p>
 <hr>
-<p class="page-label">Page 84</p>
+<p class="page-label">Page 108</p>
 <p>16</p>
 <h3 class="b-head">Community Notices</h3>
 <p>Religious Notes</p>
@@ -1511,17 +1519,16 @@
 <p>RESULTS OF WHIST DRIVE HELD IN PARISH CENTRE ON TUESDAY, 8TH DECEMBER</p>
 <p>Top score: Frank Keenan. 1st Lady: Catherine Fitzpatrick, 2nd Lady: Margaret Flanagan. 1st Gent: Willie Carroll, 2nd</p>
 <p>Gent: Paul Shirley. 1st Half: Liam McCarthney, 2nd Half: Ann O Dowd. Raffle: 1st Billy O Keeffe, 2nd Cahill, 3rd</p>
-<p>Sadie Chester. Thanks to all for your support. Whist continues every Tuesday at 7.30 in the Parish Centre, new players always</p>
+<p>Sadie Chester. Tanks to all for your support. Whist continues every Tuesday at 7.30 in the Parish Centre, new players always</p>
 <p>welcome, lessons available if required; Contact <a href="tel:+353868812228" style="color:#1d4ed8;font-weight:600;">086 8812228</a>.</p>
 <p>ACTIVE RETIREMENT</p>
 <p>Monday 14th December Bowls in St. Mary&#x27;s Hall from 2pm to 4pm.</p>
 <p>Wednesday 16th Christmas</p>
-<p>Party in the Parish Centre from 3pm.</p>
-<p>Thursday 17th in Sue Ryder centre Kilminchy “cards and chat” from 3pm. For further</p>
+<p>Party in the Parish Centre from 3pm. Tursday 17th in Sue Ryder centre Kilminchy “cards and chat” from 3pm. For further</p>
 <p>information contact Maria at <a href="tel:+353879187157" style="color:#1d4ed8;font-weight:600;">087-9187157</a>.</p>
-<p>BRIDGE BALLYROAN in the Sue Ryder Centre, Ballyroan, every Thursday at 7.20pm. New members welcome.</p>
+<p>BRIDGE BALLYROAN in the Sue Ryder Centre, Ballyroan, every Tursday at 7.20pm. New members welcome.</p>
 <p>Contact <a href="tel:+353871258734" style="color:#1d4ed8;font-weight:600;">087 1258734</a>.</p>
-<p>LINE DANCING - all are welcome to join us Thursdays 8pm Seanchistin, Ballyfin, R32AY99 with gentle exercise to the best of</p>
+<p>LINE DANCING - all are welcome to join us Tursdays 8pm Seanchistin, Ballyfin, R32AY99 with gentle exercise to the best of</p>
 <p>music. Ph Maureen <a href="tel:+353876482038" style="color:#1d4ed8;font-weight:600;">0876482038</a> / <a href="mailto:seanchistin@gmail.com" target="_blank" rel="noopener noreferrer">seanchistin@gmail.com</a></p>
 <p>WEDNESDAY SINGERS CHOIR Do you enjoy singing, making new friends and having a cuppa and chat – if so come along</p>
 <p>on the Wednesday Singers Choir at Treo Nua Community Centre, Harpers Lane. Wednesday mornings 11am-12.30pm. Open</p>
@@ -1534,17 +1541,17 @@
 <p>PORTLAOISE TIDY TOWNS NEW VOLUNTEERS are always welcome. if you would like to meet new people and enjoy the</p>
 <p>outdoors why not join us on Saturday mornings 9am in Lyster Square opposite Mulhalls Supervalu. “love where you live”.</p>
 <p>PORTLAOISE COMMUNITY CHESS CLUB meet every Saturday in the Portlaoise Library between 1 p.m. and 4 p.m. open to all</p>
-<p>ages. We welcome beginners and experienced chess players. There is no money involved and chess sets are provided in the library.</p>
+<p>ages. We welcome beginners and experienced chess players. Tere is no money involved and chess sets are provided in the library.</p>
 <p>CHIME – NATIONAL CHARITY FOR DEAF AND HEARING PEOPLE IN IRELAND - Laois Outreach Clinic last clinic of</p>
 <p>2026, to held in Portlaoise Parish Centre,</p>
-<p>Wednesday 16th December (10.00am – 12.30 pm). This is a free and confidential</p>
+<p>Wednesday 16th December (10.00am – 12.30 pm). Tis is a free and confidential</p>
 <p>clinic provide one to one support, information and advice about deaf and hearing loss. For more information contact Chime</p>
 <p><a href="tel:+353579351606" style="color:#1d4ed8;font-weight:600;">057-9351606</a> / text (<a href="tel:+353861436476" style="color:#1d4ed8;font-weight:600;">086-1436476</a>).</p>
 <p>SEAN DOYLE LIGHT ENGINEERING, BALLACOLLA Call <a href="tel:+353872068972" style="color:#1d4ed8;font-weight:600;">087-2068972</a> | seandoylelightengineering. Clothesline poles,</p>
 <p>rotary clotheslines, winders, pulleys, sawhorses, bicycle stands.</p>
 <p>16</p>
 <hr>
-<p class="page-label">Page 85</p>
+<p class="page-label">Page 109</p>
 <p>17</p>
 <p>CHRISTMAS ARRANGEMENTS 2026</p>
 <p>CHRISTMAS NOVENA</p>
@@ -1582,14 +1589,14 @@
 <p>NORMAL MASS SCHEDULE RESUMES ON THURSDAY 7TH JANUARY</p>
 <p>Please access our website for our up to date news and Mass times. <a href="https://www.portlaoiseparish.ie" target="_blank" rel="noopener noreferrer">www.portlaoiseparish.ie</a></p>
 <hr>
-<p class="page-label">Page 86</p>
+<p class="page-label">Page 110</p>
 <p>18</p>
 <p>Time to Think.</p>
 <p>Follow Fr. Paddy on @frpaddybyrne or @AbbeyleixP</p>
 <p>or leave a comment on his blog on the Parish website <a href="https://www.portlaoiseparish.ie" target="_blank" rel="noopener noreferrer">www.portlaoiseparish.ie</a></p>
 <p>Christmas 2026</p>
 <p>18</p>
-<p>This is a wonderful this time of year, to see the</p>
+<p>Tis is a wonderful this time of year, to see the</p>
 <p>brightness of Christmas lights, decorating our</p>
 <p>streets, shops and homes. In the darkest days of</p>
 <p>the year, we long for the light. A recent debate in</p>
@@ -1601,18 +1608,18 @@
 <p>spiritual in a growing secular society. However, the</p>
 <p>more we nourish our spiritual selves, the grater</p>
 <p>God&#x27;s grace anoints us, with hope joy peace and</p>
-<p>Wellness. These days of preparation are also an</p>
+<p>Wellness. Tese days of preparation are also an</p>
 <p>opportunity for self-renewal. Christ invites us to</p>
 <p>indulge in his grace and be filled with the powerful</p>
 <p>spirit that comes in his presence.</p>
 <p>A charming story is told of Poinsettia, a poor</p>
-<p>Mexican girl, who had no gift to present to the baby</p>
+<p>Mexican girl, who had no gif to present to the baby</p>
 <p>Jesus in his crib, as was customary on Christmas</p>
 <p>Eve. As Poinsettia walked slowly to the chapel with</p>
 <p>her friends and family her heart was full of sadness</p>
 <p>rather than joy. An angel appeared to the little girl</p>
 <p>and spoke to her</p>
-<p>“I am sure that even the humblest gift, if given in</p>
+<p>“I am sure that even the humblest gif, if given in</p>
 <p>love, will be acceptable in his eyes”.</p>
 <p>Not knowing what to do, the little girl knelt at</p>
 <p>the roadside and gathered a handful of common</p>
@@ -1622,7 +1629,7 @@
 <p>humbleness of her offering. Poinsettia fought back</p>
 <p>a tear as she entered the small village chapel. As she</p>
 <p>approached the crib she remembered the angel’s</p>
-<p>words. She felt her spirit lift as she knelt to lay the</p>
+<p>words. She felt her spirit lif as she knelt to lay the</p>
 <p>bouquet at the feet of the nativity scene. Suddenly,</p>
 <p>the bouquet of weeds burst into blooms of brilliant</p>
 <p>crimson red, all who saw them were certain that</p>
@@ -1631,21 +1638,21 @@
 <p>known as the Flores de Buena, Flower of the Holy</p>
 <p>Night. Known by all of us for its Christmas colour,</p>
 <p>called the Poinsettia.</p>
-<p>This is a powerful story of Christian hope in a</p>
+<p>Tis is a powerful story of Christian hope in a</p>
 <p>time of darkness and uncertainty. So many in our</p>
 <p>community carry the burden of uncertainty and</p>
-<p>anxiety. The good news story that we are about</p>
+<p>anxiety. Tegood news story that we are about</p>
 <p>to celebrate is that we are not alone. Each one</p>
 <p>of us are willed into life so that we can celebrate</p>
-<p>the powerful gift of every moment. Christmas is a</p>
-<p>time to ponder and give thanks for the gifts that we</p>
-<p>all have been blessed with. The bright promise of</p>
+<p>the powerful gif of every moment. Christmas is a</p>
+<p>time to ponder and give thanks for the gifs that we</p>
+<p>all have been blessed with. Tebright promise of</p>
 <p>Christ&#x27;s presence assures us to be confident that we</p>
 <p>are not alone, God is very near.</p>
 <p>And yet even where one can be overwhelmed and</p>
 <p>indeed choked by the overgrowing destructive</p>
 <p>weeds regarding so many structures in our society,</p>
-<p>the Poinsettia offers us hope. This is a time of</p>
+<p>the Poinsettia offers us hope. Tis is a time of</p>
 <p>cleansing, a time for renewal, a time for change.</p>
 <p>Jesus born in great poverty to a family placed on</p>
 <p>the margins is our source of new life, renewal, hope</p>
@@ -1653,14 +1660,14 @@
 <p>pain and suffering that is felt in the hearts of so</p>
 <p>many good people at this time. He dwells in our</p>
 <p>hearts that may be disillusioned.</p>
-<p>The gift of Christmas is to indulge in a bright</p>
+<p>Tegif of Christmas is to indulge in a bright</p>
 <p>light that is so much brighter than any darkness.</p>
-<p>There are no limitations or restrictions when it</p>
-<p>comes to the kingdom of Jesus Christ. The light</p>
+<p>Tere are no limitations or restrictions when it</p>
+<p>comes to the kingdom of Jesus Christ. Telight</p>
 <p>of Christ this Christmas is such brighter than any</p>
-<p>winter darkness. The new life of Jesus Christ is not</p>
+<p>winter darkness. Te new life of Jesus Christ is not</p>
 <p>something that just once happened but a promise</p>
-<p>that needs to be realised in all our lives. This is</p>
+<p>that needs to be realised in all our lives. Tis is</p>
 <p>the time. It is the weeds of hurt and brokenness,</p>
 <p>disillusionment and anger that we place at the foot</p>
 <p>of our Saviour this Christmas. His Presence will</p>
@@ -1674,28 +1681,28 @@
 <p>the amount spent commercially this Christmas</p>
 <p>has gone way beyond previous years. Modern</p>
 <p>Ireland has an identity crisis about how it wishes</p>
-<p>to understand Christmas. There are those who</p>
+<p>to understand Christmas. Tere are those who</p>
 <p>feel that Christ has long since been marginal in</p>
 <p>people’s idea of Christmas and are resigned to that</p>
 <p>situation. However, this is not the complete picture.</p>
 <p>Alongside all the commercialisation, Christmas is</p>
 <p>a time for great generosity. It is a time that brings</p>
-<p>out the best in us. Families come together. The</p>
+<p>out the best in us. Families come together. Te</p>
 <p>lonely are remembered. Huge generosity was given</p>
 <p>this Christmas to St. Vincent de Paul Christmas</p>
 <p>collection.</p>
 <p>Paradoxically, much of what is now celebrated</p>
 <p>commercially draws heavily from elements that</p>
 <p>we have inherited form the Christian tradition.</p>
-<p>The Christian idea of the celebration of the birth</p>
+<p>Te Christian idea of the celebration of the birth</p>
 <p>of Christ was never just about what happens in</p>
 <p>Church. Christmas was always also about a vision</p>
 <p>of human relations in which people care and</p>
 <p>share, in which people rejoice in the experience</p>
 <p>of goodness, in which people gather and unite,</p>
-<p>in which children celebrate simple joys. The</p>
+<p>in which children celebrate simple joys. Te</p>
 <p>fundamentals of what Christmas really means</p>
-<p>were never just created in Hollywood. They have</p>
+<p>were never just created in Hollywood. Tey have</p>
 <p>deeper roots that still endure. Christmas is also</p>
 <p>a time in which people come to Church. A warm</p>
 <p>welcome awaits everyone who gathers to remember</p>
@@ -1718,11 +1725,11 @@
 <p>God may do so because they have a false notion</p>
 <p>of God. Many of those who celebrate with all the</p>
 <p>frills of religion may also be celebrating the</p>
-<p>wrong God. The Gospel reading for</p>
+<p>wrong God. Te Gospel reading for</p>
 <p>Christmas begins with a series of historical details,</p>
 <p>about who was Emperor and who was governor</p>
 <p>and how Mary and Joseph were to be registered as</p>
-<p>citizens. Why is this so? The evangelist wishes it to</p>
+<p>citizens. Why is this so?Teevangelist wishes it to</p>
 <p>be noted that the great mystery of the birth of the</p>
 <p>Son of God took place within real history.</p>
 <p>God intervened in human history and human</p>
@@ -1732,25 +1739,25 @@
 <p>distant God in heaven. God chose to be present in</p>
 <p>human history not just at the birth of Christ but</p>
 <p>also in our ownday.</p>
-<p>The God of love is present reminding to be there</p>
+<p>Te God of love is present reminding to be there</p>
 <p>where men, women and children of our times</p>
 <p>become excluded and marginalised. God is present</p>
 <p>at Christmas in the measure in which we reach</p>
 <p>out to those whom our society fails to provide</p>
 <p>with the experience love. Despite our</p>
 <p>affluence, our cities conceal the faces of people</p>
-<p>of many who are left feeling that they do not belong.</p>
+<p>of many who are lef feeling that they do not belong.</p>
 <p>We hear daily of homelessness, immigration, poor</p>
 <p>education and inadequate health care as problems</p>
 <p>that scar our society. Homelessness, immigration,</p>
 <p>poor education and poor health care are simply</p>
 <p>concepts. We can talk and debate about concepts</p>
 <p>and the pros and cons of our social and political</p>
-<p>responses. The Christmas message must draw us</p>
+<p>responses. Te Christmas message must draw us</p>
 <p>beyond just discussing concepts and spinning</p>
 <p>statistics, towards encountering people. We are</p>
 <p>talking about people who stand this night on the</p>
-<p>edges of our streets and housing estates. They are</p>
+<p>edges of our streets and housing estates. Tey are</p>
 <p>part of our urban landscape. We know that they are</p>
 <p>there, but do we really know them personally?</p>
 <p>God is present with them. God is present to us</p>
@@ -1761,8 +1768,8 @@
 <p>as believers witness to others that our God, the</p>
 <p>Wonder Counsellor, Mighty God, Eternal Father</p>
 <p>and Prince of Peace appears in all humility and</p>
-<p>challenges us to reach out to the humble. The</p>
-<p>mystery of Christmas challenges us. The mystery</p>
+<p>challenges us to reach out to the humble. Te</p>
+<p>mystery of Christmas challenges us. Temystery</p>
 <p>of Christmas is the mystery of our God who in</p>
 <p>the Christ Child became small and humble to be</p>
 <p>with us and change us and open us to his greatness</p>
@@ -1775,7 +1782,7 @@
 <p>determination of the magi, and the peace of the</p>
 <p>Christ child.</p>
 <hr>
-<p class="page-label">Page 87</p>
+<p class="page-label">Page 111</p>
 <p>19</p>
 <p><a href="mailto:info@originaltherapies.ie" target="_blank" rel="noopener noreferrer">info@originaltherapies.ie</a></p>
 <p><a href="tel:+353831506755" style="color:#1d4ed8;font-weight:600;">0831506755</a></p>
@@ -1788,7 +1795,8 @@
 <p>safety, independence, and</p>
 <p>everyday function with clear,</p>
 <p>practical recommendations.</p>
-<p>Adult Services: Paediatric Services:</p>
+<p>Adult Services:</p>
+<p>Paediatric Services:</p>
 <p>Housing Grant Reports</p>
 <p>(Stairlifts, bathrooms, ramps</p>
 <p>etc.)</p>
@@ -1800,14 +1808,14 @@
 <p>Assistive Technology</p>
 <p>School Visits</p>
 <hr>
-<p class="page-label">Page 88</p>
+<p class="page-label">Page 112</p>
 <p>20</p>
 <p>Parish Shop</p>
 <p>At the Parish Centre</p>
 <p>Call in and browse our</p>
 <p>large selection of;</p>
-<p>Cribs/Nativity Sets</p>
-<p>Christmas Ornaments and Gifts</p>
+<p>Cribs/Na vity Sets</p>
+<p>Christmas Ornaments and Gis</p>
 <p>Cards for all occasions</p>
 <p>Diaries and Calendars</p>
 <p>Bibles and Books</p>
@@ -1821,7 +1829,7 @@
 <p>Saturdays 5th, 12th &amp; 19th Dec. 10am-1p</p>
 <p>T</p>
 <hr>
-<p class="page-label">Page 89</p>
+<p class="page-label">Page 113</p>
 <p>21</p>
 <p>Our Prayers are asked for all</p>
 <p>those who recently died</p>
@@ -1873,7 +1881,7 @@
 <p>BAMBRICK</p>
 <p>Bawn, Stradbally.</p>
 <p>Whose 1st Anniversary occurs 14th December 2026.</p>
-<p>Anniversary Mass will be celebrated in The Heath Church</p>
+<p>Anniversary Mass will be celebrated in Te Heath Church</p>
 <p>on Sunday 13th December 2026 at 9.30am.</p>
 <p>Your life was love and labour.</p>
 <p>Your love for your family true</p>
@@ -1901,16 +1909,16 @@
 <p>We celebrate the life you knew</p>
 <p>And all the love that came from you.</p>
 <p>We miss the laughter we once shared</p>
-<p>The thoughtful ways you showed you cared.</p>
+<p>Tethoughtful ways you showed you cared.</p>
 <p>We miss the candles, gifts and cheer,</p>
 <p>And wish that you were with us here.</p>
 <p>Perhaps in heaven, bright and high,</p>
-<p>The angels gather in the sky,</p>
+<p>Teangels gather in the sky,</p>
 <p>Perhaps the stars shine more today</p>
 <p>To celebrate your heavenly day.</p>
 <p>We’ll speak your name with love and pride,</p>
 <p>And keep your cherished stories alive.</p>
-<p>Though tears may gather as we part,</p>
+<p>Tough tears may gather as we part,</p>
 <p>Your love lives on in every heart.</p>
 <p>So happy birthday up above</p>
 <p>We send our wishes wrapped in love</p>
@@ -1921,7 +1929,7 @@
 <p>grandchildren, great grandchildren.</p>
 <p>Happy Heavenly Birthday Maria</p>
 <hr>
-<p class="page-label">Page 90</p>
+<p class="page-label">Page 114</p>
 <p>22</p>
 <p>IN LOVING MEMORY OF</p>
 <p>LARRY DUNNE</p>
@@ -2017,17 +2025,17 @@
 <p>Togher, Portlaoise.</p>
 <p>7th Anniversary occurs</p>
 <p>15th December 2026.</p>
-<p>The Lord bless you and keep you,</p>
-<p>The Lord make his face to shine upon you,</p>
+<p>Te Lord bless you and keep you,</p>
+<p>Te Lord make his face to shine upon you,</p>
 <p>To shine upon you and be gracious unto you,</p>
-<p>The Lord lift the light of his countenance upon you,</p>
+<p>Te Lord lift the light of his countenance upon you,</p>
 <p>And give you peace. Amen.</p>
 <p>Loved and remembered always by Bernadette, Columba, Aidan,</p>
 <p>Gerard and their families and all the extended family.</p>
 <h3 class="b-head">Rest in Peace</h3>
 <p>Monica</p>
 <hr>
-<p class="page-label">Page 91</p>
+<p class="page-label">Page 115</p>
 <p>23</p>
 <p>IN LOVING MEMORY OF</p>
 <p>CARMEL CROKE</p>
@@ -2087,7 +2095,7 @@
 <p>Ann’s Month’s Mind Mass will be celebrated in</p>
 <p>St. Peter &amp; Paul’s Church, on</p>
 <p>Sunday 13th December at 12.30pm.</p>
-<p>The family of the late Ann Heffernan would like to express</p>
+<p>Tefamily of the late Ann Heffernan would like to express</p>
 <p>our heartfelt thanks and deep appreciation to all who</p>
 <p>sympathised with us on our recent heartbreaking loss, to</p>
 <p>all who attended the wake, the requiem Mass and burial.</p>
@@ -2101,7 +2109,7 @@
 <p>We wish to extend our thanks to Matthew Keegan,</p>
 <p>Funeral Director, for their professionalism, kindness and</p>
 <p>dignified handling of all the funeral arrangements.</p>
-<p>Thanks also to the gravediggers for the manner in which</p>
+<p>Tanks also to the gravediggers for the manner in which</p>
 <p>they prepared Ann’s final resting place.</p>
 <p>We would also like to express our gratitude to Portlaoise</p>
 <p>GAA club for their management of the traffic at Ann’s</p>
@@ -2121,7 +2129,7 @@
 <h3 class="b-head">Rest in Peace</h3>
 <p>Ann</p>
 <hr>
-<p class="page-label">Page 92</p>
+<p class="page-label">Page 116</p>
 <p>24</p>
 <p>24</p>
 <p>IN LOVING MEMORY OF</p>
@@ -2203,8 +2211,8 @@
 <p>Church, on Saturday 19th December at 6.30pm.</p>
 <p>I hide my tears when l say your name,</p>
 <p>But the pain in my heart is still the same,</p>
-<p>Though l smile and seem carefree,</p>
-<p>There is no one who misses you more than me.</p>
+<p>Tough l smile and seem carefree,</p>
+<p>Tere is no one who misses you more than me.</p>
 <p>Your presence l miss, your memory l treasure,</p>
 <p>Loving you always, forgetting you never.</p>
 <p>Sadly missed and always remembered by their sons, daughters,</p>
@@ -2212,7 +2220,7 @@
 <p>and extended family.</p>
 <p>May they Rest in Peace</p>
 <hr>
-<p class="page-label">Page 93</p>
+<p class="page-label">Page 117</p>
 <p>25</p>
 <p>IN LOVING MEMORY OF</p>
 <p>CHRISTINA</p>
@@ -2239,7 +2247,7 @@
 <p>Kevin and family wish to express their sincere and</p>
 <p>heartfelt thanks to everyone for their support and</p>
 <p>kindness shown to them on their recent loss.</p>
-<p>Thank you to all those who sympathised, sent cards and</p>
+<p>Tank you to all those who sympathised, sent cards and</p>
 <p>flowers, Mass bouquets and attended the funeral in person</p>
 <p>or online and those who made long journeys.</p>
 <p>We will be forever grateful and thankful to the doctors,</p>
@@ -2248,7 +2256,7 @@
 <p>Hospital for their exceptional care and kindness and the</p>
 <p>dignity shown to Mary and the kindness to the family</p>
 <p>during this time.</p>
-<p>Thanks to Mary’s doctors at Maryborough Clinic, The</p>
+<p>Tanks to Mary’s doctors at Maryborough Clinic, Te</p>
 <p>Hermitage Clinic and the staff of Breslin’s Pharmacy.</p>
 <p>A special word of thank to Msgr. John Byrne for a beautiful</p>
 <p>Mass and to Sarah Troy for the lovely singing and music</p>
@@ -2259,7 +2267,7 @@
 <p>a dignified and fitting farewell.</p>
 <p>Also, thanks to the gravediggers who prepared Mary’s</p>
 <p>resting place so beautifully.</p>
-<p>Thanks to the members of the Heritage and Heath Golf</p>
+<p>Tanks to the members of the Heritage and Heath Golf</p>
 <p>clubs for their guard of honour at the funeral Mass.</p>
 <p>We are also grateful for our family and friends, our</p>
 <p>neighbours and especially our staff at All Occasions</p>
@@ -2267,7 +2275,7 @@
 <p>It is impossible to thank everyone individually</p>
 <p>but please know we appreciate every expression</p>
 <p>of condolence and sympathy at this sad time.</p>
-<p>The Holy sacrifice of the Mass will be offered</p>
+<p>Te Holy sacrifice of the Mass will be offered</p>
 <p>for your intentions.</p>
 <p>May Mary’s soul Rest in Peace</p>
 <p>IN LOVING MEMORY OF</p>
@@ -2283,9 +2291,9 @@
 <p>Gerard x</p>
 <p>Mam</p>
 <p>A smile for all, a heart of gold,</p>
-<p>The very best this world could hold,</p>
+<p>Tevery best this world could hold,</p>
 <p>Never selfish, always kind,</p>
-<p>These are the memories you left behind.</p>
+<p>Tese are the memories you left behind.</p>
 <p>Call Mammy’s name out softly Lord,</p>
 <p>And when she looks your way,</p>
 <p>Tell her that we love her and miss her every day.</p>
@@ -2306,7 +2314,7 @@
 <h3 class="b-head">Rest in Peace</h3>
 <p>Phyllis</p>
 <hr>
-<p class="page-label">Page 94</p>
+<p class="page-label">Page 118</p>
 <p>26</p>
 <p>Special Memorial</p>
 <p>Stationery</p>
@@ -2316,18 +2324,6 @@
 <p>Special Memorial</p>
 <p>Special Memorial</p>
 <p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
-<p>Special Memorial</p>
 <p>Stationery</p>
 <p>Special Memorial</p>
 <p>Stationery</p>
@@ -2341,11 +2337,7 @@
 <p>Stationery</p>
 <p>Special Memorial</p>
 <p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
+<p>Stationery</p>
 <p>For Your Loved One</p>
 <p>Stationery</p>
 <p>For Your Loved One</p>
@@ -2355,179 +2347,10 @@
 <p>For Your Loved One</p>
 <p>Stationery</p>
 <p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
 <p>Stationery</p>
-<p>For Your Loved One</p>
-<p>Stationery</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
 <p>For Your Loved One</p>
 <p>Special Memorial</p>
 <p>Stationery</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
-<p>For Your Loved One</p>
 <p>For Your Loved One</p>
 <p>For Your Loved One</p>
 <p>Clonminam Business Park</p>
@@ -2543,8 +2366,8 @@
 <p>ALSO REMEMBERING</p>
 <p>OLIVER McDONALD</p>
 <p>5th Christmas away from home.</p>
-<p>There’s a little place within my heart,</p>
-<p>That is with me every day.</p>
+<p>/T_here’s a little place within my heart,</p>
+<p>/T_hat is with me every day.</p>
 <p>A place where all my memories,</p>
 <p>Are softly tucked away.</p>
 <p>It is the perfect place,</p>
@@ -2572,15 +2395,15 @@
 <p>sons-in-law, grandchildren and great grandchildren.</p>
 <p>May James Rest in Peace</p>
 <hr>
-<p class="page-label">Page 95</p>
-<p>PORILAOISE PARISH RESULIS FOUR</p>
+<p class="page-label">Page 119</p>
+<p>PORILAOISE PARISH RESULTS FOR</p>
 <p>WINNING NUMBERS 10th December 202€</p>
 <p>42, 20. 28. 29 No €14,000 Jackpot Winner</p>
-<p>10 Match 3s win €100 each</p>
+<p>Ean 10 Match 3s win €100 each</p>
 <p>WINNER PROMOTER</p>
 <p>TDCT Online Lotto</p>
 <p>A Wynne Anne Brennan</p>
-<p>JMecill Browns Shop</p>
+<p>J Mecill Browns Shop</p>
 <p>Deirdre O&#x27;Brien Parish Centre</p>
 <p>K Kelly Chris Lacey</p>
 <p>Grace O&#x27;Dea Paul Dooley</p>
@@ -2593,9 +2416,9 @@
 <p>No lotto draw on Thursday 24&quot; &amp; 31st December</p>
 <p>First lotto draw of 2027: Thursday 7th January.</p>
 <p>PLAY PARISH LOTTO ONLINE</p>
-<p>Followuson 3§ @PortaciseParia</p>
-<p>- Like us on facebook</p>
-<p>L£ Portlaciseparishlacisa</p>
+<p>Followuson 5 @PortaciseParia</p>
+<p>Like us on facebook</p>
+<p>Portlaciseparishlaci=</p>
 <p>NEXT WEEKS JACKPOT €15,000</p>
 <p>At next Thursday&#x27;s Lotto</p>
 <p>Draw there will be an</p>
@@ -2616,7 +2439,7 @@
 <p>Using the Envelope boxes for regular donations - boxes available at Church porches</p>
 <p>and Parish Centre</p>
 <p>Direct payment by cheque or cash o Fo Fwell</p>
-<p>+ Cashless tap facility at Parish Church iphone</p>
+<p>+ Cashless tap facllity at Parish Church iphone</p>
 <p>(You can also sign up to a regular contribution via this Pieier</p>
 <p>s Standing order forms available at the Parish Centre (elses |</p>
 <p>Or Transfer directly to our Account SCAN HERE</p>
@@ -2652,7 +2475,7 @@
 <p>AB beeen services Pep Thee Furth Gisair onathm</p>
 <p>herirth Churth ara five sisean an cut wctselte</p>
 <hr>
-<p class="page-label">Page 96</p>
+<p class="page-label">Page 120</p>
 <p>Mochua Print &amp; Design | <a href="https://www.mochuaprint.ie" target="_blank" rel="noopener noreferrer">www.mochuaprint.ie</a></p>
 <hr></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
@@ -2661,7 +2484,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KILDARE AND LEIGHLIN Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="edenderry"><a class="parish-link" href="edenderry.html" target="_blank" rel="noopener noreferrer">Edenderry</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portarlington"><a class="parish-link" href="portarlington.html" target="_blank" rel="noopener noreferrer">Portarlington</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li><li class="parish-item" data-name="tullow"><a class="parish-link" href="tullow.html" target="_blank" rel="noopener noreferrer">Tullow</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="arles"><a class="parish-link" href="arles.html" target="_blank" rel="noopener noreferrer">Arles</a></li><li class="parish-item" data-name="askea"><a class="parish-link" href="askea.html" target="_blank" rel="noopener noreferrer">Askea</a></li><li class="parish-item" data-name="bagenalstown"><a class="parish-link" href="bagenalstown.html" target="_blank" rel="noopener noreferrer">Bagenalstown</a></li><li class="parish-item" data-name="baltinglass"><a class="parish-link" href="baltinglass.html" target="_blank" rel="noopener noreferrer">Baltinglass</a></li><li class="parish-item" data-name="balyna"><a class="parish-link" href="balyna.html" target="_blank" rel="noopener noreferrer">Balyna</a></li><li class="parish-item" data-name="borris"><a class="parish-link" href="borris.html" target="_blank" rel="noopener noreferrer">Borris</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="carlowcathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="clane &amp; rathcoffey"><a class="parish-link" href="clanerathcoffey.html" target="_blank" rel="noopener noreferrer">Clane &amp; Rathcoffey</a></li><li class="parish-item" data-name="clonegal"><a class="parish-link" href="clonegal.html" target="_blank" rel="noopener noreferrer">Clonegal</a></li><li class="parish-item" data-name="clonmore"><a class="parish-link" href="clonmore.html" target="_blank" rel="noopener noreferrer">Clonmore</a></li><li class="parish-item" data-name="edenderry"><a class="parish-link" href="edenderry.html" target="_blank" rel="noopener noreferrer">Edenderry</a></li><li class="parish-item" data-name="graiguecullen/killeshin"><a class="parish-link" href="graiguecullenkilleshin.html" target="_blank" rel="noopener noreferrer">Graiguecullen/Killeshin</a></li><li class="parish-item" data-name="kilcock and newtown parish"><a class="parish-link" href="kilcockandnewtownparish.html" target="_blank" rel="noopener noreferrer">Kilcock and Newtown Parish</a></li><li class="parish-item" data-name="kildare"><a class="parish-link" href="kildareparish.html" target="_blank" rel="noopener noreferrer">Kildare</a></li><li class="parish-item" data-name="kill ardclough &amp; johnstown"><a class="parish-link" href="killardcloughjohnstown.html" target="_blank" rel="noopener noreferrer">Kill Ardclough &amp; Johnstown</a></li><li class="parish-item" data-name="killeigh"><a class="parish-link" href="killeigh.html" target="_blank" rel="noopener noreferrer">Killeigh</a></li><li class="parish-item" data-name="leighlin"><a class="parish-link" href="leighlin.html" target="_blank" rel="noopener noreferrer">Leighlin</a></li><li class="parish-item" data-name="monasterevin"><a class="parish-link" href="monasterevin.html" target="_blank" rel="noopener noreferrer">Monasterevin</a></li><li class="parish-item" data-name="mountmellick"><a class="parish-link" href="mountmellick.html" target="_blank" rel="noopener noreferrer">Mountmellick</a></li><li class="parish-item" data-name="mountrath"><a class="parish-link" href="mountrath.html" target="_blank" rel="noopener noreferrer">Mountrath</a></li><li class="parish-item" data-name="naas"><a class="parish-link" href="naas.html" target="_blank" rel="noopener noreferrer">Naas</a></li><li class="parish-item" data-name="portarlington"><a class="parish-link" href="portarlington.html" target="_blank" rel="noopener noreferrer">Portarlington</a></li><li class="parish-item" data-name="rathvilly kiltegan"><a class="parish-link" href="rathvillykiltegan.html" target="_blank" rel="noopener noreferrer">Rathvilly Kiltegan</a></li><li class="parish-item" data-name="tullow"><a class="parish-link" href="tullow.html" target="_blank" rel="noopener noreferrer">Tullow</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
