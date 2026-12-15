@@ -1,19 +1,37 @@
 {
+  "version": 2,
   "parish_key": "sruleen",
   "display_name": "Sruleen",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
   "start_url": "https://sruleenparish.com",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "site_type": "http_scrape_newest_pdf",
+  "playbook_type": "http_scrape_newest_pdf",
+  "status": "active",
+  "skip": false,
+  "max_bulletin_pages": 16,
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "recorded_date": "2026-12-15",
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "href_patterns": [
+    "/assets/newsletters/"
+  ],
+  "example_url": "https://sruleenparish.com/wp-content/plugins/sruleen-parish/assets/newsletters/2026-12-13.pdf",
   "steps": [
     {
       "action": "goto",
       "url": "https://sruleenparish.com"
     }
   ],
-  "version": 1
+  "operator_notes": [
+    "15/12/2026: batch scanner (docs/discovery/batch-bulletin-probes.json, target 13/12/2026) found the homepage links /wp-content/plugins/sruleen-parish/assets/newsletters/2026-12-13.pdf, PDF masthead and link both 13/12/2026, 1204234 bytes. Name is YYYY-MM-DD.pdf, so the weekly scrape matches next Sunday by name. Proof pack: audit/hunt-1215/sruleen.md. Drafted offline: needs a targeted live harvest before it counts as recovered."
+  ],
+  "do_not": [
+    "Do not pin 2026-12-13.pdf or any dated filename.",
+    "Do not harvest Facebook.",
+    "Do not publish an older or wrong-parish issue as a current bulletin; check date and identity before mega PDF."
+  ]
 }

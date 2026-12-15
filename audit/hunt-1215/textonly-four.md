@@ -1,0 +1,10 @@
+# The four "no PDF" text-only parishes (checked 15/12/2026, offline)
+
+Nothing drafted. The sandbox cannot open the parish sites, and the repo holds no saved copy of any of these pages, so no selector or capture could be proved. The print-to-PDF machinery exists (`print_to_pdf` step, `http_scrape_newest_html`, `rolling_html_issue`; see working examples `dublin/rush`, `dublin/dollymount`, `ossory/aghaviller`) but each needs the live page.
+
+| Parish | Recipe now | What the repo says | Verdict |
+|---|---|---|---|
+| Stamullen (meath/stamullen) | `link_only`, skip, start `https://sjparish.ie/newsletters/` | Weekly text posts exist (`/newsletter/<sunday-name>-<date>/`). Browser gets ERR_HTTP2_PROTOCOL_ERROR; plain HTTP gets a site access check; the 04/12 print was ~678 bytes (blank). `harvester/replay.py` already has a plain-HTTP print fallback, but the page content looks JavaScript-built. Reader page for the Christmas notice is hand-made (`scripts/stamullen_reader.py`). | Needs a human with a browser. A print_to_pdf recipe would produce a blank or blocked page. Not drafted. |
+| Rathkenny (meath/rathkenny) | `link_only`, skip | 14/12 check: Parish Bulletin page has opinion articles; the bulletin text is headed 30 Aug 2026, nothing newer. | Nothing current to print. Do not enable: it would publish a 15-week-old page. Not drafted. |
+| Merrion Road (dublin/merrionroad) | `link_only`, skip, start `https://merrionroadchurch.ie` | 14/12 check: homepage shows a "Weekly Parish Notices" text section headed Third Sunday of Advent 13/12/2026; no file. | The only real candidate. Needs someone to open the page and give the section's heading/CSS class, then use `rolling_html_issue` (as Aghaviller) with `print_to_pdf`. Without the selector the recipe would print the whole homepage. Not drafted. |
+| Jobstown (dublin/jobstown) | `link_only`, skip, start `https://www.stthomasjobstown.com` | 14/12 check: dated news posts (latest Christmas Services 13/12) but no newsletter or bulletin; `last_pdf_week` 29/11 shows something was once captured. | No weekly notices page found. Not drafted; worth asking the parish what the 29/11 file was. |
