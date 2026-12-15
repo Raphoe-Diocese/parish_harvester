@@ -1,10 +1,10 @@
-# Run tests — run 49665291586
+# Run tests — run 49666472960
 
-- Title: Diocese pages: this week's newsletters at the top, 'No newsletter this week' at the bottom, greyed A-Z; parish pages: other newsletters this week
-- Event: pull_request · branch claude/diocese-page-links · commit 1d64bac3
-- Started: 2026-12-15T22:38:29Z · updated: 2026-12-15T22:42:37Z
+- Title: Parish sign-ups get only their parish's newsletter, once a week, when it is available
+- Event: pull_request · branch claude/parish-only-email · commit 3327ae12
+- Started: 2026-12-15T22:45:00Z · updated: 2026-12-15T22:48:53Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49665291586
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49666472960
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49665291586) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49666472960) for details.
