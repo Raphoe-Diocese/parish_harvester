@@ -50,3 +50,14 @@ def test_committed_stubs_in_docs_are_zero_second():
         m = re.search(r'http-equiv="refresh" content="(\d+)', text)
         if m and p.parent.name in sl.COUNTIES:
             assert m.group(1) == "0", p
+
+
+def test_headless_stamullen_stub_gets_viewport_and_icon():
+    stamullen = _load("stamullen_reader").reader_alias()
+    assert 'name="viewport"' in stamullen and 'rel="icon"' in stamullen and 'content="0; url=stamullen.html"' in stamullen
+    old = ('<!doctype html><html lang="en"><meta charset="utf-8"><title>S</title>'
+           '<meta http-equiv="refresh" content="0; url=stamullen.html">'
+           '<p><a href="stamullen.html">Open</a>.</p></html>')
+    out = sp.fix_redirect_stub(old)
+    assert 'name="viewport"' in out and 'rel="icon"' in out and out.count('<a href="stamullen.html">') == 1
+    assert sp.fix_redirect_stub(out) == out

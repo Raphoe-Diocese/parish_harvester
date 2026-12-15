@@ -172,7 +172,10 @@ _FAVICON = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" ty
 
 def fix_redirect_stub(text: str) -> str:
     m = _REFRESH.search(text)
-    if not m or "</head>" not in text:
+    if not m:
+        return text
+    headless = "</head>" not in text  # tiny stubs written without <head>
+    if headless and "<meta" not in text:
         return text
     target = m.group(3).strip()
     text = _REFRESH.sub(lambda x: f"{x.group(1)}0{x.group(2)}{x.group(3)}{x.group(4)}", text, count=1)
@@ -182,7 +185,10 @@ def fix_redirect_stub(text: str) -> str:
     if not re.search(r'<link\b[^>]*rel=["\'](?:shortcut )?icon["\']', text, re.I):
         add += _FAVICON + "\n"
     if add:
-        text = text.replace("</head>", add + "</head>", 1)
+        if headless:
+            text = re.sub(r"(<meta\b[^>]*charset[^>]*>)", lambda x: x.group(1) + add.replace("\n", ""), text, count=1, flags=re.I)
+        else:
+            text = text.replace("</head>", add + "</head>", 1)
     body = text.split("<body", 1)[1] if "<body" in text else ""
     has_link = re.search(r'<a\b[^>]*\bhref=["\']' + re.escape(target) + r'["\']', body)
     if not has_link and target and "</body>" in text:
