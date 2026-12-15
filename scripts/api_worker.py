@@ -141,13 +141,23 @@ def run_agent(meta, body, model, effort, max_usd):
     options = ClaudeAgentOptions(
         model=model, effort=effort, max_turns=int(meta.get("max_turns", 30)),
         max_budget_usd=max_usd, tools=["Read", "Write", "Edit", "Glob", "Grep", "Bash"],
-        permission_mode="bypassPermissions", cwd=os.getcwd(),
+        permission_mode="bypassPermissions", cwd=os.getcwd(), max_buffer_size=64 * 1024 * 1024,
         system_prompt=SYSTEM.format(branch=os.environ.get("BRANCH", "?")))
-    log, final = [], {}
+    log, final, usage = [], {}, {}  # usage per API message id, for a cost if the CLI dies
+
+    def spent():
+        total = 0.0
+        for mdl, u in usage.values():
+            key = next((k for k in PRICE if (mdl or "").startswith(k)), model)
+            total += cost(key, u.get("input_tokens", 0), u.get("output_tokens", 0),
+                          u.get("cache_creation_input_tokens", 0), u.get("cache_read_input_tokens", 0))
+        return total
 
     async def go():
         async for msg in query(prompt=body, options=options):
             if isinstance(msg, AssistantMessage):
+                if msg.usage and msg.message_id:
+                    usage[msg.message_id] = (msg.model, msg.usage)
                 for block in msg.content:
                     name = getattr(block, "name", None)
                     line = (f"{name}: {json.dumps(getattr(block, 'input', ''))[:200]}" if name
@@ -160,12 +170,14 @@ def run_agent(meta, body, model, effort, max_usd):
 
     try:
         anyio.run(go)
-    except Exception as e:  # the CLI died: spend so far is unknown unless a result arrived
+    except Exception as e:  # the CLI died: cost estimated from the messages seen so far
         if "m" not in final:
-            return {"status": f"error: {type(e).__name__}: {e}"[:600], "log": log[-40:]}
+            return {"status": f"error: {type(e).__name__}: {e}"[:600], "log": log[-40:],
+                    "cost_usd": spent(), "turns": len(usage)}
     m = final.get("m")
     if m is None:
-        return {"status": "error: no result from the Agent SDK", "log": log[-40:]}
+        return {"status": "error: no result from the Agent SDK", "log": log[-40:],
+                "cost_usd": spent(), "turns": len(usage)}
     u = m.usage or {}
     ok = m.subtype == "success" and not m.is_error
     why = " ".join(str(x) for x in (m.subtype, m.api_error_status or "", m.errors or "") if x)
@@ -280,6 +292,11 @@ def run():
         raise SystemExit(f"Run failed: {result['status']}")
 
 
+def run_url():
+    return (f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
+            f"/actions/runs/{os.environ['GITHUB_RUN_ID']}")
+
+
 def git(*args):
     p = subprocess.run(["git", "-c", "core.quotePath=false", "-c", "core.hooksPath=/dev/null", *args],
                        text=True, capture_output=True)
@@ -297,10 +314,11 @@ def commit_and_push(out, branch, res):
     git("update-ref", f"refs/heads/{branch}", base)
     git("read-tree", base)
     git("apply", "--cached", "--binary", patch)
-    changed = [f for f in git("diff", "--cached", "--name-only", "-z", "--no-renames",
-                              "--diff-filter=ACMRT", base).split("\0") if f]
-    protected = [f for f in changed if any(f == p or f.startswith(p + "/") for p in PROTECTED)]
-    big = [f for f in changed if f not in protected and
+    def changed(*filt):
+        return [f for f in git("diff", "--cached", "--name-only", "-z", "--no-renames", *filt,
+                               base).split("\0") if f]
+    protected = [f for f in changed() if any(f == p or f.startswith(p + "/") for p in PROTECTED)]
+    big = [f for f in changed("--diff-filter=ACMRT") if f not in protected and
            (f.lower().endswith(".pdf") or int(git("cat-file", "-s", f":{f}")) > 5_000_000)]
     if protected or big:
         git("reset", "-q", base, "--", *protected, *big)
@@ -308,15 +326,15 @@ def commit_and_push(out, branch, res):
                    (("protected path", protected), ("PDF or over 5 MB", big)) if fs)
     if subprocess.run(["git", "diff", "--cached", "--quiet", base]).returncode == 0:
         return ("no changes to commit\n" + note).strip()
-    if SECRET.search(git("diff", "--cached", base)):
+    if SECRET.search(git("diff", "--cached", "-a", base)):
         raise SystemExit("Refusing to commit: the change contains what looks like an API key or token")
     repo = os.environ["GITHUB_REPOSITORY"]
-    run_url = f"{os.environ['GITHUB_SERVER_URL']}/{repo}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     git("-c", "user.name=api-worker", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
         "commit", "-q", "-m", f"api-worker: {res.get('title') or branch} ({res.get('model')}, "
-                              f"{str(res.get('status'))[:60]})\n\nRun: {run_url}\n{note}")
-    git("push", "-q", f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{repo}.git",
-        f"HEAD:refs/heads/{branch}")
+                              f"{str(res.get('status'))[:60]})\n\nRun: {run_url()}\n{note}")
+    auth = base64.b64encode(f"x-access-token:{os.environ['GH_TOKEN']}".encode()).decode()
+    git("-c", f"http.extraheader=AUTHORIZATION: basic {auth}", "push", "-q",
+        f"https://github.com/{repo}.git", f"HEAD:refs/heads/{branch}")
     return (f"pushed {git('rev-parse', '--short', 'HEAD')} to {branch}\n{note}").strip()
 
 
@@ -356,10 +374,13 @@ def publish():
     tests_path = os.path.join(out, "tests.txt")
     tests = open(tests_path).read().strip() if os.path.exists(tests_path) else ""
     try:
-        pushed = commit_and_push(out, branch, res)
-    except SystemExit as e:
+        if os.environ.get("RUN_JOB") == "cancelled":
+            pushed = "nothing pushed: the run was cancelled"
+        else:
+            pushed = commit_and_push(out, branch, res)
+    except (SystemExit, Exception) as e:
         pushed = f"FAILED: {e}"
-    problems = [] if res.get("status") == "ok" else [str(res.get("status"))]
+    problems = [] if res.get("status") == "ok" else [str(res.get("status")).removeprefix("error: ")]
     if re.search(r"exit [1-9]", tests):
         problems.append("tests failed")
     if os.environ.get("RUN_JOB") != "success" and not problems:
@@ -375,13 +396,12 @@ def publish():
 def ledger(res, status, tests, pushed):
     repo, branch = os.environ["GITHUB_REPOSITORY"], os.environ["BRANCH"]
     run_id = f"{os.environ['GITHUB_RUN_ID']}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
-    run_url = f"{os.environ['GITHUB_SERVER_URL']}/{repo}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     usd = "unknown" if res.get("cost_usd") is None else f"{res['cost_usd']:.4f}"
     tokens = [res.get(k, 0) for k in ("input_tokens", "output_tokens", "cache_write_tokens", "cache_read_tokens")]
     now = datetime.now(timezone.utc)
     report = "\n".join([
         f"# API worker run {run_id} ({now:%d/%m/%Y}): {res.get('title') or branch}", "",
-        f"- Branch: `{branch}` · run {run_url}",
+        f"- Branch: `{branch}` · run {run_url()}",
         f"- Model: {res.get('model')}, effort {res.get('effort')}, mode {res.get('mode')}, turns {res.get('turns', '')}",
         f"- Status: **{status}**",
         f"- Cost: ${usd} (input {tokens[0]}, output {tokens[1]}, cache write {tokens[2]}, cache read {tokens[3]} tokens)",
