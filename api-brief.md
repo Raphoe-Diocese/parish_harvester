@@ -1,22 +1,22 @@
 ---
-title: Hold the wrong Ossory and Sutton files by exact bytes (finish PR #745), retry
-model: claude-sonnet-5-5
+title: Independent Opus review of the exact-bytes holds (Ossory, Sutton, Killina)
+model: claude-opus-5-5
 effort: high
-max_turns: 60
-max_usd: 2.00
-tests: true
+max_turns: 30
+max_usd: 1.20
 ---
-Frank said yes on 14/12/2026 to holding these wrong files, which are live now, so readers get the "Help us find this newsletter" holding page instead of a wrong newsletter. Read AGENTS.md first.
+You are the independent reviewer of this branch. You did not write it. Read-only: change no repo files. Read AGENTS.md first (the five referees).
 
-This branch is current main plus PR #745 (scripts/withhold_misfiled_kerry.py: three Ossory entries in the REVIEWED list, issue 2026-12-13, kind "reviewed"; tests/test_ossory_hold_1213.py).
+The change (compare with origin/main: `git diff origin/main -- scripts/withhold_misfiled_kerry.py tests/test_ossory_hold_1213.py`) adds exact-bytes "reviewed" holds for issue 2026-12-13, so these parishes show the holding page instead of a wrong newsletter. Frank said yes to the Ossory and Sutton holds on 14/12/2026. Killina was added by the writer's own judgment.
+- Ballyhale, Thomastown, Mooncoin (Ossory): a January 2025 issue, a 17/03/2026 St Patrick's Day issue, a church accounts page.
+- Sutton (Dublin): the diocesan safeguarding newsletter. The writer says main already holds it with a text-signature rule, so this entry is a backstop.
+- Killina (Meath): a single 554x554 Advent prayer picture with no Mass times. The writer called it "not a newsletter".
 
-1. Ossory. Main has moved since #745 was written. Recompute the sha256 of the current docs/parishes/ossory/ files for Ballyhale, Thomastown and Mooncoin. Show their first-page text as evidence that each is still wrong: Ballyhale a January 2025 issue, Thomastown its 17/03/2026 St Patrick's Day issue, Mooncoin a church accounts page for the year to 31/12/2024. If a digest changed, update the entry only when the new file is still wrong. If a file is now correct, drop its hold and say so.
-2. Sutton (Dublin, St Fintan's). An automatic pickup (commit 38ccf596) replaced Sutton's file with the diocesan "Child Safeguarding & Protection Service NEWSLETTER DECEMBER 2026", which isn't Sutton's. Find Sutton's parish key and current file, show the evidence, and add an exact-bytes REVIEWED hold for issue 2026-12-13, exactly like the Ossory entries. Add Sutton to the test, or add a sibling test in the same style.
-3. Killina (Meath). Its text version reads "Page 1 Killina" over and over. Check the current PDF and its -ocr.html page:
-   - If the PDF is wrong (not Killina's newsletter for 13/12/2026), hold it the same way.
-   - If only the text is garbled, change nothing, and report the evidence and what produces that text.
-4. Proof: two deploy builds. Read .github/workflows/deploy-pages.yml to see how the deploy runs scripts/withhold_misfiled_kerry.py, then scripts/add_holding_pages.py, then scripts/enrich_site.py, and with which arguments. Run that chain on two temp copies of docs/ under api-data/: one using the scripts as they are on main (`git show origin/main:<path>` gives main's copies; HEAD^1 history is not available, so use origin/main), one using this branch. Skip any network step.
-   - Diff the two outputs and list every differing file. Only the held parishes may change, plus the pages that list them: their diocese page, the collated PDF's page index, the bulletins/ diocese pages and the Christmas "no times" counts.
-   - Give the holding-page count and each affected diocese's "this week" count, before and after.
-5. Keep command output short (pipe long output to files under api-data/ and read only what you need). Run the tests you touched with pytest. The workflow runs the full suite and the JS tests after you finish.
-Your final message gives each hold with its sha256 and evidence, the build diff summary, the counts before and after, the test results, and anything that needs Frank.
+Check, with evidence:
+1. Each sha256 matches the file now in docs/parishes/<diocese>/ (compute it), and each file really is wrong. Read the first-page text or the -ocr.html text.
+2. The code change is minimal, in the existing REVIEWED style, scoped to issue 2026-12-13, and cannot hold anything else.
+3. The tests are real: they would fail without the change, and no existing test was weakened. Run them with pytest.
+4. The effect, by running only scripts/withhold_misfiled_kerry.py, as deploy-pages.yml runs it, on a copy of docs/ under api-data/, with origin/main's script and with this branch's. List the parishes withheld in each run, and check that the only differences are these parishes.
+5. Side effects the writer reported: holding Killina removes its Christmas times (from its 06/12 newsletter) from the Christmas pages, and Ossory's "no times" count changes. Say whether this conflicts with Frank's rule "keep Christmas Mass times that have been published until a newer newsletter updates them", and what the least risky option is.
+6. Durrow: the older Durrow hold no longer matches the current file. Look at the current Durrow file and say whether it is a correct newsletter.
+Final message: findings ranked blocker / should fix / nit, a per-parish verdict (hold or don't hold), and approve, approve with fixes, or reject.
