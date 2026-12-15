@@ -24,3 +24,11 @@ def test_date_after_dash_removed():
 def test_plain_name_kept():
     assert mod.parish_display_name("Kilcar &amp; Glencolmcille") == "Kilcar & Glencolmcille"
     assert mod.parish_display_name("Newsletter Road Parish") == "Newsletter Road Parish"
+
+
+def test_spaced_dash_inside_a_name_is_kept():
+    assert mod.parish_display_name("Kilcar - Glencolmcille Parish Newsletter") == "Kilcar - Glencolmcille"
+
+
+def test_heading_that_is_only_a_label_is_left_whole():
+    assert mod.parish_display_name("Parish Newsletter") == "Parish Newsletter"
