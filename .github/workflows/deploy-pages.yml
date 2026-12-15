@@ -486,6 +486,9 @@ jobs:
       - name: Fix diocese links and joined letters in newsletter text (Frank 12/12/2026)
         run: python3 scripts/site_text_fixes.py _site || echo "::warning::Site text fixes step failed"
 
+      - name: Page fixes (empty PDF buttons, same-tab Back links, headings, titles, redirects)
+        run: python3 scripts/site_polish.py _site || echo "::warning::Site polish step failed"
+
       - name: Add sitemap, robots.txt and search verification
         env:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
