@@ -17,9 +17,8 @@
     "position": "top"
   },
   "href_patterns": [
-    "/assets/newsletters/"
+    "/newsletters/20"
   ],
-  "example_url": "https://sruleenparish.com/wp-content/plugins/sruleen-parish/assets/newsletters/2026-12-13.pdf",
   "steps": [
     {
       "action": "goto",
@@ -27,7 +26,8 @@
     }
   ],
   "operator_notes": [
-    "15/12/2026: batch scanner (docs/discovery/batch-bulletin-probes.json, target 13/12/2026) found the homepage links /wp-content/plugins/sruleen-parish/assets/newsletters/2026-12-13.pdf, PDF masthead and link both 13/12/2026, 1204234 bytes. Name is YYYY-MM-DD.pdf, so the weekly scrape matches next Sunday by name. Proof pack: audit/hunt-1215/sruleen.md. Drafted offline: needs a targeted live harvest before it counts as recovered."
+    "15/12/2026: batch scanner (docs/discovery/batch-bulletin-probes.json, target 13/12/2026) found the homepage links /wp-content/plugins/sruleen-parish/assets/newsletters/2026-12-13.pdf, PDF masthead and link both 13/12/2026, 1204234 bytes. Name is YYYY-MM-DD.pdf, so the weekly scrape matches next Sunday by name. Proof pack: audit/hunt-1215/sruleen.md. Drafted offline: needs a targeted live harvest before it counts as recovered. 16/12/2026 review: href_skip_patterns are NOT read by the http_scrape_newest_pdf path, so only the narrow href_patterns keep undated files (Christmas posters, Mass times, large print, PPPC) out; an undated link would otherwise score as the target Sunday once last week's URL differs. No example_url: it would switch on the predicted-dated-PDF fallback.",
+    "16/12/2026: a competing wp_json_newest_media draft (pending h5, weekly posts on /parish-news/ with PDFs in /wp-content/uploads/YYYY/MM/sruleen-newsletter-sunday-13th-dec-...pdf) was removed: its only filter was '.pdf' plus a guessed skip list, which cannot tell a newsletter from any other upload. If the plugin path stops being linked from the homepage, that uploads naming is the fallback lead."
   ],
   "do_not": [
     "Do not pin 2026-12-13.pdf or any dated filename.",

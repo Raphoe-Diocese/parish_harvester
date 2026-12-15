@@ -17,10 +17,8 @@
     "position": "top"
   },
   "href_patterns": [
-    "/uploads/k-",
-    "-cycle-"
+    "-sunday-of-advent-cycle-"
   ],
-  "example_url": "https://rathfarnhamparish.ie/wp-content/uploads/K-Third-Sunday-of-Advent-Cycle-B-December-13th-2026.pdf",
   "steps": [
     {
       "action": "goto",
@@ -28,7 +26,7 @@
     }
   ],
   "operator_notes": [
-    "15/12/2026: batch scanner (target 13/12/2026) found the homepage links /wp-content/uploads/K-Third-Sunday-of-Advent-Cycle-B-December-13th-2026.pdf, PDF masthead and link both 13/12/2026, 2797231 bytes (also proved by the scanner on an earlier Sunday, discovery_memory times_proved 2). Name carries the written date (<Month>-<day>th-<year>), so the weekly scrape matches next Sunday by name. Proof pack: audit/hunt-1215/rathfarnham.md. Drafted offline: needs a targeted live harvest before it counts as recovered."
+    "15/12/2026: batch scanner (target 13/12/2026) found the homepage links /wp-content/uploads/K-Third-Sunday-of-Advent-Cycle-B-December-13th-2026.pdf, PDF masthead and link both 13/12/2026, 2797231 bytes (also proved by the scanner on an earlier Sunday, discovery_memory times_proved 2). Name carries the written date (<Month>-<day>th-<year>), so the weekly scrape matches next Sunday by name. Proof pack: audit/hunt-1215/rathfarnham.md. Drafted offline: needs a targeted live harvest before it counts as recovered. 16/12/2026 review: href_skip_patterns are NOT read by the http_scrape_newest_pdf path, so only the narrow href_patterns keep undated files (Christmas posters, Mass times, large print, PPPC) out; an undated link would otherwise score as the target Sunday once last week's URL differs. No example_url: it would switch on the predicted-dated-PDF fallback. Pattern is Advent-specific on purpose: a name outside it (e.g. the 27/12 Holy Family sheet) fails honestly and the pattern needs extending for each new season."
   ],
   "do_not": [
     "Do not pin the Third-Sunday-of-Advent file or any dated filename.",
