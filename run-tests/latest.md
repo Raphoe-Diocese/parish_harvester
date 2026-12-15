@@ -1,10 +1,10 @@
-# Run tests — run 49519530833
+# Run tests — run 49521780059
 
-- Title: Remove the midweek late pickups (Mon-Wed crons)
-- Event: pull_request · branch claude/remove-midweek-pickups · commit 4ba61d6b
-- Started: 2026-12-15T10:32:04Z · updated: 2026-12-15T10:36:40Z
+- Title: First safe cuts: delete four provably dead scripts
+- Event: pull_request · branch claude/safe-cuts-1 · commit 9a5ad723
+- Started: 2026-12-15T10:44:34Z · updated: 2026-12-15T10:49:02Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49519530833
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49521780059
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49519530833) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49521780059) for details.
