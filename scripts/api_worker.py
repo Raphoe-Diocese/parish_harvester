@@ -14,7 +14,10 @@ The brief is api-brief.md on an api/** branch: `key: value` lines between two
   max_turns   agent turns (default 30)
   max_usd     hard dollar cap for the run (default 2; refused above 8)
   max_output_tokens   single (default 16000) and batch (default 600)
-  max_input_tokens, thinking (adaptive | off)   single only
+  thinking    single and batch: adaptive (single's default) | off (explicitly
+              disabled: models that think by default otherwise spend the whole
+              output budget thinking) | omit in batch for the model default
+  max_input_tokens    single only
   tests       true: install requirements first; after the brief, run the full
               Python and extension JS tests and put the result in the report
   sparse      cone-mode sparse checkout dirs (root files and scripts/ always;
@@ -189,6 +192,11 @@ def run_agent(meta, body, model, effort, max_usd):
             "text": m.result or "", "log": log[-40:]}
 
 
+def thinking(meta, default):
+    mode = meta.get("thinking", default)
+    return {"thinking": {"type": "disabled" if mode == "off" else "adaptive"}} if mode else {}
+
+
 def run_single(meta, body, model, effort, max_usd):
     import anthropic
     client = anthropic.Anthropic(max_retries=3)
@@ -206,9 +214,8 @@ def run_single(meta, body, model, effort, max_usd):
         return {"status": f"error: {n} input tokens is over max_input_tokens {cap_in}", "cost_usd": 0.0}
     if worst > max_usd:
         return {"status": f"error: worst case ${worst:.2f} is over max_usd {max_usd}", "cost_usd": 0.0}
-    extra = {} if meta.get("thinking") == "off" else {"thinking": {"type": "adaptive"}}
     with client.messages.stream(model=model, max_tokens=max_out, messages=messages,
-                                output_config={"effort": effort}, **extra) as stream:
+                                output_config={"effort": effort}, **thinking(meta, "adaptive")) as stream:
         msg = stream.get_final_message()
     text = "".join(b.text for b in msg.content if b.type == "text")
     out_path = meta.get("output", os.path.join(DATA, "answer.md"))
@@ -235,7 +242,7 @@ def run_batch(meta, body, model, effort, max_usd):
         return {"status": f"error: worst case ${worst:.2f} is over max_usd {max_usd}", "cost_usd": 0.0}
     batch = client.messages.batches.create(requests=[{"custom_id": r["custom_id"], "params": {
         "model": model, "max_tokens": max_out, "system": body, "output_config": {"effort": effort},
-        "messages": [{"role": "user", "content": r["text"]}]}} for r in rows])
+        "messages": [{"role": "user", "content": r["text"]}], **thinking(meta, None)}} for r in rows])
     try:
         deadline = time.time() + 80 * 60
         while batch.processing_status != "ended":
@@ -249,8 +256,11 @@ def run_batch(meta, body, model, effort, max_usd):
             if entry.result.type == "succeeded":
                 m = entry.result.message
                 row["text"] = "".join(b.text for b in m.content if b.type == "text")
+                row["stop_reason"] = m.stop_reason
                 tin, tout = tin + m.usage.input_tokens, tout + m.usage.output_tokens
                 spent += cost(model, m.usage.input_tokens, m.usage.output_tokens, batch=True)
+                if m.stop_reason == "max_tokens" or not row["text"].strip():
+                    failed += 1  # an answer cut short or empty is not a result
             else:
                 failed += 1
                 row["error"] = str(getattr(entry.result, "error", ""))[:300]
@@ -265,7 +275,7 @@ def run_batch(meta, body, model, effort, max_usd):
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in out)
-    return {"status": "ok" if not failed else f"error: {failed} of {len(rows)} requests failed",
+    return {"status": "ok" if not failed else f"error: {failed} of {len(rows)} requests failed or were cut short",
             "turns": len(rows), "input_tokens": tin, "output_tokens": tout, "cost_usd": spent,
             "text": f"Batch {batch.id}: {len(rows) - failed} of {len(rows)} succeeded; results in {out_path}."}
 
