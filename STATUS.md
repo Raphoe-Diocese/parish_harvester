@@ -2,26 +2,27 @@
 
 One page only. Edit it in place at the end of every run and never append a log. History is in `notes/archive/`.
 
-**Updated:** 15/12/2026 evening by Claude (scheduled overseer run) · **Main:** f77ecba · **Live site:** Pages run 49580825109 (15/12/2026 15:52, commit 97221e5)
+**Updated:** 15/12/2026 late by Claude (overseer, live conversation) · **Main:** 281d0a9e · **Live site:** Pages run 49655539941 (15/12/2026 21:47)
 
 ## Rules in force (Frank, 14/12/2026)
 
 - One writer: Claude as overseer. ChatGPT and other AIs review only and do not push. On 15/12 two overseer sessions (the live conversation and the scheduled run) worked at once. Before starting, check the open `api/**` runs and PRs, and don't take work another session is doing.
-- **API first:** work that can run in GitHub Actions goes through the API worker (AGENTS.md); in-session helpers bill Frank's plan. Haiku counts and checks, Sonnet writes code, a separate run reviews (Opus for gate, harvest or deploy).
+- **Plan first since 15/12 evening (Frank):** use in-session helpers on Frank's Claude plan and SAVE the remaining API credit (about $8.60 left; keep $5 for weekend checks). Cheapest model that does the job: Haiku checks, Sonnet code and reviews, Opus only for gate, harvest or deploy reviews.
 - Every change goes on its own branch and PR, with tests passing and the live-site scoreboard taken before and after. If any number drops, it needs a reason Frank has agreed or it doesn't merge.
 - **Referees (AGENTS.md):** tests, independent review, scoreboard compare, live check, reader reports. A change is "done" only when all five have passed, with evidence.
-- Frank says yes before anything changes the live site or the Sunday harvest. In auto mode the overseer cannot merge to main or change scheduled tasks: Frank merges.
+- Frank says yes before anything changes the live site or the Sunday harvest (15/12: "merge and deploy whatever is logical" once the referees pass). Scheduled-task changes need his explicit yes.
+- Every request Frank makes goes in the table at the top of GAMEPLAN.md the same day and stays until done.
 - No emails, parish outreach, radio invitations or public reports. Show dates as DD/MM/YYYY. Feature freeze until three clean Sundays, except reader reports.
 
-## Live-site scoreboard (15/12/2026 15:58 UTC, after #754 and #744 went live)
+## Live-site scoreboard (15/12/2026 21:54 UTC, after today's merges)
 
-473 this week · 12 older · 648 holding · 492/492 parish PDFs OK · 26/26 mega PDFs OK, indexes match · 2,647 internal links, 0 broken · Christmas 212 entries (179 with times) · reader form 1,281/1,281 and 26/26. Compared with `_1537`, only Ossory moved: 14 → 11 this week, and Ballyhale, Mooncoin and Thomastown are holding pages, as intended. The collated PDF went from 26 to 20 pages. Christmas is unchanged. Live probe (run 49583773913): the three wrong PDFs return 404. The Christmas pages show Iskaheen (from the 06/12 newsletter), Ballyhale (13/12), Sutton (13/12) and Killina (06/12).
+Deployed 15/12 with referees passed (tests, independent review, scoreboard before/after, live check): #754 Ossory holds and #744 no midweek pickups (15:52); #768 site fixes: no dead PDF buttons, same-tab Back links, branded 404, "and" in diocese names, one h1, Clontarf date, PDF page titles, counting-safe short links (20:55); #769 email sign-ups: parish box, gentle bar, typo check, check-your-inbox panel, sign-up form on /email/ (21:17) and #770 parish name in the box ("with Annagry first", 21:32); #765 Christmas 13/12 times (21:47): with times 179 -> 205, parishes 212 -> 213. No unexplained drops in any compare. Dublin "no newsletter listed" 91 -> 89 at the 20:55 deploy came from newer data, not #768 (trial build 91 both sides); Monday check to name the 2 parishes.
+Merged, live at Sunday's harvest: #762 Ossory recipes (Ballyhale, Thomastown, Mooncoin), #767 Sruleen and Rathfarnham (Rathfarnham's pattern is Advent-only: widen before 27/12).
 
 ## Waiting for Frank
 
-1. **#762 Ossory recipes** (Ballyhale, Thomastown, Mooncoin pick the current newsletter; `parish_scoped_only` so a failed fetch never falls back to accounts or old issues). Proof packs in the PR. CI green. Opus review approve-with-fixes (49582860898), fix, Opus re-review **approve** (49588899421). After merge, a single-parish test run each brings their 13/12 newsletters back before Sunday (needs Frank's yes).
-2. **#765 Christmas 13/12 times** (supersedes #747 and #748). It shows the 13/12 newsletters' times for 29 parishes (6 new). The build has 295 → 301 entries, none removed, and the kept entries are unchanged. Sonnet review: approve with fixes (49583445337). Fixed: Castlederg's two reconciliation services (18/12 and 19/12) are kept, checked against the PDF's word positions. Re-review **approve** (49590877907). The deploy's Christmas check on the PR head gives 0 errors. CI green.
-3. Close #745 (superseded by #754), #747 and #748 (superseded by #765), and #746 (superseded by the gate).
+1. Paste the new `uploader/apps_script/Readers.gs` into the Apps Script project and deploy a new version (steps in `uploader/READER_EMAIL_SETUP.md`). Until then the reminder and the parish-named confirm email are not running; the site box already works with the old script.
+2. Yes for the weekend watcher (build after 20/12, log-only on 27/12) and Merrion Road as a print-to-PDF recipe.
 
 ## Open work, in order
 
@@ -39,11 +40,12 @@ One page only. Edit it in place at the end of every run and never append a log. 
 
 ## Facts worth knowing
 
-- Late pickup now runs only Sunday 18:40 and 21:40 Irish time (#744). Since the merge, no midweek runs have started.
+- The Late pickup workflow is switched OFF in GitHub (15/12, Frank's yes); #744 also removed its midweek crons. Keep it off until one-diocese runs use the full guards, then turn it back on for Sunday evenings only.
+- 15/12 newsletter count diagnosis (`api/missing-1213`): Monday-for-Monday 504 (07/12) vs 499 (14/12); 16 of 07/12's were wrong files; 5 probable wrongly missing (Clones, Dalkey, Allihies, Ballinskelligs, Boyle), fixes drafted on `api/missing-fix-1215` (not reviewed yet). The 113 hunt finds were mostly already published (77) or false (25); no step turns finds into recipes (needs an identity check).
 - API worker spend: $31.41 of the $40 December credit by 15/12 evening (48 runs); keep $5 for the weekend checks. Spend is in `ops-reports/api-spend.csv`.
 - Stats (GoatCounter, 07/12 to 13/12): 10,041 visitors and 22,539 pageviews; most pageviews (16,364) come from Google search. 321 active email subscribers, 317 of them in Raphoe. 0 real reader reports.
 - Tests on main are green (CI on 97221e5). A push to main touching `docs/**`, `mega_pdf/**`, `extension/**` or `deploy-pages.yml` deploys the live site.
 
 ## Next action
 
-Frank: merge #762, then say yes to single-parish test runs for Ballyhale, Thomastown and Mooncoin. Merge #765 once its fix is re-reviewed. Then the gate, with its Christmas keep covering older-issue and failed rows.
+Before Sunday 20/12 14:00: review and merge the gate (`api/gate`, deploy-side only), the five wrongly-missing fixes (`api/missing-fix-1215`), and Carrickfergus/holds (`api/holds-1215`), each through the referees. Saturday check runs 19/12 17:54, Monday check 21/12 08:56.
