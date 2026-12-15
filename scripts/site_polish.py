@@ -15,7 +15,8 @@ site to bring the pages already published into line. Safe to run again.
    and Leighlin, Galway, Kilmacduagh and Kilfenora, plus Waterford and
    Lismore, Cashel and Emly, Ardagh and Clonmacnoise) in visible text:
    page text, titles and descriptions, and the parish find box list. Newsletter
-   text (the text-version panel), scripts, styles, URLs and data-* attributes
+   text (the text-version panel), organisation names in the contacts
+   directory (ul.c-list: they keep their own spelling), scripts, styles, URLs and data-* attributes
    are never touched. The "&" spelling is also a data key (parish_status.json,
    tests), so it is changed here, at deploy, not in the data.
 
@@ -24,11 +25,13 @@ site to bring the pages already published into line. Safe to run again.
    -pdf / -ocr pages had no <h1>: their title line (<span class="title-line">)
    becomes the <h1>, with margin 0 so nothing moves.
 
-5. A raw timestamp such as "2026-11-29 23:01:22 UTC" in page text is shown as
-   DD/MM/YYYY. (It comes from a Cloudflare "Error 525" page that was captured
+5. A raw timestamp such as "2026-11-29 23:01:22 UTC" is shown as DD/MM/YYYY,
+   but only in a text line that is part of a captured website error page
+   (the line mentions Cloudflare). Any other newsletter text is left alone. (It comes from a Cloudflare "Error 525" page that was captured
    and read as if it were a newsletter, e.g. Clontarf St Anthony's page 48.)
 
-6. Redirect stubs (<meta http-equiv="refresh">): 0-second refresh, a viewport
+6. Redirect stubs (<meta http-equiv="refresh">): 0-second refresh (not on
+   pages whose script waits for the visitor counter), a viewport
    meta, a favicon, and a visible link to the target in the body.
 
 Usage: python3 scripts/site_polish.py _site
@@ -110,7 +113,7 @@ def diocese_names_and(text: str) -> str:
                         protect_tag = ""
                 out.append(tok)
                 continue
-            if not closing and (tag in _SKIP_TAGS or re.search(r'\bid="(?:ocr-panel|ocr-text)"', tok)):
+            if not closing and (tag in _SKIP_TAGS or re.search(r'\bid="(?:ocr-panel|ocr-text)"|\bclass="c-list"', tok)):
                 protect_tag, depth = tag, 1
                 out.append(tok)
                 continue
@@ -158,7 +161,9 @@ def raw_timestamps_as_dates(text: str) -> str:
         elif protect or tok.startswith("<!--"):
             out.append(tok)
         else:
-            out.append(_RAW_STAMP.sub(lambda m: f"{m.group(3)}/{m.group(2)}/{m.group(1)}", tok))
+            if "cloudflare" in tok.lower():
+                tok = _RAW_STAMP.sub(lambda m: f"{m.group(3)}/{m.group(2)}/{m.group(1)}", tok)
+            out.append(tok)
     return "".join(out)
 
 
@@ -178,7 +183,8 @@ def fix_redirect_stub(text: str) -> str:
     if headless and "<meta" not in text:
         return text
     target = m.group(3).strip()
-    text = _REFRESH.sub(lambda x: f"{x.group(1)}0{x.group(2)}{x.group(3)}{x.group(4)}", text, count=1)
+    if "location.replace(" not in text:  # pages with a counting script keep their delay
+        text = _REFRESH.sub(lambda x: f"{x.group(1)}0{x.group(2)}{x.group(3)}{x.group(4)}", text, count=1)
     add = ""
     if not re.search(r'<meta\b[^>]*name=["\']viewport["\']', text, re.I):
         add += _VIEWPORT + "\n"

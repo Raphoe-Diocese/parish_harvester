@@ -20,7 +20,13 @@ def test_plain_dates_scripts_and_attributes_untouched():
     assert sp.raw_timestamps_as_dates(src) == src
 
 
-def test_clontarf_pages_are_fixed_by_deploy_script():
-    page = (REPO / "docs" / "parishes" / "dublin" / "clontarfstanthonys.html").read_text(encoding="utf-8")
+def test_clontarf_error_page_sample_is_fixed_by_deploy_script():
+    page = (REPO / "tests" / "fixtures" / "clontarf_cloudflare_525.html").read_text(encoding="utf-8")
+    assert "23:01:22" in page
     out = sp.apply(page, "parishes/dublin/clontarfstanthonys.html")
     assert "23:01:22" not in out and "29/11/2026" in out
+
+
+def test_other_newsletter_timestamps_are_left_alone():
+    src = '<div id="ocr-panel"><p>Draw closes 2026-12-20 18:00:00 sharp</p></div>'
+    assert sp.apply(src, "parishes/a/b-ocr.html") == src

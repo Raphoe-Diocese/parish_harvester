@@ -53,3 +53,11 @@ def test_other_ampersands_untouched_and_idempotent():
 def test_meta_and_aria_label():
     out = sp.diocese_names_and('<meta name="description" content="Cork &amp; Ross news"><a aria-label="Cashel &amp; Emly">x</a>')
     assert 'content="Cork and Ross news"' in out and 'aria-label="Cashel and Emly"' in out
+
+
+def test_contacts_directory_organisation_names_keep_their_spelling():
+    src = ('<h3>Down &amp; Connor</h3><ul class="c-list"><li><span class="c-label">Down &amp; Connor Bereavement Support</span>'
+           '<span>Cork &amp; Ross Trust</span></li></ul><p>Cork &amp; Ross</p>')
+    out = sp.diocese_names_and(src)
+    assert "<h3>Down and Connor</h3>" in out and "<p>Cork and Ross</p>" in out
+    assert "Down &amp; Connor Bereavement Support" in out and "Cork &amp; Ross Trust" in out

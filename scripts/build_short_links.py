@@ -79,11 +79,12 @@ def page(slug: str, name: str, dioceses: list[str]) -> str:
         return (head
                 + f'<title>Parish newsletters for {html.escape(name)} - Parish Press</title>\n'
                 + f'<link rel="canonical" href="https://www.parishpress.ie{url}">\n'
-                # 0-second refresh (site fix 8); the script below is a backup.
-                + f'<meta http-equiv="refresh" content="0;url={url}">\n'
+                # 3-second refresh is the no-JavaScript fallback; the script counts the visit first.
+                + f'<meta http-equiv="refresh" content="3;url={url}">\n'
                 + f'<style>{_STYLE}</style></head><body>\n'
                 + f'<h1>Parish Press</h1>\n<p>Taking you to the <a href="{url}">{html.escape(dname)} parish newsletters</a>...</p>\n'
-                + f'<script>setTimeout(function(){{location.replace("{url}");}},400);</script>\n'
+                + f'<script>(function(){{var n=0,t=setInterval(function(){{n++;if(window.goatcounter||n>=20){{clearInterval(t);location.replace("{url}");}}}},50);}})();</script>\n'
+
                 + '</body></html>\n')
     items = "\n".join(f'<li><a href="/dioceses/{d}/">{html.escape(DIOCESES[d])}</a></li>' for d in dioceses)
     return (head

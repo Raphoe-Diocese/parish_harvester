@@ -22,11 +22,18 @@ OLD = ('<html><head><meta charset="utf-8"><title>Moved</title>'
        '<meta http-equiv="refresh" content="3;url=/dioceses/kerry/"></head><body><p>wait</p></body></html>')
 
 
-def test_generator_writes_zero_second_refresh_with_icon_viewport_and_link():
+def test_generator_keeps_counter_wait_with_three_second_fallback():
     page = sl.page("kerry", "Kerry", ["kerry"])
-    assert 'http-equiv="refresh" content="0;url=/dioceses/kerry/"' in page
+    assert 'http-equiv="refresh" content="3;url=/dioceses/kerry/"' in page
+    assert "window.goatcounter" in page and "50)" in page and 'location.replace("/dioceses/kerry/")' in page
     assert 'name="viewport"' in page and 'rel="icon"' in page
     assert '<a href="/dioceses/kerry/">' in page
+
+
+def test_counting_stub_keeps_its_delay_but_gains_viewport_icon_link():
+    out = sp.fix_redirect_stub(OLD.replace("<p>wait</p>", "<script>location.replace('/dioceses/kerry/')</script>"))
+    assert 'content="3;url=/dioceses/kerry/"' in out
+    assert 'name="viewport"' in out and 'rel="icon"' in out and '<a href="/dioceses/kerry/">' in out
 
 
 def test_deploy_script_fixes_old_stub():
@@ -39,17 +46,17 @@ def test_deploy_script_fixes_old_stub():
 
 def test_stub_that_is_already_right_is_unchanged_and_normal_pages_ignored():
     good = sl.page("kerry", "Kerry", ["kerry"])
-    assert sp.fix_redirect_stub(good) == good
+    assert sp.fix_redirect_stub(good) == good  # counting stub: delay untouched
     normal = "<html><head></head><body><a href='/x/'>x</a></body></html>"
     assert sp.fix_redirect_stub(normal) == normal
 
 
-def test_committed_stubs_in_docs_are_zero_second():
+def test_committed_counting_stubs_keep_three_second_fallback():
     for p in (REPO / "docs").glob("*/index.html"):
         text = p.read_text(encoding="utf-8")
         m = re.search(r'http-equiv="refresh" content="(\d+)', text)
         if m and p.parent.name in sl.COUNTIES:
-            assert m.group(1) == "0", p
+            assert m.group(1) == "3", p
 
 
 def test_headless_stamullen_stub_gets_viewport_and_icon():
