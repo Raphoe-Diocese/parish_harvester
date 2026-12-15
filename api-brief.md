@@ -1,5 +1,5 @@
 ---
-title: Fable second opinion (one call, replay.py left out for size)
+title: Fable second opinion (retry with thinking disabled; the first call spent all 16,000 output tokens thinking)
 model: claude-fable-5-2
 effort: high
 mode: single
@@ -35,4 +35,4 @@ PLEASE ANSWER, in plain English, with dates as DD/MM/YYYY, citing the file (and 
 Be concrete and blunt. Where the evidence is thin or you are guessing, say so. Where you disagree with the audit, the slim plan or the proposed gate, say why. Keep the answer under about 3,500 words.
 
 Note on the gate: harvester/gate.py is the version under review on 15/12/2026. A follow-up run is switching UNDATED_POLICY to "publish" (holding undated files would hide 32 likely-correct newsletters, because the date reader misses formats such as "12th/13th December") and making held parishes keep Christmas times from earlier newsletters.
-Left out for size: harvester/replay.py, the recipe replay engine (7,446 lines in one file; replay_recipe alone is about 1,217 lines). Its line count is in the repo tree.
+Left out for size: the full audit summary (the by-diocese file has the counts, the worst cases and every flagged file) and harvester/replay.py, the recipe replay engine (7,446 lines in one file; replay_recipe alone is about 1,217 lines). Its line count is in the repo tree.
