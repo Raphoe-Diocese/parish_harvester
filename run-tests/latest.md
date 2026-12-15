@@ -1,10 +1,10 @@
-# Run tests — run 49581247893
+# Run tests — run 49587596306
 
-- Title: Ossory recipes: Ballyhale, Thomastown and Mooncoin pick the current newsletter (Frank 14/12/2026)
-- Event: pull_request · branch claude/ossory-recipes · commit 206b2a5c
-- Started: 2026-12-15T15:50:39Z · updated: 2026-12-15T15:55:26Z
+- Title: GAMEPLAN: track every one of Frank's requests until done
+- Event: pull_request · branch claude/requests-log · commit f3a99a3c
+- Started: 2026-12-15T16:19:05Z · updated: 2026-12-15T16:24:07Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49581247893
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49587596306
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49581247893) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49587596306) for details.
