@@ -14,9 +14,13 @@ The brief is api-brief.md on an api/** branch: `key: value` lines between two
   max_turns   agent turns (default 30)
   max_usd     hard dollar cap for the run (default 2; refused above 8)
   max_output_tokens   single (default 16000) and batch (default 600)
-  thinking    single and batch: adaptive (single's default) | off (explicitly
-              disabled: models that think by default otherwise spend the whole
-              output budget thinking) | omit in batch for the model default
+  thinking    single and batch: adaptive (single's default) | off (sends
+              thinking disabled) | omit in batch for the model default.
+              claude-fable-5-2 rejects "off" with HTTP 400 ("use adaptive and
+              output_config.effort"): for Fable never use off; control thinking
+              with effort (low, medium or high) and raise max_output_tokens,
+              because thinking tokens count against it. A reply stopped by
+              max_tokens, or with no text, is recorded as an error.
   max_input_tokens    single only
   tests       true: install requirements first; after the brief, run the full
               Python and extension JS tests and put the result in the report
@@ -96,6 +100,8 @@ def settings(meta):
         raise SystemExit(f"Unknown model {model!r}: use one of {', '.join(PRICE)}")
     if effort not in ("low", "medium", "high"):
         raise SystemExit(f"Effort {effort!r} needs Frank's yes (low, medium or high only)")
+    if meta.get("thinking") == "off" and model == "claude-fable-5-2":
+        raise SystemExit("Fable 5.2 rejects thinking off: use thinking adaptive and set effort")
     max_usd = float(meta.get("max_usd", 2))
     if not 0 < max_usd <= HARD_CAP_USD:
         raise SystemExit(f"max_usd {max_usd} is outside (0, {HARD_CAP_USD}]: bigger runs need Frank's yes")
@@ -223,7 +229,7 @@ def run_single(meta, body, model, effort, max_usd):
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(text)
     u = msg.usage
-    ok = msg.stop_reason == "end_turn"
+    ok = msg.stop_reason == "end_turn" and bool(text.strip())
     return {"status": "ok" if ok else f"error: stopped by {msg.stop_reason}", "turns": 1,
             "input_tokens": u.input_tokens, "output_tokens": u.output_tokens,
             "cost_usd": cost(model, u.input_tokens, u.output_tokens),
@@ -259,7 +265,7 @@ def run_batch(meta, body, model, effort, max_usd):
                 row["stop_reason"] = m.stop_reason
                 tin, tout = tin + m.usage.input_tokens, tout + m.usage.output_tokens
                 spent += cost(model, m.usage.input_tokens, m.usage.output_tokens, batch=True)
-                if m.stop_reason == "max_tokens" or not row["text"].strip():
+                if m.stop_reason != "end_turn" or not row["text"].strip():
                     failed += 1  # an answer cut short or empty is not a result
             else:
                 failed += 1
