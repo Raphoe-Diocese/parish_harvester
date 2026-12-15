@@ -1,10 +1,10 @@
-# Run tests — run 49669570682
+# Run tests — run 49670423455
 
-- Title: STATUS.md and requests: 15/12 night
-- Event: pull_request · branch claude/status-1215-night · commit 4a78b474
-- Started: 2026-12-15T23:02:27Z · updated: 2026-12-15T23:07:01Z
+- Title: Merge pull request #774 from Raphoe-Diocese/claude/status-1215-night
+- Event: push · branch main · commit 08d0ae7b
+- Started: 2026-12-15T23:07:12Z · updated: 2026-12-15T23:11:09Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49669570682
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49670423455
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49669570682) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49670423455) for details.
