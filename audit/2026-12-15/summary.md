@@ -1,3 +1,12 @@
+## Second opinion (Haiku, run 15/12/2026)
+- Joined 476 of 476 published PDFs to a Haiku verdict on custom_id; 0 audit ids had no first-pages line, 0 had no Haiku line.
+- Classes: BOTH 3, HAIKU_ONLY 2, RULES_ONLY 14, UNSURE 291, CLEAN 166.
+- Wrong parish, old or next week, or not a newsletter (BOTH + HAIKU_ONLY): 5 files across 5 dioceses.
+- Haiku verdicts unparsed or missing: 226; image-only PDFs with no page-1 text: 55 (Haiku verdict not reliable).
+- Haiku read page 1 only; holding pages' linked newsletters and outside links were not checked.
+- Full table, worst 15 and every flagged file: by-diocese.md. Per-file join: final.csv.
+- Rules flagged but Haiku agreed on all three: RULES_ONLY files are probably rule false alarms.
+- Dates are DD/MM/YYYY in these notes; machine fields stay ISO.
 # Parish Press live-site audit, target Sunday 13/12/2026
 
 Parish pages audited: 1286. States: holding 655, this_week 465, older 149, older_no_banner 10, undated 7. Published parish PDFs that open (first-pages.jsonl lines): 476.
