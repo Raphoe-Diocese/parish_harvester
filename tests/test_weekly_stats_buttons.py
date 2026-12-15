@@ -130,3 +130,43 @@ def test_dry_run_prints_and_writes_nothing(tmp_path, monkeypatch, capsys) -> Non
     assert not out.exists() and not out.with_suffix(".json").exists()
     printed = capsys.readouterr().out
     assert "## Button clicks" in printed and "| Share: WhatsApp | 6 |" in printed
+
+
+def test_failed_events_call_shows_not_read_never_zero() -> None:
+    # The exact-name call (include_paths) and the report/ filter both fail: report rows have no source left.
+    def get(url: str, headers: dict) -> object:
+        if "/stats/hits" in url and ("include_paths=report" in url or "filter=report%2F" in url):
+            raise OSError("boom")
+        return server(url, headers)
+    notes: list[str] = []
+    w = ws.goatcounter_week("c", "t", START, END, get, notes)
+    assert any("failed" in n for n in notes)
+    b = w["buttons"]
+    assert b["reports_total"] is None and dict(b["reports"])["Wrong week"] is None
+    text = "\n".join(ws.button_section(b))
+    assert "| Reader report: Wrong week | not read |" in text
+    assert "| Reader report: Wrong parish | not read |" in text
+    assert "| Reader report: Wrong week | 0 |" not in text
+    assert "| Share: WhatsApp | 6 |" in text  # rows that were read are still numbers
+
+
+def test_failed_filter_only_marks_its_own_rows_unread() -> None:
+    b = ws.button_clicks({"signup/website": 7}, {"filter:share/"})
+    assert dict(b["shares"])["Other share buttons"] is None and b["shares_total"] is None
+    assert dict(b["shares"])["WhatsApp"] == 0   # exact names were read fine
+    assert b["signups"] == 7
+
+
+def test_real_zero_still_shows_zero() -> None:
+    b = ws.button_clicks({}, set())
+    text = "\n".join(ws.button_section(b))
+    assert "| Reader report: Wrong week | 0 |" in text
+    assert "| not read |" not in text and b["reports_total"] == 0
+
+
+def test_confirmations_are_not_problem_reports() -> None:
+    b = ws.button_clicks({"report/week": 3, "report/correct": 5})
+    assert b["reports_total"] == 3 and b["reports_correct"] == 5
+    text = "\n".join(ws.button_section(b))
+    assert "not a problem" in text and "| Reader report: Wrong week | 3 |" in text
+    assert "sent from the site" in text and "not yet confirmed" in text
