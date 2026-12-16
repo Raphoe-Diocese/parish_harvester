@@ -418,3 +418,6 @@ Local replay against the unchanged 6 December reference set improved events from
 
 - [ ] 15/12/2026 · https://www.parishpress.ie/christmas/raphoe/ · Irish Martyrs, Letterkenny: the reader and radio/print copy omit both Christmas Day Masses, 9:30am and 11:30am, printed in the 13 December newsletter · https://www.parishpress.ie/parishes/raphoe/drive-1m6sogz3de.pdf#page=1
 - [ ] 15/12/2026 · https://www.parishpress.ie/christmas/raphoe/ · The reader and radio/print copy omit the 11am Christmas Day Family Mass at St Connell’s Church, Glenties; the adjacent 9:30am Edeninfagh Mass is a separate service · https://www.parishpress.ie/parishes/raphoe/drive-14alaxt4mv.pdf#page=1
+
+- [ ] 16/12/2026 · https://www.parishpress.ie/events/kildare-and-leighlin/ · Final White Abbey Advent retreat session 16 Dec 6:30pm missing from current reader and draft; previously listed under the 6 December issue as a date range · https://parishpress-files.pages.dev/parishes/kildare_and_leighlin/bagenalstown.pdf#page=2
+- [ ] 16/12/2026 · https://www.parishpress.ie/events/kildare-and-leighlin/ · White Abbey Carmelite Friary, Kildare, carol service 17 Dec 7pm missing from reader and draft · https://parishpress-files.pages.dev/parishes/kildare_and_leighlin/bagenalstown.pdf#page=2
