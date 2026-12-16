@@ -241,6 +241,8 @@ def reader_layout(text: str, rel: str) -> str:
             outer = text.find('</div>', end + 6) if end >= 0 else -1
             insert = outer + 6 if outer >= 0 else match.start()
             text = text[:insert] + box + text[insert:]
+    if re.fullmatch(r"events/[^/]+/index.html", rel):
+        assets += '<script src="/assets/reader.js?v=20261216" defer></script>'
     if viewer:
         text = re.sub(r"pdf-inpage-viewer\.js\?v=[\w-]+", "pdf-inpage-viewer.js?v=20261216", text)
         assets += '<script src="/assets/reader.js?v=20261216" defer></script>'

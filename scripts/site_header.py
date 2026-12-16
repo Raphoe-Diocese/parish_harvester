@@ -127,6 +127,7 @@ JS = r"""
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-pp-find]');if(!a)return;e.preventDefault();if(mq.matches)setMenu(true);setDio(true);window.scrollTo(0,0);var i=root.querySelector('.pp-find input');if(i)i.focus();});
  root.querySelectorAll('.pp-gh').forEach(function(h){h.addEventListener('click',function(){
   var g=h.parentNode,o=!g.classList.contains('pp-open');g.classList.toggle('pp-open',o);h.setAttribute('aria-expanded',o?'true':'false');});});
+ menu.addEventListener('click',function(e){if(e.target.closest('a[href="#pp-signup"]'))closeAll();});
  function closeAll(){setDio(false);if(mq.matches)setMenu(false);}
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var was=dio.classList.contains('pp-open')||menu.classList.contains('pp-open');closeAll();if(was)(mq.matches?burger:dioBtn).focus();}});
  document.addEventListener('click',function(e){if(!root.contains(e.target)&&!mq.matches&&!(e.target.closest&&e.target.closest('[data-pp-find]')))setDio(false);});
@@ -267,6 +268,14 @@ def write_find_list(site: Path) -> int:
     for row in rows:
         if row[2] == "/parishes/raphoe/naomhfionan.html":
             row.append("An Fál Carrach Fál Carrach Naomh Fionán")
+    raphoe = site / "dioceses" / "raphoe" / "index.html"
+    if raphoe.is_file() and not any("gweedore" in r[0].lower() or "gaoth dobhair" in r[0].lower() for r in rows):
+        intro = raphoe.read_text(encoding="utf-8")
+        if re.search(r'<li(?: id="pp-gweedore")?>Gaoth Dobhair \(Gweedore\)</li>', intro):
+            rows.append(["Gaoth Dobhair (Gweedore) – no newsletter listed", "Raphoe",
+                         "/dioceses/raphoe/#pp-gweedore"])
+            raphoe.write_text(intro.replace('<li>Gaoth Dobhair (Gweedore)</li>',
+                                            '<li id="pp-gweedore">Gaoth Dobhair (Gweedore)</li>', 1), encoding="utf-8")
     out = site / "assets" / "parish-find.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
