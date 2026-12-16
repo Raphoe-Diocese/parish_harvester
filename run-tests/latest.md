@@ -1,16 +1,18 @@
-# Run tests — run 49670423455
+# Run tests — run 49900431440
 
-- Title: Merge pull request #774 from Raphoe-Diocese/claude/status-1215-night
-- Event: push · branch main · commit 08d0ae7b
-- Started: 2026-12-15T23:07:12Z · updated: 2026-12-15T23:11:09Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49670423455
+- Title: Protect parish identity and simplify the Parish Press reader
+- Event: pull_request · branch codex/parish-reader-161226 · commit 6034088f
+- Started: 2026-12-16T20:44:04Z · updated: 2026-12-16T20:47:56Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49900431440
 
 ## Jobs
 
-- test: success
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (0)
+## Warnings and errors (1)
 
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49670423455) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49900431440) for details.
