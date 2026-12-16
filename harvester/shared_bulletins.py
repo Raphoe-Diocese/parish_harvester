@@ -145,6 +145,15 @@ def reject_wrong_copies(results, target, other_rows: dict | None = None, parishe
         return text_cache[e["key"]]
 
     for e in entries:
+        if e["batch"] and e["key"] == "glounthaune":
+            # Family website with independent editions. Reject a sibling's
+            # named file even if only this parish was in the harvest batch.
+            source = urlparse(e["url"])
+            if source.hostname in {"parishestogether.ie", "www.parishestogether.ie"} and re.search(
+                r"/(?:Carraig|Glanmire|Wgh)-[^/]+[.]pdf$", source.path, re.I
+            ):
+                rejected[e["key"]] = "Wrong parish file for Glounthaune on Parishes Together"
+                continue
         if not e["batch"]:
             continue
         clash = [o for o in entries if o["key"] != e["key"] and same(e, o)

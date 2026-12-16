@@ -132,6 +132,14 @@ def _curry_photo_header(text: str) -> bool:
 
 INCIDENTS = (
     KERRY_MILLTOWN,
+    # Separate editions at parishestogether.ie/notices/newsletters. A shared
+    # timetable mentions Glounthaune in the Carraig issue, so use its masthead.
+    Incident("cork_and_ross", {"glounthaune": "Glounthaune"},
+             "854d0baf1e62b17d9033f885ae24dd634bb28b9692e680cd73d4e72ddeb1b2e6",
+             _signature("carraig na bhfear parish", "church of the immaculate conception",
+                        "sunday 13th december 2026"),
+             {"glounthaune": "https://parishestogether.ie/notices/newsletters"},
+             issue="2026-12-13"),
     # The 06/12 collection can contain stale pages even when the standalone
     # viewer has since been replaced. Assess those surfaces independently.
     Incident("dublin", {"ashford": "Ashford", "kilbrideandbarndarrig": "Kilbride and Barndarrig"},
