@@ -26,6 +26,19 @@ class ReaderAccuracy(TestCase):
             saved = dict(outcome="ok", last_pdf_week=str(day), url=result.url)
             self.assertFalse(reject_wrong_copies([owner], day, {"glounthaune": saved}))
 
+    def test_edenderry_replacement_is_allowed(self):
+        with TemporaryDirectory() as tmp, patch("harvester.bulletin_freshness.pdf_text_sha256", return_value=""):
+            f = Path(tmp) / "parishes/kildare_and_leighlin/edenderry.pdf"
+            f.parent.mkdir(parents=True)
+            f.write_bytes(b"replacement issue")
+            incident = next(i for i in holds.PARISH_IDENTITY_HOLDS if "edenderry" in i.names)
+            self.assertFalse(holds.apply_incident(Path(tmp), {"target_date": "2026-12-13"}, incident))
+            self.assertTrue(f.exists())
+            for filename in ("Edenderry-Parish-Logo-Footer.png", "Newsletter.png"):
+                result = SimpleNamespace(status="ok", file_path=f, key="edenderry",
+                    url=f"https://www.edenderryparish.ie/wp-content/uploads/2026/12/{filename}")
+                self.assertEqual(bool(reject_wrong_copies([result], date(2026, 12, 20))), "Logo" in filename)
+
     def test_only_wrong_edition_withheld(self):
         incident = next(i for i in holds.PARISH_IDENTITY_HOLDS if "glounthaune" in i.names)
         with TemporaryDirectory() as tmp:

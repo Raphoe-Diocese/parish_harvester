@@ -226,6 +226,12 @@ INCIDENTS = (
 
 
 PARISH_IDENTITY_HOLDS = (
+    # Public split checked visually 16/12. Both pages are logo artwork.
+    # The receipt is for the source PNG, not this stamped two-page PDF.
+    Incident("kildare_and_leighlin", {"edenderry": "Edenderry"},
+             "a417aa089d9ba138e24053e0c41df5dc13fa0aa0a8f310510be06b3112de276f",
+             lambda _: False, {"edenderry": "https://www.edenderryparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
     # Separate editions at parishestogether.ie/notices/newsletters. A shared
     # timetable mentions Glounthaune in the Carraig issue, so use its masthead.
     Incident("cork_and_ross", {"glounthaune": "Glounthaune"},

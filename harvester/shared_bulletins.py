@@ -149,6 +149,11 @@ def reject_wrong_copies(results, target, other_rows: dict | None = None, parishe
     candidates = []
     for e in entries:
         source = urlparse(e["url"])
+        if (e["key"] == "edenderry" and source.hostname in {"www.edenderryparish.ie", "edenderryparish.ie"}
+                and source.path.lower().endswith("/edenderry-parish-logo-footer.png")):
+            if e["batch"]:
+                rejected[e["key"]] = "Edenderry logo artwork, not a newsletter"
+            continue
         if (e["key"] == "glounthaune" and source.hostname in {"parishestogether.ie", "www.parishestogether.ie"}
                 and re.search(r"/(?:Carraig|Glanmire|Wgh)-[^/]+[.]pdf$", source.path, re.I)):
             if e["batch"]:

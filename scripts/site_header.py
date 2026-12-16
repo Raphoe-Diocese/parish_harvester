@@ -127,7 +127,7 @@ JS = r"""
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-pp-find]');if(!a)return;e.preventDefault();if(mq.matches)setMenu(true);setDio(true);window.scrollTo(0,0);var i=root.querySelector('.pp-find input');if(i)i.focus();});
  root.querySelectorAll('.pp-gh').forEach(function(h){h.addEventListener('click',function(){
   var g=h.parentNode,o=!g.classList.contains('pp-open');g.classList.toggle('pp-open',o);h.setAttribute('aria-expanded',o?'true':'false');});});
- menu.addEventListener('click',function(e){if(e.target.closest('a[href="#pp-signup"]'))closeAll();});
+ menu.addEventListener('click',function(e){if(e.target.closest('a[href]'))closeAll();});
  function closeAll(){setDio(false);if(mq.matches)setMenu(false);}
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var was=dio.classList.contains('pp-open')||menu.classList.contains('pp-open');closeAll();if(was)(mq.matches?burger:dioBtn).focus();}});
  document.addEventListener('click',function(e){if(!root.contains(e.target)&&!mq.matches&&!(e.target.closest&&e.target.closest('[data-pp-find]')))setDio(false);});
