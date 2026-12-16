@@ -1,18 +1,20 @@
-# Deploy Parish Press to GitHub Pages — run 49667315882
+# Deploy Parish Press to GitHub Pages — run 49904242730
 
-- Title: Merge pull request #773 from Raphoe-Diocese/claude/diocese-page-links
-- Event: push · branch main · commit 1e021e7c
-- Started: 2026-12-15T22:49:41Z · updated: 2026-12-15T22:58:15Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49667315882
+- Title: Improve parish PDF navigation, simplify reading and withhold two inco…
+- Event: push · branch main · commit 03e76fcf
+- Started: 2026-12-16T21:03:19Z · updated: 2026-12-16T21:07:18Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49904242730
 
 ## Jobs
 
 - gate: success
-- deploy: success
+- deploy: failure
+    - step 'Deploy to GitHub Pages': failure
 
-## Warnings and errors (1)
+## Warnings and errors (4)
 
+- failure: 3
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49667315882) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49904242730) for details.
