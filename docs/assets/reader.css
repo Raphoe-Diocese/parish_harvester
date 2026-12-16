@@ -1,0 +1,49 @@
+/* Final reader styles, shared by staged parish and diocesan pages. */
+body:has(.pp-welcome),body:has(#panel-pdf){background:#f8f8f5}
+body .hero-slider{height:clamp(155px,26vw,228px);min-height:0}
+body .hero-slide{padding:14px clamp(48px,6vw,88px) 20px}
+body .hero-slide-title{font-size:clamp(1.05rem,2.1vw,1.65rem);max-width:38ch;line-height:1.2}
+.hero-slide .hero-slide-subtitle,.pp-welcome .pp-welcome-or{display:none}
+.pp-welcome summary,.from-line summary{cursor:pointer;color:#155f68;font-weight:600;padding:10px 0}
+.pp-welcome details{border-top:1px solid #dce5e2}
+body .page .header.has-hero{padding:42px 18px 16px;margin-bottom:12px;background-position:center 36%}
+body .header.has-hero h1{font-size:clamp(1.5rem,3.8vw,2.1rem);text-transform:none;letter-spacing:0;line-height:1.18;margin:5px auto 10px}
+.header.has-hero .hero-text{display:none}
+body .header.has-hero .meta{margin:0 auto 10px}
+body .header.has-hero .download-link-top{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;margin:3px;padding:8px 14px}
+body #pp-signup{margin:24px auto;padding:18px 14px;background:white;border-color:#d6e3e1;scroll-margin-top:16px}
+#pp-signup .pp-su-btn{animation:none}
+#pp-signup .pp-su-note{font-size:.92rem;color:#425657}
+#pp-signup-msg:empty{display:none}
+body .pp-dl-list li{padding:4px 0;gap:8px;line-height:1.35}
+body .pp-dl-list a.pp-dl-pdf{border:0;background:#eaf3f2;color:#12545d;border-radius:8px;gap:6px}
+.pp-dl-list .pp-dl-pdf::before{content:"";width:11px;height:15px;border:1.5px solid currentColor;border-radius:2px;background:linear-gradient(currentColor,currentColor) center 55%/7px 1px no-repeat,linear-gradient(currentColor,currentColor) center 75%/7px 1px no-repeat}
+body .pp-dl-list a.pp-dl-pdf:is(:hover,:focus-visible){background:#155f68;color:white}
+.pp-dl-list .pp-dl-n:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+#panel-pdf .pdf-inpage-toolbar{background:#155f68;padding:10px 14px}
+#panel-pdf .pdf-inpage-status{background:#eef5f4;color:#244b4b;font-size:.95rem}
+#panel-pdf .pdf-inpage-pages{background:#e2e9e7}
+#panel-pdf .pdf-inpage-page-slot{box-shadow:0 2px 9px #132f3421}
+#panel-pdf .pdf-annot-link:is(:hover,:focus-visible){outline:2px solid #155f68;outline-offset:2px;border-radius:3px;background:#16667818}
+.pp-picker{display:flex;align-items:center;gap:12px;padding:12px;background:#f1f6f5;border:1px solid #d6e3e1;border-radius:10px;margin-bottom:12px;flex-wrap:wrap}
+.pp-picker label{font-weight:650;color:#144d55}
+.pp-picker select{font:inherit;font-size:1rem;flex:1 1 270px;min-width:0;max-width:100%;border-radius:7px;border:1px solid #759b99;background:white;color:#183f44;padding:8px;min-height:46px}
+.pp-picker select:focus-visible,.pp-dl-list a:focus-visible{outline:3px solid #996009;outline-offset:2px}
+html body #ocr-panel{background:white;color:#252d30;line-height:1.65}
+#ocr-panel p{margin-block:.45em;overflow-wrap:anywhere}
+#ocr-panel .pp-intention{margin-top:-.25em;color:#465c5c;font-style:italic}
+#ocr-panel a{color:#155f68!important;text-underline-offset:3px}
+#panel-ocr .note-box{margin:8px 0;background:#f4f7f6;color:#415554}
+@media(max-width:600px){
+ body .hero-slide{padding:10px 46px 45px}
+ body .hero-slide-title{font-size:1rem}
+ body .hero-nav.hero-rotation{bottom:4px;right:10px}
+ body .page .header.has-hero{padding:44px 10px 14px}
+ body .header.has-hero .download-link-top{font-size:.94rem;padding:8px 10px}
+ .pp-picker{gap:6px}
+}
+@media print{.pp-picker,#pp-signup{display:none}}
+#ocr-panel .pp-duplicate:not(:target):not(:has(mark)){display:none}
+body #pp-signup .pp-su-btn{animation:none}
+.pp-past summary{cursor:pointer;padding:12px 0;color:#155f68;font-weight:600}
+#pp-gweedore:target{background:#fff1ba;scroll-margin-top:100px}

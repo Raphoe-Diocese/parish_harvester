@@ -144,10 +144,27 @@ def reject_wrong_copies(results, target, other_rows: dict | None = None, parishe
             text_cache[e["key"]] = _pdf_text(e["path"]) if e["path"] else ""
         return text_cache[e["key"]]
 
+    # A misfiled copy is not evidence against the actual owner. Remove it
+    # from both sides of comparisons, including saved receipts from this week.
+    candidates = []
     for e in entries:
+        source = urlparse(e["url"])
+        if (e["key"] == "edenderry" and source.hostname in {"www.edenderryparish.ie", "edenderryparish.ie"}
+                and source.path.lower().endswith("/edenderry-parish-logo-footer.png")):
+            if e["batch"]:
+                rejected[e["key"]] = "Edenderry logo artwork, not a newsletter"
+            continue
+        if (e["key"] == "glounthaune" and source.hostname in {"parishestogether.ie", "www.parishestogether.ie"}
+                and re.search(r"/(?:Carraig|Glanmire|Wgh)-[^/]+[.]pdf$", source.path, re.I)):
+            if e["batch"]:
+                rejected[e["key"]] = "Wrong parish file for Glounthaune on Parishes Together"
+            continue
+        candidates.append(e)
+
+    for e in candidates:
         if not e["batch"]:
             continue
-        clash = [o for o in entries if o["key"] != e["key"] and same(e, o)
+        clash = [o for o in candidates if o["key"] != e["key"] and same(e, o)
                  and not is_declared_shared(e["key"], o["key"], parishes_dir)]
         if not clash:
             continue

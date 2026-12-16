@@ -170,6 +170,8 @@
     input.value = lastEmail; input.focus(); if (input.select) input.select();
   });
 
+  // Reading pages already offer an inline form. Never cover the newsletter.
+  if (box.hasAttribute && box.hasAttribute("data-inline-only")) return;
   // ── Gentle slide-in: one small bar, once per visitor, no form of its own ──
   if (/^\/email(\/|$)/.test(location.pathname)) return;
   var bar = null;

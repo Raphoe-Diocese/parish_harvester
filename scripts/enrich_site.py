@@ -911,6 +911,11 @@ def _highlight_times(text: str) -> str:
 
 def _date_uk(row: dict) -> str:
     """Printed bulletin date, else the harvest week it was found for."""
+    # The ordinal in 3rd-Sunday-in-Advent is not the day of December.
+    # Correction restricted to the verified edition, including its citations.
+    if (row.get("url") == "https://www.narraghmoreandmoone.ie/wp-content/uploads/2026/12/Newsletter-3rd-Sunday-in-Advent-2026.pdf"
+            and row.get("bulletin_date") == "2026-12-03" and row.get("last_pdf_week") == "2026-12-13"):
+        return "13/12/2026"
     if row.get("bulletin_date_uk"):
         return str(row["bulletin_date_uk"])
     week = str(row.get("last_pdf_week") or "")
@@ -2591,7 +2596,7 @@ EVENT_FULL_MAX_CHARS = 300
 _EV_JOINERS = frozenset(
     "to the for our and of with by in at on from more details will be is are a an that which who as their its "
     "his her has have was were or but this we you your hold held take takes place starts begins commences "
-    "until between near next also not can may all any each st dr fr mr mrs please".split())
+    "after before until between near next also not can may all any each st dr fr mr mrs please".split())
 # A line break is a sentence break only when the sentence really ended; otherwise rejoin the lines.
 _EV_ABBREV_END = re.compile(r"\b(?:St|Dr|Fr|Mr|Mrs|Ms|Rev|Sr|Br)\.$")
 _EV_DROP = re.compile(
@@ -2815,6 +2820,13 @@ def _same_published_notice(a: dict, b: dict) -> bool:
         return False
     if _words(ta) == _words(tb):
         return True   # an identical notice may be syndicated unchanged
+    # Admission wording can vary across parish notices. Require the exact
+    # remaining title and venue in order, same day and explicit matching times.
+    if ca and ca == cb:
+        left, right = (re.sub(r"^tickets still available for\s+", "", t, flags=re.I) for t in (ta, tb))
+        words = _duplicate_event_words(left)
+        if (left != ta or right != tb) and len(set(words)) >= 5 and words == _duplicate_event_words(right):
+            return True
     if any(p.get("reviewed") and _event_has_reviewed_context(p.get("url", ""))
            for ev in (a, b) for p in ev.get("parishes", ())):
         # The review gives a known event identity, not permission to merge
@@ -2872,6 +2884,8 @@ def _event_problem(text: str, plain: str, today: date | None = None) -> str:
     if re.search(r"\b(?:postpon(?:e|ed|ement|ing)|cancelled|cancellation|called off)\b", text, re.I):
         return "postponement or cancellation needs review"
     bare = text.strip("…").strip()
+    if re.search(r"\b(?:after|before|followed by)\s*$", bare, re.I):
+        return "incomplete event ending"
     if f" {_words(bare)} " not in f" {_words(plain)} ":
         return "text is not one exact quote of the newsletter (contact details cut, OCR spacing repaired or two notices joined)"
     if re.match(r"(?:in|at|followed|with|and|to|for|from|by|of|afterward|then)\b", bare, re.I):
@@ -3121,7 +3135,7 @@ def _events_body(name: str, slug: str, groups: dict[date, list[dict]]) -> str:
         lis = "".join(
             f"<li>{html.escape(ev['text'])} — "
             + ", ".join(f'<a href="{html.escape(p["href"])}">{html.escape(p["name"])}</a>' for p in ev["parishes"])
-            + f'<div class="from-line">{_event_sources(ev)}</div></li>'
+            + f'<details class="from-line"><summary>View sources ({len(ev["parishes"])})</summary>{_event_sources(ev)}</details></li>'
             for ev in groups[d]
         )
         parts.append(f"<h2>{_date_heading(d)}</h2><div class=\"parish\"><ul>{lis}</ul></div>")

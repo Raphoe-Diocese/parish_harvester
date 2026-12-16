@@ -4,8 +4,9 @@
 
 Overseer rule: when Frank asks for something, add a row the same day. A row leaves this table only when the referees in AGENTS.md have passed (say where the proof is) or Frank drops it. Ideas are never just "noted".
 
-| Asked | Request | Status (15/12/2026) |
+| Asked | Request | Status (16/12/2026) |
 |---|---|---|
+| 16/12 | Implement reader review, parish PDF navigation and wrong-parish checks. Merge and deploy with Friday handover. | PR #775. Verification and remaining work in docs/WEBSITE_OCR_BACKLOG.md. |
 | 14/12 | Keep published Christmas Mass times until a newer newsletter updates them | Partly done. #743 is live 15/12: Iskaheen from 06/12 and Ballyhale from 13/12 (live probe run 49583773913). Not done: 12 parishes' times are hidden on older-issue or failed rows, and an older checked entry beats a newer newsletter's times; fix both in the gate's Christmas step (STATUS item 2). The 13/12 times for 29 parishes are in review (`api/christmas-1312`). |
 | 14/12 | Fix the Ballyhale, Thomastown and Mooncoin recipes before 20/12, with proof packs | PR #762: proof packs; Opus review, fix and re-review approve. Waiting for CI and Frank's merge, then single-parish test runs. |
 | 14/12 | Guard: no job replaces a current newsletter with an older or undated file | Folded into the one gate (`api/gate`). #746 is superseded. |

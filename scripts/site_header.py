@@ -92,8 +92,6 @@ CSS = """
 #pp-site-header .pp-gh i{display:none}
 #pp-site-header .pp-list a{display:block;padding:4px 0;color:#16202a;text-decoration:none;font-size:.93rem}
 #pp-site-header .pp-list a:hover{color:#1a6b6b;text-decoration:underline}
-#pp-site-header .pp-hint{margin:0 0 12px;color:#166678;font-weight:600;font-size:.9rem}
-#pp-site-header .pp-hint[hidden]{display:none}
 @media (max-width:759px){
  #pp-site-header .pp-in{padding-inline:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
  #pp-site-header .pp-in>nav{position:absolute;inset-inline:0;top:56px}
@@ -120,17 +118,16 @@ JS = r"""
  var root=document.getElementById('pp-site-header'); if(!root) return;
  var burger=root.querySelector('.pp-burger'), menu=root.querySelector('.pp-menu');
  var dioBtn=root.querySelector('.pp-top'), dio=root.querySelector('.pp-dio');
- var mailBtn=root.querySelector('.pp-mail-btn');
  var mq=window.matchMedia('(max-width:759px)');
  function setDio(open){dio.classList.toggle('pp-open',open);dioBtn.setAttribute('aria-expanded',open?'true':'false');}
  function setMenu(open){menu.classList.toggle('pp-open',open);burger.setAttribute('aria-expanded',open?'true':'false');
   burger.setAttribute('aria-label',open?'Close menu':'Open menu'); if(open&&mq.matches)setDio(true); if(!open&&mq.matches)setDio(false);}
  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('pp-open'));});
  dioBtn.addEventListener('click',function(){setDio(!dio.classList.contains('pp-open'));});
- document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-pp-find]');if(!a)return;e.preventDefault();if(mq.matches)setMenu(true);setDio(true);var h=root.querySelector('.pp-hint');if(h)h.hidden=false;window.scrollTo(0,0);var i=root.querySelector('.pp-find input');if(i)i.focus();});
- if(mailBtn)mailBtn.addEventListener('click',function(e){e.preventDefault();if(mq.matches)setMenu(true);setDio(true);var h=root.querySelector('.pp-hint');if(h)h.hidden=false;var i=root.querySelector('.pp-find input');if(i)i.focus();});
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-pp-find]');if(!a)return;e.preventDefault();if(mq.matches)setMenu(true);setDio(true);window.scrollTo(0,0);var i=root.querySelector('.pp-find input');if(i)i.focus();});
  root.querySelectorAll('.pp-gh').forEach(function(h){h.addEventListener('click',function(){
   var g=h.parentNode,o=!g.classList.contains('pp-open');g.classList.toggle('pp-open',o);h.setAttribute('aria-expanded',o?'true':'false');});});
+ menu.addEventListener('click',function(e){if(e.target.closest('a[href]'))closeAll();});
  function closeAll(){setDio(false);if(mq.matches)setMenu(false);}
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var was=dio.classList.contains('pp-open')||menu.classList.contains('pp-open');closeAll();if(was)(mq.matches?burger:dioBtn).focus();}});
  document.addEventListener('click',function(e){if(!root.contains(e.target)&&!mq.matches&&!(e.target.closest&&e.target.closest('[data-pp-find]')))setDio(false);});
@@ -140,7 +137,7 @@ JS = r"""
  var inp=root.querySelector('.pp-find input'), res=root.querySelector('.pp-res'), list=null, loading=false, waiting=[];
  function norm(s){s=String(s).toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(x){}return s.replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
  function load(cb){if(list)return cb();waiting.push(cb);if(loading)return;loading=true;
-  fetch('/assets/parish-find.json').then(function(r){return r.json();}).then(function(j){list=j.map(function(r){return{n:r[0],d:r[1],u:r[2],k:norm(r[0])};});waiting.forEach(function(f){f();});waiting=[];}).catch(function(){loading=false;waiting=[];});}
+  fetch('/assets/parish-find.json').then(function(r){return r.json();}).then(function(j){list=j.map(function(r){return{n:r[0],d:r[1],u:r[2],k:norm(r[0]+" "+(r[3]||""))};});waiting.forEach(function(f){f();});waiting=[];}).catch(function(){loading=false;waiting=[];});}
  function show(){var q=norm(inp.value);res.textContent='';if(q.length<2){res.hidden=true;return;}
   var a=[],b=[];list.forEach(function(p){var i=p.k.indexOf(q);if(i===0)a.push(p);else if(i>0)b.push(p);});
   var hits=a.concat(b).slice(0,8);res.hidden=false;
@@ -180,7 +177,7 @@ def header_html(slug: str) -> str:
     if slug:
         mail = f'<a href="/dioceses/{slug}/#pp-signup">Weekly email</a>'
     else:
-        mail = '<a class="pp-mail-btn" href="/">Weekly email</a>'
+        mail = '<a href="/email/">Weekly email</a>'
     return (
         f'<div id="{ID}" role="banner">\n<style>{CSS}</style>\n'
         '<div class="pp-bar"><div class="pp-in">'
@@ -191,7 +188,6 @@ def header_html(slug: str) -> str:
         '<li><a href="/">Home</a></li>'
         '<li><button type="button" class="pp-top" aria-expanded="false" aria-controls="pp-dio">Dioceses<span class="pp-caret" aria-hidden="true">&#9662;</span></button>'
         '<div class="pp-dio" id="pp-dio"><div class="pp-dio-in">'
-        + ('' if slug else '<p class="pp-hint" id="pp-hint" hidden>Pick your diocese to sign up for its weekly email.</p>') +
         '<div class="pp-find"><label for="pp-find-in">Find your parish</label>'
         '<input id="pp-find-in" type="search" autocomplete="off" placeholder="Start typing a parish name" aria-controls="pp-res">'
         '<ul class="pp-res" id="pp-res" aria-live="polite" hidden></ul></div>'
@@ -252,7 +248,10 @@ def apply(text: str, rel: str) -> str:
         if "pp-intro-v2" not in text and INTRO_RE.search(text):  # older intro text
             text = INTRO_RE.sub(lambda m: WELCOME + "\n    ", text, count=1)
             text = text.replace("</head>", WELCOME_CSS + "</head>", 1)
-    block = header_html(diocese_for(rel, text))
+    slug = diocese_for(rel, text)
+    block = header_html(slug)
+    if rel.startswith(("dioceses/", "parishes/")) and 'id="pp-signup"' in text:
+        block = block.replace(f'href="/dioceses/{slug}/#pp-signup"' if slug else 'href="/email/"', 'href="#pp-signup"')
     text, n = re.subn(r"(<body[^>]*>\s*)", lambda m: m.group(1) + block, text, count=1)
     if n and "</head>" in text:
         font = (f'<link id="{FONT_ID}" rel="stylesheet" href="{FONT_HREF}">\n')
@@ -266,6 +265,17 @@ def write_find_list(site: Path) -> int:
     payload = build(site, REPO / "parishes" / "parish_status.json", REPO / "parishes" / "dioceses.json")
     rows = [[r["name"], re.sub(r" Diocese$", "", r["diocese_name"]), r["page"]]
             for r in payload["parishes"] if r["page"]]
+    for row in rows:
+        if row[2] == "/parishes/raphoe/naomhfionan.html":
+            row.append("An Fál Carrach Fál Carrach Naomh Fionán")
+    raphoe = site / "dioceses" / "raphoe" / "index.html"
+    if raphoe.is_file() and not any("gweedore" in r[0].lower() or "gaoth dobhair" in r[0].lower() for r in rows):
+        intro = raphoe.read_text(encoding="utf-8")
+        if re.search(r'<li(?: id="pp-gweedore")?>Gaoth Dobhair \(Gweedore\)</li>', intro):
+            rows.append(["Gaoth Dobhair (Gweedore) – no newsletter listed", "Raphoe",
+                         "/dioceses/raphoe/#pp-gweedore"])
+            raphoe.write_text(intro.replace('<li>Gaoth Dobhair (Gweedore)</li>',
+                                            '<li id="pp-gweedore">Gaoth Dobhair (Gweedore)</li>', 1), encoding="utf-8")
     out = site / "assets" / "parish-find.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

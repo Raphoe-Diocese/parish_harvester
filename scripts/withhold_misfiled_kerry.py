@@ -225,6 +225,23 @@ INCIDENTS = (
 )
 
 
+PARISH_IDENTITY_HOLDS = (
+    # Public split checked visually 16/12. Both pages are logo artwork.
+    # The receipt is for the source PNG, not this stamped two-page PDF.
+    Incident("kildare_and_leighlin", {"edenderry": "Edenderry"},
+             "a417aa089d9ba138e24053e0c41df5dc13fa0aa0a8f310510be06b3112de276f",
+             lambda _: False, {"edenderry": "https://www.edenderryparish.ie/"},
+             kind="reviewed", issue="2026-12-13"),
+    # Separate editions at parishestogether.ie/notices/newsletters. A shared
+    # timetable mentions Glounthaune in the Carraig issue, so use its masthead.
+    Incident("cork_and_ross", {"glounthaune": "Glounthaune"},
+             "854d0baf1e62b17d9033f885ae24dd634bb28b9692e680cd73d4e72ddeb1b2e6",
+             _signature("carraig na bhfear parish", "church of the immaculate conception",
+                        "sunday 13th december 2026"),
+             {"glounthaune": "https://parishestogether.ie/notices/newsletters"},
+             issue="2026-12-13"),
+)
+
 EARLY_INCIDENTS = (
     Incident("raphoe", {gortahork_early_issue.KEY: "Gortahork"}, gortahork_early_issue.SOURCE_SHA,
              gortahork_early_issue.identifies_text, {gortahork_early_issue.KEY: gortahork_early_issue.SOURCE},
@@ -564,7 +581,7 @@ def _keep_with_banner(folder: Path, key: str, row: dict, printed: date | None = 
 
 def apply(site: Path, status: dict) -> set[str]:
     held = set()
-    for incident in INCIDENTS + OLD_INCIDENTS + EARLY_INCIDENTS + REVIEWED:
+    for incident in INCIDENTS + OLD_INCIDENTS + EARLY_INCIDENTS + REVIEWED + PARISH_IDENTITY_HOLDS:
         held |= apply_incident(site, status, incident)
     return held
 

@@ -516,8 +516,10 @@
         a.href = url;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.title = url;
-        a.setAttribute("aria-label", "Open parish website in a new tab");
+        var destination = a.hostname.replace(/^www[.]/i, "");
+        if (!destination) return;
+        a.title = "Visit " + destination + " (new tab)";
+        a.setAttribute("aria-label", a.title);
         a.style.left = Math.max(0, viewed[0]) + "px";
         a.style.top = Math.max(0, viewed[1]) + "px";
         a.style.width = Math.max(18, viewed[2] - viewed[0]) + "px";
@@ -961,7 +963,7 @@
       firstPaint.then(function () {
         setStatus(
           host,
-          "\u2705 PDF fully loaded \u2014 " + pdfDoc.numPages + " pages. Scroll or use Jump to."
+          pdfDoc.numPages + (pdfDoc.numPages === 1 ? " page" : " pages") + " · PDF ready"
         );
         if (!hasPreview && pagesEl.clientWidth && pagesEl.clientWidth !== boxBefore) {
           delete rendering[1];
