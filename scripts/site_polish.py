@@ -206,10 +206,62 @@ def fix_redirect_stub(text: str) -> str:
 FIXES = (remove_empty_pdf_buttons, back_links_same_tab, diocese_names_and, raw_timestamps_as_dates, fix_redirect_stub)
 
 
+def reader_layout(text: str, rel: str) -> str:
+    """Final deployment pass, after the header, sign-up and parish list exist."""
+    if '</head>' not in text or '/assets/reader.css?' in text:
+        return text
+    home = rel == "index.html" and 'class="intro pp-welcome' in text
+    viewer = 'id="panel-pdf"' in text
+    inline = 'id="pp-signup"' in text and rel.startswith(("parishes/", "dioceses/"))
+    if not (home or viewer or inline or rel.startswith("events/")):
+        return text
+    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261216">'
+    if home:
+        text = re.sub(r'(<div class="intro pp-welcome[^"]*">\s*<h1>).*?</h1>',
+                      r'\1Parish newsletters across Ireland</h1>', text, count=1)
+        text = re.sub(r'<p class="pp-welcome-lead">[^<]*</p>',
+                      '<p class="pp-welcome-lead">Mass times, notices and local news from all 26 dioceses.</p>', text)
+        text = re.sub(r'<p class="pp-welcome-or">.*?</p>\s*(<ul class="pp-dio-list">.*?</ul>)',
+                      r'<details><summary>Browse by diocese</summary>\1</details>', text, count=1, flags=re.S)
+        text = re.sub(r'(<p class="pp-welcome-small">.*?</p>\s*<p class="pp-welcome-note">.*?</p>)',
+                      r'<details><summary>About Parish Press and submitting newsletters</summary>\1</details>',
+                      text, count=1, flags=re.S)
+    if inline:
+        match = re.search(r'<section id="pp-signup".*?</section>', text, re.S)
+        if match:
+            box = match[0].replace('id="pp-signup"', 'id="pp-signup" data-inline-only', 1)
+            box = re.sub(r'</h2>\s*<p>.*?(?=<form )', '</h2>\n', box, count=1, flags=re.S)
+            box = box.replace('We use your email address only to send this weekly email.',
+                              'Free weekly email only. Confirm by email and unsubscribe anytime.')
+            box = box.replace("we've sent a confirm link to", "please confirm using the link sent to")
+            text = text[:match.start()] + text[match.end():]
+            # Do not move config scripts into the text or PDF search areas.
+            pos = text.find('<div class="note-box">', text.find('id="panel-ocr"')) if viewer else -1
+            end = text.find('</div>', pos + 1) if pos >= 0 else -1
+            outer = text.find('</div>', end + 6) if end >= 0 else -1
+            insert = outer + 6 if outer >= 0 else match.start()
+            text = text[:insert] + box + text[insert:]
+    if viewer:
+        text = re.sub(r"pdf-inpage-viewer\.js\?v=[\w-]+", "pdf-inpage-viewer.js?v=20261216", text)
+        assets += '<script src="/assets/reader.js?v=20261216" defer></script>'
+        text = text.replace('Every parish newsletter in the diocese, gathered each Sunday in one place.',
+                            'Available parish newsletters for this week.')
+        text = re.sub(r'<p class="meta">Newsletter for [^<]+?\. Also in the [^<]+ newsletters\.</p>', '', text, count=1)
+        # Keep citation IDs intact. Suppress only the repeated visual heading.
+        text = re.sub(r'(<p(?: id="pp-source-\d+")?>THOUGHT FOR THE WEEK</p>)(?:\s*<p(?: id="pp-source-\d+")?>THOUGHT FOR THE WEEK</p>)+',
+                      lambda m: m[1] + m[0][len(m[1]):].replace("<p", '<p class="pp-duplicate"'), text)
+        text = text.replace('<h3 class="b-head">Anniversary</h3>', '<p class="pp-intention">Anniversary</p>')
+        text = text.replace("&#38;#8217;", "’").replace("&amp;#8217;", "’")
+        text = re.sub(r'<div class="note-box">Note: The text version is made automatically[^<]*</div>',
+                      '<div class="note-box"><a href="#panel-pdf">Back to original PDF</a></div>', text, count=1)
+        text = text.replace('<div id="ocr-panel">', '<div class="note-box">Automatic text may contain errors. Check the original PDF.</div>\n<div id="ocr-panel">', 1)
+    return text.replace("</head>", assets + "\n</head>", 1)
+
+
 def apply(text: str, rel: str) -> str:
     for fix in FIXES:
         text = fix(text)
-    return one_h1(text, rel)
+    return reader_layout(one_h1(text, rel), rel)
 
 
 def main(site: Path) -> int:

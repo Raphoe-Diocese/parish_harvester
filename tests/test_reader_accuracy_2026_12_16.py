@@ -19,8 +19,15 @@ class ReaderAccuracy(TestCase):
                     url=f"https://parishestogether.ie/images/newsletters/{filename}-20-12-26.pdf")
                 self.assertEqual(bool(reject_wrong_copies([result], date(2026, 12, 20))), filename != "Glounthaune")
 
+            result.url = "https://parishestogether.ie/images/newsletters/Carraig-20-12-26.pdf"
+            owner = SimpleNamespace(status="ok", file_path=f, key="carraignabhfear", url=result.url)
+            day = date(2026, 12, 20)
+            self.assertEqual(set(reject_wrong_copies([owner, result], day)), {"glounthaune"})
+            saved = dict(outcome="ok", last_pdf_week=str(day), url=result.url)
+            self.assertFalse(reject_wrong_copies([owner], day, {"glounthaune": saved}))
+
     def test_only_wrong_edition_withheld(self):
-        incident = next(i for i in holds.INCIDENTS if "glounthaune" in i.names)
+        incident = next(i for i in holds.PARISH_IDENTITY_HOLDS if "glounthaune" in i.names)
         with TemporaryDirectory() as tmp:
             folder = Path(tmp) / "parishes/cork_and_ross"
             folder.mkdir(parents=True)
