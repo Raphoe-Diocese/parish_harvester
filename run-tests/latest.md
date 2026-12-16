@@ -1,10 +1,10 @@
-# Run tests — run 49903245240
+# Run tests — run 49904242668
 
-- Title: Protect parish identity and simplify the Parish Press reader
-- Event: pull_request · branch codex/parish-reader-161226 · commit 20b17811
-- Started: 2026-12-16T20:58:24Z · updated: 2026-12-16T21:02:58Z
+- Title: Improve parish PDF navigation, simplify reading and withhold two inco…
+- Event: push · branch main · commit 03e76fcf
+- Started: 2026-12-16T21:03:19Z · updated: 2026-12-16T21:08:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49903245240
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49904242668
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49903245240) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49904242668) for details.
