@@ -6,7 +6,7 @@ import fitz
 import pytest
 
 from harvester import parish_scan, recipe_brain
-from harvester.bulletin_freshness import future_sunday_heading
+from harvester.bulletin_freshness import future_sunday_heading, issue_date_from_pages
 from scripts import offload_pdfs
 from scripts.publication_guard import guard
 
@@ -148,6 +148,8 @@ def test_sunday_headings_through_two_year_boundaries():
 @pytest.mark.parametrize("heading", [
     "Parish Newsletter\nSunday 20th December 2026",
     "Parish Bulletin – Sunday 20 December 2026",
+    "St Mary’s Parish Newsletter\nSunday 20 December 2026",
+    "Saint John the Baptist Parish Bulletin – Sunday 20 December 2026",
 ])
 def test_explicit_issue_two_sundays_ahead(tmp_path, heading):
     folder = tmp_path / "parishes/meath"
@@ -163,3 +165,80 @@ def test_future_concert_is_not_a_printed_issue_date():
     assert not future_sunday_heading(
         "Parish Newsletter\nConcert on Sunday 20 December 2026", TARGET
     )
+
+
+@pytest.mark.parametrize("heading", [
+    "Next parish newsletter: Sunday 20 December 2026",
+    "The next parish newsletter:\nSunday 20 December 2026",
+    "Parish Newsletter\nConcert on Sunday 20 December 2026",
+    "Parish Newsletter\nAnnual Christmas Concert on Sunday 20 December 2026",
+    "Our Christmas Concert on Sunday 20 December 2026",
+    "Come along to the Christmas Carol Service on Sunday 20 December 2026",
+    "Parish Newsletter\nChristmas Carol Service\nSunday 20 December 2026",
+    "The parish newsletter returns on Sunday 20 December 2026",
+])
+def test_notice_does_not_make_an_undated_bulletin_an_advance_edition(tmp_path, heading):
+    current = date(2026, 12, 13)
+    next_week = date(2026, 12, 20)
+    assert not future_sunday_heading(heading, current)
+    assert issue_date_from_pages([heading], next_week)[0] is None
+    assert issue_date_from_pages(["Parish notices", heading], next_week)[0] is None
+
+    folder = tmp_path / "parishes/meath"
+    folder.mkdir(parents=True)
+    file = folder / "test.pdf"
+    make_pdf(file, heading)
+    original = file.read_bytes()
+    assert not guard(tmp_path, {"target_date": current.isoformat()}, rules={})
+    assert file.read_bytes() == original
+
+
+def test_printed_saint_masthead_takes_precedence_over_a_notice():
+    text = ("St Mary’s Parish Newsletter\nSunday 13 December 2026\n"
+            "Next parish newsletter: Sunday 20 December 2026")
+    current = date(2026, 12, 13)
+    assert not future_sunday_heading(text, current)
+    assert issue_date_from_pages([text], current)[0] == current
+    assert future_sunday_heading(text, date(2026, 12, 6))
+
+
+@pytest.mark.parametrize("notice", [
+    "Concert Sunday 20 December 2026",
+    "Christmas Concert Sunday 20 December",
+    "Next parish newsletter: Sunday 20 December",
+])
+def test_a_dated_notice_does_not_swallow_the_next_masthead(notice):
+    text = notice + "\nSunday 13 December 2026"
+    assert issue_date_from_pages([text], date(2026, 12, 13))[0] == date(2026, 12, 13)
+
+
+@pytest.mark.parametrize("heading", [
+    "Sunday 20 December 2026",
+    "20/12/2026",
+    "20ú Nollaig 2026",
+    "Sunday 20 December 2026 – Fourth Sunday of Advent",
+    "Saturday 19 December 2026 – Sunday 20 December 2026",
+])
+def test_unambiguous_advance_dates_still_hold(heading):
+    assert future_sunday_heading(heading, date(2026, 12, 13))
+
+
+def test_informal_invitation_is_not_a_future_masthead():
+    assert not future_sunday_heading(
+        "Come hear our school choir next Sunday 20 December 2026",
+        date(2026, 12, 13),
+    )
+
+
+@pytest.mark.parametrize("heading", [
+    "Parish Newsletter\nAdvent Confessions\nSunday 20 December 2026",
+    "Parish Newsletter\nChurch Cleaning\n20/12/2026",
+    "Weekly Bulletin\nDentist opening hours\n19 December 2026 – 20 December 2026",
+])
+def test_time_under_an_unrecognised_notice_is_not_the_masthead(heading):
+    assert not future_sunday_heading(heading, date(2026, 12, 13))
+
+
+def test_standalone_date_directly_under_issue_title_or_volume_is_a_masthead():
+    for heading in ("Weekly Bulletin\n20/12/2026", "Parish Newsletter\nVol. 12 No. 8\n20/12/2026"):
+        assert future_sunday_heading(heading, date(2026, 12, 13))

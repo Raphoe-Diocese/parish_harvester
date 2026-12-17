@@ -805,6 +805,36 @@ _KING_OF_UNIVERSE_HEADING_RE = re.compile(
     r"\s+[a-z]+\s+20\d{2}\s+our lord jesus christ king of the universe\s*$"
 )
 _SUNDAY_WORD_RE = re.compile(r"(?i)\bsunday\b")
+# An announcement is not an issue masthead, even when it appears first on
+# the page. Match the announcement wording, never the weekday/date itself.
+_ISSUE_NOTICE_RE = re.compile(
+    r"^\s*(?:(?:the\s+)?(?:next|following|forthcoming)\s+"
+    r"(?:(?:weekly|parish|church)\s+){0,2}(?:newsletter|bulletin|issue)\b"
+    r"|(?:the\s+)?(?:parish\s+)?(?:newsletter|bulletin)\s+"
+    r"(?:will\s+|returns?\b|resumes?\b|(?:is|will be)\s+back\b)"
+    r"|(?:(?:our|the|annual|upcoming|parish|community|christmas|advent)\s+){0,4}"
+    r"(?:concert|carol\s+service|fundraiser|penitential\s+service)\b"
+    r"|(?:please\s+)?(?:join us|come along|all are welcome|you are invited)\b)",
+    re.I,
+)
+
+
+
+def _without_issue_notices(lines: list[str]) -> list[str]:
+    """Discard a notice, or its date on the next line, without inventing a date."""
+    kept: list[str] = []
+    needs_date = False
+    for line in lines:
+        if _ISSUE_NOTICE_RE.match(line):
+            needs_date = not _ISSUE_NOTICE_ALREADY_DATED.search(_fold_irish(line))
+            continue
+        if needs_date and (_ISSUE_NOTICE_ALREADY_DATED.search(_fold_irish(line)) and
+                            re.match(r"^(?:(?:on|from)\s+)?(?:Sunday\b|\d{1,2}\b)", line, re.I)):
+            needs_date = False
+            continue
+        needs_date = False
+        kept.append(line)
+    return kept
 _ORDINARY_SUNDAY_RE = re.compile(
     r"\b(\d{1,2})(?:st|nd|rd|th)? sunday in ordinary time\b"
 )
@@ -828,6 +858,12 @@ def _clock_stole_the_year(line: str, parsed: date) -> bool:
 _MONTH_WORDS = (
     "January|February|March|April|May|June|July|August|September|October|"
     "November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec"
+)
+_ISSUE_NOTICE_ALREADY_DATED = re.compile(
+    rf"\b\d{{1,2}}(?:st|nd|rd|th)?\.?\s*(?:{_MONTH_WORDS}|{_IRISH_MONTH_ALT})\b"
+    rf"|\b(?:{_MONTH_WORDS})\.?\s+\d{{1,2}}\b"
+    r"|\b\d{1,2}[./-]\d{1,2}\b",
+    re.I,
 )
 _NUMERIC_MONTHS = (
     "January", "February", "March", "April", "May", "June", "July",
@@ -880,8 +916,8 @@ def _tidy_heading_date_text(line: str) -> str:
 
 
 def _line_issue_date(line: str) -> date | None:
-    """A date on this line. Memorials and clock-years stay None."""
-    if _ADJACENT_BODY_PARAGRAPH_RE.search(line or ""):
+    """Potential issue date, never a body notice, memorial or Mass clock."""
+    if _ISSUE_NOTICE_RE.match(line or "") or _ADJACENT_BODY_PARAGRAPH_RE.search(line or ""):
         return None
     parsed = extract_date_from_string(line) or _irish_month_date_from_line(line)
     if parsed is None:
@@ -891,7 +927,6 @@ def _line_issue_date(line: str) -> date | None:
     if parsed is None or _clock_stole_the_year(line, parsed):
         return None
     return parsed
-
 
 def _adjacent_issue_date(line: str) -> date | None:
     parsed = _parse_short_adjacent_date_line(line)
@@ -947,7 +982,7 @@ def _issue_range_start(line: str) -> date | None:
 def _front_page_issue_dates(text: str) -> list[date]:
     """Every issue date in the first 40 front-page lines, any week."""
     found: list[date] = []
-    for line in _front_page_lines(text):
+    for line in _without_issue_notices(_front_page_lines(text)):
         parsed = _line_issue_date(line)
         if parsed is not None:
             found.append(parsed)
@@ -990,7 +1025,7 @@ def _later_page_issue_dates(text: str) -> list[date]:
     A Sunday line, a newsletter/bulletin heading, or a liturgical masthead
     with a year. A Mass clock is not a year. A memorial line is not an issue.
     """
-    lines = _nonempty_text_lines(text)
+    lines = _without_issue_notices(_nonempty_text_lines(text))
     found: list[date] = []
     seen: set[date] = set()
 
@@ -1066,8 +1101,8 @@ def masthead_issue_date(text: str, target: date) -> date | None:
     """
     from .liturgical import liturgical_date_from_text
 
-    lines = _nonempty_text_lines(text)
-    for line in lines[:60]:  # name and year must be on the same line
+    lines = _without_issue_notices(_nonempty_text_lines(text)[:60])
+    for line in lines:  # name and year must be on the same line
         flat = " ".join(line.split())
         if len(flat) > 160 or not _LITURGICAL_MASTHEAD_RE.search(flat):
             continue
@@ -1874,10 +1909,52 @@ def _publisher_scan_masthead_date(path: Path, url: str) -> date | None:
 # Require the issue label and a complete date at the top of the front page.
 # Later dates in notices, collection returns and Christmas schedules are common.
 _EXPLICIT_SUNDAY_ISSUE = re.compile(
-    rf"(?:parish\s+)?(?:newsletter|bulletin)[\s:·–—-]+"
+    rf"(?:(?:(?:St\.?|Saint)\s+(?:[^\W\d_][\w’'·.-]*\s+){{1,6}})?parish\s+)?(?:newsletter|bulletin)[\s:·–—-]+"
     rf"(Sunday,?\s+\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{_MONTH_WORDS})\.?,?\s+20\d{{2}})\.?",
     re.I,
 )
+
+# The publication gate requires positive proof for a future hold. The general
+# freshness parser can use loose dates as clues; its hits alone cannot remove
+# a PDF from the site.
+_ADVANCE_DATE_LINE = re.compile(
+    rf"(?:Sunday,?\s+|D[eé]\s+Domhnaigh,?\s+)?"
+    rf"(?:\d{{1,2}}\s*(?:st|nd|rd|th|[uú])?\.?\s*(?:{_MONTH_WORDS}|{_IRISH_MONTH_ALT})\.?,?\s+20\d{{2}}"
+    rf"|(?:{_MONTH_WORDS})\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+20\d{{2}}"
+    r"|\d{1,2}/\d{1,2}/20\d{2})\.?",
+    re.I,
+)
+
+
+_ADVANCE_TITLE = re.compile(
+    r"(?:(?:[^\W\d_][\w’'.·-]*)(?:[ \t]+)){0,8}(?:newsletter|bulletin)\s*[:·–—-]?",
+    re.I,
+)
+_ADVANCE_VOLUME = re.compile(r"(?:vol(?:ume)?\.?\s*[0-9]+)(?:\s*(?:no|issue)\.?\s*[0-9]+)?", re.I)
+
+
+def _advance_masthead_date(lines: list[str], future: date) -> bool:
+    for i, line in enumerate(lines):
+        prev = lines[i - 1] if i else ""
+        logo_or_title = bool(_ADVANCE_TITLE.fullmatch(prev) and not _ISSUE_NOTICE_RE.match(prev))
+        if i >= 2 and _ADVANCE_VOLUME.fullmatch(prev):
+            title = lines[i - 2]
+            logo_or_title = bool(_ADVANCE_TITLE.fullmatch(title) and not _ISSUE_NOTICE_RE.match(title))
+        tied_to_masthead = i == 0 or logo_or_title
+        if tied_to_masthead and _ADVANCE_DATE_LINE.fullmatch(_fold_irish(line)):
+            # Use the same calendar parser as freshness. Do not repair/change
+            # any day or month, or infer a future year from a clock.
+            if _line_issue_date(line) == future:
+                return True
+        if tied_to_masthead and _ISSUE_RANGE_RE.fullmatch(line) and _issue_range_start(line) == future:
+            return True
+        # A printed date followed by a liturgical masthead is accepted, but a
+        # prose line mentioning a Sunday or a Mass is not.
+        fields = re.split(r"\s*[–—]\s*", line, maxsplit=1)
+        if len(fields) == 2 and _ADVANCE_DATE_LINE.fullmatch(_fold_irish(fields[0])):
+            if masthead_issue_date(line, future) == future:
+                return True
+    return False
 
 
 def future_sunday_heading(text: str, target: date) -> bool:
@@ -1889,12 +1966,12 @@ def future_sunday_heading(text: str, target: date) -> bool:
             printed = _line_issue_date(match[1])
             if printed is not None and printed.weekday() == 6:
                 return printed > target
-    header = "\n".join(lines)
+    possible_masthead = _without_issue_notices(lines)
+    header = "\n".join(possible_masthead)
     future = target + timedelta(days=7)
     if front_page_issue_date(header, target) or masthead_issue_date(header, target):
         return False
-    return (front_page_issue_date(header, future) == future
-            or masthead_issue_date(header, future) == future)
+    return _advance_masthead_date(lines, future)
 
 
 def freshness_verdict_for_ok_result(
