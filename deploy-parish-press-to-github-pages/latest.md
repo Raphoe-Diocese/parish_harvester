@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 49991101174
+# Deploy Parish Press to GitHub Pages — run 50033887245
 
-- Title: Keep all three parish citations on one Carrick event and record reade…
-- Event: push · branch main · commit 03eb02eb
-- Started: 2026-12-17T06:20:25Z · updated: 2026-12-17T06:24:19Z
+- Title: Collapse parish lists, show weekly search availability and keep the r…
+- Event: push · branch main · commit 06ef62c6
+- Started: 2026-12-17T10:40:52Z · updated: 2026-12-17T10:44:46Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49991101174
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50033887245
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49991101174) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50033887245) for details.
