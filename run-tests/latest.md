@@ -1,10 +1,10 @@
-# Run tests — run 49990323117
+# Run tests — run 49991101204
 
-- Title: Keep three Carrick citations in one event and record the reader rollout
-- Event: pull_request · branch codex/raphoe-notices-171226 · commit c7af1dc7
-- Started: 2026-12-17T06:14:58Z · updated: 2026-12-17T06:20:08Z
+- Title: Keep all three parish citations on one Carrick event and record reade…
+- Event: push · branch main · commit 03eb02eb
+- Started: 2026-12-17T06:20:25Z · updated: 2026-12-17T06:24:46Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49990323117
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49991101204
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49990323117) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49991101204) for details.
