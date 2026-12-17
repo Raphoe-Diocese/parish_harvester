@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 50174898235
+# Deploy Parish Press to GitHub Pages — run 50184200078
 
-- Title: Deploy approved What's On fixes (#788)
-- Event: push · branch main · commit 5630a108
-- Started: 2026-12-17T22:38:30Z · updated: 2026-12-17T22:43:28Z
+- Title: Deploy approved Palmerstown Christmas Mass fixes (#789)
+- Event: push · branch main · commit 613825f8
+- Started: 2026-12-17T23:33:44Z · updated: 2026-12-17T23:38:49Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50174898235
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50184200078
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50174898235) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50184200078) for details.
