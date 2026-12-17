@@ -1965,13 +1965,14 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             cur = None  # kept times are added after this loop, only where nothing newer has times
         carried = False
         if cur is not None and (problem := _curated_issue_problem(cur, row, today, year)):
-            if (kept := _curated_carryover(cur, row, today, year)) is not None:
+            kept = None if cur.get("reviewed_mass_schedule_only") else _curated_carryover(cur, row, today, year)
+            if kept is not None:
                 cur, carried = kept, True  # checked times stay, labelled with the issue they came from
             else:
                 review.append({"key": key, "name": name, "diocese": diocese, "slug": slug,
                                "date_uk": _date_uk(row), "whole": problem, "held": [], "held_items": []})
                 cur = None  # The older review cannot override new, conservatively checked OCR.
-        if cur is not None:  # curated data replaces the regex output for the reviewed issue
+        if cur is not None and not cur.get("reviewed_mass_schedule_only"):  # curated data replaces the regex output for the reviewed issue
             if cur.get("status") == "none-printed":
                 continue
             ocr_href, cite = (f"/parishes/{folder}/{key}.html", lambda line, day="", **kwargs: f"/parishes/{folder}/{key}.html")
@@ -2022,7 +2023,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             review.append({"key": key, "name": name, "diocese": diocese, "slug": slug, "date_uk": _date_uk(row),
                            "whole": "", "held": held,
                            "held_items": [f"{t[1]}  [{why}]" for t, why in held_items if "Mass time" not in why]})
-        if not items and not (times["eve"] or times["day"]):
+        if not items and not (times["eve"] or times["day"]) and cur is None:
             continue
         slug_for[diocese] = slug
         time_urls: dict[str, list[str]] = {"eve": [], "day": []}
@@ -2032,6 +2033,15 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             ocr_href, cite = _citation_source(ocr_page, page_html)
             for day, lines in times.items():
                 time_urls[day] = [cite(line, day) for line in lines]
+        reviewed_pdf = site / "parishes" / folder / f"{key}.pdf"
+        if cur and cur.get("reviewed_mass_schedule_only") and reviewed_pdf.is_file():
+            # A PDF-reviewed same-edition Mass schedule replaces the automatic
+            # Mass rows, not unrelated carols, confessions or parish notices.
+            parts = curated_entry_parts(cur, cite, folder, key)
+            if any(parts["times"].values()):
+                times, time_urls, sources = parts["times"], parts["time_urls"], parts["time_sources"]
+        if not items and not (times["eve"] or times["day"]):
+            continue
         by_diocese.setdefault(diocese, []).append({
             "key": key,
             "name": name,
