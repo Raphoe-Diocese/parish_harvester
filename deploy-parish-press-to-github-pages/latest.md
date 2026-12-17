@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 50159700745
+# Deploy Parish Press to GitHub Pages — run 50171268042
 
-- Title: Merge pull request #784 from Raphoe-Diocese/codex/share-click-trackin…
-- Event: push · branch main · commit 9b68256f
-- Started: 2026-12-17T21:16:55Z · updated: 2026-12-17T21:21:46Z
+- Title: Merge pull request #787: publish PDF-verified Christmas schedules
+- Event: push · branch main · commit c61319cb
+- Started: 2026-12-17T22:18:13Z · updated: 2026-12-17T22:23:55Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50159700745
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50171268042
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50159700745) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50171268042) for details.
