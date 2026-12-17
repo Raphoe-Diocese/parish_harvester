@@ -1,10 +1,10 @@
-# Run tests — run 50117132694
+# Run tests — run 50124544387
 
-- Title: Finish diocesan and parish hero sizing and reader lookup cleanup
-- Event: pull_request · branch codex/finish-reader-20261217 · commit 4e998d15
-- Started: 2026-12-17T17:43:06Z · updated: 2026-12-17T17:47:08Z
+- Title: Finish compact parish heroes and correct reader lookup labels (#780)
+- Event: push · branch main · commit 2ed3be7b
+- Started: 2026-12-17T18:19:18Z · updated: 2026-12-17T18:23:32Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50117132694
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50124544387
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50117132694) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50124544387) for details.
