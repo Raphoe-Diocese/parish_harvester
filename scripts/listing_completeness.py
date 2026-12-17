@@ -306,11 +306,13 @@ def candidate_rows(page: str, page_no: int, issue: date, today: date, christmas:
                 found = list(clocks(excerpt))
                 if on and found:
                     k = "reconciliation" if relative else kind
-                    identity = (k, on, found[0][1])
+                    clue = tuple(sorted(words(excerpt)))
+                    # Two services of the same kind at the same time can be
+                    # different events, even within a single parish bulletin.
+                    identity = (k, on, found[0][1], clue)
                     if identity in seen:
                         break
                     seen.add(identity)
-                    clue = tuple(sorted(words(excerpt)))
                     if relative:
                         excerpt = f"Reconciliation (after Mass): {excerpt}"
                     yield Notice("event", on.isoformat(), found[0][1], clue, page_no, excerpt[:440], relative)
@@ -405,7 +407,8 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str):
                 for verdict in checks.values():
                     counts[verdict] += 1
                 if any(v != "matched_candidate" for v in checks.values()):
-                    result["review"].append({"parish": key, "label": label, "source": f"/mega_pdf/{pdf.name}#page={absolute}",
+                    result["review"].append({"parish": key, "label": label, "staged_pdf_page": f"mega_pdf/{pdf.name}#page={absolute}",
+                                             "parish_reader": f"/parishes/{folder}/{key}.html",
                                              "kind": notice.kind, "day": notice.day, "clock": notice.clock,
                                              "after_mass": notice.after_mass, "checks": checks})
     result["counts"] = dict(counts)

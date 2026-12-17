@@ -126,3 +126,11 @@ def test_bad_pdf_or_image_only_page_never_reports_verified_coverage(tmp_path, mo
     index.write_text("{}")
     assert audit.check_diocese(tmp_path, "derry", NOW, "pdftotext")["source_state"] == "unreadable:KeyError"
     assert audit.check_diocese(tmp_path, "raphoe", NOW, "pdftotext")["source_state"] == "input_missing"
+
+
+def test_two_same_clock_carol_services_from_one_bulletin_are_both_checked():
+    text = ("Community Carol Service at Church of Ireland on Sunday 20 Dec at 7.30pm\n\n"
+            "Cathedral Carol Service in Letterkenny on Sunday 20 Dec at 7.30pm")
+    rows = list(audit.candidate_rows(text, 1, ISSUE, NOW, True))
+    assert len(rows) == 2 and {n.clock for n in rows} == {"19:30"}
+    assert rows[0].clue != rows[1].clue
