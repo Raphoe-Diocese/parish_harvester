@@ -9,7 +9,11 @@ CONFIG = Path(__file__).resolve().parents[1] / "parishes/christmas_publisher_sch
 
 
 def publisher_schedules(today, year, config=None):
-    """Only explicit reviewed schedules for this season; never fetch URLs in a build."""
+    """Only explicit reviewed schedules for this season; never fetch URLs in a build.
+
+    Each clock excerpt is from the official timetable. PDF rows additionally
+    record the printed corroboration separately (it may contain a typo).
+    """
     path = CONFIG if config is None else config
     for item in json.loads(path.read_text(encoding="utf-8")):
         if item["year"] != year:
@@ -35,7 +39,8 @@ def publisher_schedules(today, year, config=None):
             if row["day"] == "eve":
                 valid = u.path == page.path and u.query == page.query and u.fragment.startswith(":~:text=")
             else:
-                valid = u.path.endswith(".pdf") and bool(re.fullmatch(r"page=[1-9]\d*", u.fragment))
+                valid = (u.path.endswith(".pdf") and bool(re.fullmatch(r"page=[1-9]\d*", u.fragment))
+                         and bool(row.get("pdf_excerpt")))
             if not valid:
                 break
             seen.add(identity)
