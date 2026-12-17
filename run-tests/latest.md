@@ -1,17 +1,16 @@
-# Run tests — run 50184176682
+# Run tests — run 50184200072
 
-- Title: Merge pull request #789 from Raphoe-Diocese/codex/palmerstown-source-…
-- Event: push · branch main · commit 0d2b3319
-- Started: 2026-12-17T23:33:35Z · updated: 2026-12-17T23:33:45Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50184176682
+- Title: Deploy approved Palmerstown Christmas Mass fixes (#789)
+- Event: push · branch main · commit 613825f8
+- Started: 2026-12-17T23:33:44Z · updated: 2026-12-17T23:38:15Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50184200072
 
 ## Jobs
 
-- test: cancelled
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50184176682) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50184200072) for details.
