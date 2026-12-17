@@ -23,7 +23,7 @@ Merged, live at Sunday's harvest: #762 Ossory recipes (Ballyhale, Thomastown, Mo
 ## Waiting for Frank
 
 1. Yes for the weekend watcher (build after 20/12, log-only on 27/12) and Merrion Road as a print-to-PDF recipe.
-2. Reader review authorised 16/12, including a one-off override for ChatGPT to merge and deploy PR #775. Friday 18/12 reviewer should start at the top of docs/WEBSITE_OCR_BACKLOG.md. Check GitHub Actions for the merge SHA and Pages outcome. The 15/12 scoreboard above is historical.
+2. Reader changes authorised by Frank on 16/12. PR #775 merged 03e76fcf, published by Pages 49904242730 on retry. Friday 18/12 review starts at docs/WEBSITE_OCR_BACKLOG.md. Carrick follow-up on 17/12 covers the three different source notices. The 15/12 counts above predate these changes.
 
 ## Open work, in order
 

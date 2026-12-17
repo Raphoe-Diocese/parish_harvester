@@ -2820,13 +2820,22 @@ def _same_published_notice(a: dict, b: dict) -> bool:
         return False
     if _words(ta) == _words(tb):
         return True   # an identical notice may be syndicated unchanged
-    # Admission wording can vary across parish notices. Require the exact
-    # remaining title and venue in order, same day and explicit matching times.
-    if ca and ca == cb:
-        left, right = (re.sub(r"^tickets still available for\s+", "", t, flags=re.I) for t in (ta, tb))
-        words = _duplicate_event_words(left)
-        if (left != ta or right != tb) and len(set(words)) >= 5 and words == _duplicate_event_words(right):
-            return True
+    # Admission wording can vary. Preserve event type, venue, audience
+    # and prices. The general similarity check discounts words like
+    # "party" and "concert", so do not fall through on conflicting titles.
+    if ca and ca == cb and any(re.match(r"^tickets still available for\s+", t, re.I) for t in (ta, tb)):
+        def ticket_words(text):
+            text = re.sub(r"^tickets still available for\s+", "", text, flags=re.I)
+            text = _CLOCK.sub(" ", text)
+            for rx in (_DATE_DM, _DATE_MD, _DATE_NUM, _DATE_ORD):
+                text = rx.sub(" ", text)
+            text = re.sub(r"\bat the\b", " ", text, flags=re.I)
+            omit = {"on", "from", _WEEKDAY_NAMES[a["date"].weekday()].lower()}
+            words = tuple(w for w in _words(text).split() if w not in omit)
+            return words[:-1] if words[-1:] == ("hotel",) else words
+
+        words = ticket_words(ta)
+        return len(set(words)) >= 5 and words == ticket_words(tb)
     if any(p.get("reviewed") and _event_has_reviewed_context(p.get("url", ""))
            for ev in (a, b) for p in ev.get("parishes", ())):
         # The review gives a known event identity, not permission to merge
