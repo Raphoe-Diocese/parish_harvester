@@ -1,10 +1,10 @@
-# Run tests — run 50124544387
+# Run tests — run 50129447159
 
-- Title: Finish compact parish heroes and correct reader lookup labels (#780)
-- Event: push · branch main · commit 2ed3be7b
-- Started: 2026-12-17T18:19:18Z · updated: 2026-12-17T18:23:32Z
+- Title: Deploy approved Parish Press reader fixes in a fresh Pages run
+- Event: push · branch main · commit 06dd808d
+- Started: 2026-12-17T18:43:30Z · updated: 2026-12-17T18:47:56Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50124544387
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50129447159
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50124544387) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50129447159) for details.
