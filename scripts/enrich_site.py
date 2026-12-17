@@ -2495,7 +2495,10 @@ def _event_lines(lines: list[str]) -> list[str]:
                     or (re.search(r"\bcourse$", prev, re.I) and line.startswith("starts "))
                     or (re.search(r"\bgoing to$", prev) and re.search(r"\bon \w+day \d", line))
                     or (re.search(r"\b\w+day \d{1,2}(?:st|nd|rd|th)$", prev) and line.startswith("for lunch"))
-                    or (re.search(r"\bAGM\b", prev) and line.startswith("Centre on "))):
+                    or (re.search(r"\bAGM\b", prev) and line.startswith("Centre on "))
+                    or (_EV_KEEP.search(prev) and _CLOCK.search(prev)
+                        and re.search(rf"\b(?:next|this) (?:{_WD})$", prev, re.I)
+                        and re.match(rf"(?:Evening|Morning|Afternoon),? +\d{{1,2}}{_ORD} +(?:{_MONTH})\b", line, re.I))):
                 result[-1] += " " + line
                 continue
         result.append(line)
@@ -2630,6 +2633,17 @@ def _line_continues(prev: str, nxt: str, wrap: int = 0) -> bool:
     prev, nxt = prev.rstrip(), nxt.lstrip()
     if not prev or not nxt:
         return False
+    if (re.match(r"^(?:[A-ZÀ-Þ]{2,}[’'-]? +){2,}[A-ZÀ-Þ]{2,} *:", nxt)
+            or re.fullmatch(r"(?:Church|Offertory|Parish) Envelopes(?: 20[0-9]{2})?[.:]?", nxt, re.I)):
+        return False  # a separately labelled notice cannot extend the prior one
+    if (_EV_KEEP.search(prev) and _CLOCK.search(prev)
+            and re.search(rf"\b(?:next|this) (?:{_WD})$", prev, re.I)
+            and re.match(rf"(?:Evening|Morning|Afternoon),? +\d{{1,2}}{_ORD} +(?:{_MONTH})\b", nxt, re.I)):
+        return True
+    if (re.search(rf"\b\d{{1,2}}{_ORD} +(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.$", prev, re.I)
+            and re.match(r"^at\s+", nxt, re.I)
+            and (clock := _CLOCK.match(nxt[3:])) and _printed_clock_is_clear(clock)):
+        return True
     if prev[-1] in ".!?":
         return bool(_EV_ABBREV_END.search(prev))
     if prev[-1] == ":":
@@ -2820,6 +2834,24 @@ def _event_has_reviewed_context(url: str) -> bool:
     return "pdf_context" in parse_qs(urlsplit(url).query)
 
 
+def _cathedral_carol_venue(event: dict) -> str:
+    """An explicit cathedral venue, not a performing choir or parish mention."""
+    text = event["text"]
+    if (not re.search(r"\bcarol service\b", text, re.I)
+            or re.search(r"\b(?:normally|instead|rather than|moved|relocat\w*|not at|not in)\b", text, re.I)):
+        return ""
+    named = re.search(
+        r"\bcarol service\s*:\s*(St\.?\s+[\w’' -]{2,45} Cathedral)\b"
+        r"(?!\s+(?:Choir|Parish|Singers))", text, re.I)
+    if named:
+        return _words(named[1])
+    if not re.search(r"\b(?:here in|here at) the Cathedral\b", text, re.I):
+        return ""
+    venues = {_words(p["name"]) for p in event.get("parishes", [])
+               if re.fullmatch(r"St\.?\s+[\w’' -]{2,45} Cathedral", p.get("name", ""), re.I)}
+    return next(iter(venues)) if len(venues) == 1 else ""
+
+
 def _same_published_notice(a: dict, b: dict) -> bool:
     if a["date"] != b["date"]:
         return False
@@ -2833,6 +2865,10 @@ def _same_published_notice(a: dict, b: dict) -> bool:
         return False
     if _words(ta) == _words(tb):
         return True   # an identical notice may be syndicated unchanged
+    if len(ca) == 1 and ca == cb:
+        va, vb = _cathedral_carol_venue(a), _cathedral_carol_venue(b)
+        if va and va == vb:
+            return True  # same day, clock, service type and explicit venue
     # Admission wording can vary. Preserve event type, venue, audience
     # and prices. The general similarity check discounts words like
     # "party" and "concert", so do not fall through on conflicting titles.
@@ -2870,8 +2906,10 @@ def _merge_published_notices(events: list[dict]) -> list[dict]:
     """Group independently sourced, same-session copies and retain each citation."""
     def preference(ev):
         p = ev["parishes"][0]
+        venue = _cathedral_carol_venue(ev)
+        named_venue = bool(venue and re.search(r"\bcarol service\s*:", ev["text"], re.I))
         return (-bool(p.get("reviewed")), -bool(urlsplit(p.get("url", "")).fragment),
-                -bool(_duplicate_event_clocks(ev["text"])), -len(_duplicate_event_words(ev["text"])),
+                -bool(_duplicate_event_clocks(ev["text"])), -named_venue, -len(_duplicate_event_words(ev["text"])),
                 p["key"], ev["text"].casefold())
 
     per_day = {}
