@@ -32,6 +32,9 @@
         item.hidden = !names[i].includes(q);
         if (!item.hidden) found++;
       });
+      group.querySelectorAll(".intro-never, .intro-stale").forEach(section => {
+        section.hidden = !!q && !section.querySelector("li:not([hidden])");
+      });
       result.textContent = found ? "" : "No match in this list.";
       if (!found && fold && group !== fold) {
         const check = document.createElement("button");

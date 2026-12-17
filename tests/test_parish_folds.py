@@ -40,3 +40,35 @@ def test_closed_lists_keep_links_and_reader():
                  'href="#panel-pdf"', 'id="pp-no-newsletter"'):
         assert out.count(part) == 1
     assert out.index("Not available this week") < out.index('id="panel-pdf"')
+
+
+def test_committed_diocesan_shells(tmp_path):
+    """Use real viewer markup, without modifying or depending on the weekly PDFs."""
+    from scripts import diocese_links
+    checked = []
+    docs = Path(__file__).resolve().parents[1] / "docs"
+    for src in sorted((docs / "dioceses").glob("*/index.html")):
+        page = src.read_text(encoding="utf-8")
+        if 'id="panel-pdf"' not in page or 'id="parish-grid"' not in page:
+            continue
+        rel = src.relative_to(docs)
+        index = tmp_path / rel
+        index.parent.mkdir(parents=True)
+        a = tmp_path / "parishes" / src.parent.name / "a.html"
+        b = a.with_name("b.html")
+        items = [diocese_links.Item("A", a, diocese_links.Page("week", pdf="a.pdf")),
+                 diocese_links.Item("B", b, diocese_links.Page("none"))]
+        page = diocese_links.strip_marks(page)
+        page = diocese_links._insert_top(page, diocese_links._top_html(index, items, ""))
+        page = diocese_links._insert_bottom(page, diocese_links._bottom_html(index, items),
+                                            page.index('id="parish-grid"'))
+        out = site_polish.apply(page, rel.as_posix())
+        assert 'Choose your parish (1)' in out, rel
+        assert 'Not available this week' in out, rel
+        assert out.count('class="parish-link"') == page.count('class="parish-link"'), rel
+        assert out.count('class="ocr-parish-masthead"') == page.count('class="ocr-parish-masthead"'), rel
+        assert out.count('class="pp-dl-pdf"') == 1, rel
+        assert 'href="#panel-pdf"' in out and 'href="#panel-ocr"' in out, rel
+        checked.append(src.parent.name)
+    if (docs / "dioceses" / "raphoe" / "index.html").exists():
+        assert len(checked) >= 26, checked
