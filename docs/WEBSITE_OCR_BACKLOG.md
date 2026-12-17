@@ -8,6 +8,10 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Restore Share on public reading pages · 17/12/2026
+
+Candidate, not live. Final site-polish pass adds Share to readable pages missed by earlier generators, including the homepage, dated bulletins, Christmas, broadcast/print, contact and weekly email pages. Existing Share scripts are updated in place; redirects and 404s are skipped. Share sends the page address without query strings or fragments. Check the phone share sheet and desktop menu on the live site after deployment. No late-pickup, harvest, Christmas-data or media clearance changes.
+
 ## Codex handover for Friday · 17/12/2026
 
 **Follow-up candidate (not live).** Reader CSS keeps the diocesan Christmas and What's On bars in the normal flow, reduces photo whitespace, and loads on parish holding pages without adding viewer JavaScript. The homepage slideshow rules are unchanged. Search now indexes the official and parish-used Irish names for Gortahork by its exact page path. Directory labels no longer show generic call-button wording as the parish contact name, and vacancy adverts do not count as regular contacts. 23 focused tests passed. Verify the new layout at 320px and desktop, the original PDF/text controls and full live scoreboard after any deploy. Late pickups remain disabled; the shared publication gate is tracked on `api/gate`, and the parish-recovery proof packs on `api/missing-fix-1215`.
