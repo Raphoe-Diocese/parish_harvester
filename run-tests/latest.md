@@ -1,10 +1,10 @@
-# Run tests — run 50032958877
+# Run tests — run 50033887246
 
-- Title: Shorten diocesan pages and show weekly availability before opening a parish
-- Event: pull_request · branch codex/parish-folds-171226 · commit e0d30cd3
-- Started: 2026-12-17T10:35:33Z · updated: 2026-12-17T10:40:37Z
+- Title: Collapse parish lists, show weekly search availability and keep the r…
+- Event: push · branch main · commit 06ef62c6
+- Started: 2026-12-17T10:40:52Z · updated: 2026-12-17T10:44:46Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50032958877
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50033887246
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50032958877) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50033887246) for details.
