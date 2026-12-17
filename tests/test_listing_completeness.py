@@ -1,0 +1,136 @@
+"""Regression cases transcribed from the dated original bulletins, not site rows."""
+from datetime import date
+import html
+import json
+import subprocess
+
+from scripts import listing_completeness as audit
+
+
+ISSUE = date(2026, 12, 13)
+NOW = date(2026, 12, 17)
+# Source: /parishes/dublin/baldoyle.pdf#page=1
+BALDOYLE = """                                   CHRISTMAS VIGIL MASSES
+                        Christmas Eve Thursday 24th December
+                            St Laurence O’Toole        7:00pm
+                            SS’ Peter & Paul           9:00pm
+                                      ********
+                                  CHRISTMAS DAY MASSES
+                            SS’ Peter & Paul           10:00am
+                            St Laurence O’Toole         11:30am
+                         Saturday 26th December
+                            St Laurence O’Toole        7:00pm"""
+# Source: /parishes/derry/melmountparish.pdf#page=3
+MELMOUNT = """CHRISTMAS MASSES 2026
+
+ Thursday       5pm            Melmount         Vigil
+ 24th                                           (Children’s)
+ December                                       Mass
+                7pm            Sion Mills       Vigil
+                9pm            Melmount         Night Mass
+ Friday 25th    8am            Melmount         Dawn Mass
+ December
+                9.30am         Sion Mills       Day Mass
+                11.30am        Melmount         Day Mass"""
+
+
+def test_baldoyle_reads_both_churches_and_excludes_st_stephens_day():
+    actual = {(n.day, n.clock, n.clue) for n in audit.mass_rows(BALDOYLE, 1)}
+    assert actual == {
+        ("eve", "19:00", ("laurence", "toole")),
+        ("eve", "21:00", ("paul", "peter")),
+        ("day", "10:00", ("paul", "peter")),
+        ("day", "11:30", ("laurence", "toole")),
+    }
+    reader = ('<tr><td><a href="/parishes/dublin/baldoyle.html">Baldoyle</a></td>'
+              '<td>St Laurence O’Toole: 7pm</td><td>SS Peter &amp; Paul: 10am</td></tr>')
+    draft = ('<div class="bp"><h2>Baldoyle</h2><p><strong>Christmas Eve:</strong> St Laurence O’Toole: 7pm</p>'
+             '<p><strong>Christmas Day:</strong> SS Peter &amp; Paul: 10am</p></div>')
+    text = "Baldoyle\nChristmas Eve: St Laurence O’Toole 7pm\nChristmas Day: SS Peter & Paul 10am"
+    outputs = [audit.formatted_rows(reader, "dublin", "mass", "reader"),
+               audit.formatted_rows(draft, "dublin", "mass", "broadcast"),
+               audit.copy_rows(f'<textarea class="plain">{html.escape(text)}</textarea>', "dublin", "mass")]
+    for rows in outputs:
+        results = {n.clock: audit.compare(n, rows, "baldoyle", "Baldoyle") for n in audit.mass_rows(BALDOYLE, 1)}
+        assert results == {"19:00": "matched_candidate", "21:00": "possible_missing_or_unproven",
+                           "10:00": "matched_candidate", "11:30": "possible_missing_or_unproven"}
+
+
+def test_melmount_continues_across_split_date_and_all_six_masses_are_checked():
+    results = list(audit.mass_rows(MELMOUNT, 3))
+    assert [(n.day, n.clock, n.clue) for n in results] == [
+        ("eve", "17:00", ("melmount",)), ("eve", "19:00", ("mills", "sion")),
+        ("eve", "21:00", ("melmount",)), ("day", "08:00", ("melmount",)),
+        ("day", "09:30", ("mills", "sion")), ("day", "11:30", ("melmount",)),
+    ]
+    assert all(audit.compare(n, [], "melmountparish", "Melmount") == "possible_missing_or_unproven" for n in results)
+
+
+def test_same_clock_wrong_church_or_parish_is_not_a_match():
+    n = next(n for n in audit.mass_rows(BALDOYLE, 1) if n.clock == "21:00")
+    rows = [audit.Row("mass", "eve", "St Laurence O’Toole 9pm", frozenset({"baldoyle"}), frozenset()),
+            audit.Row("mass", "eve", "SS Peter & Paul 9pm", frozenset({"other"}), frozenset())]
+    assert audit.compare(n, rows, "baldoyle", "Baldoyle") == "possible_missing_or_unproven"
+
+
+def test_raphoe_carols_distinct_and_killymard_clock_not_borrowed():
+    # Sources: /parishes/raphoe/tawnawillyparish.pdf#page=2,
+    # /parishes/raphoe/steunanscathedral.pdf#page=1 and
+    # /parishes/raphoe/drive-1rjeey-ayy.pdf#page=1.
+    sources = {
+        "tawnawillyparish": (
+            "Donegal Town Community Carol Service\n"
+            "Church of Ireland, 7.30pm 20th December\n\n"
+            "A Service of Reconciliation\n"
+            "at St Mary’s Killymard on Sunday 20th Dec.\n"
+            "at 7:00pm"),
+        "steunanscathedral": "St Eunan’s Cathedral Carol Service at 7.30 pm\non Sunday 20th December",
+        "drive-1rjeey-ayy": "Dunkineely National School Carol Singing\nMonday December 21st at 6:30pm, St Joseph and St Conal",
+    }
+    found = {key: list(audit.candidate_rows(text, 1, ISSUE, NOW, True)) for key, text in sources.items()}
+    assert {(n.day, n.clock) for n in found["tawnawillyparish"]} == {("2026-12-20", "19:30"), ("2026-12-20", "19:00")}
+    assert [n.clock for n in found["steunanscathedral"]] == ["19:30"]
+    assert [n.clock for n in found["drive-1rjeey-ayy"]] == ["18:30"]
+    rows = [
+        audit.Row("event", "2026-12-20", "Donegal Town Community Carol Service 7.30pm", frozenset({"tawnawillyparish"}), frozenset()),
+        audit.Row("event", "2026-12-20", "Reconciliation at St Mary’s Killymard", frozenset({"tawnawillyparish"}), frozenset()),
+        audit.Row("event", "2026-12-20", "Reconciliation at St Patrick’s Donegal Town 6pm", frozenset({"tawnawillyparish"}), frozenset()),
+    ]
+    assert [audit.compare(n, rows, "tawnawillyparish", "Tawnawilly") for n in found["tawnawillyparish"]] == [
+        "matched_candidate", "possible_wrong_or_missing_time"]
+    assert audit.compare(found["steunanscathedral"][0], rows, "steunanscathedral", "Cathedral") == "possible_missing_or_unproven"
+
+
+def test_copy_event_day_and_source_are_required_and_duplicates_are_flagged():
+    parts = ("Sunday 20/12/2026\n- Cathedral Carol Service 7:30pm (Cathedral)\n"
+             "  From Cathedral: https://www.parishpress.ie/parishes/raphoe/steunanscathedral.html?find=carol#pp-source-20")
+    rows = audit.copy_rows(f'<textarea class="plain">{parts}</textarea>', "raphoe", "event")
+    assert len(rows) == 1
+    n = audit.Notice("event", "2026-12-20", "19:30", ("cathedral", "carol"), 1, "Cathedral carol service")
+    assert audit.compare(n, rows, "steunanscathedral", "Cathedral") == "matched_candidate"
+    assert audit.compare(n, rows * 2, "steunanscathedral", "Cathedral") == "possible_duplicate"
+
+
+def test_bad_pdf_or_image_only_page_never_reports_verified_coverage(tmp_path, monkeypatch):
+    folder = tmp_path / "mega_pdf"
+    folder.mkdir()
+    pdf = folder / "derry_mega_bulletin.pdf"
+    pdf.write_bytes(b"%PDF-")
+    index = pdf.with_suffix(".pages.json")
+    index.write_text(json.dumps({"date": ISSUE.isoformat(), "pdf": pdf.name,
+                                 "parishes": {"melmountparish": {"start_page": 1, "end_page": 1}}}))
+    monkeypatch.setattr(subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess(a, 0, stdout=b"\f"))
+    result = audit.check_diocese(tmp_path, "derry", NOW, "pdftotext")
+    assert result["source_gaps"][0]["reason"] == "scan_or_short_text_needs_visual_review"
+    assert result["mapped_bulletins"] == 1 and not result["review"]
+    index.write_text("{}")
+    assert audit.check_diocese(tmp_path, "derry", NOW, "pdftotext")["source_state"] == "unreadable:KeyError"
+    assert audit.check_diocese(tmp_path, "raphoe", NOW, "pdftotext")["source_state"] == "input_missing"
+
+
+def test_two_same_clock_carol_services_from_one_bulletin_are_both_checked():
+    text = ("Community Carol Service at Church of Ireland on Sunday 20 Dec at 7.30pm\n\n"
+            "Cathedral Carol Service in Letterkenny on Sunday 20 Dec at 7.30pm")
+    rows = list(audit.candidate_rows(text, 1, ISSUE, NOW, True))
+    assert len(rows) == 2 and {n.clock for n in rows} == {"19:30"}
+    assert rows[0].clue != rows[1].clue
