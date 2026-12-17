@@ -1,16 +1,18 @@
-# Run tests — run 50174898275
+# Run tests — run 50182279099
 
-- Title: Deploy approved What's On fixes (#788)
-- Event: push · branch main · commit 5630a108
-- Started: 2026-12-17T22:38:30Z · updated: 2026-12-17T22:42:23Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50174898275
+- Title: Restore source-checked Palmerstown Christmas Masses
+- Event: pull_request · branch codex/palmerstown-source-coverage · commit 9de85ac7
+- Started: 2026-12-17T23:21:59Z · updated: 2026-12-17T23:23:04Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50182279099
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50174898275) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50182279099) for details.
