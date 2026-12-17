@@ -1,18 +1,16 @@
-# Run tests — run 50140699614
+# Run tests — run 50145512511
 
 - Title: Restore Share on Parish Press reading pages
-- Event: pull_request · branch codex/restore-sitewide-share-20261217 · commit 99d77e2a
-- Started: 2026-12-17T19:39:37Z · updated: 2026-12-17T19:44:34Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50140699614
+- Event: pull_request · branch codex/restore-sitewide-share-20261217 · commit 01854a29
+- Started: 2026-12-17T20:04:01Z · updated: 2026-12-17T20:08:53Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50145512511
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50140699614) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50145512511) for details.
