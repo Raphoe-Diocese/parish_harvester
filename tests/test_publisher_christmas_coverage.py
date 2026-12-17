@@ -1,4 +1,5 @@
 from datetime import date
+import json
 
 from scripts import enrich_site as es, listing_completeness as coverage
 
@@ -56,3 +57,10 @@ def test_publisher_schedule_is_not_used_next_year_or_under_wrong_parish_host(tmp
     wrong = {"palmerstown": {**PARISH["parishes"]["palmerstown"], "url": "https://unrelated.example/"}}
     es._add_publisher_schedules(tmp_path, wrong, entries, {}, {}, set(), NOW, 2026)
     assert entries == {}
+
+def test_mismatched_reviewed_display_clock_rejects_the_schedule_before_publication(tmp_path):
+    payload = next(es.publisher_schedules(NOW, 2026))
+    payload["services"][0]["time"] = "7pm"
+    path = tmp_path / "source.json"
+    path.write_text(json.dumps([payload]))
+    assert list(es.publisher_schedules(NOW, 2026, config=path)) == []

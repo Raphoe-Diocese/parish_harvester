@@ -6,6 +6,17 @@ import re
 from urllib.parse import urlsplit
 
 CONFIG = Path(__file__).resolve().parents[1] / "parishes/christmas_publisher_schedules.json"
+CLOCK = re.compile(r"(?<![\d:.])(?:(1[0-2]|0?[1-9])\s*(?:[.:]\s*([0-5]\d))?\s*([ap])m\b|(?:12\s*)?(noon|midnight)\b)", re.I)
+
+
+def _clocks(text):
+    out = set()
+    for hour, minute, suffix, named in CLOCK.findall(text):
+        if named:
+            out.add("12:00" if named.lower() == "noon" else "00:00")
+        else:
+            out.add(f"{int(hour) % 12 + 12 * (suffix.lower() == 'p'):02d}:{int(minute or 0):02d}")
+    return out
 
 
 def publisher_schedules(today, year, config=None):
@@ -33,7 +44,8 @@ def publisher_schedules(today, year, config=None):
             identity = (row["day"], row["clock"])
             if (identity in seen or row["day"] not in {"eve", "day"} or
                     not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", row["clock"]) or
-                    u.scheme != "https" or u.netloc != page.netloc or not row["excerpt"]):
+                    u.scheme != "https" or u.netloc != page.netloc or
+                    _clocks(row["time"]) != {row["clock"]} or _clocks(row["excerpt"]) != {row["clock"]}):
                 valid = False
                 break
             if row["day"] == "eve":
