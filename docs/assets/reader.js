@@ -1,5 +1,60 @@
 (function () {
   "use strict";
+  const fold = document.getElementById("pp-no-newsletter");
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const container = target.closest("details.pp-fold");
+    if (container && !container.open) {
+      container.open = true;
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+  const normal = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  document.querySelectorAll("#pp-this-week details.pp-fold").forEach(group => {
+    const items = Array.from(group.querySelectorAll(".pp-dl-list > li, .intro-names > li"));
+    if (items.length < 6) return;
+    const names = items.map(item => normal(item.textContent + " " +
+      (item.querySelector('a[href$="/naomhfionan.html"]') ? "An Fál Carrach" : "")));
+    const input = document.createElement("input");
+    input.type = "search";
+    input.placeholder = "Search by parish name";
+    input.setAttribute("aria-label", group === fold ? "Search unavailable parishes" : "Search this week’s newsletters");
+    const result = document.createElement("div");
+    result.setAttribute("role", "status");
+    input.addEventListener("input", () => {
+      const q = normal(input.value);
+      let found = 0;
+      items.forEach((item, i) => {
+        item.hidden = !names[i].includes(q);
+        if (!item.hidden) found++;
+      });
+      result.textContent = found ? "" : "No match in this list.";
+      if (!found && fold && group !== fold) {
+        const check = document.createElement("button");
+        check.type = "button";
+        check.textContent = "Check unavailable parishes";
+        check.onclick = () => {
+          fold.open = true;
+          const other = fold.querySelector("input");
+          if (other) {
+            other.value = input.value;
+            other.dispatchEvent(new Event("input"));
+          }
+          (other || fold.querySelector("summary")).focus();
+        };
+        result.append(" ", check);
+      }
+    });
+    group.querySelector("summary").after(input, result);
+  });
+})();
+
+(function () {
+  "use strict";
   // Use only the published index. Keep A-Z as the fallback during load.
   const panel = document.getElementById("panel-pdf");
   const index = document.getElementById("parish-page-index");

@@ -19,6 +19,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urljoin
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
@@ -83,7 +84,11 @@ CSS = """
 #pp-site-header .pp-res a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;color:#166678;text-decoration:none;font-size:.95rem;border-top:1px solid #eef3f2}
 #pp-site-header .pp-res li:first-child a{border-top:0}
 #pp-site-header .pp-res a:hover,#pp-site-header .pp-res a:focus{background:#eef8f7}
-#pp-site-header .pp-res small{color:#6b7a78;white-space:nowrap}
+#pp-site-header .pp-res small{color:#45595b;white-space:normal;text-align:right;font-size:.85rem}
+#pp-site-header .pp-res a{align-items:center;overflow-wrap:anywhere;line-height:1.35}
+#pp-site-header .pp-res .pp-availability{display:block;color:#664809;font-weight:600}
+#pp-site-header .pp-res .pp-current{color:#116551}
+@media(max-width:600px){#pp-site-header .pp-res a{display:block}#pp-site-header .pp-res small{display:block;text-align:left}}
 #pp-site-header .pp-none{padding:9px 12px;color:#6b7a78;font-size:.92rem}
 #pp-site-header .pp-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 28px}
 #pp-site-header .pp-gh{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;padding:0 0 8px;cursor:default;pointer-events:none;color:#16202a}
@@ -137,16 +142,20 @@ JS = r"""
  var inp=root.querySelector('.pp-find input'), res=root.querySelector('.pp-res'), list=null, loading=false, waiting=[];
  function norm(s){s=String(s).toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(x){}return s.replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
  function load(cb){if(list)return cb();waiting.push(cb);if(loading)return;loading=true;
-  fetch('/assets/parish-find.json').then(function(r){return r.json();}).then(function(j){list=j.map(function(r){return{n:r[0],d:r[1],u:r[2],k:norm(r[0]+" "+(r[3]||""))};});waiting.forEach(function(f){f();});waiting=[];}).catch(function(){loading=false;waiting=[];});}
+  fetch('/assets/parish-find.json', {cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){list=j.map(function(r){return{n:r[0],d:r[1],u:r[2],status:r[4],k:norm(r[0]+" "+(r[3]||""))};});waiting.forEach(function(f){f();});waiting=[];}).catch(function(){loading=false;waiting=[];});}
  function show(){var q=norm(inp.value);res.textContent='';if(q.length<2){res.hidden=true;return;}
   var a=[],b=[];list.forEach(function(p){var i=p.k.indexOf(q);if(i===0)a.push(p);else if(i>0)b.push(p);});
   var hits=a.concat(b).slice(0,8);res.hidden=false;
   if(!hits.length){var li=document.createElement('li');li.className='pp-none';li.textContent='No parish found. Try the first few letters.';res.appendChild(li);return;}
   hits.forEach(function(p){var li=document.createElement('li'),x=document.createElement('a'),s=document.createElement('small');
-   x.href=p.u;x.textContent=p.n;s.textContent=p.d;x.appendChild(s);li.appendChild(x);res.appendChild(li);});}
+   x.href=p.u;x.textContent=p.n;s.textContent=p.d;
+   var note=document.createElement('span');note.className='pp-availability';
+   note.textContent=p.status==='current'?'Available this week':p.status==='missing'?'Not available here this week':'Availability unconfirmed';
+   if(p.status==='current')note.classList.add('pp-current');
+   s.appendChild(note);x.appendChild(s);li.appendChild(x);res.appendChild(li);});}
  inp.addEventListener('input',function(){load(show);});
  inp.addEventListener('focus',function(){load(function(){});});
- inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=res.querySelector('a');if(a){e.preventDefault();location.href=a.href;}}
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=res.querySelector('a');if(a&&res.children.length===1){e.preventDefault();location.href=a.href;}}
   if(e.key==='ArrowDown'){var f=res.querySelector('a');if(f){e.preventDefault();f.focus();}}});
  res.addEventListener('keydown',function(e){var t=e.target;if(e.key==='ArrowDown'&&t.parentNode.nextSibling){e.preventDefault();t.parentNode.nextSibling.querySelector('a').focus();}
   if(e.key==='ArrowUp'){e.preventDefault();var p=t.parentNode.previousSibling;(p?p.querySelector('a'):inp).focus();}});
@@ -259,6 +268,22 @@ def apply(text: str, rel: str) -> str:
     return text
 
 
+def published_status(site: Path) -> dict[str, str]:
+    """Use the staged lists after publication holds, keyed by full parish path."""
+    result = {}
+    for index in (site / "dioceses").glob("*/index.html"):
+        page = index.read_text(encoding="utf-8")
+        for block, status in (("bottom", "missing"), ("top", "current")):
+            start = f"<!--pp-dl:{block}-->"
+            end = f"<!--/pp-dl:{block}-->"
+            if start not in page or end not in page:
+                continue
+            section = page.split(start, 1)[1].split(end, 1)[0]
+            for href in re.findall(r'<a class="pp-dl-n" href="([^"]+)"', section):
+                result[urljoin("/" + index.relative_to(site).as_posix(), html.unescape(href))] = status
+    return result
+
+
 def write_find_list(site: Path) -> int:
     from build_upload_parish_list import build  # type: ignore
 
@@ -272,10 +297,16 @@ def write_find_list(site: Path) -> int:
     if raphoe.is_file() and not any("gweedore" in r[0].lower() or "gaoth dobhair" in r[0].lower() for r in rows):
         intro = raphoe.read_text(encoding="utf-8")
         if re.search(r'<li(?: id="pp-gweedore")?>Gaoth Dobhair \(Gweedore\)</li>', intro):
-            rows.append(["Gaoth Dobhair (Gweedore) – no newsletter listed", "Raphoe",
+            rows.append(["Gaoth Dobhair (Gweedore)", "Raphoe",
                          "/dioceses/raphoe/#pp-gweedore"])
             raphoe.write_text(intro.replace('<li>Gaoth Dobhair (Gweedore)</li>',
                                             '<li id="pp-gweedore">Gaoth Dobhair (Gweedore)</li>', 1), encoding="utf-8")
+    statuses = published_status(site)
+    statuses["/dioceses/raphoe/#pp-gweedore"] = "missing"
+    for row in rows:
+        if len(row) == 3:
+            row.append("")  # keep the alias column stable
+        row.append(statuses.get(row[2], "unknown"))
     out = site / "assets" / "parish-find.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

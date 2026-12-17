@@ -206,6 +206,52 @@ def fix_redirect_stub(text: str) -> str:
 FIXES = (remove_empty_pdf_buttons, back_links_same_tab, diocese_names_and, raw_timestamps_as_dates, fix_redirect_stub)
 
 
+def compact_directory(text: str) -> str:
+    """Keep the original parish anchors, PDF buttons and source IDs intact."""
+    top = re.search(r'<!--pp-dl:top-->.*?<!--/pp-dl:top-->', text, re.S)
+    if not top:
+        return text
+    card = top[0]
+    count = card.count('class="pp-dl-pdf"')
+    if count:
+        card = re.sub(r'<p class="pp-dl-sub">.*?</p>', '', card, flags=re.S)
+        card = card.replace('<ul class="pp-dl-list">',
+                            f'<details class="pp-fold"><summary>Choose your parish ({count})</summary>'
+                            '<ul class="pp-dl-list">', 1).replace('</ul>', '</ul></details>', 1)
+    card = re.sub(r'<p class="pp-dl-more">.*?</p>', '', card, flags=re.S)
+    bottom = re.search(r'<!--pp-dl:bottom-->.*?<!--/pp-dl:bottom-->', text, re.S)
+    extra = ''
+    if bottom:
+        extra = re.sub(r'<(?:h2|p)\b[^>]*>.*?</(?:h2|p)>', '', bottom[0], flags=re.S)
+        extra = extra.replace(' aria-labelledby="pp-none-h"', ' aria-label="Not available this week"')
+        extra = extra.replace('id="pp-no-newsletter"', 'id="pp-missing-list"')
+        text = text.replace(bottom[0], '', 1)
+    intro = re.search(r'<section class="diocese-intro".*?</section>', text, re.S)
+    if intro:
+        # Keep parish websites, Facebook-only links and the office contact.
+        info = re.sub(r'<p class="intro-(?:welcome|count)">.*?</p>', '', intro[0], flags=re.S)
+        info = info.replace('aria-label="This week\'s newsletters"', 'aria-label="Parish information"')
+        text = text.replace(intro[0], '', 1)
+        if 'class="intro-names"' in info:
+            extra += info
+        else:
+            card += info
+    links = []
+    for target, label in (("panel-pdf", "Read all newsletters (PDF)"), ("panel-ocr", "Read the text version")):
+        if f'id="{target}"' in text:
+            links.append(f'<a href="#{target}">{label}</a>')
+    actions = '<div class="pp-read-links">' + ''.join(links) + '</div>' if links else ''
+    if extra:
+        actions = ('<details class="pp-fold" id="pp-no-newsletter">'
+                   '<summary>Not available this week</summary>' + extra + '</details>' + actions)
+    card = card.replace('</section>', actions + '</section>', 1)
+    text = text.replace(top[0], card, 1)
+    text = re.sub(r'<div class="mobile-jump"[^>]*>.*?</div>', '', text, count=1, flags=re.S)
+    return re.sub(r'(<section class="parish-section">)\s*<h2[^>]*>[^<]*</h2>(.*?</ul>\s*)(</section>)',
+                  r'\1<details class="pp-fold"><summary>Full parish directory</summary>\2</details>\3',
+                  text, count=1, flags=re.S)
+
+
 def reader_layout(text: str, rel: str) -> str:
     """Final deployment pass, after the header, sign-up and parish list exist."""
     if '</head>' not in text or '/assets/reader.css?' in text:
@@ -213,9 +259,12 @@ def reader_layout(text: str, rel: str) -> str:
     home = rel == "index.html" and 'class="intro pp-welcome' in text
     viewer = 'id="panel-pdf"' in text
     inline = 'id="pp-signup"' in text and rel.startswith(("parishes/", "dioceses/"))
-    if not (home or viewer or inline or rel.startswith("events/")):
+    directory = rel.startswith("dioceses/") and '<!--pp-dl:top-->' in text
+    if directory:
+        text = compact_directory(text)
+    if not (home or viewer or directory or inline or rel.startswith("events/")):
         return text
-    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261216">'
+    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261217">'
     if home:
         text = re.sub(r'(<div class="intro pp-welcome[^"]*">\s*<h1>).*?</h1>',
                       r'\1Parish newsletters across Ireland</h1>', text, count=1)
@@ -242,10 +291,10 @@ def reader_layout(text: str, rel: str) -> str:
             insert = outer + 6 if outer >= 0 else match.start()
             text = text[:insert] + box + text[insert:]
     if re.fullmatch(r"events/[^/]+/index.html", rel):
-        assets += '<script src="/assets/reader.js?v=20261216" defer></script>'
-    if viewer:
+        assets += '<script src="/assets/reader.js?v=20261217" defer></script>'
+    if viewer or directory:
         text = re.sub(r"pdf-inpage-viewer\.js\?v=[\w-]+", "pdf-inpage-viewer.js?v=20261216", text)
-        assets += '<script src="/assets/reader.js?v=20261216" defer></script>'
+        assets += '<script src="/assets/reader.js?v=20261217" defer></script>'
         text = text.replace('Every parish newsletter in the diocese, gathered each Sunday in one place.',
                             'Available parish newsletters for this week.')
         text = re.sub(r'<p class="meta">Newsletter for [^<]+?\. Also in the [^<]+ newsletters\.</p>', '', text, count=1)
