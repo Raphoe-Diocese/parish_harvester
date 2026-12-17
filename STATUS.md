@@ -27,6 +27,8 @@ Merged, live at Sunday's harvest: #762 Ossory recipes (Ballyhale, Thomastown, Mo
 
 ## Open work, in order
 
+**17/12/2026, Palmerstown:** Four Christmas Masses are missing from both Dublin views. A tested branch adds the parish's official timetable for Christmas Eve (6pm and 9pm) and links Christmas Day (9:30am and noon) to page 2 of the 13/12 original. The post-build checker reports missing, repeated or wrongly sourced rows in all three outputs even outside the diocesan PDF maps. Do not mark live until Pages and source links are checked. The national audit is not media clearance.
+
 1. **The one gate before 20/12 14:00** (`api/gate`): three proofs, at harvest and deploy time. Opus review found B1 Donore Avenue held wrongly, B2 a gate error stops the deploy, S1 no circuit breaker, S2 old undated files pass. Step 4 fixes these, then an Opus re-review, a PR and Frank's yes. It supersedes #746.
 2. **Christmas keep is per-parish flags only.** The 15/12 review of #743 found two gaps:
    - 12 parishes' published 06/12 times are hidden because their row is older-issue or failed: carrigtwohill, boherbue, fernsparish, derriaghycatholicparish, stpatricksbelfast, brayholyredeemer, mourneroad, sandyford, kilnadeema, cloughjordan, clonegal, and charlestown (ok but missing).

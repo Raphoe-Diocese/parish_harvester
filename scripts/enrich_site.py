@@ -24,6 +24,11 @@ from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
+try:
+    from scripts.christmas_publisher_schedules import publisher_schedules
+except ModuleNotFoundError:  # direct script invocation
+    from christmas_publisher_schedules import publisher_schedules
+
 BASE = "https://www.parishpress.ie"
 
 # Parish page folders whose diocese page has a longer slug.
@@ -572,7 +577,7 @@ def christmas_mass_times(page_html: str, limit: int = 2) -> dict[str, list[str]]
 # recent newsletter, and every time in it is printed verbatim in the source.
 # Anything less certain goes to a review list instead of the public page.
 ACCURACY_NOTE = (
-    "Times are copied from each parish's own newsletter (date shown). "
+    "Times come from parish newsletters or official parish timetables (source shown). "
     "Please check with the parish before travelling."
 )
 RECENT_SUNDAYS = 2
@@ -1376,11 +1381,16 @@ def _christmas_source_label(url: str, *, check: bool = False) -> str:
         return "Original newsletter (archive)"
     if urlsplit(url).path.endswith(".pdf"):
         return "Original bulletin PDF"
+    if urlsplit(url).scheme == "https" and urlsplit(url).fragment.startswith(":~:text="):
+        return "Official parish timetable"
     return "Check source text" if check else "Source text"
 
 
 def _from_line(entry: dict) -> str:
     """'From the <Parish> newsletter dated DD/MM/YYYY' linked to that newsletter's text version."""
+    if source := entry.get("publisher_schedule"):
+        return (f'<span class="from">From the {html.escape(entry["name"])} official Christmas timetable · '
+                f'<a href="{html.escape(source)}">Parish timetable</a></span>')
     note = (f' · <a class="newer" href="{html.escape(entry.get("href") or "")}">{NEWER_NEWSLETTER_NOTE}</a>'
             if entry.get("newer_note") else "")
     return (
@@ -1438,7 +1448,7 @@ def _times_table(entries: list[dict], waiting: int) -> str:
         '<table class="times"><thead><tr><th>Parish</th><th>Christmas Eve</th><th>Christmas Day</th></tr></thead>'
         f"<tbody>{body}</tbody></table>"
         '<p class="times-note">Only lines that clearly give the day, the time and that it is a Mass or service are shown, '
-        f"exactly as printed. Times can change.{later}</p>"
+        f"with a link to their source. Times can change.{later}</p>"
     )
 
 
@@ -1525,7 +1535,10 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
                 out.extend((f"{label}: {line}", f"Source: {_broadcast_source_url(url)}"))
         for heading, line, url in e.get("extra", []):
             out.extend((line if heading == "Confessions" else f"{heading}: {line}", f"Source: {_broadcast_source_url(url)}"))
-        out.append(f"From the {e['name']} newsletter dated {e['date_uk']}")
+        if source := e.get("publisher_schedule"):
+            out.append(f"From the {e['name']} official Christmas timetable: {source}")
+        else:
+            out.append(f"From the {e['name']} newsletter dated {e['date_uk']}")
         if e.get("newer_note"):
             out.append(f"{NEWER_NEWSLETTER_NOTE}: {BASE}{e['href']}")
         out.append("")
@@ -1898,6 +1911,41 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
                 "curated": True, "kept": True, **({"newer_note": True} if newer else {}), **parts})
 
 
+def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, counted, today, year):
+    """Fill an otherwise empty Mass schedule without replacing or mixing conflicting sources."""
+    for review in publisher_schedules(today, year):
+        folder, key = review["folder"], review["key"]
+        row = parishes.get(key)
+        href = f"/parishes/{folder}/{key}.html"
+        if not row or _status_diocese_folder(row) != folder or not (site / href[1:]).is_file():
+            continue
+        # The host must also be the one already attributed to this parish.
+        publisher = urlsplit(review["schedule_url"]).hostname
+        if urlsplit(row.get("url") or "").hostname != publisher:
+            continue
+        diocese = _diocese_short(row["diocese"])
+        entries = by_diocese.setdefault(diocese, [])
+        existing = [entry for entry in entries if entry["key"] == key]
+        if any(any(entry["times"].values()) for entry in existing):
+            continue
+        times, urls, sources = ({day: [] for day in ("eve", "day")} for _ in range(3))
+        for service in sorted(review["services"], key=lambda r: r["clock"]):
+            day = service["day"]
+            times[day].append(f"Mass, {service['time']}")
+            urls[day].append(service["url"])
+            sources[day].append(service["excerpt"])
+        name = html.unescape(row.get("display_name") or key)
+        entries.append({
+            "key": key, "folder": folder, "name": name, "href": href, "ocr_href": href,
+            "date_uk": _issue_uk(review["bulletin_date"]), "items": [], "times": times,
+            "time_sources": sources, "time_urls": urls, "publisher_schedule": review["schedule_url"],
+        })
+        slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
+        if key not in counted:
+            current[diocese] = current.get(diocese, 0) + 1
+            counted.add(key)
+
+
 def christmas_entries(site: Path, status: dict, today: date, *, link: bool = True,
                       curated_dir: Path | None = None) -> dict:
     """Everything the Christmas pages and the audit need, applying the accuracy rules.
@@ -2059,6 +2107,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             "time_urls": time_urls,
         })
     _add_kept_times(site, parishes, curated, by_diocese, slug_for, current_by_diocese, counted, today, year)
+    _add_publisher_schedules(site, parishes, by_diocese, slug_for, current_by_diocese, counted, today, year)
     return {"by_diocese": by_diocese, "slug_for": slug_for, "current": current_by_diocese, "review": review}
 
 

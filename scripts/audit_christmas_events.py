@@ -70,6 +70,22 @@ def audit_christmas(entries: dict, today: date) -> tuple[list[dict], dict]:
         for e in plist:
             for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
                 for i, (line, src) in enumerate(zip(e["times"][day], e["time_sources"][day], strict=True)):
+                    if e.get("publisher_schedule"):
+                        shown, original = [set(es._duplicate_event_clocks(t)) for t in (line, src)]
+                        links = e["time_urls"].get(day, ())
+                        link = links[i] if i < len(links) else ""
+                        flags = []
+                        if not shown or shown != original:
+                            flags.append("reviewed Mass clock does not match the official timetable")
+                        if not any(r["key"] == e["key"] and r["folder"] == e["folder"] and
+                                   r["schedule_url"] == e["publisher_schedule"] and
+                                   any(v["day"] == day and v["url"] == link and v["excerpt"] == src
+                                       for v in r["services"])
+                                   for r in es.publisher_schedules(today, year)):
+                            flags.append("reviewed Mass has no exact approved publisher source")
+                        rows.setdefault(slug, []).append({"parish": e["name"], "key": e["key"], "date_uk": e["date_uk"],
+                                                          "day": label, "line": line, "source": src, "flags": flags})
+                        continue
                     if e.get("pdf_reviewed_times"):
                         # Reviewed PDF entries have normalized display times;
                         # compare clocks rather than punctuation in the source.
