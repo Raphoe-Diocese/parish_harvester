@@ -859,6 +859,35 @@ _HEADING_DAY_RANGE_RE = re.compile(
 _NUMERIC_HEADING_DATE_RE = re.compile(r"^\s*(\d{1,2})/(\d{1,2})/(20\d\d)\s*$")
 
 
+_FINGLAS_MASTHEAD = re.compile(r"^(?:the )?greater finglas parish newsletter(?: (?=vol(?:ume)?\b)|$)", re.I)
+_FINGLAS_VOLUME_DATE = re.compile(
+    rf"^vol(?:ume)?\.?\s*[0-9]+\s*[:.·-]?\s*({_MONTH_WORDS})\.?\s+"
+    r"([0-9]{1,2})(?:st|nd|rd|th)?\.?,?\s+(20[0-9]{2})\b", re.I,
+)
+
+
+def greater_finglas_issue_date(text: str) -> date | None:
+    """Read the exact shared publisher's volume line, not a calendar mention.
+
+    The genuine PDF's text stream may put its physical masthead after body
+    columns. Keep the two lines together, and require one unambiguous date.
+    """
+    lines = [" ".join(line.split()) for line in text.splitlines() if line.strip()]
+    dates = set()
+    for i, line in enumerate(lines):
+        heading = _FINGLAS_MASTHEAD.match(line)
+        if heading is None:
+            continue
+        volume = line[heading.end():] or (lines[i + 1] if i + 1 < len(lines) else "")
+        match = _FINGLAS_VOLUME_DATE.match(volume)
+        if match:
+            month, day, year = match.groups()
+            issue = _line_issue_date(f"{day} {month} {year}")
+            if issue and issue.weekday() == 6:
+                dates.add(issue)
+    return next(iter(dates)) if len(dates) == 1 else None
+
+
 def _tidy_heading_date_text(line: str) -> str:
     """Heading spellings the shared parser misses (GAMEPLAN 13 gold set).
 
@@ -1139,6 +1168,9 @@ def issue_date_from_pages(
     harvest Sunday is 8 November) still stays out.
     """
     front = pages[0] if pages else ""
+    finglas_issue = greater_finglas_issue_date(front)
+    if finglas_issue is not None:
+        return (finglas_issue, "front_page") if finglas_issue == target else (None, "front_outside")
     front_dates = _front_page_issue_dates(front)
     in_week = _pick_in_week(front_dates, target)
     if in_week is not None:
@@ -1403,6 +1435,9 @@ def pdf_body_heading_verdict(
     text = read_pdf_text_head(path)
     if not text.strip():
         return None
+    finglas_issue = greater_finglas_issue_date(text)
+    if finglas_issue is not None:
+        return verdict_for_extracted_date(finglas_issue, target)
     # 07/12/2026 Dunboyne: a "13 February 2027" event heading was the newest
     # date, so the 06/12 paper was refused as next year's. A heading weeks
     # after the harvest Sunday is a notice, not the issue date.
@@ -1508,6 +1543,9 @@ def _printed_issue_stamp_dates(text: str) -> list[date]:
         _line_is_issue_stamp,
     )
 
+    finglas_issue = greater_finglas_issue_date(text)
+    if finglas_issue is not None:
+        return [finglas_issue]
     found: list[date] = []
     seen: set[date] = set()
     lines = [
@@ -1959,6 +1997,9 @@ def freshness_verdict_for_ok_result(
         # Sunday's printed edition into the previous harvest.
         next_sunday = target + timedelta(days=7)
         first = read_pdf_page_texts(saved_pdf, max_pages=1)
+        finglas_issue = greater_finglas_issue_date(first[0]) if first else None
+        if finglas_issue is not None:
+            return verdict_for_extracted_date(finglas_issue, target)
         if first and future_sunday_heading(first[0], target):
             return FreshnessVerdict("stale", next_sunday, "date_ahead_of_target", 7)
     if (

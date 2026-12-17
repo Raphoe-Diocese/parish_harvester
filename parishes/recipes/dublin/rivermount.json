@@ -2,18 +2,30 @@
   "parish_key": "rivermount",
   "display_name": "Rivermount",
   "diocese": "dublin",
-  "recorded_date": "2026-10-03",
-  "start_url": "https://greaterfinglasparish.ie",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "Official/kitchen-sink site opened. No this-week PDF or JPEG with GET 200 and date on the file.",
+  "recorded_date": "2026-12-17",
+  "start_url": "https://greaterfinglasparish.ie/newsletters/",
+  "site_type": "permanent_redirect_document",
+  "playbook_type": "direct_download",
+  "status": "active",
+  "skip": false,
   "steps": [
     {
-      "action": "goto",
-      "url": "https://greaterfinglasparish.ie"
+      "action": "download",
+      "url": "https://greaterfinglasparish.ie/newsletters/weekly.pdf",
+      "use_target_url": true
     }
   ],
-  "version": 1
+  "version": 2,
+  "printed_issue_profile": "greater_finglas",
+  "parish_scoped_only": true,
+  "operator_notes": [
+    "17/12/2026: the parish listing embeds weekly.pdf; GET 200, real PDF, printed 13/12/2026 in the publisher's volume line.",
+    "The original identifies Rivermount on the first page with St Oliver Plunkett's and St Finian's. Keep one Rivermount recipe; do not activate any other keys from this recipe.",
+    "The date must come from the Greater Finglas masthead, not the downloadable filename, upload time, or a later date in the body."
+  ],
+  "do_not": [
+    "Do not pin the ?t= listing cache value.",
+    "Do not assume the weekly filename means current.",
+    "Do not use a different parish's PDF."
+  ]
 }
