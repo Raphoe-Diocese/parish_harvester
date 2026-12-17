@@ -47,4 +47,13 @@ def test_viewer_pages_get_single_h1_with_same_text():
 def test_pages_that_already_have_an_h1_are_left_alone():
     page = '<h1>Own</h1><span class="title-line">x</span>'
     assert sp.apply(page, "parishes/a/b-ocr.html") == page
-    assert sp.apply(VIEWER, "dioceses/raphoe/index.html") == VIEWER
+
+
+def test_share_does_not_change_headings_or_other_content_on_ordinary_pages():
+    rel = "dioceses/raphoe/index.html"
+    share_tag = '<script src="/assets/share.js?v=20261217-sitewide" defer></script>\n'
+    for page in (VIEWER, VIEWER.replace("<body>", "<body><h1>Own</h1>")):
+        out = sp.apply(page, rel)
+        assert out.count("/assets/share.js") == 1
+        assert out.replace(share_tag, "", 1) == page
+        assert sp.apply(out, rel) == out
