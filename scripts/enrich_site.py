@@ -2841,6 +2841,15 @@ def _same_published_notice(a: dict, b: dict) -> bool:
         # The review gives a known event identity, not permission to merge
         # a merely similar second venue or session with that identity.
         return False
+    # Same venue and session with only the printed day/month spelling changed.
+    if ca and ca == cb and _duplicate_event_words(ta):
+        def normal_date(text):
+            d = a["date"]
+            pattern = rf"\b{d.day}{_ORD}\s+(?:{d.strftime('%B')}|{d.strftime('%b')})\b"
+            return _words(re.sub(pattern, d.isoformat(), text, flags=re.I))
+
+        if len(_words(ta).split()) >= 7 and normal_date(ta) == normal_date(tb):
+            return True
     aw, bw = (_duplicate_event_words(t) for t in (ta, tb))
     ax, bx = set(aw), set(bw)
     common = ax & bx

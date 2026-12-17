@@ -53,6 +53,9 @@ jobs:
           set -euo pipefail
           if [ -n "${MANUAL_DIOCESES:-}" ]; then
             # Hand-picked re-harvest (e.g. after a fix): one choice per line.
+            for choice in ${MANUAL_DIOCESES}; do
+              [[ "$choice" =~ ^[a-z][a-z_]+$ && "$choice" != all ]] || exit 1
+            done
             printf '%s\n' ${MANUAL_DIOCESES} > dioceses.txt
             printf '{"target_date":"manual","dioceses":[],"parishes":[]}' > late-pickup.json
             echo "count=$(grep -c . dioceses.txt || true)" >> "$GITHUB_OUTPUT"
@@ -88,6 +91,7 @@ jobs:
           : > runs.txt
           while read -r diocese; do
             [ -n "${diocese}" ] || continue
+            [[ "$diocese" != all ]] || exit 1
             STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "Re-harvesting ${diocese}"
             gh workflow run harvest.yml --ref main -f diocese="${diocese}" -f target_parish="" -f run_tests=true -f guarded_pickup=true

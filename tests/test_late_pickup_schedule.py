@@ -1,5 +1,4 @@
-"""late-pickup.yml runs on Sunday evening only (Frank, 14/12/2026): the
-Monday-Wednesday crons were removed and must not come back by accident."""
+"""Guarded recovery ends on Wednesday evening, Dublin time."""
 from pathlib import Path
 
 import yaml
@@ -12,11 +11,13 @@ def _on():
     return data.get("on", data.get(True))
 
 
-def test_only_sunday_crons():
-    crons = [c["cron"] for c in _on()["schedule"]]
-    assert crons == ["40 18 * * 0", "40 21 * * 0"]
-    for c in crons:
-        assert c.split()[4] == "0", f"non-Sunday cron: {c}"
+def test_only_guarded_sunday_through_wednesday():
+    slots = _on()["schedule"]
+    assert [s["cron"] for s in slots] == ["40 18 * * 0", "40 21 * * 0", "10 19 * * 1-3"]
+    assert all(s["timezone"] == "Europe/Dublin" for s in slots)
+    commands = [s for s in WORKFLOW.read_text().splitlines() if "gh workflow run harvest.yml" in s]
+    assert len(commands) == 1
+    assert "-f guarded_pickup=true" in commands[0] and "-f run_tests=true" in commands[0]
 
 
 def test_manual_dispatch_kept():

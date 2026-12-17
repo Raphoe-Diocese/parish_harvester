@@ -138,7 +138,7 @@ jobs:
           gs --version
 
       - name: Run tests
-        if: github.event_name != 'workflow_dispatch' || github.event.inputs.run_tests == 'true'
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.run_tests == 'true' || github.event.inputs.guarded_pickup == 'true'
         id: tests
         run: |
           set -euo pipefail
@@ -286,7 +286,7 @@ jobs:
           echo "Rebuilt docs/dioceses from origin/main viewer templates"
 
       - name: Upload mega PDF artifacts
-        if: steps.harvest_run.outcome == 'success' && github.event.inputs.target_parish == ''
+        if: github.event.inputs.guarded_pickup != 'true' && steps.harvest_run.outcome == 'success' && github.event.inputs.target_parish == ''
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
@@ -299,7 +299,7 @@ jobs:
 
       # Upload BEFORE commit — if git push fails later, OCR/deploy still get fresh outputs.
       - name: Upload Bulletins artifact
-        if: steps.harvest_run.outcome == 'success'
+        if: github.event.inputs.guarded_pickup != 'true' && steps.harvest_run.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: bulletins-${{ github.run_id }}
@@ -307,7 +307,7 @@ jobs:
           retention-days: 30
 
       - name: Upload dashboard artifact
-        if: steps.harvest_run.outcome == 'success'
+        if: github.event.inputs.guarded_pickup != 'true' && steps.harvest_run.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: harvest-dashboard-${{ github.run_id }}
@@ -315,7 +315,7 @@ jobs:
           retention-days: 30
 
       - name: Upload harvest docs snapshot
-        if: steps.harvest_run.outcome == 'success' && github.event.inputs.target_parish == ''
+        if: github.event.inputs.guarded_pickup != 'true' && steps.harvest_run.outcome == 'success' && github.event.inputs.target_parish == ''
         uses: actions/upload-artifact@v4
         with:
           name: harvest-docs-${{ github.run_id }}
@@ -566,7 +566,52 @@ jobs:
           # only TARGET_PARISH's row so one Send & test never erases another.
           # One-diocese runs merge only that diocese's rows — a Clogher run
           # must not put Derry / Down & Connor back to "0 of N found" (28/09).
+          if [ "${{ github.event.inputs.guarded_pickup }}" = true ]; then
+            # Fast-forward only. A concurrent push invalidates the proof.
+            git push origin HEAD:refs/heads/main
+            exit 0
+          fi
           python scripts/push_harvest_results.py --remote origin --branch main --target-parish "${TARGET_PARISH}" --diocese "${HARVEST_DIOCESE}"
+
+      - name: Upload mega PDF artifacts
+        if: github.event.inputs.guarded_pickup == 'true' && steps.commit_harvest.outcome == 'success' && steps.harvest_run.outcome == 'success' && github.event.inputs.target_parish == ''
+        continue-on-error: false
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-mega-bulletin-pdf
+          path: |
+            mega_pdf/*_mega_bulletin.pdf
+            mega_pdf/*_mega_bulletin.pages.json
+          if-no-files-found: error
+          retention-days: 30
+
+      # Guarded artefacts are released only after the fast-forward push.
+      - name: Upload Bulletins artifact
+        if: github.event.inputs.guarded_pickup == 'true' && steps.commit_harvest.outcome == 'success' && steps.harvest_run.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bulletins-${{ github.run_id }}
+          path: Bulletins/
+          retention-days: 30
+
+      - name: Upload dashboard artifact
+        if: github.event.inputs.guarded_pickup == 'true' && steps.commit_harvest.outcome == 'success' && steps.harvest_run.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: harvest-dashboard-${{ github.run_id }}
+          path: Bulletins/dashboard.html
+          retention-days: 30
+
+      - name: Upload harvest docs snapshot
+        if: github.event.inputs.guarded_pickup == 'true' && steps.commit_harvest.outcome == 'success' && steps.harvest_run.outcome == 'success' && github.event.inputs.target_parish == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: harvest-docs-${{ github.run_id }}
+          path: |
+            docs/dioceses/
+            docs/manifest.json
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Publish week bulletin Release
         if: steps.harvest_run.outcome == 'success' && github.event.inputs.target_parish == ''
@@ -593,7 +638,7 @@ jobs:
           " || echo "⚠️  Cost dashboard update failed — harvest continues."
 
   diocese:
-    if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.event.inputs.target_parish || '') == '' && (github.event.inputs.diocese || 'all') == 'all') }}
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.guarded_pickup != 'true' && (github.event.inputs.target_parish || '') == '' && (github.event.inputs.diocese || 'all') == 'all') }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -724,7 +769,7 @@ jobs:
 
   stitch:
     needs: diocese
-    if: ${{ always() && !cancelled() && needs.diocese.result != 'cancelled' && (github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.event.inputs.target_parish || '') == '' && (github.event.inputs.diocese || 'all') == 'all')) }}
+    if: ${{ always() && !cancelled() && needs.diocese.result != 'cancelled' && (github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.guarded_pickup != 'true' && (github.event.inputs.target_parish || '') == '' && (github.event.inputs.diocese || 'all') == 'all')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

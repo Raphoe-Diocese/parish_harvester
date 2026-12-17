@@ -58,16 +58,44 @@ def book_keys(index, target):
 
 
 def verify_book(old_index, new_index, target, approved):
-    from pypdf import PdfReader
     if not in_window(target):
         raise ValueError("Pickup window closed")
     before = book_keys(old_index, target)
     after = book_keys(new_index, target)
     if not before < after or not after <= approved:
         raise ValueError("Pickup requires a net addition, no lost parishes and only approved files")
-    data = json.loads(new_index.read_text(encoding="utf-8"))
-    pdf = new_index.with_name(new_index.name.replace(".pages.json", ".pdf"))
-    pages = len(PdfReader(str(pdf)).pages)
-    for item in data["parishes"].values():
-        if not 1 <= item["start_page"] <= item["end_page"] <= pages:
-            raise ValueError("Pickup page index outside the new PDF")
+    old, new = rendered_pages(old_index), rendered_pages(new_index)
+    if any(old[key] != new[key] for key in before):
+        raise ValueError("A published parish would lose or change pages")
+
+
+def rendered_pages(index):
+    """Compare what readers see, independently of page numbers or PDF compression."""
+    import hashlib
+    import fitz
+    data = json.loads(index.read_text(encoding="utf-8"))
+    pdf = index.with_name(index.name.replace(".pages.json", ".pdf"))
+    if data["pdf"] != pdf.name:
+        raise ValueError("Wrong diocesan book")
+    result = {}
+    with fitz.open(str(pdf)) as doc:
+        start = 1
+        for key, entry in sorted(data["parishes"].items(), key=lambda pair: pair[1]["start_page"]):
+            end = entry["end_page"]
+            if entry["start_page"] != start or not start <= end <= len(doc):
+                raise ValueError("Gap, overlap or invalid parish range")
+            hashes = []
+            for i in range(start - 1, end):
+                pix = doc[i].get_pixmap()
+                hashes.append((pix.width, pix.height, hashlib.sha256(pix.samples).digest()))
+            result[key] = hashes
+            start = end + 1
+        if start != len(doc) + 1:
+            raise ValueError("Unindexed pages")
+    return result
+
+
+def require_previous(rows, approved):
+    missing = {key for key, row in rows.items() if row.get("outcome") == "ok"} - approved
+    if missing:
+        raise ValueError("Pickup would lose previous downloads: " + ", ".join(sorted(missing)))

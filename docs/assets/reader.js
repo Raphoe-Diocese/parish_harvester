@@ -14,9 +14,31 @@
   reveal();
   const normal = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  let metadata;
   document.querySelectorAll("#pp-this-week details.pp-fold").forEach(group => {
     const items = Array.from(group.querySelectorAll(".pp-dl-list > li, .intro-names > li"));
-    if (items.length < 6) return;
+    // Fetch only when the reader opens a list. A network failure leaves all links usable.
+    group.addEventListener("toggle", () => {
+      if (!group.open || group.dataset.enriched) return;
+      group.dataset.enriched = "1";
+      metadata ||= fetch("/assets/parish-find.json", {cache:"no-cache"}).then(r => r.json())
+        .then(rows => new Map(rows.map(row => [row[2], row])));
+      metadata.then(map => {
+        items.forEach((item, i) => {
+          const link = item.querySelector("a[href]");
+          const row = link && map.get(link.pathname);
+          if (!row) return;
+          names[i] += " " + normal(row[3] || "");
+          if (row[5]) {
+            const hint = document.createElement("small");
+            hint.textContent = row[5];
+            hint.style.cssText = "display:block;flex-basis:100%;color:#45595b;padding-bottom:5px";
+            item.appendChild(hint);
+          }
+        });
+        if (input.value) input.dispatchEvent(new Event("input"));
+      }).catch(() => {});
+    });
     const names = items.map(item => normal(item.textContent + " " +
       (item.querySelector('a[href$="/naomhfionan.html"]') ? "An Fál Carrach" : "")));
     const input = document.createElement("input");
@@ -52,7 +74,7 @@
         result.append(" ", check);
       }
     });
-    group.querySelector("summary").after(input, result);
+    if (items.length >= 6) group.querySelector("summary").after(input, result);
   });
 })();
 

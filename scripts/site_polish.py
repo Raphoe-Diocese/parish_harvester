@@ -291,10 +291,10 @@ def reader_layout(text: str, rel: str) -> str:
             insert = outer + 6 if outer >= 0 else match.start()
             text = text[:insert] + box + text[insert:]
     if re.fullmatch(r"events/[^/]+/index.html", rel):
-        assets += '<script src="/assets/reader.js?v=20261217" defer></script>'
+        assets += '<script src="/assets/reader.js?v=20261217c" defer></script>'
     if viewer or directory:
         text = re.sub(r"pdf-inpage-viewer\.js\?v=[\w-]+", "pdf-inpage-viewer.js?v=20261216", text)
-        assets += '<script src="/assets/reader.js?v=20261217" defer></script>'
+        assets += '<script src="/assets/reader.js?v=20261217c" defer></script>'
         text = text.replace('Every parish newsletter in the diocese, gathered each Sunday in one place.',
                             'Available parish newsletters for this week.')
         text = re.sub(r'<p class="meta">Newsletter for [^<]+?\. Also in the [^<]+ newsletters\.</p>', '', text, count=1)

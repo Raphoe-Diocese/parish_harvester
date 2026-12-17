@@ -146,7 +146,7 @@ JS = r"""
  var inp=root.querySelector('.pp-find input'), res=root.querySelector('.pp-res'), list=null, loading=false, waiting=[];
  function norm(s){s=String(s).toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(x){}return s.replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
  function load(cb){if(list)return cb();waiting.push(cb);if(loading)return;loading=true;
-  fetch('/assets/parish-find.json', {cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){list=j.map(function(r){return{n:r[0],d:r[1],u:r[2],status:r[4],k:norm(r[0]+" "+(r[3]||""))};});waiting.forEach(function(f){f();});waiting=[];}).catch(function(){loading=false;waiting=[];});}
+  fetch('/assets/parish-find.json', {cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){list=j.map(function(r){return{n:r[0],d:r[1],u:r[2],status:r[4],hint:r[5],k:norm(r[0]+" "+(r[3]||""))};});waiting.forEach(function(f){f();});waiting=[];}).catch(function(){loading=false;waiting=[];});}
  function show(){var q=norm(inp.value);res.textContent='';if(q.length<2){res.hidden=true;return;}
   var a=[],b=[];list.forEach(function(p){var i=p.k.indexOf(q);if(i===0)a.push(p);else if(i>0)b.push(p);});
   var hits=a.concat(b).slice(0,8);res.hidden=false;
@@ -156,7 +156,9 @@ JS = r"""
    var note=document.createElement('span');note.className='pp-availability';
    note.textContent=p.status==='current'?'Available this week':p.status==='missing'?'Not available here this week':'Availability unconfirmed';
    if(p.status==='current')note.classList.add('pp-current');
-   s.appendChild(note);x.appendChild(s);li.appendChild(x);res.appendChild(li);});}
+   s.appendChild(note);
+   if(p.hint){var hint=document.createElement('span');hint.style.display='block';hint.textContent=p.hint;s.appendChild(hint);}
+   x.appendChild(s);li.appendChild(x);res.appendChild(li);});}
  inp.addEventListener('input',function(){load(show);});
  inp.addEventListener('focus',function(){load(function(){});});
  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=res.querySelector('a');if(a&&res.children.length===1){e.preventDefault();location.href=a.href;}}
@@ -305,9 +307,6 @@ def write_find_list(site: Path) -> int:
     payload = build(site, REPO / "parishes" / "parish_status.json", REPO / "parishes" / "dioceses.json")
     rows = [[r["name"], re.sub(r" Diocese$", "", r["diocese_name"]), r["page"]]
             for r in payload["parishes"] if r["page"]]
-    for row in rows:
-        if row[2] == "/parishes/raphoe/naomhfionan.html":
-            row.append("An Fál Carrach Fál Carrach Naomh Fionán")
     raphoe = site / "dioceses" / "raphoe" / "index.html"
     if raphoe.is_file() and not any("gweedore" in r[0].lower() or "gaoth dobhair" in r[0].lower() for r in rows):
         intro = raphoe.read_text(encoding="utf-8")
@@ -316,13 +315,13 @@ def write_find_list(site: Path) -> int:
                          "/dioceses/raphoe/#pp-gweedore"])
             raphoe.write_text(intro.replace('<li>Gaoth Dobhair (Gweedore)</li>',
                                             '<li id="pp-gweedore">Gaoth Dobhair (Gweedore)</li>', 1), encoding="utf-8")
+    from scripts.reader_history import add_history
+    add_history(rows, REPO)
     statuses = published_status(site)
     align_group_results(rows, statuses)
     statuses["/dioceses/raphoe/#pp-gweedore"] = "missing"
     for row in rows:
-        if len(row) == 3:
-            row.append("")  # keep the alias column stable
-        row.append(statuses.get(row[2], "unknown"))
+        row.insert(4, statuses.get(row[2], "unknown"))
     out = site / "assets" / "parish-find.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

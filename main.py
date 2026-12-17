@@ -603,9 +603,9 @@ def main() -> int:
     if late:
         approved = {r["parish"] for r in report_payload["downloaded"]}
         previous = json.loads((PARISHES_DIR / "parish_status.json").read_text())["parishes"]
+        from harvester.pickup_checks import require_previous
+        require_previous(previous, approved)
         for r in all_results:
-            if previous.get(r.key, {}).get("outcome") == "ok" and r.key not in approved:
-                raise ValueError(f"{r.key}: pickup would lose a current download")
             if r.status == "ok" and r.key not in approved:
                 raise ValueError(f"{r.key}: unapproved file in stitch inputs")
 
