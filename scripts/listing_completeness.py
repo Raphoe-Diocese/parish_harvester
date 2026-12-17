@@ -18,6 +18,11 @@ import subprocess
 import unicodedata
 from urllib.parse import urlsplit
 
+try:
+    from scripts.christmas_publisher_schedules import publisher_schedules
+except ModuleNotFoundError:  # direct script invocation
+    from christmas_publisher_schedules import publisher_schedules
+
 CONFIG = Path(__file__).resolve().parents[1] / "parishes/dioceses.json"
 SLUGS = {"ardagh": "ardagh-and-clonmacnoise", "galway": "galway-kilmacduagh-and-kilfenora"}
 CLOCK = re.compile(r"(?<![\d:.])(?:(1[0-2]|0?[1-9])\s*(?:[.:]\s*([0-5]\d))?\s*([ap])\.?\s*m\.?\b|(?:12\s*)?(midnight|noon)\b)", re.I)
@@ -84,12 +89,17 @@ class Row:
     text: str
     keys: frozenset[str]
     names: frozenset[str]
+    urls: frozenset[str] = frozenset()
+
+
+def source_urls(raw: str) -> frozenset[str]:
+    return frozenset(html.unescape(href) for href in re.findall(r'href=["\']([^"\']+)["\']', raw, re.I))
 
 
 def parish_keys(raw: str, folder: str) -> frozenset[str]:
     result = set()
-    for href in re.findall(r'href=["\']([^"\']+)["\']', raw, re.I):
-        match = PARISH_PATH.fullmatch(urlsplit(html.unescape(href)).path)
+    for href in source_urls(raw):
+        match = PARISH_PATH.fullmatch(urlsplit(href).path)
         if match and match[1] == folder:
             result.add(match[2])
     return frozenset(result)
@@ -98,10 +108,11 @@ def parish_keys(raw: str, folder: str) -> frozenset[str]:
 def formatted_rows(raw: str, folder: str, kind: str, mode: str) -> list[Row]:
     """Read listing units, never match times in boilerplate, links or another row."""
     out = []
-    def add(day, text, source, name=""):
+    def add(day, text, source, name="", proof=None):
         if day:
             out.append(Row(kind, day, plain(text), parish_keys(source, folder),
-                           frozenset({" ".join(sorted(words(name)))}) if name else frozenset()))
+                           frozenset({" ".join(sorted(words(name)))}) if name else frozenset(),
+                           source_urls(source if proof is None else proof)))
     if kind == "mass" and mode == "reader":
         for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", raw, re.S | re.I):
             cells = re.findall(r"<td\b([^>]*)>(.*?)</td>", row, re.S | re.I)
@@ -110,7 +121,7 @@ def formatted_rows(raw: str, folder: str, kind: str, mode: str) -> list[Row]:
             name = plain(cells[0][1].partition("</a>")[0])
             for day, (_, body) in zip(("eve", "day"), cells[1:]):
                 for line in re.split(r"<br\s*/?>", body):
-                    add(day, line, cells[0][1] + line, name)
+                    add(day, line, cells[0][1] + line, name, proof=line)
     elif kind == "mass":
         for block in re.findall(r'<div class="bp">(.*?)</div>', raw, re.S):
             heading = re.search(r"<h2>(.*?)</h2>", block, re.S)
@@ -120,7 +131,7 @@ def formatted_rows(raw: str, folder: str, kind: str, mode: str) -> list[Row]:
                 marker = re.match(r"\s*<strong>Christmas (Eve|Day):</strong>", para, re.I)
                 if marker:
                     for line in re.split(r"<br\s*/?>", para[marker.end():]):
-                        add(marker[1].lower(), line, block, plain(heading[1]))
+                        add(marker[1].lower(), line, block, plain(heading[1]), proof=line)
     else:
         heading = r'<h2\b[^>]*>([^<]*\d{2}/\d{2}/\d{4})</h2>' if mode == "reader" else r'<h3 class="day">([^<]+)</h3>'
         sections = re.split(heading, raw, flags=re.I)
@@ -162,7 +173,8 @@ def copy_rows(raw: str, folder: str, kind: str) -> list[Row]:
                     href = following.partition("Source: ")[2]
                     out.append(Row("mass", match[1].lower(), match[2],
                                    parish_keys(f'href="{html.escape(href)}"', folder),
-                                   frozenset({" ".join(sorted(words(heading)))})))
+                                   frozenset({" ".join(sorted(words(heading)))}),
+                                   frozenset({href}) if href else frozenset()))
         return out
     for line in lines:
         if line.startswith("- "):
@@ -414,6 +426,36 @@ def compare(notice: Notice, rows: list[Row], key: str, label: str) -> str:
     return "possible_missing_or_unproven"
 
 
+def check_publisher_schedules(folder, today, modes):
+    """Compare separately reviewed publisher evidence even when no bulletin was mapped."""
+    year = today.year - (today.month == 1)
+    results = []
+    for review in publisher_schedules(today, year):
+        if review["folder"] != folder:
+            continue
+        key = review["key"]
+        name = " ".join(sorted(words(key.replace("-", " "))))
+        for entry in review["services"]:
+            outcomes = {}
+            for mode, rows in modes.items():
+                matches = [r for r in rows if r.day == entry["day"] and
+                           (key in r.keys or name in r.names) and
+                           entry["clock"] in {clock for _, clock in clocks(r.text)}]
+                if not matches:
+                    reason = "missing_or_wrong_time"
+                elif len(matches) > 1:
+                    reason = "duplicate_time"
+                elif entry["url"] not in matches[0].urls:
+                    reason = "wrong_or_missing_source"
+                else:
+                    reason = "matched_reviewed_source"
+                outcomes[mode] = reason
+            if set(outcomes.values()) != {"matched_reviewed_source"}:
+                results.append({"parish": key, "kind": "mass", "day": entry["day"], "clock": entry["clock"],
+                                "publisher_url": entry["url"], "checks": outcomes})
+    return results
+
+
 def check_diocese(site: Path, folder: str, today: date, pdftotext: str):
     slug = SLUGS.get(folder, folder.replace("_", "-"))
     files = {}
@@ -428,6 +470,10 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str):
     window = tuple(uk_date(t) for t in marker.groups()) if marker else (today, today + timedelta(days=6))
     result = {"diocese": folder, "slug": slug, "listing_pages": sorted(f"{k}:{m}" for k, m in files),
               "source_state": "input_missing", "mapped_bulletins": 0, "source_gaps": [], "counts": {}, "review": []}
+    result["publisher_differences"] = check_publisher_schedules(folder, today, {
+        "reader": grid.get(("mass", "reader"), []), "broadcast": grid.get(("mass", "broadcast"), []),
+        "copy": copy["mass"],
+    })
     stem = site / "mega_pdf" / f"{folder}_mega_bulletin"
     pdf, mapped = stem.with_suffix(".pdf"), stem.with_suffix(".pages.json")
     if not (pdf.is_file() and mapped.is_file()):
@@ -503,7 +549,9 @@ def main():
                                       "dioceses": results}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Listing coverage: {sum(r['source_state'] == 'scanned' for r in results)}/{len(results)} diocesan PDF maps processed; "
           f"{sum(len(r['source_gaps']) for r in results)} source pages/entries need separate review; "
-          f"{sum(len(r['review']) for r in results)} candidate differences to review. Not media clearance.")
+          f"{sum(len(r['review']) for r in results)} PDF candidate differences; "
+          f"{sum(len(r['publisher_differences']) for r in results)} reviewed publisher differences. "
+          "Not media clearance.")
 
 
 if __name__ == "__main__":

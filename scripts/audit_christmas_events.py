@@ -70,6 +70,26 @@ def audit_christmas(entries: dict, today: date) -> tuple[list[dict], dict]:
         for e in plist:
             for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
                 for i, (line, src) in enumerate(zip(e["times"][day], e["time_sources"][day], strict=True)):
+                    if e.get("publisher_schedule"):
+                        shown, original = [set(es._duplicate_event_clocks(t)) for t in (line, src)]
+                        links = e["time_urls"].get(day, ())
+                        link = links[i] if i < len(links) else ""
+                        flags = []
+                        if not shown or shown != original:
+                            flags.append("reviewed Mass clock does not match the official timetable")
+                        proof = next((v for r in es.publisher_schedules(today, year)
+                                      if r["key"] == e["key"] and r["folder"] == e["folder"] and
+                                      r["schedule_url"] == e["publisher_schedule"]
+                                      for v in r["services"]
+                                      if v["day"] == day and v["url"] == link and v["excerpt"] == src), None)
+                        if not proof:
+                            flags.append("reviewed Mass has no exact approved publisher source")
+                        source = f"Official timetable: {src} ({e['publisher_schedule']})"
+                        if proof and proof.get("pdf_excerpt"):
+                            source += f"; separately corroborated by the printed bulletin: {proof['pdf_excerpt']} ({link})"
+                        rows.setdefault(slug, []).append({"parish": e["name"], "key": e["key"], "date_uk": e["date_uk"],
+                                                          "day": label, "line": line, "source": source, "flags": flags})
+                        continue
                     if e.get("pdf_reviewed_times"):
                         # Reviewed PDF entries have normalized display times;
                         # compare clocks rather than punctuation in the source.
