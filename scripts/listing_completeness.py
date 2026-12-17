@@ -32,7 +32,7 @@ MASS_HEADING = re.compile(r"\bchristmas\s+(?:(?:eve|day|vigil)\s+)?mass(?:es| ti
 OTHER_DAY = re.compile(r"^\s*(?:Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?|Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?)\s+\d{1,2}", re.I)
 TABLE_DAY = re.compile(r"^\s*(?:Thursday|Friday|Saturday|Sunday|Monday|Tuesday|Wednesday)\s+(24|25)(?:th)?(?:\s+Dec(?:ember)?)?\s*$", re.I)
 AFTER_MASS = re.compile(r"\bafter\s+(?:the\s+)?(?:[0-9][0-9.: ]*\s*[ap]\.?m\.?\s+)?mass\b", re.I)
-STOP_CHRISTMAS = re.compile(r"^\W*(?:(?:services? of )?reconciliation|(?:christmas )?confessions?|collections?|notices|st\.? stephen|new year|epiphany|week(?:end|day))\b", re.I)
+STOP_CHRISTMAS = re.compile(r"^\W*(?:(?:services? of )?reconciliation|(?:(?:christmas|weekly) )?confessions?|collections?|notices|st\.? stephen|new year|epiphany|week(?:end|day))\b", re.I)
 STOP = set("a an and are as at be by church date dec december eve for from had has have in is it mass masses of on or our parish pm am s ss service st take the their to was we will with xmas christmas vigil day venue".split())
 PARISH_PATH = re.compile(r"/parishes/([a-z0-9_-]+)/([a-z0-9_-]+?)(?:-ocr|-pdf)?\.(?:html|pdf)$")
 SAFE_KEY = re.compile(r"[a-z0-9][a-z0-9_-]*\Z")
@@ -196,7 +196,79 @@ def lanes(page: str):
     return [t[1] for t in tracks]
 
 
+INLINE_MASS_HEADING = re.compile(
+    r"^\s*(?:(?:schedule of )?mass(?:es| times) for christmas|christmas mass(?:es| times))\s*[:.]?\s*",
+    re.I,
+)
+INLINE_MASS_DAY = re.compile(r"\bchristmas\s+(eve|day|morning)\b", re.I)
+INLINE_CHURCH = re.compile(r"^[^\d:]{2,45}\bchurch[. –-]*$", re.I)
+INLINE_VENUE = re.compile(r"[A-Z][\w’'-]*(?:[ ]+[A-Z][\w’'-]*){0,3}\.?$")
+BETWEEN_CLOCKS = re.compile(r"\s*(?:[,/&+]|\band\b)\s*(?:and\s+)?", re.I)
+
+
+def inline_mass_rows(page: str, page_no: int):
+    """Read explicit dated entries in a printed Christmas Mass schedule.
+
+    Only join consecutive times and keep the latest nearby church label. A
+    separate sentence (even a Vigil notice) cannot inherit the earlier day.
+    """
+    headings = {}
+    venues = {}
+    church_columns = {}
+    for n, raw in enumerate(page.splitlines()):
+        cells = segments(raw)
+        for j, (x, _, cell) in enumerate(cells):
+            heading = INLINE_MASS_HEADING.match(cell)
+            if heading:
+                headings[x] = n
+            if STOP_CHRISTMAS.search(cell):
+                headings = {left: line for left, line in headings.items() if abs(left-x) > 12}
+                venues = {left: venue for left, venue in venues.items() if abs(left-x) > 12}
+                continue
+            markers = list(INLINE_MASS_DAY.finditer(cell))
+            if not markers:
+                continue
+            if markers[0].start() != (heading.end() if heading else 0):
+                continue
+            heading_near = any(-8 <= x-left <= 22 and 0 <= n-line <= 8
+                               for left, line in headings.items())
+            # A church cell immediately left of a dated entry can be the
+            # middle column of a three-column Christmas schedule.
+            adjacent_church = j > 0 and INLINE_CHURCH.fullmatch(cells[j-1][2])
+            if adjacent_church:
+                established = x in church_columns and n-church_columns[x] <= 5
+                same_heading = j > 1 and INLINE_MASS_HEADING.match(cells[j-2][2])
+                heading_near = heading_near or established or bool(same_heading)
+                if heading_near:
+                    venues[x] = cells[j-1][2], n
+                    church_columns[x] = n
+            recent_venue = venues.get(x)
+            if not heading_near and not (recent_venue and n-recent_venue[1] <= 5):
+                continue
+            for i, marker in enumerate(markers):
+                tail = cell[marker.end():markers[i+1].start() if i+1 < len(markers) else len(cell)]
+                found = list(clocks(tail))
+                if not found or EVENT.search(tail[:found[0][0].start()]):
+                    continue
+                group = found[:1]
+                for match, clock in found[1:]:
+                    if not BETWEEN_CLOCKS.fullmatch(tail[group[-1][0].end():match.start()]):
+                        break
+                    group.append((match, clock))
+                suffix = tail[group[-1][0].end():].strip()
+                venue = recent_venue[0] if recent_venue and n-recent_venue[1] <= 5 else ""
+                if not venue and INLINE_VENUE.fullmatch(suffix):
+                    venue = suffix
+                day = "eve" if marker[1].casefold() == "eve" else "day"
+                for _, clock in group:
+                    yield Notice("mass", day, clock, tuple(sorted(words(venue))), page_no,
+                                 " ".join(raw.split())[:220])
+
+
 def mass_rows(page: str, page_no: int):
+    inline = list(inline_mass_rows(page, page_no))
+    yield from inline
+    known = {(n.day, n.clock, n.excerpt) for n in inline}
     # A clock can sit in a separate aligned table cell (Baldoyle, Melmount).
     # Attach it to the nearest explicit Christmas schedule to its left, and
     # never cross the next independently headed column.
@@ -232,7 +304,7 @@ def mass_rows(page: str, page_no: int):
         for j, (x, finish, part) in enumerate(cells):
             for m, clock in clocks(part):
                 possible = [(v, day, when) for v, (day, when) in active.items()
-                            if -8 <= x-v <= 44 and n-when <= 11]
+                            if -12 <= x-v <= 44 and n-when <= 11]
                 if not possible:
                     continue
                 left, day, _ = max(possible)
@@ -242,8 +314,9 @@ def mass_rows(page: str, page_no: int):
                 if not (words(prefix) - {"thursday", "friday", "saturday", "sunday", "wednesday", "monday", "tuesday"}) and j+1 < len(cells) and cells[j+1][0]-finish <= 25:
                     prefix = cells[j+1][2]
                 cue = tuple(sorted(words(prefix) - {"thursday", "friday", "saturday", "sunday", "wednesday", "monday", "tuesday"}))
-                yield Notice("mass", day, clock, cue, page_no,
-                             " ".join(raw[max(0, left-3):finish+26].split())[:220])
+                if (day, clock, " ".join(raw.split())[:220]) not in known:
+                    yield Notice("mass", day, clock, cue, page_no,
+                                 " ".join(raw[max(0, left-3):finish+26].split())[:220])
 
 
 def event_day(text: str, issue: date, today: date) -> date | None:

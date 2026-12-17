@@ -134,3 +134,51 @@ def test_two_same_clock_carol_services_from_one_bulletin_are_both_checked():
     rows = list(audit.candidate_rows(text, 1, ISSUE, NOW, True))
     assert len(rows) == 2 and {n.clock for n in rows} == {"19:30"}
     assert rows[0].clue != rows[1].clue
+
+
+def test_explicit_schedule_with_venue_after_clock():
+    snippet = """Schedule of Masses for Christmas.
+Christmas Eve, Thursday 24th 6.30pm Keash.
+Christmas Eve, Thursday 24th 8.30pm Culfadda.
+Christmas Day, Friday 25th 10.00am Culfadda.
+Christmas Day, Friday 25th 11.30am Keash."""
+    assert [(n.day, n.clock, n.clue, n.page) for n in audit.mass_rows(snippet, 2)] == [
+        ('eve', '18:30', ('keash',), 2), ('eve', '20:30', ('culfadda',), 2),
+        ('day', '10:00', ('culfadda',), 2), ('day', '11:30', ('keash',), 2),
+    ]
+
+
+def test_church_column_and_two_different_days_on_same_pdf_line():
+    snippet = """    Christmas Masses:          Dunboyne Church -      Christmas Eve - 5.00pm, 7.00pm & 9.00pm .
+                                                      Christmas Day - 9.00am & 11.30am
+                                                      St. Stephen’s Day - 11.00 am (No Vigil Mass)
+                               Kilbride Church.       Christmas Eve 7.00pm - Christmas Day - 10.00 am.
+                                                      St. Stephen’s Day - No Vigil Mass"""
+    assert [(n.day, n.clock, n.clue) for n in audit.mass_rows(snippet, 1)] == [
+        ('eve', '17:00', ('dunboyne',)), ('eve', '19:00', ('dunboyne',)),
+        ('eve', '21:00', ('dunboyne',)), ('day', '09:00', ('dunboyne',)),
+        ('day', '11:30', ('dunboyne',)), ('eve', '19:00', ('kilbride',)),
+        ('day', '10:00', ('kilbride',)),
+    ]
+
+
+def test_christmas_morning_does_not_claim_undated_vigil_next_sentence():
+    snippet = """MASS TIMES FOR CHRISTMAS: Christmas Eve, Vigil Mass at 5.00pm and 9.00pm.
+Christmas Morning Mass at 9.30am and 11.30am. Syro Malabar Vigil at 11.30pm.
+Confessions for Christmas.
+Christmas Eve at 6pm."""
+    assert [(n.day, n.clock) for n in audit.mass_rows(snippet, 1)] == [
+        ('eve', '17:00'), ('eve', '21:00'), ('day', '09:30'), ('day', '11:30'),
+    ]
+
+
+def test_centered_glenties_heading_does_not_skip_left_aligned_mass_or_add_confession():
+    snippet = """                         Christmas Day
+                      Edeninfagh 9:30am
+
+                Glenties 11:00am (Family Mass)
+                             Weekly Confessions
+                      Friday before 7:30pm Mass"""
+    assert [(n.day, n.clock, n.clue) for n in audit.mass_rows(snippet, 1)] == [
+        ('day', '09:30', ('edeninfagh',)), ('day', '11:00', ('glenties',)),
+    ]
