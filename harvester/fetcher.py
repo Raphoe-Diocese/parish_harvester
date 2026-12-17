@@ -2355,7 +2355,7 @@ async def _recover_stale_bulletin(
             # navigation. Keep trying known parish pages/Drive folders.
             if _is_drive_attachment(scrape_url):
                 continue
-            if (is_generic and _is_drive_attachment(result.url) and
+            if (is_generic and any(_is_drive_attachment(url) for url in (result.url, entry.example_url)) and
                     urlparse(scrape_url).hostname in _DRIVE_ATTACHMENT_PATHS):
                 continue
             if dest.exists():

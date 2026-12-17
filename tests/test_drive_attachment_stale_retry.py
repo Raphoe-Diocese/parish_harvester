@@ -29,32 +29,49 @@ def test_non_attachments_still_follow_normal_path(u):
     assert not fetcher._is_drive_attachment(u)
 
 
-@pytest.mark.parametrize("listing", ("", FOLDER, "https://example.test/newsletters/"))
-def test_stale_drive_file_does_not_block_normal_recovery(tmp_path, monkeypatch, listing):
+@pytest.mark.parametrize("listing", (FOLDER, "https://example.test/newsletters/"))
+def test_normal_rescrape_can_still_recover_when_its_other_seed_is_drive(tmp_path, monkeypatch, listing):
     dest = tmp_path / "bulletin.pdf"
     dest.write_bytes(b"%PDF-old")
+    old = "https://example.test/weekly-2026-12-06.pdf"
     e = fetcher.ParishEntry(key="test", display_name="Test", pattern="H",
                            content_type="pdf", example_url=OTHER_ATTACHMENT,
                            bulletin_page=listing)
+    saved = fetcher.FetchResult(key="test", display_name="Test", status="ok", url=old,
+                                file_type="pdf", file_path=dest)
+    monkeypatch.setattr(fetcher, "freshness_after_unknown_url", lambda *a:
+                        SimpleNamespace(status="stale", extracted_date=date(2026, 12, 6), reason="date_behind_of_target"))
+    monkeypatch.setattr(fetcher, "_stale_rescue_from_discovery", AsyncMock(return_value=None))
+    checked = []
+
+    async def scrape(entry, target, url, dest, browser, **kwargs):
+        checked.append(url)
+        assert not fetcher._is_drive_attachment(url)
+        assert url != "https://drive.google.com/"
+        return fetcher.FetchResult(key="test", display_name="Test", status="error",
+                                   url=url, file_type="pdf")
+    monkeypatch.setattr(fetcher, "_scrape_and_download", scrape)
+    out = asyncio.run(fetcher._recover_stale_bulletin(saved, e, TARGET, dest, None, {}, {}))
+    assert checked[0] == listing  # existing verified listing still runs first
+    assert OTHER_ATTACHMENT not in checked
+    assert out.is_stale
+
+
+def test_stale_saved_drive_download_remains_manual_if_no_discovery_hit(tmp_path, monkeypatch):
+    dest = tmp_path / "bulletin.pdf"
+    dest.write_bytes(b"%PDF-old")
+    e = fetcher.ParishEntry(key="test", display_name="Test", pattern="H",
+                           content_type="pdf", example_url=OTHER_ATTACHMENT, bulletin_page=FOLDER)
     saved = fetcher.FetchResult(key="test", display_name="Test", status="ok", url=ATTACHMENT,
                                 file_type="pdf", file_path=dest)
     monkeypatch.setattr(fetcher, "freshness_after_unknown_url", lambda *a:
                         SimpleNamespace(status="stale", extracted_date=date(2026, 12, 6), reason="date_behind_of_target"))
-    monkeypatch.setattr(fetcher, "suggest_retry_strategy", lambda *a: "rescrape_bulletin_page")
-    monkeypatch.setattr(fetcher, "_stale_rescue_from_discovery", AsyncMock(return_value=None))
-
-    async def scrape(entry, target, url, dest, browser, **kwargs):
-        assert url == listing  # no binary attachment or generic Drive root
-        dest.write_bytes(b"%PDF-fresh")
-        return fetcher.FetchResult(key="test", display_name="Test", status="ok",
-                                   url="https://example.test/current.pdf", file_path=dest, file_type="pdf")
-    fake = AsyncMock(side_effect=scrape)
-    monkeypatch.setattr(fetcher, "_scrape_and_download", fake)
-    monkeypatch.setattr(fetcher, "_retry_pdf_still_stale", lambda *a: False)
+    discovery = AsyncMock(return_value=None)
+    monkeypatch.setattr(fetcher, "_stale_rescue_from_discovery", discovery)
+    scrape = AsyncMock(side_effect=AssertionError("do not browse a saved Drive download"))
+    monkeypatch.setattr(fetcher, "_scrape_and_download", scrape)
     out = asyncio.run(fetcher._recover_stale_bulletin(saved, e, TARGET, dest, None, {}, {}))
-    if listing:
-        assert out.status == "ok" and dest.read_bytes() == b"%PDF-fresh"
-        fake.assert_awaited_once()
-    else:
-        fake.assert_not_awaited()
-        assert out.is_stale and dest.read_bytes() == b"%PDF-old"
+    discovery.assert_awaited_once()
+    scrape.assert_not_awaited()
+    assert out.is_stale and out.retry_strategy == "manual_review"
+    assert dest.read_bytes() == b"%PDF-old"
