@@ -111,7 +111,8 @@ def test_one_off_events_appeals_and_tickets_are_left_out():
              "#Fair Deal Scheme Talk", "Booking essential please contact Alice Teehan 087 100 0003.",
              "#Cathedral Reroofing Project", "Contact Tom on 087 100 0004.",
              "#Table Quiz", "Friday 27th November. Contact Pat 087 100 0005.",
-             "#Annagry Bingo", "Bingo every Friday night, contact 087 100 0006."]
+             "#Annagry Bingo", "Bingo every Friday night, contact 087 100 0006.",
+             "#Vacancy for Administrator at a community centre", "Apply to job-contact@example.com."]
     for issue in WEEKS:
         cd.ingest_page(data, "raphoe", issue, _page({"Annagry": lines}))
     # a club printed in one week only is not yet a regular contact
@@ -122,6 +123,7 @@ def test_one_off_events_appeals_and_tickets_are_left_out():
     for n in range(1, 6):
         assert f"+35387100000{n}" not in keys, n
     assert "+353871000007" not in keys
+    assert "job-contact@example.com" not in keys
 
 
 def test_misread_numbers_and_emails_are_listed_once():
@@ -195,7 +197,7 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
         "name": "Tipperary", "checked": "2026-12-12", "sources": ["https://cashel-emly.ie/parish/tipperary/"],
         "facebook": ["https://www.facebook.com/TipperaryParish"],
         "contacts": [{"kind": "phone", "key": "+353625111111", "value": "062 51111", "href": "tel:+353625111111",
-                      "label": "Tel", "context": "Tel: 062 51111", "source": "https://cashel-emly.ie/parish/tipperary/"}]}}}}
+                      "label": "Call Now Button", "context": "Call Now Button: 062 51111", "source": "https://cashel-emly.ie/parish/tipperary/"}]}}}}
     (tmp_path / "parishes" / "cashel_and_emly").mkdir(parents=True)
     (tmp_path / "parishes" / "cashel_and_emly" / "killenaulemoyglass.html").write_text("x", encoding="utf-8")
     model = cd.build_model(data, site=tmp_path, office=office)   # Tipperary has no newsletter page this week
@@ -213,6 +215,7 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
     tipp = tipp[:tipp.index("</section>")]
     assert "No newsletter read yet — basic contacts only." in tipp
     assert 'href="tel:+353625111111"' in tipp
+    assert "Now Button" not in tipp
     assert 'href="https://cashel-emly.ie/parish/tipperary/" target="_blank" rel="noopener">diocese website</a>' in tipp
     assert "checked 12/12/2026" in tipp
     assert 'href="https://www.facebook.com/TipperaryParish" target="_blank" rel="noopener">Facebook</a>' in tipp

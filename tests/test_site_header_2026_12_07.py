@@ -68,3 +68,21 @@ def test_back_home_removed_on_diocese_hero():
     page = ('<html><head></head><body><header class="header has-hero">'
             '<a class="back-link" href="../../index.html">← Back to home</a><h1>x</h1></header></body></html>')
     assert "Back to home" not in sh.apply(page, "dioceses/raphoe/index.html")
+
+
+def test_find_list_keeps_verified_irish_aliases_on_their_exact_parish_paths(tmp_path, monkeypatch):
+    import json
+    import build_upload_parish_list
+
+    paths = ["/parishes/raphoe/naomhfionan.html", "/parishes/raphoe/gort-a-choirce.html",
+             "/parishes/killala/ballycastle.html"]
+    monkeypatch.setattr(build_upload_parish_list, "build", lambda *args: {
+        "parishes": [{"name": name, "diocese_name": diocese, "page": path}
+                     for name, diocese, path in zip(("Falcarragh", "Gortahork", "Ballycastle"),
+                                                    ("Raphoe", "Raphoe", "Killala"), paths)]})
+    monkeypatch.setattr(sh, "published_status", lambda _: dict(zip(paths, ("current", "current", "missing"))))
+    assert sh.write_find_list(tmp_path) == 3
+    rows = json.loads((tmp_path / "assets" / "parish-find.json").read_text())
+    assert "An Fál Carrach" in rows[0][3]
+    assert "Gort an Choirce" in rows[1][3] and rows[1][2] == paths[1]
+    assert rows[2][3:] == ["", "missing"]

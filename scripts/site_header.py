@@ -299,15 +299,20 @@ def align_group_results(rows, statuses):
             row[2] = other
 
 
+# Search aliases only: do not infer parish identity or publication status from a name.
+PARISH_SEARCH_ALIASES = {
+    "/parishes/raphoe/naomhfionan.html": "An Fál Carrach Fál Carrach Naomh Fionán",
+    # https://www.logainm.ie/en/4478/ and the parish’s own bulletin heading.
+    "/parishes/raphoe/gort-a-choirce.html": "Gort an Choirce Gort a’ Choirce Gort a Choirce Gortachurk",
+}
+
+
 def write_find_list(site: Path) -> int:
     from build_upload_parish_list import build  # type: ignore
 
     payload = build(site, REPO / "parishes" / "parish_status.json", REPO / "parishes" / "dioceses.json")
     rows = [[r["name"], re.sub(r" Diocese$", "", r["diocese_name"]), r["page"]]
             for r in payload["parishes"] if r["page"]]
-    for row in rows:
-        if row[2] == "/parishes/raphoe/naomhfionan.html":
-            row.append("An Fál Carrach Fál Carrach Naomh Fionán")
     raphoe = site / "dioceses" / "raphoe" / "index.html"
     if raphoe.is_file() and not any("gweedore" in r[0].lower() or "gaoth dobhair" in r[0].lower() for r in rows):
         intro = raphoe.read_text(encoding="utf-8")
@@ -320,8 +325,7 @@ def write_find_list(site: Path) -> int:
     align_group_results(rows, statuses)
     statuses["/dioceses/raphoe/#pp-gweedore"] = "missing"
     for row in rows:
-        if len(row) == 3:
-            row.append("")  # keep the alias column stable
+        row.append(PARISH_SEARCH_ALIASES.get(row[2], ""))
         row.append(statuses.get(row[2], "unknown"))
     out = site / "assets" / "parish-find.json"
     out.parent.mkdir(parents=True, exist_ok=True)

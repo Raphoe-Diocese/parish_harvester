@@ -760,7 +760,7 @@ TEMPORARY_RE = re.compile(
     r"booking (?:is )?(?:now )?(?:open|essential)|limited (?:places|spaces)|\bday (?:in|at|on)\b|\bweekend\b|"
     r"conference|\bconfe\b|international \w+ day|recycling day|open day|enrichment|\bhotel\b|sponsor|"
     # small ads: lost and found, trades, things for sale
-    r"\bfound\b|\blost\b|for sale|to let|for rent|\bwanted\b|\bexpert\b|paving|plumb|electrician|roofing|"
+    r"\b(?:job\s+)?vacanc(?:y|ies)\s+(?:for|at)\b|\bfound\b|\blost\b|for sale|to let|for rent|\bwanted\b|\bexpert\b|paving|plumb|electrician|roofing|"
     r"painter|decorat|landscap|grass cutting|repairs|free quote|tuition|\bgrinds\b|childminder|cleaning services|"
     r"cinema|show ?times", re.I)
 _MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9,
@@ -1372,7 +1372,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                     o["raw_label"] = c.get("label") or ""
                     lab = tidy_label(c.get("label") or "")
                     if not lab or re.match(r"(?:address|ireland|dublin|parish|contact|office hours|opening hours|"
-                                           r"please note)\b", lab, re.I) or \
+                                           r"please note|(?:call )?now button)\b", lab, re.I) or \
                             re.fullmatch(r"[A-ZÁÉÍÓÚ][\w'’\-]+", lab) or \
                             ("," in lab and re.search(r"\d|\broad\b|\brd\b|street|avenue|lane|dublin|cork\b|\bco\.",
                                                       lab, re.I)):
