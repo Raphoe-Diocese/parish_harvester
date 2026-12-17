@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 50033887245
+# Deploy Parish Press to GitHub Pages — run 50042782389
 
-- Title: Collapse parish lists, show weekly search availability and keep the r…
-- Event: push · branch main · commit 06ef62c6
-- Started: 2026-12-17T10:40:52Z · updated: 2026-12-17T10:44:46Z
+- Title: Restore the desktop hero and align five group search results with pub…
+- Event: push · branch main · commit cc4fa181
+- Started: 2026-12-17T11:31:10Z · updated: 2026-12-17T11:35:37Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50033887245
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50042782389
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50033887245) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50042782389) for details.
