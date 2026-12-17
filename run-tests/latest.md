@@ -1,10 +1,10 @@
-# Run tests — run 50049119668
+# Run tests — run 50049535000
 
 - Title: Protect late diocesan updates and improve reader search, timing and source checks
-- Event: pull_request · branch codex/guarded-recovery-171226 · commit 3c35a0b9
-- Started: 2026-12-17T12:07:38Z · updated: 2026-12-17T12:10:17Z
+- Event: pull_request · branch codex/guarded-recovery-171226 · commit 9bc42e9d
+- Started: 2026-12-17T12:10:00Z · updated: 2026-12-17T12:13:23Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50049119668
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50049535000
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50049119668) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50049535000) for details.
