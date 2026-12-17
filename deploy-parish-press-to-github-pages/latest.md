@@ -1,18 +1,18 @@
-# Deploy Parish Press to GitHub Pages — run 49904242730
+# Deploy Parish Press to GitHub Pages — run 49991101174
 
-- Title: Improve parish PDF navigation, simplify reading and withhold two inco…
-- Event: push · branch main · commit 03e76fcf
-- Started: 2026-12-16T21:07:56Z · updated: 2026-12-16T21:12:40Z
+- Title: Keep all three parish citations on one Carrick event and record reade…
+- Event: push · branch main · commit 03eb02eb
+- Started: 2026-12-17T06:20:25Z · updated: 2026-12-17T06:24:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49904242730
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49991101174
 
 ## Jobs
 
-- deploy: success
 - gate: success
+- deploy: success
 
 ## Warnings and errors (1)
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49904242730) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49991101174) for details.
