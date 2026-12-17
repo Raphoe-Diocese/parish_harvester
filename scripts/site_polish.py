@@ -310,10 +310,26 @@ def reader_layout(text: str, rel: str) -> str:
     return text.replace("</head>", assets + "\n</head>", 1)
 
 
+# This final pass runs after the Christmas, events and directory generators.
+_SHARE_SRC = re.compile(r"""(<script\b[^>]*\bsrc\s*=\s*["'])/assets/share\.js(?:\?[^"']*)?(["'])""", re.I)
+_SHARE_SKIP = re.compile(r"""<meta\b[^>]*\bhttp-equiv\s*=\s*["']?refresh\b""", re.I)
+_SHARE_URL = "/assets/share.js?v=20261217-sitewide"
+
+
+def add_public_share(text: str, rel: str) -> str:
+    """Supply one Share script on readable HTML pages, not redirects or 404s."""
+    if Path(rel).name == "404.html" or _SHARE_SKIP.search(text):
+        return text
+    if _SHARE_SRC.search(text):
+        return _SHARE_SRC.sub(lambda m: m[1] + _SHARE_URL + m[2], text, count=1)
+    return re.sub(r"</body\s*>", lambda m: f'<script src="{_SHARE_URL}" defer></script>\n' + m[0],
+                  text, count=1, flags=re.I)
+
+
 def apply(text: str, rel: str) -> str:
     for fix in FIXES:
         text = fix(text)
-    return reader_layout(one_h1(text, rel), rel)
+    return add_public_share(reader_layout(one_h1(text, rel), rel), rel)
 
 
 def main(site: Path) -> int:

@@ -13,7 +13,8 @@
     } catch (e) { /* never break the page */ }
   }
 
-  var url = location.href.split("#")[0];
+  // Share the public page, never a confirmation token, search query or fragment.
+  var url = location.origin + location.pathname;
   var title = document.title.replace(/\s*\|\s*Parish Press\s*$/, "");
 
   var css = document.createElement("style");
