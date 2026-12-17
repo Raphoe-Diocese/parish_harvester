@@ -1,10 +1,10 @@
-# Run tests — run 50171267721
+# Run tests — run 50172857174
 
-- Title: Merge pull request #787: publish PDF-verified Christmas schedules
-- Event: push · branch main · commit c61319cb
-- Started: 2026-12-17T22:18:13Z · updated: 2026-12-17T22:22:12Z
+- Title: Keep source-backed event dates, times and distinct venues
+- Event: pull_request · branch codex/events-proof-layout-20261217 · commit 46a9d14a
+- Started: 2026-12-17T22:27:02Z · updated: 2026-12-17T22:32:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50171267721
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50172857174
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50171267721) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50172857174) for details.
