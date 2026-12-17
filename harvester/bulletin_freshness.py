@@ -1926,14 +1926,27 @@ _ADVANCE_DATE_LINE = re.compile(
 )
 
 
+_ADVANCE_TITLE = re.compile(
+    r"(?:(?:[^\W\d_][\w’'.·-]*)(?:[ \t]+)){0,8}(?:newsletter|bulletin)\s*[:·–—-]?",
+    re.I,
+)
+_ADVANCE_VOLUME = re.compile(r"(?:vol(?:ume)?\.?\s*[0-9]+)(?:\s*(?:no|issue)\.?\s*[0-9]+)?", re.I)
+
+
 def _advance_masthead_date(lines: list[str], future: date) -> bool:
-    for line in lines:
-        if _ADVANCE_DATE_LINE.fullmatch(_fold_irish(line)):
+    for i, line in enumerate(lines):
+        prev = lines[i - 1] if i else ""
+        logo_or_title = bool(_ADVANCE_TITLE.fullmatch(prev) and not _ISSUE_NOTICE_RE.match(prev))
+        if i >= 2 and _ADVANCE_VOLUME.fullmatch(prev):
+            title = lines[i - 2]
+            logo_or_title = bool(_ADVANCE_TITLE.fullmatch(title) and not _ISSUE_NOTICE_RE.match(title))
+        tied_to_masthead = i == 0 or logo_or_title
+        if tied_to_masthead and _ADVANCE_DATE_LINE.fullmatch(_fold_irish(line)):
             # Use the same calendar parser as freshness. Do not repair/change
             # any day or month, or infer a future year from a clock.
             if _line_issue_date(line) == future:
                 return True
-        if _ISSUE_RANGE_RE.fullmatch(line) and _issue_range_start(line) == future:
+        if tied_to_masthead and _ISSUE_RANGE_RE.fullmatch(line) and _issue_range_start(line) == future:
             return True
         # A printed date followed by a liturgical masthead is accepted, but a
         # prose line mentioning a Sunday or a Mass is not.
@@ -1958,7 +1971,7 @@ def future_sunday_heading(text: str, target: date) -> bool:
     future = target + timedelta(days=7)
     if front_page_issue_date(header, target) or masthead_issue_date(header, target):
         return False
-    return _advance_masthead_date(possible_masthead, future)
+    return _advance_masthead_date(lines, future)
 
 
 def freshness_verdict_for_ok_result(

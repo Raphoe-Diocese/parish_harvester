@@ -228,3 +228,17 @@ def test_informal_invitation_is_not_a_future_masthead():
         "Come hear our school choir next Sunday 20 December 2026",
         date(2026, 12, 13),
     )
+
+
+@pytest.mark.parametrize("heading", [
+    "Parish Newsletter\nAdvent Confessions\nSunday 20 December 2026",
+    "Parish Newsletter\nChurch Cleaning\n20/12/2026",
+    "Weekly Bulletin\nDentist opening hours\n19 December 2026 – 20 December 2026",
+])
+def test_time_under_an_unrecognised_notice_is_not_the_masthead(heading):
+    assert not future_sunday_heading(heading, date(2026, 12, 13))
+
+
+def test_standalone_date_directly_under_issue_title_or_volume_is_a_masthead():
+    for heading in ("Weekly Bulletin\n20/12/2026", "Parish Newsletter\nVol. 12 No. 8\n20/12/2026"):
+        assert future_sunday_heading(heading, date(2026, 12, 13))
