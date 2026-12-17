@@ -1,16 +1,18 @@
-# Run tests — run 50156905631
+# Run tests — run 50157700666
 
-- Title: Stop the browser aborting a saved Google Drive bulletin
-- Event: pull_request · branch fix/bruckless-drive-browser · commit 91277570
-- Started: 2026-12-17T21:02:36Z · updated: 2026-12-17T21:06:38Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50156905631
+- Title: Merge pull request #783 from Raphoe-Diocese/codex/edition-masthead-gu…
+- Event: push · branch main · commit e7dc83df
+- Started: 2026-12-17T21:06:38Z · updated: 2026-12-17T21:07:09Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50157700666
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50156905631) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50157700666) for details.
