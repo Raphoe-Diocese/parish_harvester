@@ -1,10 +1,10 @@
-# Run tests — run 50152461013
+# Run tests — run 50152696789
 
-- Title: Merge pull request #781 from Raphoe-Diocese/codex/restore-sitewide-sh…
-- Event: push · branch main · commit 46e22908
-- Started: 2026-12-17T20:39:25Z · updated: 2026-12-17T20:43:36Z
+- Title: Report missing Christmas and weekly listings after each harvest
+- Event: pull_request · branch codex/source-first-listing-audit-20261217 · commit 14a57606
+- Started: 2026-12-17T20:40:38Z · updated: 2026-12-17T20:45:22Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50152461013
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50152696789
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50152461013) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50152696789) for details.
