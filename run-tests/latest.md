@@ -1,10 +1,10 @@
-# Run tests — run 50182279099
+# Run tests — run 50182450649
 
 - Title: Restore source-checked Palmerstown Christmas Masses
-- Event: pull_request · branch codex/palmerstown-source-coverage · commit 9de85ac7
-- Started: 2026-12-17T23:21:59Z · updated: 2026-12-17T23:23:04Z
+- Event: pull_request · branch codex/palmerstown-source-coverage · commit 237d32e7
+- Started: 2026-12-17T23:23:01Z · updated: 2026-12-17T23:23:21Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50182279099
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50182450649
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50182279099) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50182450649) for details.
