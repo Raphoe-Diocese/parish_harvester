@@ -1,0 +1,434 @@
+"""Report-only comparison of final diocesan listings with original bulletin PDFs.
+
+This is a second discovery pass, not a publisher or proof of full coverage.
+Reports belong outside the public site tree. Uses Poppler's layout-preserving
+pdftotext, and marks scans and unreadable/missing inputs rather than passing them.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from dataclasses import dataclass
+from datetime import date, timedelta
+import html
+import json
+from pathlib import Path
+import re
+import subprocess
+import unicodedata
+from urllib.parse import urlsplit
+
+CONFIG = Path(__file__).resolve().parents[1] / "parishes/dioceses.json"
+SLUGS = {"ardagh": "ardagh-and-clonmacnoise", "galway": "galway-kilmacduagh-and-kilfenora"}
+CLOCK = re.compile(r"(?<![\d:.])(?:(1[0-2]|0?[1-9])\s*(?:[.:]\s*([0-5]\d))?\s*([ap])\.?\s*m\.?\b|(?:12\s*)?(midnight|noon)\b)", re.I)
+DAY = re.compile(r"\bchristmas\s+(eve|day)\b|\b(24|25)(?:\s*(?:th))?\s+dec(?:ember)?\b", re.I)
+MONTHS = "January February March April May June July August September October November December".split()
+MONTH = "|".join(m if len(m) == 3 else f"{m}|{m[:3]}" for m in MONTHS)
+DATE = re.compile(rf"\b(?:(?P<d>\d{{1,2}})(?:\s*(?:st|nd|rd|th))?\s+(?P<m>{MONTH})|(?P<m2>{MONTH})\s+(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?)\b", re.I)
+UK_DATE = re.compile(r"\b(\d{2})/(\d{2})/(\d{4})\b")
+WEEKDAY = re.compile(r"\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\s+(\d{1,2})(?:\s*(?:st|nd|rd|th))?\b", re.I)
+EVENT = re.compile(r"\b(carol(?:s| singing)?|reconciliation|confessions?|penitential|concert|recital|pantomime|panto|fair|market|bingo|coffee morning|craft|fundrais(?:er|ing)|quiz|dance|dinner|walk|swim|party|nativity|tractor run|light switch.on)\b", re.I)
+MASS_HEADING = re.compile(r"\bchristmas\s+(?:(?:eve|day|vigil)\s+)?mass(?:es| times)?\b", re.I)
+OTHER_DAY = re.compile(r"^\s*(?:Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?|Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?)\s+\d{1,2}", re.I)
+TABLE_DAY = re.compile(r"^\s*(?:Thursday|Friday|Saturday|Sunday|Monday|Tuesday|Wednesday)\s+(24|25)(?:th)?(?:\s+Dec(?:ember)?)?\s*$", re.I)
+AFTER_MASS = re.compile(r"\bafter\s+(?:the\s+)?(?:[0-9][0-9.: ]*\s*[ap]\.?m\.?\s+)?mass\b", re.I)
+STOP_CHRISTMAS = re.compile(r"^\W*(?:(?:services? of )?reconciliation|(?:christmas )?confessions?|collections?|notices|st\.? stephen|new year|epiphany|week(?:end|day))\b", re.I)
+STOP = set("a an and are as at be by church date dec december eve for from had has have in is it mass masses of on or our parish pm am s ss service st take the their to was we will with xmas christmas vigil day venue".split())
+PARISH_PATH = re.compile(r"/parishes/([a-z0-9_-]+)/([a-z0-9_-]+?)(?:-ocr|-pdf)?\.(?:html|pdf)$")
+SAFE_KEY = re.compile(r"[a-z0-9][a-z0-9_-]*\Z")
+
+
+def plain(raw: str) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]*>", " ", raw)).split())
+
+
+def words(raw: str) -> set[str]:
+    value = unicodedata.normalize("NFKD", raw.casefold())
+    value = "".join(c for c in value if not unicodedata.combining(c))
+    return {w for w in re.findall(r"[^\W\d_]+", value) if len(w) > 2 and w not in STOP}
+
+
+def clocks(text: str):
+    for m in CLOCK.finditer(text):
+        h, minute, suffix, named = m.groups()
+        normalized = ("00:00" if named.lower() == "midnight" else "12:00") if named else (
+            f"{int(h) % 12 + 12 * (suffix.lower() == 'p'):02d}:{int(minute or 0):02d}")
+        yield m, normalized
+
+
+def uk_date(text: str) -> date | None:
+    m = UK_DATE.search(text)
+    if m:
+        try:
+            return date(int(m[3]), int(m[2]), int(m[1]))
+        except ValueError:
+            pass
+    return None
+
+
+@dataclass(frozen=True)
+class Notice:
+    kind: str
+    day: str
+    clock: str
+    clue: tuple[str, ...]
+    page: int
+    excerpt: str
+    after_mass: bool = False
+
+
+@dataclass(frozen=True)
+class Row:
+    kind: str
+    day: str
+    text: str
+    keys: frozenset[str]
+    names: frozenset[str]
+
+
+def parish_keys(raw: str, folder: str) -> frozenset[str]:
+    result = set()
+    for href in re.findall(r'href=["\']([^"\']+)["\']', raw, re.I):
+        match = PARISH_PATH.fullmatch(urlsplit(html.unescape(href)).path)
+        if match and match[1] == folder:
+            result.add(match[2])
+    return frozenset(result)
+
+
+def formatted_rows(raw: str, folder: str, kind: str, mode: str) -> list[Row]:
+    """Read listing units, never match times in boilerplate, links or another row."""
+    out = []
+    def add(day, text, source, name=""):
+        if day:
+            out.append(Row(kind, day, plain(text), parish_keys(source, folder),
+                           frozenset({" ".join(sorted(words(name)))}) if name else frozenset()))
+    if kind == "mass" and mode == "reader":
+        for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", raw, re.S | re.I):
+            cells = re.findall(r"<td\b([^>]*)>(.*?)</td>", row, re.S | re.I)
+            if len(cells) != 3:
+                continue
+            name = plain(cells[0][1].partition("</a>")[0])
+            for day, (_, body) in zip(("eve", "day"), cells[1:]):
+                for line in re.split(r"<br\s*/?>", body):
+                    add(day, line, cells[0][1] + line, name)
+    elif kind == "mass":
+        for block in re.findall(r'<div class="bp">(.*?)</div>', raw, re.S):
+            heading = re.search(r"<h2>(.*?)</h2>", block, re.S)
+            if not heading:
+                continue
+            for para in re.findall(r"<p>(.*?)</p>", block, re.S):
+                marker = re.match(r"\s*<strong>Christmas (Eve|Day):</strong>", para, re.I)
+                if marker:
+                    for line in re.split(r"<br\s*/?>", para[marker.end():]):
+                        add(marker[1].lower(), line, block, plain(heading[1]))
+    else:
+        heading = r'<h2\b[^>]*>([^<]*\d{2}/\d{2}/\d{4})</h2>' if mode == "reader" else r'<h3 class="day">([^<]+)</h3>'
+        sections = re.split(heading, raw, flags=re.I)
+        for label, section in zip(sections[1::2], sections[2::2]):
+            parsed = uk_date(label)
+            if not parsed:
+                continue
+            if mode == "reader":
+                for li in re.findall(r"<li\b[^>]*>(.*?)</li>", section, re.S):
+                    if 'class="from-line"' not in li:
+                        continue
+                    description = li.split("<details", 1)[0].split(" — ", 1)[0]
+                    add(parsed.isoformat(), description, li)
+            else:
+                for ev in re.findall(r'<div class="ev">(.*?)</div>', section, re.S):
+                    description = ev.split("</p>", 1)[0].split("<strong>(", 1)[0]
+                    add(parsed.isoformat(), description, ev)
+    return out
+
+
+def copy_rows(raw: str, folder: str, kind: str) -> list[Row]:
+    """Inspect the actual copy textarea separately from the visible print draft."""
+    m = re.search(r'<textarea\b[^>]*class="plain"[^>]*>(.*?)</textarea>', raw, re.S)
+    if not m:
+        return []
+    out, current, previous = [], None, ""
+    lines = html.unescape(m[1]).splitlines()
+    if kind == "mass":
+        groups = re.split(r"\n\s*\n", "\n".join(lines))
+        for group in groups:
+            heading, _, body = group.partition("\n")
+            if not heading or not body:
+                continue
+            entries = body.splitlines()
+            for i, line in enumerate(entries):
+                match = re.match(r"Christmas (Eve|Day):\s*(.*)", line, re.I)
+                if match:
+                    following = entries[i+1] if i+1 < len(entries) else ""
+                    href = following.partition("Source: ")[2]
+                    out.append(Row("mass", match[1].lower(), match[2],
+                                   parish_keys(f'href="{html.escape(href)}"', folder),
+                                   frozenset({" ".join(sorted(words(heading)))})))
+        return out
+    for line in lines:
+        if line.startswith("- "):
+            previous = line[2:]
+        elif line.startswith("  From ") and current and previous:
+            sources = " ".join(f'href="{html.escape(url)}"' for url in re.findall(r"https?://[^\s;]+", line))
+            out.append(Row("event", current.isoformat(), previous, parish_keys(sources, folder), frozenset()))
+            previous = ""
+        elif line and line[0].isalpha():
+            parsed = uk_date(line)
+            if parsed:
+                current = parsed
+    return out
+
+
+def segments(line: str):
+    return [(m.start(), m.end(), m[0]) for m in re.finditer(r"\S(?:[ ]{0,3}\S)*", line)]
+
+
+def lanes(page: str):
+    # Split across the white space between columns, not ordinary word gaps.
+    tracks = []
+    for line_no, line in enumerate(page.splitlines()):
+        for x, _, part in segments(line):
+            near = [t for t in tracks if abs(t[0] - x) <= 10 and t[1][-1][0] != line_no]
+            track = min(near, key=lambda t: abs(t[0] - x)) if near else None
+            if track is None:
+                track = (x, [])
+                tracks.append(track)
+            track[1].append((line_no, part))
+    return [t[1] for t in tracks]
+
+
+def mass_rows(page: str, page_no: int):
+    # A clock can sit in a separate aligned table cell (Baldoyle, Melmount).
+    # Attach it to the nearest explicit Christmas schedule to its left, and
+    # never cross the next independently headed column.
+    headings, active = [], {}
+    lines = page.splitlines()
+    for n, raw in enumerate(lines):
+        cells = segments(raw)
+        for x, _, part in cells:
+            if MASS_HEADING.search(part):
+                headings.append((x, n))
+            if STOP_CHRISTMAS.search(part):
+                for left in [v for v in active if abs(v-x) <= 12]:
+                    del active[left]
+                headings = [(v, when) for v, when in headings if abs(v-x) > 12]
+                continue
+            marker = DAY.search(part)
+            table_day = TABLE_DAY.fullmatch(part)
+            next_parts = segments(lines[n+1]) if n+1 < len(lines) else []
+            split_day = next((re.fullmatch(r"(24|25)(?:th)?", t) for lx, _, t in next_parts
+                              if abs(x-lx) <= 5 and re.fullmatch(r"(24|25)(?:th)?", t)), None)
+            if not table_day and re.fullmatch(r"(?:Thursday|Friday|Saturday|Sunday|Monday|Tuesday|Wednesday)", part, re.I):
+                table_day = split_day
+            if (OTHER_DAY.match(part) and not marker and not table_day) or re.fullmatch(r"[*─_]{4,}", part):
+                for left in [v for v in active if abs(v-x) <= 18]:
+                    del active[left]
+            nearby = [v for v, when in headings if -24 <= x-v <= 35 and n-when <= 30]
+            if ((marker or table_day) and
+                (nearby or (marker and re.fullmatch(r"Christmas (?:Eve|Day)\s*[:–-]?", part, re.I)))):
+                token = (marker[1] or marker[2]) if marker else table_day[1]
+                for left in [v for v in active if abs(v-x) <= 22]:
+                    del active[left]
+                active[x] = ("eve" if token.lower() in {"eve", "24"} else "day", n)
+        for j, (x, finish, part) in enumerate(cells):
+            for m, clock in clocks(part):
+                possible = [(v, day, when) for v, (day, when) in active.items()
+                            if -8 <= x-v <= 44 and n-when <= 11]
+                if not possible:
+                    continue
+                left, day, _ = max(possible)
+                prefix = part[:m.start()]
+                if not (words(prefix) - {"thursday", "friday", "saturday", "sunday", "wednesday", "monday", "tuesday"}) and j > 0 and cells[j-1][0] >= left-14 and x-cells[j-1][1] <= 25:
+                    prefix = cells[j-1][2]
+                if not (words(prefix) - {"thursday", "friday", "saturday", "sunday", "wednesday", "monday", "tuesday"}) and j+1 < len(cells) and cells[j+1][0]-finish <= 25:
+                    prefix = cells[j+1][2]
+                cue = tuple(sorted(words(prefix) - {"thursday", "friday", "saturday", "sunday", "wednesday", "monday", "tuesday"}))
+                yield Notice("mass", day, clock, cue, page_no,
+                             " ".join(raw[max(0, left-3):finish+26].split())[:220])
+
+
+def event_day(text: str, issue: date, today: date) -> date | None:
+    dates = set()
+    for m in DATE.finditer(text):
+        month = next(i for i, n in enumerate(MONTHS, 1) if n[:3].lower() == (m["m"] or m["m2"])[:3].lower())
+        year = issue.year + (1 if issue.month == 12 and month == 1 else 0)
+        try:
+            dates.add(date(year, month, int(m["d"] or m["d2"])))
+        except ValueError:
+            return None
+    if not dates:
+        for m in WEEKDAY.finditer(text):
+            dates.update(d for offset in range(31) if (d := issue + timedelta(days=offset)).day == int(m[1])
+                         and d.strftime("%A").lower().startswith(m[0][:3].lower()))
+    return next(iter(dates)) if len(dates) == 1 and today <= next(iter(dates)) <= today + timedelta(days=30) else None
+
+
+def event_class(text: str):
+    match = EVENT.search(text)
+    if not match:
+        return None
+    kind = match[1].lower()
+    if kind.startswith(("penitential", "reconcil", "confess")):
+        return "reconciliation"
+    if kind.startswith("carol"):
+        return "carol"
+    return kind
+
+
+def candidate_rows(page: str, page_no: int, issue: date, today: date, christmas: bool):
+    if christmas:
+        yield from mass_rows(page, page_no)
+    for lane in lanes(page):
+        seen = set()
+        for i, (n, line) in enumerate(lane):
+            kind = event_class(line)
+            # "After Mass" is not a Mass candidate. It can be a service only
+            # within the explicitly labelled reconciliation notice nearby.
+            relative = bool(AFTER_MASS.search(line)) and any(
+                n-j <= 9 and event_class(t) == "reconciliation" for j, t in lane[max(0, i-7):i])
+            if not kind and not relative:
+                continue
+            if re.match(r"^\s*(?:no|cancelled|there (?:is|are) no)\s+", line, re.I):
+                continue
+            if DAY.search(line) and kind not in {"dinner", "party", "carol", "concert", "reconciliation"}:
+                continue
+            context = [(n, line)]
+            for j, following in lane[i+1:i+5]:
+                if j - context[-1][0] > 1:
+                    break
+                if (DATE.search(following) or WEEKDAY.search(following)) and CLOCK.search(line) and re.match(
+                    r"^\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*\s+\d", following, re.I
+                ):
+                    break  # Don't borrow the next day's timetable heading.
+                context.append((j, following))
+            for end in range(1, len(context)+1):
+                excerpt = " ".join(t for _, t in context[:end])
+                on = event_day(excerpt, issue, today)
+                found = list(clocks(excerpt))
+                if on and found:
+                    k = "reconciliation" if relative else kind
+                    identity = (k, on, found[0][1])
+                    if identity in seen:
+                        break
+                    seen.add(identity)
+                    clue = tuple(sorted(words(excerpt)))
+                    if relative:
+                        excerpt = f"Reconciliation (after Mass): {excerpt}"
+                    yield Notice("event", on.isoformat(), found[0][1], clue, page_no, excerpt[:440], relative)
+                    break
+
+
+def compare(notice: Notice, rows: list[Row], key: str, label: str) -> str:
+    name = " ".join(sorted(words(label)))
+    relevant = [r for r in rows if r.kind == notice.kind and r.day == notice.day and
+                (key in r.keys or (name and name in r.names))]
+    cue = set(notice.clue)
+    def compatible(r):
+        same = cue & words(r.text)
+        if notice.kind == "mass":
+            return not cue or cue <= words(r.text) or (len(cue) >= 3 and len(same) >= len(cue) - 1 and len(same) >= 2)
+        return (event_class(notice.excerpt) == event_class(r.text) and
+                bool(same) and (len(same) >= 2 or len(cue) == 1))
+    matching = [r for r in relevant if compatible(r) and notice.clock in {t for _, t in clocks(r.text)}
+                and (not notice.after_mass or AFTER_MASS.search(r.text))]
+    if len(matching) > 1:
+        return "possible_duplicate"
+    if matching:
+        return "clock_match_needs_location_review" if notice.kind == "mass" and not cue else "matched_candidate"
+    if any(compatible(r) for r in relevant):
+        return "possible_wrong_or_missing_time"
+    return "possible_missing_or_unproven"
+
+
+def check_diocese(site: Path, folder: str, today: date, pdftotext: str):
+    slug = SLUGS.get(folder, folder.replace("_", "-"))
+    files = {}
+    for kind, directory in (("mass", "christmas"), ("event", "events")):
+        for mode, suffix in (("reader", ""), ("broadcast", "broadcast")):
+            path = site / directory / slug / suffix / "index.html"
+            if path.is_file():
+                files[kind, mode] = path.read_text(encoding="utf-8")
+    grid = {k: formatted_rows(v, folder, *k) for k, v in files.items()}
+    copy = {k: copy_rows(files.get((k, "broadcast"), ""), folder, k) for k in ("mass", "event")}
+    marker = re.search(r'(\d{2}/\d{2}/\d{4}) to (\d{2}/\d{2}/\d{4})', files.get(("event", "broadcast"), ""))
+    window = tuple(uk_date(t) for t in marker.groups()) if marker else (today, today + timedelta(days=6))
+    result = {"diocese": folder, "slug": slug, "listing_pages": sorted(f"{k}:{m}" for k, m in files),
+              "source_state": "input_missing", "mapped_bulletins": 0, "source_gaps": [], "counts": {}, "review": []}
+    stem = site / "mega_pdf" / f"{folder}_mega_bulletin"
+    pdf, mapped = stem.with_suffix(".pdf"), stem.with_suffix(".pages.json")
+    if not (pdf.is_file() and mapped.is_file()):
+        return result
+    try:
+        index = json.loads(mapped.read_text(encoding="utf-8"))
+        issue = date.fromisoformat(index["date"])
+        if not isinstance(index["parishes"], dict) or index["pdf"] != pdf.name:
+            raise ValueError("invalid map")
+        result["issue"] = issue.isoformat()
+        result["mapped_bulletins"] = len(index["parishes"])
+        if not 0 <= (today - issue).days <= 13:
+            result["source_state"] = "stale_or_future_issue"
+            return result
+        data = subprocess.run([pdftotext, "-layout", "-enc", "UTF-8", str(pdf), "-"], check=True,
+                              capture_output=True, timeout=60).stdout.decode("utf-8")
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        result["source_state"] = f"unreadable:{type(exc).__name__}"
+        return result
+    result["source_state"] = "scanned"
+    pages = data.split("\f")
+    if pages[-1] == "":
+        pages.pop()
+    year = today.year if today.month > 1 else today.year - 1
+    christmas = date(year, 11, 22) <= today <= date(year+1, 1, 10)
+    counts = Counter()
+    for key, entry in sorted(index["parishes"].items()):
+        start, end = (entry.get("start_page"), entry.get("end_page")) if isinstance(entry, dict) else (None, None)
+        if not SAFE_KEY.fullmatch(key) or type(start) is not int or type(end) is not int or not 1 <= start <= end <= len(pages):
+            result["source_gaps"].append({"parish": key, "reason": "invalid_page_map"})
+            continue
+        label = entry.get("display_name", key)
+        seen = set()
+        for absolute in range(start, end+1):
+            page = pages[absolute-1]
+            if len(words(page)) < 12:
+                result["source_gaps"].append({"parish": key, "page": absolute, "reason": "scan_or_short_text_needs_visual_review"})
+                continue
+            for notice in candidate_rows(page, absolute, issue, today, christmas):
+                identity = notice.kind, notice.day, notice.clock, notice.clue
+                if identity in seen:
+                    continue
+                seen.add(identity)
+                counts[notice.kind] += 1
+                modes = ["reader", "broadcast", "copy"]
+                if notice.kind == "event":
+                    start_day, last_day = window
+                    modes = modes if start_day <= date.fromisoformat(notice.day) <= last_day else ["reader"]
+                checks = {m: compare(notice, copy[notice.kind] if m == "copy" else grid.get((notice.kind, m), []), key, label) for m in modes}
+                for verdict in checks.values():
+                    counts[verdict] += 1
+                if any(v != "matched_candidate" for v in checks.values()):
+                    result["review"].append({"parish": key, "label": label, "source": f"/mega_pdf/{pdf.name}#page={absolute}",
+                                             "kind": notice.kind, "day": notice.day, "clock": notice.clock,
+                                             "after_mass": notice.after_mass, "checks": checks})
+    result["counts"] = dict(counts)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("site", type=Path)
+    parser.add_argument("--as-of", type=date.fromisoformat, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--pdftotext", default="pdftotext")
+    opt = parser.parse_args()
+    if opt.output.resolve().is_relative_to(opt.site.resolve()):
+        parser.error("keep review evidence outside the public site directory")
+    dioceses = json.loads(CONFIG.read_text(encoding="utf-8"))["dioceses"]
+    results = [check_diocese(opt.site, d["key"], opt.as_of, opt.pdftotext) for d in dioceses]
+    opt.output.write_text(json.dumps({"as_of": opt.as_of.isoformat(), "scope": "candidate triage only; not media clearance",
+                                      "dioceses": results}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Listing coverage: {sum(r['source_state'] == 'scanned' for r in results)}/{len(results)} diocesan PDF maps processed; "
+          f"{sum(len(r['source_gaps']) for r in results)} source pages/entries need separate review; "
+          f"{sum(len(r['review']) for r in results)} candidate differences to review. Not media clearance.")
+
+
+if __name__ == "__main__":
+    main()

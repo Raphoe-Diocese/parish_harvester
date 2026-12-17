@@ -552,6 +552,31 @@ jobs:
       - name: Verify source links in copied broadcast text
         run: python3 scripts/offload_pdfs.py verify-broadcast _site
 
+      # Source-first second pass. This does not change the site or clear a
+      # media draft; ambiguous candidates and image-only pages need review.
+      - name: Compare listing coverage against original bulletin PDFs
+        continue-on-error: true
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          today="$(TZ=Europe/Dublin date +%F)"
+          python3 scripts/listing_completeness.py _site --as-of "$today" \
+            --output "$RUNNER_TEMP/listing-completeness.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the listing coverage review report
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: listing-completeness-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/listing-completeness.json
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
