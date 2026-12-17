@@ -1,10 +1,10 @@
-# Run tests — run 50165501712
+# Run tests — run 50166387012
 
-- Title: Test and protect stale Drive retry without unrelated changes
-- Event: pull_request · branch codex/drive-retry-clean-20261217 · commit fff846b4
-- Started: 2026-12-17T21:47:21Z · updated: 2026-12-17T21:51:55Z
+- Title: Merge pull request #786 from Raphoe-Diocese/codex/drive-retry-clean-2…
+- Event: push · branch main · commit 80b111e4
+- Started: 2026-12-17T21:52:09Z · updated: 2026-12-17T21:57:16Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50165501712
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50166387012
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50165501712) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50166387012) for details.
