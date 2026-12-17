@@ -1,18 +1,16 @@
-# Run tests — run 50169504822
+# Run tests — run 50170497470
 
 - Title: Publish PDF-verified Christmas schedules for five parish groups
-- Event: pull_request · branch codex/christmas-pdf-reviewed-publication-20261217 · commit 8c0179c9
-- Started: 2026-12-17T22:08:40Z · updated: 2026-12-17T22:12:53Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50169504822
+- Event: pull_request · branch codex/christmas-pdf-reviewed-publication-20261217 · commit 8275f712
+- Started: 2026-12-17T22:13:57Z · updated: 2026-12-17T22:17:42Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50170497470
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50169504822) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50170497470) for details.
