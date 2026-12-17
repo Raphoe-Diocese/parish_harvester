@@ -1,16 +1,18 @@
-# Run tests — run 50129447159
+# Run tests — run 50140699614
 
-- Title: Deploy approved Parish Press reader fixes in a fresh Pages run
-- Event: push · branch main · commit 06dd808d
-- Started: 2026-12-17T18:43:30Z · updated: 2026-12-17T18:47:56Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50129447159
+- Title: Restore Share on Parish Press reading pages
+- Event: pull_request · branch codex/restore-sitewide-share-20261217 · commit 99d77e2a
+- Started: 2026-12-17T19:39:37Z · updated: 2026-12-17T19:44:34Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50140699614
 
 ## Jobs
 
-- test: success
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (0)
+## Warnings and errors (1)
 
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50129447159) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50140699614) for details.
