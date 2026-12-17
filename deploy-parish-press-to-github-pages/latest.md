@@ -1,18 +1,17 @@
-# Deploy Parish Press to GitHub Pages — run 50158414010
+# Deploy Parish Press to GitHub Pages — run 50159402584
 
-- Title: Merge pull request #782 from Raphoe-Diocese/codex/source-first-listin…
-- Event: push · branch main · commit 4053e0fd
-- Started: 2026-12-17T21:10:18Z · updated: 2026-12-17T21:15:07Z
+- Title: Deploy Parish Press to GitHub Pages
+- Event: workflow_run · branch main · commit 4053e0fd
+- Started: 2026-12-17T21:15:22Z · updated: 2026-12-17T21:15:33Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50158414010
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50159402584
 
 ## Jobs
 
 - gate: success
-- deploy: success
+- deploy: skipped
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50158414010) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50159402584) for details.
