@@ -6277,9 +6277,24 @@ async def replay_recipe(
         # upload caches. A successful HTTP/PDF response alone says nothing
         # about the issue week; check the printed heading before returning,
         # otherwise the first cached October PDF masks the newer fallback.
-        from .bulletin_freshness import pdf_date_before_harvest_week
+        from .bulletin_freshness import (
+            greater_finglas_issue_date, pdf_date_before_harvest_week, read_pdf_page_texts,
+        )
 
         rejected_candidates: list[str] = []
+        finglas_proof_failed = False
+
+        def _reject_unproved_finglas_candidate() -> bool:
+            nonlocal finglas_proof_failed
+            if recipe.get("printed_issue_profile") != "greater_finglas":
+                return False
+            pages = read_pdf_page_texts(dest, max_pages=1)
+            printed = greater_finglas_issue_date(pages[0]) if pages else None
+            if printed is not None and (target_date is None or printed == target_date):
+                return False
+            finglas_proof_failed = True
+            dest.unlink(missing_ok=True)
+            return True
 
         def _reject_old_candidate(candidate_url: str) -> bool:
             if target_date is None or not dest.exists():
@@ -6296,7 +6311,7 @@ async def replay_recipe(
         for url in candidates:
             found = await _try_http_document_url(url, dest)
             if found:
-                if _reject_old_candidate(found[0]):
+                if _reject_unproved_finglas_candidate() or _reject_old_candidate(found[0]):
                     continue
                 return dest, found[1], found[0]
         if site_type == "permanent_redirect_document":
@@ -6304,8 +6319,10 @@ async def replay_recipe(
                 recipe, dest, target_date
             )
             if fallback:
-                if not _reject_old_candidate(fallback[0]):
+                if not _reject_unproved_finglas_candidate() and not _reject_old_candidate(fallback[0]):
                     return dest, fallback[1], fallback[0]
+            if finglas_proof_failed:
+                raise RecipeReplayError("Greater Finglas PDF did not prove the target Sunday in its own masthead")
             if rejected_candidates:
                 raise RecipeReplayError(
                     "All returned permanent-bulletin PDFs proved stale; "
