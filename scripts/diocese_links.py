@@ -381,8 +381,44 @@ def _insert_bottom(page: str, block: str, grid_end: int) -> str:
     return page[:i] + block + page[i:] if i != -1 else page
 
 
+# Directory pages can retain the old combined slug while the harvester writes
+# to the parish key. Scope these verified pairs to their own parish folder.
+GROUP_PAGES = {
+    ("ardagh", "mohill-fenagh-gortletteragh"): "mohill",
+    ("dublin", "saggart-newcastle"): "saggart",
+    ("meath", "drogheda-st-mary-s-holy-family"): "stmarysdrogheda",
+    ("raphoe", "dunfanaghy-creeslough-clondahorkey"): "holy-cross-church",
+    ("waterford_and_lismore", "touraneena"): "ardfinnan",
+}
+
+
+def prefer_current_group_page(site, index, page, rows, status_week):
+    grid = _GRID.search(page)
+    if not grid:
+        return page
+
+    def redirect(match):
+        href = match[3]
+        if not any(href.endswith("/" + slug + ".html") for _, slug in GROUP_PAGES):
+            return match[0]
+        old = _resolve(site, index.parent, href)
+        if not old:
+            return match[0]
+        key = GROUP_PAGES.get((old.parent.name, old.stem))
+        if not key:
+            return match[0]
+        new = old.with_name(key + ".html")
+        if (classify(new, status_week, rows).kind == "week"
+                and classify(old, status_week, rows).kind != "week"):
+            return match[0].replace('href="' + href + '"', 'href="' + _esc(_rel(index, new)) + '"', 1)
+        return match[0]
+
+    return page[:grid.start(2)] + _ITEM.sub(redirect, grid[2]) + page[grid.end(2):]
+
+
 def process_diocese(site: Path, index: Path, rows: dict, status_week: str, cache: dict):
     page = strip_marks(_read(index))
+    page = prefer_current_group_page(site, index, page, rows, status_week)
     items = _items(site, index, page, status_week, rows, cache)
     if not items:
         return None

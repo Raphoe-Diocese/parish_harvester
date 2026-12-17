@@ -22,6 +22,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 
 # (region, province line, [(slug, name)])
@@ -97,6 +98,9 @@ CSS = """
 #pp-site-header .pp-gh i{display:none}
 #pp-site-header .pp-list a{display:block;padding:4px 0;color:#16202a;text-decoration:none;font-size:.93rem}
 #pp-site-header .pp-list a:hover{color:#1a6b6b;text-decoration:underline}
+@media (min-width:760px){
+ #pp-site-header .pp-in{justify-content:flex-start;gap:clamp(12px,calc(10vw - 72px),32px)}
+}
 @media (max-width:759px){
  #pp-site-header .pp-in{padding-inline:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
  #pp-site-header .pp-in>nav{position:absolute;inset-inline:0;top:56px}
@@ -284,6 +288,17 @@ def published_status(site: Path) -> dict[str, str]:
     return result
 
 
+def align_group_results(rows, statuses):
+    from scripts.diocese_links import GROUP_PAGES
+
+    aliases = {f"/parishes/{folder}/{key}.html": f"/parishes/{folder}/{slug}.html"
+               for (folder, slug), key in GROUP_PAGES.items()}
+    for row in rows:
+        other = aliases.get(row[2])
+        if row[2] not in statuses and other in statuses:
+            row[2] = other
+
+
 def write_find_list(site: Path) -> int:
     from build_upload_parish_list import build  # type: ignore
 
@@ -302,6 +317,7 @@ def write_find_list(site: Path) -> int:
             raphoe.write_text(intro.replace('<li>Gaoth Dobhair (Gweedore)</li>',
                                             '<li id="pp-gweedore">Gaoth Dobhair (Gweedore)</li>', 1), encoding="utf-8")
     statuses = published_status(site)
+    align_group_results(rows, statuses)
     statuses["/dioceses/raphoe/#pp-gweedore"] = "missing"
     for row in rows:
         if len(row) == 3:

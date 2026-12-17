@@ -8,6 +8,12 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Desktop header and grouped parish search · 17/12/2026
+
+The homepage uses its original 360px desktop hero again. At 760px and wider the menu follows the wordmark. Keep existing mobile hero and menu. Before this follow-up all 26 dropdowns were present, with 477 PDF links, 484 text sections and 1,283 directory entries. Five unconfirmed search paths were different from the published group paths. Check GROUP_PAGES in scripts/diocese_links.py and align_group_results in scripts/site_header.py. Select the current parish PDF over a stale group page. Otherwise use the published group listing when the individual path is absent. Never infer status from a parish name alone.
+
+For 13/12 verify Ardfinnan (St Carlo Acutis PDF checked, dated 12–13 December) is available and Mohill, Saggart, Drogheda St Mary's and Dunfanaghy are unavailable here. Expect 478 individual links. No change to the combined PDFs. Review conflicting historical dates on the old Mohill and Drogheda pages separately. Mobile touchscreen verification and duplicate names in the unavailable section remain open.
+
 ## Parish dropdowns · 17/12/2026 · Friday handover
 
 Frank authorised this follow-up. Check the staged and live pages on a phone and desktop. The final site_polish pass groups current issues and unavailable parishes in closed native details above the reader. It retains the full directory below, original PDF buttons and parish links. Share sits inside the card. Search appears from six entries. Verify keyboard operation, Irish accents, the no-match button, older issues, and direct links to #pp-no-newsletter. Verify both combined reader shortcuts.
