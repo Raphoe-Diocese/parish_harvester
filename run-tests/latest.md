@@ -1,10 +1,10 @@
-# Run tests — run 50159700684
+# Run tests — run 50165501712
 
-- Title: Merge pull request #784 from Raphoe-Diocese/codex/share-click-trackin…
-- Event: push · branch main · commit 9b68256f
-- Started: 2026-12-17T21:16:55Z · updated: 2026-12-17T21:21:45Z
+- Title: Test and protect stale Drive retry without unrelated changes
+- Event: pull_request · branch codex/drive-retry-clean-20261217 · commit fff846b4
+- Started: 2026-12-17T21:47:21Z · updated: 2026-12-17T21:51:55Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50159700684
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50165501712
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50159700684) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50165501712) for details.
