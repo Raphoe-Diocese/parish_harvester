@@ -51,7 +51,7 @@ def test_pages_that_already_have_an_h1_are_left_alone():
 
 def test_share_does_not_change_headings_or_other_content_on_ordinary_pages():
     rel = "dioceses/raphoe/index.html"
-    share_tag = '<script src="/assets/share.js?v=20261217-sitewide" defer></script>\n'
+    share_tag = f'<script src="{sp._SHARE_URL}" defer></script>\n'
     for page in (VIEWER, VIEWER.replace("<body>", "<body><h1>Own</h1>")):
         out = sp.apply(page, rel)
         assert out.count("/assets/share.js") == 1

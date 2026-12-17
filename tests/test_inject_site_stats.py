@@ -48,3 +48,21 @@ def test_later_pages_get_the_counter_from_the_remembered_code(tmp_path):
     assert mod.inject_remembered(site) == 1
     assert "data-goatcounter=" in (site / "christmas" / "index.html").read_text()
     assert mod.inject_remembered(tmp_path / "nowhere") == 0
+
+
+def test_final_pass_refreshes_old_stats_and_includes_generated_directory(tmp_path):
+    site = _site(tmp_path)
+    mod.inject(site, "parishpress")
+    home = site / "index.html"
+    home.write_text(home.read_text().replace(mod._STATS_URL, "/assets/site-stats.js"))
+    directory = site / "directory"
+    directory.mkdir()
+    late = directory / "index.html"
+    late.write_text("<html><head></head><body></body></html>")
+
+    assert mod.inject_remembered(site) == 2
+    for page in (home, late):
+        text = page.read_text()
+        assert text.count("data-goatcounter=") == 1
+        assert text.count(mod._STATS_URL) == 1
+    assert mod.inject_remembered(site) == 0

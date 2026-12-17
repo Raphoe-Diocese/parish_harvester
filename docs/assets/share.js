@@ -7,9 +7,7 @@
 
   function count(how) {
     try {
-      if (window.goatcounter && window.goatcounter.count) {
-        window.goatcounter.count({ path: "share/" + how, title: "Share: " + how, event: true });
-      }
+      if (typeof window.ppCount === "function") window.ppCount("share/" + how, "Share: " + how);
     } catch (e) { /* never break the page */ }
   }
 
@@ -56,7 +54,10 @@
   var btn = box.querySelector("button");
   btn.addEventListener("click", function () {
     if (navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
-      navigator.share({ title: title, url: url }).then(function () { count("phone"); }, function () {});
+      var share = navigator.share;
+      share.call(navigator, { title: title, url: url }).then(function () {
+        if (!share.__pp) count("phone");
+      }, function () {});
       return;
     }
     var open = box.classList.toggle("open");
@@ -66,7 +67,7 @@
     var item = ev.target.closest("[data-how]");
     if (!item) return;
     var how = item.getAttribute("data-how");
-    count(how);
+    count(how === "copy" ? "copy-link" : how);
     if (how === "copy") {
       var done = function () { item.lastChild.textContent = "Link copied ✓"; };
       if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, done); } else { done(); }
