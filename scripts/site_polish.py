@@ -262,9 +262,10 @@ def reader_layout(text: str, rel: str) -> str:
     directory = rel.startswith("dioceses/") and '<!--pp-dl:top-->' in text
     if directory:
         text = compact_directory(text)
-    if not (home or viewer or directory or inline or rel.startswith("events/")):
+    page_hero = rel.startswith(("parishes/", "dioceses/")) and 'class="header has-hero"' in text
+    if not (home or viewer or directory or inline or page_hero or rel.startswith("events/")):
         return text
-    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261217b">'
+    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261217c">'
     if home:
         text = re.sub(r'(<div class="intro pp-welcome[^"]*">\s*<h1>).*?</h1>',
                       r'\1Parish newsletters across Ireland</h1>', text, count=1)

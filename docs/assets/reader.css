@@ -6,7 +6,13 @@ body .hero-slide-title{font-size:clamp(1.05rem,2.1vw,1.65rem);max-width:38ch;lin
 .hero-slide .hero-slide-subtitle,.pp-welcome .pp-welcome-or{display:none}
 .pp-welcome summary,.from-line summary{cursor:pointer;color:#155f68;font-weight:600;padding:10px 0}
 .pp-welcome details{border-top:1px solid #dce5e2}
-body .page .header.has-hero{padding:42px 18px 16px;margin-bottom:12px;background-position:center 36%}
+body .page .header.has-hero{--pp-hero-gutter:18px;padding:20px var(--pp-hero-gutter) 14px;margin-bottom:12px;background-position:center 36%}
+body .page .header.has-hero:has(>a.back-link){padding-top:38px}
+body .page .header.has-hero:has(>#christmas-banner){padding-top:0}
+body .page .header.has-hero:has(>#events-banner){padding-bottom:0}
+body .page .header.has-hero > :is(#christmas-banner,#events-banner){position:relative;inset:auto;width:auto;margin-inline:calc(-1 * var(--pp-hero-gutter));white-space:normal;overflow:visible}
+body .page .header.has-hero>#christmas-banner{margin-bottom:10px}
+body .page .header.has-hero>#events-banner{margin-top:10px}
 body .header.has-hero h1{font-size:clamp(1.5rem,3.8vw,2.1rem);text-transform:none;letter-spacing:0;line-height:1.18;margin:5px auto 10px}
 .header.has-hero .hero-text{display:none}
 body .header.has-hero .meta{margin:0 auto 10px}
@@ -38,7 +44,7 @@ html body #ocr-panel{background:white;color:#252d30;line-height:1.65}
  body .hero-slide{padding:10px 46px 45px}
  body .hero-slide-title{font-size:1rem}
  body .hero-nav.hero-rotation{bottom:4px;right:10px}
- body .page .header.has-hero{padding:44px 10px 14px}
+ body .page .header.has-hero{--pp-hero-gutter:10px}
  body .header.has-hero .download-link-top{font-size:.94rem;padding:8px 10px}
  .pp-picker{gap:6px}
 }
