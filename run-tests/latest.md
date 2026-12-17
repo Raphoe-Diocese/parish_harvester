@@ -1,18 +1,16 @@
-# Run tests — run 50174880827
+# Run tests — run 50174898275
 
-- Title: Merge pull request #788 from Raphoe-Diocese/codex/events-proof-layout…
-- Event: push · branch main · commit 0b0a44b2
-- Started: 2026-12-17T22:38:24Z · updated: 2026-12-17T22:38:33Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50174880827
+- Title: Deploy approved What's On fixes (#788)
+- Event: push · branch main · commit 5630a108
+- Started: 2026-12-17T22:38:30Z · updated: 2026-12-17T22:42:23Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50174898275
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50174880827) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50174898275) for details.
