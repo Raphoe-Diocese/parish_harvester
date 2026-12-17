@@ -1,10 +1,10 @@
-# Run tests — run 49904242668
+# Run tests — run 49990323117
 
-- Title: Improve parish PDF navigation, simplify reading and withhold two inco…
-- Event: push · branch main · commit 03e76fcf
-- Started: 2026-12-16T21:03:19Z · updated: 2026-12-16T21:08:19Z
+- Title: Keep three Carrick citations in one event and record the reader rollout
+- Event: pull_request · branch codex/raphoe-notices-171226 · commit c7af1dc7
+- Started: 2026-12-17T06:14:58Z · updated: 2026-12-17T06:20:08Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49904242668
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49990323117
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49904242668) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49990323117) for details.
