@@ -129,8 +129,13 @@ def late_pickups() -> tuple[str, list[dict]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", default="")
+    parser.add_argument("--check-window", action="store_true")
     args = parser.parse_args()
     target, rows = late_pickups()
+    if args.check_window:
+        from harvester.pickup_checks import in_window
+        if not in_window(date.fromisoformat(target)):
+            rows = []
     dioceses = sorted({r["harvest_choice"] for r in rows})
     if args.report:
         Path(args.report).write_text(

@@ -52,6 +52,10 @@ on:
         required: false
         default: ''
         type: string
+      guarded_pickup:
+        description: 'Sunday to Wednesday only. Require new, verified pages without losing the existing book.'
+        type: boolean
+        default: false
       run_tests:
         description: 'Run tests before harvesting (set false for emergency/manual runs)'
         required: false
@@ -213,6 +217,7 @@ jobs:
         env:
           DIOCESE: ${{ github.event.inputs.diocese || 'all' }}
           TARGET_PARISH: ${{ github.event.inputs.target_parish || '' }}
+          PP_GUARDED_PICKUP: ${{ github.event.inputs.guarded_pickup == 'true' && '1' || '0' }}
           HARVEST_MEGA_PDF: "1"
           HARVEST_EMAIL_TO: ${{ secrets.HARVEST_EMAIL_TO }}
           HARVEST_EMAIL_FROM: ${{ secrets.HARVEST_EMAIL_FROM }}

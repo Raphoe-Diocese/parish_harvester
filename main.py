@@ -395,6 +395,11 @@ def main() -> int:
 
     matrix_slice = os.environ.get("HARVEST_MATRIX_SLICE") == "1"
 
+    late = os.getenv("PP_GUARDED_PICKUP") == "1"
+    if late and (target_parish_key or matrix_slice or args.diocese == "all" or len(diocese_results) != 1
+                 or os.getenv("HARVEST_MEGA_PDF") != "1"):
+        raise ValueError("A guarded pickup needs one whole diocese with PDF generation enabled")
+
     # Generate combined report (across all dioceses)
     print("\n── Report ──────────────────────────────────────────────────")
     # Use first diocese for contacts lookup when running a single diocese
@@ -464,6 +469,14 @@ def main() -> int:
         # A full rewrite here wiped Raphoe/Derry/etc to "0 of N found" after the
         # Cork-only harvest (Frank 24/09/2026).
         kept = keep_this_weeks_downloads(all_results, REPORT_JSON, target, CURRENT_DIR)
+        # keep_this_weeks_downloads replaces list elements, so refresh the
+        # per-diocese stitch inputs too. Rejected rows must not enter the book.
+        from harvester.pickup_checks import screen
+        screen(all_results, target, PARISHES_DIR / "parish_status.json", late=late)
+        offset = 0
+        for name, batch in diocese_results.items():
+            diocese_results[name] = all_results[offset:offset + len(batch)]
+            offset += len(batch)
         if kept:
             print(f"  📌 Kept this week's file found by an earlier run: {', '.join(kept)}")
         update_consecutive_failures(all_results)
@@ -533,6 +546,8 @@ def main() -> int:
                             f"({result.key})"
                         )
         except Exception as exc:
+            if late:
+                raise
             print(f"  ⚠️  Late stale reclassify failed (non-fatal): {exc}")
 
     if not target_parish_key:
@@ -584,6 +599,15 @@ def main() -> int:
                 f"{future_rejected} future week, {admin_rejected} admin, "
                 f"{duplicate_rejected} duplicate page)"
             )
+
+    if late:
+        approved = {r["parish"] for r in report_payload["downloaded"]}
+        previous = json.loads((PARISHES_DIR / "parish_status.json").read_text())["parishes"]
+        for r in all_results:
+            if previous.get(r.key, {}).get("outcome") == "ok" and r.key not in approved:
+                raise ValueError(f"{r.key}: pickup would lose a current download")
+            if r.status == "ok" and r.key not in approved:
+                raise ValueError(f"{r.key}: unapproved file in stitch inputs")
 
     print("\n── Parish status ───────────────────────────────────────────")
     skip_status = os.environ.get("HARVEST_SKIP_STATUS", "0").strip().lower() in {
@@ -660,6 +684,9 @@ def main() -> int:
             short = d_name.removesuffix("_diocese")
             diocese_pdf = mega_pdf_dir / f"{short}_mega_bulletin.pdf"
             d_contacts = PARISHES_DIR / f"{d_name}_contacts.json"
+            if late:
+                diocese_pdf.unlink(missing_ok=True)
+                diocese_pdf.with_suffix(".pages.json").unlink(missing_ok=True)
             try:
                 stitch_mega_pdf(
                     d_results,
@@ -670,6 +697,10 @@ def main() -> int:
                     mega_excludes_path=PARISHES_DIR / "mega_excludes.json",
                     output_path=diocese_pdf,
                 )
+                if late:
+                    from harvester.pickup_checks import verify_book
+                    index = diocese_pdf.with_suffix(".pages.json")
+                    verify_book(Path("docs/mega_pdf") / index.name, index, target, approved)
                 print(f"  📖 {short} mega PDF : {diocese_pdf}")
                 if harvest_mega:
                     # Matrix diocese jobs upload these files as stitch inputs.
@@ -698,6 +729,8 @@ def main() -> int:
                         if deleted:
                             print(f"  🗑️  Deleted {deleted} single PDF file(s) for {short}")
             except Exception as exc:
+                if late:
+                    raise
                 print(f"  ⚠️  {short} mega PDF failed (non-fatal): {exc}")
 
     print("\n── Manifest ────────────────────────────────────────────────")
@@ -711,6 +744,8 @@ def main() -> int:
         print("  📄 Wrote       : docs/manifest.json")
         print("  🌐 Wrote       : docs/dioceses/*/index.html and docs/index.html")
     except Exception as exc:
+        if late:
+            raise
         print(f"  ⚠️  Manifest generation failed (non-fatal): {exc}")
 
     # Print harvest log summary
@@ -718,7 +753,8 @@ def main() -> int:
 
     # Send email notification
     print("\n── Notification ────────────────────────────────────────────")
-    send_harvest_notification(REPORT_JSON, duration_seconds=time.monotonic() - harvest_start)
+    if not late:
+        send_harvest_notification(REPORT_JSON, duration_seconds=time.monotonic() - harvest_start)
 
     return 0
 

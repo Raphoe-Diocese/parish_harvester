@@ -82,7 +82,8 @@ def normalized_source_url(url: str) -> str:
         return ""
     parsed = urlparse(url)
     query = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k != "bulletin_date"]
-    return urlunparse(parsed._replace(query=urlencode(query), fragment="")).lower()
+    # Host names ignore case. File paths and Drive IDs can be case-sensitive.
+    return urlunparse(parsed._replace(netloc=parsed.netloc.lower(), query=urlencode(query), fragment=""))
 
 
 def _name_in_text(display_name: str, text: str) -> bool:
