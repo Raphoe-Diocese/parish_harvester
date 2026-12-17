@@ -8,6 +8,12 @@ This is the single list. Do not create a second competing plan. Do not mark an i
 
 Date format for new rows: `YYYY-MM-DD`. User-facing dates on the site stay **DD/MM/YYYY**.
 
+## Parish dropdowns · 17/12/2026 · Friday handover
+
+Frank authorised this follow-up. Check the staged and live pages on a phone and desktop. The final site_polish pass groups current issues and unavailable parishes in closed native details above the reader. It retains the full directory below, original PDF buttons and parish links. Share sits inside the card. Search appears from six entries. Verify keyboard operation, Irish accents, the no-match button, older issues, and direct links to #pp-no-newsletter. Verify both combined reader shortcuts.
+
+The header finder uses the top and bottom lists from diocese_links after publication holds. Column five of parish-find.json is keyed by full page path. Compare the two Ballycastles separately. Unknown means the build found no matching list entry. Publication status here says nothing about whether the parish itself published. No harvest or email changes. Check all 26 against the prior 477 PDF links, 1,283 directory entries and 484 text sections for this edition. Local executor unavailable during implementation. Do not mark visual or scoreboard checks passed without evidence.
+
 ## Reader changes for review on 18/12/2026 · PR #775
 
 **17/12/2026 handover.** PR #775 merged as 03e76fcf. [Tests](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49903245240) passed (2,206 passed, 7 skipped, 1 expected failure). [Pages](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/49904242730) succeeded on retry after an artefact lookup failure. On 16/12 the published Cork and Ross book fell from 43 to 42 pages with the genuine Carraig issue still on page 17. Edenderry and Glounthaune showed holding pages. Raphoe PDF pages 11 and 25 matched Falcarragh and Milford/Rathmullan respectively. Narraghmore title corrected to 13/12. No changes to email delivery or schedules.

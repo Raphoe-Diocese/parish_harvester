@@ -45,7 +45,12 @@
     '<a role="menuitem" data-how="email" href="mailto:?subject=' + enc(title) + "&body=" + enc(url) + '"><span class="ic" style="background:#5f6b7a">@</span>Email</a>' +
     '<button type="button" role="menuitem" data-how="copy"><span class="ic" style="background:#1a6b6b">⧉</span>Copy link</button>' +
     "</div>";
-  document.body.appendChild(box);
+  var card = document.getElementById("pp-this-week");
+  if (card) {
+    box.style.cssText = "position:relative;left:auto;bottom:auto;z-index:auto;width:fit-content;margin:8px 0 0";
+    card.appendChild(box);
+    box.querySelector("button").style.cssText = "background:#eaf3f2;color:#12545d;box-shadow:none;padding:0 12px;min-height:44px";
+  } else document.body.appendChild(box);
 
   var btn = box.querySelector("button");
   btn.addEventListener("click", function () {
