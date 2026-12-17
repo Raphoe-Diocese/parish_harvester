@@ -72,3 +72,30 @@ def test_committed_diocesan_shells(tmp_path):
         checked.append(src.parent.name)
     if (docs / "dioceses" / "raphoe" / "index.html").exists():
         assert len(checked) >= 26, checked
+
+
+def test_group_search_uses_published_path_and_current_pdf(tmp_path):
+    from scripts import diocese_links as links
+    index = tmp_path / "dioceses" / "example" / "index.html"
+    index.parent.mkdir(parents=True)
+    for (folder, old), key in links.GROUP_PAGES.items():
+        prefix = f"/parishes/{folder}/"
+        group = prefix + old + ".html"
+        parish = prefix + key + ".html"
+        for path in (group, parish):
+            page = tmp_path / path.lstrip("/")
+            page.parent.mkdir(parents=True, exist_ok=True)
+            holding = '<meta name="pp-holding-page">' if path == group else '<h1>Parish</h1>'
+            page.write_text(holding)
+        grid = ('<ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="a">'
+                f'<a class="parish-link" href="../..{group}">Parish</a></li></ul>')
+        assert links.prefer_current_group_page(tmp_path, index, grid, {}, "") == grid
+        rows = [['x', 'y', parish]]
+        site_header.align_group_results(rows, {group: "missing"})
+        assert rows[0][2] == group
+        page.with_suffix(".pdf").touch()
+        changed = links.prefer_current_group_page(tmp_path, index, grid, {}, "")
+        assert f'href="../..{parish}"' in changed
+        rows = [['x', 'y', parish]]
+        site_header.align_group_results(rows, {parish: "current", group: "missing"})
+        assert rows[0][2] == parish

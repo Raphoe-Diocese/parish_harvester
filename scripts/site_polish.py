@@ -264,7 +264,7 @@ def reader_layout(text: str, rel: str) -> str:
         text = compact_directory(text)
     if not (home or viewer or directory or inline or rel.startswith("events/")):
         return text
-    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261217">'
+    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261217b">'
     if home:
         text = re.sub(r'(<div class="intro pp-welcome[^"]*">\s*<h1>).*?</h1>',
                       r'\1Parish newsletters across Ireland</h1>', text, count=1)
