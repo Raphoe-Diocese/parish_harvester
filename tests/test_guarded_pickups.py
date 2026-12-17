@@ -67,3 +67,15 @@ def test_killaraght_date_variants_keep_both_sources():
     a, b = event("a", "20th Dec", 7), event("b", "20 December", 7)
     assert len(_merge_published_notices([a, b])[0]["parishes"]) == 2
     assert len(_merge_published_notices([a, event("c", "20 December", 8)])) == 2
+
+
+def test_recovery_report_keeps_leads_separate():
+    from scripts.weekly_recovery import changes
+    old = dict(target_date="2026-12-06", parishes={"a": dict(outcome="ok")})
+    new = dict(target_date=str(SUNDAY), parishes={"a": dict(outcome="skipped"), "b": dict(outcome="ok")})
+    scan = dict(target_date=str(SUNDAY), rows=[
+        dict(parish=k, verdict="candidate_verified_masthead") for k in ("a", "a", "b")])
+    result = changes(old, new, [["B", "D", "/parishes/d/b.html", "", "missing"]], scan)
+    assert result["lost"] == ["a"] and result["gained"] == ["b"]
+    assert result["review_only"] == {"skipped": ["a"]}
+    assert result["downloaded_but_missing_in_finder"] == ["b"]
