@@ -15,13 +15,20 @@ from pathlib import Path
 _CODE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
 MARKER = "data-goatcounter="
 CODE_FILE = "goatcounter-code.txt"
+_STATS_URL = "/assets/site-stats.js?v=20261217-share-count"
+_STATS_TAG = re.compile(r"""(<script\b[^>]*?\s+src=["'])/assets/site-stats\.js(?:\?[^"']*)?(["'])""", re.I)
+
+
+def _stats_script() -> str:
+    return f'<script src="{_STATS_URL}" defer></script>\n'
+
 
 
 def snippet(code: str) -> str:
     return (
         f'<script data-goatcounter="https://{code}.goatcounter.com/count" '
         'async src="//gc.zgo.at/count.js"></script>\n'
-        '<script src="/assets/site-stats.js" defer></script>\n'
+        + _stats_script()
     )
 
 
@@ -47,11 +54,16 @@ def inject(site: Path, code: str) -> int:
         except (OSError, UnicodeDecodeError):
             continue
         if MARKER in text:
-            continue
+            fresh, found = _STATS_TAG.subn(lambda m: m[1] + _STATS_URL + m[2], text, count=1)
+            if found:
+                if fresh != text:
+                    page.write_text(fresh, encoding="utf-8")
+                    changed += 1
+                continue
         head_end = re.search(r"</head\s*>", text, re.I)
         if not head_end:
             continue
-        text = text[: head_end.start()] + tag + text[head_end.start():]
+        text = text[: head_end.start()] + (_stats_script() if MARKER in text else tag) + text[head_end.start():]
         page.write_text(text, encoding="utf-8")
         changed += 1
     print(f"Visitor counter added to {changed} pages ({code}.goatcounter.com).")

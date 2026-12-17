@@ -33,6 +33,7 @@
   }
 
   var dnt = (navigator.doNotTrack === "1" || window.doNotTrack === "1");
+  window.ppCount = dnt ? function () {} : send;
   if (dnt) return;
 
   var PATH = location.pathname.replace(/\/index\.html$/, "/").slice(0, 80);
@@ -77,7 +78,11 @@
       : /(?:twitter|x)\.com\/(?:intent|share)/i.test(url.href) ? "x"
       : (/^mailto:/i.test(href) && /share/i.test(label + cls)) ? "email"
       : a.getAttribute("data-share") ? slug(a.getAttribute("data-share")) : "";
-    if (share) send("share/" + share, "Share: " + share);
+    // The Share widget owns its own clicks; capture runs before its listener.
+    if (share && !a.closest("#pp-share")) {
+      if (share === "copy") share = "copy-link";
+      send("share/" + share, "Share: " + share);
+    }
     if (/text version/i.test(label) || /#(?:pp-)?text/i.test(a.getAttribute("href") || "")) {
       send("text-version/" + (parishOf(PATH) === "other" ? slug(PATH) : parishOf(PATH)), "Text version: " + PATH);
     }
@@ -110,7 +115,11 @@
   try {
     if (navigator.share && !navigator.share.__pp) {
       var orig = navigator.share.bind(navigator);
-      var wrapped = function (data) { send("share/native", "Share: phone share sheet"); return orig(data); };
+      var wrapped = function (data) {
+        var result = orig(data);
+        result.then(function () { send("share/phone", "Share: phone share sheet"); }, function () {});
+        return result;
+      };
       wrapped.__pp = true;
       navigator.share = wrapped;
     }

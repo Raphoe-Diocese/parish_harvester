@@ -500,6 +500,9 @@ jobs:
       - name: Page fixes (empty PDF buttons, same-tab Back links, headings, titles, redirects)
         run: python3 scripts/site_polish.py _site || echo "::warning::Site polish step failed"
 
+      - name: Add stats to late-generated reading pages
+        run: python3 -c "from pathlib import Path; from scripts.inject_site_stats import inject_remembered; inject_remembered(Path('_site'))"
+
       - name: Add sitemap, robots.txt and search verification
         env:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}

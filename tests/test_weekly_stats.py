@@ -252,3 +252,17 @@ def test_earlier_weeks_are_listed_and_zero_history_is_explained(tmp_path, monkey
     text = out.read_text()
     assert "Pageviews in the weeks before (oldest first): 20/10 0, 27/10 0" in text
     assert "no pageviews in any of the 6 weeks before this one" in text
+
+
+def test_share_totals_include_exact_event_paths_outside_top_list() -> None:
+    def get(url: str, headers: dict) -> object:
+        if "/stats/hits" in url and "include_paths=share/phone" in url:
+            return {"hits": [
+                {"path": "share/phone", "count": 4, "event": True},
+                {"path": "share/native", "count": 2, "event": True},
+                {"path": "share/copy-link", "count": 1, "event": True},
+                {"path": "share/whatsapp", "count": 3, "event": True},
+            ]}
+        return fake_get(url, headers)
+    week = ws.goatcounter_week("parishpress", "t", date(2026, 12, 7), END, get)
+    assert week["shares"] == 10  # WhatsApp in both responses is counted once.

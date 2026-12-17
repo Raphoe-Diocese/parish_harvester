@@ -90,7 +90,10 @@ def _pct(now: int, before: int) -> str:
 DIOCESE_PREFIXES = ("dioceses", "parishes", "christmas", "events")
 ENGAGE = (("engaged-30s", "30 seconds"), ("engaged-2min", "2 minutes"), ("engaged-5min", "5 minutes"))
 SCROLL = (("scroll-50", "50% of page"), ("scroll-90", "90% of page"))
-EVENT_NAMES = [n for n, _ in ENGAGE + SCROLL] + ["find-parish", "outreach-click", "share/native"]
+EVENT_NAMES = [n for n, _ in ENGAGE + SCROLL] + [
+    "find-parish", "outreach-click", "share/native", "share/phone",
+    "share/whatsapp", "share/facebook", "share/email", "share/copy", "share/copy-link", "share/x",
+]
 
 
 def _count(item: object) -> int:
@@ -307,7 +310,7 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
         "pdf_opens": ev_sum("pdf/") + ev_sum("pdf-open/"),
         "pdf_downloads": ev_sum("pdf-download/"),
         "text_versions": ev_sum("text-version/"),
-        "shares": ev_sum("share/"),
+        "shares": sum(count for name, count in fixed.items() if name.startswith("share/")),
         "signups": ev_sum("signup-submit/"),
         "find_parish": fixed.get("find-parish", 0),
         "outreach_clicks": fixed.get("outreach-click", 0),

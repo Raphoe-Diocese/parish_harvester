@@ -313,7 +313,7 @@ def reader_layout(text: str, rel: str) -> str:
 # This final pass runs after the Christmas, events and directory generators.
 _SHARE_SRC = re.compile(r"""(<script\b[^>]*\bsrc\s*=\s*["'])/assets/share\.js(?:\?[^"']*)?(["'])""", re.I)
 _SHARE_SKIP = re.compile(r"""<meta\b[^>]*\bhttp-equiv\s*=\s*["']?refresh\b""", re.I)
-_SHARE_URL = "/assets/share.js?v=20261217-sitewide"
+_SHARE_URL = "/assets/share.js?v=20261217-share-count"
 
 
 def add_public_share(text: str, rel: str) -> str:

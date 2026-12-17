@@ -16,6 +16,7 @@ import "./parish_source_highlight.mjs";
 import "./reader_feedback_honeypot.mjs";
 import "./signup_box.mjs";
 import "./pdf_draw_retry.mjs";
+import "./share_analytics.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
