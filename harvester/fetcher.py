@@ -609,6 +609,24 @@ def _rewrite_gdrive_url(url: str) -> str:
     return normalize_document_url(url)
 
 
+_DRIVE_ATTACHMENT_PATHS = {
+    "drive.usercontent.google.com": "/download",
+    "drive.google.com": "/uc",
+}
+
+
+def _is_drive_attachment(url: str) -> bool:
+    """An actual download endpoint, not a Drive folder or a string in a URL."""
+    try:
+        parts = urlparse(url)
+        path = _DRIVE_ATTACHMENT_PATHS.get(parts.hostname or "")
+    except ValueError:
+        return False
+    return (parts.scheme in {"http", "https"} and path is not None
+            and parts.path.rstrip("/") == path
+            and bool(parse_qs(parts.query).get("id")))
+
+
 def _is_pdf_content(data: bytes) -> bool:
     """Return True if *data* starts with the PDF magic bytes ``%PDF``."""
     return data[:4] == b"%PDF"
@@ -2333,6 +2351,13 @@ async def _recover_stale_bulletin(
         for scrape_url, is_generic in _scrape_seed_urls(
             entry, result.url, with_generic_flag=True
         ):
+            # A binary reply belongs to the download path, never browser
+            # navigation. Keep trying known parish pages/Drive folders.
+            if _is_drive_attachment(scrape_url):
+                continue
+            if (is_generic and _is_drive_attachment(result.url) and
+                    urlparse(scrape_url).hostname in _DRIVE_ATTACHMENT_PATHS):
+                continue
             if dest.exists():
                 dest.unlink(missing_ok=True)
             if entry.content_type == "html_link":
