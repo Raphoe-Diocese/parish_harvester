@@ -1,18 +1,16 @@
-# Run tests — run 50157789050
+# Run tests — run 50158413855
 
-- Title: Merge pull request #785 from Raphoe-Diocese/codex/rivermount-printed-…
-- Event: push · branch main · commit 895082bd
-- Started: 2026-12-17T21:07:05Z · updated: 2026-12-17T21:10:35Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50157789050
+- Title: Merge pull request #782 from Raphoe-Diocese/codex/source-first-listin…
+- Event: push · branch main · commit 4053e0fd
+- Started: 2026-12-17T21:10:18Z · updated: 2026-12-17T21:15:31Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50158413855
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50157789050) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50158413855) for details.
