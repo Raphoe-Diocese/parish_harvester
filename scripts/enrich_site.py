@@ -2033,6 +2033,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             ocr_href, cite = _citation_source(ocr_page, page_html)
             for day, lines in times.items():
                 time_urls[day] = [cite(line, day) for line in lines]
+        pdf_reviewed_times = False
         reviewed_pdf = site / "parishes" / folder / f"{key}.pdf"
         if cur and cur.get("reviewed_mass_schedule_only") and reviewed_pdf.is_file():
             # A PDF-reviewed same-edition Mass schedule replaces the automatic
@@ -2040,6 +2041,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             parts = curated_entry_parts(cur, cite, folder, key)
             if any(parts["times"].values()):
                 times, time_urls, sources = parts["times"], parts["time_urls"], parts["time_sources"]
+                pdf_reviewed_times = True
         if not items and not (times["eve"] or times["day"]):
             continue
         by_diocese.setdefault(diocese, []).append({
@@ -2052,6 +2054,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             "items": items,
             "times": times,
             "time_sources": sources,
+            "pdf_reviewed_times": pdf_reviewed_times,
             "item_urls": [cite(text) for _, text in items] if cite else [],
             "time_urls": time_urls,
         })

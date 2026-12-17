@@ -69,7 +69,22 @@ def audit_christmas(entries: dict, today: date) -> tuple[list[dict], dict]:
         slug = entries["slug_for"][diocese]
         for e in plist:
             for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
-                for line, src in zip(e["times"][day], e["time_sources"][day], strict=True):
+                for i, (line, src) in enumerate(zip(e["times"][day], e["time_sources"][day], strict=True)):
+                    if e.get("pdf_reviewed_times"):
+                        # Reviewed PDF entries have normalized display times;
+                        # compare clocks rather than punctuation in the source.
+                        shown, original = [set(es._duplicate_event_clocks(t)) for t in (line, src)]
+                        links = e["time_urls"].get(day, ())
+                        link = links[i] if i < len(links) else ""
+                        flags = []
+                        if not shown or not shown <= original:
+                            flags.append("reviewed Mass time is not in the original PDF excerpt")
+                        expected = f"/parishes/{e['folder']}/{e['key']}.pdf#page="
+                        if not re.fullmatch(re.escape(expected) + r"[1-9]\d*", link):
+                            flags.append("reviewed Mass is missing its exact original PDF page link")
+                        rows.setdefault(slug, []).append({"parish": e["name"], "key": e["key"], "date_uk": e["date_uk"],
+                                                          "day": label, "line": line, "source": src, "flags": flags})
+                        continue
                     if e.get("curated"):  # validated by check_christmas_curated.py instead
                         rows.setdefault(slug, []).append({"parish": e["name"], "key": e["key"], "date_uk": e["date_uk"],
                                                           "day": label, "line": line, "source": src, "flags": []})
