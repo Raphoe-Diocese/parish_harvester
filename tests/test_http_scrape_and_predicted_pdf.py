@@ -1281,9 +1281,11 @@ class KilmoreAndKillyleaghRecipeTests(unittest.TestCase):
                 encoding="utf-8"
             )
         )
-        self.assertEqual(data["site_type"], "http_scrape_newest_pdf")
+        self.assertEqual(data["site_type"], "verified_listing_pdf")
+        self.assertTrue(data["parish_scoped_only"])
+        self.assertTrue(data["disable_stale_rescrape_fallback"])
         self.assertIn("8745725", data.get("href_patterns") or [])
-        self.assertGreaterEqual(int(data["max_bulletin_pages"]), 8)
+        self.assertEqual(int(data["max_bulletin_pages"]), 10)
         steps = data.get("steps") or []
         self.assertFalse(
             any(

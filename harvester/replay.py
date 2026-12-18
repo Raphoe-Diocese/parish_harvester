@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FuturesTimeout
 import fnmatch
 import io
+import os
 import json
 import html as html_lib
 import re
@@ -3571,6 +3572,188 @@ async def _try_http_scrape_newest_pdf(
     return report_url, "pdf"
 
 
+def _listed_issue_image_label_date(label: str, target: date) -> date | None:
+    """The actual newsletter link can name the issue when the image does not."""
+    if not re.search(r"\b(?:newsletter|bulletin|nuachtlitir)\b", label, re.I):
+        return None
+    label = re.sub(r"\bdecemeber\b", "December", label, flags=re.I)
+    return _http_scrape_item_date(label, target)
+
+
+_BULLETIN_TEXT_SIGNALS = (
+    r"\bmass\s+times\b|\bweekday\s+mass\b",
+    r"\banniversar(?:y|ies)\b|\bmass\s+intentions\b",
+    r"\bconfessions?\b|\beucharistic\s+adoration\b",
+    r"\bparish\s+(?:office|notices|collection)\b|\boffertory\b|\badvent\s+collection\b",
+)
+
+
+def _looks_like_weekly_bulletin_text(text: str) -> bool:
+    lines = [line.strip().lower() for line in text.splitlines() if line.strip()]
+    title = " ".join(lines[:10])
+    if re.search(r"\b(?:(?:media\s+)?permission|consent|registration|application)\s+form\b", title):
+        return False
+    body = " ".join(lines)
+    return len(body.split()) >= 55 and sum(bool(re.search(pat, body)) for pat in _BULLETIN_TEXT_SIGNALS) >= 2
+
+
+def _listed_pdf_has_bulletin_evidence(body: bytes, target: date, parish_name: str) -> bool:
+    if not _has_nearby_pdf_issue_proof(body, target, parish_name):
+        return False
+    from .bulletin_freshness import _pdf_page_texts
+    try:
+        pages = _pdf_page_texts(PdfReader(io.BytesIO(body)), 1, body)
+    except Exception:
+        return False
+    return bool(pages and _looks_like_weekly_bulletin_text(pages[0]))
+
+
+def _issue_image_has_bulletin_evidence(body: bytes, target: date, parish_name: str, deadline: float) -> bool:
+    """A publisher label alone cannot turn a footer image into a newsletter."""
+    from calendar import month_name, month_abbr
+    from difflib import SequenceMatcher
+    from PIL import Image, ImageOps
+
+    if time.monotonic() >= deadline or not looks_like_image_bytes(body) or len(body) > 8 * 1024 * 1024:
+        return False
+
+    def ocr(image, mode: int) -> str:
+        data = io.BytesIO()
+        image.save(data, format="PNG")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise subprocess.TimeoutExpired("tesseract", 0)
+        return subprocess.run(
+            ["tesseract", "stdin", "stdout", "-l", "eng", "--psm", str(mode)],
+            input=data.getvalue(), capture_output=True, check=True,
+            timeout=min(9, remaining),
+            env={**os.environ, "OMP_THREAD_LIMIT": "1"},
+        ).stdout.decode("utf-8", "replace")
+
+    try:
+        with Image.open(io.BytesIO(body)) as decoded:
+            w, h = decoded.size
+            if min(w, h) < 400 or w * h > 10_000_000 or not 1.15 <= h / w <= 2.0:
+                return False
+            scan = ImageOps.grayscale(decoded)
+        # Keep the upper masthead band independent of the dates in the notices.
+        # Also try a tighter band: some volunteer PDFs overlap the title with
+        # nearby column headers, as the real Edenderry scan does.
+        bands = ((.0, .0, 1., .16), (.151, .031, .923, .082))
+        name_words = [w for w in re.findall(r"[a-z]+", parish_name.lower()) if len(w) >= 6]
+        if not name_words:
+            return False
+        month = rf"(?:{month_name[target.month]}|{month_abbr[target.month]})\b"
+        weekend = (target - timedelta(days=1)).day
+        date_pattern = re.compile(
+            rf"(?<!\d)(?:(?:{weekend})\s*[/&–-]\s*)?{target.day}(?:st|nd|rd|th)?"
+            rf"[\s.'\"]+{month}(?:\s+(20\d{{2}}))?", re.I,
+        )
+        verified_heading = False
+        verified_date = False
+        for coords in bands:
+            crop = scan.crop(tuple(round(v * d) for v, d in zip(coords, (w, h, w, h))))
+            if crop.width < 1400:
+                scale = 3 if coords[0] else 2
+                crop = crop.resize((crop.width * scale, crop.height * scale))
+            printed = ocr(crop, 7 if coords[0] else 11)
+            date_match = date_pattern.search(printed)
+            if not date_match or (date_match[1] and int(date_match[1]) != target.year):
+                continue
+            verified_date = True
+            words = re.findall(r"[a-z]{6,}", printed.lower())
+            if any(
+                word[:4] == name[:4]
+                and SequenceMatcher(None, word[:len(name)], name).ratio() >= .80
+                for word in words for name in name_words
+            ):
+                verified_heading = True
+                break
+        if not verified_date:
+            return False
+        scan.thumbnail((1700, 2100))
+        text = ocr(scan, 3).lower()
+        # A dense overprinted masthead may break the parish name into OCR
+        # fragments; accept the exact distinctive name printed elsewhere on
+        # the same image only alongside the independently read headline date.
+        if not verified_heading and not any(
+            re.search(rf"\b{re.escape(name)}(?:parish|newsletter)?\b", text) for name in name_words
+        ):
+            return False
+    except (OSError, ValueError, subprocess.SubprocessError, Image.DecompressionBombError):
+        return False
+    return _looks_like_weekly_bulletin_text(text)
+
+
+_VERIFIED_LISTING_PROFILES = {
+    "edenderry": "https://www.edenderryparish.ie/newsletter/",
+    "kilmoreandkillyleagh": "https://www.kilmoreandkillyleagh.com/latest-notices--downloads.html",
+}
+
+
+async def _try_verified_listing_document(profile: str, dest: Path, target: date):
+    from .publisher_scoped_bulletin import fetch_document
+    from urllib.parse import urlsplit
+    start = _VERIFIED_LISTING_PROFILES[profile]
+    deadline = time.monotonic() + 40
+    listing = await asyncio.to_thread(fetch_document, profile, start, listing=True, deadline=deadline)
+    if not listing:
+        return None
+    image = profile == "edenderry"
+    exts = [".jpg", ".jpeg", ".png"] if image else [".pdf"]
+    candidates = []
+    for url, label in _extract_matching_href_texts(listing.decode("utf-8", "replace"), start, exts):
+        try:
+            p = urlsplit(url)
+        except ValueError:
+            continue
+        leaf = unquote(p.path.rsplit("/", 1)[-1])
+        if (p.scheme != "https" or p.netloc != urlsplit(start).netloc or p.query or p.fragment
+                or re.search(r"(?i)(?:permission|consent|registration)[\s_-]+form|(?:^|[-_])logo(?:[-_.]|$)", leaf)):
+            continue
+        if image:
+            if not re.fullmatch(rf"/wp-content/uploads/{target.year}/{target.month:02}/[A-Za-z0-9._-]+\.(?:jpe?g|png)", p.path, re.I):
+                continue
+            if _listed_issue_image_label_date(label, target) != target:
+                continue
+        else:
+            if not re.fullmatch(r"/uploads/8/7/4/5/8745725/[A-Za-z0-9._-]+\.pdf", p.path, re.I):
+                continue
+            if _http_scrape_item_date(leaf, target) != target:
+                continue
+        if url not in candidates:
+            candidates.append(url)
+    for url in candidates[:3]:
+        if time.monotonic() >= deadline:
+            break
+        body = await asyncio.to_thread(fetch_document, profile, url, listing=False, deadline=deadline)
+        if not body:
+            continue
+        if image:
+            if not await asyncio.to_thread(_issue_image_has_bulletin_evidence, body, target, "Edenderry", deadline):
+                continue
+            if time.monotonic() >= deadline:
+                break
+            await _images_bytes_to_pdf(dest, [body])
+            return dest, "image_to_pdf", url_with_stated_issue_date(url, target)
+        if (await asyncio.to_thread(_verified_kilmore_pdf, body, target)
+                and time.monotonic() < deadline):
+            dest.write_bytes(body)
+            return dest, "pdf", url
+    return None
+
+
+def _verified_kilmore_pdf(body: bytes, target: date) -> bool:
+    if not body.startswith(b"%PDF-"):
+        return False
+    try:
+        if not 1 <= len(PdfReader(io.BytesIO(body)).pages) <= 10:
+            return False
+    except Exception:
+        return False
+    return _listed_pdf_has_bulletin_evidence(body, target, "Kilmore and Killyleagh")
+
+
 async def _try_archive_pdf_with_printed_date(
     listing_url: str,
     dest: Path,
@@ -6537,6 +6720,15 @@ async def replay_recipe(
         raise RecipeReplayError(
             f"No link wrapped in an element titled {recipe.get('wrapper_title_patterns')} on {start_url}"
         )
+
+    if site_type in {"verified_listing_image", "verified_listing_pdf"}:
+        profile = {"verified_listing_image": "edenderry",
+                   "verified_listing_pdf": "kilmoreandkillyleagh"}[site_type]
+        if (recipe.get("parish_key") == profile
+                and start_url == _VERIFIED_LISTING_PROFILES[profile] and target_date is not None):
+            if answer := await _try_verified_listing_document(profile, dest, target_date):
+                return answer
+        raise UnverifiedParishMediaError("No current bulletin from the verified parish publisher")
 
     if site_type == "publisher_scoped_bulletin":
         from .publisher_scoped_bulletin import PROFILES, candidate_url, fetch_document, proved_bulletin

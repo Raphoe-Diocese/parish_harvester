@@ -2072,6 +2072,8 @@ def _is_placeholder_recipe(recipe_meta: dict | None) -> bool:
         "wp_json_newest_post_images",
         "http_scrape_newest_images",
         "archive_pdf_with_printed_date",
+        "verified_listing_image",
+        "verified_listing_pdf",
         "http_wrapper_title_pdf",
     }:
         return False
