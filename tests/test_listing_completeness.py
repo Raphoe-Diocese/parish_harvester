@@ -203,7 +203,39 @@ def test_inventory_counts_absent_and_weak_sources_as_unverified(tmp_path, monkey
                              "by_parish": {"good": "text_screened", "weak": "weak_text",
                                            "stale": "issue_or_status_mismatch", "absent": "no_mapped_source"}}
     assert r["media_readiness"] == "blocked"  # expected output files are absent
-    assert audit.summarize([r], ["unassigned"])["expected_parishes"] == 5
+    summary = audit.summarize([r], ["unassigned"])
+    assert summary["expected_parishes"] == 5
+    assert sum(summary["parishes_by_state"].values()) == 5
+    assert summary["parishes_by_state"] == {"issue_or_status_mismatch": 1, "no_mapped_source": 1,
+                                            "text_screened": 1, "unmapped_inventory": 1, "weak_text": 1}
+    assert summary["parishes_person_verified"] == 0
+
+
+def test_unreadable_stale_missing_and_not_ok_are_each_their_own_non_pass_state(tmp_path, monkeypatch):
+    inventory = {"a": {"last_pdf_week": ISSUE.isoformat(), "outcome": "ok"},
+                 "b": {"last_pdf_week": ISSUE.isoformat(), "outcome": "failed"}}
+
+    def states(folder):
+        r = audit.check_diocese(tmp_path, folder, NOW, "pdftotext", inventory=inventory)
+        return r["coverage"]["by_parish"], r
+
+    assert states("derry")[0] == {"a": "input_missing", "b": "no_mapped_source_not_ok"}
+    mega = tmp_path / "mega_pdf"
+    mega.mkdir()
+    pdf = mega / "derry_mega_bulletin.pdf"
+    pdf.write_bytes(b"%PDF-")
+    index = mega / "derry_mega_bulletin.pages.json"
+    index.write_text(json.dumps({"date": "2026-01-01", "pdf": pdf.name, "parishes": {}}))
+    assert states("derry")[0]["a"] == "stale_or_future_issue"
+    index.write_text(json.dumps({"date": ISSUE.isoformat(), "pdf": pdf.name, "parishes": {}}))
+    monkeypatch.setattr(subprocess, "run", lambda *a, **kw: (_ for _ in ()).throw(OSError("bad pdf")))
+    by_parish, r = states("derry")
+    assert by_parish["a"] == "unreadable" and r["coverage"]["text_screened"] == 0
+    index.write_text(json.dumps({"date": ISSUE.isoformat(), "pdf": pdf.name,
+                                 "parishes": {"a": {"start_page": 0, "end_page": 0}}}))
+    monkeypatch.setattr(subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess(a, 0, stdout=b"x\f"))
+    assert states("derry")[0]["a"] == "invalid_page_map"
+    # image-only pages give weak_text (see the test above); every state differs and none is a pass
 
 
 def test_reviewed_event_checks_all_outputs_and_never_uses_wrong_parish_source(tmp_path):

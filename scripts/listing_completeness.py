@@ -563,7 +563,14 @@ def check_reviewed_events(folder, today, window, modes, inventory, reviewed, *, 
 
 
 def summarize(results, unmapped):
+    # One count per state; these always add up to expected_parishes. No state here is a
+    # pass: text_screened only means the text was read, and only a person can verify.
+    by_state = Counter(state for r in results for state in r["coverage"]["by_parish"].values())
+    if unmapped:
+        by_state["unmapped_inventory"] = len(unmapped)
     return {
+        "parishes_by_state": dict(sorted(by_state.items())),
+        "parishes_person_verified": 0,
         "expected_parishes": sum(r["coverage"]["expected"] for r in results) + len(unmapped),
         "parishes_text_screened": sum(r["coverage"]["text_screened"] for r in results),
         "parishes_source_unverified": sum(r["coverage"]["source_unverified"] for r in results) + len(unmapped),
@@ -616,7 +623,13 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
                           "by_parish": coverage}
     stem = site / "mega_pdf" / f"{folder}_mega_bulletin"
     pdf, mapped = stem.with_suffix(".pdf"), stem.with_suffix(".pages.json")
+    def mark_ok_parishes(state):
+        for key, row in inventory.items():
+            if row.get("outcome") == "ok":
+                coverage[key] = state
+
     if not (pdf.is_file() and mapped.is_file()):
+        mark_ok_parishes("input_missing")
         return result
     try:
         index = json.loads(mapped.read_text(encoding="utf-8"))
@@ -627,11 +640,13 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
         result["mapped_bulletins"] = len(index["parishes"])
         if not 0 <= (today - issue).days <= 13:
             result["source_state"] = "stale_or_future_issue"
+            mark_ok_parishes("stale_or_future_issue")
             return result
         data = subprocess.run([pdftotext, "-layout", "-enc", "UTF-8", str(pdf), "-"], check=True,
                               capture_output=True, timeout=60).stdout.decode("utf-8")
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         result["source_state"] = f"unreadable:{type(exc).__name__}"
+        mark_ok_parishes("unreadable")
         return result
     result["source_state"] = "scanned"
     pages = data.split("\f")
@@ -644,6 +659,8 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
         start, end = (entry.get("start_page"), entry.get("end_page")) if isinstance(entry, dict) else (None, None)
         if not SAFE_KEY.fullmatch(key) or type(start) is not int or type(end) is not int or not 1 <= start <= end <= len(pages):
             result["source_gaps"].append({"parish": key, "reason": "invalid_page_map"})
+            if key in coverage:
+                coverage[key] = "invalid_page_map"
             continue
         if key in coverage:
             # A mapping is not proof of date: do not count a mismatched issue or non-OK register entry.
@@ -708,6 +725,8 @@ def main():
           f"{coverage['parishes_source_unverified']} source-unverified. "
           f"{coverage['reviewed_event_differences']} reviewed event differences. "
           f"Media readiness: {coverage['media_readiness']}.")
+    print("Parishes by state (none is a pass; only a person can verify): "
+          + ", ".join(f"{k} {v}" for k, v in coverage["parishes_by_state"].items()) + ".")
     print(f"Listing coverage: {sum(r['source_state'] == 'scanned' for r in results)}/{len(results)} diocesan PDF maps processed; "
           f"{sum(len(r['source_gaps']) for r in results)} source pages/entries need separate review; "
           f"{sum(len(r['review']) for r in results)} PDF candidate differences; "
