@@ -2,7 +2,7 @@
 
 One page only. Edit it in place at the end of every run and never append a log. History is in `notes/archive/`.
 
-**Listings checkpoint:** 18/12/2026 · [#796 is live](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50321379758). The next source-checked batch is staged only: 18 missing Masses and the Enniscorthy duplicate. The nationwide audit and media hold remain open. Other work below is the 15/12 handover.
+**Listings checkpoint:** 18/12/2026 · Live: [#796](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50321379758) restored 19 Masses and the Dromore blood clinic; [#797](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50341666348) restored 18 Masses and consolidated the shared Enniscorthy timetable; [#800](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50348627316) restored eight Dublin Masses and corrected event/confession listings; [#801](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50352005874) matched parish and diocese desktop hero height to the homepage; [#810](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50362432774) restored seven Youghal Masses and one carol. Youghal originals, reader, draft and copied text verified; only five of 106 listing routes changed. No manual harvest. Details in [review findings](docs/REVIEW_FINDINGS.md).
 
 ## Rules in force (Frank, 14/12/2026)
 
@@ -27,7 +27,7 @@ Merged, live at Sunday's harvest: #762 Ossory recipes (Ballyhale, Thomastown, Mo
 
 ## Open work, in order
 
-**18/12/2026, listing completeness:** #789 and #790 are live and checked; #791 and #792 are separate staged corrections, not production coverage. The next code batch checks the full registered parish inventory rather than starting with the site list, detects known source-to-output differences in reader/draft/copied text, and keeps unreadable or missing inputs unverified. It also recovers a split event start and venue from OCR and a dropped AM/PM marker only from a digest-matching original PDF with one exact printed schedule. Proven on the Killimer and Roscommon originals. Ordinary site builds need not stop on unresolved candidates; media drafts stay on hold. No harvest change.
+**18/12/2026, listing completeness:** The last nationwide run reported 407 of 1,338 parish entries text-screened and 931 source-unverified, not 931 confirmed omissions. Media drafts remain on hold. [#799](https://github.com/Raphoe-Diocese/parish_harvester/pull/799) is on main, with the three parish pickup routes awaiting Sunday’s unattended harvest. The reviewed replacement in [#794](https://github.com/Raphoe-Diocese/parish_harvester/pull/794) rejects the Edenderry logo and Kilmore/Killyleagh form; its full CI and the next genuine dated issues are separate checks. Late pickup remains off.
 
 1. **The one gate before 20/12 14:00** (`api/gate`): three proofs, at harvest and deploy time. Opus review found B1 Donore Avenue held wrongly, B2 a gate error stops the deploy, S1 no circuit breaker, S2 old undated files pass. Step 4 fixes these, then an Opus re-review, a PR and Frank's yes. It supersedes #746.
 2. **Christmas keep is per-parish flags only.** The 15/12 review of #743 found two gaps:
