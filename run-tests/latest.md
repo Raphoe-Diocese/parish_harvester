@@ -1,10 +1,10 @@
-# Run tests — run 50280726766
+# Run tests — run 50285492723
 
-- Title: Prevent two listing omissions and audit against original sources
-- Event: pull_request · branch codex/source-first-listing-coverage · commit 6a0a8434
-- Started: 2026-12-18T10:56:24Z · updated: 2026-12-18T11:01:36Z
+- Title: Restore source-verified Dromore Christmas Masses
+- Event: pull_request · branch codex/christmas-source-audit-18-dec · commit 89136145
+- Started: 2026-12-18T11:26:04Z · updated: 2026-12-18T11:29:50Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50280726766
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50285492723
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50280726766) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50285492723) for details.
