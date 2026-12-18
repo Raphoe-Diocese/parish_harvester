@@ -1,16 +1,18 @@
-# Run tests — run 50285492723
+# Run tests — run 50285406332
 
-- Title: Restore source-verified Dromore Christmas Masses
-- Event: pull_request · branch codex/christmas-source-audit-18-dec · commit 89136145
-- Started: 2026-12-18T11:26:04Z · updated: 2026-12-18T11:29:50Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50285492723
+- Title: Merge pull request #793 from Raphoe-Diocese/codex/source-first-listin…
+- Event: push · branch main · commit 0de4ab54
+- Started: 2026-12-18T11:25:32Z · updated: 2026-12-18T11:30:34Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50285406332
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50285492723) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50285406332) for details.
