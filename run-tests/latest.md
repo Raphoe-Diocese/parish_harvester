@@ -1,17 +1,16 @@
-# Run tests — run 50197647861
+# Run tests — run 50197665981
 
-- Title: Merge pull request #790 from Raphoe-Diocese/codex/verified-christmas-…
-- Event: push · branch main · commit 1127728c
-- Started: 2026-12-18T01:02:05Z · updated: 2026-12-18T01:02:14Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50197647861
+- Title: Deploy approved Christmas and carol fixes (#790)
+- Event: push · branch main · commit d435d639
+- Started: 2026-12-18T01:02:12Z · updated: 2026-12-18T01:07:13Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50197665981
 
 ## Jobs
 
-- test: cancelled
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50197647861) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50197665981) for details.
