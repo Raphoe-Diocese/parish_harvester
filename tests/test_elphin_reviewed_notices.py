@@ -3,11 +3,17 @@ import json
 import re
 from datetime import date
 from html import unescape
+from pathlib import Path
 
 from scripts import enrich_site as es
 
 
-def test_maugherow_concert_is_separate_from_bereavement_notice(tmp_path):
+def test_maugherow_concert_is_separate_from_bereavement_notice(tmp_path, monkeypatch):
+    # This regression replays the 6 December issue as it was served. The
+    # production review moves to the newest issue; keep the exact historical
+    # entry and its digest as a fixture rather than weakening its assertions.
+    fixture = Path(__file__).with_name("fixtures") / "ahamlish_2026_12_06_reviewed.json"
+    monkeypatch.setattr(es, "REVIEWED_EVENTS_PATH", fixture)
     parish = tmp_path / "parishes" / "elphin"
     parish.mkdir(parents=True)
     ocr = (
