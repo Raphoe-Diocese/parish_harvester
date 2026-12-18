@@ -1,16 +1,17 @@
-# Run tests — run 50193833117
+# Run tests — run 50197647861
 
-- Title: Restore source-checked listings and consolidate the Derry shared schedule
-- Event: pull_request · branch codex/verified-christmas-coverage-batch · commit f7d9f0f9
-- Started: 2026-12-18T00:36:20Z · updated: 2026-12-18T00:41:19Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50193833117
+- Title: Merge pull request #790 from Raphoe-Diocese/codex/verified-christmas-…
+- Event: push · branch main · commit 1127728c
+- Started: 2026-12-18T01:02:05Z · updated: 2026-12-18T01:02:14Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50197647861
 
 ## Jobs
 
-- test: success
+- test: cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (1)
 
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50193833117) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50197647861) for details.
