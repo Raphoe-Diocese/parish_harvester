@@ -1,18 +1,16 @@
-# Run tests — run 50393534409
+# Run tests — run 50394144087
 
 - Title: Count text pages that carry a large picture separately from text-screened (#807)
-- Event: pull_request · branch claude/text-with-image-807 · commit 4708e61a
-- Started: 2026-12-18T21:37:16Z · updated: 2026-12-18T21:41:20Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50393534409
+- Event: pull_request · branch claude/text-with-image-807 · commit 66cec032
+- Started: 2026-12-18T21:41:04Z · updated: 2026-12-18T21:45:58Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50394144087
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50393534409) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50394144087) for details.
