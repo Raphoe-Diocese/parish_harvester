@@ -1,18 +1,16 @@
-# Run tests — run 50287340438
+# Run tests — run 50287363632
 
-- Title: Merge pull request #792 from Raphoe-Diocese/codex/verified-limerick-w…
-- Event: push · branch main · commit b984eb03
-- Started: 2026-12-18T11:37:42Z · updated: 2026-12-18T11:37:55Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50287340438
+- Title: Deploy approved PR #792 to Parish Press Pages only
+- Event: push · branch main · commit 9dad2f83
+- Started: 2026-12-18T11:37:52Z · updated: 2026-12-18T11:43:24Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50287363632
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50287340438) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50287363632) for details.
