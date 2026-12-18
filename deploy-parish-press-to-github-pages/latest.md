@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 50321379758
+# Deploy Parish Press to GitHub Pages — run 50341666348
 
-- Title: Deploy approved PR #796 to Pages only
-- Event: push · branch main · commit 903af539
-- Started: 2026-12-18T15:00:02Z · updated: 2026-12-18T15:05:05Z
+- Title: Deploy approved Christmas corrections from #797 (Pages only)
+- Event: push · branch main · commit d313bffe
+- Started: 2026-12-18T16:45:57Z · updated: 2026-12-18T16:52:03Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50321379758
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50341666348
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50321379758) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50341666348) for details.
