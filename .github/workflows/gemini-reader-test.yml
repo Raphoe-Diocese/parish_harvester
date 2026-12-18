@@ -1,6 +1,6 @@
 name: Gemini page reader test
 
-# One-off test (Frank said yes, free key, 18/12/2026). Reads 12 picture pages with free Gemini and
+# One-off test (Frank said yes, free key, 18/12/2026). Reads the listed picture pages with free Gemini and
 # prints what it read in the log. Report only: it never changes the site or commits anything.
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   read_pages:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5

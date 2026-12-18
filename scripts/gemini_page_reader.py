@@ -49,11 +49,13 @@ def parse_reply(text: str) -> dict:
     return data
 
 
-def page_png(site: Path, diocese: str, parish: str, work: Path) -> tuple[bytes, int]:
+def page_png(site: Path, diocese: str, parish: str, work: Path, page: int | None = None) -> tuple[bytes, int]:
+    """Render `page` (the flagged page) of the diocese's mega PDF, or the parish's first page if none is given."""
     stem = site / "mega_pdf" / f"{diocese}_mega_bulletin"
-    entry = json.loads(stem.with_suffix(".pages.json").read_text(encoding="utf-8"))["parishes"][parish]
-    page = entry["start_page"]
-    out = work / f"{diocese}__{parish}"
+    if page is None:
+        entry = json.loads(stem.with_suffix(".pages.json").read_text(encoding="utf-8"))["parishes"][parish]
+        page = entry["start_page"]
+    out = work / f"{diocese}__{parish}__p{page}"
     subprocess.run(["pdftoppm", "-r", "130", "-f", str(page), "-l", str(page), "-png", "-singlefile",
                     str(stem.with_suffix(".pdf")), str(out)], check=True, capture_output=True)
     return out.with_suffix(".png").read_bytes(), page
@@ -88,9 +90,9 @@ def main(argv: list[str]) -> int:
     work.mkdir(exist_ok=True)
     results = []
     for item in json.loads(pages_file.read_text(encoding="utf-8")):
-        row = {"image": f"{item['diocese']}__{item['parish']}"}
+        row = {"image": f"{item['diocese']}__{item['parish']}__p{item.get('page', 0) or 'first'}"}
         try:
-            png, page = page_png(site, item["diocese"], item["parish"], work)
+            png, page = page_png(site, item["diocese"], item["parish"], work, item.get("page"))
             row["page"] = page
             row["model"], reply = ask(png, key)
             row.update(reply)
