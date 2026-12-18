@@ -254,8 +254,12 @@ def compact_directory(text: str) -> str:
 
 def reader_layout(text: str, rel: str) -> str:
     """Final deployment pass, after the header, sign-up and parish list exist."""
-    if '</head>' not in text or '/assets/reader.css?' in text:
+    if '</head>' not in text:
         return text
+    # Retain previously polished structure while invalidating cached CSS.
+    if '/assets/reader.css?' in text:
+        return re.sub(r'(<link rel="stylesheet" href="/assets/reader\.css\?v=)[\w-]+(">)',
+                      r'\g<1>20261218a\2', text)
     home = rel == "index.html" and 'class="intro pp-welcome' in text
     viewer = 'id="panel-pdf"' in text
     inline = 'id="pp-signup"' in text and rel.startswith(("parishes/", "dioceses/"))
@@ -265,7 +269,7 @@ def reader_layout(text: str, rel: str) -> str:
     page_hero = rel.startswith(("parishes/", "dioceses/")) and 'class="header has-hero"' in text
     if not (home or viewer or directory or inline or page_hero or rel.startswith("events/")):
         return text
-    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261217c">'
+    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261218a">'
     if home:
         text = re.sub(r'(<div class="intro pp-welcome[^"]*">\s*<h1>).*?</h1>',
                       r'\1Parish newsletters across Ireland</h1>', text, count=1)
