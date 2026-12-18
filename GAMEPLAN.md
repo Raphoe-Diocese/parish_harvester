@@ -1,19 +1,5 @@
 # Game plan
 
-## Christmas and What's On release queue (18/12/2026)
-
-The Christmas and weekly events lists are not complete. Keep the media drafts on hold. New work does not replace an unfinished row. Use [Review Findings](docs/REVIEW_FINDINGS.md) for individual evidence and keep the queue here.
-
-| Order | Work | Status and finish line |
-|---|---|---|
-| 1 | Publish the next source-verified corrections | **Open.** Seven Christmas Masses: Seapatrick (three) and Clonduff (four). Two near-term events: Cliffoney Bingo, Sat 19 Dec 9pm, and Annaclone Bingo, Sun 20 Dec 3pm. Checked against [Seapatrick p.3](https://www.parishpress.ie/parishes/dromore/seapatrick.pdf#page=3), [Clonduff p.1](https://www.parishpress.ie/parishes/dromore/clonduff.pdf#page=1), [Ahamlish p.1](https://www.parishpress.ie/parishes/elphin/ahamlish.pdf#page=1), and [Dromore p.1](https://www.parishpress.ie/parishes/dromore/dromoreparish.pdf#page=1). Close only when the live reader, media draft and copied text match the original and retain the correct sources. Do not guess the conflicting Cabra confession date. |
-| 2 | Clear the other confirmed gaps | **Open.** Work through Review Findings, prioritising imminent events and Christmas services, including Mullingar, Portlaoise and Tullow. Recheck the latest original before publishing. Retain all eligible notices: do not filter events out because of their topic, missing time, or formatting; where the date belongs in the list and the time is not printed, label it as not stated. Different venues or times stay separate even if names match. |
-| 3 | Improve the checks that find missing items without an agent | **Partly done.** PR #793 is live and reports source coverage. Use [the spatial PDF trial](https://github.com/Raphoe-Diocese/parish_harvester/tree/codex/spatial-listing-evidence-trial) for a second extraction independent of the existing feed. Test bounding boxes and page rotation with [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/app1.html) and [Tesseract](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html); benchmark [Docling](https://github.com/docling-project/docling) on difficult columns before adding a dependency. Build a verified test set of native PDFs, scans, rotated pages, mixed columns, Irish text, shared bulletins and same-clock events. Measure misses, wrong rows and duplicates separately. |
-| 4 | Prove release coverage across every diocese | **Open.** Start from the dated original bulletin inventory, even if an item is not already on a list. Match every eligible notice to reader, draft and copied output; then check every published row back to the exact parish, issue and original PDF passage, with its OCR citation where available. Record missing, unreadable and ambiguous sources separately. Latest run screened 407 parish sources; 931 are unverified and 937 differences are review leads, not confirmed mistakes. No release on a green build alone. |
-| 5 | Verify the separate false-bulletin guard and identify real missed issues | **Open, separate from the media work.** [PR #794](https://github.com/Raphoe-Diocese/parish_harvester/pull/794) passed independent review; GitHub CI and release approval are separate. Compare old/new pickup against publisher-verified issues from the 91 leads, never count the entire lead list as confirmed misses. Keep late pickup off and do not run a production harvest without approval. |
-
-Already live and checked: #791 restored 14 Dromore Masses; #792 restored 16 across Limerick, Tuam and Elphin and consolidated the Westport concert; #793 added the audit and fixed the Killimer event. Those batches do not close this queue.
-
 ## Frank's requests: every one is tracked here until it is done (started 15/12/2026)
 
 Overseer rule: when Frank asks for something, add a row the same day. A row leaves this table only when the referees in AGENTS.md have passed (say where the proof is) or Frank drops it. Ideas are never just "noted".
