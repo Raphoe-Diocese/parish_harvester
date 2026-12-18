@@ -2210,7 +2210,10 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
         )):
             day = service["day"]
             venue = f"{service['venue']}: " if service.get("venue") else ""
-            times[day].append(f"{venue}{service.get('kind', 'Mass')}, {service['time']}")
+            # A printed role (Cantor, Folk Group, Choir) stays with its Mass in every
+            # output; the loader only allows a note that the quoted excerpt prints.
+            note = f" ({service['note'].strip()})" if service.get("note") else ""
+            times[day].append(f"{venue}{service.get('kind', 'Mass')}, {service['time']}{note}")
             urls[day].append(service["url"])
             sources[day].append(service["excerpt"])
         name = review.get("label") or html.unescape(row.get("display_name") or key)
