@@ -3,9 +3,11 @@ from copy import deepcopy
 from datetime import date
 import hashlib
 import html
+import json
 import re
 
 from scripts import enrich_site as es, listing_completeness as audit
+from scripts import christmas_publisher_schedules as schedules
 from scripts.christmas_publisher_schedules import archive_path, publisher_schedules
 
 TODAY = date(2026, 12, 18)
@@ -96,3 +98,35 @@ def test_reviewed_prayer_service_follows_media_window_and_requires_register_hash
     changed["parishes"]["donoreavenue"]["last_pdf_sha256"] = "0" * 64
     events = es.event_entries(tmp_path, changed, TODAY)["by_slug"].get("dublin", {}).get("events", [])
     assert not any(e["text"] == EVENT for e in events)
+
+
+ROLES = {"16:30": "Cantor", "18:00": "Cantor", "19:30": "Folk Group", "21:00": "Choir",
+         "09:00": "Cantor", "10:30": "Cantor", "12:00": "Folk Group"}
+
+
+def test_printed_roles_stay_with_each_dundrum_mass_in_every_output(tmp_path, monkeypatch):
+    status, records = _build_fixture(tmp_path, monkeypatch)
+    es.build_christmas(tmp_path, status, TODAY)
+    reader = (tmp_path / "christmas/dublin/index.html").read_text()
+    draft = (tmp_path / "christmas/dublin/broadcast/index.html").read_text()
+    outputs = {"reader": audit.formatted_rows(reader, "dublin", "mass", "reader"),
+               "broadcast": audit.formatted_rows(draft, "dublin", "mass", "broadcast"),
+               "copy": audit.copy_rows(draft, "dublin", "mass")}
+    source = records["dundrum"]["schedule_url"] + "#page=1"
+    for name, rows in outputs.items():
+        matched = [r for r in rows if source in r.urls]
+        assert len(matched) == 7, name
+        for row in matched:
+            clocks = {clock for _, clock in audit.clocks(row.text)}
+            assert len(clocks) == 1, (name, row.text)
+            assert f"Holy Cross Parish: Mass, " in row.text and f"({ROLES[clocks.pop()]})" in row.text, (name, row.text)
+
+
+def test_a_role_that_the_quoted_evidence_does_not_print_drops_the_record(tmp_path):
+    records = json.loads(schedules.CONFIG.read_text(encoding="utf-8"))
+    assert any(r["key"] == "dundrum" for r in publisher_schedules(TODAY, TODAY.year))
+    dundrum = next(r for r in records if r["key"] == "dundrum")
+    dundrum["services"][0]["note"] = "Soloist"  # not in "... 6pm (Cantor)"
+    changed = tmp_path / "schedules.json"
+    changed.write_text(json.dumps(records), encoding="utf-8")
+    assert not any(r["key"] == "dundrum" for r in publisher_schedules(TODAY, TODAY.year, changed))
