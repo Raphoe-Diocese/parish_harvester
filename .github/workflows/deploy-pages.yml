@@ -456,6 +456,15 @@ jobs:
       - name: Check every parish is filed under its own diocese
         run: python3 scripts/check_diocese_placement.py || echo "::warning::A parish is filed under the wrong diocese - see the MISPLACED lines above (pages leave it out)"
 
+      - name: Make layout-preserving PDF text available to the listing builder
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+
       - name: Add Christmas pages, page titles and share button
         run: python3 scripts/enrich_site.py _site /tmp/parishpress-public-status.json
 
@@ -515,18 +524,23 @@ jobs:
       # Source-first second pass. This does not change the site or clear a
       # media draft; ambiguous candidates and image-only pages need review.
       - name: Compare listing coverage against original bulletin PDFs
+        id: listing_coverage
         continue-on-error: true
         timeout-minutes: 5
         shell: bash
         run: |
           set -euo pipefail
-          if ! command -v pdftotext >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends poppler-utils
-          fi
+          command -v pdftotext
           today="$(TZ=Europe/Dublin date +%F)"
           python3 scripts/listing_completeness.py _site --as-of "$today" \
+            --inventory parishes/parish_status.json \
             --output "$RUNNER_TEMP/listing-completeness.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Mark media coverage unverified if the check could not run
+        if: ${{ !cancelled() && steps.listing_coverage.outcome != 'success' }}
+        run: |
+          echo "::warning::Listing coverage check did not finish. Do not treat the media drafts as checked."
+          echo "**Media coverage unverified:** the source comparison did not finish. The ordinary newsletter deployment does not clear the radio and print drafts." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the listing coverage review report
         continue-on-error: true

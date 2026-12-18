@@ -27,7 +27,7 @@ Merged, live at Sunday's harvest: #762 Ossory recipes (Ballyhale, Thomastown, Mo
 
 ## Open work, in order
 
-**18/12/2026, Christmas and What’s On:** #789 Palmerstown and #790 Dublin/Raphoe/Derry are live and checked in reader, draft and copied text. #791 is staged separately: 14 Dromore-area Masses and Lurgan attribution. The next batch targets 16 verified omissions in Limerick, Westport and Roscommon, and keeps both citations on one Westport concert listing. Neither staged batch is live. Keep media copy on hold: the national source-first audit is incomplete. No harvest change.
+**18/12/2026, listing completeness:** #789 and #790 are live and checked; #791 and #792 are separate staged corrections, not production coverage. The next code batch checks the full registered parish inventory rather than starting with the site list, detects known source-to-output differences in reader/draft/copied text, and keeps unreadable or missing inputs unverified. It also recovers a split event start and venue from OCR and a dropped AM/PM marker only from a digest-matching original PDF with one exact printed schedule. Proven on the Killimer and Roscommon originals. Ordinary site builds need not stop on unresolved candidates; media drafts stay on hold. No harvest change.
 
 1. **The one gate before 20/12 14:00** (`api/gate`): three proofs, at harvest and deploy time. Opus review found B1 Donore Avenue held wrongly, B2 a gate error stops the deploy, S1 no circuit breaker, S2 old undated files pass. Step 4 fixes these, then an Opus re-review, a PR and Frank's yes. It supersedes #746.
 2. **Christmas keep is per-parish flags only.** The 15/12 review of #743 found two gaps:

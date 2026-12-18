@@ -182,3 +182,62 @@ def test_centered_glenties_heading_does_not_skip_left_aligned_mass_or_add_confes
     assert [(n.day, n.clock, n.clue) for n in audit.mass_rows(snippet, 1)] == [
         ('day', '09:30', ('edeninfagh',)), ('day', '11:00', ('glenties',)),
     ]
+
+
+def test_inventory_counts_absent_and_weak_sources_as_unverified(tmp_path, monkeypatch):
+    folder = tmp_path / "mega_pdf"
+    folder.mkdir()
+    pdf = folder / "derry_mega_bulletin.pdf"
+    pdf.write_bytes(b"%PDF-")
+    pdf.with_suffix(".pages.json").write_text(json.dumps({
+        "date": ISSUE.isoformat(), "pdf": pdf.name,
+        "parishes": {key: {"start_page": i, "end_page": i} for i, key in enumerate(("good", "weak", "stale"), 1)},
+    }))
+    strong = b"Fresh bulletin contains prayer marriages collection festive choir baptism music fellowship council pastoral reflection visiting organists."
+    monkeypatch.setattr(subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess(a, 0,
+                        stdout=strong + b"\f" + b"\f" + strong + b"\f"))
+    inventory = {key: {"last_pdf_week": ISSUE.isoformat(), "outcome": "ok"} for key in ("good", "weak", "stale", "absent")}
+    inventory["stale"]["last_pdf_week"] = "2026-12-06"
+    r = audit.check_diocese(tmp_path, "derry", NOW, "pdftotext", inventory=inventory)
+    assert r["coverage"] == {"expected": 4, "text_screened": 1, "source_unverified": 3,
+                             "by_parish": {"good": "text_screened", "weak": "weak_text",
+                                           "stale": "issue_or_status_mismatch", "absent": "no_mapped_source"}}
+    assert r["media_readiness"] == "blocked"  # expected output files are absent
+    assert audit.summarize([r], ["unassigned"])["expected_parishes"] == 5
+
+
+def test_reviewed_event_checks_all_outputs_and_never_uses_wrong_parish_source(tmp_path):
+    day = date(2026, 12, 20)
+    text = "Community carols at Holy Trinity Church, 7:30pm."
+    from urllib.parse import quote
+    p = tmp_path / "parishes/raphoe/stranorlarparish-ocr.html"
+    p.parent.mkdir(parents=True)
+    p.write_text(f'<p id="pp-source-1">Different notice</p><p id="pp-source-2">{text}</p>')
+    url = "https://www.parishpress.ie/parishes/raphoe/stranorlarparish-ocr.html?find=" + quote(text.rstrip('.'), safe="") + "#pp-source-2"
+    row = audit.Row("event", day.isoformat(), text, frozenset(), frozenset(), frozenset({url}))
+    date_hash = {"last_pdf_week": ISSUE.isoformat(), "last_pdf_sha256": "a" * 64, "outcome": "ok"}
+    inventory = {"stranorlarparish": date_hash}
+    reviewed = {"stranorlarparish": {"folder": "raphoe", "issue": ISSUE.isoformat(), "pdf_sha256": "a" * 64,
+                                    "events": [{"day": day.isoformat(), "text": text, "ocr_excerpt": text}]}}
+    modes = {"reader": [row], "broadcast": [row, row], "copy": []}
+    checked, problems = audit.check_reviewed_events("raphoe", NOW, (NOW, day), modes, inventory, reviewed, site=tmp_path)
+    assert checked == 1
+    assert problems[0]["checks"] == {"reader": "matched_reviewed_source", "broadcast": "duplicate_notice",
+                                    "copy": "missing_or_changed"}
+    wrong = audit.Row("event", day.isoformat(), text, frozenset(), frozenset(),
+                      frozenset({url.replace("stranorlarparish", "other")}))
+    modes["reader"] = [wrong]
+    assert audit.check_reviewed_events("raphoe", NOW, (NOW, NOW), modes, inventory, reviewed, site=tmp_path)[1][0]["checks"] == {
+        "reader": "wrong_or_missing_source"}
+    for bad_anchor in ("pp-source-1", "pp-source-99"):
+        wrong = audit.Row("event", day.isoformat(), text, frozenset(), frozenset(),
+                          frozenset({url.replace("pp-source-2", bad_anchor)}))
+        modes["reader"] = [wrong]
+        assert audit.check_reviewed_events("raphoe", NOW, (NOW, NOW), modes, inventory, reviewed,
+                                          site=tmp_path)[1][0]["checks"] == {"reader": "wrong_or_missing_source"}
+    p.unlink()
+    modes["reader"] = [row]
+    assert audit.check_reviewed_events("raphoe", NOW, (NOW, NOW), modes, inventory, reviewed,
+                                      site=tmp_path)[1][0]["checks"] == {"reader": "expected_source_unresolved"}
+    inventory["stranorlarparish"]["last_pdf_sha256"] = "b" * 64
+    assert audit.check_reviewed_events("raphoe", NOW, (NOW, day), modes, inventory, reviewed, site=tmp_path) == (0, [])
