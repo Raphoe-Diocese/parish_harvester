@@ -3,6 +3,7 @@ from datetime import date
 import io
 import re
 import subprocess
+import time
 from urllib.parse import urlsplit
 
 from pypdf import PdfReader
@@ -12,9 +13,13 @@ from .bulletin_freshness import _pdf_page_texts, heading_date_in_pdf_bytes
 GL = "https://parishestogether.ie/notices/newsletters"
 YO = "https://www.youghalcatholicparish.com/"
 CR = "https://www.stmarysparishcreggan.com/bulletins"
-PROFILES = {"glounthaune": GL, "youghal": YO, "stmarysparishcreggan": CR}
+PROFILES = {"glounthaune": GL, "youghal": YO, "stmarysparishcreggan": CR,
+            "edenderry": "https://www.edenderryparish.ie/newsletter/",
+            "kilmoreandkillyleagh": "https://www.kilmoreandkillyleagh.com/latest-notices--downloads.html"}
 
 _FILE_HOSTS = {
+    "edenderry": "www.edenderryparish.ie",
+    "kilmoreandkillyleagh": "www.kilmoreandkillyleagh.com",
     "glounthaune": "parishestogether.ie",
     "youghal": "www.youghalcatholicparish.com",
     "stmarysparishcreggan": "files.leadconnectorhq.com",
@@ -33,7 +38,7 @@ def _read_bounded(proc: subprocess.Popen, limit: int) -> bytes | None:
     return None
 
 
-def fetch_document(profile: str, url: str, *, listing: bool) -> bytes | None:
+def fetch_document(profile: str, url: str, *, listing: bool, deadline: float | None = None) -> bytes | None:
     """One explicitly scoped, bounded, verified HTTPS GET; never follow redirects."""
     authority = urlsplit(PROFILES[profile]).netloc if listing else _FILE_HOSTS[profile]
     try:
@@ -41,13 +46,17 @@ def fetch_document(profile: str, url: str, *, listing: bool) -> bytes | None:
         if (split.scheme != "https" or split.netloc != authority or split.query or split.fragment
                 or (listing and url != PROFILES[profile])):
             return None
-        limit = _HTML_LIMIT if listing else _PDF_LIMIT
+        limit = _HTML_LIMIT if listing else {"edenderry": 8 * 1024 * 1024,
+                                            "kilmoreandkillyleagh": 12 * 1024 * 1024}.get(profile, _PDF_LIMIT)
+        budget = min(16.0, deadline - time.monotonic()) if deadline is not None else 16.0
+        if budget < .05:
+            return None
         # -q disables user curlrc. No insecure TLS or redirect options: keep
         # curl's certificate/hostname verification and restrict protocols.
         cmd = [
             "curl", "-q", "--silent", "--fail", "--proto", "=https",
             "--no-location", "--max-redirs", "0", "--connect-timeout", "8",
-            "--max-time", "16", "--max-filesize", str(limit),
+            "--max-time", "16" if deadline is None else f"{budget:.3f}", "--max-filesize", str(limit),
             "--header", "Accept-Encoding: identity",
             "--write-out", "%{stderr}%{http_code}\t%{content_type}\t%{url_effective}",
             "--", url,
@@ -60,7 +69,12 @@ def fetch_document(profile: str, url: str, *, listing: bool) -> bytes | None:
                 status, content_type, effective = proc.stderr.read(8192).decode("utf-8").split("\t", 2)
                 if status != "200" or effective != url:
                     return None
-                if listing and content_type.split(";", 1)[0].strip().lower() != "text/html":
+                media_type = content_type.split(";", 1)[0].strip().lower()
+                if listing and media_type != "text/html":
+                    return None
+                if not listing and profile in {"edenderry", "kilmoreandkillyleagh"} and media_type not in (
+                    {"image/jpeg", "image/png"} if profile == "edenderry" else {"application/pdf"}
+                ):
                     return None
                 return body
             finally:
