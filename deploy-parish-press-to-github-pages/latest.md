@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 50287363503
+# Deploy Parish Press to GitHub Pages — run 50294893814
 
-- Title: Deploy approved PR #792 to Parish Press Pages only
-- Event: push · branch main · commit 9dad2f83
-- Started: 2026-12-18T11:37:52Z · updated: 2026-12-18T11:42:48Z
+- Title: Merge pull request #795 from Raphoe-Diocese/codex/verified-seapatrick…
+- Event: push · branch main · commit 309c0527
+- Started: 2026-12-18T12:25:49Z · updated: 2026-12-18T12:30:59Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50287363503
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50294893814
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50287363503) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50294893814) for details.
