@@ -124,7 +124,8 @@ def _dromore_mirrors():
 def test_dromore_mirrors_restore_distinct_church_times_and_exact_pdf_in_all_outputs(tmp_path):
     reviewed = _dromore_mirrors()
     assert {r["key"]: len(r["services"]) for r in reviewed} == {
-        "dromoreparish": 4, "drumgath": 4, "moyraverty": 6, "lurganstpauls": 3, "lurganstpeters": 3}
+        "dromoreparish": 4, "drumgath": 4, "moyraverty": 6, "lurganstpauls": 3, "lurganstpeters": 3,
+        "seapatrick": 5, "clonduff": 4}
     status = {}
     for item in reviewed:
         key = item["key"]
