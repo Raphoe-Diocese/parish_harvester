@@ -56,7 +56,7 @@ def fetch_document(profile: str, url: str, *, listing: bool, deadline: float | N
         cmd = [
             "curl", "-q", "--silent", "--fail", "--proto", "=https",
             "--no-location", "--max-redirs", "0", "--connect-timeout", "8",
-            "--max-time", f"{budget:.3f}", "--max-filesize", str(limit),
+            "--max-time", "16" if deadline is None else f"{budget:.3f}", "--max-filesize", str(limit),
             "--header", "Accept-Encoding: identity",
             "--write-out", "%{stderr}%{http_code}\t%{content_type}\t%{url_effective}",
             "--", url,
