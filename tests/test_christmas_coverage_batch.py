@@ -115,3 +115,89 @@ def test_confession_date_and_exact_issue_must_match_reviewed_evidence(tmp_path):
     record["services"][0]["url"] = "https://milfordrathmullanparishes.ie/other.pdf#page=1"
     path.write_text(json.dumps([record]))
     assert list(es.publisher_schedules(NOW, 2026, config=path))==[]
+
+
+def _dromore_mirrors():
+    return [r for r in es.publisher_schedules(NOW, 2026) if r["folder"] == "dromore"]
+
+
+def test_dromore_mirrors_restore_distinct_church_times_and_exact_pdf_in_all_outputs(tmp_path):
+    reviewed = _dromore_mirrors()
+    assert {r["key"]: len(r["services"]) for r in reviewed} == {
+        "dromoreparish": 4, "drumgath": 4, "moyraverty": 6, "lurganstpauls": 3, "lurganstpeters": 3}
+    status = {}
+    for item in reviewed:
+        key = item["key"]
+        source = tmp_path / "parishes" / "dromore" / f"{key}.html"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.touch()
+        status[key] = {"diocese": "Dromore Diocese", "outcome": "ok",
+                       "url": "https://publisher.example/weekly",
+                       "last_pdf_week": item["bulletin_date"],
+                       "last_pdf_sha256": item["register_pdf_sha256"]}
+    es.build_christmas(tmp_path, {"parishes": status}, NOW)
+    report = audit.check_diocese(tmp_path, "dromore", NOW, "not-needed")
+    assert report["publisher_differences"] == [], report["publisher_differences"]
+
+
+def test_mirror_replaces_only_the_pinned_current_issue_and_preserves_a_separate_notice(tmp_path):
+    mirror = next(r for r in _dromore_mirrors() if r["key"] == "lurganstpauls")
+    source = tmp_path / "parishes/dromore/lurganstpauls.html"
+    source.parent.mkdir(parents=True)
+    source.touch()
+    status = {"diocese": "Dromore Diocese", "url": "https://lurganparish.com/current-newsletter/?parish=stpauls",
+              "last_pdf_week": "2026-12-13", "last_pdf_sha256": mirror["register_pdf_sha256"]}
+    entry = {"key": "lurganstpauls", "date_uk": "13/12/2026",
+             "times": {"eve": [], "day": ["St Paul’s: 8am"]},
+             "items": [("cservice", "Separate Christmas concert")],
+             "item_urls": ["/parishes/dromore/lurganstpauls.html#pp-source-5"]}
+    def apply(row, old=entry):
+        entries = {"Dromore": [old]}
+        es._add_publisher_schedules(tmp_path, {"lurganstpauls": row}, entries, {}, {}, set(), NOW, 2026)
+        return entries["Dromore"]
+    assert apply(dict(status, last_pdf_sha256="changed")) == [entry]
+    assert apply(dict(status, last_pdf_week="2026-12-20")) == [entry]
+    newer = dict(entry, date_uk="20/12/2026")
+    assert apply(status, newer) == [newer]
+    rewritten, = apply(status)
+    assert ("cservice", "Separate Christmas concert") in rewritten["items"]
+    assert rewritten["item_urls"] == entry["item_urls"]
+    assert "St Paul’s: Mass, 9am" in rewritten["times"]["day"]
+    assert all("8am" not in line for line in rewritten["times"]["day"])
+    assert "St Paul’s: 8am" not in rewritten["times"]["day"]
+
+
+def test_registered_mirror_cannot_reference_other_parish_pdf_or_omit_digest(tmp_path):
+    mirror = dict(_dromore_mirrors()[0])
+    path = tmp_path / "schedules.json"
+    path.write_text(json.dumps([{**mirror, "schedule_url": "https://www.parishpress.ie/parishes/dromore/drumgath.pdf"}]))
+    assert list(es.publisher_schedules(NOW, 2026, config=path)) == []
+    path.write_text(json.dumps([{**mirror, "register_pdf_sha256": ""}]))
+    assert list(es.publisher_schedules(NOW, 2026, config=path)) == []
+
+
+def test_mirror_rejects_partial_schedule_and_only_removes_exact_reviewed_fragment(tmp_path):
+    record = next(r for r in _dromore_mirrors() if r["key"] == "moyraverty")
+    fragment = "Christmas Midnight Mass: St John’s Lylo at"
+    entry = {
+        "key": "moyraverty", "date_uk": "13/12/2026",
+        "times": {"eve": ["St Anthony’s 7:30pm"], "day": []},
+        "items": [("cservice", fragment), ("cservice", fragment + " church hall for carols")],
+        "item_urls": ["/superseded", "/independent"],
+    }
+    source = tmp_path / "parishes/dromore/moyraverty.html"
+    source.parent.mkdir(parents=True)
+    source.touch()
+    row = {"diocese": "Dromore Diocese", "last_pdf_week": "2026-12-13",
+           "last_pdf_sha256": record["register_pdf_sha256"]}
+    entries = {"Dromore": [entry]}
+    es._add_publisher_schedules(tmp_path, {"moyraverty": row}, entries, {}, {}, set(), NOW, 2026)
+    corrected, = entries["Dromore"]
+    assert corrected["items"] == [("cservice", fragment + " church hall for carols")]
+    assert corrected["item_urls"] == ["/independent"]
+    assert "St John the Evangelist, Lylo: Mass, 11pm" in corrected["times"]["eve"]
+    path = tmp_path / "schedules.json"
+    path.write_text(json.dumps([{**record, "partial": True, "services": [
+        s for s in record["services"] if s["day"] == "eve"
+    ]}]))
+    assert list(es.publisher_schedules(NOW, 2026, config=path)) == []

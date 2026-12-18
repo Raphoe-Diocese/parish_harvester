@@ -19,6 +19,11 @@ def _clocks(text):
     return out
 
 
+def review_text(text):
+    """Match literal reviewed OCR fragments, ignoring only typographic spacing/quotes."""
+    return " ".join(text.replace("’", "'").casefold().split())
+
+
 def publisher_schedules(today, year, config=None):
     """Only explicit reviewed schedules for this season; never fetch URLs in a build.
 
@@ -36,6 +41,14 @@ def publisher_schedules(today, year, config=None):
         if not (safe_page and date(year, 11, 22) <= issue <= checked <= min(today, date(year, 12, 25))):
             continue
         if not all(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", item[key]) for key in ("key", "folder")):
+            continue
+        mirrored = item.get("register_mirror") is True
+        if mirrored and not (
+            page.netloc == "www.parishpress.ie"
+            and page.path == f"/parishes/{item['folder']}/{item['key']}.pdf"
+            and not page.query and not item.get("bulletin_url")
+            and re.fullmatch(r"[a-f0-9]{64}", item.get("register_pdf_sha256", ""))
+        ):
             continue
         bulletin = urlsplit(item.get("bulletin_url") or item["schedule_url"])
         def exact_bulletin(url):
@@ -55,13 +68,20 @@ def publisher_schedules(today, year, config=None):
                     _clocks(row["time"]) != {row["clock"]} or row["clock"] not in _clocks(row["excerpt"])):
                 valid = False
                 break
-            if mode == "timetable":
+            if mirrored and mode != "bulletin":
+                valid = False
+            elif mode == "timetable":
                 valid = (u.path == page.path and u.query == page.query and
                          u.fragment.startswith(":~:text=") and _clocks(row["excerpt"]) == {row["clock"]})
             elif mode in {"bulletin", "pdf_corroboration"}:
                 valid = bool(exact_bulletin(u) and (mode == "bulletin" or row.get("pdf_excerpt")))
             else:
                 valid = False
+            fragment = row.get("superseded_ocr_fragment")
+            if fragment is not None:
+                valid = (valid and mirrored and bool(review_text(fragment))
+                         and review_text(row["excerpt"]).startswith(review_text(fragment) + " ")
+                         and review_text(fragment).endswith(" at"))
             if not valid:
                 break
             seen.add(identity)
@@ -79,5 +99,5 @@ def publisher_schedules(today, year, config=None):
                 valid = False
                 break
         days = {day for day, _, _ in seen}
-        if valid and (days == {"eve", "day"} or (days == {"eve"} and item.get("partial") is True)):
+        if valid and (days == {"eve", "day"} or (days == {"eve"} and item.get("partial") is True and not mirrored)):
             yield item
