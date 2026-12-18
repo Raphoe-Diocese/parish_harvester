@@ -1,10 +1,10 @@
-# Run tests — run 50294894125
+# Run tests — run 50309052918
 
-- Title: Merge pull request #795 from Raphoe-Diocese/codex/verified-seapatrick…
-- Event: push · branch main · commit 309c0527
-- Started: 2026-12-18T12:25:49Z · updated: 2026-12-18T12:30:56Z
+- Title: Restore 19 source-verified Christmas Masses and the Dromore donation clinic
+- Event: pull_request · branch codex/source-verified-christmas-and-clinic · commit 594bdebc
+- Started: 2026-12-18T13:51:49Z · updated: 2026-12-18T13:56:16Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50294894125
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50309052918
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50294894125) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50309052918) for details.
