@@ -1,10 +1,10 @@
-# Run tests — run 50400277775
+# Run tests — run 50409104359
 
-- Title: Count text pages that carry a large picture separately from text-scre…
-- Event: push · branch main · commit dcfe8c6b
-- Started: 2026-12-18T22:18:49Z · updated: 2026-12-18T22:23:18Z
+- Title: Stage opt-in scan orientation and source-box evidence, off by default
+- Event: pull_request · branch claude/scan-orientation · commit ed40b089
+- Started: 2026-12-18T23:18:18Z · updated: 2026-12-18T23:23:41Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50400277775
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50409104359
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50400277775) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50409104359) for details.
