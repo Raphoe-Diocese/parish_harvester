@@ -1376,7 +1376,25 @@ def _text_version_url(entry: dict) -> str:
     return entry.get("ocr_href") or entry.get("href", "")
 
 
+# Independently reviewed diocesan document; never accept an arbitrary external
+# override or make the diocesan schedule look like a parish newsletter.
+_LIMERICK_CATHEDRAL_DIOCESAN_PDF = (
+    "https://www.limerickdiocese.org/sites/ldo/assets/File/2026/"
+    "2026%20Christmas%20Mass%20Times%20%283%29.pdf"
+)
+
+
+def _publisher_document(source, date_uk):
+    if source == _LIMERICK_CATHEDRAL_DIOCESAN_PDF:
+        return "official diocesan Christmas timetable", "Diocesan Christmas timetable PDF"
+    if urlsplit(source).path.endswith(".pdf"):
+        return f"newsletter dated {date_uk}", "Original bulletin PDF"
+    return "official Christmas timetable", "Parish timetable"
+
+
 def _christmas_source_label(url: str, *, check: bool = False) -> str:
+    if url.partition("#")[0] == _LIMERICK_CATHEDRAL_DIOCESAN_PDF:
+        return "Diocesan Christmas timetable PDF"
     if urlsplit(url).netloc == "drive.google.com":
         return "Original newsletter (archive)"
     if urlsplit(url).path.endswith(".pdf"):
@@ -1389,10 +1407,9 @@ def _christmas_source_label(url: str, *, check: bool = False) -> str:
 def _from_line(entry: dict) -> str:
     """'From the <Parish> newsletter dated DD/MM/YYYY' linked to that newsletter's text version."""
     if source := entry.get("publisher_schedule"):
-        document = "newsletter" if urlsplit(source).path.endswith(".pdf") else "official Christmas timetable"
-        date_label = f' dated {entry["date_uk"]}' if document == "newsletter" else ""
-        return (f'<span class="from">From the {html.escape(entry["name"])} {document}{html.escape(date_label)} · '
-                f'<a href="{html.escape(source)}">{_christmas_source_label(source) if date_label else "Parish timetable"}</a></span>')
+        document, label = _publisher_document(source, entry["date_uk"])
+        return (f'<span class="from">From the {html.escape(entry["name"])} {html.escape(document)} · '
+                f'<a href="{html.escape(source)}">{html.escape(label)}</a></span>')
     note = (f' · <a class="newer" href="{html.escape(entry.get("href") or "")}">{NEWER_NEWSLETTER_NOTE}</a>'
             if entry.get("newer_note") else "")
     if shared := entry.get("shared_mass_proof"):
@@ -1542,7 +1559,7 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
         for heading, line, url in e.get("extra", []):
             out.extend((line if heading == "Confessions" else f"{heading}: {line}", f"Source: {_broadcast_source_url(url)}"))
         if source := e.get("publisher_schedule"):
-            document = ("newsletter dated " + e["date_uk"]) if urlsplit(source).path.endswith(".pdf") else "official Christmas timetable"
+            document, _ = _publisher_document(source, e["date_uk"])
             out.append(f"From the {e['name']} {document}: {source}")
         else:
             out.append(f"From the {e['name']} newsletter dated {e['date_uk']}")
@@ -1961,7 +1978,13 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             continue
         # The host must also be the one already attributed to this parish.
         publisher = urlsplit(review["schedule_url"]).hostname
-        if urlsplit(row.get("url") or "").hostname != publisher:
+        register_host = urlsplit(row.get("url") or "").hostname
+        diocesan_source = (
+            (folder, key, register_host) == ("limerick", "stjohnscathedral", "www.limerickcathedral.com")
+            and review["schedule_url"] == _LIMERICK_CATHEDRAL_DIOCESAN_PDF
+            and review.get("register_pdf_sha256")
+        )
+        if register_host != publisher and not diocesan_source:
             continue
         diocese = _diocese_short(row["diocese"])
         entries = by_diocese.setdefault(diocese, [])
@@ -3015,17 +3038,38 @@ def _cathedral_carol_venue(event: dict) -> str:
     return next(iter(venues)) if len(venues) == 1 else ""
 
 
+def _is_westport_concert(text: str) -> bool:
+    return bool(
+        re.search(r"\bthe Aughaval Union of Parishes\s+(?:warmly\s+)?invites\b", text, re.I)
+        and re.search(r"\bChristmas concert\s+at Holy Trinity Church,\s*Westport\b", text, re.I)
+        and not re.search(r"\b(?:normally|instead|rather than|moved|relocat\w*|not at|not in)\b", text, re.I)
+    )
+
+
+def _westport_concert_start(text: str) -> tuple[str, ...]:
+    """Distinguish a printed start time from an explicit doors-only clock."""
+    text = re.sub(r"\(doors open at\s+\d{1,2}(?:[:.]\d{2})?\s*[ap]\.?m\.?\)", "", text, flags=re.I)
+    start = re.search(r"\bon\s+fri(?:day)?[,]?\s+\d{1,2}(?:st|nd|rd|th)?\s+dec(?:ember)?\s+at\s+", text, re.I)
+    if not start or not _CLOCK.match(text, start.end()):
+        return ()
+    clocks = _duplicate_event_clocks(text)
+    return clocks if len(clocks) == 1 else ()
+
+
 def _same_published_notice(a: dict, b: dict) -> bool:
     if a["date"] != b["date"]:
         return False
     ta, tb = (x["text"] for x in (a, b))
-    ca, cb = (_duplicate_event_clocks(t) for t in (ta, tb))
-    if ca and cb and ca != cb:
-        return False  # never merge sessions with different explicit times
     range_re = rf"\b(\d{{1,2}}){_ORD}\s*[-–—]\s*(\d{{1,2}}){_ORD}\s+{_MONTH}\b"
     days_a, days_b = (re.findall(range_re, text, flags=re.I) for text in (ta, tb))
     if days_a and days_b and days_a != days_b:
         return False
+    if _is_westport_concert(ta) and _is_westport_concert(tb):
+        wa, wb = (_westport_concert_start(t) for t in (ta, tb))
+        return bool(wa and wa == wb)
+    ca, cb = (_duplicate_event_clocks(t) for t in (ta, tb))
+    if ca and cb and ca != cb:
+        return False  # never merge sessions with different explicit times
     if _words(ta) == _words(tb):
         return True   # an identical notice may be syndicated unchanged
     if len(ca) == 1 and ca == cb:
