@@ -1,18 +1,16 @@
-# Run tests — run 50348454078
+# Run tests — run 50348627272
 
-- Title: Restore eight printed Dublin Christmas Masses and two notices (#800)
-- Event: push · branch main · commit dc6a5ceb
-- Started: 2026-12-18T17:21:47Z · updated: 2026-12-18T17:22:46Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50348454078
+- Title: Deploy approved Dublin corrections from #800 (Pages only)
+- Event: push · branch main · commit 5ffc0484
+- Started: 2026-12-18T17:22:42Z · updated: 2026-12-18T17:26:56Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50348627272
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50348454078) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50348627272) for details.
