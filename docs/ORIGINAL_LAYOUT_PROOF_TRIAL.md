@@ -1,0 +1,9 @@
+# Original layout proof trial, 18/12/2026
+
+Separate from the urgent weekend data fixes. No workflow or live changes.
+
+- **Sideways scans:** an opt-in text OCR raster rotation, with a shared 12-second probe deadline and a distinct cache key. Default callers are unchanged. Tested [Clonduff's original page 1](https://www.parishpress.ie/parishes/dromore/clonduff.pdf#page=1): the adapter selected the upright 200 dpi raster in 5.64 seconds without changing the source PDF or the page index. Corrected OCR exposed all four schedule times. Before enabling for harvest/OCR, check source deep links and text highlights on actual generated pages, and benchmark ordinary landscape, uncertain and Irish-language scans. Native or ambiguous scans must keep their original orientation.
+- **Boxed or separate lines:** the report-only helper found the 9pm start inside the original [Ahamlish p.2](https://www.parishpress.ie/parishes/elphin/ahamlish.pdf#page=2) printed notice box, not the next column; the original prints no finish. It also read the full date, time and venue together on [Dromore p.1](https://www.parishpress.ie/parishes/dromore/dromoreparish.pdf#page=1). It does not publish and does not prove issue date or document ownership; any caller must verify parish, date and PDF identity before treating this as evidence. Expand to other layouts only after negative controls show no borrowed clocks.
+- **Local tests:** 13 targeted tests cover default behaviour, orientation agreement, timeout, cache and original-page preservation, a neighboring-column clock, and conflicting or ambiguous event dates. This is not a completeness result.
+
+Next integration step: use these passes in the independent date/venue/count audit only, with exact source links and known false-positive controls. Compare all intended rows on the actual built reader and media copies before promoting any recovery into automatic publication.
