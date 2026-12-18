@@ -1,10 +1,10 @@
-# Run tests — run 50286143144
+# Run tests — run 50286511690
 
-- Title: Merge pull request #791 from Raphoe-Diocese/codex/christmas-source-au…
-- Event: push · branch main · commit 72f02b53
-- Started: 2026-12-18T11:30:19Z · updated: 2026-12-18T11:35:08Z
+- Title: Restore 16 verified Christmas Masses and deduplicate Westport concert
+- Event: pull_request · branch codex/verified-limerick-westport-roscommon · commit ecb26ede
+- Started: 2026-12-18T11:32:32Z · updated: 2026-12-18T11:37:29Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50286143144
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50286511690
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50286143144) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50286511690) for details.
