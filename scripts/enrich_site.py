@@ -2156,7 +2156,8 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
                     continue
             except OSError:
                 continue
-        issue = date.fromisoformat(review["bulletin_date"])
+        # Reviewed month-labelled seasonal timetables are not weekly issues.
+        issue = date.fromisoformat(review["bulletin_date"]) if "bulletin_date" in review else None
         shared = review.get("shared_bulletin")
         alternate_entries = []
         if shared:
@@ -2229,7 +2230,7 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             "key": key, "folder": folder, "name": name, "href": href, "ocr_href": href,
             "shared_mass_proof": [(shared["label"], shared["url"])] if shared else [],
             "extra": extras, "item_urls": item_urls, "items": items,
-            "date_uk": _issue_uk(review["bulletin_date"]), "times": times,
+            "date_uk": issue.strftime("%d/%m/%Y") if issue else "", "times": times,
             "time_sources": sources, "time_urls": urls, "publisher_schedule": review["schedule_url"],
         })
         slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
@@ -3570,8 +3571,42 @@ REVIEWED_WEB_EVENTS_PATH = REVIEWED_EVENTS_PATH.with_name("events_reviewed_web.j
 _WEB_EVENT_PUBLISHERS = {"stamullen": ("meath", "Meath", "sjparish.ie", "/newsletter/")}
 
 
+_YOUGHAL_CAROL_NOTICE = "https://www.youghalcatholicparish.com/event-details/parish-church-choir-carol-service"
+
+
+def _add_youghal_event(site: Path, parishes: dict, by_slug: dict, today: date, record: dict) -> None:
+    # A standalone card supplies an occurrence date, not a newsletter date.
+    if record != {
+        "card": _YOUGHAL_CAROL_NOTICE,
+        "title": "Parish Church Choir Carol Service",
+        "printed_time_location": "20 Dec 2026, 16:00 – 17:00\nSt Marys Parish Church",
+    }:
+        raise ValueError("Youghal reviewed event no longer matches the original parish card")
+    if _status_diocese_folder(parishes.get("youghal") or {}) != "cloyne":
+        return
+    if EVENT_DIOCESES is not None and "cloyne" not in EVENT_DIOCESES:
+        return
+    day = date(2026, 12, 20)
+    if not today <= day <= today + timedelta(days=EVENT_WINDOW_DAYS):
+        return
+    link = "/parishes/cloyne/youghal.html"
+    entry = by_slug.setdefault("cloyne", {"name": "Cloyne", "events": []})
+    entry["events"].append({
+        "date": day, "text": "Parish Church Choir Carol Service, 4pm–5pm at St Mary’s Parish Church.",
+        "parishes": [{
+            "name": "Youghal", "key": "youghal",
+            "href": link if (site / link.lstrip("/")).is_file() else _YOUGHAL_CAROL_NOTICE,
+            "url": _YOUGHAL_CAROL_NOTICE, "citation_label": "Original parish event notice",
+            "official_event": True, "source": record["printed_time_location"], "reviewed": True, "date_uk": "",
+        }],
+    })
+
+
 def _add_reviewed_web_events(site: Path, parishes: dict, by_slug: dict, today: date) -> None:
     for key, record in _load_reviewed_events(REVIEWED_WEB_EVENTS_PATH).items():
+        if key == "youghal":
+            _add_youghal_event(site, parishes, by_slug, today, record)
+            continue
         if key not in _WEB_EVENT_PUBLISHERS:
             raise ValueError(f"Unverified reviewed event publisher: {key}")
         folder, diocese_name, hostname, prefix = _WEB_EVENT_PUBLISHERS[key]
@@ -3684,9 +3719,15 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
     return {"by_slug": by_slug, "review": review}
 
 
+def _event_origin(p: dict) -> str:
+    if p.get("official_event"):
+        return f"From the {p['name']} official parish event notice"
+    return f"From the {p['name']} newsletter dated {p['date_uk']}"
+
+
 def _event_sources(ev: dict) -> str:
     return "; ".join(
-        f'From the {html.escape(p["name"])} newsletter dated {html.escape(p["date_uk"])} · '
+        f'{html.escape(_event_origin(p))} · '
         f'<a href="{html.escape(p.get("url", p["href"]))}">{html.escape(p.get("citation_label", "Source text"))}</a>'
         for p in ev["parishes"]
     )
@@ -3734,7 +3775,7 @@ def _write_events_broadcast(site: Path, name: str, slug: str, groups: dict[date,
         for ev in groups[d]:
             who = ", ".join(p["name"] for p in ev["parishes"])
             froms = "; ".join(
-                f"From the {p['name']} newsletter dated {p['date_uk']} · "
+                f"{_event_origin(p)} · "
                 f"{p.get('citation_label', 'Source text')}: {_broadcast_source_url(p['url'])}"
                 for p in ev["parishes"]
             )

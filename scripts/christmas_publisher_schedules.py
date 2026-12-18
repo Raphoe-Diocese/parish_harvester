@@ -6,6 +6,8 @@ import re
 from urllib.parse import urlsplit
 
 CONFIG = Path(__file__).resolve().parents[1] / "parishes/christmas_publisher_schedules.json"
+_YOUGHAL_SCHEDULE = "https://www.youghalcatholicparish.com/"
+_YOUGHAL_DECEMBER_PDF = _YOUGHAL_SCHEDULE + "_files/ugd/2e9a08_3e2a9686e8b84fac8365aee5df4e8736.pdf"
 CLOCK = re.compile(r"(?<![\d:.])(?:(1[0-2]|0?[1-9])\s*(?:[.:]\s*([0-5]\d))?\s*([ap])m\b|(?:12\s*)?(noon|midnight)\b)", re.I)
 
 
@@ -49,11 +51,25 @@ def publisher_schedules(today, year, config=None):
         if item["year"] != year:
             continue
         checked = date.fromisoformat(item["checked_on"])
-        issue = date.fromisoformat(item["bulletin_date"])
         page = urlsplit(item["schedule_url"])
         safe_page = page.scheme == "https" and page.hostname and page.netloc == page.hostname and not page.fragment
-        if not (safe_page and date(year, 11, 22) <= issue <= checked <= min(today, date(year, 12, 25))):
-            continue
+        monthly = "publication_month" in item
+        if monthly:
+            # This exact official seasonal timetable is independently corroborated
+            # by the parish's month-labelled PDF, not by a weekly harvest issue.
+            if not (year == 2026 and item["publication_month"] == "2026-12"
+                    and (item["folder"], item["key"]) == ("cloyne", "youghal")
+                    and item["schedule_url"] == _YOUGHAL_SCHEDULE
+                    and item.get("bulletin_url") == _YOUGHAL_DECEMBER_PDF
+                    and date(year, 12, 1) <= checked <= min(today, date(year, 12, 25))
+                    and not any(k in item for k in ("bulletin_date", "register_mirror", "mirror_pdf_sha256",
+                                                   "register_pdf_sha256", "replace_older", "replace_same_issue_bulletin",
+                                                   "shared_bulletin", "partial", "confessions"))):
+                continue
+        else:
+            issue = date.fromisoformat(item["bulletin_date"])
+            if not (safe_page and date(year, 11, 22) <= issue <= checked <= min(today, date(year, 12, 25))):
+                continue
         if not all(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", item[key]) for key in ("key", "folder")):
             continue
         mirrored = item.get("register_mirror") is True
@@ -102,7 +118,7 @@ def publisher_schedules(today, year, config=None):
                     _clocks(row["time"]) != {row["clock"]} or row["clock"] not in _clocks(row["excerpt"])):
                 valid = False
                 break
-            if (mirrored or reviewed_same_issue) and mode != "bulletin":
+            if (mirrored or reviewed_same_issue or monthly) and mode != "bulletin":
                 valid = False
             elif mode == "timetable":
                 valid = (u.path == page.path and u.query == page.query and

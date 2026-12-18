@@ -10,7 +10,7 @@ STATUS = {x["key"]: {
     "diocese": "Dublin Archdiocese" if x["folder"] == "dublin" else "Raphoe Diocese",
     "url": x["schedule_url"],
     "last_pdf_sha256": x.get("register_pdf_sha256"),
-    "last_pdf_week": x["bulletin_date"],
+    "last_pdf_week": x.get("bulletin_date"),
     "outcome": "failed",
 } for x in es.publisher_schedules(NOW, 2026)}
 
