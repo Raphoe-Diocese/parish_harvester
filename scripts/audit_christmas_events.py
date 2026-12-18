@@ -75,7 +75,7 @@ def audit_christmas(entries: dict, today: date) -> tuple[list[dict], dict]:
                         links = e["time_urls"].get(day, ())
                         link = links[i] if i < len(links) else ""
                         flags = []
-                        if not shown or shown != original:
+                        if not shown or not shown <= original:
                             flags.append("reviewed Mass clock does not match the official timetable")
                         proof = next((v for r in es.publisher_schedules(today, year)
                                       if r["key"] == e["key"] and r["folder"] == e["folder"] and
@@ -84,7 +84,10 @@ def audit_christmas(entries: dict, today: date) -> tuple[list[dict], dict]:
                                       if v["day"] == day and v["url"] == link and v["excerpt"] == src), None)
                         if not proof:
                             flags.append("reviewed Mass has no exact approved publisher source")
-                        source = f"Official timetable: {src} ({e['publisher_schedule']})"
+                        if proof and proof.get("source_type") == "bulletin":
+                            source = f"Original bulletin: {src} ({link})"
+                        else:
+                            source = f"Official timetable: {src} ({e['publisher_schedule']})"
                         if proof and proof.get("pdf_excerpt"):
                             source += f"; separately corroborated by the printed bulletin: {proof['pdf_excerpt']} ({link})"
                         rows.setdefault(slug, []).append({"parish": e["name"], "key": e["key"], "date_uk": e["date_uk"],
