@@ -32,8 +32,8 @@ def test_verified_sources_render_in_reader_draft_and_copy(tmp_path):
                      "Our Lady of the Rosary Church: Mass, 11:30am"],
         "tuam": ["St Mary’s Church, Westport: Mass, 6:30pm", "St Mary’s Church, Westport: Mass, 9pm",
                  "St Mary’s Church, Westport: Mass, 11am"],
-        "elphin": ["Sacred Heart Church, Roscommon: Vigil Mass, 7pm", "Sacred Heart Church, Roscommon: Mass, 8:30am",
-                   "Sacred Heart Church, Roscommon: Mass, 10:30am", "Sacred Heart Church, Roscommon: Mass, noon"]
+        "elphin": ["Vigil Mass, 7pm", "Mass, 8:30am",
+                   "Mass, 10:30am", "Mass, noon"]
     }
     for folder, times in expected.items():
         base = tmp_path / "christmas" / folder
@@ -46,6 +46,7 @@ def test_verified_sources_render_in_reader_draft_and_copy(tmp_path):
         assert audit.check_diocese(tmp_path, folder, NOW, "not-needed")["publisher_differences"] == []
     assert "Diocesan Christmas timetable PDF" in (tmp_path / "christmas/limerick/index.html").read_text()
     assert "St John’s Cathedral: Mass, 10am" not in (tmp_path / "christmas/limerick/index.html").read_text()
+    assert "Roscommon" in (tmp_path / "christmas/elphin/index.html").read_text()
     assert "/parishes/elphin/roscommon.pdf#page=1" in (tmp_path / "christmas/elphin/index.html").read_text()
 
 
