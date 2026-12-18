@@ -2,10 +2,9 @@
   "parish_key": "youghal",
   "display_name": "Youghal",
   "diocese": "cloyne",
-  "recorded_date": "2026-12-13",
+  "recorded_date": "2026-12-18",
   "start_url": "https://www.youghalcatholicparish.com/",
-  "site_type": "http_scrape_newest_pdf",
-  "playbook_type": "link_only",
+  "site_type": "publisher_scoped_bulletin",
   "status": "active",
   "skip": false,
   "steps": [
@@ -15,9 +14,6 @@
     }
   ],
   "version": 2,
-  "href_patterns": [
-    "_files/ugd"
-  ],
   "max_bulletin_pages": 16,
   "timeout_ms": 45000,
   "total_timeout_s": 180,
@@ -26,10 +22,12 @@
     "position": "top"
   },
   "operator_notes": [
-    "13/12/2026: homepage lists Wix _files/ugd PDFs: 'December 2026 Parish Newsletter' (monthly, wanted) plus Advent Sunday reflection guides (not wanted). Link text carries the month; the hash changes. Do not pin the hash."
+    "13/12/2026: homepage lists Wix _files/ugd PDFs: 'December 2026 Parish Newsletter' (monthly, wanted) plus Advent Sunday reflection guides (not wanted). Link text carries the month; the hash changes. Do not pin the hash.",
+    "18/12/2026: linked December 2026 Parish Newsletter (PDF 268102 bytes) has exact Youghal masthead and a regular weekly schedule, but no printed Sunday issue date. Avoid all generic Wix links; detect the independent monthly file and hold it out of the weekly pipeline until monthly handling is available."
   ],
   "do_not": [
     "Do not pin a dated filename or Wix hash.",
     "Do not harvest Facebook."
-  ]
+  ],
+  "parish_scoped_only": true
 }

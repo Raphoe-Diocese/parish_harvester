@@ -2719,11 +2719,10 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertIn("-2026.pdf", newmarket["href_patterns"])
         self.assertIn("newsletter-archive", newmarket["start_url"])
 
-    def test_parishes_together_use_8_november_pdfs(self) -> None:
+    def test_other_parishes_together_use_observed_dated_pdf_pattern(self) -> None:
         cases = {
             "cork_and_ross/carraignabhfear.json": "Carraig-8-11-26.pdf",
             "cork_and_ross/glanmire.json": "Glanmire-8-11-26.pdf",
-            "cork_and_ross/glounthaune.json": "Glounthaune-8-11-26.pdf",
             "cork_and_ross/watergrasshillglenville.json": "Wgh-8-11-26.pdf",
         }
         for rel, needle in cases.items():

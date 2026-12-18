@@ -6538,6 +6538,29 @@ async def replay_recipe(
             f"No link wrapped in an element titled {recipe.get('wrapper_title_patterns')} on {start_url}"
         )
 
+    if site_type == "publisher_scoped_bulletin":
+        from .publisher_scoped_bulletin import PROFILES, candidate_url, fetch_document, proved_bulletin
+
+        profile = recipe.get("parish_key")
+        if isinstance(profile, str) and profile in PROFILES and start_url == PROFILES[profile] and target_date is not None:
+            listing = await asyncio.to_thread(fetch_document, profile, start_url, listing=True)
+            links = _extract_matching_href_texts(
+                listing.decode("utf-8", "replace"), start_url, [".pdf"]
+            ) if listing else []
+            if url := candidate_url(profile, links, target_date):
+                body = await asyncio.to_thread(fetch_document, profile, url, listing=False)
+                if body and await asyncio.to_thread(proved_bulletin, profile, body, target_date):
+                    if profile == "youghal":
+                        # This publisher offers a labelled monthly issue, not a
+                        # dated Sunday issue. Never pass it to the weekly gate
+                        # that can infer a week from a changed opaque link.
+                        raise UnverifiedParishMediaError(
+                            "Publisher's genuine monthly newsletter needs a monthly listing; no Sunday issue date"
+                        )
+                    dest.write_bytes(body)
+                    return dest, "pdf", url
+        raise UnverifiedParishMediaError("No current bulletin from the verified parish publisher")
+
     if site_type == "publisher_parish_document":
         parish_key = recipe.get("publisher_parish_key")
         if isinstance(parish_key, str) and target_date is not None:

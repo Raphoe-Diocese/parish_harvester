@@ -3,23 +3,20 @@
   "parish_key": "glounthaune",
   "display_name": "Glounthaune",
   "diocese": "cork_and_ross",
-  "start_url": "https://parishestogether.ie/images/newsletters/Glounthaune-8-11-26.pdf",
-  "site_type": "predicted_dated_pdf",
-  "href_patterns": ["Glounthaune-"],
+  "start_url": "https://parishestogether.ie/notices/newsletters",
+  "site_type": "publisher_scoped_bulletin",
   "timeout_ms": 30000,
   "total_timeout_s": 90,
-  "weeks_back": 0,
-  "weeks_ahead": 0,
-  "recorded_date": "2026-11-09",
-  "example_url": "https://parishestogether.ie/images/newsletters/Glounthaune-8-11-26.pdf",
+  "recorded_date": "2026-12-18",
   "steps": [
     {
-      "action": "download",
-      "url": "https://parishestogether.ie/images/newsletters/Glounthaune-8-11-26.pdf"
+      "action": "goto",
+      "url": "https://parishestogether.ie/notices/newsletters"
     }
   ],
   "operator_notes": [
-    "09/11/2026: Glounthaune-8-11-26.pdf used to soft-200 as HTML. Now proved GET 206 application/pdf magic %PDF, 290073 bytes. start_url is the PDF so the listing page is skipped."
+    "09/11/2026: Glounthaune-8-11-26.pdf used to soft-200 as HTML. Now proved GET 206 application/pdf magic %PDF, 290073 bytes. start_url is the PDF so the listing page is skipped.",
+    "18/12/2026: listing links 13 December PDF at /images/newsletters/Glounthaune-13-12-26.pdf. Live replay downloaded 288001 bytes; matching Glounthaune masthead and first named Sunday. Carraig’s different masthead is rejected; no guessed filenames are fetched when the listing lacks a current issue."
   ],
   "do_not": [
     "Do not keep Glounthaune-1-11-26.pdf.",
@@ -29,5 +26,6 @@
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "parish_scoped_only": true
 }
