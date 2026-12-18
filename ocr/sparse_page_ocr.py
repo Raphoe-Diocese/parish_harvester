@@ -9,6 +9,7 @@ those sparse pages from the rendered mega-PDF image and reuse that HTML
 everywhere (diocese viewer + parish slice).
 """
 
+import io
 import os
 import re
 import shutil
@@ -16,6 +17,8 @@ import statistics
 import subprocess
 import tempfile
 import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from ocr.text_extract import (
@@ -585,10 +588,74 @@ def _is_scan_speckle(line: str) -> bool:
     return not _WORDISH_RE.search(text)
 
 
-def ocr_page_image_columns(image) -> list[str]:
+def _orientation_probe(image, args: list[str], deadline: float) -> str:
+    """Bounded Tesseract probe; no source files or rotated PDFs are written."""
+    png = io.BytesIO()
+    image.save(png, format="PNG", dpi=(110, 110), compress_level=1)
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise subprocess.TimeoutExpired("tesseract orientation", 12)
+    result = subprocess.run(
+        ["tesseract", "stdin", "stdout", *args],
+        input=png.getvalue(), capture_output=True, check=True, timeout=remaining,
+        env={**os.environ, "OMP_THREAD_LIMIT": "1"},
+    )
+    return result.stdout.decode("utf-8", errors="replace")
+
+
+def _orientation_word_score(image, deadline) -> tuple[int, float]:
+    tsv = _orientation_probe(image, ["--psm", "6", "-l", "eng", "tsv"], deadline)
+    if not tsv.startswith("level\tpage_num\t"):
+        raise ValueError("invalid orientation TSV")
+    words = [r for line in tsv.splitlines() if line.startswith("5\t")
+             if len(r := line.split("\t", 11)) == 12 and r[11].strip()]
+    if not words:
+        return 0, 0.0
+    good = sum(float(r[10]) >= 70 and bool(re.search(r"[^\W\d_]{3}", r[11]))
+               for r in words)
+    return good, good / len(words)
+
+
+def orient_ocr_raster(image):
+    """Correct a sideways landscape scan only when two OCR checks agree.
+
+    Return a raster for text-only OCR; source PDF and original page index
+    remain unchanged. No coordinates from this rotated raster are published.
+    """
+    if image is None or image.width <= image.height or not shutil.which("tesseract"):
+        return image
+    try:
+        deadline = time.monotonic() + 12
+        sample = image.copy()
+        sample.thumbnail((1500, 1500))
+        osd = _orientation_probe(sample, ["--psm", "0", "-l", "osd"], deadline)
+        turn = re.search(r"^Rotate:\s*(90|270)\s*$", osd, re.M)
+        confidence = re.search(r"^Orientation confidence:\s*(\d+(?:\.\d+)?)\s*$", osd, re.M)
+        if not turn or not confidence or float(confidence[1]) < 3.5:
+            return image
+        clockwise = int(turn[1])
+        rasters = (sample, sample.rotate(-clockwise, expand=True), sample.rotate(clockwise, expand=True))
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            native, candidate, opposite = pool.map(lambda probe: _orientation_word_score(probe, deadline), rasters)
+        if time.monotonic() > deadline:
+            return image
+        count, share = candidate
+        if count < 25 or share < .40:
+            return image
+        if any(count < 2 * other_count + 20 or share < other_share + .15
+               for other_count, other_share in (native, opposite)):
+            return image
+        return image.rotate(-clockwise, expand=True)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return image
+
+
+def ocr_page_image_columns(image, *, orient: bool = False) -> list[str]:
     """OCR a bulletin page left-to-right by detected columns, then top-to-bottom."""
     if image is None:
         return []
+    if orient:
+        image = orient_ocr_raster(image)
     width, height = image.size
     top = int(height * 0.035)
     body = image.crop((0, top, width, height))
@@ -614,16 +681,16 @@ def ocr_page_image_columns(image) -> list[str]:
     return cleaned
 
 
-def ocr_pdf_page_lines(pdf_path: str | Path, page_index: int) -> list[str]:
+def ocr_pdf_page_lines(pdf_path: str | Path, page_index: int, *, orient: bool = False) -> list[str]:
     from ocr.ocr_cache import cached_pdf_result
 
     # convert_bulletin and the viewer polish both Tesseract the same smashed
     # pages; with OCR_PAGE_CACHE_DIR set the second read is free.
     return cached_pdf_result(
-        "tesseract-columns",
+        "tesseract-columns-oriented-v1" if orient else "tesseract-columns",
         pdf_path,
         str(int(page_index)),
-        lambda: ocr_page_image_columns(render_pdf_page_image(pdf_path, page_index)),
+        lambda: ocr_page_image_columns(render_pdf_page_image(pdf_path, page_index), orient=orient),
     )
 
 
