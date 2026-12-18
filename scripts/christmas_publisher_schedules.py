@@ -22,8 +22,8 @@ def _clocks(text):
 def publisher_schedules(today, year, config=None):
     """Only explicit reviewed schedules for this season; never fetch URLs in a build.
 
-    Each clock excerpt is from the official timetable. PDF rows additionally
-    record the printed corroboration separately (it may contain a typo).
+    Reviewed quotes name their source: a bulletin page or a parish timetable.
+    When a timetable quote is corroborated by a PDF, keep both distinct.
     """
     path = CONFIG if config is None else config
     for item in json.loads(path.read_text(encoding="utf-8")):
@@ -37,24 +37,47 @@ def publisher_schedules(today, year, config=None):
             continue
         if not all(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", item[key]) for key in ("key", "folder")):
             continue
+        bulletin = urlsplit(item.get("bulletin_url") or item["schedule_url"])
+        def exact_bulletin(url):
+            return (url.scheme == "https" and url.netloc == page.netloc and
+                    (url.path, url.query) == (bulletin.path, bulletin.query) and
+                    url.path.endswith(".pdf") and re.fullmatch(r"page=[1-9]\d*", url.fragment))
+
         valid = True
         seen = set()
         for row in item["services"]:
             u = urlsplit(row["url"])
-            identity = (row["day"], row["clock"])
+            identity = (row["day"], row.get("venue", "").casefold(), row["clock"])
+            mode = row.get("source_type", "timetable" if row["day"] == "eve" else "pdf_corroboration")
             if (identity in seen or row["day"] not in {"eve", "day"} or
                     not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", row["clock"]) or
                     u.scheme != "https" or u.netloc != page.netloc or
-                    _clocks(row["time"]) != {row["clock"]} or _clocks(row["excerpt"]) != {row["clock"]}):
+                    _clocks(row["time"]) != {row["clock"]} or row["clock"] not in _clocks(row["excerpt"])):
                 valid = False
                 break
-            if row["day"] == "eve":
-                valid = u.path == page.path and u.query == page.query and u.fragment.startswith(":~:text=")
+            if mode == "timetable":
+                valid = (u.path == page.path and u.query == page.query and
+                         u.fragment.startswith(":~:text=") and _clocks(row["excerpt"]) == {row["clock"]})
+            elif mode in {"bulletin", "pdf_corroboration"}:
+                valid = bool(exact_bulletin(u) and (mode == "bulletin" or row.get("pdf_excerpt")))
             else:
-                valid = (u.path.endswith(".pdf") and bool(re.fullmatch(r"page=[1-9]\d*", u.fragment))
-                         and bool(row.get("pdf_excerpt")))
+                valid = False
             if not valid:
                 break
             seen.add(identity)
-        if valid and set(day for day, _ in seen) == {"eve", "day"}:
+        for notice in item.get("confessions", []):
+            u = urlsplit(notice["url"])
+            occurs = date.fromisoformat(notice["date"])
+            clocks = set(notice.get("clocks", []))
+            day = occurs.strftime("%A")
+            printed_date = rf"\b{day}\s+0?{occurs.day}(?:st|nd|rd|th)?\s+December\b"
+            printed_label = rf"^{day[:3]}\s+0?{occurs.day}\s+Dec:"
+            if (not clocks or _clocks(notice["text"]) != clocks or _clocks(notice["excerpt"]) != clocks or
+                    not date(year, 12, 1) <= occurs <= date(year, 12, 25) or not exact_bulletin(u) or
+                    not re.search(printed_date, notice["excerpt"], re.I) or
+                    not re.match(printed_label, notice["text"], re.I)):
+                valid = False
+                break
+        days = {day for day, _, _ in seen}
+        if valid and (days == {"eve", "day"} or (days == {"eve"} and item.get("partial") is True)):
             yield item

@@ -166,13 +166,15 @@ def copy_rows(raw: str, folder: str, kind: str) -> list[Row]:
             if not heading or not body:
                 continue
             entries = body.splitlines()
+            other_sources = re.findall(r"^Also printed in .*?: (https://[^\s]+)$", body, re.M)
+            other_keys = parish_keys(" ".join(f'href="{html.escape(u)}"' for u in other_sources), folder)
             for i, line in enumerate(entries):
                 match = re.match(r"Christmas (Eve|Day):\s*(.*)", line, re.I)
                 if match:
                     following = entries[i+1] if i+1 < len(entries) else ""
                     href = following.partition("Source: ")[2]
                     out.append(Row("mass", match[1].lower(), match[2],
-                                   parish_keys(f'href="{html.escape(href)}"', folder),
+                                   parish_keys(f'href="{html.escape(href)}"', folder) | other_keys,
                                    frozenset({" ".join(sorted(words(heading)))}),
                                    frozenset({href}) if href else frozenset()))
         return out
@@ -434,12 +436,13 @@ def check_publisher_schedules(folder, today, modes):
         if review["folder"] != folder:
             continue
         key = review["key"]
-        name = " ".join(sorted(words(key.replace("-", " "))))
+        name = " ".join(sorted(words(review.get("label") or key.replace("-", " "))))
         for entry in review["services"]:
             outcomes = {}
+            venue = words(entry.get("venue", ""))
             for mode, rows in modes.items():
                 matches = [r for r in rows if r.day == entry["day"] and
-                           (key in r.keys or name in r.names) and
+                           (key in r.keys or name in r.names) and venue <= words(r.text) and
                            entry["clock"] in {clock for _, clock in clocks(r.text)}]
                 if not matches:
                     reason = "missing_or_wrong_time"
@@ -452,7 +455,7 @@ def check_publisher_schedules(folder, today, modes):
                 outcomes[mode] = reason
             if set(outcomes.values()) != {"matched_reviewed_source"}:
                 results.append({"parish": key, "kind": "mass", "day": entry["day"], "clock": entry["clock"],
-                                "publisher_url": entry["url"], "checks": outcomes})
+                                "venue": entry.get("venue", ""), "publisher_url": entry["url"], "checks": outcomes})
     return results
 
 

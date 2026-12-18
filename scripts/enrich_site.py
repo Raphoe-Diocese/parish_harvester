@@ -1389,10 +1389,16 @@ def _christmas_source_label(url: str, *, check: bool = False) -> str:
 def _from_line(entry: dict) -> str:
     """'From the <Parish> newsletter dated DD/MM/YYYY' linked to that newsletter's text version."""
     if source := entry.get("publisher_schedule"):
-        return (f'<span class="from">From the {html.escape(entry["name"])} official Christmas timetable · '
-                f'<a href="{html.escape(source)}">Parish timetable</a></span>')
+        document = "newsletter" if urlsplit(source).path.endswith(".pdf") else "official Christmas timetable"
+        date_label = f' dated {entry["date_uk"]}' if document == "newsletter" else ""
+        return (f'<span class="from">From the {html.escape(entry["name"])} {document}{html.escape(date_label)} · '
+                f'<a href="{html.escape(source)}">{_christmas_source_label(source) if date_label else "Parish timetable"}</a></span>')
     note = (f' · <a class="newer" href="{html.escape(entry.get("href") or "")}">{NEWER_NEWSLETTER_NOTE}</a>'
             if entry.get("newer_note") else "")
+    if shared := entry.get("shared_mass_proof"):
+        note += " · Also printed in " + ", ".join(
+            f'<a href="{html.escape(url)}">{html.escape(label)}</a>' for label, url in shared
+        )
     return (
         f'<span class="from">From the {html.escape(entry["name"])} newsletter dated {html.escape(entry["date_uk"])} · '
         f'<a href="{html.escape(_text_version_url(entry))}">{_christmas_source_label(_text_version_url(entry))}</a>{note}</span>'
@@ -1536,9 +1542,12 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
         for heading, line, url in e.get("extra", []):
             out.extend((line if heading == "Confessions" else f"{heading}: {line}", f"Source: {_broadcast_source_url(url)}"))
         if source := e.get("publisher_schedule"):
-            out.append(f"From the {e['name']} official Christmas timetable: {source}")
+            document = ("newsletter dated " + e["date_uk"]) if urlsplit(source).path.endswith(".pdf") else "official Christmas timetable"
+            out.append(f"From the {e['name']} {document}: {source}")
         else:
             out.append(f"From the {e['name']} newsletter dated {e['date_uk']}")
+        for label, url in e.get("shared_mass_proof", []):
+            out.append(f"Also printed in {label}: {_broadcast_source_url(url)}")
         if e.get("newer_note"):
             out.append(f"{NEWER_NEWSLETTER_NOTE}: {BASE}{e['href']}")
         out.append("")
@@ -1911,6 +1920,37 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
                 "curated": True, "kept": True, **({"newer_note": True} if newer else {}), **parts})
 
 
+def _past_or_superseded_confession(text, reviewed, today):
+    """Match only explicitly dated confessions, and require the printed venue."""
+    date_label = re.match(r"^Confessions, \w{3} (\d{1,2}) Dec:", text)
+    if not date_label:
+        return False
+    try:
+        shown = date(today.year, 12, int(date_label[1]))
+    except ValueError:
+        return False
+    if shown < today:
+        return True
+    normalized = f" {_words(text)} "
+    return any(rec["date"] == shown.isoformat() and rec.get("venue") and
+               f" {_words(rec['venue'])} " in normalized for rec in reviewed)
+
+
+def _keep_older_independent_notices(entry, reviewed, today):
+    """Retain an earlier notice with its own dates and citations, not its superseded Masses."""
+    before = entry.get("items") or []
+    links = entry.get("item_urls") or []
+    kept = [i for i, (kind, text) in enumerate(before)
+            if kind != "cconf" or not _past_or_superseded_confession(text, reviewed, today)]
+    extras = [(heading, text, url) for heading, text, url in entry.get("extra", [])
+              if heading != "Confessions" or not _past_or_superseded_confession(text, reviewed, today)]
+    if not (kept or extras):
+        return None
+    return {**entry, "times": {"eve": [], "day": []}, "time_urls": {"eve": [], "day": []},
+            "time_sources": {"eve": [], "day": []}, "curated": True, "extra": extras,
+            "items": [before[i] for i in kept], "item_urls": [links[i] if i < len(links) else "" for i in kept]}
+
+
 def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, counted, today, year):
     """Fill an otherwise empty Mass schedule without replacing or mixing conflicting sources."""
     for review in publisher_schedules(today, year):
@@ -1926,24 +1966,97 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
         diocese = _diocese_short(row["diocese"])
         entries = by_diocese.setdefault(diocese, [])
         existing = [entry for entry in entries if entry["key"] == key]
-        if any(any(entry["times"].values()) for entry in existing):
+        if digest := review.get("register_pdf_sha256"):
+            if row.get("last_pdf_sha256") != digest or row.get("last_pdf_week") != review["bulletin_date"]:
+                continue
+        issue = date.fromisoformat(review["bulletin_date"])
+        replace = []
+        if review.get("replace_older") and review.get("register_pdf_sha256"):
+            replace = [entry for entry in existing if (_entry_issue_date(entry) or date.max) < issue]
+        if any(any(entry["times"].values()) for entry in existing if entry not in replace):
             continue
+        for entry in replace:
+            entries.remove(entry)
+            if notices := _keep_older_independent_notices(entry, review.get("confessions", []), today):
+                entries.append(notices)
         times, urls, sources = ({day: [] for day in ("eve", "day")} for _ in range(3))
         for service in sorted(review["services"], key=lambda r: r["clock"]):
             day = service["day"]
-            times[day].append(f"Mass, {service['time']}")
+            venue = f"{service['venue']}: " if service.get("venue") else ""
+            times[day].append(f"{venue}{service.get('kind', 'Mass')}, {service['time']}")
             urls[day].append(service["url"])
             sources[day].append(service["excerpt"])
-        name = html.unescape(row.get("display_name") or key)
+        name = review.get("label") or html.unescape(row.get("display_name") or key)
+        extras = [("Confessions", rec["text"], rec["url"]) for rec in review.get("confessions", [])
+                  if today <= date.fromisoformat(rec["date"])]
         entries.append({
             "key": key, "folder": folder, "name": name, "href": href, "ocr_href": href,
-            "date_uk": _issue_uk(review["bulletin_date"]), "items": [], "times": times,
+            "extra": extras, "item_urls": [url for _, _, url in extras],
+            "items": [("cconf", text) for _, text, _ in extras],
+            "date_uk": _issue_uk(review["bulletin_date"]), "times": times,
             "time_sources": sources, "time_urls": urls, "publisher_schedule": review["schedule_url"],
         })
         slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
         if key not in counted:
             current[diocese] = current.get(diocese, 0) + 1
             counted.add(key)
+
+
+# Only an independently checked partnership. Identical times elsewhere do
+# not prove identical Masses, especially at different churches.
+_SHARED_CHRISTMAS_PARTNERSHIPS = (
+    ("derry", "bellaghyparish", "greenlough", "13/12/2026",
+     {"eve": {("bellaghy", "16:00"), ("greenlough", "18:00"), ("ballyscullion", "20:00")},
+      "day": {("greenlough", "08:00"), ("ballyscullion", "09:30"), ("bellaghy", "11:00")}}),
+)
+
+
+def _shared_christmas_clocks(lines):
+    pieces = re.split(r"[,;]", " ".join(lines))
+    result = []
+    for piece in pieces:
+        match = re.fullmatch(r"\s*([A-Za-z]+)(?:\s+at\s+|:\s*)"
+                             r"(1[0-2]|[1-9])(?:[.:]([0-5]\d))?\s*([ap])m\.?", piece.strip(), re.I)
+        if not match:
+            return set()
+        venue, hour, minute, suffix = match.groups()
+        result.append((venue.lower(), f"{int(hour) % 12 + 12 * (suffix.lower() == 'p'):02d}:{int(minute or 0):02d}"))
+    return set(result) if len(result) == len(set(result)) else set()
+
+
+def _consolidate_shared_christmas(by_diocese):
+    for entries in by_diocese.values():
+        for folder, canonical, alternate, issue, expected in _SHARED_CHRISTMAS_PARTNERSHIPS:
+            pair = [[e for e in entries if e["key"] == k and e["folder"] == folder and e["date_uk"] == issue]
+                    for k in (canonical, alternate)]
+            if any(len(part) != 1 for part in pair):
+                continue
+            primary, duplicate = (part[0] for part in pair)
+            if not all(_shared_christmas_clocks(e["times"][day]) == expected[day]
+                       for e in (primary, duplicate) for day in ("eve", "day")):
+                continue
+            def linked(e, day):
+                if not e["time_urls"].get(day):
+                    return False
+                link = urlsplit(e["time_urls"][day][0])
+                return (not link.scheme and not link.netloc and
+                        link.path == f"/parishes/{folder}/{e['key']}.html" and
+                        re.fullmatch(r"pp-source-\d+", link.fragment))
+
+            if not all(linked(e, day) for e in (primary, duplicate) for day in ("eve", "day")):
+                continue
+            # Keep both independently printed sources. Do not lose other notices
+            # from either parish when hiding the repeated Mass timetable.
+            primary["shared_mass_proof"] = [
+                (f"{duplicate['name']} Christmas Eve source", duplicate["time_urls"]["eve"][0]),
+                (f"{duplicate['name']} Christmas Day source", duplicate["time_urls"]["day"][0]),
+            ]
+            if duplicate["items"] or duplicate.get("extra"):
+                for slot in ("times", "time_urls", "time_sources"):
+                    duplicate[slot] = {"eve": [], "day": []}
+                duplicate["curated"] = True
+            else:
+                entries.remove(duplicate)
 
 
 def christmas_entries(site: Path, status: dict, today: date, *, link: bool = True,
@@ -2108,6 +2221,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
         })
     _add_kept_times(site, parishes, curated, by_diocese, slug_for, current_by_diocese, counted, today, year)
     _add_publisher_schedules(site, parishes, by_diocese, slug_for, current_by_diocese, counted, today, year)
+    _consolidate_shared_christmas(by_diocese)
     return {"by_diocese": by_diocese, "slug_for": slug_for, "current": current_by_diocese, "review": review}
 
 
