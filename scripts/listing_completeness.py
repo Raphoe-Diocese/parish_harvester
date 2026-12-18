@@ -562,6 +562,27 @@ def check_reviewed_events(folder, today, window, modes, inventory, reviewed, *, 
     return checked, result
 
 
+# An image-only page cannot be read by the text check. If the OCR text of that same page
+# mentions Christmas, a Mass or Reconciliation, a person must look at the picture. This only
+# raises a flag: nothing is ever published or counted from the (often garbled) OCR text.
+VISUAL_CHECK_WORDS = re.compile(r"\b(christmas|xmas|nativity|masses|mass|reconciliation)\b", re.I)
+_OCR_PAGE = re.compile(r'<p class="page-label">Page (\d+)</p>(.*?)(?=<p class="page-label">|\Z)', re.S)
+
+
+def ocr_page_words(site: Path, folder: str, key: str, page_no: int) -> list[str]:
+    """Wording that matters, found in the OCR text of one page of this parish's bulletin."""
+    path = site / "parishes" / folder / f"{key}-ocr.html"
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    pages = {int(n): text for n, text in _OCR_PAGE.findall(raw)}
+    # The OCR page labels the mega-PDF page. If the label is missing, use the whole parish
+    # text rather than miss a flag: a flag costs a look, a miss costs a Mass.
+    text = pages.get(page_no, raw if not pages else "")
+    return sorted({m.group(1).lower() for m in VISUAL_CHECK_WORDS.finditer(plain(text))})
+
+
 def summarize(results, unmapped):
     # One count per state; these always add up to expected_parishes. No state here is a
     # pass: text_screened only means the text was read, and only a person can verify.
@@ -578,6 +599,7 @@ def summarize(results, unmapped):
         "reviewed_mass_differences": sum(len(r["publisher_differences"]) for r in results),
         "reviewed_event_differences": sum(len(r["reviewed_event_differences"]) for r in results),
         "candidate_differences": sum(len(r["review"]) for r in results),
+        "visual_check_flags": sum(len(r["visual_check_flags"]) for r in results),
         "media_readiness": "blocked" if any(r["media_readiness"] == "blocked" for r in results) else "unverified",
     }
 
@@ -597,7 +619,8 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
     marker = re.search(r'(\d{2}/\d{2}/\d{4}) to (\d{2}/\d{2}/\d{4})', files.get(("event", "broadcast"), ""))
     window = tuple(uk_date(t) for t in marker.groups()) if marker else (today, today + timedelta(days=6))
     result = {"diocese": folder, "slug": slug, "listing_pages": sorted(f"{k}:{m}" for k, m in files),
-              "source_state": "input_missing", "mapped_bulletins": 0, "source_gaps": [], "counts": {}, "review": []}
+              "source_state": "input_missing", "mapped_bulletins": 0, "source_gaps": [], "counts": {}, "review": [],
+              "visual_check_flags": []}
     result["publisher_differences"] = check_publisher_schedules(folder, today, {
         "reader": grid.get(("mass", "reader"), []), "broadcast": grid.get(("mass", "broadcast"), []),
         "copy": copy["mass"],
@@ -677,6 +700,13 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
             page = pages[absolute-1]
             if len(words(page)) < 12:
                 result["source_gaps"].append({"parish": key, "page": absolute, "reason": "scan_or_short_text_needs_visual_review"})
+                if found := ocr_page_words(site, folder, key, absolute):
+                    result["visual_check_flags"].append({
+                        "parish": key, "label": label, "page": absolute, "ocr_words": found,
+                        "staged_pdf_page": f"mega_pdf/{pdf.name}#page={absolute}",
+                        "parish_reader": f"/parishes/{folder}/{key}.html"})
+                    if coverage.get(key) == "weak_text":
+                        coverage[key] = "visual_check_needed"
                 continue
             for notice in candidate_rows(page, absolute, issue, today, christmas):
                 identity = notice.kind, notice.day, notice.clock, notice.clue
@@ -696,6 +726,8 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
                                              "parish_reader": f"/parishes/{folder}/{key}.html",
                                              "kind": notice.kind, "day": notice.day, "clock": notice.clock,
                                              "after_mass": notice.after_mass, "checks": checks})
+    if result["visual_check_flags"]:
+        result["media_readiness"] = "blocked"
     result["coverage"]["text_screened"] = sum(state == "text_screened" for state in coverage.values())
     result["coverage"]["source_unverified"] = len(coverage) - result["coverage"]["text_screened"]
     result["counts"] = dict(counts)
@@ -727,6 +759,8 @@ def main():
           f"Media readiness: {coverage['media_readiness']}.")
     print("Parishes by state (none is a pass; only a person can verify): "
           + ", ".join(f"{k} {v}" for k, v in coverage["parishes_by_state"].items()) + ".")
+    print(f"Image-only pages with Christmas, Mass or Reconciliation wording that a person must look at: "
+          f"{coverage['visual_check_flags']} (media readiness stays blocked while any is open).")
     print(f"Listing coverage: {sum(r['source_state'] == 'scanned' for r in results)}/{len(results)} diocesan PDF maps processed; "
           f"{sum(len(r['source_gaps']) for r in results)} source pages/entries need separate review; "
           f"{sum(len(r['review']) for r in results)} PDF candidate differences; "
