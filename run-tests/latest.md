@@ -1,16 +1,18 @@
-# Run tests — run 50345738375
+# Run tests — run 50345905052
 
-- Title: Use exact official bulletin links for Glounthaune, Creggan and Youghal
-- Event: pull_request · branch codex/verified-publisher-pickup-guard · commit cc9e9558
-- Started: 2026-12-18T17:07:27Z · updated: 2026-12-18T17:12:14Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50345738375
+- Title: Restore eight printed Dublin Christmas Masses and two notices
+- Event: pull_request · branch codex/christmas-visual-dublin-evidence · commit 8b0245eb
+- Started: 2026-12-18T17:08:22Z · updated: 2026-12-18T17:12:48Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50345905052
 
 ## Jobs
 
-- test: success
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (0)
+## Warnings and errors (1)
 
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50345738375) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50345905052) for details.
