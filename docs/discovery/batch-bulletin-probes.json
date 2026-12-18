@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T14:31:41.614642+00:00",
+  "generated_at": "2026-12-18T20:29:42.321282+00:00",
   "target_date": "2026-12-13",
   "total_unresolved_leads": 726,
   "window_start": 0,
@@ -177,8 +177,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "unreachable_or_too_large",
-      "fetch_error": "refused"
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "candidate_links": 0
     },
     {
       "parish": "bunninadden",
@@ -1147,12 +1147,15 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "candidate_verified_masthead",
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check",
+      "fallback_website": "https://www.naasparish.ie/",
+      "found_by": "scanner",
+      "found_on": "https://www.naasparish.ie/parish-newsletter/",
       "document_url": "https://www.naasparish.ie/wp-content/uploads/2026/12/newsletter-13th-December-2026.pdf",
       "file_kind": "pdf",
       "issue_date": "2026-12-13",
-      "masthead_verified": true,
       "bytes": 703293,
-      "reason": "Direct PDF has target-Sunday masthead; parish identity still needs checking"
+      "masthead_verified": true
     },
     {
       "parish": "tydavnet",
@@ -1953,7 +1956,7 @@
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "unreachable_or_too_large",
-      "fetch_error": "other"
+      "fetch_error": "dns"
     },
     {
       "parish": "ardcarne",
@@ -5794,7 +5797,7 @@
       "source_type": "website",
       "verdict": "not_verified",
       "reason": "unreachable_or_too_large",
-      "fetch_error": "timeout"
+      "fetch_error": "other"
     },
     {
       "parish": "headford",
@@ -6005,8 +6008,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "unreachable_or_too_large",
-      "fetch_error": "timeout"
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "candidate_links": 0
     },
     {
       "parish": "killester",
@@ -7032,13 +7035,8 @@
       "seed": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/628/NewsLetter/44261246-fe1c-4fd9-9b8d-bc15c74c69c9.pdf",
       "status_hint": "unmatched",
       "source_type": "mcn_live",
-      "verdict": "candidate_verified_masthead",
-      "document_url": "https://d3gxiup807zlof.cloudfront.net/live/Uploads/628/NewsLetter/d79fa16d-844a-41f2-a387-f23c83c91c91.pdf",
-      "file_kind": "pdf",
-      "bytes": 122829,
-      "issue_date": "2026-12-13",
-      "masthead_verified": true,
-      "reason": "Same MCN church ID and requested printed Sunday"
+      "verdict": "not_verified",
+      "reason": "mcn_file_or_issue_date_unverified"
     },
     {
       "parish": null,
@@ -7172,8 +7170,8 @@
       "status_hint": "skipped",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "ssl"
     },
     {
       "parish": "caheragh",
@@ -7730,8 +7728,9 @@
       "status_hint": "failed",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "unreachable_or_too_large",
-      "fetch_error": "http_503"
+      "fallback_website": "https://www.clonesparish.com/",
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "candidate_links": 0
     },
     {
       "parish": "crosshaven",
@@ -8441,10 +8440,16 @@
       "seed": "https://jbmparish.com/wp-content/uploads/2026/12/missalette_06.12.2026.pdf",
       "status_hint": "stale_rejected",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
+      "verdict": "candidate_verified_masthead",
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check",
       "fallback_website": "https://jbmparish.com/",
-      "candidate_links": 0
+      "found_by": "scanner",
+      "found_on": "https://jbmparish.com/newsletters/",
+      "document_url": "https://jbmparish.com/wp-content/uploads/2026/12/Newsletter-13-12-2026-SJBM.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-13",
+      "bytes": 161713,
+      "masthead_verified": true
     },
     {
       "parish": "charlestown",
@@ -8954,8 +8959,8 @@
       "status_hint": "skipped",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 3
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "ssl"
     },
     {
       "parish": "stamullen",
@@ -9236,21 +9241,27 @@
       "seed": "http://www.jbmparish.com",
       "status_hint": "found_website",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "verdict": "candidate_verified_masthead",
+      "found_by": "scanner",
+      "found_on": "https://jbmparish.com/newsletters/",
+      "document_url": "https://jbmparish.com/wp-content/uploads/2026/12/Newsletter-13-12-2026-SJBM.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-13",
+      "bytes": 161713,
+      "masthead_verified": true,
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
     }
   ],
   "summary": {
     "probed": 726,
-    "verified_candidate_links": 82,
-    "not_verified": 644,
+    "verified_candidate_links": 83,
+    "not_verified": 643,
     "probe_exceptions": 0,
     "requires_masthead_check": 32,
-    "masthead_verified": 50,
+    "masthead_verified": 51,
     "total_checked_this_week": 856,
-    "total_verified_links_this_week": 113,
-    "total_masthead_verified_this_week": 70,
+    "total_verified_links_this_week": 114,
+    "total_masthead_verified_this_week": 71,
     "total_candidates_needing_identity_review": 5
   }
 }
