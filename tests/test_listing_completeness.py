@@ -438,3 +438,12 @@ def test_text_page_with_a_large_picture_is_not_counted_as_text_screened(tmp_path
     monkeypatch.setattr(audit, "large_image_pages", lambda pdf, wanted, fraction=0.2: set())
     r = audit.check_diocese(tmp_path, "derry", NOW, "pdftotext", inventory=inventory)
     assert r["coverage"]["by_parish"] == {"scanned": "text_screened"} and r["text_with_large_image"] == []
+
+
+def test_a_picture_check_that_cannot_run_is_reported_not_silent(tmp_path, monkeypatch):
+    inventory = _scanned_site(tmp_path, monkeypatch, [], outputs=True)  # the fixture PDF is not a real PDF
+    monkeypatch.setattr(subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess(
+        a, 0, stdout=b"\f" + b"Fresh bulletin contains prayer marriages collection festive choir baptism music fellowship council pastoral." + b"\f"))
+    r = audit.check_diocese(tmp_path, "derry", NOW, "pdftotext", inventory=inventory)
+    assert r["image_check_error"].startswith("derry_mega_bulletin.pdf:")
+    assert audit.summarize([r], [])["picture_check_failed"] == [r["image_check_error"]]

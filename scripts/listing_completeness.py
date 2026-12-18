@@ -568,6 +568,9 @@ def check_reviewed_events(folder, today, window, modes, inventory, reviewed, *, 
 LARGE_IMAGE_PAGE_FRACTION = 0.20
 
 
+IMAGE_CHECK_ERRORS: list[str] = []  # set when the picture check could not run, so it is never silent
+
+
 def large_image_pages(pdf: Path, wanted: set[int], fraction: float = LARGE_IMAGE_PAGE_FRACTION) -> set[int]:
     """Mega-PDF page numbers (1-based) among `wanted` that carry a large embedded picture."""
     if not wanted:
@@ -590,7 +593,8 @@ def large_image_pages(pdf: Path, wanted: set[int], fraction: float = LARGE_IMAGE
                 if covered / area >= fraction:
                     found.add(number)
         return found
-    except Exception:  # an unreadable PDF has no pictures we can see: the text check already reports it
+    except Exception as exc:  # the text check still reports; the report must say the picture check did not run
+        IMAGE_CHECK_ERRORS.append(f"{pdf.name}: {type(exc).__name__}")
         return set()
 
 
@@ -643,6 +647,7 @@ def summarize(results, unmapped):
         "candidate_differences": sum(len(r["review"]) for r in results),
         "visual_check_flags": sum(len(r["visual_check_flags"]) for r in results),
         "text_with_large_image_pages": sum(len(r["text_with_large_image"]) for r in results),
+        "picture_check_failed": sorted(r["image_check_error"] for r in results if r.get("image_check_error")),
         "media_readiness": "blocked" if any(r["media_readiness"] == "blocked" for r in results) else "unverified",
     }
 
@@ -729,7 +734,10 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
         if (isinstance(entry, dict) and type(entry.get("start_page")) is int and type(entry.get("end_page")) is int
                 and 1 <= entry["start_page"] <= entry["end_page"] <= len(pages)):
             spans[key] = range(entry["start_page"], entry["end_page"] + 1)
+    before = len(IMAGE_CHECK_ERRORS)
     big_pages = large_image_pages(pdf, {n for r in spans.values() for n in r if len(words(pages[n-1])) >= 12})
+    if len(IMAGE_CHECK_ERRORS) > before:
+        result["image_check_error"] = IMAGE_CHECK_ERRORS[-1]
     for key, r in spans.items():
         if hits := [n for n in r if n in big_pages]:
             large_images[key] = hits
@@ -823,6 +831,9 @@ def main():
           f"Media readiness: {coverage['media_readiness']}.")
     print("Parishes by state (none is a pass; only a person can verify): "
           + ", ".join(f"{k} {v}" for k, v in coverage["parishes_by_state"].items()) + ".")
+    if coverage["picture_check_failed"]:
+        print("WARNING: the large-picture check could not run for: " + "; ".join(coverage["picture_check_failed"])
+              + ". Those parishes may be counted text-screened wrongly.")
     print(f"Text pages that also carry a large picture, so not counted as text-screened: "
           f"{coverage['text_with_large_image_pages']} pages (needs a visual check).")
     print(f"Image-only pages with Christmas, Mass or Reconciliation wording that a person must look at: "
