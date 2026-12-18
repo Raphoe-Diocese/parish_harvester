@@ -37,6 +37,12 @@ def publisher_schedules(today, year, config=None):
             continue
         if not all(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", item[key]) for key in ("key", "folder")):
             continue
+        bulletin = urlsplit(item.get("bulletin_url") or item["schedule_url"])
+        def exact_bulletin(url):
+            return (url.scheme == "https" and url.netloc == page.netloc and
+                    (url.path, url.query) == (bulletin.path, bulletin.query) and
+                    url.path.endswith(".pdf") and re.fullmatch(r"page=[1-9]\d*", url.fragment))
+
         valid = True
         seen = set()
         for row in item["services"]:
@@ -53,8 +59,7 @@ def publisher_schedules(today, year, config=None):
                 valid = (u.path == page.path and u.query == page.query and
                          u.fragment.startswith(":~:text=") and _clocks(row["excerpt"]) == {row["clock"]})
             elif mode in {"bulletin", "pdf_corroboration"}:
-                valid = (u.path.endswith(".pdf") and bool(re.fullmatch(r"page=[1-9]\d*", u.fragment)) and
-                         (mode == "bulletin" or bool(row.get("pdf_excerpt"))))
+                valid = bool(exact_bulletin(u) and (mode == "bulletin" or row.get("pdf_excerpt")))
             else:
                 valid = False
             if not valid:
@@ -64,10 +69,13 @@ def publisher_schedules(today, year, config=None):
             u = urlsplit(notice["url"])
             occurs = date.fromisoformat(notice["date"])
             clocks = set(notice.get("clocks", []))
+            day = occurs.strftime("%A")
+            printed_date = rf"\b{day}\s+0?{occurs.day}(?:st|nd|rd|th)?\s+December\b"
+            printed_label = rf"^{day[:3]}\s+0?{occurs.day}\s+Dec:"
             if (not clocks or _clocks(notice["text"]) != clocks or _clocks(notice["excerpt"]) != clocks or
-                    not date(year, 12, 1) <= occurs <= date(year, 12, 25) or
-                    u.scheme != "https" or u.netloc != page.netloc or not u.path.endswith(".pdf") or
-                    not re.fullmatch(r"page=[1-9]\d*", u.fragment)):
+                    not date(year, 12, 1) <= occurs <= date(year, 12, 25) or not exact_bulletin(u) or
+                    not re.search(printed_date, notice["excerpt"], re.I) or
+                    not re.match(printed_label, notice["text"], re.I)):
                 valid = False
                 break
         days = {day for day, _, _ in seen}

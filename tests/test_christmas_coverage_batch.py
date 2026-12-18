@@ -1,5 +1,5 @@
 from datetime import date
-
+import json
 
 from scripts import enrich_site as es, listing_completeness as audit
 
@@ -26,6 +26,8 @@ def test_reviewed_late_unharvested_sources_render_in_all_listings(tmp_path):
     raphoe, dublin = [(tmp_path / "christmas" / f / "broadcast/index.html").read_text() for f in ("raphoe", "dublin")]
     assert "Star of The Sea Church, Glenvar: Mass, 6pm" in raphoe
     assert "Fri 18 Dec: Exposition &amp; Reconciliation, St Peter’s Church, Milford, 7pm to 8pm." in raphoe
+    reader = (tmp_path / "christmas/raphoe/index.html").read_text()
+    assert "Fri 18 Dec: Exposition &amp; Reconciliation, St Peter’s Church, Milford," in reader
     assert "Church of Mary Immaculate: Mass, 10pm" in raphoe
     sandy = dublin.split("<h2>Sandyford</h2>")[1].partition("</div>")[0]
     assert "St Patrick’s" in sandy and "Christmas Day:</strong>" in sandy
@@ -48,7 +50,7 @@ def test_newer_digest_blocks_replacing_prior_schedule(tmp_path):
 
 def shared_items():
     participants = ["bellaghyparish", "greenlough"]
-    sources = [{"eve": [f"/{k}.html#pp-source-1"], "day": [f"/{k}.html#pp-source-2"]} for k in participants]
+    sources = [{"eve": [f"/parishes/derry/{k}.html#pp-source-1"], "day": [f"/parishes/derry/{k}.html#pp-source-2"]} for k in participants]
     times = [
         {"eve": ["Bellaghy at 4pm, Greenlough at 6pm, Ballyscullion at 8pm"],
          "day": ["Greenlough at 8am, Ballyscullion at 9.30am, Bellaghy at 11am"]},
@@ -80,3 +82,36 @@ def test_stranorlar_dates_remain_separate_and_each_has_its_own_original_source()
     assert not held
     assert [(day.day,"McElhinney’s" in text,"SuperValu" in text) for day,text,*_ in rows]==[(19,True,False),(20,False,True)]
     assert all(url.endswith("#page=1") for _,_,url,_,_ in rows)
+
+def test_older_mass_override_retains_an_independent_notice_but_not_superseded_confession():
+    old = {
+        "items": [("cconf", "Confessions, Fri 18 Dec: St Peter's Church, Milford: 7:30pm."),
+                  ("cservice", "Christmas concert: Fri 18 Dec at 7pm.")],
+        "item_urls": ["/superseded", "/concert"],
+        "extra": [("Confessions", "Confessions, Fri 18 Dec: St Peter's Church, Milford: 7:30pm.", "/superseded")],
+        "date_uk": "06/12/2026",
+        "times": {"day": ["old"], "eve": []},
+    }
+    reviewed = [{"date":"2026-12-18", "venue":"St Peter’s Church, Milford"}]
+    kept = es._keep_older_independent_notices(old, reviewed, NOW)
+    assert kept["date_uk"] == old["date_uk"] and kept["item_urls"] == ["/concert"]
+    assert kept["extra"] == [] and not any(kept["times"].values())
+
+
+def test_wrong_parish_proof_blocks_shared_deduplication():
+    a,b=shared_items()
+    b["time_urls"]["eve"] = ["/parishes/derry/other.html#pp-source-1"]
+    entries = [a,b]
+    es._consolidate_shared_christmas({"Derry": entries})
+    assert len(entries)==2 and "shared_mass_proof" not in a
+
+def test_confession_date_and_exact_issue_must_match_reviewed_evidence(tmp_path):
+    record = next(x for x in es.publisher_schedules(NOW, 2026) if x["key"]=="milfordrathmullanparishes")
+    path = tmp_path / "source.json"
+    record["confessions"][0]["date"] = "2026-12-19"
+    path.write_text(json.dumps([record]))
+    assert list(es.publisher_schedules(NOW, 2026, config=path))==[]
+    record["confessions"][0]["date"] = "2026-12-18"
+    record["services"][0]["url"] = "https://milfordrathmullanparishes.ie/other.pdf#page=1"
+    path.write_text(json.dumps([record]))
+    assert list(es.publisher_schedules(NOW, 2026, config=path))==[]

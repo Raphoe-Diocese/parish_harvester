@@ -1920,6 +1920,37 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
                 "curated": True, "kept": True, **({"newer_note": True} if newer else {}), **parts})
 
 
+def _past_or_superseded_confession(text, reviewed, today):
+    """Match only explicitly dated confessions, and require the printed venue."""
+    date_label = re.match(r"^Confessions, \w{3} (\d{1,2}) Dec:", text)
+    if not date_label:
+        return False
+    try:
+        shown = date(today.year, 12, int(date_label[1]))
+    except ValueError:
+        return False
+    if shown < today:
+        return True
+    normalized = f" {_words(text)} "
+    return any(rec["date"] == shown.isoformat() and rec.get("venue") and
+               f" {_words(rec['venue'])} " in normalized for rec in reviewed)
+
+
+def _keep_older_independent_notices(entry, reviewed, today):
+    """Retain an earlier notice with its own dates and citations, not its superseded Masses."""
+    before = entry.get("items") or []
+    links = entry.get("item_urls") or []
+    kept = [i for i, (kind, text) in enumerate(before)
+            if kind != "cconf" or not _past_or_superseded_confession(text, reviewed, today)]
+    extras = [(heading, text, url) for heading, text, url in entry.get("extra", [])
+              if heading != "Confessions" or not _past_or_superseded_confession(text, reviewed, today)]
+    if not (kept or extras):
+        return None
+    return {**entry, "times": {"eve": [], "day": []}, "time_urls": {"eve": [], "day": []},
+            "time_sources": {"eve": [], "day": []}, "curated": True, "extra": extras,
+            "items": [before[i] for i in kept], "item_urls": [links[i] if i < len(links) else "" for i in kept]}
+
+
 def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, counted, today, year):
     """Fill an otherwise empty Mass schedule without replacing or mixing conflicting sources."""
     for review in publisher_schedules(today, year):
@@ -1946,6 +1977,8 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             continue
         for entry in replace:
             entries.remove(entry)
+            if notices := _keep_older_independent_notices(entry, review.get("confessions", []), today):
+                entries.append(notices)
         times, urls, sources = ({day: [] for day in ("eve", "day")} for _ in range(3))
         for service in sorted(review["services"], key=lambda r: r["clock"]):
             day = service["day"]
@@ -1960,7 +1993,7 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             "key": key, "folder": folder, "name": name, "href": href, "ocr_href": href,
             "extra": extras, "item_urls": [url for _, _, url in extras],
             "items": [("cconf", text) for _, text, _ in extras],
-            "date_uk": _issue_uk(review["bulletin_date"]), "items": [], "times": times,
+            "date_uk": _issue_uk(review["bulletin_date"]), "times": times,
             "time_sources": sources, "time_urls": urls, "publisher_schedule": review["schedule_url"],
         })
         slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
@@ -2002,9 +2035,15 @@ def _consolidate_shared_christmas(by_diocese):
             if not all(_shared_christmas_clocks(e["times"][day]) == expected[day]
                        for e in (primary, duplicate) for day in ("eve", "day")):
                 continue
-            if not all(e["time_urls"].get(day) and
-                       re.fullmatch(r"pp-source-\d+", urlsplit(e["time_urls"][day][0]).fragment)
-                       for e in (primary, duplicate) for day in ("eve", "day")):
+            def linked(e, day):
+                if not e["time_urls"].get(day):
+                    return False
+                link = urlsplit(e["time_urls"][day][0])
+                return (not link.scheme and not link.netloc and
+                        link.path == f"/parishes/{folder}/{e['key']}.html" and
+                        re.fullmatch(r"pp-source-\d+", link.fragment))
+
+            if not all(linked(e, day) for e in (primary, duplicate) for day in ("eve", "day")):
                 continue
             # Keep both independently printed sources. Do not lose other notices
             # from either parish when hiding the repeated Mass timetable.
