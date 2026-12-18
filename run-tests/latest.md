@@ -1,10 +1,10 @@
-# Run tests — run 50352005659
+# Run tests — run 50360830003
 
-- Title: Match desktop parish and diocese photo height to homepage (#801)
-- Event: push · branch main · commit 6a32c9c7
-- Started: 2026-12-18T17:40:43Z · updated: 2026-12-18T17:45:22Z
+- Title: Restore Youghal's seven Christmas Masses and parish carol service
+- Event: pull_request · branch codex/youghal-official-christmas-notices · commit c1204a2b
+- Started: 2026-12-18T18:28:38Z · updated: 2026-12-18T18:33:21Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50352005659
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50360830003
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50352005659) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50360830003) for details.
