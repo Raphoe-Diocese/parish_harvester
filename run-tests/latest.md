@@ -1,10 +1,10 @@
-# Run tests — run 50289547829
+# Run tests — run 50293045880
 
-- Title: Reject logo and permission form candidates; retry the verified parish listing
-- Event: pull_request · branch codex/verified-bulletin-candidate-retry · commit 8c1428f4
-- Started: 2026-12-18T11:52:04Z · updated: 2026-12-18T11:57:10Z
+- Title: Restore seven Christmas Masses and fix the two weekend bingo listings
+- Event: pull_request · branch codex/verified-seapatrick-clonduff-weekend · commit 6ffd397e
+- Started: 2026-12-18T12:14:23Z · updated: 2026-12-18T12:19:53Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50289547829
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50293045880
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50289547829) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50293045880) for details.
