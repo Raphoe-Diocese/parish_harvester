@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 50352005874
+# Deploy Parish Press to GitHub Pages — run 50362432774
 
-- Title: Match desktop parish and diocese photo height to homepage (#801)
-- Event: push · branch main · commit 6a32c9c7
-- Started: 2026-12-18T17:40:43Z · updated: 2026-12-18T17:49:38Z
+- Title: Deploy approved Youghal listings via Pages only
+- Event: push · branch main · commit c8563cdb
+- Started: 2026-12-18T18:37:19Z · updated: 2026-12-18T18:42:40Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50352005874
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50362432774
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50352005874) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50362432774) for details.
