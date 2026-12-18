@@ -1,18 +1,18 @@
-# Run tests — run 50347504614
+# Run tests — run 50348454078
 
-- Title: Require verified publisher links for three bulletin recipes (#799)
-- Event: push · branch main · commit 623b045c
-- Started: 2026-12-18T17:16:47Z · updated: 2026-12-18T17:21:58Z
+- Title: Restore eight printed Dublin Christmas Masses and two notices (#800)
+- Event: push · branch main · commit dc6a5ceb
+- Started: 2026-12-18T17:21:47Z · updated: 2026-12-18T17:22:46Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50347504614
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50348454078
 
 ## Jobs
 
 - test: cancelled
-    - step 'Run tests': cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
 ## Warnings and errors (2)
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50347504614) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50348454078) for details.
