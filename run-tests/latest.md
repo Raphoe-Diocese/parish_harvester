@@ -1,18 +1,18 @@
-# Run tests — run 50378647734
+# Run tests — run 50380649788
 
-- Title: Merge pull request #813 from Raphoe-Diocese/claude/unverified-reasons…
-- Event: push · branch main · commit 9b21eb56
-- Started: 2026-12-18T20:08:59Z · updated: 2026-12-18T20:09:32Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50378647734
+- Title: Flag image-only pages with Christmas, Mass or Reconciliation wording for a person (#806)
+- Event: pull_request · branch claude/image-pages-806 · commit 6358beb7
+- Started: 2026-12-18T20:20:52Z · updated: 2026-12-18T20:24:30Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50380649788
 
 ## Jobs
 
-- test: failure
-    - step 'Run actions/checkout@v5': failure
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (4)
+## Warnings and errors (2)
 
-- failure: 4
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50378647734) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50380649788) for details.
