@@ -551,6 +551,20 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      # #803: keep the held Christmas and event lines (written beside _site, never
+      # published) so they can be read after the build machine is gone.
+      - name: Keep the held Christmas and event lines
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: held-lines-review-${{ github.run_attempt }}
+          path: |
+            christmas_review.md
+            events_review.md
+          if-no-files-found: warn
+          retention-days: 14
+
       # GAMEPLAN C2: the PDFs are served from a free Cloudflare Pages project
       # (no card, no bandwidth bill) so GitHub Pages only carries the light
       # HTML. Off until repo secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and
