@@ -1,16 +1,18 @@
-# Run tests — run 50184200072
+# Run tests — run 50193653081
 
-- Title: Deploy approved Palmerstown Christmas Mass fixes (#789)
-- Event: push · branch main · commit 613825f8
-- Started: 2026-12-17T23:33:44Z · updated: 2026-12-17T23:38:15Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50184200072
+- Title: Restore source-checked listings and consolidate the Derry shared schedule
+- Event: pull_request · branch codex/verified-christmas-coverage-batch · commit 918e28cd
+- Started: 2026-12-18T00:35:08Z · updated: 2026-12-18T00:36:23Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50193653081
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/setup-node@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50184200072) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50193653081) for details.
