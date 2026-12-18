@@ -359,8 +359,32 @@ def test_image_page_without_christmas_wording_is_a_gap_but_not_flagged(tmp_path,
     assert r["source_gaps"] == [{"parish": "scanned", "page": 2, "reason": "scan_or_short_text_needs_visual_review"}]
     assert r["visual_check_flags"] == [] and r["coverage"]["by_parish"] == {"scanned": "weak_text"}
     assert r["media_readiness"] == "unverified"
-    # Christmas wording on another page of the same parish does not flag this page.
+    # Christmas wording on a different page of the same parish does not flag this page (see the
+    # labelling test below).
     page_one_only = tmp_path / "parishes/derry/scanned-ocr.html"
-    page_one_only.write_text('<p class="page-label">Page 1</p><p>Christmas Eve Mass 6pm</p>'
-                             '<p class="page-label">Page 2</p><p>Bake sale</p>', encoding="utf-8")
+    # (This parish is mapped to page 2 only and labelled with the mega-PDF page number.)
+    page_one_only.write_text('<p class="page-label">Page 2</p><p>Bake sale</p>', encoding="utf-8")
     assert audit.check_diocese(tmp_path, "derry", NOW, "pdftotext", inventory=inventory)["visual_check_flags"] == []
+
+
+def _ocr_words(tmp_path, labels_and_text, start, end, absolute):
+    folder = tmp_path / "parishes" / "derry"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "p-ocr.html").write_text(
+        "".join(f'<p class="page-label">Page {n}</p><p>{t}</p>\n' for n, t in labels_and_text), encoding="utf-8")
+    return audit.ocr_page_words(tmp_path, "derry", "p", start, end, absolute)
+
+
+def test_ocr_page_labels_are_matched_to_the_right_page_in_every_labelling_style(tmp_path):
+    # Labelled from the parish's own page 1 (most parishes): absolute page 5 is the second page.
+    own = [(1, "Bake sale"), (2, "Christmas Eve Mass 6pm"), (3, "Notices")]
+    assert _ocr_words(tmp_path, own, 4, 6, 5) == ["christmas", "mass"]
+    assert _ocr_words(tmp_path, own, 4, 6, 4) == [] and _ocr_words(tmp_path, own, 4, 6, 6) == []
+    # Labelled with the mega-PDF page numbers (Dundrum).
+    absolute = [(73, "Christmas Eve Masses")]
+    assert _ocr_words(tmp_path, absolute, 73, 73, 73) == ["christmas", "masses"]
+    # Labels that do not line up with the mapped pages (one label for four pages): search it all.
+    assert _ocr_words(tmp_path, [(1, "Reconciliation Saturday")], 12, 15, 14) == ["reconciliation"]
+    # No labels at all: search the whole text. No OCR file: nothing to say.
+    assert _ocr_words(tmp_path, [], 3, 3, 3) == []
+    assert audit.ocr_page_words(tmp_path, "derry", "missing", 3, 3, 3) == []

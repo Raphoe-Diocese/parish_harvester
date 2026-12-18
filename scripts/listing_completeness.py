@@ -569,17 +569,27 @@ VISUAL_CHECK_WORDS = re.compile(r"\b(christmas|xmas|nativity|masses|mass|reconci
 _OCR_PAGE = re.compile(r'<p class="page-label">Page (\d+)</p>(.*?)(?=<p class="page-label">|\Z)', re.S)
 
 
-def ocr_page_words(site: Path, folder: str, key: str, page_no: int) -> list[str]:
-    """Wording that matters, found in the OCR text of one page of this parish's bulletin."""
+def ocr_page_words(site: Path, folder: str, key: str, start: int, end: int, absolute: int) -> list[str]:
+    """Wording that matters, found in the OCR text of one page of this parish's bulletin.
+
+    The OCR page labels are not reliable: most parishes are labelled 1, 2, 3 from their own first
+    page, some use the mega-PDF page number, some have one label for several pages. So the labels
+    are used only when they clearly line up with the mapped pages; otherwise the whole OCR text of
+    the parish is searched. A flag costs a look, a miss costs a Mass."""
     path = site / "parishes" / folder / f"{key}-ocr.html"
     try:
         raw = path.read_text(encoding="utf-8")
     except OSError:
         return []
-    pages = {int(n): text for n, text in _OCR_PAGE.findall(raw)}
-    # The OCR page labels the mega-PDF page. If the label is missing, use the whole parish
-    # text rather than miss a flag: a flag costs a look, a miss costs a Mass.
-    text = pages.get(page_no, raw if not pages else "")
+    found = _OCR_PAGE.findall(raw)
+    labels = [int(n) for n, _ in found]
+    texts = [text for _, text in found]
+    if labels == list(range(start, end + 1)):          # labelled with the mega-PDF page numbers
+        text = texts[absolute - start]
+    elif labels == list(range(1, end - start + 2)):    # labelled from this parish's own page 1
+        text = texts[absolute - start]
+    else:                                              # cannot tell which text is this page
+        text = raw
     return sorted({m.group(1).lower() for m in VISUAL_CHECK_WORDS.finditer(plain(text))})
 
 
@@ -700,7 +710,7 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
             page = pages[absolute-1]
             if len(words(page)) < 12:
                 result["source_gaps"].append({"parish": key, "page": absolute, "reason": "scan_or_short_text_needs_visual_review"})
-                if found := ocr_page_words(site, folder, key, absolute):
+                if found := ocr_page_words(site, folder, key, start, end, absolute):
                     result["visual_check_flags"].append({
                         "parish": key, "label": label, "page": absolute, "ocr_words": found,
                         "staged_pdf_page": f"mega_pdf/{pdf.name}#page={absolute}",
