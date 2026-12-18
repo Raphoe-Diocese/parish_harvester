@@ -2,7 +2,7 @@
 
 One page only. Edit it in place at the end of every run and never append a log. History is in `notes/archive/`.
 
-**Updated:** 15/12/2026 night by Claude (overseer, live conversation) · **Main:** 1e021e7c · **Live site:** Pages run 49667315882 (15/12/2026 22:49)
+**Listings checkpoint:** 18/12/2026 · [#796 is live](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50321379758). The next source-checked batch is staged only: 18 missing Masses and the Enniscorthy duplicate. The nationwide audit and media hold remain open. Other work below is the 15/12 handover.
 
 ## Rules in force (Frank, 14/12/2026)
 

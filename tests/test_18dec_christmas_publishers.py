@@ -8,7 +8,7 @@ import re
 from scripts import enrich_site as es, listing_completeness as audit
 
 NOW = date(2026, 12, 18)
-KEYS = {"limerick": ("stjohnscathedral", "ourladyoftherosary"), "tuam": ("westportaughaval",), "elphin": ("roscommon",)}
+KEYS = {"limerick": ("stjohnscathedral", "ourladyoftherosary"), "tuam": ("westportaughaval", "glenamaddywilliamstown"), "elphin": ("roscommon",)}
 REGISTER = json.loads((Path(__file__).parents[1] / "parishes/parish_status.json").read_text())["parishes"]
 
 
@@ -31,7 +31,9 @@ def test_verified_sources_render_in_reader_draft_and_copy(tmp_path):
                      "Our Lady of the Rosary Church: Mass, 6pm", "Our Lady of the Rosary Church: Mass, 10am",
                      "Our Lady of the Rosary Church: Mass, 11:30am"],
         "tuam": ["St Mary’s Church, Westport: Mass, 6:30pm", "St Mary’s Church, Westport: Mass, 9pm",
-                 "St Mary’s Church, Westport: Mass, 11am"],
+                 "St Mary’s Church, Westport: Mass, 11am",
+                 "Glenamaddy: Mass, 6pm", "Williamstown: Mass, 8pm",
+                 "Glenamaddy: Mass, 9:45am", "Williamstown: Mass, 11am"],
         "elphin": ["Vigil Mass, 7pm", "Mass, 8:30am",
                    "Mass, 10:30am", "Mass, noon"]
     }
