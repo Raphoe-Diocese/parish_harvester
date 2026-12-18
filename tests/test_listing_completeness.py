@@ -241,3 +241,30 @@ def test_reviewed_event_checks_all_outputs_and_never_uses_wrong_parish_source(tm
                                       site=tmp_path)[1][0]["checks"] == {"reader": "expected_source_unresolved"}
     inventory["stranorlarparish"]["last_pdf_sha256"] = "b" * 64
     assert audit.check_reviewed_events("raphoe", NOW, (NOW, day), modes, inventory, reviewed, site=tmp_path) == (0, [])
+
+
+def test_mullingar_vigil_heading_keeps_churches_at_same_clock_distinct():
+    # 13 December 2026 Mullingar newsletter, p.2: preserve the structural
+    # white space around the holiday block and the ordinary intentions column.
+    page = """ Confessions: Saturday 19th December 2:00–4:00 pm             Ordinary Mass intentions
+    Christmas Eve (Thursday) –11:00 am–4:00 pm                 Walshestown 9am: Intention
+                Christmas Eve Vigil Masses:                   Gainstown 11am: Intention
+               Cathedral: 6:00 pm & 10:00 pm                  Monday: 7.45am: Intention
+                St Paul’s: 6:00 pm & 9:00 pm                  Monday: 10am: Intention
+                     Christmas Day                            Tuesday: 9.15am: Intention
+         Cathedral: 8:30 am, 11:00 am & 12:30 pm               Tuesday: 10am: Intention
+             St Paul’s: 10:30 am & 12:00 pm
+                     Walshestown: 9:00 am
+                     Brotenstown: 10:00 am
+                      Gainstown: 11:00 am
+Following Days of Christmas Octave
+Saturday 26th December – 10am Mass only"""
+    actual = {(n.day, n.clock, n.clue) for n in audit.mass_rows(page, 2)}
+    assert actual == {
+        ("eve", "18:00", ("cathedral",)), ("eve", "22:00", ("cathedral",)),
+        ("eve", "18:00", ("paul",)), ("eve", "21:00", ("paul",)),
+        ("day", "08:30", ("cathedral",)), ("day", "11:00", ("cathedral",)),
+        ("day", "12:30", ("cathedral",)), ("day", "10:30", ("paul",)),
+        ("day", "12:00", ("paul",)), ("day", "09:00", ("walshestown",)),
+        ("day", "10:00", ("brotenstown",)), ("day", "11:00", ("gainstown",)),
+    }

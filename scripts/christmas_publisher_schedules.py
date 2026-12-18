@@ -50,6 +50,13 @@ def publisher_schedules(today, year, config=None):
             and re.fullmatch(r"[a-f0-9]{64}", item.get("register_pdf_sha256", ""))
         ):
             continue
+        reviewed_same_issue = item.get("replace_same_issue_bulletin") is True
+        if reviewed_same_issue and not (
+            not mirrored and page.path.endswith(".pdf") and not page.query
+            and not item.get("bulletin_url") and not item.get("partial")
+            and re.fullmatch(r"[a-f0-9]{64}", item.get("register_pdf_sha256", ""))
+        ):
+            continue
         bulletin = urlsplit(item.get("bulletin_url") or item["schedule_url"])
         def exact_bulletin(url):
             return (url.scheme == "https" and url.netloc == page.netloc and
@@ -68,7 +75,7 @@ def publisher_schedules(today, year, config=None):
                     _clocks(row["time"]) != {row["clock"]} or row["clock"] not in _clocks(row["excerpt"])):
                 valid = False
                 break
-            if mirrored and mode != "bulletin":
+            if (mirrored or reviewed_same_issue) and mode != "bulletin":
                 valid = False
             elif mode == "timetable":
                 valid = (u.path == page.path and u.query == page.query and
