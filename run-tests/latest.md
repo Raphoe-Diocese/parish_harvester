@@ -1,10 +1,10 @@
-# Run tests — run 50343380611
+# Run tests — run 50344415209
 
-- Title: Restore larger desktop photo heroes on diocese and parish pages
-- Event: pull_request · branch codex/restore-desktop-photo-heroes · commit 06b3a2e1
-- Started: 2026-12-18T16:55:04Z · updated: 2026-12-18T16:59:40Z
+- Title: Restore larger desktop diocese and parish photo headers (#798)
+- Event: push · branch main · commit 48bb78d1
+- Started: 2026-12-18T17:00:38Z · updated: 2026-12-18T17:04:53Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50343380611
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50344415209
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50343380611) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50344415209) for details.
