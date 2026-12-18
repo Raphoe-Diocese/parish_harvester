@@ -1,16 +1,18 @@
-# Run tests — run 50287363632
+# Run tests — run 50289418317
 
-- Title: Deploy approved PR #792 to Parish Press Pages only
-- Event: push · branch main · commit 9dad2f83
-- Started: 2026-12-18T11:37:52Z · updated: 2026-12-18T11:43:24Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50287363632
+- Title: Reject logo and permission form candidates; retry the verified parish listing
+- Event: pull_request · branch codex/verified-bulletin-candidate-retry · commit 87e8c074
+- Started: 2026-12-18T11:51:12Z · updated: 2026-12-18T11:52:07Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50289418317
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50287363632) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50289418317) for details.
