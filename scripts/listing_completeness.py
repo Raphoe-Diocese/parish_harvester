@@ -20,10 +20,14 @@ from urllib.parse import urlsplit
 
 try:
     from scripts.christmas_publisher_schedules import publisher_schedules
+    from scripts.enrich_site import EVENT_WINDOW_DAYS, _citation_source, _raw_plain, _reviewed_event_rows
 except ModuleNotFoundError:  # direct script invocation
     from christmas_publisher_schedules import publisher_schedules
+    from enrich_site import EVENT_WINDOW_DAYS, _citation_source, _raw_plain, _reviewed_event_rows
 
 CONFIG = Path(__file__).resolve().parents[1] / "parishes/dioceses.json"
+INVENTORY = CONFIG.with_name("parish_status.json")
+REVIEWED_EVENTS = CONFIG.with_name("events_reviewed.json")
 SLUGS = {"ardagh": "ardagh-and-clonmacnoise", "galway": "galway-kilmacduagh-and-kilfenora"}
 CLOCK = re.compile(r"(?<![\d:.])(?:(1[0-2]|0?[1-9])\s*(?:[.:]\s*([0-5]\d))?\s*([ap])\.?\s*m\.?\b|(?:12\s*)?(midnight|noon)\b)", re.I)
 DAY = re.compile(r"\bchristmas\s+(eve|day)\b|\b(24|25)(?:\s*(?:th))?\s+dec(?:ember)?\b", re.I)
@@ -183,7 +187,7 @@ def copy_rows(raw: str, folder: str, kind: str) -> list[Row]:
             previous = line[2:]
         elif line.startswith("  From ") and current and previous:
             sources = " ".join(f'href="{html.escape(url)}"' for url in re.findall(r"https?://[^\s;]+", line))
-            out.append(Row("event", current.isoformat(), previous, parish_keys(sources, folder), frozenset()))
+            out.append(Row("event", current.isoformat(), previous, parish_keys(sources, folder), frozenset(), source_urls(sources)))
             previous = ""
         elif line and line[0].isalpha():
             parsed = uk_date(line)
@@ -459,7 +463,114 @@ def check_publisher_schedules(folder, today, modes):
     return results
 
 
-def check_diocese(site: Path, folder: str, today: date, pdftotext: str):
+def _diocese_label(text):
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", text.lower().replace("&", " and ")).split())
+
+
+def inventory_groups(register, dioceses):
+    """Use every registered parish; a failed/disabled scrape is not absence of a bulletin."""
+    aliases = {_diocese_label(d["display_name"]): d["key"] for d in dioceses}
+    aliases["galway kilmacduagh and kilfenora diocese"] = "galway"
+    grouped = {d["key"]: {} for d in dioceses}
+    unmapped = []
+    for key, row in register.items():
+        folder = aliases.get(_diocese_label(str(row.get("diocese", ""))))
+        if folder in grouped and SAFE_KEY.fullmatch(key):
+            grouped[folder][key] = row
+        else:
+            unmapped.append(key)
+    return grouped, sorted(unmapped)
+
+
+def _event_proof(site, folder, key, record, event, today):
+    """Reuse the reviewed resolver, then require its target to exist in built HTML."""
+    parish = site / "parishes" / folder
+    ocr = parish / f"{key}-ocr.html"
+    raw = ocr.read_text(encoding="utf-8") if ocr.is_file() else ""
+    cite = _citation_source(ocr, raw, write=False)[1] if raw else None
+    reviewed, _ = _reviewed_event_rows(dict(record, events=[event]), today, cite, _raw_plain(raw))
+    result = set()
+    # An independently reviewed publisher PDF may coexist with a correctly resolved OCR link.
+    if url := event.get("pdf"):
+        pdf = urlsplit(url)
+        if pdf.scheme == "https" and pdf.netloc and re.fullmatch(r"page=[1-9]\d*", pdf.fragment):
+            result.add(url)
+    for _, _, url, _, _ in reviewed:
+        parsed = urlsplit(url)
+        if not re.fullmatch(r"pp-source-\d+", parsed.fragment):
+            continue
+        target = parish / Path(parsed.path).name
+        if target.is_file() and re.search(
+            rf"""\bid\s*=\s*["']{re.escape(parsed.fragment)}["']""",
+            target.read_text(encoding="utf-8"),
+        ):
+            result.add(url)
+            result.add("https://www.parishpress.ie" + url)
+    return result
+
+
+def check_reviewed_events(folder, today, window, modes, inventory, reviewed, *, site):
+    """Check current issue/hash-bound notices independently of OCR discoveries."""
+    result = []
+    checked = 0
+
+    def normalized(text):
+        return " ".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", text.casefold())))
+
+    for key, record in sorted(reviewed.items()):
+        row = inventory.get(key, {})
+        if (not SAFE_KEY.fullmatch(key) or record.get("folder") != folder or row.get("outcome") != "ok"
+                or record.get("issue") != row.get("last_pdf_week")
+                or not record.get("pdf_sha256")
+                or record["pdf_sha256"] != row.get("last_pdf_sha256")):
+            continue
+        for event in record.get("events", []):
+            day = date.fromisoformat(event["day"])
+            if event.get("until"):
+                if today >= date.fromisoformat(event["until"]):
+                    continue
+                day = max(day, today)
+            if not today <= day <= today + timedelta(days=EVENT_WINDOW_DAYS):
+                continue
+            checked += 1
+            proof = _event_proof(site, folder, key, record, event, today)
+            checks = {}
+            for mode in ("reader", "broadcast", "copy"):
+                if mode != "reader" and not window[0] <= day <= window[1]:
+                    continue
+                same = [r for r in modes[mode] if r.day == day.isoformat() and
+                        f' {normalized(event["text"])} ' in f" {normalized(r.text)} "]
+                if not same:
+                    checks[mode] = "missing_or_changed"
+                elif len(same) > 1:
+                    checks[mode] = "duplicate_notice"
+                elif not proof:
+                    checks[mode] = "expected_source_unresolved"
+                elif not proof.intersection(same[0].urls):
+                    checks[mode] = "wrong_or_missing_source"
+                else:
+                    checks[mode] = "matched_reviewed_source"
+            if set(checks.values()) != {"matched_reviewed_source"}:
+                result.append({"parish": key, "kind": "event", "day": day.isoformat(), "checks": checks})
+    return checked, result
+
+
+def summarize(results, unmapped):
+    return {
+        "expected_parishes": sum(r["coverage"]["expected"] for r in results) + len(unmapped),
+        "parishes_text_screened": sum(r["coverage"]["text_screened"] for r in results),
+        "parishes_source_unverified": sum(r["coverage"]["source_unverified"] for r in results) + len(unmapped),
+        "unmapped_inventory_parishes": unmapped,
+        "reviewed_mass_differences": sum(len(r["publisher_differences"]) for r in results),
+        "reviewed_event_differences": sum(len(r["reviewed_event_differences"]) for r in results),
+        "candidate_differences": sum(len(r["review"]) for r in results),
+        "media_readiness": "blocked" if any(r["media_readiness"] == "blocked" for r in results) else "unverified",
+    }
+
+
+def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inventory=None, reviewed=None):
+    inventory = inventory or {}
+    reviewed = reviewed or {}
     slug = SLUGS.get(folder, folder.replace("_", "-"))
     files = {}
     for kind, directory in (("mass", "christmas"), ("event", "events")):
@@ -477,6 +588,25 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str):
         "reader": grid.get(("mass", "reader"), []), "broadcast": grid.get(("mass", "broadcast"), []),
         "copy": copy["mass"],
     })
+    if None in window or window[1] < window[0]:
+        window = (today, today + timedelta(days=6))
+    result["reviewed_events_checked"], result["reviewed_event_differences"] = check_reviewed_events(
+        folder, today, window, {
+            "reader": grid.get(("event", "reader"), []), "broadcast": grid.get(("event", "broadcast"), []),
+            "copy": copy["event"],
+        }, inventory, reviewed, site=site)
+    missing_outputs = [f"{kind}:{mode}" for kind in ("mass", "event") for mode in ("reader", "broadcast")
+                       if (kind, mode) not in files]
+    missing_outputs.extend(f"{kind}:copy" for kind in ("mass", "event") if ((kind, "broadcast") in files
+                           and not re.search(r'<textarea\b[^>]*class="plain"', files[kind, "broadcast"])))
+    result["missing_outputs"] = missing_outputs
+    result["media_readiness"] = "blocked" if (
+        missing_outputs or result["publisher_differences"] or result["reviewed_event_differences"]
+    ) else "unverified"
+    coverage = {key: ("no_mapped_source" if row.get("outcome") == "ok" else "no_mapped_source_not_ok")
+                for key, row in sorted(inventory.items())}
+    result["coverage"] = {"expected": len(coverage), "text_screened": 0, "source_unverified": len(coverage),
+                          "by_parish": coverage}
     stem = site / "mega_pdf" / f"{folder}_mega_bulletin"
     pdf, mapped = stem.with_suffix(".pdf"), stem.with_suffix(".pages.json")
     if not (pdf.is_file() and mapped.is_file()):
@@ -508,6 +638,15 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str):
         if not SAFE_KEY.fullmatch(key) or type(start) is not int or type(end) is not int or not 1 <= start <= end <= len(pages):
             result["source_gaps"].append({"parish": key, "reason": "invalid_page_map"})
             continue
+        if key in coverage:
+            # A mapping is not proof of date: do not count a mismatched issue or non-OK register entry.
+            registered = inventory[key]
+            if registered.get("outcome") == "ok" and registered.get("last_pdf_week") == issue.isoformat():
+                coverage[key] = "text_screened" if all(
+                    len(words(page)) >= 12 for page in pages[start-1:end]
+                ) else "weak_text"
+            else:
+                coverage[key] = "issue_or_status_mismatch"
         label = entry.get("display_name", key)
         seen = set()
         for absolute in range(start, end+1):
@@ -533,6 +672,8 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str):
                                              "parish_reader": f"/parishes/{folder}/{key}.html",
                                              "kind": notice.kind, "day": notice.day, "clock": notice.clock,
                                              "after_mass": notice.after_mass, "checks": checks})
+    result["coverage"]["text_screened"] = sum(state == "text_screened" for state in coverage.values())
+    result["coverage"]["source_unverified"] = len(coverage) - result["coverage"]["text_screened"]
     result["counts"] = dict(counts)
     return result
 
@@ -543,13 +684,23 @@ def main():
     parser.add_argument("--as-of", type=date.fromisoformat, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--pdftotext", default="pdftotext")
+    parser.add_argument("--inventory", type=Path, default=INVENTORY)
     opt = parser.parse_args()
     if opt.output.resolve().is_relative_to(opt.site.resolve()):
         parser.error("keep review evidence outside the public site directory")
     dioceses = json.loads(CONFIG.read_text(encoding="utf-8"))["dioceses"]
-    results = [check_diocese(opt.site, d["key"], opt.as_of, opt.pdftotext) for d in dioceses]
+    register = json.loads(opt.inventory.read_text(encoding="utf-8"))["parishes"]
+    reviewed = json.loads(REVIEWED_EVENTS.read_text(encoding="utf-8"))["parishes"]
+    groups, unmapped = inventory_groups(register, dioceses)
+    results = [check_diocese(opt.site, d["key"], opt.as_of, opt.pdftotext, inventory=groups[d["key"]],
+                             reviewed=reviewed) for d in dioceses]
+    coverage = summarize(results, unmapped)
     opt.output.write_text(json.dumps({"as_of": opt.as_of.isoformat(), "scope": "candidate triage only; not media clearance",
-                                      "dioceses": results}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                                      "coverage": coverage, "dioceses": results}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Source inventory: {coverage['parishes_text_screened']}/{coverage['expected_parishes']} registered parishes text-screened; "
+          f"{coverage['parishes_source_unverified']} source-unverified. "
+          f"{coverage['reviewed_event_differences']} reviewed event differences. "
+          f"Media readiness: {coverage['media_readiness']}.")
     print(f"Listing coverage: {sum(r['source_state'] == 'scanned' for r in results)}/{len(results)} diocesan PDF maps processed; "
           f"{sum(len(r['source_gaps']) for r in results)} source pages/entries need separate review; "
           f"{sum(len(r['review']) for r in results)} PDF candidate differences; "
