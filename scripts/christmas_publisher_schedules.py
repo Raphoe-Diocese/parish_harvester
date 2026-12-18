@@ -24,6 +24,20 @@ def review_text(text):
     return " ".join(text.replace("’", "'").casefold().split())
 
 
+def reviewed_venue(text):
+    """Use complete venue words, including church/parish, in a printed prefix."""
+    return " ".join(re.findall(r"[^\W_]+", text.replace("’", "'").casefold()))
+
+
+def reviewed_listing_identity(text):
+    venue, separator, body = text.partition(":")
+    match = re.fullmatch(r"\s*Mass,\s*(.+?)\s*", body, re.I)
+    if not separator or not match or not CLOCK.fullmatch(match[1]):
+        return None
+    clocks = _clocks(match[1])
+    return (reviewed_venue(venue), next(iter(clocks))) if len(clocks) == 1 else None
+
+
 def publisher_schedules(today, year, config=None):
     """Only explicit reviewed schedules for this season; never fetch URLs in a build.
 
@@ -57,6 +71,19 @@ def publisher_schedules(today, year, config=None):
             and re.fullmatch(r"[a-f0-9]{64}", item.get("register_pdf_sha256", ""))
         ):
             continue
+        mirror_hash = item.get("mirror_pdf_sha256")
+        if mirror_hash is not None and not (mirrored and re.fullmatch(r"[a-f0-9]{64}", mirror_hash)):
+            continue
+        if shared := item.get("shared_bulletin"):
+            second = urlsplit(shared.get("url", ""))
+            if not (reviewed_same_issue and isinstance(shared.get("label"), str) and shared["label"].strip()
+                    and re.fullmatch(r"[a-z0-9][a-z0-9_-]*", shared.get("key", ""))
+                    and shared["key"] != item["key"]
+                    and re.fullmatch(r"[a-f0-9]{64}", shared.get("register_pdf_sha256", ""))
+                    and second.scheme == "https" and second.hostname and second.netloc == second.hostname
+                    and second.path.endswith(".pdf") and not second.query
+                    and re.fullmatch(r"page=[1-9]\d*", second.fragment)):
+                continue
         bulletin = urlsplit(item.get("bulletin_url") or item["schedule_url"])
         def exact_bulletin(url):
             return (url.scheme == "https" and url.netloc == page.netloc and

@@ -27,9 +27,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
 try:
-    from scripts.christmas_publisher_schedules import publisher_schedules, review_text
+    from scripts.christmas_publisher_schedules import publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
 except ModuleNotFoundError:  # direct script invocation
-    from christmas_publisher_schedules import publisher_schedules, review_text
+    from christmas_publisher_schedules import publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
 
 BASE = "https://www.parishpress.ie"
 
@@ -1561,16 +1561,16 @@ def _christmas_source_label(url: str, *, check: bool = False) -> str:
 
 def _from_line(entry: dict) -> str:
     """'From the <Parish> newsletter dated DD/MM/YYYY' linked to that newsletter's text version."""
-    if source := entry.get("publisher_schedule"):
-        document, label = _publisher_document(source, entry["date_uk"])
-        return (f'<span class="from">From the {html.escape(entry["name"])} {html.escape(document)} · '
-                f'<a href="{html.escape(source)}">{html.escape(label)}</a></span>')
     note = (f' · <a class="newer" href="{html.escape(entry.get("href") or "")}">{NEWER_NEWSLETTER_NOTE}</a>'
             if entry.get("newer_note") else "")
     if shared := entry.get("shared_mass_proof"):
         note += " · Also printed in " + ", ".join(
             f'<a href="{html.escape(url)}">{html.escape(label)}</a>' for label, url in shared
         )
+    if source := entry.get("publisher_schedule"):
+        document, label = _publisher_document(source, entry["date_uk"])
+        return (f'<span class="from">From the {html.escape(entry["name"])} {html.escape(document)} · '
+                f'<a href="{html.escape(source)}">{html.escape(label)}</a>{note}</span>')
     return (
         f'<span class="from">From the {html.escape(entry["name"])} newsletter dated {html.escape(entry["date_uk"])} · '
         f'<a href="{html.escape(_text_version_url(entry))}">{_christmas_source_label(_text_version_url(entry))}</a>{note}</span>'
@@ -2108,15 +2108,15 @@ def _past_or_superseded_confession(text, reviewed, today):
                f" {_words(rec['venue'])} " in normalized for rec in reviewed)
 
 
-def _keep_older_independent_notices(entry, reviewed, today, *, superseded_mass_fragments=()):
+def _keep_older_independent_notices(entry, reviewed, today, *, superseded_mass_fragments=(), keep_all_confessions=False):
     """Retain an earlier notice with its own dates and citations, not its superseded Masses."""
     before = entry.get("items") or []
     links = entry.get("item_urls") or []
     kept = [i for i, (kind, text) in enumerate(before)
-            if (kind != "cconf" or not _past_or_superseded_confession(text, reviewed, today))
+            if (kind != "cconf" or keep_all_confessions or not _past_or_superseded_confession(text, reviewed, today))
             and (kind != "cservice" or review_text(text) not in superseded_mass_fragments)]
     extras = [(heading, text, url) for heading, text, url in entry.get("extra", [])
-              if heading != "Confessions" or not _past_or_superseded_confession(text, reviewed, today)]
+              if heading != "Confessions" or keep_all_confessions or not _past_or_superseded_confession(text, reviewed, today)]
     if not (kept or extras):
         return None
     return {**entry, "times": {"eve": [], "day": []}, "time_urls": {"eve": [], "day": []},
@@ -2149,7 +2149,37 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
         if digest := review.get("register_pdf_sha256"):
             if row.get("last_pdf_sha256") != digest or row.get("last_pdf_week") != review["bulletin_date"]:
                 continue
+        if mirror_hash := review.get("mirror_pdf_sha256"):
+            captured = site / f"parishes/{folder}/{key}.pdf"
+            try:
+                if captured.stat().st_size > 32 * 1024 * 1024 or hashlib.sha256(captured.read_bytes()).hexdigest() != mirror_hash:
+                    continue
+            except OSError:
+                continue
         issue = date.fromisoformat(review["bulletin_date"])
+        shared = review.get("shared_bulletin")
+        alternate_entries = []
+        if shared:
+            alternate_key = shared["key"]
+            alternate = parishes.get(alternate_key) or {}
+            alternate_entries = [entry for entry in entries if entry["key"] == alternate_key]
+            if (_status_diocese_folder(alternate) != folder
+                    or not (site / f"parishes/{folder}/{alternate_key}.html").is_file()
+                    or alternate.get("last_pdf_sha256") != shared["register_pdf_sha256"]
+                    or alternate.get("last_pdf_week") != review["bulletin_date"]
+                    or urlsplit(alternate.get("url") or "") != urlsplit(shared["url"])._replace(fragment="")
+                    or any((_entry_issue_date(entry) or date.max) > issue for entry in alternate_entries
+                           if any(entry["times"].values()))):
+                continue
+            signatures = {(r["day"], (reviewed_venue(r["venue"]), r["clock"])) for r in review["services"]}
+            if any((day, reviewed_listing_identity(
+                       line.removesuffix(f" (from the {entry['date_uk']} newsletter)")
+                   )) not in signatures
+                   for entry in alternate_entries for day, lines in entry["times"].items() for line in lines):
+                continue
+            # Hide only older/current alternate Masses included in the complete,
+            # separately reviewed common timetable. Leave other notices alone.
+            alternate_entries = [e for e in alternate_entries if (_entry_issue_date(e) or date.max) <= issue]
         replace = []
         if mirrored or review.get("replace_same_issue_bulletin") is True:
             # The reviewed complete schedule may replace OCR for this exact issue
@@ -2167,6 +2197,7 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
                          for service in review["services"] if service.get("superseded_ocr_fragment")} if same_issue else ()
             if notices := _keep_older_independent_notices(
                 entry, review.get("confessions", []), today, superseded_mass_fragments=fragments,
+                keep_all_confessions=bool(shared),
             ):
                 if same_issue:
                     same_issue_notices.append(notices)
@@ -2190,8 +2221,13 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             extras.extend(notices["extra"])
             items.extend(notices["items"])
             item_urls.extend(notices["item_urls"])
+        for entry in alternate_entries:
+            entries.remove(entry)
+            if notices := _keep_older_independent_notices(entry, [], today, keep_all_confessions=True):
+                entries.append(notices)
         entries.append({
             "key": key, "folder": folder, "name": name, "href": href, "ocr_href": href,
+            "shared_mass_proof": [(shared["label"], shared["url"])] if shared else [],
             "extra": extras, "item_urls": item_urls, "items": items,
             "date_uk": _issue_uk(review["bulletin_date"]), "times": times,
             "time_sources": sources, "time_urls": urls, "publisher_schedule": review["schedule_url"],

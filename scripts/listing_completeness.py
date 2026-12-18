@@ -19,10 +19,10 @@ import unicodedata
 from urllib.parse import urlsplit
 
 try:
-    from scripts.christmas_publisher_schedules import publisher_schedules
+    from scripts.christmas_publisher_schedules import publisher_schedules, reviewed_venue
     from scripts.enrich_site import EVENT_WINDOW_DAYS, _citation_source, _raw_plain, _reviewed_event_rows
 except ModuleNotFoundError:  # direct script invocation
-    from christmas_publisher_schedules import publisher_schedules
+    from christmas_publisher_schedules import publisher_schedules, reviewed_venue
     from enrich_site import EVENT_WINDOW_DAYS, _citation_source, _raw_plain, _reviewed_event_rows
 
 CONFIG = Path(__file__).resolve().parents[1] / "parishes/dioceses.json"
@@ -449,10 +449,11 @@ def check_publisher_schedules(folder, today, modes):
         name = " ".join(sorted(words(review.get("label") or key.replace("-", " "))))
         for entry in review["services"]:
             outcomes = {}
-            venue = words(entry.get("venue", ""))
+            venue = reviewed_venue(entry.get("venue", ""))
             for mode, rows in modes.items():
                 matches = [r for r in rows if r.day == entry["day"] and
-                           (key in r.keys or name in r.names) and venue <= words(r.text) and
+                           (key in r.keys or name in r.names) and
+                           (not venue or (":" in r.text and reviewed_venue(r.text.split(":", 1)[0]) == venue)) and
                            entry["clock"] in {clock for _, clock in clocks(r.text)}]
                 if not matches:
                     reason = "missing_or_wrong_time"
