@@ -388,3 +388,53 @@ def test_ocr_page_labels_are_matched_to_the_right_page_in_every_labelling_style(
     # No labels at all: search the whole text. No OCR file: nothing to say.
     assert _ocr_words(tmp_path, [], 3, 3, 3) == []
     assert audit.ocr_page_words(tmp_path, "derry", "missing", 3, 3, 3) == []
+
+
+def _pdf_with_picture(path, size):
+    """One A4 page with a coloured picture of `size` (width, height) points in the middle."""
+    import pymupdf
+    doc = pymupdf.open()
+    page = doc.new_page(width=595, height=842)
+    pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 40, 40), False)
+    pix.clear_with(200)
+    page.insert_image(pymupdf.Rect(100, 100, 100 + size[0], 100 + size[1]), pixmap=pix)
+    doc.save(path)
+
+
+def test_large_picture_limit_is_one_named_setting_and_a_small_logo_stays_under_it(tmp_path):
+    assert audit.LARGE_IMAGE_PAGE_FRACTION == 0.20
+    logo, flyer = tmp_path / "logo.pdf", tmp_path / "flyer.pdf"
+    _pdf_with_picture(logo, (60, 60))        # about 0.7% of the page
+    _pdf_with_picture(flyer, (400, 500))     # about 40% of the page
+    assert audit.large_image_pages(logo, {1}) == set()
+    assert audit.large_image_pages(flyer, {1}) == {1}
+    # Just either side of the named limit.
+    just_over, just_under = tmp_path / "over.pdf", tmp_path / "under.pdf"
+    page_area = 595 * 842
+    side = lambda fraction: (page_area * fraction) ** 0.5
+    _pdf_with_picture(just_over, (side(0.21), side(0.21)))
+    _pdf_with_picture(just_under, (side(0.19), side(0.19)))
+    assert audit.large_image_pages(just_over, {1}) == {1} and audit.large_image_pages(just_under, {1}) == set()
+    # A page not asked about, or an unreadable file, never invents a picture.
+    assert audit.large_image_pages(flyer, set()) == set() and audit.large_image_pages(tmp_path / "none.pdf", {1}) == set()
+
+
+def test_text_page_with_a_large_picture_is_not_counted_as_text_screened(tmp_path, monkeypatch):
+    inventory = _scanned_site(tmp_path, monkeypatch, [], outputs=True)
+    # Page 2 has plenty of text (the fixture's strong text), so only the picture can change its state.
+    monkeypatch.setattr(subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess(
+        a, 0, stdout=b"\f" + b"Fresh bulletin contains prayer marriages collection festive choir baptism music fellowship council pastoral." + b"\f"))
+    monkeypatch.setattr(audit, "large_image_pages", lambda pdf, wanted, fraction=0.2: {2} & set(wanted))
+    r = audit.check_diocese(tmp_path, "derry", NOW, "pdftotext", inventory=inventory)
+    assert r["coverage"]["by_parish"] == {"scanned": "text_plus_image_needs_visual_check"}
+    assert r["coverage"]["text_screened"] == 0 and r["coverage"]["source_unverified"] == 1
+    assert r["text_with_large_image"] == [{
+        "parish": "scanned", "label": "scanned", "page": 2,
+        "staged_pdf_page": "mega_pdf/derry_mega_bulletin.pdf#page=2", "parish_reader": "/parishes/derry/scanned.html"}]
+    summary = audit.summarize([r], [])
+    assert summary["text_with_large_image_pages"] == 1 and summary["parishes_text_screened"] == 0
+    assert summary["parishes_by_state"]["text_plus_image_needs_visual_check"] == 1
+    # The same page with no large picture is text-screened, as before.
+    monkeypatch.setattr(audit, "large_image_pages", lambda pdf, wanted, fraction=0.2: set())
+    r = audit.check_diocese(tmp_path, "derry", NOW, "pdftotext", inventory=inventory)
+    assert r["coverage"]["by_parish"] == {"scanned": "text_screened"} and r["text_with_large_image"] == []

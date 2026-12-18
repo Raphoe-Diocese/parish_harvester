@@ -562,6 +562,38 @@ def check_reviewed_events(folder, today, window, modes, inventory, reviewed, *, 
     return checked, result
 
 
+# A page with enough text can still carry a big picture (a flyer, a poster) that holds the Christmas
+# or What's On notice. The text check cannot see inside it. A picture is "large" when the pictures
+# on the page together cover this share of the page. A small logo or icon stays well under it.
+LARGE_IMAGE_PAGE_FRACTION = 0.20
+
+
+def large_image_pages(pdf: Path, wanted: set[int], fraction: float = LARGE_IMAGE_PAGE_FRACTION) -> set[int]:
+    """Mega-PDF page numbers (1-based) among `wanted` that carry a large embedded picture."""
+    if not wanted:
+        return set()
+    try:
+        import pymupdf
+        found = set()
+        with pymupdf.open(pdf) as doc:
+            for number in sorted(wanted):
+                if not 1 <= number <= len(doc):
+                    continue
+                page = doc[number - 1]
+                area = abs(page.rect.width * page.rect.height)
+                if not area:
+                    continue
+                covered = 0.0
+                for info in page.get_image_info():
+                    box = pymupdf.Rect(info["bbox"]) & page.rect
+                    covered += 0 if box.is_empty else box.width * box.height
+                if covered / area >= fraction:
+                    found.add(number)
+        return found
+    except Exception:  # an unreadable PDF has no pictures we can see: the text check already reports it
+        return set()
+
+
 # An image-only page cannot be read by the text check. If the OCR text of that same page
 # mentions Christmas, a Mass or Reconciliation, a person must look at the picture. This only
 # raises a flag: nothing is ever published or counted from the (often garbled) OCR text.
@@ -610,6 +642,7 @@ def summarize(results, unmapped):
         "reviewed_event_differences": sum(len(r["reviewed_event_differences"]) for r in results),
         "candidate_differences": sum(len(r["review"]) for r in results),
         "visual_check_flags": sum(len(r["visual_check_flags"]) for r in results),
+        "text_with_large_image_pages": sum(len(r["text_with_large_image"]) for r in results),
         "media_readiness": "blocked" if any(r["media_readiness"] == "blocked" for r in results) else "unverified",
     }
 
@@ -630,7 +663,7 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
     window = tuple(uk_date(t) for t in marker.groups()) if marker else (today, today + timedelta(days=6))
     result = {"diocese": folder, "slug": slug, "listing_pages": sorted(f"{k}:{m}" for k, m in files),
               "source_state": "input_missing", "mapped_bulletins": 0, "source_gaps": [], "counts": {}, "review": [],
-              "visual_check_flags": []}
+              "visual_check_flags": [], "text_with_large_image": []}
     result["publisher_differences"] = check_publisher_schedules(folder, today, {
         "reader": grid.get(("mass", "reader"), []), "broadcast": grid.get(("mass", "broadcast"), []),
         "copy": copy["mass"],
@@ -688,6 +721,18 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
     year = today.year if today.month > 1 else today.year - 1
     christmas = date(year, 11, 22) <= today <= date(year+1, 1, 10)
     counts = Counter()
+    # Which mapped pages carry a large picture, per parish. Only text pages matter (an image-only
+    # page is already a gap), and only parishes that could otherwise count as text-screened.
+    large_images: dict[str, list[int]] = {}
+    spans = {}
+    for key, entry in index["parishes"].items():
+        if (isinstance(entry, dict) and type(entry.get("start_page")) is int and type(entry.get("end_page")) is int
+                and 1 <= entry["start_page"] <= entry["end_page"] <= len(pages)):
+            spans[key] = range(entry["start_page"], entry["end_page"] + 1)
+    big_pages = large_image_pages(pdf, {n for r in spans.values() for n in r if len(words(pages[n-1])) >= 12})
+    for key, r in spans.items():
+        if hits := [n for n in r if n in big_pages]:
+            large_images[key] = hits
     for key, entry in sorted(index["parishes"].items()):
         start, end = (entry.get("start_page"), entry.get("end_page")) if isinstance(entry, dict) else (None, None)
         if not SAFE_KEY.fullmatch(key) or type(start) is not int or type(end) is not int or not 1 <= start <= end <= len(pages):
@@ -699,9 +744,18 @@ def check_diocese(site: Path, folder: str, today: date, pdftotext: str, *, inven
             # A mapping is not proof of date: do not count a mismatched issue or non-OK register entry.
             registered = inventory[key]
             if registered.get("outcome") == "ok" and registered.get("last_pdf_week") == issue.isoformat():
-                coverage[key] = "text_screened" if all(
-                    len(words(page)) >= 12 for page in pages[start-1:end]
-                ) else "weak_text"
+                text_pages = [n for n in range(start, end+1) if len(words(pages[n-1])) >= 12]
+                if len(text_pages) != end - start + 1:
+                    coverage[key] = "weak_text"
+                elif big := large_images.get(key):
+                    coverage[key] = "text_plus_image_needs_visual_check"
+                    for n in big:
+                        result["text_with_large_image"].append({
+                            "parish": key, "label": entry.get("display_name", key), "page": n,
+                            "staged_pdf_page": f"mega_pdf/{pdf.name}#page={n}",
+                            "parish_reader": f"/parishes/{folder}/{key}.html"})
+                else:
+                    coverage[key] = "text_screened"
             else:
                 coverage[key] = "issue_or_status_mismatch"
         label = entry.get("display_name", key)
@@ -769,6 +823,8 @@ def main():
           f"Media readiness: {coverage['media_readiness']}.")
     print("Parishes by state (none is a pass; only a person can verify): "
           + ", ".join(f"{k} {v}" for k, v in coverage["parishes_by_state"].items()) + ".")
+    print(f"Text pages that also carry a large picture, so not counted as text-screened: "
+          f"{coverage['text_with_large_image_pages']} pages (needs a visual check).")
     print(f"Image-only pages with Christmas, Mass or Reconciliation wording that a person must look at: "
           f"{coverage['visual_check_flags']} (media readiness stays blocked while any is open).")
     print(f"Listing coverage: {sum(r['source_state'] == 'scanned' for r in results)}/{len(results)} diocesan PDF maps processed; "
