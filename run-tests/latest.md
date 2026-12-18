@@ -1,10 +1,10 @@
-# Run tests — run 50364313462
+# Run tests — run 50372891896
 
-- Title: Reject logo and permission form candidates; retry the verified parish listing
-- Event: pull_request · branch codex/verified-bulletin-candidate-retry · commit 8d6ce259
-- Started: 2026-12-18T18:47:41Z · updated: 2026-12-18T18:52:57Z
+- Title: Keep the held Christmas and event lines after every build (#803)
+- Event: pull_request · branch claude/keep-held-lines-803 · commit ef698742
+- Started: 2026-12-18T19:35:10Z · updated: 2026-12-18T19:39:58Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50364313462
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50372891896
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50364313462) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50372891896) for details.
