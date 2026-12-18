@@ -27,9 +27,7 @@ Merged, live at Sunday's harvest: #762 Ossory recipes (Ballyhale, Thomastown, Mo
 
 ## Open work, in order
 
-**18/12/2026, source verification:** Palmerstown’s four Masses are live and checked in reader, draft and copied text. The next scoped batch restores 14 documented Masses (Lucan South, Sandyford, Stranorlar and Glenvar), corrects Milford reconciliation, restores the two Stranorlar carol sessions and consolidates the identical Bellaghy/Greenlough timetable without dropping either source. Keep unproved days (including Sandyford Christmas Day) and the national media release on hold.
-
-**17/12/2026, Palmerstown:** Four Christmas Masses are missing from both Dublin views. A tested branch adds the parish's official timetable for Christmas Eve (6pm and 9pm) and links Christmas Day (9:30am and noon) to page 2 of the 13/12 original. The post-build checker reports missing, repeated or wrongly sourced rows in all three outputs even outside the diocesan PDF maps. Do not mark live until Pages and source links are checked. The national audit is not media clearance.
+**18/12/2026, Christmas and What’s On:** #789 Palmerstown and #790 Dublin/Raphoe/Derry batch are live ([Pages run 50197665875](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50197665875)); affected reader pages, drafts and copied text were verified. The current Dromore patch restores 14 documented Masses across four parish bulletins and corrects St Peter’s/St Paul’s attribution. Seapatrick and other confirmed gaps are tracked separately in [Review findings](docs/REVIEW_FINDINGS.md). Do not treat staged changes as live, or release national media copy until source-first checks are complete. No harvest change.
 
 1. **The one gate before 20/12 14:00** (`api/gate`): three proofs, at harvest and deploy time. Opus review found B1 Donore Avenue held wrongly, B2 a gate error stops the deploy, S1 no circuit breaker, S2 old undated files pass. Step 4 fixes these, then an Opus re-review, a PR and Frank's yes. It supersedes #746.
 2. **Christmas keep is per-parish flags only.** The 15/12 review of #743 found two gaps:

@@ -25,9 +25,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
 try:
-    from scripts.christmas_publisher_schedules import publisher_schedules
+    from scripts.christmas_publisher_schedules import publisher_schedules, review_text
 except ModuleNotFoundError:  # direct script invocation
-    from christmas_publisher_schedules import publisher_schedules
+    from christmas_publisher_schedules import publisher_schedules, review_text
 
 BASE = "https://www.parishpress.ie"
 
@@ -1936,12 +1936,13 @@ def _past_or_superseded_confession(text, reviewed, today):
                f" {_words(rec['venue'])} " in normalized for rec in reviewed)
 
 
-def _keep_older_independent_notices(entry, reviewed, today):
+def _keep_older_independent_notices(entry, reviewed, today, *, superseded_mass_fragments=()):
     """Retain an earlier notice with its own dates and citations, not its superseded Masses."""
     before = entry.get("items") or []
     links = entry.get("item_urls") or []
     kept = [i for i, (kind, text) in enumerate(before)
-            if kind != "cconf" or not _past_or_superseded_confession(text, reviewed, today)]
+            if (kind != "cconf" or not _past_or_superseded_confession(text, reviewed, today))
+            and (kind != "cservice" or review_text(text) not in superseded_mass_fragments)]
     extras = [(heading, text, url) for heading, text, url in entry.get("extra", [])
               if heading != "Confessions" or not _past_or_superseded_confession(text, reviewed, today)]
     if not (kept or extras):
@@ -1952,7 +1953,7 @@ def _keep_older_independent_notices(entry, reviewed, today):
 
 
 def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, counted, today, year):
-    """Fill an otherwise empty Mass schedule without replacing or mixing conflicting sources."""
+    """Use reviewed evidence; replace incomplete same-edition OCR only for an exact registered mirror."""
     for review in publisher_schedules(today, year):
         folder, key = review["folder"], review["key"]
         row = parishes.get(key)
@@ -1961,7 +1962,8 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             continue
         # The host must also be the one already attributed to this parish.
         publisher = urlsplit(review["schedule_url"]).hostname
-        if urlsplit(row.get("url") or "").hostname != publisher:
+        mirrored = review.get("register_mirror") is True
+        if not mirrored and urlsplit(row.get("url") or "").hostname != publisher:
             continue
         diocese = _diocese_short(row["diocese"])
         entries = by_diocese.setdefault(diocese, [])
@@ -1971,14 +1973,27 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
                 continue
         issue = date.fromisoformat(review["bulletin_date"])
         replace = []
-        if review.get("replace_older") and review.get("register_pdf_sha256"):
+        if mirrored:
+            # The reviewed complete schedule may replace OCR for this exact issue
+            # or an older carry-over, but never a newer or undated Mass schedule.
+            replace = [entry for entry in existing if (_entry_issue_date(entry) or date.max) <= issue]
+        elif review.get("replace_older") and review.get("register_pdf_sha256"):
             replace = [entry for entry in existing if (_entry_issue_date(entry) or date.max) < issue]
         if any(any(entry["times"].values()) for entry in existing if entry not in replace):
             continue
+        same_issue_notices = []
         for entry in replace:
             entries.remove(entry)
-            if notices := _keep_older_independent_notices(entry, review.get("confessions", []), today):
-                entries.append(notices)
+            same_issue = mirrored and _entry_issue_date(entry) == issue
+            fragments = {review_text(service["superseded_ocr_fragment"])
+                         for service in review["services"] if service.get("superseded_ocr_fragment")} if same_issue else ()
+            if notices := _keep_older_independent_notices(
+                entry, review.get("confessions", []), today, superseded_mass_fragments=fragments,
+            ):
+                if same_issue:
+                    same_issue_notices.append(notices)
+                else:
+                    entries.append(notices)
         times, urls, sources = ({day: [] for day in ("eve", "day")} for _ in range(3))
         for service in sorted(review["services"], key=lambda r: r["clock"]):
             day = service["day"]
@@ -1989,10 +2004,15 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
         name = review.get("label") or html.unescape(row.get("display_name") or key)
         extras = [("Confessions", rec["text"], rec["url"]) for rec in review.get("confessions", [])
                   if today <= date.fromisoformat(rec["date"])]
+        item_urls = [url for _, _, url in extras]
+        items = [("cconf", text) for _, text, _ in extras]
+        for notices in same_issue_notices:
+            extras.extend(notices["extra"])
+            items.extend(notices["items"])
+            item_urls.extend(notices["item_urls"])
         entries.append({
             "key": key, "folder": folder, "name": name, "href": href, "ocr_href": href,
-            "extra": extras, "item_urls": [url for _, _, url in extras],
-            "items": [("cconf", text) for _, text, _ in extras],
+            "extra": extras, "item_urls": item_urls, "items": items,
             "date_uk": _issue_uk(review["bulletin_date"]), "times": times,
             "time_sources": sources, "time_urls": urls, "publisher_schedule": review["schedule_url"],
         })
