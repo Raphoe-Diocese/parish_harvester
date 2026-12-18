@@ -110,3 +110,25 @@ def test_current_label_cannot_overrule_pdf_printed_date_or_form(tmp_path, monkey
         asyncio.run(replay.replay_recipe(KILMORE, dest, None, target_date=D))
     assert not dest.exists()
     assert len(fetched) == 2 and fetched[1].endswith("/mismatched.pdf")
+
+
+def test_dated_right_parish_form_with_opaque_filename_is_rejected_then_next_issue_wins(tmp_path, monkeypatch):
+    recipe = json.loads(KILMORE.read_text())
+    head = ("Kilmore and Killyleagh", "13th December 2026")
+    footer = ("Sunday Mass Times and confessions are posted by the parish office.", "Community announcements and weekday details from the parish. " * 7)
+    bad = simulated_pdf(*head, "Media Permission Form", *footer)
+    good = simulated_pdf(*head, "Parish Bulletin", *footer)
+    date_proof = replay._has_nearby_pdf_issue_proof
+    assert date_proof(bad, D, recipe["display_name"]), "the old proof accepted a dated form"
+    assert date_proof(good, D, recipe["display_name"])
+    fetched = []
+    def fetch(url, **kwargs):
+        fetched.append(url)
+        if url == recipe["start_url"]:
+            return b'<a href="download.pdf">13th December</a><a href="next.pdf">13th December</a>', {"content-type": "text/html"}
+        return (bad if url.endswith("/download.pdf") else good), {"content-type": "application/pdf"}
+    monkeypatch.setattr(replay, "_fetch_bytes_with_retries", fetch)
+    dest = tmp_path / "kilmore.pdf"
+    out, kind, url = asyncio.run(replay.replay_recipe(KILMORE, dest, None, target_date=D))
+    assert kind == "pdf" and url.split("?", 1)[0].endswith("/next.pdf") and out.read_bytes() == good
+    assert len(fetched) == 3 and fetched[1].endswith("/download.pdf")

@@ -3584,6 +3584,34 @@ def _listed_issue_image_label_date(label: str, target: date) -> date | None:
     return _http_scrape_item_date(label, target)
 
 
+_BULLETIN_TEXT_SIGNALS = (
+    r"\bmass\s+times\b|\bweekday\s+mass\b",
+    r"\banniversar(?:y|ies)\b|\bmass\s+intentions\b",
+    r"\bconfessions?\b|\beucharistic\s+adoration\b",
+    r"\bparish\s+(?:office|notices|collection)\b|\boffertory\b|\badvent\s+collection\b",
+)
+
+
+def _looks_like_weekly_bulletin_text(text: str) -> bool:
+    lines = [line.strip().lower() for line in text.splitlines() if line.strip()]
+    title = " ".join(lines[:10])
+    if re.search(r"\b(?:(?:media\s+)?permission|consent|registration|application)\s+form\b", title):
+        return False
+    body = " ".join(lines)
+    return len(body.split()) >= 55 and sum(bool(re.search(pat, body)) for pat in _BULLETIN_TEXT_SIGNALS) >= 2
+
+
+def _listed_pdf_has_bulletin_evidence(body: bytes, target: date, parish_name: str) -> bool:
+    if not _has_nearby_pdf_issue_proof(body, target, parish_name):
+        return False
+    from .bulletin_freshness import _pdf_page_texts
+    try:
+        pages = _pdf_page_texts(PdfReader(io.BytesIO(body)), 1, body)
+    except Exception:
+        return False
+    return bool(pages and _looks_like_weekly_bulletin_text(pages[0]))
+
+
 def _issue_image_has_bulletin_evidence(body: bytes, target: date, parish_name: str) -> bool:
     """A publisher label alone cannot turn a footer image into a newsletter."""
     from calendar import month_name, month_abbr
@@ -3653,14 +3681,7 @@ def _issue_image_has_bulletin_evidence(body: bytes, target: date, parish_name: s
             return False
     except (OSError, ValueError, subprocess.SubprocessError, Image.DecompressionBombError):
         return False
-    # More than a title plus a service time: require distinct bulletin signals.
-    signals = (
-        r"\bmass\s+times\b|\bweekday\s+mass\b",
-        r"\banniversar(?:y|ies)\b|\bmass\s+intentions\b",
-        r"\bconfessions?\b|\beucharistic\s+adoration\b",
-        r"\bparish\s+(?:office|notices|collection)\b|\boffertory\b|\badvent\s+collection\b",
-    )
-    return len(text.split()) >= 55 and sum(bool(re.search(pat, text)) for pat in signals) >= 2
+    return _looks_like_weekly_bulletin_text(text)
 
 
 async def _try_verified_listing_document(
@@ -3720,8 +3741,8 @@ async def _try_verified_listing_document(
             return url_with_stated_issue_date(link, target_date), "image_to_pdf"
         if len(data) > 12 * 1024 * 1024 or not _is_pdf_content(data):
             continue
-        if not await asyncio.to_thread(_has_nearby_pdf_issue_proof, data, target_date, parish_name):
-            print(f"   Rejected {link}: PDF does not prove the parish and printed issue", flush=True)
+        if not await asyncio.to_thread(_listed_pdf_has_bulletin_evidence, data, target_date, parish_name):
+            print(f"   Rejected {link}: PDF does not prove parish, issue and bulletin content", flush=True)
             continue
         dest.write_bytes(data)
         return url_with_stated_issue_date(link, target_date), "pdf"
