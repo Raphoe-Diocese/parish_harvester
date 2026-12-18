@@ -1,16 +1,17 @@
-# Run tests — run 50360830003
+# Run tests — run 50362421886
 
-- Title: Restore Youghal's seven Christmas Masses and parish carol service
-- Event: pull_request · branch codex/youghal-official-christmas-notices · commit c1204a2b
-- Started: 2026-12-18T18:28:38Z · updated: 2026-12-18T18:33:21Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50360830003
+- Title: Restore seven Youghal Masses and the parish choir carol service (#810)
+- Event: push · branch main · commit bbc9713a
+- Started: 2026-12-18T18:37:15Z · updated: 2026-12-18T18:37:20Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50362421886
 
 ## Jobs
 
-- test: success
+- test: cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (1)
 
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50360830003) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50362421886) for details.
