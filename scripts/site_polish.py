@@ -252,24 +252,51 @@ def compact_directory(text: str) -> str:
                   text, count=1, flags=re.S)
 
 
+_HERO_PHOTO_HEADER = re.compile(r'(<header class="header has-hero"[^>]*>)(.*?)(</header>)', re.S)
+_HERO_PHOTO_TOP = re.compile(r'(\s*<div id="christmas-banner"(?=[\s>])[^>]*>.*?</div>)', re.S)
+_HERO_PHOTO_BOTTOM = re.compile(r'(<div id="events-banner"(?=[\s>])[^>]*>.*?</div>\s*)$', re.S)
+
+
+def _split_hero_photo(text: str) -> str:
+    """Give the photo itself a layout box independent of optional seasonal bars."""
+    def wrap(match):
+        start, middle, end = match.groups()
+        if 'class="pp-hero-photo"' in middle:
+            return match[0]
+        top = _HERO_PHOTO_TOP.match(middle)
+        before = top[0] if top else ""
+        middle = middle[len(before):]
+        bottom = _HERO_PHOTO_BOTTOM.search(middle)
+        after = bottom[0] if bottom else ""
+        if bottom:
+            middle = middle[:bottom.start()]
+        # A nonstandard bar placement is safer left untouched than reordered.
+        if re.search(r'id="(?:christmas|events)-banner"', middle):
+            return match[0]
+        return f'{start}{before}<div class="pp-hero-photo">{middle}</div>{after}{end}'
+    return _HERO_PHOTO_HEADER.sub(wrap, text, count=1)
+
+
 def reader_layout(text: str, rel: str) -> str:
     """Final deployment pass, after the header, sign-up and parish list exist."""
     if '</head>' not in text:
         return text
+    page_hero = rel.startswith(("parishes/", "dioceses/")) and 'class="header has-hero"' in text
+    if page_hero:
+        text = _split_hero_photo(text)
     # Retain previously polished structure while invalidating cached CSS.
     if '/assets/reader.css?' in text:
         return re.sub(r'(<link rel="stylesheet" href="/assets/reader\.css\?v=)[\w-]+(">)',
-                      r'\g<1>20261218a\2', text)
+                      r'\g<1>20261218b\2', text)
     home = rel == "index.html" and 'class="intro pp-welcome' in text
     viewer = 'id="panel-pdf"' in text
     inline = 'id="pp-signup"' in text and rel.startswith(("parishes/", "dioceses/"))
     directory = rel.startswith("dioceses/") and '<!--pp-dl:top-->' in text
     if directory:
         text = compact_directory(text)
-    page_hero = rel.startswith(("parishes/", "dioceses/")) and 'class="header has-hero"' in text
     if not (home or viewer or directory or inline or page_hero or rel.startswith("events/")):
         return text
-    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261218a">'
+    assets = '<link rel="stylesheet" href="/assets/reader.css?v=20261218b">'
     if home:
         text = re.sub(r'(<div class="intro pp-welcome[^"]*">\s*<h1>).*?</h1>',
                       r'\1Parish newsletters across Ireland</h1>', text, count=1)

@@ -7,20 +7,27 @@ body .hero-slide-title{font-size:clamp(1.05rem,2.1vw,1.65rem);max-width:38ch;lin
 .pp-welcome summary,.from-line summary{cursor:pointer;color:#155f68;font-weight:600;padding:10px 0}
 .pp-welcome details{border-top:1px solid #dce5e2}
 body .page .header.has-hero{--pp-hero-gutter:18px;padding:20px var(--pp-hero-gutter) 14px;margin-bottom:12px;background-position:center 36%}
-body .page .header.has-hero:has(>a.back-link){padding-top:38px}
+body .page .header.has-hero:has(>a.back-link,>.pp-hero-photo>a.back-link){padding-top:38px}
 body .page .header.has-hero:has(>#christmas-banner){padding-top:0}
 body .page .header.has-hero:has(>#events-banner){padding-bottom:0}
 body .page .header.has-hero > :is(#christmas-banner,#events-banner){position:relative;inset:auto;width:auto;margin-inline:calc(-1 * var(--pp-hero-gutter));white-space:normal;overflow:visible}
 body .page .header.has-hero>#christmas-banner{margin-bottom:10px}
 body .page .header.has-hero>#events-banner{margin-top:10px}
-/* Restore photo canvas at larger widths without moving the banners out of flow.
-   Without a banner, put the same space in the header's padding instead. */
+/* Keep the same photo-only desktop minimum as the front-page carousel.
+   Seasonal bands remain separate siblings, with no assumed band heights. */
+.pp-hero-photo{display:contents}
+.header.has-hero>.pp-hero-photo>*{position:relative}
+.header.has-hero>.pp-hero-photo>a.back-link{position:absolute;top:14px;left:18px;z-index:1;margin:0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 @media(min-width:760px){
- body .page .header.has-hero{--pp-hero-photo-top:clamp(54px,6vw,92px);--pp-hero-photo-bottom:clamp(28px,3vw,48px)}
- body .page .header.has-hero:not(:has(>#christmas-banner)){padding-top:var(--pp-hero-photo-top)}
- body .page .header.has-hero:not(:has(>#events-banner)){padding-bottom:var(--pp-hero-photo-bottom)}
- body .page .header.has-hero>#christmas-banner{margin-bottom:var(--pp-hero-photo-top)}
- body .page .header.has-hero>#events-banner{margin-top:var(--pp-hero-photo-bottom)}
+ :root{--pp-desktop-hero-photo-height:360px}
+ body .hero-slider{height:var(--pp-desktop-hero-photo-height)}
+ body .page .header.has-hero:has(>.pp-hero-photo),
+ body .page .header.has-hero:has(>.pp-hero-photo>a.back-link){padding-block:0}
+ body .page .header.has-hero:has(>.pp-hero-photo)>#christmas-banner{margin-bottom:0}
+ body .page .header.has-hero:has(>.pp-hero-photo)>#events-banner{margin-top:0}
+ .header.has-hero>.pp-hero-photo{display:flow-root;box-sizing:border-box;min-height:var(--pp-desktop-hero-photo-height);align-content:center;padding-block:20px}
+ .header.has-hero>.pp-hero-photo:has(>a.back-link){padding-top:38px}
+ .header.has-hero>.pp-hero-photo>a.back-link{left:0}
 }
 body .header.has-hero h1{font-size:clamp(1.5rem,3.8vw,2.1rem);text-transform:none;letter-spacing:0;line-height:1.18;margin:5px auto 10px}
 .header.has-hero .hero-text{display:none}
