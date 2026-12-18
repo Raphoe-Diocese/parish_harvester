@@ -2485,15 +2485,20 @@ def write_christmas_review(review: list[dict], path: Path) -> None:
     path.write_text("\n".join(out), encoding="utf-8")
 
 
+def _write_review_file(writer, review: list[dict], path: Path) -> None:
+    """Write a held-lines review file; a failure is a visible warning, never silent (#803)."""
+    try:
+        writer(review, path)
+    except OSError as error:
+        print(f"::warning::Could not write held-lines review file {path.name}: {type(error).__name__}: {error}")
+
+
 def build_christmas(site: Path, status: dict, today: date) -> int:
     if not season_is_on(today):
         return 0
     data = christmas_entries(site, status, today)
     by_diocese, slug_for, current_by_diocese = data["by_diocese"], data["slug_for"], data["current"]
-    try:
-        write_christmas_review(data["review"], site.parent / "christmas_review.md")
-    except OSError:
-        pass
+    _write_review_file(write_christmas_review, data["review"], site.parent / "christmas_review.md")
     if not by_diocese:
         return 0
     year = christmas_year(today)
@@ -3813,10 +3818,7 @@ def build_events(site: Path, status: dict, today: date) -> int:
     """/events/<diocese>/ pages of dated community events (EVENT_DIOCESES), plus /events/."""
     data = event_entries(site, status, today)
     by_slug = data["by_slug"]
-    try:
-        write_events_review(data["review"], site.parent / "events_review.md")
-    except OSError:
-        pass
+    _write_review_file(write_events_review, data["review"], site.parent / "events_review.md")
     made = {}
     for slug, entry in by_slug.items():
         if not entry["events"]:
