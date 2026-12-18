@@ -93,7 +93,7 @@ def audit_christmas(entries: dict, today: date) -> tuple[list[dict], dict]:
                         rows.setdefault(slug, []).append({"parish": e["name"], "key": e["key"], "date_uk": e["date_uk"],
                                                           "day": label, "line": line, "source": source, "flags": flags})
                         continue
-                    if e.get("pdf_reviewed_times"):
+                    if e.get("pdf_reviewed_times") or day in e.get("pdf_recovered_days", ()):
                         # Reviewed PDF entries have normalized display times;
                         # compare clocks rather than punctuation in the source.
                         shown, original = [set(es._duplicate_event_clocks(t)) for t in (line, src)]

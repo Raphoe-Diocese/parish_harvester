@@ -16,9 +16,11 @@ Usage: python scripts/enrich_site.py _site [parishes/parish_status.json] [YYYY-M
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
+import subprocess
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -868,6 +870,89 @@ def vet_times(page_html: str, times: dict[str, list[str]], year: int):
                 held.append({"day": day, "line": line, "reason": why, "source": ""})
             shown[day], sources[day] = [], []
     return shown, held, sources
+
+
+_PDF_SCHEDULE_HEADINGS = {
+    "eve": re.compile(r"christmas\s+eve\s*[-–—:]\s*(?:vigil\s+)?mass(?:es)?\s*:?\s*", re.I),
+    "day": re.compile(r"christmas\s+day\s*[-–—:]\s*mass(?:es)?\s*:?\s*", re.I),
+}
+_RECOVERY_CLOCK = re.compile(r"(?P<h>1[0-2]|[1-9])(?:[.:](?P<m>[0-5]\d))?(?:\s*(?P<mer>[ap]\.?m\.?|noon))?", re.I)
+
+
+def _clock_list_for_pdf_proof(text):
+    if len(text) > 140:
+        return ()
+    result = []
+    end = 0
+    for m in _RECOVERY_CLOCK.finditer(text):
+        gap = text[end:m.start()]
+        if (result and not gap) or not re.fullmatch(r"[\s,&;]*", gap):
+            return ()
+        hour, minute = int(m["h"]), int(m["m"] or "0")
+        meridiem = (m["mer"] or "").lower().replace(".", "")
+        if not meridiem and not m["m"]:
+            return ()
+        if meridiem == "noon" and (hour != 12 or minute):
+            return ()
+        result.append((hour, minute, meridiem))
+        end = m.end()
+    return tuple(result) if 2 <= len(result) <= 6 and not text[end:].strip(" .") else ()
+
+
+def _printed_day_clock_recovery(pages, day, ocr_line, year):
+    """Match one exact printed same-column schedule, never infer an AM/PM suffix."""
+    raw = _clock_list_for_pdf_proof(ocr_line)
+    if not raw or all(mer for _, _, mer in raw) or not any(mer for _, _, mer in raw):
+        return None
+    heading = _PDF_SCHEDULE_HEADINGS[day]
+    matches = []
+    for page, page_text in enumerate(pages, 1):
+        lines = [line.rstrip() for line in page_text.splitlines() if line.strip()]
+        for before, after in zip(lines, lines[1:]):
+            if not heading.fullmatch(before.strip()):
+                continue
+            if abs((len(before) - len(before.lstrip())) - (len(after) - len(after.lstrip()))) > 3:
+                continue
+            printed = after.strip()
+            proof = _clock_list_for_pdf_proof(printed)
+            if (len(raw) != len(proof) or not all(
+                    ph == oh and pm == om and ps and (not os or os == ps)
+                    for (oh, om, os), (ph, pm, ps) in zip(raw, proof))
+                    or vet_christmas_line(day, printed, before, year)):
+                continue
+            matches.append((page, printed))
+    return matches[0] if len(matches) == 1 else None
+
+
+def _recover_held_mass_clocks(pdf: Path, row: dict, times: dict, held: list, year: int):
+    candidate = {}
+    for day in ("eve", "day"):
+        omitted = [h for h in held if h["day"] == day]
+        if (not times[day] and len(omitted) == 1
+                and omitted[0]["reason"] == "time without a clear am/pm"
+                and _clock_list_for_pdf_proof(omitted[0]["line"])):
+            candidate[day] = omitted[0]["line"]
+    digest = row.get("last_pdf_sha256") or ""
+    if not candidate or row.get("outcome") != "ok" or not re.fullmatch(r"[a-f0-9]{64}", digest):
+        return {}
+    try:
+        # Exact staged original; no web requests and no recovery from a stale or
+        # differently attributed PDF. Only candidate parishes incur PDF parsing.
+        with pdf.open("rb") as f:
+            original = f.read(8 * 1024 * 1024 + 1)
+        if len(original) > 8 * 1024 * 1024 or hashlib.sha256(original).hexdigest() != digest:
+            return {}
+        printed = subprocess.run(
+            ["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"],
+            input=original, capture_output=True, timeout=4, check=True,
+        ).stdout.decode("utf-8")
+    except (OSError, UnicodeError, subprocess.SubprocessError):
+        return {}
+    pages = printed.split("\f")
+    if len(pages) > 9:
+        return {}
+    return {day: hit for day, line in candidate.items()
+            if (hit := _printed_day_clock_recovery(pages, day, line, year))}
 
 
 def christmas_notice_ok(text: str, plain: str, year: int) -> str:
@@ -2174,6 +2259,12 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
                 or not (_CLOCK.search(it[1]) and any(m.lastgroup in {"eve", "day"} for m in _DAY_MARK.finditer(it[1])))
             ]
         times, held, sources = vet_times(page_html, raw_times, year)
+        reviewed_pdf = site / "parishes" / folder / f"{key}.pdf"
+        recovered = {} if cur and cur.get("reviewed_mass_schedule_only") else _recover_held_mass_clocks(
+            reviewed_pdf, row, times, held, year)
+        for day, (_, printed) in recovered.items():
+            times[day], sources[day] = [printed], [printed]
+        held = [item for item in held if item["day"] not in recovered]
         plain = _raw_plain(page_html)
         kept_items, held_items = [], []
         for it in items:
@@ -2194,8 +2285,9 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             ocr_href, cite = _citation_source(ocr_page, page_html)
             for day, lines in times.items():
                 time_urls[day] = [cite(line, day) for line in lines]
+        for day, (page, _) in recovered.items():
+            time_urls[day] = [f"/parishes/{folder}/{key}.pdf#page={page}"]
         pdf_reviewed_times = False
-        reviewed_pdf = site / "parishes" / folder / f"{key}.pdf"
         if cur and cur.get("reviewed_mass_schedule_only") and reviewed_pdf.is_file():
             # A PDF-reviewed same-edition Mass schedule replaces the automatic
             # Mass rows, not unrelated carols, confessions or parish notices.
@@ -2216,6 +2308,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
             "times": times,
             "time_sources": sources,
             "pdf_reviewed_times": pdf_reviewed_times,
+            "pdf_recovered_days": sorted(recovered),
             "item_urls": [cite(text) for _, text in items] if cite else [],
             "time_urls": time_urls,
         })
@@ -2641,17 +2734,38 @@ def _event_ok(text: str) -> bool:
     return True
 
 
+def _event_start_venue_continuation(previous: str, following: str) -> bool:
+    """Recover a wrapped start only from a dated notice and a named venue."""
+    tail = previous.rstrip(" ,@")
+    if not (_event_ok(previous) and not _CLOCK.search(previous)
+            and re.search(r"\b(?:takes? place|will (?:take place|be held)|to be held)\s+on\s+", previous, re.I)
+            and any(m.end() == len(tail) for rx in (_DATE_DM, _DATE_MD) for m in rx.finditer(tail))):
+        return False
+    clock = _CLOCK.match(following)
+    if not clock:
+        return False
+    venue = re.match(
+        r",\s+((?:[A-Z][\wÀ-ÿ.’'’-]*\s+){1,6}(?:Cathedral|Church|Hall|Centre|Theatre|Library))"
+        r"(?=\s*(?:$|[,.]|[-–—]\s))", following[clock.end():],
+    )
+    return bool(venue and not _CLOCK.search(venue[1]))
+
+
 def _event_lines(lines: list[str]) -> list[str]:
     """Rejoin split words, dates and explicit continuations within a notice."""
     result = []
     for line in lines:
         if result:
             prev = result[-1]
+            if _event_start_venue_continuation(prev, line):
+                result[-1] += " " + line
+                continue
             if re.search(r"[a-z]-$", prev) and line[0].islower():
                 result[-1] = prev[:-1] + line
                 continue
             if ((re.search(r"\b\d{1,2}(?:st|nd|rd|th)(?: of)?$", prev, re.I)
-                    and re.match(rf"(?:{_MONTH})\b", line, re.I))
+                    and re.match(rf"(?:{_MONTH})\b", line, re.I)
+                    and not _DATE_MD.search(prev))
                     or (re.search(r"\bwill take place in$", prev, re.I) and line.endswith(","))
                     or (prev.endswith(",") and re.match(r"on (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)", line)
                         and _EV_KEEP.search(prev))
@@ -2919,8 +3033,22 @@ def complete_event_items(items: list[tuple[date, str]], page_html: str,
             drop(d, full, "cancelled, postponed, fully booked, sold out or no longer on")
             continue
         if len(full) > EVENT_FULL_MAX_CHARS:
-            drop(d, full[:EVENT_FULL_MAX_CHARS] + "…", "whole sentence is longer than 300 characters")
-            continue
+            # Keep the whole dated event clause before a long performers list.
+            # Do not shorten other notices or use this to bypass cancellation checks.
+            parts = re.split(
+                r"\s+[-–—]\s+(?:guest soloists|featuring|with performances by)\b",
+                full, maxsplit=1, flags=re.I,
+            )
+            core = parts[0]
+            date_ends = {m.end() for rx in (_DATE_DM, _DATE_MD) for m in rx.finditer(core)}
+            proved = len(parts) == 2 and len(core) + 1 <= EVENT_FULL_MAX_CHARS and any(
+                _event_start_venue_continuation(core[:end], core[end:].strip())
+                for end in date_ends
+            )
+            if not proved:
+                drop(d, full[:EVENT_FULL_MAX_CHARS] + "…", "whole sentence is longer than 300 characters")
+                continue
+            full = core.rstrip() + "."
         if not _event_complete(full) or _EV_JUNK.search(full):
             # contact details cut from a last sentence can leave it unfinished: keep the sentences before it
             parts = _EVENT_SENTENCE_SPLIT.split(full)
