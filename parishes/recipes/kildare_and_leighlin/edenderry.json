@@ -4,7 +4,7 @@
   "display_name": "Edenderry",
   "diocese": "kildare_and_leighlin",
   "start_url": "https://www.edenderryparish.ie/newsletter/",
-  "site_type": "wp_json_newest_media",
+  "site_type": "verified_listing_image",
   "playbook_type": "direct_download",
   "mcn_church_id": 434,
   "timeout_ms": 90000,
@@ -19,7 +19,9 @@
   ],
   "operator_notes": [
     "29/10/2026 Ireland MCN dig: st-marys-church-3 (Edenderry) church_id 434 Latest Bulletin — dig card date 28/10/2026. Site image_stack lagged on 18/10 JPEGs. Do not pin CloudFront UUID. Camera slug is numbered (st-marys-church-3), not edenderry in the path.",
-    "04/12/2026: recipe was on the mcn.live webcam page (stale). Discovery probe 47377620487 found Edenderry-29th-Nov-2026-1-1.jpg on the parish's own /newsletter/ page. Read the WordPress media library; never pin a dated name."
+    "04/12/2026: recipe was on the mcn.live webcam page (stale). Discovery probe 47377620487 found Edenderry-29th-Nov-2026-1-1.jpg on the parish's own /newsletter/ page. Read the WordPress media library; never pin a dated name.",
+    "18/12/2026: only use the official listing and verify the actual parish, issue and media before accepting. A rejected or unavailable file is not a successful harvest; do not fall back to arbitrary uploads.",
+    "The official 13th Decemeber Newsletter label links to page-01.jpg. The image shows Edenderry Parish, 12/13 December, and Mass/anniversary notices. Its reusable basename does not carry an issue date."
   ],
   "do_not": [
     "Do not pin the CloudFront UUID PDF.",
@@ -30,5 +32,7 @@
   "href_patterns": [
     "Edenderry-"
   ],
-  "example_url": "https://www.edenderryparish.ie/wp-content/uploads/2026/11/Edenderry-29th-Nov-2026-1-1.jpg"
+  "example_url": "https://www.edenderryparish.ie/wp-content/uploads/2026/11/Edenderry-29th-Nov-2026-1-1.jpg",
+  "parish_scoped_only": true,
+  "disable_stale_rescrape_fallback": true
 }

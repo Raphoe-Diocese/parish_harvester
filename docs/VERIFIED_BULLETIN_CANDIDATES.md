@@ -1,0 +1,10 @@
+# Reject a wrong bulletin and keep looking
+
+18/12/2026. Staged only. No production harvest or Pages run.
+
+The [13 December harvest report](https://github.com/Raphoe-Diocese/parish_harvester/blob/9dad2f8328b63e742bd653fe47f9985f247a698c/Bulletins/report.json) records the Kilmore & Killyleagh permission form on 15/12 at 09:46 UTC and the Edenderry footer logo at 11:53 UTC as successful downloads. The live parish viewers already show a holding page instead. The late publication safeguard caught the files, but did not make discovery try again or repair the harvest status.
+
+- [Edenderry archive](https://www.edenderryparish.ie/newsletter/): the real file is linked as “13th Decemeber Newsletter”, at [page-01.jpg](https://www.edenderryparish.ie/wp-content/uploads/2026/12/page-01.jpg). The filename got missed by a media-library recipe trained on Edenderry-prefixed filenames. The current route uses the explicit publisher label and corroborates the exact issue date, distinctive parish name and multiple bulletin features on the image. Page proportions are only an inexpensive early check.
+- [Kilmore & Killyleagh archive](https://www.kilmoreandkillyleagh.com/latest-notices--downloads.html): unrelated consent forms and the real bulletin share the same upload-folder prefix. As of the recheck, the latest genuine PDF listed was [6 December](https://www.kilmoreandkillyleagh.com/uploads/8/7/4/5/8745725/12_-6th_december_2026.pdf), although the heading on the web page says 2926. The PDF prints 2026. Require the exact printed issue and parish identity, reject the form, and do not relabel an old issue as current.
+
+The two opted-in recipes consider up to six same-publisher candidates; a rejected candidate does not become an OK result or stop the loop. No proof produces an explicit unverified result, not a site-wide search of unlabelled media. Future images whose layouts defeat OCR remain held; don't turn a weak date or logo into a fallback match. File creation dates, upload dates, changes in bytes, metadata and aspect ratios alone are not proof.

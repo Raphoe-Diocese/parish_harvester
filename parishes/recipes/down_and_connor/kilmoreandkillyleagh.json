@@ -4,8 +4,10 @@
   "display_name": "Kilmore and Killyleagh",
   "diocese": "down_and_connor",
   "start_url": "https://www.kilmoreandkillyleagh.com/latest-notices--downloads.html",
-  "site_type": "http_scrape_newest_pdf",
-  "href_patterns": ["8745725"],
+  "site_type": "verified_listing_pdf",
+  "href_patterns": [
+    "8745725"
+  ],
   "playbook_type": "pdf_download_list",
   "max_bulletin_pages": 10,
   "timeout_ms": 55000,
@@ -33,7 +35,9 @@
     "Weebly listing https://www.kilmoreandkillyleagh.com/latest-notices--downloads.html has dated PDFs in /uploads/8/7/4/5/8745725/.",
     "2026-08-24: 23rd_august_2026_combined-1.pdf is HTTP 200 (2151572 bytes, Last-Modified Sun 23 Aug 2026 18:16:42 GMT). Heading '23rd August 2026' / '21st Sunday of Ordinary Time' / Parishes of Kilmore & Killyleagh. 7 pages (weekly bulletin + Mass readings). Not a magazine.",
     "Old recipe pinned selector + download to 9th_august_2026__1_.pdf, so harvest stayed on 09/08/2026 after this week's file was posted.",
-    "site_type:http_scrape_newest_pdf picks the newest dated upload over HTTP. Playwright click newest_dated is fallback only. max_bulletin_pages=10 allows the 7-page weekly file (default cap is 4)."
+    "site_type:http_scrape_newest_pdf picks the newest dated upload over HTTP. Playwright click newest_dated is fallback only. max_bulletin_pages=10 allows the 7-page weekly file (default cap is 4).",
+    "18/12/2026: only use the official listing and verify the actual parish, issue and media before accepting. A rejected or unavailable file is not a successful harvest; do not fall back to arbitrary uploads.",
+    "The publisher still lists the 6 December 2026 issue (listing typo 2926). The newer-captured Media Permission Form is not an issue."
   ],
   "do_not": [
     "Do not pin a dated filename in the selector or download URL (e.g. 9th_august_2026__1_.pdf) — it breaks next week.",
@@ -44,5 +48,7 @@
     "strategy": "newest_dated",
     "position": "top"
   },
-  "recorded_date": "2026-08-24"
+  "recorded_date": "2026-08-24",
+  "parish_scoped_only": true,
+  "disable_stale_rescrape_fallback": true
 }
