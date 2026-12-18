@@ -1,10 +1,10 @@
-# Run tests — run 50294052299
+# Run tests — run 50294894125
 
-- Title: Restore seven Christmas Masses and fix the two weekend bingo listings
-- Event: pull_request · branch codex/verified-seapatrick-clonduff-weekend · commit 4505b0c1
-- Started: 2026-12-18T12:20:31Z · updated: 2026-12-18T12:24:50Z
+- Title: Merge pull request #795 from Raphoe-Diocese/codex/verified-seapatrick…
+- Event: push · branch main · commit 309c0527
+- Started: 2026-12-18T12:25:49Z · updated: 2026-12-18T12:30:56Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50294052299
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50294894125
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50294052299) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50294894125) for details.
