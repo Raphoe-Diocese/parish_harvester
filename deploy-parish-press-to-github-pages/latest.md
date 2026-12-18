@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 50197665875
+# Deploy Parish Press to GitHub Pages — run 50285406674
 
-- Title: Deploy approved Christmas and carol fixes (#790)
-- Event: push · branch main · commit d435d639
-- Started: 2026-12-18T01:02:12Z · updated: 2026-12-18T01:07:20Z
+- Title: Merge pull request #793 from Raphoe-Diocese/codex/source-first-listin…
+- Event: push · branch main · commit 0de4ab54
+- Started: 2026-12-18T11:25:32Z · updated: 2026-12-18T11:30:23Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50197665875
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50285406674
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50197665875) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50285406674) for details.
