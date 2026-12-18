@@ -1,10 +1,10 @@
-# Batch parish bulletin discovery — run 50148634117
+# Batch parish bulletin discovery — run 50208828481
 
 - Title: Batch parish bulletin discovery
-- Event: schedule · branch main · commit 06dd808d
-- Started: 2026-12-17T20:19:44Z · updated: 2026-12-17T20:31:53Z
+- Event: schedule · branch main · commit d435d639
+- Started: 2026-12-18T02:22:17Z · updated: 2026-12-18T02:34:38Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50148634117
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50208828481
 
 ## Jobs
 
@@ -14,4 +14,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50148634117) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50208828481) for details.
