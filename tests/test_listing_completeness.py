@@ -300,3 +300,91 @@ Saturday 26th December – 10am Mass only"""
         ("day", "12:00", ("paul",)), ("day", "09:00", ("walshestown",)),
         ("day", "10:00", ("brotenstown",)), ("day", "11:00", ("gainstown",)),
     }
+
+
+# Real OCR lines of Dundrum's page 73 (a picture with no text layer), garbled as the site has them.
+# Source: docs/parishes/dublin/dundrum-ocr.html, "Page 73", 18/12/2026.
+DUNDRUM_OCR = [
+    "CHRISTMAS EVE MASSES bee a",
+    "Thursday 24th 4.30pm & 6pm (Cantor) Or give an 6-week UCD Lecture Course gee",
+    "7.30pm Folk Group Starting downstairs in the New Year - €195 each Sear he sabe ha inann,",
+    "Spm Choir",
+    "CHRISTMAS DAT MASSESs En: A ery 1935-1989",
+    "Friday 25th December gam & 10.30am (Cantor) 2 Third Week of",
+    "SACRAMENT OF RECONCILIATION Ascreen-free, mindful path to a lifelong love of music, OR AÍ i",
+    "jurday 18th December 12 noon & Sem for you, your children or grandchildren. ette",
+]
+
+
+def _scanned_site(tmp_path, monkeypatch, ocr_lines, outputs=False):
+    mega = tmp_path / "mega_pdf"
+    mega.mkdir()
+    pdf = mega / "derry_mega_bulletin.pdf"
+    pdf.write_bytes(b"%PDF-")
+    pdf.with_suffix(".pages.json").write_text(json.dumps({
+        "date": ISSUE.isoformat(), "pdf": pdf.name, "parishes": {"scanned": {"start_page": 2, "end_page": 2}}}))
+    page = "".join(f"<p>{html.escape(line)}</p>\n" for line in ocr_lines)
+    folder = tmp_path / "parishes" / "derry"
+    folder.mkdir(parents=True)
+    (folder / "scanned-ocr.html").write_text(
+        '<p class="page-label">Page 1</p><p>Some other parish page</p>\n'
+        f'<p class="page-label">Page 2</p>\n{page}', encoding="utf-8")
+    if outputs:  # all four listing pages and both copy boxes exist, so only a flag can block readiness
+        for directory in ("christmas", "events"):
+            for suffix in ("", "broadcast"):
+                out = tmp_path / directory / "derry" / suffix / "index.html"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text('<textarea class="plain"></textarea>', encoding="utf-8")
+    strong = b"Fresh bulletin contains prayer marriages collection festive choir baptism music fellowship council pastoral reflection."
+    monkeypatch.setattr(subprocess, "run", lambda *a, **kw: subprocess.CompletedProcess(a, 0, stdout=strong + b"\f\f"))
+    return {"scanned": {"last_pdf_week": ISSUE.isoformat(), "outcome": "ok"}}
+
+
+def test_image_page_with_christmas_wording_is_flagged_and_blocks_media_readiness(tmp_path, monkeypatch):
+    inventory = _scanned_site(tmp_path, monkeypatch, DUNDRUM_OCR, outputs=True)
+    r = audit.check_diocese(tmp_path, "derry", NOW, "pdftotext", inventory=inventory)
+    assert r["visual_check_flags"] == [{
+        "parish": "scanned", "label": "scanned", "page": 2, "ocr_words": ["christmas", "masses", "reconciliation"],
+        "staged_pdf_page": "mega_pdf/derry_mega_bulletin.pdf#page=2", "parish_reader": "/parishes/derry/scanned.html"}]
+    assert r["coverage"]["by_parish"] == {"scanned": "visual_check_needed"} and r["coverage"]["text_screened"] == 0
+    assert r["media_readiness"] == "blocked" and r["missing_outputs"] == []
+    # The garbled OCR is only a flag: no notice, count or published row comes from it.
+    assert not r["review"] and r["counts"] == {}
+    assert audit.summarize([r], [])["visual_check_flags"] == 1
+
+
+def test_image_page_without_christmas_wording_is_a_gap_but_not_flagged(tmp_path, monkeypatch):
+    inventory = _scanned_site(tmp_path, monkeypatch, ["Weekly notices, parish office hours and a bake sale"], outputs=True)
+    r = audit.check_diocese(tmp_path, "derry", NOW, "pdftotext", inventory=inventory)
+    assert r["source_gaps"] == [{"parish": "scanned", "page": 2, "reason": "scan_or_short_text_needs_visual_review"}]
+    assert r["visual_check_flags"] == [] and r["coverage"]["by_parish"] == {"scanned": "weak_text"}
+    assert r["media_readiness"] == "unverified"
+    # Christmas wording on a different page of the same parish does not flag this page (see the
+    # labelling test below).
+    page_one_only = tmp_path / "parishes/derry/scanned-ocr.html"
+    # (This parish is mapped to page 2 only and labelled with the mega-PDF page number.)
+    page_one_only.write_text('<p class="page-label">Page 2</p><p>Bake sale</p>', encoding="utf-8")
+    assert audit.check_diocese(tmp_path, "derry", NOW, "pdftotext", inventory=inventory)["visual_check_flags"] == []
+
+
+def _ocr_words(tmp_path, labels_and_text, start, end, absolute):
+    folder = tmp_path / "parishes" / "derry"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "p-ocr.html").write_text(
+        "".join(f'<p class="page-label">Page {n}</p><p>{t}</p>\n' for n, t in labels_and_text), encoding="utf-8")
+    return audit.ocr_page_words(tmp_path, "derry", "p", start, end, absolute)
+
+
+def test_ocr_page_labels_are_matched_to_the_right_page_in_every_labelling_style(tmp_path):
+    # Labelled from the parish's own page 1 (most parishes): absolute page 5 is the second page.
+    own = [(1, "Bake sale"), (2, "Christmas Eve Mass 6pm"), (3, "Notices")]
+    assert _ocr_words(tmp_path, own, 4, 6, 5) == ["christmas", "mass"]
+    assert _ocr_words(tmp_path, own, 4, 6, 4) == [] and _ocr_words(tmp_path, own, 4, 6, 6) == []
+    # Labelled with the mega-PDF page numbers (Dundrum).
+    absolute = [(73, "Christmas Eve Masses")]
+    assert _ocr_words(tmp_path, absolute, 73, 73, 73) == ["christmas", "masses"]
+    # Labels that do not line up with the mapped pages (one label for four pages): search it all.
+    assert _ocr_words(tmp_path, [(1, "Reconciliation Saturday")], 12, 15, 14) == ["reconciliation"]
+    # No labels at all: search the whole text. No OCR file: nothing to say.
+    assert _ocr_words(tmp_path, [], 3, 3, 3) == []
+    assert audit.ocr_page_words(tmp_path, "derry", "missing", 3, 3, 3) == []
