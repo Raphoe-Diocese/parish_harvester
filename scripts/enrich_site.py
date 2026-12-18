@@ -90,7 +90,7 @@ def _fix_spaced_times(text: str) -> str:
 
 _SOURCE_P = re.compile(r'<p(?: id="pp-source-(\d+)")?>(.*?)</p>', re.S)
 
-def _paragraphs(page_html: str, fix: bool = True) -> list[str]:
+def _paragraphs(page_html: str, fix: bool = True, *, keep_page_markers: bool = False) -> list[str]:
     """Source paragraphs. ``fix=False`` keeps spaced-out OCR times exactly as printed (for checking)."""
     out = []
     for _, raw in _SOURCE_P.findall(page_html):
@@ -98,7 +98,7 @@ def _paragraphs(page_html: str, fix: bool = True) -> list[str]:
         text = re.sub(r"\s+", " ", text).strip()
         if fix:
             text = _fix_spaced_times(text)
-        if text and not re.fullmatch(r"Page \d+", text):
+        if text and (keep_page_markers or not re.fullmatch(r"Page \d+", text)):
             out.append(text)
     return out
 
@@ -466,6 +466,74 @@ def _split_mass_table(paras: list[str]) -> dict[str, list[str]] | None:
     return None
 
 
+_VENUE_CLOCK_ROW = re.compile(
+    rf"(?P<venue>{_VENUE_WORD}\.?(?:(?:, ?| ){_VENUE_WORD}){{0,7}})\s*:\s*(?P<times>.+)"
+)
+_EXPLICIT_VIGIL_HEADING = re.compile(
+    r"christmas\s+eve\s+(?:vigil\s+)?mass(?:es)?(?:\s+times)?\s*:?", re.I
+)
+_EXPLICIT_DAY_HEADING = re.compile(r"christmas\s+day(?:\s+mass(?:es)?(?:\s+times)?)?\s*:?", re.I)
+_MASS_VENUE_CUE = re.compile(r"\b(?:cathedral|church|chapel|st\.?\s+\w+)\b", re.I)
+_MASS_ADJACENT_NOTICE = re.compile(r"\b(?:crib|carols?|concert|confessions?|penitential|reconciliation|choir|novena)\b", re.I)
+
+
+def _known_mass_venue(venue: str, masthead: list[str]) -> bool:
+    if _MASS_ADJACENT_NOTICE.search(venue):
+        return False
+    # All place labels are only supported when the source masthead
+    # names them alongside explicit churches, not from prose or other notices.
+    for i, line in enumerate(masthead):
+        if not _MASS_VENUE_CUE.search(line) or ":" in line or _CLOCK.search(line):
+            continue
+        header = line
+        if line.endswith((",", "&")) and i + 1 < len(masthead):
+            header += " " + masthead[i + 1]
+        aliases = re.split(r"\s*(?:,|&)\s*", header.rstrip("."))
+        allowed = {label.casefold() for label in aliases}
+        if any(label.startswith("cathedral of ") for label in allowed):
+            allowed.add("cathedral")
+        if venue.casefold() in allowed:
+            return True
+    return False
+
+
+
+def _headed_christmas_venue_rows(paras: list[str]) -> dict[str, list[str]] | None:
+    """Read consecutive, explicitly headed church rows without crossing another notice."""
+    matches = []
+    for i, heading in enumerate(paras):
+        if not _EXPLICIT_VIGIL_HEADING.fullmatch(heading):
+            continue
+        out: dict[str, list[str]] = {"eve": [], "day": []}
+        day = "eve"
+        closed = False
+        for line in paras[i+1:i+1+2*RAW_LINE_LIMIT]:
+            if day == "day" and re.fullmatch(r"following days of (?:the )?christmas octave\s*:?", line, re.I):
+                closed = True
+                break
+            if day == "eve" and _EXPLICIT_DAY_HEADING.fullmatch(line):
+                day = "day"
+                continue
+            row = _VENUE_CLOCK_ROW.fullmatch(line)
+            if not row or _NOT_TIMETABLE.search(row["venue"]) or _DAY_MARK.search(row["venue"]):
+                break
+            if not _known_mass_venue(row["venue"], paras[:min(i, 8)]):
+                break
+            tail = row["times"]
+            clock = _CLOCK.match(tail)
+            if not clock:
+                break
+            end = clock.end()
+            while (join := _TIME_JOIN.match(tail, end)) and (clock := _CLOCK.match(tail, join.end())):
+                end = clock.end()
+            if tail[end:].strip(" ."):
+                break
+            out[day].append(line.rstrip("."))
+        if closed and all(2 <= len(rows) < RAW_LINE_LIMIT for rows in out.values()):
+            matches.append(out)
+    return matches[0] if len(matches) == 1 else None
+
+
 def christmas_mass_times(page_html: str, limit: int = 2) -> dict[str, list[str]]:
     """{"eve": [...], "day": [...]}: the printed Christmas Eve and Christmas
     Day Mass time lines of one newsletter, as printed (churches kept).
@@ -477,6 +545,8 @@ def christmas_mass_times(page_html: str, limit: int = 2) -> dict[str, list[str]]
     out: dict[str, list[str]] = {"eve": [], "day": []}
     seen: set[str] = set()
     paras = _paragraphs(page_html)
+    if headed := _headed_christmas_venue_rows(paras):
+        return headed
     if table := _split_mass_table(paras):
         return table
     # A church name and its day labels may each occupy a separate OCR line.
@@ -2055,7 +2125,7 @@ def _keep_older_independent_notices(entry, reviewed, today, *, superseded_mass_f
 
 
 def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, counted, today, year):
-    """Use reviewed evidence; replace incomplete same-edition OCR only for an exact registered mirror."""
+    """Use reviewed evidence; replace incomplete same-edition OCR only for a digest-pinned original."""
     for review in publisher_schedules(today, year):
         folder, key = review["folder"], review["key"]
         row = parishes.get(key)
@@ -2081,7 +2151,7 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
                 continue
         issue = date.fromisoformat(review["bulletin_date"])
         replace = []
-        if mirrored:
+        if mirrored or review.get("replace_same_issue_bulletin") is True:
             # The reviewed complete schedule may replace OCR for this exact issue
             # or an older carry-over, but never a newer or undated Mass schedule.
             replace = [entry for entry in existing if (_entry_issue_date(entry) or date.max) <= issue]
@@ -2092,7 +2162,7 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
         same_issue_notices = []
         for entry in replace:
             entries.remove(entry)
-            same_issue = mirrored and _entry_issue_date(entry) == issue
+            same_issue = _entry_issue_date(entry) == issue
             fragments = {review_text(service["superseded_ocr_fragment"])
                          for service in review["services"] if service.get("superseded_ocr_fragment")} if same_issue else ()
             if notices := _keep_older_independent_notices(
@@ -2103,7 +2173,9 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
                 else:
                     entries.append(notices)
         times, urls, sources = ({day: [] for day in ("eve", "day")} for _ in range(3))
-        for service in sorted(review["services"], key=lambda r: r["clock"]):
+        for service in sorted(review["services"], key=lambda r: (
+            "24:00" if r["day"] == "eve" and r["clock"] == "00:00" else r["clock"]
+        )):
             day = service["day"]
             venue = f"{service['venue']}: " if service.get("venue") else ""
             times[day].append(f"{venue}{service.get('kind', 'Mass')}, {service['time']}")
@@ -2600,7 +2672,42 @@ _MONTHS = {m: i for i, m in enumerate(
 _WDS = {w: i for i, w in enumerate(["mon", "tue", "wed", "thu", "fri", "sat", "sun"])}
 _WEEKDAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
+_EV_BLOOD_DONATION = re.compile(r"\bblood donation (?:sessions?|clinics?)\b", re.I)
+_CLINIC_CHANGE = re.compile(
+    r"\b(?:postpon\w*|reschedul\w*|cancell?\w*|called off|moved to|defer(?:red|ral))\b|\bnot\s+(?:be\s+)?"
+    r"(?:held|holding|taking place|take place|go(?:ing)? ahead|open)\b", re.I,
+)
+_CLINIC_VENUE = re.compile(r"(?=.{7,120}$)(?=.*\b(?:hall|cent(?:re|er)|clinic|hospital)\b)[\w ,.'’&()-]+", re.I)
+_CLINIC_CLOCK = r"(?:1[0-2]|0?[1-9])(?:[.:][0-5]\d)?\s*[ap]\.?m\.?"
+_CLINIC_SLOT = re.compile(
+    r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+\d{1,2}(?:st|nd|rd|th)?\s+"
+    rf"(?:{'|'.join(_MONTHS)})[a-z]*[,]?\s+from\s+{_CLINIC_CLOCK}\s+to\s+{_CLINIC_CLOCK}\s*\.?",
+    re.I,
+)
+
+
+def _increasing_clinic_range(slot: str) -> bool:
+    def minutes(stamp):
+        m = re.fullmatch(r"(\d{1,2})(?:[.:](\d{2}))?\s*([ap])\.?m\.?", stamp, re.I)
+        return (int(m[1]) % 12 + 12 * (m[3].lower() == "p")) * 60 + int(m[2] or 0)
+    clocks = re.findall(_CLINIC_CLOCK, slot, re.I)
+    return len(clocks) == 2 and minutes(clocks[0]) < minutes(clocks[1])
+
+
+def _bounded_clinics(lines: list[str]) -> set[str]:
+    """Accept an exact heading, venue and timed line, never a neighbouring announcement."""
+    return {
+        " ".join((heading, venue, slot)) for i, (heading, venue, slot) in enumerate(zip(lines, lines[1:], lines[2:]))
+        if _EV_BLOOD_DONATION.fullmatch(heading.rstrip(":"))
+        and _CLINIC_VENUE.fullmatch(venue) and not _EV_KEEP.search(venue)
+        and _CLINIC_SLOT.fullmatch(slot)
+        and _increasing_clinic_range(slot)
+        and not _CLINIC_CHANGE.search(" ".join(lines[max(0, i-1):i+5]))
+    }
+
+
 _EV_KEEP = re.compile(
+    _EV_BLOOD_DONATION.pattern + "|"
     r"\bwill hold their AGM\b|\byoung at heart\b|"
     r"\bbingo\b|\bdances?\b|\bdancing\b|\bc[eé]il[ií]s?\b|\bfairs?\b|\bf[eê]te\b|\bmarkets?\b|\bsanta\b|\bclaus\b"
     r"|\bconcerts?\b|coffee morning|\bquiz\b|(?<!golf )\bcourses?\b|\bclasses\b|\bclass\b|\bclub\b|\bwalk\b"
@@ -2767,7 +2874,7 @@ _EV_RECON = re.compile(
 def _event_ok(text: str) -> bool:
     """True when ``text`` reads as a community event (not Mass times, deaths, money, adverts)."""
     # "Advent Exposition & Reconciliation" / "Penitential Service": a service people attend, not a devotion notice
-    check = _EV_RECON.sub(" ", text)
+    check = _EV_BLOOD_DONATION.sub(" ", _EV_RECON.sub(" ", text))
     if not _EV_KEEP.search(text) or _EV_HARD.search(check):
         return False
     if _EV_MASS.search(text) and (not _EV_STRONG.search(text) or _EV_MASS_TIMES.search(text)):
@@ -3039,6 +3146,8 @@ def complete_event_items(items: list[tuple[date, str]], page_html: str,
         pos += 1
     out: list[tuple[date, str, str]] = []
     seen: set[tuple[date, str]] = set()
+    clinics = (_bounded_clinics(_paragraphs(page_html, fix=False, keep_page_markers=True))
+               if _EV_BLOOD_DONATION.search(plain) else set())
     for d, text in items:
         want = [m.group().lower() for m in _WORD.finditer(text.strip("…"))]
         span = None
@@ -3101,6 +3210,9 @@ def complete_event_items(items: list[tuple[date, str]], page_html: str,
             if not full:
                 drop(d, text, "no complete sentence found (starts or stops mid-sentence)")
                 continue
+        if _EV_BLOOD_DONATION.search(full) and full not in clinics:
+            drop(d, text, "blood donation time and venue are not one bounded printed notice")
+            continue
         key = (d, re.sub(r"\W+", " ", full.lower()).strip())
         if key in seen:
             continue

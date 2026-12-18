@@ -37,7 +37,7 @@ DATE = re.compile(rf"\b(?:(?P<d>\d{{1,2}})(?:\s*(?:st|nd|rd|th))?\s+(?P<m>{MONTH
 UK_DATE = re.compile(r"\b(\d{2})/(\d{2})/(\d{4})\b")
 WEEKDAY = re.compile(r"\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)\s+(\d{1,2})(?:\s*(?:st|nd|rd|th))?\b", re.I)
 EVENT = re.compile(r"\b(carol(?:s| singing)?|reconciliation|confessions?|penitential|concert|recital|pantomime|panto|fair|market|bingo|coffee morning|craft|fundrais(?:er|ing)|quiz|dance|dinner|walk|swim|party|nativity|tractor run|light switch.on)\b", re.I)
-MASS_HEADING = re.compile(r"\bchristmas\s+(?:(?:eve|day|vigil)\s+)?mass(?:es| times)?\b", re.I)
+MASS_HEADING = re.compile(r"\bchristmas\s+(?:(?:eve(?:\s+vigil)?|day|vigil)\s+)?mass(?:es)?(?:\s+times)?\b", re.I)
 OTHER_DAY = re.compile(r"^\s*(?:Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?|Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?)\s+\d{1,2}", re.I)
 TABLE_DAY = re.compile(r"^\s*(?:Thursday|Friday|Saturday|Sunday|Monday|Tuesday|Wednesday)\s+(24|25)(?:th)?(?:\s+Dec(?:ember)?)?\s*$", re.I)
 AFTER_MASS = re.compile(r"\bafter\s+(?:the\s+)?(?:[0-9][0-9.: ]*\s*[ap]\.?m\.?\s+)?mass\b", re.I)
@@ -320,6 +320,12 @@ def mass_rows(page: str, page_no: int):
                     del active[left]
                 active[x] = ("eve" if token.lower() in {"eve", "24"} else "day", n)
         for j, (x, finish, part) in enumerate(cells):
+            # A bare weekday followed by a clock is usually the next
+            # column's ordinary intentions, not a Christmas schedule row.
+            if not DAY.search(part) and re.match(
+                r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day|sday|nesday|rsday|urday)?\s*:", part, re.I
+            ):
+                continue
             for m, clock in clocks(part):
                 possible = [(v, day, when) for v, (day, when) in active.items()
                             if -12 <= x-v <= 44 and n-when <= 11]
