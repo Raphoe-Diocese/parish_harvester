@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 50348627316
+# Deploy Parish Press to GitHub Pages — run 50352005874
 
-- Title: Deploy approved Dublin corrections from #800 (Pages only)
-- Event: push · branch main · commit 5ffc0484
-- Started: 2026-12-18T17:22:42Z · updated: 2026-12-18T17:28:05Z
+- Title: Match desktop parish and diocese photo height to homepage (#801)
+- Event: push · branch main · commit 6a32c9c7
+- Started: 2026-12-18T17:40:43Z · updated: 2026-12-18T17:49:38Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50348627316
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50352005874
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50348627316) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50352005874) for details.
