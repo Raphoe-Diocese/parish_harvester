@@ -1,4 +1,5 @@
 from datetime import date
+import hashlib
 import json
 
 from scripts import enrich_site as es, listing_completeness as audit
@@ -14,11 +15,20 @@ STATUS = {x["key"]: {
 } for x in es.publisher_schedules(NOW, 2026)}
 
 
-def test_reviewed_late_unharvested_sources_render_in_all_listings(tmp_path):
-    for x in es.publisher_schedules(NOW, 2026):
+def test_reviewed_late_unharvested_sources_render_in_all_listings(tmp_path, monkeypatch):
+    schedules = list(es.publisher_schedules(NOW, 2026))
+    for x in schedules:
         p = tmp_path / "parishes" / x["folder"] / (x["key"] + ".html")
         p.parent.mkdir(parents=True, exist_ok=True)
         p.touch()
+        if x.get("mirror_pdf_sha256"):
+            # Supply staged mirror bytes for the same path the real build checks.
+            # The live issue's register digest stays independent of this fixture.
+            body = b"%PDF-checked mirror fixture: " + x["key"].encode()
+            p.with_suffix(".pdf").write_bytes(body)
+            x["mirror_pdf_sha256"] = hashlib.sha256(body).hexdigest()
+    monkeypatch.setattr(es, "publisher_schedules", lambda *_: iter(schedules))
+    monkeypatch.setattr(audit, "publisher_schedules", lambda *_: iter(schedules))
     es.build_christmas(tmp_path, {"parishes": STATUS}, NOW)
     for folder in ("dublin", "raphoe"):
         r = audit.check_diocese(tmp_path, folder, NOW, "not-needed")
