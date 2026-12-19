@@ -385,6 +385,13 @@ EXPECTED_CONFESSIONS = {
     },
     "castlebar": {
         ('2026-12-21', 'Parish Church', ('19:00',)),
+        ('2026-12-24', 'Parish Church', ('12:00', '15:00')),  # "Christmas Eve - 12pm to 3pm" (added later)
+    },
+    "ballinasloe": {
+        ('2026-12-21', "St. Michael's Church", ('19:00',)),  # "Monday, Dec 21st @ 7p.m." (added later)
+    },
+    "newportburrishoole": {
+        ('2026-12-21', 'Parish Church, Newport', ('20:00',)),  # "Monday, Dec 21st at 8pm" (added later)
     },
 }
 
