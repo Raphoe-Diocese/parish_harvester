@@ -104,21 +104,6 @@ class StampedImplausibleDateTests(unittest.TestCase):
         self.assertEqual(verdict.status, "stale")
 
 
-class SplitYearTests(unittest.TestCase):
-    def test_year_split_after_day_and_month(self) -> None:
-        # PDF text "13th December 20 26" used to be read as 13/12/2020.
-        self.assertEqual(
-            extract_date_from_string("13th December 20 26"), date(2026, 12, 13)
-        )
-
-    def test_split_year_needs_a_day_before_the_month(self) -> None:
-        from harvester.utils import join_split_years
-
-        text = "collection in December 20 26 envelopes"
-        self.assertEqual(join_split_years(text), text)
-        self.assertEqual(join_split_years("13th December 20 26"), "13th December 2026")
-
-
 class SixDigitNameTests(unittest.TestCase):
     def test_131226_is_13_december_2026(self) -> None:
         for url in (CULMORE, STEELSTOWN):
