@@ -1,10 +1,10 @@
-# Run tests — run 50528502849
+# Run tests — run 50529028133
 
-- Title: GAMEPLAN: add Frank's requests from 19/12 (#831)
-- Event: push · branch main · commit b86ae697
-- Started: 2026-12-19T19:15:01Z · updated: 2026-12-19T19:19:26Z
+- Title: Tighten confession date check (printed_date_ok)
+- Event: pull_request · branch claude/tighten-confession-dates · commit 3518b7b9
+- Started: 2026-12-19T19:20:04Z · updated: 2026-12-19T19:25:15Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50528502849
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50529028133
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50528502849) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50529028133) for details.
