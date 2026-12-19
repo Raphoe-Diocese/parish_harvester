@@ -166,13 +166,13 @@ def holding_page(name: str, diocese_dir: str, external_url: str, in_collated: bo
 <a class="back-link" href="{back}">← Back to {d}</a>
 <div class="diocese-label">{html.escape(diocese.upper())}</div>
 <h1>{n}</h1>
-<p class="hero-text">Mass times, notices and parish news from {n}.</p>
+<p class="hero-text">Where to find {n}'s newsletter, Mass times and notices.</p>
 </header>
 <main class="holding">
 {_holding_body(n, d, back, external_url, in_collated)}
 <p><a href="{back}">See this week's newsletters from the other parishes in {d}</a></p>
 <div class="office"><strong>Parish office?</strong> Email your weekly newsletter to
-<a href="mailto:{EMAIL}">{EMAIL}</a> and it will appear on this page every Sunday, free of charge.</div>
+<a href="mailto:{EMAIL}">{EMAIL}</a> and it will appear on this page when we find it, free of charge.</div>
 </main>
 {credit}
 </div>

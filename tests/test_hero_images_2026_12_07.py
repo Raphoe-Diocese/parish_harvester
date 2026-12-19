@@ -75,5 +75,5 @@ def test_deploy_step_adds_photo_once(tmp_path):
     assert inj.run(tmp_path) == (0, 0)
     done = (tmp_path / "parishes" / "raphoe" / "ardara.html").read_text()
     assert done.count("has-hero") >= 1 and done.count('id="pp-hero-css"') == 1
-    assert "Mass times, notices and parish news from Ardara." in done
+    assert "Where to find Ardara&#x27;s newsletter, Mass times and notices." in done
     assert "has-hero" not in (tmp_path / "parishes" / "raphoe" / "ardara-ocr.html").read_text().split("</style>")[-1]

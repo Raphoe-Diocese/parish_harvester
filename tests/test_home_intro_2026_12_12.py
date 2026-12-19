@@ -40,7 +40,7 @@ def test_builder_and_site_header_intro_match():
 def test_new_wording_and_old_paragraph_gone():
     for intro in (_intro_of_builder(), sh.WELCOME):
         assert "This week&#39;s parish newsletters from all over Ireland" in intro
-        assert "Mass times, notices and parish news from all 26 dioceses, gathered every Sunday and free to read." in intro
+        assert "Parish newsletters we have found, with their Mass times and notices, from the dioceses of Ireland." in intro
         assert 'class="pp-find-btn" href="#" data-pp-find>' in intro and 'Find your parish</a>' in intro
         assert 'class="pp-find-ico"' in intro  # magnifying-glass icon so it reads as a search (Frank 12/12/2026)
         assert "Or choose your diocese:" in intro

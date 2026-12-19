@@ -301,7 +301,7 @@ def reader_layout(text: str, rel: str) -> str:
         text = re.sub(r'(<div class="intro pp-welcome[^"]*">\s*<h1>).*?</h1>',
                       r'\1Parish newsletters across Ireland</h1>', text, count=1)
         text = re.sub(r'<p class="pp-welcome-lead">[^<]*</p>',
-                      '<p class="pp-welcome-lead">Mass times, notices and local news from all 26 dioceses.</p>', text)
+                      '<p class="pp-welcome-lead">Parish newsletters we have found, with their Mass times and notices, from the dioceses of Ireland.</p>', text)
         text = re.sub(r'<p class="pp-welcome-or">.*?</p>\s*(<ul class="pp-dio-list">.*?</ul>)',
                       r'<details><summary>Browse by diocese</summary>\1</details>', text, count=1, flags=re.S)
         text = re.sub(r'(<p class="pp-welcome-small">.*?</p>\s*<p class="pp-welcome-note">.*?</p>)',

@@ -240,7 +240,7 @@ def render_diocese_raphoe_page(
         az_names=_az_names_for_mega(tuple_links, parish_page_index),
         parish_page_index=parish_page_index,
         hero_image=hero.image if hero else "",
-        hero_text="Every parish newsletter in the diocese, gathered each Sunday in one place.",
+        hero_text="The parish newsletters we have found for this week, in one place.",
         hero_credit=hero.credit if hero else "",
         hero_place=hero.place if hero else "",
         hero_position=hero.position if hero else "center",
