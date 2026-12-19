@@ -336,6 +336,7 @@ EXPECTED_CONFESSIONS = {
         ('2026-12-24', "Our Lady & St David's Church", ('10:30', '12:00')),
     },
     "duleek": {
+        ('2026-12-24', "St. Cianan's, Duleek", ('10:00', '13:00')),  # added later
         ('2026-12-19', "St. Cianan's, Duleek", ('10:00', '13:00', '16:00', '19:00')),
         ('2026-12-23', "St. Cianan's, Duleek", ('10:00', '13:00', '16:00', '19:00')),
         ('2026-12-19', "St. Therese's, Bellewstown", ('10:00', '12:00')),
@@ -359,9 +360,11 @@ EXPECTED_CONFESSIONS = {
         ('2026-12-22', 'Beaufort', ('19:30',)),
     },
     "portarlington": {
+        ('2026-12-24', "St. Michael's Church, Portarlington", ('10:30', '11:30')),  # added later
         ('2026-12-22', "St. Michael's Church, Portarlington", ('19:30',)),
     },
     "oughteragh": {
+        ('2026-12-24', 'Ballinamore', ('12:00',)),  # added later
         ('2026-12-19', 'Corraleehan', ('19:00',)),
         ('2026-12-20', 'Ballinamore', ('18:00',)),
     },
