@@ -14,6 +14,30 @@ The Christmas and weekly events lists are not complete. Keep the media drafts on
 
 Already live and checked: #791 restored 14 Dromore Masses; #792 restored 16 across Limerick, Tuam and Elphin and consolidated the Westport concert; #793 added the audit and fixed the Killimer event. Those batches do not close this queue.
 
+## Suggestions from the other AI (pasted by Frank 18/12/2026, to review, not agreed or started)
+
+Idea: make the next improvement a rehearsal the Harvester can run without an agent, not another batch of hand-entered corrections.
+
+1. **Make past mistakes test cases.** Give the Harvester originals we already know the answers to: Tullamore's timetable hidden in a picture, Clonduff's sideways scan, Edenderry's logo beside a real bulletin, and Stamullen's conflicting dates. It must produce the right result from scratch. Every confirmed mistake leaves behind a test that would have caught it.
+2. **Search flexibly, publish strictly.** If a regular parish is missing, try its known archive, previous filename patterns and shared parish sources before giving up. A changed file size or a date off by a day is a reason to look, not proof. For Sunday's run, show genuine issues recovered, wrong files rejected and publishers still unresolved as three numbers; one pickup total hides all three.
+3. **Check the lists in both directions.** Start from the original bulletins to find what the lists missed, then check each listed item back to the exact source passage. #817 flags large pictures for review; the next step is a second reading of those pages that proposes missing entries without publishing guesses. Keep the public newsletter pages available, but don't clear the radio and newspaper copy while gaps are unresolved.
+
+Suggested first step: a publish-nothing replay of last Sunday showing which known misses the current code recovers, which bad files it rejects and what it still gets wrong; better evidence before Sunday than another green test count.
+
+Notes for review (Claude, 18/12): item 3's second reading is what the picture-only work did tonight (two readers, then sharp copies); item 1 fits the feature freeze (tests only); item 2's three-number split needs report.json changes and is a harvest-side change, so it needs Frank's yes.
+
+## Website suggestions from the other AI (pasted by Frank 18/12/2026, to discuss, not agreed or started)
+
+Idea: make Parish Press quicker to use on a phone and clearer about what it knows. Three changes, in this order:
+
+1. **Give missing bulletins a useful next step.** On pages like [Kilmore & Killyleagh](https://www.parishpress.ie/parishes/down_and_connor/kilmoreandkillyleagh.html), say "We haven't collected this week's bulletin yet." Show the last verified issue with its date, the parish's own bulletin page, and "Send us a missing bulletin link" right there. Later, show "Usually posts on Saturday" only where the parish's publishing history backs it up.
+2. **Put the bulletin before the extras.** Keep the photos, but make the issue date and Read bulletin easy to find without scrolling past a big banner. Load the diocesan combined PDF when someone opens it, not when they land on the page. Remove repeated explanatory text before removing any useful links.
+3. **Make every listing easy to double-check.** Give Masses and events one clearly labelled "Check the source" link that lands on the exact highlighted text on the parish page, with the original PDF one tap away. Add "Report a mistake" beside it, with the listing already filled in. If the link only opens a Drive folder, label it "Bulletin archive", not "Source text".
+
+Longer term: make [What's On](https://www.parishpress.ie/events/) filterable by Today, This weekend and Diocese, before adding more seasonal pages. Suggested next website change: the missing-bulletin page, so readers still get somewhere useful when the Harvester misses something.
+
+Notes for discussion (Claude, 18/12): all three are website changes, so they wait for the feature freeze to end (three clean Sundays). Item 1 overlaps the "No newsletter this week" grouping already live on diocese pages (#773) and the reader-report form; item 3's per-listing source links already exist in the Christmas lists, so the new part is the exact highlight and the pre-filled report.
+
 ## Frank's requests: every one is tracked here until it is done (started 15/12/2026)
 
 Overseer rule: when Frank asks for something, add a row the same day. A row leaves this table only when the referees in AGENTS.md have passed (say where the proof is) or Frank drops it. Ideas are never just "noted".
@@ -40,6 +64,9 @@ Overseer rule: when Frank asks for something, add a row the same day. A row leav
 | 15/12 | Weekly events page good enough to offer local news | Not ready: 107 date mismatches found 15/12. Needs a weekly accuracy check under 2% for 2 to 3 weeks. Sending to outlets is Frank's call. |
 | 15/12 | Activate the pending website sign-ups that look genuine | Frank chose one reminder (15/12). Built into Readers.gs (one only, 24 hours to 14 days); goes out within 15 minutes of Frank pasting the script. |
 | 15/12 | Massively improve email sign-ups (industry standards) | Live 15/12: #769 and #770 (parish box "with Annagry first", gentle bar, typo check, check-your-inbox panel, form on /email/). The reminder and the parish-named confirm email start when Frank pastes the new Readers.gs. |
+| 18/12 | Review the website improvements made 16 to 18/12 and say which useful ones are still missing | Asked 18/12 night; list pasted by Frank; answer given in chat 18/12, no build yet (feature freeze). |
+| 18/12 | Read picture-only pages, compare with live Christmas pages, propose only missing lines | Done as a proposal 18/12: 78 Masses/services and 41 dated confessions found missing, read from sharp copies; waiting for Frank's yes or no. Doubts stay off the site. |
+| 19/12 | Prove the negative as well: show every bulletin was checked line by line and that it holds no missed Masses, confessions, Christmas items or events | Asked 19/12 00:00. Partly there: scripts/listing_completeness.py screens text pages and flags picture pages (407 of 1,338 text-screened last run; 931 unverified). Needed: a per-bulletin ledger that says, for every page, text-checked, picture read by two readers, or unverified, with the reason. Never say 'nothing missed' for an unverified page. Not built yet. |
 | 15/12 | Scan the website for rookie mistakes | Done, live 15/12: #768 (deploy 49645288962; two Opus reviews; scoreboard no drops; live 404 page, one h1, "and" names, no dead PDF buttons checked). Left: heavy diocese pages (load in parts), small tap targets and small print. |
 | 15/12 | More newsletters, fewer wrongly rejected; a "watcher" that notices when a parish page changes | Frank said go ahead 15/12. Hunt: 2 new recipes merged (#767 Sruleen, Rathfarnham); 113 finds mostly already published or false; Merrion Road is the only text-only candidate. Watcher: build after 20/12, log-only 27/12. |
 | 15/12 | Parish sign-ups get only their parish's newsletter, whenever available; Claude to paste the script | Done, live 15/12 22:49: #772 (reviewed twice); Readers.gs pasted, web app Version 8, setupReaders run, reminders sent 22:51. |
