@@ -31,6 +31,12 @@ try:
 except ModuleNotFoundError:  # direct script invocation
     from christmas_publisher_schedules import publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
 
+try:
+    from harvester.reader_notice import NOTICE, add_notice, notice_html
+except ModuleNotFoundError:  # direct script invocation: put the repo root on the path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from harvester.reader_notice import NOTICE, add_notice, notice_html
+
 BASE = "https://www.parishpress.ie"
 
 # Parish page folders whose diocese page has a longer slug.
@@ -648,10 +654,7 @@ def christmas_mass_times(page_html: str, limit: int = 2) -> dict[str, list[str]]
 # when it is clearly a Mass/service time for 24 or 25 December of this year, from a
 # recent newsletter, and every time in it is printed verbatim in the source.
 # Anything less certain goes to a review list instead of the public page.
-ACCURACY_NOTE = (
-    "Times come from parish newsletters or official parish timetables (source shown). "
-    "Please check with the parish before travelling."
-)
+ACCURACY_NOTE = NOTICE  # one shared wording: harvester/reader_notice.py
 RECENT_SUNDAYS = 2
 RAW_LINE_LIMIT = 8  # more lines than this for one day: the list may be cut, so none is shown
 
@@ -1618,8 +1621,8 @@ def _times_table(entries: list[dict], waiting: int) -> str:
         for e in rows
     )
     later = (
-        f" {waiting} more {'parish has' if waiting == 1 else 'parishes have'} no Christmas times shown here: "
-        "not printed yet, or not clear enough to show safely. Check the parish newsletter."
+        f" {waiting} more {'parish has' if waiting == 1 else 'parishes have'} no Christmas times shown here. "
+        "That does not mean there are none: they are not confirmed, so check the parish's own bulletin."
         if waiting else ""
     )
     return (
@@ -1631,7 +1634,7 @@ def _times_table(entries: list[dict], waiting: int) -> str:
 
 
 def _accuracy_box() -> str:
-    return f'<p class="accuracy"><strong>{html.escape(ACCURACY_NOTE)}</strong></p>'
+    return notice_html(extra_class="accuracy", styled=False)
 
 
 def _broadcast_link(path: str) -> str:
@@ -1708,7 +1711,7 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
         out.append(e["name"])
         for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
             if not e["times"][day] and not e.get("curated"):
-                out.append(f"{label}: not shown here; check with the parish")
+                out.append(f"{label}: not shown here; not confirmed, check the parish bulletin")
             for line, url in zip(e["times"][day], e["time_urls"][day], strict=True):
                 out.extend((f"{label}: {line}", f"Source: {_broadcast_source_url(url)}"))
         for heading, line, url in e.get("extra", []):
@@ -1734,7 +1737,7 @@ def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, e
         lines = "".join(
             f'<p><strong>{label}:</strong> '
             + (_times_cell(e["times"][day], e["time_urls"][day]) if e["times"][day]
-               else '<span class="none">not shown here; check with the parish</span>')
+               else '<span class="none">not shown here; not confirmed, check the parish bulletin</span>')
             + "</p>"
             for day, label in (("eve", "Christmas Eve"), ("day", "Christmas Day"))
             if e["times"][day] or not e.get("curated")
@@ -1744,8 +1747,8 @@ def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, e
             for h, ln, u in e.get("extra", [])
         )
         blocks.append(f'<div class="bp"><h2>{html.escape(e["name"])}</h2>{lines}<p class="src">{_from_line(e)}</p></div>')
-    intro = (f'<p class="lede">{len(rows)} parishes listed, A to Z. A missing parish may still have '
-             f'published times in its own newsletter.</p>')
+    intro = (f'<p class="lede">{len(rows)} parishes listed, A to Z. A parish missing from this list, or '
+             f'with no time shown, is not confirmed either way: check its own bulletin.</p>')
     back = f'<a href="/christmas/{slug}/">← Back to Christmas in {html.escape(diocese)}</a>'
     page = _broadcast_page(f"{heading} | Parish Press", f"{BASE}/christmas/{slug}/broadcast/", heading, back, intro,
                            "".join(blocks), _christmas_plain(heading, rows))
@@ -3785,8 +3788,8 @@ def _write_events_broadcast(site: Path, name: str, slug: str, groups: dict[date,
         plain.append("")
         parts.append(f'<h3 class="day">{_short_day(d)}</h3>{"".join(lis)}')
     if not parts:
-        parts.append('<p>No events listed here in the next 7 days. Check local parish newsletters.</p>')
-        plain.append("No events listed here in the next 7 days. Check local parish newsletters.")
+        parts.append('<p>None shown here for the next 7 days (not confirmed). Please check the parish bulletins.</p>')
+        plain.append("None shown here for the next 7 days (not confirmed). Please check the parish bulletins.")
     intro = (f'<p class="lede">{today.strftime("%d/%m/%Y")} to {last.strftime("%d/%m/%Y")}, grouped by day. '
              'Each event links to the newsletter it came from.</p>')
     back = f'<a href="/events/{slug}/">← Back to What\'s on in {html.escape(name)}</a>'
@@ -3996,6 +3999,32 @@ def improve_pages(site: Path, status: dict) -> int:
     return changed
 
 
+def add_reader_notices(site: Path) -> int:
+    """The shared "picked out automatically, check the bulletin" notice on the pages that show Mass times.
+
+    Home, diocese pages, parish pages (reader and text version, including 'no newsletter yet' pages) and the
+    diocese bulletin viewers. The full-screen PDF frames (-pdf.html) are the bulletin itself and are left alone.
+    Christmas and What's on pages get the same wording when they are built (_accuracy_box).
+    """
+    pages = [site / "index.html"]
+    pages += sorted(site.glob("dioceses/*/index.html"))
+    pages += [p for p in sorted(site.glob("parishes/*/*.html")) if not p.stem.endswith("-pdf")]
+    pages += [p for p in sorted(site.glob("bulletins/*.html")) if not p.stem.endswith("-pdf")]
+    changed = 0
+    for page in pages:
+        if not page.is_file():
+            continue
+        text = page.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"""<meta\b[^>]*\bhttp-equiv\s*=\s*(['"])refresh\1""", text, re.I):
+            continue  # a redirect, not a page a reader sees
+        new = add_notice(text)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+            changed += 1
+    print(f"Reader notice: {changed} pages.")
+    return changed
+
+
 def add_season_script(site: Path) -> int:
     """Quiet Advent/Christmas touches on every page (docs/assets/season.js
     decides by the visitor's date, so nothing shows out of season)."""
@@ -4121,6 +4150,7 @@ def main(argv: list[str]) -> int:
     build_events(site, status, today)
     add_find_script(site)
     improve_pages(site, status)
+    add_reader_notices(site)
     add_season_script(site)
     try:
         folders = json.loads(Path("parishes/drive_archive_folders.json").read_text(encoding="utf-8"))

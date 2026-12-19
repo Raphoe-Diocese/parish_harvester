@@ -155,7 +155,7 @@ def run(site: Path) -> tuple[int, int]:
     for index in sorted((site / "dioceses").glob("*/index.html")):
         page = index.read_text(encoding="utf-8")
         new = add_hero(page, diocese_hero(index.parent.name),
-                       "Every parish newsletter in the diocese, gathered each Sunday in one place.")
+                       "The parish newsletters we have found for this week, in one place.")
         if new != page:
             index.write_text(new, encoding="utf-8")
             dioceses += 1
