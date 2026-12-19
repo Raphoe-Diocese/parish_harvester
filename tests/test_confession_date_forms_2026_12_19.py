@@ -68,8 +68,10 @@ def test_rejects_unsafe_forms(excerpt, when):
 def test_weekday_and_day_without_month_needs_december_from_the_page():
     wed = date(2026, 12, 23)
     quote = {"quote": "Christmas Schedule December 2026", "page": 1}
-    assert cps.printed_date_ok("Wed 23rd", wed, 2026, quote, 1)
-    assert not cps.printed_date_ok("Wed 23rd", wed, 2026, quote, 2)  # another page
+    text = "Header. Christmas Schedule December 2026. Wed 23rd"  # the page text the quote must come from
+    assert cps.printed_date_ok("Wed 23rd", wed, 2026, quote, 1, text)
+    assert not cps.printed_date_ok("Wed 23rd", wed, 2026, quote, 1)  # no page text to check the quote against
+    assert not cps.printed_date_ok("Wed 23rd", wed, 2026, quote, 2, text)  # another page
     assert not cps.printed_date_ok("Wed 23rd", wed, 2026, {"quote": "Christmas Schedule 2026", "page": 1}, 1)
     assert not cps.printed_date_ok("Wed 23rd", wed, 2026, {"quote": "A cold Decade", "page": 1}, 1)
     assert not cps.printed_date_ok("Tues 23rd", wed, 2026, quote, 1)  # weekday mismatch

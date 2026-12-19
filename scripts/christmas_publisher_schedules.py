@@ -34,30 +34,64 @@ _WEEKDAY_FORMS = {
 _DECEMBER = re.compile(r"\bDec(?:ember)?\b", re.I)
 
 
-def printed_date_ok(excerpt, occurs, year, date_context=None, page=None):
+_WEEKDAY_ANY = re.compile(r"\b(?:" + "|".join(_WEEKDAY_FORMS.values()) + r")\b", re.I)
+_ORDINAL_DAY = re.compile(r"(?<![\d:.])(\d{1,2})(?:st|nd|rd|th)\b", re.I)
+_DAY_MONTH = re.compile(r"(?<![\d:.])(\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s+)?Dec(?:ember)?\b|\bDec(?:ember)?\b\.?\s*(\d{1,2})(?!\d)", re.I)
+_YEAR = re.compile(r"(?<![\d:.,])(?:19|20)\d\d(?!\d)(?!\s*[ap]\.?m\b)", re.I)
+
+
+def _other_year_printed(excerpt, year):
+    return any(m.group(0) != str(year) for m in _YEAR.finditer(excerpt))
+
+
+def _christmas_eve_conflict(excerpt, occurs):
+    """Does the excerpt print any weekday or day number that is not this date?"""
+    day = occurs.strftime("%A")
+    for m in _WEEKDAY_ANY.finditer(excerpt):
+        if not re.fullmatch(_WEEKDAY_FORMS[day], m.group(0), re.I):
+            return True
+    if any(int(m.group(1)) != occurs.day for m in _ORDINAL_DAY.finditer(excerpt)):
+        return True
+    return any(int(m.group(1) or m.group(2)) != occurs.day for m in _DAY_MONTH.finditer(excerpt))
+
+
+def printed_date_ok(excerpt, occurs, year, date_context=None, page=None, page_text=None):
     """Is this date printed in the excerpt in a form that cannot be misread?
 
     Accepted, always with the weekday of the real calendar date: "Monday 21st December",
-    "Mon 21 Dec", "Monday, Dec 21st", "Mon. Dec 21"; "Christmas Eve" only for 24 December;
-    weekday + ordinal day with no month ("Wed 23rd") only when the excerpt itself prints
-    December, or `date_context` is a literal quote naming December from the same page.
-    Never a bare day number, a weekday that does not match, or another month.
+    "Mon 21 Dec", "Monday, Dec 21st", "Mon. Dec 21"; "Thurs 24th (Christmas Eve)"; bare
+    "Christmas Eve" only for 24 December and only when the excerpt prints no other weekday
+    or day number; weekday + ordinal day with no month ("Wed 23rd") only when "Dec" or
+    "December" sits right beside that weekday and day, or `date_context` is a literal
+    quote naming December that is a substring of `page_text`, with an integer `page` equal
+    to the notice's page. Weekdays are matched as whole words. Never a bare day number,
+    a weekday that does not match, another month, or a printed year other than `year`.
     """
+    if _other_year_printed(excerpt, year):
+        return False
     day = occurs.strftime("%A")
     wd, number = _WEEKDAY_FORMS[day], occurs.day
-    if re.search(rf"\b{day[:3]}[a-z]*\.?\s+0?{number}(?:st|nd|rd|th)?\s*Dec(?:ember)?\b", excerpt, re.I):
-        return True  # the form accepted before: weekday, day, month
-    if re.search(rf"\b{wd}\b\.?,?\s*Dec(?:ember)?\b\.?\s*0?{number}(?:st|nd|rd|th)?(?!\d)", excerpt, re.I):
+    n = rf"0?{number}(?:st|nd|rd|th)?(?!\d)"
+    if re.search(rf"\b{wd}\b\.?,?\s+0?{number}(?:st|nd|rd|th)?\s*Dec(?:ember)?\b", excerpt, re.I):
+        return True  # weekday, day, month
+    if re.search(rf"\b{wd}\b\.?,?\s*Dec(?:ember)?\b\.?\s*{n}", excerpt, re.I):
         return True
-    if occurs == date(year, 12, 24) and re.search(r"\bChristmas\s+Eve\b", excerpt, re.I):
-        return True
+    if occurs == date(year, 12, 24):
+        if re.search(rf"\b{wd}\b\.?,?\s*{n}\s*\(\s*Christmas\s+Eve\s*\)", excerpt, re.I):
+            return True
+        if re.search(r"\bChristmas\s+Eve\b", excerpt, re.I) and not _christmas_eve_conflict(excerpt, occurs):
+            return True
     if re.search(rf"\b{wd}\b\.?,?\s*0?{number}(?:st|nd|rd|th)(?!\d)", excerpt, re.I):
-        if _DECEMBER.search(excerpt):
+        if (re.search(rf"\bDec(?:ember)?\b[.,:]?\s*{wd}\b\.?,?\s*0?{number}(?:st|nd|rd|th)(?!\d)", excerpt, re.I)
+                or re.search(rf"\b{wd}\b\.?,?\s*0?{number}(?:st|nd|rd|th)(?!\d),?\s*(?:of\s+)?Dec(?:ember)?\b", excerpt, re.I)):
             return True
         if isinstance(date_context, dict):
             quote = date_context.get("quote")
+            ctx_page = date_context.get("page")
             return bool(isinstance(quote, str) and 0 < len(quote) <= 300 and _DECEMBER.search(quote)
-                        and page is not None and date_context.get("page") == page)
+                        and isinstance(page_text, str) and quote in page_text
+                        and isinstance(page, int) and not isinstance(page, bool)
+                        and isinstance(ctx_page, int) and not isinstance(ctx_page, bool) and ctx_page == page)
     return False
 
 
@@ -189,7 +223,8 @@ def publisher_schedules(today, year, config=None):
             page_no = int(u.fragment[5:]) if re.fullmatch(r"page=[1-9]\d*", u.fragment) else None
             if (not clocks or _clocks(notice["text"]) != clocks or _clocks(notice["excerpt"]) != clocks or
                     not date(year, 12, 1) <= occurs <= date(year, 12, 25) or not exact_bulletin(u) or
-                    not printed_date_ok(notice["excerpt"], occurs, year, notice.get("date_context"), page_no) or
+                    not printed_date_ok(notice["excerpt"], occurs, year, notice.get("date_context"), page_no,
+                                      notice.get("page_text")) or
                     not re.match(printed_label, notice["text"], re.I)):
                 valid = False
                 break
