@@ -1,18 +1,16 @@
-# Run tests — run 50485354660
+# Run tests — run 50485514607
 
-- Title: Add a check-the-bulletin notice and honest wording on reader pages
-- Event: pull_request · branch claude/check-bulletin-notice · commit 71fd49b9
-- Started: 2026-12-19T12:07:09Z · updated: 2026-12-19T12:11:55Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50485354660
+- Title: STATUS: 19/12 live changes (#820-#823), notice in progress, next jobs…
+- Event: push · branch main · commit 9aaa1c55
+- Started: 2026-12-19T12:08:53Z · updated: 2026-12-19T12:13:55Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50485514607
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50485354660) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50485514607) for details.
