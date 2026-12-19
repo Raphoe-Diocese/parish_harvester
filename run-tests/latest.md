@@ -1,18 +1,16 @@
-# Run tests — run 50483078772
+# Run tests — run 50483401812
 
 - Title: Handover note for the next agent (19/12/2026)
-- Event: pull_request · branch claude/handover-1219 · commit 52efa020
-- Started: 2026-12-19T11:42:18Z · updated: 2026-12-19T11:46:12Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50483078772
+- Event: pull_request · branch claude/handover-1219 · commit efd36d61
+- Started: 2026-12-19T11:45:55Z · updated: 2026-12-19T11:51:16Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50483401812
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50483078772) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50483401812) for details.
