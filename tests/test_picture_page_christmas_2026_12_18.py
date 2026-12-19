@@ -113,5 +113,6 @@ EXPECTED = {
 def test_added_masses_are_exactly_the_printed_ones():
     for key, expected in EXPECTED.items():
         assert {(s["day"], s["venue"], s["clock"]) for s in REVIEWS[key]["services"]} == expected, key
-    ardkeen = {(s["day"], s["clock"]) for s in REVIEWS["parishofardkeen"]["services"]}
-    assert ardkeen == {("eve", "10:00"), ("eve", "17:00"), ("eve", "21:00"), ("day", "10:00")}
+    ardkeen = {(s["day"], s["venue"], s["clock"]) for s in REVIEWS["parishofardkeen"]["services"]}
+    assert ardkeen == {("eve", "St Mary Star of the Sea", "10:00"), ("eve", "St Mary Star of the Sea", "17:00"),
+                       ("eve", "St Joseph's", "21:00"), ("day", "St Joseph's", "10:00")}
