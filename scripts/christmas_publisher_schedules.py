@@ -140,7 +140,8 @@ def publisher_schedules(today, year, config=None):
             occurs = date.fromisoformat(notice["date"])
             clocks = set(notice.get("clocks", []))
             day = occurs.strftime("%A")
-            printed_date = rf"\b{day}\s+0?{occurs.day}(?:st|nd|rd|th)?\s+December\b"
+            # Printed as "Monday 21st December", "Mon 21 Dec", "Mon. 21stDec" ...
+            printed_date = rf"\b{day[:3]}[a-z]*\.?\s+0?{occurs.day}(?:st|nd|rd|th)?\s*Dec(?:ember)?\b"
             printed_label = rf"^{day[:3]}\s+0?{occurs.day}\s+Dec:"
             if (not clocks or _clocks(notice["text"]) != clocks or _clocks(notice["excerpt"]) != clocks or
                     not date(year, 12, 1) <= occurs <= date(year, 12, 25) or not exact_bulletin(u) or
