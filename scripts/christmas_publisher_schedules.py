@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 CONFIG = Path(__file__).resolve().parents[1] / "parishes/christmas_publisher_schedules.json"
 _YOUGHAL_SCHEDULE = "https://www.youghalcatholicparish.com/"
 _YOUGHAL_DECEMBER_PDF = _YOUGHAL_SCHEDULE + "_files/ugd/2e9a08_3e2a9686e8b84fac8365aee5df4e8736.pdf"
-CLOCK = re.compile(r"(?<![\d:.])(?:(1[0-2]|0?[1-9])\s*(?:[.:]\s*([0-5]\d))?\s*([ap])m\b|(?:12\s*)?(noon|midnight)\b)", re.I)
+CLOCK = re.compile(r"(?<![\d:.])(?:(1[0-2]|0?[1-9])\s*(?:[.:]\s*([0-5]\d))?\s*([ap])\.?m\b|(?:12\s*)?(noon|midnight)\b)", re.I)
 
 
 def _clocks(text):
