@@ -65,4 +65,7 @@ def test_new_record_does_not_replace_published_dated_timetable(tmp_path):
     prior={"key":"youghal","date_uk":"20/12/2026","times":{"eve":["separate dated evidence"],"day":[]}}
     grouped={"Cloyne":[prior]}
     es._add_publisher_schedules(tmp_path,STATUS["parishes"],grouped,{}, {},set(),TODAY,2026)
-    assert grouped["Cloyne"]==[prior]
+    # Per day: the newer dated eve evidence is untouched and the seasonal timetable only supplies the day lines.
+    assert grouped["Cloyne"][0]==prior
+    (rest,)=grouped["Cloyne"][1:]
+    assert rest["times"]["eve"]==[] and rest["times"]["day"]

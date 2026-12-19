@@ -2168,6 +2168,8 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
         issue = date.fromisoformat(review["bulletin_date"]) if "bulletin_date" in review else None
         shared = review.get("shared_bulletin")
         alternate_entries = []
+        # (day, venue) lines the other parish's NEWER bulletin now speaks for.
+        newer_alternate_venues: set[tuple[str, str]] = set()
         if shared:
             alternate_key = shared["key"]
             alternate = parishes.get(alternate_key) or {}
@@ -2183,6 +2185,11 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
                     or any(_entry_issue_date(entry) is None and any(entry["times"].values())
                            for entry in every_alternate)):
                 continue
+            shared_venues = {reviewed_venue(v) for v in shared.get("venues", [])}
+            newer_alternate_venues = {
+                (day, venue) for entry in every_alternate
+                if (_entry_issue_date(entry) or date.max) > issue
+                for day in ("eve", "day") if entry["times"][day] for venue in shared_venues}
             signatures = {(r["day"], (reviewed_venue(r["venue"]), r["clock"])) for r in review["services"]}
             if any((day, reviewed_listing_identity(
                        line.removesuffix(f" (from the {entry['date_uk']} newsletter)")
@@ -2198,14 +2205,21 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             replace = [entry for entry in existing if (_entry_issue_date(entry) or date.max) <= issue]
         elif review.get("replace_older") and review.get("register_pdf_sha256"):
             replace = [entry for entry in existing if (_entry_issue_date(entry) or date.max) < issue]
-        if not same_file and row.get("last_pdf_week") == review["bulletin_date"]:
-            # The parish re-published a DIFFERENT file for this same issue.  If its OCR prints
-            # Mass times, that file wins; a re-upload without Mass times, or an older issue's
-            # carry-over, still gives way to the reviewed lines.  A later week's bulletin is
-            # always newer than the reviewed lines and is judged by the rule below.
+        if not same_file:
+            # The parish published a DIFFERENT file whose printed date may still be this issue (a re-upload,
+            # even in a later week).  If its OCR prints Mass times, that file wins; one without Mass times,
+            # or an older issue's carry-over, still gives way to the reviewed lines.  A bulletin printed
+            # with a later date is always newer and is judged by the rule below.
             replace = [entry for entry in replace
                        if (_entry_issue_date(entry) or date.max) < issue or not any(entry["times"].values())]
-        if any(any(entry["times"].values()) for entry in existing if entry not in replace):
+        # Frank: reviewed lines go ONLY when the parish's newer bulletin has its own read Mass times for
+        # the SAME day.  A newer bulletin with only Christmas Eve times leaves the reviewed Christmas Day
+        # lines in place (labelled with their issue), and vice versa.
+        # An undated entry with Mass times is ambiguous, so it blocks both days.
+        newer_days = {day for entry in existing if entry not in replace
+                      for day in ("eve", "day") if entry["times"][day]
+                      or (_entry_issue_date(entry) is None and any(entry["times"].values()))}
+        if newer_days == {"eve", "day"}:
             continue
         same_issue_notices = []
         for entry in replace:
@@ -2226,10 +2240,14 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             "24:00" if r["day"] == "eve" and r["clock"] == "00:00" else r["clock"]
         )):
             day = service["day"]
+            if day in newer_days or (day, reviewed_venue(service.get("venue", ""))) in newer_alternate_venues:
+                continue
             venue = f"{service['venue']}: " if service.get("venue") else ""
             times[day].append(f"{venue}{service.get('kind', 'Mass')}, {service['time']}")
             urls[day].append(service["url"])
             sources[day].append(service["excerpt"])
+        if not any(times.values()):
+            continue
         name = review.get("label") or html.unescape(row.get("display_name") or key)
         extras = [("Confessions", rec["text"], rec["url"]) for rec in review.get("confessions", [])
                   if today <= date.fromisoformat(rec["date"])]
@@ -2252,6 +2270,7 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             "shared_mass_proof": [(shared["label"], shared["url"])] if shared else [],
             "extra": extras, "item_urls": item_urls, "items": items,
             "date_uk": issue.strftime("%d/%m/%Y") if issue else "", "times": times,
+            **({"curated": True} if newer_days or newer_alternate_venues else {}),
             "time_sources": sources, "time_urls": urls, "publisher_schedule": review["schedule_url"],
         })
         slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
@@ -2403,15 +2422,24 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
                 issue_available=(lambda iss, f=folder, k=key: (site / "parishes" / f / f"{k}-issue-{iss}.pdf").is_file())
                 if carried else None,
                 archive_url=drive_archive_url(folder, key) if carried else "")
-            if not (any(parts["times"].values()) or parts["items"]):
+            own_days: set[str] = set()
+            if carried:
+                # Frank: an older review's Mass lines go ONLY when the newer bulletin has its own read
+                # Mass times for the SAME day. Those days fall through to the normal path below.
+                own, _, _ = vet_times(page_html, christmas_mass_times(page_html, limit=RAW_LINE_LIMIT), year)
+                own_days = {d for d in ("eve", "day") if own[d]}
+                for d in own_days:
+                    parts["times"][d], parts["time_urls"][d], parts["time_sources"][d] = [], [], []
+            if any(parts["times"].values()) or parts["items"]:
+                slug_for[diocese] = slug
+                date_uk = _curated_display_issue(cur) or _date_uk(row)
+                by_diocese.setdefault(diocese, []).append({
+                    "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
+                    "ocr_href": ocr_href, "date_uk": date_uk, "curated": True,
+                    **({"newer_note": True} if carried else {}), **parts})
+            if not own_days:
                 continue
-            slug_for[diocese] = slug
-            date_uk = _curated_display_issue(cur) or _date_uk(row)
-            by_diocese.setdefault(diocese, []).append({
-                "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
-                "ocr_href": ocr_href, "date_uk": date_uk, "curated": True,
-                **({"newer_note": True} if carried else {}), **parts})
-            continue
+            cur, carried = None, False
         raw_times = christmas_mass_times(page_html, limit=RAW_LINE_LIMIT)
         items = christmas_items(page_html, today)
         has_candidates = bool(raw_times["eve"] or raw_times["day"] or items)

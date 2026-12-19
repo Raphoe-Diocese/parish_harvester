@@ -62,11 +62,16 @@ def test_exact_publisher_pdf_replaces_same_issue_but_never_newer_or_wrong_digest
         entries = {name: [entry]}
         es._add_publisher_schedules(tmp_path, {key: {**row, "last_pdf_sha256": "wrong"}},
                                     entries, {}, {}, set(), TODAY, 2026)
-        assert entries[name] == [entry]
+        # Was: assert entries[name] == [entry]. A different file for this issue that prints its own Christmas Day
+        # times still wins for that day; the reviewed Christmas Eve lines (which it lacks) stay, labelled 13/12/2026.
+        assert entries[name][0] == entry
+        (extra,) = entries[name][1:]
+        assert extra["times"]["day"] == [] and extra["times"]["eve"] and extra["date_uk"] == "13/12/2026"
         newer = {**entry, "date_uk": "20/12/2026"}
         entries[name] = [newer]
         es._add_publisher_schedules(tmp_path, {key: row}, entries, {}, {}, set(), TODAY, 2026)
-        assert entries[name] == [newer]
+        # Same per-day rule for a newer issue: its day times win, the reviewed eve lines stay.
+        assert entries[name][0] == newer and entries[name][1]["times"]["day"] == []
         entries[name] = [entry]
         es._add_publisher_schedules(tmp_path, {key: row}, entries, {}, {}, set(), TODAY, 2026)
         fixed, = entries[name]

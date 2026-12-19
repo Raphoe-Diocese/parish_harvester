@@ -50,6 +50,15 @@ def test_shared_timetable_checks_both_issues_and_keeps_separate_notices(tmp_path
     newer = old(published="20/12/2026")
     left, kept = run(newer)
     assert left == newer and kept["date_uk"] == "13/12/2026"
+    # ... but St Aidan's lines that carry St Senan's own church must not sit beside St Senan's newer times
+    # for the same day (St Senan's 20/12 says Christmas Eve 6pm; St Aidan's 13/12 said 7pm there).
+    senan = lambda lines: [x for x in lines if "Senan" in x]
+    assert senan(kept["times"]["eve"]) == [] and senan(kept["times"]["day"]) != []  # eve-only newer entry
+    assert [len(kept["times"][day]) for day in ("eve", "day")] == [4, 5]
+    both = {**newer, "times": {"eve": ["St Senan's Church: Mass, 6pm"], "day": ["St Senan's Church: Mass, 11am"]}}
+    _, kept = run(both)
+    assert senan(kept["times"]["eve"]) == [] and senan(kept["times"]["day"]) == []
+    assert any("Aidan" in x for x in kept["times"]["eve"] + kept["times"]["day"])  # its own venues stay
     # Was: a changed hash/week/url for the OTHER parish dropped these lines even though St Aidan's own
     # file had not changed (the cause of the enniscorthystaidans drop). It no longer matters.
     status[shared["key"]].update(last_pdf_sha256="0" * 64, last_pdf_week="2026-12-20",

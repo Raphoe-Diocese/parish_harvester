@@ -109,24 +109,65 @@ def test_failed_harvest_with_no_new_pdf_keeps_entry(tmp_path, monkeypatch):
     assert entry["date_uk"] == ISSUE
 
 
-def test_new_bulletin_with_its_own_times_wins(tmp_path, monkeypatch):
+def _newer(eve=False, day=False, date_uk="20/12/2026"):
+    return {"key": KEY, "date_uk": date_uk, "items": [], "item_urls": [],
+            "times": {"eve": ["Holy Cross: Mass, 7pm"] if eve else [], "day": ["Holy Cross: Mass, 10am"] if day else []}}
+
+
+def test_new_bulletin_with_times_for_both_days_wins(tmp_path, monkeypatch):
     _config(tmp_path, monkeypatch)
     _site(tmp_path)
-    newer = {"key": KEY, "date_uk": "20/12/2026", "times": {"eve": ["Holy Cross: Mass, 7pm"], "day": []},
-             "items": [], "item_urls": []}
+    newer = _newer(eve=True, day=True)
     new_row = _row(last_pdf_sha256="1" * 64, last_pdf_week="2026-12-20")
     assert _run(tmp_path, new_row, [newer], date(2026, 12, 21)) == [newer]
+
+
+def test_new_bulletin_with_only_eve_times_keeps_the_reviewed_day_lines(tmp_path, monkeypatch):
+    _config(tmp_path, monkeypatch)
+    _site(tmp_path)
+    newer = _newer(eve=True)
+    new_row = _row(last_pdf_sha256="1" * 64, last_pdf_week="2026-12-20", newsletter_date="2026-12-20")
+    got, kept = _run(tmp_path, new_row, [newer], date(2026, 12, 21))
+    assert got == newer
+    assert kept["times"]["eve"] == [] and len(kept["times"]["day"]) == 3
+    assert kept["date_uk"] == ISSUE and kept["newer_note"] is True
+    assert "newsletter dated 13/12/2026" in es._from_line(kept)
+
+
+def test_new_bulletin_with_only_day_times_keeps_the_reviewed_eve_lines(tmp_path, monkeypatch):
+    _config(tmp_path, monkeypatch)
+    _site(tmp_path)
+    newer = _newer(day=True)
+    new_row = _row(last_pdf_sha256="1" * 64, last_pdf_week="2026-12-20")
+    got, kept = _run(tmp_path, new_row, [newer], date(2026, 12, 21))
+    assert got == newer and kept["times"]["day"] == [] and len(kept["times"]["eve"]) == 4
+    assert kept["date_uk"] == ISSUE
+
+
+def test_an_undated_entry_with_times_blocks_both_days(tmp_path, monkeypatch):
+    _config(tmp_path, monkeypatch)
+    _site(tmp_path)
+    undated = _newer(eve=True, date_uk="")
+    assert _run(tmp_path, _row(last_pdf_sha256="1" * 64), [undated]) == [undated]
 
 
 def test_a_different_file_for_the_same_issue_with_own_times_wins_but_without_them_does_not(tmp_path, monkeypatch):
     _config(tmp_path, monkeypatch)
     _site(tmp_path)
     row = _row(last_pdf_sha256="1" * 64)
-    own = {"key": KEY, "date_uk": ISSUE, "times": {"eve": ["Holy Cross: Mass, 7pm"], "day": []}, "items": [], "item_urls": []}
+    own = _newer(eve=True, day=True, date_uk=ISSUE)
     assert _run(tmp_path, row, [own]) == [own]
     bare = {**own, "times": {"eve": [], "day": []}}
     (entry,) = _run(tmp_path, row, [bare])
     assert entry["publisher_schedule"] == REVIEW["schedule_url"]
+
+
+def test_a_later_week_file_still_printed_with_the_reviewed_date_is_the_same_issue(tmp_path, monkeypatch):
+    _config(tmp_path, monkeypatch)
+    _site(tmp_path)
+    row = _row(last_pdf_sha256="1" * 64, last_pdf_week="2026-12-20")  # harvested 20/12, printed 13/12
+    own = _newer(eve=True, day=True, date_uk=ISSUE)
+    assert _run(tmp_path, row, [own], date(2026, 12, 21)) == [own]  # its own times win; no stale second entry
 
 
 def test_newer_published_issue_gets_the_newer_note(tmp_path, monkeypatch):

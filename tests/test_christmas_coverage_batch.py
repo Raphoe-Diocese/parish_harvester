@@ -69,7 +69,7 @@ def test_newer_digest_blocks_replacing_prior_schedule(tmp_path):
     es._add_publisher_schedules(tmp_path, {k: {**STATUS[k], "last_pdf_sha256": "wrong"}}, entries, {}, {}, set(), NOW, 2026)
     assert old not in entries["Raphoe"] and len(entries["Raphoe"]) == 1
     # ... but a different file for the same issue that prints its own Mass times still wins.
-    same_issue = {"key": k, "date_uk": "13/12/2026", "times": {"day": ["own"], "eve": []}}
+    same_issue = {"key": k, "date_uk": "13/12/2026", "times": {"day": ["own"], "eve": ["own eve"]}}
     entries = {"Raphoe": [same_issue]}
     es._add_publisher_schedules(tmp_path, {k: {**STATUS[k], "last_pdf_sha256": "wrong"}}, entries, {}, {}, set(), NOW, 2026)
     assert entries["Raphoe"] == [same_issue]
@@ -189,13 +189,17 @@ def test_mirror_replaces_only_the_pinned_current_issue_and_preserves_a_separate_
         entries = {"Dromore": [old]}
         es._add_publisher_schedules(tmp_path, {"lurganstpauls": row}, entries, {}, {}, set(), NOW, 2026)
         return entries["Dromore"]
-    assert apply(dict(status, last_pdf_sha256="changed")) == [entry]
-    # Was: assert apply(dict(status, last_pdf_week="2026-12-20")) == [entry]. A later week's harvest no longer
-    # un-pins the reviewed lines: this 13/12 carry-over is replaced by the complete reviewed lines as before.
-    later, = apply(dict(status, last_pdf_week="2026-12-20"))
-    assert later["date_uk"] == "13/12/2026" and "St Paul’s: Mass, 9am" in later["times"]["day"]
+    # A different file for this issue that prints Christmas Day times wins for that day; the reviewed
+    # Christmas Eve lines (which it lacks) stay beside it.
+    same, eve_only = apply(dict(status, last_pdf_sha256="changed"))
+    assert same == entry and not eve_only["times"]["day"] and eve_only["times"]["eve"]
+    # Was: assert apply(dict(status, last_pdf_week="2026-12-20")) == [entry]. A later-week file still printed
+    # with this issue's date is the same issue: its Christmas Day times win, the reviewed eve lines stay.
+    later, eve_only = apply(dict(status, last_pdf_week="2026-12-20"))
+    assert later == entry and eve_only["date_uk"] == "13/12/2026" and eve_only["times"]["eve"]
     newer = dict(entry, date_uk="20/12/2026")
-    assert apply(status, newer) == [newer]
+    newer_entry, eve_only = apply(status, newer)
+    assert newer_entry == newer and not eve_only["times"]["day"] and eve_only["date_uk"] == "13/12/2026"
     rewritten, = apply(status)
     assert ("cservice", "Separate Christmas concert") in rewritten["items"]
     assert rewritten["item_urls"] == entry["item_urls"]
