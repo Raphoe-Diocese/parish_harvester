@@ -66,7 +66,7 @@ def test_added_confessions_are_exactly_the_printed_ones():
 
 def test_every_entry_is_still_accepted():
     accepted = {r["key"]: r for r in cps.publisher_schedules(NOW, 2026)}
-    assert set(KEYS) <= set(accepted) and len(accepted) == 34
+    assert set(KEYS) <= set(accepted) and len(accepted) >= 34  # later batches add more entries
     for key in KEYS:
         assert len(accepted[key]["confessions"]) == len(EXPECTED[key])
 
