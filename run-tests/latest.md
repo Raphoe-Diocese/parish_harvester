@@ -1,10 +1,10 @@
-# Run tests — run 50529028133
+# Run tests — run 50530571197
 
-- Title: Tighten confession date check (printed_date_ok)
-- Event: pull_request · branch claude/tighten-confession-dates · commit 3518b7b9
-- Started: 2026-12-19T19:20:04Z · updated: 2026-12-19T19:25:15Z
+- Title: Tighten printed_date_ok: stricter confession date checks (no change t…
+- Event: push · branch main · commit f5aa3a6a
+- Started: 2026-12-19T19:35:15Z · updated: 2026-12-19T19:40:05Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50529028133
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50530571197
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50529028133) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50530571197) for details.
