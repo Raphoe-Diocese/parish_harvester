@@ -18,7 +18,9 @@ def _load(name):
 
 es = _load("enrich_site")
 NEWER = date(2026, 12, 14)
-OCR_NEW = "<p>Christmas Masses 2026</p><p>Christmas Eve: St Mary's Church, 7pm Mass</p>"
+OCR_NEW = "<p>Christmas Masses 2026</p><p>Times to be announced.</p>"  # newer bulletin without Mass times
+OCR_NEW_EVE = "<p>Christmas Masses 2026</p><p>Christmas Eve: St Mary's Church, 7pm Mass</p>"
+OCR_NEW_BOTH = OCR_NEW_EVE + "<p>Christmas Day: St Mary's Church, 10am Mass</p>"
 
 
 def _svc(**kw):
@@ -37,11 +39,11 @@ def _review(**kw):
     return base
 
 
-def _setup(tmp_path, review, with_issue_pdf=False):
+def _setup(tmp_path, review, with_issue_pdf=False, ocr=None):
     site = tmp_path / "docs"
     d = site / "parishes" / "achonry"
     d.mkdir(parents=True)
-    (d / "ballyroan-ocr.html").write_text(OCR_NEW)
+    (d / "ballyroan-ocr.html").write_text(OCR_NEW_EVE if ocr is None else ocr)
     (d / "ballyroan.html").write_text("<html><head></head><body></body></html>")
     if with_issue_pdf:
         (d / "ballyroan-issue-2026-12-06.pdf").write_bytes(b"%PDF-1.4")
@@ -62,12 +64,11 @@ def _entries(site, cur, status):
 
 
 def test_checked_times_stay_with_issue_label_and_note(tmp_path):
-    site, cur = _setup(tmp_path, _review(), with_issue_pdf=True)
+    site, cur = _setup(tmp_path, _review(), with_issue_pdf=True, ocr=OCR_NEW)
     data = _entries(site, cur, _status())
     e = data["by_diocese"]["Achonry"][0]
     assert e["curated"] and e["newer_note"]
     assert e["times"]["eve"][0].endswith("(from the 06/12/2026 newsletter)")
-    assert "7pm" not in str(e["times"])  # unchecked automatic reading is not mixed in
     assert e["time_urls"]["eve"] == ["/parishes/achonry/ballyroan-issue-2026-12-06.pdf"]
     assert e["date_uk"] == "06/12/2026"
     assert not data["review"]
@@ -78,7 +79,7 @@ def test_checked_times_stay_with_issue_label_and_note(tmp_path):
 
 
 def test_no_dead_link_when_issue_pdf_not_on_site(tmp_path):
-    site, cur = _setup(tmp_path, _review(), with_issue_pdf=False)
+    site, cur = _setup(tmp_path, _review(), with_issue_pdf=False, ocr=OCR_NEW)
     e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
     assert e["time_urls"]["eve"] == ["/parishes/achonry/ballyroan.html"]
     assert e["times"]["eve"][0].endswith("(from the 06/12/2026 newsletter)")
@@ -146,7 +147,7 @@ def test_missing_issue_pdf_links_to_the_parish_drive_archive(tmp_path, monkeypat
     drive.write_text(json.dumps({"achonry": {"public": True, "folder_id": "D", "parishes": {
         "ballyroan": {"folder_id": "PARISHFOLDER", "name": "Ballyroan"}}}}))
     monkeypatch.setattr(es, "_DRIVE_FOLDERS_PATH", drive)
-    site, cur = _setup(tmp_path, _review(), with_issue_pdf=False)
+    site, cur = _setup(tmp_path, _review(), with_issue_pdf=False, ocr=OCR_NEW)
     e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
     url = "https://drive.google.com/drive/folders/PARISHFOLDER"
     assert e["time_urls"]["eve"] == [url]
@@ -158,7 +159,7 @@ def test_missing_issue_pdf_links_to_the_parish_drive_archive(tmp_path, monkeypat
     e = _entries(site, cur, _status())["by_diocese"]["Achonry"][0]
     assert e["time_urls"]["eve"] == ["/parishes/achonry/ballyroan.html"]
     # the saved issue PDF still wins when it is on the site
-    site2, cur2 = _setup(tmp_path / "b", _review(), with_issue_pdf=True)
+    site2, cur2 = _setup(tmp_path / "b", _review(), with_issue_pdf=True, ocr=OCR_NEW)
     drive.write_text(json.dumps({"achonry": {"public": True, "parishes": {"ballyroan": {"folder_id": "X"}}, "folder_id": "D"}}))
     e = _entries(site2, cur2, _status())["by_diocese"]["Achonry"][0]
     assert e["time_urls"]["eve"] == ["/parishes/achonry/ballyroan-issue-2026-12-06.pdf"]
@@ -199,3 +200,56 @@ def test_carried_focus_must_be_unique_in_its_own_issue(tmp_path):
     archive.write_text((item["source"] + "\n") * 2)
     errors = cc.check_all(cur, site, NEWER, public_status=rows)[0]["achonry"]
     assert any("no unique reviewed source line in the archived newsletter" in e for e in errors)
+
+
+def test_newer_bulletin_with_own_eve_times_replaces_only_the_eve_lines(tmp_path):
+    # Frank: an older review's lines go ONLY when the newer bulletin has its own read times for the SAME day.
+    review = _review(services=[_svc(), _svc(day="Christmas Day", date="2026-12-25", time="11am", time_24="11:00",
+                                            source="Christmas Day: St Mary's Church 11am Vigil Mass")])
+    site, cur = _setup(tmp_path, review, ocr=OCR_NEW_EVE)
+    entries = _entries(site, cur, _status())["by_diocese"]["Achonry"]
+    old = next(e for e in entries if e["date_uk"] == "06/12/2026")
+    new = next(e for e in entries if e["date_uk"] != "06/12/2026")
+    assert old["times"]["eve"] == [] and old["times"]["day"][0].endswith("(from the 06/12/2026 newsletter)")
+    assert new["times"]["eve"] and not new["times"]["day"]
+
+
+def test_newer_bulletin_with_own_times_for_both_days_replaces_the_old_lines(tmp_path):
+    site, cur = _setup(tmp_path, _review(), ocr=OCR_NEW_BOTH)
+    entries = _entries(site, cur, _status())["by_diocese"]["Achonry"]
+    assert not any("06/12/2026" in str(e["times"]) for e in entries)
+    assert any(e["times"]["eve"] and e["times"]["day"] for e in entries)
+
+
+import pytest
+
+
+@pytest.mark.parametrize("junk", ["Carol Service Christmas Eve 7pm", "Carol Service - Christmas Eve - 7pm",
+                                  "Children's Liturgy Christmas Eve 6pm", "Children's Carol Service Christmas Eve 6pm"])
+def test_junk_line_in_newer_bulletin_does_not_wipe_carried_lines(tmp_path, junk):
+    site, cur = _setup(tmp_path, _review(), ocr=f"<p>{junk}</p>")
+    entries = _entries(site, cur, _status())["by_diocese"].get("Achonry", [])
+    carried = [e for e in entries if e["date_uk"] == "06/12/2026"]
+    assert carried and carried[0]["times"]["eve"][0].endswith("(from the 06/12/2026 newsletter)")
+    assert not any(junk.split()[0] in str(e["times"]) and e["date_uk"] != "06/12/2026" for e in entries)
+
+
+@pytest.mark.parametrize("real", ["Christmas Eve Vigil Mass: 7pm", "Christmas Eve: St Mary's Church, 7pm Mass"])
+def test_real_mass_line_in_newer_bulletin_replaces_carried_eve_lines(tmp_path, real):
+    site, cur = _setup(tmp_path, _review(), ocr=f"<p>{real}</p>")
+    entries = _entries(site, cur, _status())["by_diocese"]["Achonry"]
+    assert not any("06/12/2026" in str(e["times"]) for e in entries)
+    assert any(e["times"]["eve"] for e in entries)
+
+
+@pytest.mark.parametrize("line", ["No Mass on Christmas Eve", "Children's Liturgy Christmas Eve 6pm"])
+def test_negated_or_liturgy_line_keeps_carried_lines(tmp_path, line):
+    site, cur = _setup(tmp_path, _review(), ocr=f"<p>{line}</p>")
+    entries = _entries(site, cur, _status())["by_diocese"]["Achonry"]
+    assert any(e["date_uk"] == "06/12/2026" and e["times"]["eve"] for e in entries)
+
+
+def test_mass_with_carol_add_on_replaces_carried_eve_lines(tmp_path):
+    site, cur = _setup(tmp_path, _review(), ocr="<p>Christmas Eve: St Mary's Church, 4pm Mass - carol singing from 3.30</p>")
+    entries = _entries(site, cur, _status())["by_diocese"]["Achonry"]
+    assert not any("06/12/2026" in str(e["times"]) for e in entries)

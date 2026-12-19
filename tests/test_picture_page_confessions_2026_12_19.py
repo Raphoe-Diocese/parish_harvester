@@ -44,6 +44,9 @@ def _site(tmp_path):
         p.mkdir(parents=True, exist_ok=True)
         (p / f"{key}.html").write_text("<p>Fixture</p>")
         shutil.copy(ROOT / f"docs/parishes/{review['folder']}/{key}.pdf", p / f"{key}.pdf")
+        archived = tmp_path / cps.archive_path(review["folder"], key, review["bulletin_date"], 2026).lstrip("/")
+        archived.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / "docs" / archived.relative_to(tmp_path), archived)
         status[key] = dict(REGISTER[key])
     return status
 
@@ -55,7 +58,7 @@ def test_added_confessions_are_exactly_the_printed_ones():
         assert got == expected, key
         for n in REVIEWS[key]["confessions"]:
             page = "#page=2" if key in ("parishofmaghera", "haggardstownandblackrock") else "#page=1"
-            assert n["url"].endswith(f"{key}.pdf{page}"), (key, n["url"])
+            assert n["url"].endswith(f"{key}-{REVIEWS[key]['bulletin_date']}.pdf{page}"), (key, n["url"])
             assert n["url"] == [s["url"] for s in REVIEWS[key]["services"]][0], key
     assert not any("togher" in n["text"].lower() or "dillonstown" in n["text"].lower()
                    for n in REVIEWS["monasterboice"]["confessions"])

@@ -11,6 +11,11 @@ _YOUGHAL_DECEMBER_PDF = _YOUGHAL_SCHEDULE + "_files/ugd/2e9a08_3e2a9686e8b84fac8
 CLOCK = re.compile(r"(?<![\d:.])(?:(1[0-2]|0?[1-9])\s*(?:[.:]\s*([0-5]\d))?\s*([ap])\.?m\b|(?:12\s*)?(noon|midnight)\b)", re.I)
 
 
+def archive_path(folder, key, bulletin_date, year):
+    """Site path of the permanent copy of the bulletin a reviewed line was read from."""
+    return f"/archive/christmas-{year}/{folder}/{key}-{bulletin_date}.pdf"
+
+
 def _clocks(text):
     out = set()
     for hour, minute, suffix, named in CLOCK.findall(text):
@@ -47,6 +52,8 @@ def publisher_schedules(today, year, config=None):
     When a timetable quote is corroborated by a PDF, keep both distinct.
     """
     path = CONFIG if config is None else config
+    if today > date(year, 12, 25):
+        return  # Christmas Eve and Day lines are never kept once Christmas Day is over.
     for item in json.loads(path.read_text(encoding="utf-8")):
         if item["year"] != year:
             continue
@@ -73,11 +80,14 @@ def publisher_schedules(today, year, config=None):
         if not all(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", item[key]) for key in ("key", "folder")):
             continue
         mirrored = item.get("register_mirror") is True
+        # A mirrored line is read from, and links to, a permanent archive copy of the exact
+        # bulletin (not the parish's live PDF, which the next harvest replaces).
         if mirrored and not (
             page.netloc == "www.parishpress.ie"
-            and page.path == f"/parishes/{item['folder']}/{item['key']}.pdf"
+            and page.path == archive_path(item["folder"], item["key"], item["bulletin_date"], year)
             and not page.query and not item.get("bulletin_url")
             and re.fullmatch(r"[a-f0-9]{64}", item.get("register_pdf_sha256", ""))
+            and re.fullmatch(r"[a-f0-9]{64}", item.get("mirror_pdf_sha256", ""))
         ):
             continue
         reviewed_same_issue = item.get("replace_same_issue_bulletin") is True

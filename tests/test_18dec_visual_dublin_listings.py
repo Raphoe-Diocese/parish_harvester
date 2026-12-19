@@ -6,7 +6,7 @@ import html
 import re
 
 from scripts import enrich_site as es, listing_completeness as audit
-from scripts.christmas_publisher_schedules import publisher_schedules
+from scripts.christmas_publisher_schedules import archive_path, publisher_schedules
 
 TODAY = date(2026, 12, 18)
 ISSUE = "2026-12-13"
@@ -28,6 +28,9 @@ def _build_fixture(tmp_path, monkeypatch):
         body = b"%PDF-checked-fixture " + key.encode()
         assert source["register_mirror"] and source["mirror_pdf_sha256"] != source["register_pdf_sha256"]
         (folder / f"{key}.pdf").write_bytes(body)
+        archived = tmp_path / archive_path("dublin", key, source["bulletin_date"], TODAY.year).lstrip("/")
+        archived.parent.mkdir(parents=True, exist_ok=True)
+        archived.write_bytes(body)
         (folder / f"{key}.html").write_text("<p>Parish main page</p>")
         source["mirror_pdf_sha256"] = hashlib.sha256(body).hexdigest()
         status[key] = {"diocese": "Dublin Diocese", "outcome": "ok",
@@ -64,10 +67,14 @@ def test_visual_schedules_and_confessions_preserve_exact_issue_page(tmp_path, mo
 
 def test_wrong_mirror_or_issue_never_adds_schedule(tmp_path, monkeypatch):
     status, _ = _build_fixture(tmp_path, monkeypatch)
-    (tmp_path / "parishes/dublin/dundrum.pdf").write_bytes(b"%PDF-different mirror")
+    # Was: a changed live mirror and a later week dropped both. The lines now read from the archived
+    # bulletin: a wrong archived file still rejects its entry, but a later live week does not.
+    (tmp_path / "parishes/dublin/dundrum.pdf").write_bytes(b"%PDF-different live mirror")
+    (tmp_path / archive_path("dublin", "dundrum", ISSUE, TODAY.year).lstrip("/")).write_bytes(b"%PDF-different archive")
     status["parishes"]["donoreavenue"]["last_pdf_week"] = "2026-12-20"
     entries = es.christmas_entries(tmp_path, status, date(2026, 12, 21))["by_diocese"]
-    assert not entries.get("Dublin")
+    assert [e["key"] for e in entries["Dublin"]] == ["donoreavenue"]
+    assert entries["Dublin"][0]["date_uk"] == "13/12/2026"
 
 
 def test_reviewed_prayer_service_follows_media_window_and_requires_register_hash(tmp_path, monkeypatch):

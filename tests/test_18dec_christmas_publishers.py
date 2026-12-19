@@ -57,8 +57,13 @@ def test_diocesan_source_requires_exact_parish_and_current_issue(tmp_path):
     p = tmp_path / f"parishes/limerick/{k}.html"
     p.parent.mkdir(parents=True)
     p.touch()
-    for change in ({"url": "https://not-the-cathedral.example/file"}, {"last_pdf_week": "2026-12-20"},
-                   {"last_pdf_sha256": "0"*64}):
+    rows = {}
+    es._add_publisher_schedules(tmp_path, {k: {**REGISTER[k], "url": "https://not-the-cathedral.example/file"}},
+                                rows, {}, {}, set(), NOW, 2026)
+    assert not rows.get("Limerick")
+    # Was: a later week or a changed register hash also rejected it. The diocesan timetable is a fixed
+    # official document, not the cathedral's weekly file, so a later harvest keeps it (issue-labelled).
+    for change in ({"last_pdf_week": "2026-12-20"}, {"last_pdf_sha256": "0"*64}):
         rows = {}
         es._add_publisher_schedules(tmp_path, {k: {**REGISTER[k], **change}}, rows, {}, {}, set(), NOW, 2026)
-        assert not rows.get("Limerick")
+        assert [e["key"] for e in rows["Limerick"]] == [k]
