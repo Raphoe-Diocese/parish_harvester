@@ -336,6 +336,7 @@ EXPECTED_CONFESSIONS = {
         ('2026-12-24', "Our Lady & St David's Church", ('10:30', '12:00')),
     },
     "duleek": {
+        ('2026-12-24', "St. Cianan's, Duleek", ('10:00', '13:00')),  # added later
         ('2026-12-19', "St. Cianan's, Duleek", ('10:00', '13:00', '16:00', '19:00')),
         ('2026-12-23', "St. Cianan's, Duleek", ('10:00', '13:00', '16:00', '19:00')),
         ('2026-12-19', "St. Therese's, Bellewstown", ('10:00', '12:00')),
@@ -359,9 +360,11 @@ EXPECTED_CONFESSIONS = {
         ('2026-12-22', 'Beaufort', ('19:30',)),
     },
     "portarlington": {
+        ('2026-12-24', "St. Michael's Church, Portarlington", ('10:30', '11:30')),  # added later
         ('2026-12-22', "St. Michael's Church, Portarlington", ('19:30',)),
     },
     "oughteragh": {
+        ('2026-12-24', 'Ballinamore', ('12:00',)),  # added later
         ('2026-12-19', 'Corraleehan', ('19:00',)),
         ('2026-12-20', 'Ballinamore', ('18:00',)),
     },
@@ -385,6 +388,13 @@ EXPECTED_CONFESSIONS = {
     },
     "castlebar": {
         ('2026-12-21', 'Parish Church', ('19:00',)),
+        ('2026-12-24', 'Parish Church', ('12:00', '15:00')),  # "Christmas Eve - 12pm to 3pm" (added later)
+    },
+    "ballinasloe": {
+        ('2026-12-21', "St. Michael's Church", ('19:00',)),  # "Monday, Dec 21st @ 7p.m." (added later)
+    },
+    "newportburrishoole": {
+        ('2026-12-21', 'Parish Church, Newport', ('20:00',)),  # "Monday, Dec 21st at 8pm" (added later)
     },
 }
 
