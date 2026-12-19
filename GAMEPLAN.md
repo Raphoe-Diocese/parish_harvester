@@ -72,6 +72,15 @@ Overseer rule: when Frank asks for something, add a row the same day. A row leav
 | 15/12 | Parish sign-ups get only their parish's newsletter, whenever available; Claude to paste the script | Done, live 15/12 22:49: #772 (reviewed twice); Readers.gs pasted, web app Version 8, setupReaders run, reminders sent 22:51. |
 | 15/12 | Diocese page: this week's links at the top, "No newsletter this week" at the bottom; parish pages: links to other parishes | Done, live 15/12 22:49: #773 (Opus review and re-review; scoreboard identical; live-checked Raphoe). |
 | 15/12 | Advice on diocese and parish page layout from a reader's view | Advice given 15/12; no changes until Frank discusses it. |
+| 19/12 | Christmas Masses and confessions out before Sunday 20/12; lines stay until a newer bulletin has its own times for that day, with the source bulletin archived and linked | Done, live 19/12: #826 (reader notice), #827 (archive and keep rule), #828 (35 parishes, 189 Masses), #830 (6 more confession notices). Each reviewed by a separate reader; scoreboard no drops. After the 20/12 harvest: check live that the lines remain. |
+| 19/12 | Plain notice that times are picked out automatically and readers must check the bulletin | Done, live 19/12 (#826). |
+| 19/12 | Highlight the source text inside the archived bulletin | Nice to have; parked. |
+| 19/12 | Website menus and clutter in HTML bulletins getting into the PDF and OCR | Not started. After Christmas and the freeze. |
+| 19/12 | What mistakes the harvest makes and what checks and balances exist | Not started. First answer: the audit of what drops bulletins is in STATUS.md. |
+| 19/12 | Get more bulletins, more reliably | Not started. Audit lists the biggest losses (our own filters). Needs Frank's yes per change. |
+| 19/12 | What's On: missing events and repeat events | Not started. Report-only first. |
+| 19/12 | Contacts: look at the contacts pages | Not started; Frank has not looked at them yet. |
+| 19/12 | Feature freeze until three weeks of more or less bang-on bulletins | Agreed. Definition of a "clean Sunday" still to be written for Frank's approval. |
 | 07/12 | Outreach emails to parishes from 04/01/2027 | Fable advises 11/01 at the earliest; "clean Sunday" to be defined (suspected wrong 5 or fewer, no open reader reports). |
 | 07/12 | Church-year pages, community events page per diocese, ads (stats first) | In GAMEPLAN sections below. |
 
