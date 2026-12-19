@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 50476962765
+# Deploy Parish Press to GitHub Pages — run 50487068681
 
-- Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_dispatch · branch main · commit a491c108
-- Started: 2026-12-19T10:35:23Z · updated: 2026-12-19T10:40:10Z
+- Title: Add a check-the-bulletin notice and honest wording on reader pages (#…
+- Event: push · branch main · commit ed9746c3
+- Started: 2026-12-19T12:25:04Z · updated: 2026-12-19T12:29:44Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50476962765
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50487068681
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50476962765) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50487068681) for details.
