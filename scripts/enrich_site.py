@@ -3965,7 +3965,7 @@ def improve_pages(site: Path, status: dict) -> int:
         kind = " (text)" if is_text else " (PDF)" if is_pdf else ""
         title = f"{name} Parish Newsletter{kind}{when}{where} | Parish Press"
         description = (
-            f"{'This week' if current else 'The latest'}'s {name} parish newsletter"
+            f"{'This week' if current else 'The latest'}'s {name} parish newsletter we have found"
             f"{' (' + _date_uk(row) + ')' if when else ''}"
             f"{', ' + diocese if diocese else ''}: Mass times, notices and parish news. "
             "Read the PDF or the searchable text."
@@ -3987,7 +3987,7 @@ def improve_pages(site: Path, status: dict) -> int:
         diocese, when = html.unescape(m.group(1)), m.group(2)
         title = f"{diocese} parish newsletters{' – ' + when if when else ''} | Mass times & notices | Parish Press"
         description = (
-            f"This week's parish newsletters from the Diocese of {diocese} in one place: "
+            f"The parish newsletters we have found for this week from the Diocese of {diocese}: "
             "Mass times, notices and parish news, as PDF and searchable text."
         )
         new = _set_head(text, title, description, f"{BASE}/{page.parent.relative_to(site).as_posix()}/")
@@ -4106,7 +4106,7 @@ def add_archive_links(site: Path, folders: dict) -> int:
             text = dpage.read_text(encoding="utf-8", errors="replace")
             new = _insert_before_parish_list(text, _archive_section(
                 "Past weeks — the archive",
-                f"Every week's newsletters for {dname} are kept in the Parish Press archive: "
+                f"Past newsletters we have collected for {dname} are kept in the Parish Press archive: "
                 "a folder for each parish with its newsletter PDF and text, and the whole diocese "
                 "in one PDF each Sunday. View online or download any week.",
                 url.format(row["folder_id"]),

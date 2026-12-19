@@ -114,7 +114,7 @@ def _version() -> str:
         return "1"
 
 
-DIOCESE_INTRO = "One short email every Sunday evening with a link to all this week's parish newsletters. Unsubscribe with one tap at any time."
+DIOCESE_INTRO = "One short email every Sunday evening with a link to the parish newsletters we have found this week. Unsubscribe with one tap at any time."
 # Parish readers get only their own parish's newsletter, as soon as it is available (Frank 15/12/2026).
 PARISH_INTRO = "One short email every Sunday evening, or as soon as it is available, with a link to {parish}'s newsletter. Nothing else. Unsubscribe with one tap at any time."
 FALLBACK = 'Sign up on our <a href="/email/">email page</a>.'

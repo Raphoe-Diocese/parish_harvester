@@ -144,3 +144,19 @@ def test_empty_week_events_wording(tmp_path):
     es.build_events(site, status, date(2026, 12, 20))
     for path in (site / "events").rglob("*.html"):
         assert "No events listed" not in path.read_text()
+
+
+def test_reader_wording_makes_no_completeness_or_proof_of_absence_claims():
+    """Wording fixes from the 19/12 review: no 'all 26 dioceses', no 'every Sunday' promise, no 'prints no'."""
+    old = ["from all 26 dioceses, gathered every Sunday", "appear here every Sunday", "appear on this page every Sunday",
+           "Every week's newsletters for", "Mass times, notices and parish news from {n}.",
+           "all this week's parish newsletters", "This week's parish newsletters from the Diocese of"]
+    for rel in ["scripts/site_header.py", "harvester/site_builder.py", "scripts/site_polish.py",
+                "scripts/add_holding_pages.py", "scripts/inject_page_heroes.py", "scripts/inject_signup_box.py",
+                "scripts/enrich_site.py"]:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        for phrase in old:
+            assert phrase not in text, (rel, phrase)
+    assert "Where to find {n}'s newsletter, Mass times and notices." in (ROOT / "scripts/add_holding_pages.py").read_text()
+    for path in sorted((ROOT / "parishes" / "christmas_2026").glob("*.json")):
+        assert "newsletter prints no Christmas times" not in path.read_text(encoding="utf-8"), path.name

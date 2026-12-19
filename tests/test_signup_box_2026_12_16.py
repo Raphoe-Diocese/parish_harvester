@@ -183,6 +183,6 @@ def test_parish_box_wording_is_parish_only_and_diocese_box_is_unchanged(tmp_path
     assert "Annagry's newsletter. Nothing else." in p and 'data-parish-name="Annagry"' in p
     assert "all this week's parish newsletters" not in p and "parish newsletters by email" not in p
     dt = d.read_text(encoding="utf-8")
-    assert "<h2>Get the Raphoe newsletters by email</h2>" in dt and "all this week's parish newsletters" in dt and "data-parish-name" not in dt
+    assert "<h2>Get the Raphoe newsletters by email</h2>" in dt and "the parish newsletters we have found this week" in dt and "data-parish-name" not in dt
     assert "Get the parish newsletters by email" in box.email_page_box() and "data-parish-name" not in box.email_page_box()
     assert "data-parish-name" in JS and "'s newsletter by email every Sunday" in JS
