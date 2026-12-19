@@ -89,3 +89,29 @@ def test_stale_register_hash_drops_entry(tmp_path, monkeypatch):
         stale = {**status[key], "last_pdf_sha256": "1" * 64}
         es._add_publisher_schedules(tmp_path, {key: stale}, rows, {}, {}, set(), NOW, 2026)
         assert not any(rows.values())
+
+
+# What the printed Christmas boxes say (read from the sharp pages and independently re-checked).
+# A wrong venue, day or time, or a dropped or added Mass, fails here; the data file alone cannot vouch for itself.
+EXPECTED = {
+    "bree": {("eve", "Galbally", "18:00"), ("eve", "Bree", "20:00"),
+             ("day", "Bellevue", "08:30"), ("day", "Bree", "10:30")},
+    "clonmelsspeterpaul": {("eve", "Church of the Resurrection", "09:30"), ("eve", "Ss Peter & Paul’s Church", "13:00"),
+                           ("eve", "Church of the Resurrection", "19:00"), ("eve", "Ss Peter & Paul’s Church", "21:00"),
+                           ("day", "Church of the Resurrection", "10:00"), ("day", "Ss Peter & Paul’s Church", "11:00"),
+                           ("day", "Ss Peter & Paul’s Church", "12:30")},
+    "holy-familyparish": {("eve", "Holy Family", "18:00"), ("eve", "Holy Family", "21:00"), ("eve", "St Thérèse", "19:30"),
+                          ("day", "Holy Family", "10:30"), ("day", "St Thérèse", "09:00"), ("day", "St Thérèse", "12:00")},
+    # Castlewellan and Kilcoo belong to the neighbouring Kilmegan & Kilcoo parish: not listed here.
+    "parishofmaghera": {("eve", "Our Lady of the Assumption, Newcastle", "17:00"),
+                        ("eve", "Our Lady of the Assumption, Newcastle", "19:00"),
+                        ("day", "St Patrick’s Church, Bryansford", "09:30"),
+                        ("day", "Our Lady of the Assumption, Newcastle", "11:30")},
+}
+
+
+def test_added_masses_are_exactly_the_printed_ones():
+    for key, expected in EXPECTED.items():
+        assert {(s["day"], s["venue"], s["clock"]) for s in REVIEWS[key]["services"]} == expected, key
+    ardkeen = {(s["day"], s["clock"]) for s in REVIEWS["parishofardkeen"]["services"]}
+    assert ardkeen == {("eve", "10:00"), ("eve", "17:00"), ("eve", "21:00"), ("day", "10:00")}
