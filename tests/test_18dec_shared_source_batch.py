@@ -105,3 +105,42 @@ def test_audit_does_not_confuse_parish_church_with_another_venue():
                 frozenset(), frozenset({s["url"]})) for s in r["services"]]
     report = check_publisher_schedules("kildare_and_leighlin", TODAY, {k: data for k in ("reader", "broadcast", "copy")})
     assert not any(x["parish"] == "portlaoise" for x in report)
+
+
+def _shared_setup(tmp_path):
+    review = next(r for r in publisher_schedules(TODAY, 2026) if r["key"] == "enniscorthystaidans")
+    shared = review["shared_bulletin"]
+    status = {}
+    folder = tmp_path / "parishes/ferns"
+    folder.mkdir(parents=True)
+    for k, url, digest in [(review["key"], review["schedule_url"], review["register_pdf_sha256"]),
+                           (shared["key"], shared["url"].split("#")[0], shared["register_pdf_sha256"])]:
+        (folder / f"{k}.html").write_text("parish main")
+        status[k] = {"diocese": "Ferns Diocese", "url": url, "last_pdf_sha256": digest, "last_pdf_week": ISSUE}
+    return status
+
+
+def test_newer_aidans_bulletin_does_not_leave_its_venues_in_senans_older_list(tmp_path):
+    status = _shared_setup(tmp_path)
+    senan = old(published="06/12/2026", mass="St. Aidan's Cathedral: Mass, 6pm")
+    senan["times"] = {"eve": ["St. Aidan's Cathedral: Mass, 6pm", "St. Senan’s Church: Mass, 7pm"],
+                      "day": ["St. Aidan's Cathedral: Mass, 10am"]}
+    senan["time_urls"] = {"eve": ["/a", "/b"], "day": ["/c"]}
+    senan["time_sources"] = {"eve": ["a", "b"], "day": ["c"]}
+    aidan = {"key": "enniscorthystaidans", "folder": "ferns", "date_uk": "20/12/2026", "name": "St Aidan's",
+             "items": [], "time_urls": {"eve": [], "day": []},
+             "times": {"eve": ["St. Aidan's Cathedral: Vigil Mass, 5pm"], "day": ["St. Aidan's Cathedral: Mass, 11am"]}}
+    entries = {"Ferns": [senan, aidan]}
+    es._add_publisher_schedules(tmp_path, status, entries, {}, {}, set(), date(2026, 12, 21), 2026)
+    assert aidan in entries["Ferns"] and not any(e.get("publisher_schedule") for e in entries["Ferns"])
+    assert senan["times"] == {"eve": ["St. Senan’s Church: Mass, 7pm"], "day": []}
+    assert senan["time_urls"] == {"eve": ["/b"], "day": []}
+
+
+def test_other_parishes_same_issue_reupload_with_different_lines_does_not_drop_the_reviewed_entry(tmp_path):
+    status = _shared_setup(tmp_path)
+    reupload = old(published="13/12/2026", mass="Other Church: Mass, 6pm")
+    entries = {"Ferns": [reupload]}
+    es._add_publisher_schedules(tmp_path, status, entries, {}, {}, set(), TODAY, 2026)
+    assert reupload in entries["Ferns"]  # left alone, not hidden
+    assert any(e.get("publisher_schedule") for e in entries["Ferns"])

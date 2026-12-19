@@ -52,7 +52,7 @@ def test_exact_publisher_pdf_replaces_same_issue_but_never_newer_or_wrong_digest
         path.touch()
         entry = {
             "key": key, "date_uk": "13/12/2026",
-            "times": {"eve": [], "day": ["partial"]},
+            "times": {"eve": [], "day": ["Mass, 10am"]},
             "items": [("cservice", "Carol Service on 20 December at 7pm.")],
             "item_urls": ["/verified-carol"], "extra": [],
         }

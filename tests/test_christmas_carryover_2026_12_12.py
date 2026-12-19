@@ -219,3 +219,24 @@ def test_newer_bulletin_with_own_times_for_both_days_replaces_the_old_lines(tmp_
     entries = _entries(site, cur, _status())["by_diocese"]["Achonry"]
     assert not any("06/12/2026" in str(e["times"]) for e in entries)
     assert any(e["times"]["eve"] and e["times"]["day"] for e in entries)
+
+
+import pytest
+
+
+@pytest.mark.parametrize("junk", ["Carol Service Christmas Eve 7pm", "Carol Service - Christmas Eve - 7pm",
+                                  "Children's Liturgy Christmas Eve 6pm", "Children's Carol Service Christmas Eve 6pm"])
+def test_junk_line_in_newer_bulletin_does_not_wipe_carried_lines(tmp_path, junk):
+    site, cur = _setup(tmp_path, _review(), ocr=f"<p>{junk}</p>")
+    entries = _entries(site, cur, _status())["by_diocese"].get("Achonry", [])
+    carried = [e for e in entries if e["date_uk"] == "06/12/2026"]
+    assert carried and carried[0]["times"]["eve"][0].endswith("(from the 06/12/2026 newsletter)")
+    assert not any(junk.split()[0] in str(e["times"]) and e["date_uk"] != "06/12/2026" for e in entries)
+
+
+@pytest.mark.parametrize("real", ["Christmas Eve Vigil Mass: 7pm", "Christmas Eve: St Mary's Church, 7pm Mass"])
+def test_real_mass_line_in_newer_bulletin_replaces_carried_eve_lines(tmp_path, real):
+    site, cur = _setup(tmp_path, _review(), ocr=f"<p>{real}</p>")
+    entries = _entries(site, cur, _status())["by_diocese"]["Achonry"]
+    assert not any("06/12/2026" in str(e["times"]) for e in entries)
+    assert any(e["times"]["eve"] for e in entries)

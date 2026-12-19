@@ -69,7 +69,7 @@ def test_newer_digest_blocks_replacing_prior_schedule(tmp_path):
     es._add_publisher_schedules(tmp_path, {k: {**STATUS[k], "last_pdf_sha256": "wrong"}}, entries, {}, {}, set(), NOW, 2026)
     assert old not in entries["Raphoe"] and len(entries["Raphoe"]) == 1
     # ... but a different file for the same issue that prints its own Mass times still wins.
-    same_issue = {"key": k, "date_uk": "13/12/2026", "times": {"day": ["own"], "eve": ["own eve"]}}
+    same_issue = {"key": k, "date_uk": "13/12/2026", "times": {"day": ["Mass, 10am"], "eve": ["Vigil Mass, 7pm"]}}
     entries = {"Raphoe": [same_issue]}
     es._add_publisher_schedules(tmp_path, {k: {**STATUS[k], "last_pdf_sha256": "wrong"}}, entries, {}, {}, set(), NOW, 2026)
     assert entries["Raphoe"] == [same_issue]
@@ -182,7 +182,7 @@ def test_mirror_replaces_only_the_pinned_current_issue_and_preserves_a_separate_
     status = {"diocese": "Dromore Diocese", "url": "https://lurganparish.com/current-newsletter/?parish=stpauls",
               "last_pdf_week": "2026-12-13", "last_pdf_sha256": mirror["register_pdf_sha256"]}
     entry = {"key": "lurganstpauls", "date_uk": "13/12/2026",
-             "times": {"eve": [], "day": ["St Paul’s: 8am"]},
+             "times": {"eve": [], "day": ["St Paul’s: Mass, 8am"]},
              "items": [("cservice", "Separate Christmas concert")],
              "item_urls": ["/parishes/dromore/lurganstpauls.html#pp-source-5"]}
     def apply(row, old=entry):
@@ -205,7 +205,7 @@ def test_mirror_replaces_only_the_pinned_current_issue_and_preserves_a_separate_
     assert rewritten["item_urls"] == entry["item_urls"]
     assert "St Paul’s: Mass, 9am" in rewritten["times"]["day"]
     assert all("8am" not in line for line in rewritten["times"]["day"])
-    assert "St Paul’s: 8am" not in rewritten["times"]["day"]
+    assert "St Paul’s: Mass, 8am" not in rewritten["times"]["day"]
 
 
 def test_registered_mirror_cannot_reference_other_parish_pdf_or_omit_digest(tmp_path):

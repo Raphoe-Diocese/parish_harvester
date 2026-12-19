@@ -62,7 +62,7 @@ def test_month_record_cannot_invent_date_or_change_publisher(tmp_path):
 def test_new_record_does_not_replace_published_dated_timetable(tmp_path):
     p=tmp_path/"parishes/cloyne/youghal.html"
     p.parent.mkdir(parents=True);p.touch()
-    prior={"key":"youghal","date_uk":"20/12/2026","times":{"eve":["separate dated evidence"],"day":[]}}
+    prior={"key":"youghal","date_uk":"20/12/2026","times":{"eve":["Vigil Mass: separate dated evidence"],"day":[]}}
     grouped={"Cloyne":[prior]}
     es._add_publisher_schedules(tmp_path,STATUS["parishes"],grouped,{}, {},set(),TODAY,2026)
     # Per day: the newer dated eve evidence is untouched and the seasonal timetable only supplies the day lines.

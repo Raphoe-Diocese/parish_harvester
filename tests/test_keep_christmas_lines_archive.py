@@ -238,3 +238,31 @@ def test_entries_of_parishes_with_live_publisher_urls_also_survive_a_new_harvest
     entries = {}
     es._add_publisher_schedules(tmp_path, {"stranorlarparish": row}, entries, {}, {}, set(), date(2026, 12, 21), 2026)
     assert entries["Raphoe"][0]["date_uk"] == ISSUE
+
+
+JUNK = ["Carol Service Christmas Eve 7pm", "Carol Service - Christmas Eve - 7pm", "Children's Liturgy Christmas Eve 6pm",
+        "Children's Carol Service Christmas Eve 6pm", "Christmas Eve 7pm", "St Mary's Church: 7pm",
+        "Mass of Penitential Service Christmas Eve 7pm", "Nativity play Mass 6pm"]
+REAL = ["Christmas Eve Vigil Mass: 7pm", "Christmas Eve: St Mary's Church, 7pm Mass", "Holy Cross: Mass, 7pm",
+        "Midnight Mass, 11pm"]
+
+
+@pytest.mark.parametrize("line", JUNK)
+def test_junk_line_never_replaces_reviewed_eve_lines(tmp_path, monkeypatch, line):
+    _config(tmp_path, monkeypatch)
+    _site(tmp_path)
+    newer = {"key": KEY, "date_uk": "20/12/2026", "items": [], "item_urls": [], "times": {"eve": [line], "day": []}}
+    row = _row(last_pdf_sha256="1" * 64, last_pdf_week="2026-12-20")
+    # Only Mass-free junk may be tested for "not replaced"; the last two junk lines say Mass but are not Masses.
+    got, kept = _run(tmp_path, row, [newer], date(2026, 12, 21))
+    assert got == newer and len(kept["times"]["eve"]) == 4 and len(kept["times"]["day"]) == 3
+
+
+@pytest.mark.parametrize("line", REAL)
+def test_real_mass_line_replaces_reviewed_eve_lines_only(tmp_path, monkeypatch, line):
+    _config(tmp_path, monkeypatch)
+    _site(tmp_path)
+    newer = {"key": KEY, "date_uk": "20/12/2026", "items": [], "item_urls": [], "times": {"eve": [line], "day": []}}
+    row = _row(last_pdf_sha256="1" * 64, last_pdf_week="2026-12-20")
+    got, kept = _run(tmp_path, row, [newer], date(2026, 12, 21))
+    assert got == newer and kept["times"]["eve"] == [] and len(kept["times"]["day"]) == 3
