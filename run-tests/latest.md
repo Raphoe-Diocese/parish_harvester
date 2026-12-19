@@ -1,16 +1,18 @@
-# Run tests — run 50414789632
+# Run tests — run 50415751756
 
-- Title: docs: status update 18/12 (picture-only readings, Tullamore finding)
-- Event: pull_request · branch claude/status-1218 · commit 609d85f3
-- Started: 2026-12-19T00:01:05Z · updated: 2026-12-19T00:05:59Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50414789632
+- Title: Add Christmas Mass lines read from picture-only bulletin pages (five parishes)
+- Event: pull_request · branch claude/christmas-picture-lines · commit 63010f2e
+- Started: 2026-12-19T00:08:27Z · updated: 2026-12-19T00:13:34Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50415751756
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50414789632) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50415751756) for details.
