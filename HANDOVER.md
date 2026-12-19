@@ -26,6 +26,12 @@ Read AGENTS.md, STATUS.md and GAMEPLAN.md first and obey them. Frank (the owner)
 ## In progress
 - Branch `claude/check-bulletin-notice` (commit ddcd0f9, pushed, no PR yet): one honest reader notice on every page that shows times and events, plus wording changes ("not shown here; not confirmed, check the parish bulletin", diocese line "the parish newsletters we have found for this week"). An independent review was running in the previous session. Run your own fresh one. Check the home-page lead "from all 26 dioceses, gathered every Sunday" (site_builder.py, site_header.py, site_polish.py) for completeness claims. Then CI, scoreboard before and after, ask Frank, merge, deploy, check the live pages.
 
+  Review result (19/12, independent Sonnet reviewer): PASS, no blockers. One notice per page type, none duplicated on re-run, nothing inside scripts/titles/feeds, no code or test relies on the old strings, full suite = the 5 known failures only. Three minor fixes to make in this PR before merging, plus leftovers:
+  1. scripts/site_header.py:229 and harvester/site_builder.py:1031 home lead "from all 26 dioceses, gathered every Sunday" -> "Parish newsletters we have found, with their Mass times and notices, from the dioceses of Ireland."
+  2. scripts/add_holding_pages.py:169 and scripts/inject_page_heroes.py:169 (no-newsletter hero) -> "Where to find {n}'s newsletter, Mass times and notices."
+  3. parishes/christmas_2026/dublin.json:2217 on: "the 06/12 newsletter prints no Christmas times" is a proven-absence claim -> "no Christmas times found in the 06/12 newsletter".
+  Leftovers: scripts/enrich_site.py:3990 and :3970 (meta descriptions), :4109 (archive box "Every week's newsletters"), site_builder.py:1036 and add_holding_pages.py:175 ("every Sunday" promise -> "when we find it"), scripts/inject_signup_box.py:117, the .ics calendar text "every event from every diocese", and the Christmas home banner "Mass times & events from 305 parishes".
+
 ## Next jobs (Frank said go ahead if readers get correct information)
 1. Use text pages under 14 days old from stale, failed or skipped parishes for Christmas and events, labelled "from issue dd/mm" (gates near scripts/enrich_site.py lines 2346 Christmas and 3659 events). About 83 Christmas lines and 57 events are not looked at today.
 2. Show the clean lines instead of hiding a whole Christmas day when one line is held (enrich_site.py near 932-939). 208 lines were held on the 13/12 data.
