@@ -416,8 +416,19 @@ _SPLIT_YEAR_AFTER_MONTH_RE = re.compile(
 )
 
 
+# PDF text can also split the year in the middle: "13th December 20 26" was
+# read as 13/12/2020. Only joined when a day number sits before the month and
+# the pieces make 2024-2029, so "December 20 26 envelopes" is left alone.
+_SPLIT_YEAR_MIDDLE_RE = re.compile(
+    r"(\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?,?\s+)"
+    r"(20)\s+(2[4-9])(?![\d:.])",
+    re.I,
+)
+
+
 def join_split_years(text: str) -> str:
-    return _SPLIT_YEAR_AFTER_MONTH_RE.sub(lambda m: m.group(1) + m.group(2) + m.group(3), text or "")
+    joined = _SPLIT_YEAR_AFTER_MONTH_RE.sub(lambda m: m.group(1) + m.group(2) + m.group(3), text or "")
+    return _SPLIT_YEAR_MIDDLE_RE.sub(lambda m: m.group(1) + m.group(2) + m.group(3), joined)
 
 
 # A clock time right after a month is not a two-digit year: Athlone's
@@ -443,6 +454,10 @@ def drop_times_after_months(text: str) -> str:
 
 def extract_date_from_string(text: str) -> date | None:
     """Try to parse a date from a filename/URL fragment. Returns None on failure."""
+    # "weekly%20bulletin%2013.12.26" is "weekly bulletin 13.12.26". Left
+    # encoded, the "20" of "%20" joined the day and read as the year 2013.
+    if text and "%" in text:
+        text = unquote(text)
     text = drop_times_after_months(join_split_years(text))
     irish = _irish_october_date(text)
     if irish:

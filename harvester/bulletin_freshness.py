@@ -138,6 +138,12 @@ def _month_word_number(name: str) -> int | None:
     return _MONTH_NUMBER_BY_ABBR.get(m.group(1).lower()) if m else None
 
 
+def _without_issue_stamp(url: str) -> str:
+    """The URL with the harvester's ``bulletin_date=`` query value removed."""
+    cleaned = re.sub(r"([?&])bulletin_date=[^&]*(?:&|$)", r"\1", url or "")
+    return cleaned.rstrip("?&")
+
+
 def extract_bulletin_date(url_or_text: str) -> date | None:
     """Extract the most likely bulletin date from a URL or link label."""
     # Wix's `/_files/ugd/<hash>.docx?dn=<original filename>` pattern (and
@@ -151,7 +157,17 @@ def extract_bulletin_date(url_or_text: str) -> date | None:
     mcn_date = re.search(r"[?&]bulletin_date=(20\d{2}-\d{2}-\d{2})(?:&|$)", text)
     if mcn_date:
         try:
-            return date.fromisoformat(mcn_date.group(1))
+            stamped = date.fromisoformat(mcn_date.group(1))
+            if abs(stamped.year - date.today().year) >= 2:
+                # A stamp years away from today is a misread (Tullylish
+                # "13.12.26" stamped 2013-12-26). Trust the file's own name
+                # when that is a sane date; otherwise keep the stamp, so an
+                # old file stays old.
+                bare = _without_issue_stamp(text)
+                own = extract_bulletin_date(bare) if bare != text else None
+                if own is not None and abs(own.year - date.today().year) < 2:
+                    return own
+            return stamped
         except ValueError:
             pass
 
@@ -2054,6 +2070,13 @@ def freshness_verdict_for_ok_result(
         root = Path(__file__).resolve().parent.parent
         candidates.append(root / "Bulletins" / "current" / f"{key}.pdf")
 
+    if report_bulletin_date is not None and abs(report_bulletin_date.year - target.year) >= 2:
+        # A recorded date years away from the harvest (Tullylish 2013-12-26,
+        # Drogheda 2020-12-13) does not outrank a sane date in the file's own
+        # address. With no sane address date it is kept, so old stays old.
+        own = extract_bulletin_date(url) if url else None
+        if own is not None and abs(own.year - target.year) < 2:
+            report_bulletin_date = None
     if report_bulletin_date is not None:
         verdict = verdict_for_extracted_date(report_bulletin_date, target)
     elif url:
