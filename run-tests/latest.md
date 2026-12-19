@@ -1,10 +1,10 @@
-# Run tests — run 50510167329
+# Run tests — run 50511993291
 
-- Title: Keep reviewed Christmas lines after Sunday harvest (archive the source PDFs)
-- Event: pull_request · branch claude/keep-christmas-lines · commit fb624a9f
-- Started: 2026-12-19T16:18:50Z · updated: 2026-12-19T16:24:27Z
+- Title: Keep reviewed Christmas lines after Sunday harvest (archive the sourc…
+- Event: push · branch main · commit c7879d52
+- Started: 2026-12-19T16:36:24Z · updated: 2026-12-19T16:40:11Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50510167329
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50511993291
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50510167329) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50511993291) for details.
