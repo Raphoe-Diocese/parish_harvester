@@ -54,7 +54,7 @@ Read AGENTS.md, STATUS.md and GAMEPLAN.md first and obey them. Frank (the owner)
 #812 (edits deploy-pages.yml), #814 (also needs scoreboard before and after), #818, and whether to keep branch `claude/gemini-reader-test` (recommended: keep, no PR). Open issues: #805 (Youghal December newsletter; check Actions history for "?bulletin_date=2026-12-13" first), #808, #809, #816 (after the freeze). The weekend watcher and the Merrion Road recipe are also waiting on Frank.
 
 ## How the Christmas and confession lines work
-`parishes/christmas_publisher_schedules.json` holds reviewed entries. Each is pinned to an exact PDF by `register_pdf_sha256`, `mirror_pdf_sha256` and `bulletin_date`, and has `services` and an optional `confessions` list. Each line must be literally printed on the page. A changed PDF hash after a harvest silently drops the entry, so re-check after harvests.
+`parishes/christmas_publisher_schedules.json` holds reviewed entries. Each is pinned to an exact PDF by `register_pdf_sha256`, `mirror_pdf_sha256` and `bulletin_date`, and has `services` and an optional `confessions` list. Each line must be literally printed on the page. Mirrored entries are read from, and link to, a permanent copy of that bulletin at `docs/archive/christmas-2026/<folder>/<key>-<bulletin_date>.pdf` (hash-checked at build), so a later harvest does not drop them: they stay, labelled with their issue date, until the parish's newer bulletin prints its own Mass times, or 25 Dec. A wrong or missing archive file rejects the entry.
 
 ## Tool notes
 - GitHub connector writes get 403: use `gh api`. Draft to ready: `POST repos/.../pulls/N/ccr/ready_for_review`. Merge: `PUT repos/.../pulls/N/merge` with `merge_method=squash`. GraphQL is blocked.

@@ -25,6 +25,9 @@ def _site(tmp_path):
         p.mkdir(parents=True, exist_ok=True)
         (p / f"{key}.html").write_text("<p>Fixture</p>")
         shutil.copy(ROOT / f"docs/parishes/{folder}/{key}.pdf", p / f"{key}.pdf")
+        archived = tmp_path / cps.archive_path(folder, key, review["bulletin_date"], 2026).lstrip("/")
+        archived.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / "docs" / archived.relative_to(tmp_path), archived)
         status[key] = dict(REGISTER[key])
     return status
 
@@ -81,14 +84,19 @@ def test_wrong_mirror_hash_is_rejected(tmp_path, monkeypatch):
     assert rows["Ferns"][0]["key"] == key
 
 
-def test_stale_register_hash_drops_entry(tmp_path, monkeypatch):
+def test_changed_current_pdf_keeps_entry_pinned_to_archive(tmp_path, monkeypatch):
+    # Was test_stale_register_hash_drops_entry. A new harvest replaces the parish's current PDF,
+    # but the reviewed lines are read from the archived copy, so they stay, labelled with their
+    # issue date and linked to the archive.
     status = _site(tmp_path)
     for key in KEYS:
         rows = {}
         _use_config(monkeypatch, tmp_path, key, {})
-        stale = {**status[key], "last_pdf_sha256": "1" * 64}
+        stale = {**status[key], "last_pdf_sha256": "1" * 64, "last_pdf_week": "2026-12-20"}
         es._add_publisher_schedules(tmp_path, {key: stale}, rows, {}, {}, set(), NOW, 2026)
-        assert not any(rows.values())
+        (entry,) = [e for entries in rows.values() for e in entries]
+        assert entry["key"] == key and entry["date_uk"] == "13/12/2026"
+        assert "/archive/christmas-2026/" in entry["publisher_schedule"]
 
 
 # What the printed Christmas boxes say (read from the sharp pages and independently re-checked).

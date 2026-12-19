@@ -42,17 +42,27 @@ def test_shared_timetable_checks_both_issues_and_keeps_separate_notices(tmp_path
     assert shared["url"] in es._from_line(current)
     assert draft.count(shared["url"]) == 2  # Visible draft and copied text.
 
-    # An ambiguous/newer issue, another venue, or changed archive is not the common schedule.
-    for entry in [old(published="20/12/2026"), old(published=""), old(mass="Other Church: Mass, 6pm"), old(mass="St. Aidan’s Cathedral: Mass, 6pm cancelled")]:
+    # An ambiguous issue, or another venue, is not the common schedule: nothing is replaced.
+    for entry in [old(published=""), old(mass="Other Church: Mass, 6pm"), old(mass="St. Aidan’s Cathedral: Mass, 6pm cancelled")]:
         assert run(entry) == [entry]
-    status[shared["key"]]["last_pdf_sha256"] = "0" * 64
-    assert run(old()) == [old()]
+    # Was: a newer St Senan's issue dropped St Aidan's lines. Now the newer entry is left untouched
+    # and St Aidan's reviewed lines stay beside it (labelled 13/12/2026).
+    newer = old(published="20/12/2026")
+    left, kept = run(newer)
+    assert left == newer and kept["date_uk"] == "13/12/2026"
+    # Was: a changed hash/week/url for the OTHER parish dropped these lines even though St Aidan's own
+    # file had not changed (the cause of the enniscorthystaidans drop). It no longer matters.
+    status[shared["key"]].update(last_pdf_sha256="0" * 64, last_pdf_week="2026-12-20",
+                                 url="https://stsenansenniscorthy.ie/wp-content/uploads/2026/12/n20december2026.pdf")
+    alternate, current = run(old())
+    assert not any(alternate["times"].values()) and current["key"] == "enniscorthystaidans"
 
 
 def test_mirrored_html_capture_requires_the_exact_reviewed_pdf(tmp_path, monkeypatch):
     x = next(r for r in publisher_schedules(TODAY, 2026) if r["key"] == "ardfinnan")
     pdf = b"%PDF-reviewed capture"
     monkeypatch.setattr(es, "publisher_schedules", lambda *_: [{**x, "mirror_pdf_sha256": hashlib.sha256(pdf).hexdigest()}])
+    archived = tmp_path / es.archive_path(x["folder"], x["key"], x["bulletin_date"], 2026).lstrip("/")
     d = tmp_path / "parishes/waterford_and_lismore"
     d.mkdir(parents=True)
     (d / "ardfinnan.html").write_text("parish main")
@@ -65,11 +75,18 @@ def test_mirrored_html_capture_requires_the_exact_reviewed_pdf(tmp_path, monkeyp
         return [r for es_ in found.values() for r in es_]
 
     assert not run()
-    (d / "ardfinnan.pdf").write_bytes(b"other")
+    archived.parent.mkdir(parents=True)
+    archived.write_bytes(b"other")
     assert not run()
-    (d / "ardfinnan.pdf").write_bytes(pdf)
+    archived.write_bytes(pdf)
     assert len(run()[0]["times"]["eve"]) == 3
+    # Was: a later live week dropped the entry. The pin is the archived file, not the live one.
     status["ardfinnan"]["last_pdf_week"] = "2026-12-20"
+    assert len(run()[0]["times"]["eve"]) == 3
+    assert run()[0]["date_uk"] == "13/12/2026"
+    (d / "ardfinnan.pdf").write_bytes(b"the live mirror changed")
+    assert len(run()[0]["times"]["eve"]) == 3
+    archived.write_bytes(b"archive altered")
     assert not run()
 
 

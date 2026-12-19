@@ -27,9 +27,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
 try:
-    from scripts.christmas_publisher_schedules import publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
+    from scripts.christmas_publisher_schedules import archive_path, publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
 except ModuleNotFoundError:  # direct script invocation
-    from christmas_publisher_schedules import publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
+    from christmas_publisher_schedules import archive_path, publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
 
 try:
     from harvester.reader_notice import NOTICE, add_notice, notice_html
@@ -2149,11 +2149,16 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
         diocese = _diocese_short(row["diocese"])
         entries = by_diocese.setdefault(diocese, [])
         existing = [entry for entry in entries if entry["key"] == key]
-        if digest := review.get("register_pdf_sha256"):
-            if row.get("last_pdf_sha256") != digest or row.get("last_pdf_week") != review["bulletin_date"]:
-                continue
+        # The reviewed lines no longer depend on the parish's CURRENT PDF: the next harvest
+        # replaces it, but the lines stay (labelled with their issue) until a newer bulletin
+        # prints its own Mass times, or 25 Dec.  "same_file" is only used below to decide
+        # whether OCR of this very file may be replaced.
+        digest = review.get("register_pdf_sha256")
+        same_file = (not digest or (row.get("last_pdf_sha256") == digest
+                                    and row.get("last_pdf_week") == review["bulletin_date"]))
         if mirror_hash := review.get("mirror_pdf_sha256"):
-            captured = site / f"parishes/{folder}/{key}.pdf"
+            # Pinned to the permanent archive copy of the exact bulletin, not the live mirror.
+            captured = site / archive_path(folder, key, review["bulletin_date"], year).lstrip("/")
             try:
                 if captured.stat().st_size > 32 * 1024 * 1024 or hashlib.sha256(captured.read_bytes()).hexdigest() != mirror_hash:
                     continue
@@ -2166,14 +2171,17 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
         if shared:
             alternate_key = shared["key"]
             alternate = parishes.get(alternate_key) or {}
-            alternate_entries = [entry for entry in entries if entry["key"] == alternate_key]
+            # Only the other parish's page must exist.  Its own harvest (new hash, week or
+            # weekly file name) must not drop THIS parish's reviewed lines, which are pinned
+            # to this parish's own file.  A newer entry of the other parish is simply left alone.
+            every_alternate = [entry for entry in entries if entry["key"] == alternate_key]
+            alternate_entries = [entry for entry in every_alternate
+                                 if (_entry_issue_date(entry) or date.max) <= issue]
             if (_status_diocese_folder(alternate) != folder
                     or not (site / f"parishes/{folder}/{alternate_key}.html").is_file()
-                    or alternate.get("last_pdf_sha256") != shared["register_pdf_sha256"]
-                    or alternate.get("last_pdf_week") != review["bulletin_date"]
-                    or urlsplit(alternate.get("url") or "") != urlsplit(shared["url"])._replace(fragment="")
-                    or any((_entry_issue_date(entry) or date.max) > issue for entry in alternate_entries
-                           if any(entry["times"].values()))):
+                    # An undated Mass entry is ambiguous: it might be older or newer than this issue.
+                    or any(_entry_issue_date(entry) is None and any(entry["times"].values())
+                           for entry in every_alternate)):
                 continue
             signatures = {(r["day"], (reviewed_venue(r["venue"]), r["clock"])) for r in review["services"]}
             if any((day, reviewed_listing_identity(
@@ -2183,7 +2191,6 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
                 continue
             # Hide only older/current alternate Masses included in the complete,
             # separately reviewed common timetable. Leave other notices alone.
-            alternate_entries = [e for e in alternate_entries if (_entry_issue_date(e) or date.max) <= issue]
         replace = []
         if mirrored or review.get("replace_same_issue_bulletin") is True:
             # The reviewed complete schedule may replace OCR for this exact issue
@@ -2191,6 +2198,13 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             replace = [entry for entry in existing if (_entry_issue_date(entry) or date.max) <= issue]
         elif review.get("replace_older") and review.get("register_pdf_sha256"):
             replace = [entry for entry in existing if (_entry_issue_date(entry) or date.max) < issue]
+        if not same_file and row.get("last_pdf_week") == review["bulletin_date"]:
+            # The parish re-published a DIFFERENT file for this same issue.  If its OCR prints
+            # Mass times, that file wins; a re-upload without Mass times, or an older issue's
+            # carry-over, still gives way to the reviewed lines.  A later week's bulletin is
+            # always newer than the reviewed lines and is judged by the rule below.
+            replace = [entry for entry in replace
+                       if (_entry_issue_date(entry) or date.max) < issue or not any(entry["times"].values())]
         if any(any(entry["times"].values()) for entry in existing if entry not in replace):
             continue
         same_issue_notices = []
@@ -2229,8 +2243,12 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             entries.remove(entry)
             if notices := _keep_older_independent_notices(entry, [], today, keep_all_confessions=True):
                 entries.append(notices)
+        published = newsletter_date(row)
+        newer = bool(issue and published and published > issue and row.get("outcome") == "ok"
+                     and not newsletter_problem(row, today))
         entries.append({
             "key": key, "folder": folder, "name": name, "href": href, "ocr_href": href,
+            **({"newer_note": True} if newer else {}),
             "shared_mass_proof": [(shared["label"], shared["url"])] if shared else [],
             "extra": extras, "item_urls": item_urls, "items": items,
             "date_uk": issue.strftime("%d/%m/%Y") if issue else "", "times": times,

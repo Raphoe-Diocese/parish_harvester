@@ -1,10 +1,23 @@
 from datetime import date
 import hashlib
 import json
+from pathlib import Path
 
 from scripts import enrich_site as es, listing_completeness as audit
 
 NOW = date(2026, 12, 18)
+
+
+def _archive(tmp_path, record, body=None):
+    """Put the archived bulletin a reviewed entry is pinned to where the build looks for it."""
+    path = tmp_path / es.archive_path(record["folder"], record["key"], record["bulletin_date"], 2026).lstrip("/")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if body is None:
+        path.write_bytes((Path(__file__).parents[1] / "docs" / path.relative_to(tmp_path)).read_bytes())
+    else:
+        path.write_bytes(body)
+    return path
+
 STATUS = {x["key"]: {
     "display_name": x.get("label", x["key"]),
     "diocese": "Dublin Archdiocese" if x["folder"] == "dublin" else "Raphoe Diocese",
@@ -22,10 +35,10 @@ def test_reviewed_late_unharvested_sources_render_in_all_listings(tmp_path, monk
         p.parent.mkdir(parents=True, exist_ok=True)
         p.touch()
         if x.get("mirror_pdf_sha256"):
-            # Supply staged mirror bytes for the same path the real build checks.
+            # Supply archived bytes for the same path the real build checks.
             # The live issue's register digest stays independent of this fixture.
             body = b"%PDF-checked mirror fixture: " + x["key"].encode()
-            p.with_suffix(".pdf").write_bytes(body)
+            _archive(tmp_path, x, body)
             x["mirror_pdf_sha256"] = hashlib.sha256(body).hexdigest()
     monkeypatch.setattr(es, "publisher_schedules", lambda *_: iter(schedules))
     monkeypatch.setattr(audit, "publisher_schedules", lambda *_: iter(schedules))
@@ -51,8 +64,16 @@ def test_newer_digest_blocks_replacing_prior_schedule(tmp_path):
     p.touch()
     old = {"key": k, "date_uk": "06/12/2026", "times": {"day": ["old"], "eve": []}}
     entries = {"Raphoe": [old]}
+    # Was: a different file this week left the older carry-over untouched (the reviewed lines were dropped).
+    # Now the reviewed 13/12 lines are not tied to the live file, so they replace an OLDER issue's carry-over ...
     es._add_publisher_schedules(tmp_path, {k: {**STATUS[k], "last_pdf_sha256": "wrong"}}, entries, {}, {}, set(), NOW, 2026)
-    assert entries["Raphoe"] == [old]
+    assert old not in entries["Raphoe"] and len(entries["Raphoe"]) == 1
+    # ... but a different file for the same issue that prints its own Mass times still wins.
+    same_issue = {"key": k, "date_uk": "13/12/2026", "times": {"day": ["own"], "eve": []}}
+    entries = {"Raphoe": [same_issue]}
+    es._add_publisher_schedules(tmp_path, {k: {**STATUS[k], "last_pdf_sha256": "wrong"}}, entries, {}, {}, set(), NOW, 2026)
+    assert entries["Raphoe"] == [same_issue]
+    entries = {"Raphoe": [old]}
     es._add_publisher_schedules(tmp_path, {k: STATUS[k]}, entries, {}, {}, set(), NOW, 2026)
     assert old not in entries["Raphoe"] and len(entries["Raphoe"]) == 1
     assert any("Glenvar" in t for t in entries["Raphoe"][0]["times"]["eve"])
@@ -142,6 +163,7 @@ def test_dromore_mirrors_restore_distinct_church_times_and_exact_pdf_in_all_outp
         source = tmp_path / "parishes" / "dromore" / f"{key}.html"
         source.parent.mkdir(parents=True, exist_ok=True)
         source.touch()
+        _archive(tmp_path, item)
         status[key] = {"diocese": "Dromore Diocese", "outcome": "ok",
                        "url": "https://publisher.example/weekly",
                        "last_pdf_week": item["bulletin_date"],
@@ -156,6 +178,7 @@ def test_mirror_replaces_only_the_pinned_current_issue_and_preserves_a_separate_
     source = tmp_path / "parishes/dromore/lurganstpauls.html"
     source.parent.mkdir(parents=True)
     source.touch()
+    _archive(tmp_path, mirror)
     status = {"diocese": "Dromore Diocese", "url": "https://lurganparish.com/current-newsletter/?parish=stpauls",
               "last_pdf_week": "2026-12-13", "last_pdf_sha256": mirror["register_pdf_sha256"]}
     entry = {"key": "lurganstpauls", "date_uk": "13/12/2026",
@@ -167,7 +190,10 @@ def test_mirror_replaces_only_the_pinned_current_issue_and_preserves_a_separate_
         es._add_publisher_schedules(tmp_path, {"lurganstpauls": row}, entries, {}, {}, set(), NOW, 2026)
         return entries["Dromore"]
     assert apply(dict(status, last_pdf_sha256="changed")) == [entry]
-    assert apply(dict(status, last_pdf_week="2026-12-20")) == [entry]
+    # Was: assert apply(dict(status, last_pdf_week="2026-12-20")) == [entry]. A later week's harvest no longer
+    # un-pins the reviewed lines: this 13/12 carry-over is replaced by the complete reviewed lines as before.
+    later, = apply(dict(status, last_pdf_week="2026-12-20"))
+    assert later["date_uk"] == "13/12/2026" and "St Paul’s: Mass, 9am" in later["times"]["day"]
     newer = dict(entry, date_uk="20/12/2026")
     assert apply(status, newer) == [newer]
     rewritten, = apply(status)
@@ -181,7 +207,11 @@ def test_mirror_replaces_only_the_pinned_current_issue_and_preserves_a_separate_
 def test_registered_mirror_cannot_reference_other_parish_pdf_or_omit_digest(tmp_path):
     mirror = dict(_dromore_mirrors()[0])
     path = tmp_path / "schedules.json"
-    path.write_text(json.dumps([{**mirror, "schedule_url": "https://www.parishpress.ie/parishes/dromore/drumgath.pdf"}]))
+    for url in ("https://www.parishpress.ie/archive/christmas-2026/dromore/drumgath-2026-12-13.pdf",
+                "https://www.parishpress.ie/parishes/dromore/drumgath.pdf"):  # other parish; the live (replaced weekly) mirror
+        path.write_text(json.dumps([{**mirror, "schedule_url": url}]))
+        assert list(es.publisher_schedules(NOW, 2026, config=path)) == []
+    path.write_text(json.dumps([{**mirror, "mirror_pdf_sha256": ""}]))
     assert list(es.publisher_schedules(NOW, 2026, config=path)) == []
     path.write_text(json.dumps([{**mirror, "register_pdf_sha256": ""}]))
     assert list(es.publisher_schedules(NOW, 2026, config=path)) == []
@@ -199,6 +229,7 @@ def test_mirror_rejects_partial_schedule_and_only_removes_exact_reviewed_fragmen
     source = tmp_path / "parishes/dromore/moyraverty.html"
     source.parent.mkdir(parents=True)
     source.touch()
+    _archive(tmp_path, record)
     row = {"diocese": "Dromore Diocese", "last_pdf_week": "2026-12-13",
            "last_pdf_sha256": record["register_pdf_sha256"]}
     entries = {"Dromore": [entry]}

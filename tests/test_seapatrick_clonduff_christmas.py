@@ -2,6 +2,7 @@
 from datetime import date
 import html
 import re
+from pathlib import Path
 
 from scripts import enrich_site as es
 
@@ -17,6 +18,9 @@ def test_dromore_schedule_reader_draft_copy_and_source(tmp_path):
     records = {}
     for key, row in reviewed.items():
         (p / f"{key}.html").touch()
+        archived = tmp_path / es.archive_path("dromore", key, row["bulletin_date"], 2026).lstrip("/")
+        archived.parent.mkdir(parents=True, exist_ok=True)
+        archived.write_bytes((Path(__file__).parents[1] / "docs" / archived.relative_to(tmp_path)).read_bytes())
         records[key] = {"diocese": "Dromore Diocese", "display_name": row["label"],
                         "outcome": "ok", "last_pdf_week": row["bulletin_date"],
                         "last_pdf_sha256": row["register_pdf_sha256"]}
@@ -35,7 +39,11 @@ def test_dromore_schedule_reader_draft_copy_and_source(tmp_path):
     assert len(reviewed["clonduff"]["services"]) == 4
     assert not reviewed["clonduff"].get("confessions")
     for key in KEYS:
+        # Was "assert not entries": a changed current PDF dropped the lines. They now stay, read from
+        # the archived issue and labelled with its date (see tests/test_keep_christmas_lines_archive.py).
         for changed in ({"last_pdf_week": "2026-12-20"}, {"last_pdf_sha256": "0"*64}):
             entries = {}
             es._add_publisher_schedules(tmp_path, {key: {**records[key], **changed}}, entries, {}, {}, set(), TODAY, 2026)
-            assert not entries.get("Dromore")
+            (kept,) = entries["Dromore"]
+            assert kept["key"] == key and kept["date_uk"] == "13/12/2026"
+
