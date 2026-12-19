@@ -1,10 +1,10 @@
-# Run tests — run 50475553340
+# Run tests — run 50476963549
 
-- Title: Add dated Christmas-week confessions from picture-only bulletins (7 parishes)
-- Event: pull_request · branch claude/christmas-confessions · commit c933d025
-- Started: 2026-12-19T10:20:00Z · updated: 2026-12-19T10:24:19Z
+- Title: Add reviewed dated Christmas-week confessions from picture-only bulle…
+- Event: push · branch main · commit a491c108
+- Started: 2026-12-19T10:35:24Z · updated: 2026-12-19T10:39:18Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50475553340
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50476963549
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50475553340) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50476963549) for details.
