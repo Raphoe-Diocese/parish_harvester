@@ -56,6 +56,7 @@ from .cloud_folders import (
     newest_drive_pdf_on_or_before,
     newest_yy_mm_dd_label,
     parse_drive_embedded_entries,
+    parse_dotted_download_name,
     parse_yy_mm_dd,
     rewrite_cloud_folder_click_step,
     rewrite_year_folder_click_step,
@@ -1110,7 +1111,7 @@ def _download_source_url(download, page: Page) -> str:
         suggested = download.suggested_filename or ""
     except Exception:
         suggested = ""
-    named = parse_yy_mm_dd(suggested)
+    named = parse_dotted_download_name(suggested)
     if named is not None:
         chosen = url_with_stated_issue_date(chosen, named)
         _remember_page_issue_date(page, named)

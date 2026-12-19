@@ -35,6 +35,33 @@ def parse_yy_mm_dd(text: str) -> date | None:
         return None
 
 
+_DOTTED_NAME_RE = re.compile(r"(?<!\d)(\d{2})\.(\d{2})\.(\d{2})(?!\d)")
+
+
+def parse_dotted_download_name(text: str, today: date | None = None) -> date | None:
+    """Read ``13.12.26`` from a browser download name (not a Drive row).
+
+    The same six digits are DD.MM.YY (13 Dec 2026) or YY.MM.DD (2013-12-26).
+    Keep the readings that are real dates and take the one nearest today, as
+    ``utils.extract_date_from_string`` does. Tullylish "weekly bulletin
+    13.12.26.pdf" was stamped 2013-12-26 and rejected as stale (13/12/2026).
+    """
+    match = _DOTTED_NAME_RE.search(text or "")
+    if not match:
+        return None
+    g1, g2, g3 = (int(match.group(i)) for i in (1, 2, 3))
+    candidates: list[date] = []
+    for year, month, day in ((2000 + g1, g2, g3), (2000 + g3, g2, g1)):
+        try:
+            candidates.append(date(year, month, day))
+        except ValueError:
+            pass
+    if not candidates:
+        return None
+    anchor = today or date.today()
+    return min(candidates, key=lambda d: abs((d - anchor).days))
+
+
 def format_cloud_folder_label(target: date, fmt: str = CLOUD_DATE_FORMAT_YY_MM_DD, *, with_pdf: bool = True) -> str:
     """Build the visible row label for *target* (e.g. ``27.06.14.pdf`` for 2027-06-14)."""
     if fmt != CLOUD_DATE_FORMAT_YY_MM_DD:

@@ -443,6 +443,10 @@ def drop_times_after_months(text: str) -> str:
 
 def extract_date_from_string(text: str) -> date | None:
     """Try to parse a date from a filename/URL fragment. Returns None on failure."""
+    # "weekly%20bulletin%2013.12.26" is "weekly bulletin 13.12.26". Left
+    # encoded, the "20" of "%20" joined the day and read as the year 2013.
+    if text and "%" in text:
+        text = unquote(text)
     text = drop_times_after_months(join_split_years(text))
     irish = _irish_october_date(text)
     if irish:
