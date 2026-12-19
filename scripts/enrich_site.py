@@ -2041,16 +2041,23 @@ def kept_times_entry(cur: dict, today: date, year: int) -> dict | None:
     return out
 
 
-_NOT_A_MASS_LINE = re.compile(r"carols?|liturgy|concert|bouquet|penitential|nativity|\bservices?\b|crib|pageant", re.I)
-_MASS_WORD = re.compile(r"\b(?:mass|masses|vigil|eucharist)\b", re.I)
+_OWN_NOT_MASS = re.compile(r"carols?|liturgy|concert|bouquet|penitential|nativity|\bservices?\b|crib|pageant", re.I)
+_OWN_MASS_WORD = re.compile(r"\b(?:mass|masses|vigil|eucharist)\b", re.I)
+_OWN_NEGATED = re.compile(r"\bno\s+(?:\w+\s+)?(?:mass|masses|vigil)|there will be no|cancel+ed|"
+                          r"\bnot\s+(?:be\s+)?(?:a\s+)?(?:mass|vigil)|without\s+mass", re.I)
 
 
 def _is_own_mass_line(line: str) -> bool:
     """Only for deciding whether a newer bulletin replaces reviewed lines (display is unchanged).
 
-    The line itself must say Mass (or Vigil / Eucharist), and must not be a carol, children's liturgy,
-    service, concert, bouquet, penitential or nativity line. A bare "7pm" is not a Mass time."""
-    return bool(_MASS_WORD.search(line)) and not _NOT_A_MASS_LINE.search(line)
+    The line itself must say Mass (or Vigil / Eucharist) and must not be negated ("No Mass on Christmas Eve").
+    The part that names the Mass must not be a carol, children's liturgy, service, concert, bouquet, penitential
+    or nativity item; a carol add-on after a dash or bracket ("Mass 4pm - carol singing from 3.30") is fine.
+    A bare "7pm" is not a Mass time."""
+    if _OWN_NEGATED.search(line):
+        return False
+    segments = re.split(r"\s[-\u2013\u2014]\s|[;(]", line)
+    return any(_OWN_MASS_WORD.search(seg) and not _OWN_NOT_MASS.search(seg) for seg in segments)
 
 
 def _own_mass_days(entry: dict) -> set[str]:
@@ -2083,12 +2090,18 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
             issue = date.fromisoformat(kept["newsletter_date"])
             diocese = _diocese_short(row.get("diocese") or folder.replace("_", " ").title())
             existing = [(d, e) for d, entries in by_diocese.items() for e in entries if e["key"] == key]
-            if any((_entry_issue_date(e) or date.min) >= issue and any(e["times"].values()) for _, e in existing):
-                continue  # a newsletter as new as the kept one has its own Mass times: those replace them
+            # Per day: a newsletter as new as the kept one replaces the kept lines of a day only when it has its
+            # own real Mass line for that SAME day; the other day's kept lines stay.
+            newer_days = {day for _, e in existing if (_entry_issue_date(e) or date.min) >= issue
+                          for day in _own_mass_days(e)}
+            if newer_days == {"eve", "day"}:
+                continue
             parts = curated_entry_parts(
                 kept, lambda line, day="", **kw: f"/parishes/{folder}/{key}.html", folder, key,
                 issue_available=lambda iss, f=folder, k=key: (site / "parishes" / f / f"{k}-issue-{iss}.pdf").is_file(),
                 archive_url=drive_archive_url(folder, key))
+            for day in newer_days:
+                parts["times"][day], parts["time_urls"][day], parts["time_sources"][day] = [], [], []
             if not (any(parts["times"].values()) or parts["items"]):
                 continue
             for d, e in existing:  # an even earlier issue gives way; newer notices-only entries stay beside the kept times

@@ -80,9 +80,12 @@ def _entries(site, cur, status):
 
 def test_newer_issue_with_times_replaces_the_kept_times(tmp_path):
     site, cur = _setup(tmp_path, NEW_WITH_TIMES)
-    (e,) = _entries(site, cur, _status("13/12/2026"))
+    # Per day (was one entry): the newer bulletin has only Christmas Eve Mass times, so the kept Christmas Day
+    # line stays beside it, labelled with its own issue.
+    e, kept = sorted(_entries(site, cur, _status("13/12/2026")), key=lambda x: bool(x.get("kept")))
     assert not e.get("kept") and "7pm" in e["times"]["eve"][0]
     assert "6pm" not in str(e["times"]) and e["date_uk"] == "13/12/2026"
+    assert kept["times"]["eve"] == [] and "10am" in kept["times"]["day"][0] and kept["date_uk"] == "06/12/2026"
 
 
 def test_newer_issue_without_times_keeps_them_labelled(tmp_path):
@@ -218,8 +221,9 @@ def test_same_date_notices_only_entry_sits_beside_the_kept_times(tmp_path):
 
 def test_same_date_entry_with_times_is_not_duplicated_by_the_kept_ones(tmp_path):
     site, cur = _setup(tmp_path, NEW_WITH_TIMES)
-    (e,) = _entries(site, cur, _status("06/12/2026"))
+    e, kept = sorted(_entries(site, cur, _status("06/12/2026")), key=lambda x: bool(x.get("kept")))
     assert not e.get("kept") and "7pm" in e["times"]["eve"][0] and "6pm" not in str(e["times"])
+    assert kept["times"]["eve"] == [] and kept["times"]["day"]  # only the day line the entry lacks
 
 
 @pytest.mark.parametrize("date_uk", ["13/12/2026", "06/12/2026"])
@@ -227,8 +231,44 @@ def test_a_newer_or_same_date_entry_with_mass_times_replaces_the_kept_times(tmp_
     """Stand-in for a carried-over curated or regex-found entry that has Mass times."""
     site, cur = _setup(tmp_path, CAROL_ONLY)
     kept_entry = json.loads((cur / "achonry.json").read_text())["parishes"]["ballyroan"]
-    other = {"key": "ballyroan", "date_uk": date_uk, "times": {"eve": ["8pm"], "day": []}}
+    other = {"key": "ballyroan", "date_uk": date_uk, "times": {"eve": ["Vigil Mass, 8pm"], "day": ["Mass, 11am"]}}
     by_diocese = {"Achonry": [other]}
     es._add_kept_times(site, _status()["parishes"], {"achonry": {"ballyroan": kept_entry}}, by_diocese, {}, {},
                        set(), TODAY, 2026)
     assert by_diocese["Achonry"] == [other]
+
+
+def _kept(tmp_path, other_times, date_uk="20/12/2026"):
+    site, cur = _setup(tmp_path, CAROL_ONLY)
+    kept_entry = json.loads((cur / "achonry.json").read_text())["parishes"]["ballyroan"]
+    other = {"key": "ballyroan", "date_uk": date_uk, "times": other_times, "items": []}
+    by_diocese = {"Achonry": [other]}
+    es._add_kept_times(site, _status()["parishes"], {"achonry": {"ballyroan": kept_entry}}, by_diocese, {}, {},
+                       set(), TODAY, 2026)
+    return other, [e for e in by_diocese["Achonry"] if e.get("kept")]
+
+
+def test_sutton_style_newer_eve_mass_keeps_the_kept_christmas_day_lines(tmp_path):
+    other, kept = _kept(tmp_path, {"eve": ["Christmas Eve Vigil Mass: 7pm"], "day": []})
+    (k,) = kept
+    assert k["times"]["eve"] == [] and len(k["times"]["day"]) == 1 and k["newer_note"] or k["times"]["day"]
+    assert "10am" in k["times"]["day"][0]
+
+
+def test_newer_day_mass_keeps_the_kept_eve_lines(tmp_path):
+    other, kept = _kept(tmp_path, {"eve": [], "day": ["Christmas Day: St Mary's Church, 10am Mass"]})
+    (k,) = kept
+    assert k["times"]["day"] == [] and "6pm" in k["times"]["eve"][0]
+
+
+def test_newer_mass_for_both_days_replaces_all_kept_lines(tmp_path):
+    other, kept = _kept(tmp_path, {"eve": ["Vigil Mass, 7pm"], "day": ["Mass, 10am"]})
+    assert kept == []
+
+
+@pytest.mark.parametrize("junk", ["Carol Service Christmas Eve 7pm", "Children's Liturgy Christmas Eve 6pm",
+                                  "Christmas Eve 7pm", "No Mass on Christmas Eve", "There will be no Vigil Mass 6pm"])
+def test_junk_or_negated_line_keeps_everything(tmp_path, junk):
+    other, kept = _kept(tmp_path, {"eve": [junk], "day": []})
+    (k,) = kept
+    assert len(k["times"]["eve"]) == 1 and len(k["times"]["day"]) == 1

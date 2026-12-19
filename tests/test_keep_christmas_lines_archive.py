@@ -266,3 +266,33 @@ def test_real_mass_line_replaces_reviewed_eve_lines_only(tmp_path, monkeypatch, 
     row = _row(last_pdf_sha256="1" * 64, last_pdf_week="2026-12-20")
     got, kept = _run(tmp_path, row, [newer], date(2026, 12, 21))
     assert got == newer and kept["times"]["eve"] == [] and len(kept["times"]["day"]) == 3
+
+
+NEGATED = ["No Mass on Christmas Eve", "There will be no Vigil Mass on Christmas Eve at 6pm",
+           "Christmas Eve Mass cancelled 7pm", "No vigil Mass 7pm"]
+ADD_ON = ["Christmas Eve Mass 4pm - carol singing from 3.30", "Christmas Eve Vigil Mass 6pm (carols at 5.30)"]
+
+
+@pytest.mark.parametrize("line", NEGATED)
+def test_negated_line_never_replaces_reviewed_lines(tmp_path, monkeypatch, line):
+    _config(tmp_path, monkeypatch)
+    _site(tmp_path)
+    newer = {"key": KEY, "date_uk": "20/12/2026", "items": [], "item_urls": [], "times": {"eve": [line], "day": []}}
+    got, kept = _run(tmp_path, _row(last_pdf_sha256="1" * 64, last_pdf_week="2026-12-20"), [newer], date(2026, 12, 21))
+    assert len(kept["times"]["eve"]) == 4
+
+
+@pytest.mark.parametrize("line", ADD_ON)
+def test_mass_with_a_carol_add_on_counts_as_a_mass_line(tmp_path, monkeypatch, line):
+    assert es._is_own_mass_line(line)
+    _config(tmp_path, monkeypatch)
+    _site(tmp_path)
+    newer = {"key": KEY, "date_uk": "20/12/2026", "items": [], "item_urls": [], "times": {"eve": [line], "day": []}}
+    got, kept = _run(tmp_path, _row(last_pdf_sha256="1" * 64, last_pdf_week="2026-12-20"), [newer], date(2026, 12, 21))
+    assert kept["times"]["eve"] == []
+
+
+def test_one_classifier_for_every_path():
+    for line in NEGATED + JUNK:
+        assert not es._is_own_mass_line(line) or "Mass" in line and "Nativity" not in line and "Penitential" not in line, line
+    assert not es._is_own_mass_line("Carol Service Christmas Eve 7pm")

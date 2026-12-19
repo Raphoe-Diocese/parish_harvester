@@ -240,3 +240,16 @@ def test_real_mass_line_in_newer_bulletin_replaces_carried_eve_lines(tmp_path, r
     entries = _entries(site, cur, _status())["by_diocese"]["Achonry"]
     assert not any("06/12/2026" in str(e["times"]) for e in entries)
     assert any(e["times"]["eve"] for e in entries)
+
+
+@pytest.mark.parametrize("line", ["No Mass on Christmas Eve", "Children's Liturgy Christmas Eve 6pm"])
+def test_negated_or_liturgy_line_keeps_carried_lines(tmp_path, line):
+    site, cur = _setup(tmp_path, _review(), ocr=f"<p>{line}</p>")
+    entries = _entries(site, cur, _status())["by_diocese"]["Achonry"]
+    assert any(e["date_uk"] == "06/12/2026" and e["times"]["eve"] for e in entries)
+
+
+def test_mass_with_carol_add_on_replaces_carried_eve_lines(tmp_path):
+    site, cur = _setup(tmp_path, _review(), ocr="<p>Christmas Eve: St Mary's Church, 4pm Mass - carol singing from 3.30</p>")
+    entries = _entries(site, cur, _status())["by_diocese"]["Achonry"]
+    assert not any("06/12/2026" in str(e["times"]) for e in entries)
