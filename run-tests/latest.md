@@ -1,10 +1,10 @@
-# Run tests — run 50511993291
+# Run tests — run 50513268459
 
-- Title: Keep reviewed Christmas lines after Sunday harvest (archive the sourc…
-- Event: push · branch main · commit c7879d52
-- Started: 2026-12-19T16:36:24Z · updated: 2026-12-19T16:40:11Z
+- Title: Add reviewed Christmas Masses and dated confessions for 35 more parishes
+- Event: pull_request · branch claude/christmas-batch-pr · commit 06a5eada
+- Started: 2026-12-19T16:49:00Z · updated: 2026-12-19T16:53:22Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50511993291
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50513268459
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50511993291) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50513268459) for details.
