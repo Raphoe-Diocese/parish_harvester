@@ -1,10 +1,10 @@
-# Run tests — run 50474069357
+# Run tests — run 50475553340
 
-- Title: Add Christmas Masses for the Clogherhead area and Haggardstown (pictu…
-- Event: push · branch main · commit 05937b40
-- Started: 2026-12-19T10:04:06Z · updated: 2026-12-19T10:08:18Z
+- Title: Add dated Christmas-week confessions from picture-only bulletins (7 parishes)
+- Event: pull_request · branch claude/christmas-confessions · commit c933d025
+- Started: 2026-12-19T10:20:00Z · updated: 2026-12-19T10:24:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50474069357
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50475553340
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50474069357) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50475553340) for details.
