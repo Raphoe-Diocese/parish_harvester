@@ -128,3 +128,11 @@ def test_existing_spellings_and_non_times_unchanged():
     assert c("noon") == {"12:00"} and c("midnight") == {"00:00"}
     assert c("3.00 pmx") == set() and c("12.30") == set() and c("3.00p.mx") == set()
     assert c("13pm") == set() and c("1.75pm") == set()
+
+
+def test_rows_are_masses_and_point_at_the_right_pdf_page():
+    for key, review in REVIEWS.items():
+        for row in review["services"]:
+            assert row.get("kind", "Mass") == "Mass", (key, row["excerpt"])
+            page = "#page=2" if key == "haggardstownandblackrock" else "#page=1"
+            assert row["url"].endswith(f"{key}.pdf{page}"), (key, row["url"])
