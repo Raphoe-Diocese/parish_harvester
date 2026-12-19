@@ -1,18 +1,16 @@
-# Run tests — run 50416373733
+# Run tests — run 50416532939
 
 - Title: Add Christmas Mass lines read from picture-only bulletin pages (five parishes)
-- Event: pull_request · branch claude/christmas-picture-lines · commit e98ee8da
-- Started: 2026-12-19T00:13:17Z · updated: 2026-12-19T00:14:38Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50416373733
+- Event: pull_request · branch claude/christmas-picture-lines · commit d91ca03c
+- Started: 2026-12-19T00:14:34Z · updated: 2026-12-19T00:19:19Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50416532939
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50416373733) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50416532939) for details.
