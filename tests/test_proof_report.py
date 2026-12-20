@@ -399,10 +399,12 @@ def test_B1_label_in_window_but_heading_says_last_week_is_unproven(tmp_path):
     assert any("label_and_printed_date_disagree" in f for f in ev["problem_flags"])
 
 
-def test_B1_label_outside_window_but_heading_current_is_unproven(tmp_path):
+def test_B1_label_outside_window_but_heading_current_is_present_with_typo_flag(tmp_path):
     ev = one_pdf_site(tmp_path, "Bulletin 13/12/2026", "Bulletin-13-12-2026.pdf", make_pdf(2, "Parish Bulletin 20th December 2026"))
-    assert ev["verdict"] == "UNPROVEN"
-    assert ev["candidates"][0]["rejected_reason"] == "label_and_printed_date_disagree"
+    assert ev["verdict"] == "PRESENT"
+    assert ev["found"]["date_typo_on_label"] is True and ev["found"]["date"] == "2026-12-20" and ev["found"]["label_date"] == "2026-12-13"
+    why = pr.render_why(ev)
+    assert "date_typo_on_label" in why and "13/12/2026" in why and "20/12/2026" in why
 
 
 def test_B2_label_only_on_a_file_with_readable_text_is_not_present(tmp_path):
@@ -632,6 +634,8 @@ def test_R2_redirect_into_another_church_on_a_shared_host_blocks(tmp_path):
     assert pr.redirect_allowed("https://own.example/x", "https://drive.google.com/file/d/123/view") is True
     assert pr.redirect_allowed("https://own.example/x", "https://dl.dropboxusercontent.com/s/abc") is True
     assert pr.redirect_allowed("https://own.example/x", "https://elsewhere.example/x") is False
+    # only the WHOLE path (or the church id) may match, not just the last segment
+    assert pr.redirect_allowed("https://own.example/a/x/abc", "https://mcn.live/b/y/abc") is False
 
 
 def test_R3_archive_site_with_old_files_can_still_be_absent(tmp_path):
@@ -645,11 +649,7 @@ def test_R3_archive_site_with_old_files_can_still_be_absent(tmp_path):
     pages[site] = rich_home(links)
     ev, _ = run_one(tmp_path, "archive", {"site": site}, FakeWeb(pages))
     assert ev["verdict"] == "ABSENT", (ev.get("failing_steps"), ev.get("problem_flags"))
-    stale = [n for n in ev["not_downloaded"] if n.get("clearly_stale_by_label")]
-    assert [n["date"] for n in stale] == ["2026-11-22"]
-    assert len([c for c in ev["candidates"] if c["rejected_reason"] == "dated_outside_window"]) == 3
-    why = pr.render_why(ev)
-    assert "22/11/2026" in why and "clearly not this week" in why
+    assert len([c for c in ev["candidates"] if c["rejected_reason"] == "dated_outside_window"]) == 4   # all four headings were read
 
 
 def test_R4_cancelled_run_still_writes_summary_lists_not_run_and_reraises(tmp_path):
@@ -736,3 +736,84 @@ def test_R7_same_file_as_last_week_with_old_heading_is_simply_not_current(tmp_pa
     cand = ev["candidates"][0]
     assert cand["same_file_as_last_week"] and not cand["blocking"] and not cand["proved"]
     assert ev["verdict"] == "ABSENT"
+
+
+# ---------------------------------------------------------------------------
+# Final review round
+# ---------------------------------------------------------------------------
+
+def test_FA_workflow_out_folders_pass_our_own_guard_and_merge_upload_always_runs():
+    import re
+    import yaml
+    repo = Path(__file__).resolve().parent.parent
+    doc = yaml.safe_load((repo / ".github" / "workflows" / "proof-report.yml").read_text())
+    outs, uploads = set(), []
+    for job in doc["jobs"].values():
+        for step in job["steps"]:
+            outs.update(re.findall(r"--out\s+(\S+)", step.get("run", "")))
+            if "upload-artifact" in str(step.get("uses", "")):
+                uploads.append((job, step))
+    assert {"proof-out", "proof-out-keys", "proof-out-merged"} <= outs
+    for o in outs:
+        assert pr.out_problem((repo / o).resolve(), repo.resolve()) is None, o
+    merge_upload = next(step for job, step in uploads if step["with"]["name"] == "proof-report")
+    assert merge_upload["if"] == "always()" and merge_upload["with"]["path"] in outs
+    for job, step in uploads:                       # everything uploaded is a folder the tool writes (or the key list)
+        assert step["with"]["path"] in outs | {"expect"}
+    # the word 'merged' alone (the old broken value) would be refused
+    assert pr.out_problem((repo / "merged").resolve(), repo.resolve())
+
+
+def typo_site(tmp_path, label, href, key="t", heading="Parish Bulletin 20th December 2026", scan=False):
+    site = f"https://{key}.example/"
+    blob = make_pdf(2, heading, scan=scan)
+    web = FakeWeb({site: rich_home(f'<a href="{href}">{label}</a>'), site + href.lstrip("/"): pdf(blob)})
+    return run_one(tmp_path, key, {"site": site}, web)[0]
+
+
+def test_FB_wrong_year_typo_and_after_window_labels_with_a_current_heading_are_never_absent(tmp_path):
+    cases = [("Bulletin 20/12/2025", "/f/bulletin-a.pdf"), ("Bulletin 20 December 2024", "/f/bulletin-b.pdf"),
+             ("Bulletin 27 December", "/f/Bulletin-27-12-2026.pdf")]
+    for n, (label, href) in enumerate(cases):
+        ev = typo_site(tmp_path / str(n), label, href, key=f"t{n}")
+        assert ev["verdict"] == "PRESENT", (label, ev["explanation"])
+        assert ev["found"]["date_typo_on_label"] is True and ev["found"]["date"] == "2026-12-20"
+        assert ev["found"]["label_date"] is not None and ev["found"]["label_date"] != "2026-12-20"
+
+
+def test_FB_unreadable_heading_behind_a_typo_prone_label_is_unproven(tmp_path):
+    ev = typo_site(tmp_path, "Bulletin 20/12/2025", "/f/scan.pdf", scan=True)
+    assert ev["verdict"] == "UNPROVEN"
+    assert "could_not_confirm_label_date" in " ".join(ev["problem_flags"])
+
+
+def test_FB_archive_with_seven_old_correctly_dated_labels_still_reaches_absent(tmp_path):
+    site = "https://seven.example/"
+    stamps = [("13", "12", "13th December"), ("06", "12", "6th December"), ("29", "11", "29th November"), ("22", "11", "22nd November"),
+              ("15", "11", "15th November"), ("08", "11", "8th November"), ("01", "11", "1st November")]
+    links, pages = "", {}
+    for d, m, words in stamps:
+        name = f"Bulletin-{d}-{m}-2026.pdf"
+        links += f'<a href="/f/{name}">Bulletin {d}/{m}/2026</a>'
+        pages[site + f"f/{name}"] = pdf(make_pdf(2, f"Parish Bulletin {words} 2026"))
+    pages[site] = rich_home(links)
+    ev, _ = run_one(tmp_path, "seven", {"site": site}, FakeWeb(pages))
+    assert ev["verdict"] == "ABSENT", (ev.get("failing_steps"), ev.get("problem_flags"))
+    assert len(ev["candidates"]) == pr.MAX_OUTSIDE_WINDOW_DOWNLOADS == 5
+    stale = [n for n in ev["not_downloaded"] if n.get("clearly_stale_by_label")]
+    assert sorted(n["date"] for n in stale) == ["2026-11-01", "2026-11-08"]
+    assert "01/11/2026" in pr.render_why(ev)
+
+
+def test_FB_more_suspicious_labels_than_the_cap_is_a_blocking_cap_reached(tmp_path):
+    site = "https://suspect.example/"
+    links, pages = "", {}
+    for day in range(18, 25):
+        name = f"b-{day}.pdf"
+        links += f'<a href="/f/{name}">Bulletin {day}/12/2025</a>'
+        pages[site + f"f/{name}"] = pdf(make_pdf(2, "Parish Bulletin 14th December 2025"))
+    pages[site] = rich_home(links)
+    ev, _ = run_one(tmp_path, "suspect", {"site": site}, FakeWeb(pages))
+    assert ev["verdict"] == "UNPROVEN"
+    cap = next(f for f in ev["failing_steps"] if f["method"] == "cap_reached")
+    assert "2 files with suspicious label dates" in cap["note"]

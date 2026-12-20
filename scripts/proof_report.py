@@ -58,7 +58,7 @@ MAX_BULLETIN_PAGES_FOLLOWED = 12
 MAX_ARTICLES_FOLLOWED = 8
 MAX_DOWNLOADS = 14
 MAX_OUTSIDE_WINDOW_DOWNLOADS = 5
-OUTSIDE_WINDOW_DAYS = 21   # only files dated this close BEFORE the window get the extra heading check
+OUTSIDE_WINDOW_DAYS = 21   # labels this close before the window are 'recent' (a typo risk); older ones are only checked if there is room
 MAX_SUBSITEMAPS = 5
 MAX_PROBES_PER_FAMILY = 40
 MAX_BRAIN_PROBES = 60
@@ -85,9 +85,6 @@ def redirect_allowed(url: str, final: str) -> bool:
         p1 = urlparse(url).path.rstrip("/").lower()
         p2 = urlparse(final).path.rstrip("/").lower()
         if p1 and p1 == p2:
-            return True
-        seg1, seg2 = p1.rsplit("/", 1)[-1], p2.rsplit("/", 1)[-1]
-        if seg1 and seg1 == seg2:
             return True
         try:
             from harvester.utils import mcn_upload_church_id
@@ -1139,6 +1136,21 @@ class Ladder:
             rec["scan"] = self.scan(html_text, rec["final_url"], "M7", rec["step_no"])
 
 
+def label_date_kind(d: date, target: date, window: set) -> str:
+    """Why a label date is outside the window: after_window / wrong_year / recent / old."""
+    if d > max(window):
+        return "after_window"
+    for year in (target.year - 1, target.year, target.year + 1):
+        try:
+            if d.replace(year=year) in window and d.year != year:
+                return "wrong_year"
+        except ValueError:
+            pass
+    if 0 < (min(window) - d).days <= OUTSIDE_WINDOW_DAYS:
+        return "recent"
+    return "old"
+
+
 def _host(url: str) -> str:
     return (urlparse(url).hostname or "").lower().removeprefix("www.")
 
@@ -1349,8 +1361,16 @@ def check_candidate(L: Ladder, c: dict) -> dict:
                      "(date on the label only, content not confirmed)")
     if cdate is not None:
         if printed_in:
-            return block("label_and_printed_date_disagree",
-                         f"the link says {_uk(cdate)} (not this week) but the heading printed inside the file says {_uk(printed)}")
+            # label date outside the window (wrong year, typo, after the window) but the file itself says this week
+            rec.update(proved=True, confirmation="heading_confirmed", date_typo_on_label=True, label_date_original=c["date"],
+                       date=_iso(printed), date_source="printed_heading",
+                       proof=(f"the link says {_uk(cdate)} but the heading printed inside the file says {_uk(printed)}: "
+                              "the date on the link looks like a typo (date_typo_on_label); the file itself is this week's"))
+            return rec
+        if printed is None and c.get("label_kind") in ("after_window", "wrong_year") and (text_less or not is_pdf):
+            return block("could_not_confirm_label_date",
+                         f"the link says {_uk(cdate)} (wrong year or after this week, which can be a typo) and the file has no readable "
+                         "heading, so a typo on the label cannot be ruled out")
         rec["rejected_reason"] = "dated_outside_window"
         return rec
     # undated link
@@ -1404,27 +1424,38 @@ def prove_parish(key: str, ctx: Context, out_dir: Path, fetch: Callable | None =
     # which candidates to download
     window = L.window
     pool = []
-    near = []
+    outside = []
     skipped = []
     for c in L.cands.values():
         d = date.fromisoformat(c["date"]) if c["date"] else None
         if c["kind"] not in ("pdf", "docx", "image"):
             continue
         if d is not None and d not in window:
-            if 0 < (min(window) - d).days <= OUTSIDE_WINDOW_DAYS:
-                near.append(c)
-            else:
-                skipped.append({"url": c["url"], "label": c["label"], "date": c["date"], "clearly_stale_by_label": True,
-                                "reason": f"clearly not this week by its label date {_uk(d)} (recorded, not downloaded)"})
+            c["label_kind"] = label_date_kind(d, ctx.target, window)
+            c["suspect"] = c["label_kind"] in ("after_window", "wrong_year", "recent")
+            outside.append(c)          # kept in page order: pages list the newest first
         elif d is None and c["kind"] != "pdf":
             skipped.append({"url": c["url"], "label": c["label"], "date": None, "reason": "undated non-PDF: could not date it"})
             L.note_step("D_download", c["url"], error="could_not_date", blocking=True,
                         note="an undated Word/image file: it could not be dated, so it could not be ruled out")
         else:
             pool.append(c)
-    near.sort(key=lambda c: abs((date.fromisoformat(c["date"]) - ctx.target).days))
-    L.cap_step("D_download", near, MAX_OUTSIDE_WINDOW_DOWNLOADS, "files dated just outside this week (checked for a current printed heading)")
-    pool.extend(near[:MAX_OUTSIDE_WINDOW_DOWNLOADS])
+    # Every label dated outside the window (wrong year, typo, after the window, older) gets its heading read,
+    # newest-by-page-order first, suspicious labels before plainly old ones; the rest are recorded.
+    ordered = sorted(outside, key=lambda c: not c["suspect"])
+    to_check, rest = ordered[:MAX_OUTSIDE_WINDOW_DOWNLOADS], ordered[MAX_OUTSIDE_WINDOW_DOWNLOADS:]
+    unchecked_suspects = [c for c in rest if c["suspect"]]
+    if unchecked_suspects:
+        L.note_step("cap_reached", error="cap_reached", blocking=True,
+                    note=(f"D_download: {len(unchecked_suspects)} files with suspicious label dates (wrong year / after this week / "
+                          f"just before it) were NOT opened to read their heading (limit {MAX_OUTSIDE_WINDOW_DOWNLOADS})"),
+                    skipped=[c["url"] for c in unchecked_suspects[:20]])
+    for c in rest:
+        d = date.fromisoformat(c["date"])
+        skipped.append({"url": c["url"], "label": c["label"], "date": c["date"], "clearly_stale_by_label": not c["suspect"],
+                        "reason": (f"clearly not this week by its label date {_uk(d)} (recorded, not downloaded)" if not c["suspect"]
+                                   else f"label date {_uk(d)}: heading NOT read (download limit)")})
+    pool.extend(to_check)
     pool.sort(key=lambda c: (c["date"] is not None and date.fromisoformat(c["date"]) not in window, c["date"] is None,
                              abs((date.fromisoformat(c["date"]) - ctx.target).days) if c["date"] else 99, c["kind"] != "pdf"))
     over = pool[MAX_DOWNLOADS:]
@@ -1467,12 +1498,14 @@ def prove_parish(key: str, ctx: Context, out_dir: Path, fetch: Callable | None =
         ev["found"] = {"url": best["url"], "date": best["date"], "date_source": best["date_source"], "sha256": best["sha256"],
                        "bytes": best["bytes"], "pages": best["pages"], "kind": best["kind"], "found_on": best["found_on"],
                        "found_by": best["found_by"], "proof": best.get("proof"), "confirmation": best["confirmation"],
+                       "date_typo_on_label": bool(best.get("date_typo_on_label")), "label_date": best.get("label_date_original"),
                        "earlier_methods_that_found_nothing_first": [{"method": m["method"], "result": m["result"]} for m in earlier]}
         hs = ev["harvest_said"]
         ev["harvest_said_text"] = hs["plain"]
         ev["missed"] = (not hs["published_current"]) if hs["usable"] else None
         ev["confirmation"] = best["confirmation"]
         ev["explanation"] = (f"A current bulletin is on the site: dated {_uk(best['date'])} ({best['proof']})."
+                             + (" FLAG: date_typo_on_label." if best.get("date_typo_on_label") else "")
                              + (" CONFIRMATION: DATE FROM THE LINK ONLY (label_only), content could not be read." if best["confirmation"] == "label_only" else ""))
     elif blocking or L.problem_flags or article_hits:
         if article_hits and not proved:
@@ -1604,6 +1637,8 @@ def render_why(ev: dict) -> str:
                   f"- How the date was confirmed: " + ("DATE FROM THE LINK ONLY (confirmation: label_only) - the file has no readable text, so its content was not confirmed"
                                                     if f.get("confirmation") == "label_only" else "the heading printed inside the file agrees"),
                   f"- Published by the harvest: " + ("unknown (harvest data is for another week)" if ev.get("missed") is None else ('NO - MISSED' if ev.get('missed') else 'yes'))]
+        if f.get("date_typo_on_label"):
+            lines.append(f"- FLAG date_typo_on_label: the link says {_uk(f.get('label_date'))} but the file's own heading says {_uk(f['date'])}")
         for m in f.get("earlier_methods_that_found_nothing_first", []):
             lines.append(f"- Earlier method: {PLAIN.get(m['method'], m['method'])} - {m['result']}")
         lines.append("")
@@ -1721,7 +1756,7 @@ def summary_row(ev: dict) -> dict:
     group = "missed" if missed else ev["verdict"]
     return {"key": ev["key"], "name": ev["display_name"], "verdict": ev["verdict"], "missed": missed,
             "missed_unknown": ev.get("verdict") == "PRESENT" and ev.get("missed") is None, "group": group,
-            "confirmation": ev.get("confirmation"),
+            "confirmation": ev.get("confirmation"), "date_typo_on_label": bool((ev.get("found") or {}).get("date_typo_on_label")),
             "regular_now_missing": bool(hist.get("regular_now_missing")), "weeks_arrived": hist.get("weeks_arrived", []),
             "newest_date_seen": f.get("date") if ev["verdict"] == "PRESENT" else ev.get("newest_date_seen"),
             "link": f.get("url") or ev.get("newest_date_url") or (ev.get("article_page_only") or {}).get("url"),
@@ -1765,6 +1800,8 @@ def render_summary(summary: dict) -> str:
         text = "BULLETIN FOUND"
         if r.get("confirmation") == "label_only":
             text += " (confirmation: label_only - date from the link only, content not confirmed)"
+        if r.get("date_typo_on_label"):
+            text += " (date_typo_on_label: the link's date is wrong, the file's own heading is this week)"
         if r["missed"]:
             text = "FOUND - MISSED" + (" (confirmation: label_only)" if r.get("confirmation") == "label_only" else "")
         if r.get("missed_unknown"):
