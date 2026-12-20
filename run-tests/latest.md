@@ -1,16 +1,18 @@
-# Run tests — run 50530971207
+# Run tests — run 50674978627
 
-- Title: DRAFT: count email opens in GoatCounter and show them in the weekly report
-- Event: pull_request · branch claude/email-open-counter · commit 112cd4bd
-- Started: 2026-12-19T19:39:19Z · updated: 2026-12-19T19:44:23Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50530971207
+- Title: DRAFT: Tullamore Christmas Masses and 24 Dec confessions (picture page, 20/12/2026)
+- Event: pull_request · branch claude/christmas-tullamore-2012 · commit c5710034
+- Started: 2026-12-20T20:19:00Z · updated: 2026-12-20T20:22:03Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50674978627
 
 ## Jobs
 
-- test: success
+- test: failure
+    - step 'Run tests': failure
 
-## Warnings and errors (0)
+## Warnings and errors (1)
 
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50530971207) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50674978627) for details.
