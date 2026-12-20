@@ -577,3 +577,162 @@ def test_D_merge_shards(tmp_path):
     merged = pr.merge_shards([tmp_path / "shard1", tmp_path / "shard2"], ctx, tmp_path / "merged")
     assert merged["counts"]["parishes"] == 2
     assert (tmp_path / "merged" / "a" / "why.md").exists() and (tmp_path / "merged" / "summary.md").exists()
+
+
+# ---------------------------------------------------------------------------
+# Second review round
+# ---------------------------------------------------------------------------
+
+def rich_home(extra=""):
+    links = "".join(f'<a href="/section-{i}/">Section {i}</a>' for i in range(6))
+    return page(links + extra)
+
+
+def test_R1_soft_404_must_look_like_the_real_page(tmp_path):
+    site = "https://soft.example/"
+    long_wall = ("<html><head><title>Cookies</title></head><body>" + "<p>You must accept cookies to continue to this website. " * 150
+                 + "</body></html>")
+    restricted = ("<html><head><title>Notice</title></head><body><p>Access to this resource is restricted for your region.</p>"
+                  + FILLER * 3 + "</body></html>")
+    checking = ("<html><head><title>Site</title></head><body><p>Checking your browser before accessing the site.</p>"
+                + "<p>" + "Please wait while we verify your connection. " * 900 + "</p></body></html>")
+    assert len(checking) > 38000
+    for n, wall in enumerate((long_wall, restricted, checking)):
+        web = FakeWeb({site: rich_home(), sd_media(site, "newsletter"): (200, HTML, wall.encode()),
+                       sd_media(site, "bulletin"): (200, HTML, wall.encode())})
+        ev, _ = run_one(tmp_path / str(n), "soft", {"site": site}, web)
+        assert ev["verdict"] == "UNPROVEN", n
+        assert any(f["method"] == "M5_wordpress_media" and f["error"] in ("challenge", "unreadable") for f in ev["failing_steps"]), n
+
+
+def test_R1_a_real_homepage_served_for_unknown_paths_is_a_believable_soft_404(tmp_path):
+    site = "https://softok.example/"
+    home = rich_home()
+    pages = {site: home}
+    for u in (sd_media(site, "newsletter"), sd_media(site, "bulletin"), site + "sitemap.xml", site + "wp-sitemap.xml", site + "feed/"):
+        pages[u] = home
+    ev, _ = run_one(tmp_path, "softok", {"site": site}, FakeWeb(pages))
+    assert ev["verdict"] == "ABSENT", ev.get("failing_steps")
+
+
+def test_R1_a_normal_busy_page_mentioning_a_phrase_is_not_a_block_page():
+    html = ("<html><head><title>Parish</title></head><body>" + FILLER * 4
+            + "<p>Access denied to the old car park.</p>" + "".join(f'<a href="/p{i}/">Page {i}</a>' for i in range(40))
+            + "</body></html>").encode()
+    assert pr.classify_html(html, page=True) is None
+
+
+def test_R2_redirect_into_another_church_on_a_shared_host_blocks(tmp_path):
+    site = "https://own.example/church/abc"
+    web = FakeWeb({site: (200, HTML, page("")[2], "https://mcn.live/church/other-parish")})
+    ev, _ = run_one(tmp_path, "own", {"site": site}, web)
+    assert ev["verdict"] == "UNPROVEN" and "redirect_other_host" in failing_errors(ev)
+    assert pr.redirect_allowed("https://own.example/church/abc", "https://mcn.live/church/abc") is True
+    assert pr.redirect_allowed("https://own.example/church/abc", "https://mcn.live/church/other-parish") is False
+    assert pr.redirect_allowed("https://own.example/x", "https://drive.google.com/file/d/123/view") is True
+    assert pr.redirect_allowed("https://own.example/x", "https://dl.dropboxusercontent.com/s/abc") is True
+    assert pr.redirect_allowed("https://own.example/x", "https://elsewhere.example/x") is False
+
+
+def test_R3_archive_site_with_old_files_can_still_be_absent(tmp_path):
+    site = "https://archive.example/"
+    stamps = [("13", "12", "13th December"), ("06", "12", "6th December"), ("29", "11", "29th November"), ("22", "11", "22nd November")]
+    links, pages = "", {}
+    for d, m, words in stamps:
+        name = f"Bulletin-{d}-{m}-2026.pdf"
+        links += f'<a href="/f/{name}">Bulletin {d}/{m}/2026</a>'
+        pages[site + f"f/{name}"] = pdf(make_pdf(2, f"Parish Bulletin {words} 2026"))
+    pages[site] = rich_home(links)
+    ev, _ = run_one(tmp_path, "archive", {"site": site}, FakeWeb(pages))
+    assert ev["verdict"] == "ABSENT", (ev.get("failing_steps"), ev.get("problem_flags"))
+    stale = [n for n in ev["not_downloaded"] if n.get("clearly_stale_by_label")]
+    assert [n["date"] for n in stale] == ["2026-11-22"]
+    assert len([c for c in ev["candidates"] if c["rejected_reason"] == "dated_outside_window"]) == 3
+    why = pr.render_why(ev)
+    assert "22/11/2026" in why and "clearly not this week" in why
+
+
+def test_R4_cancelled_run_still_writes_summary_lists_not_run_and_reraises(tmp_path):
+    import time
+    sites = {f"k{i}": f"https://k{i}.example/" for i in range(6)}
+
+    def slow(url, max_bytes=2_000_000):
+        time.sleep(0.05)
+        return page("")[0], HTML, page("")[2], url
+    repo = make_repo(tmp_path, {k: {"site": u} for k, u in sites.items()})
+    out = tmp_path / "out"
+
+    def stop_after_first(msg):
+        if "summary saved" in msg:
+            raise SystemExit(143)
+    with pytest.raises(SystemExit) as info:
+        pr.run_all(sorted(sites), pr.Context(repo, TARGET), out, slow, render=None, workers=1, min_delay=0,
+                   save_every=1, log=stop_after_first)
+    assert info.value.code == 143                      # not swallowed: a cancelled run must not look like success
+    md = (out / "summary.md").read_text()
+    data = json.loads((out / "summary.json").read_text())
+    assert "NOT RUN" in md and data["counts"]["not_run"] >= 1
+    assert set(data["not_run"]) <= set(sites) and data["counts"]["expected"] == 6
+    assert "expected 6" in md
+
+
+def test_R5_merge_with_a_missing_shard_reports_not_run(tmp_path):
+    sites = {f"m{i}": f"https://m{i}.example/" for i in range(4)}
+    web = FakeWeb({u: page("") for u in sites.values()})
+    repo = make_repo(tmp_path, {k: {"site": u} for k, u in sites.items()})
+    ctx = pr.Context(repo, TARGET)
+    keys = sorted(sites)
+    pr.run_all(keys[:2], ctx, tmp_path / "shard1", web, render=render_from(web), workers=1, min_delay=0)
+    expect = tmp_path / "keys.txt"
+    expect.write_text("\n".join(keys) + "\n")
+    merged = pr.merge_shards([tmp_path / "shard1", tmp_path / "shard2-never-uploaded"], ctx, tmp_path / "merged",
+                             expected=[l for l in expect.read_text().split()])
+    assert merged["counts"]["expected"] == 4 and merged["counts"]["parishes"] == 2 and merged["counts"]["not_run"] == 2
+    assert merged["not_run"] == keys[2:]
+    md = (tmp_path / "merged" / "summary.md").read_text()
+    assert "Parishes expected 4, checked 2, not run 2" in md
+    assert all(k in md for k in keys[2:])
+    # a bare count works too
+    counted = pr.merge_shards([tmp_path / "shard1"], ctx, tmp_path / "merged2", expected_count=4)
+    assert counted["counts"]["not_run"] == 2
+
+
+def test_R6_out_folder_rules_and_worker_default(tmp_path):
+    import inspect
+    repo = tmp_path / "repo"
+    for d in ("Bulletins", "parishes", "docs", "harvester", "scripts"):
+        (repo / d).mkdir(parents=True)
+    ok = [repo / "proof-out", repo / "proof-out-3" / "x", tmp_path / "elsewhere"]
+    bad = [repo, tmp_path, repo / "scripts", repo / "docs" / "x", repo / "parishes", Path("/")]
+    for o in ok:
+        assert pr.out_problem(o.resolve(), repo.resolve()) is None, o
+    for o in bad:
+        assert pr.out_problem(o.resolve(), repo.resolve()), o
+    assert inspect.signature(pr.run_all).parameters["workers"].default == 4
+    wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "proof-report.yml").read_text()
+    import yaml
+    doc = yaml.safe_load(wf)
+    assert list(doc[True]) == ["workflow_dispatch"] and doc["permissions"] == {"contents": "read"}
+    assert doc["jobs"]["proof"]["timeout-minutes"] == 230 and "--workers 4" in wf
+
+
+def test_R7_same_file_as_last_week_blocks_when_it_claims_this_week(tmp_path):
+    blob = make_pdf(2, "Parish Bulletin 20th December 2026")
+    sha = hashlib.sha256(blob).hexdigest()
+    ev = one_pdf_site(tmp_path, "Bulletin 20/12/2026", "Bulletin-20-12-2026.pdf", blob,
+                      {"last_pdf_sha256": sha, "last_pdf_week": "2026-12-13"})
+    assert ev["verdict"] == "UNPROVEN"
+    cand = ev["candidates"][0]
+    assert cand["same_file_as_last_week"] and cand["blocking"] and not cand["proved"]
+    assert "needs a person" in cand["problem"] and "heading says this week" in cand["problem"]
+    assert any("same_file_as_last_week" in f for f in ev["problem_flags"])
+
+
+def test_R7_same_file_as_last_week_with_old_heading_is_simply_not_current(tmp_path):
+    blob = make_pdf(2, "Parish Bulletin 13th December 2026")
+    sha = hashlib.sha256(blob).hexdigest()
+    ev = one_pdf_site(tmp_path, "Bulletin 13/12/2026", "Bulletin-13-12-2026.pdf", blob,
+                      {"last_pdf_sha256": sha, "last_pdf_week": "2026-12-13"})
+    cand = ev["candidates"][0]
+    assert cand["same_file_as_last_week"] and not cand["blocking"] and not cand["proved"]
+    assert ev["verdict"] == "ABSENT"

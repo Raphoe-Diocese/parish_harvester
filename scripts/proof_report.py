@@ -57,16 +57,46 @@ MAX_FILE_BYTES = sd.MAX_FILE_BYTES
 MAX_BULLETIN_PAGES_FOLLOWED = 12
 MAX_ARTICLES_FOLLOWED = 8
 MAX_DOWNLOADS = 14
-MAX_OUTSIDE_WINDOW_DOWNLOADS = 3
-OUTSIDE_WINDOW_DAYS = 35
+MAX_OUTSIDE_WINDOW_DOWNLOADS = 5
+OUTSIDE_WINDOW_DAYS = 21   # only files dated this close BEFORE the window get the extra heading check
 MAX_SUBSITEMAPS = 5
 MAX_PROBES_PER_FAMILY = 40
 MAX_BRAIN_PROBES = 60
+# Bulletin hosts that serve many parishes: a redirect INTO one is allowed only when it keeps the same
+# church path / id (never from a parish's own site to some other church on the same host).
 KNOWN_BULLETIN_HOSTS = {
     "mcn.live", "churchmedia.tv", "churchservices.tv", "churchtv.ie", "parishestogether.ie",
-    "bantryfamilyofparishes.ie", "sma.ie", "dioceseofkerry.ie", "drive.google.com", "docs.google.com",
-    "drive.usercontent.google.com", "d3gxiup807zlof.cloudfront.net",
+    "bantryfamilyofparishes.ie", "sma.ie", "dioceseofkerry.ie", "d3gxiup807zlof.cloudfront.net",
 }
+# File hosts: a redirect to one of these is a file location, not another parish.
+FILE_HOSTS = {
+    "drive.google.com", "docs.google.com", "drive.usercontent.google.com", "dropbox.com",
+    "dl.dropboxusercontent.com", "onedrive.live.com", "1drv.ms",
+}
+
+
+def redirect_allowed(url: str, final: str) -> bool:
+    h1, h2 = _host(url), _host(final)
+    if not final or h1 == h2:
+        return True
+    if h2 in FILE_HOSTS or any(h2.endswith("." + f) for f in FILE_HOSTS):
+        return True
+    if h2 in KNOWN_BULLETIN_HOSTS:
+        p1 = urlparse(url).path.rstrip("/").lower()
+        p2 = urlparse(final).path.rstrip("/").lower()
+        if p1 and p1 == p2:
+            return True
+        seg1, seg2 = p1.rsplit("/", 1)[-1], p2.rsplit("/", 1)[-1]
+        if seg1 and seg1 == seg2:
+            return True
+        try:
+            from harvester.utils import mcn_upload_church_id
+            id1, id2 = mcn_upload_church_id(url), mcn_upload_church_id(final)
+            if id1 and id1 == id2:
+                return True
+        except Exception:
+            pass
+    return False
 MAX_ORIGINS = 3
 DEFAULT_PAGE_LIMIT = 4  # harvester.config.MAX_BULLETIN_PAGES, re-read below when importable
 FIRST_WEEK = date(2026, 11, 22)
@@ -160,7 +190,9 @@ _BLOCK_TEXT_RE = re.compile(
     r"access denied|you have been blocked|checking your browser|verify you are (?:a )?human|"
     r"are you a robot|request blocked|attention required|ddos protection|unusual traffic|"
     r"this site can.t be reached|has been suspended|domain (?:is )?for sale|buy this domain|"
-    r"this domain (?:may be|is) for sale|parked (?:free|domain)", re.I)
+    r"this domain (?:may be|is) for sale|parked (?:free|domain)|"
+    r"access to this resource is restricted|restricted for your region|not available in your (?:region|country)|"
+    r"blocked in your (?:region|country)|your (?:ip|request) has been (?:blocked|denied)", re.I)
 _SHORT_PAGE_BLOCK_RE = re.compile(
     r"just a moment|security check|enable javascript|javascript is (?:required|disabled)|"
     r"enable cookies|cookies (?:are )?required|accept (?:all )?cookies to|you must accept", re.I)
@@ -175,8 +207,16 @@ def visible_text(html_text: str) -> str:
 _TAG_RE_ALL = re.compile(r"<[^>]+>")
 
 
+def _anchor_count(raw: str) -> int:
+    return len(re.findall(r"<a\b", raw, re.I))
+
+
 def classify_html(body: bytes, *, page: bool) -> str | None:
-    """Is this 200 web page a block page, a cookie wall or an empty JavaScript shell?"""
+    """Is this 200 web page a block page, a cookie wall or an empty JavaScript shell?
+
+    A block phrase only counts when the page has few links for its amount of text
+    (a real parish page that merely mentions a phrase has many links), at any size.
+    """
     raw = body[:400_000].decode("utf-8", errors="ignore")
     head = raw[:40000]
     title = _TITLE_RE.search(head)
@@ -185,13 +225,14 @@ def classify_html(body: bytes, *, page: bool) -> str | None:
     if len(body) < 30000 and _CHALLENGE_BODY_RE.search(head):
         return "challenge"
     text = visible_text(raw)
-    if _BLOCK_TEXT_RE.search(text) and len(text) < 3000:
+    anchors = _anchor_count(raw)
+    sparse = anchors <= 3 or anchors / max(1.0, len(text) / 1000.0) < 1.0   # under one link per 1000 characters
+    if _BLOCK_TEXT_RE.search(text) and sparse:
         return "challenge"
     if not page:
         return None
-    if len(text) < 600 and _SHORT_PAGE_BLOCK_RE.search(text):
+    if _SHORT_PAGE_BLOCK_RE.search(text) and sparse:
         return "challenge"
-    anchors = len(re.findall(r"<a\b", raw, re.I))
     if len(text) < 200 and anchors == 0:
         return "js_shell"
     if len(text) < 300 and _ROOT_DIV_RE.search(raw):
@@ -498,8 +539,7 @@ class Ladder:
             if err is None and not allow_truncated and "html" in ctype_l:
                 err = "truncated"
                 rec["note"] = f"page larger than {max_bytes} bytes; links past the cut-off were not seen"
-        if err is None and page and rec["final_url"] and _host(rec["final_url"]) != _host(url) \
-                and _host(rec["final_url"]) not in KNOWN_BULLETIN_HOSTS and _host(url) not in KNOWN_BULLETIN_HOSTS:
+        if err is None and page and rec["final_url"] and not redirect_allowed(url, rec["final_url"]):
             rec["redirected_to_other_host"] = True
             err = "redirect_other_host"
             rec["note"] = f"the address redirected to a different website ({_host(rec['final_url'])}); not treated as this parish's own page"
@@ -706,6 +746,7 @@ class Ladder:
                 self.scan_step(body, rec["final_url"] or link, "M3", rec["step_no"])
         self.cap_step("M3_bulletin_page", followed, MAX_BULLETIN_PAGES_FOLLOWED, "bulletin-looking pages")
 
+        self.start_anchors = max([_anchor_count(b.decode("utf-8", errors="ignore")) for (_u, b, _r, _n) in primary_ok] or [0])
         # --- M5 / M6 per own origin ---
         origins: list[str] = []
         for u in eligible_starts + [f for f, *_ in primary_ok]:
@@ -728,9 +769,12 @@ class Ladder:
                 except ValueError:
                     items = None
                 if not isinstance(items, list):
-                    if "html" in (rec["content_type"] or "").lower():
-                        rec["note"] = "answered with an ordinary web page, not a media list: this site has no WordPress API (normal)"
+                    if "html" in (rec["content_type"] or "").lower() and self.real_page_like(body):
+                        rec["note"] = "answered with the site's ordinary web page, not a media list: this site has no WordPress API (normal)"
                         rec["applicable"] = False
+                    elif "html" in (rec["content_type"] or "").lower():
+                        rec.update(error="unreadable", blocking=True,
+                                   note="answered 200 with a page that does not look like the site's real page (no title/links, or a block or cookie page): cannot tell whether the API exists")
                     else:
                         rec.update(error="unreadable", blocking=True, note="answered 200 but the answer could not be read as a media list")
                     continue
@@ -785,6 +829,16 @@ class Ladder:
         # --- M7 browser ---
         self.browser(primary_ok, bulletin_pages_ok)
 
+    def real_page_like(self, body: bytes) -> bool:
+        """Does this HTML answer look like the site's own real page (so a 'no API here' soft-404 is believable)?"""
+        raw = body[:400_000].decode("utf-8", errors="ignore")
+        title = _TITLE_RE.search(raw[:60000])
+        if not (title and title.group(1).strip()):
+            return False
+        if classify_html(body, page=True) is not None:
+            return False
+        return _anchor_count(raw) >= max(3, int(0.25 * getattr(self, "start_anchors", 0)))
+
     def cap_step(self, method: str, items: list, limit: int, what: str) -> None:
         """A silent cap is a hole in the proof: say so, and block an 'absent' verdict."""
         if len(items) > limit:
@@ -817,8 +871,12 @@ class Ladder:
         text = body.decode("utf-8", errors="ignore")
         if "html" in (rec["content_type"] or "").lower() and "<loc" not in text.lower() and "<item" not in text.lower() \
                 and "<entry" not in text.lower():
-            rec["note"] = "answered with an ordinary web page, not a sitemap/feed: this site has none (normal)"
-            rec["applicable"] = False
+            if self.real_page_like(body):
+                rec["note"] = "answered with the site's ordinary web page, not a sitemap/feed: this site has none (normal)"
+                rec["applicable"] = False
+            else:
+                rec.update(error="unreadable", blocking=True,
+                           note="answered 200 with a page that does not look like the site's real page: cannot tell whether a sitemap/feed exists")
             return
         if re.search(r"<sitemapindex", text, re.I) and depth == 0:
             subs = [html_lib.unescape(m) for m in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text, re.I)]
@@ -1067,8 +1125,7 @@ class Ladder:
             err = classify_status(st, data, "text/html", page=True) if st else "no_status"
             if err is None and not html_text:
                 err = "empty_body"
-            if err is None and _host(rec["final_url"]) != _host(url) and _host(rec["final_url"]) not in KNOWN_BULLETIN_HOSTS \
-                    and _host(url) not in KNOWN_BULLETIN_HOSTS:
+            if err is None and not redirect_allowed(url, rec["final_url"]):
                 err = "redirect_other_host"
                 rec["note"] = f"the browser ended on a different website ({_host(rec['final_url'])})"
             if err:
@@ -1254,8 +1311,15 @@ def check_candidate(L: Ladder, c: dict) -> dict:
                                          and last_week is not None and last_week < target)
     if rec["same_file_as_last_week"]:
         rec["rejected_reason"] = "same_file_as_last_week"
-        rec["problem"] = (f"identical bytes (sha256 {rec['sha256'][:12]}) to the bulletin the harvest published for "
-                          f"{_uk(last_week)}: this is last week's file, not a new one")
+        base = (f"identical bytes (sha256 {rec['sha256'][:12]}) to the bulletin the harvest published for "
+                f"{_uk(last_week)}")
+        if printed_in or in_window:
+            # the file says "this week" yet is last week's bytes: a person must decide
+            rec.update(blocking=True, problem=(
+                f"same file as last week's but its {'heading' if printed_in else 'link'} says this week "
+                f"({_uk(printed if printed_in else cdate)}) - double-issue or republished, needs a person. {base}"))
+        else:
+            rec["problem"] = f"{base}: this is last week's file, not a new one"
         return rec
 
     def block(reason: str, plain: str) -> dict:
@@ -1347,11 +1411,11 @@ def prove_parish(key: str, ctx: Context, out_dir: Path, fetch: Callable | None =
         if c["kind"] not in ("pdf", "docx", "image"):
             continue
         if d is not None and d not in window:
-            if abs((d - ctx.target).days) <= OUTSIDE_WINDOW_DAYS:
+            if 0 < (min(window) - d).days <= OUTSIDE_WINDOW_DAYS:
                 near.append(c)
             else:
-                skipped.append({"url": c["url"], "label": c["label"], "date": c["date"],
-                                "reason": f"dated {_uk(d)}, more than {OUTSIDE_WINDOW_DAYS} days from this week (not downloaded)"})
+                skipped.append({"url": c["url"], "label": c["label"], "date": c["date"], "clearly_stale_by_label": True,
+                                "reason": f"clearly not this week by its label date {_uk(d)} (recorded, not downloaded)"})
         elif d is None and c["kind"] != "pdf":
             skipped.append({"url": c["url"], "label": c["label"], "date": None, "reason": "undated non-PDF: could not date it"})
             L.note_step("D_download", c["url"], error="could_not_date", blocking=True,
@@ -1359,8 +1423,6 @@ def prove_parish(key: str, ctx: Context, out_dir: Path, fetch: Callable | None =
         else:
             pool.append(c)
     near.sort(key=lambda c: abs((date.fromisoformat(c["date"]) - ctx.target).days))
-    for c in near[MAX_OUTSIDE_WINDOW_DOWNLOADS:]:
-        skipped.append({"url": c["url"], "label": c["label"], "date": c["date"], "reason": "dated outside the window; download limit for such files reached"})
     L.cap_step("D_download", near, MAX_OUTSIDE_WINDOW_DOWNLOADS, "files dated just outside this week (checked for a current printed heading)")
     pool.extend(near[:MAX_OUTSIDE_WINDOW_DOWNLOADS])
     pool.sort(key=lambda c: (c["date"] is not None and date.fromisoformat(c["date"]) not in window, c["date"] is None,
@@ -1569,7 +1631,14 @@ def render_why(ev: dict) -> str:
                      f"printed heading {_uk(c['printed_heading_date'])}; sha256 {c['sha256']}; "
                      + (f"PROVED current (confirmation: {c.get('confirmation')})" if c["proved"] else f"not proved ({c['problem'] or c['rejected_reason']})")
                      + (f"; {c['page_limit']['plain']}" if c.get("page_limit") else ""))
-    for n in ev.get("not_downloaded", [])[:15]:
+    stale = [n for n in ev.get("not_downloaded", []) if n.get("clearly_stale_by_label")]
+    others = [n for n in ev.get("not_downloaded", []) if not n.get("clearly_stale_by_label")]
+    if stale:
+        lines.append(f"Older files the site lists, clearly not this week by their dates ({len(stale)}): "
+                     + ", ".join(f"{_uk(n['date'])}" for n in sorted(stale, key=lambda n: n['date'] or '', reverse=True)[:40]))
+        for n in stale[:40]:
+            lines.append(f"- {_uk(n['date'])}: {n['url']}")
+    for n in others[:15]:
         lines.append(f"- not downloaded: {n['url']} ({n['reason']})")
     lines.append("")
     return "\n".join(lines)
@@ -1598,8 +1667,18 @@ def load_evidence(out_dir: Path, target: date) -> dict[str, dict]:
     return out
 
 
-def finalise(ctx: Context, out_dir: Path, evidence: dict[str, dict], note: str = "") -> dict:
-    """Cross-parish pass (same file under two parishes), then summary files."""
+def finalise(ctx: Context, out_dir: Path, evidence: dict[str, dict], note: str = "",
+             expected: list[str] | None = None, not_run: list[str] | None = None,
+             expected_count: int | None = None) -> dict:
+    """Cross-parish pass (same file under two parishes), then summary files.
+
+    ``expected`` is the full list of parishes this report should cover; any without a result
+    (never run, run stopped, missing shard) are listed as NOT RUN, never silently dropped.
+    """
+    stopped = set(not_run or [])
+    if expected is not None:
+        evidence = {k: v for k, v in evidence.items() if k in set(expected)}
+    evidence = {k: v for k, v in evidence.items() if k not in stopped}
     by_sha: dict[str, set[str]] = {}
     for k, ev in evidence.items():
         for c in ev.get("candidates", []):
@@ -1619,13 +1698,16 @@ def finalise(ctx: Context, out_dir: Path, evidence: dict[str, dict], note: str =
             ev["why_not_taken"] = derive_why_not_taken(ev, ctx)
             write_parish(ev, out_dir)
     rows = [summary_row(ev) for ev in evidence.values()]
-    counts = {"parishes": len(rows)}
+    not_run_keys = sorted(stopped | ((set(expected) - set(evidence)) if expected is not None else set()))
+    checked = len(rows)
+    expected_n = len(expected) if expected is not None else (expected_count if expected_count is not None else checked + len(not_run_keys))
+    counts = {"parishes": checked, "expected": expected_n, "not_run": max(len(not_run_keys), expected_n - checked)}
     counts["missed"] = sum(1 for r in rows if r["missed"])
     counts["regular_now_missing"] = sum(1 for r in rows if r["regular_now_missing"])
     for g in ("PRESENT", "UNPROVEN", "ABSENT"):
         counts[g] = sum(1 for r in rows if r["verdict"] == g)
     notes = list(ctx.notes) + ([note] if note else [])
-    summary = {"target": ctx.target.isoformat(), "counts": counts, "notes": notes, "parishes": rows}
+    summary = {"target": ctx.target.isoformat(), "counts": counts, "notes": notes, "not_run": not_run_keys, "parishes": rows}
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     (Path(out_dir) / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     (Path(out_dir) / "summary.md").write_text(render_summary(summary), encoding="utf-8")
@@ -1655,7 +1737,8 @@ def render_summary(summary: dict) -> str:
     rows, c = summary["parishes"], summary["counts"]
     t = _uk(summary["target"])
     LINES = [f"# Parish Press proof report - week of {t}", "",
-             f"Parishes checked: {c['parishes']}. Bulletin on site but NOT published (missed): {c['missed']}. "
+             f"Parishes expected {c.get('expected', c['parishes'])}, checked {c['parishes']}, not run {c.get('not_run', 0)}. "
+             f"Bulletin on site but NOT published (missed): {c['missed']}. "
              f"Used to arrive, now missing: {c['regular_now_missing']}. "
              f"Could not prove either way: {c['UNPROVEN']}. Proved not on the site: {c['ABSENT']}. "
              f"Bulletin found: {c['PRESENT']}.", ""]
@@ -1688,6 +1771,14 @@ def render_summary(summary: dict) -> str:
             text += " (harvest data is for another week)"
         return text
 
+    nr = summary.get("not_run") or []
+    if nr or c.get("not_run"):
+        LINES.append(f"## NOT RUN ({c.get('not_run', len(nr))})")
+        LINES.append("")
+        LINES.append("These parishes have NO result for this report (the run stopped, a shard is missing, or they were never reached). "
+                     "They are not 'absent' and not 'checked'." + (f" Keys: {', '.join(nr)}" if nr else
+                                                                  " Their keys are unknown (only a count was supplied)."))
+        LINES.append("")
     lab = {"UNPROVEN": "COULD NOT PROVE", "ABSENT": "NOT ON SITE (all checks clean)"}
     label_any = lambda r: found_label(r) if r["verdict"] == "PRESENT" else lab[r["verdict"]]  # noqa: E731
     section("REGULAR-NOW-MISSING: we used to get these", [r for r in rows if r["regular_now_missing"]], label_any)
@@ -1825,7 +1916,7 @@ def interleave_by_host(keys: list[str], ctx: Context) -> list[str]:
 REUSABLE = ("PRESENT", "ABSENT")   # an UNPROVEN result is always retried
 
 
-def run_all(keys: list[str], ctx: Context, out_dir: Path, fetch=None, render="auto", workers: int = 6,
+def run_all(keys: list[str], ctx: Context, out_dir: Path, fetch=None, render="auto", workers: int = 4,
             force: bool = False, log: Callable[[str], None] = print, min_delay: float = 1.0,
             save_every: int = 25, note: str = "") -> dict:
     out_dir = Path(out_dir)
@@ -1853,6 +1944,8 @@ def run_all(keys: list[str], ctx: Context, out_dir: Path, fetch=None, render="au
         try:
             ev = prove_parish(k, ctx, out_dir, base_fetch, render)
         except BaseException as exc:  # noqa: BLE001 - never lose a parish to a crash
+            if STOP.is_set():
+                return None          # the run was stopped: this parish is NOT RUN, not a result
             ev = {"key": k, "display_name": ctx.display_name(k), "target": ctx.target.isoformat(), "verdict": "UNPROVEN", "schema": SCHEMA,
                   "steps": [], "links_examined": 0, "candidates": [], "not_downloaded": [], "methods": [],
                   "explanation": f"The proof tool itself failed for this parish: {type(exc).__name__}: {exc}",
@@ -1860,29 +1953,39 @@ def run_all(keys: list[str], ctx: Context, out_dir: Path, fetch=None, render="au
                   "newest_date_url": None, "failing_steps": [{"step_no": 0, "method": "tool", "url": None, "error": "tool_crash", "note": str(exc)}],
                   "why_not_taken": [], "steps_tried": 0}
             ev["harvest_said_text"] = ev["harvest_said"]["plain"]
+        if STOP.is_set():
+            return None
         write_parish(ev, out_dir)
         return ev
 
-    done = 0
+    completed: set[str] = set()
+    summary = None
     pool = ThreadPoolExecutor(max_workers=max(1, workers))
     try:
         futures = [pool.submit(one, k) for k in todo]
         for fut in as_completed(futures):
             ev = fut.result()
+            if ev is None:
+                continue
             existing[ev["key"]] = ev
-            done += 1
-            if done % save_every == 0:
-                finalise(ctx, out_dir, existing, note)   # a timeout still leaves a summary
-                log(f"  {done}/{len(todo)} done (summary saved)")
+            completed.add(ev["key"])
+            if len(completed) % save_every == 0:
+                finalise(ctx, out_dir, existing, note, expected=keys,
+                         not_run=[k for k in todo if k not in completed])   # a timeout still leaves a summary
+                log(f"  {len(completed)}/{len(todo)} done (summary saved)")
     finally:
+        # Write the summary on every exit path, then let any SystemExit / KeyboardInterrupt carry on:
+        # a cancelled or killed run must never look like a success.
         STOP.set()
         pool.shutdown(wait=False, cancel_futures=True)
         try:
-            return finalise(ctx, out_dir, existing, note)
+            summary = finalise(ctx, out_dir, existing, note, expected=keys,
+                               not_run=[k for k in todo if k not in completed])
         finally:
             STOP.clear()
             if browser is not None:
                 _close_browsers(browser, workers)
+    return summary
 
 
 def _close_browsers(browser: BrowserRenderer, workers: int) -> None:
@@ -1903,22 +2006,46 @@ def _close_browsers(browser: BrowserRenderer, workers: int) -> None:
         pool.shutdown(wait=False)
 
 
-def merge_shards(dirs: list[Path], ctx: Context, out_dir: Path) -> dict:
+def merge_shards(dirs: list[Path], ctx: Context, out_dir: Path, expected: list[str] | None = None,
+                 expected_count: int | None = None) -> dict:
     import shutil
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     for d in dirs:
+        if not Path(d).is_dir():
+            continue     # a shard that never uploaded: its parishes show up as NOT RUN
         for sub in sorted(Path(d).iterdir()):
             if sub.is_dir() and (sub / "evidence.json").exists():
                 dest = out_dir / sub.name
                 if dest.exists():
                     shutil.rmtree(dest)
                 shutil.copytree(sub, dest)
-    return finalise(ctx, out_dir, load_evidence(out_dir, ctx.target), f"merged from {len(dirs)} shard folder(s)")
+    return finalise(ctx, out_dir, load_evidence(out_dir, ctx.target), f"merged from {len(dirs)} shard folder(s)",
+                    expected=expected, expected_count=expected_count)
 
 
 _KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
 PROTECTED_DIRS = ("Bulletins", "parishes", "docs", "harvester")
+
+
+def out_problem(out: Path, repo: Path) -> str | None:
+    """Why --out may not be used, or None. Output may never touch (or contain) repo data."""
+    roots = {repo, REPO}
+    for root in roots:
+        for name in PROTECTED_DIRS:
+            d = root / name
+            if out == d or d in out.parents or out in d.parents:
+                return (f"--out {out} is, is inside, or contains {name}/ (or the repository root). "
+                        "This tool is read-only: choose another folder.")
+    for root in roots:
+        try:
+            rel = out.relative_to(root)
+        except ValueError:
+            continue
+        if not (rel.parts and rel.parts[0].startswith("proof-out")):
+            return (f"--out {out} is inside the repository. This tool is read-only: use a folder named proof-out*, "
+                    "or a path outside the repository (for example under RUNNER_TEMP).")
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1933,10 +2060,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="proof-out")
     ap.add_argument("--repo", default=str(REPO))
     ap.add_argument("--report", default="", help="path to report.json (default Bulletins/report.json)")
-    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--min-delay", type=float, default=1.0, help="seconds between requests to the same host")
     ap.add_argument("--chunk", default="", help="N/M: run only slice N of M (for matrix shards)")
     ap.add_argument("--merge", nargs="+", default=[], help="merge shard output folders into --out and rebuild the summary")
+    ap.add_argument("--expect-file", default="", help="with --merge: file with every parish key the report should cover (one per line)")
+    ap.add_argument("--expect", type=int, default=None, help="with --merge: how many parishes the report should cover")
+    ap.add_argument("--list-keys", action="store_true", help="print the selected parish keys (before sharding) and stop")
     ap.add_argument("--force", action="store_true", help="re-run every parish, even those already proved")
     args = ap.parse_args(argv)
 
@@ -1948,13 +2078,16 @@ def main(argv: list[str] | None = None) -> int:
         ap.error(f"--target {args.target} is a {target.strftime('%A')}, not a Sunday. Harvest weeks are named by their Sunday.")
     repo = Path(args.repo).resolve()
     out = Path(args.out).resolve()
-    for d in {repo / n for n in PROTECTED_DIRS} | {REPO / n for n in PROTECTED_DIRS}:
-        if out == d or d in out.parents:
-            ap.error(f"--out {args.out} is inside {d.name}/ of the repository. This tool is read-only: choose another folder.")
+    problem = out_problem(out, repo)
+    if problem and not args.list_keys:
+        ap.error(problem)
     ctx = Context(repo, target, Path(args.report) if args.report else None)
 
     if args.merge:
-        summary = merge_shards([Path(d) for d in args.merge], ctx, out)
+        expected = None
+        if args.expect_file:
+            expected = [l.strip() for l in Path(args.expect_file).read_text(encoding="utf-8").splitlines() if l.strip()]
+        summary = merge_shards([Path(d) for d in args.merge], ctx, out, expected=expected, expected_count=args.expect)
         print(json.dumps(summary["counts"]))
         return 0
 
@@ -1992,6 +2125,9 @@ def main(argv: list[str] | None = None) -> int:
     keys = sorted(dict.fromkeys(keys))
     if not keys:
         ap.error("no parishes selected (use --keys, positional keys after '--', --keys-file, --from-report or --parish)")
+    if args.list_keys:
+        print("\n".join(keys))
+        return 0
     note = ""
     if args.chunk:
         m = re.fullmatch(r"(\d+)/(\d+)", args.chunk)

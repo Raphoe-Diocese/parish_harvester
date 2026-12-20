@@ -3,7 +3,7 @@ name: Proof report
 # READ-ONLY. For every chosen parish, shows what its website held this week:
 # every method tried, every file found (link, date, sha256), and why a bulletin
 # was or was not taken. Writes nothing to the repo, deploys nothing, calls no
-# paid API. Results are uploaded as artifacts (summary.md first).
+# paid API. Each shard may run at most 230 minutes (4 hours is the hard limit). Results are uploaded as artifacts (summary.md first).
 # Manual start only: there is deliberately no schedule trigger.
 # The work is split into 8 shards that run side by side; a final job merges
 # them into one artifact called "proof-report".
@@ -33,14 +33,18 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     outputs:
       target: ${{ steps.check.outputs.target }}
       keys: ${{ steps.check.outputs.keys }}
+      count: ${{ steps.list.outputs.count }}
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
       - name: Check the inputs
         id: check
         env:
@@ -72,11 +76,33 @@ jobs:
           fi
           echo "target=${TARGET}" >> "$GITHUB_OUTPUT"
           echo "keys=${KEYS}" >> "$GITHUB_OUTPUT"
+      - name: List every parish this report must cover
+        id: list
+        env:
+          TARGET: ${{ steps.check.outputs.target }}
+          KEYS: ${{ steps.check.outputs.keys }}
+        run: |
+          set -euo pipefail
+          pip install -r requirements.txt
+          mkdir -p expect
+          if [ "${KEYS}" = "failed" ]; then
+            python scripts/proof_report.py --target "${TARGET}" --out proof-out-keys --list-keys --from-report failed,stale_rejected,skipped > expect/keys.txt
+          else
+            read -r -a KEYARR <<< "${KEYS}"
+            python scripts/proof_report.py --target "${TARGET}" --out proof-out-keys --list-keys -- "${KEYARR[@]}" > expect/keys.txt
+          fi
+          echo "count=$(wc -l < expect/keys.txt)" >> "$GITHUB_OUTPUT"
+      - name: Keep the expected list for the merge
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-report-keys
+          path: expect
+          retention-days: 14
 
   proof:
     needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 230
     strategy:
       fail-fast: false
       matrix:
@@ -101,7 +127,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
         run: |
           set -euo pipefail
-          ARGS=(--target "${TARGET}" --out proof-out --workers 6 --chunk "${SHARD}/8")
+          ARGS=(--target "${TARGET}" --out proof-out --workers 4 --chunk "${SHARD}/8")
           if [ "${INPUT_FORCE}" = "true" ]; then ARGS+=(--force); fi
           if [ "${KEYS}" = "failed" ]; then
             ARGS+=(--from-report failed,stale_rejected,skipped)
@@ -141,12 +167,20 @@ jobs:
         with:
           pattern: proof-report-shard-*
           path: shards
+      - name: Download the list of parishes that were expected
+        uses: actions/download-artifact@v4
+        with:
+          name: proof-report-keys
+          path: expect
       - name: Merge into one report
         env:
           TARGET: ${{ needs.prepare.outputs.target }}
+          COUNT: ${{ needs.prepare.outputs.count }}
         run: |
           set -euo pipefail
-          python scripts/proof_report.py --target "${TARGET}" --out merged --merge shards/*
+          mkdir -p shards
+          # parishes expected but missing from the shards show up as NOT RUN in the summary
+          python scripts/proof_report.py --target "${TARGET}" --out merged --expect "${COUNT}" --expect-file expect/keys.txt --merge shards/*
           head -c 60000 merged/summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the merged proof
         uses: actions/upload-artifact@v4
