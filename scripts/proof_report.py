@@ -54,10 +54,19 @@ from harvester.bulletin_freshness import (  # noqa: E402
 
 MAX_PAGE_BYTES = 3_000_000
 MAX_FILE_BYTES = sd.MAX_FILE_BYTES
-MAX_BULLETIN_PAGES_FOLLOWED = 6
-MAX_ARTICLES_FOLLOWED = 4
+MAX_BULLETIN_PAGES_FOLLOWED = 12
+MAX_ARTICLES_FOLLOWED = 8
 MAX_DOWNLOADS = 14
+MAX_OUTSIDE_WINDOW_DOWNLOADS = 3
+OUTSIDE_WINDOW_DAYS = 35
+MAX_SUBSITEMAPS = 5
 MAX_PROBES_PER_FAMILY = 40
+MAX_BRAIN_PROBES = 60
+KNOWN_BULLETIN_HOSTS = {
+    "mcn.live", "churchmedia.tv", "churchservices.tv", "churchtv.ie", "parishestogether.ie",
+    "bantryfamilyofparishes.ie", "sma.ie", "dioceseofkerry.ie", "drive.google.com", "docs.google.com",
+    "drive.usercontent.google.com", "d3gxiup807zlof.cloudfront.net",
+}
 MAX_ORIGINS = 3
 DEFAULT_PAGE_LIMIT = 4  # harvester.config.MAX_BULLETIN_PAGES, re-read below when importable
 FIRST_WEEK = date(2026, 11, 22)
@@ -146,7 +155,51 @@ def classify_exception(exc: BaseException) -> str:
     return "other"
 
 
-def classify_status(status: int, body: bytes, ctype: str) -> str | None:
+_STRIP_BLOCKS_RE = re.compile(r"<(script|style|noscript|template)\b.*?</\1\s*>|<!--.*?-->", re.I | re.S)
+_BLOCK_TEXT_RE = re.compile(
+    r"access denied|you have been blocked|checking your browser|verify you are (?:a )?human|"
+    r"are you a robot|request blocked|attention required|ddos protection|unusual traffic|"
+    r"this site can.t be reached|has been suspended|domain (?:is )?for sale|buy this domain|"
+    r"this domain (?:may be|is) for sale|parked (?:free|domain)", re.I)
+_SHORT_PAGE_BLOCK_RE = re.compile(
+    r"just a moment|security check|enable javascript|javascript is (?:required|disabled)|"
+    r"enable cookies|cookies (?:are )?required|accept (?:all )?cookies to|you must accept", re.I)
+_ROOT_DIV_RE = re.compile(r"<div[^>]+id=[\"'](?:root|app|__next|___gatsby|__nuxt)[\"'][^>]*>\s*</div>", re.I)
+
+
+def visible_text(html_text: str) -> str:
+    text = _TAG_RE_ALL.sub(" ", _STRIP_BLOCKS_RE.sub(" ", html_text))
+    return re.sub(r"\s+", " ", html_lib.unescape(text)).strip()
+
+
+_TAG_RE_ALL = re.compile(r"<[^>]+>")
+
+
+def classify_html(body: bytes, *, page: bool) -> str | None:
+    """Is this 200 web page a block page, a cookie wall or an empty JavaScript shell?"""
+    raw = body[:400_000].decode("utf-8", errors="ignore")
+    head = raw[:40000]
+    title = _TITLE_RE.search(head)
+    if title and _CHALLENGE_TITLE_RE.search(title.group(1)):
+        return "challenge"
+    if len(body) < 30000 and _CHALLENGE_BODY_RE.search(head):
+        return "challenge"
+    text = visible_text(raw)
+    if _BLOCK_TEXT_RE.search(text) and len(text) < 3000:
+        return "challenge"
+    if not page:
+        return None
+    if len(text) < 600 and _SHORT_PAGE_BLOCK_RE.search(text):
+        return "challenge"
+    anchors = len(re.findall(r"<a\b", raw, re.I))
+    if len(text) < 200 and anchors == 0:
+        return "js_shell"
+    if len(text) < 300 and _ROOT_DIV_RE.search(raw):
+        return "js_shell"
+    return None
+
+
+def classify_status(status: int, body: bytes, ctype: str, *, page: bool = False) -> str | None:
     if status in (401, 403):
         return "403"
     if status == 429:
@@ -157,12 +210,13 @@ def classify_status(status: int, body: bytes, ctype: str) -> str | None:
         return "5xx"
     if status >= 400:
         return "4xx"
-    if status == 200 and body and ("html" in (ctype or "").lower() or body[:15].lower().startswith(b"<!doctype html")):
-        head = body[:40000].decode("utf-8", errors="ignore")
-        title = _TITLE_RE.search(head)
-        if (title and _CHALLENGE_TITLE_RE.search(title.group(1))) or (
-                len(body) < 30000 and _CHALLENGE_BODY_RE.search(head)):
-            return "challenge"
+    if 300 <= status < 400:
+        return "redirect_unfollowed"
+    if 200 < status < 300:
+        return f"http_{status}"
+    if status == 200 and body and ("html" in (ctype or "").lower() or body[:15].lower().startswith(b"<!doctype html")
+                                   or body[:6].lower() == b"<html>"):
+        return classify_html(body, page=page)
     return None
 
 
@@ -182,8 +236,18 @@ class Context:
         self.repo = Path(repo)
         self.target = target
         parishes = self.repo / "parishes"
-        self.status = (_read_json(parishes / "parish_status.json", {}) or {}).get("parishes", {}) or {}
+        raw_status = _read_json(parishes / "parish_status.json", {}) or {}
+        self.status = raw_status.get("parishes", {}) or {}
         self.report = _read_json(report_path or self.repo / "Bulletins" / "report.json", {}) or {}
+        self.notes: list[str] = []
+        self.status_ok = str(raw_status.get("target_date") or "") == target.isoformat()
+        self.report_ok = str(self.report.get("target_date") or "") == target.isoformat()
+        if not self.status_ok:
+            self.notes.append(f"parish_status.json is for week {_uk(raw_status.get('target_date'))}, not {_uk(target)}: "
+                              "its outcomes/errors were NOT used for 'harvest said' or 'missed'.")
+        if not self.report_ok:
+            self.notes.append(f"Bulletins/report.json is for week {_uk(self.report.get('target_date'))}, not {_uk(target)}: "
+                              "it was ignored for 'harvest said' and 'missed'.")
         self.arrival = _read_json(parishes / "arrival_log.json", {}) or {}
         self.found_path = parishes / "found_websites.json"
         self.memory_path = parishes / "discovery_memory.json"
@@ -193,7 +257,7 @@ class Context:
             self.recipes.setdefault(p.stem, p)
         self.report_rows: dict[str, list[dict]] = {}
         for section in ("downloaded", "html_links", "skipped", "failed", "stale_rejected"):
-            for row in self.report.get(section) or []:
+            for row in (self.report.get(section) or []) if self.report_ok else []:
                 if isinstance(row, dict) and row.get("parish"):
                     self.report_rows.setdefault(str(row["parish"]), []).append({**row, "_section": section})
         self.status_sha: dict[str, list[str]] = {}
@@ -401,7 +465,9 @@ class Ladder:
 
     def get(self, method: str, url: str, max_bytes: int = MAX_PAGE_BYTES, *, na_404: bool = False,
             tolerate_404: bool = False, informational: bool = False, save: bool = True,
-            allow_truncated: bool = False, **extra) -> tuple[dict, bytes | None]:
+            allow_truncated: bool = False, page: bool = False, **extra) -> tuple[dict, bytes | None]:
+        """One fetch, fully recorded. ``tolerate_404`` is accepted but ignored: a 404 on a
+        page we meant to read is always blocking (the page was never read)."""
         rec = self.note_step(method, url, **extra)
         t0 = time.monotonic()
         body: bytes | None = None
@@ -412,7 +478,7 @@ class Ladder:
             body = body or b""
             rec.update(http_status=status, content_type=str(ctype or ""), bytes=len(body),
                        sha256=_sha(body), final_url=final or url, title=_title(body, str(ctype or "")))
-            err = classify_status(status, body, str(ctype or ""))
+            err = classify_status(status, body, str(ctype or ""), page=page)
         except Exception as exc:  # noqa: BLE001
             code = getattr(exc, "code", None)
             if isinstance(code, int):
@@ -424,25 +490,35 @@ class Ladder:
                 err = classify_exception(exc)
                 rec["note"] = f"{type(exc).__name__}: {str(exc)[:160]}"
         rec["seconds"] = round(time.monotonic() - t0, 2)
+        ctype_l = (rec["content_type"] or "").lower()
         if err is None and status == 200 and not body:
             err = "empty_body"
-        if err is None and body is not None and len(body) >= max_bytes and not allow_truncated \
-                and "html" in (rec["content_type"] or "").lower():
-            err = "truncated"
-            rec["note"] = f"page larger than {max_bytes} bytes; links past the cut-off were not seen"
+        if body is not None and len(body) >= max_bytes:
+            rec["truncated"] = True
+            if err is None and not allow_truncated and "html" in ctype_l:
+                err = "truncated"
+                rec["note"] = f"page larger than {max_bytes} bytes; links past the cut-off were not seen"
+        if err is None and page and rec["final_url"] and _host(rec["final_url"]) != _host(url) \
+                and _host(rec["final_url"]) not in KNOWN_BULLETIN_HOSTS and _host(url) not in KNOWN_BULLETIN_HOSTS:
+            rec["redirected_to_other_host"] = True
+            err = "redirect_other_host"
+            rec["note"] = f"the address redirected to a different website ({_host(rec['final_url'])}); not treated as this parish's own page"
         if err == "404" and na_404:
             rec["note"] = "404: this method does not apply to this site (normal, not an error)"
             rec["applicable"] = False
             err = None
-        elif err == "404" and tolerate_404:
-            rec["note"] = "404: page not found (dead link); nothing hidden there"
-            rec["blocking"] = False
-        elif err:
+        elif err == "404":
+            rec["note"] = "404: page not found, so it was never read"
+        if err:
             rec["blocking"] = not informational
         rec["error"] = err
-        if save and body and (err in (None, "404") or err == "truncated"):
+        if err == "js_shell":
+            rec["note"] = "the page is an empty JavaScript shell (almost no text, no links): the real content was not seen"
+        elif err == "challenge":
+            rec["note"] = "the site answered with a block / cookie / checking-your-browser page, not its real content"
+        if save and body and (err in (None, "404", "truncated", "redirect_other_host", "js_shell", "challenge")):
             self.save_page(body)
-        ok = err is None and status is not None and 200 <= status < 300
+        ok = err in (None, "redirect_other_host") and status is not None and 200 <= status < 300
         return rec, (body if ok or (err == "truncated") else None)
 
     def save_page(self, body: bytes) -> str:
@@ -526,6 +602,11 @@ class Ladder:
         text = body.decode("utf-8", errors="ignore")
         self.bodies[page_url] = text
         stats = self.scan(text, page_url, found_by, parent_step)
+        for u, link in self.links.items():   # a dated article page that loaded (however it was reached)
+            if link["kind"] == "article" and _norm_url(u) == _norm_url(page_url):
+                link["article_page_ok"] = True
+                link["article_page_step"] = parent_step
+                link["article_page_sha256"] = self.steps[parent_step - 1].get("sha256")
         rec = self.note_step("M2_link_scan", page_url, note=f"read page from step {parent_step}", **{"scan": stats})
         rec["scan"] = stats
 
@@ -596,10 +677,8 @@ class Ladder:
             if sd.is_social_url(url):
                 self.note_step("M1_start_page", url, role=role, note="social media page: cannot be read by the harvest; not scanned (informational)")
                 continue
-            rec, body = self.get("M1_start_page", url, informational=not eligible, tolerate_404=True, role=role)
-            if rec["final_url"] and _host(rec["final_url"]) != _host(url):
-                rec["redirected_to_other_host"] = True
-            if body is not None:
+            rec, body = self.get("M1_start_page", url, informational=not eligible, page=True, role=role)
+            if body is not None and not rec["error"] or (body is not None and rec["error"] == "redirect_other_host"):
                 if eligible:
                     primary_ok.append((rec["final_url"] or url, body, role, rec["step_no"]))
                 self.scan_step(body, rec["final_url"] or url, "M1", rec["step_no"])
@@ -609,23 +688,23 @@ class Ladder:
         self.problem_flags: list[str] = []
         if not eligible_starts:
             self.problem_flags.append("no_own_website_known")
-        elif not primary_ok:
+        elif not any(not self.steps[n - 1]["error"] for (_u, _b, _r, n) in primary_ok):
             self.problem_flags.append("no_own_website_page_could_be_read")
 
         # --- M3 bulletin pages one click away ---
         followed: list[str] = []
+        # (sd.bulletin_page_links keeps only 6 per page, the harvest's own cap; we read every such link)
         for final_url, body, _role, _no in list(primary_ok):
-            for link in sd.bulletin_page_links(body.decode("utf-8", errors="ignore"), final_url):
+            for link in self.all_bulletin_page_links(body.decode("utf-8", errors="ignore"), final_url):
                 if link not in followed and _norm_url(link) not in {_norm_url(u) for u, _ in starts}:
                     followed.append(link)
         bulletin_pages_ok: list[str] = []
         for link in followed[:MAX_BULLETIN_PAGES_FOLLOWED]:
-            rec, body = self.get("M3_bulletin_page", link, tolerate_404=True)
-            if body is not None:
+            rec, body = self.get("M3_bulletin_page", link, page=True)
+            if body is not None and not rec["error"]:
                 bulletin_pages_ok.append(rec["final_url"] or link)
                 self.scan_step(body, rec["final_url"] or link, "M3", rec["step_no"])
-        if len(followed) > MAX_BULLETIN_PAGES_FOLLOWED:
-            self.note_step("M3_bulletin_page", note=f"{len(followed) - MAX_BULLETIN_PAGES_FOLLOWED} more bulletin-looking pages were not opened (limit {MAX_BULLETIN_PAGES_FOLLOWED}, same as the harvest)")
+        self.cap_step("M3_bulletin_page", followed, MAX_BULLETIN_PAGES_FOLLOWED, "bulletin-looking pages")
 
         # --- M5 / M6 per own origin ---
         origins: list[str] = []
@@ -633,35 +712,36 @@ class Ladder:
             o = _origin(u)
             if o and o not in origins and sd.eligible_start_url(o + "/"):
                 origins.append(o)
+        self.cap_step("M5_wordpress_media", origins, MAX_ORIGINS, "website addresses (origins)")
         origins = origins[:MAX_ORIGINS]
         for o in origins:
             for word in ("newsletter", "bulletin"):
                 url = sd.wordpress_media_url(o + "/", word)
                 rec, body = self.get("M5_wordpress_media", url, 400_000, na_404=True, allow_truncated=True)
-                if body is not None:
-                    try:
-                        items = json.loads(body.decode("utf-8", errors="ignore"))
-                    except ValueError:
-                        items = None
-                    if not isinstance(items, list):
-                        rec["note"] = "answered 200 but not a media list: WordPress API not in use here (normal)"
+                if body is None:
+                    continue
+                if rec.get("truncated"):
+                    rec.update(error="truncated", blocking=True, note="the media list was cut off at the download limit; items past it were not seen")
+                    continue
+                try:
+                    items = json.loads(body.decode("utf-8", errors="ignore"))
+                except ValueError:
+                    items = None
+                if not isinstance(items, list):
+                    if "html" in (rec["content_type"] or "").lower():
+                        rec["note"] = "answered with an ordinary web page, not a media list: this site has no WordPress API (normal)"
                         rec["applicable"] = False
-                        continue
-                    rec["items"] = len(items)
-                    for c in sd.wordpress_candidates(body, target):
-                        link = self.add_link(c.url, c.label, c.kind, url, "M5", rec["step_no"], considered=True)
-                        if c.date and link["date"] is None:
-                            link.update(date=_iso(c.date), date_source="upload_date", in_window=c.date in self.window)
-                        self.add_candidate(c.url, c.label, c.kind, url, "M5", rec["step_no"], link)
-            for path, label in (("/sitemap.xml", "sitemap"), ("/wp-sitemap.xml", "sitemap"), ("/feed/", "feed")):
-                rec, body = self.get("M6_sitemap_feed", o + path, 2_000_000, na_404=True, allow_truncated=True)
-                if body is not None:
-                    text = body.decode("utf-8", errors="ignore")
-                    synthetic = _synthetic_anchors(text)
-                    rec["items"] = len(synthetic)
-                    if not synthetic:
-                        rec["note"] = "answered 200 but no links could be read from it"
-                    self.scan(synthetic, o + path, "M6", rec["step_no"])
+                    else:
+                        rec.update(error="unreadable", blocking=True, note="answered 200 but the answer could not be read as a media list")
+                    continue
+                rec["items"] = len(items)
+                for c in sd.wordpress_candidates(body, target):
+                    link = self.add_link(c.url, c.label, c.kind, url, "M5", rec["step_no"], considered=True)
+                    if c.date and link["date"] is None:
+                        link.update(date=_iso(c.date), date_source="upload_date", in_window=c.date in self.window)
+                    self.add_candidate(c.url, c.label, c.kind, url, "M5", rec["step_no"], link)
+            for path in ("/sitemap.xml", "/wp-sitemap.xml", "/feed/"):
+                self.read_feed(o + path)
 
         # --- M4 dated articles in window ---
         article_urls: list[str] = []
@@ -676,10 +756,11 @@ class Ladder:
                     and _host(rec["url"]) in {_host(o) for o in origins}:
                 article_urls.append(rec["url"])
         visited = {_norm_url(u) for u in self.bodies} | {_norm_url(u) for u, _ in starts}
+        todo_articles = [a for a in article_urls if _norm_url(a) not in visited]
         articles_pages: list[str] = []
-        for link in [a for a in article_urls if _norm_url(a) not in visited][:MAX_ARTICLES_FOLLOWED]:
-            rec, body = self.get("M4_dated_article", link, tolerate_404=True)
-            if body is not None:
+        for link in todo_articles[:MAX_ARTICLES_FOLLOWED]:
+            rec, body = self.get("M4_dated_article", link, page=True)
+            if body is not None and not rec["error"]:
                 page = rec["final_url"] or link
                 articles_pages.append(page)
                 self.scan_step(body, page, "M4", rec["step_no"])
@@ -688,6 +769,7 @@ class Ladder:
                     art["article_page_ok"] = True
                     art["article_page_step"] = rec["step_no"]
                     art["article_page_sha256"] = rec["sha256"]
+        self.cap_step("M4_dated_article", todo_articles, MAX_ARTICLES_FOLLOWED, "dated articles")
         self.article_pages = articles_pages
 
         # --- R4 newsletter brain ---
@@ -702,6 +784,62 @@ class Ladder:
         self.cloud(starts)
         # --- M7 browser ---
         self.browser(primary_ok, bulletin_pages_ok)
+
+    def cap_step(self, method: str, items: list, limit: int, what: str) -> None:
+        """A silent cap is a hole in the proof: say so, and block an 'absent' verdict."""
+        if len(items) > limit:
+            skipped = items[limit:]
+            self.note_step("cap_reached", error="cap_reached", blocking=True,
+                           note=f"{method}: {len(skipped)} of {len(items)} {what} were NOT examined (limit {limit})",
+                           skipped=[str(x)[:200] for x in skipped[:20]])
+
+    def all_bulletin_page_links(self, body: str, page_url: str) -> list[str]:
+        origin_host = _host(page_url)
+        out: list[str] = []
+        for absolute, label in sd._anchors(body, page_url):
+            if sd._kind_for(absolute) is not None or _host(absolute) != origin_host:
+                continue
+            path = urlparse(absolute).path
+            if not (sd._BULLETIN_WORD_RE.search(label) or sd._BULLETIN_WORD_RE.search(path)):
+                continue
+            clean = absolute.split("#", 1)[0]
+            if clean not in out and clean.rstrip("/") != page_url.split("#", 1)[0].rstrip("/"):
+                out.append(clean)
+        return out
+
+    def read_feed(self, url: str, depth: int = 0) -> None:
+        rec, body = self.get("M6_sitemap_feed", url, 2_000_000, na_404=True, allow_truncated=True)
+        if body is None:
+            return
+        if rec.get("truncated"):
+            rec.update(error="truncated", blocking=True, note="cut off at the download limit; entries past it were not seen")
+            return
+        text = body.decode("utf-8", errors="ignore")
+        if "html" in (rec["content_type"] or "").lower() and "<loc" not in text.lower() and "<item" not in text.lower() \
+                and "<entry" not in text.lower():
+            rec["note"] = "answered with an ordinary web page, not a sitemap/feed: this site has none (normal)"
+            rec["applicable"] = False
+            return
+        if re.search(r"<sitemapindex", text, re.I) and depth == 0:
+            subs = [html_lib.unescape(m) for m in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text, re.I)]
+            useful = [u for u in subs if not re.search(r"taxonom|users?\b|categor|tags?\b|author", u, re.I)]
+            rank = lambda u: (0 if re.search(r"post|news|attach|media|page", u, re.I) else 1)  # noqa: E731
+            useful.sort(key=rank)
+            rec["items"] = len(subs)
+            rec["note"] = f"sitemap index with {len(subs)} sub-sitemaps ({len(subs) - len(useful)} about categories/users skipped as irrelevant)"
+            for sub in useful[:MAX_SUBSITEMAPS]:
+                self.read_feed(sub, depth=1)
+            self.cap_step("M6_sitemap_feed", useful, MAX_SUBSITEMAPS, "sub-sitemaps")
+            return
+        synthetic = _synthetic_anchors(text)
+        rec["items"] = len(synthetic.splitlines()) if synthetic else 0
+        if not synthetic:
+            if "<urlset" in text.lower() or "<rss" in text.lower() or "<feed" in text.lower():
+                rec["note"] = "valid but empty sitemap/feed"
+            else:
+                rec.update(error="unreadable", blocking=True, note="answered 200 but could not be read as a sitemap or feed")
+            return
+        self.scan(synthetic, url, "M6", rec["step_no"])
 
     # ---- repo methods ----------------------------------------------------
     def probe(self, method: str, url: str, label: str, strategy: str, extra: dict | None = None) -> None:
@@ -738,6 +876,7 @@ class Ladder:
         pages = [(u, b) for (u, b, _r, _n) in primary_ok][:2] or [(o + "/", b"") for o in origins[:1]]
         probed: set[str] = set()
         count = 0
+        skipped_probes: list[str] = []
         for page_url, body in pages:
             try:
                 cands = nb.invent_candidates(body.decode("utf-8", errors="ignore"), page_url, self.target)
@@ -749,9 +888,12 @@ class Ladder:
                                      note=f"{len(cands)} addresses: page links + invented Sunday names; host-specific names {extra or 'none'}")
             for c in cands:
                 url = c.url
-                if url in probed or count >= MAX_PROBES_PER_FAMILY:
+                if url in probed:
                     continue
                 probed.add(url)
+                if c.kind == "invented" and count >= MAX_BRAIN_PROBES:
+                    skipped_probes.append(url)
+                    continue
                 if c.kind != "invented":
                     # a link already on the page: scanned, not guessed
                     kind = sd._kind_for(url)
@@ -763,10 +905,17 @@ class Ladder:
                 self.probe("R4_newsletter_brain", url, c.why, c.strategy_id, {"why": c.why})
             for name in extra:
                 url = f"{_origin(page_url)}/wp-content/uploads/{self.target.year}/{self.target.month:02d}/{name}"
-                if url not in probed and count < MAX_PROBES_PER_FAMILY:
+                if url not in probed:
                     probed.add(url)
+                    if count >= MAX_BRAIN_PROBES:
+                        skipped_probes.append(url)
+                        continue
                     count += 1
                     self.probe("R4_newsletter_brain", url, "host-specific Sunday name", "extra_sunday_names", {})
+        if skipped_probes:
+            self.note_step("cap_reached", error="cap_reached", blocking=True,
+                           note=f"R4_newsletter_brain: {len(skipped_probes)} guessed addresses were NOT tried (limit {MAX_BRAIN_PROBES})",
+                           skipped=skipped_probes[:20])
 
     def pattern_variants(self) -> None:
         try:
@@ -783,6 +932,7 @@ class Ladder:
         if not bases:
             self.note_step("R5_pattern_variants", note="no earlier bulletin file address with a date in it, so no date formats to vary (not applicable)")
             return
+        self.cap_step("R5_pattern_variants", bases, 2, "earlier file addresses")
         for base in bases[:2]:
             try:
                 variants = generate_url_variants(base, self.target)
@@ -790,6 +940,7 @@ class Ladder:
                 self.note_step("R5_pattern_variants", base, error="not_run", blocking=True, note=str(exc))
                 continue
             self.note_step("R5_pattern_variants", base, note=f"{len(variants)} other date formats (patterns A-E) of this file name")
+            self.cap_step("R5_pattern_variants", variants, 10, "date-format variants")
             for v in variants[:10]:
                 self.probe("R5_pattern_variants", v.replace(" ", "%20"), "date-format variant", "pattern_detector", {})
 
@@ -815,10 +966,10 @@ class Ladder:
                                   + f"; {len(probes)} probe addresses")
         rec["hint"] = {"key": hint.key, "site_type": hint.site_type, "label": hint.label} if hint else None
         seen_pages = {_norm_url(u) for u in self.bodies}
-        for url, site_type, _pk in probes[:MAX_PROBES_PER_FAMILY]:
-            if _norm_url(url) in seen_pages:
-                continue
+        todo = [(u, t) for u, t, _pk in probes if _norm_url(u) not in seen_pages]
+        for url, site_type in todo[:MAX_PROBES_PER_FAMILY]:
             self.probe("R6_recipe_brain", url, site_type, site_type, {})
+        self.cap_step("R6_recipe_brain", todo, MAX_PROBES_PER_FAMILY, "remembered-trick addresses")
 
     def ledger(self, origins) -> None:
         ctx = self.ctx
@@ -860,7 +1011,7 @@ class Ladder:
             return
         self.note_step("R8_cloud_folder", note=f"parish uses a cloud folder; harvest date labels for this Sunday: {cf.cloud_folder_date_tokens(self.target)}")
         for url in urls[:2]:
-            rec, body = self.get("R8_cloud_folder", url, informational=False, tolerate_404=True)
+            rec, body = self.get("R8_cloud_folder", url, page=False)
             if body is None:
                 continue
             text = body.decode("utf-8", errors="ignore")
@@ -873,7 +1024,7 @@ class Ladder:
             year_id = cf.drive_year_folder_id(entries, self.target.year)
             if year_id:
                 rec["note"] = f"listing shows year folders; opening {self.target.year}"
-                rec2, body2 = self.get("R8_cloud_folder", f"https://drive.google.com/embeddedfolderview?id={year_id}", tolerate_404=True)
+                rec2, body2 = self.get("R8_cloud_folder", f"https://drive.google.com/embeddedfolderview?id={year_id}")
                 entries = cf.parse_drive_embedded_entries(body2.decode("utf-8", errors="ignore")) if body2 else []
                 if not entries:
                     rec2.update(error="unreadable_listing", blocking=True, note="year folder list could not be read")
@@ -891,34 +1042,44 @@ class Ladder:
             self.note_step("unavailable", error="unavailable", blocking=True,
                            note="Playwright is not installed here, so pages that build their links with JavaScript were NOT checked")
             return
-        pages = [u for (u, *_r) in primary_ok][:2] + bulletin_pages_ok[:1]
+        pages = [u for (u, *_r) in primary_ok][:1] + bulletin_pages_ok[:2]
         if not pages:
             self.note_step("M7_playwright", error="no_page", blocking=True, note="no own-website page to open in the browser")
             return
         for url in pages:
             rec = self.note_step("M7_playwright", url)
             t0 = time.monotonic()
-            res = self.render(url)
+            try:
+                res = self.render(url) or {}
+            except Exception as exc:  # noqa: BLE001
+                res = {"status": 0, "html": "", "final_url": url, "error": f"{classify_exception(exc)}: {exc}"}
             rec["seconds"] = round(time.monotonic() - t0, 2)
             html_text = res.get("html") or ""
             data = html_text.encode("utf-8", errors="ignore")
             rec.update(http_status=res.get("status"), content_type="text/html (rendered)", bytes=len(data),
                        sha256=_sha(data), final_url=res.get("final_url") or url, title=_title(data, "html"))
             if res.get("error"):
-                rec["error"] = str(res["error"]).split(":", 1)[0]
+                rec["error"] = str(res["error"]).split(":", 1)[0] or "other"
                 rec["blocking"] = True
                 rec["note"] = str(res["error"])[:160]
                 continue
-            st = res.get("status") or 0
-            if st >= 400 and st not in (404, 410):
-                rec["error"] = classify_status(st, data, "html")
+            st = int(res.get("status") or 0)
+            err = classify_status(st, data, "text/html", page=True) if st else "no_status"
+            if err is None and not html_text:
+                err = "empty_body"
+            if err is None and _host(rec["final_url"]) != _host(url) and _host(rec["final_url"]) not in KNOWN_BULLETIN_HOSTS \
+                    and _host(url) not in KNOWN_BULLETIN_HOSTS:
+                err = "redirect_other_host"
+                rec["note"] = f"the browser ended on a different website ({_host(rec['final_url'])})"
+            if err:
+                rec["error"] = err
                 rec["blocking"] = True
-            elif not html_text:
-                rec.update(error="empty_body", blocking=True)
-            else:
-                self.save_page(data)
-                stats = self.scan(html_text, rec["final_url"], "M7", rec["step_no"])
-                rec["scan"] = stats
+                rec["note"] = rec.get("note") or f"the rendered page was not usable ({err})"
+                if html_text:
+                    self.save_page(data)
+                continue
+            self.save_page(data)
+            rec["scan"] = self.scan(html_text, rec["final_url"], "M7", rec["step_no"])
 
 
 def _host(url: str) -> str:
@@ -945,7 +1106,7 @@ def _synthetic_anchors(text: str) -> str:
 # --------------------------------------------------------------------------
 
 def harvest_said(ctx: Context, key: str) -> dict:
-    row = ctx.status.get(key) or {}
+    row = (ctx.status.get(key) or {}) if ctx.status_ok else {}
     rows = ctx.report_rows.get(key, [])
     sections = []
     for r in rows:
@@ -967,9 +1128,11 @@ def harvest_said(ctx: Context, key: str) -> dict:
         plain = f"harvest published a bulletin dated {_uk(bdate)}"
     elif texts:
         plain = "harvest said: " + " | ".join(str(t)[:200] for t in texts[:3])
+    elif not (ctx.status_ok or ctx.report_ok):
+        plain = "harvest data on file is for a different week, so it was not used"
     else:
         plain = "harvest has no record for this parish this week"
-    return {"outcome": row.get("outcome"), "category": row.get("category"), "status_error": row.get("error"),
+    return {"usable": bool(ctx.status_ok or ctx.report_ok), "outcome": row.get("outcome"), "category": row.get("category"), "status_error": row.get("error"),
             "status_bulletin_date": bdate, "sections": sections, "published_current": current,
             "last_pdf_sha256": row.get("last_pdf_sha256"), "text": " | ".join(str(t)[:200] for t in texts[:3]) or None, "plain": plain}
 
@@ -1039,36 +1202,118 @@ def check_candidate(L: Ladder, c: dict) -> dict:
     except Exception:
         pass
     printed = None
+    text_less = True
     if is_pdf:
         try:
             from pypdf import PdfReader
-            rec["pages"] = len(PdfReader(io.BytesIO(body)).pages)
+            reader = PdfReader(io.BytesIO(body))
+            rec["pages"] = len(reader.pages)
+            chars = 0
+            for pg in list(reader.pages)[:6]:
+                try:
+                    chars += len((pg.extract_text() or "").strip())
+                except Exception:
+                    pass
+            rec["text_chars"] = chars
+            text_less = chars < 30
         except Exception:
             rec["pages"] = None
+        # The harvest's own reader (needs the target) AND the plain reader (no target filter):
+        # the second one is what shows a stale 13/12 heading under a 20/12 label.
         try:
-            printed = heading_date_in_pdf_bytes(body, target=target)
+            p_target = heading_date_in_pdf_bytes(body, target=target)
         except Exception:
-            printed = None
+            p_target = None
+        try:
+            p_any = heading_date_in_pdf_bytes(body)
+        except Exception:
+            p_any = None
+        rec["printed_heading_date_target_reader"] = _iso(p_target)
+        rec["printed_heading_date_plain_reader"] = _iso(p_any)
+        printed = next((d for d in (p_target, p_any) if d is not None and d in window), p_target or p_any)
         rec["printed_heading_date"] = _iso(printed)
         if printed:
             rec["freshness_from_heading"] = verdict_for_extracted_date(printed, target).status
         rec["page_limit"] = page_limit_check(body, rec["pages"], L.recipe, target, L.dir / "tmp")
         L.ctx.register_sha(L.key, rec["sha256"])
         rec["shared_with"] = [{"key": k, "declared": _declared(L.ctx, L.key, k)} for k in L.ctx.others_with_sha(L.key, rec["sha256"])]
-    if cdate is not None and cdate in window:
-        if printed and printed not in window and verdict_for_extracted_date(printed, target).status == "stale":
-            rec["problem"] = (f"conflict: the link says {_uk(cdate)} but the heading printed inside the file says {_uk(printed)}")
-            rec["rejected_reason"] = "label_and_printed_date_disagree"
-        else:
-            rec["proved"] = True
-            rec["proof"] = f"dated {_uk(cdate)} by its {c['date_source']}" + (f"; heading inside the file agrees ({_uk(printed)})" if printed in window else "")
-    elif cdate is None and is_pdf:
-        if printed and printed in window:
-            rec.update(proved=True, date=_iso(printed), date_source="printed_heading",
-                       proof=f"no date in the link; heading printed inside the file is {_uk(printed)}")
-        else:
-            rec["rejected_reason"] = "undated_and_printed_heading_not_this_week"
-    return rec
+
+    rec["blocking"] = False
+    rec["confirmation"] = None
+    label_date, url_date = _separate_dates(c.get("label") or "", url, target)
+    rec["label_date"], rec["url_date"] = _iso(label_date), _iso(url_date)
+    in_window = cdate is not None and cdate in window
+    printed_in = printed is not None and printed in window
+
+    row = L.ctx.status.get(L.key) or {}
+    try:
+        last_week = date.fromisoformat(str(row.get("last_pdf_week") or "")[:10])
+    except ValueError:
+        last_week = None
+    rec["same_file_as_last_week"] = bool(row.get("last_pdf_sha256") and row.get("last_pdf_sha256") == rec["sha256"]
+                                         and last_week is not None and last_week < target)
+    if rec["same_file_as_last_week"]:
+        rec["rejected_reason"] = "same_file_as_last_week"
+        rec["problem"] = (f"identical bytes (sha256 {rec['sha256'][:12]}) to the bulletin the harvest published for "
+                          f"{_uk(last_week)}: this is last week's file, not a new one")
+        return rec
+
+    def block(reason: str, plain: str) -> dict:
+        rec.update(blocking=True, rejected_reason=reason, problem=plain)
+        return rec
+
+    def prove(how: str, proof: str, d: date | None = None, source: str | None = None) -> dict:
+        rec.update(proved=True, confirmation=how, proof=proof)
+        if d is not None:
+            rec["date"] = _iso(d)
+        if source:
+            rec["date_source"] = source
+        return rec
+
+    if cdate is not None and in_window:
+        if printed is not None and not printed_in:
+            return block("label_and_printed_date_disagree",
+                         f"the link says {_uk(cdate)} but the heading printed inside the file says {_uk(printed)}: "
+                         "cannot tell which is right")
+        if printed_in:
+            return prove("heading_confirmed", f"dated {_uk(cdate)} by its {c['date_source']}; the heading printed inside the file agrees ({_uk(printed)})")
+        # label date only, nothing readable inside the file
+        if (not is_pdf or text_less) and label_date is not None and label_date == url_date and label_date in window:
+            return prove("label_only", f"dated {_uk(cdate)} by both link text and file name; the file has no readable text "
+                         "(scan/image), so the content could not be confirmed")
+        return block("date_on_label_only", f"the link says {_uk(cdate)} but the date could not be confirmed inside the file "
+                     "(date on the label only, content not confirmed)")
+    if cdate is not None:
+        if printed_in:
+            return block("label_and_printed_date_disagree",
+                         f"the link says {_uk(cdate)} (not this week) but the heading printed inside the file says {_uk(printed)}")
+        rec["rejected_reason"] = "dated_outside_window"
+        return rec
+    # undated link
+    if not is_pdf:
+        return block("could_not_date", "an undated document that is not a PDF: could not date it")
+    if printed_in:
+        return prove("heading_confirmed", f"no date in the link; heading printed inside the file is {_uk(printed)}", printed, "printed_heading")
+    if printed is not None:
+        rec["rejected_reason"] = "printed_heading_not_this_week"
+        rec["problem"] = f"the heading printed inside the file says {_uk(printed)}, not this week"
+        return rec
+    if text_less:
+        return block("could_not_read_date", "could not read the date: image-only PDF (no text to read)")
+    return block("could_not_read_date", "could not find a date in the text of this undated PDF")
+
+
+def _separate_dates(label: str, url: str, target: date) -> tuple[date | None, date | None]:
+    name = urlparse(url).path.rsplit("/", 1)[-1]
+    try:
+        ld = (extract_bulletin_date(label) or sd.date_from_label(label, target, url)) if label else None
+    except Exception:
+        ld = None
+    try:
+        ud = extract_bulletin_date(url) or sd.date_from_label(name, target, url)
+    except Exception:
+        ud = None
+    return ld, ud
 
 
 def _declared(ctx: Context, a: str, b: str) -> bool:
@@ -1095,34 +1340,47 @@ def prove_parish(key: str, ctx: Context, out_dir: Path, fetch: Callable | None =
     # which candidates to download
     window = L.window
     pool = []
+    near = []
     skipped = []
     for c in L.cands.values():
         d = date.fromisoformat(c["date"]) if c["date"] else None
         if c["kind"] not in ("pdf", "docx", "image"):
             continue
         if d is not None and d not in window:
-            skipped.append({"url": c["url"], "label": c["label"], "date": c["date"], "reason": f"dated {_uk(d)}, outside this week's window"})
+            if abs((d - ctx.target).days) <= OUTSIDE_WINDOW_DAYS:
+                near.append(c)
+            else:
+                skipped.append({"url": c["url"], "label": c["label"], "date": c["date"],
+                                "reason": f"dated {_uk(d)}, more than {OUTSIDE_WINDOW_DAYS} days from this week (not downloaded)"})
         elif d is None and c["kind"] != "pdf":
-            skipped.append({"url": c["url"], "label": c["label"], "date": None, "reason": "undated non-PDF (cannot be proved current)"})
+            skipped.append({"url": c["url"], "label": c["label"], "date": None, "reason": "undated non-PDF: could not date it"})
+            L.note_step("D_download", c["url"], error="could_not_date", blocking=True,
+                        note="an undated Word/image file: it could not be dated, so it could not be ruled out")
         else:
             pool.append(c)
-    pool.sort(key=lambda c: (c["date"] is None, abs((date.fromisoformat(c["date"]) - ctx.target).days) if c["date"] else 99, c["kind"] != "pdf"))
+    near.sort(key=lambda c: abs((date.fromisoformat(c["date"]) - ctx.target).days))
+    for c in near[MAX_OUTSIDE_WINDOW_DOWNLOADS:]:
+        skipped.append({"url": c["url"], "label": c["label"], "date": c["date"], "reason": "dated outside the window; download limit for such files reached"})
+    L.cap_step("D_download", near, MAX_OUTSIDE_WINDOW_DOWNLOADS, "files dated just outside this week (checked for a current printed heading)")
+    pool.extend(near[:MAX_OUTSIDE_WINDOW_DOWNLOADS])
+    pool.sort(key=lambda c: (c["date"] is not None and date.fromisoformat(c["date"]) not in window, c["date"] is None,
+                             abs((date.fromisoformat(c["date"]) - ctx.target).days) if c["date"] else 99, c["kind"] != "pdf"))
     over = pool[MAX_DOWNLOADS:]
     pool = pool[:MAX_DOWNLOADS]
     for c in over:
         L.note_step("D_download", c["url"], error="not_run", blocking=True, note=f"download limit {MAX_DOWNLOADS} reached; this file was not checked")
     checked = [check_candidate(L, c) for c in pool]
     for c in checked:
-        if c["problem"] and not c["proved"] and c["rejected_reason"]:
-            L.problem_flags.append(f"{c['rejected_reason']}: {c['url']}")
+        if c.get("blocking") and not c["proved"]:
+            L.problem_flags.append(f"{c['rejected_reason']}: {c['problem']} [{c['url']}]")
 
-    proved = [c for c in checked if c["proved"]]
+    proved = sorted((c for c in checked if c["proved"]), key=lambda c: c["confirmation"] != "heading_confirmed")
     # an article dated this week that has no downloadable file on it
     article_hits = [r for r in L.links.values() if r["kind"] == "article" and r["in_window"] and r.get("article_page_ok")]
     blocking = [s for s in L.steps if s["error"] and s["blocking"]]
     methods = _method_summary(L, checked)
 
-    ev = {"key": key, "display_name": ctx.display_name(key), "target": ctx.target.isoformat(),
+    ev = {"key": key, "display_name": ctx.display_name(key), "target": ctx.target.isoformat(), "schema": SCHEMA,
           "window": [min(window).isoformat(), max(window).isoformat()],
           "started_with": [{"url": u, "role": r} for u, r in L.start_pages()],
           "steps": L.steps, "links_examined": L.link_total,
@@ -1146,23 +1404,19 @@ def prove_parish(key: str, ctx: Context, out_dir: Path, fetch: Callable | None =
         earlier = [m for m in methods if m["first_step"] < first_no and m["method"] not in ("R1_recipe_on_file", "R2_harvest_result", "R3_shared_bulletins")]
         ev["found"] = {"url": best["url"], "date": best["date"], "date_source": best["date_source"], "sha256": best["sha256"],
                        "bytes": best["bytes"], "pages": best["pages"], "kind": best["kind"], "found_on": best["found_on"],
-                       "found_by": best["found_by"], "proof": best.get("proof"),
+                       "found_by": best["found_by"], "proof": best.get("proof"), "confirmation": best["confirmation"],
                        "earlier_methods_that_found_nothing_first": [{"method": m["method"], "result": m["result"]} for m in earlier]}
         hs = ev["harvest_said"]
         ev["harvest_said_text"] = hs["plain"]
-        ev["missed"] = not hs["published_current"]
-        ev["explanation"] = f"A current bulletin is on the site: dated {_uk(best['date'])} ({best['proof']})."
-    elif article_hits and not blocking:
-        a = article_hits[0]
-        ev["verdict"] = "PRESENT"
-        ev["found"] = {"url": a["url"], "date": a["date"], "date_source": a["date_source"], "sha256": a.get("article_page_sha256"),
-                       "kind": "article_page", "found_on": a["found_on"], "found_by": a["found_by"], "pages": None,
-                       "no_file_found": True,
-                       "proof": "a page dated this week exists and loads, but no downloadable file was found on it"}
-        ev["harvest_said_text"] = ev["harvest_said"]["plain"]
-        ev["missed"] = not ev["harvest_said"]["published_current"]
-        ev["explanation"] = f"A page dated {_uk(a['date'])} titled '{a['label']}' exists, but no file was found on it."
-    elif blocking or L.problem_flags:
+        ev["missed"] = (not hs["published_current"]) if hs["usable"] else None
+        ev["confirmation"] = best["confirmation"]
+        ev["explanation"] = (f"A current bulletin is on the site: dated {_uk(best['date'])} ({best['proof']})."
+                             + (" CONFIRMATION: DATE FROM THE LINK ONLY (label_only), content could not be read." if best["confirmation"] == "label_only" else ""))
+    elif blocking or L.problem_flags or article_hits:
+        if article_hits and not proved:
+            a = article_hits[0]
+            L.problem_flags.append(f"page_date_only_file_not_found: a page dated {_uk(a['date'])} ('{a['label'][:80]}') loads, but no file was found on it [{a['url']}]")
+            ev["article_page_only"] = {"url": a["url"], "date": a["date"], "label": a["label"], "sha256": a.get("article_page_sha256")}
         ev["verdict"] = "UNPROVEN"
         ev["failing_steps"] = failing
         ev["problem_flags"] = L.problem_flags
@@ -1228,9 +1482,14 @@ def derive_why_not_taken(ev: dict, ctx: Context, recipe: dict | None = None) -> 
             out.append({"reason": "date_only_inside_file", "plain": "The link carries no date; only the heading inside the PDF proves it is current.", "evidence": cand.get("printed_heading_date")})
         if not out:
             out.append({"reason": "no_cause_shown", "plain": "The bulletin is on the site, but nothing in the records shows why the harvest missed it.", "evidence": None})
+    for c in ev.get("candidates", []):
+        if c.get("same_file_as_last_week"):
+            out.append({"reason": "same_file_as_last_week", "plain": c["problem"], "evidence": c["sha256"]})
     if ev.get("verdict") == "ABSENT" and ev.get("newest_date_seen"):
         out.append({"reason": "newest_is_older_than_window", "plain": f"The newest dated item on the site is {_uk(ev['newest_date_seen'])}, before this week.", "evidence": ev.get("newest_date_url")})
     if ev.get("verdict") == "UNPROVEN":
+        for flag in ev.get("problem_flags", [])[:5]:
+            out.append({"reason": "unconfirmed", "plain": flag, "evidence": flag})
         for f in ev.get("failing_steps", [])[:5]:
             out.append({"reason": "step_failed", "plain": f"Step {f['step_no']} ({PLAIN.get(f['method'], f['method'])}) did not complete: {f['error']}.", "evidence": f})
     return out
@@ -1280,7 +1539,9 @@ def render_why(ev: dict) -> str:
         f = ev["found"]
         lines += [f"- Link: {f['url']}", f"- Date: {_uk(f['date'])} (from the {f['date_source']})",
                   f"- Fingerprint (sha256): {f.get('sha256')}", f"- Found by: {', '.join(f['found_by'])}",
-                  f"- Published by the harvest: {'NO - MISSED' if ev.get('missed') else 'yes'}"]
+                  f"- How the date was confirmed: " + ("DATE FROM THE LINK ONLY (confirmation: label_only) - the file has no readable text, so its content was not confirmed"
+                                                    if f.get("confirmation") == "label_only" else "the heading printed inside the file agrees"),
+                  f"- Published by the harvest: " + ("unknown (harvest data is for another week)" if ev.get("missed") is None else ('NO - MISSED' if ev.get('missed') else 'yes'))]
         for m in f.get("earlier_methods_that_found_nothing_first", []):
             lines.append(f"- Earlier method: {PLAIN.get(m['method'], m['method'])} - {m['result']}")
         lines.append("")
@@ -1289,6 +1550,8 @@ def render_why(ev: dict) -> str:
     if h:
         lines += [f"Weeks we got it: {', '.join(_uk(w) for w in h['weeks_arrived']) or 'none since 22/11/2026'}",
                   f"Weeks missing: {', '.join(_uk(w) for w in h['weeks_missing']) or 'none'}", ""]
+    if ev["verdict"] == "UNPROVEN" and ev.get("problem_flags"):
+        lines += ["What stops us proving it:"] + [f"- {x}" for x in ev["problem_flags"][:12]] + [""]
     if ev.get("why_not_taken"):
         lines += ["Why the harvest did not take it / what stands in the way:"] + [f"- {w['plain']}" for w in ev["why_not_taken"]] + [""]
     steps = [s for s in ev["steps"] if s["method"] != "M2_link_scan" or True]
@@ -1304,7 +1567,7 @@ def render_why(ev: dict) -> str:
     for c in ev["candidates"]:
         lines.append(f"- {c['url']} dated {_uk(c['date'])} ({c['date_source']}); {c['bytes']} bytes; pages {c['pages']}; "
                      f"printed heading {_uk(c['printed_heading_date'])}; sha256 {c['sha256']}; "
-                     + ("PROVED current" if c["proved"] else f"not proved ({c['problem'] or c['rejected_reason']})")
+                     + (f"PROVED current (confirmation: {c.get('confirmation')})" if c["proved"] else f"not proved ({c['problem'] or c['rejected_reason']})")
                      + (f"; {c['page_limit']['plain']}" if c.get("page_limit") else ""))
     for n in ev.get("not_downloaded", [])[:15]:
         lines.append(f"- not downloaded: {n['url']} ({n['reason']})")
@@ -1323,23 +1586,26 @@ def write_parish(ev: dict, out_dir: Path) -> None:
     (d / "why.md").write_text(render_why(ev), encoding="utf-8")
 
 
+SCHEMA = 2
+
+
 def load_evidence(out_dir: Path, target: date) -> dict[str, dict]:
     out = {}
     for p in sorted(Path(out_dir).glob("*/evidence.json")):
         data = _read_json(p, None)
-        if isinstance(data, dict) and data.get("target") == target.isoformat():
+        if isinstance(data, dict) and data.get("target") == target.isoformat() and data.get("schema") == SCHEMA:
             out[data["key"]] = data
     return out
 
 
-def finalise(ctx: Context, out_dir: Path, evidence: dict[str, dict]) -> dict:
+def finalise(ctx: Context, out_dir: Path, evidence: dict[str, dict], note: str = "") -> dict:
     """Cross-parish pass (same file under two parishes), then summary files."""
     by_sha: dict[str, set[str]] = {}
     for k, ev in evidence.items():
         for c in ev.get("candidates", []):
             if c.get("sha256") and c.get("starts_with_pdf"):
                 by_sha.setdefault(c["sha256"], set()).add(k)
-    for k, ev in evidence.items():
+    for k, ev in list(evidence.items()):
         changed = False
         for c in ev.get("candidates", []):
             if not c.get("sha256"):
@@ -1354,9 +1620,12 @@ def finalise(ctx: Context, out_dir: Path, evidence: dict[str, dict]) -> dict:
             write_parish(ev, out_dir)
     rows = [summary_row(ev) for ev in evidence.values()]
     counts = {"parishes": len(rows)}
-    for g in ("missed", "regular_now_missing", "PRESENT", "UNPROVEN", "ABSENT"):
-        counts[g] = sum(1 for r in rows if (r["group"] == g or r["verdict"] == g or (g == "missed" and r["missed"]) or (g == "regular_now_missing" and r["regular_now_missing"])))
-    summary = {"target": ctx.target.isoformat(), "counts": counts, "parishes": rows}
+    counts["missed"] = sum(1 for r in rows if r["missed"])
+    counts["regular_now_missing"] = sum(1 for r in rows if r["regular_now_missing"])
+    for g in ("PRESENT", "UNPROVEN", "ABSENT"):
+        counts[g] = sum(1 for r in rows if r["verdict"] == g)
+    notes = list(ctx.notes) + ([note] if note else [])
+    summary = {"target": ctx.target.isoformat(), "counts": counts, "notes": notes, "parishes": rows}
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     (Path(out_dir) / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     (Path(out_dir) / "summary.md").write_text(render_summary(summary), encoding="utf-8")
@@ -1365,13 +1634,16 @@ def finalise(ctx: Context, out_dir: Path, evidence: dict[str, dict]) -> dict:
 
 def summary_row(ev: dict) -> dict:
     f = ev.get("found") or {}
-    missed = bool(ev.get("missed"))
+    missed = ev.get("missed") is True
     hist = ev.get("history") or {}
     group = "missed" if missed else ev["verdict"]
-    return {"key": ev["key"], "name": ev["display_name"], "verdict": ev["verdict"], "missed": missed, "group": group,
+    return {"key": ev["key"], "name": ev["display_name"], "verdict": ev["verdict"], "missed": missed,
+            "missed_unknown": ev.get("verdict") == "PRESENT" and ev.get("missed") is None, "group": group,
+            "confirmation": ev.get("confirmation"),
             "regular_now_missing": bool(hist.get("regular_now_missing")), "weeks_arrived": hist.get("weeks_arrived", []),
             "newest_date_seen": f.get("date") if ev["verdict"] == "PRESENT" else ev.get("newest_date_seen"),
-            "link": f.get("url") or ev.get("newest_date_url"), "harvest_said": ev.get("harvest_said_text"),
+            "link": f.get("url") or ev.get("newest_date_url") or (ev.get("article_page_only") or {}).get("url"),
+            "harvest_said": ev.get("harvest_said_text"),
             "explanation": ev["explanation"], "steps_tried": ev.get("steps_tried")}
 
 
@@ -1383,12 +1655,15 @@ def render_summary(summary: dict) -> str:
     rows, c = summary["parishes"], summary["counts"]
     t = _uk(summary["target"])
     LINES = [f"# Parish Press proof report - week of {t}", "",
-         f"Parishes checked: {c['parishes']}. Bulletin on site but NOT published (missed): {c['missed']}. "
-         f"Used to arrive, now missing: {c['regular_now_missing']}. "
-         f"Could not prove either way: {c['UNPROVEN']}. Proved not on the site: {c['ABSENT']}. "
-         f"Bulletin found: {c['PRESENT']}.", "",
-         "A parish is only listed as 'NOT ON SITE' when every check finished with no error. "
-         "Anything blocked, timed out or not possible is 'COULD NOT PROVE'. Open `<parish>/why.md` for the full proof.", ""]
+             f"Parishes checked: {c['parishes']}. Bulletin on site but NOT published (missed): {c['missed']}. "
+             f"Used to arrive, now missing: {c['regular_now_missing']}. "
+             f"Could not prove either way: {c['UNPROVEN']}. Proved not on the site: {c['ABSENT']}. "
+             f"Bulletin found: {c['PRESENT']}.", ""]
+    for n in summary.get("notes", []):
+        LINES += [f"**Note:** {n}", ""]
+    LINES += ["A parish is only listed as 'NOT ON SITE' when every check finished with no error. "
+              "Anything blocked, timed out, cut off or not possible is 'COULD NOT PROVE'. "
+              "Open `<parish>/why.md` for the full proof.", ""]
     head = "| Parish | Result | Newest date seen | Link | What the harvest said |\n|---|---|---|---|---|"
 
     def section(title, items, label):
@@ -1400,34 +1675,175 @@ def render_summary(summary: dict) -> str:
         LINES.append(head)
         for r in sorted(items, key=lambda r: r["name"].lower()):
             LINES.append(f"| {_cell(r['name'])} | {label(r)} | {_uk(r['newest_date_seen']) if r['newest_date_seen'] else '-'} | "
-                     f"{_cell(r['link'])} | {_cell(r['harvest_said'])} |")
+                         f"{_cell(r['link'])} | {_cell(r['harvest_said'])} |")
         LINES.append("")
 
-    lab = {"PRESENT": "BULLETIN FOUND", "UNPROVEN": "COULD NOT PROVE", "ABSENT": "NOT ON SITE (all checks clean)"}
-    regular = [r for r in rows if r["regular_now_missing"]]
-    section("REGULAR-NOW-MISSING: we used to get these", regular,
-            lambda r: lab[r["verdict"]] + (" - MISSED" if r["missed"] else ""))
-    rest = [r for r in rows]
-    section("MISSED: bulletin is on the site but was not published", [r for r in rest if r["missed"]], lambda r: "FOUND - MISSED")
-    section("COULD NOT PROVE: some checks failed or were blocked", [r for r in rest if r["verdict"] == "UNPROVEN"], lambda r: lab["UNPROVEN"])
-    section("NOT ON SITE: every check clean, nothing current", [r for r in rest if r["verdict"] == "ABSENT"], lambda r: lab["ABSENT"])
-    section("FOUND and published", [r for r in rest if r["verdict"] == "PRESENT" and not r["missed"]], lambda r: lab["PRESENT"])
+    def found_label(r):
+        text = "BULLETIN FOUND"
+        if r.get("confirmation") == "label_only":
+            text += " (confirmation: label_only - date from the link only, content not confirmed)"
+        if r["missed"]:
+            text = "FOUND - MISSED" + (" (confirmation: label_only)" if r.get("confirmation") == "label_only" else "")
+        if r.get("missed_unknown"):
+            text += " (harvest data is for another week)"
+        return text
+
+    lab = {"UNPROVEN": "COULD NOT PROVE", "ABSENT": "NOT ON SITE (all checks clean)"}
+    label_any = lambda r: found_label(r) if r["verdict"] == "PRESENT" else lab[r["verdict"]]  # noqa: E731
+    section("REGULAR-NOW-MISSING: we used to get these", [r for r in rows if r["regular_now_missing"]], label_any)
+    section("MISSED: bulletin is on the site but was not published", [r for r in rows if r["missed"]], found_label)
+    section("COULD NOT PROVE: some checks failed or were blocked", [r for r in rows if r["verdict"] == "UNPROVEN"], label_any)
+    section("NOT ON SITE: every check clean, nothing current", [r for r in rows if r["verdict"] == "ABSENT"], label_any)
+    section("FOUND and published", [r for r in rows if r["verdict"] == "PRESENT" and not r["missed"]], found_label)
     return "\n".join(LINES)
+
+
+# --------------------------------------------------------------------------
+# politeness: one request per host at a time, a pause between requests
+# --------------------------------------------------------------------------
+
+STOP = threading.Event()
+
+
+class HostLimiter:
+    def __init__(self, min_delay: float = 1.0):
+        self.min_delay = min_delay
+        self._locks: dict[str, threading.Lock] = {}
+        self._last: dict[str, float] = {}
+        self._guard = threading.Lock()
+
+    def hold(self, host: str):
+        limiter = self
+
+        class _Ctx:
+            def __enter__(self_inner):
+                with limiter._guard:
+                    self_inner.lock = limiter._locks.setdefault(host, threading.Lock())
+                self_inner.lock.acquire()
+                wait = limiter._last.get(host, 0.0) + limiter.min_delay - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
+                return self_inner
+
+            def __exit__(self_inner, *exc):
+                limiter._last[host] = time.monotonic()
+                self_inner.lock.release()
+        return _Ctx()
+
+
+class PoliteFetch:
+    def __init__(self, fetch: Callable, limiter: HostLimiter):
+        self.fetch, self.limiter = fetch, limiter
+
+    def __call__(self, url: str, max_bytes: int = 2_000_000):
+        if STOP.is_set():
+            raise InterruptedError("run stopped before this request")
+        with self.limiter.hold(_host(url) or "?"):
+            return self.fetch(url, max_bytes)
+
+
+class BrowserRenderer:
+    """One Chromium per worker thread (Playwright objects must stay on their thread)."""
+
+    def __init__(self, limiter: HostLimiter | None = None):
+        self.local = threading.local()
+        self.limiter = limiter
+
+    def _state(self):
+        st = getattr(self.local, "state", None)
+        if st is None:
+            try:
+                from playwright.sync_api import sync_playwright
+                pw = sync_playwright().start()
+                st = (pw, pw.chromium.launch())
+            except Exception as exc:  # noqa: BLE001
+                st = ("failed", exc)
+            self.local.state = st
+        return st
+
+    def __call__(self, url: str) -> dict:
+        if STOP.is_set():
+            return {"status": 0, "html": "", "final_url": url, "error": "other: run stopped"}
+        st = self._state()
+        if st[0] == "failed":
+            return {"status": 0, "html": "", "final_url": url, "error": f"{classify_exception(st[1])}: browser could not start: {st[1]}"[:200]}
+        try:
+            if self.limiter:
+                cm = self.limiter.hold(_host(url) or "?")
+                cm.__enter__()
+            try:
+                page = st[1].new_page()
+                try:
+                    resp = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                    try:
+                        page.wait_for_load_state("networkidle", timeout=8000)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(1500)
+                    return {"status": resp.status if resp else 0, "html": page.content(), "final_url": page.url, "error": None}
+                finally:
+                    page.close()
+            finally:
+                if self.limiter:
+                    cm.__exit__(None, None, None)
+        except Exception as exc:  # noqa: BLE001
+            return {"status": 0, "html": "", "final_url": url, "error": f"{classify_exception(exc)}: {str(exc)[:120]}"}
+
+    def close_thread(self) -> None:
+        st = getattr(self.local, "state", None)
+        if st and st[0] != "failed":
+            try:
+                st[1].close()
+                st[0].stop()
+            except Exception:
+                pass
+        self.local.state = None
+
+
+def interleave_by_host(keys: list[str], ctx: Context) -> list[str]:
+    """Round-robin over websites so one host is never hit back to back."""
+    groups: dict[str, list[str]] = {}
+    for k in keys:
+        row = ctx.status.get(k) or {}
+        url = str(row.get("url") or ctx.recipe(k).get("start_url") or "")
+        groups.setdefault(_host(url) or f"?{k}", []).append(k)
+    order = sorted(groups.values(), key=lambda g: -len(g))
+    out: list[str] = []
+    i = 0
+    while len(out) < len(keys):
+        for g in order:
+            if i < len(g):
+                out.append(g[i])
+        i += 1
+    return out
 
 
 # --------------------------------------------------------------------------
 # run many
 # --------------------------------------------------------------------------
 
-def run_all(keys: list[str], ctx: Context, out_dir: Path, fetch=None, render="auto", workers: int = 4,
-            force: bool = False, log: Callable[[str], None] = print) -> dict:
+REUSABLE = ("PRESENT", "ABSENT")   # an UNPROVEN result is always retried
+
+
+def run_all(keys: list[str], ctx: Context, out_dir: Path, fetch=None, render="auto", workers: int = 6,
+            force: bool = False, log: Callable[[str], None] = print, min_delay: float = 1.0,
+            save_every: int = 25, note: str = "") -> dict:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     existing = load_evidence(out_dir, ctx.target)
-    todo = [k for k in keys if force or k not in existing]
-    log(f"{len(keys)} parishes requested, {len(keys) - len(todo)} already done (resume), {len(todo)} to run")
+    todo = [k for k in keys if force or existing.get(k, {}).get("verdict") not in REUSABLE]
+    todo = interleave_by_host(todo, ctx)
+    reused = len(keys) - len(todo)
+    log(f"{len(keys)} parishes requested, {reused} already proved (reused), {len(todo)} to run")
+    limiter = HostLimiter(min_delay)
+    base_fetch = PoliteFetch(fetch or sd.default_fetch, limiter)
+    browser = None
     if render == "auto":
-        render = default_render if playwright_importable() else None
+        if playwright_importable():
+            browser = BrowserRenderer(limiter)
+            render = browser
+        else:
+            render = None
     for ev in existing.values():
         for c in ev.get("candidates", []):
             if c.get("sha256") and c.get("starts_with_pdf"):
@@ -1435,11 +1851,11 @@ def run_all(keys: list[str], ctx: Context, out_dir: Path, fetch=None, render="au
 
     def one(k):
         try:
-            ev = prove_parish(k, ctx, out_dir, fetch, render)
-        except Exception as exc:  # noqa: BLE001 - never lose a parish to a crash
-            ev = {"key": k, "display_name": ctx.display_name(k), "target": ctx.target.isoformat(), "verdict": "UNPROVEN",
+            ev = prove_parish(k, ctx, out_dir, base_fetch, render)
+        except BaseException as exc:  # noqa: BLE001 - never lose a parish to a crash
+            ev = {"key": k, "display_name": ctx.display_name(k), "target": ctx.target.isoformat(), "verdict": "UNPROVEN", "schema": SCHEMA,
                   "steps": [], "links_examined": 0, "candidates": [], "not_downloaded": [], "methods": [],
-                  "explanation": f"The proof tool itself crashed for this parish: {type(exc).__name__}: {exc}",
+                  "explanation": f"The proof tool itself failed for this parish: {type(exc).__name__}: {exc}",
                   "harvest_said": harvest_said(ctx, k), "history": arrival_history(ctx, k), "newest_date_seen": None,
                   "newest_date_url": None, "failing_steps": [{"step_no": 0, "method": "tool", "url": None, "error": "tool_crash", "note": str(exc)}],
                   "why_not_taken": [], "steps_tried": 0}
@@ -1448,34 +1864,99 @@ def run_all(keys: list[str], ctx: Context, out_dir: Path, fetch=None, render="au
         return ev
 
     done = 0
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        futures = {pool.submit(one, k): k for k in todo}
+    pool = ThreadPoolExecutor(max_workers=max(1, workers))
+    try:
+        futures = [pool.submit(one, k) for k in todo]
         for fut in as_completed(futures):
             ev = fut.result()
             existing[ev["key"]] = ev
             done += 1
-            if done % 25 == 0 or done == len(todo):
-                log(f"  {done}/{len(todo)} done")
-    return finalise(ctx, out_dir, existing)
+            if done % save_every == 0:
+                finalise(ctx, out_dir, existing, note)   # a timeout still leaves a summary
+                log(f"  {done}/{len(todo)} done (summary saved)")
+    finally:
+        STOP.set()
+        pool.shutdown(wait=False, cancel_futures=True)
+        try:
+            return finalise(ctx, out_dir, existing, note)
+        finally:
+            STOP.clear()
+            if browser is not None:
+                _close_browsers(browser, workers)
+
+
+def _close_browsers(browser: BrowserRenderer, workers: int) -> None:
+    barrier = threading.Barrier(workers, timeout=20)
+
+    def close():
+        try:
+            barrier.wait()
+        except threading.BrokenBarrierError:
+            pass
+        browser.close_thread()
+    pool = ThreadPoolExecutor(max_workers=workers)
+    try:
+        list(pool.map(lambda _i: close(), range(workers)))
+    except Exception:
+        pass
+    finally:
+        pool.shutdown(wait=False)
+
+
+def merge_shards(dirs: list[Path], ctx: Context, out_dir: Path) -> dict:
+    import shutil
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for d in dirs:
+        for sub in sorted(Path(d).iterdir()):
+            if sub.is_dir() and (sub / "evidence.json").exists():
+                dest = out_dir / sub.name
+                if dest.exists():
+                    shutil.rmtree(dest)
+                shutil.copytree(sub, dest)
+    return finalise(ctx, out_dir, load_evidence(out_dir, ctx.target), f"merged from {len(dirs)} shard folder(s)")
+
+
+_KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
+PROTECTED_DIRS = ("Bulletins", "parishes", "docs", "harvester")
 
 
 def main(argv: list[str] | None = None) -> int:
+    import signal
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--target", required=True, help="harvest Sunday, YYYY-MM-DD")
     ap.add_argument("--keys", nargs="*", default=[], help="parish keys, or 'all'")
+    ap.add_argument("parishes", nargs="*", help="parish keys (put them after '--'), or 'all'")
     ap.add_argument("--from-report", default="", help="comma list of report sections (downloaded,failed,skipped,stale_rejected,html_links) or 'all'")
     ap.add_argument("--keys-file", default="")
     ap.add_argument("--parish", default="", help="fuzzy name lookup; prints the plain-English page for one parish")
     ap.add_argument("--out", default="proof-out")
     ap.add_argument("--repo", default=str(REPO))
     ap.add_argument("--report", default="", help="path to report.json (default Bulletins/report.json)")
-    ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--force", action="store_true", help="re-run parishes that already have evidence.json")
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--min-delay", type=float, default=1.0, help="seconds between requests to the same host")
+    ap.add_argument("--chunk", default="", help="N/M: run only slice N of M (for matrix shards)")
+    ap.add_argument("--merge", nargs="+", default=[], help="merge shard output folders into --out and rebuild the summary")
+    ap.add_argument("--force", action="store_true", help="re-run every parish, even those already proved")
     args = ap.parse_args(argv)
 
-    target = date.fromisoformat(args.target)
-    ctx = Context(Path(args.repo), target, Path(args.report) if args.report else None)
-    out = Path(args.out)
+    try:
+        target = date.fromisoformat(args.target)
+    except ValueError:
+        ap.error(f"--target {args.target!r} is not a date (use YYYY-MM-DD)")
+    if target.weekday() != 6:
+        ap.error(f"--target {args.target} is a {target.strftime('%A')}, not a Sunday. Harvest weeks are named by their Sunday.")
+    repo = Path(args.repo).resolve()
+    out = Path(args.out).resolve()
+    for d in {repo / n for n in PROTECTED_DIRS} | {REPO / n for n in PROTECTED_DIRS}:
+        if out == d or d in out.parents:
+            ap.error(f"--out {args.out} is inside {d.name}/ of the repository. This tool is read-only: choose another folder.")
+    ctx = Context(repo, target, Path(args.report) if args.report else None)
+
+    if args.merge:
+        summary = merge_shards([Path(d) for d in args.merge], ctx, out)
+        print(json.dumps(summary["counts"]))
+        return 0
 
     if args.parish:
         matches = find_parish(args.parish, ctx)
@@ -1488,17 +1969,45 @@ def main(argv: list[str] | None = None) -> int:
         print((out / key / "why.md").read_text(encoding="utf-8"))
         return 0
 
-    keys: list[str] = []
+    raw_keys = list(args.keys) + list(args.parishes)
     if args.keys_file:
-        keys += [l.strip() for l in Path(args.keys_file).read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+        raw_keys += [l.strip() for l in Path(args.keys_file).read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    for tok in raw_keys:
+        if tok.startswith("-") or (tok != "all" and not _KEY_RE.match(tok)):
+            ap.error(f"parish key {tok!r} is not allowed (keys are letters, digits, '-', '_' and never start with '-')")
+    keys: list[str] = []
+    known = set(ctx.all_keys()) | set(ctx.recipes)
+    for tok in raw_keys:
+        if tok == "all":
+            keys += ctx.all_keys()
+        elif tok not in known:
+            ap.error(f"unknown parish key {tok!r}")
+        else:
+            keys.append(tok)
     if args.from_report:
-        keys += ctx.keys_from_report([s.strip() for s in args.from_report.split(",") if s.strip()])
-    for k in args.keys:
-        keys += ctx.all_keys() if k == "all" else [k]
+        picked = ctx.keys_from_report([x.strip() for x in args.from_report.split(",") if x.strip()])
+        if not picked and not ctx.report_ok:
+            ap.error("; ".join(ctx.notes) or "Bulletins/report.json does not match --target, so --from-report has nothing to use")
+        keys += picked
     keys = sorted(dict.fromkeys(keys))
     if not keys:
-        ap.error("no parishes selected (use --keys, --keys-file, --from-report or --parish)")
-    summary = run_all(keys, ctx, out, workers=args.workers, force=args.force)
+        ap.error("no parishes selected (use --keys, positional keys after '--', --keys-file, --from-report or --parish)")
+    note = ""
+    if args.chunk:
+        m = re.fullmatch(r"(\d+)/(\d+)", args.chunk)
+        if not m or not (1 <= int(m.group(1)) <= int(m.group(2))):
+            ap.error("--chunk must look like 3/8 (slice 3 of 8)")
+        n, total = int(m.group(1)), int(m.group(2))
+        keys = keys[n - 1::total]
+        note = f"shard {n} of {total}"
+
+    def on_term(_signum, _frame):
+        raise SystemExit(143)
+    try:
+        signal.signal(signal.SIGTERM, on_term)
+    except ValueError:
+        pass
+    summary = run_all(keys, ctx, out, workers=args.workers, force=args.force, min_delay=args.min_delay, note=note)
     print(json.dumps(summary["counts"]))
     print(f"Wrote {out / 'summary.md'}")
     return 0
