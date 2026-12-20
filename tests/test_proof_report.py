@@ -18,7 +18,7 @@ TARGET = date(2026, 12, 20)
 HTML = "text/html; charset=utf-8"
 
 
-def make_pdf(pages: int = 2, text: str = "", scan: bool = False) -> bytes:
+def make_pdf(pages: int = 2, text: "str | list" = "", scan: bool = False) -> bytes:
     """scan=True makes a text-less PDF (only a drawn box), like a photographed bulletin."""
     from reportlab.pdfgen import canvas
 
@@ -29,8 +29,9 @@ def make_pdf(pages: int = 2, text: str = "", scan: bool = False) -> bytes:
             c.rect(50, 50, 400, 600, fill=1)
         else:
             if text and n == 0:
-                c.setFont("Helvetica-Bold", 22)
-                c.drawString(60, 780, text)
+                for i, line in enumerate([text] if isinstance(text, str) else text):
+                    c.setFont("Helvetica-Bold", 22) if i == 0 else c.setFont("Helvetica", 12)
+                    c.drawString(60, 780 - 30 * i, line)
             c.drawString(60, 700, f"page {n + 1} of the weekly parish notices")
         c.showPage()
     c.save()
@@ -399,12 +400,19 @@ def test_B1_label_in_window_but_heading_says_last_week_is_unproven(tmp_path):
     assert any("label_and_printed_date_disagree" in f for f in ev["problem_flags"])
 
 
-def test_B1_label_outside_window_but_heading_current_is_present_with_typo_flag(tmp_path):
+def test_B1_last_weeks_label_on_a_current_file_is_not_a_simple_typo(tmp_path):
     ev = one_pdf_site(tmp_path, "Bulletin 13/12/2026", "Bulletin-13-12-2026.pdf", make_pdf(2, "Parish Bulletin 20th December 2026"))
+    assert ev["verdict"] == "UNPROVEN"
+    cand = ev["candidates"][0]
+    assert cand["rejected_reason"] == "date_typo_unconfirmed" and "do not share a day" in cand["problem"]
+
+
+def test_B1_wrong_month_typo_sharing_the_day_is_present_with_flag(tmp_path):
+    ev = one_pdf_site(tmp_path, "Bulletin 20/11/2026", "Bulletin-20-11-2026.pdf", make_pdf(2, "Parish Bulletin 20th December 2026"))
     assert ev["verdict"] == "PRESENT"
-    assert ev["found"]["date_typo_on_label"] is True and ev["found"]["date"] == "2026-12-20" and ev["found"]["label_date"] == "2026-12-13"
+    assert ev["found"]["date_typo_on_label"] is True and ev["found"]["date"] == "2026-12-20" and ev["found"]["label_date"] == "2026-11-20"
     why = pr.render_why(ev)
-    assert "date_typo_on_label" in why and "13/12/2026" in why and "20/12/2026" in why
+    assert "date_typo_on_label" in why and "20/11/2026" in why and "20/12/2026" in why
 
 
 def test_B2_label_only_on_a_file_with_readable_text_is_not_present(tmp_path):
@@ -817,3 +825,43 @@ def test_FB_more_suspicious_labels_than_the_cap_is_a_blocking_cap_reached(tmp_pa
     assert ev["verdict"] == "UNPROVEN"
     cap = next(f for f in ev["failing_steps"] if f["method"] == "cap_reached")
     assert "2 files with suspicious label dates" in cap["note"]
+
+
+# ---------------------------------------------------------------------------
+# Heading readers must agree (masthead vs a stray in-window date)
+# ---------------------------------------------------------------------------
+
+def test_FC_stray_in_window_date_under_last_weeks_masthead_is_never_present(tmp_path):
+    lines = {
+        "next-week": ["Parish Bulletin 13th December 2026", "Third Sunday of Advent", "next week 20 December 2026"],
+        "next-week-colon": ["Parish Bulletin 13th December 2026", "Next week: 20 December 2026"],
+        "christmas": ["Parish Bulletin 13th December 2026", "Christmas Mass times from 20 December 2026"],
+    }
+    for n, (name, text) in enumerate(lines.items()):
+        for label, href in (("This week's bulletin", "/f/this-week.pdf"), ("Bulletin 20/12/2026", "/f/Bulletin-20-12-2026.pdf"),
+                            ("Bulletin 20/12/2025", "/f/old-label.pdf")):
+            ev = typo_site(tmp_path / f"{n}{abs(hash(label)) % 1000}", label, href, key=f"c{n}", heading=text)
+            assert ev["verdict"] == "UNPROVEN", (name, label, ev["explanation"])
+            cand = ev["candidates"][0]
+            assert cand["proved"] is False and cand["rejected_reason"] == "masthead_conflict"
+            assert "masthead says 13/12/2026" in cand["problem"] and "another line mentions 20/12/2026" in cand["problem"]
+            assert "needs a person" in cand["problem"]
+            assert cand["heading_plain"] == "2026-12-13" and cand["heading_target"] == "2026-12-20"
+            assert any("masthead_conflict" in f for f in ev["problem_flags"])
+
+
+def test_FC_combined_double_issue_heading_stays_present_and_is_flagged(tmp_path):
+    ev = typo_site(tmp_path, "Bulletin 20/12/2026", "/f/Bulletin-20-12-2026.pdf", key="dbl",
+                   heading="Parish Bulletin 13th & 20th December 2026")
+    assert ev["verdict"] == "PRESENT"
+    assert ev["found"]["double_issue"] and "13 & 20" in ev["found"]["double_issue"]
+    assert ev["found"]["heading_target"] == "2026-12-20" and ev["found"]["heading_plain"] == "2026-12-20"
+    assert "double_issue" in pr.render_why(ev) and "double_issue" in ev["explanation"]
+
+
+def test_FC_genuine_masthead_records_what_each_reader_said(tmp_path):
+    ev = typo_site(tmp_path, "Bulletin 20/12/2026", "/f/Bulletin-20-12-2026.pdf", key="ok")
+    cand = ev["candidates"][0]
+    assert ev["verdict"] == "PRESENT" and not cand["heading_conflict"] and not cand["double_issue"]
+    assert cand["heading_target"] == cand["heading_plain"] == "2026-12-20"
+    assert "plain masthead reader 20/12/2026" in pr.render_why(ev)

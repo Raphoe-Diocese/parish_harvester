@@ -1272,15 +1272,21 @@ def check_candidate(L: Ladder, c: dict) -> dict:
         pass
     printed = None
     text_less = True
+    first_text = ""
+    heading_conflict = False
+    p_target = p_any = None
     if is_pdf:
         try:
             from pypdf import PdfReader
             reader = PdfReader(io.BytesIO(body))
             rec["pages"] = len(reader.pages)
             chars = 0
-            for pg in list(reader.pages)[:6]:
+            for n_pg, pg in enumerate(list(reader.pages)[:6]):
                 try:
-                    chars += len((pg.extract_text() or "").strip())
+                    pg_text = (pg.extract_text() or "")
+                    chars += len(pg_text.strip())
+                    if n_pg == 0:
+                        first_text = pg_text
                 except Exception:
                     pass
             rec["text_chars"] = chars
@@ -1299,7 +1305,21 @@ def check_candidate(L: Ladder, c: dict) -> dict:
             p_any = None
         rec["printed_heading_date_target_reader"] = _iso(p_target)
         rec["printed_heading_date_plain_reader"] = _iso(p_any)
-        printed = next((d for d in (p_target, p_any) if d is not None and d in window), p_target or p_any)
+        rec["heading_target"], rec["heading_plain"] = _iso(p_target), _iso(p_any)
+        # A heading counts as this week's only when BOTH readers agree: the target-aware reader accepts any
+        # in-window date anywhere on the front page ("next week 20 December"); the plain reader finds the masthead.
+        if p_target is not None and p_target in window and p_any is not None and p_any not in window:
+            heading_conflict = True
+            printed = p_any                                  # the masthead
+        elif p_target is not None and p_target not in window and p_any is not None and p_any in window:
+            heading_conflict = True
+            printed = p_target
+        else:
+            printed = p_target if p_target is not None else p_any
+        rec["heading_conflict"] = heading_conflict
+        dbl = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:&|and|\+|/)\s*(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?"
+                        r"(jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)", first_text[:600], re.I)
+        rec["double_issue"] = f"{dbl.group(1)} & {dbl.group(2)} {dbl.group(3)}" if dbl else None
         rec["printed_heading_date"] = _iso(printed)
         if printed:
             rec["freshness_from_heading"] = verdict_for_extracted_date(printed, target).status
@@ -1325,7 +1345,7 @@ def check_candidate(L: Ladder, c: dict) -> dict:
         rec["rejected_reason"] = "same_file_as_last_week"
         base = (f"identical bytes (sha256 {rec['sha256'][:12]}) to the bulletin the harvest published for "
                 f"{_uk(last_week)}")
-        if printed_in or in_window:
+        if printed_in or in_window or heading_conflict:
             # the file says "this week" yet is last week's bytes: a person must decide
             rec.update(blocking=True, problem=(
                 f"same file as last week's but its {'heading' if printed_in else 'link'} says this week "
@@ -1339,6 +1359,8 @@ def check_candidate(L: Ladder, c: dict) -> dict:
         return rec
 
     def prove(how: str, proof: str, d: date | None = None, source: str | None = None) -> dict:
+        if rec.get("double_issue"):
+            proof += f" FLAG double_issue: the heading names two issues ({rec['double_issue']})."
         rec.update(proved=True, confirmation=how, proof=proof)
         if d is not None:
             rec["date"] = _iso(d)
@@ -1346,6 +1368,12 @@ def check_candidate(L: Ladder, c: dict) -> dict:
             rec["date_source"] = source
         return rec
 
+    if heading_conflict:
+        other = p_target if p_target in window else p_any
+        masthead = p_any if p_target in window else p_target
+        return block("masthead_conflict",
+                     f"label says {_uk(cdate) if cdate else 'no date'}, masthead says {_uk(masthead)}, another line mentions "
+                     f"{_uk(other)} - needs a person")
     if cdate is not None and in_window:
         if printed is not None and not printed_in:
             return block("label_and_printed_date_disagree",
@@ -1360,9 +1388,14 @@ def check_candidate(L: Ladder, c: dict) -> dict:
         return block("date_on_label_only", f"the link says {_uk(cdate)} but the date could not be confirmed inside the file "
                      "(date on the label only, content not confirmed)")
     if cdate is not None:
+        if printed_in and c.get("label_kind") != "after_window" and cdate.day != printed.day:
+            return block("date_typo_unconfirmed",
+                         f"the link says {_uk(cdate)} but the heading says {_uk(printed)}: they do not share a day, so this is not a simple "
+                         "typo on the link - needs a person")
         if printed_in:
-            # label date outside the window (wrong year, typo, after the window) but the file itself says this week
+            # label date outside the window (wrong year, typo, after the window) but BOTH readers say this week
             rec.update(proved=True, confirmation="heading_confirmed", date_typo_on_label=True, label_date_original=c["date"],
+                       **({"double_issue_flag": True} if rec.get("double_issue") else {}),
                        date=_iso(printed), date_source="printed_heading",
                        proof=(f"the link says {_uk(cdate)} but the heading printed inside the file says {_uk(printed)}: "
                               "the date on the link looks like a typo (date_typo_on_label); the file itself is this week's"))
@@ -1499,6 +1532,7 @@ def prove_parish(key: str, ctx: Context, out_dir: Path, fetch: Callable | None =
                        "bytes": best["bytes"], "pages": best["pages"], "kind": best["kind"], "found_on": best["found_on"],
                        "found_by": best["found_by"], "proof": best.get("proof"), "confirmation": best["confirmation"],
                        "date_typo_on_label": bool(best.get("date_typo_on_label")), "label_date": best.get("label_date_original"),
+                       "double_issue": best.get("double_issue"), "heading_target": best.get("heading_target"), "heading_plain": best.get("heading_plain"),
                        "earlier_methods_that_found_nothing_first": [{"method": m["method"], "result": m["result"]} for m in earlier]}
         hs = ev["harvest_said"]
         ev["harvest_said_text"] = hs["plain"]
@@ -1506,6 +1540,7 @@ def prove_parish(key: str, ctx: Context, out_dir: Path, fetch: Callable | None =
         ev["confirmation"] = best["confirmation"]
         ev["explanation"] = (f"A current bulletin is on the site: dated {_uk(best['date'])} ({best['proof']})."
                              + (" FLAG: date_typo_on_label." if best.get("date_typo_on_label") else "")
+                             + (f" FLAG: double_issue ({best['double_issue']})." if best.get("double_issue") else "")
                              + (" CONFIRMATION: DATE FROM THE LINK ONLY (label_only), content could not be read." if best["confirmation"] == "label_only" else ""))
     elif blocking or L.problem_flags or article_hits:
         if article_hits and not proved:
@@ -1637,6 +1672,9 @@ def render_why(ev: dict) -> str:
                   f"- How the date was confirmed: " + ("DATE FROM THE LINK ONLY (confirmation: label_only) - the file has no readable text, so its content was not confirmed"
                                                     if f.get("confirmation") == "label_only" else "the heading printed inside the file agrees"),
                   f"- Published by the harvest: " + ("unknown (harvest data is for another week)" if ev.get("missed") is None else ('NO - MISSED' if ev.get('missed') else 'yes'))]
+        if f.get("double_issue"):
+            lines.append(f"- FLAG double_issue: the heading names two issues ({f['double_issue']})")
+        lines.append(f"- What the two heading readers said: target-aware reader {_uk(f.get('heading_target'))}, plain masthead reader {_uk(f.get('heading_plain'))}")
         if f.get("date_typo_on_label"):
             lines.append(f"- FLAG date_typo_on_label: the link says {_uk(f.get('label_date'))} but the file's own heading says {_uk(f['date'])}")
         for m in f.get("earlier_methods_that_found_nothing_first", []):
@@ -1757,6 +1795,7 @@ def summary_row(ev: dict) -> dict:
     return {"key": ev["key"], "name": ev["display_name"], "verdict": ev["verdict"], "missed": missed,
             "missed_unknown": ev.get("verdict") == "PRESENT" and ev.get("missed") is None, "group": group,
             "confirmation": ev.get("confirmation"), "date_typo_on_label": bool((ev.get("found") or {}).get("date_typo_on_label")),
+            "double_issue": (ev.get("found") or {}).get("double_issue"),
             "regular_now_missing": bool(hist.get("regular_now_missing")), "weeks_arrived": hist.get("weeks_arrived", []),
             "newest_date_seen": f.get("date") if ev["verdict"] == "PRESENT" else ev.get("newest_date_seen"),
             "link": f.get("url") or ev.get("newest_date_url") or (ev.get("article_page_only") or {}).get("url"),
@@ -1800,6 +1839,8 @@ def render_summary(summary: dict) -> str:
         text = "BULLETIN FOUND"
         if r.get("confirmation") == "label_only":
             text += " (confirmation: label_only - date from the link only, content not confirmed)"
+        if r.get("double_issue"):
+            text += f" (double_issue: {r['double_issue']})"
         if r.get("date_typo_on_label"):
             text += " (date_typo_on_label: the link's date is wrong, the file's own heading is this week)"
         if r["missed"]:
